@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "dd0dbe2145cb8af4abd0f8987928883cbcbbcd5b7bf09d5961742470659f1f41",
-      "checkedAt": "2026-11-27T03:29:59.125Z",
+      "sourceVersion": "210e41110fd9ec2cb2aea22ec987caa214505f535b9718857502d2ffdadfccc3",
+      "checkedAt": "2026-11-28T13:10:06.095Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -61,42 +61,115 @@
           }
         ],
         "emotionalCandidate": {
-          "text": "先擦你自己弄髒的那一塊，不只站著叫他體諒。",
-          "action": "導師已拿起你自己弄髒的那塊地先擦，今天不只站著叫他體諒。",
-          "tradeoff": "教師加勞但有實際承擔。"
+          "text": "「別吵了，我先掃。」把倒地的掃具扶起來先掃完門口這一塊，今天不急著講道理。",
+          "action": "導師已扶起倒地的掃具先掃淨門口一塊，今天不急著站著說教。",
+          "tradeoff": "教師自己動手降溫，但兩人對規則的爭執還沒談。"
         },
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 857235681
+          "seed": 2883354067
         },
         "selectedIds": [
-          6,
           2,
-          4
+          6,
+          5
         ],
         "finalChoiceMap": {
-          "A": 6,
-          "B": "emotional",
-          "C": 2,
-          "D": 4
+          "A": 2,
+          "B": 6,
+          "C": "emotional",
+          "D": 5
         },
-        "optionsDigest": "ffcab010becbf8bae4901a95c3b0bf28cc250530253afb323f321eb42c263425"
+        "optionsDigest": "f58db26feaaef4361f6cf01e34df1bd0cc670684fb5403ab1b8fb39f93ab431c"
       },
       "consequenceDirections": {
-        "A": "衝突可釐清；不逼當場和解。",
-        "B": "學生可能願談；不把示範變成羞辱他人。",
-        "C": "鞋底污泥可減；不能攔阻合法進出。",
-        "D": "值日生可少做；不記拒絕者態度。"
+        "A": "鞋底污泥可減；不能攔阻合法進出。",
+        "B": "衝突可釐清；不逼當場和解。",
+        "C": "兩人停下爭吵看著老師收完門口，後續仍須另談界線與清潔分工。",
+        "D": "依校規申請合用止滑清潔配置，較持續但有成本。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:29:59.125Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：移除emotional無前提的「擦你自己弄髒的那一塊地」，改為扶起倒地掃具先掃淨門口一塊，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "調整下雨天掃哪些地方、掃幾次。",
+                "action": "導師已調整濕天清潔範圍及頻率。",
+                "tradeoff": "較實際但標準降低。"
+              },
+              {
+                "id": 2,
+                "text": "全班一起練習怎麼保持入口乾淨，又不擋路。",
+                "action": "導師已在班內共同練習不妨通行的入口整潔。",
+                "tradeoff": "共同承擔但花班務時間。"
+              },
+              {
+                "id": 3,
+                "text": "私下肯定他的打掃，也講清值日生不負責管同學。",
+                "action": "導師已私下肯定工作，明訂值日不含管理同學。",
+                "tradeoff": "界線清楚但可能失落。"
+              },
+              {
+                "id": 4,
+                "text": "問有沒有人願意幫忙，完成一次安全做得完的收尾。",
+                "action": "導師已請自願者協助一次可安全完成的收尾。",
+                "tradeoff": "能分擔但未必有人。"
+              },
+              {
+                "id": 5,
+                "text": "照校規申請合用的止滑、清潔用品與配置。",
+                "action": "導師已依校規申請合用止滑清潔配置。",
+                "tradeoff": "較持續但有成本。"
+              },
+              {
+                "id": 6,
+                "text": "分開談兩人的行為，不把跨過粉筆線算違規。",
+                "action": "導師已分別談兩人的行為，不把跨線當違規。",
+                "tradeoff": "責任準確但耗時。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "先擦你自己弄髒的那一塊，不只站著叫他體諒。",
+              "action": "導師已拿起你自己弄髒的那塊地先擦，今天不只站著叫他體諒。",
+              "tradeoff": "教師加勞但有實際承擔。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 857235681
+            },
+            "selectedIds": [
+              6,
+              2,
+              4
+            ],
+            "finalChoiceMap": {
+              "A": 6,
+              "B": "emotional",
+              "C": 2,
+              "D": 4
+            },
+            "optionsDigest": "ffcab010becbf8bae4901a95c3b0bf28cc250530253afb323f321eb42c263425"
+          },
+          "previousConsequenceDirections": {
+            "A": "衝突可釐清；不逼當場和解。",
+            "B": "學生可能願談；不把示範變成羞辱他人。",
+            "C": "鞋底污泥可減；不能攔阻合法進出。",
+            "D": "值日生可少做；不記拒絕者態度。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -117,7 +190,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "dd0dbe2145cb8af4abd0f8987928883cbcbbcd5b7bf09d5961742470659f1f41",
+    "draftSha256": "210e41110fd9ec2cb2aea22ec987caa214505f535b9718857502d2ffdadfccc3",
     "seedAssignmentVersion": 1
   }
 }

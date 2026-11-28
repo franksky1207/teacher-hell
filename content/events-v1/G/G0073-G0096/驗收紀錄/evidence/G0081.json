@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "27bc4e9e8aecd064746bc4c217939030eaac05f36f781ae2b3dd247bbad3bd68",
-      "checkedAt": "2026-11-27T03:29:59.122Z",
+      "sourceVersion": "fd2a8a8d24534dcbdeb5a7b503a516648bff4860a4e5dfec5611dd145cd2a3fb",
+      "checkedAt": "2026-11-28T13:10:06.069Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -61,42 +61,115 @@
           }
         ],
         "emotionalCandidate": {
-          "text": "不再堅持整包漂亮交齊，先拿手上兩頁去講。",
-          "action": "導師已放下今天一定要交出漂亮整包的執著，先拿手上兩頁去講。",
-          "tradeoff": "少形式滿足但內容不全。"
+          "text": "「別等整包了！」先把沒印完的那幾題口頭念重點叫大家抄進筆記，今天不印完也沒關係。",
+          "action": "導師已放棄等整包印完，當場口頭念出未印頁重點讓學生抄寫、先行疏散排隊。",
+          "tradeoff": "立即解決影印塞車與同事焦慮，但沒抄完整或需紙本複習者受影響。"
         },
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 110270214
+          "seed": 3408097261
         },
         "selectedIds": [
-          5,
-          2,
-          1
+          1,
+          6,
+          3
         ],
         "finalChoiceMap": {
-          "A": "emotional",
-          "B": 2,
+          "A": 6,
+          "B": 3,
           "C": 1,
-          "D": 5
+          "D": "emotional"
         },
-        "optionsDigest": "d9df2f6ee59739cfaa533e8040a3b352fd072736ad23fb86446da5855691a2d3"
+        "optionsDigest": "c259a903a57f23a1f9fc05ddced07f5cd64045326e3f71fa88361b0f33c62853"
       },
       "consequenceDirections": {
-        "A": "學生可即時學；完整紙本仍要安排。",
-        "B": "承辦較能排程；學生多一次往返。",
-        "C": "學生可先問；需安排合法等候。",
-        "D": "學生可能失望；需履約。"
+        "A": "導師在授權範圍協助分裝領件，分擔工作但教師加勞。",
+        "B": "向權責方申請只印共同重點，省印量但未必同意。",
+        "C": "學生可先問；需安排合法等候領件。",
+        "D": "隊伍當場解散、承辦鬆口氣，但回家缺網路或抄漏的學生仍需補領重點。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:29:59.119Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：將emotional改為捨棄印完剩餘頁數、當場口頭念重點讓大家抄進筆記並疏散隊伍，與ord1先講兩題再依進度領紙拉開差異，依SOP重抽。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先帶學生講兩題，再按印好的進度領紙。",
+                "action": "導師已先帶學生講兩題，再依進度領紙。",
+                "tradeoff": "善用等待但領件較晚。"
+              },
+              {
+                "id": 2,
+                "text": "說好分時來領，不讓學生都擠在窗口。",
+                "action": "導師已協調分時領用，不要求學生擠在窗口。",
+                "tradeoff": "疏散隊伍但需通知。"
+              },
+              {
+                "id": 3,
+                "text": "向負責人申請，先只印大家都要的重點。",
+                "action": "導師已向承辦權責方申請只先印共同重點。",
+                "tradeoff": "省印量但未必同意。"
+              },
+              {
+                "id": 4,
+                "text": "先用現有、能分享的紙本一起讀，不全部改網路。",
+                "action": "導師已用既有合法紙本共讀，不以網路替代全部。",
+                "tradeoff": "保留可近性但份數有限。"
+              },
+              {
+                "id": 5,
+                "text": "不急的問題另約時間，先把必要紙本交出去。",
+                "action": "導師已把非急諮詢另約可用時段，先完成必要交付。",
+                "tradeoff": "交付清楚但學習回應晚。"
+              },
+              {
+                "id": 6,
+                "text": "由你協助分裝、發放自己能經手的部分，讓同事專心印。",
+                "action": "導師已由你在授權範圍完成分裝與領件，讓承辦專心印。",
+                "tradeoff": "分擔工作但教師加勞。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "不再堅持整包漂亮交齊，先拿手上兩頁去講。",
+              "action": "導師已放下今天一定要交出漂亮整包的執著，先拿手上兩頁去講。",
+              "tradeoff": "少形式滿足但內容不全。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 110270214
+            },
+            "selectedIds": [
+              5,
+              2,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 2,
+              "C": 1,
+              "D": 5
+            },
+            "optionsDigest": "d9df2f6ee59739cfaa533e8040a3b352fd072736ad23fb86446da5855691a2d3"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生可即時學；完整紙本仍要安排。",
+            "B": "承辦較能排程；學生多一次往返。",
+            "C": "學生可先問；需安排合法等候。",
+            "D": "學生可能失望；需履約。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -117,7 +190,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "27bc4e9e8aecd064746bc4c217939030eaac05f36f781ae2b3dd247bbad3bd68",
+    "draftSha256": "fd2a8a8d24534dcbdeb5a7b503a516648bff4860a4e5dfec5611dd145cd2a3fb",
     "seedAssignmentVersion": 1
   }
 }

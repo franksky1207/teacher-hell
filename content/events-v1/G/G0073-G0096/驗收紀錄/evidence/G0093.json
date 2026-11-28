@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "ba927aba10d620ec2b97a3a1934a1a8795e592dd3052c1ae64c931a979e41f33",
-      "checkedAt": "2026-11-27T03:29:59.141Z",
+      "sourceVersion": "f1ed299b57dea1becdd7c2e8704feaf5e5cc023506565780b1fa6294ed72729a",
+      "checkedAt": "2026-11-28T13:10:06.135Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -61,42 +61,115 @@
           }
         ],
         "emotionalCandidate": {
-          "text": "陪同事笑說反派下班了，讓他親口退場、拿掉名牌。",
-          "action": "導師已陪同事笑說「反派下班了」，由他親口把角色名牌拿掉。",
-          "tradeoff": "用幽默退場但可能過輕。"
+          "text": "笑說他演太好差點連自己都信了，把名牌收進抽屜：「今天我幫你跟班上說清楚，不用尷尬回去重演。」",
+          "action": "導師已笑著替同事收起角色名牌，主動接手由導師代向學生釐清角色與本人立場，不讓他當場回去重演退場。",
+          "tradeoff": "替同事保住面子免去當眾尷尬，但導師多攬澄清工作且學生沒看到本人親口切換。"
         },
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 2457750620
+          "seed": 3428384195
         },
         "selectedIds": [
-          3,
-          1,
-          5
+          2,
+          5,
+          1
         ],
         "finalChoiceMap": {
-          "A": "emotional",
-          "B": 5,
-          "C": 3,
-          "D": 1
+          "A": 5,
+          "B": 1,
+          "C": "emotional",
+          "D": 2
         },
-        "optionsDigest": "357ed47e21f018d856a063bf961722115ded69a0c2860f6407c805493a8f8f3e"
+        "optionsDigest": "f2fa87ab4603f3f73e3cc76d9caad4d03c61d279092c117a3d8c8c30e92517cb"
       },
       "consequenceDirections": {
-        "A": "學生可看見切換；仍須補足目的說明。",
-        "B": "學生可重看論證；不能禁止合理提問。",
-        "C": "學生有依據；仍可能想追問。",
-        "D": "學生可辨界線；不能保證立刻全懂。"
+        "A": "學生可重看論證；不能禁止合理提問。",
+        "B": "學生可辨界線；不能保證立刻全懂。",
+        "C": "任課鬆口氣不用回去面對尷尬，導師須在下節替他把角色界線講清楚。",
+        "D": "開放學生自願提出疑問再分層說明，接住疑慮但可能拉長。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:29:59.140Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：將emotional改為替同事把名牌收進講桌抽屜、先由導師代向班上說清那是角色而不讓他尷尬重演退場，與ord1共同公開示範卸角色拉開差異，依SOP重抽。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "和任課老師一起示範，怎麼明說自己已經離開角色。",
+                "action": "導師已與任課共同示範明確的卸角色語句。",
+                "tradeoff": "直觀但占課時。"
+              },
+              {
+                "id": 2,
+                "text": "讓學生自願問活動裡的疑問，再分別說清楚。",
+                "action": "導師已開放學生自願提出活動疑問，再分層說明。",
+                "tradeoff": "接住疑慮但可能拉長。"
+              },
+              {
+                "id": 3,
+                "text": "請任課老師補一份書面說明，分清角色和活動目的。",
+                "action": "導師已由任課以書面補上角色與活動目的。",
+                "tradeoff": "可回看但文字較冷。"
+              },
+              {
+                "id": 4,
+                "text": "下次改讓虛構角色寫在紙上，不由老師演。",
+                "action": "導師已下次改用紙上虛構角色。",
+                "tradeoff": "少身分混淆但臨場趣味減少。"
+              },
+              {
+                "id": 5,
+                "text": "請學生看論點和理由，不猜老師私下相信什麼。",
+                "action": "導師已請學生只辨認論點與理由，不猜教師私下信念。",
+                "tradeoff": "學習焦點清楚但需練習。"
+              },
+              {
+                "id": 6,
+                "text": "和任課老師先練好，下次演完怎麼收束。",
+                "action": "導師已與任課預演活動後的收束步驟。",
+                "tradeoff": "預防再發但備課增加。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "陪同事笑說反派下班了，讓他親口退場、拿掉名牌。",
+              "action": "導師已陪同事笑說「反派下班了」，由他親口把角色名牌拿掉。",
+              "tradeoff": "用幽默退場但可能過輕。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 2457750620
+            },
+            "selectedIds": [
+              3,
+              1,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 5,
+              "C": 3,
+              "D": 1
+            },
+            "optionsDigest": "357ed47e21f018d856a063bf961722115ded69a0c2860f6407c805493a8f8f3e"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生可看見切換；仍須補足目的說明。",
+            "B": "學生可重看論證；不能禁止合理提問。",
+            "C": "學生有依據；仍可能想追問。",
+            "D": "學生可辨界線；不能保證立刻全懂。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -117,7 +190,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ba927aba10d620ec2b97a3a1934a1a8795e592dd3052c1ae64c931a979e41f33",
+    "draftSha256": "f1ed299b57dea1becdd7c2e8704feaf5e5cc023506565780b1fa6294ed72729a",
     "seedAssignmentVersion": 1
   }
 }

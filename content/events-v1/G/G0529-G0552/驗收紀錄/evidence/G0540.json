@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "0a2699a3e9fe544dc4df10199026d93c59e739d6caf906b9508174bae362050b",
-      "checkedAt": "2026-11-27T07:50:12.956Z",
+      "sourceVersion": "096575d1d6c9881b7a0194fc99d7f5a3d338e8aad9f62c365dca0927fc5d1f7c",
+      "checkedAt": "2026-11-28T13:35:29.296Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -61,36 +61,110 @@
           }
         ],
         "emotionalCandidate": {
-          "text": "我也想趕快走，刪掉自己原想做的漂亮擺拍，只收安全完成的現況。",
-          "action": "導師已取消自身非必要清掃成果拍攝，不重排學生或略過安全檢查。",
-          "tradeoff": "沒有整齊宣傳照"
+          "text": "也想趕快讓大家收工，但不能又叫熟手全包，自己先接過其他人的掃把去放好，讓原值日生留在旁陪新同學把剩下那小步做完。",
+          "action": "導師已協助先收整其他閒置工具以緩解催促氣氛，讓原值日生得以安穩陪同新同學完成剩餘安全小步驟，不省略安全檢查。",
+          "tradeoff": "新同學終於能慢慢試完一步；你多動手收了工具，旁邊趕著走的人仍可能不耐煩。"
         },
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 261947935
+          "seed": 1558166916
         },
         "selectedIds": [
-          2,
-          3,
-          1
+          4,
+          1,
+          6
         ],
         "finalChoiceMap": {
-          "A": "emotional",
-          "B": 1,
-          "C": 2,
-          "D": 3
+          "A": 6,
+          "B": "emotional",
+          "C": 1,
+          "D": 4
         },
-        "optionsDigest": "a6b2a09b1d486a7872c2fa49c13ff5bc39e35ed958922becb8d5303bcf3bceea"
+        "optionsDigest": "33e3fd712936c984953d7b70672868c3308cb9df59b0257ba58289828ca0af7f"
       },
       "consequenceDirections": {
-        "A": "學生不需為教師照片再擦一輪，必要收拾仍完成。",
-        "B": "新同學能真的試，熟手也不需整段重來。",
-        "C": "本人有選擇，不能為求快又全部接走。",
-        "D": "當天能準時結束，後續要確實給機會。"
+        "A": "下次在原輪值內換區可打破固定擦桌，須重核分工。",
+        "B": "旁人催促的壓力因工具先收好而緩解，新同學能安全做完小步驟，教師自己多動手收整。",
+        "C": "新同學能真的試，熟手也不需整段重來。",
+        "D": "教師親自帶新同學試能減輕學生壓力，但多花教師時間。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:35:29.292Z",
+          "reason": "B4定向修正：移除E未在開場建立的「清掃成果擺拍」，改為自己先收整其他閒置工具以緩解催促氣氛、讓原值日生安穩陪新同學完成剩餘安全小步驟，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "只挑一個小步驟換手，不重做整區。",
+                "action": "導師已在正常掃除時間安排安全小步驟自願換手，不另加整區清掃。",
+                "tradeoff": "學到的範圍有限"
+              },
+              {
+                "id": 2,
+                "text": "讓新同學選想試哪一步，熟手只在需要時說。",
+                "action": "導師已提供可安全選擇的步驟，未把新同學停頓當拒做。",
+                "tradeoff": "速度會慢"
+              },
+              {
+                "id": 3,
+                "text": "今天由原分工完成，另在正常時段排一次新手練習。",
+                "action": "導師已停止當下額外重做，提出既有時段內的後續安全教學安排，未預約私人留校。",
+                "tradeoff": "學習延後"
+              },
+              {
+                "id": 4,
+                "text": "我自己帶新同學試，讓原值日生回自己剩餘工作。",
+                "action": "導師已接回安全清掃說明與陪同，不讓學生負成人照看責任。",
+                "tradeoff": "教師多花時間"
+              },
+              {
+                "id": 5,
+                "text": "用現有工具畫一份簡單步驟圖，供之後輪值查。",
+                "action": "導師已自行整理安全班務步驟圖供班內使用，不要求學生加畫。",
+                "tradeoff": "要花教師整理時間"
+              },
+              {
+                "id": 6,
+                "text": "下次在原輪值中讓兩人換區，不再固定一人擦桌。",
+                "action": "導師已在可調整原輪值內提出換區安排，未加派學生額外時數。",
+                "tradeoff": "要重核分工"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我也想趕快走，刪掉自己原想做的漂亮擺拍，只收安全完成的現況。",
+              "action": "導師已取消自身非必要清掃成果拍攝，不重排學生或略過安全檢查。",
+              "tradeoff": "沒有整齊宣傳照"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 261947935
+            },
+            "selectedIds": [
+              2,
+              3,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 1,
+              "C": 2,
+              "D": 3
+            },
+            "optionsDigest": "a6b2a09b1d486a7872c2fa49c13ff5bc39e35ed958922becb8d5303bcf3bceea"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生不需為教師照片再擦一輪，必要收拾仍完成。",
+            "B": "新同學能真的試，熟手也不需整段重來。",
+            "C": "本人有選擇，不能為求快又全部接走。",
+            "D": "當天能準時結束，後續要確實給機會。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -111,7 +185,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0a2699a3e9fe544dc4df10199026d93c59e739d6caf906b9508174bae362050b",
+    "draftSha256": "096575d1d6c9881b7a0194fc99d7f5a3d338e8aad9f62c365dca0927fc5d1f7c",
     "seedAssignmentVersion": 1
   }
 }

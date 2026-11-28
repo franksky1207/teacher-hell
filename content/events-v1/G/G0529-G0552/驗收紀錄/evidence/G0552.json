@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "53a72b44bc670abf1fb0ab3bc2886d291920ae17c97918affb3400e0c94c0ab8",
-      "checkedAt": "2026-11-27T07:50:12.967Z",
+      "sourceVersion": "fb4a71aac2aeac7f53074a3b852d22f77600f1e4f2b3d028a9daeb42f76d3cf4",
+      "checkedAt": "2026-11-28T13:35:29.353Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -55,42 +55,116 @@
           },
           {
             "id": 6,
-            "text": "取消我自己加的非必要家庭成果合照，別讓她以為還要等拍完。",
-            "action": "導師已撤回自身非必要合照構想，不改既有必要結束與交接。",
-            "tradeoff": "少一張宣傳紀念"
+            "text": "把今天這段小步練習的預計結束時間寫在白條上交給家長，讓她安心去旁邊休息不用一直看門。",
+            "action": "導師已向家長書面確認今日練習結束與交接時間，明確無須陪入或加拍，不改既有必要結束與交接。",
+            "tradeoff": "家長心裡有底不用乾等；教師得確實準時結束。"
           }
         ],
         "emotionalCandidate": {
-          "text": "我也想喘口氣，不在她等待時再開自己的加碼教法小講座。",
-          "action": "導師已取消自身未成正式工作之非必要家長教法加講，於原可休息空檔休息，不放棄學生必要照看。",
-          "tradeoff": "少一次展示專業，也得留白"
+          "text": "也想趁這段喘口氣，跟家長點個頭說「放心在外面坐著滑手機就好，結束了我會直接帶他出來，中間不另外找妳進去」。",
+          "action": "導師已向家長明確承諾本次練習過程不臨時請家長陪入或進行額外談話，於必要照看與小步練習接續完成後準時交接。",
+          "tradeoff": "家長不用一直緊盯門裡；但這段練習的即時細節她今天不會看到。"
         },
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 704878870
+          "seed": 2352653524
         },
         "selectedIds": [
-          5,
           1,
-          2
+          2,
+          4
         ],
         "finalChoiceMap": {
-          "A": 5,
-          "B": "emotional",
-          "C": 1,
+          "A": 1,
+          "B": 4,
+          "C": "emotional",
           "D": 2
         },
-        "optionsDigest": "a250b2d512c6165d5e8aff87091f3a6d1ad1c4a6ced2513721fa59d3fdc09d84"
+        "optionsDigest": "e81142fae1066f470cfa2bdaa2132eeec11c9833c6abfd90bf7124c44731f071"
       },
       "consequenceDirections": {
-        "A": "家長能聽必要範圍的回應，孩子隱私仍受保障。",
-        "B": "教師不用把所有安靜填滿，必要支持照常由原安排接續。",
-        "C": "孩子有獨立空間，家長可按需要離開合宜安排。",
+        "A": "孩子有獨立空間，家長可按需要離開合宜安排。",
+        "B": "提供通用練習說明不含個別談話內容，資料較概括。",
+        "C": "教師不用把等待時間填滿額外談話，家長能安心休息且孩子保有獨立練習空間。",
         "D": "可取回部分時間，但不能保證交通不變。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:35:29.350Z",
+          "reason": "B4定向修正：移除ord6未建立的「家庭成果合照」與E未建立的「加碼教法小講座」，改為ord6書面確認結束與交接時間讓家長安心休息、E明確承諾不臨時請家長陪入或額外談話且準時交接，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "請家長在原准許等候處自行休息，不進談話或練習。",
+                "action": "導師已確認本次不需家長陪入，提供原合法等候安排，不把等待當必須。",
+                "tradeoff": "等候仍花家庭時間"
+              },
+              {
+                "id": 2,
+                "text": "若家長願意，按已確認時間離開再回接。",
+                "action": "導師已提供依原接送規則可行的回接選擇，未擅改監護或交接權限。",
+                "tradeoff": "要自己安排往返"
+              },
+              {
+                "id": 3,
+                "text": "向授課者詢問未來可否移到原正常課內，少一次專程接送。",
+                "action": "導師已提出後續課內時段協調需求，尚未核准或取消本次。",
+                "tradeoff": "可能不獲調整"
+              },
+              {
+                "id": 4,
+                "text": "提供既有通用練習說明，不包含孩子個別談話內容。",
+                "action": "導師已提供可合法分享的通用介紹，不公開學生個別陳述。",
+                "tradeoff": "資料較概括"
+              },
+              {
+                "id": 5,
+                "text": "另約一次正常工作時間的短回饋，不逐次直播過程。",
+                "action": "導師已提出有限工作回饋邀約，尚未約成或承諾揭露全部過程。",
+                "tradeoff": "增加成人排程"
+              },
+              {
+                "id": 6,
+                "text": "取消我自己加的非必要家庭成果合照，別讓她以為還要等拍完。",
+                "action": "導師已撤回自身非必要合照構想，不改既有必要結束與交接。",
+                "tradeoff": "少一張宣傳紀念"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我也想喘口氣，不在她等待時再開自己的加碼教法小講座。",
+              "action": "導師已取消自身未成正式工作之非必要家長教法加講，於原可休息空檔休息，不放棄學生必要照看。",
+              "tradeoff": "少一次展示專業，也得留白"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 704878870
+            },
+            "selectedIds": [
+              5,
+              1,
+              2
+            ],
+            "finalChoiceMap": {
+              "A": 5,
+              "B": "emotional",
+              "C": 1,
+              "D": 2
+            },
+            "optionsDigest": "a250b2d512c6165d5e8aff87091f3a6d1ad1c4a6ced2513721fa59d3fdc09d84"
+          },
+          "previousConsequenceDirections": {
+            "A": "家長能聽必要範圍的回應，孩子隱私仍受保障。",
+            "B": "教師不用把所有安靜填滿，必要支持照常由原安排接續。",
+            "C": "孩子有獨立空間，家長可按需要離開合宜安排。",
+            "D": "可取回部分時間，但不能保證交通不變。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -111,7 +185,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "53a72b44bc670abf1fb0ab3bc2886d291920ae17c97918affb3400e0c94c0ab8",
+    "draftSha256": "fb4a71aac2aeac7f53074a3b852d22f77600f1e4f2b3d028a9daeb42f76d3cf4",
     "seedAssignmentVersion": 1
   }
 }

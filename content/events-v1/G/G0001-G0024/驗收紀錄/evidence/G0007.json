@@ -15,7 +15,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "fc378f33481500dd4e2fdc9d392ea481e0d61f61a53065628bd4fa65e80c7aac",
+      "checkedAt": "2026-11-28T16:51:00.138Z",
+      "resultCausality": {
+        "R1": "導師實際挪後行政整理並接續答疑，同事交接後在有限時間內離開，明說不願以稱讚換無限加班。",
+        "R2": "結束同事代收，導師承接題紙與學生離校確認，未答問題另約；同事明確表達不滿並準時離開，合作尚待修復。",
+        "R3": "問題已收齊並明約下一本科時段回覆，學生離校完成，同事未再延留；當日未解題而有學生失望。",
+        "R4": "導師接回照看，學生自行比對而分出讀題與單位兩類卡點，仍有未解題；向同事確認已接妥照看。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:6-4": "明說不願再因早上被稱讚就不好意思拒絕，對導師直接表達限制。",
+        "R2:teacher_a:4-4": "不再以保持好同事形象留下圓場，直接說明要問的是離開時間。",
+        "R3:teacher_a:10-2": "已確認學生離校與回覆時段，停止催促接手時間而準時離開。",
+        "R4:teacher_a:10-2": "離開後仍主動訊息追問導師是否已接妥。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "77df9180d0746b0b96d6d27512995179d34aab9ea83b441f1b9b382ef1c6d529",
+    "draftSha256": "fc378f33481500dd4e2fdc9d392ea481e0d61f61a53065628bd4fa65e80c7aac",
     "seedAssignmentVersion": 1
   }
 }

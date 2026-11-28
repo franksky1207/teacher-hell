@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,12 +173,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "215b4b81efdebd9956700861f92dae292da8eea55303bf6207ec8be30d81bdfc",
+      "checkedAt": "2026-11-28T16:51:00.141Z",
+      "resultCausality": {
+        "R1": "雙方已同意校內餐替代，家長帶回餐袋自行處理，學生未下樓也未被要求替導師安撫家長；下次收件時段待確認。",
+        "R2": "餐點經合規流程送達，導師稍後履行文字說明；家長明確不滿急掛電話，未因配送成功自動和解。",
+        "R3": "依已確認安全時限完成最近合規配送，家長接受交件但不滿等待；學生留在樓層，實際送達時間有回覆。",
+        "R4": "完成照看交接後導師親領餐，學生未違反樓層規則且不需代為答辯；家長肯定教師自己出面，導師犧牲午餐空檔。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-3": "雖失望仍履行雙方同意的替代安排，帶回餐袋並改問下次正常收件。",
+        "R2:guardian_a:2-1": "收到晚點文字說明仍明確表達被急掛電話的火氣。",
+        "R3:guardian_a:12-3": "接受最近合規配送而非堅持指定孩子下樓，轉問下次提早送的方式。",
+        "R4:guardian_a:5-3": "看到導師自己出面說明、未讓孩子受問，明確致謝其承擔方式。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -191,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5c67d3c72da08263d7a221f7b18337c615922736748137176e78872f20800680",
+    "draftSha256": "215b4b81efdebd9956700861f92dae292da8eea55303bf6207ec8be30d81bdfc",
     "seedAssignmentVersion": 1
   }
 }

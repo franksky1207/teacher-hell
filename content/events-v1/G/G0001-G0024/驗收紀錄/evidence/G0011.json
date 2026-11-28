@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "8abdfc7dde4908c8b34929ad083491436c045740231eebd3c24e51474d7f82d6",
+      "checkedAt": "2026-11-28T16:51:00.142Z",
+      "resultCausality": {
+        "R1": "家長辨識共用桌面的時間衝突，提出兩個可談時段但未單方定案，孩子意願仍待本人確認。",
+        "R2": "明定學校處理就學具體需求，不代為裁決親子爭執；家長停止請導師催讀但感支持不足，共用空間未解。",
+        "R3": "導師確實撤回幫腔催讀，家長表達失望但當晚暫停叫回孩子；未替親子判定誰對，也未虛構和解。",
+        "R4": "家長取得並核對自願諮詢管道，表示先自行詢問；未替孩子預約或強迫聯談，家庭衝突仍未解決。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:3-4": "談過共桌時段後辨識自己的空桌認定忽略孩子用餐，改先詢問孩子。",
+        "R2:guardian_a:5-4": "對學校限縮協助範圍感到被切割，語氣轉冷且表達支持不足。",
+        "R3:guardian_a:3-4": "聽過教師收回催促後，改變立刻逼讀的做法，當晚先暫停叫回孩子。",
+        "R4:guardian_a:8-4": "主動重問自願諮詢時段，表示先由自己詢問，不再強行替孩子約談。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "865b0193dd1e8c4fe9c21497d60fd6643c901db8f0b5562f1db4cab9ad765d0b",
+    "draftSha256": "8abdfc7dde4908c8b34929ad083491436c045740231eebd3c24e51474d7f82d6",
     "seedAssignmentVersion": 1
   }
 }

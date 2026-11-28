@@ -15,7 +15,7 @@
     "G06",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "d3741ceb68333b373356df1d11f2b5024b3c91d6f1367082ea8638e83c72b6ce",
+      "checkedAt": "2026-11-28T16:51:00.149Z",
+      "resultCausality": {
+        "R1": "普通訊息依雙方約定時段確認且內容具體，工作裝置界線保留；白天即時性降低，急件仍依校方程序。",
+        "R2": "已啟動一週按需確認試行，家長回覆必要事項並指出期限誤字，其餘不報到；試行未結束，未冒稱整週結果。",
+        "R3": "週表供晚間集中核對並補發臨時漏項，家長提出變動需另標；未擅自啟用未授權備援，急件程序不變。",
+        "R4": "導師已實行晚間靜音與隔早處理一般回覆，家長配合不期待即時答；早晨集中工作增加，未改動緊急聯絡責任。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:10-4": "按固定時段逐件回覆完成狀況與待問事項，實際履行協調。",
+        "R2:guardian_a:10-4": "試行期間確認必要事項並指出期限誤字，不再以貼圖替代具體核對。",
+        "R3:guardian_a:10-4": "按週表核對並帶回臨時漏項，要求另標變動而共同改進。",
+        "R4:guardian_a:5-3": "導師實際遵守彼此下班界線，家長因此表示較敢按方便時段完整提問。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5f397e9b83b405433726aadaf59413e01e55ab80c83aa406d59a4bdd8f19596f",
+    "draftSha256": "d3741ceb68333b373356df1d11f2b5024b3c91d6f1367082ea8638e83c72b6ce",
     "seedAssignmentVersion": 1
   }
 }

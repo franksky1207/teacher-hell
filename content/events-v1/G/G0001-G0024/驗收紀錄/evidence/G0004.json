@@ -15,7 +15,7 @@
     "G02",
     "G01"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "078d149e01f772746dc39b2f6ebca3f53e445d2b166bafcdf73c16fa6dcf3376",
+      "checkedAt": "2026-11-28T16:51:00.135Z",
+      "resultCausality": {
+        "R1": "撤回速度比較、保留原始紀錄及還齊器材的肯定；學生要求下一輪先示範共同起點，未在本輪重測或補排名。",
+        "R2": "互看揭露一組提前清點、另一組等待零件核對的流程差異，完成步驟補記而非名次重判，交接耗時增加。",
+        "R3": "原資料用於定位末件回收與清點耗時，學生提出空位排列改良並保留提議歸屬，未再將不同起點秒數排名。",
+        "R4": "形成總歸還與清點兩種實測紀錄，保留漏按空格；學生拒絕獨攬加重登記，需另分工且簡化表頭。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-2": "教師承認計時太隨便後，學生仍要求先示範並特別提醒教師遵守。",
+        "R2:student_a:3-4": "互看中辨認提前清點與等待零件的差別，補上實際步驟。",
+        "R3:student_a:9-3": "在紀錄提出空位改良並主動找下輪試作位置。",
+        "R4:student_a:9-3": "雙時間登記超出可負擔工作，學生明確拒絕獨攬後續登記。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1d1121544e1b29f9f7d0699ac998ba678f5c51f5e81319d7c90c78fbf8f34455",
+    "draftSha256": "078d149e01f772746dc39b2f6ebca3f53e445d2b166bafcdf73c16fa6dcf3376",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "fbdaaf90f4ee512945476ceeefa96a56e88decb9918a7963ab888ef790a5c629",
+      "checkedAt": "2026-11-28T16:51:00.147Z",
+      "resultCausality": {
+        "R1": "導師明確撤回比喻並接受暫不原諒；同事保留工作合作時段但維持情感距離，未立即和好。",
+        "R2": "同事指定向原聽眾直接更正、不重演比喻的範圍，導師尚未執行公開更正；共同確立後續方式而非擅自群發。",
+        "R3": "導師認真聽完玩笑造成的具體感受，對方自行結束談話；兩人返家延後，關係有鬆動但非無條件原諒。",
+        "R4": "依同意改用私訊、由同事選回覆時間；文字產生責任範圍疑問後澄清，不催原諒，合作修復尚未完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R2:teacher_a:10-4": "明確提出向原聽眾更正的範圍，願意與導師共同決定修補方式。",
+        "R3:teacher_a:6-4": "導師認真聽後，同事直接說出白天最受傷的部分，不再以買茶迴避。",
+        "R4:teacher_a:10-4": "依約改用私訊並指出大家一詞的疑問，願意具體釐清責任而非中斷溝通。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "31a189229ccd00a63a19c0af94af3d5a5cf1c0d4131b62de46ce98e467b0663f",
+    "draftSha256": "fbdaaf90f4ee512945476ceeefa96a56e88decb9918a7963ab888ef790a5c629",
     "seedAssignmentVersion": 1
   }
 }

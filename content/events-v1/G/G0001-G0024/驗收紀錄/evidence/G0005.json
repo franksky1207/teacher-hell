@@ -15,7 +15,7 @@
     "G03",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "01f2f2a5f6cae38a20094948a9b0105d2a150177e93ef32f450987d23412cb6f",
+      "checkedAt": "2026-11-28T16:51:00.136Z",
+      "resultCausality": {
+        "R1": "個別短談區分實際模仿與旁觀笑聲，任課補述親見順序；當事人暫拒集體接觸，任課需另用空檔銜接，未強迫對質。",
+        "R2": "當事人選擇非公開道歉地點與不被要求原諒的界線，任課另約實際可用時段；道歉尚未發生且未宣稱和解。",
+        "R3": "學生明確區分導師笑鞋與同學受辱，任課承認漏察轉折；當事人依意願至有人照看的安靜處，模仿者責任仍待個別處理。",
+        "R4": "全班說明中止取笑合理化，任課承擔未及時察覺的部分；當事人仍感被指涉而選擇暫離，個別責任與照看持續處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:11-2": "須用下節外的另段空檔補述經過與銜接個別處理。",
+        "R2:teacher_a:11-2": "依學生選定場合另留課後道歉時間，不能在課間快速結束。",
+        "R3:teacher_a:9-4": "承認未察覺笑聲轉折並配合讓當事人到有人照看的安靜處。",
+        "R4:teacher_a:3-1": "向全班具體分述笑鞋與模仿的先後，並交接可補述目擊內容。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8cc0e5d18be55c14365b383ba4eaca825c007d094ac7f8b93dc4014b408ffb8a",
+    "draftSha256": "01f2f2a5f6cae38a20094948a9b0105d2a150177e93ef32f450987d23412cb6f",
     "seedAssignmentVersion": 1
   }
 }

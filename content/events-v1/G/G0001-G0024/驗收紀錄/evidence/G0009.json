@@ -15,7 +15,7 @@
     "G01",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "e0cb372ed192c54f102e7dfccc713883003903340d62814410a3c8667eee0431",
+      "checkedAt": "2026-11-28T16:51:00.140Z",
+      "resultCausality": {
+        "R1": "全班對照確認裁切條件影響解讀，分享者實際運用核對方法；占用原教學練習時間，互助拍照未被全面禁止。",
+        "R2": "建立疲累可停止的替代交接，當日無自願補拍者而改下一可問時段，學生承受等待詢問但停止即時拍攝。",
+        "R3": "舊圖缺漏當場標明並補傳完整連結，針對已存圖者逐一提醒；承認舊副本仍可能存在，未假稱群組更正已完全追回。",
+        "R4": "分享標示範圍及補問入口，有同學仍忽略而需再次引導；新舊訊息完成銜接，未保證所有讀者已理解。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "用對照核出缺條件，主動把同法用於曾照抄的另一照片。",
+        "R2:student_a:2-3": "在疲累時確實停止即時拍照，放下持續催問的手機減少當下負荷。",
+        "R3:student_a:3-3": "親自圈缺漏、補傳完整題目並逐一提醒持舊圖者，完成多步更正。",
+        "R4:student_a:8-3": "從仍有人忽略標示的回覆修正已讀即理解的判斷，實際指回補問入口。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ec5284ec227cbcf91847c54f1287737720911ab43ae3c7073fc9c83cca544e51",
+    "draftSha256": "e0cb372ed192c54f102e7dfccc713883003903340d62814410a3c8667eee0431",
     "seedAssignmentVersion": 1
   }
 }

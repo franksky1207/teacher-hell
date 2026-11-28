@@ -15,7 +15,7 @@
     "G02",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "cdb16ff19a27d96412d78130c74715f68f5cd6d2101dff29f2044d8d0fdb2635",
+      "checkedAt": "2026-11-28T16:51:00.138Z",
+      "resultCausality": {
+        "R1": "先登記者已自願讓位並有遮雨接送安排，長路線者持傘離開；登記保留讓位事實，未將需求優先變成學生可單方更改的規則。",
+        "R2": "學生各用公傘與導師私傘，私傘獨立記錄歸還；清點者留下收尾，導師因借出備傘延後返程。",
+        "R3": "雙方自願共借且只走安全同路段，分開後有明確接送與持傘安排；清點者修正原先擅自延伸到站的理解。",
+        "R4": "恢復原順位且先來者持傘離開，導師親自等到後位者安全接送；清點者因善意受否定而不悅，未假稱其已理解。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-3": "在自願讓位下接受保留登記與同意註記，不再單方認定可改順位。",
+        "R2:student_a:1-1": "把導師私傘另記歸還並留下完成清點收尾。",
+        "R3:student_a:10-3": "把自己預想的到站路線改成雙方真正同意的共行範圍。",
+        "R4:student_a:2-4": "原本因備傘派上用場而高興，順位被恢復後明顯失落、不悅離開。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b377f660ea45ce309af12988998febd897aee353cf5d26171bc0a9f631e51cfe",
+    "draftSha256": "cdb16ff19a27d96412d78130c74715f68f5cd6d2101dff29f2044d8d0fdb2635",
     "seedAssignmentVersion": 1
   }
 }

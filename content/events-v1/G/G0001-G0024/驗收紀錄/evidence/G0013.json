@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "296e42e82e60c0e96c4f82a084ee02934d77ced6da6e6c41194c1c12e6339c39",
+      "checkedAt": "2026-11-28T16:51:00.143Z",
+      "resultCausality": {
+        "R1": "暫停發放並核對出換班漏記，修正名單且不撤走既有貼紙；發起者熱情受挫，補謝尚未完成。",
+        "R2": "發起者實際補謝與承認漏列，對方仍不滿且未立即接受；導師陪練不代答，也未宣稱補貼即和解。",
+        "R3": "既有貼紙保留並新增換班備註，發起者對本次漏列道歉與補交；當事人接受貼紙但要求不把互謝變查勤。",
+        "R4": "學生維持自願回報並自行修訂兩筆可核對資訊，名單暫未收齊；剩餘貼紙保留，未把沉默算成無遺漏。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-4": "核對打斷發貼熱鬧，發起者失去興奮並抱袋坐回，不虛構立即恢復。",
+        "R2:student_a:5-2": "實際補謝受挫後仍願意回導師桌邊坐下，分享說出口的疲累。",
+        "R3:student_a:3-3": "完成換班備註、當面補謝及補交貼紙，保留已發出的謝意。",
+        "R4:student_a:3-3": "自行核對兩筆回報、修訂名單並保留剩餘貼紙待補，不把無回覆算無遺漏。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "dcd4f5fd0b03219b020db00c92d30204dc038eff3aa3078791d32c3142b72136",
+    "draftSha256": "296e42e82e60c0e96c4f82a084ee02934d77ced6da6e6c41194c1c12e6339c39",
     "seedAssignmentVersion": 1
   }
 }

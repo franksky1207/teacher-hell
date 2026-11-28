@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -100,12 +100,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "8f1dbea0929644b08293578455787df51fc917742d2b170f424771fb9e30f8b6",
+      "checkedAt": "2026-11-28T16:51:00.144Z",
+      "resultCausality": {
+        "R1": "導師公開承認硬講，任課仍惱火並接手正解收束，提醒代看與代講界線；學生反例本節未展開。",
+        "R2": "本科接回正解、導師更正板書與照看，學生反例保留紙本另問；節省任課清理錯誤的分工負擔但暫打斷學生發言。",
+        "R3": "本科取得即時短答並辨識仍沿用錯法的群組，另安排補救重點；導師只整理不判讀，任課批閱與重教負荷增加。",
+        "R4": "經本科同意的反例完成並確認關鍵，轉為共同重教素材；新進度受壓縮，任課接受保留學生推理但未免除導師責任。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-1": "導師承認硬講後任課仍重放粉筆、直接表達怒意並另談代講界線。",
+        "R2:teacher_a:11-1": "導師分擔板書更正與照看，減少任課一邊講解一邊清錯的即時工作。",
+        "R3:teacher_a:11-1": "短答提供影響證據但新增分類判讀與針對錯法的補救教學。",
+        "R4:teacher_a:10-3": "接受先讓學生講反例，確認推理有效並調整本節教學節奏。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -118,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c762963f578470564d0c036988ed4b5df89227872c34fd27ad75aa5caca87cba",
+    "draftSha256": "8f1dbea0929644b08293578455787df51fc917742d2b170f424771fb9e30f8b6",
     "seedAssignmentVersion": 1
   }
 }

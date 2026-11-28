@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "9758370f56a5dbef96e6ebba6b0bae269147942eae59155d285f555d3e6216c6",
+      "checkedAt": "2026-11-28T16:51:00.145Z",
+      "resultCausality": {
+        "R1": "匿名解題片段實際用於共通講解，不公布分數或由教師揭作者；學生看到沉默者也有成果，教師增加整理時間。",
+        "R2": "當日改為安靜訂正、分享提案延後，學生主動釐清點心不換正確作答；未強迫公開或宣稱其失落已消失。",
+        "R3": "學生確實詢問家人而未獲提供原點心的同意，取消本次分享，不另購、不連結作答獎勵。",
+        "R4": "自願分享形成兩人主導但有實質解法交流，不附獎品且不要求沉默者補說；未假稱已達全班均等參與。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-2": "看到未發言者也能匿名交片段，理解分享學習不必公開報分。",
+        "R2:student_a:3-2": "自行向同桌釐清點心不是答對才有，不再追報分。",
+        "R3:student_a:11-4": "家人不同意動用原點心，學生無可合法提供的資源而取消本次分享。",
+        "R4:student_a:3-2": "不再要求輪次，接受兩人自願分享與其他同學保持沉默。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7b7afb25d08028e17673b05a7f80de16425b4f49b99639b71947ca43c4e31b57",
+    "draftSha256": "9758370f56a5dbef96e6ebba6b0bae269147942eae59155d285f555d3e6216c6",
     "seedAssignmentVersion": 1
   }
 }

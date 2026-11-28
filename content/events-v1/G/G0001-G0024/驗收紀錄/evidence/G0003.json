@@ -14,7 +14,7 @@
   "plannedTags": [
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -98,12 +98,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "d5f1ca536bb4859d38fe65345402b06b42b525e3540fff06482f0ce97d8570f3",
+      "checkedAt": "2026-11-28T16:51:00.134Z",
+      "resultCausality": {
+        "R1": "經值勤方同意的警示位於動線外，維護交回值勤方；學生不再以書包守住危險，修繕尚未完成。",
+        "R2": "報修補入親見的勾掛部位與障礙已移除紀錄，學生確認文字並提供位置，未取得自行修理或決定修法的權力。",
+        "R3": "學生說出不敢移走書包的尷尬並主動要求同行，現場持續由值勤方照看；情緒緩和未被寫成櫃體已修好。",
+        "R4": "未公開表揚設障；學生仍失落，另向原詢問者說明善意並得到有限回應，表示下次直接找教師，未重新設障。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-4": "確認警示不占通道並把維護交接值勤方，放棄以書包擋路。",
+        "R2:student_a:9-4": "口述具體勾掛位置，接受報修交專業而不自行拆櫃。",
+        "R3:student_a:5-2": "因教師陪伴而坦承怕被看笑話，主動拉袖要求一起走。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -116,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c63ffad8b80e4b2ab9defcb442cf97c0d44049bf4a235948f1dd6e8a7680066c",
+    "draftSha256": "d5f1ca536bb4859d38fe65345402b06b42b525e3540fff06482f0ce97d8570f3",
     "seedAssignmentVersion": 1
   }
 }

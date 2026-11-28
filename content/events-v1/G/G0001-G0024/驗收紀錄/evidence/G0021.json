@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "a74b1128f25fe006b2234784281b859a83e1225c13e6f596305978f384c127ce",
+      "checkedAt": "2026-11-28T16:51:00.148Z",
+      "resultCausality": {
+        "R1": "學生自選稍後再答並提出明確點名界線，完成部分回答後拒絕再站，教師尊重；未假稱疲勞消失或已完全學會。",
+        "R2": "全班安靜短答與自核，視線離開被點名者，未懂者保留錯處；教師仍須後續判讀，不把完成書寫當理解通過。",
+        "R3": "導師承擔誤讀並停止以學生作笑點，學生選擇先坐下、不被強迫回應；尚有共同疑問需補教，未用幽默冒充理解。",
+        "R4": "座旁針對本人箭頭卡點進行有限支持，保留未會處並兼顧全班等待；學生主動說未懂，未追定疲勞病因。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-4": "願再次嘗試也能直接說今天不想再站，不再只以沉默迴避界線。",
+        "R2:student_a:1-1": "完成短答並留下待問內容，未因出糗放棄當堂練習。",
+        "R4:student_a:6-4": "座旁低壓支持後直接說還沒好，不再為讓教師離開假稱理解。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "906de48793ad16ccc903db64c305f625a1ec02e8c5e4fba66b928a93d13ecbb3",
+    "draftSha256": "a74b1128f25fe006b2234784281b859a83e1225c13e6f596305978f384c127ce",
     "seedAssignmentVersion": 1
   }
 }

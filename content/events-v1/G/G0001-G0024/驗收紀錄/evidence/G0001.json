@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "bcf4c0f13e57473e575c251fc387dcdee810dd47b1ab3328491b36eb428d0822",
+      "checkedAt": "2026-11-28T16:51:00.129Z",
+      "resultCausality": {
+        "R1": "空箱試擺揭露袋子與下層取物的具體衝突，未形成搬動決定，原星記仍不作票數。",
+        "R2": "兩配置與班會表決時間留在黑板，學生補出漏算空位；發起者承擔延後與重新說明，未提前搬物。",
+        "R3": "搬動確實叫停；值日生公開保留已讀星記，因導師承認差點誤判而要求明確確認時間，教師承擔被質疑的尷尬。",
+        "R4": "形成逐格同意與不同意的明確範圍，學生擋下未授權整理；公共動線仍有全班意見未處理，未以局部同意冒充全案通過。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "值日生不再跟畫星數，親自指出試擺的取物問題。",
+        "R2:student_a:6-2": "主動攔下同學再畫星，分清已讀與表決。",
+        "R3:student_a:10-2": "因教師差點誤判而追問確認時間，實際記入聯絡簿。",
+        "R4:student_a:6-2": "依個別同意拒絕讓發起者動未授權物品，不再跟著群體搬。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7e6e8d6a8d8ba2685871491edf0598f3c38743cfbc689f7fd498d8602133effd",
+    "draftSha256": "bcf4c0f13e57473e575c251fc387dcdee810dd47b1ab3328491b36eb428d0822",
     "seedAssignmentVersion": 1
   }
 }

@@ -14,7 +14,7 @@
   "plannedTags": [
     "G01"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "90b002ecd8dcc684aa6cfab354bf6079ab714726e04337fc1d86ce2660aeebf0",
+      "checkedAt": "2026-11-28T16:51:00.146Z",
+      "resultCausality": {
+        "R1": "導師以實際聆聽承接認錯，學生停止全擦並留下本人推理；正解與勾選仍交科任確認，未承諾分數。",
+        "R2": "學生同意保留原步驟但拒絕拍攝，改本人攜原紙請科任看；導師只轉達看過程需求，未留影或更動評分。",
+        "R3": "學生自選局部標出待問轉折，保留原推理而不全擦；未新增必交作業或保證科任採用標法，勾選焦慮仍在。",
+        "R4": "課間口述讓學生自行指出符號轉折並留記，導師可向科任說明親見過程但不代改分；占用教師休息時間。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "放遠橡皮擦並先口述，不再受他人勾選刺激就立即全擦。",
+        "R2:student_a:1-2": "拒絕拍照卻願意保存原紙與自己詢問，不再急擦以追求快速勾選。",
+        "R3:student_a:1-2": "依本人選擇只圈待問處，面對同學催寫正解仍未立即全擦。",
+        "R4:student_a:4-1": "實際講到符號轉折後繼續重寫並準備向科任求證，而非只抄終點。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7a0da263c56d70118b16ee73ae3fd74265d95ff60d63dd108d6ce35b9bf646b9",
+    "draftSha256": "90b002ecd8dcc684aa6cfab354bf6079ab714726e04337fc1d86ce2660aeebf0",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -100,12 +100,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "c6c2935e84ba5b107387ee76eec4283ddff1e782269cb986b74cd6cc715e14c1",
+      "checkedAt": "2026-11-28T16:51:00.143Z",
+      "resultCausality": {
+        "R1": "每人另寫自己修正而不展示原稿，原帶頭者無法代決他人記錄；個人歸屬清楚但額外作業增加。",
+        "R2": "教師正式收回貶稱，學生對導師的怒意緩和；組員仍拒絕投影，保留不等於取得公開同意，展示安排未定。",
+        "R3": "私人過程附件交給導師，公開僅用定稿；原有修正被保存但教師閱覽尚未完成，學生追問承認與等待。",
+        "R4": "組內說明使貢獻歸屬受到同儕補充，帶頭者承認漏述部分；草稿不向全班公開，仍有歸屬爭議且壓縮排練時間。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-2": "同儕抽回個人記錄後接受各人自行選修正，不再把原稿展示視為唯一途徑。",
+        "R2:student_a:5-4": "導師正式撤回廢稿貶稱，學生鬆口氣並停止要求全組附和對導師的憤怒。",
+        "R3:student_a:2-1": "教師尚未讀完私人附件，學生因努力未即時被看見而再次不悅。",
+        "R4:student_a:3-2": "聽過同儕補充後區分自己與共同修正，承認原先漏述並把稿放回組桌。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -118,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5a673b4af3e77b9bd30791cc5b8bfef54160e7c4b9aa22377e14ca7ee7acd672",
+    "draftSha256": "c6c2935e84ba5b107387ee76eec4283ddff1e782269cb986b74cd6cc715e14c1",
     "seedAssignmentVersion": 1
   }
 }

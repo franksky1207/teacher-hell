@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "6e8e6efed2ac985510160427485b62bb7517b1eb541c08578d5073b50d95e656",
+      "checkedAt": "2026-11-28T16:51:00.133Z",
+      "resultCausality": {
+        "R1": "孩子確認願意參與但提出時間界線，雙方時段不合，改先送交各自問題，親師短談尚未舉行。",
+        "R2": "減量申請已交由科任判斷且本輪未獲准；科任另提供自願說明一題的可能，家長要求確認不再增添作業。",
+        "R3": "必交與自選簿冊完成分流，家長不再把探索簿當成必交本一併收走，總題量未減，晚間探索時間仍由親子協商。",
+        "R4": "孩子實際完成解法說明，家長因旁聽而辨認探索內容的價值；未承諾減量或更改科任給分，作息疑問仍在。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-3": "家長改讓孩子列自己的問題，暫停單方面催導師指定處方。",
+        "R2:guardian_a:12-3": "減量未准後要求導師再確認口頭說明不可額外增加作業。",
+        "R3:guardian_a:3-4": "看清兩冊不同用途後，不再把自選探索簿當必交作業一併收走。",
+        "R4:guardian_a:3-4": "實際聽完箭頭解法，修正認為孩子亂畫的判斷。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a64ad15951faadc900250782bcf97ebf970d8f2dce56d0444cde41be269ae67d",
+    "draftSha256": "6e8e6efed2ac985510160427485b62bb7517b1eb541c08578d5073b50d95e656",
     "seedAssignmentVersion": 1
   }
 }

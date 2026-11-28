@@ -15,7 +15,7 @@
     "G07",
     "G01"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "23bd5438ca9a971606fd164f2f94f624d42a3ff4aa1cdca5a07cf9f99308c82e",
+      "checkedAt": "2026-11-28T16:51:00.145Z",
+      "resultCausality": {
+        "R1": "代課自願補親見進度而保留未觀察評語空白，任課取得第三題待確認的線索並離校，未獲滿表肯定。",
+        "R2": "任課選出兩個教學交接問題，獲得有限親見回覆而非全欄評語；保留未確知理解狀況，調整以滿表求肯定的做法。",
+        "R3": "雙方同意並完成十分鐘交接，澄清代課未觀察範圍與導師轉達不清，確認接續題目而保留空欄；占用另約時段。",
+        "R4": "刪去非必要填項但保留原表教學用途，任課表達備課自尊並要求下次由本人圈選；未逼代課補未見事實。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:8-1": "導師指出已確認第三題進度的用途，任課採用它作接課依據而非要求滿表。",
+        "R2:teacher_a:4-4": "選出實務問題後不再以空白直接解讀為代課者不肯定自己。",
+        "R4:teacher_a:4-4": "保留有用欄位後不再催填滿，接受下次由本人先圈必要項目。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8512a98f16c42739f88d59be6b982c430392743544fa43b47aa94ca6d2fbf02d",
+    "draftSha256": "23bd5438ca9a971606fd164f2f94f624d42a3ff4aa1cdca5a07cf9f99308c82e",
     "seedAssignmentVersion": 1
   }
 }

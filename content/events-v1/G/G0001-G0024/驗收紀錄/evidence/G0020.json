@@ -15,7 +15,7 @@
     "G01",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "391685d9140837b9af8b825d93a02e9a688f1a94f338ccfce52f9287a77b5751",
+      "checkedAt": "2026-11-28T16:51:00.148Z",
+      "resultCausality": {
+        "R1": "需準時離校者在合法本科課取得共通說明，家長確認可用；個別題仍未解且原教學進度壓縮，家庭支援未被假設增加。",
+        "R2": "課後自願詢問與書面入口並行，學生準時離校且交件可追蹤；導師另約可行回覆時段，家長配合而不公開家庭原因。",
+        "R3": "撤回努力評語並收下個別問題，學生自由離校；家長要求明確替代時間，具體回覆安排仍待確認，未以道歉冒充完成支援。",
+        "R4": "不具名共通筆記完成並使用，家長配合帶回具體缺漏、導師補足；不揭家庭原因，教師編寫負擔增加。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:9-2": "收到課內共通說明後願意配合後續個別題安排，但不承諾課後改時。",
+        "R2:guardian_a:9-2": "配合書面入口與可行回覆時段，答應提醒孩子查看而不要求晚留。",
+        "R3:guardian_a:8-4": "收到撤回評語後仍主動追問替代交件地點與具體時間，清楚傳達需求。",
+        "R4:guardian_a:9-2": "實際使用不具名筆記，帶回孩子的具體缺漏並配合再看補充。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f0139dd7df0b473f5e2caf36d9d9a15f31fa2e642524943ef4874f403fd1cd08",
+    "draftSha256": "391685d9140837b9af8b825d93a02e9a688f1a94f338ccfce52f9287a77b5751",
     "seedAssignmentVersion": 1
   }
 }

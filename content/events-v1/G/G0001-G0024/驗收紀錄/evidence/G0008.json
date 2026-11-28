@@ -16,7 +16,7 @@
     "G05",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,12 +173,64 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "a9797321a80e45b40066eb1598ad9130d70d22ccfae8fa88d76848a274166359",
+      "checkedAt": "2026-11-28T16:51:00.139Z",
+      "resultCausality": {
+        "R1": "學生自願同桌並吃回自己的半份，釐清不是以分食換回報；早餐情況未公開，尚需另找私下時機。",
+        "R2": "依自願私下短談確認趕車是早餐障礙之一，學生提出不立即聯絡家裡的界線，形成可自行嘗試的準備方式，未推定家庭失職。",
+        "R3": "學生取得支持資訊但明確拒絕立即帶辦，暫未申請；導師尊重選擇且不把分食推論為經濟困難。",
+        "R4": "導師買回熱食並與學生同桌吃完，學生同意日後另私談早餐，未以同桌吃飯代替正式關懷或公開家庭資訊。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-4": "自願同桌吃並說清分食不是交換，接受導師買足自己的餐食。",
+        "R2:student_a:10-4": "依約參與私下短談，具體共同梳理轉車與可試的早餐準備。",
+        "R4:student_a:12-2": "吃完仍留意導師忘拿餐具與空袋子，主動提醒午餐。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -191,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1629fd03c5bcefdfe7351b8e24f1e47c6e2ab7ced7b3e9bf9301ff9d45bf8895",
+    "draftSha256": "a9797321a80e45b40066eb1598ad9130d70d22ccfae8fa88d76848a274166359",
     "seedAssignmentVersion": 1
   }
 }

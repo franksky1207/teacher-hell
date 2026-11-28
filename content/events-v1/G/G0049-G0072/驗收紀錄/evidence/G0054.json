@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "e729c3000260b45d5253039a362becab6a3ffb2b18baefc990878d4c59108b64",
-      "checkedAt": "2026-11-27T03:26:38.664Z",
+      "sourceVersion": "34bdffd3d6b5d084a4253e86e725a221d75208f12e03bd5c9f7bd47d4866bb66",
+      "checkedAt": "2026-11-28T12:59:32.821Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -61,42 +61,115 @@
           }
         ],
         "emotionalCandidate": {
-          "text": "承認自己捨不得刪教材，把今天用不到的一半鎖回去。",
-          "action": "導師已承認自己捨不得刪教材，直接把今天用不到的一半鎖回原處。",
-          "tradeoff": "面對備課落空但減少耗損。"
+          "text": "承認自己捨不得刪教材也不想讓學生多跑，今天自己多走一趟把剩餘輕件搬來。",
+          "action": "導師已坦言捨不得刪教材、決定不再讓學生折返，由自己多走一趟搬來剩餘輕件。",
+          "tradeoff": "保留完整教材且不累學生，但導師體力消耗且可能遲開課。"
         },
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 3100862280
+          "seed": 3951375854
         },
         "selectedIds": [
           3,
-          1,
-          2
+          5,
+          4
         ],
         "finalChoiceMap": {
-          "A": 2,
-          "B": 1,
+          "A": 5,
+          "B": "emotional",
           "C": 3,
-          "D": "emotional"
+          "D": 4
         },
-        "optionsDigest": "a187cb2547cf0193f2933f4b2de61aa48436db234fa90d6fb92ac98848d17f18"
+        "optionsDigest": "383957f1e49d926bdc79c603a8f5d61d57eabca8a0da82e424936d7c0aa14645"
       },
       "consequenceDirections": {
-        "A": "學生不承擔重物；上課可能延遲。",
-        "B": "學生少搬；教師需補後段。",
+        "A": "延後搬用留原空間上課，不再折返但需重問場地。",
+        "B": "教材完整到位、學生不用再跑，導師氣喘吁吁且須記取教訓。",
         "C": "學生可投入；效果未必同原案。",
-        "D": "學生可能放心；教師需處理課程缺口。"
+        "D": "教師分段示範免學生來回，保留教具但教師多移動。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:26:38.663Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：將emotional改為捨不得刪教案而由導師自己多跑一趟搬輕件，與ord1縮減教具並保管拉開實質行動與代價差異，依SOP重抽。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "這節少用幾件教具，沒搬的確認好怎麼保管。",
+                "action": "導師已縮減當節教具範圍，確認餘件保管。",
+                "tradeoff": "安全省力但內容減少。"
+              },
+              {
+                "id": 2,
+                "text": "協調能處理搬運的成人，一次照規定搬妥。",
+                "action": "導師已協調成人一次完成合法搬運。",
+                "tradeoff": "教材較完整但需等支援。"
+              },
+              {
+                "id": 3,
+                "text": "改用借來的教室裡已有的材料。",
+                "action": "導師已改用借室現有材料。",
+                "tradeoff": "不再折返但教法要改。"
+              },
+              {
+                "id": 4,
+                "text": "由老師分段示範，不讓學生來回取物。",
+                "action": "導師已由教師分段示範，不讓學生來回取物。",
+                "tradeoff": "保留教具但教師多移動。"
+              },
+              {
+                "id": 5,
+                "text": "先問好原空間還能不能用，這節留原處上，晚點再搬。",
+                "action": "導師已延後搬用，改在原合法空間完成當節。",
+                "tradeoff": "不再搬但需重問場地。"
+              },
+              {
+                "id": 6,
+                "text": "請學生列好已搬哪些，剩下交回老師負責。",
+                "action": "導師已請學生整理已搬清單，交回搬運責任。",
+                "tradeoff": "交接清楚但占短時間。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "承認自己捨不得刪教材，把今天用不到的一半鎖回去。",
+              "action": "導師已承認自己捨不得刪教材，直接把今天用不到的一半鎖回原處。",
+              "tradeoff": "面對備課落空但減少耗損。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3100862280
+            },
+            "selectedIds": [
+              3,
+              1,
+              2
+            ],
+            "finalChoiceMap": {
+              "A": 2,
+              "B": 1,
+              "C": 3,
+              "D": "emotional"
+            },
+            "optionsDigest": "a187cb2547cf0193f2933f4b2de61aa48436db234fa90d6fb92ac98848d17f18"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生不承擔重物；上課可能延遲。",
+            "B": "學生少搬；教師需補後段。",
+            "C": "學生可投入；效果未必同原案。",
+            "D": "學生可能放心；教師需處理課程缺口。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -117,7 +190,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e729c3000260b45d5253039a362becab6a3ffb2b18baefc990878d4c59108b64",
+    "draftSha256": "34bdffd3d6b5d084a4253e86e725a221d75208f12e03bd5c9f7bd47d4866bb66",
     "seedAssignmentVersion": 1
   }
 }

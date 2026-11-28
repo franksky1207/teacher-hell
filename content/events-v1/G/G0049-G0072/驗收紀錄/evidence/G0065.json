@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "f138e9174a40e1c0337cf6efb3a0e8b66d53e8ec3cfd92dbb705e9fd4696eb10",
-      "checkedAt": "2026-11-27T03:26:38.683Z",
+      "sourceVersion": "2c921ec4c4fed23f610beeabbd61f2cf6acd3d017efa7659ea81a4dc76edf2d7",
+      "checkedAt": "2026-11-28T12:59:32.865Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -37,9 +37,9 @@
           },
           {
             "id": 3,
-            "text": "問過管理者，分開設自用和檢查過的共用區。",
-            "action": "導師已經管理者同意分設自用與核可共用區。",
-            "tradeoff": "容易辨識但增加維護。"
+            "text": "向管理者提議，核可後分開設自用和檢查過的共用區。",
+            "action": "導師已向管理者提出分設自用與核可共用區的申請，待核可後再行區分。",
+            "tradeoff": "容易辨識但須等核可且增加維護。"
           },
           {
             "id": 4,
@@ -68,36 +68,109 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 1220425031
+          "seed": 2524397147
         },
         "selectedIds": [
-          2,
+          1,
           3,
-          5
+          2
         ],
         "finalChoiceMap": {
-          "A": "emotional",
-          "B": 5,
-          "C": 3,
-          "D": 2
+          "A": 3,
+          "B": "emotional",
+          "C": 2,
+          "D": 1
         },
-        "optionsDigest": "e8e02f05ebf2b51bc9ead9e927d2ea117f62e83e889f734fb12087cab48364ce"
+        "optionsDigest": "6810bfd5d216dc90fa9119320934809bfc4f466b1d79e1026aa7b70d5c7462d0"
       },
       "consequenceDirections": {
-        "A": "學生不必獨背誤會；核可仍由窗口負責。",
-        "B": "可拒絕共享；不能以願意取代適配。",
-        "C": "誤拿較少；不可只靠顏色核可。",
-        "D": "學生有正式管道；需等確認。"
+        "A": "若獲管理者核可再分區可減少誤拿，不可只靠顏色核可。",
+        "B": "學生不必獨背誤會；核可仍由窗口負責。",
+        "C": "學生有正式管道；需等確認。",
+        "D": "個人物品移回本人可保管處，歸屬清楚但共用仍缺。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:26:38.682Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord3（原C）管理者尚未核可卻寫成「已經管理者同意分設」，改為提出申請待核可後再區分，依SOP重抽。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "把私人物品移回本人可以保管的地方。",
+                "action": "導師已將個人物品移回本人可合法保管處。",
+                "tradeoff": "歸屬清楚但共用仍缺。"
+              },
+              {
+                "id": 2,
+                "text": "請器材承辦統一保管已檢查、可以共用的護具。",
+                "action": "導師已請器材窗口統一管理經核可的共用件。",
+                "tradeoff": "安全可控但借用較慢。"
+              },
+              {
+                "id": 3,
+                "text": "問過管理者，分開設自用和檢查過的共用區。",
+                "action": "導師已經管理者同意分設自用與核可共用區。",
+                "tradeoff": "容易辨識但增加維護。"
+              },
+              {
+                "id": 4,
+                "text": "告訴全班放在櫃裡不代表能拿，不談他家花多少錢。",
+                "action": "導師已向全班說明擺放不等於可用，不提家庭價格。",
+                "tradeoff": "停止類推但占課時。"
+              },
+              {
+                "id": 5,
+                "text": "問他願意借哪些，再交負責人員確認能否使用。",
+                "action": "導師已請本人自願列出願借範圍，再交專業方確認。",
+                "tradeoff": "尊重資源但程序較多。"
+              },
+              {
+                "id": 6,
+                "text": "先停需要這些護具的實作，改做不用它的課程內容。",
+                "action": "導師已暫停需護具的實作，改做不需該物的合法內容。",
+                "tradeoff": "守安全但進度改動。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "先道歉沒說清櫃子用途，重新標示由你來做。",
+              "action": "導師已先向學生道歉沒講清櫃子用途，自己接下重新標示的活。",
+              "tradeoff": "承擔疏漏但多工作。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 1220425031
+            },
+            "selectedIds": [
+              2,
+              3,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 5,
+              "C": 3,
+              "D": 2
+            },
+            "optionsDigest": "e8e02f05ebf2b51bc9ead9e927d2ea117f62e83e889f734fb12087cab48364ce"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生不必獨背誤會；核可仍由窗口負責。",
+            "B": "可拒絕共享；不能以願意取代適配。",
+            "C": "誤拿較少；不可只靠顏色核可。",
+            "D": "學生有正式管道；需等確認。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -118,7 +191,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f138e9174a40e1c0337cf6efb3a0e8b66d53e8ec3cfd92dbb705e9fd4696eb10",
+    "draftSha256": "2c921ec4c4fed23f610beeabbd61f2cf6acd3d017efa7659ea81a4dc76edf2d7",
     "seedAssignmentVersion": 1
   }
 }

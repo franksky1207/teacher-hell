@@ -29,14 +29,53 @@ export const RELATIONSHIP_CODES = new Set(
   '5-1 5-2 5-3 5-4 8-1 8-2 9-1 9-2 10-1 10-2 10-3 10-4 11-3 11-4 12-1 12-2 12-3 12-4'.split(' '),
 );
 
-export function resolveHolderType(desc) {
+export function resolveHolderType(desc, slotKey = '') {
   const s = String(desc ?? '').trim();
-  if (/其他班|其他年級|校外|無數值|臨時|私人/.test(s)) return null;
-  if (/家長|照顧者/.test(s)) return 'guardian';
-  if (/本班學生|導師班學生/.test(s)) return 'student';
-  if (/本班規範任課|實際參與導師班規範/.test(s)) return 'class_staff';
-  if (/校內|教職|教師|老師|校長|護理|輔導|學務|教務|支援/.test(s)) return 'staff';
-  return null;
+  const key = String(slotKey ?? '').trim();
+
+  // Explicit non-numeric context / external / temporary character
+  if (/其他班|其他年級|校外|無數值|臨時|私人角色|情境角色/.test(s) && !/玩家導師本人|導師本人/.test(s)) {
+    return null;
+  }
+
+  let role = null;
+  if (/玩家導師本人|^導師本人/.test(s)) {
+    role = 'teacher';
+  } else if (/家長|照顧者/.test(s)) {
+    role = 'guardian';
+  } else if (
+    !/教師|老師|任課|科任|本科|教職|職員/.test(s) &&
+    /本班學生|導師班學生|在籍學生|現任.*學生|本班.*(?:學生|班長|副班長|股長|組長|幹部|編輯)|^.*學生$/.test(s)
+  ) {
+    role = 'student';
+  } else if (
+    !/非本班/.test(s) &&
+    /本班.*(?:任課|科任|本科)教師|實際任教本班|實際參與(?:本班|導師班)規範/.test(s)
+  ) {
+    role = 'class_staff';
+  } else if (
+    /校內|本校|常駐|教職|教師|老師|校長|護理|輔導|學務|教務|總務|生輔|圖書館|試務|課務|招生|設備|資訊|環安|工友|技工|助教|支援|組長|組員|承辦|職員/.test(s)
+  ) {
+    role = 'staff';
+  }
+
+  if (!role || !key) return role;
+  if (hasSlotRoleContradiction(key, role)) return null;
+  return role;
+}
+
+export function hasSlotRoleContradiction(slotKey, role) {
+  const key = String(slotKey ?? '').trim();
+  if (!key || !role) return false;
+  if (['teacher_self', 'player', 'player_teacher', 'teacher'].includes(key)) {
+    return role !== 'teacher';
+  }
+  if (/^student_/.test(key)) return role !== 'student';
+  if (/^(?:parent|guardian|caregiver)_/.test(key)) return role !== 'guardian';
+  if ((/^teacher_/.test(key) && key !== 'teacher_self') || /^subject_teacher/.test(key) || /^staff_/.test(key)) {
+    return !['class_staff', 'staff'].includes(role);
+  }
+  return false;
 }
 
 export function isCodeEligible(role, code) {
@@ -253,19 +292,24 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
   const slotPart = s3.split('- **常駐數值角色槽位**')[1]?.split('- **無數值情境角色**')[0] ?? '';
   for (const r of tableRows(slotPart)) {
     if (r[0] === '槽位鍵' || r.every(c => /^:?-+:?$/.test(c))) continue;
-    if (r.length !== 4 || !/^[a-z][a-z0-9_]*$/.test(r[0]) || r[0] === 'teacher') {
-      addErr('section3.slot_format', `槽位格式錯誤或不可使用 teacher 作為常駐NPC槽位：${r[0]}`);
+    if (r.length !== 4 || !/^[a-z][a-z0-9_]*$/.test(r[0])) {
+      addErr('section3.slot_format', `槽位格式錯誤：${r[0]}`);
       continue;
     }
     if (slots.has(r[0])) {
       addErr('section3.slot_duplicate', `槽位重複：${r[0]}`);
       continue;
     }
-    const role = resolveHolderType(r[1]);
-    if (!role) {
+    const rawRole = resolveHolderType(r[1]);
+    if (!rawRole) {
       addErr('section3.slot_type', `${r[0]} 人物資格類別不明或屬於不可持碼的無數值情境角色（${r[1]}）`);
       continue;
     }
+    if (hasSlotRoleContradiction(r[0], rawRole)) {
+      addErr('section3.slot_contradiction', `槽位鍵 ${r[0]} 與人物資格描述「${r[1]}」（判定為 ${rawRole}）互相矛盾`);
+      continue;
+    }
+    const role = rawRole;
     for (const c of fourCodes) {
       if (!isCodeEligible(role, c)) {
         addErr('section3.slot_eligibility', `${r[0]}（${role}）未完整持有本篇固定四碼中的 ${c}`);

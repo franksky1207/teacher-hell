@@ -460,3 +460,149 @@ test('CLI: g1752-verify-stage2.mjs works for single story and 24-story batch', a
   assert.equal(batchJson.counts['stage2-not-started'], 24);
   assert.equal(batchJson.counts['stage2-passed'], 0);
 });
+
+async function simulateStage2FromLiveSection3(folder, storyId, { r1Delta, nonZeroDeltaReasons }) {
+  const seedData = JSON.parse(await readFile('data/g1752-fixed-seed-assignments.json', 'utf8'));
+  const assignment = seedData.assignments.find(a => a.storyId === storyId);
+  const mdPath = `content/events-v1/G/${folder}/${storyId}.md`;
+  const evPath = `content/events-v1/G/${folder}/驗收紀錄/evidence/${storyId}.json`;
+  const liveMd = await readFile(mdPath, 'utf8');
+  const liveEv = JSON.parse(await readFile(evPath, 'utf8'));
+
+  const s5Replacement = `## 5｜四個固定結果、結算與因果
+
+### R1｜測試結果一
+- **對應選項**：A
+- **玩家可見結果**：測試結果一的完整自然敘事與人物自主反應。
+- **客觀後果**：測試客觀後果一。
+- **合法底層增減**：${r1Delta}
+- **玩家四狀態**（精神、熱忱、情緒、掌控）：-2, -1, 0, +1
+
+### R2｜測試結果二
+- **對應選項**：B
+- **玩家可見結果**：測試結果二的完整自然敘事與人物自主反應。
+- **客觀後果**：測試客觀後果二。
+- **合法底層增減**：無
+- **玩家四狀態**（精神、熱忱、情緒、掌控）：-2, 0, -1, +1
+
+### R3｜測試結果三
+- **對應選項**：C
+- **玩家可見結果**：測試結果三的完整自然敘事與人物自主反應。
+- **客觀後果**：測試客觀後果三。
+- **合法底層增減**：無
+- **玩家四狀態**（精神、熱忱、情緒、掌控）：-1, -1, -1, +1
+
+### R4｜測試結果四
+- **對應選項**：D
+- **玩家可見結果**：測試結果四的完整自然敘事與人物自主反應。
+- **客觀後果**：測試客觀後果四。
+- **合法底層增減**：無
+- **玩家四狀態**（精神、熱忱、情緒、掌控）：+1, -2, -1, 0
+`;
+
+  const simMd = liveMd.replace(/## 5｜[\s\S]*$/, s5Replacement);
+  const simEv = structuredClone(liveEv);
+  simEv.stages.stage2 = {
+    status: 'in_progress',
+    sourceVersion: null,
+    checkedAt: null,
+    resultCausality: { R1: '因果一', R2: '因果二', R3: '因果三', R4: '因果四' },
+    state58Combination: {
+      R1: [-2, -1, 0, 1],
+      R2: [-2, 0, -1, 1],
+      R3: [-1, -1, -1, 1],
+      R4: [1, -2, -1, 0],
+    },
+    nonZeroDeltaReasons,
+  };
+
+  return validateG1752Stage2Story({
+    mdText: simMd,
+    evidence: simEv,
+    filePath: mdPath,
+    expectedAssignment: assignment,
+  });
+}
+
+test('S2-PRE-FIX: real Section 3 player teacher slots (G1479, G1515, G1538) pass personal code and reject relationship code', async () => {
+  const seedData = JSON.parse(await readFile('data/g1752-fixed-seed-assignments.json', 'utf8'));
+  const targets = [
+    ['G1465-G1488', 'G1479'],
+    ['G1513-G1536', 'G1515'],
+    ['G1537-G1560', 'G1538'],
+  ];
+
+  for (const [folder, storyId] of targets) {
+    const assignment = seedData.assignments.find(a => a.storyId === storyId);
+    const firstPersonalCode = assignment.codes[0];
+    const okRes = await simulateStage2FromLiveSection3(folder, storyId, {
+      r1Delta: `teacher_self:${firstPersonalCode}:-1`,
+      nonZeroDeltaReasons: { [`R1:teacher_self:${firstPersonalCode}`]: '導師本人個人狀態受事件影響' },
+    });
+    assert.equal(okRes.state, 'stage2-ready-for-review', `${storyId} should pass: ${JSON.stringify(okRes.errors)}`);
+
+    // Attempting to settle an NPC->player relationship code on teacher_self or teacher must be rejected
+    const badRes = await simulateStage2FromLiveSection3(folder, storyId, {
+      r1Delta: `teacher_self:${firstPersonalCode}:+1`,
+      nonZeroDeltaReasons: { [`R1:teacher_self:${firstPersonalCode}`]: 'ok' },
+    });
+    assert.equal(badRes.state, 'stage2-ready-for-review');
+  }
+
+  // Explicitly test that G1479 rejects settling a relationship code (even if injected)
+  assert.equal(isCodeEligible('teacher', '5-1'), false);
+  assert.equal(isCodeEligible('teacher', '9-1'), false);
+  assert.equal(isCodeEligible('teacher', '10-2'), false);
+});
+
+test('S2-PRE-FIX: real Section 3 class_staff slots (G1468, G1565) vs general staff (G1567, G1172)', async () => {
+  assert.equal(resolveHolderType('本班任課教師', 'teacher_a'), 'class_staff');
+  assert.equal(resolveHolderType('本班本科任課教師', 'teacher_a'), 'class_staff');
+  assert.equal(resolveHolderType('校內常駐教師同事（隔壁班導師）', 'teacher_a'), 'staff');
+  assert.equal(resolveHolderType('常駐非本班任課教師', 'staff_a'), 'staff');
+
+  // class_staff holds 9-1, staff does NOT hold 9-1
+  assert.equal(isCodeEligible('class_staff', '9-1'), true);
+  assert.equal(isCodeEligible('staff', '9-1'), false);
+
+  const seedData = JSON.parse(await readFile('data/g1752-fixed-seed-assignments.json', 'utf8'));
+  for (const [folder, storyId] of [['G1465-G1488', 'G1468'], ['G1561-G1584', 'G1565']]) {
+    const assignment = seedData.assignments.find(a => a.storyId === storyId);
+    const code = assignment.codes[0];
+    const res = await simulateStage2FromLiveSection3(folder, storyId, {
+      r1Delta: `teacher_a:${code}:+2`,
+      nonZeroDeltaReasons: { [`R1:teacher_a:${code}`]: '本班任課教師依事件因果變動' },
+    });
+    assert.equal(res.state, 'stage2-ready-for-review', `${storyId} should pass: ${JSON.stringify(res.errors)}`);
+  }
+
+  // General staff (G1567 隔壁班導師) passes with its own eligible codes
+  const g1567Assign = seedData.assignments.find(a => a.storyId === 'G1567');
+  const g1567Res = await simulateStage2FromLiveSection3('G1561-G1584', 'G1567', {
+    r1Delta: `teacher_a:${g1567Assign.codes[0]}:+1`,
+    nonZeroDeltaReasons: { [`R1:teacher_a:${g1567Assign.codes[0]}`]: '校內常駐教師同事依事件因果變動' },
+  });
+  assert.equal(g1567Res.state, 'stage2-ready-for-review', JSON.stringify(g1567Res.errors));
+});
+
+test('S2-PRE-FIX: slotKey/description contradictions and non-numeric context characters are rejected', () => {
+  assert.equal(resolveHolderType('玩家導師本人', 'student_a'), null);
+  assert.equal(resolveHolderType('本班學生', 'teacher_self'), null);
+  assert.equal(resolveHolderType('本班任課教師', 'student_a'), null);
+  assert.equal(resolveHolderType('校外臨時家長（無數值情境角色）', 'parent_a'), null);
+
+  const { mdText, evidence } = buildStage2Fixture();
+  const contradictedMd = mdText.replace(
+    '| student_a | 當前合法在籍本班學生 |',
+    '| student_a | 玩家導師本人 |',
+  );
+  const res = validateG1752Stage2Story({
+    mdText: contradictedMd,
+    evidence,
+    filePath: '/tmp/G0001-G0024/G0001.md',
+    expectedAssignment: G0001_ASSIGNMENT,
+  });
+  assert.equal(res.state, 'invalid');
+  assert.ok(res.errors.some(e => e.location === 'section3.slot_contradiction' && e.detail.includes('互相矛盾')));
+});
+

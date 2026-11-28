@@ -20,8 +20,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "c4c3b242fd8b9e62a5baccced483d1db523fd905894ceafdd2c6a0c8c6ed698f",
-      "checkedAt": "2026-11-27T03:23:32.005Z",
+      "sourceVersion": "93ea42bd2cca8e12e32a92afc7aafc82883be10f9f5d85edfd4598b8353dd9a2",
+      "checkedAt": "2026-11-28T12:57:35.386Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -62,43 +62,116 @@
           }
         ],
         "emotionalCandidate": {
-          "text": "笑說今天要趕快買飯，向兩人道別，先走一步。",
-          "action": "導師已笑說今天你要先衝去買飯，向兩人道別就離開。",
-          "tradeoff": "用自己的飢餓收尾但略顯倉促。"
+          "text": "坦白自己被這樣天天等也很有壓力，請祖母以後不用特別等老師出教室，今天先帶孩子回去。",
+          "action": "導師已坦言天天被等候很有壓力，明確請祖母往後不必特地等老師、先帶孩子返家。",
+          "tradeoff": "直接處理長期等候壓力，但可能傷到祖母的好意。"
         },
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 1663654248
+          "seed": 2264354734
         },
         "selectedIds": [
-          2,
-          1,
-          3
+          3,
+          5,
+          2
         ],
         "finalChoiceMap": {
-          "A": 1,
-          "B": 2,
-          "C": 3,
-          "D": "emotional"
+          "A": "emotional",
+          "B": 3,
+          "C": 2,
+          "D": 5
         },
-        "optionsDigest": "b1fc598ecde2f39fba7b57f2cd8f96910564fca5037cb33b0880ba5d00cfacdb"
+        "optionsDigest": "2757ece6167edbe5afe981458266e4070d899e7a46a88eeadb6a2d19785ff0da"
       },
       "consequenceDirections": {
-        "A": "孩子可能鬆口氣；祖母或覺得被冷落。",
-        "B": "祖母可選是否來；孩子少等待。",
-        "C": "家庭可自行協商；導師不能代分家事。",
-        "D": "兩人不再等老師；家庭爭執仍須自行處理。"
+        "A": "祖母可能一時受傷或錯愕，孩子則卸下日後再因老師被耽誤的壓力。",
+        "B": "家庭可自行協商；導師不能代分家事。",
+        "C": "祖母可選是否來；孩子少等待。",
+        "D": "留給孩子私下求助入口，但不強迫揭露家務。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:23:32.004Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：將emotional改為坦言每天被等很有壓力、請祖母以後別特地等老師並先放心帶孩子回去，與ord1純禮貌問候道別拉開差異，依SOP重抽。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "簡短回答祖母的問候，讓兩人先回去。",
+                "action": "導師已簡短接住問候，立即送兩人離開。",
+                "tradeoff": "不再延誤但衝突未談。"
+              },
+              {
+                "id": 2,
+                "text": "另外約不耽誤接送的時間，願意再來聊就來。",
+                "action": "導師已另約不影響接送的自願寒暄時間。",
+                "tradeoff": "保留關係但需另排。"
+              },
+              {
+                "id": 3,
+                "text": "請兩人先自己談好返家時間，再說學校需要配合什麼。",
+                "action": "導師已請兩人先私下確認返家時點，只回報學校需配合處。",
+                "tradeoff": "尊重家庭但資訊有限。"
+              },
+              {
+                "id": 4,
+                "text": "告訴祖母你會安排自己的午餐，不必留下來確認。",
+                "action": "導師已向祖母明說你會自行安排午餐，不必等候確認。",
+                "tradeoff": "減少掛心但可能掃興。"
+              },
+              {
+                "id": 5,
+                "text": "私下問孩子，有沒有上學方面的事想談。",
+                "action": "導師已詢問孩子是否有願意私下談的就學需求。",
+                "tradeoff": "留求助入口但不逼揭露。"
+              },
+              {
+                "id": 6,
+                "text": "接送時先只談必要校務，其他話題另約。",
+                "action": "導師已將接送交流限定為必要校務，非急話題另約。",
+                "tradeoff": "時間可預期但少人情互動。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "笑說今天要趕快買飯，向兩人道別，先走一步。",
+              "action": "導師已笑說今天你要先衝去買飯，向兩人道別就離開。",
+              "tradeoff": "用自己的飢餓收尾但略顯倉促。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 1663654248
+            },
+            "selectedIds": [
+              2,
+              1,
+              3
+            ],
+            "finalChoiceMap": {
+              "A": 1,
+              "B": 2,
+              "C": 3,
+              "D": "emotional"
+            },
+            "optionsDigest": "b1fc598ecde2f39fba7b57f2cd8f96910564fca5037cb33b0880ba5d00cfacdb"
+          },
+          "previousConsequenceDirections": {
+            "A": "孩子可能鬆口氣；祖母或覺得被冷落。",
+            "B": "祖母可選是否來；孩子少等待。",
+            "C": "家庭可自行協商；導師不能代分家事。",
+            "D": "兩人不再等老師；家庭爭執仍須自行處理。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -119,7 +192,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c4c3b242fd8b9e62a5baccced483d1db523fd905894ceafdd2c6a0c8c6ed698f",
+    "draftSha256": "93ea42bd2cca8e12e32a92afc7aafc82883be10f9f5d85edfd4598b8353dd9a2",
     "seedAssignmentVersion": 1
   }
 }

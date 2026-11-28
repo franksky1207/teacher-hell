@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "bc684b1fcb27a73aae8ed0c94efdc5bc53e6d381a991a978708907c6b734b9d9",
-      "checkedAt": "2026-11-27T03:23:32.009Z",
+      "sourceVersion": "ac05a200dedc97db1c424cd880379662d637628201a969781878c1272815852e",
+      "checkedAt": "2026-11-28T12:57:35.405Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -61,42 +61,115 @@
           }
         ],
         "emotionalCandidate": {
-          "text": "把書接回來：「今天換老師來卡詞好了。」",
-          "action": "導師已把書接回自己手上，說今天換老師承擔卡詞的尷尬。",
-          "tradeoff": "願意補位但仍占課時。"
+          "text": "把書蓋上不唸了，沉著臉反問剛才笑的人：「不然換你們站起來唸一段？」",
+          "action": "導師已把書蓋上暫停朗讀，當場沉著臉點問發笑的學生願不願意自己上台唸。",
+          "tradeoff": "直接替當事人出氣並震住笑聲，但課堂氣氛瞬間緊繃且可能引來反彈。"
         },
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 2256666907
+          "seed": 2508736706
         },
         "selectedIds": [
-          6,
-          3,
-          1
+          1,
+          2,
+          5
         ],
         "finalChoiceMap": {
-          "A": 3,
+          "A": 2,
           "B": "emotional",
-          "C": 1,
-          "D": 6
+          "C": 5,
+          "D": 1
         },
-        "optionsDigest": "fff065d3faac1fab33dfed989f10d0aecf67ca844a5acfa7ae54438821cf3c14"
+        "optionsDigest": "2915d8dbcfc2213e09ce0872d754a3bf18058ea4e4678155caa9fffa5f83eb55"
       },
       "consequenceDirections": {
-        "A": "本人可拒絕；不能以錄音補償退出。",
-        "B": "笑點可能轉回成人；不能用自嘲掩過取笑。",
-        "C": "學生可退下；笑鬧者仍需另處理。",
-        "D": "本人不再被孤立；教師需維持學習。"
+        "A": "全班低聲練習不再聚焦，但教師難逐一聽。",
+        "B": "笑聲瞬間止住、原示範者感到被護著，但全班氣氛變僵且教師需收拾後續。",
+        "C": "暫停示範釐清笑聲影響，回應傷害但課程延後。",
+        "D": "學生可退下；笑鬧者仍需另處理。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:23:32.009Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：將emotional改為把書蓋上、沉著臉當場反問剛才笑的人，與ord1教師接讀拉開實質行動與代價差異，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "你接著讀，讓他自己決定要不要聽。",
+                "action": "導師已由教師接讀，讓本人自行決定是否旁聽。",
+                "tradeoff": "立即卸壓但少學生示範。"
+              },
+              {
+                "id": 2,
+                "text": "改成全班各自小聲練習。",
+                "action": "導師已改成全班各自低聲練習。",
+                "tradeoff": "不再聚焦但教師難逐一聽。"
+              },
+              {
+                "id": 3,
+                "text": "問他想不想改錄音，這節不公開播放。",
+                "action": "導師已提供本人自願錄音的選擇，當節不公開。",
+                "tradeoff": "保留表達但需設備及意願。"
+              },
+              {
+                "id": 4,
+                "text": "問他願不願意改幫忙提醒時間，不必上台。",
+                "action": "導師已邀本人轉做自願的時間提示協助。",
+                "tradeoff": "保留參與但可能像安撫安排。"
+              },
+              {
+                "id": 5,
+                "text": "先停示範，分別問笑聲對各人造成什麼影響。",
+                "action": "導師已暫停示範，先分別釐清笑聲造成的影響。",
+                "tradeoff": "回應傷害但課程延後。"
+              },
+              {
+                "id": 6,
+                "text": "讓全班自己選默讀，或兩人一起練讀。",
+                "action": "導師已讓全班自選默讀或兩人練讀。",
+                "tradeoff": "自主較多但教室組織複雜。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "把書接回來：「今天換老師來卡詞好了。」",
+              "action": "導師已把書接回自己手上，說今天換老師承擔卡詞的尷尬。",
+              "tradeoff": "願意補位但仍占課時。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 2256666907
+            },
+            "selectedIds": [
+              6,
+              3,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": 3,
+              "B": "emotional",
+              "C": 1,
+              "D": 6
+            },
+            "optionsDigest": "fff065d3faac1fab33dfed989f10d0aecf67ca844a5acfa7ae54438821cf3c14"
+          },
+          "previousConsequenceDirections": {
+            "A": "本人可拒絕；不能以錄音補償退出。",
+            "B": "笑點可能轉回成人；不能用自嘲掩過取笑。",
+            "C": "學生可退下；笑鬧者仍需另處理。",
+            "D": "本人不再被孤立；教師需維持學習。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -117,7 +190,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bc684b1fcb27a73aae8ed0c94efdc5bc53e6d381a991a978708907c6b734b9d9",
+    "draftSha256": "ac05a200dedc97db1c424cd880379662d637628201a969781878c1272815852e",
     "seedAssignmentVersion": 1
   }
 }

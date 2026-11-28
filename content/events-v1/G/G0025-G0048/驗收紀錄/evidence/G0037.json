@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "ef3851a1d1e082bdd44d9185a9dae847b25514414584ea1e629f79d278e7fde8",
-      "checkedAt": "2026-11-27T03:23:32.011Z",
+      "sourceVersion": "0d7dfe089cb704c5dfaedc8dce4165c82896a997b6832f0b2363bb7f0e744dd3",
+      "checkedAt": "2026-11-28T12:57:35.411Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -49,9 +49,9 @@
           },
           {
             "id": 5,
-            "text": "大家都願意的話，約好只談哪些事情，再一起談修復。",
-            "action": "導師已徵得各方意願後安排有限範圍修復談話。",
-            "tradeoff": "可直接對話但協調難。"
+            "text": "問過孩子也願意的話，再約好只談哪些事情、一起談修復。",
+            "action": "導師已向家長提出有限範圍修復談話的條件式邀約，須待學生本人也願意才排定。",
+            "tradeoff": "可直接對話但須等孩子點頭且協調難。"
           },
           {
             "id": 6,
@@ -68,35 +68,108 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 456962796
+          "seed": 1600396888
         },
         "selectedIds": [
-          5,
+          6,
           2,
-          6
+          4
         ],
         "finalChoiceMap": {
-          "A": 6,
-          "B": 5,
-          "C": 2,
-          "D": "emotional"
+          "A": 2,
+          "B": 6,
+          "C": "emotional",
+          "D": 4
         },
-        "optionsDigest": "7304da2840e70f9ee5cc8077aca4669c9d2818122e046c1dcc632e8195da80d3"
+        "optionsDigest": "92f7d3bbcdf34c0057b9375079cfabd79634d8a9c3a03797b8e936673a846d8b"
       },
       "consequenceDirections": {
-        "A": "家庭可自主支持；學校仍負責校內行為。",
-        "B": "孩子可定界線；未必當場和解。",
-        "C": "孩子可拒絕共同談；教師需維持支持。",
-        "D": "家長可能感到被聽見；導師須實際回覆。"
+        "A": "孩子可拒絕共同談；教師需維持支持。",
+        "B": "家庭可自主支持；學校仍負責校內行為。",
+        "C": "家長可能感到被聽見；導師須實際回覆。",
+        "D": "直接說明已作處置接受追問，氣氛可能緊。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:23:32.010Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord5將尚未取得學生本人意願的修復談話寫成已排定，改為條件式邀約須待學生願意才排定，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先核對事情先後，不替孩子猜動機。",
+                "action": "導師已先與家長核對時間線，不推定孩子動機。",
+                "tradeoff": "減少誤認但需耐心。"
+              },
+              {
+                "id": 2,
+                "text": "等學生願意，再約時間讓他自己說。",
+                "action": "導師已等學生願意時另約個別陳述。",
+                "tradeoff": "保有自主但修復延後。"
+              },
+              {
+                "id": 3,
+                "text": "先各別處理班上的笑鬧，和任課老師需要怎麼接課。",
+                "action": "導師已先分開處理班級笑鬧及本科教學需求。",
+                "tradeoff": "工作可推進但親子仍等待。"
+              },
+              {
+                "id": 4,
+                "text": "解釋你當眾做了什麼、為什麼，讓家長繼續問。",
+                "action": "導師已說明自己已做的當眾行動及理由，接受家長追問。",
+                "tradeoff": "回應問責但氣氛可能緊。"
+              },
+              {
+                "id": 5,
+                "text": "大家都願意的話，約好只談哪些事情，再一起談修復。",
+                "action": "導師已徵得各方意願後安排有限範圍修復談話。",
+                "tradeoff": "可直接對話但協調難。"
+              },
+              {
+                "id": 6,
+                "text": "只請家長協助可做到的返校安排，不追問家裡談話。",
+                "action": "導師已請家長只協助可行返校支持，不要求回報家庭對話。",
+                "tradeoff": "減少侵犯但資訊較少。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "先忍住辯解，把家長最想要你回答的那題寫下來。",
+              "action": "導師已把原想辯解的話收住，先寫下家長最要你回答的一題。",
+              "tradeoff": "壓住委屈但不能立即反駁。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 456962796
+            },
+            "selectedIds": [
+              5,
+              2,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 6,
+              "B": 5,
+              "C": 2,
+              "D": "emotional"
+            },
+            "optionsDigest": "7304da2840e70f9ee5cc8077aca4669c9d2818122e046c1dcc632e8195da80d3"
+          },
+          "previousConsequenceDirections": {
+            "A": "家庭可自主支持；學校仍負責校內行為。",
+            "B": "孩子可定界線；未必當場和解。",
+            "C": "孩子可拒絕共同談；教師需維持支持。",
+            "D": "家長可能感到被聽見；導師須實際回覆。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -117,7 +190,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ef3851a1d1e082bdd44d9185a9dae847b25514414584ea1e629f79d278e7fde8",
+    "draftSha256": "0d7dfe089cb704c5dfaedc8dce4165c82896a997b6832f0b2363bb7f0e744dd3",
     "seedAssignmentVersion": 1
   }
 }

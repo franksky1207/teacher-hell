@@ -20,8 +20,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "344532a21c0bfd58f42da31214446f857b3d6f28a8b1dffb6fef0f0792579f69",
-      "checkedAt": "2026-11-27T03:23:32.025Z",
+      "sourceVersion": "56191ac9401cd90f46e047b82658b4778c252705704f72578df1001c187caceb",
+      "checkedAt": "2026-11-28T12:57:35.434Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -44,9 +44,9 @@
           },
           {
             "id": 4,
-            "text": "本人同意的話，幫他使用一般學生也能選的校內購餐方式。",
-            "action": "導師已經同意協助使用一般可選的校內購餐管道。",
-            "tradeoff": "自然可用但仍有成本。"
+            "text": "問過孩子本人同意的話，幫他使用一般學生也能選的校內購餐方式。",
+            "action": "導師已提議在孩子本人同意後協助使用一般可選的校內購餐管道，未獲本人點頭前不代辦。",
+            "tradeoff": "自然可用且保住自主，但須先徵詢本人且仍有成本。"
           },
           {
             "id": 5,
@@ -56,9 +56,9 @@
           },
           {
             "id": 6,
-            "text": "孩子願意的話，安排他和輔導老師私下談生活需要。",
-            "action": "導師已安排本人自願與輔導人員個別談生活需要。",
-            "tradeoff": "資源較全但多一方知情。"
+            "text": "先問孩子願不願意，再安排他和輔導老師私下談生活需要。",
+            "action": "導師已提出可轉介輔導人員的選項，待孩子本人願意後再安排個別談話。",
+            "tradeoff": "資源較全但須本人點頭且多一方知情。"
           }
         ],
         "emotionalCandidate": {
@@ -69,35 +69,108 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 3864067018
+          "seed": 402529333
         },
         "selectedIds": [
-          4,
-          1,
-          3
+          5,
+          6,
+          2
         ],
         "finalChoiceMap": {
-          "A": 3,
-          "B": "emotional",
-          "C": 4,
-          "D": 1
+          "A": 5,
+          "B": 2,
+          "C": "emotional",
+          "D": 6
         },
-        "optionsDigest": "31f25a60b6e8292bd2362bbadd48dbee45332c5145f2a23965e85c0b1420cb6e"
+        "optionsDigest": "b37987d368960d051a23b394b08d21d3c94c022a78956de51d6b8c2103d25c96"
       },
       "consequenceDirections": {
-        "A": "同學可學尊重；不揭露個案。",
-        "B": "孩子可能願求助；教師仍需確認當天吃足。",
-        "C": "孩子可能願意；需確認可負擔。",
-        "D": "孩子可決定；家長須接受等待。"
+        "A": "家長與孩子先談好可接受範圍，尊重家庭但處理較慢。",
+        "B": "釐清主要限制是費用還是趕時間，找準方向但需談細節。",
+        "C": "孩子可能願求助；教師仍需確認當天吃足。",
+        "D": "若孩子願意可連結輔導資源，不願則維持導師窗口。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:23:32.024Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord4未獲本人同意前寫成「已經同意協助」及ord6未問孩子意願卻寫成「已安排」，分開徵詢與實際安排，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先私下問孩子需要什麼，再介紹學校現有早餐協助。",
+                "action": "導師已私下徵詢本人需求再介紹既有早餐支持。",
+                "tradeoff": "有選擇但可能拒絕。"
+              },
+              {
+                "id": 2,
+                "text": "先問家長，主要是早餐費用還是早上趕時間。",
+                "action": "導師已先與家長核對費用與時間哪個是主要限制。",
+                "tradeoff": "找準原因但需談細節。"
+              },
+              {
+                "id": 3,
+                "text": "請全班停止一直追問別人吃什麼。",
+                "action": "導師已在全班停止針對他人餐食的連番追問。",
+                "tradeoff": "保護界線但可能仍被聯想。"
+              },
+              {
+                "id": 4,
+                "text": "本人同意的話，幫他使用一般學生也能選的校內購餐方式。",
+                "action": "導師已經同意協助使用一般可選的校內購餐管道。",
+                "tradeoff": "自然可用但仍有成本。"
+              },
+              {
+                "id": 5,
+                "text": "請家長和孩子先談好，哪些幫忙能接受。",
+                "action": "導師已請家長與孩子先討論可接受的協助範圍。",
+                "tradeoff": "尊重家庭但處理較慢。"
+              },
+              {
+                "id": 6,
+                "text": "孩子願意的話，安排他和輔導老師私下談生活需要。",
+                "action": "導師已安排本人自願與輔導人員個別談生活需要。",
+                "tradeoff": "資源較全但多一方知情。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "忍住馬上買一袋早餐的衝動，先讓孩子自己挑能接受的方式。",
+              "action": "導師已忍住想立刻買一袋早餐的衝動，先讓孩子挑他願意接受的方式。",
+              "tradeoff": "少了快速助人滿足但保住自主。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3864067018
+            },
+            "selectedIds": [
+              4,
+              1,
+              3
+            ],
+            "finalChoiceMap": {
+              "A": 3,
+              "B": "emotional",
+              "C": 4,
+              "D": 1
+            },
+            "optionsDigest": "31f25a60b6e8292bd2362bbadd48dbee45332c5145f2a23965e85c0b1420cb6e"
+          },
+          "previousConsequenceDirections": {
+            "A": "同學可學尊重；不揭露個案。",
+            "B": "孩子可能願求助；教師仍需確認當天吃足。",
+            "C": "孩子可能願意；需確認可負擔。",
+            "D": "孩子可決定；家長須接受等待。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -118,7 +191,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "344532a21c0bfd58f42da31214446f857b3d6f28a8b1dffb6fef0f0792579f69",
+    "draftSha256": "56191ac9401cd90f46e047b82658b4778c252705704f72578df1001c187caceb",
     "seedAssignmentVersion": 1
   }
 }

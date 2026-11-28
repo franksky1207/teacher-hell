@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "3fdfbd340600a5559fb38daafb8d2f98a97d527f3ba1f30b9e67b0d1a8c69286",
-      "checkedAt": "2026-11-27T07:36:54.772Z",
+      "sourceVersion": "e7e0c66541ca0702e8e18ae4c9c888aca5e863d993b55f25598f074b8903e044",
+      "checkedAt": "2026-11-28T13:33:41.820Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -55,9 +55,9 @@
           },
           {
             "id": 6,
-            "text": "取消我自己加的非必要補充作業，只保留原核心要求。",
-            "action": "導師已撤去本人可取消的額外作業，不擅刪正式課程或他科要求。",
-            "tradeoff": "少一份練習"
+            "text": "把目前還沒交的幾張練習挑出一張最核心的先看，其餘等有空檔再依序補齊。",
+            "action": "導師已在本人權限內將待補練習排定優先順序、先看最核心一張，其餘容許依正常課內時程再補，同時維持對群組誤說之更正與家庭隱私保護，不擅刪他科要求。",
+            "tradeoff": "減輕當下趕交壓力；未看的部分仍待後續補齊。"
           }
         ],
         "emotionalCandidate": {
@@ -68,26 +68,26 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 1745595669
+          "seed": 4070007688
         },
         "selectedIds": [
-          6,
-          2,
+          5,
+          1,
           4
         ],
         "finalChoiceMap": {
-          "A": 4,
-          "B": "emotional",
-          "C": 2,
-          "D": 6
+          "A": 1,
+          "B": 4,
+          "C": 5,
+          "D": "emotional"
         },
-        "optionsDigest": "3b159dff979d98eef2f98febebaeeab719253c81cb3f3bccfdbcf7e01a9c8040"
+        "optionsDigest": "7b7fd42d63d4a26fc596fae0f2fc33ef95c5dca79258cb0079bb283e08341ae4"
       },
       "consequenceDirections": {
-        "A": "家長可集中說明一項需要，教師不能藉此承諾全科追齊；必要更正仍另共同完成。",
-        "B": "陪談可減少互搶話，不能讓家長被多人圍住。",
-        "C": "孩子可能說出和家長不同的需要。",
-        "D": "減少的是真份量，不能另改名補回。"
+        "A": "列出課內重點並由本人說明需要，能避免全由家長代答。",
+        "B": "家長可集中說明一項需要，教師不能藉此承諾全科追齊；必要更正仍另共同完成。",
+        "C": "徵詢支持資訊有助銜接資源，但須尊重家庭意願。",
+        "D": "陪談可減少互搶話，不能讓家長被多人圍住。"
       },
       "semanticReviewed": true,
       "selectionRevisionHistory": [
@@ -161,9 +161,81 @@
             "C": "陪談可減少互搶話，不能讓家長被多人圍住。",
             "D": "減少的是真份量，不能另改名補回。"
           }
+        },
+        {
+          "revisedAt": "2026-11-28T13:33:41.808Z",
+          "reason": "B4定向修正：移除ord6未在開場建立的「教師額外補充作業」，改為將待補練習排定優先順序先看核心一張、其餘依課內時程補齊，並維持群組更正與家庭隱私保護，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "把可完成的課內重點列給孩子，由本人說哪裡需要協助。",
+                "action": "導師已整理本人有權安排的課業重點並提供協助方式，未替其他任課教師承諾減免。",
+                "tradeoff": "要另備材料"
+              },
+              {
+                "id": 2,
+                "text": "約孩子私下談實際進度，不讓家長代答全部。",
+                "action": "導師已發出正常工作時段的學生短談邀請，尚未取得本人回覆。",
+                "tradeoff": "多一次工作談話"
+              },
+              {
+                "id": 3,
+                "text": "向相關任課老師詢問能否分段補交，不先答應全科延期。",
+                "action": "導師已提出必要範圍內的分段補交詢問，未改他科期限。",
+                "tradeoff": "回饋延後，也可能未獲同意"
+              },
+              {
+                "id": 4,
+                "text": "本週另約一次課業短談，先談家庭最想處理的一科。",
+                "action": "導師已向家長提出正常工作時段的一次有限課業短談邀請，尚未約成，不把家庭回應當接受所有支持",
+                "tradeoff": "另占雙方時間，也可能暫時約不上"
+              },
+              {
+                "id": 5,
+                "text": "徵詢家庭是否需要學校現有支持的聯繫方式。",
+                "action": "導師已提出非強制支持資訊，必要保護與通報不以接受為條件。",
+                "tradeoff": "可能多一道轉接"
+              },
+              {
+                "id": 6,
+                "text": "取消我自己加的非必要補充作業，只保留原核心要求。",
+                "action": "導師已撤去本人可取消的額外作業，不擅刪正式課程或他科要求。",
+                "tradeoff": "少一份練習"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我怕又急著辯解，請主管安排一位適當同事陪這次談。",
+              "action": "導師已向適當主管提出經家長知悉的陪談需求，尚未有人同意或代為定論。",
+              "tradeoff": "得承認自己沒把握，也要等人有空"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 1745595669
+            },
+            "selectedIds": [
+              6,
+              2,
+              4
+            ],
+            "finalChoiceMap": {
+              "A": 4,
+              "B": "emotional",
+              "C": 2,
+              "D": 6
+            },
+            "optionsDigest": "3b159dff979d98eef2f98febebaeeab719253c81cb3f3bccfdbcf7e01a9c8040"
+          },
+          "previousConsequenceDirections": {
+            "A": "家長可集中說明一項需要，教師不能藉此承諾全科追齊；必要更正仍另共同完成。",
+            "B": "陪談可減少互搶話，不能讓家長被多人圍住。",
+            "C": "孩子可能說出和家長不同的需要。",
+            "D": "減少的是真份量，不能另改名補回。"
+          }
         }
       ],
-      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+      "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
       "status": "not_started",
@@ -184,7 +256,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3fdfbd340600a5559fb38daafb8d2f98a97d527f3ba1f30b9e67b0d1a8c69286",
+    "draftSha256": "e7e0c66541ca0702e8e18ae4c9c888aca5e863d993b55f25598f074b8903e044",
     "seedAssignmentVersion": 1
   }
 }

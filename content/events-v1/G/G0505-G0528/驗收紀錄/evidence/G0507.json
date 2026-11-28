@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "ea12f9149a653de23d44a8c6c764ddd7b1ad78fdad675b80bfea11731f36af93",
-      "checkedAt": "2026-11-27T07:36:54.775Z",
+      "sourceVersion": "e1f5e5ec80a08bbe145ae5623b8c16ade53b1d393d7c88bf0ef877ff292ca2da",
+      "checkedAt": "2026-11-28T13:33:41.832Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -49,9 +49,9 @@
           },
           {
             "id": 5,
-            "text": "減掉非必要裝飾，只檢查文字是否清楚可讀。",
-            "action": "導師已刪除本人額外裝飾要求，保留原核心實作目標。",
-            "tradeoff": "少了原先漂亮版面"
+            "text": "把這張黑白稿的文字清楚度當成這次主要檢查重點，不扣沒上色的部分。",
+            "action": "導師已明確以文字清楚度作為本次實作主要檢核重點，不因未上色或未使用繪圖筆而扣減基本評價。",
+            "tradeoff": "學生不必硬擠出色彩；原本期待豐富配色的版面會比較樸素。"
           },
           {
             "id": 6,
@@ -68,29 +68,103 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 3779681391
+          "seed": 1498255711
         },
         "selectedIds": [
-          2,
-          5,
-          6
+          1,
+          4,
+          2
         ],
         "finalChoiceMap": {
-          "A": 2,
-          "B": 6,
-          "C": 5,
-          "D": "emotional"
+          "A": 1,
+          "B": "emotional",
+          "C": 4,
+          "D": 2
         },
-        "optionsDigest": "555afe0707cfbeea69c2dc3474bd92f65dc08a546091e37ad16e65c2530b3736"
+        "optionsDigest": "cac9555be2e3e36e5fdf1730cd810414ec9c95987bc6dfa8987e8c4de4216bb5"
       },
       "consequenceDirections": {
-        "A": "工具可能能用，但範圍得縮小。",
-        "B": "他能分辨媒材與內容，不需再向同學證明價格。",
-        "C": "學生可集中完成基本內容，不能只因工具貴得加分。",
-        "D": "教師的偏愛不變成全班標準，也不拿來羞辱他的筆。"
+        "A": "接受黑白版照原剩餘時間完成能立即收尾，成品少了色彩。",
+        "B": "教師的偏愛不變成全班標準，也不拿來羞辱他的筆。",
+        "C": "全班先做短媒材試作能避免再次失誤，但占一點原練習時間。",
+        "D": "工具可能能用，但範圍得縮小。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:33:41.827Z",
+          "reason": "B4定向修正：移除ord5未在開場建立的「教師加碼裝飾要求」，改為明確以文字清楚度作為本次實作主要檢核重點、不扣未上色部分，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "接受黑白版本，照原本剩餘時間完成。",
+                "action": "導師已在本人可決定的練習內接受同目標黑白版，不改原剩餘時限。",
+                "tradeoff": "成品少了色彩"
+              },
+              {
+                "id": 2,
+                "text": "若有適用的現成紙材，讓他選擇換紙而不重開計時。",
+                "action": "導師已提供校內現有安全適用紙材的選擇，未保證效果或追加時間。",
+                "tradeoff": "有重畫成本"
+              },
+              {
+                "id": 3,
+                "text": "只交已做出的試色與設計草稿，後續再於正常課內完成。",
+                "action": "導師已在自身可調整範圍接受本次過程稿，另明示正常課內接續方式。",
+                "tradeoff": "成品延後"
+              },
+              {
+                "id": 4,
+                "text": "全班先做一筆小測，再決定自己的媒材。",
+                "action": "導師已安排同目標的短媒材試作，不要求互借私人用品。",
+                "tradeoff": "占一點原練習時間"
+              },
+              {
+                "id": 5,
+                "text": "減掉非必要裝飾，只檢查文字是否清楚可讀。",
+                "action": "導師已刪除本人額外裝飾要求，保留原核心實作目標。",
+                "tradeoff": "少了原先漂亮版面"
+              },
+              {
+                "id": 6,
+                "text": "另給他一次私下回看兩種版本的機會，不公開選誰比較好。",
+                "action": "導師已發出可拒絕的課後正常工作回饋邀請，未要求再做完整一份。",
+                "tradeoff": "多一次教師回饋"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我偏想用抽屜那支舊筆，自己寫張小招牌，看它還能撐多久。",
+              "action": "導師已以自有安全舊筆製作私人小字牌，不借學生用品、不比較學生身價。",
+              "tradeoff": "用掉自己的時間，成品可能很醜"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3779681391
+            },
+            "selectedIds": [
+              2,
+              5,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 2,
+              "B": 6,
+              "C": 5,
+              "D": "emotional"
+            },
+            "optionsDigest": "555afe0707cfbeea69c2dc3474bd92f65dc08a546091e37ad16e65c2530b3736"
+          },
+          "previousConsequenceDirections": {
+            "A": "工具可能能用，但範圍得縮小。",
+            "B": "他能分辨媒材與內容，不需再向同學證明價格。",
+            "C": "學生可集中完成基本內容，不能只因工具貴得加分。",
+            "D": "教師的偏愛不變成全班標準，也不拿來羞辱他的筆。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -111,7 +185,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ea12f9149a653de23d44a8c6c764ddd7b1ad78fdad675b80bfea11731f36af93",
+    "draftSha256": "e1f5e5ec80a08bbe145ae5623b8c16ade53b1d393d7c88bf0ef877ff292ca2da",
     "seedAssignmentVersion": 1
   }
 }

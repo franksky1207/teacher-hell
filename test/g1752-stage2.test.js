@@ -1,0 +1,462 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { selectAndShuffleChoices, sha256 } from '../scripts/g1752-stage1.js';
+import {
+  PLAYER_STATE_NAMES,
+  STATE58_PROFILES,
+  isValidSingleState58Tuple,
+  validateSingleRState58,
+  validateStoryR1ToR4States,
+} from '../scripts/g1752-state58.js';
+import {
+  confirmStage2Passed,
+  isCodeEligible,
+  resolveHolderType,
+  validateG1752Stage2Story,
+} from '../scripts/g1752-stage2.js';
+
+const execFileAsync = promisify(execFile);
+
+const G0001_ASSIGNMENT = {
+  storyId: 'G0001',
+  seedId: 'S0002',
+  codes: ['2-3', '4-4', '6-2', '10-2'],
+  folder: 'G0001-G0024',
+};
+
+function buildStage2Fixture({
+  r1Choice = 'A',
+  r2Choice = 'B',
+  r3Choice = 'C',
+  r4Choice = 'D',
+  includeR4 = true,
+  includeR5 = false,
+  r1Delta = 'student_a:2-3:+2; teacher:2-3:-1',
+  r2Delta = '無',
+  r3Delta = 'student_a:4-4:0',
+  r4Delta = 'student_a:10-2:-3',
+  r1State = '-2, -1, 0, +1',
+  r2State = '-2, 0, -1, +1',
+  r3State = '-1, -1, -1, +1',
+  r4State = '+1, -2, -1, 0',
+  nonZeroDeltaReasons = {
+    'R1:student_a:2-3': '值日生因導師願意先示範而不必立刻重工，疲勞稍減。',
+    'R1:teacher:2-3': '導師課間反覆搬空紙箱示範，疲勞微升。',
+    'R4:student_a:10-2': '導師只核對受影響櫃位，值日生不必再追問進度。',
+  },
+  stage2Status = 'in_progress',
+  semanticReviewed = false,
+  reviewer = null,
+  sourceVersion = null,
+} = {}) {
+  const selection = selectAndShuffleChoices({
+    ordinaryCandidates: [
+      { id: 1, text: '選項一', action: '導師保留星記並逐一確認意願。', tradeoff: '清楚但耗時。' },
+      { id: 2, text: '選項二', action: '導師只核對受影響櫃位使用者。', tradeoff: '快但外圍同學有疑慮。' },
+      { id: 3, text: '選項三', action: '導師用空紙箱示範新配置。', tradeoff: '具體但尚無定案。' },
+      { id: 4, text: '選項四', action: '導師畫圖留待班會表決。', tradeoff: '完整但準備成本高。' },
+      { id: 5, text: '選項五', action: '導師先清查全員同意的小格。', tradeoff: '保守但可能仍無共識。' },
+      { id: 6, text: '選項六', action: '導師退回提案請發起者補齊範圍。', tradeoff: '嚴謹但熱心者負擔增。' },
+    ],
+    emotionalCandidate: {
+      text: '情緒選項',
+      action: '導師坦言自己差點誤判，當場擋下搬動。',
+      tradeoff: '誠實但學生看到教師差點誤判。',
+    },
+    seed: 1662880417,
+  });
+
+  const optTable = ['A', 'B', 'C', 'D']
+    .map(l => {
+      const c = selection.choices[l];
+      return `| ${l} | ${c.text} | ${c.emotional} | ${c.action} | ${c.tradeoff} |`;
+    })
+    .join('\n');
+
+  const optionsDigest = sha256(
+    ['A', 'B', 'C', 'D']
+      .map(l => {
+        const c = selection.choices[l];
+        return `${l}|${c.text}|${c.emotional}|${c.action}|${c.tradeoff}`;
+      })
+      .join('\n'),
+  );
+
+  const r4Block = includeR4
+    ? `
+### R4｜只核對受影響格位
+- **對應選項**：${r4Choice}
+- **玩家可見結果**：你只請受影響的三排同學留下確認，外圍同學在走廊小聲議論沒被問到。
+- **客觀後果**：三排櫃位暫時凍結，其餘未受影響區域維持原狀，班會仍須處理代表性爭議。
+- **合法底層增減**：${r4Delta}
+- **玩家四狀態**（精神、熱忱、情緒、掌控）：${r4State}
+`
+    : '';
+
+  const r5Block = includeR5
+    ? `
+### R5｜非法第五結果
+- **對應選項**：A
+- **玩家可見結果**：多出來的非法第五結果。
+- **客觀後果**：不該存在。
+- **合法底層增減**：無
+- **玩家四狀態**（精神、熱忱、情緒、掌控）：-2, -1, 0, +1
+`
+    : '';
+
+  const mdText = `# 黑板右下角的星星
+
+## 1｜故事基本資料
+
+| 欄位鍵 | 填寫值 |
+| --- | --- |
+| \`story_id\`｜正式故事ID | G0001 |
+| \`seed_id\`｜種子ID | S0002 |
+| \`event_type\`｜事件類型 | G |
+| \`tags\`｜T/G共用11類多標籤 | G02、G03 |
+| \`required_window\`｜必要合法日期／活動窗口 | 無 |
+| \`quota_date\`｜配額歸屬日 | 無 |
+| \`required_conditions\`｜人物／知情／日型條件 | 普通上課日課間，僅涉及班級可調整的校內置物範圍。 |
+| \`music\`｜事件配樂 | 【待填：階段三定稿前確認】 |
+
+## 2｜四欄創意摘要
+
+| 固定欄位 | 故事摘要 |
+| --- | --- |
+| 事件起因 | 同學把提議寫在黑板一角，約定畫星星代表已讀。 |
+| 核心衝突 | 發起者已按星數準備挪物，部分畫星的人只承認看過公告。 |
+| 導師困境 | 導師需決定先凍結移動、重問或小範圍試行。 |
+| 故事獨特性 | 讀過通知被誤作授權。 |
+
+## 3｜四碼種子及角色槽位
+
+- **本篇四碼**：2-3／4-4／6-2／10-2
+- **常駐數值角色槽位**：
+
+| 槽位鍵 | 人物資格／類別 | 必要在籍、關係、職權與知情限制 | 參與四碼抽選／合法結算 |
+| --- | --- | --- | --- |
+| student_a | 當前合法在籍本班學生 | 現任本班值日生，僅能說明自己畫星原因 | 合法持有本篇四碼 |
+
+- **無數值情境角色**：其餘本篇出場者僅依當場身分發言，不持碼結算。
+- **四碼的必要因果用途**：
+
+| 種子碼 | 合法持有者槽位 | 如何參與起因／衝突／人物反應／結果 |
+| --- | --- | --- |
+| 2-3 | student_a | 值日生疲勞時沒追問 |
+| 4-4 | student_a | 在意同伴認可 |
+| 6-2 | student_a | 跟著畫星 |
+| 10-2 | student_a | 追問何時釐清星數 |
+
+## 4｜玩家可見開場與四個行動
+
+【待填：階段三AVG】
+
+### 開場
+- **P01｜旁白**：下課鐘剛響，同學抱著空紙箱站在置物櫃前，值日生趕緊喊停說自己只是看過公告才畫星星。
+
+### 四個最終教師選項
+
+| 選項ID | 玩家可見短句 | emotional | 教師已完成的客觀行動 | 優點及代價（不顯示玩家） |
+| --- | --- | --- | --- | --- |
+${optTable}
+
+## 5｜四個固定結果、結算與因果
+
+### R1｜空箱試擺延後決策
+- **對應選項**：${r1Choice}
+- **玩家可見結果**：你拿兩個空紙箱在走道排給大家看，抱紙箱的同學點頭先放回講台邊，值日生也鬆了口氣。
+- **客觀後果**：全班看到新配置空間，但鐘響前仍無最終表決，原置物區維持不動。
+- **合法底層增減**：${r1Delta}
+- **玩家四狀態**（精神、熱忱、情緒、掌控）：${r1State}
+
+### R2｜畫圖留待班會表決
+- **對應選項**：${r2Choice}
+- **玩家可見結果**：你在黑板右側畫出兩種擺法示意圖，發起者邊抄邊嘀咕這樣又要多等一天。
+- **客觀後果**：兩案正式排入隔日班會議程，當下不搬動任何櫃位。
+- **合法底層增減**：${r2Delta}
+- **玩家四狀態**（精神、熱忱、情緒、掌控）：${r2State}
+
+### R3｜坦言誤判當場叫停
+- **對應選項**：${r3Choice}
+- **玩家可見結果**：你直接承認剛剛差點也把星星當贊成，今天不准任何人動手；值日生低聲說謝謝。
+- **客觀後果**：搬動當場中止，黑板星記改標註為「僅已讀」，教師須另行建立同意確認方式。
+- **合法底層增減**：${r3Delta}
+- **玩家四狀態**（精神、熱忱、情緒、掌控）：${r3State}
+${r4Block}${r5Block}`;
+
+  const parseTuple = s => s.split(/[，,]+/).map(x => Number(x.trim()));
+  const evidence = {
+    schemaVersion: 1,
+    storyId: 'G0001',
+    seedId: 'S0002',
+    codes: ['2-3', '4-4', '6-2', '10-2'],
+    batch: 'G0001-G0024',
+    sourcePath: 'content/events-v1/G/G0001-G0024/G0001.md',
+    planningSourcePath: 'content/events-v1/G/G0001-G0024/故事主題與摘要規劃.md',
+    plannedTags: ['G02', 'G03'],
+    status: stage2Status === 'passed' ? 'stage2-passed' : 'stage1-passed',
+    stages: {
+      stage1: {
+        status: 'passed',
+        sourceVersion: 'stage1-sha',
+        checkedAt: '2026-11-28T12:55:13.432Z',
+        ordinaryChoiceSelection: {
+          ordinaryCandidates: selection.ordinaryCandidates,
+          emotionalCandidate: selection.emotionalCandidate,
+          rng: selection.rng,
+          selectedIds: selection.selectedIds,
+          finalChoiceMap: selection.finalChoiceMap,
+          optionsDigest,
+        },
+        consequenceDirections: {
+          A: '空箱試擺讓爭議具體化。',
+          B: '方案留待班會表決。',
+          C: '搬動當場叫停。',
+          D: '受影響者逐格確認。',
+        },
+        semanticReviewed: true,
+        reviewer: 'TestReviewer',
+      },
+      stage2: {
+        status: stage2Status,
+        sourceVersion,
+        checkedAt: null,
+        semanticReviewed,
+        reviewer,
+        resultCausality: {
+          R1: 'A選項用空箱示範，客觀上未搬物且尚未表決。',
+          R2: 'B選項畫圖約班會表決，客觀上延後至隔日。',
+          R3: 'C選項坦言誤判並擋下搬動，值日生壓力緩解。',
+          R4: 'D選項只問受影響排數，外圍同學產生程序質疑。',
+        },
+        state58Combination: {
+          R1: parseTuple(r1State),
+          R2: parseTuple(r2State),
+          R3: parseTuple(r3State),
+          R4: parseTuple(r4State),
+        },
+        nonZeroDeltaReasons,
+      },
+      stage3: {
+        status: 'not_started',
+        sourceVersion: null,
+        checkedAt: null,
+        avgValidated: false,
+        semanticApproved: false,
+        reviewer: null,
+        approvedAt: null,
+      },
+    },
+    sourceVersion: {
+      draftSha256: 'draft-sha',
+      seedAssignmentVersion: 1,
+    },
+  };
+
+  return { mdText, evidence };
+}
+
+test('58-library: exact 58 unique profiles matching mathematical enumeration and 5 multisets', () => {
+  assert.deepEqual(PLAYER_STATE_NAMES, ['精神', '熱忱', '情緒', '掌控']);
+  assert.equal(STATE58_PROFILES.length, 58);
+
+  const keys = new Set(STATE58_PROFILES.map(p => p.key));
+  assert.equal(keys.size, 58, '58 profiles must be strictly unique');
+
+  const multisetCounts = new Map();
+  for (const p of STATE58_PROFILES) {
+    assert.equal(isValidSingleState58Tuple(p.values), true, `${p.stateProfileId} must be valid`);
+    const sortedKey = [...p.values].sort((a, b) => a - b).join(',');
+    multisetCounts.set(sortedKey, (multisetCounts.get(sortedKey) ?? 0) + 1);
+  }
+
+  assert.deepEqual(Object.fromEntries(multisetCounts), {
+    '-2,-1,0,1': 24,
+    '-2,-2,0,2': 12,
+    '-2,-1,-1,2': 12,
+    '-2,-2,1,1': 6,
+    '-1,-1,-1,1': 4,
+  });
+
+  // Exhaustive mathematical enumeration over [-2..2]^4
+  const mathValid = [];
+  for (let a = -2; a <= 2; a++) {
+    for (let b = -2; b <= 2; b++) {
+      for (let c = -2; c <= 2; c++) {
+        for (let d = -2; d <= 2; d++) {
+          const arr = [a, b, c, d];
+          if (isValidSingleState58Tuple(arr)) mathValid.push(arr.join(','));
+        }
+      }
+    }
+  }
+  assert.equal(mathValid.length, 58);
+  for (const k of mathValid) {
+    assert.ok(keys.has(k), `Missing valid tuple ${k} in STATE58_PROFILES`);
+  }
+});
+
+test('58-library: rejects 59th illegal permutations, bad sum, two zeros, and duplicate R1~R4', () => {
+  assert.equal(validateSingleRState58([-1, -1, 0, 1]).ok, false, 'sum is -1, not -2');
+  assert.equal(validateSingleRState58([-1, -1, 0, 0]).ok, false, 'two zeros');
+  assert.equal(validateSingleRState58([-2, -2, 2, 0]).ok, true);
+  assert.equal(validateSingleRState58([-3, 0, 0, 1]).ok, false, 'out of [-2, 2]');
+  assert.equal(validateSingleRState58([-2, 0, 0, 0]).ok, false, 'no positive and >1 zero');
+
+  const dup = validateStoryR1ToR4States({
+    R1: [-2, -1, 0, 1],
+    R2: [-2, -1, 0, 1],
+    R3: [-2, -1, 0, 1],
+    R4: [-2, -1, 0, 1],
+  });
+  assert.equal(dup.ok, false);
+  assert.ok(dup.errors.some(e => e.detail.includes('不可重複')));
+});
+
+test('48-code ownership: teacher cannot hold 18 relationship codes; context role cannot hold codes', () => {
+  assert.equal(isCodeEligible('teacher', '2-3'), true);
+  assert.equal(isCodeEligible('teacher', '9-3'), true);
+  assert.equal(isCodeEligible('teacher', '10-2'), false);
+  assert.equal(isCodeEligible('teacher', '5-1'), false);
+  assert.equal(isCodeEligible('student', '10-2'), true);
+  assert.equal(isCodeEligible('guardian', '9-3'), false);
+  assert.equal(isCodeEligible('staff', '9-1'), false);
+  assert.equal(isCodeEligible('class_staff', '9-1'), true);
+  assert.equal(resolveHolderType('校外臨時路人（無數值情境角色）'), null);
+});
+
+test('Stage 2 legal fixture passes ready-for-review, confirms passed, and invalidates on edit', async t => {
+  const tmp = await mkdtemp('/tmp/g1752-s2-legal-');
+  t.after(() => rm(tmp, { recursive: true, force: true }));
+  const batchDir = join(tmp, 'G0001-G0024');
+  const evDir = join(batchDir, '驗收紀錄', 'evidence');
+  await mkdir(evDir, { recursive: true });
+  const mdPath = join(batchDir, 'G0001.md');
+  const evPath = join(evDir, 'G0001.json');
+
+  const { mdText, evidence } = buildStage2Fixture();
+  const ready = validateG1752Stage2Story({ mdText, evidence, filePath: mdPath, expectedAssignment: G0001_ASSIGNMENT });
+  assert.equal(ready.state, 'stage2-ready-for-review', JSON.stringify(ready.errors));
+
+  await writeFile(mdPath, mdText, 'utf8');
+  await writeFile(evPath, JSON.stringify(evidence, null, 2), 'utf8');
+
+  const confirmed = await confirmStage2Passed({
+    mdPath,
+    evidencePath: evPath,
+    expectedAssignment: G0001_ASSIGNMENT,
+    reviewer: 'TestReviewer',
+    semanticReviewConfirmed: true,
+  });
+  assert.equal(confirmed.state, 'stage2-passed');
+
+  const updatedEv = JSON.parse(await readFile(evPath, 'utf8'));
+  const passedCheck = validateG1752Stage2Story({
+    mdText,
+    evidence: updatedEv,
+    filePath: mdPath,
+    expectedAssignment: G0001_ASSIGNMENT,
+  });
+  assert.equal(passedCheck.state, 'stage2-passed');
+  assert.equal(passedCheck.staleApproval, false);
+
+  // Post-approval edit invalidates old approval
+  const editedMd = mdText.replace('鬆了口氣', '點頭同意');
+  const staleCheck = validateG1752Stage2Story({
+    mdText: editedMd,
+    evidence: updatedEv,
+    filePath: mdPath,
+    expectedAssignment: G0001_ASSIGNMENT,
+  });
+  assert.equal(staleCheck.state, 'stage2-ready-for-review');
+  assert.equal(staleCheck.staleApproval, true);
+});
+
+test('Stage 2 rejects all illegal cases with locatable error details', () => {
+  const mdPath = '/tmp/G0001-G0024/G0001.md';
+
+  const cases = [
+    ['A mapped to R2', { r1Choice: 'B', r2Choice: 'A' }, '對應選項必須為 A'],
+    ['missing R4', { includeR4: false }, '缺少 R4'],
+    ['extra R5', { includeR5: true }, 'R5～R8'],
+    ['NPC delta > +8', { r1Delta: 'student_a:2-3:+9' }, '超出合法範圍 -8～+8'],
+    ['NPC delta < -8', { r4Delta: 'student_a:10-2:-9' }, '超出合法範圍 -8～+8'],
+    ['unheld seed code', { r1Delta: 'student_a:1-1:+1', nonZeroDeltaReasons: { 'R1:student_a:1-1': 'x', 'R4:student_a:10-2': 'y' } }, '不屬於本篇固定四碼'],
+    ['unestablished/context character delta', { r1Delta: 'outsider_a:2-3:+1', nonZeroDeltaReasons: { 'R1:outsider_a:2-3': 'x', 'R4:student_a:10-2': 'y' } }, '未建立合法常駐數值槽位'],
+    ['relationship code assigned to teacher', { r1Delta: 'teacher:10-2:+1', nonZeroDeltaReasons: { 'R1:teacher:10-2': 'x', 'R4:student_a:10-2': 'y' } }, '玩家導師不可持有或結算定向關係碼'],
+    ['missing non-zero delta reason', { nonZeroDeltaReasons: { 'R1:student_a:2-3': 'ok' } }, '缺少非零增減'],
+    ['duplicate 4-R state58', { r1State: '-2, -1, 0, +1', r2State: '-2, -1, 0, +1', r3State: '-2, -1, 0, +1', r4State: '-2, -1, 0, +1' }, '不可重複'],
+    ['59th illegal state58 (two zeros)', { r1State: '-1, -1, 0, 0' }, '最多只能有一個 0'],
+    ['59th illegal state58 (sum != -2)', { r1State: '-1, -1, 0, +1' }, '總和必須為 -2'],
+    ['marked passed without semantic review', { stage2Status: 'passed', semanticReviewed: false, reviewer: null }, '未完成語意審查'],
+  ];
+
+  for (const [label, opts, expectedSubstr] of cases) {
+    const { mdText, evidence } = buildStage2Fixture(opts);
+    const res = validateG1752Stage2Story({
+      mdText,
+      evidence,
+      filePath: mdPath,
+      expectedAssignment: G0001_ASSIGNMENT,
+    });
+    assert.equal(res.state, 'invalid', `${label} should be invalid`);
+    assert.ok(
+      res.errors.some(e => e.detail.includes(expectedSubstr)),
+      `${label}: expected error containing "${expectedSubstr}", got ${JSON.stringify(res.errors)}`,
+    );
+  }
+});
+
+test('Stage 1 draft cannot be passed off as Stage 2 passed, and live Stage 1 stories report stage2-not-started', async () => {
+  const liveMd = await readFile('content/events-v1/G/G0001-G0024/G0001.md', 'utf8');
+  const liveEv = JSON.parse(await readFile('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0001.json', 'utf8'));
+
+  const liveRes = validateG1752Stage2Story({
+    mdText: liveMd,
+    evidence: liveEv,
+    filePath: 'content/events-v1/G/G0001-G0024/G0001.md',
+    expectedAssignment: G0001_ASSIGNMENT,
+  });
+  assert.equal(liveRes.state, 'stage2-not-started');
+  assert.equal(liveRes.errors.length, 0);
+
+  // Spoofing stage2.status = 'passed' on a Stage 1 draft
+  const spoofedEv = structuredClone(liveEv);
+  spoofedEv.stages.stage2.status = 'passed';
+  spoofedEv.stages.stage2.semanticReviewed = true;
+  spoofedEv.stages.stage2.reviewer = 'Spoof';
+  const spoofRes = validateG1752Stage2Story({
+    mdText: liveMd,
+    evidence: spoofedEv,
+    filePath: 'content/events-v1/G/G0001-G0024/G0001.md',
+    expectedAssignment: G0001_ASSIGNMENT,
+  });
+  assert.equal(spoofRes.state, 'invalid');
+  assert.ok(spoofRes.errors.some(e => e.detail.includes('不得將第一階段草稿標記為階段二通過')));
+});
+
+test('CLI: g1752-verify-stage2.mjs works for single story and 24-story batch', async () => {
+  const { stdout: singleOut } = await execFileAsync('node', [
+    'scripts/g1752-verify-stage2.mjs',
+    '--story',
+    'content/events-v1/G/G0001-G0024/G0001.md',
+  ]);
+  const singleJson = JSON.parse(singleOut);
+  assert.equal(singleJson.storyId, 'G0001');
+  assert.equal(singleJson.state, 'stage2-not-started');
+
+  const { stdout: batchOut } = await execFileAsync('node', [
+    'scripts/g1752-verify-stage2.mjs',
+    '--batch',
+    'content/events-v1/G/G0001-G0024',
+  ]);
+  const batchJson = JSON.parse(batchOut);
+  assert.equal(batchJson.ok, true);
+  assert.equal(batchJson.counts.total, 24);
+  assert.equal(batchJson.counts['stage2-not-started'], 24);
+  assert.equal(batchJson.counts['stage2-passed'], 0);
+});

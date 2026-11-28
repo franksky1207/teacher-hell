@@ -18,8 +18,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "26ffdfa71813bd013c295f6413b180ddee842287dcb461dc963f506b7f8ff94a",
-      "checkedAt": "2026-11-27T12:15:19.386Z",
+      "sourceVersion": "f9100a87e6eb02c152353eab324a6d2485d6c7269f789a28f344e2cbd95648bf",
+      "checkedAt": "2026-11-28T13:45:31.087Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -54,9 +54,9 @@
           },
           {
             "id": 6,
-            "text": "取消我自己原加的精美成冊提案，先讓必要內容完成。",
-            "action": "導師已撤回本人非必要教材美編成冊提案，不取消必要審核與更正。",
-            "tradeoff": "少了漂亮版面"
+            "text": "現在就花三分鐘把桌上這題打架的兩個條件圈出來給他帶回修，其他沒審的先不動。",
+            "action": "導師已當場協助標出該單題中互相衝突之兩項條件供同事自行修訂，並將其餘未審題稿原封交還。",
+            "tradeoff": "只能幫他抓出衝突點，沒辦法替他把整題改完或蓋章背書。"
           }
         ],
         "emotionalCandidate": {
@@ -67,29 +67,103 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 606583467
+          "seed": 3613998275
         },
         "selectedIds": [
-          6,
-          2,
-          3
+          5,
+          4,
+          1
         ],
         "finalChoiceMap": {
-          "A": 6,
-          "B": 3,
-          "C": "emotional",
-          "D": 2
+          "A": 1,
+          "B": 4,
+          "C": 5,
+          "D": "emotional"
         },
-        "optionsDigest": "3b26ccff6acf3dc43b8f466a86c49629dc0b05be0af0349d5dceceb0b75cdf09"
+        "optionsDigest": "8fdedc0b66bae3879f99ea6d2ec0fc18d52053cd7c021687fc7a4c25df1559b6"
       },
       "consequenceDirections": {
-        "A": "不再用美化壓縮判讀時間，正式正確性仍須負責。",
-        "B": "可有方法，但不替授課者保證無誤。",
-        "C": "教師承認私人想證明能力的衝動，不把自己的試解當授課核准。",
-        "D": "拒絕非必要支援不取消已知錯誤的必要更正。"
+        "A": "只一起看這一題的條件、其餘由原授課者審，不替他人蓋章。",
+        "B": "請他自願口頭說出題目想驗什麼、教師只問一個疑點，釐清方向。",
+        "C": "向主管提出非必要重複審稿工作量檢視需求，正視工作負荷。",
+        "D": "教師承認想證明能力的衝動，私人空檔留一頁慢慢解但不把試解當授課核准。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:45:31.082Z",
+          "reason": "B4定向修正：移除ord6未在開場建立的「精美成冊提案」，改為當場先花三分鐘把那一題互相打架的兩個條件圈出來給同事帶回修、其餘未審的整疊原封交還，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "只一起看這一題的條件，其餘由原授課者審。",
+                "action": "導師已提出限單題條件的成人共同審閱邀請，尚未完成或核准整份教材。",
+                "tradeoff": "協助範圍小"
+              },
+              {
+                "id": 2,
+                "text": "這次不接額外審稿，完整原稿交回本人。",
+                "action": "導師已婉拒本次額外整份代審並返還原稿，必要已知錯誤另依共同程序處理。",
+                "tradeoff": "同事仍得自己安排時間"
+              },
+              {
+                "id": 3,
+                "text": "我寫一張一般審題檢核給自己也給他參考，不碰其餘稿。",
+                "action": "導師已以自有內容製作一般條件檢核參考，不複製未授權試題或宣稱已審全稿。",
+                "tradeoff": "不一定能抓到所有錯"
+              },
+              {
+                "id": 4,
+                "text": "請他自願口頭說出題目想驗什麼，我只問一個疑點。",
+                "action": "導師已發出限定目標與單一疑點的成人自願交流邀請，未取得完整審題結論。",
+                "tradeoff": "少了逐字校對"
+              },
+              {
+                "id": 5,
+                "text": "向主管提出非必要重複審稿工作量的檢視需求。",
+                "action": "導師已向有權主管提出非必要重複審稿負荷資訊，未擅排代理或免除授課責任。",
+                "tradeoff": "未必減得下來"
+              },
+              {
+                "id": 6,
+                "text": "取消我自己原加的精美成冊提案，先讓必要內容完成。",
+                "action": "導師已撤回本人非必要教材美編成冊提案，不取消必要審核與更正。",
+                "tradeoff": "少了漂亮版面"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我也想被當成一眼就懂的人，偏偏這題我沒把握，私人空檔留一頁自己慢慢解，不裝秒答。",
+              "action": "導師已在本人可用備課空檔以有權參考的單題自行試解，未代簽整份審核或要求學生驗答案。",
+              "tradeoff": "花自己的時間，也可能解不完"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 606583467
+            },
+            "selectedIds": [
+              6,
+              2,
+              3
+            ],
+            "finalChoiceMap": {
+              "A": 6,
+              "B": 3,
+              "C": "emotional",
+              "D": 2
+            },
+            "optionsDigest": "3b26ccff6acf3dc43b8f466a86c49629dc0b05be0af0349d5dceceb0b75cdf09"
+          },
+          "previousConsequenceDirections": {
+            "A": "不再用美化壓縮判讀時間，正式正確性仍須負責。",
+            "B": "可有方法，但不替授課者保證無誤。",
+            "C": "教師承認私人想證明能力的衝動，不把自己的試解當授課核准。",
+            "D": "拒絕非必要支援不取消已知錯誤的必要更正。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -110,7 +184,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "26ffdfa71813bd013c295f6413b180ddee842287dcb461dc963f506b7f8ff94a",
+    "draftSha256": "f9100a87e6eb02c152353eab324a6d2485d6c7269f789a28f344e2cbd95648bf",
     "seedAssignmentVersion": 1
   }
 }

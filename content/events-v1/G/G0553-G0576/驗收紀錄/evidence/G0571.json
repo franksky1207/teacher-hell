@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "b184ad4a5a8b69add4e4a9f78ea502bf63793f56cfa1595560812e4c830d76a1",
-      "checkedAt": "2026-11-27T08:11:20.195Z",
+      "sourceVersion": "11bc1a44a87d5d4117b49b98e0d91b223387ecd73df0829696f52ada9e016758",
+      "checkedAt": "2026-11-28T13:36:50.151Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -55,9 +55,9 @@
           },
           {
             "id": 6,
-            "text": "撤回我發起的非必要固定跨班帶讀，改回本班原流程。",
-            "action": "導師已撤回自身非必要常態合作提案，既有正式課務與已成立權益依權責處理。",
-            "tradeoff": "少一項合作，也得另交代"
+            "text": "把今天那份較長的提綱折起來收進抽屜，以後不再預設每次早讀都能拉滿整段。",
+            "action": "導師已收起原較長提綱、調整對後續早讀合作之預期，不預設同事每次均能帶滿整段，既有正式課務依權責處理。",
+            "tradeoff": "減少對同事日常配合的壓力；早讀討論深度得跟著縮短。"
           }
         ],
         "emotionalCandidate": {
@@ -68,29 +68,103 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 1551704373
+          "seed": 2119262587
         },
         "selectedIds": [
           6,
-          1,
-          3
+          2,
+          4
         ],
         "finalChoiceMap": {
-          "A": "emotional",
-          "B": 6,
-          "C": 3,
-          "D": 1
+          "A": 6,
+          "B": 4,
+          "C": "emotional",
+          "D": 2
         },
-        "optionsDigest": "900811d62a691f609aa825b63be703b9325d7240dbb2fb11f053a7e3f2a789b7"
+        "optionsDigest": "11ac91960ee062fd39ab76bb9ac299c39eb7f76f110f04c7ad5732b4c2c6bc61"
       },
       "consequenceDirections": {
-        "A": "教師能照顧自己，不要同事家人再多忙一份。",
-        "B": "不再把每天能到當常態，未來合作另邀。",
-        "C": "若可行才另約，不能先讓學生站著等。",
-        "D": "承諾可有限完成，不自動變他日後都要加帶。"
+        "A": "不再把每天能帶滿整段當成常態，未來合作依同事實際狀況另邀。",
+        "B": "安排原文本個別靜讀不省略正常教學，即時語氣示範變少。",
+        "C": "教師能照顧自己，不要同事家人再多忙一份。",
+        "D": "接回當日班內帶讀讓同事回既定工作，我的準備增加。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:36:50.146Z",
+          "reason": "B4定向修正：移除ord6未在開場建立的「固定跨班帶讀計畫」，改為收起原較長提綱、調整對後續早讀合作之預期而不預設同事每次均能帶滿整段，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "保留他同意的短讀，額外延伸討論不做。",
+                "action": "導師已與同事確認並採用本次有限短讀分工，未追加其工作。",
+                "tradeoff": "少一段交流"
+              },
+              {
+                "id": 2,
+                "text": "今天我接回原班內帶讀，他回自己的既定工作。",
+                "action": "導師已接回本人有權負責的當日班內帶讀，正式課務仍依原排程。",
+                "tradeoff": "我的準備增加"
+              },
+              {
+                "id": 3,
+                "text": "向課務詢問可否改到他可預期到場的合法時段。",
+                "action": "導師已提出未來時段調整詢問，尚未改正式課表。",
+                "tradeoff": "需等核准"
+              },
+              {
+                "id": 4,
+                "text": "全班先讀可用文字，不由成人逐句領念。",
+                "action": "導師已於授課範圍安排原文本個別靜讀，不省略正常教學。",
+                "tradeoff": "即時語氣示範變少"
+              },
+              {
+                "id": 5,
+                "text": "用原課內短段讓學生自願提一個理由，成人最後補充。",
+                "action": "導師已安排有限自願讀後回應，必要教師補充照常。",
+                "tradeoff": "可能冷場"
+              },
+              {
+                "id": 6,
+                "text": "撤回我發起的非必要固定跨班帶讀，改回本班原流程。",
+                "action": "導師已撤回自身非必要常態合作提案，既有正式課務與已成立權益依權責處理。",
+                "tradeoff": "少一項合作，也得另交代"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我也餓了，自己的原休息空檔去買早餐，不把他家攤子當供餐處。",
+              "action": "導師已於自身可休息且必要職務接續妥當時自費購買安全早餐，不要求同事家庭供餐或學生代買。",
+              "tradeoff": "花自己的錢，少一段私人準備"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 1551704373
+            },
+            "selectedIds": [
+              6,
+              1,
+              3
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 6,
+              "C": 3,
+              "D": 1
+            },
+            "optionsDigest": "900811d62a691f609aa825b63be703b9325d7240dbb2fb11f053a7e3f2a789b7"
+          },
+          "previousConsequenceDirections": {
+            "A": "教師能照顧自己，不要同事家人再多忙一份。",
+            "B": "不再把每天能到當常態，未來合作另邀。",
+            "C": "若可行才另約，不能先讓學生站著等。",
+            "D": "承諾可有限完成，不自動變他日後都要加帶。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -111,7 +185,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b184ad4a5a8b69add4e4a9f78ea502bf63793f56cfa1595560812e4c830d76a1",
+    "draftSha256": "11bc1a44a87d5d4117b49b98e0d91b223387ecd73df0829696f52ada9e016758",
     "seedAssignmentVersion": 1
   }
 }

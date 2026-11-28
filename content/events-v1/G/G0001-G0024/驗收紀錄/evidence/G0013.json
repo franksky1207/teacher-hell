@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "7c9d4e0191766991537598ba40595c3a5aacc1cfb178c600d69be2661f23b761",
-      "checkedAt": "2026-11-27T03:20:44.954Z",
+      "sourceVersion": "dcd4f5fd0b03219b020db00c92d30204dc038eff3aa3078791d32c3142b72136",
+      "checkedAt": "2026-11-28T12:55:13.487Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -37,9 +37,9 @@
           },
           {
             "id": 3,
-            "text": "問過發起者後，改做一張全班的感謝卡。",
-            "action": "導師已經發起者同意改為一張全班合謝卡。",
-            "tradeoff": "避免漏名，但個別貢獻較模糊。"
+            "text": "先問發起者願不願意，改做一張全班的感謝卡。",
+            "action": "導師已向發起者提出改作全班合謝卡的方案，待本人同意後再執行。",
+            "tradeoff": "若同意可避免漏名，但個別貢獻較模糊且須等本人點頭。"
           },
           {
             "id": 4,
@@ -68,35 +68,108 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 4241216543
+          "seed": 782352831
         },
         "selectedIds": [
-          5,
-          3,
-          1
+          4,
+          2,
+          6
         ],
         "finalChoiceMap": {
-          "A": "emotional",
-          "B": 1,
-          "C": 3,
-          "D": 5
+          "A": 4,
+          "B": "emotional",
+          "C": 6,
+          "D": 2
         },
-        "optionsDigest": "ec1580d2077a68a3831ddde45878da70e96c1d5a4793e20dc75da95e02f58670"
+        "optionsDigest": "40334e0b9c6a6f5ca668018d00a9bc250522338d532602ec20827d4f4c1a9ad0"
       },
       "consequenceDirections": {
-        "A": "學生可能敢向同學開口；不能保證對方立即原諒。",
-        "B": "本人可能欣慰或嫌補救刻意；後續仍需開放更正。",
-        "C": "大家可共同收下，原本獲個別感謝者可能失落。",
-        "D": "感謝回到互動，學生可能願意自主補謝；形式不再整齊。"
+        "A": "先止住混亂核對換班表，原本的熱鬧氣氛會被打斷。",
+        "B": "學生可能敢向同學開口；不能保證對方立即原諒。",
+        "C": "已貼出的不撤回以保善意，但此次遺漏仍須向當事人道歉。",
+        "D": "保留同儕自治修正名單，補漏需要時間且可能仍有疏漏。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:20:44.954Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord3錯字及將徵詢寫成「已經發起者同意」，改為提出方案待本人同意後執行，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "私下向漏掉的人補說謝謝，講清楚換班沒記到。",
+                "action": "導師已先向漏列者個別補謝，說明換班資訊。",
+                "tradeoff": "即時承認貢獻，但可能還有其他漏列。"
+              },
+              {
+                "id": 2,
+                "text": "讓同學自願回報漏列，由發起者修正名單。",
+                "action": "導師已提供自願更正窗口，由學生自行修訂貼紙名單。",
+                "tradeoff": "保留自治，但補漏需要時間。"
+              },
+              {
+                "id": 3,
+                "text": "問過發起者後，改做一張全班的感謝卡。",
+                "action": "導師已經發起者同意改為一張全班合謝卡。",
+                "tradeoff": "避免漏名，但個別貢獻較模糊。"
+              },
+              {
+                "id": 4,
+                "text": "先停發新貼紙，找換班的同學核對。",
+                "action": "導師已暫停新貼紙發放，先與換班經手人核對。",
+                "tradeoff": "資料較完整，但熱鬧被打斷。"
+              },
+              {
+                "id": 5,
+                "text": "請學生直接向幫忙的人道謝，不再照表發貼紙。",
+                "action": "導師已邀學生用口頭向實際幫忙者道謝，不再依表發物。",
+                "tradeoff": "謝意直接，但害羞者可能不自在。"
+              },
+              {
+                "id": 6,
+                "text": "已貼的不撤，在值日交接補記換班資訊。",
+                "action": "導師已保留既有貼紙，另在值日交接加換班備註。",
+                "tradeoff": "不撤回謝意，但此次遺漏仍須道歉。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "「我也很想每人一張就算了。」先陪他練好怎麼補上那句謝謝。",
+              "action": "導師已坦白自己很想一張全班都有就結案，先陪他把漏謝那句話練好。",
+              "tradeoff": "回應挫折，但教師多花陪伴時間。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 4241216543
+            },
+            "selectedIds": [
+              5,
+              3,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 1,
+              "C": 3,
+              "D": 5
+            },
+            "optionsDigest": "ec1580d2077a68a3831ddde45878da70e96c1d5a4793e20dc75da95e02f58670"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生可能敢向同學開口；不能保證對方立即原諒。",
+            "B": "本人可能欣慰或嫌補救刻意；後續仍需開放更正。",
+            "C": "大家可共同收下，原本獲個別感謝者可能失落。",
+            "D": "感謝回到互動，學生可能願意自主補謝；形式不再整齊。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -117,7 +190,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7c9d4e0191766991537598ba40595c3a5aacc1cfb178c600d69be2661f23b761",
+    "draftSha256": "dcd4f5fd0b03219b020db00c92d30204dc038eff3aa3078791d32c3142b72136",
     "seedAssignmentVersion": 1
   }
 }

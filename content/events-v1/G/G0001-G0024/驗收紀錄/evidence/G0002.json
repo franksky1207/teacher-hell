@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "e9a150c5e6063f68a4532d3466cec9ec31d8c500d6064f4e7eb3ebf837bc0071",
-      "checkedAt": "2026-11-27T03:20:44.939Z",
+      "sourceVersion": "a64ad15951faadc900250782bcf97ebf970d8f2dce56d0444cde41be269ae67d",
+      "checkedAt": "2026-11-28T12:55:13.439Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -43,9 +43,9 @@
           },
           {
             "id": 4,
-            "text": "雙方都願意的話，約個讓孩子一起談的時間。",
-            "action": "導師已徵得雙方同意，安排一次有孩子參與的親師短談。",
-            "tradeoff": "避免代言，但協調時段較難。"
+            "text": "問家長和孩子願不願意一起談，可以的話再約時間。",
+            "action": "導師已向家長與孩子提出讓孩子參與的親師短談邀約，待雙方確認意願與時段後再約。",
+            "tradeoff": "避免代言，但須等雙方回覆且協調時段較難。"
           },
           {
             "id": 5,
@@ -68,35 +68,108 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 4153561277
+          "seed": 540999331
         },
         "selectedIds": [
-          3,
           4,
+          6,
           5
         ],
         "finalChoiceMap": {
           "A": 4,
-          "B": "emotional",
-          "C": 3,
-          "D": 5
+          "B": 6,
+          "C": 5,
+          "D": "emotional"
         },
-        "optionsDigest": "6de2bdca172414605e1328d4786e2ef246637e9c591aab7d45e2d99133c90942"
+        "optionsDigest": "2a7830a6be6acfa7f3ffb8f01b2e3f7b6cc8a201056f81b5e3ea9876c8aa4d15"
       },
       "consequenceDirections": {
-        "A": "孩子可當面說明目的，家長可能放鬆或堅持；會談占用時間。",
-        "B": "孩子可能獲得聽眾，家長重看探索價值；導師仍需回應工作量。",
-        "C": "重複練習負擔具體化，家長可能改判；仍需後續協商。",
-        "D": "兩本用途變清楚，孩子可能較安心；家長仍可能質疑重複時間。"
+        "A": "雙方若同意與會可當面說明，也可能因時段不合改用書面溝通。",
+        "B": "減量想法送交科任評估，結果未必如家長所願。",
+        "C": "兩本用途變清楚，孩子可能較安心；家長仍可能質疑重複時間。",
+        "D": "孩子可能獲得聽眾，家長重看探索價值；導師仍需回應工作量。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:20:44.938Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord4將未確認意願的親師短談寫成已徵得同意並排定，改為提出邀約待雙方確認，並依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "問科任老師，為什麼需要交標準步驟。",
+                "action": "導師已先向科任詢問標準步驟的評量目的。",
+                "tradeoff": "釐清要求，但孩子須等待回覆。"
+              },
+              {
+                "id": 2,
+                "text": "請孩子自己挑一題，整理兩種解法的差別，再轉給科任。",
+                "action": "導師已請孩子自願挑一題整理兩法差異，再代轉科任。",
+                "tradeoff": "保留學生主導，但整理也增加工作。"
+              },
+              {
+                "id": 3,
+                "text": "和家長說好今晚不加題，先記兩本各花多久。",
+                "action": "導師已和家長約定今晚只記錄實際用時，不再加練。",
+                "tradeoff": "可看負荷，但一天資料未必代表平常。"
+              },
+              {
+                "id": 4,
+                "text": "雙方都願意的話，約個讓孩子一起談的時間。",
+                "action": "導師已徵得雙方同意，安排一次有孩子參與的親師短談。",
+                "tradeoff": "避免代言，但協調時段較難。"
+              },
+              {
+                "id": 5,
+                "text": "教孩子把要交的作業和自己試算的內容分開放。",
+                "action": "導師已提供本科要求與自選探索分開收納的做法。",
+                "tradeoff": "減少混淆，但未減少總題量。"
+              },
+              {
+                "id": 6,
+                "text": "幫家長向科任提出減量試行的想法，由科任決定。",
+                "action": "導師已協助家長提出可試行的減量申請，交科任決定。",
+                "tradeoff": "直接處理負荷，但可能未被接受。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "「兩本看得我也頭痛，你先教我這個箭頭在幹嘛。」",
+              "action": "導師已坦白自己看到兩本也頭痛，先請孩子教你那個箭頭。",
+              "tradeoff": "拉近距離，但暫緩家長要的快速處方。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 4153561277
+            },
+            "selectedIds": [
+              3,
+              4,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": 4,
+              "B": "emotional",
+              "C": 3,
+              "D": 5
+            },
+            "optionsDigest": "6de2bdca172414605e1328d4786e2ef246637e9c591aab7d45e2d99133c90942"
+          },
+          "previousConsequenceDirections": {
+            "A": "孩子可當面說明目的，家長可能放鬆或堅持；會談占用時間。",
+            "B": "孩子可能獲得聽眾，家長重看探索價值；導師仍需回應工作量。",
+            "C": "重複練習負擔具體化，家長可能改判；仍需後續協商。",
+            "D": "兩本用途變清楚，孩子可能較安心；家長仍可能質疑重複時間。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -117,7 +190,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e9a150c5e6063f68a4532d3466cec9ec31d8c500d6064f4e7eb3ebf837bc0071",
+    "draftSha256": "a64ad15951faadc900250782bcf97ebf970d8f2dce56d0444cde41be269ae67d",
     "seedAssignmentVersion": 1
   }
 }

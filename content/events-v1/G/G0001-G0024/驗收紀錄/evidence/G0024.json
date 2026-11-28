@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "61b7dbbdf5f48b489b9bedf4f35eef325fcb1ebb9348041a017f1b0ce2a046c4",
-      "checkedAt": "2026-11-27T03:20:44.969Z",
+      "sourceVersion": "7c39d2b147d204698868bd12e899d5d62a672624bdb32f3afdb5e114c2a0e0dd",
+      "checkedAt": "2026-11-28T12:55:13.517Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -61,42 +61,115 @@
           }
         ],
         "emotionalCandidate": {
-          "text": "承認自己也貪快收過同學代寫的內容，現在一起停掉這種做法。",
-          "action": "導師已坦承自己也貪快收過同學代寫，現在一起把做法停下。",
-          "tradeoff": "承擔共同疏忽，但影響教師面子。"
+          "text": "坦白自己剛才差點也為了省事直接收下這張表，先當面退回這欄、讓本人自己寫。",
+          "action": "導師已坦言自己差點也圖快收件，當場先把代填欄退回作廢，改請本人自行填寫。",
+          "tradeoff": "守住本人自述權並承認一時圖快，但當下氣氛較僵且需多等一次交件。"
         },
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 539406174
+          "seed": 2068027029
         },
         "selectedIds": [
+          4,
           2,
-          1,
-          3
+          5
         ],
         "finalChoiceMap": {
-          "A": "emotional",
-          "B": 3,
-          "C": 1,
-          "D": 2
+          "A": 2,
+          "B": 4,
+          "C": "emotional",
+          "D": 5
         },
-        "optionsDigest": "6609cc9779eeb481c3acb1d6c08b079359c9bf56d43b2ecdb4d9b51806fa1bbc"
+        "optionsDigest": "ce1f8e81bb84ad53bad01a633fdf3c12bcc51672c15178221736f8d65a83c58d"
       },
       "consequenceDirections": {
-        "A": "學生可能不再獨背責任；導師需落實新交接方式。",
-        "B": "隱私較可控；行政交接需確認。",
-        "C": "代填者可能理解，當事人仍可能介意；修復不能強求。",
-        "D": "本人可直接陳述；同學不再需要猜理由。"
+        "A": "本人可直接陳述；同學不再需要猜理由。",
+        "B": "責任回到代填者說明，但兩人關係可能一時尷尬。",
+        "C": "未確認文字當場作廢、由本人重寫，代填者可能尷尬而導師氣氛也較緊。",
+        "D": "日後可查代辦範圍，教師需製作與說明小卡。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "reviewer": "Codex／B4定向修正與語意複核",
       "languageRevision": {
         "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
         "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
         "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
         "reviewedAt": "2026-11-27T03:20:44.968Z"
-      }
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：移除emotional虛構的「以前也貪快收過同學代寫」前史，改為坦言當下差點圖快收件並當場退回代填欄，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "分開聊清楚，可以幫送，但不能替人寫理由。",
+                "action": "導師已分別短談，明訂代送可做、代填不可做。",
+                "tradeoff": "界線清楚，但需兩段時間。"
+              },
+              {
+                "id": 2,
+                "text": "陪本人用正式請假方式辦一次，只說必要的資料。",
+                "action": "導師已陪本人走一次最少揭露的正式請假入口。",
+                "tradeoff": "保留自主，但占用導師時間。"
+              },
+              {
+                "id": 3,
+                "text": "理由由本人私下填好確認，送表的人只送封好的表單。",
+                "action": "導師已把紙本理由欄改交由本人私下確認，搬運者只送封件。",
+                "tradeoff": "降低接觸，但要調整流程。"
+              },
+              {
+                "id": 4,
+                "text": "請代填者向本人說明、收回猜測，不要求對方原諒。",
+                "action": "導師已請代填者向本人說明並收回推測，不要求對方原諒。",
+                "tradeoff": "責任具體，但關係可能尷尬。"
+              },
+              {
+                "id": 5,
+                "text": "給一張寫清楚哪些能代辦的小卡，讓學生自願使用。",
+                "action": "導師已提供可自願使用的代辦範圍小卡。",
+                "tradeoff": "日後可查，但需製作及說明。"
+              },
+              {
+                "id": 6,
+                "text": "私下問代填者，自己的照顧負擔需不需要學校幫忙。",
+                "action": "導師已私下詢問代填者自己的照顧負荷是否需校內支持。",
+                "tradeoff": "照顧起因，但容易被誤讀成免責。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "承認自己也貪快收過同學代寫的內容，現在一起停掉這種做法。",
+              "action": "導師已坦承自己也貪快收過同學代寫，現在一起把做法停下。",
+              "tradeoff": "承擔共同疏忽，但影響教師面子。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 539406174
+            },
+            "selectedIds": [
+              2,
+              1,
+              3
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 3,
+              "C": 1,
+              "D": 2
+            },
+            "optionsDigest": "6609cc9779eeb481c3acb1d6c08b079359c9bf56d43b2ecdb4d9b51806fa1bbc"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生可能不再獨背責任；導師需落實新交接方式。",
+            "B": "隱私較可控；行政交接需確認。",
+            "C": "代填者可能理解，當事人仍可能介意；修復不能強求。",
+            "D": "本人可直接陳述；同學不再需要猜理由。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -117,7 +190,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "61b7dbbdf5f48b489b9bedf4f35eef325fcb1ebb9348041a017f1b0ce2a046c4",
+    "draftSha256": "7c39d2b147d204698868bd12e899d5d62a672624bdb32f3afdb5e114c2a0e0dd",
     "seedAssignmentVersion": 1
   }
 }

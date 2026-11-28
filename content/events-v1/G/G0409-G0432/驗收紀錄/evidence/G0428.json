@@ -20,8 +20,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "6658497c1340ee36522bd4acab0cdabfc04d709aae0a3916c1c2bda300cbbf2d",
-      "checkedAt": "2026-11-27T06:41:18.534Z",
+      "sourceVersion": "1dc8063081a81370182cfd9f5c961d773fc1a662a75600fdd0f7214f90575f42",
+      "checkedAt": "2026-11-28T13:28:28.137Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -69,29 +69,103 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 3380685976
+          "seed": 3699730410
         },
         "selectedIds": [
-          6,
-          2,
-          1
+          4,
+          5,
+          3
         ],
         "finalChoiceMap": {
-          "A": 2,
-          "B": 6,
-          "C": 1,
-          "D": "emotional"
+          "A": 3,
+          "B": 5,
+          "C": "emotional",
+          "D": 4
         },
-        "optionsDigest": "d7a016d7d05aa0af0615d4bcca953997816a308586bf319dfad9397b8b26ba70"
+        "optionsDigest": "72e96016d330f538cc144db29356ecaf3b8746867cd7e8af8c3d86e30f1469f9"
       },
       "consequenceDirections": {
-        "A": "新牌子會呈現不同選擇，不再整桌強迫一致。",
-        "B": "看校動線可能更動，班級仍要處理不願被影射者的需求。",
-        "C": "苗仍由原約定方式照顧，展示是否重開另行決定。",
-        "D": "教師的個人盆栽可能長得普通，與學生那批互不綁定"
+        "A": "合寫只談植物的對外介紹可保留展示，文字須重核且原誤認須更正。",
+        "B": "讓學生決定是否取下牌子能尊重作者，空白處不補綽號且對外更正照辦。",
+        "C": "教師的個人盆栽可能長得普通，與學生那批互不綁定；先前向訪客洩漏綽號的不當指認仍須由承辦與教師完成更正，不能靠買新盆栽結案。",
+        "D": "取消所有綽號改標植物與照料方式最清楚，原洩漏問題仍由承辦處理。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:28:28.132Z",
+          "reason": "B4定向修正：明確E自費買自有盆栽雖有私人成本，但不能取代對訪客洩漏學生綽號之必要更正，各分支方向均保留不當指認更正責任，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "暫停這桌對外展示，盆栽留在原本准許的班級位置。",
+                "action": "導師已暫停這桌對外展示，盆栽留在原本准許的班級位置。",
+                "tradeoff": "保住栽種活動，也少了讓來客看見的機會"
+              },
+              {
+                "id": 2,
+                "text": "讓相關本人選不指認人的新名，沒同意的只標植物名稱。",
+                "action": "導師已讓相關本人選不指認人的新名，沒同意的只標植物名稱。",
+                "tradeoff": "可保留部分創意，也不能保證每個人想改名"
+              },
+              {
+                "id": 3,
+                "text": "和學生合寫只談植物的介紹，再請承辦確認對外版本。",
+                "action": "導師已和學生合寫只談植物的介紹，再請承辦確認對外版本。",
+                "tradeoff": "仍能展示，但文字要重新核對"
+              },
+              {
+                "id": 4,
+                "text": "取消所有綽號，改標照料方式與植物種類。",
+                "action": "導師已取消所有綽號，改標照料方式與植物種類。",
+                "tradeoff": "資訊清楚，也失去原本的班內笑點"
+              },
+              {
+                "id": 5,
+                "text": "讓學生決定要不要取下自己做的牌，空白處不由我補綽號。",
+                "action": "導師已讓學生決定要不要取下自己做的牌，空白處不由我補綽號。",
+                "tradeoff": "尊重作者，展示可能變得零落"
+              },
+              {
+                "id": 6,
+                "text": "請負責看校的人以後不在這桌停留，保留班內原先同意的使用。",
+                "action": "導師已請負責看校的人以後不在這桌停留，保留班內原先同意的使用。",
+                "tradeoff": "不必把所有班內創意搬到外面，也需承辦配合"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我也想種，自己買一盆放在准許的位置，名字只叫「盆栽」。",
+              "action": "導師已以私人預算購入安全適合的自有盆栽，先確認校內擺放規定，自行照料、不借學生外號作介紹。",
+              "tradeoff": "自己照顧和付錢，也不能要學生家庭再供苗"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3380685976
+            },
+            "selectedIds": [
+              6,
+              2,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": 2,
+              "B": 6,
+              "C": 1,
+              "D": "emotional"
+            },
+            "optionsDigest": "d7a016d7d05aa0af0615d4bcca953997816a308586bf319dfad9397b8b26ba70"
+          },
+          "previousConsequenceDirections": {
+            "A": "新牌子會呈現不同選擇，不再整桌強迫一致。",
+            "B": "看校動線可能更動，班級仍要處理不願被影射者的需求。",
+            "C": "苗仍由原約定方式照顧，展示是否重開另行決定。",
+            "D": "教師的個人盆栽可能長得普通，與學生那批互不綁定"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -112,7 +186,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6658497c1340ee36522bd4acab0cdabfc04d709aae0a3916c1c2bda300cbbf2d",
+    "draftSha256": "1dc8063081a81370182cfd9f5c961d773fc1a662a75600fdd0f7214f90575f42",
     "seedAssignmentVersion": 1
   }
 }

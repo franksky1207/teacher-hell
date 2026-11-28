@@ -19,8 +19,8 @@
   "stages": {
     "stage1": {
       "status": "passed",
-      "sourceVersion": "751771517e37e6bf88ed02922477c5e4f9aa282be95d713517ae28437945bd27",
-      "checkedAt": "2026-11-27T07:24:36.297Z",
+      "sourceVersion": "ee9d165b8330dbb971a8947ef43a885f613579019d8ee54566c5a48b6ff480cd",
+      "checkedAt": "2026-11-28T13:32:19.639Z",
       "ordinaryChoiceSelection": {
         "ordinaryCandidates": [
           {
@@ -55,9 +55,9 @@
           },
           {
             "id": 6,
-            "text": "今天不做非必要小組展示，各自收妥已有成果。",
-            "action": "導師已取消本次可自主取消的班務成果展示，請各人保存自己的成果。",
-            "tradeoff": "少了展示機會"
+            "text": "把今天必須完成的分工拆成各自認領、各自繳回，不強迫全組一起開口報告。",
+            "action": "導師已將今日班務分工拆為各自認領、各自繳交之項目，不強迫全組同聲報告，保留正常照看。",
+            "tradeoff": "不必硬逼整排開口；各做各的會少掉原本想練的團體默契。"
           }
         ],
         "emotionalCandidate": {
@@ -68,29 +68,103 @@
         "rng": {
           "algorithm": "mulberry32",
           "version": 1,
-          "seed": 229253057
+          "seed": 611505732
         },
         "selectedIds": [
-          6,
           1,
-          5
+          5,
+          2
         ],
         "finalChoiceMap": {
-          "A": 6,
+          "A": 2,
           "B": "emotional",
-          "C": 1,
-          "D": 5
+          "C": 5,
+          "D": 1
         },
-        "optionsDigest": "bd3d937d596787e380a451d8ec715e94ef82a2f7eb7b82655f3bac1ade6ec916"
+        "optionsDigest": "da50631f6c9ccea5a2edb7769c947b79073915c5ccaf39b4453f25a167e5214e"
       },
       "consequenceDirections": {
-        "A": "投入者可能失落，成品不因沉默就被沒收。",
+        "A": "改成不需交談的個別小份工作能推進班務，但少了合作練習。",
         "B": "情緒能有成人去處，學生仍不必為導師心情表態。",
-        "C": "沉默者可能另有理由，分工不一定依他期待。",
-        "D": "教師可能發現自己漏聽了重要資訊，仍須回應具體需求。"
+        "C": "教師可能發現自己漏聽了重要資訊，仍須回應具體需求。",
+        "D": "沉默者可能另有理由，分工不一定依他期待。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:32:19.635Z",
+          "reason": "B4定向修正：移除ord6未在開場建立的「非必要小組展示」，改為將今日班務分工拆為各自認領、各自繳交之項目，不強迫全組同聲報告，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "分別聽每個人今天願意負責哪一項，不讓他替全組回答。",
+                "action": "導師已逐人詢問本次班務工作意願，不以同排沉默視為共同拒絕。",
+                "tradeoff": "整理較慢"
+              },
+              {
+                "id": 2,
+                "text": "今天改成不需交談的個別小份工作。",
+                "action": "導師已把自身可決定的班務拆為可獨立完成的小份，不更動他科評量。",
+                "tradeoff": "少了合作練習"
+              },
+              {
+                "id": 3,
+                "text": "暫停本次可調整的共同評量，保留個人已完成部分。",
+                "action": "導師已暫停本人有權調整的本次團體回饋，記下個別已完成事實，不替他科改成績。",
+                "tradeoff": "不能立刻得出團體結果"
+              },
+              {
+                "id": 4,
+                "text": "先採他提出的當日換工，下一次安排另外談。",
+                "action": "導師已在必要限制內調整本日班務工作，未承諾永久組別或替其他人同意。",
+                "tradeoff": "今天可接上，長期問題仍在"
+              },
+              {
+                "id": 5,
+                "text": "邀他私下聽我說明重組依據，再由他指出不同意處。",
+                "action": "導師已向學生提出私下說明與聽取異議的短談邀請，未要求當下接受安排才可發言。",
+                "tradeoff": "另花工作時間"
+              },
+              {
+                "id": 6,
+                "text": "今天不做非必要小組展示，各自收妥已有成果。",
+                "action": "導師已取消本次可自主取消的班務成果展示，請各人保存自己的成果。",
+                "tradeoff": "少了展示機會"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我被這陣沉默刺到了，找同事說說自己的悶，不拉學生來哄我。",
+              "action": "導師已在雙方可用時間向適當同事談自身受挫感，不透露可識別學生私事、不要求站隊或代為處理。",
+              "tradeoff": "用掉自己的空檔，也可能沒人有空聽"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 229253057
+            },
+            "selectedIds": [
+              6,
+              1,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": 6,
+              "B": "emotional",
+              "C": 1,
+              "D": 5
+            },
+            "optionsDigest": "bd3d937d596787e380a451d8ec715e94ef82a2f7eb7b82655f3bac1ade6ec916"
+          },
+          "previousConsequenceDirections": {
+            "A": "投入者可能失落，成品不因沉默就被沒收。",
+            "B": "情緒能有成人去處，學生仍不必為導師心情表態。",
+            "C": "沉默者可能另有理由，分工不一定依他期待。",
+            "D": "教師可能發現自己漏聽了重要資訊，仍須回應具體需求。"
+          }
+        }
+      ]
     },
     "stage2": {
       "status": "not_started",
@@ -111,7 +185,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "751771517e37e6bf88ed02922477c5e4f9aa282be95d713517ae28437945bd27",
+    "draftSha256": "ee9d165b8330dbb971a8947ef43a885f613579019d8ee54566c5a48b6ff480cd",
     "seedAssignmentVersion": 1
   }
 }

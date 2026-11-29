@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-draft",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,67 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "draft",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生授權轉達陪讀需求，家長口頭同意今晚先談一題，尚未實際執行。",
+        "R2": "家長完成單題書面提問，教師約定回覆時間，問題尚未答覆。",
+        "R3": "學生同意向任課提出單一問題，課間初步約定，尚未查明學習困難原因。",
+        "R4": "親子當場協議今晚先處理一題，尚未實際完成；家長保留長期升學擔憂。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:5-4": "家長聽見孩子具體需求後停止當次對導師教學方式的指責，反感稍緩。",
+        "R2:guardian_a:8-1": "家長仍肯定導師能針對實際卡點回覆，對專業安排維持正面認可。",
+        "R2:guardian_a:5-4": "家長在被要求結束電話後仍附帶責難，當次對導師處理方式的不滿加深。",
+        "R3:guardian_a:5-4": "家長聽到具體可行的專業對口安排，對導師當次反感稍減。",
+        "R3:guardian_a:8-1": "家長明確認可導師將問題交給相關任課處理的專業做法。",
+        "R4:guardian_a:5-4": "家長當場撤回要求導師糾正孩子喜惡表達的責難，反感小幅下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

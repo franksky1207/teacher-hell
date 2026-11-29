@@ -12,6 +12,9 @@ const scope=flag('--scope','both'); // 'T', 'G', 'both'
 const output=flag('--output','work/second-round-audit.json');
 const strict=argv.includes('--strict');
 const maxExamples=80;
+// 本輪已完稿的G範圍只有B01～B06（G0001～G0144）；後續G0145～G1752仍是未配數值的草稿。
+const gReadyThrough=144;
+let unreadyG=0;
 const person=new Set(
   [...[1,2,3,4,6,7].flatMap(n=>[1,2,3,4].map(i=>n+'-'+i)),
    '8-3','8-4','9-3','9-4','11-1','11-2']
@@ -33,6 +36,8 @@ function walk(dir){
 if(scope==='both'||scope==='T')walk('content/events-v1/T');
 if(scope==='both'||scope==='G')walk('content/events-v1/G');
 function parseFile(file){
+ const currentId=path.basename(file,'.md');
+ if(currentId.startsWith('G')&&Number(currentId.slice(1))>gReadyThrough){unreadyG++;return}
  const text=fs.readFileSync(file,'utf8'),id=path.basename(file,'.md'),type=id[0];
  const four=(text.match(/本篇四碼\*\*：([^\n]+)/)||[])[1]?.match(/\d+-\d+/g)||[];
  if(four.length!==4||new Set(four).size!==4)fail(id,'metadata','invalid four codes '+JSON.stringify(four));
@@ -80,7 +85,7 @@ let changed=[],outOfScope=[],unreadableBaseline=[],numericDeltas=0;
 function normalizeOriginal(s){return s.replace(/(^- \*\*合法底層增減\*\*：)[^\r\n]*/gm,'$1__SECOND_ROUND_VALUE__');}
 try{
  const p=scope==='G'?'content/events-v1/G':scope==='T'?'content/events-v1/T':'content/events-v1';
- const raw=execFileSync('git',['diff','--name-only',baseline,'HEAD','--',p],{encoding:'utf8',maxBuffer:20*1024*1024});
+ const raw=execFileSync('git',['-c','core.quotePath=false','diff','--name-only',baseline,'HEAD','--',p],{encoding:'utf8',maxBuffer:20*1024*1024});
  changed=raw.trim().split('\n').filter(f=>/\/(?:T[1-6]-\d{3}|G\d{4})\.md$/.test(f));
  for(const file of changed){
    if(!fs.existsSync(file)){outOfScope.push({file,reason:'file removed'});continue}
@@ -97,7 +102,7 @@ try{
 }catch(error){fail('git','baseline','could not compare git baseline: '+String(error.message).slice(0,320))}
 for(const x of outOfScope)fail(x.file,'diff',x.reason);
 for(const x of unreadableBaseline)fail(x,'diff','baseline not found');
-const summary={baseline,scope,stories,results,personResults:people,modifiedStoryFiles:changed.length,changedNumericLines:numericDeltas,
+const summary={baseline,scope,stories,results,personResults:people,excludedUnfinishedG:unreadyG,gReadyThrough,modifiedStoryFiles:changed.length,changedNumericLines:numericDeltas,
  outOfScopeChanges:outOfScope.length,unreadableBaseline:unreadableBaseline.length,
  errors:problems.length,warnings:warnings.length,pass:problems.length===0};
 const report={summary,errors:problems,warnings:{total:warnings.length,examples:warnings.slice(0,maxExamples)},filesWithOutOfScopeChanges:outOfScope};

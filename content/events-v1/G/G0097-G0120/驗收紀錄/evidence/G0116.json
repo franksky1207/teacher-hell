@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -100,40 +100,56 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "807394dbd2280411df9b42ecf30b0a1090ecf9c2a1cb044871790a2f534bde0c",
+      "checkedAt": "2026-11-29T03:19:35.264Z",
       "resultCausality": {
         "R1": "家長撤回指定自己孩子代收衣物的要求，必要換衣協助由學校處理。",
-        "R2": "家長停止動員私人代收並改詢正式資源提供方式，校內備衣缺口尚待補足。",
+        "R2": "家長撤回由孩子私人代收的提案，改詢正式資源提供方式，校內備衣缺口尚待補足。",
         "R3": "家長明確取消指定孩子私人代收，導師接回必要聯絡，校方仍處理濕衣需求。",
         "R4": "家長明確撤回私人代收要求並詢問正式協助方式，沒有實際接受任何捐贈。"
       },
       "state58Combination": {
-        "R1": [
-          0,
-          -2,
-          1,
-          -1
-        ],
-        "R2": [
-          -2,
-          2,
-          -1,
-          -1
-        ],
-        "R3": [
-          -1,
-          1,
-          -2,
-          0
-        ],
-        "R4": [
-          -2,
-          -1,
-          2,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:guardian_a:12-3": "家長已親自取消對學校與孩子私下代收安排的介入要求。",
@@ -141,8 +157,8 @@
         "R3:guardian_a:12-3": "家長在被告知未授權後實際撤回對自己孩子的代收派工。",
         "R4:guardian_a:12-3": "家長親自停止要求孩子充當同學衣物收送者，決策介入強度下降。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -155,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "18fd496e2886422a21f0046b1827bbe9f0fa1605130af8176a269e361027f670",
+    "draftSha256": "807394dbd2280411df9b42ecf30b0a1090ecf9c2a1cb044871790a2f534bde0c",
     "seedAssignmentVersion": 1
   }
 }

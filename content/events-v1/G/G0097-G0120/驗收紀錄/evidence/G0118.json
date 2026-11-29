@@ -17,7 +17,7 @@
     "G07",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -102,9 +102,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "bf9fab41394f6f04f2061f4d5afe55449ba457b092c17d227038989210333ffc",
+      "checkedAt": "2026-11-29T03:19:35.265Z",
       "resultCausality": {
         "R1": "導師向值勤者說明綽號來源並承認未確認同意，值勤者完成現場紀錄。",
         "R2": "導師完成一段合法照看並交接，值勤者實際短暫休息，綽號問題仍需另處理。",
@@ -112,39 +112,55 @@
         "R4": "導師公開收回綽號使用而未公布個人家事，值勤者繼續看守通道並留意後續。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          1,
-          -2,
-          0
-        ],
-        "R2": [
-          -2,
-          -1,
-          2,
-          -1
-        ],
-        "R3": [
-          -2,
-          1,
-          0,
-          -1
-        ],
-        "R4": [
-          -1,
-          -2,
-          0,
-          1
-        ]
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:staff_a:12-4": "值勤職員對導師原使用稱呼的追問獲得實際答覆，當次要求解釋的需求降低。",
-        "R2:staff_a:11-3": "值勤職員在導師正式接手後得以暫停自己的額外照看投入，當次人力負擔減少。",
         "R3:staff_a:9-4": "值勤職員實際以校園通道安全為準提供現場證據，安全意識在行動中得到強化。",
-        "R4:staff_a:12-4": "值勤同事親見導師向原聽者承擔稱呼來源，對先前欠缺解釋的追問稍降。"
+        "R4:staff_a:12-4": "值勤同事親見導師向原聽者承擔稱呼來源，對先前欠缺解釋的追問稍降。",
+        "R2:staff_a:2-3": "值勤職員在導師合法接手後實際到旁邊喝水休息，稍後能回來核對交接，當次疲勞稍緩，不推定連日兼班已解決。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -157,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8738a58f9a0bf7ca9d4da996ee4aabb8194ada6996c6487bc5ffcffb2defb96f",
+    "draftSha256": "bf9fab41394f6f04f2061f4d5afe55449ba457b092c17d227038989210333ffc",
     "seedAssignmentVersion": 1
   }
 }

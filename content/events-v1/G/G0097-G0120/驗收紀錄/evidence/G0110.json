@@ -15,7 +15,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,9 +99,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "eb71daf3f07a8ab9d78d1c48cc7190428ba622f717ed55f3da43060be1aaa321",
+      "checkedAt": "2026-11-29T03:19:35.261Z",
       "resultCausality": {
         "R1": "學生接受等待正式安全確認且不私自尋人，導師未公開缺席者個資。",
         "R2": "學生暫回課業並保留報告新事實管道，未擅自查找或揭露缺席同學資訊。",
@@ -109,39 +109,55 @@
         "R4": "學生私下說明猶豫原因並提出日後以事實通報的方式，不擔任私下尋人角色。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          1,
-          -2,
-          0
-        ],
-        "R2": [
-          -2,
-          -1,
-          2,
-          -1
-        ],
-        "R3": [
-          -2,
-          1,
-          0,
-          -1
-        ],
-        "R4": [
-          -1,
-          -2,
-          0,
-          1
-        ]
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:10-2": "學生改由正式窗口等待必要進度，不再反覆催問尚未確認的結果。",
-        "R2:student_a:6-2": "學生停止跟隨旁人猜測失蹤原因，改用自己確認到的資訊處理不安。",
         "R3:student_a:10-2": "學生獲得合法確認進度後不再反覆要求導師立即答覆未知事項。",
-        "R4:student_a:6-2": "學生從顧忌同學叫他別多事，轉為表達願意獨立通報親眼事實，從眾傾向稍降。"
+        "R4:student_a:6-2": "學生從顧忌同學叫他別多事，轉為表達願意獨立通報親眼事實，從眾傾向稍降。",
+        "R2:student_a:6-2": "學生不再只因旁人叫他別多事就壓下所知，明說若想起同桌最後出現的親見事實仍會向成人報告，減少以同儕態度決定是否開口。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -154,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a774b3f974857ed12afb59599f243d07f5bb668cfc3a1bf08dfed80d3b068912",
+    "draftSha256": "eb71daf3f07a8ab9d78d1c48cc7190428ba622f717ed55f3da43060be1aaa321",
     "seedAssignmentVersion": 1
   }
 }

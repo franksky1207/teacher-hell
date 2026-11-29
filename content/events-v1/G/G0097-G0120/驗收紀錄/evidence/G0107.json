@@ -14,7 +14,7 @@
   "plannedTags": [
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -171,49 +171,65 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "58a3b0db71ca3f14ee46e709e1dc5a37fe1e659b0632adb130db7be0508e4529",
+      "checkedAt": "2026-11-29T03:19:35.258Z",
       "resultCausality": {
         "R1": "坐姿清潔納入可輪換分工，學生完成示範及局部清掃，未把餘活強塞他人。",
-        "R2": "導師實際檢視並指出未清範圍，學生自主調整夾具使用方法再清一次。",
+        "R2": "導師實際檢視並指出未清範圍，學生自主調整現有掃具的使用方法再清一次。",
         "R3": "全組自願分段試行並核對實際清掃範圍，值日生主動製作交接標記。",
         "R4": "學生自主訂出家用夾具借還與保管條件，實際試用待安全確認。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          -1,
-          -1,
-          1
-        ],
-        "R2": [
-          0,
-          -2,
-          1,
-          -1
-        ],
-        "R3": [
-          -2,
-          2,
-          -1,
-          -1
-        ],
-        "R4": [
-          -1,
-          1,
-          -2,
-          0
-        ]
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G036",
+          "values": [
+            0,
+            -2,
+            1,
+            -1
+          ],
+          "key": "0,-2,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:9-3": "值日生主動維持班務清掃並提出可輪替的工作方法，實際班務參與增加。",
-        "R2:student_a:3-4": "值日生自行修正清潔方法並驗證成果，對自身完成工作的判斷更有根據。",
+        "R2:student_a:3-4": "值日生聽取實際清掃成果後自行調整掃具方向、重試桌角清潔，將回饋用於改變原方法。",
         "R3:student_a:9-3": "值日生以實際記錄協助全組分工和交接，班務參與明確增加。",
         "R4:student_a:9-3": "值日生自願承擔清潔工具的借還安排，增加具體班務參與。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -226,7 +242,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2b77a320b524c3a8a300fee7bf84e82fd22e2694a53a020ac5de47e28cf9dfe9",
+    "draftSha256": "58a3b0db71ca3f14ee46e709e1dc5a37fe1e659b0632adb130db7be0508e4529",
     "seedAssignmentVersion": 1
   }
 }

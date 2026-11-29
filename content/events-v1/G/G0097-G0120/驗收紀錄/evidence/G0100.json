@@ -15,7 +15,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -243,9 +243,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "04a50c65c5e9eb9e4b31d1a12de11fbbc22fe7c1229b1f29686e75c9c34c69b5",
+      "checkedAt": "2026-11-29T03:19:35.252Z",
       "resultCausality": {
         "R1": "同事主動收棋並提出候選時段，雙方未完成約局；當下休息被保留。",
         "R2": "兩人按事先約定走幾手並準時停局，任課同事自行制止旁觀者代下。",
@@ -253,39 +253,55 @@
         "R4": "同事自行收棋後同意散步並提出未來短局意願；當日未進行棋局。"
       },
       "state58Combination": {
-        "R1": [
-          0,
-          -2,
-          1,
-          -1
-        ],
-        "R2": [
-          -2,
-          2,
-          -1,
-          -1
-        ],
-        "R3": [
-          -1,
-          1,
-          -2,
-          0
-        ],
-        "R4": [
-          -2,
-          -1,
-          2,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G045",
+          "values": [
+            1,
+            -2,
+            0,
+            -1
+          ],
+          "key": "1,-2,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher_a:6-3": "任課老師主動提出下一次可下棋的時段，展現與導師維持社交互動的意願。",
-        "R2:teacher_a:6-3": "同事主動維持與導師的雙人交流邊界，實際展現希望繼續共同活動的意願。",
-        "R3:teacher_a:4-3": "同事對自己示範能力得到一次實際使用與回饋，當次自我肯定有所提升。",
+        "R2:teacher_a:6-3": "同事當場主動問導師是否繼續對弈，並提出剩下的棋改天再下，維持兩人共同活動的社交邀請。",
+        "R3:teacher_a:4-3": "同事當面拒絕旁觀者改動自己的示範，要求由自己完整解說這個局面，當次更明確主張自主安排活動。",
         "R4:teacher_a:6-3": "任課老師自主接受非對戰的交流方式並再次提出以後的共同活動。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -298,7 +314,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "17522ebc135994ba93b312a5b48d318cadbef080606ed0b63a47a827d0279291",
+    "draftSha256": "04a50c65c5e9eb9e4b31d1a12de11fbbc22fe7c1229b1f29686e75c9c34c69b5",
     "seedAssignmentVersion": 1
   }
 }

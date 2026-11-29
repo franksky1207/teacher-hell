@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,9 +172,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "7b2558175264ebc49b8698a7104d5089ca3592ffdec1dd5e0164d30613dd4e70",
+      "checkedAt": "2026-11-29T03:19:35.264Z",
       "resultCausality": {
         "R1": "任課同事自行撰寫支援需求草稿，是否正式提交及獲核准仍待本人與權責方決定。",
         "R2": "同事自行指定下次會議發言與補充範圍，導師同意不代說未授權內容。",
@@ -182,39 +182,55 @@
         "R4": "經本人同意並核對用詞後補送會議重點，權責方尚未核准支援。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          0,
-          1,
-          -1
-        ],
-        "R2": [
-          -1,
-          -1,
-          -1,
-          1
-        ],
-        "R3": [
-          0,
-          -2,
-          1,
-          -1
-        ],
-        "R4": [
-          -2,
-          2,
-          -1,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher_a:4-4": "同事選擇自行說明困難而非等待他人認可的漂亮說法，對外在肯定的依賴略降。",
-        "R3:teacher_a:4-4": "同事實際選擇停止本次額外支援，不再靠持續留下維持被肯定的關係。",
-        "R2:teacher_a:11-3": "同事依共同約定實際準備下次會議的發言順序和補充範圍，願意投入自己的協商準備工作。",
-        "R4:teacher_a:8-2": "同事看見導師事前經其確認並依本人原意更正會議紀錄，對導師處理會議資訊的專業疑慮稍降。"
+        "R4:teacher_a:8-2": "同事看見導師事前經其確認並依本人原意更正會議紀錄，對導師處理會議資訊的專業疑慮稍降。",
+        "R2:teacher_a:4-4": "同事坦承原先怕全場安靜才讓導師接話，這次指定第一段由自己說並練習完整表達，減少依賴別人代言以取得肯定。",
+        "R3:teacher_a:11-3": "同事在導師接回照看後實際結束本次額外支援、按原安排返家，本段提供的人力投入減少；不推定他從此不願合作，也不把導師想證明關係的心理套給他。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -227,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "27e78b0abd7307e213a254b9068e4038ed8d0c7e81b58ae7f97ede6c9b54d23a",
+    "draftSha256": "7b2558175264ebc49b8698a7104d5089ca3592ffdec1dd5e0164d30613dd4e70",
     "seedAssignmentVersion": 1
   }
 }

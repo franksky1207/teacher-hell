@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,49 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "b50941ef6d5d0237328629651c8fac3fbf67f6c462123b2a839c528cbb26a647",
+      "checkedAt": "2026-11-29T03:19:35.265Z",
       "resultCausality": {
         "R1": "學生按原順序承接可行部分並開始事前溝通退出機制，未公開家庭事務。",
-        "R2": "導師完成當次短開場，學生自行完成收束及圖表；原班內分工未全面重排。",
+        "R2": "導師完成當次短開場，學生與原收尾組員各完成一部分並貼好圖表；原班內分工未全面重排。",
         "R3": "全組自願分擔開場與收束，學生主動完成收束並補一處圖表。",
         "R4": "學生自選合法替代形式並提交同等學習證據，依共同標準受評。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          2,
-          -1,
-          -1
-        ],
-        "R2": [
-          -1,
-          1,
-          -2,
-          0
-        ],
-        "R3": [
-          -2,
-          -1,
-          2,
-          -1
-        ],
-        "R4": [
-          -2,
-          1,
-          0,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:10-1": "學生實際接受導師保留分工及合法退出機制的處理立場。",
         "R2:student_a:10-1": "學生自願承接導師有限替補後的分工方式，具體支持這次可行安排。",
         "R3:student_a:10-1": "學生明確參與協商並支持分段分工後的導師安排。",
-        "R4:student_a:10-1": "學生實際配合導師提供的同等評量方式並完成交件。"
+        "R4:student_a:10-1": "學生完成同等替代形式後，主動詢問往後是否仍可使用這種安排，對導師開放同等學習形式的處理立場表達具體支持。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -227,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "00c943258057089977315186d2eb9d1147a4761f2efbdad0df10120288f4e182",
+    "draftSha256": "b50941ef6d5d0237328629651c8fac3fbf67f6c462123b2a839c528cbb26a647",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G02",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,9 +172,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "437b211bc7b4fd9344f39b9e263489a69cfc176ac7b6555d13c5b342cdddb575",
+      "checkedAt": "2026-11-29T03:19:35.250Z",
       "resultCausality": {
         "R1": "物資當日未公開擺放，學生自行保管並改以尊重接受者意願的方式考慮下次。",
         "R2": "受影響學生私下表達匿名需求，發起者停止公開分享角構想並主動詢問合法窗口。",
@@ -182,30 +182,46 @@
         "R4": "全班建立不追問餐食界線，發起者自行改提匿名合法捐贈方案，實際收受未定。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          -1,
-          -1,
-          1
-        ],
-        "R2": [
-          0,
-          -2,
-          1,
-          -1
-        ],
-        "R3": [
-          -2,
-          2,
-          -1,
-          -1
-        ],
-        "R4": [
-          -1,
-          1,
-          -2,
-          0
-        ]
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:9-3": "發起者仍主動整理物資並提出後續可行方式，班務參與行為實際延續。",
@@ -213,8 +229,8 @@
         "R4:student_a:9-3": "學生從倡議公開分享角改為提出可合規執行的匿名班務協助，仍有具體參與。",
         "R3:student_a:9-3": "學生依正式窗口條件主動檢視包裝與期限、撤回不合規品，持續實際參與班級餐食協助籌備。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -227,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1948bcd97f57048443dafd59c2d5cf868694c29e24e4fef5190573db667265cc",
+    "draftSha256": "437b211bc7b4fd9344f39b9e263489a69cfc176ac7b6555d13c5b342cdddb575",
     "seedAssignmentVersion": 1
   }
 }

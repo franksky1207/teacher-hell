@@ -15,7 +15,7 @@
     "G05",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -100,9 +100,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "c65754556f0621525bcb6a6c86067f67bd99002dbf88dae09c4bf63694ebcbac",
+      "checkedAt": "2026-11-29T03:19:35.259Z",
       "resultCausality": {
         "R1": "經學生同意向家人傳達短暫安靜需求，學生自行補充並照原核准方式返家。",
         "R2": "學生自願停止反覆傳訊並按約結束短談，依核准方式返家。",
@@ -110,39 +110,55 @@
         "R4": "學生自行利用正式可用的短等候位置並按時離開，未改核准離校方式。"
       },
       "state58Combination": {
-        "R1": [
-          0,
-          -2,
-          1,
-          -1
-        ],
-        "R2": [
-          -2,
-          2,
-          -1,
-          -1
-        ],
-        "R3": [
-          -1,
-          1,
-          -2,
-          0
-        ],
-        "R4": [
-          -2,
-          -1,
-          2,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:6-3": "學生親自向家人補充所需安靜安排，展現實際主動表達。",
-        "R2:student_a:4-2": "學生從焦躁反覆查看訊息轉為自行停止追問，當次衝動催促減弱。",
         "R3:student_a:9-2": "學生接受導師具體限時安排並按約改用其他求助方式，對可行安排配合增加。",
-        "R4:student_a:9-2": "學生按校內核准等候安排自主使用並準時離開，對具體時間規則的配合增加。"
+        "R4:student_a:9-2": "學生按校內核准等候安排自主使用並準時離開，對具體時間規則的配合增加。",
+        "R2:student_a:9-2": "學生主動將手機翻面、暫停追加訊息，並依與導師約好的終點結束談話及離校，當次對限時安排的配合增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -155,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ad601cb5a73688b40c8ffa996f15148402ffc91dfa808e8d1617f16feaf81e54",
+    "draftSha256": "c65754556f0621525bcb6a6c86067f67bd99002dbf88dae09c4bf63694ebcbac",
     "seedAssignmentVersion": 1
   }
 }

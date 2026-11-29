@@ -16,7 +16,7 @@
     "G05",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -174,9 +174,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "1581b7dc5abc6c936135c95bff777e070dd98f744bd25bdc30b1e09c6634190b",
+      "checkedAt": "2026-11-29T03:19:35.264Z",
       "resultCausality": {
         "R1": "學生取得校內借閱詢問進度並記下候補時程，實際供應尚待確認。",
         "R2": "透過合法遠端索引確認版本差異，學生自行撤回當次前往錯誤版本的打算。",
@@ -184,39 +184,55 @@
         "R4": "學生在核算交通與返家限制後自主選擇當天不去書店，未違反核准交通方式。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          -1,
-          -1,
-          1
-        ],
-        "R2": [
-          0,
-          -2,
-          1,
-          -1
-        ],
-        "R3": [
-          -2,
-          2,
-          -1,
-          -1
-        ],
-        "R4": [
-          -1,
-          1,
-          -2,
-          0
-        ]
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G036",
+          "values": [
+            0,
+            -2,
+            1,
+            -1
+          ],
+          "key": "0,-2,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:8-3": "學生停止把同學轉述當作可靠依據，開始依正式回覆判斷取得教材的機會。",
         "R2:student_a:8-3": "學生由未核實傳聞改以店家合法資料核對教材版本，資訊採信傾向趨於審慎。",
         "R3:student_a:3-2": "學生以自己實際解題成果重新判斷新增教材的急迫性，決策較有根據。",
-        "R4:student_a:3-2": "學生以可核對的成本與時間自行決定不前往，決策支持度有具體展現。"
+        "R4:student_a:3-2": "學生以車資、剩餘時間及已核對的返家條件自行比較去留，決定當天先返家，判斷建立在具體限制上。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -229,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "219e44c8abf11f73a21d8e0aca5ba970df1c080f5c874cefdd57fb1d959d8a76",
+    "draftSha256": "1581b7dc5abc6c936135c95bff777e070dd98f744bd25bdc30b1e09c6634190b",
     "seedAssignmentVersion": 1
   }
 }

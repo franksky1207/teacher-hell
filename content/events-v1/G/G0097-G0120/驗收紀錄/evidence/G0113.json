@@ -15,7 +15,7 @@
     "G01",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,9 +99,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "3971b56f3f138230b22e1e70d14ff27d8dac3f9af01c9614119e2b8f00add19a",
+      "checkedAt": "2026-11-29T03:19:35.263Z",
       "resultCausality": {
         "R1": "學生完成文字結構整理並自行辨識轉折，口頭展演方式尚待本人決定。",
         "R2": "學生自行選擇同等開放的補練時段並完成短練，私家事務未公開。",
@@ -109,39 +109,55 @@
         "R4": "學生自願與同意的搭檔私下練習並調整停頓，未公開私人家庭資訊。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          -2,
-          0,
-          1
-        ],
-        "R2": [
-          -2,
-          0,
-          1,
-          -1
-        ],
-        "R3": [
-          -1,
-          -1,
-          -1,
-          1
-        ],
-        "R4": [
-          0,
-          -2,
-          1,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G036",
+          "values": [
+            0,
+            -2,
+            1,
+            -1
+          ],
+          "key": "0,-2,1,-1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:9-2": "學生按已同意的先交文字結構安排實際完成初稿並準備後續修訂。",
         "R2:student_a:9-2": "學生實際參加同等補練安排且按時間完成，對具體學習安排的配合增加。",
-        "R3:student_a:3-3": "學生自主保留有特色的語速並修正清晰度，面對同儕注目的表達信心稍增。",
+        "R3:student_a:3-3": "學生根據示範自己辨認關鍵詞與換氣位置，實際重念並修正一處發音，把修改決定落實成可聽見的結果。",
         "R4:student_a:9-2": "學生自行依已同意的搭檔方式完成練習，對協商後學習安排的配合增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -154,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6c962a4de51eccf25d37059bd819ef2efc42feddd144872e5e72d1960fe326cb",
+    "draftSha256": "3971b56f3f138230b22e1e70d14ff27d8dac3f9af01c9614119e2b8f00add19a",
     "seedAssignmentVersion": 1
   }
 }

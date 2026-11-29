@@ -15,7 +15,7 @@
     "G01",
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,9 +99,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "1409db9d26dfa6b8de3c5b1e66501dd06c09bae472e959d847d4bfba7fb56331",
+      "checkedAt": "2026-11-29T03:19:35.248Z",
       "resultCausality": {
         "R1": "補做時間實際提供且學生完成作答；人際衝突及課堂言語界線留待另談。",
         "R2": "導師向當事學生說明離座處置及後續界線，對方先接受回班安排，未迫使另一人和解。",
@@ -109,39 +109,55 @@
         "R4": "導師撤回以粉筆施壓的姿態，學生自行領取後開始補算，未強迫道歉。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          -2,
-          0,
-          1
-        ],
-        "R2": [
-          -2,
-          0,
-          1,
-          -1
-        ],
-        "R3": [
-          -1,
-          -1,
-          -1,
-          1
-        ],
-        "R4": [
-          0,
-          -2,
-          1,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G036",
+          "values": [
+            0,
+            -2,
+            1,
+            -1
+          ],
+          "key": "0,-2,1,-1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:12-4": "導師明確回答原離座與補做安排的範圍，學生當下不再追問是否以道歉交換回班。",
         "R2:student_a:12-4": "學生對既有處置的質問獲得逐項解釋，當次正式要求說明的強度降低。",
         "R3:student_a:3-2": "學生在不再公開曝光的條件下自行訂正並交件，對學習處置的判斷較穩定。",
-        "R4:student_a:4-2": "學生從持續對抗轉為自行拿筆作答，當次以反抗維持姿態的強度稍減。"
+        "R4:student_a:2-1": "學生由拒寫與頂嘴轉為自行拿筆補算、不再敲粉筆，當次外顯怒氣與對抗稍退；不推定已與同學和好。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -154,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8ce539af04bfabfa9f4875ac800667ebb7d87a39fbab781760b1635e4528ab83",
+    "draftSha256": "1409db9d26dfa6b8de3c5b1e66501dd06c09bae472e959d847d4bfba7fb56331",
     "seedAssignmentVersion": 1
   }
 }

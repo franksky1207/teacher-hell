@@ -15,7 +15,7 @@
     "G01",
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,9 +99,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "d2c222d67fc154321443c5f42590c0278d8732efb50bd740f612f19bbd2942c9",
+      "checkedAt": "2026-11-29T03:19:35.262Z",
       "resultCausality": {
         "R1": "下一次本科按新收束點準時結束，學生按時休息，部分內容未講。",
         "R2": "導師保留辯題、刪除原拖堂的長收尾，學生按時離開並提出具體感受。",
@@ -109,30 +109,46 @@
         "R4": "學生自願一次性提醒，導師依提醒準時收束並保留教師守時責任。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          -1,
-          2,
-          -1
-        ],
-        "R2": [
-          -2,
-          1,
-          0,
-          -1
-        ],
-        "R3": [
-          -1,
-          -2,
-          0,
-          1
-        ],
-        "R4": [
-          -2,
-          0,
-          1,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:5-4": "學生實際看見導師修正拖堂習慣，對導師的當次不滿稍降。",
@@ -140,8 +156,8 @@
         "R3:student_a:8-2": "學生看見教師實際聽取並區分具體教學批評，對導師專業回應的疑慮稍降。",
         "R4:student_a:5-4": "學生親見導師按自願提醒停止拖堂，對教師不滿下降。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -154,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b177f2e5c38373d0f6587193ed9279340c5489efad87016d8996310ac3df218f",
+    "draftSha256": "d2c222d67fc154321443c5f42590c0278d8732efb50bd740f612f19bbd2942c9",
     "seedAssignmentVersion": 1
   }
 }

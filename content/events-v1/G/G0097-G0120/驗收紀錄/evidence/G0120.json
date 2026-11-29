@@ -15,7 +15,7 @@
     "G01",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,9 +173,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "569b63614bd32844673bc0c0da7a75da804bc7cf07ce6ee9efaf25a999141c3e",
+      "checkedAt": "2026-11-29T03:19:35.266Z",
       "resultCausality": {
         "R1": "學生自願選用合法材料局部補強、保留原設計與名字，作品仍有待修部分。",
         "R2": "學生同意測試後發現操作盲點並自行修正說明，作品外觀與名字保留。",
@@ -183,39 +183,55 @@
         "R4": "全班獲等值可及材料修正機會，學生以原紙盒完成局部功能修正並保留署名。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          1,
-          0,
-          -1
-        ],
-        "R2": [
-          -1,
-          -2,
-          0,
-          1
-        ],
-        "R3": [
-          -2,
-          0,
-          1,
-          -1
-        ],
-        "R4": [
-          -1,
-          -1,
-          -1,
-          1
-        ]
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:5-3": "學生在導師尊重其原設計與自願修正權後，對教師行事原則的敬重略增。",
         "R2:student_a:1-1": "學生親自承擔模型操作說明不足的補修責任，完成可觀察的修正。",
         "R3:student_a:5-3": "學生親見教師一視同仁按功能評量、不以材料價格下判斷，對教師公平原則的尊重增加。",
-        "R4:student_a:7-3": "學生將現有可取得的材料重新有效配置於修正步驟，實際運用有限資源。"
+        "R4:student_a:4-3": "面對同學建議更換材料，學生仍明確選擇以原紙盒完成自己的設計並保留作品名，當次自主決定作品方向的主張更清楚。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -228,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e8936890b4c88838fbb073bd217172714562de758764c207f8833eb4b5d5ff30",
+    "draftSha256": "569b63614bd32844673bc0c0da7a75da804bc7cf07ce6ee9efaf25a999141c3e",
     "seedAssignmentVersion": 1
   }
 }

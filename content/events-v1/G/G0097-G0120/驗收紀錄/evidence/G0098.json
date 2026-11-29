@@ -15,7 +15,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -100,9 +100,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "f9a258ec06c11f06aeb6ec14a572b3e257a52246440d7d73cb8b7b8b70007f75",
+      "checkedAt": "2026-11-29T03:19:35.250Z",
       "resultCausality": {
         "R1": "經權責同意刪除非必要站點，支援同事按新路線接待，學生不再站梯間。",
         "R2": "支援同事接手合法定點導覽，學生退回班級，講解內容略縮短。",
@@ -110,30 +110,46 @@
         "R4": "第二組按安全條件延後移動，成人重新分配引導工作並記錄延誤。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          0,
-          1,
-          -1
-        ],
-        "R2": [
-          -1,
-          -1,
-          -1,
-          1
-        ],
-        "R3": [
-          0,
-          -2,
-          1,
-          -1
-        ],
-        "R4": [
-          -2,
-          2,
-          -1,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:staff_a:9-4": "同事親自依安全權責執行縮短路線且阻止訪客自行上樓，對安全程序的實際遵循加強。",
@@ -141,8 +157,8 @@
         "R3:staff_a:8-2": "同事看到導師承認錯誤並落實修正動線，對此次安排能力的疑慮稍降。",
         "R4:staff_a:9-4": "同事拒絕因行程壓力重啟不安全指路，遵循安全通行判斷。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -155,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6ad99c96b6aac15cb642486be617f53ba05a5c60b313b162b0317156049c1576",
+    "draftSha256": "f9a258ec06c11f06aeb6ec14a572b3e257a52246440d7d73cb8b7b8b70007f75",
     "seedAssignmentVersion": 1
   }
 }

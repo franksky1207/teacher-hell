@@ -15,7 +15,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,49 +173,65 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "2b4267f80f002c3a684c5c607618a1b7e4746cc1df790d4bb578d36fb9b3d93e",
+      "checkedAt": "2026-11-29T03:19:35.257Z",
       "resultCausality": {
         "R1": "當次必要交接已完成，同事自行記下舞步，未使他人繼續等候。",
         "R2": "本次照原時點交接，任課同事提出後續提早整理與協商交件的方案。",
-        "R3": "同事自行完成原批改交接並留存音樂資料；放學後約練尚未定案。",
+        "R3": "同事自行完成原批改交接並留存音樂資料；雙方已約妥自願的放學後練舞時段，尚未實際練習。",
         "R4": "同事自願短暫安靜坐下後按時完成交接，當次練舞中止。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          -2,
-          0,
-          1
-        ],
-        "R2": [
-          -2,
-          0,
-          1,
-          -1
-        ],
-        "R3": [
-          -1,
-          -1,
-          -1,
-          1
-        ],
-        "R4": [
-          0,
-          -2,
-          1,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G036",
+          "values": [
+            0,
+            -2,
+            1,
+            -1
+          ],
+          "key": "0,-2,1,-1"
+        }
       },
       "nonZeroDeltaReasons": {
-        "R4:teacher_a:2-4": "同事在興致正高時自主停止活動並完成交接，實際展現當次自我調節。",
+        "R4:teacher_a:2-4": "同事自願安靜坐兩分鐘後笑著說比硬練舒服，在沒有延誤交接的短休息中獲得具體愉快感受。",
         "R1:teacher_a:11-1": "同事已完成當次必要的批改資料交接，手上原待完成的工作量因此實際減少。",
-        "R2:teacher_a:2-4": "同事從只想延續練舞興致轉為自行提出可行的交件準備與時段協商，當次對自我節奏的調節增加。",
-        "R3:teacher_a:11-1": "同事主動完成當次待交批改資料，確實減少未完成的工作任務。"
+        "R3:teacher_a:11-1": "同事主動完成當次待交批改資料，確實減少未完成的工作任務。",
+        "R2:teacher_a:4-3": "同事明說不想每次休息被臨時交件打斷，自行提出可提早整理及適合交件的時段，當次更明確主張安排自己的休息與工作。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -228,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a78d0a033a15ba4d06c295b194bfb682cf16bc93ad62310bf36a313272e919e6",
+    "draftSha256": "2b4267f80f002c3a684c5c607618a1b7e4746cc1df790d4bb578d36fb9b3d93e",
     "seedAssignmentVersion": 1
   }
 }

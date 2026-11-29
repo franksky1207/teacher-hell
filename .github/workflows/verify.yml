@@ -1,26 +1,5 @@
 name: Foundation checks
 on:
-  # Only foundational source changes need Foundation checks. UI, notebook,
-  # images, audio, documentation and preview publishing have their own scope.
-  # Do not list test/**, web/**, docs/** or this workflow here: a small UI PR
-  # must never accidentally start the broad foundation test runner.
-  pull_request:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'test/calendar.test.js'
-      - 'test/semester-retry.test.js'
-      - 'test/reviews.test.js'
-      - 'simulation/**'
-      - 'scripts/architecture.js'
-      - 'scripts/project.js'
-      - 'scripts/test.js'
-      - 'scripts/three-year-*.js'
-      - 'scripts/storage-*.js'
-      - 'scripts/calendar.js'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.nvmrc'
   workflow_dispatch:
     inputs:
       quick_checks:

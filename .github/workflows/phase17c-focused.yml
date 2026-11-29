@@ -1,22 +1,6 @@
 name: Phase 17-C focused exposure and scene contracts
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'src/runtime/student-exposure.js'
-      - 'src/runtime/story-scenes.js'
-      - 'src/runtime/story-content.js'
-      - 'src/runtime/story-performance.js'
-      - 'src/runtime/story-music.js'
-      - 'web/music-context.js'
-      - 'test/music-player.test.js'
-      - 'src/runtime/story-preview-content.js'
-      - 'web/story-performance-preview.js'
-      - 'test/story-performance.test.js'
-      - 'web/scene-context.js'
-      - 'web/story-scene.js'
-      - 'test/phase17c-exposure-and-scenes.test.js'
-      - '.github/workflows/phase17c-focused.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -26,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

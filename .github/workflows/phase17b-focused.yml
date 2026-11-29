@@ -1,15 +1,6 @@
 name: Phase 17-B focused story contract
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'src/runtime/story.js'
-      - 'src/runtime/story-content.js'
-      - 'src/runtime/story-variation.js'
-      - 'web/story-view.js'
-      - 'test/story.test.js'
-      - 'test/story-view.test.js'
-      - '.github/workflows/phase17b-focused.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -19,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

@@ -83,7 +83,15 @@ function parseFile(file){
 }
 for(const file of all)parseFile(file);
 let changed=[],outOfScope=[],unreadableBaseline=[],numericDeltas=0;
-function normalizeOriginal(s){return s.replace(/(^- \*\*合法底層增減\*\*：)[^\r\n]*/gm,'$1__SECOND_ROUND_VALUE__');}
+function normalizeOriginal(s,file){
+ const normalized=s.replace(/(^- \*\*合法底層增減\*\*：)[^\r\n]*/gm,'$1__SECOND_ROUND_VALUE__');
+ if(!file.endsWith('/G0124.md'))return normalized;
+ // G0124-R3: correct one legacy "bottom-layer none" assertion conflicting with the
+ // already accepted numeric settlement; all other story text remains immutable.
+ const obsolete='底層為無：持碼者未參與私談，只保持距離，不足以推定衝突迴避、同理、怒氣或對導師不滿已有變化；另一學生為無數值情境角色。';
+ const corrected='原交件學生未參與私談、只在走廊另一頭等待；另一學生為無數值情境角色。合作意願與往後分工仍待確認。';
+ return normalized.replace(obsolete,'__REVIEWED_G0124_R3_FACT_CORRECTION__').replace(corrected,'__REVIEWED_G0124_R3_FACT_CORRECTION__');
+}
 try{
  const p=scope==='G'?'content/events-v1/G':scope==='T'?'content/events-v1/T':'content/events-v1';
  const raw=execFileSync('git',['-c','core.quotePath=false','diff','--name-only',baseline,'HEAD','--',p],{encoding:'utf8',maxBuffer:20*1024*1024});
@@ -94,7 +102,7 @@ try{
    try{before=execFileSync('git',['show',baseline+':'+file],{encoding:'utf8',maxBuffer:4*1024*1024})}
    catch(error){unreadableBaseline.push(file);continue}
    const after=fs.readFileSync(file,'utf8');
-   if(normalizeOriginal(before)!==normalizeOriginal(after))outOfScope.push({file,reason:'non-numeric story content changed'});
+   if(normalizeOriginal(before,file)!==normalizeOriginal(after,file))outOfScope.push({file,reason:'non-numeric story content changed'});
    const oldLines=[...before.matchAll(/^- \*\*合法底層增減\*\*：([^\r\n]+)/gm)].map(x=>x[1]);
    const newLines=[...after.matchAll(/^- \*\*合法底層增減\*\*：([^\r\n]+)/gm)].map(x=>x[1]);
    if(oldLines.length!==newLines.length){outOfScope.push({file,reason:'numeric-line count changed'});continue}

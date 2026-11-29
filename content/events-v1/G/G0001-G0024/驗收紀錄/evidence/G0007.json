@@ -99,9 +99,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "b6e7bad5d6129fb56cd35c504755428016cecc3b9ffdfffd1c03e7541ba1c669",
-      "checkedAt": "2026-11-29T10:53:45.391Z",
+      "status": "passed",
+      "sourceVersion": "5b668649b9bc6b30588b1e14b359694ff40a21cf7b1b15ff6189364c1fb65752",
+      "checkedAt": "2026-11-29T15:01:23.497Z",
       "resultCausality": {
         "R1": "導師實際挪後行政整理並接續答疑，同事交接後在有限時間內離開，明說不願以稱讚換無限加班。",
         "R2": "結束同事代收，導師承接題紙與學生離校確認，未答問題另約；同事明確表達不滿並準時離開，合作尚待修復。",
@@ -161,10 +161,21 @@
         "R2:teacher:6-4": "被同事當場直言點破後，教師沒有再用玩笑帶過，直接結束代收並接回照看責任，不再迴避現場壓力。",
         "R3:teacher_a:7-1": "同事得以在約定時間離開，並在門外鬆口氣說回家那邊終於不用再催，顧及家庭需求使家庭支持互動壓力緩解。",
         "R3:teacher:6-4": "面對學生當場翻書追問卡關處，教師沒有為迴避學生失望而把題目塞回給同事，堅持收齊另約本科課回覆。",
-        "R4:teacher:6-4": "雖然照看比想像久且仍有一題留著，教師仍自行守住現場並回覆已接妥，沒有為躲避難題而把同事喊回來。"
+        "R4:teacher:6-4": "雖然照看比想像久且仍有一題留著，教師仍自行守住現場並回覆已接妥，沒有為躲避難題而把同事喊回來。",
+        "R4:teacher_a:4-4": "任課同事已按自己時間限制離開，僅以訊息確認導師接妥，而未因維持「可靠同事」形象再次折返延留；對外在認同的依賴傾向因這次明確守界略降。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
+      "reviewer": "ChatGPT（2026-11-29 B01～B06 數值調整後定向語意核讀；保留原階段二審查證據）",
+      "numericReconciliation": {
+        "originalReviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查",
+        "previousSourceVersion": "b6e7bad5d6129fb56cd35c504755428016cecc3b9ffdfffd1c03e7541ba1c669",
+        "scope": "Only result-specific numeric causality notes; G0124 removes obsolete objective consequence asserting no bottom-layer deltas",
+        "reviewedKeys": [
+          "R4:teacher_a:4-4"
+        ],
+        "newReviewer": "ChatGPT",
+        "reason": "Recheck after 2026-11-29 numeric pass. Prior stage2 story/choice reviews remain historically preserved."
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -177,7 +188,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fc378f33481500dd4e2fdc9d392ea481e0d61f61a53065628bd4fa65e80c7aac",
+    "draftSha256": "5b668649b9bc6b30588b1e14b359694ff40a21cf7b1b15ff6189364c1fb65752",
     "seedAssignmentVersion": 1
   }
 }

@@ -172,12 +172,49 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提供完整推導與延伸題兩種入口，學生自行選擇，教師備課負荷增加。",
+        "R2": "導師承認趕進度並現場拆解指定卡點，未系統重講全部內容。",
+        "R3": "匿名收集全班卡點並安排後續講解，當天未立即補完所有步驟。",
+        "R4": "學生私下選題驗證速解限制並修正自己的檢查步驟，未代表全班選擇。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -2,
+          1,
+          1
+        ],
+        "R2": [
+          2,
+          -2,
+          0,
+          -2
+        ],
+        "R3": [
+          -1,
+          0,
+          1,
+          -2
+        ],
+        "R4": [
+          -2,
+          1,
+          0,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-2": "學生以自身卡點選擇完整步驟，開始修正單靠速解足夠的判斷。",
+        "R2:student_a:6-1": "帶頭學生從集體喊跳步轉為承認自己的實際卡點，對群體的催促帶動減少。",
+        "R3:student_a:8-2": "學生看見全班真正不懂的項目，修正原先僅憑附和聲判斷進度的做法。",
+        "R4:student_a:8-2": "學生親自發現並修正速解不適用條件，對解題可靠性的判斷提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

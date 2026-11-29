@@ -19,9 +19,11 @@ function requireValue(value,label){
 }
 /** Extract without rewriting any player-facing words. The original manuscript is also retained. */
 export function parseReaderStory(markdown,entry){
- const [,,,s4,s5]=sections(markdown);
+ const [,,s3,s4,s5]=sections(markdown);
  const title=entry.title;
  for(const label of summaryLabels)requireValue(entry.summary[label],label);
+ const fourCodesLine=s3.split(/\r?\n/).find(x=>x.includes('**本篇四碼**'))??'';
+ const fourCodes=fourCodesLine.slice(fourCodesLine.indexOf('：')+1).replaceAll('`','').split(/[／/,，、]/).map(x=>x.trim()).filter(Boolean);
  const openingMatch=s4.match(/### 開場[^\r\n]*\r?\n([\s\S]*?)(?=### 四個最終教師選項)/);
  if(!openingMatch)throw Error('缺少開場／選項分段：'+entry.storyId);
  const opening=openingMatch[1].trim();
@@ -45,7 +47,7 @@ export function parseReaderStory(markdown,entry){
  if(matrixRows.length!==4||matrixRows.some((row,i)=>row[0]!=='ABCD'[i]||row.length!==9||row.slice(1).some(v=>!['0','1','2','4'].includes(v))))
   throw Error('4×8矩陣無效：'+entry.storyId);
  return {
-  ...readerRecord(entry),opening,options,results,
+  ...readerRecord(entry),fourCodes,opening,options,results,
   matrix:Object.fromEntries(matrixRows.map(r=>[r[0],r.slice(1).map(Number)])),
   seedId:entry.seedId??null,
   // Complete exact source: supports later full-fidelity reading even if presentation parsing evolves.

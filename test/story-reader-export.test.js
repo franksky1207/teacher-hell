@@ -30,6 +30,8 @@ test('Markdown-only snapshots discover additions, refresh edits and isolate unfi
  assert.equal(before.options.length,4);
  assert.equal(before.results.length,8);
  assert.equal(Object.values(before.matrix).flat().length,32);
+ assert.equal(Array.isArray(before.fourCodes),true);
+ assert.equal(before.fourCodes.length,4);
 
  await writeFile(first,fixture.replace('那句「老師說的」','更新標題'));
  await writeFile(join(pool,'T1-013.md'),'# 尚在構思的稿件');

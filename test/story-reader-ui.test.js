@@ -52,23 +52,28 @@ test('topic and pool dropdown display official Chinese event titles, preserving 
  assert.equal(poolDisplayName('G-0001'), 'G-0001');
 });
 
-test('technical tables split eight results into teacher states and independent NPC deltas',()=>{
+test('technical tables split eight results into teacher states, player underlying codes, and independent NPC deltas',()=>{
  const results=[
-  {id:'R1',playerStates:'1,2,-1,0',deltas:'student_a:5-1:+2; student_b:9-3:-3'},
-  {id:'R2',playerStates:'-2,0,1,2',deltas:'student_a:5-1:-1'},
+  {id:'R1',playerStates:'1,2,-1,0',deltas:'teacher:1-1:+1; student_a:5-1:+2; student_b:9-3:-3'},
+  {id:'R2',playerStates:'-2,0,1,2',deltas:'teacher:9-3:-1; student_a:5-1:-1'},
   {id:'R3',playerStates:'0,0,1,1',deltas:'無'}
  ];
- const parsed=readerTechnicalTables(results);
+ const parsed=readerTechnicalTables(results,['1-1','5-1','9-3','10-1']);
  assert.deepEqual(READER_STATES,['精神','熱忱','情緒','掌控']);
  assert.deepEqual(parsed.actors,['student_a','student_b']);
- assert.deepEqual(parsed.codes,['5-1','9-3']);
+ assert.deepEqual(parsed.fourCodes,['1-1','5-1','9-3','10-1']);
+ assert.deepEqual(parsed.playerCodes,['1-1','9-3']);
  assert.deepEqual(parsed.rows[0].stateValues,[1,2,-1,0]);
+ assert.equal(parsed.rows[0].deltaMap['teacher:1-1'],1);
  assert.equal(parsed.rows[0].deltaMap['student_a:5-1'],2);
  assert.equal(parsed.rows[0].deltaMap['student_b:9-3'],-3);
  assert.deepEqual(parsed.rows[1].stateValues,[-2,0,1,2]);
+ assert.equal(parsed.rows[1].deltaMap['teacher:9-3'],-1);
  assert.equal(parsed.rows[1].deltaMap['student_b:9-3'],undefined);
  assert.equal(parsed.rows[2].deltaValid,true);
  assert.deepEqual(parsed.rows[2].deltaMap,{});
+ assert.deepEqual(readerTechnicalTables([],['5-1','8-1','10-1','12-1']).playerCodes,[]);
+ assert.deepEqual(readerTechnicalTables([],['1-1','2-3','3-2','4-1']).playerCodes,['1-1','2-3','3-2','4-1']);
 });
 test('technical tables fail visibly for malformed values rather than inventing zeros',()=>{
  const parsed=readerTechnicalTables([{id:'R8',deltas:'student_a:5-1:+x',playerStates:'1,2,3'}]);

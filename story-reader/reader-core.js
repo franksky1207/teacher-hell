@@ -90,7 +90,8 @@ export function validateReaderDetail(detail,summary){
 
 /** Presentation-only parsing. Keep source Markdown and exported strings unchanged. */
 export const READER_STATES=Object.freeze(['精神','熱忱','情緒','掌控']);
-export function readerTechnicalTables(results=[]){
+export const PLAYER_PERSONAL_CODES=Object.freeze(new Set('1-1 1-2 1-3 1-4 2-1 2-2 2-3 2-4 3-1 3-2 3-3 3-4 4-1 4-2 4-3 4-4 6-1 6-2 6-3 6-4 7-1 7-2 7-3 7-4 8-3 8-4 9-3 9-4 11-1 11-2'.split(' ')));
+export function readerTechnicalTables(results=[],fourCodes=[]){
  const codes=new Set(),actors=new Set();
  const rows=(results||[]).map(result=>{
   const raw=String(result.deltas??'').trim(),deltaMap={};
@@ -101,7 +102,8 @@ export function readerTechnicalTables(results=[]){
     const match=piece.match(/^([a-z][a-z0-9_]*):(\d{1,2}-[1-4]):([+-]?\d+)$/);
     if(!match){valid=false;continue}
     const [,actor,code,d]=match,amount=Number(d);
-    actors.add(actor);codes.add(code);
+    if(actor!=='teacher')actors.add(actor);
+    codes.add(code);
     deltaMap[actor+':'+code]=(deltaMap[actor+':'+code]??0)+amount;
    }
   }
@@ -110,5 +112,7 @@ export function readerTechnicalTables(results=[]){
     ?stateParts.map(Number):null;
   return {id:result.id,title:result.title||'',stateValues,deltaMap,deltaRaw:raw,deltaValid:valid};
  });
- return {rows,actors:[...actors].sort(),codes:[...codes].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))};
+ const normalizedFourCodes=Array.isArray(fourCodes)?fourCodes.filter(Boolean):[];
+ const playerCodes=normalizedFourCodes.filter(c=>PLAYER_PERSONAL_CODES.has(c));
+ return {rows,actors:[...actors].sort(),codes:[...codes].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),fourCodes:normalizedFourCodes,playerCodes};
 }

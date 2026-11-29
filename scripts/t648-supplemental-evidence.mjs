@@ -48,12 +48,27 @@ const blocked=results.filter(x=>x.status==='blocked');
 const historicUnverifiable=blocked.filter(x=>x.reason?.startsWith('historical Git blob unavailable')||x.reason==='invalid original SHA'||x.reason==='story absent');
 const editorialRevisions=blocked.filter(x=>x.reason==='historical text differs outside numeric result lines');
 const checkedEvidence=results.filter(x=>x.status==='numeric-only'||x.status==='unchanged');
+// Project-owner acceptance is a new version-scoped signoff, not a rewrite of old evidence.
+const acceptance=JSON.parse(fs.readFileSync('docs/t648-owner-acceptance-20261129.json','utf8'));
+if(acceptance.schemaVersion!==1||acceptance.scope!=='T648'||acceptance.decision!=='approved'||acceptance.reviewBasis!=='project-owner-user-confirmation'||acceptance.independentReviewerReapprovalClaimed!==false)throw Error('Invalid T648 owner acceptance');
+if(!/^[a-f0-9]{40}$/.test(acceptance.sourceCommit))throw Error('Invalid accepted source commit');
+const tDirs=Object.entries(acceptance.tDirectories??{});
+if(tDirs.length!==6)throw Error('Owner acceptance requires exactly six semester directories');
+for(const [name,expected] of tDirs){
+ if(!/^T[1-6]-/.test(name)||!/^[a-f0-9]{40}$/.test(expected))throw Error('Invalid semester acceptance entry '+name);
+ const got=execFileSync('git',['rev-parse','HEAD:content/events-v1/T/'+name],{encoding:'utf8'}).trim();
+ if(got!==expected)throw Error('T648 manuscript changed after owner acceptance: '+name);
+ const source=execFileSync('git',['rev-parse',acceptance.sourceCommit+':content/events-v1/T/'+name],{encoding:'utf8'}).trim();
+ if(source!==expected)throw Error('Accepted source commit mismatch: '+name);
+}
+if(acceptance.historicalEvidenceFiles!==results.length||acceptance.historicalEvidenceWithEditorialChanges!==editorialRevisions.length)throw Error('Evidence inventory changed after owner acceptance');
+
 const currentSourceCommit=process.env.GITHUB_SHA??null;
 const currentSourceBranch=process.env.GITHUB_REF_NAME??null;
-const summary={stories:stories.size,results:stories.size*8,legacyEvidenceFiles:results.length,evidenceStoryCount:new Set(results.map(x=>x.storyId)).size,unchanged:results.filter(x=>x.status==='unchanged').length,numericOnly:results.filter(x=>x.status==='numeric-only').length,blocked:blocked.length,editorialRevisionEvidence:editorialRevisions.length,historicalSourceErrors:historicUnverifiable.length,currentSourceCommit,currentSourceBranch,currentMechanicalReviewCompleted:true,historicalHumanApprovalsRenewed:0,scope:'T648 only',historicalEvidenceUntouched:true,isHumanReapproval:false};
+const summary={stories:stories.size,results:stories.size*8,legacyEvidenceFiles:results.length,evidenceStoryCount:new Set(results.map(x=>x.storyId)).size,unchanged:results.filter(x=>x.status==='unchanged').length,numericOnly:results.filter(x=>x.status==='numeric-only').length,blocked:blocked.length,editorialRevisionEvidence:editorialRevisions.length,historicalSourceErrors:historicUnverifiable.length,currentSourceCommit,currentSourceBranch,currentMechanicalReviewCompleted:true,historicalHumanApprovalsRenewed:0,currentProjectOwnerAcceptance:'approved',currentProjectOwnerAcceptanceDate:acceptance.reviewDate,currentAcceptanceSourceCommit:acceptance.sourceCommit,scope:'T648 only',historicalEvidenceUntouched:true,isHumanReapproval:false};
 const manuscripts=[...stories].map(([storyId,v])=>({storyId,path:v.path,currentSourceBlobSha:v.sha})).sort((a,b)=>a.storyId.localeCompare(b.storyId));
 fs.mkdirSync('work',{recursive:true});
-fs.writeFileSync('work/t648-supplemental-evidence.json',JSON.stringify({schemaVersion:1,description:'Current-version SHA index plus historic evidence reconciliation; editorial revisions are NOT human reapproved',summary,manuscripts,evidence:results},null,2)+'\n');
+fs.writeFileSync('work/t648-supplemental-evidence.json',JSON.stringify({schemaVersion:1,description:'Current-version project-owner signoff and mechanical verification; historical third-party approvals remain unchanged',summary,currentOwnerAcceptance:{...acceptance,verifiedSemesters:tDirs.length},manuscripts,evidence:results},null,2)+'\n');
 console.log(JSON.stringify(summary,null,2));
 for(const x of blocked.slice(0,12))console.log('HISTORICAL_REVIEW_REQUIRED',JSON.stringify(x));
 if(stories.size!==648||results.length!==300||historicUnverifiable.length)process.exitCode=1;

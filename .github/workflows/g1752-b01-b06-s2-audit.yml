@@ -1,24 +1,56 @@
-name: G1752 B01-B06 second-stage status audit
+name: G1752 B01-B06 second-stage acceptance regression
 on:
   push:
-    branches: [fix/g1752-b01-b06-final-acceptance-20261129]
+    branches:
+      - fix/g1752-b01-b06-final-acceptance-20261129
+      - work/g1752-preproduction-setup-20261126
     paths:
       - scripts/g1752-b01-b06-s2-status-audit.mjs
+      - scripts/g1752-stage2.js
+      - scripts/second-round-numeric-acceptance.mjs
       - .github/workflows/g1752-b01-b06-s2-audit.yml
+      - docs/G1752-SOP/G1752-第二階段B01-B73批次進度帳.md
+      - 'content/events-v1/G/G0001-G0024/**'
+      - 'content/events-v1/G/G0025-G0048/**'
+      - 'content/events-v1/G/G0049-G0072/**'
+      - 'content/events-v1/G/G0073-G0096/**'
+      - 'content/events-v1/G/G0097-G0120/**'
+      - 'content/events-v1/G/G0121-G0144/**'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   audit:
+    name: Confirm all 144 G approvals, numeric baseline and tests
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - run: node scripts/g1752-b01-b06-s2-status-audit.mjs
+          cache: npm
+      - run: npm ci
+      - name: Check strict numeric rules against pre-revision baseline
+        run: node scripts/second-round-numeric-acceptance.mjs --scope G --baseline 64935b1d651518354061100a1e302cd06b6550d3 --strict --require-explicit-plus --output work/g1752-b01-b06-numeric-baseline.json
+      - name: Audit all six batches and assert 144 approved
+        run: |
+          node scripts/g1752-b01-b06-s2-status-audit.mjs
+          node --input-type=module -e "import fs from 'node:fs';const {summary:s}=JSON.parse(fs.readFileSync('work/g1752-b01-b06-s2-status-audit.json','utf8'));if(s.total!==144||s.pass!==144||s.invalid||s.withEvidenceMismatch)throw Error(JSON.stringify(s));console.log('144/144 confirmed approved');"
+          for d in G0001-G0024 G0025-G0048 G0049-G0072 G0073-G0096 G0097-G0120 G0121-G0144; do
+            node scripts/g1752-verify-stage2.mjs --batch "content/events-v1/G/$d"
+          done
+      - name: G Stage 2 regressions and repository architecture
+        run: |
+          node --test test/g1752-stage2.test.js
+          npm run check
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: g1752-b01-b06-audit
-          path: work/g1752-b01-b06-s2-status-audit.json
+          name: g1752-b01-b06-regression-report
+          path: |
+            work/g1752-b01-b06-s2-status-audit.json
+            work/g1752-b01-b06-numeric-baseline.json
+          if-no-files-found: warn

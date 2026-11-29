@@ -243,12 +243,49 @@
       }
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "有權教職員到場處理並避免家長私下接觸，當事方安排維持隱私。",
+        "R2": "導師陪家長確認正式詢問管道並轉交可處理事項，未替家長指定他方先後。",
+        "R3": "雙方約定僅回報合法可公開進度、禁止家長代傳與打聽他方，安全程序不變。",
+        "R4": "提出分開約談和不重疊等候區並待各方確認，尚未定案或裁定結果。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R2": [
+          -2,
+          2,
+          -1,
+          -1
+        ],
+        "R3": [
+          -1,
+          1,
+          -2,
+          0
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:6-3": "家長不再需以私下接觸對方確認安全，當次越界介入的可能稍減。",
+        "R2:guardian_a:10-1": "家長取得可依循的正式詢問方式，當次反覆要求導師代問的頻率下降。",
+        "R3:guardian_a:6-3": "家長同意不再擔任雙方資訊傳遞者，當次越界聯繫風險下降。",
+        "R4:guardian_a:2-2": "家長有了可行的分流照看安排，對孩子遭遇私下碰面的當次壓力稍減。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

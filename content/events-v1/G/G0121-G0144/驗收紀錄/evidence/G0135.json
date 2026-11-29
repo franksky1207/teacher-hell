@@ -15,7 +15,7 @@
     "G07",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-draft",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,66 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "draft",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生補述位置並轉交職員，職員承認誤判，原事件不列違規。",
+        "R2": "兩位成人完成走廊動線檢視並確認安全叫停判準，職員記下觀察點。",
+        "R3": "已確認誤會不再追加喝止，學生正常課間，職員對導師當眾制止感到不快。",
+        "R4": "班上獲知停下與認錯不同，職員接受先停再釐清的現場流程，未變更其他班規。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:9-4": "職員親自比對動線與學生補述，明確修正安全情境辨識方式。",
+        "R2:staff_a:9-4": "職員實際辨識視線死角並調整風險判斷。",
+        "R2:staff_a:11-1": "職員明確提到同時兼顧兩層值勤任務，當次待處理負荷仍高且增添確認工作。",
+        "R3:staff_a:12-2": "職員在被當場阻止後明確表示下次會再留意導師的處理，對其行動關注增加。",
+        "R4:staff_a:9-4": "職員親見釐清流程並表明之後會先確認危險與違規事實，安全判斷更細緻。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

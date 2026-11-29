@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-draft",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,66 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "draft",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "書面說明要求已送達、課務尚待查核；同事另整理自己的受影響時段。",
+        "R2": "兩位教師分別說明不同受影響時段，課務各自登記，均尚未核定調整。",
+        "R3": "課務說明兩項工作的優先順序，導師調整本人待辦，未改核定職務或同事時段。",
+        "R4": "有權主責同意安排固定備課時段討論，同事提供紀錄；當日改派仍須執行。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "key": "-2,1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:10-1": "同事看到導師正式要求釐清而非私下亂換課，明確支持處理立場。",
+        "R2:teacher_a:3-2": "同事實際比對兩人的時段並指出差異，當次判斷更具體。",
+        "R3:teacher_a:10-1": "同事明言接受導師先按實際時限處理的立場，仍保留對改派的不滿。",
+        "R4:teacher_a:10-1": "同事支持導師要求有權主責共同評估備課安排。",
+        "R4:teacher_a:3-2": "同事主動整理跨月時段紀錄供實際討論，判斷資料更完整。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -15,7 +15,7 @@
     "G01",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "7b669f9e3d0e06a57fabe9f89b3c1c38bccb3675c6f9eaeca8c211c5b76f5b47",
+      "checkedAt": "2026-11-29T23:53:55.893Z",
       "resultCausality": {
         "R1": "已清點校內備用防護具，未確認合用者暫不操作。",
         "R2": "未有合適防護具者改做安全同目標工作，備用手套仍由物主保管。",
@@ -178,14 +178,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G004",
           "values": [
-            -1,
             -2,
+            -1,
             -1,
             2
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,-1,-1,2"
         },
         "R2": {
           "stateProfileId": "G005",
@@ -198,14 +198,14 @@
           "key": "-2,-1,0,1"
         },
         "R3": {
-          "stateProfileId": "G038",
+          "stateProfileId": "G024",
           "values": [
-            0,
             -1,
-            -2,
+            -1,
+            -1,
             1
           ],
-          "key": "0,-1,-2,1"
+          "key": "-1,-1,-1,1"
         },
         "R4": {
           "stateProfileId": "G013",
@@ -220,20 +220,20 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:9-4": "導師主動協助安全防護具檢查",
-        "R1:student_a:9-4": "學生依安全要求暫停使用未核可手套",
+        "R1:student_a:9-4": "提供者協助將不同尺寸備品排開，並看到逐一確認尺寸、衛生後才能分工的實際步驟，安全認知略增；不是把未有合用手套同學的停工當成本人反應。",
         "R1:student_a:12-1": "學生對立即調整活動的要求因有檢查程序而稍緩",
         "R2:teacher:9-4": "導師完成安全替代工作安排",
-        "R2:student_a:9-4": "學生配合避免不安全操作的分流",
+        "R2:student_a:9-4": "提供者看見同學依任課核對後先做安全分類，自己也先保留未開封手套、不催人跳過確認直接使用，預期對分工前確認防護的安全認知略增；不是把受借同學的配合記到他身上。",
         "R2:student_a:12-1": "學生看到分工調整而減少對原分配方式的修改要求",
         "R3:teacher:9-4": "導師完成借用前安全核對",
         "R3:student_a:11-4": "學生當次實際提供合規備用防護資源",
         "R3:student_a:9-4": "學生主動確認借用衛生與安全條件",
         "R4:teacher:9-4": "導師依規安排安全檢查意見回饋",
         "R4:student_a:9-4": "學生主動指出具體危險條件",
-        "R4:student_a:12-1": "學生看到正式檢查流程而減少即時改制要求"
+        "R4:student_a:12-1": "學生將原先先檢查再分工的要求具體化為尺寸、握持與紀錄提醒，繼續推動導師在分工前查核，對作業程序的改動訴求略增；沒有宣稱學生已核定全班新規。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0ffc00305f189ba94a217ebc6f510beaa81c2732d856a9c53abeaf655c303b5c",
+    "draftSha256": "7b669f9e3d0e06a57fabe9f89b3c1c38bccb3675c6f9eaeca8c211c5b76f5b47",
     "seedAssignmentVersion": 1
   }
 }

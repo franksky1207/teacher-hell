@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "a2019f1a61fb4b3a2a953e42926eb31559d3650ae50a72996e867029e83ad985",
+      "checkedAt": "2026-11-29T23:53:55.896Z",
       "resultCausality": {
         "R1": "學生自願嘗試加入話題，教師未揭露私人談話或強制其他人接納。",
         "R2": "導師完成自願私人短談，未建立專屬優先或對外揭露內容。",
@@ -114,14 +114,14 @@
           "key": "-2,1,-1,0"
         },
         "R2": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G015",
           "values": [
+            -2,
             1,
-            -1,
-            -1,
-            -1
+            1,
+            -2
           ],
-          "key": "1,-1,-1,-1"
+          "key": "-2,1,1,-2"
         },
         "R3": {
           "stateProfileId": "G029",
@@ -147,19 +147,19 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:3-1": "導師用具體詢問讓學生自己表達需求",
         "R1:student_a:5-1": "學生見私人抱怨未被公開而更信任導師",
-        "R1:student_a:6-1": "學生嘗試自行開口而較少依賴同儕先帶頭",
         "R2:teacher:3-1": "導師實際聆聽並請學生介紹本人興趣",
         "R2:student_a:5-1": "學生感到私人想法被妥善保留",
         "R2:student_a:12-2": "學生不再只靠觀察教師先向誰打招呼判斷重視程度",
         "R3:teacher:3-1": "導師正面說明自身問候習慣",
         "R3:student_a:5-1": "學生因教師承認事實且保密而增添信任",
-        "R3:student_a:12-2": "學生不再需要反覆猜導師是否注意自己",
         "R4:teacher:3-1": "導師實際調整日常溝通對象與方式",
         "R4:student_a:5-1": "學生見導師履行保密及調整問候而增添信任",
-        "R4:student_a:12-2": "學生較少密切比較教師先關注誰"
+        "R4:student_a:12-2": "導師實際擴及不同學生、且未揭露私談，原先只能靠入班先後猜重視的必要性可預期小幅下降；本幕他仍觀察了一會，不宣稱已不在意或完全停止比較。",
+        "R1:student_a:3-1": "學生由猜測轉為自行在走廊問一個具體球賽問題，實際練習表達加入需求，溝通略增；沒有跟他人帶頭不等於本人群體影響力下降。",
+        "R3:student_a:3-1": "學生能說清不是要禁止老師聊天，而是不要每次只找同一人，也能繼續問不同人能否有不同話題，當次溝通略增；仍問老師動態，不假稱已減少關注。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "334ef7000e67dae3954d7eefc079fadb853e5381783a434d665df0df28329c1f",
+    "draftSha256": "a2019f1a61fb4b3a2a953e42926eb31559d3650ae50a72996e867029e83ad985",
     "seedAssignmentVersion": 1
   }
 }

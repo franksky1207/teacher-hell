@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "c2de09147bea426daa86ea004f94a8369290e3157988bb9413a216fe9790cf4c",
+      "checkedAt": "2026-11-29T23:53:55.880Z",
       "resultCausality": {
         "R1": "導師自行安全散步，同事依原計畫跑步，彼此未建立新的陪跑義務。",
         "R2": "同事減少非必要的即時關注，保留具體安全提醒，雙方自行配速。",
@@ -103,36 +103,6 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G041",
-          "values": [
-            0,
-            1,
-            -1,
-            -2
-          ],
-          "key": "0,1,-1,-2"
-        },
-        "R2": {
-          "stateProfileId": "G029",
-          "values": [
-            -1,
-            1,
-            -2,
-            0
-          ],
-          "key": "-1,1,-2,0"
-        },
-        "R3": {
-          "stateProfileId": "G048",
-          "values": [
-            1,
-            -1,
-            -1,
-            -1
-          ],
-          "key": "1,-1,-1,-1"
-        },
-        "R4": {
           "stateProfileId": "G021",
           "values": [
             -1,
@@ -141,24 +111,54 @@
             0
           ],
           "key": "-1,-2,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:7-4": "導師實際嘗試符合自己節奏的私人活動",
         "R1:teacher_a:12-2": "同事不再持續盯著導師是否跟上配速",
         "R1:teacher_a:7-4": "同事當日恢復按自己的訓練計畫跑步",
-        "R2:teacher:6-2": "導師明確說出私人同行中適當的界線",
         "R2:teacher_a:12-2": "同事停止每個轉角反覆確認導師位置",
         "R2:teacher_a:7-4": "同事得以持續執行原訂訓練節奏",
         "R3:teacher:7-4": "導師完成適合本人的短跑活動",
-        "R3:teacher_a:6-2": "同事這次主動與導師協調雙方均能接受的同行方式",
-        "R3:teacher_a:7-4": "同事本次主動縮短平常的訓練量",
-        "R4:teacher:6-2": "導師清楚協商並執行分段同行安排",
         "R4:teacher_a:12-2": "同事不再須持續等候導師的速度",
-        "R4:teacher_a:7-4": "同事在同行後實際完成自己的訓練"
+        "R4:teacher_a:7-4": "同事在同行後實際完成自己的訓練",
+        "R2:teacher:6-2": "導師實際不再追隨別人的配速，改照自己可負擔的方式跑，當次從眾略減；說清或執行同行界線不會讓從眾增加。",
+        "R4:teacher:6-2": "導師實際不再追隨別人的配速，改照自己可負擔的方式跑，當次從眾略減；說清或執行同行界線不會讓從眾增加。",
+        "R3:teacher_a:6-2": "同事明說這次自己也想慢一點，放下跟跑團加速的習慣，自願採短距離輕鬆跑，從眾略減；不將協調同行誤記為從眾增加。",
+        "R3:teacher_a:3-4": "同事將原有慢跑經驗用於本次短距離協議，依雙方可負擔程度調整訓練，學習適應略增；一次自願短跑不直接等同生活失序。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
     },
     "stage3": {
       "status": "not_started",
@@ -171,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0cb848ed904405bac5912245a6978788dd6a35b31cfa8029900fd519b656163d",
+    "draftSha256": "c2de09147bea426daa86ea004f94a8369290e3157988bb9413a216fe9790cf4c",
     "seedAssignmentVersion": 1
   }
 }

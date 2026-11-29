@@ -16,7 +16,7 @@
     "G06",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,9 +94,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "80b0fcd2272117f13f2581a7e6974d064da18803dd1339d3932547b83606927b",
+      "checkedAt": "2026-11-29T23:53:55.879Z",
       "resultCausality": {
         "R1": "非急件電話按約結束，家長保留夜班前的時間；家庭晚餐仍需親子自行商量。",
         "R2": "家長提出明確的共餐需求，孩子尚未同意當晚時段，未形成教師禁錄命令。",
@@ -115,14 +115,14 @@
           "key": "-2,0,1,-1"
         },
         "R2": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G027",
           "values": [
             -1,
+            0,
             -2,
-            -1,
-            2
+            1
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-1,0,-2,1"
         },
         "R3": {
           "stateProfileId": "G013",
@@ -148,7 +148,7 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:11-2": "導師按約結束非急迫通話而保留私人時間",
         "R1:teacher:2-2": "導師不再承擔即時代管家庭衝突的壓力",
-        "R1:guardian_a:11-2": "家長得以及時處理夜班前安排",
+        "R1:guardian_a:11-2": "家長原想追加三件事，這次按約結束通話，取消追加佔用而保全一小段餐前空檔；不是單憑趕上原班交通便再增加時間。",
         "R1:guardian_a:2-2": "家長已取得可用的急迫聯繫路徑而略減不確定焦慮",
         "R2:teacher:1-4": "導師堅持不代替家庭做全面禁止的決定",
         "R2:teacher:11-2": "導師協助釐清共餐時段占用聯繫時間",
@@ -157,14 +157,14 @@
         "R3:teacher:1-4": "導師維持校務與家庭決定的正當界線",
         "R3:teacher:11-2": "導師花時間核對課業與私人創作資訊",
         "R3:guardian_a:2-2": "家長對學校是否要求錄影的不確定感下降",
-        "R3:guardian_a:7-2": "家長需親自承擔與孩子討論家庭共餐的責任",
         "R4:teacher:1-4": "導師拒絕冒用學校權限處理家庭規則",
-        "R4:teacher:11-2": "導師避免延伸為長時間的家庭即時監督",
-        "R4:guardian_a:7-2": "家長主動承擔向孩子表達家庭要求的工作",
-        "R4:guardian_a:2-2": "家長知道如何先提出具體要求而略減慌亂"
+        "R4:guardian_a:2-2": "家長知道如何先提出具體要求而略減慌亂",
+        "R3:guardian_a:11-2": "家長在夜班前參與核對校務與私人錄影的差別，這段通話消耗原可自用的短空檔；親自與孩子談共餐本屬既有家庭責任，不再算新增負擔。",
+        "R4:teacher:11-2": "導師仍花時間聽取並整理家中既有規則和可商量要求，當次餘裕略減；拒絕代為下令不代表已多出原本不存在的時間。",
+        "R4:guardian_a:11-2": "家長在餐前花短暫時間整理原先要求並寫訊息，餘裕略減；不把原有親子溝通責任重算為新增家庭負擔。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
     },
     "stage3": {
       "status": "not_started",
@@ -177,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8e888005db2ae4eeae943587140cb1e791e1601a03ac57849629a98ddc7fd790",
+    "draftSha256": "80b0fcd2272117f13f2581a7e6974d064da18803dd1339d3932547b83606927b",
     "seedAssignmentVersion": 1
   }
 }

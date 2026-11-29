@@ -15,7 +15,7 @@
     "G01",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "388c1f4c9528eecc39c3fbf44fadae3357bbc1f4d79a67b6cdb5512fdcd14600",
+      "checkedAt": "2026-11-29T23:53:55.895Z",
       "resultCausality": {
         "R1": "修訂題交適任同仁試解，仍需釐清疑義後才能恢復共享。",
         "R2": "已確定版本通知及撤回的職責分工，原題維持暫停。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G038",
+          "stateProfileId": "G024",
           "values": [
-            0,
             -1,
-            -2,
+            -1,
+            -1,
             1
           ],
-          "key": "0,-1,-2,1"
+          "key": "-1,-1,-1,1"
         },
         "R2": {
           "stateProfileId": "G013",
@@ -124,42 +124,42 @@
           "key": "-2,1,-1,0"
         },
         "R3": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G005",
           "values": [
-            -1,
             -2,
             -1,
-            2
+            0,
+            1
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,-1,0,1"
         },
         "R4": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G015",
           "values": [
+            -2,
             1,
-            -1,
-            -1,
-            -1
+            1,
+            -2
           ],
-          "key": "1,-1,-1,-1"
+          "key": "-2,1,1,-2"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-1": "導師依公開可查的原則避免不成熟試題擴散",
-        "R1:staff_a:2-4": "同事因共同解題討論重新投入興趣",
         "R1:staff_a:8-1": "同事因導師追加核實程序而增添專業肯定",
         "R2:teacher:1-1": "導師建立依事實可追溯的更正程序",
-        "R2:staff_a:2-4": "同事主動投入版本流程改善而產生成就感",
         "R2:staff_a:8-1": "同事認可導師補足教材風險管理",
         "R3:teacher:1-1": "導師正式向接收者說明核實錯誤",
-        "R3:staff_a:4-2": "同事因共同承認錯誤而略減對後續指責的安全需求",
         "R3:staff_a:8-1": "同事因導師不推卸責任的更正方式增添肯定",
         "R4:teacher:2-4": "導師在自願解題互動中增加興趣",
         "R4:staff_a:2-4": "同事因共同解題而重新享受教學討論",
-        "R4:staff_a:8-1": "同事看見導師願核實自身解法而更肯定其專業態度"
+        "R4:staff_a:8-1": "同事看見導師願核實自身解法而更肯定其專業態度",
+        "R1:staff_a:1-1": "教務同事面對試解仍有歧義，主動請承辦註明尚待確認並維持暫停，實際承擔自己負責的試用追蹤，責任感略增；不把開場已發生的看懂而笑重算愉悅。",
+        "R2:staff_a:1-1": "教務同事翻出原通知紀錄、補上正式發送與撤回欄位，落實自己版本管理的責任，責任感略增；主動改善流程不自動等於新愉悅。",
+        "R3:staff_a:1-1": "教務同事見更正不推責後，親自確認有無漏掉收件者，承擔後續追蹤，責任感略增；較不怕被笑不等於對安全與可預期性的需求下降。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "603ebb62ee13b0af446125018a0564e3ebac9c548b7d1d8315d967ddc26f3542",
+    "draftSha256": "388c1f4c9528eecc39c3fbf44fadae3357bbc1f4d79a67b6cdb5512fdcd14600",
     "seedAssignmentVersion": 1
   }
 }

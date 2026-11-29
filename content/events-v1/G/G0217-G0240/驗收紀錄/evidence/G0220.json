@@ -15,7 +15,7 @@
     "G06",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,13 +166,13 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "bc130d68432e4f1e87a0a32c6db9f9611bab53f1741430eb00b15062a31a429a",
+      "checkedAt": "2026-11-29T23:53:55.881Z",
       "resultCausality": {
-        "R1": "導師已核對餽贈與交易規定，當日未收新傘或接受特殊優惠。",
+        "R1": "導師已向學校查詢餽贈與正常交易界線，回覆待確認；當日未收新傘或接受特殊優惠。",
         "R2": "導師自費購傘且婉拒贈物，學生作業及親師關係未另作交換。",
-        "R3": "親師完成必要學習說明，私人傘事另約普通交易時段，未收受餽贈。",
+        "R3": "親師完成必要學習說明，傘事改至非親師談話再處理；未約定具體修理交易或收受餽贈。",
         "R4": "導師自行負擔返家交通費，家長贈傘未收受，修購問題保留。"
       },
       "state58Combination": {
@@ -187,16 +187,6 @@
           "key": "0,-1,-2,1"
         },
         "R2": {
-          "stateProfileId": "G013",
-          "values": [
-            -2,
-            1,
-            -1,
-            0
-          ],
-          "key": "-2,1,-1,0"
-        },
-        "R3": {
           "stateProfileId": "G024",
           "values": [
             -1,
@@ -205,6 +195,16 @@
             1
           ],
           "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
         },
         "R4": {
           "stateProfileId": "G010",
@@ -218,21 +218,21 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:2-2": "導師釐清贈物界線後稍減違規疑慮",
+        "R1:teacher:2-2": "導師將贈物疑慮交正式窗口確認，先不收物，對當日可能誤收的焦慮可小幅下降；不宣稱尚待回覆的交易規定已查清。",
         "R1:guardian_a:12-2": "家長因見導師雨中仍用破傘而詢問其後續修傘需要",
         "R1:guardian_a:8-1": "家長看到導師維持學生評量公正而增加對專業處理的認可",
         "R2:teacher:2-2": "導師排除未經核准受贈的疑慮",
         "R2:guardian_a:12-2": "家長不再持續關注導師是否會接受本人贈傘",
-        "R2:guardian_a:8-1": "家長肯定導師將工作決定與私人購物分開",
         "R3:teacher:2-2": "導師分開兩種談話後降低利益衝突擔心",
         "R3:guardian_a:8-1": "家長看到導師仍具體處理孩子的訂正問題",
         "R3:guardian_a:12-2": "家長停止在親師談話中反覆詢問導師傘況",
         "R4:teacher:2-2": "導師結束當晚雨中返家的不安",
         "R4:guardian_a:12-2": "家長見導師已有安全回家方案而不再反覆關注傘況",
-        "R4:guardian_a:8-1": "家長認可導師未讓送禮干涉親師學習安排"
+        "R2:guardian_a:2-2": "家長聽見正常報價日後仍可依規定詢問，這次拒收並非認定她為孩子請託，被誤會動機的焦慮可小幅減少；私人購傘不直接新增教學專業肯定。",
+        "R4:guardian_a:2-2": "家長見導師已自費安排安全交通、不必靠收傘避雨，當場對其淋雨及自己被當成請託的擔心可稍減；不把自費搭車當作新增教學專業肯定。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
     },
     "stage3": {
       "status": "not_started",
@@ -245,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5c70794448628ade84383c36a6f03054824578ea0c5ff6e52d28a698ba95a419",
+    "draftSha256": "bc130d68432e4f1e87a0a32c6db9f9611bab53f1741430eb00b15062a31a429a",
     "seedAssignmentVersion": 1
   }
 }

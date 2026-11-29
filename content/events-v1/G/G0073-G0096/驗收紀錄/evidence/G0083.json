@@ -173,12 +173,47 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師按私人約定分開搭車，同事自行續程，雙方日常負荷未因此改變。",
+        "R2": "經同事同意提供校內負荷支持管道，是否提出申請仍由本人決定。",
+        "R3": "兩位教師以互相玩笑度過等車時間，家庭與工作負荷沒有直接解決。",
+        "R4": "分別確認合適回程路線與轉乘方式，當次避免再次誤搭。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -2,
+          1,
+          1
+        ],
+        "R2": [
+          2,
+          -2,
+          0,
+          -2
+        ],
+        "R3": [
+          -1,
+          0,
+          1,
+          -2
+        ],
+        "R4": [
+          -2,
+          1,
+          0,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R2:teacher_a:5-2": "同事同意接收協助資訊，對向導師求助的信任與接近程度增加。",
+        "R4:teacher_a:3-2": "同事實際核對交通路線後修正搭車判斷，當次分析與決策更周全。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

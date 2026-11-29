@@ -244,12 +244,49 @@
       }
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生正式提交論證補件並自行補上缺漏，其他受同樣截斷者享有一致管道。",
+        "R2": "導師完成同等限時示範且保留後續全班書面講評義務，學生自主改定報告順序。",
+        "R3": "公開報告照既定時間結束，學生自行完成一次精簡重講練習，未獲個別加時。",
+        "R4": "學生經本人同意授權使用局部反例並自願補充，未公開其餘未授權稿件。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          2,
+          -1,
+          -1
+        ],
+        "R2": [
+          -1,
+          1,
+          -2,
+          0
+        ],
+        "R3": [
+          -2,
+          -1,
+          2,
+          -1
+        ],
+        "R4": [
+          -2,
+          1,
+          0,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-4": "學生主動提供被刪反例的確切位置與補充說明，資訊表達意願增加。",
+        "R2:student_a:8-4": "學生觀察教師同樣限時刪改後主動說出新的報告排列方式，實際主動傳達學習策略。",
+        "R3:student_a:3-2": "學生親自驗證縮短說明的可行方式，調整對自己報告的判斷。",
+        "R4:student_a:8-4": "學生自行舉手補充反例的必要條件，主動傳達自己原本未說完的資訊。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

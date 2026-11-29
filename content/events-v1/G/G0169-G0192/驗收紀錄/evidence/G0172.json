@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生使用合法教材自行比對筆記，辨認出部分缺口。",
+        "R2": "學生完成自主問題清單，筆記仍有缺口等待合適協助。",
+        "R3": "學生自行補出部分內容並確認仍需核對的段落。",
+        "R4": "學生已向任課教師核對一項概念，其餘筆記待自行整理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "導師選擇可恢復的補救方式而非代為完成",
+        "R1:student_a:3-2": "學生辨認部分可自行補足的具體缺口",
+        "R1:student_a:4-3": "學生依自己的步驟決定先補哪一段",
+        "R2:teacher:3-2": "導師讓學生先釐清可補救問題再求助",
+        "R2:student_a:4-3": "學生自己選擇並形成三個問題",
+        "R2:student_a:5-1": "學生見到導師遵守不暗中要求代抄的承諾",
+        "R3:teacher:3-2": "導師協助學生把大段缺漏拆成可處理問題",
+        "R3:student_a:3-2": "學生看出可回憶與仍待核對的部分",
+        "R3:student_a:4-3": "學生主動決定保留不確定處而非直接複製",
+        "R4:teacher:3-2": "導師協調學生以單一可處理問題求助",
+        "R4:student_a:4-3": "學生按本人需要選出優先核對概念",
+        "R4:student_a:5-1": "學生獲得與導師原約定一致的有限協助"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

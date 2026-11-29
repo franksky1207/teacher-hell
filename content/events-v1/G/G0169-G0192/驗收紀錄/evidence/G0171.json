@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "全班改為無聲節奏練習，發聲部分仍需合法時段另排。",
+        "R2": "學生自願短暫指導導師無聲節奏，班級正式發聲練習未恢復。",
+        "R3": "本次發聲停止，必要內容已重排但尚未實施。",
+        "R4": "學生已向受影響教師說明並致歉，未因此取得走廊練習許可。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "導師實際調整並帶領當次班級練習",
+        "R1:student_a:9-3": "領練學生在新方式下繼續承擔班務",
+        "R1:student_a:10-3": "學生接受原練習方式需調整而配合縮小範圍",
+        "R2:teacher:9-3": "導師把有限班務練習時間轉作本人試拍，班級整體練習進度稍減",
+        "R2:student_a:9-3": "學生實際帶領一段無聲指導",
+        "R2:student_a:10-3": "學生願意暫以安全方式替代原先練習",
+        "R3:teacher:9-3": "導師負責重排班級練習時段",
+        "R3:student_a:9-3": "領練學生仍協助收整班級資料",
+        "R3:student_a:10-3": "學生接受練習方式與時段的變更",
+        "R4:teacher:9-3": "導師陪同說明並安排班務後續處理",
+        "R4:student_a:8-3": "學生認知到未核實場地資訊造成實際影響",
+        "R4:student_a:10-3": "學生願接受不能繼續原地練習的界線"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

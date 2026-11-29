@@ -169,12 +169,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生已準備可向家人提出的時段與休息方案，家庭是否接受未定。",
+        "R2": "桌邊停止指定他表演，午餐保持正常交談，家庭處分沒有公開。",
+        "R3": "同學自行換話題且不再指定學生表演，學生未揭露家庭管教。",
+        "R4": "學生自行選擇拒絕話題的說法並實際使用，未揭露家庭私事。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "導師在午餐時間陪同整理方案，當下勞神",
+        "R1:student_a:7-2": "面對今晚家中管教的壓力仍在，需自行提出不同安排",
+        "R1:student_a:9-1": "學生接受不揭露私事且不讓同學以人取笑的界線",
+        "R2:teacher:2-3": "導師得以安靜用餐而稍有休息",
+        "R2:student_a:6-1": "學生暫時退出帶動同桌話題的角色",
+        "R2:student_a:9-1": "學生感到不拿人疲態取笑的餐桌規矩得到實際遵守",
+        "R3:teacher:2-3": "導師仍需留意午餐桌邊互動並花心力",
+        "R3:student_a:6-1": "學生暫時不再主導餐桌話題",
+        "R3:student_a:9-1": "學生見到自己拒絕接梗也被允許",
+        "R4:teacher:2-3": "導師額外花心力協助學生釐清說法",
+        "R4:student_a:6-1": "學生主動放下原本帶頭接梗的社交角色",
+        "R4:student_a:9-1": "學生親自運用不強迫表演的界線"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

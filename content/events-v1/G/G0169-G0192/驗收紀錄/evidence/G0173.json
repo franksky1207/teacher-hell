@@ -166,12 +166,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "建立必要資訊的移位提示方式，現場座位仍待合法整理。",
+        "R2": "圓圈座位僅提出待同意與場地核可，椅子未擅自搬動。",
+        "R3": "合法彈性座位已預留，訪客尚未到場選位。",
+        "R4": "學生選定較能開口提醒的方式，訪客座位尚未最終確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "導師增訂並確認臨時移位班務規則",
+        "R1:student_a:9-3": "班務學生自願承接提示與復位核對",
+        "R1:student_a:6-4": "學生較願意就座位用途直接詢問而非默默猜測",
+        "R2:teacher:9-3": "導師新增座位協調與安全確認工作",
+        "R2:student_a:6-4": "學生直接提出動線疑問而非迴避",
+        "R2:student_a:9-3": "學生主動協助核對班級座位安排",
+        "R3:teacher:9-3": "導師確認彈性座位與班級秩序安排",
+        "R3:student_a:9-3": "班務學生參與預留座位及現場提醒",
+        "R3:student_a:3-2": "學生分辨現在須處理與待訪客選定的步驟",
+        "R4:teacher:9-3": "導師釐清班務提醒流程並協助後續復位",
+        "R4:student_a:6-4": "學生開始練習直接詢問而非因怕冒犯而沉默",
+        "R4:student_a:12-2": "學生更加留意導師移動座位時的即時訊號"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

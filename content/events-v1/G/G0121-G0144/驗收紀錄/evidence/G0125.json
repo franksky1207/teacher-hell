@@ -14,7 +14,7 @@
   "plannedTags": [
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-draft",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -237,12 +237,68 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "draft",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師先示範並收到兩項自願短評；同事未受迫演練，僅表達下次調整意願。",
+        "R2": "兩人改分析合法舊課例，找到一項提問調整；沒有實際完成共同陪練。",
+        "R3": "導師道歉並單獨錄製試教，當次雙人陪練取消；同事對被取消合作仍有不滿。",
+        "R4": "同事親自說明受傷原因並自選短段練習，完成一次停頓調整，完整陪練未完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-4": "同事在導師容許自己回饋後不再持續對先前玩笑表現同等反感。",
+        "R1:teacher_a:6-3": "同事主動提出兩項具體教學回饋，實際增加交流。",
+        "R2:teacher_a:6-3": "同事在低壓情境下主動討論舊課例及自己的教學觀察。",
+        "R3:teacher_a:5-4": "同事明白表達不滿導師未詢問意願便取消共同練習。",
+        "R3:teacher_a:11-3": "同事本次已到場準備協助，卻因導師取消而未實際投入原定陪練；當次投入機會下降。",
+        "R4:teacher_a:5-4": "同事聽見導師承認玩笑失當後，當次不滿稍降。",
+        "R4:teacher_a:11-3": "同事自行選段並實際參與短段陪練。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

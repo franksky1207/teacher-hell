@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// 已完稿 T648 + G0001-0144：執行專案現行 validateStoryDraft（不是另一套數值規格）。
+// 已完稿 T648：執行專案現行 validateStoryDraft。
+// 此檢查器固定要求八R與T主題欄，不能拿來審四R的G；G使用獨立數值專項檢查。
 import fs from 'node:fs';
 import path from 'node:path';
 import {validateStoryDraft,seedCodesFromMarkdown,topicIdsFromMarkdown} from './story-draft-validator.js';
@@ -29,8 +30,8 @@ function walk(folder){
   }catch(error){failed++;issues.push({id,path:full,errors:[{code:'EXCEPTION',detail:String(error.message)}]});}
  }
 }
-walk('content/events-v1/T');walk('content/events-v1/G');
-const report={checked,pass,failed,warnings,source:'scripts/story-draft-validator.js',stage,failedExamples:issues.slice(0,35),allFailures:issues};
+walk('content/events-v1/T');
+const report={checked,pass,failed,warnings,scope:'T648 only; G 4-result stories use separate numeric acceptance',source:'scripts/story-draft-validator.js',stage,failedExamples:issues.slice(0,35),allFailures:issues};
 fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({checked,pass,failed,warnings,firstFailures:issues.slice(0,5)},null,2));
 if(failed)process.exitCode=1;

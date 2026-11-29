@@ -99,12 +99,48 @@
       }
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "只有自願者具名發表，其餘組員由本人選擇是否提供內容。",
+        "R2": "教師匿名重演錯法並說明學生貢獻，未指認拒絕公開者。",
+        "R3": "教師公開署名自身錯法帶動討論，但自願學生分享時間被壓縮。",
+        "R4": "用新結構例題辨別是否真能遷移推理，未公開拒絕分享的小組。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R2": [
+          -2,
+          2,
+          -1,
+          -1
+        ],
+        "R3": [
+          -1,
+          1,
+          -2,
+          0
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:3-2": "任課教師依個別同意調整展示方式，實際採取較周全的課堂判斷。",
+        "R2:teacher_a:8-1": "任課教師在公開拆解錯法時明確維持專業驗證流程。",
+        "R4:teacher_a:2-4": "任課教師從學生實際解題反應取得具體回饋，調整對教學成效的判斷。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-draft",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,67 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "draft",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "經主責核准取消重複公開場次，資料另行提供，必要獨談保留。",
+        "R2": "同事完成會議必要性初步分類，尚未獲主責核定縮短或合併。",
+        "R3": "兩場各刪重複介紹但均照常舉行，保密獨談未變，兩次出席仍需。",
+        "R4": "免出席申請已送主責待查，原會議與必要獨談未取消，同事知道安排。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:3-3": "同事實際重排通知與資料分送流程，完成具體安排。",
+        "R1:staff_a:10-1": "同事配合並支持保留獨談、刪除重複公開場次的決定。",
+        "R2:staff_a:3-3": "同事親自檢視議程、辨識可先讀及必須獨談項目，具體改善規劃。",
+        "R3:staff_a:3-3": "同事實際調整兩場議程順序並協調主持人。",
+        "R3:staff_a:2-3": "兩場流程縮短後同事明確表示疲勞較先前稍緩，但仍需兩次出席。",
+        "R4:staff_a:10-1": "同事對導師單方面先提出免出席的立場表現保留，當次支持度略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -1,0 +1,37 @@
+name: T648 supplemental SHA verification
+on:
+  push:
+    branches: [fix/t648-supplemental-evidence-20261129]
+    paths:
+      - scripts/t648-supplemental-evidence.mjs
+      - .github/workflows/t648-supplemental-evidence.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t648-evidence:
+    name: Compare all historical evidence blobs to current T648
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Run strict T648 numeric and protected-text acceptance
+        run: node scripts/second-round-numeric-acceptance.mjs --scope T --baseline 64935b1d651518354061100a1e302cd06b6550d3 --output work/t648-current-numeric-check.json --strict --require-explicit-plus
+      - name: Validate full eight-result manuscripts
+        run: node scripts/second-round-original-validator.mjs --output work/t648-original-validator.json
+      - name: Produce historical-SHA-to-current SHA evidence chain
+        run: node scripts/t648-supplemental-evidence.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t648-supplemental-evidence-chain
+          path: |
+            work/t648-current-numeric-check.json
+            work/t648-original-validator.json
+            work/t648-supplemental-evidence.json
+          if-no-files-found: warn

@@ -15,7 +15,7 @@
     "G02",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,12 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "898008d99738129c4353b6edff990cce6ad05e8a396a201a382e8235872400be",
+      "checkedAt": "2026-11-29T23:16:48.601Z",
       "resultCausality": {
         "R1": "已提出自願照片分享，通道保持暢通，物主未被強制提供影像。",
-        "R2": "已改約候選時段並確認動線需求，展示仍待物主同意。",
+        "R2": "已預留確認可用的班務時段並詢問物主，動線需求已記錄，展示仍待物主同意。",
         "R3": "當日圍觀展示停止，通道恢復安全，物品仍由合法物主保管。",
         "R4": "已確認堵塞位置並由成人調整桌椅，通道恢復且未再擁擠。"
       },
@@ -188,26 +188,6 @@
           "key": "-1,-1,-1,1"
         },
         "R2": {
-          "stateProfileId": "G019",
-          "values": [
-            -1,
-            -2,
-            -1,
-            2
-          ],
-          "key": "-1,-2,-1,2"
-        },
-        "R3": {
-          "stateProfileId": "G029",
-          "values": [
-            -1,
-            1,
-            -2,
-            0
-          ],
-          "key": "-1,1,-2,0"
-        },
-        "R4": {
           "stateProfileId": "G027",
           "values": [
             -1,
@@ -216,28 +196,44 @@
             1
           ],
           "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:4-2": "導師因疏散風險已解除而稍減緊繃",
         "R1:teacher:9-4": "導師維持不妨礙通行的分享方式",
         "R1:student_a:9-4": "學生主動確認通道不再堵塞",
         "R1:student_a:11-3": "學生協助維持桌椅安全位置",
-        "R2:teacher:4-2": "導師將當前擁擠風險移至可控安排而減少緊繃",
         "R2:teacher:9-4": "導師先核實展示場地與動線安全",
         "R2:student_a:9-4": "學生主動指出原先的卡住位置",
         "R2:student_a:11-3": "學生願協助安全場地確認",
-        "R3:teacher:4-2": "導師不再承受通道再次堵塞的當下緊張",
         "R3:teacher:9-4": "導師實際維護最後一排通道安全",
         "R3:student_a:9-4": "學生繼續留意退路與器材位置",
         "R3:student_a:11-3": "學生實際協助輕椅復位",
-        "R4:teacher:4-2": "導師釐清危險位置後減少現場不安",
         "R4:teacher:9-4": "導師指導成人調整且完成動線確認",
         "R4:student_a:9-4": "學生能辨認實際卡住的安全問題",
         "R4:student_a:11-3": "學生自願協助檢查修復後通行"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B09獨立語意驗收：實際完整核讀24篇原稿1～5區、96R與對應stage2 evidence及既定後果方向，逐人逐R核對持碼、非零門檻、碼義方向幅度與58庫因果；特別複核G0195、G0206、G0210及G0194、G0204、G0214。定向修正後重讀受影響結果及理由，原CLI、本機137項回歸及npm check已通過；獨立於Chat製作端，未冒稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -250,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a56003fbf0655ccd9f76e72d19a5fcd1ad90f5634406820a11ad618d93794fc6",
+    "draftSha256": "898008d99738129c4353b6edff990cce6ad05e8a396a201a382e8235872400be",
     "seedAssignmentVersion": 1
   }
 }

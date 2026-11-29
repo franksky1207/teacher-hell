@@ -15,7 +15,7 @@
     "G01",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "865ab2cfae6a97a851490835f1bc4860d46ad5456343912c7084ffa9c4cd434b",
+      "checkedAt": "2026-11-29T23:16:48.595Z",
       "resultCausality": {
         "R1": "學生說明自身可承擔的課內分工，未由導師背書遊戲約定。",
         "R2": "已依約定時間完成短題檢視並讓學生回組，內容缺口保留。",
@@ -114,26 +114,6 @@
           "key": "-1,-1,-1,1"
         },
         "R2": {
-          "stateProfileId": "G019",
-          "values": [
-            -1,
-            -2,
-            -1,
-            2
-          ],
-          "key": "-1,-2,-1,2"
-        },
-        "R3": {
-          "stateProfileId": "G029",
-          "values": [
-            -1,
-            1,
-            -2,
-            0
-          ],
-          "key": "-1,1,-2,0"
-        },
-        "R4": {
           "stateProfileId": "G027",
           "values": [
             -1,
@@ -142,24 +122,44 @@
             1
           ],
           "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:6-1": "導師促成班內成員直接討論而非代決定",
-        "R1:student_a:6-1": "學生由等人跟隨轉為親自說明課堂分工",
         "R1:student_a:9-2": "學生願依本節需求接下一項可完成工作",
         "R2:teacher:2-3": "導師花心力處理學生疲倦與作業確認",
         "R2:student_a:9-2": "學生遵守本次檢視與回組約定",
-        "R2:student_a:11-2": "學生不再被無期限的補題要求擠占下課時間",
         "R3:teacher:6-1": "導師促使全組不再只依賴一位學生發起",
         "R3:student_a:6-1": "學生暫時不再獨自帶領整組開始工作",
         "R3:student_a:9-2": "學生依安排完成可負擔的個別練習",
         "R4:teacher:6-1": "導師退出原先逐步指揮小組的帶動角色",
         "R4:student_a:6-1": "學生不再自動取得整組決策主導",
-        "R4:student_a:9-2": "學生願依既定成果要求處理未完部分"
+        "R4:student_a:9-2": "學生願依既定成果要求處理未完部分",
+        "R1:student_a:6-1": "組員不再全等隊長，而是各選一格，他只負責自己可做的一格，當次指揮整組的影響稍減；親自說明不必然等於群體影響增強。",
+        "R2:student_a:11-2": "學生把眼前短暫可調配的下課用於短題、標記及定時檢視，仍消耗部分空檔，只是沒有被扣整段休息；開場已說不是懲罰，不能虛構原有無期限補題再算取回時間。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B09獨立語意驗收：實際完整核讀24篇原稿1～5區、96R與對應stage2 evidence及既定後果方向，逐人逐R核對持碼、非零門檻、碼義方向幅度與58庫因果；特別複核G0195、G0206、G0210及G0194、G0204、G0214。定向修正後重讀受影響結果及理由，原CLI、本機137項回歸及npm check已通過；獨立於Chat製作端，未冒稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "de3607ab2f46931c560470c8e63c39d8434ffc2daefcaf165e1e1c8dc5df1adb",
+    "draftSha256": "865ab2cfae6a97a851490835f1bc4860d46ad5456343912c7084ffa9c4cd434b",
     "seedAssignmentVersion": 1
   }
 }

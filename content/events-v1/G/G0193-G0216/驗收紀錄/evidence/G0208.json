@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "9e8c7cf2275eb98fa0483109b9676746a60b11981343477315d9b75ca9bdf9b3",
+      "checkedAt": "2026-11-29T23:16:48.597Z",
       "resultCausality": {
         "R1": "家長準備親自向孩子祝賀，食物未交由導師公開分送。",
         "R2": "已提供合規親子交接資訊，食品未轉交或擅自分配全班。",
@@ -178,24 +178,24 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G013",
           "values": [
+            -2,
+            1,
             -1,
-            -1,
-            -1,
-            1
+            0
           ],
-          "key": "-1,-1,-1,1"
+          "key": "-2,1,-1,0"
         },
         "R2": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G027",
           "values": [
             -1,
+            0,
             -2,
-            -1,
-            2
+            1
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-1,0,-2,1"
         },
         "R3": {
           "stateProfileId": "G029",
@@ -228,12 +228,12 @@
         "R3:teacher:3-1": "導師釐清親師感謝與個別祝賀的處理方式",
         "R3:guardian_a:5-3": "家長肯定導師不利用學生進步作公開人情",
         "R3:guardian_a:6-4": "家長願自己思考如何直接向孩子表達",
-        "R4:teacher:7-3": "導師自費安排自己需要的餐食資源",
         "R4:guardian_a:5-3": "家長更敬重導師不受禮物影響的處事原則",
-        "R4:guardian_a:6-4": "家長較願親自決定如何向孩子表達"
+        "R4:guardian_a:6-4": "家長較願親自決定如何向孩子表達",
+        "R4:teacher:7-3": "導師本次確實自行支付餐費，可支配金錢小幅減少；不把原本不屬於自己的家長食品計入，亦不因買到要吃的餐點就將額外花費寫成預算增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B09獨立語意驗收：實際完整核讀24篇原稿1～5區、96R與對應stage2 evidence及既定後果方向，逐人逐R核對持碼、非零門檻、碼義方向幅度與58庫因果；特別複核G0195、G0206、G0210及G0194、G0204、G0214。定向修正後重讀受影響結果及理由，原CLI、本機137項回歸及npm check已通過；獨立於Chat製作端，未冒稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b855461bd88500e6873368b99cf21c651e20caf680c5ab96c04ce78f086dade3",
+    "draftSha256": "9e8c7cf2275eb98fa0483109b9676746a60b11981343477315d9b75ca9bdf9b3",
     "seedAssignmentVersion": 1
   }
 }

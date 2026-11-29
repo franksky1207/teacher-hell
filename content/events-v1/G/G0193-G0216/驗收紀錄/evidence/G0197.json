@@ -15,7 +15,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "013dd13fffc338042782c58efb66ec9e4fa5a1b03ff54f8dbb62bc35bd007b9b",
+      "checkedAt": "2026-11-29T23:16:48.588Z",
       "resultCausality": {
         "R1": "學生在核可範圍完成低速對練，未跨越警示線或確認遭拍攝。",
         "R2": "學生自行選用合法安全位置，拍攝仍依原作業與規範進行。",
@@ -114,14 +114,14 @@
           "key": "-1,-1,-1,1"
         },
         "R2": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G005",
           "values": [
-            -1,
             -2,
             -1,
-            2
+            0,
+            1
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,-1,0,1"
         },
         "R3": {
           "stateProfileId": "G027",
@@ -134,22 +134,22 @@
           "key": "-1,0,-2,1"
         },
         "R4": {
-          "stateProfileId": "G029",
+          "stateProfileId": "G013",
           "values": [
-            -1,
-            1,
             -2,
+            1,
+            -1,
             0
           ],
-          "key": "-1,1,-2,0"
+          "key": "-2,1,-1,0"
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:2-2": "導師見學生能安全重試而稍減緊張",
+        "R1:teacher:2-2": "導師處理完安全對練與任課者的分工後，眼前跨線風險較能掌握，對自身現場處理的緊張稍減；不是把學生接球成功當成導師精神恢復。",
         "R1:teacher:9-4": "導師確認安全區及低速練習條件",
         "R1:student_a:3-4": "學生依先前失手調整接球方式",
         "R1:student_a:9-4": "學生實際遵守安全線內的練習限制",
-        "R2:teacher:2-2": "導師協助排除位置不安後緊張稍緩",
+        "R2:teacher:2-2": "任課確認可用位置後，導師不必再猜如何避開器材區的當下風險，現場安排的緊張稍減；學生仍在意目光，沒有宣稱他已安心。",
         "R2:teacher:9-4": "導師維持避開器材警示區的安排",
         "R2:student_a:4-4": "學生開始依自身需要選位而不全由他人目光決定",
         "R2:student_a:9-4": "學生確認並遵守安全練習位置",
@@ -162,8 +162,8 @@
         "R4:student_a:3-4": "學生依任課回饋調整基本動作",
         "R4:student_a:9-4": "學生依安全規範完成練習"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B09獨立語意驗收：實際完整核讀24篇原稿1～5區、96R與對應stage2 evidence及既定後果方向，逐人逐R核對持碼、非零門檻、碼義方向幅度與58庫因果；特別複核G0195、G0206、G0210及G0194、G0204、G0214。定向修正後重讀受影響結果及理由，原CLI、本機137項回歸及npm check已通過；獨立於Chat製作端，未冒稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -176,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "23d89fc5cb892a0a0f0e850042e366e54261cd1fb0c7fdee6b98a46e23b38078",
+    "draftSha256": "013dd13fffc338042782c58efb66ec9e4fa5a1b03ff54f8dbb62bc35bd007b9b",
     "seedAssignmentVersion": 1
   }
 }

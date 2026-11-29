@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "e2516bd272a6be901ee2b7fcd919a23aac6964cf9e5940346db05440e0ac1f76",
+      "checkedAt": "2026-11-29T23:16:48.596Z",
       "resultCausality": {
         "R1": "全班改以具體解法提問，學生完成原先未講完的計算步驟。",
         "R2": "學生自願提供具體教學用語回饋，未要求模仿或維護教師權威。",
@@ -124,14 +124,14 @@
           "key": "-1,1,-2,0"
         },
         "R3": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G013",
           "values": [
-            -1,
             -2,
+            1,
             -1,
-            2
+            0
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,1,-1,0"
         },
         "R4": {
           "stateProfileId": "G027",
@@ -146,20 +146,20 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-1": "導師引導學生將嘲弄轉為有實質內容的提問",
-        "R1:student_a:4-1": "學生得以完整呈現自己的解題成果",
+        "R1:student_a:4-1": "學生實際完成、比較或補充解題步驟，從只想替教師救場轉為呈現自己能說明的成果，預期追求把題目講清的動機略增；不是僅獲展示或肯定就把4-1當成果認可值。",
         "R1:student_a:11-3": "學生主動完成原本願意負責的講解",
         "R2:teacher:3-1": "導師根據學生回饋檢視自身講解方式",
         "R2:student_a:4-1": "學生透過具體解說獲得表達成果的機會",
         "R2:student_a:5-2": "學生因導師願意聽取直接回饋而感到更親近",
         "R3:teacher:3-1": "導師整理多種可核對的題目表達方法",
-        "R3:student_a:4-1": "學生的解法獲得公平展示機會",
+        "R3:student_a:4-1": "學生實際完成、比較或補充解題步驟，從只想替教師救場轉為呈現自己能說明的成果，預期追求把題目講清的動機略增；不是僅獲展示或肯定就把4-1當成果認可值。",
         "R3:student_a:11-3": "學生持續參與題目講解與比較",
         "R4:teacher:3-1": "導師以獨立作答確認實際理解",
-        "R4:student_a:4-1": "學生以自身解法完成題目而非代老師表演",
+        "R4:student_a:4-1": "學生實際完成、比較或補充解題步驟，從只想替教師救場轉為呈現自己能說明的成果，預期追求把題目講清的動機略增；不是僅獲展示或肯定就把4-1當成果認可值。",
         "R4:student_a:11-3": "學生主動指出共通漏項協助同伴"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B09獨立語意驗收：實際完整核讀24篇原稿1～5區、96R與對應stage2 evidence及既定後果方向，逐人逐R核對持碼、非零門檻、碼義方向幅度與58庫因果；特別複核G0195、G0206、G0210及G0194、G0204、G0214。定向修正後重讀受影響結果及理由，原CLI、本機137項回歸及npm check已通過；獨立於Chat製作端，未冒稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "05d4798445a7858496cfd18853bcb7fc974c9700f9e22be3b64a641f96c702ea",
+    "draftSha256": "e2516bd272a6be901ee2b7fcd919a23aac6964cf9e5940346db05440e0ac1f76",
     "seedAssignmentVersion": 1
   }
 }

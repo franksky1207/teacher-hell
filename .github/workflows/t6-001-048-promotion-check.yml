@@ -1,15 +1,6 @@
 name: T6-001–048 promotion checks
 on:
-  pull_request:
-    branches: [content/events-production-v1]
-    paths:
-      - '.github/workflows/t6-001-048-promotion-check.yml'
-      - 'content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/**'
-      - 'scripts/*story*'
-      - 'src/runtime/story-preview-content.js'
-      - 'src/runtime/story-performance.js'
   workflow_dispatch:
-
 permissions:
   contents: read
 

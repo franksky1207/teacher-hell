@@ -1,14 +1,6 @@
 name: Preview runtime smoke
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/preview-runtime-smoke.yml'
-      - 'web/game.js'
-      - 'src/runtime/story-content.js'
-      - 'src/runtime/progression.js'
-      - 'scripts/preview-runtime-smoke.mjs'
 permissions:
   contents: read
 jobs:

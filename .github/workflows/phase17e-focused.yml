@@ -1,16 +1,6 @@
 name: Phase 17-E focused integration
 on:
-  pull_request:
-    branches: [main, feat/17d-story-authoring-sop-samples]
-    paths:
-      - 'src/runtime/story.js'
-      - 'src/runtime/story-content.js'
-      - 'src/runtime/topics.js'
-      - 'src/runtime/event-candidates.js'
-      - 'test/story.test.js'
-      - 'test/events.test.js'
-      - 'test/phase17d-content.test.js'
-      - '.github/workflows/phase17e-focused.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -20,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

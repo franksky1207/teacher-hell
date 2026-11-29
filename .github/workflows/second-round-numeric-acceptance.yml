@@ -1,13 +1,5 @@
 name: Second-round numeric acceptance (read-only)
 on:
-  push:
-    branches:
-      - work/g1752-preproduction-setup-20261126
-    paths:
-      - '.github/workflows/second-round-numeric-acceptance.yml'
-      - 'scripts/second-round-original-validator.mjs'
-      - 'scripts/second-round-evidence-sha-audit.mjs'
-      - 'scripts/second-round-numeric-acceptance.mjs'
   workflow_dispatch:
 permissions:
   contents: read

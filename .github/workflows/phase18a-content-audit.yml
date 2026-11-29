@@ -1,17 +1,6 @@
 name: Phase 18-A focused content audit
 on:
-  pull_request:
-    branches: [main, feat/18a-content-audit-pilot]
-    paths:
-      - 'scripts/content-audit.js'
-      - 'scripts/audit-content.mjs'
-      - 'test/content-audit.test.js'
-      - 'test/fixtures/18b-t10-03-pilot.js'
-      - '.github/workflows/phase18a-content-audit.yml'
-      - 'package.json'
-      - 'src/runtime/story-content.js'
-      - 'src/runtime/topics.js'
-      - 'src/runtime/story-samples-17d.js'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -21,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

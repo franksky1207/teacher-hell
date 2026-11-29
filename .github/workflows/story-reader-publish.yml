@@ -1,20 +1,6 @@
 name: Publish story reader
 on:
   workflow_dispatch:
-  push:
-    branches: [content/events-production-v1, main]
-    paths:
-      - 'content/events-v1/T/**/*.md'
-      - 'content/events-v1/G/**/*.md'
-      - 'content/events-v1/P/**/*.md'
-      - 'story-reader/**'
-      - 'src/runtime/story-text.js'
-      - 'src/world/school-subjects.js'
-      - 'scripts/story-catalog.js'
-      - 'scripts/export-story-reader.mjs'
-      - 'scripts/deploy-story-reader.sh'
-      - '.github/workflows/story-reader-publish.yml'
-
 permissions:
   contents: write
   pages: write

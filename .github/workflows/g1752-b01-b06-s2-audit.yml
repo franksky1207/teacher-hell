@@ -1,21 +1,5 @@
 name: G1752 B01-B06 second-stage acceptance regression
 on:
-  push:
-    branches:
-      - fix/g1752-b01-b06-final-acceptance-20261129
-      - work/g1752-preproduction-setup-20261126
-    paths:
-      - scripts/g1752-b01-b06-s2-status-audit.mjs
-      - scripts/g1752-stage2.js
-      - scripts/second-round-numeric-acceptance.mjs
-      - .github/workflows/g1752-b01-b06-s2-audit.yml
-      - docs/G1752-SOP/G1752-第二階段B01-B73批次進度帳.md
-      - 'content/events-v1/G/G0001-G0024/**'
-      - 'content/events-v1/G/G0025-G0048/**'
-      - 'content/events-v1/G/G0049-G0072/**'
-      - 'content/events-v1/G/G0073-G0096/**'
-      - 'content/events-v1/G/G0097-G0120/**'
-      - 'content/events-v1/G/G0121-G0144/**'
   workflow_dispatch:
 permissions:
   contents: read

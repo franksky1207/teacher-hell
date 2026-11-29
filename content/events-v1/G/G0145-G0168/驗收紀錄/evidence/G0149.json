@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師合法短休後返回，學生選擇不戴眼罩休息，午休值勤照看持續。",
+        "R2": "導師依約私下提醒，學生短暫閉眼休息；未保證今後皆能入睡。",
+        "R3": "健康中心資訊已私下提供，學生尚未同意或前往諮詢，當次午休照常。",
+        "R4": "值勤教師確認可行的安靜提醒方式，學生同意試行一次；沒有擅自改規定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G018",
+          "values": [
+            -2,
+            2,
+            0,
+            -2
+          ],
+          "key": "-2,2,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G022",
+          "values": [
+            -1,
+            -2,
+            2,
+            -1
+          ],
+          "key": "-1,-2,2,-1"
+        },
+        "R4": {
+          "stateProfileId": "G033",
+          "values": [
+            -1,
+            2,
+            -1,
+            -2
+          ],
+          "key": "-1,2,-1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "導師在合法空檔實際休息，疲勞略減",
+        "R1:teacher:11-2": "十分鐘私人空檔已用於休息",
+        "R1:student_a:2-3": "學生持續無法入睡，當次疲倦未緩解",
+        "R1:student_a:4-2": "學生仍對睡過頭被取笑的可能感到不安",
+        "R2:teacher:11-2": "導師投入午休前後確認與提醒時間",
+        "R2:student_a:2-3": "學生當次至少獲得一段閉眼休息，疲勞稍減",
+        "R2:student_a:4-2": "可預期的私下提醒讓學生當次擔心稍減",
+        "R3:teacher:11-2": "導師投入個別說明與查詢開放時間",
+        "R3:student_a:4-2": "學生仍擔心拒絕建議會遭負面評價",
+        "R3:student_a:11-2": "學生保有自行決定何時尋求協助的可用時間",
+        "R4:teacher:11-2": "導師另花時間與值勤人員核對安排",
+        "R4:student_a:4-2": "提醒方式可預期，學生當次睡過頭的擔心稍減",
+        "R4:student_a:11-2": "學生為確認可行性花去部分短暫休息時間",
+        "R2:teacher:2-3": "導師犧牲午休持續協助提醒及照看，當次疲勞略增",
+        "R3:teacher:2-3": "導師在午休投入個別健康資源說明，疲勞略增",
+        "R4:teacher:2-3": "導師為核對值勤與提醒方式額外耗費心力，疲勞略增"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

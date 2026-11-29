@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師處理必要急件並保留學科專業問題給任課教師；任課短休未被完全打斷。",
+        "R2": "導師拒接非急迫學科問題，任課教師自行交代後續問答時間；必要協助仍保留。",
+        "R3": "已指定不堵通道的提問位置與一次一人規則，部分學生仍需改約。",
+        "R4": "導師暫緩非急迫班務請託，同事保有短休，學生急件另處理；班務仍須改期討論。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "導師實際使用個人空檔接學生急件",
+        "R1:teacher_a:9-1": "任課教師接受分流安排並打算重新說明原問答規範",
+        "R1:teacher_a:11-2": "急件先由導師協助，同事得到短暫可用休息時間",
+        "R2:teacher:11-2": "導師未額外承接非急件，保留可用個人時間",
+        "R2:teacher_a:9-1": "任課教師自行重新說明並維持問答秩序",
+        "R2:teacher_a:11-2": "同事必須自己花時間向學生交代後續問答",
+        "R3:teacher:11-2": "導師實際投入時間協調並看顧新的等候動線",
+        "R3:teacher_a:9-1": "任課教師實際按原規範引導學生輪流提問",
+        "R3:teacher_a:11-2": "同事當次仍花時間回應現場部分學科問題",
+        "R4:teacher:11-2": "導師另須重新安排未交代班務而占用可用空檔",
+        "R4:teacher_a:11-2": "同事因暫緩班務請託得到短暫休息時間",
+        "R4:teacher_a:9-1": "同事自覺原先口頭規範過度含混而準備自行澄清"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

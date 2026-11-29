@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "必要聯繫結果集中回覆，家事未再擴散；學生仍保留對當眾誤解的不滿。",
+        "R2": "家長與導師確認緊急通聯窗口，學生獲知合法方式；校內手機規範不變。",
+        "R3": "學生知道可申請的合法方式，尚未決定是否申請；規定與核准狀態維持不變。",
+        "R4": "核實過的聯絡資訊已交學生，學生知悉窗口與時段；未改校規或轉移成人責任。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G022",
+          "values": [
+            -1,
+            -2,
+            2,
+            -1
+          ],
+          "key": "-1,-2,2,-1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "導師主動限制並清楚傳遞必要聯絡結果",
+        "R1:student_a:8-4": "學生確認未來可由單一窗口接收必要回覆",
+        "R1:student_a:5-4": "學生仍不滿先前公開將聯絡需求視為藉口",
+        "R2:teacher:8-4": "導師核實並傳遞合法窗口與回覆方式",
+        "R2:student_a:8-4": "學生清楚接收並主動追問適用的聯絡方式",
+        "R2:student_a:5-4": "導師承認需求並協助核對，使學生對導師的不滿稍減",
+        "R3:teacher:4-3": "導師提出合規申請路徑且保留本人選擇，提升自主處理需求",
+        "R3:student_a:4-3": "學生主張自己決定是否申請而非被代辦",
+        "R3:student_a:5-4": "學生對等待核准仍表達不耐與對教師處理的不滿",
+        "R4:teacher:8-4": "導師主動整理並提供核實後的窗口資訊",
+        "R4:student_a:8-4": "學生收到資訊並表明下一次會直接向指定窗口提出需求",
+        "R4:student_a:5-4": "學生明確指出教師太晚提供資訊的不滿仍在"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

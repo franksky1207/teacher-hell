@@ -168,12 +168,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師完成必要提醒並記錄學生當場反應；提醒成效尚無長期結論。",
+        "R2": "導師提出自願旁聽邀請，同事待課表與授權確認後決定；尚未實際旁聽。",
+        "R3": "學生完成匿名回饋，導師取得不同理解程度的資訊；未以此判定全部提醒效果。",
+        "R4": "已實施單一具體提醒，部分學生照做；其他必要事項未取消而待另行交代。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G022",
+          "values": [
+            -1,
+            -2,
+            2,
+            -1
+          ],
+          "key": "-1,-2,2,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G018",
+          "values": [
+            -2,
+            2,
+            0,
+            -2
+          ],
+          "key": "-2,2,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "導師面對被質疑且當次提醒效果未明，愉悅感稍減",
+        "R1:teacher_a:8-2": "同事見導師實際記錄而非空泛堅持，專業疑慮稍減",
+        "R1:teacher_a:5-2": "兩人在質疑後仍能以玩笑討論工作，親近略增",
+        "R2:teacher:2-4": "導師受到專業質疑後仍感不快",
+        "R2:teacher_a:8-2": "同事見導師願實際比較教學方法，原有質疑稍減",
+        "R2:teacher_a:5-2": "同事能與導師直接討論敏感問題，私下親近略增",
+        "R3:teacher:2-4": "導師收到冗長批評而感到挫折",
+        "R3:teacher_a:8-2": "同事見導師蒐集具體理解回饋，原專業疑慮稍減",
+        "R3:teacher_a:5-2": "兩人分享實際教學困惑而保持親近交流",
+        "R4:teacher:2-4": "導師見部分學生能回應具體短提醒而略有成就感",
+        "R4:teacher_a:8-2": "同事見提醒較明確且有行動回應，專業疑慮減少",
+        "R4:teacher_a:5-2": "同事願直接肯定導師調整而維持友好交流"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

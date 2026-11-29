@@ -168,12 +168,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "課務已收到導師當日合法支援申請，尚未核准；同事提出代課上限，原定一節照常負責。",
+        "R2": "課務收到減少額外紀錄的建議，尚未核定；同事具體要求確認代課期限。",
+        "R3": "已確認學生需要的銜接範圍，同事調整當次教材，後續代課並未獲承諾。",
+        "R4": "同事在合法空檔用餐，行政同意改約討論，後續代課沒有被承諾。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G016",
+          "values": [
+            -2,
+            2,
+            -2,
+            0
+          ],
+          "key": "-2,2,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "導師為支援申請與核對時段增加當日工作量",
+        "R1:teacher_a:1-4": "同事明確劃出可承擔上限，維持自己的工作原則",
+        "R1:teacher_a:11-1": "原定代課仍由同事負責且仍有備課壓力",
+        "R2:teacher:11-1": "導師新增一次與課務核對記錄及期限的協調工作",
+        "R2:teacher_a:1-4": "同事堅持確認代課期限而非默認延續",
+        "R2:teacher_a:11-1": "原有授課與必要紀錄尚未減少，負荷仍增加",
+        "R3:teacher:11-1": "導師實際逐份核對作業而增加當次工作量",
+        "R3:teacher_a:1-4": "同事再次明確拒絕未協商的續代要求",
+        "R3:teacher_a:11-1": "當次教材可沿用既有內容，減少本次重備工作",
+        "R4:teacher:11-1": "導師留在現場改約與陪同，個人當日工作安排受擠",
+        "R4:teacher_a:1-4": "同事重申必須明列承接界線，不讓沉默等於同意",
+        "R4:teacher_a:7-1": "同事實際獲得家人送餐與問候的即時支持"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

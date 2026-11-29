@@ -168,12 +168,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "同事提出可承受的版本草案，但尚未正式答應新增主題；工作上限待課表核對。",
+        "R2": "已完成小範圍試講與具體回饋蒐集，尚未決定是否擴大；同事改採先修內容。",
+        "R3": "行政收到導師對稱讚的澄清，新增題目未由導師轉承諾；同事仍保留自主決定。",
+        "R4": "已提出以工作減量換新增短講的協商方案，尚無核准，兩人需盤點實際負荷。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "key": "-2,1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G026",
+          "values": [
+            -1,
+            -1,
+            2,
+            -2
+          ],
+          "key": "-1,-1,2,-2"
+        },
+        "R3": {
+          "stateProfileId": "G033",
+          "values": [
+            -1,
+            2,
+            -1,
+            -2
+          ],
+          "key": "-1,2,-1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G034",
+          "values": [
+            0,
+            -2,
+            -2,
+            2
+          ],
+          "key": "0,-2,-2,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "導師協助核對實際工作條件，提升決策判斷",
+        "R1:teacher:11-1": "導師額外投入逐項核算時間",
+        "R1:teacher_a:3-2": "同事先核對課表後再決定是否承諾",
+        "R1:teacher_a:11-1": "原有備課與新增版本評估同時造成負荷",
+        "R2:teacher:3-2": "導師比較學生實際理解而非僅憑喜好判斷",
+        "R2:teacher:11-1": "試講整理與回饋增加導師當次工作",
+        "R2:teacher_a:3-2": "同事依具體答題盲點調整擴大判斷",
+        "R2:teacher_a:11-1": "同事須投入額外時間重整原短講內容",
+        "R3:teacher:11-1": "導師需另向行政說明新增要求的來源",
+        "R3:teacher_a:3-2": "同事明確區分被稱讚與親自決定是否接案",
+        "R3:teacher_a:11-1": "新要求未撤銷，同事仍需評估負荷",
+        "R4:teacher:3-2": "導師以總工時盤點作為工作交換協商依據",
+        "R4:teacher:11-1": "導師另負擔整理與行政協調時間",
+        "R4:teacher_a:3-2": "同事開始比較新增任務與既有課務的總量",
+        "R4:teacher_a:11-1": "新增方案評估仍占用同事原有備課時間",
+        "R3:teacher:3-2": "導師判斷先前稱讚不能代同事承諾新任務，當場釐清權責"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已申請參加校內設備操作說明，名額、借用及現有課程備援尚待安排；未借私人設備。",
+        "R2": "導師已公開澄清借用未獲同意，私人設備未列入資源；校內備援仍待確認。",
+        "R3": "已向學校提出設備申請並刪除私人投影機預定，正式借用未核定。",
+        "R4": "課程已改為紙本與實物方案，原動態內容未使用；同事未承諾額外設備或課務支援。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G016",
+          "values": [
+            -2,
+            2,
+            -2,
+            0
+          ],
+          "key": "-2,2,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G022",
+          "values": [
+            -1,
+            -2,
+            2,
+            -1
+          ],
+          "key": "-1,-2,2,-1"
+        },
+        "R4": {
+          "stateProfileId": "G032",
+          "values": [
+            -1,
+            2,
+            -2,
+            -1
+          ],
+          "key": "-1,2,-2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "導師主動尋求自己可掌控的設備操作能力",
+        "R1:teacher_a:5-4": "導師停止預設私人設備可借，同事不滿稍緩",
+        "R1:teacher_a:11-4": "同事私人投影機不再被視為可直接提供給導師的資源",
+        "R2:teacher:4-3": "導師承擔原先錯誤承諾，改以自己安排替代資源",
+        "R2:teacher_a:5-4": "同事不再需要逐一對外說明拒借，對導師不滿稍減",
+        "R2:teacher_a:11-4": "同事的私人投影機維持不提供的界線",
+        "R3:teacher:4-3": "導師改採可自行合法申請的校內設備管道",
+        "R3:teacher_a:5-4": "導師正式排除預設借用，同事不滿稍緩",
+        "R3:teacher_a:11-4": "私人設備不再無條件列入支援清單",
+        "R4:teacher:4-3": "導師自行建立不依賴私人設備的教學方式",
+        "R4:teacher_a:5-4": "導師撤除借用預設後同事的不滿稍減",
+        "R4:teacher_a:11-4": "同事主動提供既有紙本圖示的具體修正意見作為合法資訊資源"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

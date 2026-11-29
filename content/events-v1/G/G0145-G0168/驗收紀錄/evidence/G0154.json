@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "會議紀錄草稿已更正零成本說法，導師向同事道歉；報帳及向與會者更正仍待處理。",
+        "R2": "未送出的會議紀錄已明列同仁墊付耗材；報帳資格與結果尚未確認。",
+        "R3": "已提出正式採購需求並排除私人用品庫存，採購未核准，錯誤會議說法仍待更正。",
+        "R4": "已約定私人用品借用前取得本人同意，原有墊款與會議紀錄更正仍未完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "key": "-2,1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "導師沒有迴避失言，直接道歉與更正",
+        "R1:teacher_a:12-4": "同事繼續要求導師向已聽見錯誤說法者交代",
+        "R1:teacher_a:2-1": "導師承認疏漏與更正後，同事當場怒氣稍緩",
+        "R2:teacher:6-4": "導師主動更正原失實紀錄而非避談",
+        "R2:teacher_a:12-4": "同事仍要求教師確實交代墊付及費用處理",
+        "R2:teacher_a:2-1": "同事看見墊付事實被正確記錄後怒氣稍緩",
+        "R3:teacher:7-3": "導師實際核對可用耗材並提出正式資源需求",
+        "R3:teacher_a:12-4": "同事繼續要求更正先前的零成本說法",
+        "R3:teacher_a:6-4": "同事直接指出原會議說法仍須處理，而非隱忍不提",
+        "R4:teacher:6-4": "導師主動面對同事對拒借遭批評的擔心",
+        "R4:teacher_a:6-4": "同事清楚表達拒借權利而非繼續沉默",
+        "R4:teacher_a:12-4": "同事持續要求釐清私人用品被算成班級資產的責任"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

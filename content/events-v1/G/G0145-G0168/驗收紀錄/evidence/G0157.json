@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已正式請求成人搬運協助，支援尚未到場；學生不被要求負責整體調度。",
+        "R2": "導師公開收回擅自指定的帶隊責任，學生明確限定協助範圍；部分搬運延後。",
+        "R3": "導師親自恢復整體分工，學生僅處理個人物品，重物仍待成人；未預約下一次協助。",
+        "R4": "合格成人實際接手搬運調度，導師搬動安全輕教材；尚有未搬完部分與學生意見待處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        },
+        "R4": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          "key": "0,-2,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "導師持續統整學生安全搬動與上課動線",
+        "R1:student_a:10-4": "學生願意向未來支援成人說明輕物分類限制",
+        "R1:student_a:12-4": "學生繼續指出由誰決定搬運分工的責任問題",
+        "R2:teacher:9-3": "導師承擔班級搬運分工責任",
+        "R2:student_a:10-4": "學生願意在本人同意範圍內協助維持動線",
+        "R2:student_a:12-4": "導師承認誤派責任後，學生當場不再追問分工責任",
+        "R3:teacher:9-3": "導師重新承擔安全搬運的班級統籌",
+        "R3:student_a:10-4": "學生本次不再參與全班整體分工協調",
+        "R3:student_a:12-4": "導師收回安排權責後，學生當次降低追問責任的要求",
+        "R4:teacher:9-3": "導師完成安全交接與本人輕教材搬運",
+        "R4:student_a:10-4": "學生改向正式接手成人確認新的分工方式",
+        "R4:student_a:12-4": "學生再次要求導師往後先詢問本人是否願意被指派"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

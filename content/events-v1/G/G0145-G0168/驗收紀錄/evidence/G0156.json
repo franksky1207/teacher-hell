@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已依同意範圍輪流使用安全用品，家庭物品收回；正式服儀檢查尚未開始。",
+        "R2": "導師陪學生實際慢練並要求練習時段不催登記；正式服儀標準未變。",
+        "R3": "練習與正式檢查時間已釐清並告知，學生按剩餘時間練習；正式結果未提前判定。",
+        "R4": "學生完成一次慢速分步示範，部分同學練成單一步驟；未聲稱全班合格。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G018",
+          "values": [
+            -2,
+            2,
+            0,
+            -2
+          ],
+          "key": "-2,2,0,-2"
+        },
+        "R2": {
+          "stateProfileId": "G016",
+          "values": [
+            -2,
+            2,
+            -2,
+            0
+          ],
+          "key": "-2,2,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G033",
+          "values": [
+            -1,
+            2,
+            -1,
+            -2
+          ],
+          "key": "-1,2,-1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "導師實際組織學生輪流練習並核對歸還",
+        "R1:student_a:9-3": "學生自願協助安排練習與歸還用品",
+        "R1:student_a:11-4": "學生在家庭同意範圍內實際提供練習領帶",
+        "R2:teacher:3-2": "導師區分練習與正式檢查的判斷",
+        "R2:student_a:9-3": "學生實際示範並提醒同學及導師操作步驟",
+        "R2:student_a:11-4": "學生提供家庭同意的練習領帶供現場操作",
+        "R3:teacher:3-2": "導師釐清不同時段及合規判定條件",
+        "R3:student_a:9-3": "學生繼續參與班級服儀互助並收回練習用品",
+        "R3:student_a:11-4": "學生實際提供並管理可合法共用的練習資源",
+        "R4:teacher:9-3": "導師安排同儕分步練習而非只催促完成",
+        "R4:student_a:9-3": "學生實際投入示範及協助同學操作",
+        "R4:student_a:11-4": "學生將合法練習用品用於同儕示範"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已依既有全班輪調方式規畫，不公開個別原因；學生座位尚未實際更換。",
+        "R2": "已約定可撤回的短期試坐及私下回饋方式，尚未實際試坐或保證立即復位。",
+        "R3": "已改善全班部分動線，個別座位未更換；學生仍回報部分干擾。",
+        "R4": "導師明確提供非急件聯繫時間並保留急迫協助；學生座位需求未取消、尚未解決。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G026",
+          "values": [
+            -1,
+            -1,
+            2,
+            -2
+          ],
+          "key": "-1,-1,2,-2"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-4": "導師不把學生對自己認同的需求當成決定唯一依據",
+        "R1:student_a:2-2": "學生仍擔心無法分到需要的位置而感到焦慮",
+        "R1:student_a:12-2": "學生繼續主動注意並追問導師是否記得其需求",
+        "R2:teacher:4-4": "導師不為求學生認同而保證無法立刻履行的換位",
+        "R2:student_a:2-2": "可撤回試行安排使學生對特殊換位的焦慮略減",
+        "R2:student_a:12-2": "學生持續要求導師留意並確認其個別感受",
+        "R3:teacher:4-4": "導師維持可行的班級安排而不單憑個別認可決策",
+        "R3:student_a:2-2": "動線稍有改善，學生對持續被打擾的焦慮稍減",
+        "R3:student_a:12-2": "學生持續注意導師是否處理自己的個別需求",
+        "R4:teacher:4-4": "導師不因擔心學生失望而放棄必要工作界線",
+        "R4:student_a:2-2": "學生初聽時間界線而擔心教師不願繼續協助",
+        "R4:student_a:12-2": "學生反覆關注導師是否會按時回應自己的需求"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -167,12 +167,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師協助看顧封鎖區，體育教師仍掌握課程及場地決定；學生未再被催跑。",
+        "R2": "已確認部分備用鞋可供評估，僅有學生自願試看，原濕滑路線持續封鎖。",
+        "R3": "體育教師確認後改採安全區域的非跑跳練習，學生參與觀察；原路線未恢復。",
+        "R4": "體育教師調整帶隊安排，學生暫停領隊並在安全範圍參與提醒，課程仍受教師指揮。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G026",
+          "values": [
+            -1,
+            -1,
+            2,
+            -2
+          ],
+          "key": "-1,-1,2,-2"
+        },
+        "R4": {
+          "stateProfileId": "G032",
+          "values": [
+            -1,
+            2,
+            -2,
+            -1
+          ],
+          "key": "-1,2,-2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師實際辨識並阻止學生進入已知濕滑區域",
+        "R1:teacher:2-3": "導師長時間站在場邊看顧而增加疲勞",
+        "R1:student_a:9-4": "學生主動提醒導師也要避開滑倒風險",
+        "R1:student_a:2-3": "學生因先前體力不支與驚嚇而仍感疲倦",
+        "R2:teacher:9-4": "導師優先核對備用鞋的安全條件",
+        "R2:teacher:7-3": "導師取得可用備用鞋及尺寸的實際資源資訊",
+        "R2:student_a:9-4": "學生明確理解鞋子與濕滑場地需分別判斷安全",
+        "R2:student_a:7-3": "學生得知校內可評估的備用鞋資源",
+        "R3:teacher:9-4": "導師配合體育教師維持避開濕滑路線的安全安排",
+        "R3:teacher:2-3": "導師重新協調活動與器材位置增加當次疲勞",
+        "R3:student_a:9-4": "學生接受濕滑路線禁用並改以安全觀察參與",
+        "R3:student_a:6-1": "學生透過觀察重心提示同學，實際帶動小組學習",
+        "R4:teacher:9-4": "導師要求以安全及身體狀況調整帶領方式",
+        "R4:student_a:9-4": "學生持續警覺濕滑封鎖線並提醒同學",
+        "R4:student_a:6-1": "學生暫停原先主導全班暖身的影響角色",
+        "R4:teacher:2-3": "導師額外協調安全替代帶隊安排並看顧學生，當次疲勞增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

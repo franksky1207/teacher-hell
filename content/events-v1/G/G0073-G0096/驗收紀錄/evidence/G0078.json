@@ -98,12 +98,46 @@
       }
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "取得同意錄音並初步詢問修理範圍，當次未成交且賣家不保留琴。",
+        "R2": "導師明訂可承擔維修上限並未在資訊不足時付款，當次交易未成立。",
+        "R3": "在已知瑕疵及確認條件下完成購買，修繕風險由導師自己承擔。",
+        "R4": "導師明確放棄當次交易並感謝同事，琴未保留，個人失落仍在。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -2,
+          1,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          2,
+          -1
+        ],
+        "R3": [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "R4": [
+          -2,
+          -2,
+          1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R3:teacher_a:1-4": "同事已如實告知受邀試琴時發現的問題，完成自己答應協助的責任。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

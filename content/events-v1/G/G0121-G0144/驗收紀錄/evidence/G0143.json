@@ -14,7 +14,7 @@
   "plannedTags": [
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-draft",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,66 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "draft",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師承諾明確回覆時間，學生返回課間；資料查核未完成。",
+        "R2": "教師接手權責內剩餘整理，學生停止超額補做，原缺漏仍待核查。",
+        "R3": "超出責任的補做被退回，學生保留待查項目，尚未完成查核或裁定。",
+        "R4": "導師向學生提供已確認的兩項進度，原始登記待核對，未形成最後裁定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-2": "學生得知可履行的具體回覆時間後停止當次反覆追問進度。",
+        "R2:student_a:10-2": "學生在明確知道剩餘工作由教師處理後，當次停止催問及反覆守候。",
+        "R3:student_a:10-2": "學生在知道哪些項目已收件後停止當次多次追問及追加資料。",
+        "R4:student_a:10-2": "學生取得真實進度後暫停當場反覆催問，改依下一時間點確認。",
+        "R4:student_a:4-2": "學生親手記錄已完成及待核事項，當次處理範圍較可預期。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

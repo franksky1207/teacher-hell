@@ -1,0 +1,68 @@
+name: G1752 B01-B06 finalize 144 S2 approvals
+on:
+  push:
+    branches: [fix/g1752-b01-b06-final-acceptance-20261129]
+    paths:
+      - scripts/g1752-b01-b06-reconcile.mjs
+      - .github/workflows/g1752-b01-b06-reconcile.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  finalize:
+    name: Focused 9-story editorial reconciliation and all-six-batch acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Record base commit and reconcile only nine verified stories
+        shell: bash
+        run: |
+          echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          node scripts/g1752-b01-b06-reconcile.mjs
+      - name: Require exact expected modified files
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          const found=execFileSync('git',['-c','core.quotePath=false','diff','--name-only'],{encoding:'utf8'}).trim().split('\n').filter(Boolean).sort();
+          const ids=[7,30,80,87,89,91,94,124,133];
+          const expected=ids.map(n=>{const id='G'+String(n).padStart(4,'0');const s=Math.floor((n-1)/24)*24+1;return 'content/events-v1/G/G'+String(s).padStart(4,'0')+'-G'+String(s+23).padStart(4,'0')+'/驗收紀錄/evidence/'+id+'.json';});
+          expected.push('content/events-v1/G/G0121-G0144/G0124.md');
+          expected.sort();
+          if(JSON.stringify(found)!==JSON.stringify(expected))throw Error('Unexpected changed files: '+JSON.stringify({found,expected}));
+          console.log('Exact 9 evidence files and one R3 objective factual correction confirmed');
+          NODE
+          git diff --check
+      - name: Re-verify all 144 G stories in six original batches
+        shell: bash
+        run: |
+          for d in G0001-G0024 G0025-G0048 G0049-G0072 G0073-G0096 G0097-G0120 G0121-G0144; do
+            node scripts/g1752-verify-stage2.mjs --batch "content/events-v1/G/$d"
+          done
+          node scripts/g1752-b01-b06-s2-status-audit.mjs
+          node --input-type=module -e "import fs from 'node:fs';const x=JSON.parse(fs.readFileSync('work/g1752-b01-b06-s2-status-audit.json','utf8'));if(x.summary.pass!==144||x.summary.invalid!==0||x.summary.total!==144||x.summary.withEvidenceMismatch!==0)process.exit(1);console.log('144/144 G Stage 2 PASS');"
+      - name: Test G stage2 and project architecture
+        run: |
+          node --test test/g1752-stage2.test.js
+          npm run check
+      - name: Commit verified B01-B06 evidence and limited factual correction
+        shell: bash
+        run: |
+          git add -u -- content/events-v1/G
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "G1752: complete nine targeted second-stage reviews and sync 144 approvals"
+          git push origin HEAD:fix/g1752-b01-b06-final-acceptance-20261129
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g1752-b01-b06-final-acceptance
+          path: work/g1752-b01-b06-s2-status-audit.json
+          if-no-files-found: warn

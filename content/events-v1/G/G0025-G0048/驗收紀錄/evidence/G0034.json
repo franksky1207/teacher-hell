@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "fa69176699c47a6df54a2a3f784e78865962c6c47907ca5b7aec40f09b5db374",
+      "checkedAt": "2026-11-29T00:35:03.004Z",
+      "resultCausality": {
+        "R1": "家長只述親見片段、接受孩子口頭更正而不要求重演；分享保留，教法未被承諾每課套用。",
+        "R2": "教師與孩子實際收妥筷子，孩子自願補述遊戲起點而未重演；家長感失落但不再催，無需孩子承擔和事。",
+        "R3": "家庭取得可自選延伸題、明確無回傳期限；孩子保留時段與是否玩的決定，家長轉向自己可試而非代為承諾。",
+        "R4": "孩子明確拒絕本次選擇展示，家長接受延後或不展示但仍失落；未將邀約寫成已答應的日後演出。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-3": "接受按課需要選教法、不再要求每節相同，改保留親見分享。",
+        "R2:guardian_a:2-4": "期待現場重演落空，明確感到氣氛變壞且失落，未再催。",
+        "R4:guardian_a:2-4": "孩子拒絕任何展示，家長接受但仍悶，原先分享的愉快降下。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d23a382bb466435edf056f909704782efff1c9dfa1c847581b73ca1747bd19b1",
+    "draftSha256": "fa69176699c47a6df54a2a3f784e78865962c6c47907ca5b7aec40f09b5db374",
     "seedAssignmentVersion": 1
   }
 }

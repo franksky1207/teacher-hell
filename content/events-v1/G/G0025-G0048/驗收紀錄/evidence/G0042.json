@@ -14,7 +14,7 @@
   "plannedTags": [
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "3b14bbbd6617d45906c401ad99f42f11b41b7008a463e91130bb6c109f0601d0",
+      "checkedAt": "2026-11-29T00:35:03.012Z",
+      "resultCausality": {
+        "R1": "全班類推被明確制止，個人故障細節未公開；學生仍焦慮並要求私下回報，正式暫行確認未完成。",
+        "R2": "學生取下高識別紙條，必要訊息改由成人私下交接，未擅改校規或保證全員收到；導師增加聯繫、學生仍追確認。",
+        "R3": "家長獲知必要故障並提出查修資源，但未保證完工時間；導師不推定故意不修，暫行規範仍待值勤處理。",
+        "R4": "教師陪同讓學生親自向值勤窗口說明，取得回報方式但未立即獲全部暫行結論；仍依已確認範圍、不廣泛宣布，課間時間耗去。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-2": "制止全班類推後仍追問每堂如何說明，要求確認時直接私下找本人。",
+        "R2:student_a:1-2": "已撕高識別紙條，等待成人聯繫時沒有再急貼第二張。",
+        "R4:student_a:10-2": "陪同取得明確回報人時後停止反覆追問，回程不再追第三遍。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5f4be574da67feb1c6c938f6bc226923daea1776a47ea5788cc57be42bf3c028",
+    "draftSha256": "3b14bbbd6617d45906c401ad99f42f11b41b7008a463e91130bb6c109f0601d0",
     "seedAssignmentVersion": 1
   }
 }

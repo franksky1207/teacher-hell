@@ -15,7 +15,7 @@
     "G01",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,64 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "b02c42b459d6b601784dc9f2c85493fa59829c6dec47614307affcd4b54d1c55",
+      "checkedAt": "2026-11-29T00:35:03.010Z",
+      "resultCausality": {
+        "R1": "提供合法共用材料並確認輪用保管，學生調整領取提醒、能開始今日工作；他科問題另問，不把借用當全數帶回的授權。",
+        "R2": "協調未能提前本科發料時段，學生依實際回覆調整準備並區分未領與未做；他科交件規則未被導師擅改。",
+        "R3": "導師實際陪取今天缺料並核齊，學生開始工作、願表達原先害怕被碎念；教師花去課間，後續習慣尚未談。",
+        "R4": "啟動一週精簡追蹤並保留核心項目，減少抄寫但領料歷程資料不足、另加小記號；試行未結束，未將未領材料誤認完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-4": "依共用輪借安排改記領取位置，調整已不適用的裝袋習慣。",
+        "R2:student_a:3-4": "協調未能提前後，依真實發料時間改排準備並分清未領與未做。",
+        "R4:student_a:3-4": "試行中發現精簡欄位少了領料歷程，另設小記號而不一口回復全表。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +242,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "587107dcb670945c8c7c5fa355a3c68e73da9b19613c44cf331db4dff17d12f2",
+    "draftSha256": "b02c42b459d6b601784dc9f2c85493fa59829c6dec47614307affcd4b54d1c55",
     "seedAssignmentVersion": 1
   }
 }

@@ -16,7 +16,7 @@
     "G03",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,12 +173,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "62b00b6e0394bbce7f89c3282311f9a89ef391a401dc02079aaba314fd0b3109",
+      "checkedAt": "2026-11-29T00:35:03.009Z",
+      "resultCausality": {
+        "R1": "教師親自完成剩餘垃圾收尾，兩人準時離校且沒有後續檢討邀約；交接誤會與關係心結未解，教師承擔實際勞務。",
+        "R2": "當場試行口頭交接，區分要求與接受，未接妥項目由教師收尾不超時留人；學生確認可拒額外部分，仍需交代已答應工作。",
+        "R3": "第三人自願承擔明確可安全完成的一袋運送，拒整間重掃，教師尊重並收工具；原兩人按時離校，原誤會未自動和解。",
+        "R4": "雙方列明已做內容與承諾落差，不再追算人情；未承諾收尾由教師處理、兩人合法離校，家庭細節不公開，關係仍僵。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-4": "原先一起掃的愉快轉成無話離開，交接心結未解，未強造和好。",
+        "R2:student_a:1-1": "實際區分自己已完成與尚無人接的項目，離開前完成口頭交代而非默認他人。",
+        "R3:student_a:1-1": "新自願者只接一袋時尊重範圍，不把其餘工作再推給對方。",
+        "R4:student_a:1-1": "列出本人已做與承諾範圍，離開前歸還工具，沒有再默認接手。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -191,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2b32adc7e8b4dd8e02d1b42464dcd02db57c5a6a53574e9b98a50094c4bef7a8",
+    "draftSha256": "62b00b6e0394bbce7f89c3282311f9a89ef391a401dc02079aaba314fd0b3109",
     "seedAssignmentVersion": 1
   }
 }

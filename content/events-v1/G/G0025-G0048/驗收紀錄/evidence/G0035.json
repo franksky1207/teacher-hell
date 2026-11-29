@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "7e5cb9611b81909689d43522af64f9d5ceda4757eb4baf44abd9ba4c9421f03f",
+      "checkedAt": "2026-11-29T00:35:03.005Z",
+      "resultCausality": {
+        "R1": "小組自提出交件與個別署名分離流程，未回不算同意；保留原紀錄、爭議段落待確認，組員承擔各自核對。",
+        "R2": "一次附註更正在限定時間內完成，部分署名保留、部分撤回，原時間戳不抹除；教師增加版本比對與評量說明。",
+        "R3": "整份退回後全員重作確認，教師承擔程序選擇造成的抱怨；爭議署名仍可拒、原準時紀錄保留，時間壓力增加但無人被默認代表。",
+        "R4": "保留準時提交並單獨釐清爭議署名，可確認內容先分列、未確認段落暫不掛名；代交者對複雜度不滿，教師評量需分流。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-2": "參與制定未回不附名與個別圈選，區分送出責任和他人署名同意。",
+        "R2:student_a:3-2": "按原檔核對部分保留部分撤名，不再替全組搶按確認。",
+        "R3:student_a:2-2": "整份退回逼近期限，反覆盯時間並想催同伴，遲交焦慮加重。",
+        "R4:student_a:2-2": "確認原準時提交保留後鬆開指確認鍵的手，停止以截止壓過署名爭議。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e0eddb72e8af1df92d266a0eba069be186af35dfac79fd09cde579ee6f04b65a",
+    "draftSha256": "7e5cb9611b81909689d43522af64f9d5ceda4757eb4baf44abd9ba4c9421f03f",
     "seedAssignmentVersion": 1
   }
 }

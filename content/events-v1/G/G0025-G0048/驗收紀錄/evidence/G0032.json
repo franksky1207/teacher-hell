@@ -16,7 +16,7 @@
     "G06",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -174,12 +174,62 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "e14b160332cd22bb7de80604b5b93732a1e5001bfd4219992d6017e744647d1d",
+      "checkedAt": "2026-11-29T00:35:03.003Z",
+      "resultCausality": {
+        "R1": "導師明確終止特地等候自己的慣例，祖母感受好意被推開但當次與孩子準時離開；未假稱她立即理解或家庭爭執已解。",
+        "R2": "家庭自行確認返家時間，只向學校回報接到即離開的安排；未強迫交家務細節，關懷改成訊息而非當場延留。",
+        "R3": "提供自願且不耽誤接送的另約，祖母本次因行程拒絕；孩子確認往後不必等導師，雙方關係保留但未強行安排新會面。",
+        "R4": "孩子拒透露家務，只確認準時離校需要；導師保留私談與後續入口，不向祖母回報未授權內容，家庭矛盾未被宣稱解決。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R2:guardian_a:3-2": "私下確認接到就走，只回報學校需配合處，將家庭分工和校門寒暄分開。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -192,7 +242,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "93ea42bd2cca8e12e32a92afc7aafc82883be10f9f5d85edfd4598b8353dd9a2",
+    "draftSha256": "e14b160332cd22bb7de80604b5b93732a1e5001bfd4219992d6017e744647d1d",
     "seedAssignmentVersion": 1
   }
 }

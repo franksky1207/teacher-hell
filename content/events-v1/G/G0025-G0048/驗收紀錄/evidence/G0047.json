@@ -15,7 +15,7 @@
     "G02",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,64 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "fe2e966b4027422dbe74a8eea6cfca8da0052d87619047d208631f1520273f93",
+      "checkedAt": "2026-11-29T00:35:03.015Z",
+      "resultCausality": {
+        "R1": "移物者完整說明安全動機並承認未留可找線索，物主理解非藏匿仍不滿損失時間；學生承諾改進，尚未和解。",
+        "R2": "教師陪坐接住委屈，學生仍認同排障必要但暫緩修復對話；物主已取回且不被迫陪等，其尋物困擾未被抹除。",
+        "R3": "建立僅限無法當場找到物主時的合規失物交接與時間紀錄，物主有查詢去處；學生接受但在意新增路程，未重複處分已歸還物。",
+        "R4": "與物主共同確認安全且有限暫放位置，向班級說明線索與回報範圍；不以個別同意擴張為全部私物或永久寄放。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-2": "說明安全動機同時承認未留找回線索，承諾下一次補這一步而非只爭好意。",
+        "R3:student_a:3-2": "核清只有找不到物主才送失物窗口，能分辨當場交還與後續登記兩種處理。",
+        "R4:student_a:9-4": "參與核看暫放桌角不掉落不阻路，明確限制暫放而非再製造障礙。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +242,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2594b329f684b74e0371b29d538047b271cfa8fadfc1a8f04f2b3f1a7183d886",
+    "draftSha256": "fe2e966b4027422dbe74a8eea6cfca8da0052d87619047d208631f1520273f93",
     "seedAssignmentVersion": 1
   }
 }

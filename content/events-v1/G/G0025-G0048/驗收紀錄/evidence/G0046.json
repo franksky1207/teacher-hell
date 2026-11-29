@@ -15,7 +15,7 @@
     "G02",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "195fc52f07e91a5ef3b44c47cb19e5ff318041a4cb6ab193779f29d93cb4ebce",
+      "checkedAt": "2026-11-29T00:35:03.014Z",
+      "resultCausality": {
+        "R1": "現有紀錄不足以確定假期死因，學生如實註明終止照護而非繼續簽；確認已做、不補造責任，未立即補植。",
+        "R2": "教師收壺陪伴，學生停止用例行澆水自證並自行向同學說照護已停；保留悲傷與不看舊照的選擇，任務終止被實際記下。",
+        "R3": "空盆與自願心得保留，學生選不寫、僅整理已有人留下的紙；同學對保留時間有不同感受，未強迫紀念或立即補植。",
+        "R4": "自願者提出含終止與交接條件的新草案，仍缺假期安排、未購植或啟動輪值；學生不再預先承包全部照護。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-1": "依照護紀錄如實留下終止、整理已做證據，不再以重複澆水充作履約。",
+        "R2:student_a:2-2": "收壺陪伴後能自行說已停照護，不再為怕看似失職而拿水壺自證。",
+        "R4:student_a:9-3": "自願參與新草案，實際寫入終止交接條件，未貿然啟動新輪值。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d658618ff085d494a8b045cda238de2bd897084c9fd1d07383f1d5658d07724f",
+    "draftSha256": "195fc52f07e91a5ef3b44c47cb19e5ff318041a4cb6ab193779f29d93cb4ebce",
     "seedAssignmentVersion": 1
   }
 }

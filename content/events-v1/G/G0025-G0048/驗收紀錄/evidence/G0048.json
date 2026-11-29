@@ -15,7 +15,7 @@
     "G02",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "60b7f8a748935ef92cafffaa0f73fc13e23754c1ae0a9aaa4c5d68717f0e92fc",
+      "checkedAt": "2026-11-29T00:35:03.016Z",
+      "resultCausality": {
+        "R1": "已請權責窗口協調，但新等候點尚未確定，學生維持安全等待並通知材料延遲；不自行占用或以申請冒充已分流。",
+        "R2": "導師安全陪等並配合值勤分批通行，學生未再從眾搶乾處、材料完成交付核對；導師被濺濕，陪等不取代實際分流。",
+        "R3": "班內等待避免轉角再擠，雨弱後依指引放行並回報延遲；可用課間縮短、班務未全完成而需交代，未犧牲上課或逼跑。",
+        "R4": "有需要者優先安全慢行，其餘班內等候，學生接受差異順序並阻止同儕提前走；不公開個人標籤，材料交付時間不齊。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-1": "新點未確認仍需等候，另負擔材料延遲回報與外頁晾放。",
+        "R2:student_a:6-2": "跟隨教師在安全處等、依值勤分批而不再跟人擠乾角落。",
+        "R4:student_a:6-2": "即使同儕催走仍指明尚未輪到，依序放行而不跟前面擠。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9e6664e5dde48bfcb42aae5c2ef69659d1ddbf06d22cfdedb3b99d558b61b9c4",
+    "draftSha256": "60b7f8a748935ef92cafffaa0f73fc13e23754c1ae0a9aaa4c5d68717f0e92fc",
     "seedAssignmentVersion": 1
   }
 }

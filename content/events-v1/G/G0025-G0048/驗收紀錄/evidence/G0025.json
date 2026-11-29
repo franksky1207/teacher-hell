@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,64 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "812f41baa85c170e58afa35145ee97ac0f08a61993da393e7997fd134ccfe8ea",
+      "checkedAt": "2026-11-29T00:35:02.990Z",
+      "resultCausality": {
+        "R1": "以同事自有零件組成可用但需手托的替代示範，原作未拆；兩人付出加工時間，同事仍需臨場調整教法。",
+        "R2": "原作保留，找到合法替代教具但無法呈現內部，任課調整本節教學範圍並承擔重新備課與借還責任。",
+        "R3": "當節借用明確被擋下，作者保住原件但未拒絕未來協商；同事惱火離開，公共櫃借用認知落差仍需釐清。",
+        "R4": "另約交流仍待作者具體授權與校方同意，形成不可先拆關鍵接點的限制；今日原作保留，交流尚未排定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:11-4": "實際拿出自有零件組成可用替代示範，不再要求拆原作品。",
+        "R3:teacher_a:2-1": "當節借用被直接擋下，同事拉扯拉鍊、抱怨並不待談完就離開，怒氣加重。",
+        "R4:teacher_a:1-4": "將作者限制記進清單，接受先詢問核准且今日原件不動。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +242,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fa087d97ffa3d9f78179399815362629c13d18c3ea890f50ac522dcdcbd0a393",
+    "draftSha256": "812f41baa85c170e58afa35145ee97ac0f08a61993da393e7997fd134ccfe8ea",
     "seedAssignmentVersion": 1
   }
 }

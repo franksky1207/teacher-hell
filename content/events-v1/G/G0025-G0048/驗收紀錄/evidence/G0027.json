@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "a845f2917bd02b779cf0a485e668ee6ef2f3692f397d4348a2e4547551975d7b",
+      "checkedAt": "2026-11-29T00:35:02.996Z",
+      "resultCausality": {
+        "R1": "原稿收存且親見範圍分清，值日生承認未見偷看；當事人拒共同對談，指控仍需撤回，未以紙上答案判定作弊。",
+        "R2": "本次撤除計分、保留理解診斷，當事人自願交回原紙；認真作答者有失落，值日生的無據指控仍另行處理。",
+        "R3": "改為個別可解釋步驟，取得局部理解資料；值日生聽過差異後收回未親見的指控，但不以局部自評證明整份或宣稱和解。",
+        "R4": "原紙攤平並交還本人，當事人暫不交、不被迫重做自證；值日生明確承認未見，個別交件與學習回饋未即結案。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "在個別釐清後不再拿板擦指人，承認未親見偷看。",
+        "R3:student_a:1-2": "聽過不同走法後停止喊重做，自行向被指者收回無據指控。",
+        "R4:student_a:1-2": "受提醒後明確承認未見，不再以全班等待為由催壓當事人。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "62376f14104ffcc072b09c38ebb5b09598569841d2842f25a39feaa409261642",
+    "draftSha256": "a845f2917bd02b779cf0a485e668ee6ef2f3692f397d4348a2e4547551975d7b",
     "seedAssignmentVersion": 1
   }
 }

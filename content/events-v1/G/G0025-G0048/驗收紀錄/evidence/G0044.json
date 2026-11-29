@@ -16,7 +16,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,12 +173,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "6f90c59667c157fa5652ac3d1c0e9781e3a2bb150cb69b15ed810dfc458bc6ef",
+      "checkedAt": "2026-11-29T00:35:03.013Z",
+      "resultCausality": {
+        "R1": "今日餐食已確認足夠，親子共同列出可接受資訊與不公開募助、不每日追問的界線；家長授權範圍清楚，實際資源仍待接洽。",
+        "R2": "確認今日已吃足，釐清主要為費用限制而非單純時間，按最少資訊尋支持；家長停止反覆確認公開風險，未假定孩子同意申請。",
+        "R3": "在親子已溝通知情後由孩子選擇先了解資訊、暫不申請，今日已吃足且未公開；家長明確支持導師不急買、不募助的處理。",
+        "R4": "孩子拒絕現階段新增輔導知情者，導師不預約、保留原窗口，家長尊重轉達；餐食安全已確認，後續資源選擇仍由本人參與。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:10-1": "親子談妥界線後明確請導師按該範圍開始提供資訊，支持有限私下協助。",
+        "R2:guardian_a:2-2": "具體談清費用與最少資訊後停止反覆問是否全班募助，公開標記焦慮稍緩。",
+        "R3:guardian_a:10-1": "得知導師尊重孩子先看資訊、暫不辦理後明確支持並致謝，不急買或公開募助。",
+        "R4:guardian_a:5-1": "導師實際遵守未願意不轉介、不增加知情名單，家長因承諾獲履行而鬆口氣。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -191,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "56191ac9401cd90f46e047b82658b4778c252705704f72578df1001c187caceb",
+    "draftSha256": "6f90c59667c157fa5652ac3d1c0e9781e3a2bb150cb69b15ed810dfc458bc6ef",
     "seedAssignmentVersion": 1
   }
 }

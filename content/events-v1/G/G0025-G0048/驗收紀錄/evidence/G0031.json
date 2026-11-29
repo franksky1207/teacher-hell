@@ -15,7 +15,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,64 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "dc348ee3121ca91e70bb1f232d94d6eec1c344d28dd3690e6db1741f82fc5742",
+      "checkedAt": "2026-11-29T00:35:03.002Z",
+      "resultCausality": {
+        "R1": "取得實際最小可借時段並送出縮限提案，等待明確核准；同事停止再承諾日期，原家庭換班代價未消失。",
+        "R2": "申請縮為一組，準備與預計任務減少但仍待空間核准；不先行留學生試辦，代表性與其他組機會仍須說明。",
+        "R3": "本週試行正式取消，教師陪談但尊重同事自行向家人說明；停止可撤準備、已發生家庭排班成本仍在，同事要求核准後再邀。",
+        "R4": "撤未核准日期並維持原回饋，避免原工作繼續漂移；同事提出未來通知提前量，試行改善延後、家庭排班仍需本人處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:11-1": "按實際最小可借時段縮限提案，停下其餘試行準備、回原工作。",
+        "R2:teacher_a:11-1": "從全班縮為一組，只準備一份並等待核准，不再空出整晚。",
+        "R4:teacher_a:11-1": "保留原回饋、停止本週未定試行的反覆挪移，工作不再同步漂移。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +242,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "45175b53515bda347de5a4212bbb20ae50cd2c41764f44c4315376d3067ca002",
+    "draftSha256": "dc348ee3121ca91e70bb1f232d94d6eec1c344d28dd3690e6db1741f82fc5742",
     "seedAssignmentVersion": 1
   }
 }

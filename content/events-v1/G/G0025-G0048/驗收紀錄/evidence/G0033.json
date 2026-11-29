@@ -15,7 +15,7 @@
     "G02",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "833cc20799e18b5c28636dbd1b55c3431f0fff9bfe2f63ccd9aa1006a9fb25d9",
+      "checkedAt": "2026-11-29T00:35:03.003Z",
+      "resultCausality": {
+        "R1": "保留本人原輪值、重開自願交換但尚未全排妥；學生直接守住不可換限制並願做原班務，無須揭露家庭通知。",
+        "R2": "學生使用私密入口提供本輪兩項限制，約定有變再更新並自行拒答原因；教師增加維護與比對，未將限制視為永久。",
+        "R3": "未經本人確認的交換撤回、全班回原輪值，部分同學既有便利失效而不滿；學生不以公開家事換取同意，教師承擔規則說明。",
+        "R4": "導師實際承擔重排與逐項核對，學生不需交家庭通知；額外工時與學生依賴教師排班的風險可見，尚未全排妥。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-4": "面對排班未滿仍直接說只能原班次，不再為怕反悔指責交出家庭通知。",
+        "R2:student_a:6-4": "使用私密回報並自行拒答原因，不再以低頭不接話逃避表達限制。",
+        "R3:student_a:6-4": "聽到同學抱怨仍明確說自己未答應，按原班領回工作。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c947007366f5368068d6ce77393afc3bbdc95bcebb4f3610c18080ee315cb794",
+    "draftSha256": "833cc20799e18b5c28636dbd1b55c3431f0fff9bfe2f63ccd9aa1006a9fb25d9",
     "seedAssignmentVersion": 1
   }
 }

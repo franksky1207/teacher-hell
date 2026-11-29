@@ -16,7 +16,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,12 +173,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "aef346a86c5897d8f52d092fb85b163f670737134e01c01458958caf6aa93517",
+      "checkedAt": "2026-11-29T00:35:03.011Z",
+      "resultCausality": {
+        "R1": "改為自然討論課再循程序邀觀課，確認待辦但未保證日期或成功場面；行政不再要求下一節重演，學生休息與原課程維持。",
+        "R2": "行政取得合法既有教案，辨識無法複製學生即興反應，轉為自行參考與另約成人詢問；未新增學生演出或擅動下一節課。",
+        "R3": "教師已推開行事曆並明拒重演，行政覺得被拂面而冷淡離開；學生不必復演、下一節正常，未虛構對方立即理解。",
+        "R4": "不重演、改成人間分享教師引導步驟與不確定處，行政取得可辨識的教學流程；教師付出課間，保留學生真實反應。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:12-2": "放棄下一節重演，仍具體尋找日後自然課段、留下想看的目標待確認。",
+        "R2:staff_a:8-1": "從既有教案辨認目標材料與現場回應的差異，提出成人教學問題繼續參考。",
+        "R3:staff_a:2-4": "行事曆被推開、明拒重演後興奮明顯下降，合本冷淡離開。",
+        "R4:staff_a:8-1": "經步驟說明能辨認等待追問的具體教法並提出疑問，對專業方法的認可更有依據。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -191,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "275bce03b393ae85be9090188036a6010989901e6f3044062ec37a457be60a63",
+    "draftSha256": "aef346a86c5897d8f52d092fb85b163f670737134e01c01458958caf6aa93517",
     "seedAssignmentVersion": 1
   }
 }

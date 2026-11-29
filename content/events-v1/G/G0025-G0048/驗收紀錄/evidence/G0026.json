@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -100,12 +100,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "54166336ba4912a06c0adb86fdc3314482c685feb42abb2dfdf3783bd4d46d06",
+      "checkedAt": "2026-11-29T00:35:02.994Z",
+      "resultCausality": {
+        "R1": "接待依已核准下一站移動，本班參觀縮短、學生休息未被打斷；同事承擔動線與時間調整，仍感難堪。",
+        "R2": "由導師完成平日課堂介紹，學生不被迫表演，同事配合提示時長但有尷尬；參訪繼續並提出重核分工需求。",
+        "R3": "教師問答使交流繼續但影響休息，同事實際移近問答範圍、控制時長並要求下次預告提問地點；未公開學生個別狀況。",
+        "R4": "導師讓冷場成立，學生未被催演，接待同事自行銜接教材觀察並向導師表達尷尬；成人接待方式未自動取得共識。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:8-4": "主動對接搭檔與下一站，向導師說明時間調整與尷尬。",
+        "R2:staff_a:8-4": "配合提示參訪時長並主動提出重核接待分工。",
+        "R3:staff_a:12-1": "問答影響休息後，具體要求下次預先說明提問地點。",
+        "R4:staff_a:8-4": "不再只掛笑臉，直接向導師說出冷場使自己難以銜接。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -118,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cae6e2ce97d512e2678d02a67d7c8e171880e14b2193cb712ae559114af101f7",
+    "draftSha256": "54166336ba4912a06c0adb86fdc3314482c685feb42abb2dfdf3783bd4d46d06",
     "seedAssignmentVersion": 1
   }
 }

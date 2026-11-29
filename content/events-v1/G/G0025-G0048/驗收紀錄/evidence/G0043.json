@@ -15,7 +15,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "9b6521e90840b9d3572d8679cfbc626f5c46efd78fa52d12ed3bf377052360b5",
+      "checkedAt": "2026-11-29T00:35:03.013Z",
+      "resultCausality": {
+        "R1": "共同寫清實際交接與既有接看事實，任課承認未待答覆，教師不以紀錄報復或擴散家事；情緒仍冷但停止互評專業。",
+        "R2": "雙方明定接手須有回覆與結束時間，含超時再聯繫窗口；任課實際練說所需時間，未改成任何來電都可自行離班。",
+        "R3": "已有人接看的基礎上再正式交接給導師，導師協調挪後本人工作；任課於明定時間接回、處理當次家庭聯繫，無常態代班承諾。",
+        "R4": "同事已聯繫權責窗口提出備援需求，但未核定人力，維持逐次接手確認；未披露過量家庭內容或把申請當已獲常態支援。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:3-1": "核對事實時承認未等回答，並確認實際已有接看，不再只以家事急切解釋。",
+        "R2:teacher_a:1-2": "明確改用問能否接、核結束與超時方式，不再未確認即轉身。",
+        "R3:teacher_a:11-1": "當次照看由導師正式承接，使任課得以處理眼前家庭聯繫；未擴大成常態減班。",
+        "R4:teacher_a:3-1": "向窗口精確說明需要的時段交接，修正不實的隨時備援期待。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "aec10d82837d35e4eb97fb0a4f794de3674019525f0fafda5ebc961a1465bdeb",
+    "draftSha256": "9b6521e90840b9d3572d8679cfbc626f5c46efd78fa52d12ed3bf377052360b5",
     "seedAssignmentVersion": 1
   }
 }

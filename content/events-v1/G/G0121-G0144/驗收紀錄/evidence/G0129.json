@@ -15,7 +15,7 @@
     "G04",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-draft",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,67 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "draft",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生區分對家人投入的感謝與停止飯桌檢討的需求，暫不做退出決定。",
+        "R2": "學生完成私人感想，保留原練習安排與退出決定，教師未聯繫家庭。",
+        "R3": "學生同意向任課詢問練習彈性，已界定可分享資訊；訓練調整未獲准。",
+        "R4": "學生親自練成一段可自選使用的飯桌回應，未向家人傳達，練習去留未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-1": "導師遵守先不聯繫家人的約定並陪本人整理意願，學生再次確認後願意繼續坦言。",
+        "R1:student_a:6-4": "學生不再只避開衝突，直接說出自己真正想停止的飯桌檢討。",
+        "R2:student_a:5-1": "導師未要求公開個人感想並守住不代聯繫的約定，學生進一步託付自己尚未想清楚的問題。",
+        "R3:student_a:6-4": "學生願直接向有關任課教師詢問練習安排，而非持續逃避。",
+        "R3:student_a:5-1": "學生願意向導師明確交代可向任課分享的範圍，展現信任。",
+        "R4:student_a:6-4": "學生當面練習清楚表達不願逐球檢討的界線，當次減少逃避直接溝通的傾向。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

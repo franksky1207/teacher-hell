@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "e91fe035510c3dd715b2e27a4505a4c4e4aa7e46054658ae7644cfcd7defbf66",
+      "checkedAt": "2026-11-29T22:41:32.688Z",
       "resultCausality": {
         "R1": "兩位教師依共同訊號繼續教學，示例實際使用且後段時間縮減。",
         "R2": "課後交換略過與保留示例的理由，後續課前協調待安排。",
@@ -198,14 +198,14 @@
           "key": "-1,1,-1,-1"
         },
         "R3": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G013",
           "values": [
-            -1,
             -2,
+            1,
             -1,
-            2
+            0
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,1,-1,0"
         },
         "R4": {
           "stateProfileId": "G029",
@@ -221,10 +221,10 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "導師遵守與同事共同訂出的授課協調方式",
         "R1:teacher_a:1-4": "同事堅持學生應理解原承諾的重點",
-        "R1:teacher_a:5-2": "同事願意維持合作而不是直接翻臉",
+        "R1:teacher_a:5-2": "導師不再當場略過、肯和他確認訊號，同事課後也願坦白說下次應更早談，熟人間能說出不滿的距離略拉近；不是只因繼續合作就自動增加親近。",
         "R2:teacher:1-4": "導師正面履行課後說明並聽取理由",
         "R2:teacher_a:1-4": "同事仍堅持先前對教學理解的承諾",
-        "R2:teacher_a:5-2": "同事願意延續與導師的私下溝通",
+        "R2:teacher_a:5-2": "同事仍生氣但願把最刺耳的學生問句拿給導師看，兩人能談原本壓著的不滿而不必互猜故意拆台，情感上的可接近程度略增；不是爭議已全解決。",
         "R3:teacher:1-4": "導師依協調結果保留必要講解",
         "R3:teacher_a:1-4": "同事持續履行讓學生理解的教學承諾",
         "R3:teacher_a:6-4": "同事願意當場討論分配而不再迴避意見",
@@ -232,8 +232,8 @@
         "R4:teacher_a:1-4": "同事得以履行原先對學生的承諾",
         "R4:teacher_a:6-4": "同事不再因顧慮導師面子而收起示例"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ce00306ca4f4b79e449e27c1db6f5ba8cb322151996ae80275016f7048bc32ca",
+    "draftSha256": "e91fe035510c3dd715b2e27a4505a4c4e4aa7e46054658ae7644cfcd7defbf66",
     "seedAssignmentVersion": 1
   }
 }

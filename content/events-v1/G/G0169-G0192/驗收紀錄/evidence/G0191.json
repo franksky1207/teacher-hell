@@ -15,7 +15,7 @@
     "G02",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "66ff22fe6d27588d28dcf9f600e741f0c3bee923469815286ef11ea9c8941851",
+      "checkedAt": "2026-11-29T22:41:32.696Z",
       "resultCausality": {
         "R1": "已建立短期換手與恢復確認時間，實際執行須依健康狀況。",
         "R2": "提出自願小組短期回報方案，成人核對及健康安排不變。",
@@ -178,14 +178,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G027",
           "values": [
             -1,
-            -1,
-            -1,
+            0,
+            -2,
             1
           ],
-          "key": "-1,-1,-1,1"
+          "key": "-1,0,-2,1"
         },
         "R2": {
           "stateProfileId": "G029",
@@ -198,24 +198,24 @@
           "key": "-1,1,-2,0"
         },
         "R3": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G013",
           "values": [
-            -1,
             -2,
-            -1,
-            2
-          ],
-          "key": "-1,-2,-1,2"
-        },
-        "R4": {
-          "stateProfileId": "G030",
-          "values": [
-            -1,
             1,
             -1,
-            -1
+            0
           ],
-          "key": "-1,1,-1,-1"
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -232,8 +232,8 @@
         "R4:student_a:2-3": "學生不用再負擔重複且不必要的勞務",
         "R4:student_a:9-3": "學生願在可承受範圍恢復部分值日"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c5f3a8a4f18e7baa6b6454b098e9084560b9d927a228a82aa0c996798eb97826",
+    "draftSha256": "66ff22fe6d27588d28dcf9f600e741f0c3bee923469815286ef11ea9c8941851",
     "seedAssignmentVersion": 1
   }
 }

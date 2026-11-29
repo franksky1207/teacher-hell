@@ -16,7 +16,7 @@
     "G09",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,9 +94,9 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "a9f076aacf57b10f58c6a1db5bfaca757d9175e204211001b279b2e2afa83aad",
+      "checkedAt": "2026-11-29T22:41:32.693Z",
       "resultCausality": {
         "R1": "設備未重新接線，學生自願以紙筆說明遊戲規則。",
         "R2": "新同學自行選擇合規無線材活動，主機維持收妥。",
@@ -105,14 +105,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G012",
           "values": [
-            -1,
-            -1,
-            -1,
+            -2,
+            1,
+            -2,
             1
           ],
-          "key": "-1,-1,-1,1"
+          "key": "-2,1,-2,1"
         },
         "R2": {
           "stateProfileId": "G030",
@@ -125,14 +125,14 @@
           "key": "-1,1,-1,-1"
         },
         "R3": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G024",
           "values": [
             -1,
-            -2,
             -1,
-            2
+            -1,
+            1
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-1,-1,-1,1"
         },
         "R4": {
           "stateProfileId": "G029",
@@ -157,10 +157,14 @@
         "R3:student_a:9-4": "學生願依規定等待核准後再使用設備",
         "R4:teacher:9-4": "導師先確認休息場所合規且安全",
         "R4:student_a:1-2": "學生不再急著接線帶大家玩",
-        "R4:student_a:9-4": "學生配合安全收納設備並遵守使用規範"
+        "R4:student_a:9-4": "學生配合安全收納設備並遵守使用規範",
+        "R1:teacher:1-2": "導師因自己對遊戲好奇而當場邀學生教本人紙筆回合，私人興趣帶動臨時嘗試，衝動略增；設備已收妥，不將好奇虛構為危險重接。",
+        "R2:teacher:3-3": "導師問新同學意願後真的安排合規紙牌活動，將替代邀請落實而非只勸學生交朋友，執行略增。",
+        "R3:teacher:3-3": "導師完成校規允許前提下的另時另地申請，落實一項必要程序，執行略增；不把已申請說成已獲准。",
+        "R4:teacher:3-3": "導師安排自願同學並依新生意願完成休息區認識，實際落實可行邀請，執行略增；不因主機未開就假稱已無後續設備問題。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -173,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "623ffa8ae5d438446450f0cc32e29f9860af5276f68c634f3e0bdb3bf28faba9",
+    "draftSha256": "a9f076aacf57b10f58c6a1db5bfaca757d9175e204211001b279b2e2afa83aad",
     "seedAssignmentVersion": 1
   }
 }

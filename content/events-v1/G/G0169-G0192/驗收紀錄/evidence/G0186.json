@@ -15,7 +15,7 @@
     "G01",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "336060870c3a76c9a527a0545f178b09b66a081f24f19adee9f408840f9cab9d",
+      "checkedAt": "2026-11-29T22:41:32.693Z",
       "resultCausality": {
         "R1": "生活例子僅作課堂分享，未新增家庭量測或延伸作業。",
         "R2": "已釐清兩種方法的適用條件，未新增家庭作業。",
@@ -114,24 +114,24 @@
           "key": "-1,-1,-1,1"
         },
         "R2": {
-          "stateProfileId": "G030",
+          "stateProfileId": "G013",
           "values": [
-            -1,
+            -2,
             1,
             -1,
-            -1
+            0
           ],
-          "key": "-1,1,-1,-1"
+          "key": "-2,1,-1,0"
         },
         "R3": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G012",
           "values": [
-            -1,
             -2,
-            -1,
-            2
+            1,
+            -2,
+            1
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,1,-2,1"
         },
         "R4": {
           "stateProfileId": "G029",
@@ -145,21 +145,21 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:2-4": "導師保留學生生活經驗的分享動機",
+        "R1:teacher:2-4": "導師聽學生笑著分享生活算法及同學好奇追問，從這段短分享獲得小幅愉悅；此筆是導師的交流感受，不是把學生的動機歸給玩家。",
         "R1:student_a:5-1": "學生見到導師遵守只分享同意內容的承諾",
-        "R1:student_a:7-2": "學生未被額外要求占用家庭照顧時段",
-        "R2:teacher:2-4": "導師針對生活算法延伸合理的教學興趣",
+        "R2:teacher:2-4": "導師能把生活算法核實後帶回課堂，從找到可用的比較內容獲得小幅教學愉悅；不是家人變得更願協助。",
         "R2:student_a:5-1": "學生相信導師不會將家庭分享變成強迫任務",
         "R2:student_a:6-2": "學生開始以自己比較結果表達而非只跟從他人評價",
-        "R3:teacher:2-4": "導師將生活例子轉為可公平參與的學習活動",
+        "R3:teacher:2-4": "導師見到學生以不同算法互問，從這段具體課堂互動獲得小幅愉悅；不等同工作量或精神恢復。",
         "R3:student_a:5-1": "學生感到自己的家庭經驗被尊重且未曝光額外資訊",
         "R3:student_a:6-2": "學生開始獨立比較同學方法而非盲目附和",
         "R4:teacher:2-4": "導師因好奇實際嘗試新算法",
         "R4:student_a:5-1": "學生見到導師尊重其分享且不向家庭索取資料",
-        "R4:student_a:6-2": "學生以自主說明算法代替隨口附和"
+        "R1:student_a:2-4": "學生笑著講完生活小得意，也能自選回應同學的問題，分享的愉悅略增；未新增家庭作業不等於原本家務責任減少。",
+        "R4:student_a:2-4": "學生看老師試算失手而笑，仍想再出一題，這次有具體分享的愉悅；自主出題不能直接推論從眾傾向下降。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "72b1fd1d817e493b540bf7d90483b1c83641e3bdcee22be8143624a3aeb0a8c5",
+    "draftSha256": "336060870c3a76c9a527a0545f178b09b66a081f24f19adee9f408840f9cab9d",
     "seedAssignmentVersion": 1
   }
 }

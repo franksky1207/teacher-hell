@@ -15,7 +15,7 @@
     "G01",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,12 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "148ba794e9dfb6773a7e17f8921e324e668905006923f4a3e345d27a1a5facb2",
+      "checkedAt": "2026-11-29T22:41:32.691Z",
       "resultCausality": {
         "R1": "撤回無法履行的近期承諾，學生自決日後是否參與。",
-        "R2": "已開始核實教學資源，班級手語活動尚未排定。",
+        "R2": "已以可信教材核實一小段內容，學生指出先前手勢方向仍待再查，班級活動尚未排定。",
         "R3": "學生表明自願回饋範圍，教學資格與課程安排仍須另確認。",
         "R4": "學生自願回饋已核對的一句手勢，未承擔正式教學責任。"
       },
@@ -134,32 +134,32 @@
           "key": "-1,1,-1,-1"
         },
         "R4": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G013",
           "values": [
-            -1,
             -2,
+            1,
             -1,
-            2
+            0
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,1,-1,0"
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:2-4": "導師因延後心願感到動力受挫",
+        "R1:teacher:2-4": "導師必須收回原本期待卻未備妥的暖身承諾，且聽見學生失望質疑，當次愉悅受挫；不是把動力或疲勞當作愉悅。",
         "R1:student_a:10-2": "學生不再持續追問短期活動進度",
         "R1:student_a:12-2": "學生減少盯著導師空堂練習進度",
-        "R2:teacher:2-4": "導師持續為原承諾投入適當準備",
         "R2:student_a:10-2": "學生暫由催進度轉為關注查核內容",
         "R2:student_a:12-2": "學生仍主動留意導師實際學習狀況",
-        "R3:teacher:2-4": "導師確認自願參與界線並續作準備",
+        "R3:teacher:2-4": "學生願意在自選範圍給回饋，讓導師對這段互學有小幅愉悅；僅指當次可行的交流，不是把學生能拒絕工作直接算作導師開心。",
         "R3:student_a:10-2": "學生不再單純催促活動日期",
         "R3:student_a:12-2": "學生主動關注導師如何準備才不誤用手勢",
-        "R4:teacher:2-4": "導師完成一項可見的小幅學習進展",
+        "R4:teacher:2-4": "導師出於想做好手勢的興趣，從學生指出位置差別、自己重練的一點進展中獲得小幅愉悅；不把學生家庭照顧或休息轉算到導師。",
         "R4:student_a:10-2": "學生暫時不再追問活動何時正式上課",
-        "R4:student_a:12-2": "學生具體留意導師手勢練習的細節"
+        "R4:student_a:12-2": "學生具體留意導師手勢練習的細節",
+        "R2:teacher:2-4": "導師發現未核完內容仍需等待，期待的暖身不能如期進班，當次愉悅稍受挫；持續投入準備不是本人愉悅增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bfe3ec360d3628e228f919d0dd15ba88ea85897c355a88dcc235ff1805b297cd",
+    "draftSha256": "148ba794e9dfb6773a7e17f8921e324e668905006923f4a3e345d27a1a5facb2",
     "seedAssignmentVersion": 1
   }
 }

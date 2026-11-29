@@ -15,7 +15,7 @@
     "G01",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "c8e24150c7131b950ccb915f77e8a6623d05d7b175657feb16cac8e1e43803e5",
+      "checkedAt": "2026-11-29T22:41:32.695Z",
       "resultCausality": {
         "R1": "學生在限定時段完成一次短試讀並遵守停止點。",
         "R2": "導師與學生完成一次自願輪讀及互相回饋，沒有新增家庭練習要求。",
@@ -124,14 +124,14 @@
           "key": "-1,1,-1,-1"
         },
         "R3": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G013",
           "values": [
-            -1,
             -2,
+            1,
             -1,
-            2
+            0
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,1,-1,0"
         },
         "R4": {
           "stateProfileId": "G029",
@@ -145,21 +145,21 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:3-1": "導師完成一次有明確時限的教學安排",
+        "R1:teacher:3-1": "導師把可用時段與停止點講清楚，並在現場以時鐘提示讓學生理解和停下，當次溝通更具體。",
         "R1:student_a:4-1": "學生實際呈現自己練習的聲音成果",
         "R1:student_a:9-2": "學生願遵守與導師約定的停止時間",
-        "R2:teacher:3-1": "導師以短輪讀實踐可控時段安排",
+        "R2:teacher:3-1": "導師以實際輪讀和一項聽到的差別回饋，讓抽象模仿目標變成學生可聽懂的細節，當次溝通略增。",
         "R2:student_a:4-1": "學生獲得呈現聲音嘗試的機會",
         "R2:student_a:9-2": "學生配合當次輪讀與停止約定",
-        "R3:teacher:3-1": "導師選擇可逐步練習且合適的教學方式",
+        "R3:teacher:3-1": "導師向專長教師取得單項技巧再轉成學生可試的停頓記號，溝通更聚焦，不只是選了較合理方案。",
         "R3:student_a:4-1": "學生將模仿興趣轉為具體發聲練習",
         "R3:student_a:9-2": "學生願配合分段練習安排",
-        "R4:teacher:3-1": "導師協助學生形成合理時間規劃",
-        "R4:student_a:7-2": "學生預先縮減與家庭共用空間的時間衝突",
-        "R4:student_a:9-2": "學生願在正式協商結果下配合可行時段"
+        "R4:teacher:3-1": "導師協助將想練的時段與兄姊休息需要分開，形成能帶回家詢問而非代家人決定的說法，當次溝通略增；不表示家庭協商已成功。",
+        "R4:student_a:9-2": "學生願在正式協商結果下配合可行時段",
+        "R4:student_a:3-1": "學生整理可詢問的一遍與不能時的替代方式，具體表達兼顧兄姊休息的提案，溝通略增；家中尚未接受，不能先扣掉既有共室協調負擔。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "04b22a9b54071ca3173b9f0dc0c81f1663aaf5df5ecb2ea0ddfc061114586de1",
+    "draftSha256": "c8e24150c7131b950ccb915f77e8a6623d05d7b175657feb16cac8e1e43803e5",
     "seedAssignmentVersion": 1
   }
 }

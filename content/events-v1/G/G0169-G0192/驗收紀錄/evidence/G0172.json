@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "eef18d33366c9c97d041d8d8810f919642ab7356ff8c913a63ab2819784a1934",
+      "checkedAt": "2026-11-29T22:41:32.681Z",
       "resultCausality": {
         "R1": "學生使用合法教材自行比對筆記，辨認出部分缺口。",
         "R2": "學生完成自主問題清單，筆記仍有缺口等待合適協助。",
@@ -178,14 +178,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G020",
+          "stateProfileId": "G027",
           "values": [
             -1,
-            -2,
             0,
+            -2,
             1
           ],
-          "key": "-1,-2,0,1"
+          "key": "-1,0,-2,1"
         },
         "R2": {
           "stateProfileId": "G029",
@@ -198,14 +198,14 @@
           "key": "-1,1,-2,0"
         },
         "R3": {
-          "stateProfileId": "G004",
+          "stateProfileId": "G013",
           "values": [
             -2,
+            1,
             -1,
-            -1,
-            2
+            0
           ],
-          "key": "-2,-1,-1,2"
+          "key": "-2,1,-1,0"
         },
         "R4": {
           "stateProfileId": "G024",
@@ -232,8 +232,8 @@
         "R4:student_a:4-3": "學生按本人需要選出優先核對概念",
         "R4:student_a:5-1": "學生獲得與導師原約定一致的有限協助"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "817b26e3258a096b33f9c48ed14aebd78bd99f588d707e33733950341bb3f5d9",
+    "draftSha256": "eef18d33366c9c97d041d8d8810f919642ab7356ff8c913a63ab2819784a1934",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "680918f15fcb7f489b03abb90a6aa900275fc3e9f0514e4c1c72869bc07af632",
+      "checkedAt": "2026-11-29T22:41:32.685Z",
       "resultCausality": {
         "R1": "同事在核定協同範圍內主帶選定段落，導師依約待命。",
         "R2": "完成一次協同課前互演，正式班級成效尚未發生。",
@@ -188,24 +188,24 @@
           "key": "-1,0,-2,1"
         },
         "R2": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G013",
           "values": [
-            -1,
-            -1,
-            -1,
-            1
-          ],
-          "key": "-1,-1,-1,1"
-        },
-        "R3": {
-          "stateProfileId": "G029",
-          "values": [
-            -1,
-            1,
             -2,
+            1,
+            -1,
             0
           ],
-          "key": "-1,1,-2,0"
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "key": "-2,1,-2,1"
         },
         "R4": {
           "stateProfileId": "G030",
@@ -222,7 +222,6 @@
         "R1:teacher:2-2": "導師等待支援訊號時承受協同授課的緊張",
         "R1:teacher_a:3-4": "同事依學生當場沉默調整提問節奏",
         "R1:teacher_a:11-3": "同事實際投入主帶一小段協同教學",
-        "R2:teacher:2-2": "導師花心力模擬學生卡住情境",
         "R2:teacher_a:3-4": "同事據試演修訂提問方式",
         "R2:teacher_a:11-3": "同事投入實際課前練習",
         "R3:teacher:2-2": "導師因放手實際教學段落而緊張",
@@ -230,10 +229,11 @@
         "R3:teacher_a:11-3": "同事自願承擔當次示範",
         "R4:teacher:2-2": "導師暫不需承擔新教法立刻上場的緊張",
         "R4:teacher_a:3-4": "同事依觀察辨識教材呈現的調整方向",
-        "R4:teacher_a:11-3": "同事投入現場觀察與記錄"
+        "R4:teacher_a:11-3": "同事投入現場觀察與記錄",
+        "R2:teacher:3-4": "導師扮演卡住的學生，親見直接念答案與追問卡點的差別，從互演中調整自己理解教學支援的方式，學習適應略增；花工夫不等於本人焦慮增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "76925452aab54ec6647b4404ab08aadb25d54076b3248d6b67c1effb55ebe53b",
+    "draftSha256": "680918f15fcb7f489b03abb90a6aa900275fc3e9f0514e4c1c72869bc07af632",
     "seedAssignmentVersion": 1
   }
 }

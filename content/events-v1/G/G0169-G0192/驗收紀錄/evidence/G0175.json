@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,25 +93,25 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "a56e94094db804856b5d39c031b878d56dacdb6ac8078df4e0371e9267fa4c5c",
+      "checkedAt": "2026-11-29T22:41:32.685Z",
       "resultCausality": {
         "R1": "已聽取兩位學生意見並進行小組討論，原分工尚未變更。",
-        "R2": "小組約定按既定順序練習後再決定是否保留笑話，尚未改分工。",
+        "R2": "小組共同決定這一輪不保留笑話並照既定順序練習，原分工不變。",
         "R3": "原組恢復既定分工，另有短演邀請但不侵占原小組評量。",
         "R4": "各人已陳述願接工作，難段交換仍待試讀與小組同意。"
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G023",
+          "stateProfileId": "G027",
           "values": [
             -1,
-            -1,
+            0,
             -2,
-            2
+            1
           ],
-          "key": "-1,-1,-2,2"
+          "key": "-1,0,-2,1"
         },
         "R2": {
           "stateProfileId": "G024",
@@ -150,16 +150,16 @@
         "R1:student_a:11-3": "學生主動提出可承擔較難段落",
         "R2:teacher:1-2": "導師沒有衝動以現場笑聲裁定表演",
         "R2:student_a:1-2": "學生暫時停止搶先主導發言",
-        "R2:student_a:11-3": "學生願繼續承擔既定小組內容",
+        "R2:student_a:11-3": "學生沒有因這一輪不放笑話就退出，仍將稿留在旁邊、願按既定順序練，衝突後可繼續實際投入小組準備，投入意願略回升；沒有交換難段。",
         "R3:teacher:1-2": "導師因一時興趣額外提出本人可調整時間的短演",
         "R3:student_a:4-1": "學生有了可呈現自己練習成果的途徑",
-        "R3:student_a:11-3": "學生仍願完成原小組較難段落",
+        "R3:student_a:11-3": "學生縮編私人短演、讓原組按既定分工重來，能配合兩種表現範圍，預期提供協助的可行性略增；原分工沒有換給他後面的難段，不宣稱他已接下。",
         "R4:teacher:1-2": "導師耐心讓各人重述分工而非當場拍板",
         "R4:student_a:1-2": "學生願先試讀和等待同伴決定",
         "R4:student_a:11-3": "學生主動投入較難段試讀"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "75f03abb4da11dbd9f93a04efe72882fe469146ffdc2118ecfc3a61126fcc2d4",
+    "draftSha256": "a56e94094db804856b5d39c031b878d56dacdb6ac8078df4e0371e9267fa4c5c",
     "seedAssignmentVersion": 1
   }
 }

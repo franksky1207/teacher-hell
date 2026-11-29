@@ -17,7 +17,7 @@
     "G05",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -169,9 +169,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "93d69ff66c14580124718268acf0dac43f79850c47ff4b728927a6b52e0578c8",
+      "checkedAt": "2026-11-29T22:41:32.676Z",
       "resultCausality": {
         "R1": "學生已準備可向家人提出的時段與休息方案，家庭是否接受未定。",
         "R2": "桌邊停止指定他表演，午餐保持正常交談，家庭處分沒有公開。",
@@ -222,8 +222,7 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-3": "導師在午餐時間陪同整理方案，當下勞神",
-        "R1:student_a:7-2": "面對今晚家中管教的壓力仍在，需自行提出不同安排",
-        "R1:student_a:9-1": "學生接受不揭露私事且不讓同學以人取笑的界線",
+        "R1:student_a:9-1": "導師協助本人提出方案而未公開家事，也未逼他回應同桌，讓原本主張的用餐不必表演規範更可信，預期小幅強化認同；不是把家庭是否接受提案當成已知結果。",
         "R2:teacher:2-3": "導師得以安靜用餐而稍有休息",
         "R2:student_a:6-1": "學生暫時退出帶動同桌話題的角色",
         "R2:student_a:9-1": "學生感到不拿人疲態取笑的餐桌規矩得到實際遵守",
@@ -232,10 +231,11 @@
         "R3:student_a:9-1": "學生見到自己拒絕接梗也被允許",
         "R4:teacher:2-3": "導師額外花心力協助學生釐清說法",
         "R4:student_a:6-1": "學生主動放下原本帶頭接梗的社交角色",
-        "R4:student_a:9-1": "學生親自運用不強迫表演的界線"
+        "R4:student_a:9-1": "學生親自運用不強迫表演的界線",
+        "R1:student_a:6-1": "學生沒有回應餐桌接梗要求，收起提案自行處理家中溝通，當次帶動同桌話題的作用減少；原有管教壓力持續不等於新增家庭負擔。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -248,7 +248,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0c1f835324a4c07c9f67be30acbbf32ac4f75b74cf72697d0897037a45037cf0",
+    "draftSha256": "93d69ff66c14580124718268acf0dac43f79850c47ff4b728927a6b52e0578c8",
     "seedAssignmentVersion": 1
   }
 }

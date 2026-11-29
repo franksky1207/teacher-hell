@@ -15,7 +15,7 @@
     "G02",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "8544cf3499be1b8659ac8a8ce8b41f23315e6788d333da2821abbe87dcf6853e",
+      "checkedAt": "2026-11-29T22:41:32.678Z",
       "resultCausality": {
         "R1": "學生陳述被誤認及公開安置感受，抄襲仍未認定。",
         "R2": "已對實際使用綽號者進行個別更正要求，正式查核仍由任課處理。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G023",
+          "stateProfileId": "G027",
           "values": [
             -1,
-            -1,
+            0,
             -2,
-            2
+            1
           ],
-          "key": "-1,-1,-2,2"
+          "key": "-1,0,-2,1"
         },
         "R2": {
           "stateProfileId": "G024",
@@ -134,32 +134,32 @@
           "key": "-2,-1,-1,2"
         },
         "R4": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G005",
           "values": [
-            -1,
             -2,
             -1,
-            2
+            0,
+            1
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,-1,0,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:9-4": "導師正視原安置造成的通行與學生暴露風險",
-        "R1:staff_a:2-1": "職員確認學生已被妥善照看，原先的怒氣稍緩",
         "R1:staff_a:12-4": "職員仍要求說明先前公開安置的原因",
         "R2:teacher:9-4": "導師主動處置公開安置衍生的校園風險",
         "R2:staff_a:2-1": "職員見到外號散播獲具體處理而情緒緩下",
-        "R2:staff_a:11-1": "職員仍須協助維持走廊動線並核對現場",
+        "R2:staff_a:11-1": "職員針對外號處理後的現場再來確認是否仍有聚集，並提醒避免明日重現，增加這次事件的回查與協調工時；不是原有兩班值勤工作仍在就自動加值。",
         "R3:teacher:9-4": "導師修正錯誤安置對安全及標籤化的風險",
         "R3:staff_a:2-1": "職員見到導師承認不妥而怒氣緩和",
         "R3:staff_a:12-4": "職員對先前決定的疑問已有一部分明確答覆",
         "R4:teacher:11-1": "導師須再整理自身安排的說明供後續核對",
         "R4:staff_a:11-1": "值勤者新增如實紀錄與可能的報送工作",
-        "R4:staff_a:12-4": "值勤者要求導師正面交代原安置的理由"
+        "R4:staff_a:12-4": "記錄已納入導師親自選擇的座位，預期後續核對時仍會要求導師交代這項安排的理由，問責需求略增；屬延後效果，正文的筆記爭議提問本身只是在確認紀錄範圍，未冒稱已報主管。",
+        "R1:staff_a:11-1": "職員在門外等候本次通行確認，還要和導師銜接公開安置的後續處理，增加短時協調負荷；學生已被照看是開場事實，不能再拿來推定本R怒氣下降。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b7fe1fcfd4268077e4681602684f08c48f3950a4671c53858510f9e4dc753f39",
+    "draftSha256": "8544cf3499be1b8659ac8a8ce8b41f23315e6788d333da2821abbe87dcf6853e",
     "seedAssignmentVersion": 1
   }
 }

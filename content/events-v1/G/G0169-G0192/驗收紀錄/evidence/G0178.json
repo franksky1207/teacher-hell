@@ -16,7 +16,7 @@
     "G03",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -168,9 +168,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "0d009eb0ea4aa98b5eac732dcec03bdf82738954664a72d1182bdd8d812f0fb4",
+      "checkedAt": "2026-11-29T22:41:32.687Z",
       "resultCausality": {
         "R1": "兩名學生縮小當日分工，餘下工作由導師重排，陪診時間保留。",
         "R2": "非必要加工已刪除，必要成果完成交接，學生按時離開。",
@@ -199,42 +199,42 @@
           "key": "-1,1,-1,-1"
         },
         "R3": {
-          "stateProfileId": "G029",
+          "stateProfileId": "G013",
           "values": [
-            -1,
-            1,
             -2,
+            1,
+            -1,
             0
           ],
-          "key": "-1,1,-2,0"
+          "key": "-2,1,-1,0"
         },
         "R4": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G009",
           "values": [
-            -1,
             -2,
+            0,
             -1,
-            2
+            1
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,0,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-4": "導師依現有時限重新調整收尾計畫",
-        "R1:student_a:7-2": "學生不再額外挪用原需陪診的家庭時間",
         "R1:student_a:11-3": "學生仍實際完成一項可負擔的材料核對",
         "R2:teacher:3-4": "導師改以必要成果優先調整處理策略",
-        "R2:student_a:7-2": "學生按原安排保留家庭陪診時間",
         "R2:student_a:11-3": "學生實際完成經縮減的交接工作",
         "R3:teacher:3-4": "導師停止不切實際的當晚完工安排",
-        "R3:student_a:7-2": "學生不必再挪用家庭照顧時段",
         "R3:student_a:11-3": "學生當次停止額外收尾投入",
         "R4:teacher:3-4": "導師把任務改排合法課內並處理衝突",
-        "R4:student_a:7-2": "學生家庭陪診時段免受額外收尾擠壓",
-        "R4:student_a:11-3": "學生願在可行的新時段繼續承擔適量工作"
+        "R4:student_a:11-3": "學生願在可行的新時段繼續承擔適量工作",
+        "R1:student_a:3-4": "學生由原想包辦改成核對材料並劃掉超時後段，依陪診時限修正自己承諾的方式，學習適應略增；陪診家庭責任並未減少。",
+        "R2:student_a:3-4": "學生把第一次練過的交接方式用到縮減版本，試出不靠額外美化也能完成必要成果的做法，學習適應略增；不是按時陪診就減少家庭責任。",
+        "R3:student_a:3-4": "學生接受今天停工，轉向明日核對缺段，從兩人重複喊可以改為分清接續節點，預期對交接方式的適應略增；未聲稱明日已完工，家庭陪診負擔仍在。",
+        "R4:student_a:3-4": "學生核對新時段並合併重複材料，把首次交接問題轉成下次可辨識的步驟，學習適應略增；課內重排並未替他減掉陪診責任。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -247,7 +247,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "dfe60a823dd040de0e7df864bd9785b5023edf590ff940892fa8205ec027eb82",
+    "draftSha256": "0d009eb0ea4aa98b5eac732dcec03bdf82738954664a72d1182bdd8d812f0fb4",
     "seedAssignmentVersion": 1
   }
 }

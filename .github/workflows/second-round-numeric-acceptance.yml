@@ -57,7 +57,7 @@ jobs:
           if-no-files-found: warn
 
   original-draft-validator:
-    name: Existing full draft validator T648 and completed G144
+    name: Existing eight-result full draft validator T648
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -72,6 +72,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: original-validator-T648-G144
+          name: original-validator-T648
           path: work/second-round-original-validator.json
           if-no-files-found: warn

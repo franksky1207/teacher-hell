@@ -100,12 +100,49 @@
       }
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "值勤同事實際核對分批出校人數，延長等候但未違反車流安全程序。",
+        "R2": "本班在確認後移往另一合法集結點，值勤同事核對出入人流並協助家長辨識位置。",
+        "R3": "導師現場溝通後家長仍有不滿，值勤職員改用清楚手勢持續安全引導。",
+        "R4": "家長獲告知無插隊承諾，值勤同事維持原程序並提出公告補強需求。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          2,
+          -1
+        ],
+        "R2": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R3": [
+          -1,
+          -2,
+          0,
+          1
+        ],
+        "R4": [
+          -2,
+          0,
+          1,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:9-4": "值勤職員在家長催促下仍按安全程序分流，實際遵守安全原則。",
+        "R2:staff_a:9-4": "同事以現場動線檢視決定合法集合點，實際落實校園安全判斷。",
+        "R3:staff_a:4-2": "同事原本快被喇叭激起的對抗情緒在現場改成冷靜引導，衝動反應略降。",
+        "R4:staff_a:9-4": "值勤人員面對催促仍按安全程序執行，並就動線標示提出具體改進需求。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

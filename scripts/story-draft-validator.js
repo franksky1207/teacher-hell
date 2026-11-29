@@ -136,6 +136,7 @@ export function validateStoryDraft(md,{stage='full',stateRulesVersion=3,seeds=ne
     const resultBand=storyLengthBand(resultLength);
     if(resultBand==='priority'||resultBand==='review')warnings.push('R'+n+' 字數'+resultLength+'（程式變數不計）：'+(resultBand==='priority'?'少於70，優先複核':'70～89，審查人物反應與收束')+'；不可單為補字灌水。');
     else if(resultBand==='pace')warnings.push('R'+n+' 字數'+resultLength+'（程式變數不計）：達130以上，留意重述與節奏；不是硬性上限。');
+   const rDeltaMap=new Map();
    if(unfilled(effects))fail('delta_empty','R'+n+' 底層增減未填');
    else if(effects!=='無'){
     const used=new Set();
@@ -148,8 +149,24 @@ export function validateStoryDraft(md,{stage='full',stateRulesVersion=3,seeds=ne
      if(who!=='teacher'&&!slots.has(who))fail('delta_holder','R'+n+' '+who+' 未建立');
      if(!eligible(who==='teacher'?'teacher':slots.get(who),code))fail('delta_eligibility','R'+n+' '+who+' 無資格 '+code);
      if(d<-8||d>8)fail('delta_range','R'+n+' '+key+' 超出−8～+8');
+     rDeltaMap.set(key,d);
      total.set(key,(total.get(key)||0)+d);
      if(npcChanges.has(who)&&npcChanges.get(who).has(code)&&n>=1&&n<=8)npcChanges.get(who).get(code)[n-1]=d;
+    }
+   }
+   if(stateRulesVersion===3&&fourCodes.length===4&&!unfilled(effects)){
+    const playerCodes=fourCodes.filter(c=>eligible('teacher',c));
+    if(playerCodes.length>0){
+     const playerNonzero=playerCodes.filter(c=>(rDeltaMap.get('teacher:'+c)??0)!==0).length;
+     const playerZeros=playerCodes.length-playerNonzero;
+     if(playerNonzero===0)fail('delta_player_all_zero','R'+n+' 玩家合法個人碼（'+playerCodes.join('／')+'）不得全無／全零');
+     else if(playerZeros>2)fail('delta_player_too_many_zeros','R'+n+' 玩家合法個人碼最多兩個0（持'+playerCodes.length+'碼至少須'+(playerCodes.length===4?2:1)+'碼非零，目前僅'+playerNonzero+'碼非零）');
+    }
+    for(const slot of slots.keys()){
+     const npcNonzero=fourCodes.filter(c=>(rDeltaMap.get(slot+':'+c)??0)!==0).length;
+     const npcZeros=fourCodes.length-npcNonzero;
+     if(npcNonzero===0)fail('delta_npc_all_zero','R'+n+' '+slot+' 四碼不得全無／全零');
+     else if(npcZeros>2)fail('delta_npc_too_many_zeros','R'+n+' '+slot+' 四碼最多兩個0（至少須2碼非零，目前僅'+npcNonzero+'碼非零）');
     }
    }
    if(stateRulesVersion===3&&!body.includes('**玩家四狀態**（精神、熱忱、情緒、掌控）'))fail('state_names','V3四狀態順序必須精神、熱忱、情緒、掌控');

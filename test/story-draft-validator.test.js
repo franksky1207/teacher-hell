@@ -340,6 +340,7 @@ function draftV3(){
  let i=0;
  const cols=[STATE_GROUPS.A,STATE_GROUPS.B,STATE_GROUPS.C,STATE_GROUPS.D];
  return draft().replace('## 1｜故事基本資料','## 1｜故事基本資料\n| state_rules_version｜數值規則版本 | 3 |')
+  .replaceAll('- **合法底層增減**：student_a:1-1:+2','- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1')
   .replace(/- \*\*玩家四狀態\*\*（體力、精神、熱忱、情緒）：[^\n]*/g,()=>'- **玩家四狀態**（精神、熱忱、情緒、掌控）：'+cols.map((arr,j)=>arr[(i+j*2)%8]).join(',')+(++i&&''));
 }
 test('V3 NPC averages beyond ±3 pass while single ±8 remains enforced',()=>{
@@ -347,19 +348,56 @@ test('V3 NPC averages beyond ±3 pass while single ±8 remains enforced',()=>{
  const result=validateStoryDraft(s,{stage:'full',seeds,topics,windows});
  assert.equal(result.mechanicalPass,true,JSON.stringify(result.errors));
  assert.ok(result.details.npcAudit.warningIds.includes('npc_single_actor'));
- assert.ok(result.details.npcAudit.warningIds.includes('npc_all_zero_code:student_a:2-3'));
+ assert.ok(result.details.npcAudit.warningIds.includes('npc_all_zero_code:student_a:7-4'));
  assert.equal(result.details.npcAudit.byActor.student_a.byCode['1-1'].positive,8);
  assert.ok(validateStoryDraft(s.replace('student_a:1-1:+8','student_a:1-1:+9'),{stage:'full',seeds,topics,windows}).errors.some(e=>e.code==='delta_range'));
 });
 test('V3 NPC multiple valid slots get independent opposite delta statistics',()=>{
- const s=draftV3().replace('| \`student_a\` | 本班學生 | 在籍當日知情 | 是，四碼合法 |','| \`student_a\` | 本班學生 | 在籍當日知情 | 是，四碼合法 |\n| student_b | 本班學生 | 在籍當日知情 | 是，四碼合法 |')
-  .replaceAll('- **合法底層增減**：student_a:1-1:+2','- **合法底層增減**：student_a:1-1:+2; student_b:1-1:-1');
+ const s=draftV3().replace('| `student_a` | 本班學生 | 在籍當日知情 | 是，四碼合法 |','| `student_a` | 本班學生 | 在籍當日知情 | 是，四碼合法 |\n| student_b | 本班學生 | 在籍當日知情 | 是，四碼合法 |')
+  .replaceAll('- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1','- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; student_b:1-1:-1; student_b:2-3:+1; teacher:1-1:+1; teacher:2-3:-1');
  const result=validateStoryDraft(s,{stage:'full',seeds,topics,windows});
  assert.equal(result.mechanicalPass,true,JSON.stringify(result.errors));
  assert.equal(result.details.npcAudit.actorCount,2);
  assert.equal(result.details.npcAudit.activeActorCount,2);
  assert.equal(result.details.npcAudit.byActor.student_b.byCode['1-1'].negative,8);
  assert.ok(!result.details.npcAudit.warningIds.some(x=>x.startsWith('npc_identical_pattern')));
+});
+test('V3 2026-11-29 per-R per-character nonzero and max-2-zero rules',()=>{
+ const withCodes=(codes,deltas)=>{
+  const sSeeds=new Map([['S1461',codes]]);
+  let out=draftV3()
+   .replace('1-1／2-3／7-4／9-1',codes.join('／'))
+   .replace('| 1-1 | student_a |',`| ${codes[0]} | student_a |`)
+   .replace('| 2-3 | student_a |',`| ${codes[1]} | student_a |`)
+   .replace('| 7-4 | student_a |',`| ${codes[2]} | student_a |`)
+   .replace('| 9-1 | student_a |',`| ${codes[3]} | student_a |`)
+   .replaceAll('- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1','- **合法底層增減**：'+deltas);
+  return validateStoryDraft(out,{stage:'full',seeds:sSeeds,topics,windows});
+ };
+ // k=0: player has 0 personal codes -> not applicable, only NPC needs >=2 nonzero
+ assert.equal(withCodes(['5-1','8-1','10-1','12-1'],'student_a:5-1:+1; student_a:8-1:-1').mechanicalPass,true);
+ // k=1: player has 1 personal code, 0 nonzero -> fail
+ assert.ok(withCodes(['1-1','5-1','8-1','10-1'],'student_a:1-1:+1; student_a:5-1:-1').errors.some(e=>e.code==='delta_player_all_zero'));
+ // k=1: player has 1 personal code, 1 nonzero -> pass
+ assert.equal(withCodes(['1-1','5-1','8-1','10-1'],'student_a:1-1:+1; student_a:5-1:-1; teacher:1-1:+1').mechanicalPass,true);
+ // k=2: player has 2 personal codes, 1 nonzero -> pass
+ assert.equal(withCodes(['1-1','2-3','5-1','8-1'],'student_a:1-1:+1; student_a:5-1:-1; teacher:1-1:+1').mechanicalPass,true);
+ // k=3: player has 3 personal codes, 1 nonzero -> pass
+ assert.equal(withCodes(['1-1','2-3','3-2','5-1'],'student_a:1-1:+1; student_a:5-1:-1; teacher:1-1:+1').mechanicalPass,true);
+ // k=4: player has 4 personal codes, 1 nonzero -> fail (>2 zeros)
+ assert.ok(withCodes(['1-1','2-3','3-2','4-1'],'student_a:1-1:+1; student_a:2-3:+1; teacher:1-1:+1').errors.some(e=>e.code==='delta_player_too_many_zeros'));
+ // k=4: player has 4 personal codes, 2 nonzero -> pass
+ assert.equal(withCodes(['1-1','2-3','3-2','4-1'],'student_a:1-1:+1; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1').mechanicalPass,true);
+ // NPC all zero -> fail
+ assert.ok(withCodes(['1-1','2-3','3-2','4-1'],'teacher:1-1:+1; teacher:2-3:-1').errors.some(e=>e.code==='delta_npc_all_zero'));
+ // NPC only 1 nonzero -> fail
+ assert.ok(withCodes(['1-1','2-3','3-2','4-1'],'student_a:1-1:+1; teacher:1-1:+1; teacher:2-3:-1').errors.some(e=>e.code==='delta_npc_too_many_zeros'));
+ // Multiple NPCs cannot be pooled: student_a has 2 nonzero, student_b has 1 nonzero -> fail
+ const twoNpcs=draftV3().replace('| `student_a` | 本班學生 | 在籍當日知情 | 是，四碼合法 |','| `student_a` | 本班學生 | 在籍當日知情 | 是，四碼合法 |\n| student_b | 本班學生 | 在籍當日知情 | 是，四碼合法 |')
+  .replaceAll('- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1','- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; student_b:1-1:-1; teacher:1-1:+1; teacher:2-3:-1');
+ assert.ok(validateStoryDraft(twoNpcs,{stage:'full',seeds,topics,windows}).errors.some(e=>e.code==='delta_npc_too_many_zeros'&&e.detail.includes('student_b')));
+ // Illegal player code (relationship code) -> fail
+ assert.ok(withCodes(['1-1','2-3','5-1','8-1'],'student_a:1-1:+1; student_a:5-1:-1; teacher:5-1:+1').errors.some(e=>e.code==='delta_eligibility'));
 });
 
 test('subject placeholders follow the same validation in all three draft stages',()=>{

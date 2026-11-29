@@ -38,3 +38,20 @@
 - 施工詳細清單：[C01～C18施工索引](./Chat第二輪-C01-C18施工進度索引.md)，[C18最後兩筆裁決與修正](./Chat第二輪-C18語意核讀紀錄.md)。
 
 **結論：第二輪數值專項已驗收結案；後續直接進入下一製作階段即可，不必為同一批1,848違規重新做一遍人工逐結局核對。**
+
+
+---
+
+## 2026-11-29 補充驗收｜T6-049～072 既有無正號正數120處全部規格化
+
+前一版報告「120處舊式正數缺少 `+`」為**修正前的歷史狀態**；最新狀態如下：
+
+- 範圍僅 `T6-049`～`T6-072` **24篇**，每篇5處，合計**120個正整數符號**。全數位於既有 `student_a` 的 `合法底層增減` 欄；例如 `student_a:6-4:1` → `student_a:6-4:+1`，`student_a:11-2:2` → `student_a:11-2:+2`。
+- **僅補缺失的正號，不改人物、代碼、絕對值、正負方向、其他已合格項目與任何故事／選項／客觀後果／AVG文字。** 24篇在 `content/events-production-v1` 與 `work/g1752-preproduction-setup-20261126` 兩工作分支各自完成提交；每篇寫入前比對兩邊原稿相同，若不相同則會停止寫入。
+- 將 `scripts/second-round-numeric-acceptance.mjs` 加入 `--require-explicit-plus` 嚴格開關，並將正式CI雙分支驗收命令都改成必須**0個未標正號的正數**才成功。
+- [**GitHub Actions 補正後嚴格驗收**](https://github.com/franksky1207/teacher-hell/actions/runs/46272493491) 之三項工作**全部 success**。
+  - G1752：T648＋G144，5,760個R、13,064個人物×R，**errors 0、warnings 0、outOfScopeChanges 0、requireExplicitPlus true、pass true**。
+  - V1：T648、5,184個R、11,912個人物×R，**errors 0、warnings 0、outOfScopeChanges 0、requireExplicitPlus true、pass true**。
+  - 原專案全文檢查器：**T648篇通過、失敗0**。
+- 專項數值與格式驗收至此**PASS 且無未標正號殘留**。原專案T全文檢查器另有非本次正號格式專項之寬鬆警告，**不等同「正數未標 +」**；以本次增設的嚴格正號稽核結果為準。
+- **歷史記錄保留**：本報告前段列出的「120處舊式正數警告」及上一次Actions執行編號是當時檢查結果；本段為**最新修正後結果**。仍未將工作分支合併main，也不宣稱完整人工語意或AVG驗收已完成。

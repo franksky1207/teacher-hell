@@ -15,7 +15,7 @@
     "G01",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-draft",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,66 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "draft",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "制止身分猜問並保留必要安全通報，學生安全換鞋襪回座，濕區未擅自復用。",
+        "R2": "全班獲得不指名的漏液安全資訊，學生未被公開，復用待任課確認。",
+        "R3": "學生於安全處休息，未完成實作由任課另排，補做時間尚未確定。",
+        "R4": "全班轉至安全區完成部分實作，原區復用仍待任課確認；學生安全觀察並提問。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-1": "學生親見導師守住不公開身分的承諾，主動再詢問隱私界線，信任增加。",
+        "R2:student_a:5-1": "導師確實未揭露學生身分，學生親見承諾被遵守，對其可靠度信任略升。",
+        "R3:student_a:9-4": "學生親自發現鞋襪未乾而停止急著回操作區，當次安全警覺增加。",
+        "R4:student_a:5-1": "學生親見導師保護隱私並准許安全參與，願意主動提問，信任略升。",
+        "R4:student_a:9-4": "學生先確認鞋襪及觀察區安全才參與，當次安全意識增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

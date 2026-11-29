@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生在核可範圍完成低速對練，未跨越警示線或確認遭拍攝。",
+        "R2": "學生自行選用合法安全位置，拍攝仍依原作業與規範進行。",
+        "R3": "全班重新確認拍攝與場地規範，沒有指認未經證實的偷拍。",
+        "R4": "導師與學生完成一次核可的安全基礎練習，未涉及正式評量。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "導師見學生能安全重試而稍減緊張",
+        "R1:teacher:9-4": "導師確認安全區及低速練習條件",
+        "R1:student_a:3-4": "學生依先前失手調整接球方式",
+        "R1:student_a:9-4": "學生實際遵守安全線內的練習限制",
+        "R2:teacher:2-2": "導師協助排除位置不安後緊張稍緩",
+        "R2:teacher:9-4": "導師維持避開器材警示區的安排",
+        "R2:student_a:4-4": "學生開始依自身需要選位而不全由他人目光決定",
+        "R2:student_a:9-4": "學生確認並遵守安全練習位置",
+        "R3:teacher:2-2": "導師因釐清規則而減少現場猜疑帶來的緊張",
+        "R3:teacher:9-4": "導師確認並公開安全線與拍攝界線",
+        "R3:student_a:4-4": "學生較少因想像中的觀眾改變動作",
+        "R3:student_a:9-4": "學生回到安全範圍內練習",
+        "R4:teacher:2-2": "導師親自參與安全示範仍有些緊張",
+        "R4:teacher:9-4": "導師在核定範圍內維持安全動作與場地界線",
+        "R4:student_a:3-4": "學生依任課回饋調整基本動作",
+        "R4:student_a:9-4": "學生依安全規範完成練習"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

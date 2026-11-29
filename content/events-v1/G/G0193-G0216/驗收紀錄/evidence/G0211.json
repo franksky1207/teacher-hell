@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "本段改為自願書面交流與必要教師回覆，學生不得代行點名。",
+        "R2": "兩名自願者完成小範圍短談，未強制其他學生重述。",
+        "R3": "學生只表達本人意見，未再指定其他人必須發言。",
+        "R4": "已恢復合法發言順序並允許跳過，學生未取得指定他人權限。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "導師轉以書面交流維持學生學習興趣",
+        "R1:student_a:9-1": "學生接受提問與不嘲笑的基本規範",
+        "R1:student_a:12-3": "學生不再嘗試指定別人必須再上台",
+        "R2:teacher:2-4": "導師安排有同意與界線的交流活動",
+        "R2:student_a:9-1": "學生逐漸遵守不嘲笑及自願發言規範",
+        "R2:student_a:12-3": "學生收回代替他人決定發言次序的企圖",
+        "R3:teacher:2-4": "導師保留學生有界線的自主交流動機",
+        "R3:student_a:9-1": "學生實際遵守先前不嘲笑及公平發言規則",
+        "R3:student_a:12-3": "學生停止試圖主導其他人的發言決策",
+        "R4:teacher:2-4": "導師維持公平且可參與的班級交流安排",
+        "R4:student_a:9-1": "學生接受既定發言秩序與不嘲笑規範",
+        "R4:student_a:12-3": "學生減少替其他同學決定發言的介入"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

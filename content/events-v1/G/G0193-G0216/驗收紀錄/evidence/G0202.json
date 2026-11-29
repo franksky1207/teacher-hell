@@ -165,12 +165,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已檢查二手鞋況與尺寸，未購買，不因顏色直接判定功能。",
+        "R2": "暫不購買新鞋，舊鞋安全性待確認，未宣稱可繼續跑。",
+        "R3": "已取得舊鞋保養評估與費用資訊，未委託或確認可安全延用。",
+        "R4": "同事按時離開，導師自行比較鞋款而未購買。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "導師依試穿資訊調整原本的選鞋判斷",
+        "R1:teacher:11-2": "導師花私人時間核對鞋況與尺寸",
+        "R1:teacher_a:8-1": "同事肯定導師按實際條件理性判斷",
+        "R1:teacher_a:11-2": "同事陪同試穿耗用原本有限時段",
+        "R2:teacher:3-4": "導師依安全需求改變立即購物的計畫",
+        "R2:teacher:11-2": "導師停止當晚額外比價而保留私人時間",
+        "R2:teacher_a:8-1": "同事認可不因裝備焦慮而倉促消費",
+        "R2:teacher_a:11-2": "同事可依原時段返家",
+        "R3:teacher:3-4": "導師按實際磨耗資訊調整留用舊鞋的方案",
+        "R3:teacher:11-2": "導師花時間核對鞋況與保養費用",
+        "R3:teacher_a:8-1": "同事肯定導師願以安全條件而非外觀為優先",
+        "R3:teacher_a:11-2": "同事陪同等待評估占用當晚時間",
+        "R4:teacher:3-4": "導師自主比較商品條件而非全依同事推薦",
+        "R4:teacher:11-2": "導師自行留下購物占用私人時間",
+        "R4:teacher_a:8-1": "同事肯定導師尊重各自時間的安排",
+        "R4:teacher_a:11-2": "同事保有原定返家時間"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

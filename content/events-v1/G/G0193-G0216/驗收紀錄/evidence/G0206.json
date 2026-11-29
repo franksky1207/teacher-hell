@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師向成人場館詢問初學課，校內滑行仍停止，未替學生安排校外活動。",
+        "R2": "提供合規場地資訊，未成立報名或校外活動，校內停止滑行。",
+        "R3": "已請校方核實滑行安全範圍，校內活動未重新核可。",
+        "R4": "本日滑行結束且板具按規定收妥，未發生傷害。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "導師因私人學習產生明確的活動興趣",
+        "R1:teacher:9-4": "導師堅持校內停用而另查合法場地",
+        "R1:student_a:7-1": "學生分享家人陪伴帶來的支持感",
+        "R1:student_a:9-4": "學生認同必須在適當安全場地練習",
+        "R2:teacher:2-4": "導師以合法練習資源延伸學生興趣",
+        "R2:teacher:9-4": "導師守住校內板具及通道安全限制",
+        "R2:student_a:7-1": "學生保留家人已提供護具及練習支持",
+        "R2:student_a:9-4": "學生開始按場地實際要求檢查安全條件",
+        "R3:teacher:2-4": "導師仍支持學生以適當方式學習興趣",
+        "R3:teacher:9-4": "導師透過正式權責確認場地安全界線",
+        "R3:student_a:7-1": "學生仍感受到家人陪伴的支持",
+        "R3:student_a:9-4": "學生區分家庭練習與校園通行條件",
+        "R4:teacher:2-4": "導師維持可另找合法管道嘗試的教學態度",
+        "R4:teacher:9-4": "導師完成校內停止滑行與器材管理",
+        "R4:student_a:7-1": "學生仍以家庭支持看待原來的練習",
+        "R4:student_a:9-4": "學生實際遵守停用及保管要求"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

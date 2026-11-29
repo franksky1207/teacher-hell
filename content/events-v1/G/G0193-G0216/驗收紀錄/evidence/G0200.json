@@ -94,12 +94,77 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "未完成操作需求已連同停機資訊交有權窗口，補課設備未核定。",
+        "R2": "學生完成圖卡預備練習，故障設備未操作，實作仍未完成。",
+        "R3": "已完成正式交接並由合格教師接續，設備仍停用。",
+        "R4": "實作欄位依實況保留未完成，未用抄寫替代操作評量。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "導師抑制立即重新安排操作的衝動",
+        "R1:teacher:9-4": "導師確認學生不再接觸故障設備",
+        "R1:teacher_a:11-2": "同事仍須完成交接與回覆而占用有限時間",
+        "R1:teacher_a:12-3": "同事提出後續設備與時段安排的具體意見",
+        "R2:teacher:1-2": "導師停止急於以口述代替實作的衝動",
+        "R2:teacher:9-4": "導師將練習維持在無風險圖卡範圍",
+        "R2:teacher_a:11-2": "同事仍花有限時間確認交接與備課資料",
+        "R2:teacher_a:12-3": "同事提出下次應先確認操作順序的教學要求",
+        "R3:teacher:1-2": "導師克制臨時要求同事繼續留下的衝動",
+        "R3:teacher:9-4": "導師維持停機與合格成人照看",
+        "R3:teacher_a:11-2": "同事得以按原時段離開而保有時間餘裕",
+        "R3:teacher_a:12-3": "同事不必再介入當節後續教學安排",
+        "R4:teacher:1-2": "導師抑制立刻用替代分數收尾的衝動",
+        "R4:teacher:9-4": "導師堅持安全停機且不要求再次操作",
+        "R4:teacher_a:11-2": "同事交接未完成資料仍占用有限時間",
+        "R4:teacher_a:12-3": "同事要求後續課務不得把口述當成已操作"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

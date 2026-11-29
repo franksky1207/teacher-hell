@@ -166,12 +166,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "公用椅已復原，另處休息位置尚未核可，相關同事仍有疑問。",
+        "R2": "導師已承認個人移椅責任，復位安排仍需與管理者確認。",
+        "R3": "已向管理者提出具體環境困擾，尚未決定休息區調整方式。",
+        "R4": "已蒐集實際使用者方案送管理者確認，新的安排尚未核定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "導師收回氣頭上擅自移椅的衝動處置",
+        "R1:teacher:6-3": "導師主動當場承認並向管理者詢問",
+        "R1:teacher_a:3-4": "同事依復原情況調整對處置的判斷",
+        "R1:teacher_a:12-4": "同事仍要求解釋原本擅自收椅的理由",
+        "R2:teacher:1-2": "導師克制將自己的衝動當作全體決議",
+        "R2:teacher:6-3": "導師主動說明實際決策者而非推給同事",
+        "R2:teacher_a:3-4": "同事依其他人真正意見修正判斷",
+        "R2:teacher_a:12-4": "同事繼續要求導師說清移椅的理由",
+        "R3:teacher:1-2": "導師改以正式說明取代擅自移物的衝動",
+        "R3:teacher:6-3": "導師主動向有權者溝通自身需求",
+        "R3:teacher_a:3-4": "同事開始按實際時段與使用狀況重新判斷",
+        "R3:teacher_a:12-4": "同事仍要求為既有移椅事件作交代",
+        "R4:teacher:1-2": "導師抑制逕自重新分配公用位置的衝動",
+        "R4:teacher:6-3": "導師主動邀請真正使用者表達需求",
+        "R4:teacher_a:3-4": "同事依不同使用時段修正原有判斷",
+        "R4:teacher_a:12-4": "同事仍要求導師說明原移椅決策"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

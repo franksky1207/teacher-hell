@@ -165,12 +165,73 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "同事自行向場館詢問體驗，導師僅承諾有限場外等候。",
+        "R2": "雙方在場館規則允許下各自體驗，未成立長期陪練義務。",
+        "R3": "已詢問合法改約程序，同事尚未申請或完成體驗。",
+        "R4": "導師自費預約本人單次體驗，同事原券未使用且參與未定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:7-4": "導師維持私人休閒時間中的有限陪伴習慣",
+        "R1:staff_a:9-2": "同事接受雙方約定的等候範圍",
+        "R1:staff_a:11-4": "同事保有可合法轉用的體驗券而未浪費資源",
+        "R2:teacher:2-2": "導師在陌生運動場館中仍感到些微不安",
+        "R2:staff_a:9-2": "同事接受不全程陪同的安排",
+        "R2:staff_a:11-4": "同事實際利用已持有的合法體驗券",
+        "R3:teacher:7-4": "導師保留私人時段可陪同但不強迫的界線",
+        "R3:staff_a:9-2": "同事願考慮依場館要求自行改約",
+        "R3:staff_a:11-4": "同事仍持有可依規則使用的體驗資源",
+        "R4:teacher:7-4": "導師自行安排個人新的休閒活動",
+        "R4:staff_a:9-2": "同事尊重各人各自安排的方式",
+        "R4:staff_a:11-4": "同事保留原有可轉用的體驗資源"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "新人取得正式任用規則資訊，後續支援須循正式課務安排。",
+        "R2": "導師撤回未核定支援意向，課務重新依正式流程徵詢。",
+        "R3": "已向主管提出透明徵詢方案，是否正式採行尚未核定。",
+        "R4": "導師提出有明確上限的當日支援，仍待正式課務核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "導師堅持任用與額外支援不能混同",
+        "R1:teacher:3-2": "導師協助新人判斷正式資料的適用範圍",
+        "R1:staff_a:8-2": "承辦對導師專業處理流程的質疑減少",
+        "R1:staff_a:12-1": "承辦接受改回正式徵詢程序",
+        "R2:teacher:1-1": "導師修正自己不恰當的臨時承諾",
+        "R2:teacher:3-2": "導師確認照看既有安排與新增支援不同",
+        "R2:staff_a:8-2": "承辦見到導師願依合法流程處理而降低質疑",
+        "R2:staff_a:12-1": "承辦開始採行正式徵詢而非口頭分派",
+        "R3:teacher:1-1": "導師維持依公平程序處理額外工作原則",
+        "R3:teacher:3-2": "導師具體評估輪替人力與必要照看條件",
+        "R3:staff_a:8-2": "承辦看見方案有可核實的處理步驟",
+        "R3:staff_a:12-1": "承辦須再檢視既有課務程序是否調整",
+        "R4:teacher:1-1": "導師堅守新增課務不自動延續的立場",
+        "R4:teacher:3-2": "導師核對當日合法承接資格與時間限制",
+        "R4:staff_a:8-2": "承辦因安排明確而減少專業疑慮",
+        "R4:staff_a:12-1": "承辦接受按正式流程核定限次支援"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

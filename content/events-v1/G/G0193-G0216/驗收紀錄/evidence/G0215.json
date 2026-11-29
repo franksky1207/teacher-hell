@@ -167,12 +167,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已提出自願照片分享，通道保持暢通，物主未被強制提供影像。",
+        "R2": "已改約候選時段並確認動線需求，展示仍待物主同意。",
+        "R3": "當日圍觀展示停止，通道恢復安全，物品仍由合法物主保管。",
+        "R4": "已確認堵塞位置並由成人調整桌椅，通道恢復且未再擁擠。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "導師因疏散風險已解除而稍減緊繃",
+        "R1:teacher:9-4": "導師維持不妨礙通行的分享方式",
+        "R1:student_a:9-4": "學生主動確認通道不再堵塞",
+        "R1:student_a:11-3": "學生協助維持桌椅安全位置",
+        "R2:teacher:4-2": "導師將當前擁擠風險移至可控安排而減少緊繃",
+        "R2:teacher:9-4": "導師先核實展示場地與動線安全",
+        "R2:student_a:9-4": "學生主動指出原先的卡住位置",
+        "R2:student_a:11-3": "學生願協助安全場地確認",
+        "R3:teacher:4-2": "導師不再承受通道再次堵塞的當下緊張",
+        "R3:teacher:9-4": "導師實際維護最後一排通道安全",
+        "R3:student_a:9-4": "學生繼續留意退路與器材位置",
+        "R3:student_a:11-3": "學生實際協助輕椅復位",
+        "R4:teacher:4-2": "導師釐清危險位置後減少現場不安",
+        "R4:teacher:9-4": "導師指導成人調整且完成動線確認",
+        "R4:student_a:9-4": "學生能辨認實際卡住的安全問題",
+        "R4:student_a:11-3": "學生自願協助檢查修復後通行"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

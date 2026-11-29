@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "收件學生已說明所見與誤會來源，抄襲未認定。",
+        "R2": "已確認實際收到退件及說法的人員，未作抄襲判定。",
+        "R3": "導師已親自接手本輪點收，未進行未核實的抄襲處分。",
+        "R4": "任課教師已接手獨立核對，抄襲與退件性質仍待確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "導師整理收件與傳話事實以便改正",
+        "R1:teacher:8-3": "導師確認未經核實的抄襲說法不可採信",
+        "R1:student_a:8-3": "學生承認先前未查證便依傳話分類",
+        "R1:student_a:12-4": "學生要求導師解釋原先示意的用途",
+        "R2:teacher:3-3": "導師逐一整理作業流向以修復收件資訊",
+        "R2:teacher:8-3": "導師依收件者實際回應核實傳言",
+        "R2:student_a:8-3": "學生理解轉述資訊須核對而不可擅猜",
+        "R2:student_a:12-4": "學生仍要求導師說明原分類依據",
+        "R3:teacher:3-3": "導師親自重整並核對本輪作業流程",
+        "R3:teacher:8-3": "導師以實物核對取代未證實分類",
+        "R3:student_a:8-3": "學生見到原傳聞不足以作為分類依據",
+        "R3:student_a:12-4": "學生仍希望知道自己為何曾被要求分類",
+        "R4:teacher:3-3": "導師向任課教師整理可核實的完整作業流向",
+        "R4:teacher:8-3": "導師主動要求正確查證而非沿用傳聞",
+        "R4:student_a:8-3": "學生理解不得憑轉述作出學業判定",
+        "R4:student_a:12-4": "學生仍有對原收件指示的問責疑問"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

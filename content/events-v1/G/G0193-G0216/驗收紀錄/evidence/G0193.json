@@ -166,12 +166,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "主管已確認接待範圍，承辦需調整原先指定學生的說法。",
+        "R2": "承辦自行更正原先不當期待，導師只負責合法可提供的資訊。",
+        "R3": "導師完成合法課程介紹，沒有要求特定學生背書或揭露個人成績。",
+        "R4": "已撤回指定學生背書的安排，承辦須更正既有接待說法。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "導師釐清自己的接待責任與流程",
+        "R1:staff_a:5-3": "承辦看到導師依原則處理學生資訊",
+        "R1:staff_a:12-3": "承辦不再能逕自指定兩位學生作招生展示",
+        "R2:teacher:1-1": "導師堅持不將學生當作臨時招生工具",
+        "R2:staff_a:5-3": "承辦認知導師維護學生資訊的立場",
+        "R2:staff_a:12-3": "承辦收回代指定學生出面的介入",
+        "R3:teacher:3-1": "導師親自完成合法接待說明",
+        "R3:staff_a:5-3": "承辦看到導師依原則面對招生壓力",
+        "R3:staff_a:12-3": "承辦未再要求選定學生公開成績",
+        "R4:teacher:1-1": "導師維持不使用個資作招生承諾的立場",
+        "R4:staff_a:5-3": "承辦認可導師不逕自替學生同意的原則",
+        "R4:staff_a:12-3": "承辦停止要求導師按原指定名單辦理"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

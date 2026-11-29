@@ -93,12 +93,73 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已進行分享同意範圍練習，當次轉傳仍依既定程序處理。",
+        "R2": "已安排必要知情的協同談話，轉傳流向仍待核對與權責處理。",
+        "R3": "已向實際收件者更正未獲同意並提出停止轉傳要求，完整流向未確認。",
+        "R4": "已向窗口移交必要流向資訊，未擅查私人裝置或宣稱已完全刪除。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "導師要求以本人同意核實而非猜測訊息用途",
+        "R1:student_a:8-3": "學生學會不得憑收到照片就推定可轉傳",
+        "R1:student_a:10-1": "學生支持導師依必要權責停止流傳的處理",
+        "R2:teacher:8-3": "導師依可核實資訊而非動機推測處理轉傳",
+        "R2:student_a:8-3": "學生承認原先未核實分享範圍",
+        "R2:student_a:10-1": "學生願支持依法查明流向的處理",
+        "R3:teacher:8-3": "導師堅持逐一核實實際轉傳與停止狀態",
+        "R3:student_a:8-3": "學生明確認知原分享沒有經過同意確認",
+        "R3:student_a:10-1": "學生配合停止散播與後續權責查核",
+        "R4:teacher:8-3": "導師依已知證據核對轉傳範圍",
+        "R4:student_a:8-3": "學生不再憑猜測補足未知流向",
+        "R4:student_a:10-1": "學生支持依法規範的必要資訊移交"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

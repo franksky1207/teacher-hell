@@ -93,12 +93,73 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "親子已互相重述並發現會合認知差異，離校安排仍待確認。",
+        "R2": "親子已討論失聯與走錯路的求助方案，正式離校仍待核對。",
+        "R3": "已提供正式交通資訊，親子自行核對會合點，校方離校核對未完成。",
+        "R4": "親子私下討論可保留的路段，校方離校安排須按正式程序確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "導師結束反覆代指路的緊張協調",
+        "R1:guardian_a:4-2": "家長察覺原會合資訊不一致而增加警覺",
+        "R1:guardian_a:10-1": "家長仍支持先確認安全計畫再決定",
+        "R2:teacher:2-2": "導師需協助釐清行程風險而稍感緊張",
+        "R2:guardian_a:4-2": "家長更明確辨識未知轉乘的風險",
+        "R2:guardian_a:10-1": "家長支持建立可回頭的安全方案",
+        "R3:teacher:2-2": "導師取得可信站點資訊而略減不確定感",
+        "R3:guardian_a:4-2": "家長取得可查證資訊而稍減焦慮",
+        "R3:guardian_a:10-1": "家長仍支持先查明條件再決定",
+        "R4:teacher:2-2": "導師退回適當角色而減少代替親子決策的壓力",
+        "R4:guardian_a:4-2": "家長仍對未知轉乘條件保持警覺",
+        "R4:guardian_a:10-1": "家長願繼續以安全條件評估孩子的嘗試"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

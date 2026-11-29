@@ -172,9 +172,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "8e1f7963ed2320e6d7de5e9616d3dfc114fda0e9aaab8503b9128e06c4091580",
-      "checkedAt": "2026-11-29T11:01:52.445Z",
+      "status": "passed",
+      "sourceVersion": "44d9383e904f3b276c73b40daf196cb99013b475c6989fc0f68dedd3c1f7af14",
+      "checkedAt": "2026-11-29T15:01:23.522Z",
       "resultCausality": {
         "R1": "導師說明當節不確定的判斷點及備援做法，同事得到可討論的課堂依據。",
         "R2": "教務同事分享自身課堂困境，雙方比較差異但尚未試行新方法。",
@@ -233,10 +233,23 @@
         "R2:staff_a:8-1": "教務同事坦承自身課堂也有卡住的時候，與導師建立更真實互信的交流。",
         "R2:teacher:3-2": "導師對照兩堂課問題後指出學生未回答的成因不同，展現課堂問題診斷與判斷力。",
         "R4:staff_a:3-2": "教務同事抄錄追問原則並帶走『如何判斷何時不該用』的問題以供試行，判斷意識提升。",
-        "R4:teacher:3-2": "導師能清楚界定追問原則的適用條件與限制，避免同事照單全收，展現教學判斷力。"
+        "R4:teacher:3-2": "導師能清楚界定追問原則的適用條件與限制，避免同事照單全收，展現教學判斷力。",
+        "R3:teacher:3-2": "導師能辨明先前課堂停頓不是既有萬用妙招，而是臨場確認學生講過的條件、必要時收回追問；將不確定判斷說清楚，對自身教學判斷有小幅正向整理。",
+        "R3:staff_a:12-2": "教務同事未取得預期的完整方法，從持續提問轉為合起本子回辦公室；本次對導師進一步觀察與追問的關注因此略降，不代表不再關心其教學。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
+      "reviewer": "ChatGPT（2026-11-29 B01～B06 數值調整後定向語意核讀；保留原階段二審查證據）",
+      "numericReconciliation": {
+        "originalReviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核",
+        "previousSourceVersion": "8e1f7963ed2320e6d7de5e9616d3dfc114fda0e9aaab8503b9128e06c4091580",
+        "scope": "Only result-specific numeric causality notes; G0124 removes obsolete objective consequence asserting no bottom-layer deltas",
+        "reviewedKeys": [
+          "R3:teacher:3-2",
+          "R3:staff_a:12-2"
+        ],
+        "newReviewer": "ChatGPT",
+        "reason": "Recheck after 2026-11-29 numeric pass. Prior stage2 story/choice reviews remain historically preserved."
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -249,7 +262,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bb7ff3d4c0622ea65607f2b343e79eb4787bbbd979700bb40b8d81bae4f0bd8c",
+    "draftSha256": "44d9383e904f3b276c73b40daf196cb99013b475c6989fc0f68dedd3c1f7af14",
     "seedAssignmentVersion": 1
   }
 }

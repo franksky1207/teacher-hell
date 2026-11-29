@@ -167,13 +167,13 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "3c06b581263a0f282449762b4e489974403dfc2bd1e5ae30def81c4278fed93a",
-      "checkedAt": "2026-11-29T11:07:40.477Z",
+      "status": "passed",
+      "sourceVersion": "dfffac90c222eb35dcab3156d69ed36e0151ff0923d7c03a6b8d0caffb84db69",
+      "checkedAt": "2026-11-29T15:01:23.528Z",
       "resultCausality": {
         "R1": "兩份作品分別保全，交件學生不再當面爭論，遭排開者的參與意願未定。",
         "R2": "交件學生獲得說明並表達異議，導師承認說法不當；小組接工仍未決定。",
-        "R3": "被排開學生親自表達想保留作品、尚未同意上台；原交件學生等待答覆。底層為無：持碼者未參與私談，只保持距離，不足以推定衝突迴避、同理、怒氣或對導師不滿已有變化；另一學生為無數值情境角色。",
+        "R3": "被排開學生親自表達想保留作品、尚未同意上台；原交件學生等待答覆。原交件學生未參與私談、只在走廊另一頭等待；另一學生為無數值情境角色。合作意願與往後分工仍待確認。",
         "R4": "導師書面撤回不當限制，交件學生明白不能代替當事人承諾，分工尚待確認。"
       },
       "state58Combination": {
@@ -228,10 +228,23 @@
         "R2:student_a:1-3": "交件學生說明自己不是想搶功勞，只是不想看到有組員被直接刪掉。",
         "R2:teacher:1-3": "導師體察學生立場、讓其把話講完，並承認自己先前打斷與說法過於籠統。",
         "R3:teacher:1-3": "導師主動私下關懷門外被排開學生的真實意願並如實記錄原話，未代組員強迫承諾。",
-        "R4:teacher:1-3": "導師書面承認不該一概阻止同伴間的支持並撤回限制，正視學生的善意。"
+        "R4:teacher:1-3": "導師書面承認不該一概阻止同伴間的支持並撤回限制，正視學生的善意。",
+        "R3:student_a:1-3": "交件學生在走廊另一頭看見導師與被排開者私談，選擇不湊近代答，保留對方由本人決定是否再參與的空間；這是對他人處境較為顧慮的細微後續效果，不宣稱聽見私談內容。",
+        "R3:student_a:6-4": "交件學生在走廊另一頭等待，沒有直接加入導師與被排開者的私下談話；面對尚未解決的組內衝突，選擇保持距離，衝突迴避傾向略增。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
+      "reviewer": "ChatGPT（2026-11-29 B01～B06 數值調整後定向語意核讀；保留原階段二審查證據）",
+      "numericReconciliation": {
+        "originalReviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。",
+        "previousSourceVersion": "3c06b581263a0f282449762b4e489974403dfc2bd1e5ae30def81c4278fed93a",
+        "scope": "Only result-specific numeric causality notes; G0124 removes obsolete objective consequence asserting no bottom-layer deltas",
+        "reviewedKeys": [
+          "R3:student_a:1-3",
+          "R3:student_a:6-4"
+        ],
+        "newReviewer": "ChatGPT",
+        "reason": "Recheck after 2026-11-29 numeric pass. Prior stage2 story/choice reviews remain historically preserved."
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -244,7 +257,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0c19f010d7013514347f345b482ce04184126c466bc02651b355f40a031999c7",
+    "draftSha256": "dfffac90c222eb35dcab3156d69ed36e0151ff0923d7c03a6b8d0caffb84db69",
     "seedAssignmentVersion": 1
   }
 }

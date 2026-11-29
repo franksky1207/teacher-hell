@@ -99,9 +99,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "155b2da4d99fd05947118ca574d2a7df9bbbbf7bc019bde8a28eac20f2694905",
-      "checkedAt": "2026-11-29T11:01:52.456Z",
+      "status": "passed",
+      "sourceVersion": "b1438388f3162c9430809647847f8f2ab05e9c60bdbdbf95e4bd9f3d12e63f11",
+      "checkedAt": "2026-11-29T15:01:23.525Z",
       "resultCausality": {
         "R1": "學生選出自己要被回饋的修改處，不進行兄弟比較或公開家庭情況。",
         "R2": "學生自願分享不涉及家務的朗讀練法，家庭照顧細節保持私密。",
@@ -158,10 +158,27 @@
         "R1:student_a:3-4": "學生表示自己其實知道怎麼改，並主動挑出修改最多的段落請老師看，展現學習調整能力。",
         "R2:student_a:4-4": "學生自行決定只分享朗讀練法而保留家庭隱私，不必迎合他人期待來換取認同。",
         "R3:student_a:3-4": "學生能自行指出新舊版本的節奏差別，並圈好老師指出的轉折待晚點再改，學習能力提升。",
-        "R4:student_a:3-4": "學生根據老師對語句對象的提問當場動筆修改兩字，調整寫作表達。"
+        "R4:student_a:3-4": "學生根據老師對語句對象的提問當場動筆修改兩字，調整寫作表達。",
+        "R1:teacher:3-4": "導師沒有以兄弟誰學得快作評價，而是請學生自行選一段修訂最多的文字，依作品具體差異調整回饋方式，對教學引導方法的學習與應用略有精進。",
+        "R2:teacher:3-4": "導師將學生願意分享的朗讀檢查法與不願公開的家庭照顧分開，依其授權整理方法讓同學試做，對兼顧學習示範與隱私的引導方式有所精進。",
+        "R3:teacher:3-4": "導師引導學生從新舊稿比較找出節奏差異，再補充尚未釐清的轉折，依具體作品證據調整回饋策略，對教學判斷與引導技巧有小幅積累。",
+        "R4:teacher:3-4": "導師針對學生最在意的結尾句追問寫給誰，讓學生實際改寫兩字，並訂下可履行的後續回稿時間，對有限時間內的精準回饋方式有小幅累積。"
       },
       "semanticReviewed": true,
-      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+      "reviewer": "ChatGPT（2026-11-29 B01～B06 數值調整後定向語意核讀；保留原階段二審查證據）",
+      "numericReconciliation": {
+        "originalReviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）",
+        "previousSourceVersion": "155b2da4d99fd05947118ca574d2a7df9bbbbf7bc019bde8a28eac20f2694905",
+        "scope": "Only result-specific numeric causality notes; G0124 removes obsolete objective consequence asserting no bottom-layer deltas",
+        "reviewedKeys": [
+          "R1:teacher:3-4",
+          "R2:teacher:3-4",
+          "R3:teacher:3-4",
+          "R4:teacher:3-4"
+        ],
+        "newReviewer": "ChatGPT",
+        "reason": "Recheck after 2026-11-29 numeric pass. Prior stage2 story/choice reviews remain historically preserved."
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -174,7 +191,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c154b72c8d71ad0222f2e46451b19f2407abf6a2e5c2ac68df9832d6b38ed07d",
+    "draftSha256": "b1438388f3162c9430809647847f8f2ab05e9c60bdbdbf95e4bd9f3d12e63f11",
     "seedAssignmentVersion": 1
   }
 }

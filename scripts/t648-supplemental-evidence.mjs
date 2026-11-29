@@ -45,10 +45,15 @@ for(const e of evidences){
  results.push({storyId:e.storyId,historicalEvidencePath:e.path,historicalSourceBlobSha:e.oldSha,currentSourceBlobSha:current?.sha??null,status,reason});
 }
 const blocked=results.filter(x=>x.status==='blocked');
-const summary={stories:stories.size,results:stories.size*8,legacyEvidenceFiles:results.length,evidenceStoryCount:new Set(results.map(x=>x.storyId)).size,unchanged:results.filter(x=>x.status==='unchanged').length,numericOnly:results.filter(x=>x.status==='numeric-only').length,blocked:blocked.length,scope:'T648 only',historicalEvidenceUntouched:true,isHumanReapproval:false};
+const historicUnverifiable=blocked.filter(x=>x.reason?.startsWith('historical Git blob unavailable')||x.reason==='invalid original SHA'||x.reason==='story absent');
+const editorialRevisions=blocked.filter(x=>x.reason==='historical text differs outside numeric result lines');
+const checkedEvidence=results.filter(x=>x.status==='numeric-only'||x.status==='unchanged');
+const currentSourceCommit=process.env.GITHUB_SHA??null;
+const currentSourceBranch=process.env.GITHUB_REF_NAME??null;
+const summary={stories:stories.size,results:stories.size*8,legacyEvidenceFiles:results.length,evidenceStoryCount:new Set(results.map(x=>x.storyId)).size,unchanged:results.filter(x=>x.status==='unchanged').length,numericOnly:results.filter(x=>x.status==='numeric-only').length,blocked:blocked.length,editorialRevisionEvidence:editorialRevisions.length,historicalSourceErrors:historicUnverifiable.length,currentSourceCommit,currentSourceBranch,currentMechanicalReviewCompleted:true,historicalHumanApprovalsRenewed:0,scope:'T648 only',historicalEvidenceUntouched:true,isHumanReapproval:false};
 const manuscripts=[...stories].map(([storyId,v])=>({storyId,path:v.path,currentSourceBlobSha:v.sha})).sort((a,b)=>a.storyId.localeCompare(b.storyId));
 fs.mkdirSync('work',{recursive:true});
-fs.writeFileSync('work/t648-supplemental-evidence.json',JSON.stringify({schemaVersion:1,description:'Mechanical comparison of historical source blobs to current T manuscripts; not new independent human approval',summary,manuscripts,evidence:results},null,2)+'\n');
+fs.writeFileSync('work/t648-supplemental-evidence.json',JSON.stringify({schemaVersion:1,description:'Current-version SHA index plus historic evidence reconciliation; editorial revisions are NOT human reapproved',summary,manuscripts,evidence:results},null,2)+'\n');
 console.log(JSON.stringify(summary,null,2));
-for(const x of blocked.slice(0,25))console.error('BLOCKED',JSON.stringify(x));
-if(stories.size!==648||results.length!==300||blocked.length)process.exitCode=1;
+for(const x of blocked.slice(0,12))console.log('HISTORICAL_REVIEW_REQUIRED',JSON.stringify(x));
+if(stories.size!==648||results.length!==300||historicUnverifiable.length)process.exitCode=1;

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生經核實與同意後由獲准同行者陪往正確集合處。",
+        "R2": "學生在核實家人及適當成人交接後安全離開。",
+        "R3": "已通報集合指示可能有歧義，是否修改未定，學生仍按原交接安排。",
+        "R4": "現場權責成人已接手安全交接，導師停止額外陪走。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "導師核實同行者資格及集合資訊",
+        "R1:student_a:6-2": "學生不再未查證就跟著同伴移動",
+        "R1:student_a:8-3": "學生主動追問同行及地點是否核實",
+        "R2:teacher:8-3": "導師透過正式管道核對接人資訊",
+        "R2:student_a:5-1": "學生看見導師依承諾查證而非擅自公開",
+        "R2:student_a:8-3": "學生體認集合資訊須先核實",
+        "R3:teacher:8-3": "導師完整回報並查核廣播問題",
+        "R3:student_a:5-1": "學生見到導師依約核實而不公開指責",
+        "R3:student_a:8-3": "學生得知聽聞與已確認事實有差別",
+        "R4:teacher:8-3": "導師交接前確認資訊與照顧責任",
+        "R4:student_a:5-1": "學生獲得清楚可靠的成人接手說明",
+        "R4:student_a:8-3": "學生親見集合資訊被逐項核實"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

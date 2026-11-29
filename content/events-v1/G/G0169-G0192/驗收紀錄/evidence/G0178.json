@@ -168,12 +168,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "兩名學生縮小當日分工，餘下工作由導師重排，陪診時間保留。",
+        "R2": "非必要加工已刪除，必要成果完成交接，學生按時離開。",
+        "R3": "未完成材料已保管，學生按時離校，後續課內再處理。",
+        "R4": "課內收尾時段已安排，實際執行尚未開始，放學不額外留人。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "導師依現有時限重新調整收尾計畫",
+        "R1:student_a:7-2": "學生不再額外挪用原需陪診的家庭時間",
+        "R1:student_a:11-3": "學生仍實際完成一項可負擔的材料核對",
+        "R2:teacher:3-4": "導師改以必要成果優先調整處理策略",
+        "R2:student_a:7-2": "學生按原安排保留家庭陪診時間",
+        "R2:student_a:11-3": "學生實際完成經縮減的交接工作",
+        "R3:teacher:3-4": "導師停止不切實際的當晚完工安排",
+        "R3:student_a:7-2": "學生不必再挪用家庭照顧時段",
+        "R3:student_a:11-3": "學生當次停止額外收尾投入",
+        "R4:teacher:3-4": "導師把任務改排合法課內並處理衝突",
+        "R4:student_a:7-2": "學生家庭陪診時段免受額外收尾擠壓",
+        "R4:student_a:11-3": "學生願在可行的新時段繼續承擔適量工作"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

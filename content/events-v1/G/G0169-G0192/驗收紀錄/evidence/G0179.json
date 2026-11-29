@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "兩位教師依共同訊號繼續教學，示例實際使用且後段時間縮減。",
+        "R2": "課後交換略過與保留示例的理由，後續課前協調待安排。",
+        "R3": "合作重排課程並完成示例講解，部分練習延後。",
+        "R4": "導師公開承認略過過快，同事完成原示例說明，課後協調仍待處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "導師遵守與同事共同訂出的授課協調方式",
+        "R1:teacher_a:1-4": "同事堅持學生應理解原承諾的重點",
+        "R1:teacher_a:5-2": "同事願意維持合作而不是直接翻臉",
+        "R2:teacher:1-4": "導師正面履行課後說明並聽取理由",
+        "R2:teacher_a:1-4": "同事仍堅持先前對教學理解的承諾",
+        "R2:teacher_a:5-2": "同事願意延續與導師的私下溝通",
+        "R3:teacher:1-4": "導師依協調結果保留必要講解",
+        "R3:teacher_a:1-4": "同事持續履行讓學生理解的教學承諾",
+        "R3:teacher_a:6-4": "同事願意當場討論分配而不再迴避意見",
+        "R4:teacher:1-4": "導師承認自己搶快並完整交還授課段落",
+        "R4:teacher_a:1-4": "同事得以履行原先對學生的承諾",
+        "R4:teacher_a:6-4": "同事不再因顧慮導師面子而收起示例"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

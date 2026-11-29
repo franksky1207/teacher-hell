@@ -1,0 +1,24 @@
+name: G1752 B01-B06 second-stage status audit
+on:
+  push:
+    branches: [fix/g1752-b01-b06-final-acceptance-20261129]
+    paths:
+      - scripts/g1752-b01-b06-s2-status-audit.mjs
+      - .github/workflows/g1752-b01-b06-s2-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/g1752-b01-b06-s2-status-audit.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g1752-b01-b06-audit
+          path: work/g1752-b01-b06-s2-status-audit.json

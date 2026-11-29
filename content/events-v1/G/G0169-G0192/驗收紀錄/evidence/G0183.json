@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已提出課堂調整建議，後續課務與照看仍待權責確認。",
+        "R2": "已送出請假及接續申請，准假與實際人力仍待確認。",
+        "R3": "導師提出有限合法照看支援，尚未取得課務及請假核准。",
+        "R4": "取得診所可接診時段資訊，請假與課務交接仍未完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "導師按實際課程及照看條件評估替代方案",
+        "R1:teacher_a:2-2": "同事仍因課務未確認而焦慮",
+        "R1:teacher_a:11-2": "同事等待安排確認占去原可就醫時段",
+        "R2:teacher:3-2": "導師選擇可核對的正式接續方案",
+        "R2:teacher_a:2-2": "同事知道請假與支援正由正式窗口處理而稍安心",
+        "R2:teacher_a:11-2": "同事仍須等待核准才能安排行程",
+        "R3:teacher:3-2": "導師按自身資格與課表核對能承接的範圍",
+        "R3:teacher_a:2-2": "同事因具體支援提案而焦慮稍減",
+        "R3:teacher_a:11-2": "同事仍受核定時程壓縮就醫空檔",
+        "R4:teacher:3-2": "導師核實醫療可用時間並分清課務核准程序",
+        "R4:teacher_a:2-2": "同事得知實際接診機會而焦慮略緩",
+        "R4:teacher_a:11-2": "同事掌握一段可能可用的就醫時間但仍待請假"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

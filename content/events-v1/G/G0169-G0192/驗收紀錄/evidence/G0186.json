@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "生活例子僅作課堂分享，未新增家庭量測或延伸作業。",
+        "R2": "已釐清兩種方法的適用條件，未新增家庭作業。",
+        "R3": "全班以虛構情境比較方法，學生家庭未被要求提供資料。",
+        "R4": "導師完成一次自願的小題算法試作，未要求學生家人重做。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "導師保留學生生活經驗的分享動機",
+        "R1:student_a:5-1": "學生見到導師遵守只分享同意內容的承諾",
+        "R1:student_a:7-2": "學生未被額外要求占用家庭照顧時段",
+        "R2:teacher:2-4": "導師針對生活算法延伸合理的教學興趣",
+        "R2:student_a:5-1": "學生相信導師不會將家庭分享變成強迫任務",
+        "R2:student_a:6-2": "學生開始以自己比較結果表達而非只跟從他人評價",
+        "R3:teacher:2-4": "導師將生活例子轉為可公平參與的學習活動",
+        "R3:student_a:5-1": "學生感到自己的家庭經驗被尊重且未曝光額外資訊",
+        "R3:student_a:6-2": "學生開始獨立比較同學方法而非盲目附和",
+        "R4:teacher:2-4": "導師因好奇實際嘗試新算法",
+        "R4:student_a:5-1": "學生見到導師尊重其分享且不向家庭索取資料",
+        "R4:student_a:6-2": "學生以自主說明算法代替隨口附和"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "撤回無法履行的近期承諾，學生自決日後是否參與。",
+        "R2": "已開始核實教學資源，班級手語活動尚未排定。",
+        "R3": "學生表明自願回饋範圍，教學資格與課程安排仍須另確認。",
+        "R4": "學生自願回饋已核對的一句手勢，未承擔正式教學責任。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "導師因延後心願感到動力受挫",
+        "R1:student_a:10-2": "學生不再持續追問短期活動進度",
+        "R1:student_a:12-2": "學生減少盯著導師空堂練習進度",
+        "R2:teacher:2-4": "導師持續為原承諾投入適當準備",
+        "R2:student_a:10-2": "學生暫由催進度轉為關注查核內容",
+        "R2:student_a:12-2": "學生仍主動留意導師實際學習狀況",
+        "R3:teacher:2-4": "導師確認自願參與界線並續作準備",
+        "R3:student_a:10-2": "學生不再單純催促活動日期",
+        "R3:student_a:12-2": "學生主動關注導師如何準備才不誤用手勢",
+        "R4:teacher:2-4": "導師完成一項可見的小幅學習進展",
+        "R4:student_a:10-2": "學生暫時不再追問活動何時正式上課",
+        "R4:student_a:12-2": "學生具體留意導師手勢練習的細節"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

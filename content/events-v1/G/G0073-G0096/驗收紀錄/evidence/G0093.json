@@ -172,12 +172,49 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生改以論點與理由辨識反派角色，任課老師的私下立場未被推定。",
+        "R2": "任課老師親自完成卸角色示範並釐清活動目的，學生可就論點提問。",
+        "R3": "導師代同事澄清但欠缺其本人完整教學設計脈絡，學生仍留有疑問。",
+        "R4": "學生自願提出活動疑問，導師分類後由任課老師說明相應部分。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          1,
+          -2,
+          0,
+          -1
+        ],
+        "R3": [
+          0,
+          -2,
+          1,
+          -1
+        ],
+        "R4": [
+          -1,
+          -2,
+          1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:3-4": "任課老師看到學生依明確討論規則辨識角色論點，對班級共識的實際遵守有所加強。",
+        "R2:teacher_a:12-2": "任課教師不必反覆請導師代答角色立場，能直接向學生說明自己的教學安排。",
+        "R3:teacher_a:4-1": "任課老師原本可主導自身教學活動的說明被導師接手，主導性實際減少。",
+        "R4:teacher_a:9-1": "任課老師在活動後實際辨識學生誤讀與必要澄清風險，改善對教學活動的安全判斷。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

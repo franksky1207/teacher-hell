@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/second-round-numeric-acceptance.yml'
       - 'scripts/second-round-original-validator.mjs'
+      - 'scripts/second-round-evidence-sha-audit.mjs'
       - 'scripts/second-round-numeric-acceptance.mjs'
   workflow_dispatch:
 permissions:
@@ -74,4 +75,29 @@ jobs:
         with:
           name: original-validator-T648
           path: work/second-round-original-validator.json
+          if-no-files-found: warn
+
+  evidence-sha-check:
+    name: V1 original evidence SHA read-only audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: content/events-production-v1
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Load unmodified evidence inspector from audit branch
+        run: |
+          git fetch origin work/g1752-preproduction-setup-20261126
+          git show origin/work/g1752-preproduction-setup-20261126:scripts/second-round-evidence-sha-audit.mjs > scripts/second-round-evidence-sha-audit.mjs
+      - name: Count evidence SHA staleness without changing approvals
+        run: node scripts/second-round-evidence-sha-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-evidence-sha-status-v1
+          path: work/second-round-evidence-sha-audit.json
           if-no-files-found: warn

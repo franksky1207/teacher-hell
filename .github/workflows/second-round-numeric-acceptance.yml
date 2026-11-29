@@ -23,7 +23,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Audit every present T/G story and compare original G1752 baseline
-        run: node scripts/second-round-numeric-acceptance.mjs --scope both --baseline 64935b1d651518354061100a1e302cd06b6550d3 --output work/g1752-numeric-audit.json --strict
+        run: node scripts/second-round-numeric-acceptance.mjs --scope both --baseline 64935b1d651518354061100a1e302cd06b6550d3 --output work/g1752-numeric-audit.json --strict --require-explicit-plus
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -48,7 +48,7 @@ jobs:
           git show origin/work/g1752-preproduction-setup-20261126:scripts/second-round-numeric-acceptance.mjs > /tmp/second-round-numeric-acceptance.mjs
           cp /tmp/second-round-numeric-acceptance.mjs scripts/second-round-numeric-acceptance.mjs
       - name: Audit every V1 T story and compare original V1 baseline
-        run: node scripts/second-round-numeric-acceptance.mjs --scope T --baseline 0aa3879d64c3fa87f974871498b85800b09866da --output work/v1-numeric-audit.json --strict
+        run: node scripts/second-round-numeric-acceptance.mjs --scope T --baseline 0aa3879d64c3fa87f974871498b85800b09866da --output work/v1-numeric-audit.json --strict --require-explicit-plus
       - uses: actions/upload-artifact@v4
         if: always()
         with:

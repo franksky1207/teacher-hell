@@ -172,12 +172,49 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "在授權內完成分裝與領件，優先批次取得紙本，教師工作量增加。",
+        "R2": "經權責方確認後優先印共同重點，部分個別紙本資料延後。",
+        "R3": "導師在安全等待區完成兩題講評，領件延後但未取消必要紙本。",
+        "R4": "學生依口述抄部分重點後疏散，未抄齊者須另補必要紙本。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          1,
+          -2,
+          0,
+          -1
+        ],
+        "R3": [
+          0,
+          -2,
+          1,
+          -1
+        ],
+        "R4": [
+          -1,
+          -2,
+          1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:2-2": "承辦原本需同時印製及分裝的工作獲得實際分擔，當次負荷稍減。",
+        "R2:staff_a:11-2": "承辦在既有有限空檔中取得可執行的分批印製安排，時間使用更有餘裕。",
+        "R3:staff_a:12-1": "排隊秩序改善後，承辦暫時不必反覆處理學生催領要求。",
+        "R4:staff_a:2-2": "承辦當下不再負責壅塞隊伍的領件疏導，但後續印製需求尚在。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

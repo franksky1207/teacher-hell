@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage2-draft",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "draft",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "66944b30915b3f3880e1287c7e13769714332743ed477402a2ea9a8a3981a549",
+      "checkedAt": "2026-11-29T05:11:18.761Z",
       "resultCausality": {
         "R1": "記分撤銷，遊戲參與者自行清理弄亂處，學生仍對導師先前的反應不滿。",
         "R2": "參與者各自清理可確認的垃圾，學生公開區分自願協助與認輸，仍有少量共同待清部分。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G043",
+          "stateProfileId": "G024",
           "values": [
-            1,
-            -2,
-            -2,
+            -1,
+            -1,
+            -1,
             1
           ],
-          "key": "1,-2,-2,1"
+          "key": "-1,-1,-1,1"
         },
         "R2": {
           "stateProfileId": "G014",
@@ -124,14 +124,14 @@
           "key": "-2,1,0,-1"
         },
         "R3": {
-          "stateProfileId": "G021",
+          "stateProfileId": "G027",
           "values": [
             -1,
+            0,
             -2,
-            1,
-            0
+            1
           ],
-          "key": "-1,-2,1,0"
+          "key": "-1,0,-2,1"
         },
         "R4": {
           "stateProfileId": "G030",
@@ -145,17 +145,16 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:student_a:11-3": "學生在不受輸贏拘束下仍親自協助值日生清理安全區。",
-        "R1:student_a:5-4": "學生明確重提對導師先前只向贏家笑的不滿，當次反感仍被強化。",
         "R2:student_a:11-3": "學生自願完成安全區垃圾收袋與值日協助。",
         "R2:student_a:6-2": "學生不再跟隨同伴以輸贏決定分工，當場明確表明自己的選擇。",
         "R3:student_a:5-4": "學生對導師維持班表卻未即時處理參與者亂丟的做法提出更強烈反感。",
         "R3:student_a:11-3": "學生親自協助值日生扶袋完成當次收尾。",
         "R4:student_a:6-2": "學生不再因同儕起鬨跟著行動，明說下次可自行選擇。",
-        "R4:student_a:11-3": "學生自行返回安全區提垃圾袋，完成實際協助。"
+        "R4:student_a:11-3": "學生自行返回安全區提垃圾袋，完成實際協助。",
+        "R1:student_a:11-3": "學生在取消賭注後仍自願清理安全區，為導師維持班級清理工作實際出力；原有不滿仍在，正文未顯示進一步加深，故不另加5-4。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -168,7 +167,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7f2f248780eda8b77c21a1c11aeff53dfc3cdf6bb173aac59a2e3235661f667a",
+    "draftSha256": "66944b30915b3f3880e1287c7e13769714332743ed477402a2ea9a8a3981a549",
     "seedAssignmentVersion": 1
   }
 }

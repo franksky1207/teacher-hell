@@ -14,7 +14,7 @@
   "plannedTags": [
     "G02"
   ],
-  "status": "stage2-draft",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "draft",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "3f1cd803d32e0701dad7fb52b0b642679a22ebfd94be80329323026f141962f0",
+      "checkedAt": "2026-11-29T05:11:18.778Z",
       "resultCausality": {
         "R1": "教師承諾明確回覆時間，學生返回課間；資料查核未完成。",
         "R2": "教師接手權責內剩餘整理，學生停止超額補做，原缺漏仍待核查。",
@@ -147,11 +147,10 @@
         "R1:student_a:10-2": "學生得知可履行的具體回覆時間後停止當次反覆追問進度。",
         "R2:student_a:10-2": "學生在明確知道剩餘工作由教師處理後，當次停止催問及反覆守候。",
         "R3:student_a:10-2": "學生在知道哪些項目已收件後停止當次多次追問及追加資料。",
-        "R4:student_a:10-2": "學生取得真實進度後暫停當場反覆催問，改依下一時間點確認。",
-        "R4:student_a:4-2": "學生親手記錄已完成及待核事項，當次處理範圍較可預期。"
+        "R4:student_a:10-2": "學生得知已確認與待核兩項後，不再每幾分鐘折返，改記下進度及下一次詢問時間，當次催問減少；記錄讓範圍可預期，不等於安全需求增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -164,7 +163,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a26cebb41e7821875ea52c70ac07b7583267121a2176afa4fbb9f8984340f64d",
+    "draftSha256": "3f1cd803d32e0701dad7fb52b0b642679a22ebfd94be80329323026f141962f0",
     "seedAssignmentVersion": 1
   }
 }

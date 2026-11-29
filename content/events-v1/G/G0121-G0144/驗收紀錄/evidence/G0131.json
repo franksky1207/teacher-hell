@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage2-draft",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,9 +165,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "draft",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "a95442e5f5ae102c32a52f450fd431af6135f8b54ffa29ecdb6fefb3776a7247",
+      "checkedAt": "2026-11-29T05:11:18.771Z",
       "resultCausality": {
         "R1": "店家同意取消未結交易並更換品項，教師自行買水果塔；同事未分享原蛋糕。",
         "R2": "原預留蛋糕經同意分切共享，導師額外自費購買布丁，私人慶祝預算增加。",
@@ -206,24 +206,24 @@
           "key": "-1,-1,-1,1"
         },
         "R4": {
-          "stateProfileId": "G050",
+          "stateProfileId": "G044",
           "values": [
             1,
-            0,
             -2,
-            -1
+            -1,
+            0
           ],
-          "key": "1,0,-2,-1"
+          "key": "1,-2,-1,0"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher_a:10-1": "同事明確接受導師自行重新選擇慶祝方式，沒有再要求共享。",
-        "R2:teacher_a:1-2": "同事現場看到分裝蛋糕便開心地接受分享，當次興奮反應增加。",
         "R3:teacher_a:10-1": "同事自行退開、不再要求分切，明確支持導師自行決定的立場。",
-        "R4:teacher_a:10-1": "同事聽清楚導師原本希望獨自慶祝後，明確尊重並支持原計畫。"
+        "R4:teacher_a:10-1": "同事聽清楚導師原本希望獨自慶祝後，明確尊重並支持原計畫。",
+        "R2:teacher_a:10-1": "導師說明仍想另挑自己的點心後，同事點頭接受，未把這次分享擴張成往後都必須一起過節的約定，支持導師保留自己的慶祝安排；開心吃蛋糕不等於衝動增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -236,7 +236,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "65a98bd063079d18229566791955c25b5b500e6c5db063060c7e52815983532f",
+    "draftSha256": "a95442e5f5ae102c32a52f450fd431af6135f8b54ffa29ecdb6fefb3776a7247",
     "seedAssignmentVersion": 1
   }
 }

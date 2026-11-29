@@ -15,7 +15,7 @@
     "G01",
     "G02"
   ],
-  "status": "stage2-draft",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,9 +166,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "draft",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "597225c39cd4dd730a358ba9c4fc1a1a385fadeccf1ea6151cd77ec39a223828",
+      "checkedAt": "2026-11-29T05:11:18.764Z",
       "resultCausality": {
         "R1": "提問改以紙條保存，學生先喝水並遵守上課規則；分享時間尚未確定。",
         "R2": "學生完成飲水休息，圍觀者散開，故事分享暫停未安排續講。",
@@ -218,13 +218,13 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:student_a:9-1": "學生在鐘響後自覺收起未講完話題，實際接受課堂秩序安排。",
         "R2:student_a:6-3": "學生當次停止主動招呼同伴繼續聽，收回公開分享的邀請。",
         "R3:student_a:2-4": "學生實際聽到教師出糗故事而笑出聲，當次愉悅反應明確。",
-        "R4:student_a:6-3": "學生本人主動提出先向家人確認公開範圍，再考慮分享，維持適當社交邀請。"
+        "R1:student_a:11-2": "圍問改成紙條後學生實際取回可去飲水機的課間時間，較原先被攔住多出可自行使用的空檔；不把收起話題、未插話直接當規範認同增加。",
+        "R4:student_a:11-2": "學生沒有被當場圍問到鐘響，能自行先去裝水，當次可自由運用的課間時間增加；僅願日後再考慮，尚無新的社交邀請。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -237,7 +237,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "64aca7bcb6382cc7c3925e1490bf99d8fe17034548bb7ba46bbb421b22f1eefb",
+    "draftSha256": "597225c39cd4dd730a358ba9c4fc1a1a385fadeccf1ea6151cd77ec39a223828",
     "seedAssignmentVersion": 1
   }
 }

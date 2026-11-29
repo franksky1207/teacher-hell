@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage2-draft",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,13 +166,13 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "draft",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "3f869da50ae23d7cbd3fd640717e4703b7766353d036101ceb3a4db9a7e3e51d",
+      "checkedAt": "2026-11-29T05:11:18.763Z",
       "resultCausality": {
         "R1": "書面說明要求已送達、課務尚待查核；同事另整理自己的受影響時段。",
         "R2": "兩位教師分別說明不同受影響時段，課務各自登記，均尚未核定調整。",
-        "R3": "課務說明兩項工作的優先順序，導師調整本人待辦，未改核定職務或同事時段。",
+        "R3": "課務說明兩項工作的優先順序，導師與同事各自重排待辦，未改核定職務或同事時段。",
         "R4": "有權主責同意安排固定備課時段討論，同事提供紀錄；當日改派仍須執行。"
       },
       "state58Combination": {
@@ -197,14 +197,14 @@
           "key": "-2,0,-1,1"
         },
         "R3": {
-          "stateProfileId": "G028",
+          "stateProfileId": "G024",
           "values": [
             -1,
-            0,
-            1,
-            -2
+            -1,
+            -1,
+            1
           ],
-          "key": "-1,0,1,-2"
+          "key": "-1,-1,-1,1"
         },
         "R4": {
           "stateProfileId": "G005",
@@ -220,12 +220,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher_a:10-1": "同事看到導師正式要求釐清而非私下亂換課，明確支持處理立場。",
         "R2:teacher_a:3-2": "同事實際比對兩人的時段並指出差異，當次判斷更具體。",
-        "R3:teacher_a:10-1": "同事明言接受導師先按實際時限處理的立場，仍保留對改派的不滿。",
         "R4:teacher_a:10-1": "同事支持導師要求有權主責共同評估備課安排。",
-        "R4:teacher_a:3-2": "同事主動整理跨月時段紀錄供實際討論，判斷資料更完整。"
+        "R4:teacher_a:3-2": "同事主動整理跨月時段紀錄供實際討論，判斷資料更完整。",
+        "R3:teacher_a:3-2": "同事親自根據課務提供的期限資訊比較自己待辦，決定先備明日題目，沒有說支持導師立場；結算當次判斷而非推測10-1。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -238,7 +238,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c2650fbdb0c6e7d4ce12e521c9f89231699913b04cc6fd4939bbc12205808cc2",
+    "draftSha256": "3f869da50ae23d7cbd3fd640717e4703b7766353d036101ceb3a4db9a7e3e51d",
     "seedAssignmentVersion": 1
   }
 }

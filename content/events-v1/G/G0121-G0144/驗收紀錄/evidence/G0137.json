@@ -15,7 +15,7 @@
     "G02",
     "G05"
   ],
-  "status": "stage2-draft",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "draft",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "8cf228bff70e4c8dfb9851969c39d54aec2e09f4e905f9623bfa0d2c6dae4100",
+      "checkedAt": "2026-11-29T05:11:18.776Z",
       "resultCausality": {
         "R1": "學生確認家庭責任未被接手並親自向同伴告知離開，失物仍未找到。",
         "R2": "科任已接獲補救詢問但未核准補交，學生交代搜尋進度後離開，家庭責任仍在。",
@@ -145,15 +145,15 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:student_a:8-3": "學生親自向家人查證而修正先前誤信同伴轉述的資訊。",
-        "R1:student_a:10-4": "學生與失主及同伴直接協調停止集體等待、完成交接。",
-        "R2:student_a:10-4": "帶頭學生主動交接搜尋範圍並與失主協調退出，不再要求大家留到最後。",
-        "R3:student_a:10-4": "學生主動分工且阻止翻查私物，與同伴完成協作交接。",
-        "R3:student_a:8-3": "學生不再只憑轉述判斷，改依失主親述清單安排搜尋。",
-        "R4:student_a:10-4": "學生最終親自與失主完成離開交接，不再以陪找延誤家庭責任。"
+        "R1:student_a:8-3": "學生親自向家人查證、撤回僅憑同伴轉述的假設，當次未查證即採信的傾向降低，不是一般資訊判斷能力增加。",
+        "R1:student_a:10-4": "學生與導師確認家庭聯繫後，主動向現場同伴說明停止等待與離開，配合導師協調搜尋及返家銜接。",
+        "R2:student_a:10-4": "學生得知導師已向科任詢問補救後，交代搜尋過的位置再離開，與導師提出的補救及離校安排相互銜接。",
+        "R3:student_a:10-4": "學生與導師按失主清單協調公用區搜尋，主動阻止翻私物，離開前交代已查區域，實際配合導師管理的搜尋分工。",
+        "R3:student_a:8-3": "學生改依失主本人提供的可核對清單搜尋，並不再以未證實的換手說法延後返家，減少依未查證轉述行動。",
+        "R4:student_a:10-4": "學生聽過導師提醒家庭安排後，協助收好桌邊紙張、向失主說明離開，完成與導師結束當次搜尋的交接，仍保留對導師抽身的不滿。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -166,7 +166,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "568a6ab304bbe5faf6d4a6c6174334aa556724abdda9f72f6107d8d332a2fcb3",
+    "draftSha256": "8cf228bff70e4c8dfb9851969c39d54aec2e09f4e905f9623bfa0d2c6dae4100",
     "seedAssignmentVersion": 1
   }
 }

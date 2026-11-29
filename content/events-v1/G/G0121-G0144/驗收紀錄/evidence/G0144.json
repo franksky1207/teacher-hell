@@ -15,7 +15,7 @@
     "G10",
     "G11"
   ],
-  "status": "stage2-draft",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "draft",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "11502a2e0b61eda0d260f4482676d4e912093998df2c6fe0e1998862d66d5f09",
+      "checkedAt": "2026-11-29T05:11:18.779Z",
       "resultCausality": {
         "R1": "導師宣布次日更換早餐店並拒絕代留位，學生停止當場打探，次日購買尚未發生。",
         "R2": "學生親耳獲知老師獨坐是習慣，未曾轉述同學，從猜測轉為已確認資訊。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G014",
+          "stateProfileId": "G038",
           "values": [
-            -2,
-            1,
             0,
-            -1
+            -1,
+            -2,
+            1
           ],
-          "key": "-2,1,0,-1"
+          "key": "0,-1,-2,1"
         },
         "R2": {
           "stateProfileId": "G024",
@@ -124,14 +124,14 @@
           "key": "-1,-1,-1,1"
         },
         "R3": {
-          "stateProfileId": "G009",
+          "stateProfileId": "G020",
           "values": [
+            -1,
             -2,
             0,
-            -1,
             1
           ],
-          "key": "-2,0,-1,1"
+          "key": "-1,-2,0,1"
         },
         "R4": {
           "stateProfileId": "G030",
@@ -146,13 +146,13 @@
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:6-4": "學生察覺導師設下界線後不再直接追問，改以退開迴避尷尬。",
-        "R2:student_a:8-3": "學生由導師本人核實獨坐原因，不再單憑店員轉述判斷。",
-        "R3:student_a:6-4": "學生聽到導師不願談私人事後迴避繼續直接詢問，當次衝突迴避增加。",
-        "R4:student_a:8-3": "學生經直接對話修正原先未查證的獨處推論，資訊判斷改善。",
-        "R4:student_a:6-4": "學生由不敢直接問轉為親自說出猜測來源，當次迴避降低。"
+        "R2:student_a:8-3": "學生直接向導師確認獨坐原因，接受原來店員推論不能當事實，當次未充分查證即採信的傾向下降。",
+        "R4:student_a:8-3": "學生說明把自己的經驗套到導師身上，聽本人回應後撤回猜測，當次不再單憑旁人與自身聯想採信。",
+        "R4:student_a:6-4": "學生由不敢直接問轉為親自說出猜測來源，當次迴避降低。",
+        "R3:student_a:1-3": "學生聽到導師不想談私事後，不追問也不要求解釋，改成讓對方日後有需要再開口的幫忙方式，當次能依對方感受調整關心；尊重隱私不等於逃避衝突。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -165,7 +165,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "13657cccb0a212f459df24a7bd93ce64a75753efdb8390eac1f7589b16e5e3f9",
+    "draftSha256": "11502a2e0b61eda0d260f4482676d4e912093998df2c6fe0e1998862d66d5f09",
     "seedAssignmentVersion": 1
   }
 }

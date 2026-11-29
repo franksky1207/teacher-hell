@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage2-draft",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "draft",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "063110e644718fa02ab13d4b0291d2de72f3ae0e80cde44b11dd02230791d8c2",
+      "checkedAt": "2026-11-29T05:11:18.772Z",
       "resultCausality": {
         "R1": "導師核對漏叫時點並保留學生發言機會，討論暫停，學生仍未重講內容。",
         "R2": "學生依重新公布的順序完成短發言，全班輪次恢復可查，討論時間延長。",
@@ -124,14 +124,14 @@
           "key": "-2,-1,0,1"
         },
         "R3": {
-          "stateProfileId": "G028",
+          "stateProfileId": "G027",
           "values": [
             -1,
             0,
-            1,
-            -2
+            -2,
+            1
           ],
-          "key": "-1,0,1,-2"
+          "key": "-1,0,-2,1"
         },
         "R4": {
           "stateProfileId": "G030",
@@ -146,14 +146,12 @@
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:9-1": "學生因親自遵守舉手順序仍被漏掉，對該規則在當場的公平執行認同降低。",
-        "R2:student_a:9-1": "學生親自按補列順序完成發言，對規範可被重新執行的認同稍回升。",
-        "R2:student_a:5-2": "學生明顯收斂原本對導師親近的互動，當次親近感下降。",
         "R3:student_a:5-2": "學生親自表達因完整發言被縮短而對導師感到疏遠，當次親近減少。",
-        "R4:student_a:9-1": "學生看到教師依原先順序讓其他人發言且保留自己補說權，認同程序稍回升。",
-        "R4:student_a:5-2": "學生仍避免與平常親近的導師互動，選擇延後說話。"
+        "R2:student_a:5-2": "學生補說後仍收起平常與導師玩笑的親近互動，當次疏遠；按名單發言本身不充分證明9-1規範認同上升。",
+        "R4:student_a:5-2": "原本親近的學生仍保持距離，選擇不當場向導師補說；沒有直接表達對規範認同回升，不另記9-1。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -166,7 +164,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e593dc9b45ccc3f424db4f4444fed790989aa8a1ed47cb55dd1d860cd926b480",
+    "draftSha256": "063110e644718fa02ab13d4b0291d2de72f3ae0e80cde44b11dd02230791d8c2",
     "seedAssignmentVersion": 1
   }
 }

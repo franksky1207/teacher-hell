@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage2-draft",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "draft",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "565c148fe617dfc27cf54454ec27135e889f3475d59e8416e85b14fae31f40ab",
+      "checkedAt": "2026-11-29T05:11:18.776Z",
       "resultCausality": {
         "R1": "學生授權轉達陪讀需求，家長口頭同意今晚先談一題，尚未實際執行。",
         "R2": "家長完成單題書面提問，教師約定回覆時間，問題尚未答覆。",
@@ -146,14 +146,13 @@
       },
       "nonZeroDeltaReasons": {
         "R1:guardian_a:5-4": "家長聽見孩子具體需求後停止當次對導師教學方式的指責，反感稍緩。",
-        "R2:guardian_a:8-1": "家長仍肯定導師能針對實際卡點回覆，對專業安排維持正面認可。",
-        "R2:guardian_a:5-4": "家長在被要求結束電話後仍附帶責難，當次對導師處理方式的不滿加深。",
         "R3:guardian_a:5-4": "家長聽到具體可行的專業對口安排，對導師當次反感稍減。",
         "R3:guardian_a:8-1": "家長明確認可導師將問題交給相關任課處理的專業做法。",
-        "R4:guardian_a:5-4": "家長當場撤回要求導師糾正孩子喜惡表達的責難，反感小幅下降。"
+        "R4:guardian_a:5-4": "家長當場撤回要求導師糾正孩子喜惡表達的責難，反感小幅下降。",
+        "R2:guardian_a:1-2": "家長從當場急打電話追問轉為收住通話、整理單題及孩子卡住的步驟再傳出，當次急迫衝動稍退；未直接肯定導師專業，也不足以僅憑「請不要讓他放棄」推定不滿加深。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -166,7 +165,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8a9cf140e1c6125bc5593d3ece1f2affbca7bbac015dc59c28d873b5dd8e7a47",
+    "draftSha256": "565c148fe617dfc27cf54454ec27135e889f3475d59e8416e85b14fae31f40ab",
     "seedAssignmentVersion": 1
   }
 }

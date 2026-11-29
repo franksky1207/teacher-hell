@@ -1,7 +1,7 @@
 import {
  filterStories, selectOptions, neighboringIds, sanitizeReaderPreferences, topicDisplayName, poolDisplayName,
  safeDetailPath, validateReaderIndex, validateReaderDetail, readerTechnicalTables, READER_STATES, projectReaderText, renderStoryText, SCHOOL_SUBJECTS
-} from './reader-core.js?v=ac542bf7914362caa1655422539011d80a7a28d2';
+} from './reader-core.js?v=3267b849c131104a56a5dcd313b5340f404c097d';
 
 const $=id=>document.getElementById(id);
 const state={previewSubject:'數學',all:[],filtered:[],selected:null,detail:null,request:0,cache:new Map(),
@@ -124,25 +124,38 @@ function addTechnical(detail){
  root.append(technicalTable(['R1','R2','R3','R4','R5','R6','R7','R8'],matrixRows,{firstHeader:'選項'}));
  root.append(make('p','technical-hint','權重說明：4＝高、2＝中、1＝低、0＝不可達；每個選項各自換算機率，不是百分比。'));
 
- const parsed=readerTechnicalTables(detail.results);
+ const parsed=readerTechnicalTables(detail.results,detail.fourCodes);
  root.append(make('h4','','教師四狀態｜八結果對照'));
  root.append(technicalTable(READER_STATES,parsed.rows.map(x=>({
   label:x.id,values:x.stateValues??READER_STATES.map(()=>null)
  }))));
  root.append(make('p','technical-hint','＋表示增加，−表示減少，0表示不變；此表列的是原稿結算值，不是故事抽中機率。'));
 
+ root.append(make('h4','','玩家底層四碼｜八結果增減'));
+ const fourCodes=parsed.fourCodes.length?parsed.fourCodes:parsed.codes;
+ if(!fourCodes.length){
+  root.append(make('p','technical-hint','本篇尚無固定四碼資料。'));
+ }else if(!parsed.playerCodes.length){
+  root.append(make('p','technical-hint','不適用：本篇固定四碼（'+fourCodes.join('、')+'）皆非玩家合法個人碼（玩家不持有18項NPC對導師關係碼）。'));
+ }else{
+  root.append(technicalTable(fourCodes,parsed.rows.map(x=>({
+   label:x.id,values:fourCodes.map(code=>!parsed.playerCodes.includes(code)?null:(x.deltaMap['teacher:'+code]??(x.deltaValid?0:null)))
+  }))));
+  root.append(make('p','technical-hint','欄位為本篇固定四碼；玩家合法個人碼未增減顯示0，未持有碼以「—」標示（不適用）。'));
+ }
+
  root.append(make('h4','','NPC 四碼｜各人各結果增減'));
  if(!parsed.actors.length){
   root.append(make('p','technical-hint','這篇沒有NPC底層變動。'));
  }else{
+  const npcCodes=parsed.fourCodes.length?parsed.fourCodes:parsed.codes;
   for(const actor of parsed.actors){
    root.append(make('h5','technical-actor',actor));
-   const codes=parsed.codes.filter(code=>parsed.rows.some(x=>Object.hasOwn(x.deltaMap,actor+':'+code)));
-   root.append(technicalTable(codes,parsed.rows.map(x=>({
-    label:x.id,values:codes.map(code=>x.deltaMap[actor+':'+code]??(x.deltaValid?0:null))
+   root.append(technicalTable(npcCodes,parsed.rows.map(x=>({
+    label:x.id,values:npcCodes.map(code=>x.deltaMap[actor+':'+code]??(x.deltaValid?0:null))
    }))));
   }
-  root.append(make('p','technical-hint','欄位為種子碼；＋／−／0依原稿逐結果列出。原稿未列出的合法增減視為0；未能解析的格式以「—」標示，應回原稿核對。'));
+  root.append(make('p','technical-hint','欄位為本篇固定四碼；＋／−／0依原稿逐結果列出。原稿未列出的合法增減視為0；未能解析的格式以「—」標示，應回原稿核對。'));
  }
  if(parsed.rows.some(x=>!x.deltaValid||!x.stateValues))
   root.append(make('p','technical-warning','部分數值格式未能解析，請展開原始稿檢查，系統未更動原始數值。'));

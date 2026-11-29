@@ -366,6 +366,7 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
     }
 
     // Parse 合法底層增減
+    const rDeltaMap = new Map();
     if (!nonEmptyText(entry.legalDeltasRaw)) {
       incompleteReasons.push(`${rId} 合法底層增減未完成`);
     } else if (entry.legalDeltasRaw !== '無') {
@@ -402,8 +403,38 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
         }
         if (!Number.isInteger(delta) || delta < -8 || delta > 8) {
           addErr(`section5.${rId}.delta_range`, `${rId} ${key} 增減值 ${rawDelta} 超出合法範圍 -8～+8`);
-        } else if (delta !== 0) {
-          nonZeroDeltas.push({ key: `${rId}:${who}:${code}`, resultId: rId, actor: who, code, delta });
+        } else {
+          rDeltaMap.set(key, delta);
+          if (delta !== 0) {
+            nonZeroDeltas.push({ key: `${rId}:${who}:${code}`, resultId: rId, actor: who, code, delta });
+          }
+        }
+      }
+    }
+    if (nonEmptyText(entry.legalDeltasRaw) && fourCodes.length === 4) {
+      const playerCodes = fourCodes.filter(c => isCodeEligible('teacher', c));
+      if (playerCodes.length > 0) {
+        const playerNonzero = playerCodes.filter(c => (rDeltaMap.get(`teacher:${c}`) ?? 0) !== 0).length;
+        const playerZeros = playerCodes.length - playerNonzero;
+        if (playerNonzero === 0) {
+          addErr(`section5.${rId}.delta_player_all_zero`, `${rId} 玩家合法個人碼（${playerCodes.join('／')}）不得全無／全零`);
+        } else if (playerZeros > 2) {
+          addErr(
+            `section5.${rId}.delta_player_too_many_zeros`,
+            `${rId} 玩家合法個人碼最多兩個0（持${playerCodes.length}碼至少須${playerCodes.length === 4 ? 2 : 1}碼非零，目前僅${playerNonzero}碼非零）`,
+          );
+        }
+      }
+      for (const slot of slots.keys()) {
+        const npcNonzero = fourCodes.filter(c => (rDeltaMap.get(`${slot}:${c}`) ?? 0) !== 0).length;
+        const npcZeros = fourCodes.length - npcNonzero;
+        if (npcNonzero === 0) {
+          addErr(`section5.${rId}.delta_npc_all_zero`, `${rId} ${slot} 四碼不得全無／全零`);
+        } else if (npcZeros > 2) {
+          addErr(
+            `section5.${rId}.delta_npc_too_many_zeros`,
+            `${rId} ${slot} 四碼最多兩個0（至少須2碼非零，目前僅${npcNonzero}碼非零）`,
+          );
         }
       }
     }

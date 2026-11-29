@@ -38,18 +38,27 @@ function buildStage2Fixture({
   r4Choice = 'D',
   includeR4 = true,
   includeR5 = false,
-  r1Delta = 'student_a:2-3:+2; teacher:2-3:-1',
-  r2Delta = '無',
-  r3Delta = 'student_a:4-4:0',
-  r4Delta = 'student_a:10-2:-3',
+  r1Delta = 'student_a:2-3:+2; student_a:4-4:-1; teacher:2-3:-1',
+  r2Delta = 'student_a:2-3:+1; student_a:6-2:+1; teacher:6-2:-1',
+  r3Delta = 'student_a:4-4:+1; student_a:10-2:-1; teacher:4-4:-1',
+  r4Delta = 'student_a:10-2:-3; student_a:6-2:+1; teacher:2-3:+1',
   r1State = '-2, -1, 0, +1',
   r2State = '-2, 0, -1, +1',
   r3State = '-1, -1, -1, +1',
   r4State = '+1, -2, -1, 0',
   nonZeroDeltaReasons = {
     'R1:student_a:2-3': '值日生因導師願意先示範而不必立刻重工，疲勞稍減。',
+    'R1:student_a:4-4': '值日生不需再看他人臉色確認星星，認同依賴下降。',
     'R1:teacher:2-3': '導師課間反覆搬空紙箱示範，疲勞微升。',
+    'R2:student_a:2-3': '值日生持續處理置物調整，疲勞微升。',
+    'R2:student_a:6-2': '值日生跟著多數同學試行一週，從眾傾向略升。',
+    'R2:teacher:6-2': '導師依規則試行而非隨眾妥協，從眾傾向略降。',
+    'R3:student_a:4-4': '值日生因重查流程在乎他人評價，認同依賴微升。',
+    'R3:student_a:10-2': '導師主動要求複查，值日生不必再追問進度。',
+    'R3:teacher:4-4': '導師獨立承擔重查決定，不依賴學生認同。',
     'R4:student_a:10-2': '導師只核對受影響櫃位，值日生不必再追問進度。',
+    'R4:student_a:6-2': '值日生依循多數排面決定維持現狀。',
+    'R4:teacher:2-3': '導師處理外圍同學議論後感到疲憊。',
   },
   stage2Status = 'in_progress',
   semanticReviewed = false,
@@ -480,6 +489,18 @@ async function simulateStage2FromFrozenSection3(folder, storyId, { r1Delta, nonZ
   Object.assign(fixtureEv, { storyId, seedId: assignment.seedId, codes: assignment.codes, batch: folder,
     sourcePath: mdPath, planningSourcePath: `/fixture/${folder}/故事主題與摘要規劃.md` });
 
+  const pCodes = assignment.codes.filter(c => isCodeEligible('teacher', c));
+  const npcDefault = `${slotKey}:${assignment.codes[0]}:+1; ${slotKey}:${assignment.codes[1]}:-1`;
+  const teacherDefault = pCodes.length === 4 ? `teacher:${pCodes[0]}:+1; teacher:${pCodes[1]}:-1` : pCodes.length > 0 ? `teacher:${pCodes[0]}:+1` : '';
+  const defaultR = [npcDefault, teacherDefault].filter(Boolean).join('; ');
+  const fullReasons = { ...nonZeroDeltaReasons };
+  for (const rId of ['R2', 'R3', 'R4']) {
+    fullReasons[`${rId}:${slotKey}:${assignment.codes[0]}`] ??= '測試因果一';
+    fullReasons[`${rId}:${slotKey}:${assignment.codes[1]}`] ??= '測試因果二';
+    if (pCodes.length > 0) fullReasons[`${rId}:teacher:${pCodes[0]}`] ??= '測試導師因果一';
+    if (pCodes.length === 4) fullReasons[`${rId}:teacher:${pCodes[1]}`] ??= '測試導師因果二';
+  }
+
   const s5Replacement = `## 5｜四個固定結果、結算與因果
 
 ### R1｜測試結果一
@@ -493,21 +514,21 @@ async function simulateStage2FromFrozenSection3(folder, storyId, { r1Delta, nonZ
 - **對應選項**：B
 - **玩家可見結果**：測試結果二的完整自然敘事與人物自主反應。
 - **客觀後果**：測試客觀後果二。
-- **合法底層增減**：無
+- **合法底層增減**：${defaultR}
 - **玩家四狀態**（精神、熱忱、情緒、掌控）：-2, 0, -1, +1
 
 ### R3｜測試結果三
 - **對應選項**：C
 - **玩家可見結果**：測試結果三的完整自然敘事與人物自主反應。
 - **客觀後果**：測試客觀後果三。
-- **合法底層增減**：無
+- **合法底層增減**：${defaultR}
 - **玩家四狀態**（精神、熱忱、情緒、掌控）：-1, -1, -1, +1
 
 ### R4｜測試結果四
 - **對應選項**：D
 - **玩家可見結果**：測試結果四的完整自然敘事與人物自主反應。
 - **客觀後果**：測試客觀後果四。
-- **合法底層增減**：無
+- **合法底層增減**：${defaultR}
 - **玩家四狀態**（精神、熱忱、情緒、掌控）：+1, -2, -1, 0
 `;
 
@@ -524,7 +545,7 @@ async function simulateStage2FromFrozenSection3(folder, storyId, { r1Delta, nonZ
       R3: [-1, -1, -1, 1],
       R4: [1, -2, -1, 0],
     },
-    nonZeroDeltaReasons,
+    nonZeroDeltaReasons: fullReasons,
   };
 
   return validateG1752Stage2Story({
@@ -546,16 +567,27 @@ test('S2-PRE-FIX: frozen Section 3 player teacher slots (G1479, G1515, G1538) pa
   for (const [folder, storyId] of targets) {
     const assignment = seedData.assignments.find(a => a.storyId === storyId);
     const firstPersonalCode = assignment.codes[0];
+    const secondPersonalCode = assignment.codes[1];
     const okRes = await simulateStage2FromFrozenSection3(folder, storyId, {
-      r1Delta: `teacher_self:${firstPersonalCode}:-1`,
-      nonZeroDeltaReasons: { [`R1:teacher_self:${firstPersonalCode}`]: '導師本人個人狀態受事件影響' },
+      r1Delta: `teacher_self:${firstPersonalCode}:-1; teacher_self:${secondPersonalCode}:+1; teacher:${firstPersonalCode}:-1; teacher:${secondPersonalCode}:+1`,
+      nonZeroDeltaReasons: {
+        [`R1:teacher_self:${firstPersonalCode}`]: '導師本人個人狀態受事件影響',
+        [`R1:teacher_self:${secondPersonalCode}`]: '導師本人第二個人狀態受事件影響',
+        [`R1:teacher:${firstPersonalCode}`]: '導師個人碼結算一',
+        [`R1:teacher:${secondPersonalCode}`]: '導師個人碼結算二',
+      },
     });
     assert.equal(okRes.state, 'stage2-ready-for-review', `${storyId} should pass: ${JSON.stringify(okRes.errors)}`);
 
     // Positive personal deltas are legal as well; relationship-code rejection is tested below.
     const positiveRes = await simulateStage2FromFrozenSection3(folder, storyId, {
-      r1Delta: `teacher_self:${firstPersonalCode}:+1`,
-      nonZeroDeltaReasons: { [`R1:teacher_self:${firstPersonalCode}`]: 'ok' },
+      r1Delta: `teacher_self:${firstPersonalCode}:+1; teacher_self:${secondPersonalCode}:+1; teacher:${firstPersonalCode}:+1; teacher:${secondPersonalCode}:+1`,
+      nonZeroDeltaReasons: {
+        [`R1:teacher_self:${firstPersonalCode}`]: 'ok',
+        [`R1:teacher_self:${secondPersonalCode}`]: 'ok',
+        [`R1:teacher:${firstPersonalCode}`]: 'ok',
+        [`R1:teacher:${secondPersonalCode}`]: 'ok',
+      },
     });
     assert.equal(positiveRes.state, 'stage2-ready-for-review');
   }
@@ -586,9 +618,18 @@ test('S2-PRE-FIX: frozen Section 3 class_staff slots (G1468, G1565) vs general s
   for (const [folder, storyId] of [['G1465-G1488', 'G1468'], ['G1561-G1584', 'G1565']]) {
     const assignment = seedData.assignments.find(a => a.storyId === storyId);
     const code = assignment.codes[0];
+    const code2 = assignment.codes[1];
+    const pCodes = assignment.codes.filter(c => isCodeEligible('teacher', c));
+    const tStr = pCodes.length === 4 ? `; teacher:${pCodes[0]}:+1; teacher:${pCodes[1]}:-1` : `; teacher:${pCodes[0]}:+1`;
+    const reasons = {
+      [`R1:teacher_a:${code}`]: '本班任課教師依事件因果變動',
+      [`R1:teacher_a:${code2}`]: '本班任課教師第二因果變動',
+      [`R1:teacher:${pCodes[0]}`]: '導師個人因果變動',
+    };
+    if (pCodes.length === 4) reasons[`R1:teacher:${pCodes[1]}`] = '導師第二個人因果變動';
     const res = await simulateStage2FromFrozenSection3(folder, storyId, {
-      r1Delta: `teacher_a:${code}:+2`,
-      nonZeroDeltaReasons: { [`R1:teacher_a:${code}`]: '本班任課教師依事件因果變動' },
+      r1Delta: `teacher_a:${code}:+2; teacher_a:${code2}:-1${tStr}`,
+      nonZeroDeltaReasons: reasons,
     });
     assert.equal(res.state, 'stage2-ready-for-review', `${storyId} should pass: ${JSON.stringify(res.errors)}`);
   }
@@ -597,9 +638,17 @@ test('S2-PRE-FIX: frozen Section 3 class_staff slots (G1468, G1565) vs general s
   for (const storyId of ['G1567', 'G1172']) {
     const { assignment, slotRows } = roleFixtures.find(c => c.assignment.storyId === storyId);
     const slot = slotRows[0].split('|')[1].trim();
+    const pCodes = assignment.codes.filter(c => isCodeEligible('teacher', c));
+    const tStr = pCodes.length === 4 ? `; teacher:${pCodes[0]}:+1; teacher:${pCodes[1]}:-1` : `; teacher:${pCodes[0]}:+1`;
+    const reasons = {
+      [`R1:${slot}:${assignment.codes[0]}`]: '校內常駐教師同事依測試因果變動',
+      [`R1:${slot}:${assignment.codes[1]}`]: '校內常駐教師同事第二測試因果變動',
+      [`R1:teacher:${pCodes[0]}`]: '導師個人因果變動',
+    };
+    if (pCodes.length === 4) reasons[`R1:teacher:${pCodes[1]}`] = '導師第二個人因果變動';
     const res = await simulateStage2FromFrozenSection3(assignment.folder, storyId, {
-      r1Delta: `${slot}:${assignment.codes[0]}:+1`,
-      nonZeroDeltaReasons: { [`R1:${slot}:${assignment.codes[0]}`]: '校內常駐教師同事依測試因果變動' },
+      r1Delta: `${slot}:${assignment.codes[0]}:+1; ${slot}:${assignment.codes[1]}:-1${tStr}`,
+      nonZeroDeltaReasons: reasons,
     });
     assert.equal(res.state, 'stage2-ready-for-review', JSON.stringify(res.errors));
   }
@@ -657,8 +706,34 @@ test('Stage 2 CLI independently distinguishes 24 mixed states, stale approval, a
   for (const [i, story] of stories.entries()) {
     if (i < 4) { await writePrebuildFixture(story); continue; }
     if (i < 8) continue; // Stage 1 passed, Stage 2 not started.
-    const fixture = buildStage2Fixture({ r1Delta: '無', r3Delta: '無', r4Delta: '無', nonZeroDeltaReasons: {} });
+    const pCodes = story.assignment.codes.filter(c => isCodeEligible('teacher', c));
+    const c = story.assignment.codes;
+    const npcPerR = [
+      `${c[0]}:+2; ${c[1]}:-1`,
+      `${c[0]}:+1; ${c[2]}:+1`,
+      `${c[1]}:+1; ${c[3]}:-1`,
+      `${c[3]}:-3; ${c[2]}:+1`,
+    ];
+    const teacherStr = pCodes.length === 4 ? `teacher:${pCodes[0]}:-1; teacher:${pCodes[1]}:+1` : pCodes.length > 0 ? `teacher:${pCodes[0]}:-1` : '';
+    const rDeltas = npcPerR.map(n => [`student_a:${n.split('; ')[0]}; student_a:${n.split('; ')[1]}`, teacherStr].filter(Boolean).join('; '));
+    const reasons = {};
+    for (const [idx, rId] of ['R1', 'R2', 'R3', 'R4'].entries()) {
+      for (const piece of rDeltas[idx].split(';').map(x => x.trim()).filter(Boolean)) {
+        const [w, code] = piece.split(':');
+        reasons[`${rId}:${w}:${code}`] = '因果理由';
+      }
+    }
+    const fixture = buildStage2Fixture({
+      r1Delta: rDeltas[0], r2Delta: rDeltas[1], r3Delta: rDeltas[2], r4Delta: rDeltas[3],
+      nonZeroDeltaReasons: reasons,
+    });
     fixture.mdText = substituteFixtureIdentity(fixture.mdText, story.assignment);
+    for (const [idx, rId] of ['R1', 'R2', 'R3', 'R4'].entries()) {
+      fixture.mdText = fixture.mdText.replace(
+        new RegExp(`(### ${rId}[\\s\\S]*?- \\*\\*合法底層增減\\*\\*：)[^\n]+`),
+        `$1${rDeltas[idx]}`,
+      );
+    }
     Object.assign(fixture.evidence, { storyId: story.assignment.storyId, seedId: story.assignment.seedId,
       codes: story.assignment.codes, batch: story.assignment.folder, sourcePath: story.mdPath });
     if (i < 12) delete fixture.evidence.stages.stage2.resultCausality.R1;
@@ -683,7 +758,7 @@ test('Stage 2 CLI independently distinguishes 24 mixed states, stale approval, a
     'stage2-in-progress': 4, 'stage2-ready-for-review': 8, 'stage2-passed': 4, invalid: 0 });
   const invalidPath = stories[12].mdPath;
   const md = await readFile(invalidPath, 'utf8');
-  await writeFile(invalidPath, md.replace('**合法底層增減**：無', `**合法底層增減**：student_a:${stories[12].assignment.codes[0]}:+9`));
+  await writeFile(invalidPath, md.replace(/\*\*合法底層增減\*\*：[^\n]+/, `**合法底層增減**：student_a:${stories[12].assignment.codes[0]}:+9`));
   for (const args of [['--story', invalidPath], ['--batch', batchDir]]) {
     await assert.rejects(() => execFileAsync('node', ['scripts/g1752-verify-stage2.mjs', ...args]), err => {
       assert.equal(err.code, 1);
@@ -694,4 +769,52 @@ test('Stage 2 CLI independently distinguishes 24 mixed states, stale approval, a
       return true;
     });
   }
+});
+
+test('2026-11-29 per-R per-character nonzero and max-2-zero rules in G1752 Stage 2', () => {
+  const checkCodes = (codes, r1Delta) => {
+    const assignment = { storyId: 'G0001', seedId: 'S0002', codes, folder: 'G0001-G0024' };
+    const pCodes = codes.filter(c => isCodeEligible('teacher', c));
+    const tStr = pCodes.length === 4 ? `; teacher:${pCodes[0]}:-1; teacher:${pCodes[1]}:+1` : pCodes.length > 0 ? `; teacher:${pCodes[0]}:-1` : '';
+    const r2Delta = `student_a:${codes[0]}:+1; student_a:${codes[1]}:-1${tStr}`;
+    const r3Delta = `student_a:${codes[1]}:+1; student_a:${codes[2]}:-1${tStr}`;
+    const r4Delta = `student_a:${codes[2]}:+1; student_a:${codes[3]}:-1${tStr}`;
+    const fixture = buildStage2Fixture({ r1Delta, r2Delta, r3Delta, r4Delta });
+    fixture.mdText = substituteFixtureIdentity(fixture.mdText, assignment);
+    for (const [rId, val] of [['R1', r1Delta], ['R2', r2Delta], ['R3', r3Delta], ['R4', r4Delta]]) {
+      fixture.mdText = fixture.mdText.replace(
+        new RegExp(`(### ${rId}[\\s\\S]*?- \\*\\*合法底層增減\\*\\*：)[^\n]+`),
+        `$1${val}`,
+      );
+    }
+    const reasons = {};
+    for (const [rId, val] of [['R1', r1Delta], ['R2', r2Delta], ['R3', r3Delta], ['R4', r4Delta]]) {
+      for (const piece of val.split(';').map(x => x.trim()).filter(x => x && x !== '無')) {
+        const [w, c, d] = piece.split(':');
+        if (Number(d) !== 0) reasons[`${rId}:${w}:${c}`] = '因果理由';
+      }
+    }
+    fixture.evidence.stages.stage2.nonZeroDeltaReasons = reasons;
+    fixture.evidence.codes = codes;
+    return validateG1752Stage2Story({
+      mdText: fixture.mdText,
+      evidence: fixture.evidence,
+      filePath: '/tmp/G0001-G0024/G0001.md',
+      expectedAssignment: assignment,
+    });
+  };
+  // k=0: player has 0 personal codes -> not applicable
+  assert.equal(checkCodes(['5-1', '8-1', '10-1', '12-1'], 'student_a:5-1:+1; student_a:8-1:-1').state, 'stage2-ready-for-review');
+  // k=1: player has 1 personal code, 0 nonzero -> fail
+  assert.ok(checkCodes(['1-1', '5-1', '8-1', '10-1'], 'student_a:1-1:+1; student_a:5-1:-1').errors.some(e => e.location === 'section5.R1.delta_player_all_zero'));
+  // k=1: player has 1 personal code, 1 nonzero -> pass
+  assert.equal(checkCodes(['1-1', '5-1', '8-1', '10-1'], 'student_a:1-1:+1; student_a:5-1:-1; teacher:1-1:+1').state, 'stage2-ready-for-review');
+  // k=4: player has 4 personal codes, 1 nonzero -> fail
+  assert.ok(checkCodes(['1-1', '2-3', '3-2', '4-1'], 'student_a:1-1:+1; student_a:2-3:+1; teacher:1-1:+1').errors.some(e => e.location === 'section5.R1.delta_player_too_many_zeros'));
+  // k=4: player has 4 personal codes, 2 nonzero -> pass
+  assert.equal(checkCodes(['1-1', '2-3', '3-2', '4-1'], 'student_a:1-1:+1; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1').state, 'stage2-ready-for-review');
+  // NPC all zero -> fail
+  assert.ok(checkCodes(['1-1', '2-3', '3-2', '4-1'], 'teacher:1-1:+1; teacher:2-3:-1').errors.some(e => e.location === 'section5.R1.delta_npc_all_zero'));
+  // NPC only 1 nonzero -> fail
+  assert.ok(checkCodes(['1-1', '2-3', '3-2', '4-1'], 'student_a:1-1:+1; teacher:1-1:+1; teacher:2-3:-1').errors.some(e => e.location === 'section5.R1.delta_npc_too_many_zeros'));
 });

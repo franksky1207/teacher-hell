@@ -11,6 +11,7 @@ const baseline=flag('--baseline','64935b1d651518354061100a1e302cd06b6550d3');
 const scope=flag('--scope','both'); // 'T', 'G', 'both'
 const output=flag('--output','work/second-round-audit.json');
 const strict=argv.includes('--strict');
+const requireExplicitPlus=argv.includes('--require-explicit-plus');
 const maxExamples=80;
 // 本輪已完稿的G範圍只有B01～B06（G0001～G0144）；後續G0145～G1752仍是未配數值的草稿。
 const gReadyThrough=144;
@@ -104,11 +105,11 @@ for(const x of outOfScope)fail(x.file,'diff',x.reason);
 for(const x of unreadableBaseline)fail(x,'diff','baseline not found');
 const summary={baseline,scope,stories,results,personResults:people,excludedUnfinishedG:unreadyG,gReadyThrough,modifiedStoryFiles:changed.length,changedNumericLines:numericDeltas,
  outOfScopeChanges:outOfScope.length,unreadableBaseline:unreadableBaseline.length,
- errors:problems.length,warnings:warnings.length,pass:problems.length===0};
+ errors:problems.length,warnings:warnings.length,requireExplicitPlus,pass:problems.length===0&&(!requireExplicitPlus||warnings.length===0)};
 const report={summary,errors:problems,warnings:{total:warnings.length,examples:warnings.slice(0,maxExamples)},filesWithOutOfScopeChanges:outOfScope};
 fs.mkdirSync(path.dirname(output),{recursive:true});
 fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(summary,null,2));
 if(problems.length)console.log('ERROR_EXAMPLES '+JSON.stringify(problems.slice(0,maxExamples)));
 if(warnings.length)console.log('WARN_EXAMPLES '+JSON.stringify(warnings.slice(0,10)));
-if(strict&&problems.length)process.exitCode=1;
+if(strict&&(problems.length||(requireExplicitPlus&&warnings.length)))process.exitCode=1;

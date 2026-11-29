@@ -174,12 +174,49 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生取得校內借閱詢問進度並記下候補時程，實際供應尚待確認。",
+        "R2": "透過合法遠端索引確認版本差異，學生自行撤回當次前往錯誤版本的打算。",
+        "R3": "學生完成手邊練習並訂正限制條件，對額外交通購書需求暫緩決定。",
+        "R4": "學生在核算交通與返家限制後自主選擇當天不去書店，未違反核准交通方式。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          0,
+          -2,
+          1,
+          -1
+        ],
+        "R3": [
+          -2,
+          2,
+          -1,
+          -1
+        ],
+        "R4": [
+          -1,
+          1,
+          -2,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生停止把同學轉述當作可靠依據，開始依正式回覆判斷取得教材的機會。",
+        "R2:student_a:8-3": "學生由未核實傳聞改以店家合法資料核對教材版本，資訊採信傾向趨於審慎。",
+        "R3:student_a:3-2": "學生以自己實際解題成果重新判斷新增教材的急迫性，決策較有根據。",
+        "R4:student_a:3-2": "學生以可核對的成本與時間自行決定不前往，決策支持度有具體展現。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

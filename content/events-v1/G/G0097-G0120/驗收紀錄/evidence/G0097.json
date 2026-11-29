@@ -99,12 +99,49 @@
       }
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "補做時間實際提供且學生完成作答；人際衝突及課堂言語界線留待另談。",
+        "R2": "導師向當事學生說明離座處置及後續界線，對方先接受回班安排，未迫使另一人和解。",
+        "R3": "學生以本人選擇的紙上形式完成同等題目並交回，公開展示與同儕衝突不強迫處理。",
+        "R4": "導師撤回以粉筆施壓的姿態，學生自行領取後開始補算，未強迫道歉。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -2,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          0,
+          1,
+          -1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          0,
+          -2,
+          1,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:12-4": "導師明確回答原離座與補做安排的範圍，學生當下不再追問是否以道歉交換回班。",
+        "R2:student_a:12-4": "學生對既有處置的質問獲得逐項解釋，當次正式要求說明的強度降低。",
+        "R3:student_a:3-2": "學生在不再公開曝光的條件下自行訂正並交件，對學習處置的判斷較穩定。",
+        "R4:student_a:4-2": "學生從持續對抗轉為自行拿筆作答，當次以反抗維持姿態的強度稍減。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

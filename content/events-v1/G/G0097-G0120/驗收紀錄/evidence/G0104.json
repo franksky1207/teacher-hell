@@ -101,12 +101,49 @@
       }
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師明示備課時段，同事主動轉介非急件並先詢問下一次交談時機。",
+        "R2": "非急件依期限集中受理，支援同事實際參與分類並保留急件通道。",
+        "R3": "雙方提出並確認共同工作時段，保留突發急件權責處理方式。",
+        "R4": "導師拒絕非必要補位後，同事向權責窗口確認重排並實際修改任務清單。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R2": [
+          -1,
+          -2,
+          0,
+          1
+        ],
+        "R3": [
+          -2,
+          0,
+          1,
+          -1
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:12-1": "教務同事不再要求導師空堂即時受理所有問題，對變動收件程序的需求降低。",
+        "R2:staff_a:12-1": "同事在實際核對期限後接受分流收件，不再反覆要求即刻改程序。",
+        "R3:staff_a:6-3": "同事主動協商並確認後續共同討論時段，實際展現建立固定同儕交流的意願。",
+        "R4:staff_a:12-1": "同事原本要求非正式空堂補位的程序變更需求因重新分工而下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

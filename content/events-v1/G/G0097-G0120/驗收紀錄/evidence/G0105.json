@@ -173,12 +173,49 @@
       }
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "當次必要交接已完成，同事自行記下舞步，未使他人繼續等候。",
+        "R2": "本次照原時點交接，任課同事提出後續提早整理與協商交件的方案。",
+        "R3": "同事自行完成原批改交接並留存音樂資料；放學後約練尚未定案。",
+        "R4": "同事自願短暫安靜坐下後按時完成交接，當次練舞中止。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -2,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          0,
+          1,
+          -1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          0,
+          -2,
+          1,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:1-1": "任課同事實際完成答應的批改交接，沒有因私人興致而卸下責任。",
+        "R2:teacher_a:1-1": "同事主動提出自己承擔的事前準備方式，具體履行工作責任。",
+        "R3:teacher_a:1-1": "同事在有私人安排期待時仍主動交付當次批改工作。",
+        "R4:teacher_a:2-4": "同事在興致正高時自主停止活動並完成交接，實際展現當次自我調節。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

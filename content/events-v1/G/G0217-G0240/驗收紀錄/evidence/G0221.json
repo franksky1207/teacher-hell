@@ -93,12 +93,73 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家長已分開傳送新事實與排程問題，疑似霸凌案件依原程序持續處理。",
+        "R2": "已建立非急件回覆時段及有效急迫通報路徑，案件保護查處仍持續。",
+        "R3": "已核實合法協助聯絡者與資訊範圍，未對所有親屬開放案件紀錄。",
+        "R4": "已約定非急件電話時段，案件事實及保護措施仍由權責單位接續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G046",
+          "values": [
+            1,
+            -2,
+            1,
+            -2
+          ],
+          "key": "1,-2,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "導師取得並整理新事實的正式資訊傳達",
+        "R1:guardian_a:8-4": "家長實際按類型發送新查得的必要資訊",
+        "R1:guardian_a:10-2": "家長把原混合催問改為等待明確的會談時段回覆",
+        "R2:teacher:11-1": "導師減少當晚非急件訊息即時處理負荷",
+        "R2:guardian_a:8-4": "家長主動將急迫事項與日常排程送往不同合法管道",
+        "R2:guardian_a:10-2": "家長接受下次正式回覆時點，不再以連續語音反覆追問",
+        "R3:teacher:8-4": "導師促成必要聯繫資訊走向正確對象",
+        "R3:guardian_a:7-1": "家長在本次事件得到具體可協助轉達的家庭支援",
+        "R3:guardian_a:10-2": "家長因有單一合法窗口而減少重複詢問",
+        "R4:teacher:11-1": "導師新增一次明確的非急件聯繫工作",
+        "R4:guardian_a:8-4": "家長重新整理並集中傳達可合法詢問的事項",
+        "R4:guardian_a:10-2": "家長願等約定時段再詢問未核定事項"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

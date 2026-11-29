@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "問題題庫暫停使用且既有貢獻已更正，是否重新發放仍待雙方核對。",
+        "R2": "共同整理署名及題目來源已更正，題庫採用與正式試用仍待核定。",
+        "R3": "雙方已試解爭議題並發現條件不清，題庫維持停用待適任教師複核。",
+        "R4": "原題庫完成一輪共同檢視，來源與選題問題分開列管，未直接恢復散發。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "導師承擔並改正擅自刪除貢獻署名的決策",
+        "R1:teacher_a:8-2": "同事看到具體來源修正而略減對導師處理能力的質疑",
+        "R1:teacher_a:9-2": "同事願共同進行後續來源核對",
+        "R2:teacher:1-4": "導師完成署名與來源分開確認的改正決策",
+        "R2:teacher_a:8-2": "同事因貢獻如實呈現而降低專業處理疑慮",
+        "R2:teacher_a:9-2": "同事願依修正後的資料繼續合作",
+        "R3:teacher:3-3": "導師實際完成爭議題的試解與核對",
+        "R3:teacher_a:8-2": "同事看到導師依題目事實檢查而降低專業疑慮",
+        "R3:teacher_a:9-2": "同事接受請合適教師再次核對的安排",
+        "R4:teacher:3-3": "導師完成一次具體課程適用性核對",
+        "R4:teacher_a:9-2": "同事實際交付原始資料配合後續核對",
+        "R4:teacher_a:8-2": "同事看到導師按同一標準檢視雙方題目而略減質疑"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

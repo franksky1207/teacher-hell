@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已聽取並承認擅分錯誤，食物無法追回。",
+        "R2": "導師提出自費補償，對方尚未接受，早餐未實際補買。",
+        "R3": "雙方同意以後先確認私人食物使用範圍，當次損失未補回。",
+        "R4": "導師自費購買本人餐點，對同事的擅分責任仍未補償完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G041",
+          "values": [
+            0,
+            1,
+            -1,
+            -2
+          ],
+          "key": "0,1,-1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "導師面對擅分錯誤而減少當下愉悅",
+        "R1:teacher_a:5-4": "同事因被完整聆聽而稍減對導師不滿",
+        "R1:teacher_a:8-1": "同事重新區分導師班級分配專業與私人判斷能力",
+        "R2:teacher:2-4": "導師因補償尚未獲接受而心情受影響",
+        "R2:teacher_a:5-4": "同事因導師尊重其補償選擇而稍減不滿",
+        "R2:teacher_a:8-1": "同事仍質疑導師將班級分配習慣套到私人食物",
+        "R3:teacher:2-4": "導師與同事取得可行的日後相處方式",
+        "R3:teacher_a:5-4": "同事因對方明確改變分食方式而降低不滿",
+        "R3:teacher_a:8-1": "同事仍保留對導師原私人判斷的疑慮",
+        "R4:teacher:2-4": "導師因私人關係尷尬而減少愉悅",
+        "R4:teacher_a:5-4": "同事因尚未獲得實際補償而仍生不滿",
+        "R4:teacher_a:8-1": "同事對導師私人分配判斷持續有疑慮"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

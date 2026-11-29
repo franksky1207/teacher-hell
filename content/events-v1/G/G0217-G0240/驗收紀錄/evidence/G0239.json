@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願嘗試加入話題，教師未揭露私人談話或強制其他人接納。",
+        "R2": "導師完成自願私人短談，未建立專屬優先或對外揭露內容。",
+        "R3": "導師承認習慣並聽取學生需求，未公開其私人反應。",
+        "R4": "日常問候方式擴及多位學生，保密及正常班務界線維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "導師用具體詢問讓學生自己表達需求",
+        "R1:student_a:5-1": "學生見私人抱怨未被公開而更信任導師",
+        "R1:student_a:6-1": "學生嘗試自行開口而較少依賴同儕先帶頭",
+        "R2:teacher:3-1": "導師實際聆聽並請學生介紹本人興趣",
+        "R2:student_a:5-1": "學生感到私人想法被妥善保留",
+        "R2:student_a:12-2": "學生不再只靠觀察教師先向誰打招呼判斷重視程度",
+        "R3:teacher:3-1": "導師正面說明自身問候習慣",
+        "R3:student_a:5-1": "學生因教師承認事實且保密而增添信任",
+        "R3:student_a:12-2": "學生不再需要反覆猜導師是否注意自己",
+        "R4:teacher:3-1": "導師實際調整日常溝通對象與方式",
+        "R4:student_a:5-1": "學生見導師履行保密及調整問候而增添信任",
+        "R4:student_a:12-2": "學生較少密切比較教師先關注誰"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

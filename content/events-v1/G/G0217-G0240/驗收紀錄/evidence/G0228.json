@@ -165,12 +165,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方各自核對票券條件，尚未退換或購買新票。",
+        "R2": "已提出以實際損失協商，尚未成立分攤或付款。",
+        "R3": "同事按時離開，導師自行選擇是否另購票。",
+        "R4": "已詢問改期條件，尚未確認或完成共同場次。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G041",
+          "values": [
+            0,
+            1,
+            -1,
+            -2
+          ],
+          "key": "0,1,-1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "導師直接表達個人票券處理意願",
+        "R1:teacher_a:6-3": "同事自行詢問票種規則",
+        "R1:teacher_a:11-2": "同事因核對票券耗去私人時間",
+        "R2:teacher:3-1": "導師提出明確且可核實的分擔問題",
+        "R2:teacher_a:6-3": "同事主動提供購票資料",
+        "R2:teacher_a:5-2": "同事因談及賠款而稍感疏離",
+        "R3:teacher:11-2": "導師不再等候不適合的共同場次",
+        "R3:teacher_a:6-3": "同事直接處理自己的時間安排",
+        "R3:teacher_a:11-2": "同事保留原訂返家時段",
+        "R4:teacher:11-2": "導師花時間詢問改票辦法",
+        "R4:teacher_a:6-3": "同事主動提出其他時段",
+        "R4:teacher_a:11-2": "同事因多次比對日程減少餘裕"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

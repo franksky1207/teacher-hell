@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生提供私人新紙稿，原線上表情包沒有取得公開授權。",
+        "R2": "學生自願另做原創角色，原肖像圖仍未公開使用。",
+        "R3": "導師僅提供私人回饋，未授權公開散布。",
+        "R4": "教師只同意本人特定有限用途，未授權其他平台。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "導師參與一次適當的幽默互動",
+        "R1:student_a:5-2": "學生因私人創作獲回應而更親近",
+        "R1:student_a:4-4": "學生減少以公開按讚作唯一認可",
+        "R2:teacher:1-2": "導師維持個人肖像使用界線",
+        "R2:student_a:2-4": "學生在新角色設計中得到樂趣",
+        "R2:student_a:4-4": "學生不再全靠老師按讚確認價值",
+        "R3:teacher:1-2": "導師明確區分回饋與授權",
+        "R3:student_a:5-2": "學生因具體私人回饋感到親近",
+        "R3:student_a:4-4": "學生較少強求公開按讚",
+        "R4:teacher:1-2": "導師明確訂下合法有限授權",
+        "R4:student_a:2-4": "學生獲得合法部分分享的成就感",
+        "R4:student_a:4-4": "學生接受不須追求無限制公開肯定"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

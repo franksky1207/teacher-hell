@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已清點校內備用防護具，未確認合用者暫不操作。",
+        "R2": "未有合適防護具者改做安全同目標工作，備用手套仍由物主保管。",
+        "R3": "已完成單次合法借用與歸還約定，未成立長期供應義務。",
+        "R4": "學生提出檢查建議，正式防護條件仍由合格任課教師確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師主動協助安全防護具檢查",
+        "R1:student_a:9-4": "學生依安全要求暫停使用未核可手套",
+        "R1:student_a:12-1": "學生對立即調整活動的要求因有檢查程序而稍緩",
+        "R2:teacher:9-4": "導師完成安全替代工作安排",
+        "R2:student_a:9-4": "學生配合避免不安全操作的分流",
+        "R2:student_a:12-1": "學生看到分工調整而減少對原分配方式的修改要求",
+        "R3:teacher:9-4": "導師完成借用前安全核對",
+        "R3:student_a:11-4": "學生當次實際提供合規備用防護資源",
+        "R3:student_a:9-4": "學生主動確認借用衛生與安全條件",
+        "R4:teacher:9-4": "導師依規安排安全檢查意見回饋",
+        "R4:student_a:9-4": "學生主動指出具體危險條件",
+        "R4:student_a:12-1": "學生看到正式檢查流程而減少即時改制要求"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

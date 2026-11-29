@@ -166,12 +166,73 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已核對餽贈與交易規定，當日未收新傘或接受特殊優惠。",
+        "R2": "導師自費購傘且婉拒贈物，學生作業及親師關係未另作交換。",
+        "R3": "親師完成必要學習說明，私人傘事另約普通交易時段，未收受餽贈。",
+        "R4": "導師自行負擔返家交通費，家長贈傘未收受，修購問題保留。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "導師釐清贈物界線後稍減違規疑慮",
+        "R1:guardian_a:12-2": "家長因見導師雨中仍用破傘而詢問其後續修傘需要",
+        "R1:guardian_a:8-1": "家長看到導師維持學生評量公正而增加對專業處理的認可",
+        "R2:teacher:2-2": "導師排除未經核准受贈的疑慮",
+        "R2:guardian_a:12-2": "家長不再持續關注導師是否會接受本人贈傘",
+        "R2:guardian_a:8-1": "家長肯定導師將工作決定與私人購物分開",
+        "R3:teacher:2-2": "導師分開兩種談話後降低利益衝突擔心",
+        "R3:guardian_a:8-1": "家長看到導師仍具體處理孩子的訂正問題",
+        "R3:guardian_a:12-2": "家長停止在親師談話中反覆詢問導師傘況",
+        "R4:teacher:2-2": "導師結束當晚雨中返家的不安",
+        "R4:guardian_a:12-2": "家長見導師已有安全回家方案而不再反覆關注傘況",
+        "R4:guardian_a:8-1": "家長認可導師未讓送禮干涉親師學習安排"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

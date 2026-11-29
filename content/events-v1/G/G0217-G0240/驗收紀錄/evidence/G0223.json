@@ -168,12 +168,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "被慶祝者表明不需付費蛋糕，主辦者開始調整自願祝賀方式，未收款。",
+        "R2": "主辦者提出可負擔的替代方案，尚未購買或收取任何慶生費。",
+        "R3": "教師退出非必要私下慶生採買，仍執行班費規範及制止嘲笑；學生自行協商。",
+        "R4": "自願祝福卡代替未訂購蛋糕，無班費支出或強制收款。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "key": "1,-2,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "導師安排必要當事人直接溝通",
+        "R1:teacher:9-3": "導師維持自願且不動用班費的班務參與",
+        "R1:student_a:6-3": "學生主動與自願參與者討論替代祝賀",
+        "R1:student_a:9-3": "學生繼續負責可負擔的班級協調工作",
+        "R2:teacher:6-3": "導師協助主辦者向同學表達實際限制",
+        "R2:teacher:9-3": "導師把非強制班級活動的規則落實到討論",
+        "R2:student_a:6-3": "學生主動提出新的可行分工",
+        "R2:student_a:9-3": "學生願在合理範圍繼續承接自願班務",
+        "R3:teacher:6-3": "導師不再主動主持非必要私人慶生協調",
+        "R3:teacher:9-3": "導師明確維持自願與禁止強制集資的班規",
+        "R3:student_a:6-3": "學生自行向願意者提出活動討論",
+        "R3:student_a:9-3": "學生以自己可承擔範圍繼續參與主辦",
+        "R4:teacher:6-3": "導師安排學生以自願方式直接表達祝福",
+        "R4:teacher:9-3": "導師完成合法不收費的班級活動協調",
+        "R4:student_a:6-3": "學生實際參與共同祝福活動",
+        "R4:student_a:9-3": "學生完成自願班務中的一項具體工作"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

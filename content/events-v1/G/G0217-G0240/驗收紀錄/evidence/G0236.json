@@ -93,12 +93,73 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家長已核對借閱與歸還範圍，教材適用性仍須逐本判斷。",
+        "R2": "已區分必要與選讀教材，家長依實際需求規劃而未被要求立即購買。",
+        "R3": "家長與導師完成教材適用比較，未替商品或學生能力下定論。",
+        "R4": "已提供合法替代與借閱資訊，家庭尚待依規定確認可用館藏。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "導師要求核實借閱說法而非沿用轉述",
+        "R1:guardian_a:8-3": "家長以原訊息取代未查證的整套印象",
+        "R1:guardian_a:10-4": "家長主動與借出者協調歸還方式",
+        "R2:teacher:1-1": "導師依實際課程用途而非外觀數量判斷教材",
+        "R2:guardian_a:8-3": "家長改以查過的版本需求判斷",
+        "R2:guardian_a:10-4": "家長與導師共同整理合法適用教材",
+        "R3:teacher:8-3": "導師以實際試查排除未核實的教材判斷",
+        "R3:guardian_a:8-3": "家長親自核對並修正對教材版本的誤認",
+        "R3:guardian_a:10-4": "家長願與導師共同查找課程問題",
+        "R4:teacher:1-1": "導師提供符合教學實際的合法資源指引",
+        "R4:guardian_a:8-3": "家長不再把書的可取得性當成未查已定",
+        "R4:guardian_a:10-4": "家長願依正式館藏資訊共同規劃"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -93,12 +93,77 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成安全交接，缺燈車未騎出，借車終止。",
+        "R2": "已釐清現場互動，未錯誤認定霸凌或放行危險騎乘。",
+        "R3": "學生親自拒借，同伴未取車，返家安全安排未變。",
+        "R4": "學生已拒借且未承諾補償，危險夜騎未發生。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師完成安全返家交接",
+        "R1:student_a:9-4": "學生自行保管鑰匙並遵守停騎",
+        "R1:student_a:3-2": "學生主動提出核對補燈方式",
+        "R1:teacher:1-4": "導師主動決定結束不必要借車爭辯",
+        "R2:teacher:9-4": "導師維持安全騎乘規範",
+        "R2:student_a:3-2": "學生區別失望與強迫行為",
+        "R2:student_a:1-4": "學生確認維持拒借決定",
+        "R2:teacher:3-2": "導師以具體言行判斷施壓是否存在",
+        "R3:teacher:9-4": "導師維持夜間騎車安全界線",
+        "R3:student_a:1-4": "學生親自傳達拒借決定",
+        "R3:student_a:3-2": "學生更能判斷拒借時所需說明",
+        "R3:teacher:3-2": "導師協助學生辨別拒借應說明的事實",
+        "R4:teacher:9-4": "導師守住安全限制",
+        "R4:student_a:1-4": "學生堅持自主拒借",
+        "R4:student_a:9-4": "學生實際保管車輛避免違規騎乘",
+        "R4:teacher:1-4": "導師維持不靠人情補償換取安全的決定"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

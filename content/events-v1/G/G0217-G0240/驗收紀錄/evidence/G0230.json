@@ -93,12 +93,73 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出正式成本與教學效益評估，未購物或核定待遇。",
+        "R2": "取得加給申請資訊，待遇與材料費均未核定。",
+        "R3": "完成一次小範圍試教安排，未新增材料購置或待遇承諾。",
+        "R4": "雙方約定一次自願合法備課，未取得加給核定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G046",
+          "values": [
+            1,
+            -2,
+            1,
+            -2
+          ],
+          "key": "1,-2,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "導師完成具體教學材料需求評估",
+        "R1:teacher_a:10-3": "同事接受縮小需求範圍",
+        "R1:teacher_a:11-4": "同事撤回原自費提供昂貴材料的意願",
+        "R2:teacher:6-4": "導師主動面對原本難開口的待遇問題",
+        "R2:teacher_a:6-4": "同事自行向有權窗口詢問",
+        "R2:teacher_a:10-3": "同事願調整先買材料的要求",
+        "R3:teacher:4-1": "導師參與具體試教協作",
+        "R3:teacher_a:10-3": "同事依試做結果調整要求",
+        "R3:teacher_a:11-4": "同事停止打算自費購買非必要材料",
+        "R4:teacher:4-1": "導師主動承接明確一次的備課協作",
+        "R4:teacher_a:10-3": "同事接受先備課後評估購物",
+        "R4:teacher_a:11-4": "同事暫停自費提供非必要材料"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

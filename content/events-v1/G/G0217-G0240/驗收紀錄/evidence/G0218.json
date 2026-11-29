@@ -94,12 +94,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "非急件電話按約結束，家長保留夜班前的時間；家庭晚餐仍需親子自行商量。",
+        "R2": "家長提出明確的共餐需求，孩子尚未同意當晚時段，未形成教師禁錄命令。",
+        "R3": "校方作業與私人錄影已釐清，家長將自行向孩子確認安排，教師未授權停錄。",
+        "R4": "家長取得家庭規則與協商項目的區分，未以教師身分要求孩子停錄。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "導師按約結束非急迫通話而保留私人時間",
+        "R1:teacher:2-2": "導師不再承擔即時代管家庭衝突的壓力",
+        "R1:guardian_a:11-2": "家長得以及時處理夜班前安排",
+        "R1:guardian_a:2-2": "家長已取得可用的急迫聯繫路徑而略減不確定焦慮",
+        "R2:teacher:1-4": "導師堅持不代替家庭做全面禁止的決定",
+        "R2:teacher:11-2": "導師協助釐清共餐時段占用聯繫時間",
+        "R2:guardian_a:2-2": "家長因孩子未確定回應而增加對當晚共餐的焦慮",
+        "R2:guardian_a:11-2": "家長需在有限上班前空檔額外協調用餐",
+        "R3:teacher:1-4": "導師維持校務與家庭決定的正當界線",
+        "R3:teacher:11-2": "導師花時間核對課業與私人創作資訊",
+        "R3:guardian_a:2-2": "家長對學校是否要求錄影的不確定感下降",
+        "R3:guardian_a:7-2": "家長需親自承擔與孩子討論家庭共餐的責任",
+        "R4:teacher:1-4": "導師拒絕冒用學校權限處理家庭規則",
+        "R4:teacher:11-2": "導師避免延伸為長時間的家庭即時監督",
+        "R4:guardian_a:7-2": "家長主動承擔向孩子表達家庭要求的工作",
+        "R4:guardian_a:2-2": "家長知道如何先提出具體要求而略減慌亂"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

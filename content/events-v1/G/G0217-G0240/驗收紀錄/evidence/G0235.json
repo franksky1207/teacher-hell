@@ -94,12 +94,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "任課教師核可分流，導師協助一組安全練習，未越權改課。",
+        "R2": "任課教師改排合法基本訓練，積水區未重新開放。",
+        "R3": "導師於核可範圍試做基礎動作，正式教學仍由體育老師決定。",
+        "R4": "未完成的技術活動已記錄，後續由任課教師排定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師依任課核可範圍完成安全分流",
+        "R1:teacher_a:10-4": "體育老師實際與導師協作分組",
+        "R1:teacher_a:8-2": "體育老師見導師依核可方式協助而略減專業質疑",
+        "R2:teacher:9-4": "導師遵守任課安排協助維持場地安全",
+        "R2:teacher_a:10-4": "任課教師與導師完成具體器材及分組協調",
+        "R2:teacher_a:8-2": "任課教師看到導師不再擅自取代課程",
+        "R3:teacher:9-4": "導師在任課核准及安全範圍試做",
+        "R3:teacher_a:10-4": "體育老師實際配合提供安全示範條件",
+        "R3:teacher_a:8-2": "體育老師見導師願先學再協助而略減質疑",
+        "R4:teacher:9-4": "導師按任課要求整理安全未完成項目",
+        "R4:teacher_a:10-4": "任課老師實際與導師分工完成紀錄",
+        "R4:teacher_a:8-2": "任課教師見導師尊重課程權責而減少質疑"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

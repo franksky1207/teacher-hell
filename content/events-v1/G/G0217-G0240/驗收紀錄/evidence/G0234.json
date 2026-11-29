@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方同意保留部分進度，未替未完成對局判勝負。",
+        "R2": "雙方建立未來存局約定，本次結果維持未完成。",
+        "R3": "導師承認避輸動機並提出自費新局邀請，同事尚未同意。",
+        "R4": "已承認提前收局並維持未完成事實，未另判輸贏。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G041",
+          "values": [
+            0,
+            1,
+            -1,
+            -2
+          ],
+          "key": "0,1,-1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "導師與同事完成一次公平收尾的交流",
+        "R1:teacher_a:10-3": "同事接受以真實領先取代勝利宣稱",
+        "R1:teacher_a:12-4": "同事獲得原先突然收局的部分說明",
+        "R2:teacher:2-4": "導師參與新收局方式協商",
+        "R2:teacher_a:10-3": "同事願調整往後選遊戲與存局方式",
+        "R2:teacher_a:12-4": "同事對本次收局原因獲得回應",
+        "R3:teacher:2-4": "導師坦白後獲得一次輕鬆互動",
+        "R3:teacher_a:12-4": "同事獲知導師突然收局的真實理由",
+        "R3:teacher_a:10-3": "同事願意考慮而非直接拒絕新局協商",
+        "R4:teacher:2-4": "導師面對收局尷尬而減少當下愉悅",
+        "R4:teacher_a:12-4": "同事對未經告知收局已獲解釋",
+        "R4:teacher_a:10-3": "同事接受本局不另判勝負"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

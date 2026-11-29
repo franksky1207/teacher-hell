@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "同事取得合法且自願提供的教案副本，書籍其餘部分依原交易規則處理。",
+        "R2": "本人合法紙本完成估收或回收，沒有處分校產或同事所有的資料。",
+        "R3": "同事依同意範圍留用部分合法教案，其他書籍仍照原安排處理。",
+        "R4": "導師保存自己的一頁教案，其餘合法書籍寄售，同事另提出日後專業交流。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "導師堅持授權清楚才提供個人教材",
+        "R1:teacher_a:5-2": "同事感受到導師願保留彼此共用過的教學記憶",
+        "R1:teacher_a:8-1": "同事因重新討論實際課程用途而肯定導師對教材的專業判斷",
+        "R2:teacher:1-1": "導師依既有授權與所有權完成整理",
+        "R2:teacher_a:5-2": "同事因共同教學記憶未被保留而略感疏離",
+        "R2:teacher_a:7-4": "同事開始自行規劃日後整理與保留教材的方式",
+        "R3:teacher:1-1": "導師依用途與授權範圍提供教材",
+        "R3:teacher_a:5-2": "同事因共同教學經驗獲尊重而更願親近交流",
+        "R3:teacher_a:8-1": "同事重新核對教材仍有合適的專業用途",
+        "R4:teacher:7-4": "導師形成保留少量個人記憶的新整理方式",
+        "R4:teacher_a:5-2": "同事因共同回憶被尊重而願繼續交流",
+        "R4:teacher_a:8-1": "同事主動提議以現行教學專業作下一次交流主題"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -238,12 +238,73 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "工作占用事實送交主管，尚未正式調整排班。",
+        "R2": "本次合照取消，清潔工作未再被臨時中斷。",
+        "R3": "已重新確認意願與時間界線，尚未取得同意。",
+        "R4": "當日非必要拍照邀約停止，清潔同仁恢復正常工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "導師主動向主管反映具體問題",
+        "R1:staff_a:5-4": "清潔同仁因負擔被承認而稍減不滿",
+        "R1:staff_a:10-2": "清潔同仁改由主管窗口追蹤進度",
+        "R2:teacher:6-3": "導師向學生清楚說明活動取消原因",
+        "R2:staff_a:5-4": "清潔同仁因未再被攔拍而降低不滿",
+        "R2:staff_a:11-1": "本次合照不再增加工作負擔",
+        "R3:teacher:6-3": "導師主動協商清楚的自願條件",
+        "R3:staff_a:10-2": "清潔同仁得到明確可追蹤的確認程序",
+        "R3:staff_a:11-1": "原本未確認活動不再立即增加她的工作",
+        "R4:teacher:6-3": "導師主動說明與回絕不當邀約",
+        "R4:staff_a:5-4": "清潔同仁因實際停止邀約而降低不滿",
+        "R4:staff_a:11-1": "清潔同仁少了當日拍照造成的工作干擾"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

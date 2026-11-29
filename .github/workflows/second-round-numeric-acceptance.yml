@@ -5,6 +5,7 @@ on:
       - work/g1752-preproduction-setup-20261126
     paths:
       - '.github/workflows/second-round-numeric-acceptance.yml'
+      - 'scripts/second-round-original-validator.mjs'
       - 'scripts/second-round-numeric-acceptance.mjs'
   workflow_dispatch:
 permissions:
@@ -53,4 +54,24 @@ jobs:
         with:
           name: v1-second-round-numeric-audit
           path: work/v1-numeric-audit.json
+          if-no-files-found: warn
+
+  original-draft-validator:
+    name: Existing full draft validator T648 and completed G144
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Check original production draft structure using project validator
+        run: node scripts/second-round-original-validator.mjs --output work/second-round-original-validator.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-validator-T648-G144
+          path: work/second-round-original-validator.json
           if-no-files-found: warn

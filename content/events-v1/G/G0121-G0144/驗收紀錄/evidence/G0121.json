@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-draft",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "draft",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "記分撤銷，遊戲參與者自行清理弄亂處，學生仍對導師先前的反應不滿。",
+        "R2": "參與者各自清理可確認的垃圾，學生公開區分自願協助與認輸，仍有少量共同待清部分。",
+        "R3": "原值日按班表工作，學生僅有限度自願幫忙；取笑另約談，尚未解決。",
+        "R4": "學生自主選擇短暫離開又回來協助，不因拒絕被扣班務；原值日責任未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G043",
+          "values": [
+            1,
+            -2,
+            -2,
+            1
+          ],
+          "key": "1,-2,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-3": "學生在不受輸贏拘束下仍親自協助值日生清理安全區。",
+        "R1:student_a:5-4": "學生明確重提對導師先前只向贏家笑的不滿，當次反感仍被強化。",
+        "R2:student_a:11-3": "學生自願完成安全區垃圾收袋與值日協助。",
+        "R2:student_a:6-2": "學生不再跟隨同伴以輸贏決定分工，當場明確表明自己的選擇。",
+        "R3:student_a:5-4": "學生對導師維持班表卻未即時處理參與者亂丟的做法提出更強烈反感。",
+        "R3:student_a:11-3": "學生親自協助值日生扶袋完成當次收尾。",
+        "R4:student_a:6-2": "學生不再因同儕起鬨跟著行動，明說下次可自行選擇。",
+        "R4:student_a:11-3": "學生自行返回安全區提垃圾袋，完成實際協助。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

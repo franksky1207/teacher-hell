@@ -15,7 +15,7 @@
     "G01",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,9 +172,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "91a9f85c3cc2037210b85ac2d7ec56ad66cf4698d12fce0662d0504a19fd157d",
+      "checkedAt": "2026-11-29T02:10:43.506Z",
       "resultCausality": {
         "R1": "提供完整推導與延伸題兩種入口，學生自行選擇，教師備課負荷增加。",
         "R2": "導師承認趕進度並現場拆解指定卡點，未系統重講全部內容。",
@@ -182,39 +182,52 @@
         "R4": "學生私下選題驗證速解限制並修正自己的檢查步驟，未代表全班選擇。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          -2,
-          1,
-          1
-        ],
-        "R2": [
-          2,
-          -2,
-          0,
-          -2
-        ],
-        "R3": [
-          -1,
-          0,
-          1,
-          -2
-        ],
-        "R4": [
-          -2,
-          1,
-          0,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G002",
+          "values": [
+            -2,
+            -2,
+            1,
+            1
+          ],
+          "key": "-2,-2,1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
       },
       "nonZeroDeltaReasons": {
-        "R1:student_a:8-2": "學生以自身卡點選擇完整步驟，開始修正單靠速解足夠的判斷。",
-        "R2:student_a:6-1": "帶頭學生從集體喊跳步轉為承認自己的實際卡點，對群體的催促帶動減少。",
-        "R3:student_a:8-2": "學生看見全班真正不懂的項目，修正原先僅憑附和聲判斷進度的做法。",
-        "R4:student_a:8-2": "學生親自發現並修正速解不適用條件，對解題可靠性的判斷提高。"
+        "R2:student_a:6-1": "帶頭學生從集體喊跳步轉為承認自己的實際卡點，對群體的催促帶動減少。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -227,7 +240,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b4998832108ab7b9576be728d9cd9fc6228cae761d9aa4820b9cd78872f2be0f",
+    "draftSha256": "91a9f85c3cc2037210b85ac2d7ec56ad66cf4698d12fce0662d0504a19fd157d",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G06",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,9 +99,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "c87bfa78a95121afa68528608832a1a91fb17de2b5c4a38bc17802b7a7ce6f35",
+      "checkedAt": "2026-11-29T02:10:43.509Z",
       "resultCausality": {
         "R1": "家長停止訪客停留並另約不涉私事的聯繫，花束未被導師收為私物。",
         "R2": "家長自願分享種花經驗並帶走花束，導師未收禮。",
@@ -109,38 +109,50 @@
         "R4": "向權責窗口確認合規分享方式，家長先帶花離開，後續分享仍待選擇。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          1,
-          0,
-          -1
-        ],
-        "R2": [
-          -2,
-          2,
-          -1,
-          -1
-        ],
-        "R3": [
-          -1,
-          1,
-          -2,
-          0
-        ],
-        "R4": [
-          -2,
-          0,
-          -1,
-          1
-        ]
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
       },
-      "nonZeroDeltaReasons": {
-        "R1:guardian_a:12-2": "家長對老師私人生活的反覆探詢獲得清楚聯繫界線，當次追問減少。",
-        "R2:guardian_a:4-3": "家長自主改以談論種植經驗表達心意，而不被迫只能透過實物贈與。",
-        "R4:guardian_a:4-3": "家長在規定尚待確認時自行決定先帶花離開，保留之後是否參與分享的決定權。"
-      },
-      "semanticReviewed": false,
-      "reviewer": null
+      "nonZeroDeltaReasons": {},
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -153,7 +165,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7d6bc867b01c3042ef25807d8cdb617e3de5c10f002d9c43d51771bb53841ebe",
+    "draftSha256": "c87bfa78a95121afa68528608832a1a91fb17de2b5c4a38bc17802b7a7ce6f35",
     "seedAssignmentVersion": 1
   }
 }

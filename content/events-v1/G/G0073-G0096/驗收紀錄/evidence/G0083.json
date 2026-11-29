@@ -15,7 +15,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,9 +173,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "9421984df756e085456658bfda8fd48ebb7873e46aa37b5d6bce2d150375f31f",
+      "checkedAt": "2026-11-29T02:10:43.501Z",
       "resultCausality": {
         "R1": "導師按私人約定分開搭車，同事自行續程，雙方日常負荷未因此改變。",
         "R2": "經同事同意提供校內負荷支持管道，是否提出申請仍由本人決定。",
@@ -183,36 +183,50 @@
         "R4": "分別確認合適回程路線與轉乘方式，當次避免再次誤搭。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          -2,
-          1,
-          1
-        ],
-        "R2": [
-          2,
-          -2,
-          0,
-          -2
-        ],
-        "R3": [
-          -1,
-          0,
-          1,
-          -2
-        ],
-        "R4": [
-          -2,
-          1,
-          0,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
       },
-      "nonZeroDeltaReasons": {
-        "R2:teacher_a:5-2": "同事同意接收協助資訊，對向導師求助的信任與接近程度增加。"
-      },
-      "semanticReviewed": false,
-      "reviewer": null
+      "nonZeroDeltaReasons": {},
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -225,7 +239,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "55d699d9a84d92fa97919d5acf28dd27418c8c906631404e2c23e6430608de8f",
+    "draftSha256": "9421984df756e085456658bfda8fd48ebb7873e46aa37b5d6bce2d150375f31f",
     "seedAssignmentVersion": 1
   }
 }

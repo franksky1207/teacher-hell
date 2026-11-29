@@ -15,7 +15,7 @@
     "G03",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -243,9 +243,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "aafd2ad12d180e55b20b5367f9b51704d8d3d9022818b6e979e7eae4eadd895c",
+      "checkedAt": "2026-11-29T02:10:43.512Z",
       "resultCausality": {
         "R1": "有權教職員到場處理並避免家長私下接觸，當事方安排維持隱私。",
         "R2": "導師陪家長確認正式詢問管道並轉交可處理事項，未替家長指定他方先後。",
@@ -253,37 +253,50 @@
         "R4": "提出分開約談和不重疊等候區並待各方確認，尚未定案或裁定結果。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          1,
-          0,
-          -1
-        ],
-        "R2": [
-          -2,
-          2,
-          -1,
-          -1
-        ],
-        "R3": [
-          -1,
-          1,
-          -2,
-          0
-        ],
-        "R4": [
-          -2,
-          0,
-          -1,
-          1
-        ]
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
       },
-      "nonZeroDeltaReasons": {
-        "R2:guardian_a:10-1": "家長取得可依循的正式詢問方式，當次反覆要求導師代問的頻率下降。",
-        "R3:guardian_a:6-3": "家長同意不再擔任雙方資訊傳遞者，當次越界聯繫風險下降。"
-      },
-      "semanticReviewed": false,
-      "reviewer": null
+      "nonZeroDeltaReasons": {},
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -296,7 +309,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bd9d6816a2275eed3be193fb4d044f3d3527300cdf8ccb206167b861255edd24",
+    "draftSha256": "aafd2ad12d180e55b20b5367f9b51704d8d3d9022818b6e979e7eae4eadd895c",
     "seedAssignmentVersion": 1
   }
 }

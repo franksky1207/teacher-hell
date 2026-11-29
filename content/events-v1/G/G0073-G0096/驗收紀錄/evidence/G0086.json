@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,9 +99,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "f88ba9206b2dd5aaf2e4116d2d7586cf00f9303b8e788d88e9b7fd925e4b72cd",
+      "checkedAt": "2026-11-29T02:10:43.505Z",
       "resultCausality": {
         "R1": "導師示範一角後由原組員分工收拾，組長未被要求獨自補全組。",
         "R2": "先完成必要衛生，細部清潔延後且記錄未完成項目。",
@@ -109,39 +109,54 @@
         "R4": "導師帶全組完成短清掃並示範順序，自己的工作延後，組長疲勞問題未解。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          -2,
-          1,
-          0
-        ],
-        "R2": [
-          -2,
-          -1,
-          2,
-          -1
-        ],
-        "R3": [
-          1,
-          -1,
-          -1,
-          -1
-        ],
-        "R4": [
-          -2,
-          -2,
-          1,
-          1
-        ]
+        "R1": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G002",
+          "values": [
+            -2,
+            -2,
+            1,
+            1
+          ],
+          "key": "-2,-2,1,1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:9-3": "組長在清醒後實際分辨可完成事項，採取可行的清掃工作。",
-        "R2:student_a:3-2": "組長開始依剩餘時間與衛生急迫性調整做事順序，作出可行判斷。",
         "R3:student_a:2-3": "組長得到當次實際休息安排，眼前疲勞負荷略有降低，但不推定長期作息解決。",
         "R4:student_a:3-2": "組長透過實際短清掃學會依有限時間排序工作。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -154,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "19c753f89855af5e2d7d134e47df36c4e4eca8d436af36400bc3cc9b229747ab",
+    "draftSha256": "f88ba9206b2dd5aaf2e4116d2d7586cf00f9303b8e788d88e9b7fd925e4b72cd",
     "seedAssignmentVersion": 1
   }
 }

@@ -16,7 +16,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,9 +173,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "6e1486faa625c2330b0d3be5ac03c4d8d74adfef1222396517f844fe03c2fb69",
+      "checkedAt": "2026-11-29T02:10:43.511Z",
       "resultCausality": {
         "R1": "學生自由同意有限試行並保留退出權，家長仍須因可能變動調整接送。",
         "R2": "完成合規退出及必要交接，家長須重排工作，親子對承諾仍有歧見。",
@@ -183,37 +183,52 @@
         "R4": "學生提出具體畫畫計畫與可能交通安排，家長接送問題仍須協商。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          -2,
-          1,
-          1
-        ],
-        "R2": [
-          2,
-          -2,
-          0,
-          -2
-        ],
-        "R3": [
-          -1,
-          0,
-          1,
-          -2
-        ],
-        "R4": [
-          -2,
-          1,
-          0,
-          -1
-        ]
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
       },
       "nonZeroDeltaReasons": {
-        "R2:guardian_a:1-4": "家長原先為接送履行的承諾被迫重新安排，對承擔責任的掌握受到影響。",
         "R4:guardian_a:12-3": "家長由反覆要求導師勸留，轉為直接聽取孩子安排，當次催促介入的頻率降低。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -226,7 +241,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "75b6dba09af0c1bfa778e10bd0c5ec81c14ee177ea8a605337c2d339bd967774",
+    "draftSha256": "6e1486faa625c2330b0d3be5ac03c4d8d74adfef1222396517f844fe03c2fb69",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G04",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,9 +173,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "acc3935a3097fe125b1a25bd728393d73ea3c7712d3d01cc9d1fcb9cf66066bf",
+      "checkedAt": "2026-11-29T02:10:43.491Z",
       "resultCausality": {
         "R1": "實測安全動線並辨認兩個可評估位置，座位尚待核對決定。",
         "R2": "專業人員釐清必要條件、未指定唯一座位；學生提出另一候選，最終仍待確認。",
@@ -183,38 +183,53 @@
         "R4": "導師說明焦慮並提供是否談話的選擇，學生選擇延後，座位未定。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          -2,
-          1,
-          0
-        ],
-        "R2": [
-          -2,
-          -1,
-          2,
-          -1
-        ],
-        "R3": [
-          1,
-          -1,
-          -1,
-          -1
-        ],
-        "R4": [
-          -2,
-          -2,
-          1,
-          1
-        ]
+        "R1": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:3-2": "學生在實際路線比較中使用條件判斷，而非接受未驗證的指定。",
-        "R2:student_a:8-2": "學生取得可核對的專業依據，對座位處置的判斷不再完全受老師猜測影響。",
         "R3:student_a:4-3": "原本被當眾剝奪的選座發言權重新交還本人，學生有實際參與空間。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -227,7 +242,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8d4622d8f969e5c5b22f00542e8fd901fceda624ca6e556be071af94013e642e",
+    "draftSha256": "acc3935a3097fe125b1a25bd728393d73ea3c7712d3d01cc9d1fcb9cf66066bf",
     "seedAssignmentVersion": 1
   }
 }

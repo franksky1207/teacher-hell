@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,9 +173,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "db21a5add74f709fb74515dca0974790937316cadfa9139cb8635545d078493d",
+      "checkedAt": "2026-11-29T02:10:43.504Z",
       "resultCausality": {
         "R1": "全班以匿名書面提出反例，辨別不同推理的正確性，不再依噓聲決定發言權。",
         "R2": "導師承認被噓的不快後恢復理性討論，學生提出可核對的題目條件。",
@@ -183,38 +183,54 @@
         "R4": "教師停止噓聲後依自願順序發言，兩種反例被核對並保留。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          0,
-          -1,
-          1
-        ],
-        "R2": [
-          1,
-          -2,
-          0,
-          -1
-        ],
-        "R3": [
-          0,
-          -2,
-          1,
-          -1
-        ],
-        "R4": [
-          -1,
-          -2,
-          1,
-          0
-        ]
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
       },
       "nonZeroDeltaReasons": {
-        "R1:student_a:10-1": "帶頭學生從集體噓聲轉為提出具體理由並要求討論，對教師回應的關注更有方向。",
+        "R1:student_a:10-1": "學生實際採用導師改訂的書面反例方式，還主動要求繼續討論自己的例子，對這次處理決策給予具體支持。",
         "R2:student_a:5-2": "師生在可承認不快仍能討論的具體互動中，帶頭學生對導師的親近感增加。",
-        "R3:student_a:6-2": "學生當次停止帶動集體嘲噓，轉而以具體提問參與課堂。"
+        "R3:student_a:6-2": "學生不再跟著別人的噓聲判定自己也懂，對照自己的筆記後提出可回答的問題，減少以同儕聲量替代自身判斷。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -227,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4ff01ffd907a9c1d37aff7734578d83a7d22cce50aba3b473ad18a2673e1b57d",
+    "draftSha256": "db21a5add74f709fb74515dca0974790937316cadfa9139cb8635545d078493d",
     "seedAssignmentVersion": 1
   }
 }

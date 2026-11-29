@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,48 +99,60 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "852cb9316c8282205370c30b1d254a3da0e5a6e0522ce73a4018826ddb3fa93a",
+      "checkedAt": "2026-11-29T02:10:43.494Z",
       "resultCausality": {
         "R1": "只有自願者具名發表，其餘組員由本人選擇是否提供內容。",
         "R2": "教師匿名重演錯法並說明學生貢獻，未指認拒絕公開者。",
         "R3": "教師公開署名自身錯法帶動討論，但自願學生分享時間被壓縮。",
-        "R4": "用新結構例題辨別是否真能遷移推理，未公開拒絕分享的小組。"
+        "R4": "用同結構而條件不同的新例題辨別是否能遷移推理，未公開拒絕分享的小組。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          1,
-          0,
-          -1
-        ],
-        "R2": [
-          -2,
-          2,
-          -1,
-          -1
-        ],
-        "R3": [
-          -1,
-          1,
-          -2,
-          0
-        ],
-        "R4": [
-          -2,
-          0,
-          -1,
-          1
-        ]
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
       },
-      "nonZeroDeltaReasons": {
-        "R1:teacher_a:3-2": "任課教師依個別同意調整展示方式，實際採取較周全的課堂判斷。",
-        "R2:teacher_a:8-1": "任課教師在公開拆解錯法時明確維持專業驗證流程。",
-        "R4:teacher_a:2-4": "任課教師從學生實際解題反應取得具體回饋，調整對教學成效的判斷。"
-      },
-      "semanticReviewed": false,
-      "reviewer": null
+      "nonZeroDeltaReasons": {},
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -153,7 +165,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "47790c570052e598fa4c1d318a39f6f750cc5c1d03353f52818387d2fd1e864c",
+    "draftSha256": "852cb9316c8282205370c30b1d254a3da0e5a6e0522ce73a4018826ddb3fa93a",
     "seedAssignmentVersion": 1
   }
 }

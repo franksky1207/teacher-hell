@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -98,9 +98,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "4a77cf1caa010224658039e1186a9aaad247a9d413c90bdb42280059ccde1acf",
+      "checkedAt": "2026-11-29T02:10:43.496Z",
       "resultCausality": {
         "R1": "取得同意錄音並初步詢問修理範圍，當次未成交且賣家不保留琴。",
         "R2": "導師明訂可承擔維修上限並未在資訊不足時付款，當次交易未成立。",
@@ -108,36 +108,50 @@
         "R4": "導師明確放棄當次交易並感謝同事，琴未保留，個人失落仍在。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          -2,
-          1,
-          0
-        ],
-        "R2": [
-          -2,
-          -1,
-          2,
-          -1
-        ],
-        "R3": [
-          1,
-          -1,
-          -1,
-          -1
-        ],
-        "R4": [
-          -2,
-          -2,
-          1,
-          1
-        ]
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
       },
-      "nonZeroDeltaReasons": {
-        "R3:teacher_a:1-4": "同事已如實告知受邀試琴時發現的問題，完成自己答應協助的責任。"
-      },
-      "semanticReviewed": false,
-      "reviewer": null
+      "nonZeroDeltaReasons": {},
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -150,7 +164,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4340969152bb9a4b02558447e73e6542d4cb78e4d4e7deb3eb0dc478b93dd5f0",
+    "draftSha256": "4a77cf1caa010224658039e1186a9aaad247a9d413c90bdb42280059ccde1acf",
     "seedAssignmentVersion": 1
   }
 }

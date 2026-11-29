@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,9 +172,9 @@
       }
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "cf95ea0b9e9f3f0cccd76c91c115feeac858b4ca4020f6f14be83b5b3aef0229",
+      "checkedAt": "2026-11-29T02:10:43.507Z",
       "resultCausality": {
         "R1": "導師向照顧者提供不含家事細節的書面更正，公開誤認的後續處理仍待評估。",
         "R2": "導師具體說明錯誤推斷並接受家長質詢，保護家庭資訊。",
@@ -182,37 +182,53 @@
         "R4": "導師私下撤回錯誤推斷並保護學生家務隱私，學生未被要求諒解。"
       },
       "state58Combination": {
-        "R1": [
-          -2,
-          0,
-          -1,
-          1
-        ],
-        "R2": [
-          1,
-          -2,
-          0,
-          -1
-        ],
-        "R3": [
-          0,
-          -2,
-          1,
-          -1
-        ],
-        "R4": [
-          -1,
-          -2,
-          1,
-          0
-        ]
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:guardian_a:12-4": "家長對導師原先以外觀推定態度的正式追究，因書面承擔而稍獲回應。",
-        "R2:guardian_a:8-2": "家長取得導師明確承認推斷不足的說明，對判斷依據的辨識更加具體。"
+        "R2:guardian_a:8-2": "家長繼續追問若未看見袋子導師是否仍會照講，對導師以外觀判斷學習態度的疑慮因具體說明而加深。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -225,7 +241,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b4d946b5ef3ff8c08d0c9e8140ef13b0e0483d390540d24a2bd37c29f9094210",
+    "draftSha256": "cf95ea0b9e9f3f0cccd76c91c115feeac858b4ca4020f6f14be83b5b3aef0229",
     "seedAssignmentVersion": 1
   }
 }

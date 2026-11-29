@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,9 +172,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "e2b12a4d6650ef27698ad21709c063423169c13ac505da15169780898bde2505",
+      "checkedAt": "2026-11-29T02:10:43.500Z",
       "resultCausality": {
         "R1": "學生實際觀察集體走位對新鄰座的影響，當次未再帶頭召集。",
         "R2": "學生刪除以新鄰座作為笑點的集合訊息，維持可自由找朋友的界線。",
@@ -182,38 +182,53 @@
         "R4": "受影響學生自行提出相處距離，相關同學知悉界線，不強迫交友。"
       },
       "state58Combination": {
-        "R1": [
-          -1,
-          -2,
-          1,
-          0
-        ],
-        "R2": [
-          -2,
-          -1,
-          2,
-          -1
-        ],
-        "R3": [
-          1,
-          -1,
-          -1,
-          -1
-        ],
-        "R4": [
-          -2,
-          -2,
-          1,
-          1
-        ]
+        "R1": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:6-1": "原帶頭者看見自己引發的集體動作，當下不再繼續煽動同儕跟隨。",
-        "R2:student_a:6-1": "學生停止自己發起的針對性群組帶動行為，對同儕起鬨的推動減少。",
-        "R3:student_a:8-4": "學生開始理解班內可行的社交空間界線，取得新的相處方式。"
+        "R2:student_a:6-1": "學生停止自己發起的針對性群組帶動行為，對同儕起鬨的推動減少。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
     },
     "stage3": {
       "status": "not_started",
@@ -226,7 +241,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b2247eb8a06ede9fd249e9364fa60da2992339ffacf02a8c3068400e3acfdf3e",
+    "draftSha256": "e2b12a4d6650ef27698ad21709c063423169c13ac505da15169780898bde2505",
     "seedAssignmentVersion": 1
   }
 }

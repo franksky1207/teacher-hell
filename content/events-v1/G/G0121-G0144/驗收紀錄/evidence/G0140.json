@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-draft",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,66 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "draft",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已改用課本題，家長續要求擴大禁用範圍，未取得決定全班題材權。",
+        "R2": "學生明確表示暫不深談且希望停止使用可辨識組別案例，家長仍要求擴大禁用。",
+        "R3": "可辨識資訊已從備課案例移除，使用前仍待合宜性確認；家長無教材核准權。",
+        "R4": "親師短談時間已約，學生出席未定，家長續提出教材審核要求，尚未完成會談。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-3": "家長在本週案例撤換後仍直接要求指定未來全班題材，決策介入增加。",
+        "R2:guardian_a:12-3": "家長在已知孩子當前要求後仍嘗試指定所有未來題材，直接介入教學決策。",
+        "R3:guardian_a:12-3": "家長進一步要求親自審核全班未來教材，決策介入提高。",
+        "R3:guardian_a:5-4": "家長仍以訊息表達對導師不肯全面禁用的反感，當次不滿增加。",
+        "R4:guardian_a:12-3": "家長在約談前再次主張取得未來教材先行審核權，試圖介入導師決策。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

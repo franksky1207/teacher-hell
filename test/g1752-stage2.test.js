@@ -19,7 +19,10 @@ import {
   validateG1752Stage2Story,
 } from '../scripts/g1752-stage2.js';
 
+import { createStageFixtureBatch, substituteFixtureIdentity, writePrebuildFixture } from './support/g1752-fixtures.js';
+
 const execFileAsync = promisify(execFile);
+const roleFixtures = JSON.parse(await readFile(new URL('./fixtures/g1752/role-slots.json', import.meta.url), 'utf8')).cases;
 
 const G0001_ASSIGNMENT = {
   storyId: 'G0001',
@@ -366,6 +369,7 @@ test('Stage 2 legal fixture passes ready-for-review, confirms passed, and invali
 
   // Post-approval edit invalidates old approval
   const editedMd = mdText.replace('鬆了口氣', '點頭同意');
+  assert.notEqual(editedMd, mdText);
   const staleCheck = validateG1752Stage2Story({
     mdText: editedMd,
     evidence: updatedEv,
@@ -411,39 +415,41 @@ test('Stage 2 rejects all illegal cases with locatable error details', () => {
   }
 });
 
-test('Stage 1 draft cannot be passed off as Stage 2 passed, and live Stage 1 stories report stage2-not-started', async () => {
-  const liveMd = await readFile('content/events-v1/G/G0001-G0024/G0001.md', 'utf8');
-  const liveEv = JSON.parse(await readFile('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0001.json', 'utf8'));
+test('Stage 1 fixture cannot be passed off as Stage 2 passed and reports stage2-not-started', async t => {
+  const { stories: [{ mdPath, evPath }] } = await createStageFixtureBatch(t, { stage1Passed: true });
+  const fixtureMd = await readFile(mdPath, 'utf8');
+  const fixtureEv = JSON.parse(await readFile(evPath, 'utf8'));
 
-  const liveRes = validateG1752Stage2Story({
-    mdText: liveMd,
-    evidence: liveEv,
-    filePath: 'content/events-v1/G/G0001-G0024/G0001.md',
+  const fixtureRes = validateG1752Stage2Story({
+    mdText: fixtureMd,
+    evidence: fixtureEv,
+    filePath: mdPath,
     expectedAssignment: G0001_ASSIGNMENT,
   });
-  assert.equal(liveRes.state, 'stage2-not-started');
-  assert.equal(liveRes.errors.length, 0);
+  assert.equal(fixtureRes.state, 'stage2-not-started');
+  assert.equal(fixtureRes.errors.length, 0);
 
   // Spoofing stage2.status = 'passed' on a Stage 1 draft
-  const spoofedEv = structuredClone(liveEv);
+  const spoofedEv = structuredClone(fixtureEv);
   spoofedEv.stages.stage2.status = 'passed';
   spoofedEv.stages.stage2.semanticReviewed = true;
   spoofedEv.stages.stage2.reviewer = 'Spoof';
   const spoofRes = validateG1752Stage2Story({
-    mdText: liveMd,
+    mdText: fixtureMd,
     evidence: spoofedEv,
-    filePath: 'content/events-v1/G/G0001-G0024/G0001.md',
+    filePath: mdPath,
     expectedAssignment: G0001_ASSIGNMENT,
   });
   assert.equal(spoofRes.state, 'invalid');
   assert.ok(spoofRes.errors.some(e => e.detail.includes('不得將第一階段草稿標記為階段二通過')));
 });
 
-test('CLI: g1752-verify-stage2.mjs works for single story and 24-story batch', async () => {
+test('CLI: g1752-verify-stage2.mjs works for independent single story and 24-story batch', async t => {
+  const { batchDir, stories: [{ mdPath }] } = await createStageFixtureBatch(t, { stage1Passed: true });
   const { stdout: singleOut } = await execFileAsync('node', [
     'scripts/g1752-verify-stage2.mjs',
     '--story',
-    'content/events-v1/G/G0001-G0024/G0001.md',
+    mdPath,
   ]);
   const singleJson = JSON.parse(singleOut);
   assert.equal(singleJson.storyId, 'G0001');
@@ -452,7 +458,7 @@ test('CLI: g1752-verify-stage2.mjs works for single story and 24-story batch', a
   const { stdout: batchOut } = await execFileAsync('node', [
     'scripts/g1752-verify-stage2.mjs',
     '--batch',
-    'content/events-v1/G/G0001-G0024',
+    batchDir,
   ]);
   const batchJson = JSON.parse(batchOut);
   assert.equal(batchJson.ok, true);
@@ -461,13 +467,18 @@ test('CLI: g1752-verify-stage2.mjs works for single story and 24-story batch', a
   assert.equal(batchJson.counts['stage2-passed'], 0);
 });
 
-async function simulateStage2FromLiveSection3(folder, storyId, { r1Delta, nonZeroDeltaReasons }) {
-  const seedData = JSON.parse(await readFile('data/g1752-fixed-seed-assignments.json', 'utf8'));
-  const assignment = seedData.assignments.find(a => a.storyId === storyId);
-  const mdPath = `content/events-v1/G/${folder}/${storyId}.md`;
-  const evPath = `content/events-v1/G/${folder}/驗收紀錄/evidence/${storyId}.json`;
-  const liveMd = await readFile(mdPath, 'utf8');
-  const liveEv = JSON.parse(await readFile(evPath, 'utf8'));
+async function simulateStage2FromFrozenSection3(folder, storyId, { r1Delta, nonZeroDeltaReasons }) {
+  const { assignment, slotRows } = roleFixtures.find(c => c.assignment.storyId === storyId);
+  assert.equal(assignment.folder, folder);
+  const mdPath = `/fixture/${folder}/${storyId}.md`;
+  const base = buildStage2Fixture();
+  const slotKey = slotRows[0].split('|')[1].trim();
+  const fixtureMd = substituteFixtureIdentity(base.mdText, assignment)
+    .replace(/\| student_a \| 當前合法在籍本班學生 \|[^\n]+/, slotRows.join('\n'))
+    .replaceAll('student_a', slotKey);
+  const fixtureEv = base.evidence;
+  Object.assign(fixtureEv, { storyId, seedId: assignment.seedId, codes: assignment.codes, batch: folder,
+    sourcePath: mdPath, planningSourcePath: `/fixture/${folder}/故事主題與摘要規劃.md` });
 
   const s5Replacement = `## 5｜四個固定結果、結算與因果
 
@@ -500,8 +511,8 @@ async function simulateStage2FromLiveSection3(folder, storyId, { r1Delta, nonZer
 - **玩家四狀態**（精神、熱忱、情緒、掌控）：+1, -2, -1, 0
 `;
 
-  const simMd = liveMd.replace(/## 5｜[\s\S]*$/, s5Replacement);
-  const simEv = structuredClone(liveEv);
+  const simMd = fixtureMd.replace(/## 5｜[\s\S]*$/, s5Replacement);
+  const simEv = structuredClone(fixtureEv);
   simEv.stages.stage2 = {
     status: 'in_progress',
     sourceVersion: null,
@@ -524,8 +535,8 @@ async function simulateStage2FromLiveSection3(folder, storyId, { r1Delta, nonZer
   });
 }
 
-test('S2-PRE-FIX: real Section 3 player teacher slots (G1479, G1515, G1538) pass personal code and reject relationship code', async () => {
-  const seedData = JSON.parse(await readFile('data/g1752-fixed-seed-assignments.json', 'utf8'));
+test('S2-PRE-FIX: frozen Section 3 player teacher slots (G1479, G1515, G1538) pass personal code and reject relationship code', async () => {
+  const seedData = { assignments: roleFixtures.map(c => c.assignment) };
   const targets = [
     ['G1465-G1488', 'G1479'],
     ['G1513-G1536', 'G1515'],
@@ -535,27 +546,33 @@ test('S2-PRE-FIX: real Section 3 player teacher slots (G1479, G1515, G1538) pass
   for (const [folder, storyId] of targets) {
     const assignment = seedData.assignments.find(a => a.storyId === storyId);
     const firstPersonalCode = assignment.codes[0];
-    const okRes = await simulateStage2FromLiveSection3(folder, storyId, {
+    const okRes = await simulateStage2FromFrozenSection3(folder, storyId, {
       r1Delta: `teacher_self:${firstPersonalCode}:-1`,
       nonZeroDeltaReasons: { [`R1:teacher_self:${firstPersonalCode}`]: '導師本人個人狀態受事件影響' },
     });
     assert.equal(okRes.state, 'stage2-ready-for-review', `${storyId} should pass: ${JSON.stringify(okRes.errors)}`);
 
-    // Attempting to settle an NPC->player relationship code on teacher_self or teacher must be rejected
-    const badRes = await simulateStage2FromLiveSection3(folder, storyId, {
+    // Positive personal deltas are legal as well; relationship-code rejection is tested below.
+    const positiveRes = await simulateStage2FromFrozenSection3(folder, storyId, {
       r1Delta: `teacher_self:${firstPersonalCode}:+1`,
       nonZeroDeltaReasons: { [`R1:teacher_self:${firstPersonalCode}`]: 'ok' },
     });
-    assert.equal(badRes.state, 'stage2-ready-for-review');
+    assert.equal(positiveRes.state, 'stage2-ready-for-review');
   }
 
-  // Explicitly test that G1479 rejects settling a relationship code (even if injected)
+  // Exercise the full validator with an injected relationship delta, not only the ownership helper.
+  const invalidRelationship = await simulateStage2FromFrozenSection3('G1465-G1488', 'G1479', {
+    r1Delta: 'teacher_self:5-1:+1', nonZeroDeltaReasons: { 'R1:teacher_self:5-1': 'Injected illegal relationship' },
+  });
+  assert.equal(invalidRelationship.state, 'invalid');
+  assert.ok(invalidRelationship.errors.some(e => e.location === 'section5.R1.delta_eligibility'));
+  // Ownership helpers must reject the same relationship-code group.
   assert.equal(isCodeEligible('teacher', '5-1'), false);
   assert.equal(isCodeEligible('teacher', '9-1'), false);
   assert.equal(isCodeEligible('teacher', '10-2'), false);
 });
 
-test('S2-PRE-FIX: real Section 3 class_staff slots (G1468, G1565) vs general staff (G1567, G1172)', async () => {
+test('S2-PRE-FIX: frozen Section 3 class_staff slots (G1468, G1565) vs general staff (G1567, G1172)', async () => {
   assert.equal(resolveHolderType('本班任課教師', 'teacher_a'), 'class_staff');
   assert.equal(resolveHolderType('本班本科任課教師', 'teacher_a'), 'class_staff');
   assert.equal(resolveHolderType('校內常駐教師同事（隔壁班導師）', 'teacher_a'), 'staff');
@@ -565,24 +582,27 @@ test('S2-PRE-FIX: real Section 3 class_staff slots (G1468, G1565) vs general sta
   assert.equal(isCodeEligible('class_staff', '9-1'), true);
   assert.equal(isCodeEligible('staff', '9-1'), false);
 
-  const seedData = JSON.parse(await readFile('data/g1752-fixed-seed-assignments.json', 'utf8'));
+  const seedData = { assignments: roleFixtures.map(c => c.assignment) };
   for (const [folder, storyId] of [['G1465-G1488', 'G1468'], ['G1561-G1584', 'G1565']]) {
     const assignment = seedData.assignments.find(a => a.storyId === storyId);
     const code = assignment.codes[0];
-    const res = await simulateStage2FromLiveSection3(folder, storyId, {
+    const res = await simulateStage2FromFrozenSection3(folder, storyId, {
       r1Delta: `teacher_a:${code}:+2`,
       nonZeroDeltaReasons: { [`R1:teacher_a:${code}`]: '本班任課教師依事件因果變動' },
     });
     assert.equal(res.state, 'stage2-ready-for-review', `${storyId} should pass: ${JSON.stringify(res.errors)}`);
   }
 
-  // General staff (G1567 隔壁班導師) passes with its own eligible codes
-  const g1567Assign = seedData.assignments.find(a => a.storyId === 'G1567');
-  const g1567Res = await simulateStage2FromLiveSection3('G1561-G1584', 'G1567', {
-    r1Delta: `teacher_a:${g1567Assign.codes[0]}:+1`,
-    nonZeroDeltaReasons: { [`R1:teacher_a:${g1567Assign.codes[0]}`]: '校內常駐教師同事依事件因果變動' },
-  });
-  assert.equal(g1567Res.state, 'stage2-ready-for-review', JSON.stringify(g1567Res.errors));
+  // Both frozen general-staff spellings pass with their own eligible codes.
+  for (const storyId of ['G1567', 'G1172']) {
+    const { assignment, slotRows } = roleFixtures.find(c => c.assignment.storyId === storyId);
+    const slot = slotRows[0].split('|')[1].trim();
+    const res = await simulateStage2FromFrozenSection3(assignment.folder, storyId, {
+      r1Delta: `${slot}:${assignment.codes[0]}:+1`,
+      nonZeroDeltaReasons: { [`R1:${slot}:${assignment.codes[0]}`]: '校內常駐教師同事依測試因果變動' },
+    });
+    assert.equal(res.state, 'stage2-ready-for-review', JSON.stringify(res.errors));
+  }
 });
 
 test('S2-PRE-FIX: slotKey/description contradictions and non-numeric context characters are rejected', () => {
@@ -606,3 +626,72 @@ test('S2-PRE-FIX: slotKey/description contradictions and non-numeric context cha
   assert.ok(res.errors.some(e => e.location === 'section3.slot_contradiction' && e.detail.includes('互相矛盾')));
 });
 
+
+test('Stage 2 prebuild and incomplete fixtures cannot be approved; review confirmation remains mandatory', async t => {
+  const { stories: [{ mdPath, evPath }] } = await createStageFixtureBatch(t);
+  const check = async () => validateG1752Stage2Story({
+    mdText: await readFile(mdPath, 'utf8'), evidence: JSON.parse(await readFile(evPath, 'utf8')),
+    filePath: mdPath, expectedAssignment: G0001_ASSIGNMENT,
+  });
+  assert.equal((await check()).state, 'prebuild-unstarted');
+  const approve = overrides => confirmStage2Passed({ mdPath, evidencePath: evPath, expectedAssignment: G0001_ASSIGNMENT,
+    reviewer: 'FixtureReviewer (test only)', semanticReviewConfirmed: true, ...overrides });
+  await assert.rejects(() => approve(), /尚有未完成項目/);
+  const fixture = buildStage2Fixture();
+  delete fixture.evidence.stages.stage2.resultCausality.R1;
+  await writeFile(mdPath, fixture.mdText);
+  await writeFile(evPath, JSON.stringify(fixture.evidence));
+  const incomplete = await check();
+  assert.equal(incomplete.state, 'stage2-in-progress');
+  assert.ok(incomplete.incompleteReasons.some(r => r.includes('resultCausality.R1')));
+  await assert.rejects(() => approve(), /尚有未完成項目/);
+  await writeFile(evPath, JSON.stringify(buildStage2Fixture().evidence));
+  assert.equal((await check()).state, 'stage2-ready-for-review');
+  await assert.rejects(() => approve({ semanticReviewConfirmed: false }), /必須完成語意品質審查/);
+  await assert.rejects(() => approve({ reviewer: ' ' }), /非空白審查者/);
+  assert.notEqual(JSON.parse(await readFile(evPath, 'utf8')).stages.stage2.status, 'passed');
+});
+
+test('Stage 2 CLI independently distinguishes 24 mixed states, stale approval, and rejects invalid settlements', async t => {
+  const { batchDir, stories } = await createStageFixtureBatch(t, { stage1Passed: true });
+  for (const [i, story] of stories.entries()) {
+    if (i < 4) { await writePrebuildFixture(story); continue; }
+    if (i < 8) continue; // Stage 1 passed, Stage 2 not started.
+    const fixture = buildStage2Fixture({ r1Delta: '無', r3Delta: '無', r4Delta: '無', nonZeroDeltaReasons: {} });
+    fixture.mdText = substituteFixtureIdentity(fixture.mdText, story.assignment);
+    Object.assign(fixture.evidence, { storyId: story.assignment.storyId, seedId: story.assignment.seedId,
+      codes: story.assignment.codes, batch: story.assignment.folder, sourcePath: story.mdPath });
+    if (i < 12) delete fixture.evidence.stages.stage2.resultCausality.R1;
+    await writeFile(story.mdPath, fixture.mdText);
+    await writeFile(story.evPath, JSON.stringify(fixture.evidence));
+    if (i >= 16) {
+      await confirmStage2Passed({ mdPath: story.mdPath, evidencePath: story.evPath, expectedAssignment: story.assignment,
+        reviewer: 'CLI fixture reviewer (test only)', semanticReviewConfirmed: true });
+      if (i >= 20) await writeFile(story.mdPath, fixture.mdText.replace('鬆了口氣', '鬆了一口氣'));
+    }
+  }
+  const states = ['prebuild-unstarted', 'stage2-not-started', 'stage2-in-progress', 'stage2-ready-for-review', 'stage2-passed', 'stage2-ready-for-review'];
+  for (const [group, state] of states.entries()) {
+    const { stdout } = await execFileAsync('node', ['scripts/g1752-verify-stage2.mjs', '--story', stories[group * 4].mdPath]);
+    const actual = JSON.parse(stdout);
+    assert.equal(actual.state, state);
+    assert.deepEqual(actual.errors, []);
+    if (group === 5) assert.equal(actual.staleApproval, true);
+  }
+  const { stdout } = await execFileAsync('node', ['scripts/g1752-verify-stage2.mjs', '--batch', batchDir]);
+  assert.deepEqual(JSON.parse(stdout).counts, { total: 24, 'prebuild-unstarted': 4, 'stage2-not-started': 4,
+    'stage2-in-progress': 4, 'stage2-ready-for-review': 8, 'stage2-passed': 4, invalid: 0 });
+  const invalidPath = stories[12].mdPath;
+  const md = await readFile(invalidPath, 'utf8');
+  await writeFile(invalidPath, md.replace('**合法底層增減**：無', `**合法底層增減**：student_a:${stories[12].assignment.codes[0]}:+9`));
+  for (const args of [['--story', invalidPath], ['--batch', batchDir]]) {
+    await assert.rejects(() => execFileAsync('node', ['scripts/g1752-verify-stage2.mjs', ...args]), err => {
+      assert.equal(err.code, 1);
+      const res = JSON.parse(err.stdout);
+      assert.ok(res.errors.some(e => e.location === 'section5.R1.delta_range'));
+      if (args[0] === '--batch') { assert.equal(res.ok, false); assert.equal(res.counts.invalid, 1); }
+      else assert.equal(res.state, 'invalid');
+      return true;
+    });
+  }
+});

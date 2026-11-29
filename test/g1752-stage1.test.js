@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
   applyStage1SelectionToFiles,
@@ -12,48 +12,10 @@ import {
   syncStage1OptionsWording,
   validateG1752Stage1Story,
 } from '../scripts/g1752-stage1.js';
+import { sampleCandidates, makeCompleteStage1Markdown, writePrebuildFixture, createStageFixtureBatch, completeStage1Fixture } from './support/g1752-fixtures.js';
 import { isUnfinishedGStory } from '../scripts/story-catalog.js';
 
 const execFileAsync = promisify(execFile);
-
-function sampleCandidates() {
-  return {
-    ordinaryCandidates: [
-      { id: 1, text: '先凍結移動並單獨確認', action: '老師先暫緩挪動置物區，請值日生與發起人分開說明', tradeoff: '清楚釐清同意範圍，但全班置物調整延後一天' },
-      { id: 2, text: '以現有星數先試辦一週', action: '老師依現有星數暫時試行一週並公告異議窗口', tradeoff: '保留多數人進度，但畫星誤會的同學感到被代表' },
-      { id: 3, text: '請發起人補做匿名複查', action: '老師要求發起同學改用匿名小紙條重新收集同意', tradeoff: '程序較公平，但發起人覺得先前紀錄被否定' },
-      { id: 4, text: '維持原狀不再調整', action: '老師宣布本次提議不具足夠共識，維持原置物區', tradeoff: '省去後續爭議，但原本積極改善的學生失去動力' },
-      { id: 5, text: '先只移動無爭議的三排', action: '老師只允許明確口頭確認的三排先行試換', tradeoff: '兼顧安全與彈性，但班級動線暫時不一致' },
-      { id: 6, text: '交由班會公開表決', action: '老師將置物區調整案排入隔日班會正式表決', tradeoff: '結論具代表性，但當天課間仍須維持秩序' },
-    ],
-    emotionalCandidate: {
-      text: '當場嘆氣要大家別再畫星星',
-      action: '老師煩躁地把黑板角落的星星一次擦掉，要大家以後有事直接講',
-      tradeoff: '暫時止住爭執，但值日生與發起人都覺得被當眾否定',
-    },
-  };
-}
-
-function makeCompleteStage1Markdown(baseMdWithOptions) {
-  return baseMdWithOptions
-    .replace(
-      '【待填：階段一確認】規劃前提：普通上課日課間，僅涉及班級可調整的校內置物範圍，尚未移動同學私人物品',
-      '普通上課日課間，僅涉及班級可調整的校內置物範圍，尚未移動同學私人物品',
-    )
-    .replace(
-      '| 【待填：階段一確立合法槽位】 | 【待填】 | 規劃配置：現任本班值日生，看得到公開星記及置物規劃，無權替其他人表示同意；發起同學僅能說明自己如何讀取星數 | 【待填】 |',
-      '| student_a | 現任本班值日生 | 知道自己畫過一顆星，無權替其他人表示同意 | 持2-3、4-4、6-2、10-2 |',
-    )
-    .replace('【待填：階段一依需要填寫；不能持碼與結算】', '發起同學（情境人物，不持碼結算）')
-    .replace(/\| 2-3 \| 【待填：階段一確立合法持碼槽位】 \| 規劃因果：/g, '| 2-3 | student_a | ')
-    .replace(/\| 4-4 \| 【待填：階段一確立合法持碼槽位】 \| 規劃因果：/g, '| 4-4 | student_a | ')
-    .replace(/\| 6-2 \| 【待填：階段一確立合法持碼槽位】 \| 規劃因果：/g, '| 6-2 | student_a | ')
-    .replace(/\| 10-2 \| 【待填：階段一確立合法持碼槽位】 \| 規劃因果：/g, '| 10-2 | student_a | ')
-    .replace(
-      '- **P01｜旁白／合法說話者**：【待填：階段一開場】',
-      '- **P01｜旁白**：下課鐘剛響，值日生小聲坦承自己早上只是跟著畫了一顆星，發起人卻已經把抹布和紙箱搬到走廊。\n- **P02｜student_a**：老師，我真的以為畫星星只是表示看過公告。',
-    );
-}
 
 const G0001_ASSIGNMENT = { storyId: 'G0001', seedId: 'S0002', codes: ['2-3', '4-4', '6-2', '10-2'], folder: 'G0001-G0024' };
 
@@ -88,14 +50,17 @@ test('selection evidence is reproducible and forging selectedIds, emotional posi
   const mdPath = join(batchDir, 'G0001.md');
   const evPath = join(evDir, 'G0001.json');
 
-  await cp('content/events-v1/G/G0001-G0024/G0001.md', mdPath);
-  await cp('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0001.json', evPath);
+  await writePrebuildFixture({ mdPath, evPath });
 
   const { ordinaryCandidates, emotionalCandidate } = sampleCandidates();
   await applyStage1SelectionToFiles({ mdPath, evidencePath: evPath, ordinaryCandidates, emotionalCandidate, seed: 42 });
 
   const mdText = await readFile(mdPath, 'utf8');
   const ev = JSON.parse(await readFile(evPath, 'utf8'));
+
+  const valid = validateG1752Stage1Story({ mdText, evidence: ev, filePath: mdPath, expectedAssignment: G0001_ASSIGNMENT });
+  assert.equal(valid.state, 'stage1-in-progress');
+  assert.deepEqual(valid.errors, []);
 
   // Valid replay
   const replayed = replayChoiceSelection(ev.stages.stage1.ordinaryChoiceSelection);
@@ -137,8 +102,7 @@ test('editing opening, roles, conditions, or summary does NOT invalidate selecti
   const mdPath = join(batchDir, 'G0001.md');
   const evPath = join(evDir, 'G0001.json');
 
-  await cp('content/events-v1/G/G0001-G0024/G0001.md', mdPath);
-  await cp('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0001.json', evPath);
+  await writePrebuildFixture({ mdPath, evPath });
 
   const { ordinaryCandidates, emotionalCandidate } = sampleCandidates();
   const selRes = await applyStage1SelectionToFiles({ mdPath, evidencePath: evPath, ordinaryCandidates, emotionalCandidate, seed: 77 });
@@ -169,8 +133,7 @@ test('Type A non-substantive wording polish syncs safely while Type B action/poo
   const mdPath = join(batchDir, 'G0001.md');
   const evPath = join(evDir, 'G0001.json');
 
-  await cp('content/events-v1/G/G0001-G0024/G0001.md', mdPath);
-  await cp('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0001.json', evPath);
+  await writePrebuildFixture({ mdPath, evPath });
 
   const { ordinaryCandidates, emotionalCandidate } = sampleCandidates();
   const orig = await applyStage1SelectionToFiles({ mdPath, evidencePath: evPath, ordinaryCandidates, emotionalCandidate, seed: 101 });
@@ -225,8 +188,7 @@ test('complete Stage 1 content without semantic review returns stage1-ready-for-
   const mdPath = join(batchDir, 'G0001.md');
   const evPath = join(evDir, 'G0001.json');
 
-  await cp('content/events-v1/G/G0001-G0024/G0001.md', mdPath);
-  await cp('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0001.json', evPath);
+  await writePrebuildFixture({ mdPath, evPath });
 
   const { ordinaryCandidates, emotionalCandidate } = sampleCandidates();
   await applyStage1SelectionToFiles({ mdPath, evidencePath: evPath, ordinaryCandidates, emotionalCandidate, seed: 55 });
@@ -281,14 +243,15 @@ test('complete Stage 1 content without semantic review returns stage1-ready-for-
   assert.equal(postEditCheck.staleApproval, true);
 });
 
-test('prebuild unstarted draft is never treated as stage1-passed, G-0001 is rejected, 24-story batch verifies, and unfinished G is excluded from export', async () => {
-  const mdText = await readFile('content/events-v1/G/G0001-G0024/G0001.md', 'utf8');
-  const ev = JSON.parse(await readFile('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0001.json', 'utf8'));
+test('prebuild unstarted draft is never treated as stage1-passed, G-0001 is rejected, 24-story batch verifies, and unfinished G is excluded from export', async t => {
+  const { batchDir, stories: [{ mdPath, evPath }] } = await createStageFixtureBatch(t);
+  const mdText = await readFile(mdPath, 'utf8');
+  const ev = JSON.parse(await readFile(evPath, 'utf8'));
 
   const preCheck = validateG1752Stage1Story({
     mdText,
     evidence: ev,
-    filePath: 'content/events-v1/G/G0001-G0024/G0001.md',
+    filePath: mdPath,
     expectedAssignment: G0001_ASSIGNMENT,
   });
   assert.equal(preCheck.state, 'prebuild-unstarted');
@@ -296,21 +259,54 @@ test('prebuild unstarted draft is never treated as stage1-passed, G-0001 is reje
   const oldCheck = validateG1752Stage1Story({
     mdText,
     evidence: ev,
-    filePath: 'content/events-v1/G/G0001-G0024/G-0001.md',
+    filePath: join(batchDir, 'G-0001.md'),
     expectedAssignment: G0001_ASSIGNMENT,
   });
   assert.equal(oldCheck.state, 'invalid');
 
-  const { stdout } = await execFileAsync('node', ['scripts/g1752-verify-stage1.mjs', '--batch', 'content/events-v1/G/G0001-G0024']);
+  const { stdout } = await execFileAsync('node', ['scripts/g1752-verify-stage1.mjs', '--batch', batchDir]);
   const batchRes = JSON.parse(stdout);
   assert.equal(batchRes.ok, true);
   assert.equal(batchRes.counts.total, 24);
   assert.equal(batchRes.counts['prebuild-unstarted'], 24);
+  const { stdout: singleOut } = await execFileAsync('node', ['scripts/g1752-verify-stage1.mjs', '--story', mdPath]);
+  assert.equal(JSON.parse(singleOut).state, 'prebuild-unstarted');
 
   assert.equal(await isUnfinishedGStory({
     storyId: 'G0001',
     type: 'G',
-    path: 'content/events-v1/G/G0001-G0024/G0001.md',
+    path: mdPath,
     markdown: mdText,
   }), true);
+});
+
+test('Stage 1 CLI uses independent mixed-stage data and cannot approve prebuild or incomplete fixtures', async t => {
+  const { batchDir, stories } = await createStageFixtureBatch(t);
+  const first = stories[0];
+  const approveFirst = () => confirmStage1Passed({ mdPath: first.mdPath, evidencePath: first.evPath,
+    expectedAssignment: first.assignment, reviewer: 'FixtureReviewer (test only)', semanticReviewConfirmed: true });
+  await assert.rejects(approveFirst, /尚有未完成項目/);
+  for (const [i, story] of stories.entries()) {
+    if (i < 8) continue;
+    if (i < 12) {
+      await applyStage1SelectionToFiles({ mdPath: story.mdPath, evidencePath: story.evPath, ...sampleCandidates(), seed: 55 });
+    } else {
+      await completeStage1Fixture({ ...story, passed: i >= 16 });
+      if (i >= 20) await writeFile(story.mdPath, (await readFile(story.mdPath, 'utf8')).replace('下課鐘剛響', '下課鐘聲剛響'));
+    }
+  }
+  const states = [[0, 'prebuild-unstarted'], [8, 'stage1-in-progress'], [12, 'stage1-ready-for-review'], [16, 'stage1-passed'], [20, 'stage1-ready-for-review']];
+  for (const [i, state] of states) {
+    const { stdout } = await execFileAsync('node', ['scripts/g1752-verify-stage1.mjs', '--story', stories[i].mdPath]);
+    const res = JSON.parse(stdout);
+    assert.equal(res.state, state);
+    assert.deepEqual(res.errors, []);
+    if (i === 20) assert.equal(res.staleApproval, true);
+  }
+  const pending = stories[8];
+  await assert.rejects(() => confirmStage1Passed({ mdPath: pending.mdPath, evidencePath: pending.evPath,
+    expectedAssignment: pending.assignment, reviewer: 'FixtureReviewer (test only)', semanticReviewConfirmed: true }), /尚有未完成項目/);
+  const { stdout } = await execFileAsync('node', ['scripts/g1752-verify-stage1.mjs', '--batch', batchDir]);
+  assert.deepEqual(JSON.parse(stdout).counts, { total: 24, 'prebuild-unstarted': 8, 'stage1-in-progress': 4,
+    'stage1-ready-for-review': 8, 'stage1-passed': 4, invalid: 0 });
 });

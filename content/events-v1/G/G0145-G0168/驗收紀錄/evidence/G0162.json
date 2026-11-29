@@ -16,7 +16,7 @@
     "G08",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "f1827394dd431139951b929daec86c28354d9889feebc936734ee5d10e17a6d5",
+      "checkedAt": "2026-11-29T22:05:11.704Z",
       "resultCausality": {
         "R1": "已申請參加校內設備操作說明，名額、借用及現有課程備援尚待安排；未借私人設備。",
         "R2": "導師已公開澄清借用未獲同意，私人設備未列入資源；校內備援仍待確認。",
@@ -198,14 +198,14 @@
           "key": "-2,2,-2,0"
         },
         "R3": {
-          "stateProfileId": "G022",
+          "stateProfileId": "G013",
           "values": [
-            -1,
             -2,
-            2,
-            -1
+            1,
+            -1,
+            0
           ],
-          "key": "-1,-2,2,-1"
+          "key": "-2,1,-1,0"
         },
         "R4": {
           "stateProfileId": "G032",
@@ -221,19 +221,19 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:4-3": "導師主動尋求自己可掌控的設備操作能力",
         "R1:teacher_a:5-4": "導師停止預設私人設備可借，同事不滿稍緩",
-        "R1:teacher_a:11-4": "同事私人投影機不再被視為可直接提供給導師的資源",
-        "R2:teacher:4-3": "導師承擔原先錯誤承諾，改以自己安排替代資源",
+        "R2:teacher:4-3": "導師由未徵同意的私人借用慣例轉為親自對外澄清並承擔自己的備援規畫，往後由自己安排合法教學資源的需求更明確；不是借用同事的自主性。",
         "R2:teacher_a:5-4": "同事不再需要逐一對外說明拒借，對導師不滿稍減",
-        "R2:teacher_a:11-4": "同事的私人投影機維持不提供的界線",
         "R3:teacher:4-3": "導師改採可自行合法申請的校內設備管道",
         "R3:teacher_a:5-4": "導師正式排除預設借用，同事不滿稍緩",
-        "R3:teacher_a:11-4": "私人設備不再無條件列入支援清單",
         "R4:teacher:4-3": "導師自行建立不依賴私人設備的教學方式",
         "R4:teacher_a:5-4": "導師撤除借用預設後同事的不滿稍減",
-        "R4:teacher_a:11-4": "同事主動提供既有紙本圖示的具體修正意見作為合法資訊資源"
+        "R1:teacher_a:4-3": "同事明說等搬家告一段落後，再由自己決定是否分享設備經驗，主張私人支援的時機由本人選擇，自主需求更明確。",
+        "R2:teacher_a:4-3": "同事在澄清後仍明說私人投影機不能列進正式備品，不讓導師或旁人代作長期安排，自主需求表達更明確。",
+        "R3:teacher_a:4-3": "同事親自說不是完全不願借，而是每次須先詢問，當次沒有被導師的申請安排換成借出同意，更明確主張自行決定用途。",
+        "R4:teacher_a:4-3": "同事給過看圖短評後仍明說今天先完成自己的搬家，將是否再幫忙的時間留給本人決定，自主需求更明確；提供口頭短評不當作交付本人圖示資源。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "76cd0906fad77561410fc9a3af00f5d3e66b015e322a43a64a48062e699d33aa",
+    "draftSha256": "f1827394dd431139951b929daec86c28354d9889feebc936734ee5d10e17a6d5",
     "seedAssignmentVersion": 1
   }
 }

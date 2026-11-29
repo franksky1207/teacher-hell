@@ -16,7 +16,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -168,9 +168,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "0c63bbb766352f996e4e6fce55f1883ffb9eadc0ded0ce3333dc86fb071be8b8",
+      "checkedAt": "2026-11-29T22:05:11.692Z",
       "resultCausality": {
         "R1": "同事提出可承受的版本草案，但尚未正式答應新增主題；工作上限待課表核對。",
         "R2": "已完成小範圍試講與具體回饋蒐集，尚未決定是否擴大；同事改採先修內容。",
@@ -189,34 +189,34 @@
           "key": "-2,1,-2,1"
         },
         "R2": {
-          "stateProfileId": "G026",
+          "stateProfileId": "G027",
           "values": [
             -1,
-            -1,
-            2,
-            -2
-          ],
-          "key": "-1,-1,2,-2"
-        },
-        "R3": {
-          "stateProfileId": "G033",
-          "values": [
-            -1,
-            2,
-            -1,
-            -2
-          ],
-          "key": "-1,2,-1,-2"
-        },
-        "R4": {
-          "stateProfileId": "G034",
-          "values": [
             0,
             -2,
-            -2,
-            2
+            1
           ],
-          "key": "0,-2,-2,2"
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -230,15 +230,15 @@
         "R2:teacher_a:11-1": "同事須投入額外時間重整原短講內容",
         "R3:teacher:11-1": "導師需另向行政說明新增要求的來源",
         "R3:teacher_a:3-2": "同事明確區分被稱讚與親自決定是否接案",
-        "R3:teacher_a:11-1": "新要求未撤銷，同事仍需評估負荷",
+        "R3:teacher_a:11-1": "新要求尚未撤銷，同事說會親自決定及回覆行政，因而需自行評估題目與時段、增加一項溝通負擔；只是可預期的小幅後續工時，非已答應重做短講。",
         "R4:teacher:3-2": "導師以總工時盤點作為工作交換協商依據",
         "R4:teacher:11-1": "導師另負擔整理與行政協調時間",
         "R4:teacher_a:3-2": "同事開始比較新增任務與既有課務的總量",
         "R4:teacher_a:11-1": "新增方案評估仍占用同事原有備課時間",
         "R3:teacher:3-2": "導師判斷先前稱讚不能代同事承諾新任務，當場釐清權責"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -251,7 +251,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8511c6407cc46c2e953e648b8bd38b1978aa5dadece73c43f49b63dad03bfdb9",
+    "draftSha256": "0c63bbb766352f996e4e6fce55f1883ffb9eadc0ded0ce3333dc86fb071be8b8",
     "seedAssignmentVersion": 1
   }
 }

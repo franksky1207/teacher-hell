@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "d03c11d0a7fee045103b962cd0be9b5963e3de70f399ff6928a708c153c73907",
+      "checkedAt": "2026-11-29T22:05:11.703Z",
       "resultCausality": {
         "R1": "導師付清自身消費並取消未來固定私人飯約，雙方尚未另約日期。",
         "R2": "雙方同意分食舊餐並合點新菜，費用已依約分擔；未約定往後固定點餐方式。",
@@ -146,7 +146,6 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "導師清楚維持私人安排須取得本人同意的界線",
         "R1:teacher_a:5-2": "固定相聚取消且未另約，當次互動出現疏離",
-        "R1:teacher_a:6-3": "同事仍願意在有空時再主動相約而非直接斷聯",
         "R2:teacher:6-3": "導師主動協商共食方式並實際維持私人互動",
         "R2:teacher_a:5-2": "兩人共同嘗鮮及開玩笑，當次相處親近略增",
         "R3:teacher:1-4": "導師堅持自行選餐也承擔已點餐費的原則",
@@ -155,10 +154,11 @@
         "R4:teacher:1-4": "導師遵守已製作餐點應負責任的界線",
         "R4:teacher_a:5-2": "同事尊重對方口味且主動維持良好交流",
         "R4:teacher_a:6-3": "同事主動提出往後先詢問而非代點",
-        "R2:teacher_a:1-4": "同事堅持不把一次同意分食當成以後固定安排，保有先詢問的原則"
+        "R2:teacher_a:1-4": "同事堅持不把一次同意分食當成以後固定安排，保有先詢問的原則",
+        "R1:teacher_a:7-4": "每週三固定飯局實際取消且未另約，原有固定私人生活節奏打斷；僅接受有空再約並不表示社交主動性已增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -171,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ca7328884d48f3dca595ff4513bc8fad98c1b25f5cedbb782b38d02db1e7fbb2",
+    "draftSha256": "d03c11d0a7fee045103b962cd0be9b5963e3de70f399ff6928a708c153c73907",
     "seedAssignmentVersion": 1
   }
 }

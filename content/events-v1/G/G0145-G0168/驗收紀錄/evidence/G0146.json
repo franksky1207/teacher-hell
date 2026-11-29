@@ -15,7 +15,7 @@
     "G02",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "04f21729f07b43ea86093dbabefd081a5ec4dd2d229639f13b872708730ffc46",
+      "checkedAt": "2026-11-29T22:05:11.689Z",
       "resultCausality": {
         "R1": "必要聯繫結果集中回覆，家事未再擴散；學生仍保留對當眾誤解的不滿。",
         "R2": "家長與導師確認緊急通聯窗口，學生獲知合法方式；校內手機規範不變。",
@@ -178,14 +178,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G022",
+          "stateProfileId": "G027",
           "values": [
             -1,
+            0,
             -2,
-            2,
-            -1
+            1
           ],
-          "key": "-1,-2,2,-1"
+          "key": "-1,0,-2,1"
         },
         "R2": {
           "stateProfileId": "G010",
@@ -208,32 +208,32 @@
           "key": "-1,1,-1,-1"
         },
         "R4": {
-          "stateProfileId": "G015",
+          "stateProfileId": "G005",
           "values": [
             -2,
-            1,
-            1,
-            -2
+            -1,
+            0,
+            1
           ],
-          "key": "-2,1,1,-2"
+          "key": "-2,-1,0,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:8-4": "導師主動限制並清楚傳遞必要聯絡結果",
-        "R1:student_a:8-4": "學生確認未來可由單一窗口接收必要回覆",
-        "R1:student_a:5-4": "學生仍不滿先前公開將聯絡需求視為藉口",
         "R2:teacher:8-4": "導師核實並傳遞合法窗口與回覆方式",
-        "R2:student_a:8-4": "學生清楚接收並主動追問適用的聯絡方式",
+        "R2:student_a:8-4": "學生主動說明希望自己記住、使用正式窗口，不要每次由導師帶領，當次清楚傳達本人的通聯需要；不是把被動接收資訊記為主動傳遞。",
         "R2:student_a:5-4": "導師承認需求並協助核對，使學生對導師的不滿稍減",
-        "R3:teacher:4-3": "導師提出合規申請路徑且保留本人選擇，提升自主處理需求",
         "R3:student_a:4-3": "學生主張自己決定是否申請而非被代辦",
         "R3:student_a:5-4": "學生對等待核准仍表達不耐與對教師處理的不滿",
         "R4:teacher:8-4": "導師主動整理並提供核實後的窗口資訊",
         "R4:student_a:8-4": "學生收到資訊並表明下一次會直接向指定窗口提出需求",
-        "R4:student_a:5-4": "學生明確指出教師太晚提供資訊的不滿仍在"
+        "R4:student_a:5-4": "學生明確指出教師太晚提供資訊的不滿仍在",
+        "R1:student_a:8-4": "學生把未完求助紙條收回，不再向路過成人逐一重說，當次主動傳達家事的量減少；收到窗口回覆不是資訊傳達主動性增加。",
+        "R1:student_a:7-2": "必要結果集中單一窗口後，學生往後不必反覆充當家庭交接的校內傳話中介，該項家庭溝通負擔有細微減輕的合理後效；未聲稱家中照顧工作取消，也不將原不滿仍在當新增反感。",
+        "R3:teacher:8-4": "導師主動說明短時確認的申請管道、今天已聯繫與未核定的差別，資訊傳達增加；尊重學生的自主選擇不等於導師本人自主需求增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6b8f9402d71bb3d56618e421b77aaacadfcffcf3588df2a9d93304bce4a861be",
+    "draftSha256": "04f21729f07b43ea86093dbabefd081a5ec4dd2d229639f13b872708730ffc46",
     "seedAssignmentVersion": 1
   }
 }

@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "0b666828b33fafe8f25233b48149b6f971c2de49a18d17d984cf06b9ea72cbea",
+      "checkedAt": "2026-11-29T22:05:11.708Z",
       "resultCausality": {
         "R1": "同事拒絕合唱並獨唱最後一首，導師尊重拒絕；對重播的不滿尚未化解。",
         "R2": "同事拒絕錄音提議並自行唱完新歌，沒有錄影、存檔、外傳或加時。",
@@ -123,14 +123,14 @@
           "key": "-1,1,0,-2"
         },
         "R3": {
-          "stateProfileId": "G026",
+          "stateProfileId": "G027",
           "values": [
             -1,
-            -1,
-            2,
-            -2
+            0,
+            -2,
+            1
           ],
-          "key": "-1,-1,2,-2"
+          "key": "-1,0,-2,1"
         },
         "R4": {
           "stateProfileId": "G032",
@@ -161,8 +161,8 @@
         "R4:teacher_a:2-1": "同事獲得原本期待的演唱機會，怒氣稍降",
         "R4:teacher_a:3-1": "同事清楚表達拒絕與長期不滿"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -175,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "83f9dca86ad46cb03d1ce8e9c3f6e47fe22bfcc59ba32b5a64141104c44d2ddf",
+    "draftSha256": "0b666828b33fafe8f25233b48149b6f971c2de49a18d17d984cf06b9ea72cbea",
     "seedAssignmentVersion": 1
   }
 }

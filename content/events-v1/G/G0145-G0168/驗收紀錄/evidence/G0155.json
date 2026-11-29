@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "4ddd150ebdb1407a79b2b7d314037223c72e4101fdef37a4ec381e36593bdc84",
+      "checkedAt": "2026-11-29T22:05:11.699Z",
       "resultCausality": {
         "R1": "已實際檢視校方可調用椅子與坐墊相容性，未擅自換位或作醫療判斷。",
         "R2": "全班收到私下換位申請方式，未公開個人健康原因；本案座位尚未改動。",
@@ -188,14 +188,14 @@
           "key": "-2,1,0,-1"
         },
         "R2": {
-          "stateProfileId": "G022",
+          "stateProfileId": "G027",
           "values": [
             -1,
+            0,
             -2,
-            2,
-            -1
+            1
           ],
-          "key": "-1,-2,2,-1"
+          "key": "-1,0,-2,1"
         },
         "R3": {
           "stateProfileId": "G012",
@@ -208,32 +208,32 @@
           "key": "-2,1,-2,1"
         },
         "R4": {
-          "stateProfileId": "G007",
+          "stateProfileId": "G005",
           "values": [
             -2,
             -1,
-            2,
-            -1
+            0,
+            1
           ],
-          "key": "-2,-1,2,-1"
+          "key": "-2,-1,0,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "導師堅守不以家長意願直接變更學生座位的界線",
         "R1:guardian_a:12-3": "家長在實際試看後暫緩指定第一排的介入要求",
-        "R1:guardian_a:7-1": "家長仍主動協調長輩心意與孩子身體需求",
         "R2:teacher:1-4": "導師對全班一致說明申請界線並守住隱私",
         "R2:guardian_a:12-3": "家長持續提出希望孩子坐前排的具體安排意見",
-        "R2:guardian_a:7-1": "家長持續關心孩子座位是否有助照顧身體",
         "R3:teacher:1-4": "導師尊重孩子拒絕使用與不公開健康原因的界線",
         "R3:guardian_a:12-3": "家長撤回立即安排第一排與當場使用坐墊的要求",
-        "R3:guardian_a:7-1": "家長仍願回家協調長輩心意與孩子需求",
         "R4:teacher:1-4": "導師維持由正式程序決定長期座位協助的原則",
         "R4:guardian_a:12-3": "家長仍明確要求優先安排前排座位",
-        "R4:guardian_a:7-1": "家長願意整理既有資料協助孩子獲得合宜照顧"
+        "R1:guardian_a:11-4": "當次檢視的兩張可調用椅均與坐墊不合，原打算立即供教室使用的物資暫時無法按原方案投入，當次可提供程度稍減；並非已把坐墊送交學校再取回，也不把家長的付出當其本人獲家庭支持。",
+        "R3:guardian_a:11-4": "家長聽到孩子不願在班上用後，實際將原準備供校內使用的坐墊帶回，當次資源提供減少；只是這次未交付，不推定往後再不支援學校。",
+        "R2:guardian_a:1-4": "家長聽過一般申請方式後仍具體提出孩子確有前排需求時如何處理，堅持身體需求應得到適當評估；不假稱她已交資料，不把照顧孩子算成本人獲家庭支持。",
+        "R4:guardian_a:1-4": "家長仍堅持孩子的持續不適不能被忽略，並表明願整理既有健康資料供校方評估，當次將照顧原則落在查明需求；不是家長付出即家長本人獲得家庭支持。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "231b32c62a17366feaa0d4f3f08a6b495215828dafa3b343138ee5c6c391d61d",
+    "draftSha256": "4ddd150ebdb1407a79b2b7d314037223c72e4101fdef37a4ec381e36593bdc84",
     "seedAssignmentVersion": 1
   }
 }

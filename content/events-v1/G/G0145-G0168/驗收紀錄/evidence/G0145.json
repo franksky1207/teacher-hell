@@ -16,7 +16,7 @@
     "G08",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -168,11 +168,11 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "dae78e25ff1faf72d8cf45d65151eb185014d09ee2d2dbd057c51a0c71bfaa94",
+      "checkedAt": "2026-11-29T22:05:11.687Z",
       "resultCausality": {
-        "R1": "課務已收到導師當日合法支援申請，尚未核准；同事提出代課上限，原定一節照常負責。",
+        "R1": "課務已收到導師當日合法支援申請，尚未核准；同事已完成當日原課務並提出後續代課上限。",
         "R2": "課務收到減少額外紀錄的建議，尚未核定；同事具體要求確認代課期限。",
         "R3": "已確認學生需要的銜接範圍，同事調整當次教材，後續代課並未獲承諾。",
         "R4": "同事在合法空檔用餐，行政同意改約討論，後續代課沒有被承諾。"
@@ -222,10 +222,10 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:11-1": "導師為支援申請與核對時段增加當日工作量",
         "R1:teacher_a:1-4": "同事明確劃出可承擔上限，維持自己的工作原則",
-        "R1:teacher_a:11-1": "原定代課仍由同事負責且仍有備課壓力",
+        "R1:teacher_a:11-1": "支援尚未核定，同事另須圈出後續可接時段、核對待定安排，除了已交班授課外多出銜接工作；+1為這項小幅協調後效，不冒稱今天又多上一節。",
         "R2:teacher:11-1": "導師新增一次與課務核對記錄及期限的協調工作",
         "R2:teacher_a:1-4": "同事堅持確認代課期限而非默認延續",
-        "R2:teacher_a:11-1": "原有授課與必要紀錄尚未減少，負荷仍增加",
+        "R2:teacher_a:11-1": "減紀錄尚未核定，同事為釐清代課截止日期還需對照行事曆與課務銜接，小幅新增協調負擔；不是因原工作尚在就一律加值，亦不推定已接新課。",
         "R3:teacher:11-1": "導師實際逐份核對作業而增加當次工作量",
         "R3:teacher_a:1-4": "同事再次明確拒絕未協商的續代要求",
         "R3:teacher_a:11-1": "當次教材可沿用既有內容，減少本次重備工作",
@@ -233,8 +233,8 @@
         "R4:teacher_a:1-4": "同事重申必須明列承接界線，不讓沉默等於同意",
         "R4:teacher_a:7-1": "同事實際獲得家人送餐與問候的即時支持"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -247,7 +247,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "42c3e3b1b794da6419d762b6a38ada1eaba4fa69a155e248398dbc39357c6864",
+    "draftSha256": "dae78e25ff1faf72d8cf45d65151eb185014d09ee2d2dbd057c51a0c71bfaa94",
     "seedAssignmentVersion": 1
   }
 }

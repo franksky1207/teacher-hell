@@ -15,7 +15,7 @@
     "G09",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "fe425d95fbaebe0d93ed4c2db65247a87beb8ff255011fad10657f0d994125ed",
+      "checkedAt": "2026-11-29T22:05:11.703Z",
       "resultCausality": {
         "R1": "學生選擇暫不深談並要求導師停止代為解釋動機；安全與原影片處置持續。",
         "R2": "導師重申不對未查核動作背書，既有留言已撤回，學生仍對先前判斷提出質疑。",
@@ -178,14 +178,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G027",
           "values": [
-            -2,
+            -1,
             0,
-            1,
-            -1
+            -2,
+            1
           ],
-          "key": "-2,0,1,-1"
+          "key": "-1,0,-2,1"
         },
         "R2": {
           "stateProfileId": "G029",
@@ -198,14 +198,14 @@
           "key": "-1,1,-2,0"
         },
         "R3": {
-          "stateProfileId": "G007",
+          "stateProfileId": "G013",
           "values": [
             -2,
+            1,
             -1,
-            2,
-            -1
+            0
           ],
-          "key": "-2,-1,2,-1"
+          "key": "-2,1,-1,0"
         },
         "R4": {
           "stateProfileId": "G032",
@@ -229,11 +229,11 @@
         "R3:student_a:5-4": "學生對被期待再拍來補救原事故表達不滿",
         "R3:student_a:8-2": "學生質疑以再拍安全版補救原事件的專業必要性",
         "R4:teacher:9-4": "導師在不擴散影片的前提下進行必要安全提醒",
-        "R4:student_a:5-4": "學生仍對可能被截圖認出的後果感到不滿",
-        "R4:student_a:8-2": "學生看到導師避免再傳原片，對當次說明方式的疑慮稍減"
+        "R4:student_a:8-2": "學生看到導師避免再傳原片，對當次說明方式的疑慮稍減",
+        "R4:student_a:2-2": "不具名說明仍可能引人從舊截圖辨認，學生親自表示擔心；這是辨認與流傳風險的焦慮，不自動等於對導師更反感。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f7efc394f9fe785b5b7031cf98084a3a6040156cbfa078f99376ed64ecee457c",
+    "draftSha256": "fe425d95fbaebe0d93ed4c2db65247a87beb8ff255011fad10657f0d994125ed",
     "seedAssignmentVersion": 1
   }
 }

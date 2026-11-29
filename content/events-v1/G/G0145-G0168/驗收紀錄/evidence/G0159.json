@@ -15,7 +15,7 @@
     "G02",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "148e066989b694490dee590cb07cbf271de38d296a0d3f230ab36b72c1e8ec3c",
+      "checkedAt": "2026-11-29T22:05:11.702Z",
       "resultCausality": {
         "R1": "導師處理必要急件並保留學科專業問題給任課教師；任課短休未被完全打斷。",
         "R2": "導師拒接非急迫學科問題，任課教師自行交代後續問答時間；必要協助仍保留。",
@@ -220,20 +220,20 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:11-2": "導師實際使用個人空檔接學生急件",
-        "R1:teacher_a:9-1": "任課教師接受分流安排並打算重新說明原問答規範",
         "R1:teacher_a:11-2": "急件先由導師協助，同事得到短暫可用休息時間",
         "R2:teacher:11-2": "導師未額外承接非急件，保留可用個人時間",
-        "R2:teacher_a:9-1": "任課教師自行重新說明並維持問答秩序",
         "R2:teacher_a:11-2": "同事必須自己花時間向學生交代後續問答",
         "R3:teacher:11-2": "導師實際投入時間協調並看顧新的等候動線",
-        "R3:teacher_a:9-1": "任課教師實際按原規範引導學生輪流提問",
         "R3:teacher_a:11-2": "同事當次仍花時間回應現場部分學科問題",
         "R4:teacher:11-2": "導師另須重新安排未交代班務而占用可用空檔",
         "R4:teacher_a:11-2": "同事因暫緩班務請託得到短暫休息時間",
-        "R4:teacher_a:9-1": "同事自覺原先口頭規範過度含混而準備自行澄清"
+        "R1:teacher_a:2-1": "任課教師能坐下喝水，嘆氣後承認先前話讓人誤會，原先被堵的外顯怒氣稍緩；不是僅因接受導師分流就斷定規範認同增加。",
+        "R2:teacher_a:1-2": "任課教師未再衝動叫學生出去，改親自走過去說明回覆時間，急促驅趕反應稍降；不是將配合安排直接當規範認同。",
+        "R3:teacher_a:1-2": "任課教師這次用手勢引導等候，沒有再大喊驅離，實際降低衝動反應；不以依規做事直接推定規範認同上升。",
+        "R4:teacher_a:1-2": "任課教師休息後主動承認剛才太衝、想親自補說，當次衝動反應略減；不把自省誤當已重新認同某條班規。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "21e0a37cebe833d3d500b62db1ff9c8f4f432c5ac0edbdfae939f01532e4b6e1",
+    "draftSha256": "148e066989b694490dee590cb07cbf271de38d296a0d3f230ab36b72c1e8ec3c",
     "seedAssignmentVersion": 1
   }
 }

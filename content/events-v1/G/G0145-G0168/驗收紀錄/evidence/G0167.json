@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "ab9cf508de9be134d80cdfb116a23a1a514aebebd503fc4dcc413802b0889eec",
+      "checkedAt": "2026-11-29T22:05:11.707Z",
       "resultCausality": {
         "R1": "已依同意透過核可管道提供可書面說明內容，雙向議題仍待確認，家長趕赴工作。",
         "R2": "導師承認未及時通知，家長提出可用聯繫限制與重約要求；原議題未完成。",
@@ -124,14 +124,14 @@
           "key": "-2,2,-2,0"
         },
         "R3": {
-          "stateProfileId": "G026",
+          "stateProfileId": "G027",
           "values": [
             -1,
-            -1,
-            2,
-            -2
+            0,
+            -2,
+            1
           ],
-          "key": "-1,-1,2,-2"
+          "key": "-1,0,-2,1"
         },
         "R4": {
           "stateProfileId": "G017",
@@ -149,17 +149,17 @@
         "R1:guardian_a:9-2": "家長同意使用核可書面管道接收部分事項",
         "R1:guardian_a:12-4": "家長仍要求教師說明並改善遲延通知",
         "R2:teacher:11-2": "導師需另排補談時間以彌補未完成會談",
-        "R2:guardian_a:9-2": "因失約，家長當次無法繼續配合原面談安排",
         "R2:guardian_a:12-4": "家長明確要求導師解釋並改進延誤通知",
         "R3:teacher:11-2": "導師需投入時間撰寫紀錄與重新安排會談",
         "R3:guardian_a:12-4": "家長明確要求交代疏漏並防止再發",
-        "R3:guardian_a:9-2": "家長願意透過適當管道另約後續談話",
         "R4:teacher:11-2": "導師需重新整理並安排後續未完成事項",
         "R4:guardian_a:9-2": "家長在可用時間內配合確認必要資訊",
-        "R4:guardian_a:12-4": "家長再次提出未事先通知延誤的問責要求"
+        "R4:guardian_a:12-4": "家長再次提出未事先通知延誤的問責要求",
+        "R2:guardian_a:9-2": "家長明說願依適當管道另約，只拒絕沒有預告地久候；對可行後續安排仍願配合，無法繼續當日面談不等於配合意願下降。",
+        "R3:guardian_a:11-2": "家長在原已延誤半小時後，還需聽取及確認本次工作紀錄，耗用僅剩的趕班空檔；未假稱已誤班，也未把導師單方留待另約當成家長已答應新安排。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "09c90f2a167969a6787d4bd1aeb7c60bfb0fd96d84f7cc8c5d8137a057fd2247",
+    "draftSha256": "ab9cf508de9be134d80cdfb116a23a1a514aebebd503fc4dcc413802b0889eec",
     "seedAssignmentVersion": 1
   }
 }

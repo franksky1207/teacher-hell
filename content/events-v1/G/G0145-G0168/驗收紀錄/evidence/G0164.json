@@ -16,7 +16,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -168,9 +168,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "88a15a68998ca9951e0040fa90a0e2e461a15178b06940f8aaa1b9723c99e38c",
+      "checkedAt": "2026-11-29T22:05:11.705Z",
       "resultCausality": {
         "R1": "導師完成必要提醒並記錄學生當場反應；提醒成效尚無長期結論。",
         "R2": "導師提出自願旁聽邀請，同事待課表與授權確認後決定；尚未實際旁聽。",
@@ -179,14 +179,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G022",
+          "stateProfileId": "G027",
           "values": [
             -1,
+            0,
             -2,
-            2,
-            -1
+            1
           ],
-          "key": "-1,-2,2,-1"
+          "key": "-1,0,-2,1"
         },
         "R2": {
           "stateProfileId": "G013",
@@ -199,14 +199,14 @@
           "key": "-2,1,-1,0"
         },
         "R3": {
-          "stateProfileId": "G018",
+          "stateProfileId": "G012",
           "values": [
             -2,
-            2,
-            0,
-            -2
+            1,
+            -2,
+            1
           ],
-          "key": "-2,2,0,-2"
+          "key": "-2,1,-2,1"
         },
         "R4": {
           "stateProfileId": "G017",
@@ -224,17 +224,17 @@
         "R1:teacher_a:8-2": "同事見導師實際記錄而非空泛堅持，專業疑慮稍減",
         "R1:teacher_a:5-2": "兩人在質疑後仍能以玩笑討論工作，親近略增",
         "R2:teacher:2-4": "導師受到專業質疑後仍感不快",
-        "R2:teacher_a:8-2": "同事見導師願實際比較教學方法，原有質疑稍減",
         "R2:teacher_a:5-2": "同事能與導師直接討論敏感問題，私下親近略增",
         "R3:teacher:2-4": "導師收到冗長批評而感到挫折",
         "R3:teacher_a:8-2": "同事見導師蒐集具體理解回饋，原專業疑慮稍減",
         "R3:teacher_a:5-2": "兩人分享實際教學困惑而保持親近交流",
         "R4:teacher:2-4": "導師見部分學生能回應具體短提醒而略有成就感",
         "R4:teacher_a:8-2": "同事見提醒較明確且有行動回應，專業疑慮減少",
-        "R4:teacher_a:5-2": "同事願直接肯定導師調整而維持友好交流"
+        "R4:teacher_a:5-2": "同事願直接肯定導師調整而維持友好交流",
+        "R2:teacher_a:2-4": "同事聽到邀旁聽便笑著反問是不是報仇，兩人仍能以熟人玩笑接住敏感話題，當次愉悅稍增；尚未旁聽，願核課表不直接證明專業疑慮已降低。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -247,7 +247,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "24467685fd1c85667661dcf3214cf5b436a02277466cf7e7a2a97fe878ff88d2",
+    "draftSha256": "88a15a68998ca9951e0040fa90a0e2e461a15178b06940f8aaa1b9723c99e38c",
     "seedAssignmentVersion": 1
   }
 }

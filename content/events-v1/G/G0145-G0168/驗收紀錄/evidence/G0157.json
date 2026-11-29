@@ -15,7 +15,7 @@
     "G02",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "1f1e2f96958f067eda4e3f127e3f023ffafe4235b02138d6261a335e58f39ed5",
+      "checkedAt": "2026-11-29T22:05:11.701Z",
       "resultCausality": {
         "R1": "已正式請求成人搬運協助，支援尚未到場；學生不被要求負責整體調度。",
         "R2": "導師公開收回擅自指定的帶隊責任，學生明確限定協助範圍；部分搬運延後。",
@@ -124,24 +124,24 @@
           "key": "-1,1,-1,-1"
         },
         "R3": {
-          "stateProfileId": "G007",
+          "stateProfileId": "G013",
           "values": [
             -2,
+            1,
             -1,
-            2,
-            -1
+            0
           ],
-          "key": "-2,-1,2,-1"
+          "key": "-2,1,-1,0"
         },
         "R4": {
-          "stateProfileId": "G035",
+          "stateProfileId": "G024",
           "values": [
-            0,
-            -2,
+            -1,
+            -1,
             -1,
             1
           ],
-          "key": "0,-2,-1,1"
+          "key": "-1,-1,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -152,14 +152,14 @@
         "R2:student_a:10-4": "學生願意在本人同意範圍內協助維持動線",
         "R2:student_a:12-4": "導師承認誤派責任後，學生當場不再追問分工責任",
         "R3:teacher:9-3": "導師重新承擔安全搬運的班級統籌",
-        "R3:student_a:10-4": "學生本次不再參與全班整體分工協調",
         "R3:student_a:12-4": "導師收回安排權責後，學生當次降低追問責任的要求",
         "R4:teacher:9-3": "導師完成安全交接與本人輕教材搬運",
-        "R4:student_a:10-4": "學生改向正式接手成人確認新的分工方式",
-        "R4:student_a:12-4": "學生再次要求導師往後先詢問本人是否願意被指派"
+        "R4:student_a:10-4": "學生配合導師與成人接手的交接，後來再向導師補充分類建議及自己願意的範圍；這是與導師的協調銜接，不把單純向其他成人問路當NPC對NPC關係。",
+        "R4:student_a:12-4": "學生再次要求導師往後先詢問本人是否願意被指派",
+        "R3:student_a:10-4": "學生依導師收回統籌後的新分工處理個人物品、留下膠帶，並說明下次先詢問再協助，完成有界線的協作銜接；不承擔全班統籌不等於不願合作。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "350ced8d1537d84355ac9672da02727ec7d58aea861d1626d3485823bb2af73f",
+    "draftSha256": "1f1e2f96958f067eda4e3f127e3f023ffafe4235b02138d6261a335e58f39ed5",
     "seedAssignmentVersion": 1
   }
 }

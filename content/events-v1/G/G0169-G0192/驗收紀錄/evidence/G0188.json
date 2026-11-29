@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已完成交易不變，兩人私下交流禮貌詢價方式。",
+        "R2": "同事協助比較尚未購買的物品，未代替導師交易。",
+        "R3": "雙方暫時各自逛街，僅保留自願聯絡安排。",
+        "R4": "導師在新攤位禮貌詢價並接受拒絕，未改動先前交易。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "導師釐清同事原是好意而緩和緊張",
+        "R1:staff_a:2-2": "同事不再擔心建議被當成指責",
+        "R1:staff_a:6-3": "同事主動分享私人逛街經驗",
+        "R2:teacher:2-2": "導師把購物困惑轉成可商量的條件",
+        "R2:staff_a:5-3": "同事感到自己的建議被尊重且不被強迫",
+        "R2:staff_a:6-3": "同事願主動協助比較攤位選項",
+        "R3:teacher:2-2": "導師解除必須全程同行的社交壓力",
+        "R3:staff_a:2-2": "同事明白分開逛並非否定其建議而較安心",
+        "R3:staff_a:6-3": "同事暫停共同逛街的主動社交互動",
+        "R4:teacher:2-2": "導師經親自詢價降低原先的尷尬不安",
+        "R4:staff_a:5-3": "同事肯定導師尊重攤商拒絕的處事原則",
+        "R4:staff_a:6-3": "同事願陪同並交流私人議價經驗"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

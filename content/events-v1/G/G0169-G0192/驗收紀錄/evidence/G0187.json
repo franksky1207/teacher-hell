@@ -94,12 +94,73 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "設備未重新接線，學生自願以紙筆說明遊戲規則。",
+        "R2": "新同學自行選擇合規無線材活動，主機維持收妥。",
+        "R3": "設備使用僅提出申請，未取得許可或再次接線。",
+        "R4": "自願同學陪新同學熟悉合法休息空間，設備未重新啟用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師在安全條件下改以無設備方式互動",
+        "R1:student_a:3-3": "學生把遊戲規則實際整理成可理解的紙筆流程",
+        "R1:student_a:9-4": "學生在未核准前遵守不再接線的安全界線",
+        "R2:teacher:9-4": "導師維持設備安全並提供不接線的合法替代",
+        "R2:student_a:1-2": "學生抑制立即重啟設備的衝動",
+        "R2:student_a:9-4": "學生接受通道與設備使用的安全規則",
+        "R3:teacher:9-4": "導師核對校規與場地安全條件",
+        "R3:student_a:3-3": "學生自行規劃降低通道風險的配置",
+        "R3:student_a:9-4": "學生願依規定等待核准後再使用設備",
+        "R4:teacher:9-4": "導師先確認休息場所合規且安全",
+        "R4:student_a:1-2": "學生不再急著接線帶大家玩",
+        "R4:student_a:9-4": "學生配合安全收納設備並遵守使用規範"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

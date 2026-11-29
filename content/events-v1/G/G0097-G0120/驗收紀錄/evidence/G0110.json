@@ -99,12 +99,49 @@
       }
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生接受等待正式安全確認且不私自尋人，導師未公開缺席者個資。",
+        "R2": "學生暫回課業並保留報告新事實管道，未擅自查找或揭露缺席同學資訊。",
+        "R3": "導師私下提供必要校安進度，學生未擴散隱私並減少重複追問。",
+        "R4": "學生私下說明猶豫原因並提出日後以事實通報的方式，不擔任私下尋人角色。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          1,
+          -2,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          2,
+          -1
+        ],
+        "R3": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R4": [
+          -1,
+          -2,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-2": "學生改由正式窗口等待必要進度，不再反覆催問尚未確認的結果。",
+        "R2:student_a:6-2": "學生停止跟隨旁人猜測失蹤原因，改用自己確認到的資訊處理不安。",
+        "R3:student_a:10-2": "學生獲得合法確認進度後不再反覆要求導師立即答覆未知事項。",
+        "R4:student_a:6-2": "學生從顧忌同學叫他別多事，轉為表達願意獨立通報親眼事實，從眾傾向稍降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

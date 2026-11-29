@@ -24,6 +24,8 @@ jobs:
         run: node scripts/second-round-numeric-acceptance.mjs --scope T --baseline 64935b1d651518354061100a1e302cd06b6550d3 --output work/t648-current-numeric-check.json --strict --require-explicit-plus
       - name: Validate full eight-result manuscripts
         run: node scripts/second-round-original-validator.mjs --output work/t648-original-validator.json
+      - name: Verify every T story can be exported and played in AVG
+        run: node --test test/story-preview-catalog-playback.test.js
       - name: Produce historical-SHA-to-current SHA evidence chain
         run: node scripts/t648-supplemental-evidence.mjs
       - uses: actions/upload-artifact@v4

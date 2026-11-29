@@ -243,12 +243,49 @@
       }
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教室依一般座位規則使用空位，發起學生停止阻攔，友誼問題仍未談妥。",
+        "R2": "雙方友誼修復不被強催，學生自願暫不傳訊，空位仍依規則使用。",
+        "R3": "學生完成可自主決定是否送出的友誼訊息草稿，當次停止干涉座位使用。",
+        "R4": "導師陪走後學生自行暫停守位行為，座位照規則，修復聯繫尚未展開。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          1,
+          -2,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          2,
+          -1
+        ],
+        "R3": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R4": [
+          -1,
+          -2,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-2": "學生從喊退同學改為停止阻攔並自行坐回原位，當次衝動對抗減弱。",
+        "R2:student_a:6-1": "學生暫停以座位控制他人行為，選擇保留等待與修復談話的空間，對同儕關係的顧慮較具自覺。",
+        "R3:student_a:4-2": "學生把原先對其他同學的阻攔改為自行處理想傳的訊息，當次對抗強度下降。",
+        "R4:student_a:4-2": "學生在實際陪走後停止以喊叫守位，當下對抗行為減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

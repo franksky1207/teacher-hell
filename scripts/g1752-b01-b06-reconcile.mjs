@@ -73,6 +73,13 @@ for(const id of expectedProblemIds){
  }
  const previousReviewer=evidence.stages.stage2.reviewer;
  evidence.stages.stage2.nonZeroDeltaReasons={...evidence.stages.stage2.nonZeroDeltaReasons,...cases[id]};
+ if(id==='G0124'){
+  const old='底層為無：持碼者未參與私談，只保持距離，不足以推定衝突迴避、同理、怒氣或對導師不滿已有變化；另一學生為無數值情境角色。';
+  const replacement='原交件學生未參與私談、只在走廊另一頭等待；另一學生為無數值情境角色。合作意願與往後分工仍待確認。';
+  const current=evidence.stages.stage2.resultCausality.R3;
+  if(current.split(old).length!==2)throw Error('G0124 R3 old causality not found exactly once');
+  evidence.stages.stage2.resultCausality.R3=current.replace(old,replacement);
+ }
  evidence.stages.stage2.numericReconciliation={
   originalReviewer:previousReviewer,
   previousSourceVersion:evidence.stages.stage2.sourceVersion,

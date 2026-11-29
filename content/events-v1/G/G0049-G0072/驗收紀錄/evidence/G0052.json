@@ -15,7 +15,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "19c84cc4bf953092642182e5731dda0f8cc0ce4377b0ea4a34bbb9f7d3751285",
+      "checkedAt": "2026-11-29T01:08:51.697Z",
+      "resultCausality": {
+        "R1": "同事明確提出未來可自然問候、不主動揭露排練內容的界線；是否介紹私事由同事自行決定。",
+        "R2": "學生正常問候後各自離開，同事私下行程未被導師揭露；未建立強迫學生裝不認識的規則。",
+        "R3": "同事自願移至不擋路處並說出對被追問的顧慮，未向學生揭露私事；由本人保留介紹決定權。",
+        "R4": "導師以便當話題轉開對私事的好奇，學生察覺尷尬但未得知排練內容；同事保有自行說明權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G039",
+          "values": [
+            0,
+            -1,
+            1,
+            -2
+          ],
+          "key": "0,-1,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:10-4": "同事與導師實際商議可共同遵守的偶遇招呼方式。",
+        "R3:teacher_a:4-4": "在安全的私下對話後減少對學生目光的過度戒心。",
+        "R4:teacher_a:9-2": "同事配合突兀但善意的現場寒暄，避免當眾透露未同意的私人安排。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "909317f3f87812f2ce14d70f7570be88fc2228d2a53d502e459dfdf169697992",
+    "draftSha256": "19c84cc4bf953092642182e5731dda0f8cc0ce4377b0ea4a34bbb9f7d3751285",
     "seedAssignmentVersion": 1
   }
 }

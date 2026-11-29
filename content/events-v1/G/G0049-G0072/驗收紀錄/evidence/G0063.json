@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,64 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "09bbcc2d008f80693e36e20b39bd2b528568e5c35ee90b1230dd1948857e968d",
+      "checkedAt": "2026-11-29T01:08:51.707Z",
+      "resultCausality": {
+        "R1": "學生完成私下評語提交，教師依約處理回饋而非直接轉給好友；教師增加整理負擔。",
+        "R2": "導師提供具體回饋語句示範，學生開始寫出觀察但仍可保留不立即提交；練習時間延後。",
+        "R3": "導師先對自己教案示範具體評語並修改一項內容，學生暫未評好友作品；練習延後且保留拒絕權。",
+        "R4": "原評閱雙方及交換對象皆自願同意後重新配對，學生開始針對不同作品寫回饋；不強迫友誼立即和好。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "避免直接對好友交評語後，學生對當面傷害關係的擔心稍降。",
+        "R3:student_a:4-1": "學生親自指出導師教案的一個不清楚條件，證明自己也能提出具體評閱意見。",
+        "R4:student_a:4-1": "學生原本拒接指定好友作品，換成雙方同意的作品後願意重新寫卡、主動指出段落，恢復投入評閱練習的意願。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +242,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "17bf1f68578b9bdf1c755decc43f2e5f6f13aab3c370bc816fe9e65affeabaa4",
+    "draftSha256": "09bbcc2d008f80693e36e20b39bd2b528568e5c35ee90b1230dd1948857e968d",
     "seedAssignmentVersion": 1
   }
 }

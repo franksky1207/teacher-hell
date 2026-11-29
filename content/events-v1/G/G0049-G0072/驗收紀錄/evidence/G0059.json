@@ -15,7 +15,7 @@
     "G03",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "7f2e75f56cfafe29b55702d5921d3d9544c41cd4682af475efcefbbca468cfe1",
+      "checkedAt": "2026-11-29T01:08:51.703Z",
+      "resultCausality": {
+        "R1": "家長完成交物後由導師送離，公開唱歌未再延續；孩子暫免被圍觀，家長尚未完全理解界線。",
+        "R2": "家長接受先詢問孩子分享意願的界線，暫停向他人談孩子興趣；未要求孩子當場答應。",
+        "R3": "導師私下轉達孩子在校公開分享的停止意願，家長收起歌詞本並準備自行詢問；未要求孩子當面反駁。",
+        "R4": "孩子明確選擇暫不公開分享，家長停止推動對同學介紹歌曲；後續是否分享保留本人決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-4": "家長原先與孩子分享歌曲的愉悅被突如其來的冷場打斷。",
+        "R2:guardian_a:1-2": "家長在孩子提出界線後收住想當場公開唱歌與介紹興趣的衝動。",
+        "R3:guardian_a:8-3": "家長得知孩子實際意願後修正原先「一起唱就等於願公開分享」的推測。",
+        "R4:guardian_a:1-2": "家長聽見孩子不願公開後停止催唱、播歌或向同學介紹的衝動。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3a5079f29c3ad077dab03b24e39fcadfa695cc5486c7c7c08002c0c698579bf7",
+    "draftSha256": "7f2e75f56cfafe29b55702d5921d3d9544c41cd4682af475efcefbbca468cfe1",
     "seedAssignmentVersion": 1
   }
 }

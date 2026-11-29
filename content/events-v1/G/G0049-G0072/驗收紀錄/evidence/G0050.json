@@ -15,7 +15,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "9f0af662a072d06a46f8a066a43b664308e4147e846460d4a38ca0330a3076fc",
+      "checkedAt": "2026-11-29T01:08:51.695Z",
+      "resultCausality": {
+        "R1": "害怕的學生在安全確認後通行，餵食學生停止現場餵食；動物後續由權責人員處理，雙方情緒未立即一致。",
+        "R2": "學生表達害怕與牽掛，停止討論自行抓捕；不再當場嘲笑怕狗者，但對動物的後續看法仍不同。",
+        "R3": "權責人員取得學生親見路線及資訊界線；學生未帶隊、未接觸動物，後續資訊仍待正式窗口。",
+        "R4": "學生取得合法非接觸關心管道並停止現場餵食，是否後續詢問由本人決定；不安排私下收容。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "key": "-2,1,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "學生看見跟隨同儕餵食造成的實際校門壓力，開始停止跟做。",
+        "R3:student_a:8-4": "主動且如實補充親見路線，明確區分推測與實際目擊。",
+        "R4:student_a:10-3": "學生選擇與導師討論並保留合法後續關心的方法，而非自行處理動物。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2c34b59cad6d569e73978f2f575fbc49f394885ee3cc9b765a822b3005368564",
+    "draftSha256": "9f0af662a072d06a46f8a066a43b664308e4147e846460d4a38ca0330a3076fc",
     "seedAssignmentVersion": 1
   }
 }

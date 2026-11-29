@@ -15,7 +15,7 @@
     "G05",
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,63 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "1cec9a83811ac990ab7462eb5a3fc953211feb379668f53a0187c467feb9020c",
+      "checkedAt": "2026-11-29T01:08:51.701Z",
+      "resultCausality": {
+        "R1": "個別限時核對方式經申請取得正式核可後實施，不以紅標自行放寬使用規定或揭露家庭狀況。",
+        "R2": "全班不採私人顏色作為手機使用資格，學生保留私人標記；急件仍循正式窗口。",
+        "R3": "正式急件由辦公室轉達，學生在課間處理非急件；聯繫較有路徑但多一道確認。",
+        "R4": "該則訊息由正式窗口判定非立即急件，學生依規定下課回覆；私人紅標未被當成核可。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R2:student_a:9-1": "學生在班級規範說明後改以正式窗口辨別急件，仍認同共同使用規定。",
+        "R4:student_a:9-1": "學生經正式核對後願意維持課堂用手機規範，不將私人紅標當成例外核可。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +241,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "428916320e6f98eacccdc0e2eee2b4ee1adfaf606e6661966f11ddc9ba00b6bd",
+    "draftSha256": "1cec9a83811ac990ab7462eb5a3fc953211feb379668f53a0187c467feb9020c",
     "seedAssignmentVersion": 1
   }
 }

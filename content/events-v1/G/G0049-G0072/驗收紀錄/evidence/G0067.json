@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "3b532db2942f45ba39a93a7330473df3c38abb7ce1e8fc4095c23d2f8dbc2603",
+      "checkedAt": "2026-11-29T01:08:51.709Z",
+      "resultCausality": {
+        "R1": "當節停止同儕計速，學生保留示範並主動解釋易錯步驟；未沒收私人設備或將練習改成速度評比。",
+        "R2": "示範聚焦易錯步驟而非速度，部分同學失去競賽期待；學生完成指定範圍，後續改個別練習。",
+        "R3": "分段示範讓學生能自願暫停與更正，增加細節理解但壓縮本節後續練習時間。",
+        "R4": "學生選擇延後公開示範且保留分享易錯步驟的意願，後續時段待安排；台下同學須接受改期。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-1": "學生在不以速度競爭的環境中繼續投入技術示範與說明。",
+        "R2:student_a:4-1": "學生在明確且不比速度的目標下完成示範與解釋。",
+        "R3:student_a:9-2": "學生依導師訂定的三段安排使用暫停點、調整握法，也接受後續練習延後，對具體課堂安排更願意配合。",
+        "R4:student_a:4-1": "學生在可選擇改期的條件下自行整理要分享的操作重點。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ce565118258f03d3b4856cc0ddb35c38d0914874fb70416b9f4f9acb18baf4da",
+    "draftSha256": "3b532db2942f45ba39a93a7330473df3c38abb7ce1e8fc4095c23d2f8dbc2603",
     "seedAssignmentVersion": 1
   }
 }

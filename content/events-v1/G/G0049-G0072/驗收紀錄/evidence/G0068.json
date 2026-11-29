@@ -16,7 +16,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -100,12 +100,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "fea9b7c2eb3c72ea53e1ff310ae5d183cdea374b6bf03efc6e4b4cdc27733328",
+      "checkedAt": "2026-11-29T01:08:51.710Z",
+      "resultCausality": {
+        "R1": "導師實際帶隊完成安全通行，學生停止跨階領跑；導師其他工作須協調接續。",
+        "R2": "全班用路線圖理解距離風險並維持禁止重演，學生個別責任另談；占用部分班務時間。",
+        "R3": "學生在安全完成通行後私下說明險況與自身恐懼，導師提醒跟做風險；未要求公開重演。",
+        "R4": "導師陪學生於安全處穩定後繼續通行，學生私下承認踩空恐懼；隊伍安全責任仍完成交接。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-1": "學生停止用跨階領隊示範帶動同儕，降低他人模仿其危險走法的影響。",
+        "R2:student_a:9-4": "學生結合現場跟隊經驗辨識視線死角與安全距離，提出重新核對路線。",
+        "R3:student_a:8-2": "學生在私談中認出自己踩空與後人跟做的風險，不再堅持導師停隊判斷多餘。",
+        "R4:student_a:6-1": "學生在安全平台穩定後停止領頭跨階，其他人不再繼續跟著他的冒險動作。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -118,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6b7c5075c5f30f7bddb5abeaedc0f0e4bd50d8faa5c3f11d75ee93c792ce0f25",
+    "draftSha256": "fea9b7c2eb3c72ea53e1ff310ae5d183cdea374b6bf03efc6e4b4cdc27733328",
     "seedAssignmentVersion": 1
   }
 }

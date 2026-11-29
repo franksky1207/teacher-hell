@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "b6cccca1ba2f933a493f76ce0251f732c9169729ade982664e033047ff3687e5",
+      "checkedAt": "2026-11-29T01:08:51.698Z",
+      "resultCausality": {
+        "R1": "學生有自願私交半成品管道，教師增加個別回饋工作；不再展示個人弱點供全班評笑。",
+        "R2": "導師停止第二次刻意出錯，課堂從觀看笑點轉回練習；任課教師觀察收束方法但未承諾採用。",
+        "R3": "導師完整示範修改歷程並延後部分進度，學生模仿自行修正；任課教師取得可評估的具體教法。",
+        "R4": "教師共同制定可停止的短示範及接話分工；任課教師保留是否於自己課堂採用的決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G018",
+          "values": [
+            -2,
+            2,
+            0,
+            -2
+          ],
+          "key": "-2,2,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G032",
+          "values": [
+            -1,
+            2,
+            -2,
+            -1
+          ],
+          "key": "-1,2,-2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:1-3": "任課教師實際觀察到保護學生展示界線可降低害怕被笑的壓力。",
+        "R2:teacher_a:8-1": "任課教師看到導師能在激起參與後適時收束，形成具體專業肯定。",
+        "R3:teacher_a:8-1": "任課教師親見學生沿用修改步驟完成自我修正，對示範教法產生專業肯定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e0f56d97aeea610cc23f15ba0cda7eb4cd7ca070c5ca3948d01f0348a499aed6",
+    "draftSha256": "b6cccca1ba2f933a493f76ce0251f732c9169729ade982664e033047ff3687e5",
     "seedAssignmentVersion": 1
   }
 }

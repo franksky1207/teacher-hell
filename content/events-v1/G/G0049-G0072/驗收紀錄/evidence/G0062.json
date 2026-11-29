@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -100,12 +100,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "04e47b2f3b1b7b9d2341efd232359607f0562fdbe3096fa0fd0a0296062576d6",
+      "checkedAt": "2026-11-29T01:08:51.706Z",
+      "resultCausality": {
+        "R1": "合法安全條件確認後家庭同意本次自主返程，完成校方放行程序；後續安排仍由家庭另談。",
+        "R2": "導師拒絕替家庭裁決，家庭在安全放行前自行確認當日接送者；仍有一方感到不快。",
+        "R3": "家庭各自陳述實際可提供的接送範圍並確認本日單一接送安排；未公開不必要家庭細節。",
+        "R4": "私下討論讓孩子提出意願並確認當日合法接送，長期分工未談妥；導師不代選家庭關係。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:3-2": "家長依實際路線與安全條件比較接送選項，而非只在兩位接送者間選一位。",
+        "R2:guardian_a:10-4": "家長原想由導師代替協調選定接送者未獲支持，當場協商意願下降。",
+        "R3:guardian_a:10-4": "家長實際參與以個別承諾取代互相猜測，接送協調方式改善。",
+        "R4:guardian_a:12-3": "私談後家長改由孩子與兩位成人協商當日接送，減少要求導師代選接送者。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -118,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2717a32122316ad19f183c15b6725a9a290948b299bc76838a74bdab62aac480",
+    "draftSha256": "04e47b2f3b1b7b9d2341efd232359607f0562fdbe3096fa0fd0a0296062576d6",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G06",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,63 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "c93db478cccf9513199ebb566c567a7630e5f9d533febbf6dd3ea4381a2fe501",
+      "checkedAt": "2026-11-29T01:08:51.702Z",
+      "resultCausality": {
+        "R1": "無姓名查詢程序已提供；家長停止將片段截圖當成確定個案資訊，個別結果尚待合法查核。",
+        "R2": "本科教師接手合法交件查詢，家長仍需等候查核；導師未洩漏其他學生資料。",
+        "R3": "導師拒絕以他人紀錄安撫家長，合法個案查核持續；家長不滿，既有截圖傳播仍需處理。",
+        "R4": "學生自願提供本人交件痕跡供核查，家長僅見授權範圍；本科確認結果尚待回覆。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:1-2": "家長停止將片段截圖直接轉傳為確定事實，降低未核實便傳話的衝動。",
+        "R4:guardian_a:1-2": "家長改由孩子同意展示的本人紀錄查證，不再急著轉傳不明截圖給其他家長。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5771773440d5874f55304a97e575d3b5e29d8db445468cecf43e2eaa8c78587e",
+    "draftSha256": "c93db478cccf9513199ebb566c567a7630e5f9d533febbf6dd3ea4381a2fe501",
     "seedAssignmentVersion": 1
   }
 }

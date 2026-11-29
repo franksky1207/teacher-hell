@@ -15,7 +15,7 @@
     "G01",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -173,12 +173,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "a6c0431fb8cbd1a4e982618a0fc303071dc9c60648addea638cfe281ef97a7a0",
+      "checkedAt": "2026-11-29T01:08:51.708Z",
+      "resultCausality": {
+        "R1": "管理者核可限定共用區，私人物品須另存；共用護具仍須依正式檢查與借用程序管理。",
+        "R2": "導師承認說明疏漏、完成清點並依核可方式重整標示；私有護具未失竊，共用資格仍由管理者判定。",
+        "R3": "已檢查共用護具由承辦統一保管與借用，私有用品分開；安全可控但領用速度較慢。",
+        "R4": "私人物品歸還合法本人保管位置，停止誤當共用件；共用護具不足仍待管理窗口處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-4": "學生開始依檢查與所有權區分護具，對誤拿與尺寸不合的風險更有辨識。",
+        "R2:student_a:5-4": "導師親自道歉、清點私有物並負責正確標示，學生對先前未說明的怨氣略減。",
+        "R3:student_a:1-2": "學生了解不能見空櫃就放或見櫃就借，停止原先未確認用途便立即處理的行為。",
+        "R4:student_a:5-4": "私人護具歸還合法保管位置，學生對導師未事先說明櫃子用途的不滿有所緩和。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -191,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2c921ec4c4fed23f610beeabbd61f2cf6acd3d017efa7659ea81a4dc76edf2d7",
+    "draftSha256": "a6c0431fb8cbd1a4e982618a0fc303071dc9c60648addea638cfe281ef97a7a0",
     "seedAssignmentVersion": 1
   }
 }

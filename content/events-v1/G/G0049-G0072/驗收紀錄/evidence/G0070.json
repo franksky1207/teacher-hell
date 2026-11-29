@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "9248db0b4de1a169311010ee6463bf7471a88bb434fd15be20c9476666d6b47f",
+      "checkedAt": "2026-11-29T01:08:51.711Z",
+      "resultCausality": {
+        "R1": "導師及學生停止下節前的重唱，編歌者改指課本回應；理解效果留待導師自己的課內檢查。",
+        "R2": "在合法授課時段完成逐人理解核對，發現歌詞對概念的簡化並修正；部分課程延後。",
+        "R3": "學生將歌詞對應到題目並找出誤解處，部分同學需後續補練；不再重唱干擾下堂。",
+        "R4": "無聲節奏提示改為個別自選，降低下堂干擾；學生需重新熟悉且效果因人而異。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "編歌學生停止跟著同儕反覆唱副歌，轉向確認內容是否真的被理解。",
+        "R2:student_a:4-1": "學生由重複演唱轉向對照題目解釋並主動修正歌詞，增加實際學習投入。",
+        "R3:student_a:4-1": "學生實際以題目驗證記憶效果並修正不精確歌詞，增加學習上的主動性。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5aca913919a75b7fcb03c5ee9fc0d5f9fe77177c5e9389b13e6f45b2b179e858",
+    "draftSha256": "9248db0b4de1a169311010ee6463bf7471a88bb434fd15be20c9476666d6b47f",
     "seedAssignmentVersion": 1
   }
 }

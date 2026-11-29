@@ -15,7 +15,7 @@
     "G01",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "31faf76fa3cc27c0fb35196dd843611967625b226d92bc53c257e6875016bb5b",
+      "checkedAt": "2026-11-29T01:08:51.699Z",
+      "resultCausality": {
+        "R1": "確認原教室可用後留原處完成當節，停止學生折返搬運；借室安排須另行通知調整。",
+        "R2": "導師親自補搬剩餘輕件，學生不再折返，教具齊全但開課略晚且導師體力受損；重物仍由授權人員處理。",
+        "R3": "借室現有材料完成替代示範，原操作效果有所減損且部分延後；學生停止往返並可處理原班務。",
+        "R4": "教師分段示範取代學生反覆搬運，教學銜接需重新說明並由教師處理保管；學生可返回原班務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-1": "停止額外搬運，使學生原有班務時間壓力稍減。",
+        "R2:student_a:11-1": "學生不再被要求追加輕件搬運，已接班務的時間壓力緩和。",
+        "R3:student_a:4-3": "學生提出的停損與替代思路獲實際採用，對自身班務範圍有較清楚的選擇空間。",
+        "R4:student_a:3-2": "學生指出分段取用會打斷前後步驟，據此提出調整教材次序的具體建議，改善對教學銜接後果的判斷。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "34bdffd3d6b5d084a4253e86e725a221d75208f12e03bd5c9f7bd47d4866bb66",
+    "draftSha256": "31faf76fa3cc27c0fb35196dd843611967625b226d92bc53c257e6875016bb5b",
     "seedAssignmentVersion": 1
   }
 }

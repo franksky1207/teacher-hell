@@ -15,7 +15,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,63 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "fa7091b62a42acbdbf9756a2114fcb59bb09ea95a896652c8eb1d13d85abb89d",
+      "checkedAt": "2026-11-29T01:08:51.711Z",
+      "resultCausality": {
+        "R1": "兩人保留保密界線並短暫聊生活後各自下班；學生便條未被透露，導師仍花少量社交力氣。",
+        "R2": "同事按導師要求提供五分鐘無聲陪伴後各自離校；未談個案，離校時間略延後。",
+        "R3": "另約並完成非個案短午餐，保密及公私界線維持；兩人另外投入可控制的生活交流時間。",
+        "R4": "兩人確認工作及保密處理後提早各自離校，未增添不必要談話與個案查閱；同事重新表達自身疲累。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R2:staff_a:1-3": "同事理解導師疲憊時不需要被追問，願以短暫安靜陪伴取代連續提問。",
+        "R3:staff_a:5-2": "兩人另外約成不談個案的午餐，互說下班疲憊與點餐糗事，增加原有工作支持以外的私人熟悉感。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +241,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9e09083700de45589de78e8d3f610c11ee1d7c57e4a948d59927a8d2f76c18bc",
+    "draftSha256": "fa7091b62a42acbdbf9756a2114fcb59bb09ea95a896652c8eb1d13d85abb89d",
     "seedAssignmentVersion": 1
   }
 }

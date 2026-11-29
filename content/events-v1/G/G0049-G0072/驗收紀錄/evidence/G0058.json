@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,63 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "01a1b4b974c184942c7f68337dd8ab72f9d7365ad9c60ed0ed9c905677fccf9c",
+      "checkedAt": "2026-11-29T01:08:51.703Z",
+      "resultCausality": {
+        "R1": "本科核准合法非到場交件途徑後家庭改採線上完成，原到場備選不再使用；仍須遵守本科條件。",
+        "R2": "導師僅確認自身合法代收安排，科目交件是否認列未定；家庭暫停調整照顧替班。",
+        "R3": "導師追得明確回覆時間並轉告，實際交件安排仍待本科決定；導師延後個人工作。",
+        "R4": "備選表已撤回並改標確定與待定事項，家庭停止照舊表排程；本科認列仍待確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:3-2": "家長取得已確認的替代方法，能據此重新安排實際照顧時間。",
+        "R4:guardian_a:3-2": "家長有了可核對的已確認事項與待定項目，能避免無效的照顧排班。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +241,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3bb944c98f8151a73b7c261b33cec1af0e1685a67805e9a25d07511313c90858",
+    "draftSha256": "01a1b4b974c184942c7f68337dd8ab72f9d7365ad9c60ed0ed9c905677fccf9c",
     "seedAssignmentVersion": 1
   }
 }

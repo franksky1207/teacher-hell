@@ -15,7 +15,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -100,12 +100,65 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "09d68b7267708832ac5a6c8958da698cd096b405e12cf02f4dbc97b2726dab3f",
+      "checkedAt": "2026-11-29T01:08:51.710Z",
+      "resultCausality": {
+        "R1": "學生撤回交信且以不揭露內容的方式確認活動參與，展示少一份；任課教師更新記錄。",
+        "R2": "集中展示取消，改由學生選擇個別表達或不參與；感謝牆未完成，無強制交件。",
+        "R3": "未拆信封完整返還本人，學生保留是否寄出或公開的決定；導師未取得信件內容。",
+        "R4": "提供私人遞送選擇，學生決定暫不寄送並自行保存信件；導師與任課未取得內容。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-1": "學生親見導師遵守不公開作品的約定，對其保護界線的信任增加。",
+        "R2:student_a:2-2": "學生不再因公開展示與導師期待承受交信壓力，對是否參與的焦慮減少。",
+        "R3:student_a:5-1": "學生實際驗證導師沒有藉職權偷看內容，對其尊重保密意願增加信任。",
+        "R4:student_a:5-1": "學生見導師不催寄送、不查內容且保留私人遞送選擇，對其尊重個人界線增加信任。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -118,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "90feeb86d6570b6e664ccd454766bbc28d11dca48d725ada8020efc41d0cb868",
+    "draftSha256": "09d68b7267708832ac5a6c8958da698cd096b405e12cf02f4dbc97b2726dab3f",
     "seedAssignmentVersion": 1
   }
 }

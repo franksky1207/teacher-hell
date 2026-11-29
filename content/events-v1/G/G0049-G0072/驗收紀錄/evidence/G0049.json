@@ -15,7 +15,7 @@
     "G07",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,63 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "3747771f0d55bfcdb6c0e3ba9bceaef506d10adb1932ce52dd0d579e086db3be",
+      "checkedAt": "2026-11-29T01:08:51.694Z",
+      "resultCausality": {
+        "R1": "機器按時交還下一位預約者；當日安靜空間尚待確認，同事自行在現有環境先修改教案。",
+        "R2": "同事備品完成合法借用登記，既有預約不變；是否有人借用備品仍待後續意願。",
+        "R3": "同事同意後使用導師原有安靜座位，導師另覓工作處；座位僅本次讓用，不成為長期權利。",
+        "R4": "確認私人設備使用條件後同事自行搬設，公用設備正常輪替；新環境可用但需自行維護。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:8-3": "對照正式借用紀錄後不再把設備標籤視為可直接續借的依據。",
+        "R2:teacher_a:11-4": "主動提供可用備品並完成必要登記，擴充合法替代資源。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +241,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "53d384361d8228956deb1a6a67b6675d31c4150d7857b7a2aebbdd25e7fe302b",
+    "draftSha256": "3747771f0d55bfcdb6c0e3ba9bceaef506d10adb1932ce52dd0d579e086db3be",
     "seedAssignmentVersion": 1
   }
 }

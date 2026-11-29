@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,64 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "9744c1375c8ff5e6c569bba45e068bc82bb237d2ff5e418e3b70e3ef1b0d351f",
+      "checkedAt": "2026-11-29T01:08:51.709Z",
+      "resultCausality": {
+        "R1": "導師補上完整溝通，家長表達學習擔憂並願嘗試調整返家時的第一句話；自習退出權不變。",
+        "R2": "家長取得自習提供項目的正確資訊，開始與孩子比較留校及返家需求；安排仍依正式申請調整。",
+        "R3": "家庭自行協調每週試行共餐時段，保留孩子合法自習選擇；溝通仍在磨合。",
+        "R4": "家長與學生各自說明具體需求，尚未定下固定留校與共餐安排；導師未強制一方接受。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:5-4": "導師承認上次一句自願說得過於簡略並完整回應，家長對被草率打發的不滿減少。",
+        "R3:guardian_a:7-2": "家長透過先協商可行返家時段，減少照顧與餐食安排被臨時打亂的負擔。",
+        "R4:guardian_a:5-4": "導師分別聽完孩子與家長的實際需求，家長對原先只用一句話結束對話的不滿減少。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "41221ca0dee651758a78a6786301856c5e78f9c7c48704b68ed013acbcbcb060",
+    "draftSha256": "9744c1375c8ff5e6c569bba45e068bc82bb237d2ff5e418e3b70e3ef1b0d351f",
     "seedAssignmentVersion": 1
   }
 }

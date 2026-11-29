@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -172,12 +172,65 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "21e9cdd628b6826665f3f76f69b5e55f2e98d824a93967d11b09ce77ca5e5e01",
+      "checkedAt": "2026-11-29T01:08:51.705Z",
+      "resultCausality": {
+        "R1": "班會改用教室共同物件，學生重新主持不需購買的活動；個人玩具未被沒收，仍允許旁聽。",
+        "R2": "全班完成第二次無道具安靜練習，學生反應有趣與尷尬並存；未強迫每人表達或購買材料。",
+        "R3": "班級取得自願參與方式意見，未當節確定完整新玩法；學生主持者記下差異需求。",
+        "R4": "自願玩具活動完成後轉向無道具下一輪，熱鬧程度下降但避免持續要求自備物品。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "班會協助者以共同材料實際完成主持並調整原先需自備玩具的流程。",
+        "R2:student_a:6-2": "學生經歷不跟隨同儕流行玩具也能參與的活動，減少照他人方式準備的依賴。",
+        "R3:student_a:9-3": "學生主動蒐集全班不同參與方式並整理提議，實際承擔班會暖場規劃工作。",
+        "R4:student_a:9-3": "學生完成當輪主持並實際帶領不依賴個人玩具的轉換安排。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -190,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f62a11616e6a1741d0046965d3919ba84af2d9f1316f081b57f356a44ca34154",
+    "draftSha256": "21e9cdd628b6826665f3f76f69b5e55f2e98d824a93967d11b09ce77ca5e5e01",
     "seedAssignmentVersion": 1
   }
 }

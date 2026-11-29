@@ -15,7 +15,7 @@
     "G04",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -99,12 +99,63 @@
       }
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "passed",
+      "sourceVersion": "131f7a8862c3943425f1ff705abaa0d9c5e7d7da4c7f4a9071e8a7202b689aa4",
+      "checkedAt": "2026-11-29T01:08:51.701Z",
+      "resultCausality": {
+        "R1": "導師承接非醫療聯繫，專業照護與值勤仍由權責人員接續；職員獲短暫休息並完成交班。",
+        "R2": "目擊學生獲導師陪伴，導師原工作由他人接續；未提供未確認醫療訊息，也未追究學生驚嚇反應。",
+        "R3": "權責人員評估並安排下一節課的緩衝活動，課程進度調整；職員依流程回報，無擅自停課。",
+        "R4": "職員與導師整理具體疏導語及支援時機並交接值勤資訊；不要求目擊學生重演，也不取代安全處置。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:11-1": "職員將原先仍想獨自承擔的後續值勤正式交接，當下工作負擔減少。",
+        "R4:staff_a:1-3": "職員回想學生嚇住時的反應，主動改用能協助受驚者理解的個別引導說法。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
     },
     "stage3": {
       "status": "not_started",
@@ -117,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c15ac211c8a3c432541667f51d2a51fdf8e3142d7fc8ebbf0712d6b2f6add506",
+    "draftSha256": "131f7a8862c3943425f1ff705abaa0d9c5e7d7da4c7f4a9071e8a7202b689aa4",
     "seedAssignmentVersion": 1
   }
 }

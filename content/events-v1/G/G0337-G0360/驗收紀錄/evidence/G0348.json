@@ -93,12 +93,73 @@
       "reviewer": "Codex／當批選項顯示文字定向潤飾複核，原行動、代價及映射不變"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "未成立借用的剩餘材料已退回，原課程只使用核准部分，借用不算贈與。",
+        "R2": "同事同意有限借用，導師已親自試材並發現適用限制；學生工作未擴大。",
+        "R3": "少量自願試作在合規照看下進行，未使用全盒或擴大必做任務。",
+        "R4": "已核對實際使用量與時數，未形成後續借用承諾或班級所有權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-2": "同事看到未借出的部分確實歸還，對資源被耗盡的焦慮下降",
+        "R1:teacher_a:10-4": "同事實際協助核對已用份量與歸還方式，對導師協調合作提高",
+        "R1:teacher:3-4": "導師從私有借用與班級庫存的界線學會調整素材規劃",
+        "R2:teacher_a:2-2": "有限試材前已確認借用條件，同事對失控耗材的焦慮降低",
+        "R2:teacher_a:10-4": "同事實際提供有限試材與導師共同確認收返方式，協作提高",
+        "R2:teacher:3-4": "導師親自試材後修正新媒材適用情境，學習適應提高",
+        "R3:teacher_a:2-2": "同事確認有實際用量上限，對拖堂與耗材的擔憂緩解",
+        "R3:teacher_a:10-4": "同事自願協助限定試作材料核對，與導師協作增進",
+        "R3:teacher:3-4": "導師從小規模試作發現不同媒材的操作限制，適應能力提高",
+        "R4:teacher_a:2-2": "用量與借用期限被明確區分，同事對無限擴用的焦慮下降",
+        "R4:teacher_a:10-4": "同事實際共同核對材料紀錄並願另約需求，協作度提高",
+        "R4:teacher:3-4": "導師辨識展示與實用差異，調整未來教材設計的適應能力微增"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

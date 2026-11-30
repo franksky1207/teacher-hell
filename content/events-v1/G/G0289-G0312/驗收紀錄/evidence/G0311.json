@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已結束合法短時共同試機，雙方按原安全返程分開。",
+        "R2": "店家已提供一般退換與保固資訊，沒有發生私人交易或購買承諾。",
+        "R3": "已建議學生使用現有設備自由創作，未增派作業或進行購買。",
+        "R4": "導師已暫停本人私人購買並結束共同試看，學生無購買義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "學生確認現有設備仍可使用，對低預算被嫌棄的焦慮下降",
+        "R1:student_a:3-4": "學生依試拍結果重新調整購買念頭，面對新資訊的適應能力提高",
+        "R1:teacher:3-4": "導師在學生自主選擇後調整自己原本陪同比價的習慣，適應能力微增",
+        "R2:student_a:2-2": "學生理解交易條件不等於一定得買，對判斷被否定的擔憂減少",
+        "R2:student_a:3-4": "學生吸收退換資訊後調整原先衝動購買想法，適應能力提升",
+        "R2:teacher:3-4": "導師取得正常交易資訊並調整教學以外的消費判斷方式，適應微增",
+        "R3:student_a:2-2": "學生不再擔憂沒有新機就不能開始做作品，焦慮下降",
+        "R3:student_a:3-4": "學生願依現有設備條件調整拍攝方法，學習適應能力提升",
+        "R3:teacher:3-4": "導師將原先比價話題轉向現有設備的可行使用，對情境變化適應微增",
+        "R4:student_a:2-2": "學生得知老師消費不由自己負責，對低預算及責任的焦慮減少",
+        "R4:student_a:3-4": "學生願意以現有設備再試而不急著買，適應能力增加",
+        "R4:teacher:3-4": "導師重新評估私人需求而暫停購買，因應新情況的能力微增"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

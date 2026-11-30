@@ -92,12 +92,74 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "保留合法的既有整理成果，違規轉送已停止修正；教師當面更正自己未查清規定的指示。",
+        "R2": "本次完成現場違規處理與教師自我檢討，未來跟班尚未執行，學生不再被當成唯一法規把關者。",
+        "R3": "導師已蒐集值日生實際經驗並更正今日錯誤指示；需正式核准的程序尚未更動。",
+        "R4": "值日小組留下經教師核對的現行合規步驟，未經確認的新流程沒有被當成正式規範。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "學生實際保留已完成且合規的分區並協助核對",
+        "R1:student_a:12-4": "導師當面解釋錯誤指示，學生追問該已做決定的需求減少",
+        "R1:teacher:1-1": "導師承認並修正自己未先核對供餐規定的指示",
+        "R1:teacher:9-3": "導師實際完成當日合規收桌分工",
+        "R2:student_a:12-4": "學生明確要求下次不要只靠自己提醒查核收桌程序",
+        "R2:student_a:9-3": "學生提出可供導師下一次核對的工作細節",
+        "R2:teacher:1-1": "導師當場承認漏查規定並記下下一次親自跟流程的責任",
+        "R3:student_a:12-4": "學生聽見導師逐項解釋臨時改口原因後不再追問同一決定",
+        "R3:student_a:9-3": "學生實際說明餐桶位置與收桌次序供記錄",
+        "R3:teacher:9-3": "導師在午餐後完成值日意見蒐集及分項紀錄",
+        "R4:student_a:9-3": "學生實際整理並留下當日合規收桌步驟",
+        "R4:student_a:8-1": "學生肯定教師先查核再說明的工作方式",
+        "R4:teacher:9-3": "導師實際核對值日小組留下的收桌程序"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

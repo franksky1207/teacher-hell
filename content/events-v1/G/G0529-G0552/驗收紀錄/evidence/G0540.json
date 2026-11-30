@@ -167,12 +167,81 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師提出下次輪值換區安排；原值日生實際與新同學確認一項安全小步驟，未加時重掃。",
+        "R2": "教師收整閒置掃具、學生完成一項安全換手步驟；必要安全檢查照常，未延長掃除。",
+        "R3": "兩名學生完成有限安全換手練習，原值日責任與必要場地檢查不變。",
+        "R4": "教師完成新同學安全說明與陪同，原值日生完成自身剩餘工作；成人安全責任未轉嫁。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-1": "原值日生主動履行帶會新同學的承諾，重新說明安全步驟",
+        "R1:student_a:3-4": "學生從自己包辦改為讓新同學選小步接手，調整帶領方法",
+        "R1:student_a:9-3": "學生實際完成原輪值的安全分工說明，班務參與增加",
+        "R1:teacher:1-1": "導師保留原輪值安全責任並提出可核對的下次換區安排",
+        "R1:teacher:9-3": "導師實際確認本輪與下輪班級掃除分工，完成班務工作",
+        "R2:student_a:1-1": "原值日生履行要帶新同學試做的承諾，沒再自己全包",
+        "R2:student_a:3-4": "學生改用站旁提示而非搶回工具的方式帶領",
+        "R2:student_a:9-3": "學生實際帶同學完成本輪原掃除的小步分工",
+        "R2:teacher:1-1": "導師接下現場工具收整及必要安全檢查責任",
+        "R2:teacher:9-3": "導師實際整理閒置工具以支援合法班務分工",
+        "R3:student_a:1-1": "原值日生按承諾讓新同學真正完成一項步驟",
+        "R3:student_a:3-4": "學生從自己最快的做法轉為旁邊提醒並適應他人試作",
+        "R3:student_a:9-3": "學生在原值日時間帶領完成合法的一項分工",
+        "R3:teacher:1-1": "導師維持安全照看及原值日責任，不為練習漏掉必要檢查",
+        "R3:teacher:9-3": "導師安排並實際完成一次班務安全換手練習",
+        "R4:student_a:1-1": "原值日生完成自己尚未做完的原值日責任",
+        "R4:student_a:3-4": "學生接受暫由成人陪同、自己先回本職的調整，並提出下次再帶",
+        "R4:student_a:9-3": "學生確實完成剩餘值日分工而非滯留旁觀",
+        "R4:teacher:1-1": "導師親自履行新同學的安全說明與必要成人檢查責任",
+        "R4:teacher:9-3": "導師實際承接安全清掃教學與班務檢核工作"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +254,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "096575d1d6c9881b7a0194fc99d7f5a3d338e8aad9f62c365dca0927fc5d1f7c",
+    "draftSha256": "c410710c70505d86b9b92f40a027b73f15e4a1b9c091940fd027343fa94c6202",
     "seedAssignmentVersion": 1
   }
 }

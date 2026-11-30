@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "d6e57d31d848e43e0e2ba8eb26bd1bfd9cce6f5037ecded500ff4a96c8d019aa",
+      "checkedAt": "2026-11-30T04:34:33.553Z",
       "resultCausality": {
         "R1": "已向同事徵詢課內可行版本，原休息時段沒有追加練習。",
         "R2": "已挑出課內優先處理的錯誤類型，額外練習仍停止。",
@@ -134,32 +134,32 @@
           "key": "1,-1,-1,-1"
         },
         "R4": {
-          "stateProfileId": "G049",
+          "stateProfileId": "G030",
           "values": [
+            -1,
             1,
             -1,
-            0,
-            -2
+            -1
           ],
-          "key": "1,-1,0,-2"
+          "key": "-1,1,-1,-1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher_a:4-1": "同事重新聚焦在課內完成練習的明確成果追求",
-        "R1:teacher_a:7-4": "同事不再預期每天都要追加休息時段，日常安排穩定度提高",
         "R1:teacher:4-1": "導師開始追求不壓縮休息也能改善練習的教學成果",
         "R2:teacher_a:4-1": "同事將教學動機轉向解決具體共通錯誤",
-        "R2:teacher_a:7-4": "同事接受維持正常休息，原本不穩定加課預期稍減",
         "R2:teacher:4-1": "導師有明確的課內改善目標，成果追求增加",
-        "R3:teacher_a:7-4": "同事看到不必守門補題，日常午休安排稍趨穩定",
-        "R3:teacher_a:4-1": "同事轉而規劃課內補強，保留追求教學成果的動機",
         "R3:teacher:7-4": "導師按時完成必要用餐，個人生活節奏穩定度稍升",
         "R4:teacher_a:4-1": "同事仍想讓有需要的學生達成小型練習目標",
-        "R4:teacher_a:7-4": "同事接受不再依賴午休加題，日常安排穩定度提高",
-        "R4:teacher:4-1": "導師想找到兼顧自願與學習效果的可行課內方案，成果動機增加"
+        "R4:teacher:4-1": "導師想找到兼顧自願與學習效果的可行課內方案，成果動機增加",
+        "R1:teacher_a:12-2": "同事已不只旁觀習慣，提出可替換的課內例題並想親眼確認下次效果，對導師後續安排的關注微增；不將原定午休未變當生活穩定新增。",
+        "R2:teacher_a:12-2": "同事親自抄下兩題並要在下次觀察重複錯誤，對導師接續處理的關注更具體、微增；不是本人休息已被額外改動又恢復。",
+        "R4:teacher_a:12-2": "同事主動問是否備一份短題並記下版本，對導師下次自願安排的關注微增；不把未追加值班當生活節奏已改善。",
+        "R3:teacher_a:12-2": "同事在導師實際離開後不再守著等三分鐘後續、把題留課內，對當次門邊教學動態的持續關注可微緩；未說他已回去用餐或作息改變。",
+        "R3:teacher_a:10-1": "同事本已口頭支持停練，本次見導師真的離開用餐後，也決定把題留到課內，對不侵占休息這項具體處理的支持可微強化；不是維持原成果目標就再次加動機。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fffe91dc285634d34467a72be754cf91c2ef6e7f2a5d263a0b7bcc1be41df26f",
+    "draftSha256": "d6e57d31d848e43e0e2ba8eb26bd1bfd9cce6f5037ecded500ff4a96c8d019aa",
     "seedAssignmentVersion": 1
   }
 }

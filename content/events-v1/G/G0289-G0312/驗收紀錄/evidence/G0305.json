@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "4f52ab6f2a1b04947e15cf83d1e930b7a30b7e5a3afd23bfe74976c310b6c62e",
+      "checkedAt": "2026-11-30T04:34:33.556Z",
       "resultCausality": {
         "R1": "導師停止私下計分，任課教師依安全節奏主導基礎練習。",
         "R2": "已保留經任課教師核准的安全自願挑戰，未影響正式評量。",
@@ -178,14 +178,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G039",
+          "stateProfileId": "G024",
           "values": [
-            0,
             -1,
-            1,
-            -2
+            -1,
+            -1,
+            1
           ],
-          "key": "0,-1,1,-2"
+          "key": "-1,-1,-1,1"
         },
         "R2": {
           "stateProfileId": "G005",
@@ -198,42 +198,42 @@
           "key": "-2,-1,0,1"
         },
         "R3": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G009",
           "values": [
-            -1,
-            -1,
+            -2,
+            0,
             -1,
             1
           ],
-          "key": "-1,-1,-1,1"
+          "key": "-2,0,-1,1"
         },
         "R4": {
-          "stateProfileId": "G040",
+          "stateProfileId": "G030",
           "values": [
-            0,
+            -1,
             1,
-            -2,
+            -1,
             -1
           ],
-          "key": "0,1,-2,-1"
+          "key": "-1,1,-1,-1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher_a:2-2": "體育老師不再擔憂學生被過早排名嚇退，焦慮下降",
-        "R1:teacher_a:9-2": "本班在安全且非競勝的基礎練習中互相提醒，合作氣氛提升",
+        "R1:teacher_a:9-2": "體育老師依雙方確認的本節停計分安排，實際主帶基礎示範並與導師分站照看，對此具體協同安排的配合微增；不是全班合作氣氛。",
         "R1:teacher:2-2": "導師看到任課教師能穩定帶練，對練習失控的擔憂微減",
         "R2:teacher_a:2-2": "體育老師看到危險動作已排除，對當下風險焦慮略減",
-        "R2:teacher_a:9-2": "班上讓基礎組與挑戰組互不嘲笑，合作氣氛微增",
+        "R2:teacher_a:9-2": "體育老師核掉危險動作、與導師共同執行自願挑戰界線，對本次具體協同安排的配合微增；沒有結算同學互不嘲笑。",
         "R2:teacher:2-2": "導師仍擔心學生把自願挑戰當成競賽排名，對後續反應微感不安",
         "R3:teacher_a:2-2": "體育教師確認分組與照看條件後，對混亂風險焦慮減少",
-        "R3:teacher_a:9-2": "同學在分組練習中較願互相提醒，合作氣氛增加",
+        "R3:teacher_a:9-2": "體育老師確認人數與場地後自願主帶基礎組，實際配合此次與導師的分工，配合度微增；不是學生彼此提醒。",
         "R3:teacher:2-2": "導師看到安排有明確照看分工，對練習失控的擔憂下降",
         "R4:teacher_a:2-2": "任課教師看到學生按安全界線分流，對競勝壓力的擔憂減少",
-        "R4:teacher_a:9-2": "同學互相提醒暖身與動線，合作氣氛略升",
+        "R4:teacher_a:9-2": "體育老師在協同自選難度安排中落實必要暖身與分流，對本次具體安排的配合微增；未把學生選擇或導師調位借給本人。",
         "R4:teacher:2-2": "導師注意到有人高估能力，對選擇後續安全風險稍感擔憂"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3b392b0fc7a4e5fca1a4be793a23034973d782096c6832c6835d6296e887e404",
+    "draftSha256": "4f52ab6f2a1b04947e15cf83d1e930b7a30b7e5a3afd23bfe74976c310b6c62e",
     "seedAssignmentVersion": 1
   }
 }

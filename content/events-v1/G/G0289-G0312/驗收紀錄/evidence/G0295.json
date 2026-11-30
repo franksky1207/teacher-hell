@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "1b1fd29eb1b0cf76e25b48febbd2c939738be173fdef0f629aad4132a9205d84",
+      "checkedAt": "2026-11-30T04:34:33.549Z",
       "resultCausality": {
         "R1": "學生按自身選擇試做並比較推理，兩位教師依條件核對而非競勝。",
         "R2": "同事依原約帶一組，導師接續其他組；雙方交換可核對例題。",
@@ -198,14 +198,14 @@
           "key": "-1,0,-2,1"
         },
         "R3": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G005",
           "values": [
-            -1,
             -2,
             -1,
-            2
+            0,
+            1
           ],
-          "key": "-1,-2,-1,2"
+          "key": "-2,-1,0,1"
         },
         "R4": {
           "stateProfileId": "G030",
@@ -221,19 +221,19 @@
       "nonZeroDeltaReasons": {
         "R1:teacher_a:2-1": "同事看到解法可被公平核對，原先受否定的惱火下降",
         "R1:teacher_a:10-4": "同事開始和導師實際共同核對兩條解法，教職協作提高",
-        "R1:teacher:2-1": "導師由爭對錯轉向看步驟，本人當下的激動稍緩",
+        "R1:teacher:2-1": "教師面對自己先說錯、同事當面反駁的爭執壓力，轉以學生實作和具體理由核對後，對彼此爭輸贏的火氣可預期微緩；不將同事的怒氣直接記到本人。",
         "R2:teacher_a:4-1": "同事看到自己那組的學習缺口後更想把該解法教清楚",
         "R2:teacher_a:10-4": "雙方依既定分工交換例題，教職協作增加",
         "R2:teacher:4-1": "導師接手其他組時產生把不同解法整理清楚的教學成果動機",
-        "R3:teacher_a:2-1": "同事看到錯誤標示已撤且可自行決定署名，原被否定的怒氣微減",
+        "R3:teacher_a:2-1": "導師當場記下同事指出的缺項、接受未經同意不能發布署名，同事被迫替不完整稿背書的惱怒可稍緩；不重算開場已撤錯誤標示。",
         "R3:teacher_a:10-4": "同事願協助指出草案缺失，與導師協作程度微增",
         "R3:teacher:2-1": "導師被指出草稿仍不完整，當下的不甘與惱怒微增",
         "R4:teacher_a:4-1": "同事看到兩法各有適用限制，更想完善教學結果",
         "R4:teacher_a:10-4": "兩位教師實際共同整理限制，教職協作增強",
         "R4:teacher:4-1": "導師發現自身解法亦可改善，完成教材的成就動機微增"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "71b8ff7c5c8e8c7b5c1d23e16cd4a60430283663dd184dcc0fa97b3b726b2ba2",
+    "draftSha256": "1b1fd29eb1b0cf76e25b48febbd2c939738be173fdef0f629aad4132a9205d84",
     "seedAssignmentVersion": 1
   }
 }

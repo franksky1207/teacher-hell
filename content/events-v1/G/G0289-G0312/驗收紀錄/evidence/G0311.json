@@ -15,7 +15,7 @@
     "G05",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "55d61a25c2addafb6150b88fb21fae7550d17a50a39710ce4b6845c6576f7a53",
+      "checkedAt": "2026-11-30T04:34:33.559Z",
       "resultCausality": {
         "R1": "已結束合法短時共同試機，雙方按原安全返程分開。",
         "R2": "店家已提供一般退換與保固資訊，沒有發生私人交易或購買承諾。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G024",
           "values": [
-            1,
             -1,
             -1,
-            -1
+            -1,
+            1
           ],
-          "key": "1,-1,-1,-1"
+          "key": "-1,-1,-1,1"
         },
         "R2": {
           "stateProfileId": "G030",
@@ -134,23 +134,23 @@
           "key": "-2,1,0,-1"
         },
         "R4": {
-          "stateProfileId": "G039",
+          "stateProfileId": "G027",
           "values": [
-            0,
             -1,
-            1,
-            -2
+            0,
+            -2,
+            1
           ],
-          "key": "0,-1,1,-2"
+          "key": "-1,0,-2,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:2-2": "學生確認現有設備仍可使用，對低預算被嫌棄的焦慮下降",
         "R1:student_a:3-4": "學生依試拍結果重新調整購買念頭，面對新資訊的適應能力提高",
-        "R1:teacher:3-4": "導師在學生自主選擇後調整自己原本陪同比價的習慣，適應能力微增",
+        "R1:teacher:3-4": "導師由短時共同試機轉為各自按不同需要處理購買與返程，適應彼此決定不同的當次互動，應變微增；不虛構導師原有陪學生比價的習慣。",
         "R2:student_a:2-2": "學生理解交易條件不等於一定得買，對判斷被否定的擔憂減少",
         "R2:student_a:3-4": "學生吸收退換資訊後調整原先衝動購買想法，適應能力提升",
-        "R2:teacher:3-4": "導師取得正常交易資訊並調整教學以外的消費判斷方式，適應微增",
+        "R2:teacher:3-4": "導師聽店家一般退換保固條件，取得本次二手機評估的新資訊，學習適應微增；未宣稱已購買、退款或改好家庭預算。",
         "R3:student_a:2-2": "學生不再擔憂沒有新機就不能開始做作品，焦慮下降",
         "R3:student_a:3-4": "學生願依現有設備條件調整拍攝方法，學習適應能力提升",
         "R3:teacher:3-4": "導師將原先比價話題轉向現有設備的可行使用，對情境變化適應微增",
@@ -158,8 +158,8 @@
         "R4:student_a:3-4": "學生願意以現有設備再試而不急著買，適應能力增加",
         "R4:teacher:3-4": "導師重新評估私人需求而暫停購買，因應新情況的能力微增"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "70c11941a719f1001cc28b32081e7ebc304a8b034c44cc51d7f3764d8a591055",
+    "draftSha256": "55d61a25c2addafb6150b88fb21fae7550d17a50a39710ce4b6845c6576f7a53",
     "seedAssignmentVersion": 1
   }
 }

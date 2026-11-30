@@ -15,7 +15,7 @@
     "G01",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "f209e6bb6069d9e7cfeddb55dbf279220347ff3dcfd81885cfdd23b1c6bcc82c",
+      "checkedAt": "2026-11-30T04:35:56.534Z",
       "resultCausality": {
         "R1": "學生完成半段練習並使用約定停頓方式，完整練習尚未進行。",
         "R2": "導師已用本人稿短試並示範犯錯後重來，學生未被強迫跟進。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G027",
+          "stateProfileId": "G009",
           "values": [
-            -1,
-            0,
             -2,
+            0,
+            -1,
             1
           ],
-          "key": "-1,0,-2,1"
+          "key": "-2,0,-1,1"
         },
         "R2": {
           "stateProfileId": "G005",
@@ -124,14 +124,14 @@
           "key": "-2,-1,0,1"
         },
         "R3": {
-          "stateProfileId": "G029",
+          "stateProfileId": "G024",
           "values": [
             -1,
-            1,
-            -2,
-            0
+            -1,
+            -1,
+            1
           ],
-          "key": "-1,1,-2,0"
+          "key": "-1,-1,-1,1"
         },
         "R4": {
           "stateProfileId": "G013",
@@ -150,7 +150,7 @@
         "R1:teacher:2-2": "導師看到學生可自行停下復原，減少對其一旦出錯就崩潰的擔憂",
         "R2:student_a:8-3": "學生親見教師也會卡詞，較不再相信看過便穩的傳言",
         "R2:student_a:2-2": "學生確認出錯可停後，對未知後果的焦慮略降",
-        "R2:teacher:2-2": "導師完成本人示範後，對一出錯就無法示範的擔憂減少",
+        "R2:teacher:2-2": "導師本人坦言也怕卡詞，實際顛倒後能停下重來，對自己出錯就無法完成示範的焦慮可微緩；不是學生比較不怕就自動轉算本人。",
         "R3:student_a:2-2": "學生親身發現犯錯未造成原先擔心的嚴重後果",
         "R3:student_a:8-3": "學生不再把教師檢視當成免錯的可靠保證",
         "R3:teacher:2-2": "導師看到學生可在停頓後恢復演說，對練習失控的擔憂稍降",
@@ -158,8 +158,8 @@
         "R4:student_a:8-3": "學生看到同伴也不保證結果，減少採信傳聞的傾向",
         "R4:teacher:2-2": "導師因安排了同儕互試仍需留意是否形成互相依賴，對後續練習可能出現的新問題略感擔憂"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整核讀及受影響結果複核，含工程式收尾定向修正"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "62d18745440c6fc9312ec99f4c53d1acca9c76b4eb48114150aaa39f9a2a563f",
+    "draftSha256": "f209e6bb6069d9e7cfeddb55dbf279220347ff3dcfd81885cfdd23b1c6bcc82c",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "cf806eeb18230e916de270d342095fff16850e3d2e4f98192acfca7f911a5910",
+      "checkedAt": "2026-11-30T04:34:33.550Z",
       "resultCausality": {
         "R1": "各組制定並檢視課程目標，公開名次未恢復。",
         "R2": "學生指出新回饋欄位的困難，教師已定向調整一處，未恢復名次。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G032",
+          "stateProfileId": "G009",
           "values": [
-            -1,
-            2,
             -2,
-            -1
+            0,
+            -1,
+            1
           ],
-          "key": "-1,2,-2,-1"
+          "key": "-2,0,-1,1"
         },
         "R2": {
           "stateProfileId": "G030",
@@ -124,16 +124,6 @@
           "key": "-1,1,-1,-1"
         },
         "R3": {
-          "stateProfileId": "G016",
-          "values": [
-            -2,
-            2,
-            -2,
-            0
-          ],
-          "key": "-2,2,-2,0"
-        },
-        "R4": {
           "stateProfileId": "G014",
           "values": [
             -2,
@@ -142,24 +132,34 @@
             -1
           ],
           "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:4-1": "學生把想贏轉向達成可檢視的學習目標，成果動機增強",
-        "R1:student_a:9-2": "學生開始請組員互相說明解題理由，合作氣氛提高",
+        "R1:student_a:9-2": "學生實際依導師請各組訂目標的安排改寫一個可行目標、填完回饋紙，對當次安排的配合微增；不是同儕合作氣氛。",
         "R1:teacher:4-1": "導師看到可操作的目標設計，想繼續改善練習成果的動機上升",
         "R2:student_a:4-1": "學生用具體條件改善取代排名，成果追求稍增",
         "R2:student_a:2-4": "學生失去熟悉的名次刺激而短暫掃興，愉悅減少",
         "R2:teacher:4-1": "導師想把新回饋表修得真正可用，教學成果動機增加",
         "R3:student_a:4-1": "學生因有具體一題挑戰而更想把解法完成",
         "R3:student_a:2-4": "學生對自願比題期待感上升，當下愉悅增加",
-        "R3:teacher:4-1": "導師重新找到設計非排名練習的成果追求",
-        "R4:student_a:4-1": "學生仍以自己解題結果為競爭目標，成果動機微增",
-        "R4:student_a:9-2": "學生尊重同學不參加，與同儕互動合作氣氛略增",
+        "R3:teacher:4-1": "導師本人捨不得搶答快感、主動提出同限時一題的挑戰，想把該題做出的成果追求微增；不是邀請後就宣稱課程效果已提升。",
+        "R4:student_a:4-1": "學生練完主動圈出錯誤，競爭動機進一步落到弄清自己哪一步錯，對具體解題成果的追求微強化；不只把開場已想贏重算一次。",
+        "R4:student_a:9-2": "學生在導師規定自願、不能強拉別人的挑戰中，接受同學退出而完成本人練習，對具體安排的配合微增；9-2不是班級合作氣氛。",
         "R4:teacher:4-1": "導師看到練習能不靠公開排名進行，更願意完善課程設計"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "20e48f6bc32a468a82863dbf391b385a88eb57f12a224cfc137ab3ef542ecedf",
+    "draftSha256": "cf806eeb18230e916de270d342095fff16850e3d2e4f98192acfca7f911a5910",
     "seedAssignmentVersion": 1
   }
 }

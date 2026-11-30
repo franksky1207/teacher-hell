@@ -237,12 +237,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "個別自願練習規則已向組員重申，學生主動更正全組取消的誤傳；家庭證明未被要求。",
+        "R2": "短談尚未約成，學生保留個別參與決定並開始核對自身日程；未蒐集家庭照顧細節。",
+        "R3": "學生收回未填意願單且向同桌更正誤傳；是否參加仍待本人決定。",
+        "R4": "學生取得正式練習時間並更正自己先前傳錯的全組訊息；家庭協調與個人報名仍未完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生核對後改正自己先前採信的同桌傳言，未查證採信傾向降低。",
+        "R1:student_a:9-2": "學生接受各自參與的安排並向組員澄清，對教師安排的配合提高。",
+        "R1:teacher:8-3": "導師不再沿用未核實的同儕說法，依正式時段說明，盲目採信減少。",
+        "R2:student_a:8-3": "學生不再直接採信同桌的全組取消說法，轉為自行核對日程。",
+        "R2:student_a:4-2": "學生知道自己的練習安排可再確認，不需當場答覆，安全與可預期需求稍獲回應。",
+        "R2:teacher:8-3": "導師以已確認的正式時段而非傳言回應學生，資訊採信更審慎。",
+        "R3:student_a:8-3": "學生親自修正對全組取消的錯誤採信，盲目相信傳聞減少。",
+        "R3:student_a:9-2": "學生願意遵守個別回覆安排，不再替整組做決定，配合增加。",
+        "R3:teacher:8-3": "導師沒有以未證實的全組理由代為圓場，消息判斷更謹慎。",
+        "R4:student_a:8-3": "學生改以核實資料修正昨日誤傳，未查證採信減少。",
+        "R4:student_a:9-2": "學生表示會照規定自行選擇且不代同學回覆，配合安排增加。",
+        "R4:teacher:8-3": "導師僅提供正式可查的時段資訊，沒有沿用不實的取消消息。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已向班級釐清原分派與合理工作量，學生拒做的行為仍依既有規範處理，未強行加班。",
+        "R2": "導師已向主管反映並提出可核對的班務負荷，改善尚待決定；學生原拒做紀錄仍在。",
+        "R3": "導師實際完成當日上架並付出額外時間與勞力；拒做爭議另行處理。",
+        "R4": "導師已核對並調整可合法分派的現有工作，學生提供實際工作量資訊；超額任務不再逕行壓給學生。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "學生聽見導師公開核對三項工作量而不再被說成偷懶，怒氣稍緩",
+        "R1:student_a:8-4": "學生直接向班級說明拒做背後的實際工作量",
+        "R1:teacher:8-4": "導師親自向全班說清合理分工與責任",
+        "R1:teacher:9-3": "導師完成既有班務負荷查核與分派",
+        "R2:student_a:8-4": "學生當面說明自己不該被逼到只能在班群公開拒做",
+        "R2:student_a:2-1": "學生得知導師已向主管呈報過量工作，怒意稍減",
+        "R2:teacher:8-4": "導師實際向主管坦白班務過密而非報喜",
+        "R2:teacher:11-1": "導師仍須整理主管要求的已做與未做工作負荷",
+        "R3:student_a:8-4": "學生向導師說明自己反對的是未算工作量的分派",
+        "R3:student_a:2-1": "導師親自承擔急件後學生當下怒氣略降",
+        "R3:teacher:9-3": "導師親自完成急需書本上架",
+        "R3:teacher:11-1": "導師實際新增搬書勞力與後續處理責任",
+        "R4:student_a:8-4": "學生明確提供各任務時點及負荷資訊",
+        "R4:student_a:11-1": "導師改派超額事項後學生手上同時到期負荷實際減輕",
+        "R4:teacher:9-3": "導師逐項重新核查與合法分派現有班務",
+        "R4:teacher:8-4": "導師向學生清楚交代成人必須接手的部分"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

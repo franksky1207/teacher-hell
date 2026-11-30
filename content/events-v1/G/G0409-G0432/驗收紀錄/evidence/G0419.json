@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "同事實際修改明信片內容，但未確認署名與寄送，導師沒有代做決定。",
+        "R2": "導師自行購買並寫好一張私人明信片；同事原卡仍未完成寄送決定。",
+        "R3": "原明信片由同事保管且暫未寄出；是否署名及寄送由本人另行決定。",
+        "R4": "同事自行決定署名與地址，導師按同意範圍完成投郵；是否送達及回覆仍未知。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:10-4": "同事接受導師協助討論措辭並親自修改內容",
+        "R1:teacher_a:6-3": "同事主動拿回卡片重新決定聯絡方式",
+        "R1:teacher:6-3": "導師主動詢問同事是否想修最難啟齒的句子",
+        "R2:teacher_a:10-4": "同事與導師互相看見各自寫卡時的遲疑",
+        "R2:teacher_a:6-3": "同事原已主動邀請教師並繼續進行交流",
+        "R2:teacher:6-3": "導師另買自己的卡並自願與同事各寫各的",
+        "R3:teacher_a:10-4": "同事接受先不寄的協商方案且自己保管卡片",
+        "R3:teacher_a:2-3": "同事不必當晚強逼自己決定署名，緊繃疲倦稍緩",
+        "R3:teacher:6-3": "導師主動提出讓同事本人保留決定權的建議",
+        "R4:teacher_a:10-4": "同事自主確認地址和署名後接受代寄的有限合作",
+        "R4:teacher_a:6-3": "同事主動完成原不敢決定的寄件溝通",
+        "R4:teacher:6-3": "導師主動完成經同意範圍內的私人投郵協助"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

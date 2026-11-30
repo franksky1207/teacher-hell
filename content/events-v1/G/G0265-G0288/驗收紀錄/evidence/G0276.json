@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "1a0139168e5659b3eff5f1cd6bdb6eced578aac14a3d7815a4f2a8fd346e194a",
+      "checkedAt": "2026-11-30T03:34:55.515Z",
       "resultCausality": {
         "R1": "向主管核對原授課及追加工作範圍，尚待正式分配。",
         "R2": "已刪除可取消的非必要整理，原授課與必要行政仍依規進行。",
@@ -178,22 +178,24 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G038",
+          "stateProfileId": "G027",
           "values": [
-            0,
             -1,
+            0,
             -2,
             1
-          ]
+          ],
+          "key": "-1,0,-2,1"
         },
         "R2": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G024",
           "values": [
-            1,
             -1,
             -1,
-            -1
-          ]
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
         },
         "R3": {
           "stateProfileId": "G005",
@@ -202,7 +204,8 @@
             -1,
             0,
             1
-          ]
+          ],
+          "key": "-2,-1,0,1"
         },
         "R4": {
           "stateProfileId": "G013",
@@ -211,25 +214,26 @@
             1,
             -1,
             0
-          ]
+          ],
+          "key": "-2,1,-1,0"
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:3-3": "導師實際增加本次工作範圍核對負荷",
-        "R1:teacher_a:11-3": "同事將未正式承接的追加清單排除本人工作",
+        "R1:teacher:3-3": "導師實際把原半堂與追加清單逐項核對，完成能由本人執行的範圍整理，執行微增；工作量本身不是3-3。",
         "R1:teacher_a:5-1": "同事見導師守住原半堂分工而增加信任",
-        "R2:teacher:3-3": "導師實際減少本次非必要成果加工負荷",
-        "R2:teacher_a:11-3": "同事不再被要求代做可取消的展示加工",
+        "R2:teacher:3-3": "導師實際刪掉可自行取消的美化項、維持必要授課安排，將取捨落實，執行微增；未代主管取消正式責任。",
         "R2:teacher_a:5-1": "同事見導師實踐原分工而增加信任",
-        "R3:teacher:3-3": "導師增加本次正式調課協調工作",
-        "R3:teacher_a:11-3": "同事停止自行承接額外不確定的追加工作",
+        "R3:teacher:3-3": "導師完成向課務送出改時申請與原課務維持的交代，執行微增；沒有把申請當批准，也不把工作負荷當執行。",
         "R3:teacher_a:5-1": "同事因導師不擅自更改授課承諾而增加信任",
-        "R4:teacher:3-3": "導師親自增加向教務協調臨時工作負荷",
-        "R4:teacher_a:11-3": "同事不再被要求當場接下全部追加事項",
-        "R4:teacher_a:5-1": "同事因導師守住分工承諾而增加信任"
+        "R4:teacher:3-3": "導師實際將追加項與原約差異正式反映教務，完成本人可做的回報，執行微增；主管尚未同意調整工作。",
+        "R4:teacher_a:5-1": "同事因導師守住分工承諾而增加信任",
+        "R1:teacher_a:2-1": "同事原被追加清單激怒，本R看到導師實際維持原半堂約定、沒有把未答應項目塞給他，怒氣可微緩；他從未答應清單，不能記成撤回既有人力。",
+        "R2:teacher_a:2-1": "同事原被追加清單激怒，本R看到導師實際維持原半堂約定、沒有把未答應項目塞給他，怒氣可微緩；他從未答應清單，不能記成撤回既有人力。",
+        "R4:teacher_a:2-1": "同事原被追加清單激怒，本R看到導師實際維持原半堂約定、沒有把未答應項目塞給他，怒氣可微緩；他從未答應清單，不能記成撤回既有人力。",
+        "R3:teacher_a:3-3": "同事實際核對本人可用時段、收起尚未核准的通知並保留教材，將申請前能做的準備落實，執行微增；未核准改時、不虛增或撤回額外協助人力。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -242,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8a4655bdcbee4d854bce7a50c9afeb403bef8c4751d04f3f132be352999ac10e",
+    "draftSha256": "1a0139168e5659b3eff5f1cd6bdb6eced578aac14a3d7815a4f2a8fd346e194a",
     "seedAssignmentVersion": 1
   }
 }

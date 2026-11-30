@@ -14,7 +14,7 @@
   "plannedTags": [
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,9 +166,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "112be6dae5b76cf3e915152f3e0ed8b9e4ea1f3ea7994b4cddf3b30f3568fdad",
+      "checkedAt": "2026-11-30T03:34:55.504Z",
       "resultCausality": {
         "R1": "錯版已停用並由導師開始逐頁對照，合規新版仍待完成。",
         "R2": "雙方建立可執行的共編疑義提醒方式，當次錯版仍待修正。",
@@ -187,24 +187,24 @@
           "key": "-2,1,-1,0"
         },
         "R2": {
-          "stateProfileId": "G038",
+          "stateProfileId": "G027",
           "values": [
-            0,
             -1,
+            0,
             -2,
             1
           ],
-          "key": "0,-1,-2,1"
+          "key": "-1,0,-2,1"
         },
         "R3": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G030",
           "values": [
-            1,
             -1,
+            1,
             -1,
             -1
           ],
-          "key": "1,-1,-1,-1"
+          "key": "-1,1,-1,-1"
         },
         "R4": {
           "stateProfileId": "G005",
@@ -219,7 +219,7 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:11-1": "導師親自增加本輪錯頁對照工作負荷",
-        "R1:teacher_a:2-3": "同事停止繼續熬夜善後而減少疲勞",
+        "R1:teacher_a:2-3": "同事放下手中返工紙張，知道這輪不用自己繼續補印，當下強撐處理的疲累可小幅緩和；不宣稱已經睡過一晚或單以省時等同恢復。",
         "R1:teacher_a:6-4": "同事不再忍著不說問題而開始明確指出風險",
         "R2:teacher:6-4": "導師主動面對與同事間原先避開的錯誤責任問題",
         "R2:teacher_a:6-4": "同事開始具體標記疑義而減少迴避衝突",
@@ -231,8 +231,8 @@
         "R4:teacher_a:6-4": "同事因不再被迫代解釋而較敢直接提出疑問",
         "R4:teacher_a:8-2": "同事看到導師承擔核對責任而降低專業疑慮"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -245,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2b08059fa15dc3d27a9054dc85ca378f7d246c6d8ab1905470df2c0b01453738",
+    "draftSha256": "112be6dae5b76cf3e915152f3e0ed8b9e4ea1f3ea7994b4cddf3b30f3568fdad",
     "seedAssignmentVersion": 1
   }
 }

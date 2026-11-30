@@ -16,7 +16,7 @@
     "G03",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -168,24 +168,25 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "a339681991fc3b84fb20837c97a6ae8d0570246687709f51ef9574b0c859bd6d",
+      "checkedAt": "2026-11-30T03:34:55.519Z",
       "resultCausality": {
         "R1": "導師逐句核對原口號稿，爭議詞仍待更正且未開放重錄。",
         "R2": "本次公開傳播取消，必要內容查證與更正持續。",
-        "R3": "學生開始修改爭議詞，正式重錄與公開仍待核對同意。",
+        "R3": "導師已改掉辨識出的影射詞，學生參與核對與另提替代句；整稿查核、重錄與公開仍未核准。",
         "R4": "已告知合法自用版本的必要條件，尚未重錄或核准傳播。"
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G005",
           "values": [
-            -1,
             -2,
             -1,
-            2
-          ]
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
         },
         "R2": {
           "stateProfileId": "G029",
@@ -194,7 +195,8 @@
             1,
             -2,
             0
-          ]
+          ],
+          "key": "-1,1,-2,0"
         },
         "R3": {
           "stateProfileId": "G024",
@@ -203,7 +205,8 @@
             -1,
             -1,
             1
-          ]
+          ],
+          "key": "-1,-1,-1,1"
         },
         "R4": {
           "stateProfileId": "G010",
@@ -212,25 +215,26 @@
             0,
             1,
             -1
-          ]
+          ],
+          "key": "-2,0,1,-1"
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:4-1": "導師實際完成逐句核對作品內容的注意工作",
         "R1:student_a:10-2": "學生因教師已完整聽稿而降低反覆催問",
         "R1:student_a:9-3": "學生實際參與本次合規內容核對",
-        "R2:teacher:4-1": "導師依內容風險完成本次公開範圍處理",
         "R2:student_a:9-3": "學生配合撤回未核准的班級分享安排",
         "R2:student_a:10-2": "學生收到明確不公開決定而減少催問",
-        "R3:teacher:4-1": "導師引導實際修改不當影射內容",
         "R3:student_a:9-3": "學生參與合規修稿工作",
         "R3:student_a:10-2": "學生因知道待修具體項目而減少籠統催問",
-        "R4:teacher:4-1": "導師明確說明內容與授權條件",
         "R4:student_a:10-2": "學生因得到條件清單而減少無方向催問",
-        "R4:student_a:9-3": "學生開始參與依法確認作品使用範圍"
+        "R4:student_a:9-3": "學生開始參與依法確認作品使用範圍",
+        "R1:teacher:9-3": "導師親自逐句核對本班口號稿，完成這次班級錄製活動的內容處理，班務參與微增；不以完成核稿冒充成就動機。",
+        "R2:teacher:9-3": "導師實際取消本班口號的非必要傳播、保留必要查核材料，參與這次班級活動安排的處理微增；不是學生撤連結算到本人。",
+        "R3:teacher:9-3": "導師本人已修改本班口號中已辨識的影射詞並核對下一步錄製條件，班務參與微增；學生另提替代句屬學生自己的參與。",
+        "R4:teacher:9-3": "導師實際交代本班錄製作品可自用的內容與同意條件、維持設備關閉，參與班級活動使用範圍的協調微增；不當成授權已取得。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -243,7 +247,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e5be87d4fedf2587d133237029245bfe0137b75043be4fd338a7df1033882d2f",
+    "draftSha256": "a339681991fc3b84fb20837c97a6ae8d0570246687709f51ef9574b0c859bd6d",
     "seedAssignmentVersion": 1
   }
 }

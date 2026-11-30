@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "88dfacc964c61a0f37b0cd7167cd6a6f2ea427873d9e2960419dadaae83ca68d",
+      "checkedAt": "2026-11-30T03:34:55.520Z",
       "resultCausality": {
         "R1": "導師未試拍而另提自願觀展邀約，原約定須由雙方重新確認。",
         "R2": "同事自願完成一次安全示範，導師尚未履行本人試拍約定。",
@@ -109,7 +109,8 @@
             1,
             -2,
             0
-          ]
+          ],
+          "key": "-1,1,-2,0"
         },
         "R2": {
           "stateProfileId": "G024",
@@ -118,7 +119,8 @@
             -1,
             -1,
             1
-          ]
+          ],
+          "key": "-1,-1,-1,1"
         },
         "R3": {
           "stateProfileId": "G010",
@@ -127,22 +129,23 @@
             0,
             1,
             -1
-          ]
+          ],
+          "key": "-2,0,1,-1"
         },
         "R4": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G025",
           "values": [
             -1,
-            -2,
             -1,
-            2
-          ]
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:4-4": "導師直接說明今日不試拍而不再為迎合同事期待勉強答應",
         "R1:teacher_a:10-2": "同事因得知今天不試拍的確定狀態而減少催問",
-        "R1:teacher_a:4-4": "同事不再只等導師稱讚自己的零件選擇",
         "R2:teacher:4-4": "導師承認尚未學會而不假裝獲得同事認同",
         "R2:teacher_a:10-2": "同事獲得具體展示交流而稍減催問",
         "R2:teacher_a:4-4": "同事因能討論實際成像而不再只等待讚賞",
@@ -151,10 +154,11 @@
         "R3:teacher_a:4-4": "同事因期待導師肯定落空而略增認同依賴",
         "R4:teacher:4-4": "導師照實表達喜好而不為取得同事認同誇大成像效果",
         "R4:teacher_a:10-2": "同事因原約試拍完成而減少進度追問",
-        "R4:teacher_a:4-4": "同事轉向具體技術回饋而減少單求他人稱讚"
+        "R4:teacher_a:4-4": "同事轉向具體技術回饋而減少單求他人稱讚",
+        "R1:teacher_a:4-4": "同事聽到不試拍仍先問是否自己選的零件不好，並要求別再讓他等，對導師如何評價其眼光的在意暫更明顯；不是一句可考慮觀展就已不求肯定。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -167,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7660f4966085aa7da9d9e24ad1ef34808a00a55da7c41c7a27dfc17cfdf91b60",
+    "draftSha256": "88dfacc964c61a0f37b0cd7167cd6a6f2ea427873d9e2960419dadaae83ca68d",
     "seedAssignmentVersion": 1
   }
 }

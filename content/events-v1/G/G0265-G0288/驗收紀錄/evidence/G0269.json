@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,9 +165,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "0b477d1134a9548e711c7d34c5ffdeb2ef03142909dd3caec067e20c343805a5",
+      "checkedAt": "2026-11-30T03:34:55.507Z",
       "resultCausality": {
         "R1": "導師停止追求完美並保留本人補好的帽形，同事未被要求繼續代工。",
         "R2": "導師向原店詢問退換條件，未取得已核准退款或新材料。",
@@ -176,31 +176,34 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G014",
           "values": [
-            -1,
-            -1,
-            -1,
-            1
-          ]
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
         },
         "R2": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G027",
           "values": [
-            -2,
+            -1,
             0,
-            1,
-            -1
-          ]
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
         },
         "R3": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G025",
           "values": [
             -1,
-            -2,
             -1,
-            2
-          ]
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
         },
         "R4": {
           "stateProfileId": "G029",
@@ -209,29 +212,30 @@
             1,
             -2,
             0
-          ]
+          ],
+          "key": "-1,1,-2,0"
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:1-3": "導師依本人選擇停止無限返工而維持自主原則",
         "R1:teacher:2-4": "導師因接受略有瑕疵的私人手作而感到些許愉快",
         "R1:teacher_a:2-4": "同事因一起完成輕鬆手作而獲得愉悅",
         "R1:teacher_a:3-4": "同事在比較拆與留時增加對針織方法的靈活運用",
-        "R2:teacher:1-3": "導師依正常交易規範處理本人未使用餘線",
         "R2:teacher:3-4": "導師改採向店家合法詢問材料用途的不同解法",
         "R2:teacher_a:3-4": "同事嘗試以交易規定重新判斷材料安排",
         "R2:teacher_a:2-4": "同事因共同討論手作與店家條件而增添樂趣",
-        "R3:teacher:1-3": "導師依本人意願改做自有材料趣味作品",
         "R3:teacher:2-4": "導師因親手完成荒唐趣味作品而增加愉悅",
         "R3:teacher_a:2-4": "同事因共同嘲笑歪怪物而增加愉悅",
         "R3:teacher_a:3-4": "同事實際試用另一種收邊方法提供建議",
-        "R4:teacher:1-3": "導師按本人原則暫緩處分自有作品",
-        "R4:teacher:3-4": "導師選擇暫停並保留未來不同編織方式的空間",
+        "R4:teacher:3-4": "導師由急著決定拆改轉為保留材料、接受尚未想好的進度，調整自己面對不合用作品的處理方式，適應微增；不宣稱已學會新針法。",
         "R4:teacher_a:2-4": "同事因喜歡的繼續改作暫停而稍感掃興",
-        "R4:teacher_a:3-4": "同事接受由本人保留不同完工方法的選擇"
+        "R1:teacher:3-4": "導師實際嘗試局部補帽、接受不完全對稱的做法，學習適應微增；不把自己選擇怎麼修當成同理心。",
+        "R2:teacher:2-4": "得知拆封線還須核對包裝憑證、不能當場確定退換，原想立刻解決買錯線的期待暫落空，愉悅略減；不宣稱店家已拒絕或同意退貨。",
+        "R3:teacher:3-4": "導師實際用餘線試新用途並接受收邊提醒，學習適應略增；自主選擇並非同理碼。",
+        "R4:teacher:4-1": "導師明確暫停今晚把帽子做成的追求，收起材料待自己想清楚，當次成果追求暫緩；不是永久失去興趣或因守界線增加同理。",
+        "R4:teacher_a:1-3": "同事收住伸手改帽的動作，說不是明天就要戴，開始體諒導師尚未想好、不捨拆掉的心情，同理微增；沒有實作新技法，不加學習。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -244,7 +248,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "16b87103ba2e56767654b8fa1a2d364aa5f47881a555deab26d333dc1f3f22f7",
+    "draftSha256": "0b477d1134a9548e711c7d34c5ffdeb2ef03142909dd3caec067e20c343805a5",
     "seedAssignmentVersion": 1
   }
 }

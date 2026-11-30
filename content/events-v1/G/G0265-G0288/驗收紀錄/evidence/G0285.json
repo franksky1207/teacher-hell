@@ -15,7 +15,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "cf0c96e66778d9348249eaab6a5a6fca3a0299e17d58acf48ef7b85736b92d63",
+      "checkedAt": "2026-11-30T03:34:55.521Z",
       "resultCausality": {
         "R1": "現有志工承諾範圍已釐清，缺口正式回報且學生照護無中斷。",
         "R2": "家長依原承諾結束志工時段，未認領工作交校方處理。",
@@ -184,7 +184,8 @@
             -1,
             -1,
             1
-          ]
+          ],
+          "key": "-1,-1,-1,1"
         },
         "R2": {
           "stateProfileId": "G010",
@@ -193,16 +194,18 @@
             0,
             1,
             -1
-          ]
+          ],
+          "key": "-2,0,1,-1"
         },
         "R3": {
-          "stateProfileId": "G019",
+          "stateProfileId": "G005",
           "values": [
-            -1,
             -2,
             -1,
-            2
-          ]
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
         },
         "R4": {
           "stateProfileId": "G029",
@@ -211,25 +214,26 @@
             1,
             -2,
             0
-          ]
+          ],
+          "key": "-1,1,-2,0"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:11-1": "導師投入重新確認分工與回報缺口的工作",
         "R1:guardian_a:10-4": "家長按本人意願完成原承諾段落的協調",
-        "R1:guardian_a:11-1": "家長不再被要求承擔未成立的額外志工工作",
         "R2:teacher:11-1": "導師實際承接未認領事項的正式回報工作",
         "R2:guardian_a:10-4": "家長明確與導師確認原時段交接",
-        "R2:guardian_a:11-1": "家長免於原先被暗示須追加的工作負荷",
         "R3:teacher:11-1": "導師增加向誤傳者釐清與正式回報的處理工作",
         "R3:guardian_a:10-4": "家長與導師確認可接受的志工交接方式",
-        "R3:guardian_a:11-1": "家長降低被額外留任補位的工作負擔",
         "R4:teacher:11-1": "導師重新安排志工承諾與校內缺口的行政工作",
         "R4:guardian_a:10-4": "家長明確說明願協調的原志工段落",
-        "R4:guardian_a:11-1": "家長不再額外承接原未同意的工作"
+        "R1:guardian_a:2-2": "家長原焦慮自己須補上未認領缺口，本R確認原範圍、交接與離開均有效，焦慮可微緩；未答應額外工作不能先算新增負荷再扣回。",
+        "R2:guardian_a:2-2": "家長原焦慮自己須補上未認領缺口，本R確認原範圍、交接與離開均有效，焦慮可微緩；未答應額外工作不能先算新增負荷再扣回。",
+        "R3:guardian_a:2-2": "家長原焦慮自己須補上未認領缺口，本R確認原範圍、交接與離開均有效，焦慮可微緩；未答應額外工作不能先算新增負荷再扣回。",
+        "R4:guardian_a:2-2": "家長原焦慮自己須補上未認領缺口，本R確認原範圍、交接與離開均有效，焦慮可微緩；未答應額外工作不能先算新增負荷再扣回。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -242,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2846dc3fdb3378e657204fee8fb94ce1d34a78bb98fd31be564b38b21e54f45f",
+    "draftSha256": "cf0c96e66778d9348249eaab6a5a6fca3a0299e17d58acf48ef7b85736b92d63",
     "seedAssignmentVersion": 1
   }
 }

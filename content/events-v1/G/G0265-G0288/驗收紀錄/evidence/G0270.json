@@ -15,7 +15,7 @@
     "G03",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -238,9 +238,9 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "42cb6cdb84815b41d7c9a0efffa784276c6ec65b4aeb5f34ffe6bd67ff68f7e9",
+      "checkedAt": "2026-11-30T03:34:55.509Z",
       "resultCausality": {
         "R1": "班長得到私下支持，必要安全通報與權責查證不因保密要求停止。",
         "R2": "班上獲得不傳散未核實指控的提醒，個案仍由權責成人查證。",
@@ -249,13 +249,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G030",
           "values": [
+            -1,
             1,
             -1,
-            -1,
             -1
-          ]
+          ],
+          "key": "-1,1,-1,-1"
         },
         "R2": {
           "stateProfileId": "G005",
@@ -264,7 +265,8 @@
             -1,
             0,
             1
-          ]
+          ],
+          "key": "-2,-1,0,1"
         },
         "R3": {
           "stateProfileId": "G013",
@@ -273,16 +275,18 @@
             1,
             -1,
             0
-          ]
+          ],
+          "key": "-2,1,-1,0"
         },
         "R4": {
-          "stateProfileId": "G038",
+          "stateProfileId": "G027",
           "values": [
-            0,
             -1,
+            0,
             -2,
             1
-          ]
+          ],
+          "key": "-1,0,-2,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -299,8 +303,8 @@
         "R4:student_a:2-2": "班長因卸下傳話任務降低當下焦慮",
         "R4:student_a:5-1": "班長看到導師履行接手與保密約定而增加信任"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -313,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "13b073a7f2dff03239356a91e6ef5a0d7338ee3c4a5f59f557ebf1cf2db64759",
+    "draftSha256": "42cb6cdb84815b41d7c9a0efffa784276c6ec65b4aeb5f34ffe6bd67ff68f7e9",
     "seedAssignmentVersion": 1
   }
 }

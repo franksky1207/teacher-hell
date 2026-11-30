@@ -15,7 +15,7 @@
     "G02",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "91f63c5138b6cef47e85b5acc109b4211d3aabb7f93d2ddff335a5a3c6441e02",
+      "checkedAt": "2026-11-30T03:34:55.512Z",
       "resultCausality": {
         "R1": "學生選擇參與個人製作，布置依自願與班務安排重新分工。",
         "R2": "學生在同意範圍內提供餘布，共用材料不公開家庭來源。",
@@ -110,25 +110,28 @@
             1,
             -1,
             0
-          ]
+          ],
+          "key": "-2,1,-1,0"
         },
         "R2": {
-          "stateProfileId": "G038",
+          "stateProfileId": "G027",
           "values": [
-            0,
             -1,
+            0,
             -2,
             1
-          ]
+          ],
+          "key": "-1,0,-2,1"
         },
         "R3": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G025",
           "values": [
+            -1,
+            -1,
             1,
-            -1,
-            -1,
             -1
-          ]
+          ],
+          "key": "-1,-1,1,-1"
         },
         "R4": {
           "stateProfileId": "G005",
@@ -137,25 +140,26 @@
             -1,
             0,
             1
-          ]
+          ],
+          "key": "-2,-1,0,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:9-3": "導師實際協調本班活動與幹部分工",
         "R1:student_a:9-3": "學生本次以本人意願參與作品製作",
-        "R1:student_a:11-4": "學生自願提供本人合法可用的一部分材料",
         "R2:teacher:9-3": "導師完成合乎自願條件的班級材料協調",
         "R2:student_a:11-4": "學生實際提供合法自願分享的餘布資源",
         "R2:student_a:9-3": "學生親自參與共同材料分配安排",
         "R3:teacher:9-3": "導師以親身自願參與協助班級活動進行",
         "R3:student_a:9-3": "學生本次自主完成自己的布偶製作",
-        "R3:student_a:11-4": "學生選擇將部分原已同意的餘布供活動使用",
         "R4:teacher:9-3": "導師完成個人材料與班級活動需求分離安排",
         "R4:student_a:9-3": "學生按本人意願參與合法作品製作",
-        "R4:student_a:11-4": "學生本次保留原打算分享的部分材料而減少對班級資源提供"
+        "R4:student_a:11-4": "學生本次保留原打算分享的部分材料而減少對班級資源提供",
+        "R1:student_a:5-1": "教師在學生保留自用餘料、沒有供班使用時仍維持展示與不追加義務，這次承諾真正兌現，履約信任略增；不能將未交出的布記成資源提供。",
+        "R3:student_a:5-1": "教師在學生保留自用餘料、沒有供班使用時仍維持展示與不追加義務，這次承諾真正兌現，履約信任略增；不能將未交出的布記成資源提供。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -168,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3bc52bb9191acdd734b3581232c61dca43a64342afd5558a467454cff38269ab",
+    "draftSha256": "91f63c5138b6cef47e85b5acc109b4211d3aabb7f93d2ddff335a5a3c6441e02",
     "seedAssignmentVersion": 1
   }
 }

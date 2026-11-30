@@ -16,7 +16,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -168,9 +168,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "edfe0f8b094b88ed57d969c32c8cdd7dfcdee67218339a02f84fa8f1b765d70a",
+      "checkedAt": "2026-11-30T15:02:01.190Z",
       "resultCausality": {
         "R1": "正式直接回覆需求已提出、尚未送達；家長保留兩個可請假時段與孩子本人意願，未報名新增晚段。",
         "R2": "學生自行選擇暫不加練、正常課內支持維持；家長取消一項非必要接送預留，未代孩子勾表。",
@@ -221,24 +221,21 @@
       },
       "nonZeroDeltaReasons": {
         "R1:guardian_a:4-3": "家長重申家人與孩子要自己決定時段，不接受導師代勾",
-        "R1:guardian_a:7-2": "家長停止為未確認晚段預留額外請假，減少預排家庭負擔",
         "R1:guardian_a:12-3": "家長不再要求導師替家庭爭取或代訂某個新時段",
-        "R1:teacher:4-3": "導師自行維持不替家庭代填報名的決策界線",
-        "R2:guardian_a:4-3": "家長尊重孩子自己決定暫不加練，不再代做選擇",
+        "R1:teacher:4-3": "導師自行決定不再作家庭承諾的代傳者，主動選擇依權限由原窗口直接說明的工作方式，表達本人工作安排的自主；不把家長可選時段算給教師",
+        "R2:guardian_a:4-3": "家長自己取消已預留的一段非必要接送，留下原正式接送安排，親自重新決定能承擔的請假與家庭時段，表達本人自主；不是借孩子不加練的決定",
         "R2:guardian_a:7-2": "家長取消一段非必要加練接送請假安排，家庭負擔下降",
         "R2:guardian_a:8-1": "家長見導師保留學生正常課內找錯支持，對其教學專業肯定增加",
-        "R2:teacher:4-3": "導師自主決定只提供選擇及必要支持，不替學生勾選退出",
+        "R2:teacher:4-3": "導師在自己授課範圍維持以原課內找錯回饋接續，沒有讓窗口的額外加練安排取代本人正常支持方式，表達本人教學安排的自主；不以孩子自行退出計教師自主",
         "R3:guardian_a:4-3": "家長自行保留兩個可行時段，拒絕把決定權交由窗口代填",
-        "R3:guardian_a:7-2": "家長不再須配合未確認晚段臨時額外請假接送",
         "R3:guardian_a:12-3": "家長停止要求導師介入或代選具體晚段報名決策",
         "R3:teacher:4-3": "導師選擇拒絕不合法代勾，維持自己職責範圍內的自主判斷",
-        "R4:guardian_a:4-3": "家長讓孩子自行選擇在家練的範圍，不代排整晚",
-        "R4:guardian_a:7-2": "本次課外練習無須額外接送或請假，家長避免一項新增家庭安排",
+        "R4:guardian_a:4-3": "家長自行收起原想排滿的晚間表，選擇保留本人原家中與工作安排、不隨一張自願練習卡重新排全家時段，表達本人安排的自主；孩子選哪題另由孩子決定",
         "R4:guardian_a:8-1": "家長肯定導師提供不強制、可自行使用的學習材料",
         "R4:teacher:4-3": "導師自主維持自願短材料的界線，不因家長期待就改成必交"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B23 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed; G0546 excluded pending lawful resolution"
     },
     "stage3": {
       "status": "not_started",
@@ -251,7 +248,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7fb377112a9d99d416a8c6564da59b897a062d3a267006ae4573a7b871d945dc",
+    "draftSha256": "edfe0f8b094b88ed57d969c32c8cdd7dfcdee67218339a02f84fa8f1b765d70a",
     "seedAssignmentVersion": 1
   }
 }

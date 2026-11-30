@@ -14,7 +14,7 @@
   "plannedTags": [
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,9 +166,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "46ac635ebebb658cca7523da070e5ab23aada37af926dff3c64e41ef46c12cc7",
+      "checkedAt": "2026-11-30T15:02:01.183Z",
       "resultCausality": {
         "R1": "家長尚未交付或授權素材，表示可能提供無個資流程；本次出席承諾維持，後續不預填。",
         "R2": "未經同意的後續行事曆欄位已清除；家長本次承諾不變，後續人力缺口回歸正式承辦。",
@@ -220,23 +220,19 @@
       "nonZeroDeltaReasons": {
         "R1:guardian_a:1-1": "家長明確維持這一次自願出席的承諾，不隨詢問改變原責任",
         "R1:guardian_a:5-4": "家長看到導師沒有擅自索取照片或擴大出席，對教師不滿減少",
-        "R1:guardian_a:7-2": "家長確認本次素材詢問不增加強制到校，對後續家庭安排的額外壓力稍緩",
         "R1:teacher:1-1": "導師保留已確認本次參與與後續授權核對的責任",
         "R2:guardian_a:1-1": "家長明確表示本次仍依原允諾到場，維持履約責任",
         "R2:guardian_a:5-4": "家長看到後續預填已擦除，對導師擅自代表自己的不滿下降",
-        "R2:guardian_a:7-2": "後續額外到校負擔已從家長行事曆實際取消，家庭照料壓力減輕",
         "R2:teacher:1-1": "導師親自更正未授權的出席欄位並承接後續班務核對",
         "R3:guardian_a:1-1": "家長再次確認會履行本次到場承諾，未替未來加碼",
         "R3:guardian_a:5-4": "家長見導師讓孩子自己決定而非由家庭熱心代填，不滿減少",
-        "R3:guardian_a:7-2": "家長無須為孩子未確認的額外志工場次預先調整家庭照料",
         "R3:teacher:1-1": "導師實際分開核對家長與孩子各自的意願，承擔正確班務責任",
         "R4:guardian_a:1-1": "家長清楚確認本次出席時間並維持原承諾",
         "R4:guardian_a:5-4": "家長見導師不再將未來場次寫成已報名，對擅自代表的不滿減輕",
-        "R4:guardian_a:7-2": "未經同意的後續到校義務從名單取消，家庭安排負擔降低",
         "R4:teacher:1-1": "導師依實際承諾修正名單並負責向承辦回報後續缺額"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B23 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed; G0546 excluded pending lawful resolution"
     },
     "stage3": {
       "status": "not_started",
@@ -249,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9bd8f7505cd348e85f416ea26b08762322b9e9223b3f6515a3013205ad4a980b",
+    "draftSha256": "46ac635ebebb658cca7523da070e5ab23aada37af926dff3c64e41ef46c12cc7",
     "seedAssignmentVersion": 1
   }
 }

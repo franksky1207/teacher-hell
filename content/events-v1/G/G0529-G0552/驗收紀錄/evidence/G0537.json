@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,13 +167,13 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "dd1f243f62ec44c16f8d72bbbed6ab3bd7b5b2ccf937b29251d0872c9cb87530",
+      "checkedAt": "2026-11-30T15:02:01.173Z",
       "resultCausality": {
         "R1": "私人錄音設備已收回且未啟用；家長確認無學生錄音資料、未給予錄音同意。",
         "R2": "學生自願完成有限面對面練習、未錄音；家長自行收回原擬提供設備，未替孩子同意未來錄音。",
-        "R3": "課內已使用合法授權音檔並完成有限自願練習；未借私人錄音機或錄製學生聲音。",
+        "R3": "課內已使用合法授權音檔；學生提出有限自願跟練意願，未敘為已練完；未借私人錄音機或錄製學生聲音。",
         "R4": "導師完成一段自錄自聽、未公開；家長收回設備並接受孩子不錄音的意願。"
       },
       "state58Combination": {
@@ -223,25 +223,22 @@
         "R1:guardian_a:8-4": "家長主動向導師確認同意欄並傳達目前不錄音的決定",
         "R1:guardian_a:11-4": "家長已收回本次原擬提供的錄音設備，不再供課堂使用",
         "R1:teacher:8-4": "導師主動向家長與孩子說清本次完全不錄音且不產生檔案",
-        "R1:teacher:2-2": "導師確認私人設備未開啟、學生聲音未外流，當次隱私疑慮稍減",
-        "R2:guardian_a:2-2": "家長確認孩子不用留下可辨識聲音檔，對隱私外流的焦慮下降",
+        "R2:guardian_a:2-2": "家長親耳聽到原先怕開口的孩子自願念出有限內容，不必保存錄音也能接觸母語，對孩子不再願說母語的原有焦慮微緩；不臆稱家長原先最怕資料外流",
         "R2:guardian_a:8-4": "家長明確向導師告知將來仍須另詢孩子本人同意",
         "R2:guardian_a:11-4": "家長本次收回私人錄音機，不再提供課堂設備",
         "R2:teacher:8-4": "導師明示沒有錄音、只做自願當面練習的資訊",
-        "R2:teacher:2-2": "導師確認練習沒有可辨識音檔，對資料保存爭議的擔憂減少",
-        "R3:guardian_a:2-2": "家長確認本節使用已有授權素材，家庭聲音不用留檔，焦慮減少",
+        "R3:guardian_a:2-2": "家長聽見孩子主動詢問可否跟著合法音檔練一點，看到仍有自主接觸語言的意願，對孩子全然不願使用母語的焦慮微緩；不把詢問當已練完",
         "R3:guardian_a:8-4": "家長明確向導師傳達自己設備沒有孩子同意便不提供",
         "R3:guardian_a:11-4": "家長收回原擬借用設備，本次不作教學資源供應",
         "R3:teacher:8-4": "導師明確向學生說明音檔有授權且不錄本人",
-        "R3:teacher:7-3": "導師實際取得並使用校方已有的合法語音教學資源，當次可用資源增加",
-        "R4:guardian_a:2-2": "家長了解不需以自己設備留下孩子聲音，焦慮減輕",
+        "R4:guardian_a:2-2": "家長聽見孩子主動詢問能否先自己練而不說給別人聽，了解拒錄不等拒絕接觸語言，對原先孩子不再敢說母語的擔憂微緩",
         "R4:guardian_a:8-4": "家長主動說明未來設備使用需先有孩子本人的意願",
         "R4:guardian_a:11-4": "家長當次實際收回本擬提供的錄音設備",
         "R4:teacher:8-4": "導師清楚向家長與孩子告知私人試錄僅是本人自聽、不涉及學生",
         "R4:teacher:2-2": "導師親自重聽自己的錄音仍感不自在，對聲音表達的焦慮略增"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B23 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed; G0546 excluded pending lawful resolution"
     },
     "stage3": {
       "status": "not_started",
@@ -254,7 +251,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "af0008c5fae4ce4b24bc633db17c0ee9ef31c5bb8429314986fec0766eb02712",
+    "draftSha256": "dd1f243f62ec44c16f8d72bbbed6ab3bd7b5b2ccf937b29251d0872c9cb87530",
     "seedAssignmentVersion": 1
   }
 }

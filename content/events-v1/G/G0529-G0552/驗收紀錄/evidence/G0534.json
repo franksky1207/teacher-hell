@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,14 +93,14 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "12d553c2817b63c66f139e802ba3660f392fad57421e8626f69fb7e4932e2b84",
+      "checkedAt": "2026-11-30T15:02:01.170Z",
       "resultCausality": {
-        "R1": "導師完成自費私人粉筆小圖，不使用同事贈品；同事不新增課務資源投入，正式教材未改。",
+        "R1": "導師完成自費私人粉筆小圖，不使用同事贈品；同事在原可休息空檔實際坐下歇息，未新增供應，正式教材未改。",
         "R2": "同事同意將有限粉筆用於指定課段，導師完成保管與登記；未承諾後續持續提供。",
         "R3": "導師完成分段板書並放大一處文字；後排學生確認箭頭可讀，原學習目標保留。",
-        "R4": "同事未接受當日完整版面回饋邀約，僅自願提供一則提醒；導師自行完成部分版面修正。"
+        "R4": "同事未約成正式版面回饋，僅自願提供提醒及看過局部版面照後的一項可讀性回覆；導師自行完成部分版面修正，未要求代改。"
       },
       "state58Combination": {
         "R1": {
@@ -145,25 +145,21 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:2-3": "同事不必再配合導師額外堆色的板書試驗，得以正常休息",
+        "R1:teacher_a:2-3": "同事回辦公室後暫闔教案、在本人原可用空檔實際坐下休息，既有疲勞微緩；不以沒有新增供應推算疲勞下降",
         "R1:teacher_a:8-2": "同事見導師親自辨識彩色過密問題，對板書判斷的疑慮稍減",
-        "R1:teacher_a:11-4": "同事本次無須再提供私人粉筆作導師的額外試驗",
         "R1:teacher:2-3": "導師在私人空檔畫圖、擦改數次，當次耗神增加",
-        "R2:teacher_a:2-3": "同事不再需為原過密板書臨時補救，當次疲勞略緩",
         "R2:teacher_a:8-2": "同事看到導師將顏色限定於真正需要的課段，專業疑慮下降",
         "R2:teacher_a:11-4": "同事明確同意提供有限的一盒粉筆供指定合法課段使用",
         "R2:teacher:2-3": "導師實際增加保管登記及可讀性核查的工作，當次疲勞增加",
-        "R3:teacher_a:2-3": "同事不用為過密彩色板書反覆額外補講，減少當次協助疲勞",
         "R3:teacher_a:8-2": "同事實際看到導師調整後排可讀性，對其教學呈現疑慮下降",
-        "R3:teacher_a:11-4": "同事不用再拿出私人粉筆補救原板書，當次資源投入減少",
         "R3:teacher:2-3": "導師分段擦寫並多次確認接續，較原一板講法耗費心力",
-        "R4:teacher_a:2-3": "同事維持原休息及課務，沒有新增整段檢視工作，當次疲勞不再加重",
-        "R4:teacher_a:8-2": "同事看到導師自行從後排檢查並修正，對板書判斷疑慮稍降",
-        "R4:teacher_a:11-4": "同事未提供原想邀請的額外版面修改人力或材料",
-        "R4:teacher:2-3": "導師自己核對後排並重排版面，增加當次工作心力"
+        "R4:teacher_a:8-2": "同事實際看見導師回傳分段後的版面，肯定線條已能分開，對這一項呈現的專業疑慮微降；不是在未知情時代算改善",
+        "R4:teacher:2-3": "導師自己核對後排並重排版面，增加當次工作心力",
+        "R3:teacher_a:2-3": "原已疲憊的同事仍站在側邊看兩輪板書，辨認字太小並提出具體修正，額外觀察與回饋耗用本人心力，疲勞微增；不是未再補講就已恢復",
+        "R4:teacher_a:2-3": "同事完成原課務之外又看導師傳回的無學生資料版面照，提供一則有限可讀性回覆，多用本人心力，疲勞微增；未代改整份教案"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B23 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed; G0546 excluded pending lawful resolution"
     },
     "stage3": {
       "status": "not_started",
@@ -176,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e5cc36a82869aceffc44576d121b0fbc50caa00827698867370d28d253014e88",
+    "draftSha256": "12d553c2817b63c66f139e802ba3660f392fad57421e8626f69fb7e4932e2b84",
     "seedAssignmentVersion": 1
   }
 }

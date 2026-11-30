@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "24067afd3497f0b08edf273e4f5fa93bf01618e3d94131d445d3acddc55bbaa6",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師實際改為課內完成並保留學生原成果；學生不須靠家庭陪練才有正常學習機會。",
+        "R2": "教師實際調整課內分段回饋；學生保留原成果，新增的回饋由教師負責。",
+        "R3": "教師發出無個資教法交流邀請而未約成；學生原稿與家庭狀況未被轉述。",
+        "R4": "教師完成自有題獨立試作並辨識方法限制；學生原本成果保留，家庭差異未被公開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-2": "學生更願意向教師直接說明真實限制，情感親近增加",
+        "R1:student_a:8-2": "學生對教師先前將個別成功推及全班的專業判斷仍有質疑",
+        "R1:teacher:4-2": "教師釐清能在課內完成的實際作業目標",
+        "R2:student_a:5-2": "學生更能與教師直接談自己成功的真實條件",
+        "R2:student_a:8-2": "學生看見方法限制得到回應，對教學適用性的質疑減輕",
+        "R2:teacher:4-2": "教師從分段作答獲得較明確的學習判斷依據",
+        "R3:student_a:5-2": "學生更願向教師表達對家庭隱私的真實顧慮",
+        "R3:student_a:8-2": "學生對原方法能否普遍適用仍有具體疑問",
+        "R3:teacher:4-2": "教師承認原判斷證據不足，暫時降低對方法適用性的確定感",
+        "R4:student_a:5-2": "學生能坦然和教師談自身成功與限制，親近感增加",
+        "R4:student_a:8-2": "學生仍對教師原先用一例推全班的判斷提出疑問",
+        "R4:teacher:4-2": "教師親自試作後確認方法非普遍有效，原確定感降低"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a4d63344f14a5ddbfacea6bc625e1549321c00df3ad02004963eb8e473e7cc3a",
+    "draftSha256": "24067afd3497f0b08edf273e4f5fa93bf01618e3d94131d445d3acddc55bbaa6",
     "seedAssignmentVersion": 1
   }
 }

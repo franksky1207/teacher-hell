@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "作品在教室以授權照片介紹，現場無實地走看；職員仍按正式通行指示分流。",
+        "R2": "教師已搬移本人收件點至核准位置，原通行指示未改；職員恢復清楚分流。",
+        "R3": "未來人流建議已送承辦而未核准；職員提供兩時段壅塞紀錄，正式分流不變。",
+        "R4": "教師未發布私人抱怨，職員仍按正式指示引導人流；先前誤導示範需由導師澄清。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:2-1": "學生不再被引向爭議動線，使職員當下的怒意稍緩。",
+        "R1:staff_a:9-4": "職員主動提醒照片不等於開放路線，對誤用風險的安全警覺更具體。",
+        "R1:teacher:9-4": "導師把作品介紹與實地通行明確區分，落實不再私放行的安全界線。",
+        "R2:staff_a:2-1": "職員見教師親自撤離誤導人流的收件點，當下怒氣減輕。",
+        "R2:staff_a:9-4": "職員針對新來學生重新說明核准動線，安全提醒更明確。",
+        "R2:teacher:9-4": "導師實際移除誤導通行的因素，對場地安全風險的處置增加。",
+        "R3:staff_a:10-3": "職員從要求全面停止轉而願提供具體時段資料，協商彈性增加。",
+        "R3:staff_a:9-4": "職員指出兩段壅塞情形，對通行風險判斷更細緻。",
+        "R3:teacher:9-4": "導師在等待決議時仍遵守原分流並提出改善建議，安全處置增加。",
+        "R4:staff_a:2-1": "教師停止與職員爭辯，令職員當下怒氣略減。",
+        "R4:staff_a:10-3": "職員願意從對立轉為協助新到學生分流，協商彈性增加。",
+        "R4:teacher:2-1": "導師克制不發布抱怨，轉而現場澄清，當下憤怒反應減輕。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

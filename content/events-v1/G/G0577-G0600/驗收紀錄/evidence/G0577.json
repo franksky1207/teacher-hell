@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "d1b50d67110c147b8099abdbe2dc529180c43dccd91308367af2b89dbe7136c5",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師完成私人無個資模型；原教室不換位，學生重新區分已確認與待詢問的班務紙片。",
+        "R2": "本人課程改採原位交換題卡；學生實際協助合宜班務，未核准任何座位交換。",
+        "R3": "本輪換位結束；學生完成原位桌椅班務與錯誤傳話更正。",
+        "R4": "僅收自願紙面提案而未核准換位；學生實際區分提案與批准並完成有限班務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生不再採信未確認的轉述",
+        "R1:student_a:3-4": "學生修正紙片排列與確認方式",
+        "R1:teacher:3-4": "教師自己用紙模型試驗不同排列方法",
+        "R2:student_a:9-3": "學生實際協助本次題卡班務",
+        "R2:student_a:8-3": "學生改為當面確認交換意願",
+        "R2:teacher:9-3": "教師實際完成本次討論方式的班務調整",
+        "R3:student_a:8-3": "學生承認原傳聞不足以確認同意",
+        "R3:student_a:9-3": "學生實際完成原位班務整理",
+        "R3:teacher:9-3": "教師實際完成座位恢復與課堂交接",
+        "R4:student_a:8-3": "學生修正對未查證意願的採信",
+        "R4:student_a:9-3": "學生完成有限紙面提案班務",
+        "R4:teacher:9-3": "教師已實際限縮本輪班務作業"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7767329bd6a19d1251b13d32747bdf06b51e4ddcd12e1b20cf7133cd856ffa1f",
+    "draftSha256": "d1b50d67110c147b8099abdbe2dc529180c43dccd91308367af2b89dbe7136c5",
     "seedAssignmentVersion": 1
   }
 }

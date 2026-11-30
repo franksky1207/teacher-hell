@@ -14,7 +14,7 @@
   "plannedTags": [
     "G01"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,14 +92,14 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "c8d5cf993cc1e0eecceb4dba68fb89170c6372f925e145ae93d1e00240c32137",
+      "checkedAt": "2026-11-30T12:25:31.467Z",
       "resultCausality": {
         "R1": "已核對並歸還符合本輪規範的個人記號，學生繼續作答；未經核實的違規指控不成立。",
         "R2": "導師已在取得同意後自行試解另一例並發現原判讀偏差；未加派學生示範或改變既有規則。",
         "R3": "原稿已交還本人保管且不公開展示；導師依原規範說明工具使用條件，學生繼續練習。",
-        "R4": "全班改以同樣空白紙完成當輪練習，自備提示暫不使用；學生原稿未被認定作弊。"
+        "R4": "全班改用同樣空白紙繼續當輪練習，該生已完成第一步；自備提示暫不使用，原稿未被認定作弊，其餘步驟尚須繼續。"
       },
       "state58Combination": {
         "R1": {
@@ -148,7 +148,7 @@
         "R1:student_a:9-1": "學生看到規則依內容公平執行，對既定練習規範接受提高",
         "R1:teacher:3-4": "導師改採實際核對記號內容後判定可用範圍",
         "R2:student_a:2-1": "學生看到導師願意親自核對而非直接指責，怒意稍緩",
-        "R2:student_a:10-3": "學生願意接受老師依既有規則再核對提示使用，而非要求全盤接受其主張",
+        "R2:student_a:10-3": "學生明確接受本輪維持原規則、下次另核提示範圍的有限折衷，不是由教師告知就推定學生同意",
         "R2:teacher:3-4": "導師透過自己試解，實際修正對學生畫圖方法的理解",
         "R3:student_a:2-1": "原稿所有權獲尊重，學生情緒不再激烈",
         "R3:student_a:9-1": "學生接受按同一工具規範進行練習並繼續作答",
@@ -157,8 +157,8 @@
         "R4:student_a:9-1": "學生依公布的同一練習規則重新開始作答",
         "R4:teacher:3-4": "導師調整材料使用方式並使全班條件一致"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B20 independent semantic review (24 stories / 96 R; G0479 withheld)"
     },
     "stage3": {
       "status": "not_started",
@@ -171,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5149df812314f7ccfb9c4491acaa8862b46830101510fe871e70734393bac34b",
+    "draftSha256": "c8d5cf993cc1e0eecceb4dba68fb89170c6372f925e145ae93d1e00240c32137",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "262815c1eab329439975a36118ec63695f7155ce6b3e35c8524ae41d9476453b",
+      "checkedAt": "2026-11-30T12:25:31.455Z",
       "resultCausality": {
         "R1": "導師自行記錄並更正表揚依據；本輪不作獨立成績，學生仍保有實際推理成果。",
         "R2": "已逐位核對組員參與，保留獨立可證的推理；被提示污染的本輪排名不恢復。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G025",
+          "stateProfileId": "G009",
           "values": [
+            -2,
+            0,
             -1,
-            -1,
-            1,
-            -1
+            1
           ],
-          "key": "-1,-1,1,-1"
+          "key": "-2,0,-1,1"
         },
         "R2": {
           "stateProfileId": "G029",
@@ -162,8 +162,8 @@
         "R4:teacher:3-2": "導師區分可保留學習成果與應撤銷的排名",
         "R4:teacher:1-1": "導師實際撤銷不合公平前提的口頭排名"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B20 independent semantic review (24 stories / 96 R; G0479 withheld)"
     },
     "stage3": {
       "status": "not_started",
@@ -176,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fc9e775044300cc58e56f00825814cb7335f164b79d31d1b02b1fabb5cba386e",
+    "draftSha256": "262815c1eab329439975a36118ec63695f7155ce6b3e35c8524ae41d9476453b",
     "seedAssignmentVersion": 1
   }
 }

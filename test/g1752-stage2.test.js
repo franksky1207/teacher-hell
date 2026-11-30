@@ -953,3 +953,62 @@ test('G0479 user-authorized zero requires its exact scope and recorded consent; 
   assert.equal(state.state, 'invalid');
   assert.ok(state.errors.some(e => e.location.includes('state')));
 });
+
+test('G0546 user-authorized zero requires its exact scope and recorded consent; NPC and state limits remain enforced', async () => {
+  const folder = 'G0529-G0552';
+  const storyId = 'G0546';
+  const mdPath = join(process.cwd(), 'content/events-v1/G', folder, storyId + '.md');
+  const evPath = join(process.cwd(), 'content/events-v1/G', folder, '驗收紀錄/evidence', storyId + '.json');
+  const mdText = await readFile(mdPath, 'utf8');
+  const evidence = JSON.parse(await readFile(evPath, 'utf8'));
+  const assignment = { storyId, seedId: 'S0838', folder, codes: ['5-3', '7-2', '11-3', '12-4'] };
+  const validate = (md = mdText, ev = evidence, path = mdPath, expected = assignment) =>
+    validateG1752Stage2Story({ mdText: md, evidence: ev, filePath: path, expectedAssignment: expected });
+  const good = validate();
+  assert.ok(['stage2-ready-for-review', 'stage2-passed'].includes(good.state), JSON.stringify(good.errors));
+
+  const absent = structuredClone(evidence);
+  delete absent.stages.stage2.playerZeroException;
+  const rejected = validate(mdText, absent);
+  assert.equal(rejected.state, 'invalid');
+  assert.equal(rejected.errors.filter(e => e.location.endsWith('.delta_player_all_zero')).length, 4);
+
+  for (const change of [
+    e => { e.stages.stage2.playerZeroException.approvedBy = 'agent'; },
+    e => { delete e.stages.stage2.playerZeroException.authorizationRecord; },
+    e => { e.stages.stage2.playerZeroException.authorizationRecord = ' '; },
+    e => { e.stages.stage2.playerZeroException.code = '7-1'; },
+    e => { e.stages.stage2.playerZeroException.results = ['R1']; },
+    e => { e.stages.stage2.playerZeroException.reason = ''; },
+    e => { e.seedId = 'S0588'; },
+    e => { e.storyId = 'G0545'; },
+  ]) {
+    const ev = structuredClone(evidence);
+    change(ev);
+    const bad = validate(mdText, ev);
+    assert.equal(bad.state, 'invalid');
+    assert.ok(bad.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
+  }
+  const wrongFolder = validate(mdText, evidence, join(process.cwd(), 'content/events-v1/G/G0433-G0456/G0546.md'));
+  assert.equal(wrongFolder.state, 'invalid');
+  assert.ok(wrongFolder.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
+  const wrongCodes = validate(mdText.replace('5-3／7-2／11-3／12-4', '5-3／7-2／11-4／12-4'));
+  assert.equal(wrongCodes.state, 'invalid');
+  assert.ok(wrongCodes.errors.some(e => e.location === 'section3.codes'));
+  const changedAssignment = validate(mdText, evidence, mdPath, { ...assignment, codes: ['5-3', '7-2', '11-4', '12-4'] });
+  assert.equal(changedAssignment.state, 'invalid');
+  assert.ok(changedAssignment.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
+  const otherStory = validate(mdText, evidence, join(process.cwd(), 'content/events-v1/G', folder, 'G0545.md'), { ...assignment, storyId: 'G0545' });
+  assert.equal(otherStory.state, 'invalid');
+  assert.ok(otherStory.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
+
+  const invented = validate(mdText.replace('guardian_a:5-3:+1;guardian_a:7-2:-1;guardian_a:11-3:-1', 'guardian_a:5-3:+1;guardian_a:7-2:-1;guardian_a:11-3:-1;teacher:7-2:+1'));
+  assert.equal(invented.state, 'invalid');
+  assert.ok(invented.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
+  const npc = validate(mdText.replace('guardian_a:5-3:+1;guardian_a:7-2:-1;guardian_a:11-3:-1', 'guardian_a:5-3:+1'));
+  assert.equal(npc.state, 'invalid');
+  assert.ok(npc.errors.some(e => e.location.endsWith('.delta_npc_too_many_zeros')));
+  const state = validate(mdText.replace('-2,1,-1,0', '0,0,0,0'));
+  assert.equal(state.state, 'invalid');
+  assert.ok(state.errors.some(e => e.location.includes('state')));
+});

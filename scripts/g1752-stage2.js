@@ -231,7 +231,7 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
   }
 
   const s2Ev = evidence.stages?.stage2 ?? {};
-  // User-authorized, story-specific exceptions only: G0240, G0415 and G0479.
+  // User-authorized, story-specific exceptions only: G0240, G0415, G0479 and G0546.
   // These are NOT a general waiver of per-character nonzero limits.
   const zeroException = s2Ev.playerZeroException;
   const authorizedG0240Zero =
@@ -259,9 +259,18 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
     JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
     typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0 &&
     typeof zeroException?.authorizationRecord === 'string' && zeroException.authorizationRecord.trim().length > 0;
-  const authorizedPlayerZero = authorizedG0240Zero || authorizedG0415Zero || authorizedG0479Zero;
+  const authorizedG0546Zero =
+    storyId === 'G0546' && fileBase === 'G0546' && batchDir === 'G0529-G0552' &&
+    evidence.storyId === 'G0546' && evidence.seedId === 'S0838' &&
+    JSON.stringify(fourCodes) === JSON.stringify(['5-3', '7-2', '11-3', '12-4']) &&
+    zeroException?.type === 'user-approved-single-story-player-zero' &&
+    zeroException?.approvedBy === 'user' && zeroException?.code === '7-2' &&
+    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
+    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0 &&
+    typeof zeroException?.authorizationRecord === 'string' && zeroException.authorizationRecord.trim().length > 0;
+  const authorizedPlayerZero = authorizedG0240Zero || authorizedG0415Zero || authorizedG0479Zero || authorizedG0546Zero;
   if (zeroException != null && !authorizedPlayerZero) {
-    addErr('evidence.stage2.playerZeroException', '玩家全零例外僅限經使用者授權的G0240／S0359／7-1、G0415／S0588／7-2或G0479／S0693／7-2各自原四碼與R1～R4，其他事件不可套用');
+    addErr('evidence.stage2.playerZeroException', '玩家全零例外僅限經使用者授權的G0240／S0359／7-1、G0415／S0588／7-2、G0479／S0693／7-2或G0546／S0838／7-2各自原四碼與R1～R4，其他事件不可套用');
   }
   const exceptionZeroResults = [];
   const isPrebuild = evidence.status === 'prebuild-unstarted' && evidence.stages?.stage1?.status === 'not_started';

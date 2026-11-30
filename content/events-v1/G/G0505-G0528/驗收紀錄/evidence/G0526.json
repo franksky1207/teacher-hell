@@ -93,12 +93,75 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師明確區分私人座位與正式聯繫；同事主動更正原推測、停止代報私下行蹤，工作管道維持。",
+        "R2": "導師完成原私人閱讀且保留正式工作聯繫；同事停止當次聊天與私人行蹤推測。",
+        "R3": "導師在合法私人時間換位並完成半章閱讀；同事直接確認工作聯繫，未再公開推測私人行蹤。",
+        "R4": "雙方表示日後可自願另約私人聊天，但尚未約定日期；導師維持正常閱讀與工作聯繫。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:1-2": "同事停止未查證就替導師公告私人行蹤的衝動",
+        "R1:teacher_a:8-4": "同事親自向原群組說明推測已撤回並告知正確工作聯繫方式",
+        "R1:teacher:8-4": "導師主動向同事清楚傳達私人座位不代表出勤的界線",
+        "R2:teacher_a:5-2": "同事因導師直接拒絕今天聊天而感到當次親近感稍降",
+        "R2:teacher_a:1-2": "同事收住原想追問的私人話題，停止衝動聊天與猜測",
+        "R2:teacher:7-4": "導師實際讀完本來預定的一頁，私人休息安排未再被打斷",
+        "R3:teacher_a:1-2": "同事沒有立即替導師公告位置，先停下原來的衝動推測",
+        "R3:teacher_a:8-4": "同事主動直接確認正確工作聯繫方式，沒有代人發不實訊息",
+        "R3:teacher:7-4": "導師合法換位後持續完成私人閱讀，生活節奏恢復穩定",
+        "R3:teacher:8-4": "導師實際以訊息清楚回覆正式工作管道與私人行蹤的區別",
+        "R4:teacher_a:5-2": "同事接受雙方有空再約而感到友誼仍受重視，親近增加",
+        "R4:teacher_a:1-2": "同事停止每天未先問就靠近聊天的習慣，衝動打擾減少",
+        "R4:teacher:6-3": "導師主動提出未來可拒絕的私人聊天邀約，社交主動性增加",
+        "R4:teacher:7-4": "導師維持自己的私人閱讀時間，不再被每日固定聊天打亂"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "902f77dc2be271b1c462905ccaa92f2e0ceab920e67a61d99c803a09712487f1",
+    "draftSha256": "9b8c0076930b6d2ec2731d5c388ba60a57f02c734689122d5c995c8299a8efc4",
     "seedAssignmentVersion": 1
   }
 }

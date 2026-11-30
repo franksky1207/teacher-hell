@@ -15,7 +15,7 @@
     "G09",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "a0511a71b3c9647c068116bdfa7a57f6134b66de446dcd58a309a114ed870d9a",
+      "checkedAt": "2026-11-30T14:28:59.763Z",
       "resultCausality": {
         "R1": "私人相機已交還學生；原跟隨拍攝站位的同學退到安全範圍，正式照片需求仍待確認。",
         "R2": "全班完成一輪可拒絕的班務意願詢問；學生撤回集合指令，通道保持安全，未拍攝照片。",
@@ -146,21 +146,21 @@
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:9-4": "學生主動提醒其他同學不要跨越階差，實際保護校園安全",
-        "R1:student_a:6-1": "學生停止以自有相機指揮同學排成危險隊形，原跟隨其站位的影響減少",
         "R1:teacher:9-4": "導師停止借用私人器材並重申安全及肖像限制",
-        "R2:student_a:6-1": "學生自行撤回原先要求全班排隊的指令，對群體集合的影響下降",
+        "R2:student_a:6-1": "同儕明確指出先前跟站只是怕掉隊、不代表願拍，學生的原集合號召不再能代表全體意願，當次群體影響微降；不能僅以他撤回一句指令判值",
         "R2:student_a:9-4": "學生辨識排隊會擋通道並帶頭撤回，安全意識提高",
         "R2:teacher:6-1": "同學在導師說明個別同意後停止排隊並回安全位置，群體行為受其影響",
         "R2:teacher:9-4": "導師讓班務徵詢不阻礙通道，實際落實安全管理",
         "R3:student_a:9-4": "學生識別遠景反光中的肖像風險，停止分享且刪除可辨識副本",
-        "R3:student_a:6-1": "學生不再以自己的相機主導全班拍攝安排，降低原集合影響",
         "R3:teacher:9-4": "導師實際阻止未經確認的影像散布並要求核對可用條件",
         "R4:student_a:9-4": "學生主動辨識鏡頭中的地面接縫並提醒拍攝安全",
-        "R4:student_a:6-1": "學生放棄重新召集同學排危險隊形，降低原集合號召",
-        "R4:teacher:9-4": "導師拍照時重新確認動線及安全條件，沒有讓學生冒險入鏡"
+        "R4:teacher:9-4": "導師拍照時重新確認動線及安全條件，沒有讓學生冒險入鏡",
+        "R1:student_a:6-1": "原本想回去排隊的同學聽到學生提醒階差後，實際退回安全線，學生本人對群體的當次安全行動有影響；不用是否繼續拍照判斷影響正負",
+        "R4:student_a:6-1": "學生向想重排隊形的幾位同學說今天不用站過去，對方實際散開，顯示其本人提醒仍能帶動群體，而非影響下降",
+        "R3:student_a:5-2": "學生向導師坦承自己誤以為遠景不算辨識，接受提醒後自行刪副本，仍願協助替代構圖，對導師更願坦率互動，親近微增；不以不再主導推算影響下降"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B22 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed"
     },
     "stage3": {
       "status": "not_started",
@@ -173,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a4e8a0cffecb656285591eac1ad6da056bcedff9da5b92093d76b4816726317e",
+    "draftSha256": "a0511a71b3c9647c068116bdfa7a57f6134b66de446dcd58a309a114ed870d9a",
     "seedAssignmentVersion": 1
   }
 }

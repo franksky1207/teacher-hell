@@ -14,7 +14,7 @@
   "plannedTags": [
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,9 +166,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "d3ca9e917f0815aa5be0c63a6a18bd0b84c02f4eb4cee571bdddbe36569d00ea",
+      "checkedAt": "2026-11-30T14:28:59.741Z",
       "resultCausality": {
         "R1": "成人完成照明交接，學生依原動線離開；導師於合法休息時段補水梳洗，未轉嫁安全責任。",
         "R2": "全班完成一次紙面流程討論，成人交接紙補註兩處確認點；學生未承接安全巡查。",
@@ -177,14 +177,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G006",
+          "stateProfileId": "G049",
           "values": [
-            -2,
-            -1,
             1,
-            0
+            -1,
+            0,
+            -2
           ],
-          "key": "-2,-1,1,0"
+          "key": "1,-1,0,-2"
         },
         "R2": {
           "stateProfileId": "G028",
@@ -197,14 +197,14 @@
           "key": "-1,0,1,-2"
         },
         "R3": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G009",
           "values": [
             -2,
             0,
-            1,
-            -1
+            -1,
+            1
           ],
-          "key": "-2,0,1,-1"
+          "key": "-2,0,-1,1"
         },
         "R4": {
           "stateProfileId": "G025",
@@ -220,19 +220,19 @@
       "nonZeroDeltaReasons": {
         "R1:student_a:2-2": "學生得到接手成人對照明的明確答覆，原先怕漏人的焦慮下降",
         "R1:student_a:12-1": "學生不再要求值日生自行變更關燈程序，接受由成人交接處理",
-        "R1:teacher:2-2": "導師完成補水洗臉且確認必要成人接續，對自己漏顧的焦慮稍緩",
         "R2:student_a:2-2": "學生知道危險位置將交成人確認，不必自行留下查人，焦慮稍減",
         "R2:student_a:12-1": "學生明確要求未來把成人確認流程寫清楚，程序調整要求增加",
         "R2:teacher:9-3": "導師實際組織班務紙面討論，並完成成人交接紙註記",
         "R3:student_a:2-2": "設備方案尚未回覆，學生仍頻頻回看後排，對漏人的焦慮加重",
         "R3:student_a:12-1": "學生主動追問能否改為分區關燈，程序變更需求更具體",
-        "R3:teacher:4-2": "導師因實際照明盲點而提高對安全交接及設備處理的需求",
         "R4:student_a:2-2": "學生得到成人接手確認，停止擔心自己漏掉仍在場的人",
         "R4:student_a:12-1": "原想要求改關燈流程的學生見到成人清單正式接手，不再追求由自己修程序",
-        "R4:teacher:9-3": "導師已把逐區提醒轉交成人並完成這次班務交接紀錄"
+        "R4:teacher:9-3": "導師已把逐區提醒轉交成人並完成這次班務交接紀錄",
+        "R1:teacher:9-3": "導師實際確認接手成人並接續完成正常照明交接，完成當次班務；不是把學生放心轉計教師焦慮減輕",
+        "R3:teacher:9-3": "導師向場地管理者提出設備詢問並在原交接紀錄留下正式待回覆項目，完成本人班務追蹤；不把已有安全前提再計成新增保障需求"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B22 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed"
     },
     "stage3": {
       "status": "not_started",
@@ -245,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f55c0f23aa56106ce4005a148f5dd0065cd1fdaf63ef806e278c1b02c1dbc928",
+    "draftSha256": "d3ca9e917f0815aa5be0c63a6a18bd0b84c02f4eb4cee571bdddbe36569d00ea",
     "seedAssignmentVersion": 1
   }
 }

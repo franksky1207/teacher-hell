@@ -165,12 +165,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師完成拍攝資訊註記並保存原照片；是否重拍與沖印仍未決定。",
+        "R2": "雙方完成自願的光線比較並各記下一項拍攝觀察，沒有相互評分或聲稱照片已改清晰。",
+        "R3": "導師已向同事表明往後自行沖印、不再接受固定評論的私人界線；既有照片未更動。",
+        "R4": "導師完成保留原照的私人選擇，沒有承諾重拍或改變沖印方式。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-1": "同事看見導師保存拍攝註記後不再反覆責備失焦",
+        "R1:teacher_a:12-2": "同事仍注意導師每週光線變化及照片註記",
+        "R1:teacher:3-4": "導師不再急著重拍而改記時段與光線",
+        "R2:teacher_a:10-4": "同事自願各選一張並實際比較照片",
+        "R2:teacher_a:3-4": "同事由批評失焦改為辨認光線的不同保留價值",
+        "R2:teacher:3-4": "導師嘗試用光線比較取代只看清晰度",
+        "R3:teacher_a:2-1": "同事聽見界線而停止當面繼續責備",
+        "R3:teacher_a:12-2": "同事清楚注意到導師改成自行送洗的決定",
+        "R3:teacher:2-1": "導師說清不舒服而停止隱忍生氣接受評論",
+        "R4:teacher_a:3-4": "同事開始理解模糊照片也可能有留下的意義",
+        "R4:teacher_a:2-1": "同事不再堅持一定重拍清晰版才合格",
+        "R4:teacher:3-4": "導師將留存價值與是否重拍分開判斷"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

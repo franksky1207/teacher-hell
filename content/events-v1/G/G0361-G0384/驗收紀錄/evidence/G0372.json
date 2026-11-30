@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已提出成人校用護具合法試穿請求，尚未獲准；學生開始詢問正確佩戴。",
+        "R2": "學生在私下談後自行停止帶頭嘲笑，後續按任課教師安全要求；未強迫公開道歉。",
+        "R3": "學生自願依安全條件穿戴私有護具，不被要求展示；正式防護由任課者核定。",
+        "R4": "當日非必要危險摔法已結束並改回合法課程；學生沒有再動員同伴硬摔。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-1": "學生見導師不用他的私物且不把護膝嘲弄當示範，對其可靠性的信任增加",
+        "R1:student_a:6-1": "學生不再以嘲笑護膝動員同伴逞強，群體帶動程度下降",
+        "R1:teacher:9-4": "導師向任課者核成人護具佩戴與安全界線，校園安全注意增加",
+        "R2:student_a:5-1": "導師允許本人自選說明方式，學生信任增加",
+        "R2:student_a:6-1": "學生原帶頭嘲笑引發的同伴模仿已停止跟進，群體影響程度下降",
+        "R2:teacher:9-4": "導師辨識公開示範也可能加深嘲弄，安全處理更審慎",
+        "R3:student_a:5-1": "導師不公開其個人害怕的說法且保護私物，信任提高",
+        "R3:student_a:6-1": "學生不再為逞強帶動同伴不戴護具，原群體影響減少",
+        "R3:teacher:9-4": "導師確認自願私物不等於所有人不需一致安全防護，安全注意增加",
+        "R4:student_a:5-1": "學生看到教師不以嘲弄加壓且仍有正常課程，對導師信任提升",
+        "R4:student_a:6-1": "學生未再鼓動同學挑戰不安全摔法，群體影響微降",
+        "R4:teacher:9-4": "導師與任課者再次核對高風險動作與正常課程的界線，安全注意提升"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

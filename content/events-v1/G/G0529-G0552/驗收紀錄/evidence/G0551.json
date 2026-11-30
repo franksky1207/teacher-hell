@@ -93,12 +93,81 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成私人自用紙模型，不使用工作區；學生向同學指出不得跨線的安全限制。",
+        "R2": "授權影片已用於課內說明；學生確認安全距離並提醒同儕，實體操作仍由有權成人管制。",
+        "R3": "合格成人示範邀請尚未獲接受、觀看位置未核定；學生繪出兩個擬觀察重點並遵守安全線。",
+        "R4": "安全試作區申請已提出但未核准；學生改以紙面模型構想並指出工具搬動風險，未操作設備。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生不再看懂就急著進操作區，收住冒進衝動",
+        "R1:student_a:3-2": "學生明確區分紙面理解與實際操作授權，判斷改善",
+        "R1:student_a:9-4": "學生主動提醒同儕遵守工具作業安全界線",
+        "R1:teacher:3-2": "導師親自試做模型後認清紙上示範與工作區操作不同",
+        "R1:teacher:9-4": "導師限定私人安全材料與位置，維持不擅用危險作業區的做法",
+        "R2:student_a:1-2": "學生停止因影片看來容易就急著進區試做",
+        "R2:student_a:3-2": "學生透過停格辨識工具安全距離，實際判斷更清楚",
+        "R2:student_a:9-4": "學生向旁人指出原作業區界線與不可模仿的行動",
+        "R2:teacher:3-2": "導師用影片停格核對安全關鍵步驟而非只講結果",
+        "R2:teacher:9-4": "導師維持未經授權不得進工作區的安全限制",
+        "R3:student_a:1-2": "學生不再立刻衝向工作區要求試做，等候正式答覆",
+        "R3:student_a:3-2": "學生區分邀請與授權並整理兩項觀察條件，判斷更成熟",
+        "R3:student_a:9-4": "學生提醒旁人機具仍運轉而不得靠近",
+        "R3:teacher:3-2": "導師按成人實際回覆判定示範尚未成立，不將邀請當完成",
+        "R3:teacher:9-4": "導師沒有在觀看位置未核准前帶學生靠近工作區",
+        "R4:student_a:1-2": "學生停止直接跨線試作的衝動，改以紙面方案等待",
+        "R4:student_a:3-2": "學生能區分場地核准、工具資格及原作業區權限",
+        "R4:student_a:9-4": "學生主動指出入口搬動工具仍有安全風險",
+        "R4:teacher:3-2": "導師按正式申請區分場地與工具使用的不同授權",
+        "R4:teacher:9-4": "導師完成安全條件說明且未在核准前帶人進場"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +180,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "68417d8fcacdbd8ff70de1bcb954feaed29296b1510c4931485b05e54213ca87",
+    "draftSha256": "009fcc87cc51af7fa68dbf7c922290ba017a53afac596a729e5b03e3664c3bc1",
     "seedAssignmentVersion": 1
   }
 }

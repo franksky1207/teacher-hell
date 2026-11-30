@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願只示範文字記號，私人試讀音檔全程未播放；同桌完成筆記練習，示範已依約結束。",
+        "R2": "導師已在私人時間自錄並自聽一次合法文本；課內仍未播放學生試讀，學生自願改以文字記號協助同學。",
+        "R3": "導師已用新寫空白範例完成必要教學並讓學生休息；私人錄音沒有播放，學生不再擔任示範。",
+        "R4": "私人錄音機已由學生帶回保管，課內不再列為必要設備；音檔未播放，必要資料保護確認完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-1": "學生親見導師守住不播放試讀的承諾，對隱私處理更信任",
+        "R1:student_a:11-3": "學生實際投入時間教同桌標註停頓與重音的記號",
+        "R1:teacher:2-3": "導師額外全程看顧示範並確認設備停止，身心疲累略增",
+        "R2:student_a:5-1": "學生見導師仍未公開其試讀音檔且提供其他練習方法，信任增加",
+        "R2:student_a:11-3": "學生自願替同桌標出停頓位置，實際提供人力協助",
+        "R2:teacher:2-3": "導師私人時間重錄並反覆聽自己的聲音，額外增加疲勞",
+        "R3:student_a:2-3": "學生停止在疲勞下繼續示範，可在當節休息，疲累稍緩",
+        "R3:student_a:5-1": "學生見導師未利用私人設備與音檔，信任提高",
+        "R3:teacher:2-3": "導師另寫空白範例並親自完成該桌示範，增加自身疲勞",
+        "R4:student_a:2-3": "學生不再須在疲倦時兼顧私人機器及試讀授權，當下疲勞緩解",
+        "R4:student_a:5-1": "學生見導師尊重私人器材使用權，對處理方式更信任",
+        "R4:teacher:2-3": "導師結束非必要的私人器材看管與額外檢查負擔，疲倦稍緩"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c06fd4596d0e24c8ef15a7941e8e97bcf63615e0efad33c8dea31142c154cce7",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

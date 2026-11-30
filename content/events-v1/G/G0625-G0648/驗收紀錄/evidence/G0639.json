@@ -237,12 +237,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "日後答疑尚未約成，學生當下自主處理一題並保留五分鐘；未安排額外作業。",
+        "R2": "教師遵守五分鐘及三句回應限制，學生自行修正一處步驟；完整解題能力未作保證。",
+        "R3": "教師提供一份不需繳交的參考例；學生選擇先處理原題，沒有新增必做量。",
+        "R4": "教師完成單一步驟回饋並準時停止，學生修正一處符號；其餘題目未在本次處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-3": "學生明確自主選擇目前只處理一題，個人決定需求更有表達。",
+        "R1:student_a:11-2": "學生實際保留五分鐘供自己安排，時間餘裕增加。",
+        "R1:teacher:4-3": "導師沒有堅持由自己主導這五分鐘的講解，控制自主安排的需求降低。",
+        "R2:student_a:4-3": "學生成功掌握自己決定的提問節奏，自主需求表達增加。",
+        "R2:student_a:11-2": "答疑依約結束，學生未失去額外休息時間。",
+        "R2:teacher:4-3": "導師主動壓下完整講解的欲望，降低自己的主導需求。",
+        "R3:student_a:4-3": "學生自行決定不先讀教師例子，自主選擇更加明確。",
+        "R3:student_a:11-2": "例子未形成額外作業，原本可自由運用的時間得以保留。",
+        "R3:teacher:4-3": "導師不要求照自己的例題順序進行，降低個人對練習的主導要求。",
+        "R4:student_a:4-3": "學生自主選定要檢查的步驟並決定停止時間，自主需求表達增加。",
+        "R4:student_a:11-2": "答疑沒有占去學生預定的其餘空檔，時間餘裕得以維持。",
+        "R4:teacher:4-3": "導師接受只回饋一步而不接管整題，主導需求下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

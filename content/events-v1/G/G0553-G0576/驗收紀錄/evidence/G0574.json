@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師私下分享本人舊稱呼並完成必要更正；學生自行在群組重申正式稱呼並追問教師失當。",
+        "R2": "學生自願完成紙上虛構判讀練習且更正原群訊息，未實際散布假消息。",
+        "R3": "正常課堂使用虛構文本；學生撤回不當訊息並補正式稱呼，未指認受影響者。",
+        "R4": "新主持由自願者接下有限分工，導師仍巡看；舊綽號已由學生更正。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-4": "學生主動在班群補傳正式稱呼，資訊傳達朝正確內容改善",
+        "R1:student_a:12-4": "學生持續要求導師解釋為何跟著喊不當稱呼，問責要求更明確",
+        "R1:teacher:2-4": "導師說出自己的舊糗事後確實笑了，私人交流使本人愉悅感增加",
+        "R2:student_a:8-4": "學生自行標示虛構內容及更正原群訊息，資訊傳達主動性提高",
+        "R2:student_a:12-4": "學生明確要求教師與自己都應說明使用錯誤稱呼的責任，問責意識增加",
+        "R2:teacher:8-4": "導師實際向班上主動說明練習與真人事件的界線，並更正不當資訊，傳達主動性提升",
+        "R3:student_a:8-4": "學生實際撤回舊訊息並更正稱呼，資訊傳達更負責",
+        "R3:student_a:12-4": "學生指出教師照喊綽號也須負責的問題仍未消失，問責要求更明確",
+        "R3:teacher:8-4": "導師主動說明即使換字仍可能指認真人的資訊風險，清楚傳達限制",
+        "R4:student_a:8-4": "學生自行對同組及班群更正不當稱呼，傳達主動性提升",
+        "R4:student_a:12-4": "學生要求教師就先前公開照喊提出說明，問責要求增加",
+        "R4:teacher:8-4": "導師在班務巡看時再次主動交代自己的用詞責任，資訊傳達更充分"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "83eceeadd79bbf286d58052f04e8c144eaf8dd5675a5340332eed89ae358d84a",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

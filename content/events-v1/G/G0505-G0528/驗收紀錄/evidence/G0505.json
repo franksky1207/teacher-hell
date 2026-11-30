@@ -238,12 +238,70 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "孩子當面指出一題需要協助；家長依實際難度重分練習，其他科期限與家庭拆店工作未改。",
+        "R2": "家長未接受原短談時段，已選定優先討論的英文科目；未約成會談，家庭清店負擔仍在。",
+        "R3": "家長自行留下已確認的支持聯絡方式，尚未申請或使用服務；家長不再要求公開家務說明。",
+        "R4": "主管尚未安排陪談人員；家長同意先確認有限議題、未承諾接受任何支援，導師須追蹤安排。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-2": "家長親眼見孩子自行圈出具體難題，對全面落後的焦慮稍減，但仍有未交作業",
+        "R1:guardian_a:4-4": "家長停止代孩子回答並讓本人提出需求，對導師替自己證明有管教的依賴略降",
+        "R2:guardian_a:2-2": "家長把對所有課業的擔憂限縮到最急迫的一科，短談未成仍降低部分不確定感",
+        "R2:guardian_a:7-2": "家長明說原時段須搬冰箱且無法抽身，家庭拆店的當週實際安排更吃緊",
+        "R2:guardian_a:12-4": "家長將原先對全科處理的追問收斂為單一具體問題，對導師當次解釋的要求降低",
+        "R3:guardian_a:12-4": "家長收回要求導師向全班詳述家庭情況的追問，當次問責要求降低",
+        "R3:guardian_a:4-4": "家長決定自行與孩子討論要不要使用窗口，不再要求導師替家庭作全部選擇",
+        "R4:guardian_a:2-2": "家長確認陪談只談必要出勤與學習，對被公開歸罪的焦慮略降",
+        "R4:guardian_a:12-4": "家長明確要求主管人選及談話範圍先講清楚，對程序解釋的追問增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +314,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e7e0c66541ca0702e8e18ae4c9c888aca5e863d993b55f25598f074b8903e044",
+    "draftSha256": "da411ef749659cefdee2ef08103d89b28efa3dcfa0a1ea59362c3f730ef68557",
     "seedAssignmentVersion": 1
   }
 }

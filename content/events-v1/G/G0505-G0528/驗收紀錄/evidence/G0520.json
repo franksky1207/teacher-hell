@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "正式借用申請已送交承辦但未核准；班長主動更正傳言並回原定班務。",
+        "R2": "導師私人單人遊戲已試玩並過關；班長對同學更正原借用狀態，無正式核准或新借用。",
+        "R3": "部分學生表示興趣、部分拒絕；導師依實際意願整理班務資訊，場地與時間尚未確認、桌遊未借出。",
+        "R4": "導師收回未送出的空白借用單；班長完成原定分工通知，未再替教師追問借用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "班長不再跟著同學歡呼宣稱獲准，親自更正尚未核准的消息",
+        "R1:student_a:12-3": "班長停止以全班期待催導師立即同意借用，對決策介入降低",
+        "R1:teacher:9-3": "導師實際送交申請並追蹤核准欄，履行當次班務程序",
+        "R2:student_a:6-2": "班長再次面對同學追問仍按空白核准欄回答，未從眾附和",
+        "R2:student_a:12-3": "班長停止代同學追促導師作遊戲借用決策",
+        "R2:teacher:2-4": "導師實際在私人時間過關並笑出聲，本人當次愉悅上升",
+        "R3:student_a:6-2": "班長沒有只跟隨多數歡呼，實際記錄不願意參加的聲音",
+        "R3:student_a:9-3": "班長親自完成班級自願參與意見整理",
+        "R3:teacher:9-3": "導師按個別意願整理實際班務安排，而非直接開放遊戲",
+        "R4:student_a:12-3": "班長不再嘗試替全班干預導師是否送件的具體決定",
+        "R4:student_a:9-3": "班長實際補齊兩位同學原本未收到的班務分工說明",
+        "R4:teacher:9-3": "導師收回借用責任、釐清班務分工並管理空白申請單"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "67284d5631e56dfaaf318a29bc37c96e313096cce1c8c3f8452cac7bc3e6e6b9",
+    "draftSha256": "00000000000000000000000000000000cb6b150d2458532ad27cd38ec9c6226b",
     "seedAssignmentVersion": 1
   }
 }

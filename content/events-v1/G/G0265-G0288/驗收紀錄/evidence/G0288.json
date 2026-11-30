@@ -93,12 +93,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家長準備可行的預算溝通說法，未替家庭或學生決定購買。",
+        "R2": "導師以自有教材示範依用途選擇，家長未被要求購買特定商品。",
+        "R3": "導師說明一項課程核心用途，家庭購買與孩子意願仍待商議。",
+        "R4": "家長取得合法免費教材使用資訊，購買決定與借閱條件仍未改變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "導師維持不代替家庭作消費決策的原則",
+        "R1:guardian_a:3-1": "家長實際練習清楚表達預算限制",
+        "R1:guardian_a:10-3": "家長願把原全套要求調整成先理解孩子需求",
+        "R2:teacher:1-3": "導師維持不以私人經驗代替家庭決定的原則",
+        "R2:guardian_a:3-1": "家長能更清楚提出對教材用途的問題",
+        "R2:guardian_a:10-3": "家長願從全套改為按需要討論選項",
+        "R3:teacher:1-3": "導師依教學需求提供不代購的中立建議",
+        "R3:guardian_a:3-1": "家長開始向導師具體詢問教材用途",
+        "R3:guardian_a:10-3": "家長願從整套購買改為按用途協商",
+        "R4:teacher:1-3": "導師遵守校內合法資源使用並提供必要資訊",
+        "R4:guardian_a:3-1": "家長明確向教師核對免費材料使用方式",
+        "R4:guardian_a:10-3": "家長願先試合法免費資源再決定是否購買"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

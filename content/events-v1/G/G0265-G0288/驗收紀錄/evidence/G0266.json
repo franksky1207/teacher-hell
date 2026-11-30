@@ -166,12 +166,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "錯版已停用並由導師開始逐頁對照，合規新版仍待完成。",
+        "R2": "雙方建立可執行的共編疑義提醒方式，當次錯版仍待修正。",
+        "R3": "已向課務提出改序評估並停止錯版印發，正式安排尚待確認。",
+        "R4": "導師公開承認誤傳並通知停用，原誤印資料仍待返工。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "導師親自增加本輪錯頁對照工作負荷",
+        "R1:teacher_a:2-3": "同事停止繼續熬夜善後而減少疲勞",
+        "R1:teacher_a:6-4": "同事不再忍著不說問題而開始明確指出風險",
+        "R2:teacher:6-4": "導師主動面對與同事間原先避開的錯誤責任問題",
+        "R2:teacher_a:6-4": "同事開始具體標記疑義而減少迴避衝突",
+        "R2:teacher_a:8-2": "同事見導師願核對傳版責任而降低對工作能力疑慮",
+        "R3:teacher:11-1": "導師增加向課務核對教材使用安排的處理工作",
+        "R3:teacher_a:6-4": "同事親自提醒不得再使用未核版本而降低避衝突",
+        "R3:teacher_a:8-2": "同事因導師主動補救而減少專業疑慮",
+        "R4:teacher:6-4": "導師主動承認錯誤而不再迴避群組追問",
+        "R4:teacher_a:6-4": "同事因不再被迫代解釋而較敢直接提出疑問",
+        "R4:teacher_a:8-2": "同事看到導師承擔核對責任而降低專業疑慮"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

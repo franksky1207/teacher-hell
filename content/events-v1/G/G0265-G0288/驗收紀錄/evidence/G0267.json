@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "班上依真實完成情況交件，原摺成一份的紀錄另依規查核。",
+        "R2": "學生指出原創錯例的一處問題，原作業查核與公平評量維持。",
+        "R3": "個別小段重作已安排，既有交件事實仍需另外處理。",
+        "R4": "交件紀錄與收件方式討論分開處理，學習結果未先行認定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "導師依實際作答狀況完成進度核對",
+        "R1:student_a:3-3": "學生開始整理本人真實完成的題目",
+        "R1:student_a:9-2": "學生開始配合透明收件安排",
+        "R2:teacher:3-3": "導師利用本人原創錯例進行實際教學核正",
+        "R2:student_a:3-3": "學生當場辨識一項解題條件錯誤",
+        "R2:student_a:9-2": "學生願依原課程方式完成必要個別查核",
+        "R3:teacher:3-3": "導師實際安排逐人重作以辨認學習情況",
+        "R3:student_a:3-3": "學生開始獨立完成本人需負責的練習",
+        "R3:student_a:9-2": "學生配合原規則進行個別重作",
+        "R4:teacher:3-3": "導師實際記錄核實的個別交件進度",
+        "R4:student_a:9-2": "學生接受另約時間而非要求當場撤銷原規",
+        "R4:student_a:3-3": "學生主動標示個別作答範圍以供查核"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

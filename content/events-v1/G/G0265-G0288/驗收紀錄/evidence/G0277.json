@@ -168,12 +168,69 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師向學校提出可行通知窗口並核對家庭收件方式，規則仍待確認。",
+        "R2": "本次未成立的臨時加練未發出，原合法離校時間及課程安排維持。",
+        "R3": "導師撤回本人未成立的額外加練並按時下班，家庭原接送安排不變。",
+        "R4": "這次非必要加練取消並改用原課內補重點，家庭接送照既定安排。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "導師正面核對家長實際接收通知的需求",
+        "R1:guardian_a:6-3": "家長主動補充可接收通知的具體方式",
+        "R1:guardian_a:12-1": "家長接受先由學校正式確認通知機制",
+        "R2:teacher:3-2": "導師主動確認並調整未成立的臨時通知安排",
+        "R2:guardian_a:6-3": "家長清楚向導師提出今後可行通知條件",
+        "R2:guardian_a:12-1": "家長對本次立即更改接送流程的要求降低",
+        "R3:teacher:3-2": "導師明確向家長確認撤回臨時安排的決定",
+        "R3:guardian_a:6-3": "家長主動確認照原時段接送的方式",
+        "R3:guardian_a:12-1": "家長本次不必再要求臨時修改通知程序",
+        "R4:teacher:3-2": "導師直接說明這次改為課內補講的安排",
+        "R4:guardian_a:6-3": "家長主動說明輪班接送限制並確認安排",
+        "R4:guardian_a:12-1": "家長因本次不再臨時加練而降低改制要求"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

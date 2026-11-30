@@ -92,12 +92,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "建立一天借箱安排，衣物去留仍由導師決定，未成立捐贈。",
+        "R2": "已查明接收條件並整理待交衣物，尚未確認全部收受。",
+        "R3": "導師穿自有外套短時試用並自願同行，未處分其他衣物。",
+        "R4": "同事只提醒自訂上限，未替導師決定衣物去留或處分。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "導師開始放下對舊衣物的過度留戀而暫時分類",
+        "R1:teacher_a:11-4": "同事實際借出自己合法可用的整理箱",
+        "R1:teacher_a:5-3": "同事因導師尊重借用期限而更敬重其處理方式",
+        "R2:teacher:4-2": "導師開始依實際條件篩選可放手的衣物",
+        "R2:teacher_a:11-4": "同事仍提供可短暫存放衣物的合法箱子",
+        "R2:teacher_a:5-3": "同事認可導師不把不合規物件硬推給接收單位",
+        "R3:teacher:4-2": "導師因親自穿用而降低對單靠舊回憶保留衣物的傾向",
+        "R3:teacher_a:11-4": "同事提供可合法借用的整理箱供後續分類",
+        "R3:teacher_a:5-3": "同事認可導師以實際試用自行決定去留",
+        "R4:teacher:4-2": "導師開始接受需自行放下多件舊衣的限制",
+        "R4:teacher_a:11-4": "同事持續提供短期合法整理箱支援",
+        "R4:teacher_a:5-3": "同事因導師自己承擔取捨而更尊重其決定"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

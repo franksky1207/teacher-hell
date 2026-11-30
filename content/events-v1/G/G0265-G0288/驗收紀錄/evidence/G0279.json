@@ -92,12 +92,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方在同店各自試聽並約定離開確認點，無互薦或共同消費義務。",
+        "R2": "導師依原安排離開，同事自行逛店，無共同付款或陪同承諾。",
+        "R3": "雙方完成各一張自願短時推薦，其餘試聽自主，未成立付費安排。",
+        "R4": "導師完成自願私人唱片購買並獨自離開，同事未負擔費用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "導師保留按本人節奏試聽的私人時間",
+        "R1:teacher_a:10-3": "同事接受以短時確認取代全程互薦",
+        "R1:teacher_a:12-2": "同事減少反覆關注導師試聽進度",
+        "R2:teacher:2-3": "導師按原計畫離開而保留私人時間",
+        "R2:teacher_a:10-3": "同事接受分開安排行程的提議",
+        "R2:teacher_a:12-2": "同事不再持續留意導師在哪一台試聽機",
+        "R3:teacher:2-3": "導師避免持續互薦而保留部分休閒時間",
+        "R3:teacher_a:10-3": "同事接受限制為各推薦一張的協商安排",
+        "R3:teacher_a:12-2": "同事不再一直追問導師對每張唱片的反應",
+        "R4:teacher:4-3": "導師結束原本耗時的互薦安排而保留私人聆聽時間",
+        "R4:teacher_a:10-3": "同事接受導師獨自購買離開的安排",
+        "R4:teacher_a:12-2": "同事停止關注導師是否選自己推薦的唱片"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

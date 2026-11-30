@@ -167,12 +167,69 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "向主管核對原授課及追加工作範圍，尚待正式分配。",
+        "R2": "已刪除可取消的非必要整理，原授課與必要行政仍依規進行。",
+        "R3": "已提出合法調課申請，原授課安排在核准前維持。",
+        "R4": "導師承接正式追加工作溝通，原半堂授課照核定安排進行。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "導師實際增加本次工作範圍核對負荷",
+        "R1:teacher_a:11-3": "同事將未正式承接的追加清單排除本人工作",
+        "R1:teacher_a:5-1": "同事見導師守住原半堂分工而增加信任",
+        "R2:teacher:3-3": "導師實際減少本次非必要成果加工負荷",
+        "R2:teacher_a:11-3": "同事不再被要求代做可取消的展示加工",
+        "R2:teacher_a:5-1": "同事見導師實踐原分工而增加信任",
+        "R3:teacher:3-3": "導師增加本次正式調課協調工作",
+        "R3:teacher_a:11-3": "同事停止自行承接額外不確定的追加工作",
+        "R3:teacher_a:5-1": "同事因導師不擅自更改授課承諾而增加信任",
+        "R4:teacher:3-3": "導師親自增加向教務協調臨時工作負荷",
+        "R4:teacher_a:11-3": "同事不再被要求當場接下全部追加事項",
+        "R4:teacher_a:5-1": "同事因導師守住分工承諾而增加信任"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

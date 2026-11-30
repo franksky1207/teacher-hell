@@ -92,12 +92,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願停止本次表演，原危險樓梯口不再使用。",
+        "R2": "已向場地管理者詢問合法拍攝條件，尚未核准時段。",
+        "R3": "學生自願在安全場地完成非拍攝短段分享，無評量或公開傳播。",
+        "R4": "學生於獲准安全平地練習，危險構圖停止，課程時間維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師落實危險地點停止拍攝的安全原則",
+        "R1:student_a:6-3": "學生主動向同伴表明今天先停止表演",
+        "R1:student_a:5-3": "學生因教師尊重停止權而增加敬重",
+        "R2:teacher:9-4": "導師確認拍攝需在安全合法場地進行",
+        "R2:student_a:6-3": "學生主動提出待確認後再邀同伴的方式",
+        "R2:student_a:5-3": "學生因導師願按規詢問而增加敬重",
+        "R3:teacher:9-4": "導師落實安全平地與不拍攝的演出條件",
+        "R3:student_a:6-3": "學生主動與教師分享本人舞步",
+        "R3:student_a:5-3": "學生因教師尊重自主表演而增加敬重",
+        "R4:teacher:9-4": "導師完成合規場地確認並監督安全練習",
+        "R4:student_a:6-3": "學生主動調整動作以適應安全位置",
+        "R4:student_a:5-3": "學生認可教師在不嘲笑下維持安全規範"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

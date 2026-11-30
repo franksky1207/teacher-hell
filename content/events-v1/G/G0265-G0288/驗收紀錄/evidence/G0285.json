@@ -167,12 +167,69 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "現有志工承諾範圍已釐清，缺口正式回報且學生照護無中斷。",
+        "R2": "家長依原承諾結束志工時段，未認領工作交校方處理。",
+        "R3": "導師向誤傳來源更正分工範圍，志工家長未被要求替自己辯護。",
+        "R4": "家長自願保留原段落並拒絕額外工作，其他缺口照權責處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "導師投入重新確認分工與回報缺口的工作",
+        "R1:guardian_a:10-4": "家長按本人意願完成原承諾段落的協調",
+        "R1:guardian_a:11-1": "家長不再被要求承擔未成立的額外志工工作",
+        "R2:teacher:11-1": "導師實際承接未認領事項的正式回報工作",
+        "R2:guardian_a:10-4": "家長明確與導師確認原時段交接",
+        "R2:guardian_a:11-1": "家長免於原先被暗示須追加的工作負荷",
+        "R3:teacher:11-1": "導師增加向誤傳者釐清與正式回報的處理工作",
+        "R3:guardian_a:10-4": "家長與導師確認可接受的志工交接方式",
+        "R3:guardian_a:11-1": "家長降低被額外留任補位的工作負擔",
+        "R4:teacher:11-1": "導師重新安排志工承諾與校內缺口的行政工作",
+        "R4:guardian_a:10-4": "家長明確說明願協調的原志工段落",
+        "R4:guardian_a:11-1": "家長不再額外承接原未同意的工作"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

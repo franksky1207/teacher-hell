@@ -93,12 +93,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願提供一次安全紀錄回饋，未被要求額外培養或代管全班。",
+        "R2": "完成一桌自願示範，其他桌按任課老師安排處理。",
+        "R3": "建立合法分次觀察安排，學生並未承接全班教學或安全責任。",
+        "R4": "示範期限與範圍已確認，學生停止額外代教，教師接續課務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "導師以自身安全觀察例子完成實際教學交流",
+        "R1:student_a:3-3": "學生運用既有觀察經驗提供具體記錄建議",
+        "R1:student_a:11-3": "學生本次自願投入一小段協助時間",
+        "R2:teacher:3-3": "導師依課程界線安排示範與其他桌學習",
+        "R2:student_a:11-3": "學生實際投入本次一桌自願協助",
+        "R2:student_a:5-3": "學生因教師尊重原承諾範圍而增加敬重",
+        "R3:teacher:3-3": "導師協助完成符合安全條件的小組觀察安排",
+        "R3:student_a:11-3": "學生實際投入本次有限示範說明",
+        "R3:student_a:5-3": "學生看到教師沒有強迫其當全班助教而增加尊重",
+        "R4:teacher:3-3": "導師完成實際示範界線與後續教學銜接",
+        "R4:student_a:11-3": "學生於同意範圍內完成一次協助投入",
+        "R4:student_a:5-3": "學生因自願退出權被尊重而提高敬重"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

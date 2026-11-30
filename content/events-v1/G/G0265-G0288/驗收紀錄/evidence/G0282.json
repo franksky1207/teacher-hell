@@ -167,12 +167,69 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出限量共用示範方案，相關人尚未全數同意，花材未交付。",
+        "R2": "建立未來明確借用確認方式，當次錯誤承諾仍需更正。",
+        "R3": "花材環節取消並改用既有教材，未要求家長繼續提供。",
+        "R4": "導師撤回本次未交付借花請求並承擔對學生的更正義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "導師由原先急著擴充花材改為先核實限制而降低怒躁",
+        "R1:guardian_a:10-2": "家長因看到明確待核方案而減少當下催問",
+        "R1:guardian_a:11-4": "家長維持依原約提供少量合法花材的意願",
+        "R2:teacher:2-1": "導師停止急於以模糊借用補足全班份數",
+        "R2:guardian_a:10-2": "家長獲明確核對方式而減少持續催問",
+        "R2:guardian_a:5-1": "家長因導師願留下可核查約定而稍增信任",
+        "R3:teacher:2-1": "導師以替代合法教材而停止急迫追加要求",
+        "R3:guardian_a:10-2": "家長獲得明確取消答覆而停止追問數量",
+        "R3:guardian_a:11-4": "家長本次撤回原擬交付的花材資源",
+        "R4:teacher:2-1": "導師停止急於補足原錯誤花材承諾的作法",
+        "R4:guardian_a:10-2": "家長因正式撤回借用而停止催促確認數量",
+        "R4:guardian_a:5-1": "家長看到導師承認原誤說而稍恢復信任"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

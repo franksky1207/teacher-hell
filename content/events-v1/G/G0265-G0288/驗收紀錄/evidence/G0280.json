@@ -93,12 +93,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師於安全位置回應家長，無個資提供或新增拍攝授權。",
+        "R2": "家長移至合法等候位置，校門通行持續，未擅自拍攝學生。",
+        "R3": "合格人員接續必要勤務後，導師承接家長說明，同仁按班表離開。",
+        "R4": "家長收到正式拍攝規範說明管道，校門安全勤務持續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師在不妨礙勤務處維持通行與學生拍攝安全界線",
+        "R1:staff_a:9-4": "值勤同仁實際維持校門通行安全動線",
+        "R1:staff_a:10-1": "值勤同仁支持導師制止危險拍攝的立場",
+        "R2:teacher:9-4": "導師依現場安全規定維持家長與學生的通行距離",
+        "R2:staff_a:9-4": "值勤同仁配合將通行點保持安全",
+        "R2:staff_a:10-1": "值勤同仁支持導師要求先移至安全位置",
+        "R3:teacher:9-4": "導師確認合法勤務交接維持通行安全",
+        "R3:staff_a:9-4": "值勤同仁按交接程序完成安全工作",
+        "R3:staff_a:11-3": "同仁不再額外投入非必要的家長陪談時間",
+        "R4:teacher:9-4": "導師依現場隱私安全要求轉交正式說明窗口",
+        "R4:staff_a:9-4": "值勤同仁維持規定動線並持續安全引導",
+        "R4:staff_a:10-1": "值勤同仁支持透過正式規範處理攝影爭議"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

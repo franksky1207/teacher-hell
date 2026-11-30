@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已在原座位依食安與個人意願完成分享，未安排固定搭檔或公開指定分享動機。",
+        "R2": "學生已自主提出一次普通分享邀請，對方接受食物但保留原座位；未形成固定搭檔。",
+        "R3": "導師經學生同意取得並食用小份蛋糕；學生自主分享給其他願意者，未強迫任何人接受或結伴。",
+        "R4": "班上未分食蛋糕，學生依原規定帶回；後續正常課內活動有一次自願交流，未建立固定搭檔。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-3": "學生在分食時照顧他人不想被公開配對的感受，先詢問自願與否",
+        "R1:student_a:3-3": "學生實際按可用條件完成分裝與自願分享，而非只停留在備料",
+        "R1:teacher:3-3": "導師按既有食安與原座位規範實際完成一次合法自願分食安排",
+        "R2:student_a:1-3": "學生尊重受邀同學願拿食物但不換座的選擇",
+        "R2:student_a:3-3": "學生自行實際提出邀請並完成一次不強迫的分享",
+        "R2:teacher:1-3": "導師讓學生自己開口且尊重對方不願換座的界線，對他人處境體察提高",
+        "R3:student_a:1-3": "學生親自提醒他人不想吃可拒絕，尊重受邀者界線",
+        "R3:student_a:3-3": "學生在校規與食安條件下實際自主分食，不再等導師先定角色",
+        "R3:teacher:1-3": "導師先詢問提供者同意，沒有用教師權力要求學生分食",
+        "R4:student_a:1-3": "學生改以不依靠食物的方式詢問同學並尊重對方有限的參與意願",
+        "R4:student_a:3-3": "學生實際改採正常課內資料共讀，完成一次非食物的自願互動",
+        "R4:teacher:3-3": "導師按規範取消班上分食並安排正常課內工作，不以食物製造配對壓力"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d00460058fff56e750dfe1f2c34e1be03335b2b6cc3e0197ac03d4e05c121efb",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

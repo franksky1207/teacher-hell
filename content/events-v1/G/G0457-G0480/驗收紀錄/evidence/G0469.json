@@ -166,12 +166,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已分別確認共同討論意願，未經全員同意不安排當面對質；成人保留必要查核責任。",
+        "R2": "相關學生已由適當教師分別聯繫，未安排強迫對質；成人仍需核對雙方不同說法。",
+        "R3": "本日口頭討論已停止、改收個別書面意見；教師需查核矛盾內容，未判定誰全對或完成和解。",
+        "R4": "已先釐清部分分工事實，其餘互動爭議依必要程序後續處理；未由單一學生代證全組。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-2": "學生分清個人分工爭議與須由成人主持的共同討論",
+        "R1:student_a:2-1": "不再被要求自行拉人對質，當下怒意稍緩",
+        "R1:teacher:3-2": "導師依各方同意與安全條件判斷討論形式",
+        "R2:student_a:2-1": "學生不必再次直接面對對方大聲斥責，怒意減少",
+        "R2:student_a:9-2": "學生配合分別說明與查核安排，不再堅持只能由自己找到對方",
+        "R2:teacher:3-2": "導師將分工與互動爭議分開判斷並交給合法承辦",
+        "R3:student_a:2-1": "停止互吼與當場對質後，學生怒意稍降",
+        "R3:student_a:3-2": "學生以書面方式區分本人工作與他人回應",
+        "R3:teacher:3-2": "導師改採個別紀錄並辨認仍待查證的爭議",
+        "R4:student_a:3-2": "學生能自主分辨優先查清的分工問題",
+        "R4:student_a:2-1": "把爭議縮到一件可核對事項後，原本怒氣略緩",
+        "R4:teacher:3-2": "導師依可核實資訊分段處理而未混淆人身爭執"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ec0b310fe630094c6286845c9ceb7e65448bc6a74922fd7cf1647984193fa908",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

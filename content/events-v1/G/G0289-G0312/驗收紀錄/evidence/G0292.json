@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生完成半段練習並使用約定停頓方式，完整練習尚未進行。",
+        "R2": "導師已用本人稿短試並示範犯錯後重來，學生未被強迫跟進。",
+        "R3": "學生完成含停頓的整段練習，教師未將當次完成視為永遠保證。",
+        "R4": "學生在自願互試中取得一項具體回饋，完整演練仍待本人進行。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "學生實際完成半段後降低對失誤後果的擔憂",
+        "R1:student_a:8-3": "學生發現教師看過不保證順利，減少未查證就採信同學說法",
+        "R1:teacher:2-2": "導師看到學生可自行停下復原，減少對其一旦出錯就崩潰的擔憂",
+        "R2:student_a:8-3": "學生親見教師也會卡詞，較不再相信看過便穩的傳言",
+        "R2:student_a:2-2": "學生確認出錯可停後，對未知後果的焦慮略降",
+        "R2:teacher:2-2": "導師完成本人示範後，對一出錯就無法示範的擔憂減少",
+        "R3:student_a:2-2": "學生親身發現犯錯未造成原先擔心的嚴重後果",
+        "R3:student_a:8-3": "學生不再把教師檢視當成免錯的可靠保證",
+        "R3:teacher:2-2": "導師看到學生可在停頓後恢復演說，對練習失控的擔憂稍降",
+        "R4:student_a:2-2": "學生取得具體回饋後降低未知結果焦慮",
+        "R4:student_a:8-3": "學生看到同伴也不保證結果，減少採信傳聞的傾向",
+        "R4:teacher:2-2": "導師因安排了同儕互試仍需留意是否形成互相依賴，對後續練習可能出現的新問題略感擔憂"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

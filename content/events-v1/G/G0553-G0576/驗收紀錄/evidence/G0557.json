@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "35c44bd330812bd2333c0a68785dee28ea83c474a6150fe641b00dac4542436f",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "全組非必要展示取消，個別工作與必要查核仍進行；學生自行填寫自己的完成部分。",
+        "R2": "學生私下提供本人工作紀錄；其他成員責任仍分別核查，未再公開代全組發言。",
+        "R3": "原展示順序移除該組，必要個別查核保留；學生自行交出本人完成紀錄。",
+        "R4": "個別學生接受限定分工談話，其餘成員未同意亦未被排入；整組爭議仍待各自處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-3": "學生自行界定只記錄自己的完成部分，自主決定不再受整組台詞綁定",
+        "R1:student_a:6-4": "學生願意單獨寫清自身工作而不再逃避分工衝突，迴避傾向下降",
+        "R1:teacher:6-4": "導師實際分開處理各人責任並承接抱怨，而非用全組展示掩過衝突，自己迴避傾向下降",
+        "R2:student_a:4-3": "學生自行提出本人三行工作紀錄，不沿用全組稿，自主表達增加",
+        "R2:student_a:6-4": "學生願意向導師個別面對有爭議的分工事實，對衝突的迴避程度降低",
+        "R2:teacher:6-4": "導師逐項核對各自責任而非任由全組稿帶過，實際面對分工爭議使迴避傾向下降",
+        "R3:student_a:4-3": "學生自行繳交只關乎本人實際完成事項的紀錄，擺脫全組代答，自主性上升",
+        "R3:student_a:6-4": "學生雖擔心被誤會，仍主動釐清自己責任，對衝突的迴避略降",
+        "R3:teacher:6-4": "導師公開說明不能假裝全組和解並承擔質疑，實際降低迴避分工爭議的傾向",
+        "R4:student_a:4-3": "學生主動限定談話主題並提出本人分工表，對自己承擔範圍的自主性提升",
+        "R4:student_a:6-4": "學生不再完全避談組內爭議，願在正常時段面對本人的分工問題，迴避傾向下降",
+        "R4:teacher:6-4": "導師逐人處理分工意願並保留其他未決事項，選擇面對衝突而非要求表面和解"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fe4cd989847281e72df18963cf9260dcdbe55959c1ecd6aff6ebfbed3930d47c",
+    "draftSha256": "35c44bd330812bd2333c0a68785dee28ea83c474a6150fe641b00dac4542436f",
     "seedAssignmentVersion": 1
   }
 }

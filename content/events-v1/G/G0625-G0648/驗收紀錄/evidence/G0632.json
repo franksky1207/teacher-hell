@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,13 +167,13 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "2afbafb45b8195edf627567514f4ac43ca4a1c5cac35fe9cbaa489adfa7a72f6",
+      "checkedAt": "2026-11-30T23:48:40.376Z",
       "resultCausality": {
         "R1": "成人短談尚未約定；家長當場修正一次陪練問法，未要求孩子公開示範或提供排名。",
         "R2": "導師當面承認公開舉例不妥並維持私下檢視；家長選擇旁觀一題而不代答，公開展示未再發生。",
-        "R3": "家長自願試用一次中性問句並在孩子同意後收存小卡；沒有新增家庭必做練習或公開成果。",
+        "R3": "家長自願試問一次中性問句、孩子指出卡點；帶回小卡仍待孩子答覆，未新增家庭必做練習或公開成果。",
         "R4": "額外親子練習取消，孩子收到已完成題目的正常個別回饋；家長當日停止追問追加題目。"
       },
       "state58Combination": {
@@ -198,14 +198,14 @@
           "key": "-1,1,-2,0"
         },
         "R3": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G024",
           "values": [
-            1,
             -1,
             -1,
-            -1
+            -1,
+            1
           ],
-          "key": "1,-1,-1,-1"
+          "key": "-1,-1,-1,1"
         },
         "R4": {
           "stateProfileId": "G041",
@@ -222,18 +222,18 @@
         "R1:guardian_a:3-1": "家長把責怪改成可讓孩子回答的問句，實際溝通方式更清楚。",
         "R1:guardian_a:2-1": "家長願先說明自身做法並不再立即質問，當下怒氣稍緩。",
         "R1:teacher:3-1": "導師將衝突轉成具體成人提問討論並釐清不公開示範，溝通行動增加。",
-        "R2:guardian_a:2-1": "家長聽到導師正面承認欠妥後停止當面追究，這次怒氣下降。",
+        "R2:guardian_a:2-1": "家長聽見當面認錯後肩膀稍鬆，怒氣局部緩和，但仍提醒孩子確實努力；不把未說沒關係寫成停止追究或完全原諒。",
         "R2:guardian_a:11-3": "家長親自陪看一題且克制代筆，實際有限陪練投入成立。",
         "R2:teacher:3-1": "導師當面承認失當並說清新的回饋邊界，親師溝通更透明。",
         "R3:guardian_a:3-1": "家長以中性問句讓孩子說出卡點，實際溝通方式改善。",
         "R3:guardian_a:11-3": "他自願試問一次並克制代寫，投入有限而具體的陪練行動。",
         "R3:teacher:3-1": "導師以單一可操作問句協助親子溝通，不替家庭指定額外作業。",
         "R4:guardian_a:2-1": "家長在孩子收筆後停止當下質問，情緒比原先緩和。",
-        "R4:guardian_a:11-3": "這次家長沒有再額外加入陪練安排，實際新增協助量下降而非先前已做部分消失。",
-        "R4:teacher:3-1": "導師重新向家長區分必要回饋與額外練習，溝通界線更加清楚。"
+        "R4:teacher:3-1": "導師重新向家長區分必要回饋與額外練習，溝通界線更加清楚。",
+        "R4:guardian_a:3-1": "家長看到孩子收筆後改以「回去先不要一直考」說明自己的調整，不再用追加題目代替溝通，當次表達方式改善；不把未另加陪練算成既有人力下降。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B27 V4：獨立完整核讀24篇96R一次，集中定向修正並複核受影響R，依正式SOP核准"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7dbe1dec502911a02036c3cf8d14ad1e45c5e9c6d0bcb28384c7ae03763ce9a3",
+    "draftSha256": "2afbafb45b8195edf627567514f4ac43ca4a1c5cac35fe9cbaa489adfa7a72f6",
     "seedAssignmentVersion": 1
   }
 }

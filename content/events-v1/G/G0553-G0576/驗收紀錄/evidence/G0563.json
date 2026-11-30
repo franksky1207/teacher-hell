@@ -93,12 +93,74 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "72ae315b605e382e3e3dd69304130556e46f69fc93878a9e778678b31025c775",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "展示限於已同意作品且不附個人介紹；家長停止要求查看他人資料，保留合法查詢管道。",
+        "R2": "承辦短談邀請已發出但未約成；家長自列欄位問題，未取得逐稿審核或程序變更權。",
+        "R3": "家長取得無個資通用樣式與欄位說明，未取得任何學生私稿或額外審核權。",
+        "R4": "導師已在私人時間安全散步，怒氣緩和；家長停止轉傳未核實版本，未來程序答覆仍待正式窗口。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-1": "家長在看過核實的限定展示範圍後，不再以怒氣要求立即查看其他人資料",
+        "R1:guardian_a:8-3": "家長辨識轉傳稿與真正可展示內容不同，資訊判斷改善",
+        "R1:guardian_a:5-3": "家長肯定導師有查核授權且不把私稿任意公開的原則，對導師敬重增加",
+        "R1:teacher:8-3": "導師核對同意範圍並限制展示，對轉傳資訊與正式授權的辨識提升",
+        "R2:guardian_a:8-3": "家長改把核實疑問列成具體欄位，而非持續相信轉傳頁，資訊判斷改善",
+        "R2:guardian_a:12-1": "家長明確提出未來展示欄位說明應提前的程序調整需求，但尚未獲准",
+        "R2:teacher:8-3": "導師清楚區分正式承辦尚未約成與已核實展示資訊，資訊判斷更精確",
+        "R3:guardian_a:2-1": "家長在看清空白樣式後不再急著向教師追索他人資料，當下怒氣稍降",
+        "R3:guardian_a:8-3": "家長能辨識選填欄位、轉傳謠言與實際展示的差別，資訊判斷提升",
+        "R3:teacher:8-3": "導師逐項核對可公開樣式與正式用途限制，資訊辨識能力增加",
+        "R4:guardian_a:8-3": "家長重新看過正式授權說明後決定不再轉貼未核實版本，資訊辨識提高",
+        "R4:guardian_a:2-1": "家長從怒斥轉為以正式窗口等回覆，不再在同一情況下持續發怒，當下怒氣下降",
+        "R4:teacher:2-1": "導師確實在私人步行中停止反覆咀嚼受指責的話，原本的惱怒稍微緩和"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0090cb4e8e434640ca8e3e9a8ae000e544382986cec47883a8b369f1c7902d7f",
+    "draftSha256": "72ae315b605e382e3e3dd69304130556e46f69fc93878a9e778678b31025c775",
     "seedAssignmentVersion": 1
   }
 }

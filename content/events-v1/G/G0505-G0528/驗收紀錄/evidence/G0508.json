@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生僅表示考慮提供一段稿，尚未授權留存或轉交；導師已記下用途及署名待確認的班務事項。",
+        "R2": "學生理解正式遴選依據但仍不滿意，主動更正同儕傳言；主持名單不變。",
+        "R3": "學生只挑出可能練習的三句，尚未同意短回饋；導師另依正式名單回覆詢問，未更動人選。",
+        "R4": "學生明確授權一頁作限定教師內部參考，其餘稿件自行取回；主持名單未改。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:12-4": "學生停止要求立即解釋換人理由，轉向確認自己稿件的使用範圍",
+        "R1:student_a:4-4": "學生開始以自己的稿件使用意願作決定，而非只追求導師藉主持名單認可",
+        "R1:teacher:9-3": "導師將已確認的班務稿件授權限制寫入實際備註，履行班務處理",
+        "R2:student_a:8-3": "學生不再直接採信同學口頭傳言，改以已說明的正式遴選資訊判斷",
+        "R2:student_a:12-4": "學生的質問從要求換人轉向理解具體依據，對導師的問責強度下降",
+        "R2:teacher:8-3": "導師查明原遴選依據並向當事人說清楚，不再沿用傳言敘述",
+        "R3:student_a:4-4": "學生選擇自己想練的三句並保留是否參加的決定，不再以導師補償作條件",
+        "R3:student_a:12-4": "學生不再追問立即改主持名單，而改詢問回饋與名額的界線",
+        "R3:teacher:8-3": "導師對後續詢問直接引用正式名單，避免再次採信未確認的傳言",
+        "R4:student_a:4-4": "學生自行決定只授權一頁、不以得到主持名額換取認可，認同依賴下降",
+        "R4:student_a:12-4": "學生停止要求撤換主持，改就自己稿件使用作選擇",
+        "R4:teacher:9-3": "導師實際完成單頁授權範圍記錄與保管，增加這次班務處理"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "31833aa95e19caf6accdf84736f0b06d3124091bf33063f36814d64f6bf2af3a",
+    "draftSha256": "02e6dade80cd145a04763a027be43554fe2464b03ff19f3a42b2c666d95ce9cf",
     "seedAssignmentVersion": 1
   }
 }

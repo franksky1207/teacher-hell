@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "書角交接改由實到者確認，本輪空窗已記明且學生用餐保留，教師需後續查核。",
+        "R2": "導師實際承接本輪必要書角管理，學生完成正常用餐；往後值班仍須重新協調。",
+        "R3": "取消非必要重排，借閱紀錄與安全保留；學生取回一段午間自由時間。",
+        "R4": "確認本次未有正式替班承諾，學生同意以實到為交接準則；導師續辦空窗說明。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-2": "學生不再被傳聞中的替手綁住用餐時段，自行安排時間的餘裕增加",
+        "R1:student_a:8-3": "實際落空後學生不再輕信無人核實的替班傳聞，訊息採信傾向降低",
+        "R1:teacher:11-2": "導師新增實到確認與空窗核對，個人時間餘裕下降",
+        "R2:student_a:11-2": "學生獲得不被書角工作打斷的正常用餐時間，時間餘裕提高",
+        "R2:student_a:8-3": "學生親見導師實到接手，減少以口頭傳聞判斷有無替班的傾向",
+        "R2:teacher:11-2": "導師親自承接本輪借閱與安全照看，原可自行安排的時間減少",
+        "R3:student_a:11-2": "重複排序實際減少，學生得以用餐和自行安排午休",
+        "R3:student_a:8-3": "學生看見原傳聞的完整分工非必然，對未核實安排的採信略降",
+        "R3:teacher:11-2": "導師需交代新必要工作範圍及確認後續值班，時間餘裕微降",
+        "R4:student_a:8-3": "學生承認原先依傳聞推定有人接班，往後採信未核實消息傾向下降",
+        "R4:student_a:11-2": "交接準則清楚後，學生可較可靠安排午間吃飯與自由時間",
+        "R4:teacher:11-2": "導師需核對多方口頭交代並補記空窗，短期時間餘裕減少"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

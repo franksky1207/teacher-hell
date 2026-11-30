@@ -92,12 +92,74 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已完成本人原分工；受臨時挽留的同事離開，任課同事自己標出未核欄位，未宣稱全份完成。",
+        "R2": "臨時共備按時停止，留下待正式查核的一個錯誤；同事不再延長現場臨時徵求，當次得以正常休息。",
+        "R3": "導師私人示例已完成並自行更正一處疏漏；同事調整自己的核對步驟，正式材料仍待依權責查驗。",
+        "R4": "額外共備取消；同事停止臨時群組徵人並標出自身待辦，正式查核義務保持原分工。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-4": "同事坦承原先怕不被肯定而拉人留下，改為自行標示未完成部分，對外界肯定的依賴略降",
+        "R1:teacher_a:1-4": "同事不再要求無分工者代簽，回到由原負責人核對的原則",
+        "R1:teacher:1-4": "導師只簽核自己確實完成的部分，沒有為維持和氣認下他人欄位",
+        "R2:teacher_a:2-3": "同事在原時間停止額外共備並坐下休息，當次疲勞負擔稍緩",
+        "R2:teacher_a:4-4": "同事接受有錯誤未完成也應停下，不再要求所有人留下證明自己有效率",
+        "R2:teacher:1-4": "導師守住事先公布的共備界線，到點停止，不以未核完為由改口",
+        "R3:teacher_a:1-4": "同事把依條件逐項查核寫回自己的步驟，不再憑快法視為正確",
+        "R3:teacher_a:4-4": "同事不再等導師讚許效率，主動說要依正式程序確認",
+        "R3:teacher:1-4": "導師發現示例自身疏漏後重算並保留正式查核界線",
+        "R3:teacher:2-3": "導師在既有工作外完成另一份示例的檢查與重算，當次精神疲勞增加",
+        "R4:teacher_a:6-3": "同事明確停止向群組臨時徵求額外共備的主動接觸，當次社交邀約減少",
+        "R4:teacher_a:4-4": "同事承認原先以人多證明認真，改為自行確認分工，外界認可依賴降低",
+        "R4:teacher:1-4": "導師取消非必要徵召但保留正式自身核查，堅持工作與私人時間的原則"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "86a5af400c6adec159f99a1fa8841a71297cfcdba95a41b04b763155fd52c96b",
+    "draftSha256": "b8c2ed879c7ec1c85525893b65280ce90597ca933ae9dbd608ba8c4226464637",
     "seedAssignmentVersion": 1
   }
 }

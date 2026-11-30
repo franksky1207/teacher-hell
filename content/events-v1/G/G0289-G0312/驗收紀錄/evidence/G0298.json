@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師說明座位規則與評估程序，未承諾永久座位或透露他人隱私。",
+        "R2": "教師已改變本人課堂觀察動線，學生座位未調整，後續觀察待確認。",
+        "R3": "全班動線與部分噪音源已調整，個別座位需求仍待當事人與權責確認。",
+        "R4": "已安排可撤回的公平短試坐，永久調位及效果仍未確定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:4-2": "家長得知座位仍待評估，更在意孩子能否有穩定保障",
+        "R1:guardian_a:12-3": "家長暫緩要求直接指定某席，對教師座位處置的外部干預稍減",
+        "R1:teacher:4-2": "導師面對公平與安定兩種需求，更需要可依循的座位保障程序",
+        "R2:guardian_a:4-2": "家長仍希望有可預期安定安排，對實際保障需求微增",
+        "R2:guardian_a:12-3": "家長接受先看完整教室而非直接指定窗口座位，介入強度稍減",
+        "R2:teacher:4-2": "導師實地發現不同角落觀察差異，需要更穩妥的座位判斷依據",
+        "R3:guardian_a:4-2": "家長看到改善但未得到專屬安排，仍希望有穩定保障",
+        "R3:guardian_a:12-3": "家長暫以觀察孩子實際反應取代立即指定座位，干預強度減少",
+        "R3:teacher:4-2": "導師發現環境改善無法取代個別安全感，對制度化保障需求提高",
+        "R4:guardian_a:4-2": "家長看到可撤回試坐安排，對保障的不確定需求稍緩",
+        "R4:guardian_a:12-3": "家長同意以本人試坐結果而非持續施壓決定，外部干預強度下降",
+        "R4:teacher:4-2": "導師需確保試坐期間不影響公平與秩序，對穩定保障安排的需求上升"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

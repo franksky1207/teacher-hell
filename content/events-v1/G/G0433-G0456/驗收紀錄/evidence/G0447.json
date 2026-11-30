@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "當日沒有形成集體訂單，相關同事各自決定並取得晚餐；導師未承接代訂責任。",
+        "R2": "已按自願確認名單完成一次合訂，未替未回覆者下單；導師增加一次私人訂餐整理與分餐工作。",
+        "R3": "導師已交還店家資訊並退出代訂；同事自行訂購個人餐點，未成立辦公室合訂。",
+        "R4": "導師已食用自備食物並退出尚未成立的代訂；同事自行完成個人訂餐，雙方當晚互動變少。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:12-3": "同事停止替整辦公室決定餐點並自行選擇自己的晚餐",
+        "R1:teacher_a:5-2": "同事最後理解導師不合訂的界線，仍願意親近交流",
+        "R1:teacher:2-3": "導師不再需處理整辦公室訂餐，也吃到自己的晚餐，當次疲累小幅減輕",
+        "R2:teacher_a:12-3": "同事不再主張替所有辦公室成員選同一餐，改自己回覆需求",
+        "R2:teacher_a:5-2": "同事吃到自行確認的餐點並主動關心導師不該總被拉來代訂",
+        "R2:teacher:11-1": "導師實際整理名單、下單及核對分餐，承接一次私人協調任務負荷",
+        "R3:teacher_a:12-3": "同事放棄代整辦公室發起訂餐，改按本人需求下單",
+        "R3:teacher_a:5-2": "同事與導師仍有親切的互動，不再把拒代訂視為疏遠",
+        "R3:teacher:2-3": "導師沒有繼續為同事與全辦公室奔忙代訂，當次疲勞略緩",
+        "R4:teacher_a:5-2": "同事因導師不再代訂而當晚減少親近互動，略有疏離",
+        "R4:teacher_a:12-3": "同事停止要求導師替辦公室所有人決定餐點",
+        "R4:teacher:2-3": "導師及時吃自己的食物且不再處理訂單，疲勞有所緩解"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d1594bff0b8831c4210464bddbf7d58b2cf2898788c0f1ba0cdd98054d8057bd",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

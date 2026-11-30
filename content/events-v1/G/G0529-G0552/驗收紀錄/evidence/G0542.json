@@ -92,12 +92,78 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師停止本日私人修縫並如期返回職務；同事自行修好一顆釦子並完成有限休息。",
+        "R2": "導師於私人空檔重新試縫並安全收妥未完成釦子；同事自行完成其修縫，雙方如期返工。",
+        "R3": "雙方各用合法自有工具完成各自有限修縫；同事本人的釦子已修好，教師未要求代做。",
+        "R4": "同事僅自願分享一項修縫經驗，未代做；導師有限試縫，兩人按原時段收妥。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-3": "同事完成本人的少量修縫並在原空檔休息，當次疲勞稍緩",
+        "R1:teacher_a:11-2": "同事不用陪導師處理歪釦子，保留本人的短休息時段",
+        "R1:teacher_a:5-3": "同事尊重導師自己停手的選擇，對其不逞強的做法表示肯定",
+        "R1:teacher:11-2": "導師停止原本可能續做的自用修縫，保留合法短休息時間",
+        "R2:teacher_a:2-3": "同事沒有被拖著陪導師修釦，按自身節奏完成並準時休息",
+        "R2:teacher_a:11-2": "同事保有自己收拾工具的原空檔，不需替導師加做",
+        "R2:teacher_a:5-3": "同事對導師承認手拙仍自己動手的態度表示敬重",
+        "R2:teacher:11-2": "導師花幾乎全部私人空檔重縫未完，自身可用時間減少",
+        "R2:teacher:2-3": "導師反覆拆縫三次而未完成，當次精神疲勞增加",
+        "R3:teacher_a:2-3": "同事不用陪導師輪用針線，完成本次修縫並得以休息",
+        "R3:teacher_a:11-2": "同事保持自己原有限休息時間，不需等待工具回借",
+        "R3:teacher_a:5-3": "同事見導師尊重各自工具與自主修縫界線，敬重略增",
+        "R3:teacher:2-3": "導師自行用不熟悉的方式縫完原釦，當次有些耗神",
+        "R4:teacher_a:2-3": "同事只需口頭說明一項心得，並保留原休息，疲勞略緩",
+        "R4:teacher_a:11-2": "同事未代做或延時，保留可用私人時間",
+        "R4:teacher_a:5-3": "同事肯定導師只請教經驗不把私人修縫推給別人的態度",
+        "R4:teacher:11-2": "導師用自身原短休息的一段時間請教與試縫，時間餘裕減少"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b62353fa93bc64061c8d3fb636d5b2e381759d68622530d10544e9d781824fd7",
+    "draftSha256": "e970e53cd303b687bd32947d89de202f4b05efba09ccbe2e2df1b6e51314e0bc",
     "seedAssignmentVersion": 1
   }
 }

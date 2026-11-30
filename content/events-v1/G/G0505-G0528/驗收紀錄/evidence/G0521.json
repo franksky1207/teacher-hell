@@ -93,12 +93,74 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "體育老師接收分組觀察建議並記錄實際遮蔽角；學生未再表演，正式課程安排尚未改定。",
+        "R2": "替代示範詢問未獲批准，學生未同意新示範；學生於既定安全範圍觀察並提醒同學遵守標線。",
+        "R3": "導師取得私人初學課程資訊但未報名；學生依校內安全程序提醒場地站位異動，未擅自示範。",
+        "R4": "學生自願描述場地變化並修正觀察角度；教師將資訊交體育老師，未安排公開動作示範。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-4": "學生具體指出新增器材造成的安全視線死角，安全意識付諸行動",
+        "R1:student_a:3-4": "學生改以口頭及手勢說明場地變化，調整表達方式而不勉強演出",
+        "R1:teacher:9-4": "導師向授課者提出並記錄遮蔽角風險，實際重視校園安全",
+        "R2:student_a:9-4": "學生自己遵守安全範圍並提醒同學不要跨越標線",
+        "R2:student_a:8-1": "學生見導師尊重體育老師的安全判斷而未強行示範，對教師處置專業肯定提高",
+        "R2:teacher:9-4": "導師在未獲安全核准時停止新示範，不冒險讓學生再做一次",
+        "R3:student_a:9-4": "學生觀察到站位改變即主動提醒他人停下待成人確認",
+        "R3:student_a:3-4": "學生改以觀察及提醒參與原練習，適應不能再公開示範的安排",
+        "R3:teacher:3-4": "導師為自己學習動作查詢分級課程，調整以往看別人會就跟做的想法",
+        "R4:student_a:9-4": "學生明確描述退步時可能撞近危險角落，實際提高安全辨識",
+        "R4:student_a:3-4": "學生聽見不同觀察角度後修正原先只看正面的判斷",
+        "R4:teacher:9-4": "導師實際向授課者傳遞具體安全風險資訊",
+        "R4:teacher:3-4": "導師將公開動作示範改為自願風險說明，調整自身教學協作方式"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b9ecac34b19f5b44789666cc4aa6d230fe77da1eb46a3e0e7fd3fbe3f696d340",
+    "draftSha256": "000000000000000000000000000000002323164a291051ffb2068105defef9c0",
     "seedAssignmentVersion": 1
   }
 }

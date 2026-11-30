@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師自行記錄並更正表揚依據；本輪不作獨立成績，學生仍保有實際推理成果。",
+        "R2": "已逐位核對組員參與，保留獨立可證的推理；被提示污染的本輪排名不恢復。",
+        "R3": "後續已改採明示共享條件的不排名合作題；原輪違約紀錄與獨立計分判定未被取消。",
+        "R4": "本輪名次已取消，各組真實推理留存供學習回看；學生未再以勝利掩蓋使用提示。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-1": "學生願意把使用外組提示的事實留在紀錄中，承擔本人承諾",
+        "R1:student_a:6-2": "學生不再跟著同組要求保住未核實的第一名",
+        "R1:teacher:1-1": "導師承認自己過早表揚並親自記錄更正責任",
+        "R1:teacher:3-2": "導師把提示來源納入未來判斷表揚的實際檢查步驟",
+        "R2:student_a:3-2": "學生實際分辨提示與自行推理步驟",
+        "R2:student_a:6-2": "學生停止以全組一致說法掩蓋個別參與差異",
+        "R2:teacher:3-2": "導師逐人核對證據而非憑單一自述下結論",
+        "R2:teacher:1-1": "導師維持原先停止獨立計分的責任並公開說明",
+        "R3:student_a:3-2": "學生重新辨識可分享資訊與不可冒認的獨立解答",
+        "R3:student_a:6-2": "學生不再因同組都取用資料就不問權限直接跟用",
+        "R3:teacher:3-2": "導師按可共享條件重新設計後續練習",
+        "R3:teacher:1-1": "導師明確保存舊輪違約責任而非用新玩法掩蓋",
+        "R4:student_a:2-4": "原先享受第一名的愉悅因取消排名而下降",
+        "R4:student_a:1-1": "學生留下可追溯的原推理而非抹去使用提示的責任",
+        "R4:teacher:3-2": "導師區分可保留學習成果與應撤銷的排名",
+        "R4:teacher:1-1": "導師實際撤銷不合公平前提的口頭排名"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "eda4ef6742d2cfd247523467d5f1cdfd949054500f310420902e538a39ed6129",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

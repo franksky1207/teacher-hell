@@ -166,12 +166,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "場方依原規則收題，導師僅回覆自願且可公開內容；其他問題未獲承諾。",
+        "R2": "導師完成自願公開朗讀並明確拒絕臨時教學解析，同事停止追問分析。",
+        "R3": "私人朗讀未轉為臨時教研，教學交流僅保留合規自願後續可能。",
+        "R4": "導師以可公開的部分說明拒絕帶讀的原因，同事停止現場拆題。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:6-2": "同事不再因熟人都備分析而跟從拆題要求，選擇只聽朗讀",
+        "R1:teacher_a:8-1": "同事體認導師掌握公開與私人界線的專業判斷，肯定微增",
+        "R1:teacher:2-3": "導師除朗讀仍須整理限定答題，增加本次身心疲勞",
+        "R2:teacher_a:6-2": "同事不再因熟人預備提問就跟著進行文本分析，從眾傾向下降",
+        "R2:teacher_a:8-1": "同事認為導師守住活動與私事界線恰當，專業肯定提高",
+        "R2:teacher:2-3": "導師離開熟悉教學解說框架而公開朗讀私人文字，情緒勞累稍增",
+        "R3:teacher_a:6-2": "同事不再隨參與者預期追著做現場解析，從眾微降",
+        "R3:teacher_a:8-1": "同事接受導師清楚區分私人朗讀與工作討論，肯定其專業界線",
+        "R3:teacher:2-3": "導師維持公開私人界線後仍需調適同儕誤解壓力，疲勞微增",
+        "R4:teacher_a:6-2": "同事不再追隨全場教學分析預期，願轉為單純聆聽",
+        "R4:teacher_a:8-1": "同事理解教師將私人朗讀與教學分開的專業判斷，肯定提高",
+        "R4:teacher:2-3": "導師解釋自身公開界線並承擔不被理解的心理耗損，疲勞增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

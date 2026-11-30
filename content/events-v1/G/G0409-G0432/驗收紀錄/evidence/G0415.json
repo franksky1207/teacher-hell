@@ -15,7 +15,7 @@
     "G05",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "bcbf6f57726312ea87eef7558c5f3bcb18e5f6ac682936807b12ff9a6dce8464",
+      "checkedAt": "2026-11-30T10:50:48.363Z",
       "resultCausality": {
         "R1": "承辦已確認撤除爭議介紹並界定作品展示範圍；過去已被看見的資訊無法撤回。",
         "R2": "學生獲得不附帶展示條件的求助資訊，尚未決定正式申請；作品爭議仍依承辦程序處理。",
@@ -228,8 +228,20 @@
         "R4:student_a:5-1": "導師依學生現有同意先停止展示並保管，學生對履約處理更信任",
         "R4:student_a:12-2": "學生觀看撤件後空下的牆面、向導師表達捨不得並帶走處理紀錄，實際注意教師此次處理結果；不假稱另有追查保存交接"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "使用者明確核准 G0415 單篇玩家零值例外／承接 B18 Codex Agent 已完成之語意核讀（此次未重新執行原核准 API）",
+      "playerZeroException": {
+        "type": "user-approved-single-story-player-zero",
+        "approvedBy": "user",
+        "code": "7-2",
+        "results": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "reason": "2026-11-30 使用者明確同意 G0415 比照 G0240 單篇玩家零值例外：固定 S0588 與四碼 5-1／7-2／10-4／12-2 不變；R1～R4 導師本人的唯一合法 7-2 家庭負擔皆無可信增減，故維持0，不補虛構家庭情節；NPC 原有合法非零與58庫及其他門檻照驗，僅此故事此碼四R例外。"
+      }
     },
     "stage3": {
       "status": "not_started",

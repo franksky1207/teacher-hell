@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已確認合法用餐範圍，不成立專用保留席，學生仍可在當時空位自願共餐。",
+        "R2": "原座位權益已保留，三人今日各自找合法座位；學生對無法固定共餐仍失落。",
+        "R3": "本次依原座位完成用餐，合規共餐方式另待回覆，未形成固定訂位。",
+        "R4": "導師在合法空位用餐並拒絕私人訂位，學生維持各自合法座位。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-4": "朋友自願共同用餐，即使無固定桌，當下愉悅仍增加",
+        "R1:student_a:10-4": "學生接受必要場地協調並願依現場空位配合，協作度提高",
+        "R1:teacher:7-4": "導師以可用座位規則降低每天為私人訂位爭議奔走的可能，校園日常安排稍穩",
+        "R2:student_a:2-4": "原本期待固定早餐聚會落空，當下愉悅下降",
+        "R2:student_a:10-4": "學生停止擅佔他人位置並配合另找可用席位，協調合作增加",
+        "R2:teacher:7-4": "導師確立不替私人早餐固定佔位的日常界線，後續管理較可預期",
+        "R3:student_a:2-4": "期待的三人共桌未實現，學生失落而愉悅下降",
+        "R3:student_a:10-4": "學生願改為先詢問可用座位並協調朋友，合作度提升",
+        "R3:teacher:7-4": "導師維持既定座位運作並約定後續回覆，降低當日混亂，日常穩定微增",
+        "R4:student_a:2-4": "學生看到用餐可不必變爭位事件，當下心情略輕鬆",
+        "R4:student_a:10-4": "學生自主協調在合法位置吃完，對必要安排的合作意願增加",
+        "R4:teacher:7-4": "導師實際把自己的早餐時段從私人訂位服務還原成正常用餐，日常節奏穩定微增"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

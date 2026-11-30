@@ -93,12 +93,74 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "同事明確同意主帶有限短段並實際追問學生理由；導師完成自身插話紀錄，未退出原教學責任。",
+        "R2": "學生個別理由已收取，同事實際辨識重複說法；教師仍須依原職務回看紙面答案。",
+        "R3": "同事未同意當日試題練習，保留日後自願回覆；雙方實際討論搶答問題，原授課未更動。",
+        "R4": "學生先說短段已完成，同事實際延後教師接話並記下可再試的流程；必要教學照常。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:10-4": "任課同事接受限定分工並實際與導師合作觀察學生解法",
+        "R1:teacher_a:8-2": "同事看到導師真的忍住不搶答並留下觀察，對其教學介入方式的疑慮略降",
+        "R1:teacher:4-1": "導師主動把自己搶答次數寫下來，展現改善教學的成就動機",
+        "R2:teacher_a:8-2": "同事看到導師改用個別理由，能辨識學生不懂之處，對其教學判斷疑慮減少",
+        "R2:teacher_a:10-4": "同事主動共同圈記重複理由並安排下一次提問，形成實際教學銜接",
+        "R2:teacher:2-3": "導師需額外逐份檢視個別書面理由，當次疲勞有所增加",
+        "R3:teacher_a:10-4": "同事主動與導師談接話時機並表示日後可自行決定回覆，合作意願提高",
+        "R3:teacher_a:8-2": "同事觀察導師接受拒絕並反省搶話，減少對其不願調整的專業疑慮",
+        "R3:teacher:4-1": "導師主動記下自己想搶答的題目與教學問題，持續改善意願增加",
+        "R4:teacher_a:10-4": "同事親自配合限定短段，並表示願意繼續調整協同分工",
+        "R4:teacher_a:8-2": "同事看到導師有忍住搶答，專業疑慮略降",
+        "R4:teacher:4-1": "導師嘗試學生先說的教法並主動整理成效，教學改善動機增加",
+        "R4:teacher:2-3": "導師實際增加一次學生發言整理工作，當次精神疲勞增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f55e6c8ffcea524f586e8cb5204613d85123716203c2343a6e2aaec34b7cd7d2",
+    "draftSha256": "a52aef02b0a800b1f434489142eed071b7b6209d8d6a44a0eced39911ae50ab4",
     "seedAssignmentVersion": 1
   }
 }

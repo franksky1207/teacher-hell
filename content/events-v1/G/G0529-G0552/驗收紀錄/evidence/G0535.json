@@ -92,12 +92,81 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原解題圖未公開展示；學生自行完成兩枝前提註記，導師提供私下回饋，必要後續驗證保留。",
+        "R2": "全班完成個別短試與分支比較；學生說明兩種前提，導師仍須核對尚未理解的部分。",
+        "R3": "導師私人第三枝試算未成立，未宣稱新解；學生完成兩枝原有條件說明，正式教學限於已核實部分。",
+        "R4": "學生自願完成本人兩條前提註記；其餘組員意願未全數確認，導師只回饋已驗證部分。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-1": "學生仍對組員履行說清兩種路徑的承諾，親自加註前提",
+        "R1:student_a:3-3": "學生實際完成兩枝條件的整理並向教師核對",
+        "R1:student_a:12-1": "學生不再要求公開講評先改順序，接受本次先私下回饋",
+        "R1:teacher:1-1": "導師履行私下給予具體回饋並保留必要驗證的教學責任",
+        "R1:teacher:3-3": "導師按已確認條件逐一完成兩個解法分支的回饋核對",
+        "R2:student_a:1-1": "學生依原承諾向組員說清兩條解法成立的前提",
+        "R2:student_a:2-4": "學生見自己的兩枝推理幫同學辨認卡點而感到愉快",
+        "R2:student_a:3-3": "學生實際完成兩種解法的條件比較與說明",
+        "R2:teacher:1-1": "導師完成原課程內的自願短試並保留必要回饋",
+        "R2:teacher:3-3": "導師實際收取與核對短試，辨認哪些條件仍待教學",
+        "R3:student_a:1-1": "學生繼續履行向組員說清兩枝解法的承諾",
+        "R3:student_a:2-4": "學生見原兩枝被確認各有意義而感到高興",
+        "R3:student_a:3-3": "學生已完整說明兩條經核實路徑的成立條件",
+        "R3:teacher:1-1": "導師沒有拿未驗成的第三枝冒充教學成果，維持授課責任",
+        "R3:teacher:3-3": "導師親自完成第三種路徑試算並判定與第一枝等價",
+        "R4:student_a:1-1": "學生為自己的兩枝承諾完成明確前提註記",
+        "R4:student_a:2-4": "學生看到不同解法能獲保留而感到愉快",
+        "R4:student_a:12-1": "學生接受在原圖旁限定加註，不再要求改寫完整講評程序",
+        "R4:teacher:1-1": "導師照已完成的有限邀約與實際同意範圍處理原圖",
+        "R4:teacher:3-3": "導師實際完成已核實兩枝的有限條件回饋"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +179,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "58829273907014a1c33149f4673db9ec2c8ad0317853a4c4908a8c65abfb228a",
+    "draftSha256": "fd89488cd53879dba1767af66dab29b45bca2e7396c80824355024ff44ac6f9e",
     "seedAssignmentVersion": 1
   }
 }

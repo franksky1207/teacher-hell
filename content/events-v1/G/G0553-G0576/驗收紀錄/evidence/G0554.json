@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "38bbfa3cf0b92e33336e7a873d972db7829e8b4a8ff4d115b3b678b157d96290",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "同事自行詢問正式人員並完成入座，沒有交出私人票券；兩人各自觀劇。",
+        "R2": "導師用本人票券示範一般欄位，同事自行核對並入場；導師減少入場前空檔。",
+        "R3": "導師自費購買節目冊，同事獨立向工作人員求助並入場；雙方未互相等候。",
+        "R4": "導師已取消額外私人散場邀約；同事獨立完成觀劇且自行決定分享內容。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-2": "同事自己詢問並找到座位，對走錯方向的焦慮比開場下降",
+        "R1:teacher_a:4-3": "同事沒有跟熟人走，由自己判斷路線並進場，自主性提高",
+        "R1:teacher:4-3": "導師按自己的票券路線入場，沒有為陪同事改變私人觀劇安排，自主決定得到實踐",
+        "R2:teacher_a:2-2": "同事理解區排座和入口標示的差別，對走錯位子的擔心降低",
+        "R2:teacher_a:4-3": "同事自行依標示核對自己的票並入場，而非依賴導師帶座",
+        "R2:teacher:11-2": "導師實際花掉原本入座前的私人空檔教同事讀票，當次可用時間減少",
+        "R3:teacher_a:2-2": "同事在獨立求助後成功入場，對迷路的焦慮比開場減輕",
+        "R3:teacher_a:4-3": "同事沒有因導師購物而停在原地，主動詢問正式人員走出自己的路",
+        "R3:teacher:4-3": "導師依自己的喜好自費選購節目冊，不要求同事隨行或協助，落實私人自主選擇",
+        "R4:teacher_a:2-2": "同事自行進出劇場且事後能輕鬆談心得，進場焦慮下降",
+        "R4:teacher_a:4-3": "同事不用依附熟人的散場行程，真正獨立安排整晚活動，自主感增強",
+        "R4:teacher:4-3": "導師不加約私人散場行程，照自身原觀劇與回家安排決定時間"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "429044ff559069b7a4ddce8f2fcef26b7a8cbf727a6e73558695b5af94a5efa4",
+    "draftSha256": "38bbfa3cf0b92e33336e7a873d972db7829e8b4a8ff4d115b3b678b157d96290",
     "seedAssignmentVersion": 1
   }
 }

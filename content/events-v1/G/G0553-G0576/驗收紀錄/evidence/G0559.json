@@ -92,12 +92,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "6bb3498d8bb62028bb896c279042ad9ec3035a2207406c37d4b791bcad30abde",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生使用可取得電子資料並更正邀約資訊；館舍未加開，原接送安排不變。",
+        "R2": "學生查明群組截圖過時並更正，開始按正式時段安排到館；沒有承諾未來開放。",
+        "R3": "導師只查詢私人購書資訊，未購買；學生自行追查開館消息並取消無根據等候。",
+        "R4": "公開時段需求已送承辦但未獲准；學生向同行者更正正式資訊，今日未加開圖書館。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生實際辨認電子目錄與可閱讀全文的不同，資訊判讀增加",
+        "R1:student_a:6-3": "學生主動向原邀約同學提出改用合法線上資料，社交聯繫主動性提高",
+        "R1:teacher:8-3": "導師核對合法電子資源可用範圍並說明限制，資訊判讀能力提升",
+        "R1:teacher:11-2": "導師實際用課間時間帶學生查找可用資料，當次時間餘裕減少",
+        "R2:student_a:8-3": "學生辨認未標日期的舊截圖不能作當次開館依據，資訊判斷改善",
+        "R2:student_a:7-4": "學生改用先核對公告再安排固定到館的做法，個人活動規律變得較可掌握",
+        "R2:teacher:8-3": "導師親自確認正式網站與舊截圖差異，資訊判讀能力增進",
+        "R2:teacher:11-2": "導師實際花時間陪學生核對公告版本，當次可用時間縮減",
+        "R3:student_a:8-3": "學生主動要求原傳訊者提出來源，知道截圖與正式公告需分辨",
+        "R3:student_a:6-3": "學生自行聯繫同行者說明不再等館門，與他人協調主動性增加",
+        "R3:teacher:8-3": "導師查明私人購書頁面只提供預訂而非現貨，資訊辨識得到運用",
+        "R3:teacher:11-2": "導師確實使用私人可用時間查詢書籍與預訂資訊，時間餘裕減少",
+        "R4:student_a:8-3": "學生實際核對正式公告及建議尚未核准的差別，資訊辨識增加",
+        "R4:student_a:6-3": "學生主動提醒原同行者不要因未確認時段改動返家路線，聯繫主動性提升",
+        "R4:teacher:8-3": "導師向正式承辦求證時段資訊並釐清公告限制，資訊判讀能力提高",
+        "R4:teacher:11-2": "導師實際在工作空檔向承辦提議並回覆學生，減少當次可用時間"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c6a327adad0369f5634f1f88d4aef1723a4a9c0b433c5e039162da66033b79d0",
+    "draftSha256": "6bb3498d8bb62028bb896c279042ad9ec3035a2207406c37d4b791bcad30abde",
     "seedAssignmentVersion": 1
   }
 }

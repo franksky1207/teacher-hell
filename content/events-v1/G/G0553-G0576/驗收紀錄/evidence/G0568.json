@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "有限共同短談未獲各方同意，改保留個別事實陳述；不由校方裁決家庭責任。",
+        "R2": "非急談話限縮為未來配合，家長自列本人可行聯繫時段；校方未介入漏水爭議。",
+        "R3": "同事尚未同意私人談話時段；家長接受個別陳述界線，家庭爭論未解。",
+        "R4": "家長自願交本人有限文字；校方僅記錄可核查事項，其他家人的責任未定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:4-2": "家長確認不被強迫當面對質後，對會談安全界線的不確定需求略降低",
+        "R1:guardian_a:9-2": "家長自願留下自己看到的事實，願配合既有個別查核方式",
+        "R1:teacher:4-2": "導師親身感受成人互相追問可能造成會面失控，對明確安全談話界線的需求增加",
+        "R2:guardian_a:4-2": "家長得知談話不會變成家庭責任對質後，對會談保障的急迫需求略緩",
+        "R2:guardian_a:9-2": "家長實際列出本人可配合的學校聯繫時間，對合法安排配合度提高",
+        "R2:teacher:4-2": "導師面對家長反覆帶入家庭爭論，實際感到必須加強保護談話界線，安全需求增加",
+        "R3:guardian_a:4-2": "家長知道只需陳述本人所見，不被安排為對質人，對會面安全需求略緩",
+        "R3:guardian_a:9-2": "家長主動回覆願在既有合法範圍個別說明，配合度增加",
+        "R3:teacher:4-2": "導師因成人家庭爭執與私人支持邀請未果，實際感到校內談話更需要安全界線，安全需求增加",
+        "R4:guardian_a:4-2": "家長不必面對面代答，對校內會面保障的不確定感下降",
+        "R4:guardian_a:9-2": "家長實際完成限定個別文字說明，對正常程序的配合度提高",
+        "R4:teacher:4-2": "導師在核對家長限定陳述時明確感受到保護學生與談話者的必要，對安全邊界的需求增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e49e96fb6c1a7e921e52314bc6407018345bc33db2f11ca37bcf6f07b298d19b",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

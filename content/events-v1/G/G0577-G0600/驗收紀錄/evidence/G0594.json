@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "03a215adf2745b917544c8b5d8824aaeb12816074c56c6f2cdde96b140713a70",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師補製線型與文字圖例共用題；家長確認新線索更清楚，要求說明原錯判依據。",
+        "R2": "僅發出有限自願單步說明邀請而未安排成功；家長不必再次付費印圖，原錯判更正保留。",
+        "R3": "教師已採用條件完整的新題；原錯判仍正式更正，家長未被要求再印原圖。",
+        "R4": "教師提出私人黑白圖自測邀請而尚未獲同意；家長原問責與錯判更正持續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:8-1": "家長肯定教師實際補全黑白圖例的教學品質",
+        "R1:guardian_a:12-4": "家長持續要求解釋先前判錯的具體依據",
+        "R1:teacher:4-2": "教師製作可核對線索後提高對題目可判讀性的確定感",
+        "R2:guardian_a:8-1": "家長肯定教師回到孩子本人判圖步驟的處理",
+        "R2:guardian_a:12-4": "家長仍要求解釋原圖如何支撐判定",
+        "R2:teacher:4-2": "教師承認仍缺孩子實際作答證據，暫不做確定判斷",
+        "R3:guardian_a:8-1": "家長肯定教師改用判讀條件清楚的新題",
+        "R3:guardian_a:12-4": "家長持續要求釐清前次誤判依據",
+        "R3:teacher:4-2": "教師取得本課可明確判讀的替代題目",
+        "R4:guardian_a:8-1": "家長肯定教師願意正視黑白判圖缺陷的態度",
+        "R4:guardian_a:12-4": "家長對原錯判依據仍要求交代",
+        "R4:teacher:4-2": "教師承認未見完整題目不能有確定判讀結論"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6a022fce27b62562c96061aa945b6ffc30f2f7583320f96b5c259db8b47b1de6",
+    "draftSha256": "03a215adf2745b917544c8b5d8824aaeb12816074c56c6f2cdde96b140713a70",
     "seedAssignmentVersion": 1
   }
 }

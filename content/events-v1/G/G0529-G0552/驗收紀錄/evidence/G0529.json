@@ -93,12 +93,81 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生完整讀完自願短段並於段後接受一處具體回饋；必要教學回饋保留。",
+        "R2": "學生自主選定兩處額外回饋焦點；教師完成有限回饋，必要正音與原課程仍照常。",
+        "R3": "同事未接受當日私人短讀邀請；學生自行準備原暖場短段，教師維持必要課內回饋。",
+        "R4": "導師完成自有文本示範並取消學生額外暖場；學生自行標記兩處練習字，無強制再次公開讀。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G049",
+          "values": [
+            1,
+            -1,
+            0,
+            -2
+          ],
+          "key": "1,-1,0,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-1": "學生完成承諾的暖場朗讀",
+        "R1:student_a:2-1": "原本被打斷的怒氣在讀完後下降",
+        "R1:student_a:4-1": "學生完成原定完整短段的目標",
+        "R1:teacher:1-1": "教師讓學生按約不中斷讀完",
+        "R1:teacher:4-1": "教師實際練習聽完再處理錯誤",
+        "R2:student_a:2-1": "學生不再一直和教師爭插話、轉向具體回饋",
+        "R2:student_a:4-1": "學生自己選出兩個要改善的地方",
+        "R2:student_a:5-2": "學生敢向親近導師詢問正音和自選回饋的界線",
+        "R2:teacher:1-1": "教師確實按約提供有限額外回饋",
+        "R2:teacher:4-1": "教師改採學生自主選定焦點的教學回饋",
+        "R3:student_a:1-1": "學生自行另抄短段以履行原暖場約定",
+        "R3:student_a:4-1": "學生自己整理停頓繼續完成朗讀目標",
+        "R3:student_a:2-1": "學生停止當面頂撞並整理原段落，怒氣略緩",
+        "R3:teacher:1-1": "教師即使私人邀請未成仍完成課內責任",
+        "R3:teacher:4-1": "教師主動向成人邀請短讀練習而非要求學生陪同",
+        "R4:student_a:2-1": "學生確認不再強制上台後怒氣減輕",
+        "R4:student_a:4-1": "學生自願標出兩處想練的字",
+        "R4:student_a:5-2": "學生直接說出顧慮並得到導師尊重，親近稍增",
+        "R4:teacher:1-1": "教師承接取消暖場後的示範工作",
+        "R4:teacher:4-1": "教師改用整句示範而非頻繁插話"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +180,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a7f46abc02bff76d2cb503259ba2189e7dd971ca5318b5fbeda34cbb5765fa22",
+    "draftSha256": "5712e29c8a47cf5f2ac25d5ec8751a2c6b1d294f917a298ebc8acc60e630b34c",
     "seedAssignmentVersion": 1
   }
 }

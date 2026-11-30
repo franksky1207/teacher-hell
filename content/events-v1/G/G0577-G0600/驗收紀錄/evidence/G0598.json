@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "0d36cec4e47050723691de9f205402bd8a7101efa52f4a5e9f1260f3062aa85d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師結束非必要留借徵詢；學生原作品與已核實資料保留，危險區仍隔離。",
+        "R2": "教師提出安全且可拒絕的風險說明邀請；學生尚未正式示範，濕區維持隔離。",
+        "R3": "教師完成私人安全步行而未重啟試載；學生本次不追加實作，原成果按證據回饋。",
+        "R4": "教師完成既有紀錄回饋、未重啟危險操作；學生標示資料限制並接受不新增競賽。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-3": "學生同意在安全限制下調整原先要求比較的立場",
+        "R1:student_a:9-4": "學生不再要求進入濕區以作品換安全例外",
+        "R1:teacher:9-4": "教師實際維持借用與危險操作的安全界線",
+        "R2:student_a:10-3": "學生願意將原全班比試要求改為安全說明",
+        "R2:student_a:9-4": "學生辨別實測紀錄與不安全重演的差異",
+        "R2:teacher:9-4": "教師限定只有核實資料與安全條件才可討論",
+        "R3:student_a:10-3": "學生接受本次以既有紀錄取代再次競賽的協商調整",
+        "R3:student_a:9-4": "學生維持不進濕區的具體安全行為",
+        "R3:teacher:9-4": "教師實際選擇私人安全活動而非要求學生重測",
+        "R4:student_a:10-3": "學生改採有限資料回饋而不再要求本次全班比試",
+        "R4:student_a:9-4": "學生主動標示尚未符合的安全試驗條件",
+        "R4:teacher:9-4": "教師實際維持合法安全回饋不重新操作濕區"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7a057ecb706bf5dbace5c8d3eaf47f9cff118bd6cfb2588c68d99a6afd4932db",
+    "draftSha256": "0d36cec4e47050723691de9f205402bd8a7101efa52f4a5e9f1260f3062aa85d",
     "seedAssignmentVersion": 1
   }
 }

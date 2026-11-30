@@ -165,12 +165,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已在合法區域分桌輪替近看，其他學生有同目標工作，私人平板未被強制出借。",
+        "R2": "設備與教學承辦已收到問題，當節用既有可讀方式授課；正式改善尚待評估。",
+        "R3": "導師已重排自有教材並按末排可讀性調整；學生不再被要求提供私人設備。",
+        "R4": "原滿版投影已停用，改用合法可讀教材進行必要問答；後續投影改善仍待處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-1": "學生幫助同組重新安排可看清的示範方式，實際發揮群體影響",
+        "R1:student_a:8-2": "學生看到導師採可讀安排，對教學有效性的疑慮稍降",
+        "R1:teacher:3-4": "導師改採輪替與同目標替代任務解決可視限制",
+        "R2:student_a:8-2": "學生看到導師依末排實況修正教學，專業質疑稍降",
+        "R2:student_a:6-1": "學生主動讓老師以末排視角檢查，帶動實際改善討論",
+        "R2:teacher:3-4": "導師調整教材並向正式權責單位回報限制",
+        "R3:student_a:8-2": "學生看到教師調整滿版教材，對教學方式的疑慮減少",
+        "R3:student_a:4-4": "學生不再需要靠提供私人設備獲取教師肯定",
+        "R3:teacher:3-4": "導師自行拆頁並根據末排檢查調整教材設計",
+        "R4:student_a:8-2": "學生見到教師不強迫依賴私機而使用可讀材料，專業疑慮減少",
+        "R4:student_a:6-1": "學生協助提醒末排視角的重要性，影響課堂選擇",
+        "R4:teacher:3-4": "導師即時改採不依賴投影的可讀問答方式"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ce000c4efc8dc809777be844cd3b7902eb1c1cff0dc5b46650fd6dc80103a1cb",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

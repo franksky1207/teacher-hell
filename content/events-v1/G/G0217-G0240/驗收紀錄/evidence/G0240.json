@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,9 +166,9 @@
       "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "3c5005b7ed2774f6202b6264732ead719e01a2f37733604f66b6876869dc279a",
+      "checkedAt": "2026-11-30T00:18:11.004Z",
       "resultCausality": {
         "R1": "既有版本已保存作合法查核，尚未認定作者或成績。",
         "R2": "任課教師說明合法查核程序，未宣布留級或評量結果。",
@@ -227,8 +227,20 @@
         "R4:guardian_a:11-3": "爺爺在起點單上與孩子確認意願並提出可陪伴安排時間，預期對合法練習的實際人力協助可小幅提高；仍待家庭約定，不宣稱練習時段已排成或已完成。",
         "R4:guardian_a:9-1": "爺爺主動依不代寫規範請孩子先試"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "使用者明確核准G0240單篇零值例外／承接B10 Codex Agent已完成之語意核讀（未冒稱重新審查）",
+      "playerZeroException": {
+        "type": "user-approved-single-story-player-zero",
+        "approvedBy": "user",
+        "code": "7-1",
+        "results": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "reason": "2026-11-30使用者決定：G0240維持固定四碼，不捏造導師本人的家庭支持增減；四個結果的玩家7-1維持0，僅此篇作明示例外通過。NPC原有合法非零、58庫及其餘門檻仍須驗證。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -241,7 +253,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "963c15fb9d34f75e1b4629e3d9decf46c8011d146616bd572914dcaf9c4ae3b5",
+    "draftSha256": "3c5005b7ed2774f6202b6264732ead719e01a2f37733604f66b6876869dc279a",
     "seedAssignmentVersion": 1
   }
 }

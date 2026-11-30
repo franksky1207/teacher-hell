@@ -231,6 +231,22 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
   }
 
   const s2Ev = evidence.stages?.stage2 ?? {};
+  // Exactly one user-authorized exception: G0240 has only personal code 7-1,
+  // and its four frozen endings do not change the player's own family support.
+  // This is NOT a general waiver of per-character nonzero limits.
+  const zeroException = s2Ev.playerZeroException;
+  const authorizedG0240Zero =
+    storyId === 'G0240' && fileBase === 'G0240' && batchDir === 'G0217-G0240' &&
+    evidence.storyId === 'G0240' && evidence.seedId === 'S0359' &&
+    JSON.stringify(fourCodes) === JSON.stringify(['5-1', '7-1', '9-1', '11-3']) &&
+    zeroException?.type === 'user-approved-single-story-player-zero' &&
+    zeroException?.approvedBy === 'user' && zeroException?.code === '7-1' &&
+    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
+    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0;
+  if (zeroException != null && !authorizedG0240Zero) {
+    addErr('evidence.stage2.playerZeroException', '玩家全零例外僅限經使用者授權的G0240／S0359／原四碼／R1～R4，其他事件不可套用');
+  }
+  const exceptionZeroResults = [];
   const isPrebuild = evidence.status === 'prebuild-unstarted' && evidence.stages?.stage1?.status === 'not_started';
   if (isPrebuild) {
     if (s2Ev.status !== 'not_started' || s2Ev.resultCausality !== null || s2Ev.state58Combination !== null || s2Ev.nonZeroDeltaReasons !== null) {
@@ -417,7 +433,11 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
         const playerNonzero = playerCodes.filter(c => (rDeltaMap.get(`teacher:${c}`) ?? 0) !== 0).length;
         const playerZeros = playerCodes.length - playerNonzero;
         if (playerNonzero === 0) {
-          addErr(`section5.${rId}.delta_player_all_zero`, `${rId} 玩家合法個人碼（${playerCodes.join('／')}）不得全無／全零`);
+          if (authorizedG0240Zero && playerCodes.length === 1 && playerCodes[0] === '7-1') {
+            exceptionZeroResults.push(rId);
+          } else {
+            addErr(`section5.${rId}.delta_player_all_zero`, `${rId} 玩家合法個人碼（${playerCodes.join('／')}）不得全無／全零`);
+          }
         } else if (playerZeros > 2) {
           addErr(
             `section5.${rId}.delta_player_too_many_zeros`,
@@ -453,6 +473,10 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
         rStatesMap[rId] = parts.map(Number);
       }
     }
+  }
+
+  if (authorizedG0240Zero && JSON.stringify(exceptionZeroResults) !== JSON.stringify(RESULT_IDS)) {
+    addErr('evidence.stage2.playerZeroException', 'G0240單篇例外僅限R1～R4的玩家7-1全部維持0，不得夾帶任何其他玩家結算');
   }
 
   if (visibleTexts.length === 4 && new Set(visibleTexts).size !== 4) {

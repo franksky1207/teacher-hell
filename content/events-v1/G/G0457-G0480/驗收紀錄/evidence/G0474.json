@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已向承辦申請撤除留校比較展示並暫停使用；替代課內作品須待合法授權與確認。",
+        "R2": "展示已依授權限縮為課內作品介紹，未再推論教師投入程度；同事不需補拍。",
+        "R3": "已釐清正式展示所需資料並撤回導師自行加上的留校協拍要求；照片授權仍按程序核對。",
+        "R4": "已改用取得使用同意的課內成果展示，留校照片不再作為教師投入的條件。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-4": "原留校比較展示暫停，降低同事對不公評語的不滿",
+        "R1:teacher_a:8-2": "同事看到導師重新區分課內成果與協拍時間，專業疑慮稍降",
+        "R1:teacher:4-1": "導師主動推動展示評量方向改為實際課內成果",
+        "R2:teacher_a:5-4": "同事對留校排名的不滿因展示改版下降",
+        "R2:teacher_a:8-2": "同事認可導師按學生實際課內成果呈現的專業取向",
+        "R2:teacher:4-1": "導師親自完成可合法使用作品的展示方向調整",
+        "R3:teacher_a:5-4": "導師撤回額外協拍要求，同事對評價不公的不滿緩和",
+        "R3:teacher_a:8-2": "同事看到導師釐清真正的展示專業依據，疑慮減少",
+        "R3:teacher:4-1": "導師主動承擔取消非必要要求並完成正式資料需求釐清",
+        "R4:teacher_a:5-4": "同事課內成果獲合法呈現，對原不公評價的不滿下降",
+        "R4:teacher_a:8-2": "同事對導師成果判斷標準的疑慮減輕",
+        "R4:teacher:4-1": "導師依正式授權完成改用課內成果的展示調整"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "780b63602f55d3c5b6acf0f0fb038ca94dc8abc3196b5b4d68f59525acb0aeef",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

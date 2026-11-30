@@ -167,12 +167,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師核記短版完成處與未完成處；學生主動標示可交接缺口，團體義務尚未完成。",
+        "R2": "短版經本人同意改為個人練習回饋；學生拒絕承擔未分配工作，團體剩餘分工仍待釐清。",
+        "R3": "學生已在合法校內時段使用現有資源，完成個人短版部分標示；家庭共用書桌狀況未改，團體分工仍在。",
+        "R4": "導師實際收存可運作短版並登記缺項；學生公開列出三項缺口並交還組員自主分工，團體尚未完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-3": "學生實際整理並標出短版的已完成部分及剩餘缺口",
+        "R1:student_a:4-3": "學生不再等全組同意才呈現自己已完成的核心，主動決定如何交接",
+        "R1:teacher:3-3": "導師完成短版核心與未完成處的實際進度核記",
+        "R1:teacher:4-3": "導師自己選擇如實記進度而不受全組只認整份的要求左右",
+        "R2:student_a:4-3": "學生自己決定短版保留為個人練習，不再由小組期待代替其決定",
+        "R2:student_a:6-2": "學生不跟隨組員把全部未完成內容推給自己，從眾傾向下降",
+        "R2:teacher:3-3": "導師已實際說清個人回饋與團體責任的分工界線",
+        "R2:teacher:6-2": "導師未依組員催促將未完成任務全算給短版作者，不盲從整組期待",
+        "R3:student_a:7-2": "學生本次使用校內時段完成練習，不必再為這段作業擠占家庭共用書桌",
+        "R3:student_a:3-3": "學生在實際可用的校內時段完成短版標示",
+        "R3:teacher:3-3": "導師依實際更新內容完成另一段學習進度核實",
+        "R3:teacher:4-3": "導師由本人自主決定僅核實已完成內容，不為方便給出未來資源保證",
+        "R4:student_a:3-3": "學生實際在封面列出三個未完成部分，完成進度交接",
+        "R4:student_a:6-2": "學生拒絕再依從大家要他回家包辦的期待，讓組員自己決定",
+        "R4:teacher:3-3": "導師實際收件及登記真實完成與缺項",
+        "R4:teacher:6-2": "導師不跟隨全組要求只接受完整漂亮版本，保留真實部分成果"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +250,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "131628862503bc86fa50d7c6934b989eeeff5843194177ea85e0d85261f3f9ee",
+    "draftSha256": "7681023f84fef055cab3ed90835ee1ad371f1fa06d8b2f90f891bbcd821451da",
     "seedAssignmentVersion": 1
   }
 }

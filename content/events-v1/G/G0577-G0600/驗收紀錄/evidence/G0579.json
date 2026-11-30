@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "00000000000000000000000000000000c3b3a43ece4af268c8bbb0ce42b8b52f",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原短訪成果保留；教師只提出自願原稿追問，家長未同意再訪，私人空間不被占用。",
+        "R2": "已提出有限聯繫短談邀約但未約成；家長未提供住家再次訪問同意，原續訪取消。",
+        "R3": "已向校內成人發出有限邀約、尚未約成；家長無須提供第二次住家訪談。",
+        "R4": "導師完成本人聲音示例而未使用家長住家；家長再次確認續訪不同意。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:4-3": "家長親自維持住家使用界線，決定權提高",
+        "R1:guardian_a:12-4": "家長仍對教師先行公告提出明確解釋要求",
+        "R1:teacher:4-3": "教師實際修正自身教學選擇，採自願原稿延伸而非再借家訪",
+        "R2:guardian_a:4-3": "家長明確決定聯繫方式是否可接受",
+        "R2:guardian_a:12-4": "家長追問為何曾由孩子先得知續訪",
+        "R2:teacher:4-3": "教師主動改變自身聯繫方案並保留對方拒絕權",
+        "R3:guardian_a:4-3": "家長保留拒絕新增使用私人場所的決定權",
+        "R3:guardian_a:12-4": "家長要求導師交代新的徵詢程序以防重演",
+        "R3:teacher:4-3": "教師實際變更訪問對象與徵詢途徑",
+        "R4:guardian_a:4-3": "家長對住家能否再使用的決定權獲實際尊重",
+        "R4:guardian_a:12-4": "家長仍要求釐清原先越過同意的宣布",
+        "R4:teacher:4-3": "教師自己實際選擇並完成不借私人住家的教學示例"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "caabeae6aac11606c21a17796553b46288c56a92d7d95bf638a0035797542894",
+    "draftSha256": "00000000000000000000000000000000c3b3a43ece4af268c8bbb0ce42b8b52f",
     "seedAssignmentVersion": 1
   }
 }

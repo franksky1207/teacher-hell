@@ -166,12 +166,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師分擔部分走道清掃，學生完成基本範圍，無違規收費。",
+        "R2": "已核對自願換手與補回時段，班務無收費，正常輪值仍維持。",
+        "R3": "導師私下確認基本狀況並說明可用協助，值日替代仍待合法安排。",
+        "R4": "學生獲得當日休息，必要班務由合法成人接續，後續公平安排待確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-2": "學生分辨以錢換班務與成人自願分擔不同，判斷微增",
+        "R1:student_a:8-3": "學生見到無需收費也能完成工作，較不採信未確認的外班傳聞",
+        "R1:teacher:2-3": "導師實際分擔清潔工作，身體疲勞增加",
+        "R1:teacher:3-2": "導師調整區域分工並辨識後續公平問題，判斷能力微增",
+        "R2:student_a:3-2": "學生能比較自願補回與未授權出錢的後果，判斷提升",
+        "R2:student_a:8-3": "學生不再直接採信別班能付錢免值日的傳聞",
+        "R2:teacher:3-2": "導師按公平條件重排換手，情境判斷熟練度增加",
+        "R2:teacher:2-3": "導師多花時間協調分工，近期疲勞增加",
+        "R3:student_a:3-2": "學生開始分辨偶發疲勞與連續作息問題，判斷微增",
+        "R3:student_a:2-3": "學生敘述昨夜睡不好後仍感疲倦，身心疲勞的自我感受加深",
+        "R3:teacher:3-2": "導師從私人談話辨識需要協助與班務分工不同，判斷增加",
+        "R3:teacher:2-3": "導師須另協調清潔缺口並處理關懷，近期疲勞微增",
+        "R4:student_a:2-3": "學生實際休息後當下疲勞稍減，未推定作息問題已解決",
+        "R4:student_a:3-2": "學生理解休息與收錢免值日不同，對後續安排的判斷微增",
+        "R4:teacher:2-3": "導師承擔當日交接與班務協調，身心疲勞增加",
+        "R4:teacher:3-2": "導師分清健康需要與公平輪值，判斷熟練度微增"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

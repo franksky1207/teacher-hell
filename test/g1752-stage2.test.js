@@ -853,3 +853,44 @@ test('G0240 explicit user zero exception is single-story, all-four-R only', asyn
   assert.equal(partial.state, 'invalid');
   assert.ok(partial.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
 });
+
+
+test('G0415 explicitly approved player 7-2 zero is limited to this story and all four R', async () => {
+  const folder = 'G0409-G0432';
+  const storyId = 'G0415';
+  const mdPath = join(process.cwd(), 'content/events-v1/G', folder, storyId + '.md');
+  const evPath = join(process.cwd(), 'content/events-v1/G', folder, '驗收紀錄/evidence', storyId + '.json');
+  const mdText = await readFile(mdPath, 'utf8');
+  const evidence = JSON.parse(await readFile(evPath, 'utf8'));
+  const assignment = { storyId, seedId: 'S0588', folder, codes: ['5-1', '7-2', '10-4', '12-2'] };
+  const good = validateG1752Stage2Story({ mdText, evidence, filePath: mdPath, expectedAssignment: assignment });
+  assert.equal(good.state, 'stage2-passed', JSON.stringify(good.errors));
+
+  const noException = structuredClone(evidence);
+  delete noException.stages.stage2.playerZeroException;
+  const rejected = validateG1752Stage2Story({ mdText, evidence: noException, filePath: mdPath, expectedAssignment: assignment });
+  assert.equal(rejected.state, 'invalid');
+  assert.equal(rejected.errors.filter(e => e.location.endsWith('.delta_player_all_zero')).length, 4);
+
+  const unauthorized = structuredClone(evidence);
+  unauthorized.stages.stage2.playerZeroException.code = '7-1';
+  const wrongCode = validateG1752Stage2Story({ mdText, evidence: unauthorized, filePath: mdPath, expectedAssignment: assignment });
+  assert.equal(wrongCode.state, 'invalid');
+  assert.ok(wrongCode.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
+
+  const wrongSeed = validateG1752Stage2Story({
+    mdText, evidence, filePath: mdPath,
+    expectedAssignment: { ...assignment, seedId: 'S0001' },
+  });
+  assert.equal(wrongSeed.state, 'invalid');
+
+  const withInventedPlayerDelta = mdText.replace(
+    '- **合法底層增減**：student_a:5-1:+1;student_a:10-4:+1',
+    '- **合法底層增減**：student_a:5-1:+1;student_a:10-4:+1;teacher:7-2:+1',
+  );
+  const deltaRejected = validateG1752Stage2Story({
+    mdText: withInventedPlayerDelta, evidence, filePath: mdPath, expectedAssignment: assignment,
+  });
+  assert.equal(deltaRejected.state, 'invalid');
+  assert.ok(deltaRejected.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
+});

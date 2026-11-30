@@ -166,12 +166,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生未錄音或交出演練；陪練者尊重同桌是否參加短談的決定，正式短談未約成。",
+        "R2": "導師與同事完成私人短練習、未分享學生內容；陪練學生收起手機，保留同桌本人求助權。",
+        "R3": "本人同意並開始短談，陪練者只陪到門口且未提供錄音或代答；談話保留隨時停止權。",
+        "R4": "本人自行說出第一句並暫停後續問題；陪練者關閉未啟動的錄音介面，未代答或提供錄音。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "陪練者確認不須保存或提交錄音，對內容外流的焦慮減輕",
+        "R1:student_a:4-3": "陪練者自行決定不交演練並支持對方另作選擇，個人自主增加",
+        "R1:teacher:1-3": "導師考慮兩位學生不同的隱私與求助需要，不以朋友代答",
+        "R1:teacher:6-3": "導師主動提出與本人單獨短談的合法邀請，增加合宜社交接觸",
+        "R2:student_a:1-3": "陪練者主動向同桌確認不錄音，以對方隱私和意願為優先",
+        "R2:student_a:2-2": "陪練者完成不錄音的確認，對自己可能傷害朋友的擔憂稍減",
+        "R2:teacher:6-3": "導師主動邀同事並實際進行一次私人說話練習，社交主動性增加",
+        "R2:teacher:2-2": "導師說出自己怕被認為推事的擔憂，當次面對誤解的焦慮增加",
+        "R3:student_a:1-3": "陪練者尊重同桌進門後自行說明的需要，沒有代替完成表達",
+        "R3:student_a:2-2": "陪練者依約只陪到門口，確認沒有代答壓力後焦慮減少",
+        "R3:teacher:1-3": "導師接納本人中途停下與更換談話方式的意願，展現同理",
+        "R3:teacher:4-3": "導師自行判斷不請門外同學代答，維持當事人自主的談話界線",
+        "R4:student_a:2-2": "陪練者見同桌已能自行說第一句，對自己可能幫倒忙的焦慮減輕",
+        "R4:student_a:4-3": "陪練者主動關閉原先準備的錄音介面，決定不要求保留練習",
+        "R4:teacher:1-3": "導師只接受本人願談的一句並尊重不談第二件事的意願",
+        "R4:teacher:6-3": "導師直接與當事人進行本人短談，合宜社交互動增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4432fb6890293801f049b7bcfcb28a2564606e017909a61cbce747b47693b89d",
+    "draftSha256": "7ded2267f9b6a0cd30f341c9a885a58b868f509873c6367713ec2826c700b5b5",
     "seedAssignmentVersion": 1
   }
 }

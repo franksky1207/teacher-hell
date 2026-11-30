@@ -167,12 +167,74 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師整理既有待辦並完成原備課；同事停止以在線狀態推定他人有空，正式派令仍有效。",
+        "R2": "同事實際採用既有教材並回覆課務尚缺人選；導師未承諾出席，正式排班未完成。",
+        "R3": "預排輪替建議已提出但未核准；同事整理兩個實際備課受擾例子，無正式班表變更。",
+        "R4": "導師申請保留自身固定共備時段；同事另提出自己的備課時間需求，兩者皆未核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:12-1": "同事不再要求以在線時間臨時徵召支援，減少其變更程序的當次要求",
+        "R1:teacher_a:7-4": "同事排好自身備課時段後減少臨時打斷，工作生活節奏稍穩",
+        "R1:teacher:1-4": "導師維持正式聯繫但不搶非必要徵詢，守住事先設定的界線",
+        "R1:teacher:7-4": "導師依重新整理的時間安排完成原備課，當次生活工作節奏穩定",
+        "R2:teacher_a:8-1": "同事看見導師提供可直接使用的授權教材，對其專業成果肯定提高",
+        "R2:teacher_a:7-4": "同事採用既有流程圖而不用重做，當日備課節奏得到實際改善",
+        "R2:teacher:1-4": "導師明確區分提供教材與親自到場，不為討好同事而擅接正式支援",
+        "R3:teacher_a:12-1": "同事開始用具體受擾例子支持預排輪替，對改變臨時徵召程序的要求提高",
+        "R3:teacher_a:8-1": "同事肯定導師提出含實際工作時段的明確課務建議",
+        "R3:teacher:1-4": "導師只提交有依據的預排建議，未把尚未核准的安排當成新規定",
+        "R4:teacher_a:12-1": "同事主動依正式程序提出保留備課時段的要求",
+        "R4:teacher_a:7-4": "同事清楚列出原固定備課時間，為自身工作節奏建立可追溯安排",
+        "R4:teacher:1-4": "導師維持正式通知並走有權申請途徑，沒有用私人默契逃避派令"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +247,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6eba883ccf9d9beb3a49b39e07fcc0a00c58aa55b77543a79a0db15f7cd2151c",
+    "draftSha256": "7e8832ae6a744cf4a42927de899e70821b3307233845fdf7fd4b458e0156aac6",
     "seedAssignmentVersion": 1
   }
 }

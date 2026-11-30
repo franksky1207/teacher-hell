@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "當次非必要印製取消、原稿仍由學生保留；家庭不再需核算這次尚未印的頁數，作品回饋照常。",
+        "R2": "導師製作合法基本資訊簡版；學生保留其獨立原稿，未被要求交出編輯權。",
+        "R3": "教師已送出私人短文但尚未取得回饋；學生保留編輯權，導師完成班內作品確認。",
+        "R4": "學生自願主持限定公開字句校對並完成一次漏字訂正；原稿編輯權及印製決定未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:7-2": "學生當晚不再需要為本次未印頁數向家人逐項對帳，家庭負擔實際減少",
+        "R1:student_a:9-3": "學生仍自願提交原作品接受正常班級回饋，班務參與得到實踐",
+        "R1:teacher:9-3": "導師親自完成停印後的原作品回饋與保存安排，班務參與增加",
+        "R2:student_a:9-3": "學生繼續參與班刊成果的必要確認，並明確界定自有作品用途，班務參與增加",
+        "R2:student_a:11-4": "學生當次決定不提供可供任意修改的原始編輯檔，對他人資源提供意願降低",
+        "R2:teacher:9-3": "導師親自整理本班合法基本資料並完成簡版，班務參與增加",
+        "R3:student_a:9-3": "學生自行標記校樣待改處並參與正常作品回饋，班務參與增加",
+        "R3:student_a:11-4": "學生明確表示願在本人控制版本下提供可檢視的校樣，但不開放任意編輯，合法有限資源提供意願增加",
+        "R3:teacher:9-3": "導師確實確認學生原稿及可分享範圍，投入正常班刊作品回饋的班務工作",
+        "R4:student_a:9-3": "學生實際主持有限班刊校對並核對公開數字，班務參與增加",
+        "R4:student_a:11-4": "學生自願提供已核實的可公開字句作校對資源，有限資源提供意願提高",
+        "R4:teacher:9-3": "導師實際核對班刊公開資料與修改範圍，班務參與增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fb03b3da827e8c60d094fd07ad9374f043346e2324adc19fc44e6362f10b14b3",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

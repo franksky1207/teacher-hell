@@ -166,12 +166,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "你已撤回自製流程紙對第二節的約束，同事在授權範圍內改用自己準備的安排，未保證教學成效。",
+        "R2": "雙方已共同向學生說明經同意的流程調整，保留授課必要界線；學生適應情形仍待觀察。",
+        "R3": "下一節未新增試驗，雙方僅約定討論時間，未核准或實施未來教學方案。",
+        "R4": "第二節已使用同事原先準備的合法方案；臨時試法撤回，雙方後續合作方式尚未定案。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:3-1": "同事實際表達第二節不想沿用箭頭流程",
+        "R1:teacher_a:4-4": "同事不再以導師喜歡與否決定是否提出反對",
+        "R1:teacher:3-1": "導師當面辨別點頭與明確同意並說清撤案",
+        "R2:teacher_a:3-1": "同事在全班說明調整順序而非繼續敷衍點頭",
+        "R2:teacher_a:5-4": "導師不再強加原流程，減少同事被代決定的不滿",
+        "R2:teacher:3-1": "導師與同事共同向學生清楚交代已同意的調整",
+        "R3:teacher_a:3-1": "同事說明下一節不加新試法的具體界線",
+        "R3:teacher_a:4-4": "同事願要求下次別把點頭當同意而非只求導師認可",
+        "R3:teacher:3-1": "導師實際說清不加新試驗並約可用工作時段",
+        "R4:teacher_a:5-4": "導師讓同事使用本來準備的課，減少被代決定反感",
+        "R4:teacher_a:3-1": "同事直接向學生說明自己的授課步驟",
+        "R4:teacher:3-1": "導師明確撤回自己臨時提案並協助合法課程"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

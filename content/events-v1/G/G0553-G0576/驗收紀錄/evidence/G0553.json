@@ -93,12 +93,76 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "5b8afdeda0c32334081c3c553ff8ef98a3446492666f3eede680d06830b4ee47",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "親師短談僅提出、尚未約成；父親當場先詢問孩子意願，未代替孩子決定是否續說。",
+        "R2": "學生自願本次改以文字回饋；原有口語學習權益保留，父親不再要求立即公開續說。",
+        "R3": "學生自願完成原段最後兩句；導師完成有限回饋，原先嘲笑事件的必要後續仍保留。",
+        "R4": "導師已自行錄音與重聽，未公開學生聲音；學生自願停止本次公開練習，父親同意尊重孩子節奏。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:1-3": "父親由急於替孩子出聲，改為先觀察並詢問孩子是否想談，對孩子意願的體察增加",
+        "R1:guardian_a:2-1": "父親承認剛才太急，握拳放鬆、停止急著代答，當下怒氣較開場下降",
+        "R1:guardian_a:5-3": "父親見導師限定會談範圍且不催促同意，更肯定導師尊重孩子決定的行事原則",
+        "R1:teacher:1-3": "導師聽出父親急於保護與孩子想自行決定的差異，並以不催邀約的實際回應深化體察",
+        "R2:guardian_a:1-3": "父親看見孩子自主選擇先寫字，收回替孩子證明口說能力的話，對孩子當下意願的體察提升",
+        "R2:guardian_a:2-1": "父親不再要求立即公開續說，面對嘲笑的急怒在當下稍緩",
+        "R2:teacher:1-3": "導師確實承接孩子選擇文字而非公開發聲的意願，調整本次回饋形式，對其需要的辨識增加",
+        "R3:guardian_a:1-3": "父親不代答且在孩子完成後先問感受，較能辨識孩子自己想完成與是否安好的需要",
+        "R3:guardian_a:2-1": "父親從握拳想起身轉為安靜聽完與詢問，當下怒氣下降",
+        "R3:guardian_a:7-1": "父親在場以不打斷、完成後關心的方式接續家人原有陪練支持，家庭支持當次略增",
+        "R3:teacher:1-3": "導師按孩子自行提出的最後兩句安排而非父親願望推進，實際更細緻地回應學生意願",
+        "R4:guardian_a:1-3": "父親聽見孩子本次想停止，放下追問並讓孩子自己決定後續陪練方式，體察增加",
+        "R4:guardian_a:2-1": "父親不再追著要求現場成果，從氣憤與急迫轉為收好稿紙、冷靜回家，當下怒氣稍降",
+        "R4:guardian_a:7-1": "父親明確願意繼續在家依孩子節奏陪練，原家庭陪練支持得到維持並稍增",
+        "R4:teacher:1-3": "導師實際聽過自己說話時的急促停頓，並在孩子停止時不催促，較能體察說話者需要的時間"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9d82bec3cf60eb779749c59182bf972057fde8d4148f5f7dbfbb6b26ae870812",
+    "draftSha256": "5b8afdeda0c32334081c3c553ff8ef98a3446492666f3eede680d06830b4ee47",
     "seedAssignmentVersion": 1
   }
 }

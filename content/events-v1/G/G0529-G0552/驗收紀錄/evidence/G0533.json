@@ -167,12 +167,81 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "必要範圍資料已交承辦，學生自行說出第一段經過；後續核對尚待權責者處理。",
+        "R2": "學生僅同意先瞭解合宜談話方式並列出三項重點；共同談話尚未成立。",
+        "R3": "學生先依原課表離開，尚未同意短談；教師完成即時必要處置並保留正常邀約時段。",
+        "R4": "導師暫停非急收件並完成有限聽取；學生明確說出兩項意願，必要處置照常。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "學生不再被邊收邊問，能安靜說完第一段，焦慮稍減",
+        "R1:student_a:3-1": "學生自己以完整語句說明第一段經過，溝通較清楚",
+        "R1:student_a:10-4": "學生接受由合宜成人接續核對，願配合有限的處理安排",
+        "R1:teacher:3-1": "導師對學生明確說清本人知情範圍與正式後續窗口",
+        "R1:teacher:2-2": "導師確認權責交接完成，對當下漏處理必要事項的擔心稍減",
+        "R2:student_a:2-2": "學生知道談話可自行停止，對被迫當面說明的焦慮下降",
+        "R2:student_a:3-1": "學生親自列出三件可說的事項，整理表達內容",
+        "R2:student_a:10-4": "學生願意先配合詢問安排的有限確認，不等於同意對質",
+        "R2:teacher:3-1": "導師分別向當事人傳達可拒絕可中止的談話界線",
+        "R2:teacher:2-2": "另一方意願未明、談話尚未成立，導師仍擔心後續接續是否順利",
+        "R3:student_a:2-2": "學生不用當場邊收紙邊被追問，焦慮稍緩",
+        "R3:student_a:3-1": "學生清楚表達現在須上課、稍後自行答覆的意願",
+        "R3:student_a:10-4": "學生按合宜上課安排離開並保留日後談話的選擇",
+        "R3:teacher:3-1": "導師明確向學生傳達正常工作時段的自願邀約與即時處置界線",
+        "R3:teacher:2-2": "學生尚未回覆談話意願，導師仍需留意後續處置的焦慮略升",
+        "R4:student_a:2-2": "學生終於能不被打斷說明，焦慮略減",
+        "R4:student_a:3-1": "學生清楚提出不公開與另約安靜談話兩項需要",
+        "R4:student_a:10-4": "學生願依適當成人處理程序合作，不再被迫當場對質",
+        "R4:teacher:3-1": "導師停止邊收件邊問並完整聽完學生兩項請求，實際改善溝通",
+        "R4:teacher:2-2": "導師知道衝突仍須正式接續，對後續處理產生一點擔憂"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +254,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "71fa0bb90fc2b2a29cea1011371fccc2a3fe9b424ac07a3d7d4b409ad0bd8a1e",
+    "draftSha256": "715acafc5cddbade15adfd8ada5c55a767b55af7c6c9cf59ceaebaa6c59ccc22",
     "seedAssignmentVersion": 1
   }
 }

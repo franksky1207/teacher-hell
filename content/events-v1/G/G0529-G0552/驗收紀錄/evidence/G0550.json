@@ -168,12 +168,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "正式直接回覆需求已提出、尚未送達；家長保留兩個可請假時段與孩子本人意願，未報名新增晚段。",
+        "R2": "學生自行選擇暫不加練、正常課內支持維持；家長取消一項非必要接送預留，未代孩子勾表。",
+        "R3": "代勾表已退還窗口，家長保留兩格可行時段，學生未同意新增加練；正常支持不變。",
+        "R4": "孩子自願選一題自練，家長不代排整晚；免費短練卡已提供，未新增必交或晚段報名。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:4-3": "家長重申家人與孩子要自己決定時段，不接受導師代勾",
+        "R1:guardian_a:7-2": "家長停止為未確認晚段預留額外請假，減少預排家庭負擔",
+        "R1:guardian_a:12-3": "家長不再要求導師替家庭爭取或代訂某個新時段",
+        "R1:teacher:4-3": "導師自行維持不替家庭代填報名的決策界線",
+        "R2:guardian_a:4-3": "家長尊重孩子自己決定暫不加練，不再代做選擇",
+        "R2:guardian_a:7-2": "家長取消一段非必要加練接送請假安排，家庭負擔下降",
+        "R2:guardian_a:8-1": "家長見導師保留學生正常課內找錯支持，對其教學專業肯定增加",
+        "R2:teacher:4-3": "導師自主決定只提供選擇及必要支持，不替學生勾選退出",
+        "R3:guardian_a:4-3": "家長自行保留兩個可行時段，拒絕把決定權交由窗口代填",
+        "R3:guardian_a:7-2": "家長不再須配合未確認晚段臨時額外請假接送",
+        "R3:guardian_a:12-3": "家長停止要求導師介入或代選具體晚段報名決策",
+        "R3:teacher:4-3": "導師選擇拒絕不合法代勾，維持自己職責範圍內的自主判斷",
+        "R4:guardian_a:4-3": "家長讓孩子自行選擇在家練的範圍，不代排整晚",
+        "R4:guardian_a:7-2": "本次課外練習無須額外接送或請假，家長避免一項新增家庭安排",
+        "R4:guardian_a:8-1": "家長肯定導師提供不強制、可自行使用的學習材料",
+        "R4:teacher:4-3": "導師自主維持自願短材料的界線，不因家長期待就改成必交"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -186,7 +251,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bda795f6feadce1875861c4a19d2ec4c07dc090b1fe10a0f1b14286d1a03b946",
+    "draftSha256": "7fb377112a9d99d416a8c6564da59b897a062d3a267006ae4573a7b871d945dc",
     "seedAssignmentVersion": 1
   }
 }

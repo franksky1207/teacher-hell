@@ -92,12 +92,75 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生完成原熟悉段落的有限試唱，未承諾未來新段分享；教師保留原教學責任。",
+        "R2": "額外學生示範取消；教師以既有教材完成必要示範，學生留在全班練習中。",
+        "R3": "導師親自完成短句試唱並依原教材續教；學生僅自願指出一處呼吸技巧，未擔任示範者。",
+        "R4": "全班完成分句練習，該生未被指定領唱；教師保留原目標與完整帶練工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-4": "學生不必冒充會唱未練段，實際唱完熟段後顯得更愉快",
+        "R1:student_a:8-2": "學生見教師尊重原熟段約定，對其準備與判斷的疑慮降低",
+        "R1:teacher:1-1": "導師明確履行原課內範圍並另外備妥正常教材，不把未來邀請當成果",
+        "R2:student_a:2-4": "學生無須公開唱未練段，跟班練完後心情較輕鬆",
+        "R2:student_a:8-2": "學生觀察教師修正錯誤要求且自行承擔教學，專業疑慮降低",
+        "R2:teacher:1-1": "導師親自完成取消示範後必要的教學工作，不移轉責任",
+        "R3:student_a:2-4": "學生因教師自己試唱出糗而笑出聲，不再獨自承擔示範壓力",
+        "R3:student_a:8-2": "學生見教師沒有把未練段落硬交給自己，專業疑慮下降",
+        "R3:teacher:2-4": "導師實際唱完短句後與學生互動愉快",
+        "R3:teacher:1-1": "導師自己完成示例且維持必要教學，不再要求學生替自己補漏",
+        "R4:student_a:2-4": "學生跟全班依已學程度練習，不再因未練段被公開點名而沮喪",
+        "R4:student_a:8-2": "學生見教師依現有學習進度調整方法，專業疑慮下降",
+        "R4:teacher:1-1": "導師完成原課內分句練習與必要講解",
+        "R4:teacher:7-4": "導師將示範回歸正常課內共同節奏，避免另起額外示範安排"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "890aecd35a732b24231d8225b06638dc0b53891fc4d38284b817387cc8600c1e",
+    "draftSha256": "5296d9ea308a3a7bf5a1892eccbb8eb356df74e800c5c042b8e09737001a4c2e",
     "seedAssignmentVersion": 1
   }
 }

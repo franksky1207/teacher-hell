@@ -166,12 +166,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "私人打球邀約未成立；學生主動提醒隊友遠離作業區，原課程由體育教師維持。",
+        "R2": "低速練習僅為尚未核准的提案；學生實際提醒隊友維持機具安全界線，未進場。",
+        "R3": "已提出收球及無球活動建議，但課程未核准變更；學生只在成人指示下處理安全區內器材。",
+        "R4": "無球替代練習尚未核准；學生主動提醒同儕留在安全區，正式課程安排待體育教師。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生這次不再逕自衝向越線球，先提醒同儕等成人處理",
+        "R1:student_a:9-4": "學生親自指出機具邊界並提醒隊友退出，實踐校園安全意識",
+        "R1:student_a:12-4": "學生見導師已更正原全隊歸責，不再要求教師重複解釋責任",
+        "R1:teacher:9-4": "導師實際按原安全界線完成成人交接並維持不進入作業區",
+        "R2:student_a:1-2": "學生停止把低速當成可衝進作業區的理由，抑制冒進",
+        "R2:student_a:9-4": "學生向隊友指出低速亦不得跨線的安全限制",
+        "R2:student_a:12-4": "學生不再追問教師為何責備整隊，改確認當次安全責任",
+        "R2:teacher:9-4": "導師向真正授課者提出具體安全風險並保留原核准程序",
+        "R3:student_a:1-2": "學生抑制自己搶收越線球的衝動，只處理成人指定的安全區器材",
+        "R3:student_a:9-4": "學生遵守作業區界線，按指示安全收放區內球",
+        "R3:student_a:12-4": "學生得到教師確認先前整隊錯誤歸責已更正，問責需求減少",
+        "R3:teacher:9-4": "導師維持停留安全區並徵詢體育老師的正式處置權責",
+        "R4:student_a:1-2": "學生不再冒進追越線球，改主動阻止同學跟著衝",
+        "R4:student_a:9-4": "學生實際提醒同學遠離有機具作業的區域",
+        "R4:student_a:12-4": "學生聽到教師明確更正全隊歸責，不再反覆追究錯誤批評",
+        "R4:teacher:9-4": "導師未擅改體育課而維持成人安全交接與區域限制"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f8caa6613193f4a1df35db0e1e2eb35339079568fbbbd80a0c037c0c1bf25835",
+    "draftSha256": "fa872a75d1c9acbf0839c6b4800f68938f43e51c24167dc4da6a56f64dec576f",
     "seedAssignmentVersion": 1
   }
 }

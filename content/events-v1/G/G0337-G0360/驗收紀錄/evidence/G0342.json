@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "ca2bc72a1d61f3a00eda95ed384f9cce90dbf510d1b8ff38c02cb72df71526cc",
+      "checkedAt": "2026-11-30T07:29:03.008Z",
       "resultCausality": {
         "R1": "雙方已坦白討論被切畫面感受及必要交接界線，下次提示方式待實作。",
         "R2": "已自願完成課後交接演練並形成共同提示，未涉及學生錄音。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G013",
+          "stateProfileId": "G027",
           "values": [
-            -2,
-            1,
             -1,
-            0
+            0,
+            -2,
+            1
           ],
-          "key": "-2,1,-1,0"
+          "key": "-1,0,-2,1"
         },
         "R2": {
           "stateProfileId": "G030",
@@ -124,14 +124,14 @@
           "key": "-1,1,-1,-1"
         },
         "R3": {
-          "stateProfileId": "G020",
+          "stateProfileId": "G013",
           "values": [
-            -1,
             -2,
-            0,
-            1
+            1,
+            -1,
+            0
           ],
-          "key": "-1,-2,0,1"
+          "key": "-2,1,-1,0"
         },
         "R4": {
           "stateProfileId": "G024",
@@ -146,20 +146,20 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher_a:10-1": "同事支持先提示再切畫面的教學分工決定，決策支持提升",
-        "R1:teacher_a:12-2": "同事不再只盯玩家先點誰，轉而討論共同交接，關注導師動態程度稍降",
         "R1:teacher:2-3": "導師事後仍需整理協同課交接細節，近期精神疲勞微增",
         "R2:teacher_a:10-1": "同事實際配合共同換頁提示，支持協同課分工決策",
-        "R2:teacher_a:12-2": "同事從觀察導師點名轉向共同試流程，單向關注導師降低",
         "R2:teacher:2-3": "導師用課後休息時間實作演練，近期疲勞上升",
         "R3:teacher_a:10-1": "同事支持先試後討論而非當場強行換頁的做法",
-        "R3:teacher_a:12-2": "同事注意力轉向自己的課堂試題，對導師個人動態關注降低",
-        "R3:teacher:2-3": "導師仍須另行整理觀察與協同課回饋，增加近期疲勞",
+        "R3:teacher:2-3": "同事帶回觀察後，導師仍需另核試題限制與整理協同回饋，可預期近期新增心力疲勞微增；不把同事連上幾節的疲倦記給導師。",
         "R4:teacher_a:10-1": "同事願按各自完整段落協同授課，對該決策支持提高",
-        "R4:teacher_a:12-2": "同事不再需要一直觀察導師何時點學生才切畫面，關注度下降",
-        "R4:teacher:2-3": "導師負責整理分段與必要救場界線，精神疲勞微增"
+        "R4:teacher:2-3": "導師負責整理分段與必要救場界線，精神疲勞微增",
+        "R1:teacher_a:3-3": "同事將新商定的提示與換頁時點實際寫成可用小卡，完成本次交接準備的執行微增；不因話題轉分工就說關注導師下降。",
+        "R2:teacher_a:3-3": "同事自願完成輪流主持的演練並記下提示，實際把交接條件做出來，執行微增；練習過程仍會看導師動作，不能減12-2。",
+        "R3:teacher_a:3-3": "同事在自己課節真正試用短題、帶回有限觀察，完成本次試作與回報的執行微增，非原開場已備好那一題重算。",
+        "R4:teacher_a:3-3": "同事實際依完整小段分工帶課、等收尾才換頁，完成新交接方式的執行微增；等待切換反而需關注導師，不能一律減12-2。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B15 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c007222e47a0888ac525314b8da7de8f1aadc208b71c2823d32028d691a5b912",
+    "draftSha256": "ca2bc72a1d61f3a00eda95ed384f9cce90dbf510d1b8ff38c02cb72df71526cc",
     "seedAssignmentVersion": 1
   }
 }

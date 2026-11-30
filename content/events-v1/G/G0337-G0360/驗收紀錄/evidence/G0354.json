@@ -15,7 +15,7 @@
     "G01",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "4af3408607f84baccb1f4212e2644ba898a297f439e6fa159da34cc201cea5a9",
+      "checkedAt": "2026-11-30T07:29:03.015Z",
       "resultCausality": {
         "R1": "已限縮更正誤傳符號含義，展示結果不變，學生仍對回覆模糊不滿。",
         "R2": "導師已停止非必要深夜即時互動，正式急件不受影響；學生仍可在白天確認收件。",
@@ -104,24 +104,24 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G030",
+          "stateProfileId": "G024",
           "values": [
             -1,
-            1,
             -1,
-            -1
-          ],
-          "key": "-1,1,-1,-1"
-        },
-        "R2": {
-          "stateProfileId": "G020",
-          "values": [
             -1,
-            -2,
-            0,
             1
           ],
-          "key": "-1,-2,0,1"
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
         },
         "R3": {
           "stateProfileId": "G013",
@@ -134,32 +134,32 @@
           "key": "-2,1,-1,0"
         },
         "R4": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G027",
           "values": [
             -1,
-            -1,
-            -1,
+            0,
+            -2,
             1
           ],
-          "key": "-1,-1,-1,1"
+          "key": "-1,0,-2,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:8-3": "學生知道愛心並非入選根據後，對未查證群組猜測的採信減弱",
         "R1:student_a:5-4": "即使完成澄清，學生對教師原模糊訊號的不滿仍增加",
-        "R1:teacher:8-3": "導師核實傳言來源而不直接採信群組解讀，輕信未核消息傾向下降",
         "R2:student_a:8-3": "學生開始區分非必要深夜表情與正式選件通知，未查證採信下降",
-        "R2:student_a:5-4": "學生對原先深夜符號誤導仍有不滿，未因改時段自動消失",
+        "R2:student_a:5-4": "學生將新回覆時段理解成晚上都不回，對新措施又表達怨言，新增不滿微增；不是舊不滿尚未消失就再加一次。",
         "R2:teacher:2-3": "導師實際停止深夜守群組，近期疲勞下降",
         "R3:student_a:8-3": "學生不再把非正式符號解讀為已入選，未核資訊採信下降",
         "R3:student_a:5-4": "新回覆方式避免再誤導，對導師的不滿略緩",
-        "R3:teacher:8-3": "導師不用未查證的群組猜測推測學生已知情，訊息採信傾向下降",
         "R4:student_a:8-3": "學生不再依他人猜測符號決定選件結果，採信傾向下降",
         "R4:student_a:5-4": "導師給具體回饋且不再誤導，學生累積不滿稍緩",
-        "R4:teacher:8-3": "導師依正式標準而非群組猜測判斷學生期待，輕信未核訊息下降"
+        "R1:teacher:2-3": "導師實際核對群組、限定更正接收範圍並另說明時點，新增本人心力疲勞微增；不是本人曾信自己的愛心表示入選。",
+        "R3:teacher:2-3": "導師改寫並實際使用收件與待審分開的文字、接續解釋，新增本人回覆心力，近期疲勞微增；不把向學生澄清算自己的輕信傾向下降。",
+        "R4:teacher:2-3": "導師實際區分已讀、改善內容與選件資格並回應質疑，新增本人心理與說明成本，疲勞微增；不是依正式標準就代表本人少信傳言。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B15 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9c12ef659fb9cdbdbb75ae78d35538b33c83ee69bfd408814f1a27005c2ed56d",
+    "draftSha256": "4af3408607f84baccb1f4212e2644ba898a297f439e6fa159da34cc201cea5a9",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／跨批定向核讀G0337，將兩難分析句改回螢幕上的實際動作；事實與抽選不變"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "26b2a9d8b2343a62a1544b15edecd69825dbfe2ecc310fdc8f2a8a001e10aa4b",
+      "checkedAt": "2026-11-30T07:29:03.003Z",
       "resultCausality": {
         "R1": "學生自行選擇接續頁面並完成一小段，錯版停用；疲勞仍待休息。",
         "R2": "學生自願一次唸正確署名，未被強迫重演，原簡報依程序接續。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G020",
+          "stateProfileId": "G009",
           "values": [
-            -1,
             -2,
             0,
+            -1,
             1
           ],
-          "key": "-1,-2,0,1"
+          "key": "-2,0,-1,1"
         },
         "R2": {
           "stateProfileId": "G024",
@@ -134,19 +134,19 @@
           "key": "-1,1,-1,-1"
         },
         "R4": {
-          "stateProfileId": "G013",
+          "stateProfileId": "G025",
           "values": [
-            -2,
-            1,
             -1,
-            0
+            -1,
+            1,
+            -1
           ],
-          "key": "-2,1,-1,0"
+          "key": "-1,-1,1,-1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:3-4": "學生經由改頁經驗實際學會先核署名再接續報告，適應能力提升",
-        "R1:student_a:5-1": "導師沒有用重念羞辱學生，守住原保密約定使信任增加",
+        "R1:student_a:5-1": "導師依約使用已核對的正確版本、不再要求學生當眾測讀，對可靠履約的信任微增；沒有另行虛構保密約定。",
         "R1:teacher:3-4": "導師嘗試交還簡報節奏控制後學會在更正與表達間給予調整空間",
         "R2:student_a:4-2": "學生公開讀名仍保留緊張，對避免再被取笑的安全保障需求短暫提升",
         "R2:student_a:5-1": "導師依約不反覆測試並確認本人同意，使履約信任增加",
@@ -158,8 +158,8 @@
         "R4:student_a:5-1": "導師依約使用正確字卡而非錯版，學生對履約信任增加",
         "R4:teacher:3-4": "導師由錯版事件建立發表前核名步驟，應對經驗增加"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B15 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e13d97c73a4dbfc0b3f60ad37ec87e2c2084e3f81c2cd8401cb777d0448ba1b1",
+    "draftSha256": "26b2a9d8b2343a62a1544b15edecd69825dbfe2ecc310fdc8f2a8a001e10aa4b",
     "seedAssignmentVersion": 1
   }
 }

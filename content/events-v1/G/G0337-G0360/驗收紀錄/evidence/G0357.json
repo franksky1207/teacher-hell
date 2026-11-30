@@ -14,7 +14,7 @@
   "plannedTags": [
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "20ff0b708833fe9e1c8ba94b917d66f1ad2bacf04a1a494d5994dfb1dd4d6eb2",
+      "checkedAt": "2026-11-30T07:29:03.017Z",
       "resultCausality": {
         "R1": "已澄清教師未曾同意觀看或評分，學生未被迫演出，安全安排不變。",
         "R2": "圍觀已解散，學生保留不演與私下談的權利，未形成教師觀看承諾。",
@@ -113,14 +113,14 @@
           "key": "-1,-1,-1,1"
         },
         "R2": {
-          "stateProfileId": "G020",
+          "stateProfileId": "G009",
           "values": [
-            -1,
             -2,
             0,
+            -1,
             1
           ],
-          "key": "-1,-2,0,1"
+          "key": "-2,0,-1,1"
         },
         "R3": {
           "stateProfileId": "G013",
@@ -133,14 +133,14 @@
           "key": "-2,1,-1,0"
         },
         "R4": {
-          "stateProfileId": "G030",
+          "stateProfileId": "G027",
           "values": [
             -1,
-            1,
-            -1,
-            -1
+            0,
+            -2,
+            1
           ],
-          "key": "-1,1,-1,-1"
+          "key": "-1,0,-2,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -149,16 +149,16 @@
         "R1:teacher:1-2": "導師遇到學生誤當背書，未即刻斥責而先核對約定，衝動反應減少",
         "R2:student_a:1-2": "學生受群體催促仍止住立即重演的衝動",
         "R2:student_a:2-2": "不必當場表演使其急迫焦慮稍降，仍有同儕評價壓力",
-        "R2:teacher:1-2": "導師未用立即斥責打斷現場，而以安全與自願界線處理，衝動下降",
         "R3:student_a:1-2": "學生沒有因同儕期待而立即上場，衝動性降低",
         "R3:student_a:2-2": "不必在未熟練時公開表演，當下焦慮下降",
-        "R3:teacher:1-2": "導師未被觀眾催促而立即表態背書，衝動反應降低",
+        "R3:teacher:1-2": "面對圍觀者想讓教師立刻代約下次，導師沒有順口保證解圍，而讓本人先決定是否另提，當次急於替人許諾的衝動微減；不是從未背書就自動減碼。",
         "R4:student_a:1-2": "學生不再衝動宣稱教師路過即約好觀看，衝動下降",
         "R4:student_a:2-2": "教師改道讓學生短暫擔心被刻意迴避，焦慮增加",
-        "R4:teacher:1-2": "導師沒有因學生追問就立即反應或躲避必要職務，衝動傾向下降"
+        "R2:teacher:6-1": "兩名原圍觀者在導師解散後，自發向後到同學說別再圍、尊重本人今天做不做，教師的處理方式實際影響小群體互動，6-1微增；不把單純未斥責算衝動下降。",
+        "R4:teacher:2-2": "學生把私人改道誤讀成被討厭，導師面臨需澄清仍受理求助、避免後續再被誤解的壓力，對此本人焦慮可預期微增；不借學生焦慮，也不以未躲職務就推衝動下降。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B15 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -171,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0b573aff4f64a7dddd0219366ea9756640ebeef4abea404cb616237daf2e93c8",
+    "draftSha256": "20ff0b708833fe9e1c8ba94b917d66f1ad2bacf04a1a494d5994dfb1dd4d6eb2",
     "seedAssignmentVersion": 1
   }
 }

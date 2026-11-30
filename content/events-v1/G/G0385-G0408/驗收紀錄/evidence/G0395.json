@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已自願改搭安全可行的下一班車，聽完同事口琴；雙方不另負持續演奏義務。",
+        "R2": "已提出自願日後錄音邀請但未取得錄音；導師按原班次離開。",
+        "R3": "導師依原約聽完短句並搭原班車，同事不被要求額外演奏。",
+        "R4": "雙方僅提出未定期自願再聽，未核准演奏或要求傳錄音，私人行程維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-2": "同事感受到被真心聆聽，與導師親近感增加",
+        "R1:teacher_a:11-2": "同事自願多演奏一段，私人可用時間略減",
+        "R1:teacher:11-2": "導師改搭下一班車，自己的私人時間餘裕下降",
+        "R2:teacher_a:5-2": "導師接受其可拒絕錄音的權利，同事感到關係較自在",
+        "R2:teacher_a:11-2": "同事不用今天立即重錄並按時回家，可用時間增加",
+        "R2:teacher:11-2": "導師沒有延後原班車，保留了本次私人時間",
+        "R3:teacher_a:5-2": "同事見導師真心聆聽又不評分，親近感提升",
+        "R3:teacher_a:11-2": "演奏按原約結束，同事保留後續自由時間",
+        "R3:teacher:11-2": "導師守住原搭車時段，個人時間餘裕保留",
+        "R4:teacher_a:5-2": "同事感到私人嗜好受到尊重，親近感提高",
+        "R4:teacher_a:11-2": "未被要求當場加奏或固定下次時段，時間餘裕保留",
+        "R4:teacher:11-2": "導師搭原班車並未安排新增必到活動，保留私人可用時間"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

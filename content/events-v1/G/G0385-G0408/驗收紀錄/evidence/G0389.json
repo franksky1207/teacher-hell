@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已自費合法購買私人球衣且不參與學生團購；原交易仍待當事人核實。",
+        "R2": "已核對部分付款紀錄，退訂退款仍依交易條件；學生停止要求整班跟著取消。",
+        "R3": "本班未核准團購已停止，已成立私人交易不冒稱取消，學生依法處理退款。",
+        "R4": "賣方尚無正式小額方案報價，無新收款；學生與同學自主協商。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "學生不再因同學都買就強迫自己跟團，從眾傾向下降",
+        "R1:student_a:10-3": "學生願意與朋友討論各自可行退訂方式，協商彈性提高",
+        "R1:teacher:7-2": "導師確實由自己的私人預算付款，個人財務負擔短暫增加",
+        "R2:student_a:6-2": "學生不再用團體一同退訂作為唯一選項，從眾傾向下降",
+        "R2:student_a:10-3": "學生接受各家庭可有不同決定，協商彈性提升",
+        "R2:teacher:7-2": "導師實際接手必要交易說明，增加自己原定工作以外的財務行政壓力",
+        "R3:student_a:6-2": "學生不再因同儕壓力追加團購或要求全班退訂，從眾下降",
+        "R3:student_a:10-3": "學生同意不同家庭各自處理，協商彈性提高",
+        "R3:teacher:6-2": "導師不再隨集體催促而容許未核准團購延續，從眾傾向下降",
+        "R4:student_a:10-3": "學生願提出允許不同人保留訂單的折衷方案，協商彈性提高",
+        "R4:student_a:6-2": "學生不再要求全組因自己退出而統一取消，從眾傾向減弱",
+        "R4:teacher:6-2": "導師未因團購人多就替他人承諾交易，從眾壓力下降"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

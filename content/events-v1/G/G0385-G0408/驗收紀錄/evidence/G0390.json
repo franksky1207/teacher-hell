@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師自願交出一件作品，學生停止替未同意者預填份額，校方不強迫捐贈。",
+        "R2": "已由正式窗口收件，學生不再追催未成立承諾，原捐品照常保留。",
+        "R3": "班會無新增捐贈義務，學生停止依未成立份額催捐，原物品仍依規定處理。",
+        "R4": "自願捐贈重新核對完成，件數減少但沒有替他人代答或強迫補件。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-3": "學生取消替同學催件的非正式主導權，權力依賴減少",
+        "R1:student_a:2-4": "學生保有自己原本想參加的份額，感到高興",
+        "R1:teacher:7-3": "導師實際使用自己的作品材料，私人可用資源減少",
+        "R2:student_a:6-3": "停止靠掌握追件名單主導同學，非正式權力依賴下降",
+        "R2:student_a:2-4": "失去帶頭活動的熱鬧感，學生愉悅微降",
+        "R2:teacher:2-4": "導師免於追加催捐爭議，當下心情稍微放鬆",
+        "R3:student_a:6-3": "學生承認不再掌握他人是否捐件的決策，權力依賴降低",
+        "R3:student_a:2-4": "期待的實物成果沒有出現，愉悅下降",
+        "R3:teacher:2-4": "導師原想完成實作卻改成討論，心情略失落",
+        "R4:student_a:6-3": "學生不再以填滿捐贈名單維持對他人的主導，權力依賴下降",
+        "R4:student_a:2-4": "原期待的件數落空，愉悅小降",
+        "R4:teacher:2-4": "導師看見每件都確實自願，對活動收束感到稍微放心"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

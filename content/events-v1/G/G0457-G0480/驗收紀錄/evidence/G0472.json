@@ -165,12 +165,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已在不透露個案身分下私下整理情緒，查證仍由合法承辦處理；學生未被要求替成人問話。",
+        "R2": "成人已向相關人說明合法查證方式，未公開先前反映學生身分；學生仍可能遭猜測，需持續保護。",
+        "R3": "已安排並完成一次針對目擊者擔心的回談；未要求新增證詞，必要保護仍持續。",
+        "R4": "導師已依權責直接聯繫必要對象，未透過目擊學生傳話；學生的原有限證詞維持獨立。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-2": "學生確認導師不會強迫自己當查證助手，願維持親近關係",
+        "R1:student_a:6-3": "學生停止替導師主動召集同儕協查的打算",
+        "R1:teacher:3-2": "導師辨認學生證詞與成人調查工作須分開",
+        "R2:student_a:5-2": "導師未公開其提供親見資訊的身分，學生願繼續有限說明",
+        "R2:student_a:2-1": "學生不必替成人查證且未被公開指名，原怒氣下降",
+        "R2:teacher:3-2": "導師依必要權限區分可公告的程序與不可透露的來源",
+        "R3:student_a:5-2": "導師以回談回應學生自己面對的壓力，維持其親近感",
+        "R3:student_a:2-1": "學生明白不必再協查後，原因為被利用而生的怒氣減少",
+        "R3:teacher:3-2": "導師區分保護性回談與蒐集新證詞的不同目的",
+        "R4:student_a:5-2": "學生見導師親自聯絡並不借其人際關係查人，親近感增加",
+        "R4:student_a:6-3": "學生不再以召集同儕替成人調查作為自己的群體任務",
+        "R4:teacher:3-2": "導師依事件責任區分目擊說明與正式成人聯繫"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "57645afd5fd89a099e15a56cd773eaa46d8a0e812be27e2513b4a287ac37abd0",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

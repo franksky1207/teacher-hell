@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師已完成合格交接並離開非當值額外陪等；學生仍受合法照看，交通未變。",
+        "R2": "家庭已核對交通支持但未取得可行替代方案，原候車與照看維持，無加練義務。",
+        "R3": "學生於合規候車區休息且未加練，仍由當值者確認班次；課務不變。",
+        "R4": "學生已選合規非干擾提醒並保留成人照看，未改原班車及必要課務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-3": "學生不再被候車時段加派練習，已有疲勞負擔減少",
+        "R1:student_a:4-2": "正式合格成人接續照看，學生對等待無人照護的迫切保障需求緩和",
+        "R1:teacher:2-3": "導師停止非當值額外陪等，近期精神疲勞負擔下降",
+        "R2:student_a:2-3": "學生確定不因候車被加派學習，額外精神疲勞可減",
+        "R2:student_a:4-2": "替代班車仍不可負擔，學生對穩定可負擔交通保障的需求更迫切",
+        "R2:teacher:2-3": "導師增加與家庭逐項比對交通支出的實際溝通工作，近期疲勞略增",
+        "R3:student_a:2-3": "候車時間可實際休息，學生近期疲勞稍緩",
+        "R3:student_a:4-2": "合適成人照看與班次確認仍持續，學生對候車安全保障的迫切需求下降",
+        "R3:teacher:4-2": "導師確認合格成人持續看顧，不再因誤以為學生無人顧而提高本人保障需求",
+        "R4:student_a:2-3": "學生不必以盯著老師抽題替代候車資訊，疲勞負擔微減",
+        "R4:student_a:4-2": "學生有正常提醒及成人必要確認，對候車無人照看的保障需求稍緩",
+        "R4:teacher:4-2": "導師確認學生不必獨自背負到車提醒，對自身安全保障需求的迫切降低"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

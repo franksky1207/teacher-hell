@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "0abcf4ba473d91bbe31533f9ebec429319cd1fe4207527b74570b194e92324b8",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師僅提出自願手寫經驗分享、未公開家庭私事；學生保留紙本學習成果與待完成部分。",
+        "R2": "提供校內合法自習資訊而未保留座位；學生保留既有紙本回饋資格與原家庭隱私。",
+        "R3": "導師核收並回饋已完成紙本，剩餘目標未免除；學生停止以家庭用電單據自證。",
+        "R4": "教師完成個人手寫備課筆記；學生紙本仍按實際完成程度回饋，無家庭單據取證。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "學生不再被索取家庭單據而怒氣稍緩",
+        "R1:student_a:10-2": "學生具體追問紙本剩餘段落的交付方式",
+        "R1:teacher:3-4": "教師改以學生可行媒材調整提問與回饋方法",
+        "R2:student_a:2-1": "學生不再因額外證明要求持續憤怒",
+        "R2:student_a:10-2": "學生追問實際空間與作品回饋的銜接",
+        "R2:teacher:3-4": "教師改採不以家庭設備為前提的學習支持途徑",
+        "R3:student_a:2-1": "學生因作品被按實況評估而怒氣緩和",
+        "R3:student_a:10-2": "學生確認與追問剩餘學習目標",
+        "R3:teacher:3-4": "教師依實際紙本進度調整回饋順序",
+        "R4:student_a:2-1": "學生看到媒材未被貶低而減少怒意",
+        "R4:student_a:10-2": "學生持續具體詢問原紙本回饋進度",
+        "R4:teacher:3-4": "教師親自試用紙筆改變自己的備課媒材安排"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1114afd77142a282189f029bdd10c91f1ebf6702c5ccbab71a3a6c43650f3a8d",
+    "draftSha256": "0abcf4ba473d91bbe31533f9ebec429319cd1fe4207527b74570b194e92324b8",
     "seedAssignmentVersion": 1
   }
 }

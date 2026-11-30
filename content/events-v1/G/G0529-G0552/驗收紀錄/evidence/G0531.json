@@ -166,12 +166,81 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "重複抄錄步驟已取消、正式組別更正已送達；家長停止擴傳原件，原紀錄仍保留。",
+        "R2": "導師依自設提醒核實並回覆更正進度；家長停止重傳原件，但尚待原權責回覆部分仍未完成。",
+        "R3": "非急回覆時段已明示，必要更正不受延遲；家長改依正式窗口要求錯誤說明。",
+        "R4": "導師完成必要個別更正通知並刪除擬發群組長文；家長停止當次擴傳，無他生資料外流。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-1": "家長看見實際更正到位後減少怒氣，不再擴散長文",
+        "R1:guardian_a:10-4": "家長依正式更正與導師完成必要回覆銜接",
+        "R1:guardian_a:12-2": "家長不再按導師在線與否觀察催辦，注意力回到正確組別",
+        "R1:teacher:8-4": "導師主動說清取消重複抄錄和必要通知的分界",
+        "R1:teacher:2-1": "導師不再被長文追問激起急躁，完成核對後怒氣下降",
+        "R2:guardian_a:2-1": "家長收到清楚進度後停止重複抱怨，當次怒氣降低",
+        "R2:guardian_a:10-4": "家長表示願按正式進度銜接並詢問自己是否須補資訊",
+        "R2:guardian_a:12-2": "家長停止依已讀狀態緊盯導師，改等正式回覆",
+        "R2:teacher:8-4": "導師依提醒主動向家長傳達已完成與待處理項目",
+        "R2:teacher:2-1": "導師以明確進度取代對催辦的煩躁反應，當次怒氣減少",
+        "R3:guardian_a:2-1": "家長知道正式與非急聯繫的時段，減少因已讀卻未回而發怒",
+        "R3:guardian_a:10-4": "家長願依正式管道銜接錯誤說明，不再擴散原件",
+        "R3:guardian_a:12-2": "家長不再按教師平日在線習慣觀察催促",
+        "R3:teacher:8-4": "導師已對家長清楚傳達非急回覆時段與緊急管道",
+        "R3:teacher:2-1": "導師確認不必持續回應即時催問，當次煩躁減少",
+        "R4:guardian_a:2-1": "家長得到真正需要的個別組別更正，怒氣稍緩",
+        "R4:guardian_a:10-4": "家長照正式通知核對孩子位置，願意依窗口銜接",
+        "R4:guardian_a:12-2": "家長沒有繼續追蹤導師將發什麼群組長文，轉而關注正式紀錄",
+        "R4:teacher:8-4": "導師只向必要對象提供更正及申訴窗口，主動傳達正確資訊",
+        "R4:teacher:2-1": "導師放下公開辯解的衝動，對家長追問的煩躁減少"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +253,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "29b3f5e06c2ae7435ceb08c8776b42bd1459c57741088681dd5acd76b3071f62",
+    "draftSha256": "faf45ca2b9349d4dda048915f983446dad391cb8f6ce5c9e92ebc25a3e37edda",
     "seedAssignmentVersion": 1
   }
 }

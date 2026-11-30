@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原表整班示範名義已撤，經權責確認改列教師共備觀摩；未同意學生未被登記參與。",
+        "R2": "整班稱號取消，僅原已同意且權責允許的課堂觀摩進行；未擴張學生參與範圍。",
+        "R3": "短時段已改成教師教案交流，不要求學生示範或提供未同意的內容。",
+        "R4": "承辦已核對原同意內容並剔除未確認的擴張部分；後續課務利用仍依權責安排。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:9-1": "任課教務教師恢復尊重班級自願參與規範",
+        "R1:teacher_a:12-3": "同事不再試圖以整班名義介入導師與學生的同意決定",
+        "R1:teacher:3-3": "導師實際更正表單並依權責核對安排",
+        "R2:teacher_a:9-1": "同事按原來自願參與規範辦理觀摩",
+        "R2:teacher_a:12-3": "同事不再要求把整班列入已同意事項",
+        "R2:teacher:3-3": "導師落實原同意範圍內的正常課堂觀摩",
+        "R3:teacher_a:9-1": "同事按原規範保留學生拒絕參加權",
+        "R3:teacher_a:12-3": "同事停止介入將整班列入示範的決定",
+        "R3:teacher:3-3": "導師完成教師交流時段與內容的合法重新安排",
+        "R4:teacher_a:9-1": "同事確認依法與班級共同規範不能以沉默代替同意",
+        "R4:teacher_a:12-3": "同事撤回把未確認內容逕列示範的介入要求",
+        "R4:teacher:3-3": "導師促成原承諾內容逐項重核並完成超出部分的排除"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "860badc6aee0c4baa97832f0fa3ff95f4cecdcc600b1e73fd250af8b99f98aa2",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

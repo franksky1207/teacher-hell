@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師已申請額外陪行但未自行放人，維持正常等候及安全交接。",
+        "R2": "正常整列放行完成，沒有新增個別例外；家長不滿留由合法窗口說明。",
+        "R3": "導師已向家長說明可行放行方式，值勤同仁完成分流；未私改門禁。",
+        "R4": "權責管理者已確認本次仍依原放行，無新增例外；同仁完成風險交接。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:3-3": "值勤同仁實際核對分批接續點及可用成人配置，執行判斷提升",
+        "R1:staff_a:9-4": "同仁指出新陪行須確保既有照看不空缺，安全注意提高",
+        "R1:teacher:9-4": "導師辨識額外陪行會牽動其他學生照看，安全意識提高",
+        "R2:staff_a:3-3": "同仁按核准站位實際完成分列引導與收尾，執行能力微增",
+        "R2:staff_a:9-4": "同仁透過本次合流再次辨識臨時抽人風險，安全注意提高",
+        "R2:teacher:9-4": "導師觀察整列與個別放行對轉角照看的差異，安全意識提高",
+        "R3:staff_a:3-3": "同仁在導師代答一般疑問期間實際完成兩列分流，執行能力提升",
+        "R3:staff_a:9-4": "同仁明確指出校內外不同權責與動線限制，安全辨識提高",
+        "R3:teacher:9-4": "導師從同仁核對明白自身不能替現場擅放行，安全意識增加",
+        "R4:staff_a:3-3": "同仁實際與有權管理者完成分流方案核對與交接，執行能力提升",
+        "R4:staff_a:9-4": "同仁指出提前放行可能與另一列相撞的新具體風險，安全意識微增",
+        "R4:teacher:9-4": "導師辨識名冊圈選與實際交管權責有別，校園安全判斷增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

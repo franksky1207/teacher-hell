@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生已在原接收範圍完成錯誤訊息更正，工作名單回到已確認狀態；先前造成的困擾仍待處理。",
+        "R2": "導師已調整本人非急迫群組通知並保留必要值勤聯繫；學生暫停續傳，錯誤名單仍需回到正式查證。",
+        "R3": "已於課內確認當事人意願並更新分工名單，夜間連線未被列為資格要求。",
+        "R4": "導師已向原小組公布核實後名單與分工，學生不再承擔代傳責任；可能的分工微調依程序處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生在原群組明確撤回只憑片段語音判定退組的猜測",
+        "R1:student_a:3-4": "學生改採當事人已確認的名單調整傳話方式",
+        "R1:teacher:8-3": "導師僅依當事人證實內容修正名單而非依語音推測",
+        "R1:teacher:3-4": "導師依更正後資訊調整小組工作安排",
+        "R2:student_a:8-3": "學生先暫停續傳並決定改在課內詢問本人",
+        "R2:student_a:2-2": "學生聽見正式聯絡管道仍在，對漏掉訊息的焦慮略降",
+        "R2:teacher:7-4": "導師在非值勤時段實際關閉非急迫提醒，私人時間穩定度提高",
+        "R2:teacher:3-4": "導師調整私人聯絡方式且保留合法緊急管道",
+        "R3:student_a:8-3": "學生在課內當面確認前撤回未經核實的退出說法",
+        "R3:student_a:3-4": "學生改用課內短文字與紙本明確核對分工",
+        "R3:teacher:8-3": "導師只採當事學生直接確認的在組事實",
+        "R3:teacher:3-4": "導師改為課內核對，減少對夜間網路的依賴",
+        "R4:student_a:8-3": "學生接受教師核實的名單不再代傳自己未查證的說法",
+        "R4:student_a:2-2": "教師接回正式說明後學生擔憂再次傳錯的焦慮減少",
+        "R4:teacher:8-3": "導師親自向當事人核實而非沿用誤傳語音",
+        "R4:teacher:3-4": "導師按確認後的真實成員重新調整分工說明"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

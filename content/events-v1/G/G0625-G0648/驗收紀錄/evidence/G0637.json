@@ -309,12 +309,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "借還格式已改為品項與數量，學生完成新格式交接；不再蒐集用途與家計資訊。",
+        "R2": "教師捐入自有備用筆並遵守借還紀錄；學生新增盒蓋提醒，借用者未被追問家庭原因。",
+        "R3": "學生完成本次交接並獲知可自願卸任，尚未確定下週分工；導師預備接手。",
+        "R4": "教師完成一般文具收納示範；學生修正一處放置並留下數量提醒，未新增家計資料。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "學生看見可能引人猜測家計的欄位真正刪除，交接焦慮減輕。",
+        "R1:student_a:9-3": "學生親自向接班者解說新登記方式，班務投入增加。",
+        "R1:teacher:9-3": "導師親自修改用品管理紀錄並接手後續核對，班務參與增加。",
+        "R2:student_a:2-2": "師生使用同一規則，減少學生擔心被特別盤問的焦慮。",
+        "R2:student_a:9-3": "學生實際寫下盒蓋交接提醒，新增一項班務工作。",
+        "R2:teacher:9-3": "導師親自投入用品與整理規則，對公用品管理參與增加。",
+        "R3:student_a:2-2": "學生確認卸任不會抹去已做工作，對被評價的焦慮減少。",
+        "R3:student_a:9-3": "學生停止本次額外清點並考慮退出下週班務，後續投入意願下降。",
+        "R3:teacher:9-3": "導師開始準備親自接回用品櫃職務，班務投入增加。",
+        "R4:student_a:2-2": "交接不再以盤問家境為前提，學生面對櫃務的焦慮稍降。",
+        "R4:student_a:9-3": "學生親手移回錯放文具並寫交接提醒，班務參與增加。",
+        "R4:teacher:9-3": "導師實際完成用品收納示範與核對，參與班務管理增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

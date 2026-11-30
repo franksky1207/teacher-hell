@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生原感謝圖保留且未被要求重做；家長未獲個別貢獻排名，成人署名尚不強制。",
+        "R2": "導師依本人所知有限回覆陪讀事實，未進行家庭貢獻排名；孩子作品保持自主。",
+        "R3": "成人署名欄已取消，全班改採學生自願描述具體協助；無須揭露家庭貢獻排名。",
+        "R4": "全班新增不影響成績的自願填寫欄，學生可留白；家長未被要求列出家庭貢獻排名。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:4-4": "家長仍想獲導師肯定其家庭出力，認同依賴略增",
+        "R1:guardian_a:10-3": "家長願接受孩子自己決定感謝圖內容的界線",
+        "R1:teacher:4-4": "導師不以讓家長滿意為優先，降低對他人肯定的依賴",
+        "R2:guardian_a:4-4": "家長仍在意是否得到較高肯定，當場追問導師",
+        "R2:guardian_a:12-1": "家長接受不以成人排名作正式回覆，減少進一步要求改程序",
+        "R2:teacher:4-4": "導師拒絕靠討好家長取得認同，按實際知情範圍回答",
+        "R3:guardian_a:10-3": "家長停下替孩子補姓名，接受改由孩子自己選擇內容",
+        "R3:guardian_a:12-1": "成人署名要求獲程序調整後不再需要爭取修改",
+        "R3:teacher:4-4": "導師沒有為迎合家長期待而保留成人排名欄位",
+        "R4:guardian_a:10-3": "家長接受可留白而非要求全家署名的折衷方案",
+        "R4:guardian_a:12-1": "原希望修改欄位的訴求獲有限回應，程序變更要求降低",
+        "R4:teacher:4-4": "導師把自願性與公平性放在討好家長的期待之前"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "eb765d0fd9051c63ca9416cea85738060cf7c0bcb7cb04b56dd49f3e168295ec",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

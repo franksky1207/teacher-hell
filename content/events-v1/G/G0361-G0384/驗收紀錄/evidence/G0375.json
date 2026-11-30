@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師以自身合規帳號完成測試並通報操作問題，向學生明確說明合法媒介要求。",
+        "R2": "已核對可提前提供的一般媒介指引，正式題目與期限仍按任課安排。",
+        "R3": "正式發題時點不變，合規書面／電子呈現依同一目標評量，學生無須為媒介另購。",
+        "R4": "學生已自願比較現有內容的合法呈現，仍可選手寫；未新增作業或設備義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生親見正式媒介說明，降低對同學電子版傳聞的採信",
+        "R1:student_a:10-2": "教師已公開說明規則，學生不必密集催問下一份媒介",
+        "R1:teacher:3-2": "導師親自測試交件流程與整理問題，實際技術應對能力提高",
+        "R2:student_a:8-3": "學生改依正式媒介指引而非同學傳聞判斷必須上機，採信未核消息下降",
+        "R2:student_a:10-2": "學生得到可核對的說明，重複催題壓力降低",
+        "R2:teacher:3-2": "導師先核定哪些技術指引能提前提供，處理能力增加",
+        "R3:student_a:8-3": "學生從正式評分標準確認手寫不自動扣分，不再相信原傳聞",
+        "R3:student_a:10-2": "學生停止重複追問電子版是否唯一選項，督促度下降",
+        "R3:teacher:3-2": "導師實際整理可比較媒介的判準與回覆，技術處理能力微增",
+        "R4:student_a:8-3": "學生由實際比較拒絕將流傳的漂亮電子版當作正式評分真相，輕信下降",
+        "R4:student_a:10-2": "已可自己選合法媒介，學生不需再密集催問上機規則",
+        "R4:teacher:3-2": "導師具體評估兩種媒介呈現推理的條件，技術處理能力提高"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

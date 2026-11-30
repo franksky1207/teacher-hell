@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師已提出自費私人留存請求，未完成必要授權前不印製，學生暫停趕稿。",
+        "R2": "各組在有限課內時段自願補稿後準時停止，仍有缺頁；學生保留休息安排。",
+        "R3": "已收當前完成頁面並記明缺項，學生不被要求無限補稿，必要學習標準仍有效。",
+        "R4": "作者選擇保留單張可能性，對外展示仍須確認共同素材同意；不要求全冊趕工。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-3": "學生不必繼續熬夜填缺頁，近期疲勞負擔可緩",
+        "R1:student_a:9-3": "作者先退出非必要後續班刊加班，當次班務投入減少",
+        "R1:teacher:2-3": "導師仍需逐項查私人印製的授權限制，近期疲勞微增",
+        "R2:student_a:2-3": "有限時段停止追稿使學生近期疲勞負擔下降",
+        "R2:student_a:9-3": "學生仍自願負責課內必要頁碼整理由衝動熬夜轉為有界線參與",
+        "R2:teacher:9-3": "導師實際整理補稿材料與按時收存，班務參與提高",
+        "R3:student_a:2-3": "學生停止非必要夜間追稿，近期疲勞可減",
+        "R3:student_a:9-3": "當次班刊額外製作已停止，原本超量投入程度下降",
+        "R3:teacher:9-3": "導師親自核對收件與必要課務分工，班務參與增加",
+        "R4:student_a:2-3": "學生不再為全冊通宵追稿，疲勞可緩解",
+        "R4:student_a:9-3": "學生暫停非必要班刊統整，班務投入範圍縮小",
+        "R4:teacher:9-3": "導師須接續處理單張版權與原成冊班務分配，班務參與小增"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

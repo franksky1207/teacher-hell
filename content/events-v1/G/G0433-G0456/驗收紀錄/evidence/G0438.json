@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已公告本次有限工作範圍與結束時間；學生重新帶動小組依範圍完成並安全收拾。",
+        "R2": "導師已實際依學生示範試作並請本人指正；原先停手的同學恢復操作，未將嘆氣當成新的命令。",
+        "R3": "非必要展示已取消，材料按規定收妥；帶頭學生仍參與分類收拾，但原本預定展示未完成。",
+        "R4": "各組已自行選擇可行排法並完成安全布置；帶頭學生仍負責本組，未統一指揮全班。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-1": "學生重新帶動原本停手的同學，並明確指引只做到標線",
+        "R1:student_a:9-3": "學生實際恢復本班布置任務並完成必要收拾",
+        "R1:teacher:3-4": "導師改用明確文字範圍與截止時間，減少非語言表情造成的誤判",
+        "R2:student_a:3-4": "學生在導師操作卡住時實際調整示範方式，改用更清楚的指引",
+        "R2:student_a:6-1": "其他同學看見學生指正導師後重新跟著他的示範動手",
+        "R2:teacher:3-4": "導師改採先實作再問學生的方式，當場調整參與布置的方法",
+        "R3:student_a:9-3": "學生雖不滿取消展示，仍親手分類並收妥本班材料",
+        "R3:student_a:12-2": "學生留意導師如何說明取消決定並當面追問自己的試作算什麼",
+        "R3:teacher:3-4": "導師在現場僵住後改為取消非必要展示並確實完成安全收拾",
+        "R4:student_a:6-1": "原先半班等待學生帶動的情形解除，其他組改由自己決定排法",
+        "R4:student_a:9-3": "學生仍完成本組的布置並提醒走道安全",
+        "R4:teacher:3-4": "導師把原本依賴單一帶頭學生的流程改成各組獨立選擇可行排法"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "88c6ada6d906638bb5625e6b60e703dea08b5f156ace419554b99d14b9b28821",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

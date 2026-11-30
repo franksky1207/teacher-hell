@@ -165,12 +165,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "同事明確保留原票並準備照常觀劇；雙方願意另找時間聊劇，但尚未約成。",
+        "R2": "同事保留本次票券；雙方表達未來各自購票的觀劇興趣，尚未訂票或約定日期。",
+        "R3": "同事在充分知情下自願依合法價格轉讓票券，導師已付款並取得票權；同事本次原場次觀劇取消。",
+        "R4": "官方該場次無可用票；導師未購票、同事保留原觀劇計畫，雙方僅表達日後可談劇意願。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-4": "同事重新保留一直期待的首場觀劇安排，明顯高興",
+        "R1:teacher_a:9-2": "同事表示願意在觀劇後依雙方有空時間聊天，配合自願安排",
+        "R1:teacher:6-3": "導師主動邀請觀後私人短聊，增加合宜的私人社交互動",
+        "R2:teacher_a:2-4": "同事確認可以照原計畫觀劇且不用犧牲票券，心情愉快",
+        "R2:teacher_a:9-2": "同事自願提出日後可能場次與導師一起比較，配合未來可選安排",
+        "R2:teacher:6-3": "導師主動提出日後互不欠票的私人同行邀請",
+        "R2:teacher:7-4": "導師保留原私人時間規劃，不因單張生日票臨時改動行程",
+        "R3:teacher_a:2-4": "同事雖自願轉讓仍失去期待已久的當週場次，愉悅略降",
+        "R3:teacher_a:7-4": "同事原本每週固定觀劇的安排因轉出票券而實際被打亂",
+        "R3:teacher_a:9-2": "同事明確接受導師自費受讓的具體安排並完成合法轉讓",
+        "R3:teacher:2-4": "導師實際購得原本想看的生日演出票，當次感到高興",
+        "R3:teacher:6-3": "導師主動提出公平購票方式並與同事完成私人協商",
+        "R4:teacher_a:2-4": "同事確認自己能保留原先很期待的觀劇安排而心情愉快",
+        "R4:teacher_a:9-2": "同事主動提出觀後自願談劇，願意配合導師的私人交流",
+        "R4:teacher:6-3": "導師接受並回應同事的觀後聊天提議，建立私人社交安排",
+        "R4:teacher:7-4": "導師找不到合法票源後另選生日晚間安排，保留自己的私人生活節奏"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +248,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "497143dfc47f3b7f9878de73acc21c1310441bda5992e2d0350206eca523b265",
+    "draftSha256": "18cd8ddc2a2d03df3bc0e95b7f30d146f5077b8cee941120d8365586b382b63f",
     "seedAssignmentVersion": 1
   }
 }

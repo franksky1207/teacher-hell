@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "任課教師完成有限短讀；導師開始固定準備長短兩版提綱，未承諾長討論。",
+        "R2": "學生完成個別靜讀及有限課內問答，任課教師按原時段協助核對。",
+        "R3": "導師自費完成原空檔用餐，任課教師仍完成有限短讀，未產生額外供餐。",
+        "R4": "導師完成當日原責任帶讀，任課教師回原課務，未新增補課義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:1-1": "同事按自己承諾完成有限短讀，責任履行增加",
+        "R1:teacher_a:7-4": "同事重新以實際可用時段安排教學，工作節奏較穩定",
+        "R1:teacher:7-4": "導師實際建立長短兩版固定備課方式，個人工作規律提高",
+        "R2:teacher_a:1-1": "同事依原承諾完成短時資料核對，履行責任",
+        "R2:teacher_a:3-1": "同事明確說出自己能負擔的導讀範圍，表達更清楚",
+        "R2:teacher:3-1": "導師實際整理學生共通問題並清楚解說，自己的表達能力提升",
+        "R3:teacher_a:1-1": "同事按約完成有限帶讀，責任履行增加",
+        "R3:teacher_a:7-4": "同事未被臨時追加供餐工作，仍依原個人節奏完成原承諾",
+        "R3:teacher:7-4": "導師實際照原可用休息時間用餐，個人生活規律增加",
+        "R4:teacher_a:1-1": "同事如實交代可用時間並回到既定職務，履行責任",
+        "R4:teacher_a:7-4": "同事依原課表而非臨時加講行事，工作規律稍提升",
+        "R4:teacher:1-1": "導師按原權責實際完成本日班內帶讀，責任履行增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "11bc1a44a87d5d4117b49b98e0d91b223387ecd73df0829696f52ada9e016758",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

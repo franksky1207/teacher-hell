@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "45359c237479d90bd2d5c556af871020d2e8edf810a86f667e7c43392b56ff36",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師改用原校內可用資料，家長當場撤回本次紙張提供；未產生捐入資源。",
+        "R2": "家長帶回紙張且不再等待收用，學校未接收；導師照原課程進行。",
+        "R3": "家長自行確認合法回收並實際處理一小袋合格紙材，其餘待處理；學校未收用餘紙。",
+        "R4": "導師完成自有無個資紙張整理；家長帶回待確認餘紙，未留校捐用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:5-3": "家長肯定導師不把一次心意變長期徵集，對其行事原則更敬重",
+        "R1:guardian_a:11-4": "家長已把本次餘紙收回並撤回提供，當次可供學校的資源意願下降",
+        "R1:teacher:1-1": "導師履行原教學任務而不依賴未核准餘紙，對既定班內工作責任確實承擔",
+        "R2:guardian_a:5-3": "家長理解導師以規範婉拒而非強求捐助，更敬重教師守界線的作法",
+        "R2:guardian_a:11-4": "家長當次明確決定不提供這批紙張，資源提供意願及數量下降",
+        "R2:teacher:1-1": "導師清楚完成合規拒收與原課程安排，履行自己應負的職務責任",
+        "R3:guardian_a:7-2": "家長實際完成一小袋紙材回收，清理長輩房間的家庭待辦負擔稍減",
+        "R3:guardian_a:5-3": "家長肯定導師只提供可查詢資訊、不要求代為捐入，對其處理原則更敬重",
+        "R3:teacher:1-1": "導師提供明確可自行核實的管道且不冒稱全部回收成功，負責任地完成回覆",
+        "R4:guardian_a:5-3": "家長見導師不要求延長等待或持續捐助，對其不轉嫁責任的作法更敬重",
+        "R4:guardian_a:11-4": "家長明確撤回本次餘紙提供、決定帶回，當次資源提供下降",
+        "R4:teacher:1-1": "導師親自完成自己本應處理的紙張整理且保護資料界線，履行個人工作責任"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4b8db4a0decc99be06f20c8218ae9e934d0de467ab6fc6c9452c7892c7b0b749",
+    "draftSha256": "45359c237479d90bd2d5c556af871020d2e8edf810a86f667e7c43392b56ff36",
     "seedAssignmentVersion": 1
   }
 }

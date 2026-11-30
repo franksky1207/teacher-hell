@@ -238,12 +238,73 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "000000000000000000000000000000004c49f7928fc358417a81314377ba3019",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "本次採無聲文字回饋、不作口說達標判定；學生停止過量朗讀並要求清楚停止條件。",
+        "R2": "當日出聲朗讀要求撤除，改為默讀與手勢；學生保留後續合法學習權益。",
+        "R3": "額外公開示範取消，必要學習與健康支持維持；學生停止以重念追求本次展示。",
+        "R4": "教師完成一次自錄且未重錄；學生本次不勉強出聲，後續停止條件仍待合規確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-3": "學生停止強迫出聲，疲勞負擔較持續練習減輕",
+        "R1:student_a:12-1": "學生具體要求以有限方式取代無止境朗讀",
+        "R1:teacher:4-1": "教師實際將回饋目標調整為可觀察的文字理解",
+        "R2:student_a:2-3": "學生確實停止今日過量出聲而減輕疲勞",
+        "R2:student_a:12-1": "學生促成當日練習規則由出聲改為無聲",
+        "R2:teacher:4-1": "教師實際重新界定可行的本日學習目標",
+        "R3:student_a:2-3": "學生無須再為本次展示追加練習而疲勞稍緩",
+        "R3:student_a:12-1": "學生繼續具體要求未來有限停止條件",
+        "R3:teacher:4-1": "教師重新限定本人額外示範的教學目標",
+        "R4:student_a:2-3": "學生獲維持停止出聲的照顧，疲勞不再繼續累加",
+        "R4:student_a:12-1": "學生提出一次限時試讀的明確變更要求",
+        "R4:teacher:4-1": "教師親自用只錄一次的方式修正對達成目標的期待"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b79a32c485137271eb1f420c799df7a18916535c9cef98c30da8cd52b4b92716",
+    "draftSha256": "000000000000000000000000000000004c49f7928fc358417a81314377ba3019",
     "seedAssignmentVersion": 1
   }
 }

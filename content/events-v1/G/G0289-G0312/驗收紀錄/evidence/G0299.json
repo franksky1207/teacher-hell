@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已依現有可確認內容提出回饋並標缺頁，尚未完成缺頁查核。",
+        "R2": "模型已在必要查核條件成立後交還本人，缺頁仍待合法補看。",
+        "R3": "已確認學生自願展示範圍，家庭私人紀錄未被強制公開，缺頁仍待查。",
+        "R4": "學生取得合法課內追問管道，家長暫停連續催問但缺頁未補完。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:10-2": "家長看到缺頁已正式註明，不必立即反覆要求教師回報，監督催問稍減",
+        "R1:guardian_a:1-4": "家長仍堅持保留真實試錯而不代孩子圓說，原則性增強",
+        "R1:teacher:1-4": "導師即使受到補頁壓力仍按可查證內容回饋，原則性微增",
+        "R2:guardian_a:10-2": "家長看到必要紀錄已保留，減少對教師立即補看的追問監督",
+        "R2:guardian_a:1-4": "家長維持由本人完成修整與說明的原則，沒有代做",
+        "R2:teacher:1-4": "導師在便利與查核間堅持必要記錄與正式補看，原則性增強",
+        "R3:guardian_a:8-4": "家長停止主動分享全部家庭照片，資訊傳播傾向下降",
+        "R3:guardian_a:1-4": "家長尊重孩子自主呈現與保存真實證據的原則",
+        "R3:teacher:1-4": "導師拒絕以公開家務紀錄換取評分便利，原則性增強",
+        "R4:guardian_a:10-2": "家長停止部分連續追問，對教師回報的監督強度降低",
+        "R4:guardian_a:1-4": "家長同意保持孩子本人說明為主的原則，原則性增強",
+        "R4:teacher:1-4": "導師在受催促時仍守住本人作業與必要查核界線，原則性增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

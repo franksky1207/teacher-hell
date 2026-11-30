@@ -167,12 +167,81 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生完成個別自評並提交一項問題；兩人未被迫互評，原衝突仍待必要處置。",
+        "R2": "已實施一般三人輪替，學生與第三位同學確認各自分工；原事件仍由成人另處理。",
+        "R3": "互評單已回收並停止強制互評，兩人各自完成練習；導師增加個別核對工作，衝突未結案。",
+        "R4": "合法個別位置已安排並保留安全照看；學生完成部分獨立練習，原衝突仍待成人處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "學生不再被迫把本子交給嘲弄者，怒氣略緩但未原諒",
+        "R1:student_a:6-4": "學生直接說出願做題但不代表原諒，不再完全迴避衝突表達",
+        "R1:student_a:9-2": "學生自願依導師的個別自評安排完成本輪題目",
+        "R1:teacher:2-1": "導師撤除會加劇衝突的互評方式，對現場嘲弄的怒氣稍減",
+        "R1:teacher:6-4": "導師不以重新坐好敷衍衝突，實際面對仍需處置的問題",
+        "R2:student_a:2-1": "學生確認不必與嘲弄者固定互評，怒氣減少",
+        "R2:student_a:6-4": "學生願直接對第三人交代自己能承擔的工作，不再因衝突完全沉默",
+        "R2:student_a:9-2": "學生依照正常輪替安排完成自己的部分，實際配合提高",
+        "R2:teacher:2-1": "導師把反覆刺激雙方的固定配對拆開，現場怒氣稍降",
+        "R2:teacher:6-4": "導師調整輪替並保留成人正式處理，不迴避衝突責任",
+        "R3:student_a:2-1": "學生不再被迫與嘲弄者互評，怒氣稍緩",
+        "R3:student_a:6-4": "學生清楚重申尚未原諒對方，不用沉默迴避關係問題",
+        "R3:student_a:9-2": "學生按導師當次個別練習安排完成原任務",
+        "R3:teacher:2-1": "導師中止容易激怒雙方的互評，對現場衝突的煩躁下降",
+        "R3:teacher:6-4": "導師明確承擔後續必要處理而非以學生坐好就算和解",
+        "R4:student_a:2-1": "學生暫時離開直接衝突位置，對當次嘲弄的怒氣下降",
+        "R4:student_a:6-4": "學生願自行說明這樣更能作答，不因害怕同桌而完全不表達",
+        "R4:student_a:9-2": "學生依合法個別練習安排完成部分原任務",
+        "R4:teacher:2-1": "導師確保彼此不再當場刺激，怒氣略緩",
+        "R4:teacher:6-4": "導師維持必要安全與後續衝突處理，沒有以搬位逃避責任"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +254,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d53975e0684ce0aa0d532ad2d81c1a565ebca346eca3a8cf0ba22f4e666a91b1",
+    "draftSha256": "8a8d168ae5391440a8d5b71f0df68639283dbfe606cb94f332bebdd3c7b316a6",
     "seedAssignmentVersion": 1
   }
 }

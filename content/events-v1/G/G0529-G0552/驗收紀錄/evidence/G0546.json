@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家長自願完成一句私人鼓勵，未交件或代做；孩子自行保管作品，後續家長出席未約定。",
+        "R2": "強制家長到場通知已更正且開始重發；家長取消下次原擬請假，孩子課內權益不變。",
+        "R3": "學生已自行完成部分課內整理；家長不再承諾下次到場，正式課內回饋持續。",
+        "R4": "家長完成本次有限自願整理並如期離開；後續協助未約定，剩餘作品依課內進度。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:5-3": "家長肯定教師沒有將鼓勵當必交作業，對其尊重增加",
+        "R1:guardian_a:7-2": "家長不用再為本次額外整理延長到校時間，照料負擔稍減",
+        "R1:guardian_a:11-3": "家長明確不參與作品整理，本次可投入的人力減少",
+        "R2:guardian_a:5-3": "家長見導師親自修正不當要求，對其行事原則敬重增加",
+        "R2:guardian_a:7-2": "家長取消未必要的下一次請假到校，家庭照料安排負擔下降",
+        "R2:guardian_a:12-4": "家長不再需要追問為何每次必須出席，原對導師的問責降低",
+        "R3:guardian_a:5-3": "家長認可教師讓孩子自行完成而不強制家長代做的做法，尊重增加",
+        "R3:guardian_a:7-2": "家長不再須為下一次整理安排到校請假，家庭負擔減少",
+        "R3:guardian_a:11-3": "家長本次只做有限陪同，停止原可能延長的整理人力投入",
+        "R4:guardian_a:5-3": "家長肯定導師尊重只幫本次的界線，敬重增加",
+        "R4:guardian_a:11-3": "家長確實在本人允許的範圍投入一袋整理工作",
+        "R4:guardian_a:12-4": "家長已取得本次範圍確認，減少對教師預填未來工作承諾的追問"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c86e59e2df3b68f11c6209f40d07e674ac0513a3ee46417f1460c5d57eea8f63",
+    "draftSha256": "a1be0ffe689a5c540ad2ea5ddc7134cc6de119c575ac46519cc3f7c5fb00b7ad",
     "seedAssignmentVersion": 1
   }
 }

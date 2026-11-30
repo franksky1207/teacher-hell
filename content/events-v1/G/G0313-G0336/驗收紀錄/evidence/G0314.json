@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "必要同仁加入後續談話，學生開始區分個人補作與團體抵制，未承諾減量。",
+        "R2": "本人完成必要短段並開始個別補作，家庭清帳負擔未消失，餘量依一般規定處理。",
+        "R3": "已與任課老師核對作業目的與可能重複部分，調整尚未核准；學生改以個人需求表達。",
+        "R4": "已提供正式自願求助資訊，學生尚未申請但另約個別談話，補交責任不變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-4": "導師停止追加責備並更正歸責，學生對其不滿稍緩",
+        "R1:student_a:6-2": "朋友各自處理作業後，學生不再完全依團體抵制行動",
+        "R1:teacher:7-2": "導師新增需協調的個別關懷與後續聯繫責任，短期家庭與私人時間負擔微增",
+        "R2:student_a:6-2": "學生停止用整組抵制作為本人決定依據，從眾傾向降低",
+        "R2:student_a:10-3": "學生願就個人剩餘量及可行期限進一步協商，協商彈性增加",
+        "R2:teacher:7-2": "導師須接續和任課者核對期限並回覆學生，新增短期協調負擔",
+        "R3:student_a:6-2": "同學實際完成量與原抵制說法不同，使學生減少盲從",
+        "R3:student_a:10-3": "學生願將群體抵制改成可逐項討論的補作要求，協商彈性微增",
+        "R3:teacher:7-2": "導師增加核對與追蹤任課回覆的實際聯繫責任",
+        "R4:student_a:5-4": "導師尊重隱私並提供不附條件的正式支持，學生反感稍減",
+        "R4:student_a:6-2": "學生拒絕再隨群組喊抵制而改計算自身補作能力，從眾下降",
+        "R4:teacher:7-2": "導師新增個別談話與必要後續回覆的時間安排，短期私人負擔微增"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

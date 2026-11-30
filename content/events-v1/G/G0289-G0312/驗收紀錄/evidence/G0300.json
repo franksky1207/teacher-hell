@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已向同事徵詢課內可行版本，原休息時段沒有追加練習。",
+        "R2": "已挑出課內優先處理的錯誤類型，額外練習仍停止。",
+        "R3": "導師在合法非當值時段完成用餐，原班照看與休息安排未變。",
+        "R4": "下一次練習限定原可用時段與自願參與，未新增午休練習或額外值班。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-1": "同事重新聚焦在課內完成練習的明確成果追求",
+        "R1:teacher_a:7-4": "同事不再預期每天都要追加休息時段，日常安排穩定度提高",
+        "R1:teacher:4-1": "導師開始追求不壓縮休息也能改善練習的教學成果",
+        "R2:teacher_a:4-1": "同事將教學動機轉向解決具體共通錯誤",
+        "R2:teacher_a:7-4": "同事接受維持正常休息，原本不穩定加課預期稍減",
+        "R2:teacher:4-1": "導師有明確的課內改善目標，成果追求增加",
+        "R3:teacher_a:7-4": "同事看到不必守門補題，日常午休安排稍趨穩定",
+        "R3:teacher_a:4-1": "同事轉而規劃課內補強，保留追求教學成果的動機",
+        "R3:teacher:7-4": "導師按時完成必要用餐，個人生活節奏穩定度稍升",
+        "R4:teacher_a:4-1": "同事仍想讓有需要的學生達成小型練習目標",
+        "R4:teacher_a:7-4": "同事接受不再依賴午休加題，日常安排穩定度提高",
+        "R4:teacher:4-1": "導師想找到兼顧自願與學習效果的可行課內方案，成果動機增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已收集自願換位需求並依原限制核實，尚未替拒絕者換位。",
+        "R2": "本次叫號改由無利益關係者依原規則完成，學生方案保留待核，未作違規認定。",
+        "R3": "導師本人依原抽法完成叫號，學生未被判違規，後續換位仍依法處理。",
+        "R4": "已取得兩人有限本人意願，原換位方案不直接套用，抽選程序維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-2": "學生透過親問本人意願修正原先省事的換位判斷",
+        "R1:student_a:9-3": "學生實際依原班務流程協助合法登記，不代作決定",
+        "R1:teacher:3-2": "導師核對視線、安全與本人意願後判斷換位可行性，判斷能力提升",
+        "R2:student_a:2-2": "學生看見正式抽法仍保留而非被當違規，焦慮略緩",
+        "R2:student_a:9-3": "學生完成方案移交及程序協助，班務參與提升",
+        "R2:teacher:3-2": "導師區分建議利益衝突與真正違規，判斷能力提升",
+        "R3:student_a:2-2": "學生得知換手為避免利益衝突而非被定罪，焦慮降低",
+        "R3:student_a:9-3": "學生仍實際協助清點原號碼，班務參與增加",
+        "R3:teacher:9-3": "導師親自承接叫號與抽選核對的班務，參與提升",
+        "R4:student_a:3-2": "學生發現兩人的需求不同而修正原換位判斷，判斷能力增加",
+        "R4:student_a:9-3": "學生保留必要協助並不擅自代人安排，班務參與提升",
+        "R4:teacher:3-2": "導師依真實意願而非推測比較兩方案，判斷能力增進"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

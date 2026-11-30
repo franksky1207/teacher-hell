@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "88f42032f94193c4c89791854bf523b57849ea6cca38c70506d0024f27be748d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "分時購買僅正式提議；學生修正自己的訊息並提醒朋友依原動線，未取得供貨承諾。",
+        "R2": "導師自費正常排隊但未買到新貨；學生修改提醒，未要求代購或保留商品。",
+        "R3": "班務完成無個資訊息判讀；學生提出附時間與正常排隊的提醒，販售制度未變。",
+        "R4": "正式承辦尚無固定到貨表；學生自行補充供貨不確定性並提醒遵守動線。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-4": "學生親自補傳依正式動線的訊息，主動傳達的內容較完整",
+        "R1:student_a:9-4": "學生從單看貨品轉為主動提醒朋友避免逆向，安全意識提升",
+        "R1:teacher:11-2": "導師在原已完成安全處置後另花時間與承辦提出分流建議，當次時間餘裕減少",
+        "R2:student_a:8-4": "學生自行將舊到貨提醒補為不急著衝去，資訊主動傳達轉向完整提醒",
+        "R2:student_a:9-4": "學生看到照片造成的群聚後，主動在新訊息附上動線注意，安全意識提高",
+        "R2:teacher:11-2": "導師確實使用個人空檔排隊查購，原可用時間因個人購物減少",
+        "R3:student_a:8-4": "學生在討論中實際提出附拍攝時間的更完整提醒，資訊表達主動性增加",
+        "R3:student_a:9-4": "學生能指出到貨資訊不等於可同時逆向購買，安全辨識能力提升",
+        "R3:teacher:11-2": "導師實際撥出班務時段完成判讀討論，使當次可用班務時間縮減",
+        "R4:student_a:8-4": "學生主動補充現場供貨為準及原訊息限制，傳達資訊更負責",
+        "R4:student_a:9-4": "學生自行提醒朋友勿逆向搶購，對訊息可能引發的人流風險更敏感",
+        "R4:teacher:11-2": "導師實際花課間時間向承辦確認公開資訊方式，減少當次可用時間"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "893a28b7fded9df2d408f4c97134a4f56b364e151919368de8b32ef1879ad9d6",
+    "draftSha256": "88f42032f94193c4c89791854bf523b57849ea6cca38c70506d0024f27be748d",
     "seedAssignmentVersion": 1
   }
 }

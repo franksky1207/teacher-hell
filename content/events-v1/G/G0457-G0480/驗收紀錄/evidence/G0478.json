@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已於私人時間合法聆聽新歌；廣播轉場尚未由權責者核准變更。",
+        "R2": "班內已自願試行短暫安靜準備，校方廣播仍依權責運作；學生保留喜歡音樂的習慣。",
+        "R3": "學生已自行試行兩種不依賴設備的早到習慣並選定一種；廣播播放規則仍未改變。",
+        "R4": "學生自行送出合法轉場建議並收到收件確認；廣播規則未因此視為已核准修改。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-4": "學生聽見導師願了解自己喜歡的歌，心情愉快",
+        "R1:student_a:8-4": "學生主動出示轉場順序並清楚說明希望",
+        "R1:teacher:2-4": "導師私下聽完新歌後產生實際愉悅",
+        "R2:student_a:4-2": "學生試過不依靠固定歌曲仍能準備，對特定音樂的安全依賴略降",
+        "R2:student_a:8-4": "學生清楚表達安靜準備可試但不代表反對音樂",
+        "R2:teacher:3-4": "導師依學生實際回應調整班內開始方式",
+        "R3:student_a:4-2": "學生發現不靠固定歌曲仍有可掌握的晨間準備方式，安全需求依賴略降",
+        "R3:student_a:8-4": "學生主動告知導師自己試過與選定的方法",
+        "R3:teacher:3-4": "導師依學生嘗試結果保留可行個人替代方式",
+        "R4:student_a:8-4": "學生親自整理並送出明確轉場建議",
+        "R4:student_a:2-4": "學生收到建議已被接收的回覆而感到愉快",
+        "R4:teacher:3-4": "導師協助整理可供權責窗口評估的具體建議"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d17b5c4471d227545f38c56383342e0587501a63c9839381eea66b4614f851b3",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

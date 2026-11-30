@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師僅完成紙上玩法推演，發現路線衝突；未占用或預約未准用場地。",
+        "R2": "授課老師依安全區核准縮小版試玩；未開放施工區或預留某組專用空地。",
+        "R3": "經授課權責確認原玩法無適合空間，當節已改合法替代活動；未核准原場地使用。",
+        "R4": "場地由體育老師依全班需求合法分配；學生按分配區域調整活動，施工區仍封閉。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-4": "學生理解兩組轉向可能碰撞，對場地安全注意提高",
+        "R1:student_a:12-3": "學生停止自行要求替同組優先移動到未核准空地",
+        "R1:teacher:9-4": "導師在紙上推演時辨識碰撞風險，提升安全判斷注意",
+        "R2:student_a:9-4": "學生辨認空間限制後主動按合法界線行動",
+        "R2:student_a:5-1": "學生看到導師守住可提供合法替代玩法的說明，信任稍增",
+        "R2:teacher:9-4": "導師依權責轉交場地評估並維持既定安全界線",
+        "R3:student_a:2-4": "原期待玩法取消使學生愉悅降低",
+        "R3:student_a:9-4": "學生仍依安全界線參加替代活動，不再靠近施工區",
+        "R3:teacher:9-4": "導師堅持授課者確認的場地安全前提",
+        "R4:student_a:12-3": "學生不再要求導師替本組優先取得場地",
+        "R4:student_a:9-4": "學生主動提醒組員不越過施工界線",
+        "R4:teacher:9-4": "導師將場地決定交還授課權責並維持公平安全配置"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fef022993fc7ee29ac59009a43f5f33434d81eb0985eafd331746ceeabae1289",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

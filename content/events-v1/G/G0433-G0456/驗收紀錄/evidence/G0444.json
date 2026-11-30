@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "課務已說明正式替代安排的申請範圍，當節未新增支援；協同教師維持原核准課務分工。",
+        "R2": "結尾已依任課教師確認縮為短文字並完成授課；教師口語負擔減輕，但原口頭鋪陳縮短。",
+        "R3": "任課教師自行決定結尾保留內容並完成講述；導師維持必要照看，未再接手末段授課。",
+        "R4": "原結尾完整保留並由任課教師親自講完，前段非必要例子已刪；導師額外完成必要的簡報銜接核對。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:9-2": "同事在了解課務未即時補人後，實際依原核准分工配合授課",
+        "R1:teacher_a:10-4": "同事主動與導師確認自己能講的部分，配合完成當節銜接",
+        "R1:teacher:2-3": "導師額外往返課務詢問並重新交代分工，增加當節勞累",
+        "R2:teacher_a:2-3": "同事實際改用短文字完成結尾，不須再長時間連續口頭講述",
+        "R2:teacher_a:10-4": "同事事先核對並接受與導師共同完成的短版結尾",
+        "R2:teacher:2-3": "導師額外修改投影片並核對版本，增加自身疲勞",
+        "R3:teacher_a:4-3": "同事自己操作簡報並選擇願意保留的結尾，自主決定空間提高",
+        "R3:teacher_a:9-2": "同事依雙方分工自行完成末段授課，沒有要求導師接走",
+        "R3:teacher:2-3": "導師不再承擔同事末段的額外口頭解說，近期疲勞小幅減輕",
+        "R4:teacher_a:2-3": "同事因前段縮短而得以在不再長時間硬撐下完成末段，當節疲勞稍緩",
+        "R4:teacher_a:10-4": "同事與導師共同確認刪去前段例子並保留原結尾的分工",
+        "R4:teacher:2-3": "導師為保留原結尾額外核對簡報前後銜接，實際增加疲勞"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "31e0bdb56ffae3256026061d2d430f02e4dad797cdf3e281345ae9a87c6486b4",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

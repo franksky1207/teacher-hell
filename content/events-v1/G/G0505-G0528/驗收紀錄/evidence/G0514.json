@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原接送窗口已依程序確認必要資訊；家長不必重覆回覆導師非急問題，依法應辦通知仍在。",
+        "R2": "家長已自願完成有限短談並提出可用回覆時段；正式必要通知方式不變，未索取家庭私事。",
+        "R3": "家長自願選擇合規聯繫偏好並明示可用時段；正式緊急與法定通知仍沿用原規定。",
+        "R4": "導師私人時間已停止接收非急群聊提醒；家長知悉必要聯繫不受影響並接受原緊急規則。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:7-2": "原窗口接續必要接送資訊後，家長少了重複向導師回覆的家庭安排負擔",
+        "R1:guardian_a:5-4": "家長見導師停止重問相同資料，對此前被批評回覆慢的不滿減少",
+        "R1:teacher:6-3": "導師結束自行延伸的非急接送追問，減少本次額外的主動親師接觸",
+        "R2:guardian_a:6-3": "家長主動提出漏接類型及可用聯繫時段，增加本人與教師的社交溝通行動",
+        "R2:guardian_a:5-4": "家長見本次並未追問分居內容，對導師干涉家務的不滿下降",
+        "R2:teacher:6-3": "導師主動發出有限短談邀請並實際完成一次親師溝通，社交主動性增加",
+        "R3:guardian_a:6-3": "家長主動提出可使用的聯繫方式和時段，親師溝通主動性提高",
+        "R3:guardian_a:5-4": "家長明白必要與非急聯繫會被區分，不再打算在群組逐條追究",
+        "R3:teacher:6-3": "導師實際主動徵詢並回覆家長合規聯繫偏好，增加一次有界線的社交溝通",
+        "R4:guardian_a:5-4": "家長知道正式急件仍會處理，不再把導師夜間回訊當成是否關心孩子的依據，不滿下降",
+        "R4:guardian_a:9-1": "家長明確接受非急群聊與正式接送通知分離的既有聯繫規範",
+        "R4:teacher:6-3": "導師停止私人時間主動參與非急群聊，當次額外社交接觸減少"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9858370c5dbd504671cd86db7e35b6398ba5cb713d6ca4ddaafae0d37b86ef38",
+    "draftSha256": "5160628e50f6f8bfff16e06854d4713ba3fcebb0181cb7e70680024ce174b7ff",
     "seedAssignmentVersion": 1
   }
 }

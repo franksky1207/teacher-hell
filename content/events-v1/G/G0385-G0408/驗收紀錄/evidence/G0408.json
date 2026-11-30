@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師自願有限捐出私有材料，學生保留家庭材料所有權，未承諾全班足額。",
+        "R2": "各組已自行分類，原學生保留家庭物資授權範圍，未強迫借給全班。",
+        "R3": "各組已確認缺料與可行縮減方向，家庭材料未被擅自均分，合法安全要求維持。",
+        "R4": "私有材料由原學生保管，其他組依既有合法資源活動，未新增家庭供料義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生停止立刻替全班分光私人材料的衝動，衝動傾向下降",
+        "R1:student_a:3-3": "學生實際把兩種授權來源分開操作，執行能力提高",
+        "R1:teacher:1-2": "導師未衝動把全部抽屜用品一次送光，先界定贈與範圍",
+        "R2:student_a:1-2": "學生放下立刻替每組全包的衝動，改先詢問意願",
+        "R2:student_a:3-3": "學生實際完成本組限定材料分類，執行能力提升",
+        "R2:teacher:1-2": "導師沒有因全班催促就立即擅自拿學生私物補足，衝動下降",
+        "R3:student_a:3-3": "學生實際按本組可用量重新分類與估算，執行能力提升",
+        "R3:student_a:1-2": "學生停止看到大家伸手就立即分發的衝動",
+        "R3:teacher:1-2": "導師在材料不足時先核對需求，不因群體要求立即亂分",
+        "R4:student_a:1-2": "學生克制被指責後立刻辯論或把材料發光的衝動",
+        "R4:student_a:3-3": "學生主動提出下次先核需求與本人提供範圍的實際做法",
+        "R4:teacher:1-2": "導師沒有為求立刻公平就衝動分配私物，先保護所有權與原課務"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

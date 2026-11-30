@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已與相關任課教師核對並界定既有例外的時段與期限；導師其後帶班的規範處理較穩定，未新增未核准政策。",
+        "R2": "導師已在自己課內持續實施共同明示的開場，並向學生說清先前例外界線；相關教師不再單獨應付不一致的質疑。",
+        "R3": "原非必要開場例外已按權責收回並通知相關老師；後續數次課按一致規範執行，合理必要調整仍保留。",
+        "R4": "兩位教師已共同向學生說明共同規範及特定活動差異，後續數日減少因錯誤轉述造成的臨時爭執。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:12-4": "同事收到已生效例外的可核實範圍，減少對先前處理的說明追問",
+        "R1:teacher_a:9-1": "同事依正式核對後的時段規範繼續配合班級開場",
+        "R1:teacher:7-4": "例外期限釐清後，導師連續一週不再臨時處理跨節矛盾規範，生活作息穩定略增",
+        "R2:teacher_a:5-3": "同事看見導師也按共同規則授課，不再只要求別人遵守，敬重略增",
+        "R2:teacher_a:9-1": "同事繼續接受並執行一致的班級開場規範",
+        "R2:teacher:7-4": "導師自身課堂不再反覆臨時新增例外，接連幾天的教學生活節奏更穩定",
+        "R3:teacher_a:12-4": "同事對原例外不一致的疑問獲得具體處理，問責追問程度下降",
+        "R3:teacher_a:9-1": "同事確認撤回非必要例外後，持續按共同班級規範執行",
+        "R3:teacher:7-4": "導師往後數次課不再反覆為非必要例外補說明，規律帶班的生活穩定度增加",
+        "R4:teacher_a:5-3": "同事看見導師當面承擔此前說明不清的責任，敬重略增",
+        "R4:teacher_a:9-1": "同事願與導師共同說明並實際執行已確認的班級規範",
+        "R4:teacher:7-4": "共同說明後，導師連續幾天不再臨時處理因例外轉述引起的班級口角，日常節奏較穩定"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7c33fca19edb98cfe603ce04202d86145303f73dc34b65237216316072716808",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

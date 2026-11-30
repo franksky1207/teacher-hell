@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已按成人照看條件分組繞行，危險台階維持封閉，供餐時間待核對。",
+        "R2": "已依實際抵達情況記錄用餐時間差異，必要安排待正式窗口處理。",
+        "R3": "導師已對先行許諾負責並向學生說明，危險區域持續封閉。",
+        "R4": "已向主管提供完整許諾與現場安全資訊，尚未核定勤務檢視結果。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:1-1": "職員依照看條件完成分組安排，對本職責任重視增加",
+        "R1:staff_a:9-4": "職員看到危險處持續封閉、路線有人照看，校園受保護感稍升",
+        "R1:teacher:1-1": "導師實際核對兩組人數與安全路線，對照看責任更重視",
+        "R2:staff_a:1-1": "職員協助提供可核實的到達紀錄，履職責任感增強",
+        "R2:staff_a:9-4": "職員看到全程依安全路線到達，對校園安全保障的感受提高",
+        "R2:teacher:1-1": "導師不以印象取代核實，對承諾學生正常供餐的責任更重視",
+        "R3:staff_a:1-1": "職員維持封閉並協助說明，對安全勤務責任重視提升",
+        "R3:staff_a:9-4": "職員看到安全處置未被導師推翻，主觀校園安全感微增",
+        "R3:teacher:1-1": "導師明確承擔未確認路線就許諾的責任",
+        "R4:staff_a:1-1": "職員確認安全判斷獲如實記錄，更重視保留完整履職證據",
+        "R4:staff_a:9-4": "職員看到危險封閉未因責任檢視被推翻，校園安全感微增",
+        "R4:teacher:1-1": "導師將個人失準納入正式檢視，承擔改善責任的傾向增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

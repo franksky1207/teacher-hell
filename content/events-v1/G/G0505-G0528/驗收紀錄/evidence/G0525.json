@@ -168,12 +168,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "承辦書面費用分項尚待回覆；家長暫停對未核准新增項目作決定，不再要求導師保證名額。",
+        "R2": "期限調整建議尚未核准，家長記下原截止日期並接受依正式回覆決定；導師須追蹤轉達。",
+        "R3": "承辦會談尚未成立；家長列出正式問題並停止要求導師保證費用或名額，導師已轉交提問。",
+        "R4": "家長已取得正式支持申請資訊並保留自行決定；未提出申請或取得補助，名額未被保證。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:10-1": "家長明確表示願意依承辦正式費用說明處理，支持導師先查明的立場",
+        "R1:guardian_a:12-3": "家長停止要求導師現場保留名額，降低對具體決策的介入",
+        "R1:teacher:1-1": "導師留下正式分項說明申請並釐清權限，履行向家庭提供正確資訊的責任",
+        "R2:guardian_a:10-1": "家長表明願依正式期限與回覆作決定，支持依法處理的方向",
+        "R2:guardian_a:12-3": "家長不再要求導師私下先保名額，對具體名額決策的介入降低",
+        "R2:teacher:1-1": "導師保留原截止期限資訊並承擔正式回覆追蹤與轉達責任",
+        "R3:guardian_a:10-1": "家長同意讓有權的承辦說明費用與名額，支持導師不私下保證的處置",
+        "R3:guardian_a:12-3": "家長不再要求導師直接決定或保留名額，將問題交權責程序",
+        "R3:teacher:1-1": "導師實際轉交家長問題並維持必要親師聯繫，不推卸責任",
+        "R4:guardian_a:10-1": "家長接受導師透過正式管道提供的資訊，支持先查資格而非口頭保證",
+        "R4:guardian_a:12-3": "家長收回希望導師直接決定補助或名額的要求，改留待本人申請",
+        "R4:teacher:1-1": "導師提供已確認可用的正式窗口與必要文件說明，履行資訊責任且保護家長隱私"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -186,7 +247,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "214301ea2b303c54f47265e68a9bf19763138517eb03cfdcd02f2d215daa7bc0",
+    "draftSha256": "00000000000000000000000000000000def6f65e89fbfd80f53cc542aabbcd05",
     "seedAssignmentVersion": 1
   }
 }

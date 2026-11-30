@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已核對轉述缺乏正式收費依據，家長轉用原公告查證，校內活動不另收費。",
+        "R2": "已聽取孩子本人需求，家長暫不增加外部付費承諾，校內示範仍依原通知。",
+        "R3": "本次校內活動費用已書面釐清，外部付費安排不由導師保證或強制。",
+        "R4": "主管已依原公告釐清本次費用，未核准新政策或外部課程；家長提出改善通知的要求。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:8-3": "家長發現原訊息只有轉述而非正式公告，對無據傳聞的採信下降",
+        "R1:guardian_a:5-4": "教師如實交代範圍且不追究家計，家長不滿稍緩",
+        "R1:teacher:8-3": "導師核實原轉述沒有正式來源後，不再根據家長催問猜測校內真的增加收費，輕信下降",
+        "R2:guardian_a:10-3": "家長從立刻取消或續買轉為先看本人需求，協商彈性增加",
+        "R2:guardian_a:7-2": "家長本次不再追加未經考量的外部課費，預期家庭負擔下降",
+        "R2:teacher:8-3": "導師在實際聽取後不再把家長的急拒當成已核實新增收費，採信未查訊息減少",
+        "R3:guardian_a:8-3": "家長依書面資料修正錯誤轉述，不再輕信新增付費的說法",
+        "R3:guardian_a:5-4": "教師耐心說清沒有新增費用，家長對被推銷的不滿減少",
+        "R3:teacher:8-3": "導師核對原通知與轉述差異後，對未查消息的採信傾向下降",
+        "R4:guardian_a:10-3": "家長願改以正式程序提出通知改善訴求，協商彈性提高",
+        "R4:guardian_a:5-4": "校方未以私人繳費為題責備家長，其對導師的不滿小降",
+        "R4:teacher:8-3": "導師核實原校內費用而未把外部傳聞當正式指令，資訊採信下降"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

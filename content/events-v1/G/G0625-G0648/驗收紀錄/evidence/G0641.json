@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "全班已有共用流程卡並依序起始，晚到學生按流程接入；卡片沒有個人出勤資料。",
+        "R2": "班上已開始個別短練且未等晚到者；學生自行接入，未要求全班重做。",
+        "R3": "班級正常進度未中斷，學生依個別接續材料進入練習；出勤紀錄與前段授課未更動。",
+        "R4": "晚到學生先短暫休息再自行接入；全班未等候，正式出勤仍照規記錄，導師澄清公平界線。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-1": "同學不再以學生是否到場為開始依據，他對整組起步的實際影響力下降。",
+        "R1:student_a:10-1": "學生親口肯定不等候方案，對導師此項決策的支持增加。",
+        "R1:teacher:8-4": "導師主動將順序整理成可讀流程卡，資訊傳達行動增加。",
+        "R2:student_a:6-1": "其他學生自行動筆而不待其帶動，該生在群體起步上的影響減少。",
+        "R2:student_a:10-1": "學生明確感謝先開始的做法，增加對教師安排的支持。",
+        "R2:teacher:8-4": "導師清楚向全班傳達個別先練的方式，避免誤解為等待某人。",
+        "R3:student_a:8-4": "學生到場後主動針對缺漏符號發問，資訊傳達更加明確。",
+        "R3:student_a:10-1": "他接受維持全班進度的決定並自行接續，支持教師安排的態度增加。",
+        "R3:teacher:8-4": "導師提供指向明確的接續材料，讓晚到者獲知進度，資訊表達主動性提高。",
+        "R4:student_a:8-4": "學生休息後主動詢問接續步驟，資訊傳達更加積極。",
+        "R4:student_a:10-1": "他接受不重啟全班課程與依法出勤的安排，支持決策的態度增加。",
+        "R4:teacher:8-4": "導師針對同學質疑主動說明不免出勤的界線，資訊傳達增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "只完成當日必要短交接，非急事留待下一工作日；雙方按原時間離開。",
+        "R2": "導師承接本人有權處理的有限待辦並完成其中一件；同事照原安排離開，未由教師代替正式權責。",
+        "R3": "已留下限定工作時段回覆的必要事項，並於下一工作時段取得部分確認；未要求夜間待命。",
+        "R4": "已確認雙方同意的有限工作談話時段，當晚不留人；後續部分事項仍待查。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-4": "導師不再反覆臨下班留人，同事不滿減少",
+        "R1:teacher_a:10-3": "同事與導師確認只談緊急一項的有限範圍",
+        "R1:teacher:7-4": "導師確實依原定下班時間離開並維持當日晚間作息",
+        "R2:teacher_a:5-4": "導師停止要求同事自行吸收待辦，同事不滿減少",
+        "R2:teacher_a:10-3": "同事接受按實際權責分開工作範圍",
+        "R2:teacher:2-2": "導師新增可承接待辦後，對自身後續期限產生小幅焦慮",
+        "R3:teacher_a:5-4": "導師停止夜間追問，降低同事對反覆留人的不滿",
+        "R3:teacher_a:10-3": "同事接受下個工作時段回覆的協調方式",
+        "R3:teacher:7-4": "導師確實未延伸夜間聯繫，保留既有私人作息",
+        "R4:teacher_a:10-3": "同事實際與導師確認可談的工作時段與界線",
+        "R4:teacher_a:5-4": "同事不再反覆被臨時挽留，原不滿減少",
+        "R4:teacher:7-4": "導師按約分開工作討論與下班時間，維持私人作息"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "52d50a05fb56e19ee1d3d4aa56886797054cc55db90683caaba70fba3d3f0c85",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

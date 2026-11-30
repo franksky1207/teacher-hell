@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師自行帶走准許使用的解謎版本；學生按接送安排離開，未被要求主持。",
+        "R2": "同學已在作者不主持下自行試玩並留下規則疑點；作者依接送安排離開。",
+        "R3": "導師撤除評語作為啟動條件，同學自行選擇參與；學生向同學表明不必等他主持。",
+        "R4": "兩組已在合法活動時間內各自安排試玩或等待，作者未延後接送，也未被指定固定主持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-4": "學生不必先得到導師試玩評語才決定是否離開",
+        "R1:student_a:3-4": "學生將規則交別人自行嘗試且按接送安排退出",
+        "R1:teacher:3-4": "導師改為自帶說明自行遊玩以適應學生接送時間",
+        "R2:student_a:3-4": "學生能在不主持時觀察錯抽並記下規則疑點",
+        "R2:student_a:4-4": "學生不再依賴教師肯定來維持遊戲開局",
+        "R2:teacher:3-4": "導師讓玩家自行照說明開局而不依賴作者在場",
+        "R3:student_a:4-4": "學生向同伴明說不必等導師評語或本人到場",
+        "R3:student_a:3-4": "學生接受有人開局有人不玩的不同安排",
+        "R3:teacher:3-4": "導師撤除自己評語作為活動啟動條件",
+        "R4:student_a:3-4": "學生能讓同學分桌依各自節奏開始",
+        "R4:student_a:4-4": "學生不再為取得師長認可延後離校",
+        "R4:teacher:3-4": "導師依現場兩桌不同意願安排合法活動"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

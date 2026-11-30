@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "未核實前不追加同事個人補班；校方依既有權責安排必要照看，原通知歸責仍待核對。",
+        "R2": "導師已建立自己交接紀錄並發現其中一則較早收到的通知；歸責尚未由主管判定。",
+        "R3": "權責人員已會同核對通知與排班版本，系統紀錄尚待查；未確認個人遲到責任。",
+        "R4": "導師已向原接收者撤回未核實的個人歸責，正式考核與排班調整仍由權責單位核定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-3": "同事不再被臨時追加第三段補班，當次疲勞稍緩",
+        "R1:teacher_a:12-4": "同事對錯誤個人歸責的追問獲得暫停處理，當次問責要求降低",
+        "R1:teacher:3-1": "導師主動向承辦釐清可說明與仍未核實的通知範圍",
+        "R2:teacher_a:12-4": "導師提供自己交接時點，降低同事對先前單方責備的追問程度",
+        "R2:teacher_a:3-1": "同事與導師釐清誰何時收到通知，改善工作溝通",
+        "R2:teacher:3-1": "導師記錄並主動說明自身交接來源，不再只憑記憶轉述",
+        "R3:teacher_a:12-4": "同事得到具體核查窗口，不必繼續以口頭追問要求導師單方解釋",
+        "R3:teacher_a:3-1": "同事在正式會談中實際陳述並核對不同通知版本",
+        "R3:teacher:3-1": "導師促成權責者依紀錄溝通而非靠辦公室轉述判斷",
+        "R4:teacher_a:12-4": "導師主動撤回原錯誤說法，減輕同事追問解釋的需要",
+        "R4:teacher_a:3-1": "同事與導師對已更正與未裁定的事項完成清楚溝通",
+        "R4:teacher:3-1": "導師親自向原收件者更正不實歸責並保存必要紀錄"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4781feb13543fe26e6706bcf354605df8f8c66a854b436eed9f4ed9e94705cba",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家長與親屬僅確認願談接送時段，課業評論與孩子本人意願仍待各自確認。",
+        "R2": "家長已向正式支持窗口詢問並撤回強制道謝稿，尚未安排家庭會談。",
+        "R3": "家長已自行感謝親屬，對方尚未同意停止評論，沒有強迫學生道謝。",
+        "R4": "有限在校事實書面回覆已交家長，家庭轉傳仍須合法確認，不含孝順評分。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:6-4": "家長實際發訊表明部分不同意見，減少迴避與親屬摩擦",
+        "R1:guardian_a:12-3": "家長不再要求導師指定孩子道謝，對教師決定介入降低",
+        "R1:teacher:7-1": "導師在自己家中晚間與家人交換可支持但不干預私人決定的經驗，獲實際家庭討論支持",
+        "R2:guardian_a:12-3": "家長停止要求導師命令孩子道謝，決策介入減少",
+        "R2:guardian_a:4-4": "家長不再急於以教師公開證明自己的教養得當，認同依賴下降",
+        "R2:teacher:7-1": "導師因與自己家人談及親屬界線，實際獲得家人聆聽與支持",
+        "R3:guardian_a:6-4": "家長主動向親屬表達立場，不再完全迴避可能爭執",
+        "R3:guardian_a:12-3": "家長不用教師替家庭下達謝意命令，決策介入下降",
+        "R3:teacher:7-1": "導師當晚收到自己家人主動關懷其私人處事壓力的訊息，家庭支持增加",
+        "R4:guardian_a:12-3": "家長接受教師不替家庭指定孝順評價，決策介入降低",
+        "R4:guardian_a:4-4": "家長沒再要求教師證明教養成績，認同依賴下降",
+        "R4:teacher:7-1": "導師事後與自己的家人交換工作與私人界線困擾，得到具體安慰與支持"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

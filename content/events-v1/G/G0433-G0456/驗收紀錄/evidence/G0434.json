@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "孩子已完成的合格部分保留，其餘改以校內材料銜接；未要求家人揭露婚姻情況。",
+        "R2": "家庭訪談已改為全班課內自願的中性訪談練習；家長不需協助揭露家庭私事。",
+        "R3": "孩子自行選用校內口述材料並提出兩個問題，尚有部分未完成；家長停止要求用家庭爭議補足內容。",
+        "R4": "導師已製作不涉及他人私事的短口述材料供全班選用；學生自行練習提問，未強制家庭錄音。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:7-2": "不再需為家庭訪談回家反覆回應家事，實際減少照顧者當次家庭應對負擔",
+        "R1:guardian_a:9-2": "家長將替代口述資料攤開並配合孩子保留既有合格部分",
+        "R1:teacher:1-4": "導師依一致評量要求保留已完成部分，讓不便透露家事的學生同樣可完成作業",
+        "R2:guardian_a:7-2": "整班取消家庭訪談後，家長不再負擔與孩子演練家事回答",
+        "R2:guardian_a:9-2": "家長接受改用課內中性互問的新作業安排並收回舊題目",
+        "R2:teacher:1-4": "導師為全班提供同一個不需揭露家庭隱私的完成方式",
+        "R3:guardian_a:7-2": "家庭爭議不再是完成訪談所需素材，家長當次需處理的家庭題目壓力減輕",
+        "R3:guardian_a:9-2": "家長在導師說明後收回代筆意圖並配合由孩子自選材料",
+        "R3:teacher:1-4": "導師讓學生依相同作業規範自行選擇校內材料，不以家庭狀態造成評量差異",
+        "R4:guardian_a:7-2": "不須再為孩子練訪談而在家討論敏感家事，家庭作業負擔小幅減輕",
+        "R4:guardian_a:9-2": "家長聽取一次性替代安排並接受孩子自行練問的方式",
+        "R4:teacher:1-4": "導師將本人素材開放全班按同樣條件選用，維持替代材料公平性"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "40fb42503db548a92be8be96fa5e799590c0673cfcb990d3d8147dd93c2ce89a",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

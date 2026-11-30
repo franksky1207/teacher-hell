@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "小組已分別表達願意承擔的採買範圍；家長不再替全組決策，未形成額外訂購承諾。",
+        "R2": "家長已撤回尚未成立的代買承諾；其他組員的材料選擇與團購價格尚待各方確認。",
+        "R3": "導師已退出非必要私人代詢價，將未定訂購交回實際購買者；家長縮減自己詢價的範圍，校內必要協助仍保留。",
+        "R4": "已區分尚未成交詢價與已付訂金的訂單；家長不再代全組取消，退訂與費用仍依實際交易條件決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-3": "家長聽取組員個別意願後，停止替整組決定材料方案",
+        "R1:guardian_a:6-3": "家長親自說明可協助核對的有限範圍而非沉默代決",
+        "R1:teacher:6-3": "導師主動召集並請各人分別說明採買意願",
+        "R2:guardian_a:7-2": "取消尚未成立的私人代買承諾，減少當次家庭為全組跑店比價的負擔",
+        "R2:guardian_a:12-3": "家長不再將個人撤回延伸為代全組更換材料的決定",
+        "R2:teacher:6-3": "導師主動詢問承諾與訂單是否成立並引導本人分別說明",
+        "R3:guardian_a:12-3": "家長停止透過導師介入全組比價及採買決定",
+        "R3:guardian_a:6-3": "家長決定自己直接詢問所需兩項材料的價格",
+        "R3:teacher:6-3": "導師親自向相關人說清不再代詢私人價格與校務必要協助的界線",
+        "R4:guardian_a:12-3": "家長確認已有他人付款後，收回代全組決定取消的要求",
+        "R4:guardian_a:6-3": "家長直接與實際下單者核對交易並澄清本人能處理的部分",
+        "R4:teacher:6-3": "導師主動促成權責當事人核對訂單狀態而不代替做決策"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "86d0ceef1f8deff0983e9dc4a4cfe123ca35d486bce7ddda5e296c710c6a5951",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

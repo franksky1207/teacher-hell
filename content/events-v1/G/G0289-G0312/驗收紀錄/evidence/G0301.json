@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已提供正式查詢管道，商品真偽與退換結果未定，設備尚未收用。",
+        "R2": "教師已明確拒收未查明來源的私人耳機，未認定學生故意買仿品。",
+        "R3": "導師分享去識別化購物經驗，學生開始整理查證資料，真偽仍未確認。",
+        "R4": "課堂改用核准器材，未收用學生耳機，私人購物由家庭處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生發現網友評論不足以判定真偽，採信未查證訊息的傾向降低",
+        "R1:student_a:3-2": "學生開始比較交易來源與後續處理方式，情境判斷微增",
+        "R1:teacher:3-2": "導師經由正式管道整理交易權責，更能判斷何者不應自行保證",
+        "R2:student_a:2-4": "學生原想分享折扣好物，拒收使當下喜悅減少",
+        "R2:student_a:8-3": "學生注意到未查明資訊的風險，減少直接採信賣場宣稱",
+        "R2:teacher:3-2": "導師以來源風險而非學生人格作拒收判斷，提升情境分析能力",
+        "R3:student_a:8-3": "學生看到導師也曾誤判，改以事實查核而非網友保證決定",
+        "R3:student_a:3-2": "學生依當次情況整理交易證據，判斷能力微增",
+        "R3:teacher:3-2": "導師把舊經驗與當次證據界線分清，情境判斷增加",
+        "R4:student_a:8-3": "學生理解賣場傳聞不能取代正式設備來源查核",
+        "R4:student_a:2-4": "學生未能分享原預期好物，當下愉悅減少",
+        "R4:teacher:3-2": "導師比較來源與可用時段後調整教學設備，判斷能力增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

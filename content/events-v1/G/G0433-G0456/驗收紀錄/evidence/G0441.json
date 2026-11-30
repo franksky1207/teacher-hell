@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "全班已完成一次課內結尾修訂；該生重新嘗試個人句子，尚未取得範文或公開肯定。",
+        "R2": "導師已對學生自己的段落提供具體回饋；沒有承諾公開選文，學生了解哪些內容被看見。",
+        "R3": "學生保留原句並自行完成第二版結尾；兩版供正常評量參考，沒有保證選為範文。",
+        "R4": "導師已在私人備課本改寫自有示例，並於正常課內使用新示例；學生自行保留個人結尾，未增加個別作業。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "學生不再直接照同桌的結尾改稿，而選回自己的句子",
+        "R1:student_a:4-4": "學生在未獲公開稱讚下仍選擇保留個人結尾，對外界認同依賴略減",
+        "R1:teacher:2-2": "導師發現沉默容易被誤會，對尚待補的個別回饋產生實際擔憂",
+        "R2:student_a:2-2": "學生獲得具體指出原創段落的回饋，對未被閱讀的焦慮減少",
+        "R2:student_a:8-1": "學生肯定導師能具體辨認並解說自己寫作中的不同之處",
+        "R2:teacher:2-2": "導師確認已讓學生理解自己看見的段落，對被誤解的不安稍緩",
+        "R3:student_a:6-2": "學生捨去模仿同桌的收尾，實際寫出自己選擇的版本",
+        "R3:student_a:4-4": "學生能說出自己想停筆的位置，不再只問是否會被公開稱讚",
+        "R3:teacher:2-2": "導師看到學生主動選擇且不再追問範文，對誤導學生追求模仿的憂慮稍緩",
+        "R4:student_a:6-2": "學生在後續正常練習中不再沿用同桌套話，實際採自己的結尾",
+        "R4:student_a:4-4": "學生聽到教師示例也可改，無需靠被選中才願保留自己的句子",
+        "R4:teacher:2-2": "教師自查備課示例後更擔心日後回饋重複空話，產生具體自我要求與焦慮"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a9d77e81370ae4ca74d5459a7fa2199f7e7949f9c7d08858674d986ca0a1bf1e",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

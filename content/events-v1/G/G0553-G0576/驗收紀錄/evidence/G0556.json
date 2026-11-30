@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "ed709db86f8704541953e11f61100f2a455431b0d93c7aa109be1fd796a02d50",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師以中性內容完成開場；主持保有後續工作，未公開被影射學生私事。",
+        "R2": "導師自嘲一次且未要求陪笑；主持自行刪除不當段落並完成中性主持。",
+        "R3": "主持自主提出中性公共話題並整理意見；設備變更未核准，原班會議程部分延後。",
+        "R4": "完成短時間自願準備與有限分享；主持未強迫發言，原必要班務照常。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-1": "主持回到後續流程並自行清楚宣布不使用原段落，表達能力當次得以實踐",
+        "R1:student_a:4-3": "主持自己決定不公開他人私事，能以其他分工保有自主主持方向",
+        "R1:teacher:3-1": "導師臨場完成自有中性開場並妥善交棒，實際運用清楚表達能力",
+        "R2:student_a:4-3": "主持自行刪去原段落並選擇中性新題，主持上的自主性增加",
+        "R2:student_a:9-3": "主持在不利用他人私事的前提下完成班會工作，班務參與得到維持且改善",
+        "R2:teacher:3-1": "導師實際以自己的資料作臨場自嘲並回應冷場，清楚表達能力得到當次運用",
+        "R3:student_a:4-3": "主持自行選擇符合限制的公共議題並進行引導，主持自主性增加",
+        "R3:student_a:9-3": "主持實際整理班內公共意見而非以同學私事暖場，班務參與提升",
+        "R3:teacher:9-3": "導師實際協助確認可討論範圍並接續班會公共議題，自己投入班務管理增加",
+        "R4:student_a:1-3": "主持允許沒人舉手的沉默，並在他人願分享時只作有限回應，更體察發言者意願",
+        "R4:student_a:4-3": "主持自願選擇何時拿回麥克風，沒有被迫用他人私事救場，自主性提升",
+        "R4:teacher:9-3": "導師實際安排並收束自願分享流程，投入班會管理而不以強制點名推進"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8856ba099f83fa25e06679ddd1deacfa132b345ff81765fc0002cc40a80f166d",
+    "draftSha256": "ed709db86f8704541953e11f61100f2a455431b0d93c7aa109be1fd796a02d50",
     "seedAssignmentVersion": 1
   }
 }

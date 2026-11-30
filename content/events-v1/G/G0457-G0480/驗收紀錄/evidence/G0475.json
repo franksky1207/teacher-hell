@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已取得訪談對象對改期的回覆，但原時段不變；其餘衝突仍須按各工作權責協調。",
+        "R2": "導師已取消本人有權決定的非必要任務且不補作；學生原三件工作減為兩件。",
+        "R3": "導師合法完成一頁非評量校字；學生仍負責本人實作與訪談，未取得其他未確認的延期。",
+        "R4": "導師已合法同意本人管轄的實作補件延後，其餘學科期限仍待權責教師答覆。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-1": "學生能據對方實際回覆理解訪談時段限制",
+        "R1:student_a:11-1": "三項工作尚未減量，學生本人任務負荷仍增加",
+        "R1:teacher:3-1": "導師親自詢問並如實傳達原訪談對象的決定",
+        "R2:student_a:11-1": "一件非必要工作已真正取消，學生個人任務負荷減輕",
+        "R2:student_a:3-1": "學生與導師明確溝通被取消的工作不須改形式補回",
+        "R2:teacher:3-1": "導師清楚說明取消範圍並向學生確認餘項權責",
+        "R3:student_a:11-1": "學生不再負擔已由導師合法接手的一頁非評量校字",
+        "R3:student_a:3-1": "學生依重新確認的分工說明自身仍需完成的事項",
+        "R3:teacher:3-1": "導師與班刊負責者核對接手邊界並實際回覆學生",
+        "R4:student_a:11-1": "實作補件不再擠在原截止時段，學生眼前任務負荷下降",
+        "R4:student_a:3-1": "學生依已核准與待確認的不同項目重新說明工作安排",
+        "R4:teacher:3-1": "導師清楚區分本人核准與向他科詢問的不同狀態"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1b1e02bbb94f26428d2acdeac7d45efafffb818003f87042bef5bf2a42d8d525",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

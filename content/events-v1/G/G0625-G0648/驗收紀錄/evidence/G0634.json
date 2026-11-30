@@ -239,12 +239,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家長當場改寫一個陪練問句，未要求孩子示範；家庭財務未進入課堂。",
+        "R2": "真實家庭帳目未被當作練習，家長停止要求孩子代算並致歉；導師仍須釐清玩笑造成的難堪。",
+        "R3": "取消額外練習，完成題目已有正常回饋；家長當日未再要求追加題目或真實帳務。",
+        "R4": "孩子自選虛構題並拒絕當場陪看，家長尊重其決定；未新增家庭帳務作業。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:3-1": "家長將責問改成能讓孩子說出卡點的問題，本人溝通方式改善。",
+        "R1:guardian_a:11-3": "家長自願承擔先問而不代填的陪練方式，新增有限協助投入。",
+        "R1:teacher:3-1": "導師具體引導成人區分提問與代答，親師溝通更加清楚。",
+        "R2:guardian_a:3-1": "家長改為直接承認失言，而非繼續要求孩子算家帳，溝通方式有所改善。",
+        "R2:guardian_a:2-4": "家長被玩笑當面刺到而收起笑容，愉悅降低。",
+        "R2:teacher:3-1": "導師以玩笑阻止加派家庭帳務卻使家長難堪，溝通品質下降。",
+        "R3:guardian_a:3-1": "家長改成詢問已完成題目的想法，與孩子的對話較合宜。",
+        "R3:guardian_a:11-3": "家長本次停止進一步陪練要求，額外人力投入減少。",
+        "R3:teacher:3-1": "導師向家長說清楚已完成回饋與追加家庭任務不同，溝通清晰度提高。",
+        "R4:guardian_a:3-1": "家長清楚回應孩子拒絕並允許其自行作答，溝通方式改善。",
+        "R4:guardian_a:11-3": "家長原想陪看但實際退出本次練習，人力投入減少。",
+        "R4:teacher:3-1": "導師先確認孩子意願再向家長說明，沒有擅替家庭決定陪練。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

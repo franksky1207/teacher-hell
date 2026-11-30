@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "合法教案已分享，同事未續辦；導師調整本人原示範準備時段。",
+        "R2": "導師完成私人短錄音並改定自主練習時段，同事明確不續辦。",
+        "R3": "非必要系列已取消，原有合法成果保留；導師撤除系列預留時段。",
+        "R4": "主管收到可行性評估需求但尚未核准，導師停止預排續辦時段。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:8-1": "同事肯定導師提供可自選的實用教案，專業認可上升",
+        "R1:teacher_a:12-1": "同事看到拒絕續辦的界線被落實，要求改變默認機制的急迫性略下降",
+        "R1:teacher:7-4": "導師實際將原共同示範預留時間改成固定一般備課，自己工作規律增加",
+        "R2:teacher_a:8-1": "同事見導師自行研究不強迫他人加入，對教法投入的肯定略增",
+        "R2:teacher_a:12-1": "同事能直接拒絕而不被列入活動，對程序變更的急切要求下降",
+        "R2:teacher:7-4": "導師實際建立自己可固定掌握的私人練習時段，作息規律增加",
+        "R3:teacher_a:12-1": "同事確認默認續辦已取消，對要求程序變更的急迫性稍降",
+        "R3:teacher_a:10-1": "同事明確支持導師停辦又保留舊成果的決策",
+        "R3:teacher:7-4": "導師實際撤掉原固定催覆與準備時段，工作安排較穩定",
+        "R4:teacher_a:12-1": "同事看到不再預填其續辦，對程序變更要求的急迫性下降",
+        "R4:teacher_a:10-1": "同事認同先評估正式人力再決定常辦，對教師的決策支持增加",
+        "R4:teacher:7-4": "導師停止每次預排未核准活動的準備時段，個人工作節奏更可掌握"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6424fc54736355a4cc2d1c9fed92be5a9c457a058bfda59adbca9acd865173aa",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

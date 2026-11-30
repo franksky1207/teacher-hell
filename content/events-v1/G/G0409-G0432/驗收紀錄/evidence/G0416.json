@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成自身一份限時練習，沒有把學生指定成唯一批閱者；正式評量責任仍屬教師。",
+        "R2": "每人已按公開步驟自行檢核，教師仍負責判定與解答；不同合法算法得到核對。",
+        "R3": "教師取回批閱責任，學生提出疑題而非替同學評分；部分題本仍待批改。",
+        "R4": "小組已輪流呈現不同算法，教師保有正確性判斷；仍有未完成的解法核對工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-2": "學生看見導師也願自做練習，減少只因速度分派批閱的專業疑慮",
+        "R1:student_a:11-4": "學生把自己原願分享的筆具歸回公共合法使用",
+        "R1:teacher:1-4": "導師堅持自己負責練習核對而非將責任交最快學生",
+        "R2:student_a:8-2": "導師提供可核查步驟後學生對批閱公平的疑慮下降",
+        "R2:student_a:11-4": "學生繼續把可合法共用綠筆留供練習",
+        "R2:teacher:9-3": "導師完成全班練習自我檢核與疑題收集",
+        "R3:student_a:8-2": "導師接回正式評量後學生不再擔心同儕誤判",
+        "R3:student_a:9-3": "學生實際協助整理自己想問的題而非代理批改",
+        "R3:teacher:9-3": "導師接回批閱並當場核對一題多種寫法",
+        "R4:student_a:8-2": "學生看見教師核對不同算法，減少對以速度決策的疑慮",
+        "R4:student_a:9-3": "學生參與討論而非只替別人作裁判",
+        "R4:teacher:9-3": "導師逐組實際核對多種解法並記下未完成部分"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

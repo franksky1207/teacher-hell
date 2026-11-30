@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "任課權責者已按同一適用規則減少非必要練習；學生當週必要任務仍在，私人搬遷負擔未被改變。",
+        "R2": "已確認分段交件時間，學生完成第一段核心稿；其餘任務仍在，沒有直接減少工作總量。",
+        "R3": "當日最後一格補稿要求已取消，學生完成原本課業；缺少的小組紀錄須另於校內協調。",
+        "R4": "全組各自核對並補充自己的內容；原承擔全份紀錄的學生改為只負責自身部分，紀錄仍待最後整合。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-1": "權責老師實際取消一次非必要練習，學生當週待完成任務減少",
+        "R1:student_a:3-4": "學生依新確認的核心作業重新整理自己的清單",
+        "R1:teacher:3-4": "導師從更換記錄方式改成向權責者協調真正的作業份量",
+        "R2:student_a:1-1": "學生依共同約定完成並交出自己應負的核心部分",
+        "R2:student_a:3-4": "學生將原本同日堆疊的補稿改按分段順序實際執行",
+        "R2:teacher:3-4": "導師與學生重新安排已存在任務的可行交件順序",
+        "R3:student_a:11-1": "導師實際取消當日額外一格補稿要求，學生當天任務減少",
+        "R3:student_a:3-4": "學生改先完成自己的正常作業，未再用錄音補稿填滿當晚",
+        "R3:teacher:11-1": "導師新增並記下隔日親自處理小組缺稿分工的工作事項",
+        "R4:student_a:11-1": "原本集中在學生身上的全組補稿工作已實際分攤",
+        "R4:student_a:1-1": "學生仍親自核對自己負責的部分，未將本人責任全交他人",
+        "R4:teacher:11-1": "導師另行主持分工與缺稿核對，增加當次班務協調工作"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6e4e2aaef973df5773e713c6e9a4b1cfd80f8659efa01f188f82e3dbb20898c7",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

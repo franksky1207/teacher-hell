@@ -238,12 +238,73 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "e35ebf0ceb25f765869487d8d6a619009294c283e5d21029bff602aa53da9058",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成紙面安全步驟練習與必要訂正，沒有實際鳴警或疏散；學生主動修正判斷。",
+        "R2": "使用正式示範影片完成重點判讀；疑難部分留待正式確認，學生修正傳聞判斷。",
+        "R3": "逐句確認校方正式防災處置；學生自願說明誤解並重新表述，未鳴警或進行實測。",
+        "R4": "完成自願匿名或非公開的安全疑問回應；必要指示確認保留，部分延伸討論未完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-1": "學生清楚解釋自己先前誤信同儕及現在修正的步驟，表達條理增進",
+        "R1:student_a:9-4": "學生主動把靠同桌傳話改為依正式指示排序，安全判斷能力提高",
+        "R1:teacher:9-4": "導師實際核對學生步驟並修正高風險理解缺口，本人安全辨識與教學警覺增強",
+        "R2:student_a:8-3": "學生實際對照示範資料，辨認同伴傳話不能作判定依據，資訊判讀改善",
+        "R2:student_a:9-4": "學生改為依正式通知決定應變，不再以測試傳聞放棄安全處置",
+        "R2:teacher:8-3": "導師對照正式影片與校方資訊，辨識並指出資料未支持的特殊推論，資訊判讀能力提升",
+        "R3:student_a:3-1": "學生願意清楚說明自己先前對測試的錯誤理解，再表達正確指示，表達較完整",
+        "R3:student_a:9-4": "學生實際以正式文字替換同儕傳聞作應變依據，安全意識提升",
+        "R3:teacher:3-1": "導師已逐句重申與補充容易混淆的指示，當次清楚表達正確安全內容的能力得到運用",
+        "R4:student_a:6-4": "學生主動提出原本怕同桌取笑而不敢問的問題，衝突迴避傾向略降",
+        "R4:student_a:9-4": "學生不再以傳聞替代查證，主動詢問正式處置方式，安全警覺增加",
+        "R4:teacher:9-4": "導師實際處理學生不敢問的安全情境並確認正式查證路徑，自身安全意識提高"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d21d447ebccc906e8aa16068115a6ae6161821dafadbedcb98a8f87c9d63bffd",
+    "draftSha256": "e35ebf0ceb25f765869487d8d6a619009294c283e5d21029bff602aa53da9058",
     "seedAssignmentVersion": 1
   }
 }

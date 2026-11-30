@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -238,9 +238,9 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "f4932399719c543bb1b63b4d56c3e3a1246b4ae5fd52140ea9fee67c9342924d",
+      "checkedAt": "2026-11-30T12:30:24.180Z",
       "resultCausality": {
         "R1": "已依法分別確認必要通知收件情形，部分已回覆、部分待確認；無跨方轉述私人內容。",
         "R2": "已建立合法工作時段的進度回報並實際執行；送達狀態仍依權責紀錄，未代家庭斡旋。",
@@ -299,8 +299,21 @@
         "R4:guardian_a:12-1": "家長暫不再要求變更既有送達程序",
         "R4:guardian_a:10-2": "家長當面追加追問目前確認筆數與下次回報時點、表示仍將查進度，督促微增；不把不悅或語氣生硬等同履約信任下降"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B20 independent 96R review completed; G0479 four R rechecked; user explicitly authorized single-story teacher 7-2 zero on 2026-11-30",
+      "playerZeroException": {
+        "type": "user-approved-single-story-player-zero",
+        "approvedBy": "user",
+        "code": "7-2",
+        "results": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "reason": "2026-11-30 使用者明確授權僅限G0479／S0693／原四碼5-1／7-2／10-2／12-1／R1～R4的玩家teacher:7-2=0單篇例外。既有故事只涉及家長分居後校務送達，沒有導師本人家庭負擔因果，故保留零值而不新增虛構家庭情節。NPC非零門檻、合法持碼、58庫與其他故事規則照常適用。",
+        "authorizationRecord": "2026-11-30 本對話中，Agent詢問「是否授權僅限 G0479／S0693／原四碼／R1～R4 的玩家 teacher:7-2=0 單篇例外？」後，使用者回覆「可以」。前次驗收提交0888942e7bd43429b2cfa8a6cbf7ea37bbafb488保留未核准，這次才取得授權。"
+      }
     },
     "stage3": {
       "status": "not_started",

@@ -167,12 +167,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "00000000000000000000000000000000c32fe91355056edd8ff2c0aa5a143335",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "晚段未成立表已作廢，學生按原合法返家安排離校；家長通知伙伴不再尋找晚段接送。",
+        "R2": "正式窗口提供申請條件而非接送核准；家長主動轉達，原合法返家安排不變。",
+        "R3": "短資料可合法自願取得，未新增留校；家長轉達取得方式，原返家安排不變。",
+        "R4": "未成立的額外晚留邀請取消；家長確認原接送者並通知伙伴，學生正常返家。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:1-1": "家長再次核對返家安排並履行向伙伴說清楚的承諾，責任履行增加",
+        "R1:guardian_a:8-4": "家長自行向原詢問伙伴傳出晚段不辦的正確資訊，資訊傳達更主動",
+        "R1:teacher:1-1": "導師完成原交接與學生照看責任，沒有將作廢表格當作免除責任",
+        "R1:teacher:7-4": "導師在完成必要職務後按已確認時段離校，當日生活作息恢復可預期",
+        "R2:guardian_a:8-4": "家長主動向合法照顧者轉達正式申請條件，改善資訊傳達",
+        "R2:guardian_a:1-1": "家長核實今日原返家時段，確實履行先前說清楚不成立晚段的承諾",
+        "R2:teacher:1-1": "導師重新核對當日返家與必要交接，確實承擔合法照看責任",
+        "R2:teacher:8-4": "導師把正式窗口的條件與未核准狀態主動完整告知家庭，資訊傳達主動性提高",
+        "R3:guardian_a:8-4": "家長主動傳遞合法自願資料資訊給照顧者，資訊傳達更完整",
+        "R3:guardian_a:1-1": "家長沿用經確認的合法返家安排而非空等晚車，履行照顧交接承諾",
+        "R3:teacher:8-4": "導師主動交代可取得資料與無須晚留的條件，資訊溝通主動性上升",
+        "R3:teacher:1-1": "導師仍核對學生合法交接並保留正常課務，當次責任履行得到實踐",
+        "R4:guardian_a:1-1": "家長實際與原接送者確認到場，履行照顧交接承諾",
+        "R4:guardian_a:8-4": "家長逐一通知先前詢問過的伙伴不需晚段備援，資訊傳達主動性上升",
+        "R4:teacher:1-1": "導師實際完成原課務及交接責任，不因取消邀約放掉法定照看",
+        "R4:teacher:8-4": "導師向家長清楚說明沒有新增晚留並傳遞正確返家資訊，溝通主動性提高"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +250,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1e8423f31dd9e65cfe1965a396ceea85e14497eae668538bb4bb05ab324feae6",
+    "draftSha256": "00000000000000000000000000000000c32fe91355056edd8ff2c0aa5a143335",
     "seedAssignmentVersion": 1
   }
 }

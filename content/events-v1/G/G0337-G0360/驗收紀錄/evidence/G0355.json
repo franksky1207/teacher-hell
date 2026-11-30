@@ -238,12 +238,73 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已將出勤疑義交正常核對，尚未更改正式紀錄，學生資料依隱私處理。",
+        "R2": "已按核准試行有限報到流程並檢視適用性，不新增永久標記或變更出勤規則。",
+        "R3": "已停止用全班齊喊代替真實出勤確認，所有人按同一標準登記。",
+        "R4": "已與家長核對有限交通分工，出勤仍依實到時間依法登記，未強迫固定離家時刻。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "正式核對途徑明確後學生對時間紀錄的焦慮稍降",
+        "R1:student_a:6-2": "學生不再依全班一起喊到作判斷，跟隨群體作法的傾向減少",
+        "R1:teacher:2-2": "導師採用可查時間而非記憶判斷，對出勤爭議的不確定焦慮緩解",
+        "R2:student_a:2-2": "流程有明確期限與回看方式，學生對被永久針對的焦慮下降",
+        "R2:student_a:6-2": "學生按本人可查出勤向成人報到，不再依同學齊喊模糊個別紀錄，從眾下降",
+        "R2:teacher:2-2": "導師透過試行確認流程可用，對錯記風險的焦慮略緩",
+        "R3:student_a:6-2": "學生不再依群體喊聲代替自身出勤，從眾傾向下降",
+        "R3:student_a:2-2": "所有人採相同核實程序，學生對被單獨針對的擔憂稍緩",
+        "R3:teacher:2-2": "導師用可查資料逐一確認，對紀錄混亂的焦慮下降",
+        "R4:student_a:2-2": "家長提供有限可預期安排，學生對早晨未知風險的焦慮略減",
+        "R4:student_a:6-2": "學生改依本人實到紀錄而非班級喊聲確定出勤，從眾下降",
+        "R4:teacher:2-2": "導師取得家庭實際可確認的範圍，降低對出勤爭議的焦慮"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

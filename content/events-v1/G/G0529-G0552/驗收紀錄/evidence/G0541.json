@@ -238,12 +238,81 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師完成板書及材料可讀性調整；家長指出一處待改進例子，個別必要座位仍依正式確認。",
+        "R2": "已完成符合必要條件的一般座位調整；家長願讓孩子另表意，未預定整學期座位。",
+        "R3": "已蒐集可拒絕的換位提案，尚未核准新交換；家長停止代替孩子同意，必要座位照常。",
+        "R4": "本次已依已確認需求完成座位調整；整學期固定表未定案，導師保留後續檢核。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-2": "家長確認材料已實際改善，對孩子只能搶前排才看得清楚的焦慮下降",
+        "R1:guardian_a:3-2": "家長親自比較新材料並辨識仍不清楚的部分，實際判斷更具體",
+        "R1:guardian_a:12-1": "家長不再只要求優先第一排，而接受先改善可讀性、個案另處理",
+        "R1:teacher:1-4": "導師維持按必要可及需求調整而不以成績排座的原則",
+        "R1:teacher:3-2": "導師按後排實際可讀性檢查修正教材呈現方式",
+        "R2:guardian_a:2-2": "家長確認孩子不會因成績被任意後移，當次焦慮減少",
+        "R2:guardian_a:3-2": "家長自行比較兩個實際可行位置，再決定讓孩子說意願",
+        "R2:guardian_a:12-1": "家長接受依必要條件安排而非要求全面指定前排的做法",
+        "R2:teacher:1-4": "導師堅持不以排名或成績作座位安排依據",
+        "R2:teacher:3-2": "導師逐項比對已確認的個別需求與一般排序後才調座",
+        "R3:guardian_a:2-2": "家長看到換位可拒絕且必要需求仍受保護，焦慮略緩",
+        "R3:guardian_a:3-2": "家長開始區分一般偏好和需核對的視聽安全條件，判斷更清楚",
+        "R3:guardian_a:12-1": "家長收回要求導師替所有學生決定換位的程序變更期待",
+        "R3:teacher:1-4": "導師維持必要座位不得被未核提案覆蓋的原則",
+        "R3:teacher:3-2": "導師將自願換位意願與安全視聽條件分開判斷",
+        "R4:guardian_a:2-2": "家長看到孩子的當次視聽需要有被處理，焦慮下降",
+        "R4:guardian_a:3-2": "家長比對新位置的實際效果，能區分當次合適與未來固定",
+        "R4:guardian_a:12-1": "家長接受未來再依需求調整，不再要求當天固定整學期位置",
+        "R4:teacher:1-4": "導師守住不以成績及私下要求優先卡位的原則",
+        "R4:teacher:3-2": "導師按目前已確認的個別必要條件完成座位判斷與記錄"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +325,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6aba9657fd3c1a860330f5e92a3f7b2138076707ef2d5d282726bd5dec52a4cb",
+    "draftSha256": "45893f397b2695b2b40030439080ed085953d6925d7301840392ea85db32e2d4",
     "seedAssignmentVersion": 1
   }
 }

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師自願借出本人雨傘並延後自己的返程，家長依原約接走自己的孩子；未新增搭車人員。",
+        "R2": "家長自願借出兩件雨具並確認歸還方式，接送車輛未被改作公共搭載，其他學生按現有安全措施等候。",
+        "R3": "原家長只接走自家孩子，其他學生由合法值勤安排接續，未發生未授權共乘。",
+        "R4": "導師與家長均按原合法離校方式進行，未新增共乘或私人借用義務，等待學生獲正式指引。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:1-1": "家長依原接送承諾接走自己的孩子",
+        "R1:guardian_a:2-2": "家長確認不必臨時加載陌生學生，擔心責任的焦慮減少",
+        "R1:teacher:1-1": "導師履行把其他學生留在合法安全等候處的職責",
+        "R2:guardian_a:11-4": "家長確實在自願範圍借出兩件備用雨具",
+        "R2:guardian_a:2-2": "借用數量與歸還責任確認後家長的擔憂減輕",
+        "R2:teacher:1-1": "導師核對雨具數量及借還方式而未擅自替家長答應",
+        "R3:guardian_a:1-1": "家長確實履行接送自家孩子的承諾",
+        "R3:guardian_a:2-2": "導師確認不可臨時共乘後家長卸下被要求載人的焦慮",
+        "R3:teacher:1-1": "導師把其他學生接送需求交回正式值勤人員",
+        "R4:guardian_a:9-1": "家長明確支持按原校規安排離校而不臨時增載",
+        "R4:guardian_a:1-1": "家長照原約接送孩子而未擅改約定",
+        "R4:teacher:1-1": "導師按既定合法離校與安全等候流程履行責任"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "e77936ade0e4bbf95c68c2a189b39d92d9075d36e7471fcd55720eb25f00d744",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生本次只完成有限物品清點，停止逐人比較出力；必要成人保管核實照常。",
+        "R2": "教師提出有限自願詢問、尚未取得答覆；學生把注意力改回實際班牌保管狀況。",
+        "R3": "教師已私下謝實際協助者而不排名；班務學生停止比較個人付出，仍完成必要交接。",
+        "R4": "教師修改本人班務表為具體待辦；學生協助完成物品交接而不設出力排名。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-1": "學生不再額外統計全班個人付出，當次任務負荷減輕",
+        "R1:student_a:10-4": "學生實際與教師合作完成物品交接而非人情排名",
+        "R1:teacher:1-1": "教師守住正式記錄與學生有限任務的分工",
+        "R2:student_a:10-4": "學生實際配合回到具體物品交接的討論",
+        "R2:student_a:11-1": "學生停止額外統計誰扶牌的功勞工作",
+        "R2:teacher:1-1": "教師謹守未經同意不公開同儕故事的分際",
+        "R3:student_a:10-4": "學生在教師釐清後配合有限班務交接",
+        "R3:student_a:11-1": "學生不再負責額外人情統計而減少工作",
+        "R3:teacher:1-1": "教師實際以符合事實的有限感謝維持公正紀錄",
+        "R4:student_a:10-4": "學生實際配合依物品完成交接",
+        "R4:student_a:11-1": "學生不再負擔無必要的逐人付出排名",
+        "R4:teacher:1-1": "教師守住班務表以客觀交接為主的紀錄原則"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b1673838eecce8af2ea269fdd6aa6ac18877e8cd3dde8d272884efc7d34d9c6f",
+    "draftSha256": "e77936ade0e4bbf95c68c2a189b39d92d9075d36e7471fcd55720eb25f00d744",
     "seedAssignmentVersion": 1
   }
 }

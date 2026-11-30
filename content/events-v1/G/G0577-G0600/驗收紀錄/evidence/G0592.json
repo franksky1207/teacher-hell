@@ -94,12 +94,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "ff4b4681100fc64dd0a59aad1f654e777ff0dd50f87701419c61d24bf3312f86",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成自有安全紙橋擺件且未人體試載；學生維持已停止誤導傳播的安全判斷。",
+        "R2": "教師提出有限自願條件說明邀請；學生未被強迫補稿，已確認的安全更正仍有效。",
+        "R3": "教師完成尺度與載重圖說而未操作危險現物；學生更正模型與人體安全的錯誤類推。",
+        "R4": "教師只提出安全條件下的自願示範邀請，尚未同意或安排實測；學生已明確區分試驗尺度。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生不再採信模型可放大承載人的誤導資訊",
+        "R1:student_a:9-4": "學生維持並實際說明試載安全限制",
+        "R1:teacher:2-4": "教師完成私人創作而愉快",
+        "R1:teacher:9-4": "教師主動避免私人模型被用於不安全人體試載",
+        "R2:student_a:8-3": "學生不再以縮小模型結果推定人體安全",
+        "R2:student_a:9-4": "學生正確辨識並實際說明危險試載不可行",
+        "R2:teacher:8-3": "教師依模型實測與人體安全差異修正資訊判讀",
+        "R2:teacher:9-4": "教師確實維持安全示範與原處置邊界",
+        "R3:student_a:8-3": "學生修正錯把模型成功視作人體安全的採信",
+        "R3:student_a:9-4": "學生主動確認不進行危險試載",
+        "R3:teacher:3-3": "教師實際製作可用的尺度比較圖說",
+        "R3:teacher:9-4": "教師以合規圖說取代不安全操作",
+        "R4:student_a:8-3": "學生不再將小比例試驗推論為人體可走",
+        "R4:student_a:9-4": "學生明確拒絕人體試載並指出實際限制",
+        "R4:teacher:8-3": "教師修正模型安全證據與外推的理解",
+        "R4:teacher:9-4": "教師限定必須核准安全條件才能示範"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f88deca70f519e1c645b8fb04570d0e61ad64a93c458e0ad1a63a8180e30124a",
+    "draftSha256": "ff4b4681100fc64dd0a59aad1f654e777ff0dd50f87701419c61d24bf3312f86",
     "seedAssignmentVersion": 1
   }
 }

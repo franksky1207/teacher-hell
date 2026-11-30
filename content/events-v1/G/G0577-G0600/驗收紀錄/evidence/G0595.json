@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "e67c5670e25573da3d91a372bea3364945a1a9e667f97c87b28b03bb7c930182",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家長按時離開、家庭照護交接不被拖延；學生課內回饋持續、尚未完成部分照實保留。",
+        "R2": "導師實際在原稿補具體回饋標記；家長按時離校且不需代孩子完成題目。",
+        "R3": "導師提出他科授課詢問尚未取得答覆；家長按時離開，孩子正常學習支持保留。",
+        "R4": "導師已延後私人非急提醒且保留緊急管道；家長完成有限短談並按時離開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:9-2": "家長實際按約完成有限親師互動並願接續正常程序",
+        "R1:guardian_a:8-1": "家長肯定教師辨識單位混淆的具體教學方法",
+        "R1:teacher:1-1": "教師守住原短談範圍並完成必要交接責任",
+        "R2:guardian_a:8-1": "家長認可教師對變式單位錯誤的具體批閱",
+        "R2:guardian_a:9-2": "家長願照有限安排讓學生課內接續處理",
+        "R2:teacher:1-1": "教師確實逐項核對並標記原稿關鍵步驟",
+        "R3:guardian_a:8-1": "家長認可教師不擅改他科標準並核對問題",
+        "R3:guardian_a:9-2": "家長依約配合有限會談、不要求越權代答",
+        "R3:teacher:1-1": "教師確實依權限向原授課者核實而非隨意答應",
+        "R4:guardian_a:8-1": "家長認可教師聚焦實際學習問題的安排",
+        "R4:guardian_a:9-2": "家長依約配合有限短談而未要求延長",
+        "R4:teacher:1-1": "教師主動管理非急干擾以履行當下職務承諾"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1c5a556d8fe7c99c9bc8c7ab1ca1b93989df52814e830ecd57c10ebe40dd025a",
+    "draftSha256": "e67c5670e25573da3d91a372bea3364945a1a9e667f97c87b28b03bb7c930182",
     "seedAssignmentVersion": 1
   }
 }

@@ -167,12 +167,74 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師結束非必要陪坐並按原時段工作；同事自行閉目休息後依時回到職務，未更動休息場所。",
+        "R2": "導師與同事各自在合法空檔小憩，依原提醒返回職務；未委託代值勤或延長休息。",
+        "R3": "同事完成安靜休息，回辦公室後自願回答一項班務問題；其餘待權責者確認。",
+        "R4": "替代休息位置已詢問但未使用；同事自行決定留原位置，完成本次休息。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-3": "同事實際閉目休息並按時返回工作，當次疲勞稍緩",
+        "R1:teacher_a:4-3": "同事自己決定安靜休息且不需說話，個人自主需要得到實際滿足",
+        "R1:teacher:7-4": "導師結束非必要陪坐，按原定工作時段完成待辦，維持自身工作節奏",
+        "R2:teacher_a:2-3": "同事實際小睡一小段，當次疲勞減少",
+        "R2:teacher_a:4-3": "同事依自己的意願收起手機安靜休息，沒有被要求談話",
+        "R2:teacher:2-3": "導師完成本人短暫閉目休息，精神疲勞略緩",
+        "R2:teacher:7-4": "導師按原提醒結束小憩並回到工作，私人與職務節奏保持穩定",
+        "R3:teacher_a:2-3": "同事當下安靜坐完原休息時間，疲勞有所舒緩",
+        "R3:teacher_a:9-2": "同事返辦公室後主動配合原先約定的非急班務詢問",
+        "R3:teacher:7-4": "導師把非急問題移至正常工作時段處理，避免打亂休息與工作節奏",
+        "R4:teacher_a:4-3": "同事明確自主選擇不換位置，休息方式由自己決定",
+        "R4:teacher_a:2-3": "同事留原位置坐到預定休息時間，當次疲勞略緩",
+        "R4:teacher:4-3": "導師放棄替對方決定換位，自己選擇尊重拒絕並維持合理詢問界線"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +247,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "237187806fb74609ab79e87339e511cac7e9cbd95f5cc245eed4154593695720",
+    "draftSha256": "00000000000000000000000000000000220cd7ae48ac22accab499f7d509da01",
     "seedAssignmentVersion": 1
   }
 }

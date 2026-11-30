@@ -15,7 +15,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "in_progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -238,12 +238,76 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "值勤教師接受原邀約並與導師完成十分鐘核對；本次交接備註已補上灌溉時間異動通知窗口，未變更全校制度；導師新增一次交接回覆追蹤。",
+        "R2": "主管實際取消值勤教師當日一項非必要搬運支援，未取消正式巡查；值勤教師確認封鎖持續，導師另完成風險說明。",
+        "R3": "導師已道歉並實際接手剩餘分流引導、補顧視線轉角；值勤教師按交接巡另一側，減少兩端折返；原作業仍由導師補收。",
+        "R4": "導師已在安全位置自行完成收件並重新整理順序；值勤教師維持封鎖外巡視且指出轉角風險，未兼收作業；導師增加重排收件工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:3-4": "值勤教師完成漏接核對，將巡查異動資訊納入自己的交接方式",
+        "R1:staff_a:9-4": "值勤教師核對灌溉新時段後承諾下次確認安全風險",
+        "R1:teacher:3-4": "導師實際修正自己收到異常提醒的確認順序",
+        "R1:teacher:11-1": "導師新增一項本次交接回覆追蹤工作",
+        "R2:staff_a:11-1": "主管確定取消值勤教師當日額外搬運支援，實際減少其工作",
+        "R2:staff_a:9-4": "值勤教師繼續確認花圃封鎖未被提前撤除",
+        "R2:teacher:9-4": "導師向主管提出並完成現場封鎖風險說明，安全警覺付諸行動",
+        "R2:teacher:11-1": "導師額外完成時段整理與風險說明工作",
+        "R3:staff_a:9-4": "值勤教師提醒導師注意樓梯轉角的危險視線",
+        "R3:staff_a:11-1": "導師確實接下剩餘引導，值勤教師不必兩端折返",
+        "R3:teacher:9-4": "導師實際調整站位並補顧可能誤入濕地的轉角",
+        "R3:teacher:11-1": "導師新增剩餘分流引導，返回班級仍需補收作業",
+        "R4:staff_a:9-4": "值勤教師在巡視中辨識轉角堆紙可能造成的安全風險",
+        "R4:staff_a:3-4": "值勤教師依新收件位置調整巡視提醒方式",
+        "R4:teacher:9-4": "導師依轉角風險調整收件位置及晚到學生動線提醒",
+        "R4:teacher:11-1": "導師自行搬移收件並因錯交額外逐份重排"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +320,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4c367f7358e44ad001612b2df0a60245a4ed0d4ed20f5da8b61dba6bc70a0290",
+    "draftSha256": "02a835d45174c7d36a811b9e4d3d1b6750aa3cfeb7905b49c8a8d44b6814bdfa",
     "seedAssignmentVersion": 1
   }
 }

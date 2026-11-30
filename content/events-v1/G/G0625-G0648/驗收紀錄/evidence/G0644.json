@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "當次朗讀與額外收件取消，學生自行繼續默讀並向同桌表明不代念界線；必要教學仍在。",
+        "R2": "學生自願寫下一詞並私人收存書籤，同桌未再取看；無收件與評分。",
+        "R3": "非必要句子收件已取消，學生自行保存並明確拒絕代念；必要學習回饋照常。",
+        "R4": "同桌已接受提醒並道歉，學生澄清不公開的意思；默讀恢復，未重演未授權朗讀。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-4": "學生親口要求同桌不要替念，不再為避衝突而完全沉默，衝突迴避降低。",
+        "R1:student_a:3-3": "學生恢復自行翻讀並完成該段安靜閱讀，執行有所落實。",
+        "R1:teacher:3-3": "導師當場完成活動調整並維持正常閱讀進度，執行能力有所展現。",
+        "R2:student_a:6-4": "學生明確拒絕同桌取看私人書籤，不再以沉默迴避界線衝突。",
+        "R2:student_a:3-3": "學生親自完成短記並收存，任務執行增加。",
+        "R2:teacher:3-3": "導師實際準備自願書籤替代並完成發放，教學執行投入增加。",
+        "R3:student_a:6-4": "學生對同桌清楚說出未授權，減少因怕衝突而不表態的傾向。",
+        "R3:student_a:3-3": "學生主動整理並妥善保留已完成的句子，執行增加。",
+        "R3:teacher:3-3": "導師取消額外收件並安排仍可採用的正常回饋方式，處置落實。",
+        "R4:student_a:6-4": "學生當面糾正同桌對自己不朗讀的誤解，衝突迴避傾向降低。",
+        "R4:student_a:3-3": "學生重新投入默讀並管理自己的書本，執行能力提高。",
+        "R4:teacher:3-3": "導師即時制止代念並恢復正常默讀安排，處置執行增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

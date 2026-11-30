@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已約正常講解並讓學生休息，隔天按約核對一處反向題條件，理解仍未全解。",
+        "R2": "導師已自行試解並發現原提醒前提缺漏，學生隔日獲修正資訊，正式答案續核。",
+        "R3": "已與任課教師核對出一處前提缺漏並有限更正，學生仍須自主完成解題。",
+        "R4": "已更正原提醒中的確定前提並交學生核對，後續解題仍待本人完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-3": "學生實際停止熬夜重算並獲休息，近期疲勞下降",
+        "R1:student_a:10-2": "有明確講解時間後不再密集催問，同一進度督促下降",
+        "R1:teacher:3-4": "導師從學生睡後能辨識新條件而調整教學提示，適應能力提高",
+        "R2:student_a:3-4": "學生看教師修正前提後學會用另一角度重查反向題，適應增加",
+        "R2:student_a:8-2": "教師原說三題懂了顯示專業判斷有缺口，學生對教法疑慮提高",
+        "R2:teacher:3-4": "導師由親自試解辨識原提示錯誤，學習適應增加",
+        "R3:student_a:3-4": "學生依核對過的新前提調整解題方式，適應能力提高",
+        "R3:student_a:8-2": "原教師提示存在缺漏，對其專業方法的質疑短暫增加",
+        "R3:teacher:3-4": "導師從跨科核對學會補足反向條件，適應提升",
+        "R4:student_a:3-4": "學生按修正條件調整詢問方向，學習適應提升",
+        "R4:student_a:10-2": "取得明確更正後不再反覆催問是否多派練習，督促下降",
+        "R4:teacher:3-4": "導師從舊版缺漏改進提示方式，適應能力增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

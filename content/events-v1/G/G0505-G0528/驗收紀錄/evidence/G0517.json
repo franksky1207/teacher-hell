@@ -92,12 +92,76 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "同事自行送出一則退訂條件詢問，未取得回覆或退款；導師如期離開、未替同事決定。",
+        "R2": "導師已刪除自己的未結帳購物車；同事暫停搜尋替代鞋款，原訂金仍待本人處理。",
+        "R3": "同事整理兩項購鞋需求並暫停追加購買；店家退訂條件未回覆，導師未提供品質保證。",
+        "R4": "同事完成用途及退訂疑問清單，未聯繫或取得店家回覆；導師未代替取消訂單。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:1-2": "同事停止邊看照片邊衝動追加問題，只發出自己選的一則退訂詢問",
+        "R1:teacher_a:3-4": "同事將漫無目的追問改成先確認關鍵退訂條件，調整決策方法",
+        "R1:teacher:11-2": "導師用原本可自行用餐的空檔陪詢一句，當日私人時間餘裕減少",
+        "R2:teacher_a:1-2": "同事看完自己的用途差異後停下繼續找鞋下單的衝動",
+        "R2:teacher_a:3-4": "同事由只看鞋底改為對照實際使用需求，修正選購方法",
+        "R2:teacher:1-2": "導師親自清空未結帳購物車，停止當次衝動購鞋",
+        "R2:teacher:7-3": "導師未購買原本想買但非必要的鞋，保留本次可支配生活費資源",
+        "R3:teacher_a:3-4": "同事實際比對購鞋用途並識別廣告引用，調整原先的選購判斷",
+        "R3:teacher_a:1-2": "同事決定等退訂回覆後才考慮新鞋，停止急買補救",
+        "R3:teacher:3-4": "導師在提供資料時自行核對文章引用來源，學會辨識重複廣告",
+        "R3:teacher:11-2": "導師為檢查公開資訊與資料來源占用原私人時間",
+        "R4:teacher_a:1-2": "同事停止反覆刷新鞋款頁面，衝動購買的行為減少",
+        "R4:teacher_a:3-4": "同事親自刪除不合用途條件，修正原決策方法",
+        "R4:teacher:3-4": "導師藉協助需求拆分，實際調整自己原來一口氣回答所有問題的方法",
+        "R4:teacher:11-2": "導師花一段私人空檔共同整理清單，剩餘可用時間變少"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "eef3174f8e9b37e40caea6430121818be380736a6fdcdee86360ab7434c58b59",
+    "draftSha256": "9fefc66a81d26600e9f8eb53f1ed51c0902862818820f1d86a28ad8b7245bdab",
     "seedAssignmentVersion": 1
   }
 }

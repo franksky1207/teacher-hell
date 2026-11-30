@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師已自費購買私人試用份並核對內容，原學生交易仍由家庭處理且非必購。",
+        "R2": "已向原受眾更正非必購且保留免費替代，學生不再把私人親近當購物義務。",
+        "R3": "已核對交易期限與使用條件，退換仍未確定；教師另提供合規免費練習。",
+        "R4": "學生已取得合法免費試練且暫停新購，原交易與存款仍由家庭自主決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-2": "教師自費承擔試用風險、不要求學生替買，學生願意更親近地提出疑問",
+        "R1:student_a:8-1": "產品內容被教師實測部分重複，學生對其原先選材判斷的專業肯定略降",
+        "R1:teacher:7-3": "教師確實自費購買一份私人產品，自己的可支配資源減少",
+        "R2:student_a:8-1": "學生知道原推薦界線未說清，對教師選材的專業肯定稍降",
+        "R2:student_a:5-2": "導師坦白說明且不要求學生維護其面子，學生較願親近說真話",
+        "R2:teacher:1-1": "導師公開更正自身原判斷並履行對家庭責任，原則責任感小增",
+        "R3:student_a:5-2": "導師不越界代辦且陪學生查明條件，學生願繼續向教師商量",
+        "R3:student_a:8-1": "教師提供能實際學習的免費題型，學生對其教學專業信心回升",
+        "R3:teacher:1-1": "導師承擔原推薦後續說明並協助家庭釐清合法責任，責任感增加",
+        "R4:student_a:8-1": "學生實際使用合規無料練習可繼續學習，對教師教學安排專業肯定回升",
+        "R4:student_a:5-2": "教師承認工具非必要、不施購買壓力，學生更願親近討論學習困擾",
+        "R4:teacher:1-1": "導師明確修正原推薦可能造成的家庭支出期待，維持責任感"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

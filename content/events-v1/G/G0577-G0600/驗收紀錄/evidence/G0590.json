@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,14 +167,14 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "52d42aff497fee40815d5b45590cefc6565a818bfe33f85fae5da66528ea08cc",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "9bd2b8b01270ae2096cbf7d3d588fbb1f5680d2819983a78fd45a49aac03def1",
+      "checkedAt": "2026-11-30T21:52:07.165Z",
       "resultCausality": {
         "R1": "教師撤回自行加碼的補充進度安排，只按正式課表授課；同事支持一次性補救但反對常態擴編。",
         "R2": "已向教務處提出一次性註記請求；常態排班尚未確認撤除，原本課務照正式規範。",
         "R3": "教師正式要求撤除未經同意常態班表，未宣稱已獲核准；同事支持有限支援界線。",
-        "R4": "教師實際提供合法自製教材而未承諾加班；同事取得有限材料、常態排課未自動撤除。"
+        "R4": "教師提供合法自製教材、未承諾到場；同事實際寫出具體科目分配要求請轉主管，未取得優先權或常態撤課確認。"
       },
       "state58Combination": {
         "R1": {
@@ -229,11 +229,11 @@
         "R3:teacher_a:12-3": "同事積極要求重新決定未經同意的常態排課",
         "R3:teacher:11-1": "教師確實新增正式溝通與後續紀錄工作",
         "R4:teacher_a:10-1": "同事支持教師以合法教材支援而非額外人力的立場",
-        "R4:teacher_a:12-3": "同事仍要求主管重新釐清未來排課權責",
+        "R4:teacher_a:12-3": "同事本R把自己只接受最有把握一科的具體排課要求寫入意見欄、請導師轉交主管，進一步嘗試影響分配決策；未稱已改排或有權指定",
         "R4:teacher:11-1": "教師實際準備、交付及說明教材，當次工作負荷增加"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "52d42aff497fee40815d5b45590cefc6565a818bfe33f85fae5da66528ea08cc",
+    "draftSha256": "9bd2b8b01270ae2096cbf7d3d588fbb1f5680d2819983a78fd45a49aac03def1",
     "seedAssignmentVersion": 1
   }
 }

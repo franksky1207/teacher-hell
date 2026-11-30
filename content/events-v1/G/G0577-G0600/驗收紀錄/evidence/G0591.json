@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,13 +93,13 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "22ec2619ee9eafd26a0c168350328d5542bc9d2aa24ab783fa5ee2077b8bdf87",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "d8f80b3b0dd3eb5cf5e894c617a589c32f66a3699efb8f781e4b89af90f20cc3",
+      "checkedAt": "2026-11-30T21:52:07.166Z",
       "resultCausality": {
-        "R1": "教師提出有限自願桌位聯絡邀請，尚未取得學生同意；全班不負參與義務。",
+        "R1": "教師的新桌位聯絡邀請尚未獲學生接受；學生已自行更正原擴大班務邀約為一桌自願，全班無參與義務。",
         "R2": "教師實際提供自願話題卡；學生有限協助開場，未設全班強制主持。",
-        "R3": "教師在合法私人空檔自費購食；學生有限自願交談，未將全班納入飯局。",
+        "R3": "導師說清本人自費購食與不用替自己留桌後離開；學生收回全班邀約、只與願意者交談，未強制出席。",
         "R4": "合法空檔進行一桌自願短談；學生實際帶領一次有限交流，未要求全班到場。"
       },
       "state58Combination": {
@@ -146,20 +146,20 @@
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:6-3": "學生主動修正自己對同伴的邀約方式",
-        "R1:student_a:9-3": "學生繼續承擔原本合宜的班務聯絡",
+        "R1:student_a:9-3": "學生本人實際更正並送回原班務通知，完成一段必要聯絡整理；未把願意簡化的意圖當新角色已接受",
         "R1:teacher:6-3": "教師主動改採可拒絕的有限邀約方式",
         "R2:student_a:6-3": "學生實際主動開出一次不強迫的話題",
         "R2:student_a:11-3": "學生投入少量合法引導協助而非全班指揮",
         "R2:teacher:9-3": "教師實際提供並安排有限午間班務素材",
         "R3:student_a:6-3": "學生在沒有教師主持時仍主動邀願意者聊天",
-        "R3:student_a:9-3": "學生本次不再主導原擴大的全班午間活動",
-        "R3:teacher:6-3": "教師本次主動退出非必要午間引導工作",
+        "R3:student_a:9-3": "學生本人將原先擴大的全班午間聯絡收回為幾名願意者的短聊，不再主導那份原班務邀請範圍，參與範圍縮小；不是少了未承諾的教師指導就減量",
         "R4:student_a:6-3": "學生主動主持一次小桌交流",
         "R4:student_a:11-3": "學生實際投入有限協助而未指揮全班",
-        "R4:teacher:9-3": "教師實際協助安排合法午間小桌班務"
+        "R4:teacher:9-3": "教師實際協助安排合法午間小桌班務",
+        "R3:teacher:3-1": "導師離開前明白說清自己的購食選擇、學生可自願交談且不須替教師留桌，實際將雙方安排表達清楚；選擇私人用餐不表示社交主動性下降"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "22ec2619ee9eafd26a0c168350328d5542bc9d2aa24ab783fa5ee2077b8bdf87",
+    "draftSha256": "d8f80b3b0dd3eb5cf5e894c617a589c32f66a3699efb8f781e4b89af90f20cc3",
     "seedAssignmentVersion": 1
   }
 }

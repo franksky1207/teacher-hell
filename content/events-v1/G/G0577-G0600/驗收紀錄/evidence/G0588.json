@@ -15,7 +15,7 @@
     "G01",
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,14 +93,14 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "a7ad3e01eb2b9b229f0ce66411afce61a745f7ac717eaacefad9df21d40cf256",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "47b587812aec3cdc786c8f5de11d0fe1a34e07c683b020989f23812e541ae483",
+      "checkedAt": "2026-11-30T21:52:07.161Z",
       "resultCausality": {
         "R1": "教師改採個別短疑問練習；學生停止跟抄並在合法範圍協助整理。",
         "R2": "教師提供限定單行說明與回饋；學生實際辨識自己先前跟抄未懂的部分。",
         "R3": "取消非必要全板展示；學生停止追加板書，開始提出本人閱讀疑問。",
-        "R4": "教師完成私人閱讀疑問筆記；學生板面班務與正常理解回饋維持原界線。"
+        "R4": "導師完成私人疑問筆記而未展示；學生本人停止跟抄、寫出自己的閱讀疑問，班務與必要回饋依原界線接續。"
       },
       "state58Combination": {
         "R1": {
@@ -155,11 +155,11 @@
         "R3:student_a:8-1": "學生更理解並肯定教師重視實際疑問的教法",
         "R3:teacher:9-3": "教師實際調整本次班務展示與課內閱讀安排",
         "R4:student_a:1-2": "學生不再急著以整板抄寫取代理解",
-        "R4:student_a:8-1": "學生對教師容許不懂並詢問的處理更肯定",
-        "R4:teacher:1-2": "教師克制把漂亮筆記當作懂了的急促判斷"
+        "R4:teacher:1-2": "教師克制把漂亮筆記當作懂了的急促判斷",
+        "R4:student_a:6-2": "學生自己選出與別桌不同的問題，不再跟整桌補抄，從眾傾向下降；導師未展示私人筆記，不因此替學生加專業肯定"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a7ad3e01eb2b9b229f0ce66411afce61a745f7ac717eaacefad9df21d40cf256",
+    "draftSha256": "47b587812aec3cdc786c8f5de11d0fe1a34e07c683b020989f23812e541ae483",
     "seedAssignmentVersion": 1
   }
 }

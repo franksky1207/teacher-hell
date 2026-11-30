@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "fd8cf1953cb0f8ca88db2e8690eea2683f87c9dd8548f5e9ed89e993ad20941a",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "54c99205677e49aaca671ba63adfb6741aad9ef37ea771c8b4c981e01c2d2848",
+      "checkedAt": "2026-11-30T21:52:07.171Z",
       "resultCausality": {
         "R1": "家長按時離開、家庭照護交接不被拖延；學生課內回饋持續、尚未完成部分照實保留。",
         "R2": "導師實際在原稿補具體回饋標記；家長按時離校且不需代孩子完成題目。",
@@ -134,19 +134,18 @@
           "key": "-1,-1,-1,1"
         },
         "R4": {
-          "stateProfileId": "G028",
+          "stateProfileId": "G005",
           "values": [
+            -2,
             -1,
             0,
-            1,
-            -2
+            1
           ],
-          "key": "-1,0,1,-2"
+          "key": "-2,-1,0,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:guardian_a:9-2": "家長實際按約完成有限親師互動並願接續正常程序",
-        "R1:guardian_a:8-1": "家長肯定教師辨識單位混淆的具體教學方法",
         "R1:teacher:1-1": "教師守住原短談範圍並完成必要交接責任",
         "R2:guardian_a:8-1": "家長認可教師對變式單位錯誤的具體批閱",
         "R2:guardian_a:9-2": "家長願照有限安排讓學生課內接續處理",
@@ -156,10 +155,11 @@
         "R3:teacher:1-1": "教師確實依權限向原授課者核實而非隨意答應",
         "R4:guardian_a:8-1": "家長認可教師聚焦實際學習問題的安排",
         "R4:guardian_a:9-2": "家長依約配合有限短談而未要求延長",
-        "R4:teacher:1-1": "教師主動管理非急干擾以履行當下職務承諾"
+        "R4:teacher:1-1": "教師主動管理非急干擾以履行當下職務承諾",
+        "R1:guardian_a:1-1": "家長本R按約完成自己能參與的有限短談，並依原時刻回去履行照護交接，實際履行本人承諾；不把對上次變式診斷的舊肯定再重算"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fd8cf1953cb0f8ca88db2e8690eea2683f87c9dd8548f5e9ed89e993ad20941a",
+    "draftSha256": "54c99205677e49aaca671ba63adfb6741aad9ef37ea771c8b4c981e01c2d2848",
     "seedAssignmentVersion": 1
   }
 }

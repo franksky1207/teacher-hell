@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,13 +92,13 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "030ad2223c823392b9799ca02f9f546d8ace260a8ee6bc817cd24aa0bedfe4d8",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "d4f58d1046c60248b801430599ea86ab6c4847364766f63fe6821eec8fccc156",
+      "checkedAt": "2026-11-30T21:52:07.177Z",
       "resultCausality": {
         "R1": "教師完成原餐約後自行離開；同事向伙伴釐清未取得教師的新增排練同意。",
         "R2": "教師自費加點甜湯並婉拒當次排練；同事與伙伴可照原私人安排離開。",
-        "R3": "教師提出私人改約建議尚未全體同意；同事願轉達並徵詢，既有排練與費用未取消。",
+        "R3": "教師提出改短聊建議；同事本人不接受改其排練但實際轉達提案，另一伙伴尚未回覆，原排練與費用未取消。",
         "R4": "教師已提出公共位置短招呼邀約、尚未成行；同事不再為教師預留未同意的排練位置。"
       },
       "state58Combination": {
@@ -133,14 +133,14 @@
           "key": "-1,-1,-1,1"
         },
         "R4": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G028",
           "values": [
-            -2,
+            -1,
             0,
             1,
-            -1
+            -2
           ],
-          "key": "-2,0,1,-1"
+          "key": "-1,0,1,-2"
         }
       },
       "nonZeroDeltaReasons": {
@@ -150,15 +150,15 @@
         "R2:teacher_a:9-2": "同事接受教師留店吃甜湯、不加入排練的選擇",
         "R2:teacher_a:10-4": "同事實際協調伙伴依原約先走",
         "R2:teacher:2-4": "教師如願吃到自費甜湯而感到開心",
-        "R3:teacher_a:10-4": "同事實際協助轉達多方同意才可改約的提議",
-        "R3:teacher_a:9-2": "同事尊重教師只願短聊而不自動排練的選擇",
-        "R3:teacher:2-4": "教師想縮短合唱安排卻尚未成行，當下有些失落",
+        "R3:teacher_a:10-4": "同事雖本人選擇原排練，仍實際向伙伴轉達導師提案並確認另一人尚未回覆，協調合作微增；未算全體已同意",
+        "R3:teacher:2-4": "導師希望短聊的新提案遭同事本人拒絕、其他人亦未全體答覆，原期待未成的當下失落支持小幅愉悅下降；未說原排練已取消",
         "R4:teacher_a:9-2": "同事願配合教師不進排練室的有限選擇",
         "R4:teacher_a:10-4": "同事主動協調伙伴勿將教師計入排練人數",
-        "R4:teacher:2-4": "教師因能保留禮貌短招呼選項而心情稍好"
+        "R4:teacher:2-4": "教師因能保留禮貌短招呼選項而心情稍好",
+        "R3:teacher_a:9-2": "同事本人明確不接受將原排練改成短聊，對此新增具體安排的配合下降；他仍可合作傳達，不代表接受改約"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
     },
     "stage3": {
       "status": "not_started",
@@ -171,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "030ad2223c823392b9799ca02f9f546d8ace260a8ee6bc817cd24aa0bedfe4d8",
+    "draftSha256": "d4f58d1046c60248b801430599ea86ab6c4847364766f63fe6821eec8fccc156",
     "seedAssignmentVersion": 1
   }
 }

@@ -309,12 +309,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生已自行撤回未確認圖片，導師完成正式澄清；班群仍有疑問，但未再轉傳新截圖。",
+        "R2": "承辦提供一個既有正式公告頁但有適用範圍；學生未再未查證轉傳，導師向班級澄清資訊來源。",
+        "R3": "自願支持短談尚未約成；學生不交家庭通訊紀錄並自行記下核對原則，錯圖未再發送。",
+        "R4": "導師完成中性來源辨識示範，學生主動提出並寫下時間標示問題；原錯圖未被公開或再轉發。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生停止想再立刻轉傳截圖的衝動，對訊息反應較能延後判斷。",
+        "R1:student_a:8-4": "學生主動向導師提出由正式窗口說明的建議，資訊傳達更精確。",
+        "R1:teacher:1-2": "導師急著敲桌角催促，臨場衝動反應有所增加。",
+        "R2:student_a:1-2": "學生沒有立刻轉貼新連結而先核對適用範圍，衝動反應下降。",
+        "R2:student_a:8-4": "學生自己整理官方公告與班級補充的區別，資訊傳達主動性增加。",
+        "R2:teacher:8-4": "導師主動向班級清楚說明正式頁面與其他訊息的界線，資訊傳達增加。",
+        "R3:student_a:4-3": "學生明確說出不交家庭通訊紀錄與可拒絕代傳的界線，自主需求增加。",
+        "R3:student_a:8-4": "他主動寫下來源核對提醒並停止再轉錯圖，資訊傳達方式改善。",
+        "R3:teacher:8-4": "導師清楚說明談話只涉及本人負擔，未要求蒐集他人通訊，資訊傳達更精確。",
+        "R4:student_a:1-2": "學生見到新訊息時先停止即刻轉傳，衝動降低。",
+        "R4:student_a:8-4": "學生主動提出時間標示的核對問題，資訊傳達能力與意願增加。",
+        "R4:teacher:8-4": "導師以自有例子向全班說明消息來源與轉傳日期之別，資訊傳達更加主動。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

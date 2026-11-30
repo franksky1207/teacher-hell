@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "錯卡已標示待核，午休競猜停止，原局未判勝負。",
+        "R2": "無勝負討論由自願者續談，離開者保留休息，原局停止。",
+        "R3": "兩人完成私人無賭注口頭猜題，原錯卡及勝負未追認。",
+        "R4": "錯卡留待核實且本次停止，不占用其餘午休或工作時段。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "導師用剩餘午休時間實際核查題卡",
+        "R1:teacher_a:8-1": "同事認可導師依資料核對而不硬判輸贏的專業處理",
+        "R1:teacher_a:9-2": "同事配合停止競猜並標示錯卡",
+        "R2:teacher:11-2": "導師停止集體搶答而保留自己部分午休",
+        "R2:teacher_a:9-2": "同事接受自行選擇退出的安排",
+        "R2:teacher_a:6-2": "同事不再因其他老師仍在猜而勉強跟從",
+        "R3:teacher:11-2": "導師為私人試猜花掉一小段原定休息",
+        "R3:teacher_a:8-1": "同事認可導師敢用同一提示限制自試的教學態度",
+        "R3:teacher_a:9-2": "同事配合一次限定提示且準時收局",
+        "R4:teacher:11-2": "導師主動保留本次剩餘休息時間",
+        "R4:teacher_a:9-2": "同事配合先停下並另日核查安排",
+        "R4:teacher_a:8-1": "同事肯定導師不拿錯卡硬判分數的專業態度"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

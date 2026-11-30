@@ -165,12 +165,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方完成短時外帶交流，沒有保證取代原店內休息習慣。",
+        "R2": "導師按時離開，同事自行候位，雙方未被迫共同行動。",
+        "R3": "雙方完成不消費的自願短時散步，保留日後各自選擇。",
+        "R4": "導師提出另日自願私人邀請，同事尚未確定參加，當晚沒有消費。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G041",
+          "values": [
+            0,
+            1,
+            -1,
+            -2
+          ],
+          "key": "0,1,-1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "導師仍花私人空檔完成短時交流",
+        "R1:teacher_a:10-3": "同事實際接受由店內久坐改為外帶短聊",
+        "R1:teacher_a:11-2": "同事避免繼續長時間候位而保留部分下班時間",
+        "R2:teacher:11-2": "導師結束候位而保留個人休息時段",
+        "R2:teacher_a:10-3": "同事接受雙方分開處理晚間安排",
+        "R2:teacher_a:11-2": "同事自行選擇繼續候位耗用下班空檔",
+        "R3:teacher:11-2": "導師避開候位而保留部分私人時段",
+        "R3:teacher_a:10-3": "同事接受以步行代替本次店內候位",
+        "R3:teacher_a:11-2": "同事免去持續排隊而恢復部分下班時間",
+        "R4:teacher:11-2": "導師不再耗用今晚空檔候位",
+        "R4:teacher_a:10-3": "同事願考慮另一種自願交流方式",
+        "R4:teacher_a:11-2": "同事不必繼續陪候而可按自己時間離開"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

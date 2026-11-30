@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "校方承辦已說明合法參與規範，未開放家長持續錄音或旁聽。",
+        "R2": "家長自願完成一次私人短講體驗，課堂旁聽與錄音權限不變。",
+        "R3": "家長常態錄音及旁聽要求遭拒，原合法口說課照常進行。",
+        "R4": "已提出有限展示的合法條件，尚未核准或開放常態旁聽。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "導師實際完成將參與要求交正式窗口確認的工作",
+        "R1:guardian_a:12-1": "家長降低要求立即改為家長常態旁聽的訴求",
+        "R1:guardian_a:8-3": "家長不再單憑群組說法認定可即時接課",
+        "R2:teacher:4-1": "導師實際完成不涉及學生私密資料的替代展示",
+        "R2:guardian_a:8-3": "家長因親自試講而降低對單純旁聽必有效的採信",
+        "R2:guardian_a:12-1": "家長願先檢視合法回饋途徑而非要求立即改制",
+        "R3:teacher:4-1": "導師實際維持既有合法課務安排",
+        "R3:guardian_a:12-1": "家長撤回持續改變口說課程序的要求",
+        "R3:guardian_a:8-3": "家長不再直接採信群組推薦的監聽方法",
+        "R4:teacher:4-1": "導師依實際權責提出合規參與安排",
+        "R4:guardian_a:12-1": "家長願縮小原持續錄音的改制要求",
+        "R4:guardian_a:8-3": "家長開始按實際規範而非群組轉述判斷可行性"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

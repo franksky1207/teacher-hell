@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "由餐食承辦正式處理既有餐盒，未私下選定領餐學生。",
+        "R2": "家長了解正式供餐與支援途徑，當日餐盒未獲擅自分配。",
+        "R3": "餐盒依承辦指示帶回且未臨時發放，原必要供餐持續。",
+        "R4": "已向既有支援管道提出轉交建議，餐盒能否收受仍待查核。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "導師完成將送餐說明交合法專責承辦的工作",
+        "R1:guardian_a:12-1": "家長降低要求教師臨時修改配餐程序的意向",
+        "R1:guardian_a:8-3": "家長不再以其他家長轉述推斷可直接分餐",
+        "R2:teacher:3-3": "導師實際完成合法供餐方式的說明與銜接",
+        "R2:guardian_a:8-3": "家長修正先送餐再詢問即可的錯誤認知",
+        "R2:guardian_a:12-1": "家長接受下次按原程序先查證而非改制",
+        "R3:teacher:3-3": "導師依確認的食安程序完成當次處置",
+        "R3:guardian_a:12-1": "家長接受不能臨時改變配餐做法",
+        "R3:guardian_a:8-3": "家長由現場確認修正先分裝就可轉送的理解",
+        "R4:teacher:3-3": "導師實際提出符合權責的支援通報與查核",
+        "R4:guardian_a:12-1": "家長接受暫不要求立刻改用私人餐盒供餐",
+        "R4:guardian_a:8-3": "家長停止採信未核實可直接轉贈的說法"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

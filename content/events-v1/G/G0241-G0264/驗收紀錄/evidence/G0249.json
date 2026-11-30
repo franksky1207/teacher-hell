@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方完成可追溯的單次借傘安排，沒有成立同行或贈與。",
+        "R2": "導師自行改用安全交通返家，未受贈傘也未接受額外接送。",
+        "R3": "兩人自願走完安全短路段後分開，未成立持續陪同或借傘。",
+        "R4": "導師拒絕未成立贈傘並完成安全短時速寫，沒有增加同事義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "導師維持本人可自行選擇返家方式的原則",
+        "R1:teacher_a:11-4": "同事本次實際提供一把合法可借用的備用傘",
+        "R1:teacher_a:10-3": "同事接受各自走而非強求同行",
+        "R2:teacher:1-2": "導師依實際安全需求自主更改私人行程",
+        "R2:teacher_a:10-3": "同事接受這次不借傘的決定",
+        "R2:teacher_a:12-2": "同事見導師已有返家方式而不再反覆確認動向",
+        "R3:teacher:1-2": "導師依雙方意願清楚設定短同行的界線",
+        "R3:teacher_a:10-3": "同事接受只同行一小段而非全程護送",
+        "R3:teacher_a:12-2": "同事不再持續關注導師後續每段步速",
+        "R4:teacher:1-2": "導師依本人意願安排安全私人短時作畫",
+        "R4:teacher_a:10-3": "同事接受不借傘並自行離開的安排",
+        "R4:teacher_a:12-2": "同事不再以導師是否收傘作持續關注焦點"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

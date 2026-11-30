@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師建立私人非急件回覆界線，家長更正不當轉貼，急件窗口維持。",
+        "R2": "已向校方提出正式一般問題窗口需求，未核定新輪值或班級群組服務。",
+        "R3": "家長彙整不含個資的一般問題，校方尚待評估統一回覆方式。",
+        "R4": "正式聯絡時段與急件方式已清楚告知，未建立全天候私人回覆義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "導師主動向家長提出明確聯絡方式",
+        "R1:guardian_a:6-3": "家長主動在群組更正私人號碼使用方式",
+        "R1:guardian_a:12-1": "家長不再要求導師改成全天即時回覆程序",
+        "R2:teacher:6-3": "導師主動提出正式跨人聯絡需求",
+        "R2:guardian_a:12-1": "家長願暫停要求立即更動聯絡程序",
+        "R2:guardian_a:6-3": "家長主動核對群組分享範圍與正式窗口",
+        "R3:teacher:6-3": "導師主動引導一般問題走正式討論途徑",
+        "R3:guardian_a:6-3": "家長實際邀集自願者整理非私密常見問題",
+        "R3:guardian_a:12-1": "家長不再要求以私人群組取代正式程序",
+        "R4:teacher:6-3": "導師主動將正確聯絡方式傳達給合法對象",
+        "R4:guardian_a:6-3": "家長協助轉達已確認且不含個資的聯絡資訊",
+        "R4:guardian_a:12-1": "家長接受一般問題不須修改為即時私人服務"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

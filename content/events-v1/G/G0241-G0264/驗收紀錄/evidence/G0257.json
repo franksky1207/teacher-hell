@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生準備合法回覆並照規交機，家庭日常溝通仍待本人進行。",
+        "R2": "導師已提出正式接手請求，尚待窗口與家長確認，原安全規範維持。",
+        "R3": "已向學生確認並告知既有合法回電時段，課中收機規則維持。",
+        "R4": "正式窗口已向家庭傳達規範與急件方式，日常聯絡協商仍待確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "導師主動協助釐清家校聯絡而未迴避衝突",
+        "R1:student_a:6-4": "學生開始正面準備與家人溝通而非一味迴避",
+        "R1:student_a:10-2": "學生因有可用說法而減少反覆追問回電時點",
+        "R2:teacher:6-4": "導師正面提出原易迴避的家校協調問題",
+        "R2:student_a:10-2": "學生已獲正式待查窗口而減少向導師反覆催問",
+        "R2:student_a:6-4": "學生願面對須與家長協商而非只延後衝突",
+        "R3:teacher:6-4": "導師完成面對先前待處理家校溝通問題",
+        "R3:student_a:10-2": "學生收到明確回電資訊而停止反覆催問",
+        "R3:student_a:9-1": "學生因看見規則有可操作安排而更願接受",
+        "R4:teacher:6-4": "導師主動安排成人對成人的正式協調",
+        "R4:student_a:10-2": "學生不再須反覆向導師催問急件處理方式",
+        "R4:student_a:6-4": "學生開始接受成人直接協商而非自己默默承擔"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

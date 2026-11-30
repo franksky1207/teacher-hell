@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "課內完成不同試錯方式比較，學生私人隊伍未取得教師加練背書。",
+        "R2": "完成自願口述情境比較，導師未登入遊戲或承接私人隊伍管理。",
+        "R3": "教師未授權課外加練，隊伍由成員自行決定是否參與。",
+        "R4": "隊員自行協商課外聚會目的，無教師代訂時程或強制加練。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "導師依可驗證示範修正方法的適用界線",
+        "R1:student_a:8-1": "學生因具體提示成效提高對導師專業的肯定",
+        "R1:student_a:6-1": "學生不再用隊長身分要求全員跟從教師提示",
+        "R2:teacher:1-2": "導師面對反例仍依條件調整自己的推論",
+        "R2:student_a:8-1": "學生對導師方法的萬用期待下降而非否定全部專業",
+        "R2:student_a:7-4": "學生由口述遊戲情境得到新的休閒交流樂趣",
+        "R3:teacher:1-2": "導師清楚維持課堂方法與私人安排的原則",
+        "R3:student_a:6-1": "隊長不再將全隊服從自己的訓練要求當成應然",
+        "R3:student_a:7-4": "隊長改以自願邀約保留個人遊戲興趣",
+        "R4:teacher:1-2": "導師保持不以教學權限介入私人行程的原則",
+        "R4:student_a:6-1": "隊長降低對所有隊員共同跟從的期待",
+        "R4:student_a:7-4": "學生保留自願休閒而不只追求勝率"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

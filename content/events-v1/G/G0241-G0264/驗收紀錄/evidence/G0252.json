@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自行決定不受強制消費，校外行程仍由各人及家庭負責。",
+        "R2": "場地申請結果已如實告知，無未經核准留校或使用空間。",
+        "R3": "導師完成一次自願短時共讀邀請，未增加帶隊、留校或占位承諾。",
+        "R4": "學生取得合法公共閱讀選項，交通與實際前往由家庭自行判斷。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "導師維持校務不強迫學生私人消費的界線",
+        "R1:student_a:6-2": "學生不再因其他人都要去而跟從付費邀約",
+        "R1:student_a:7-3": "學生本次撤回不必要的餐飲支出意向",
+        "R2:teacher:1-4": "導師不以未核准的場地承諾學生利益",
+        "R2:student_a:10-2": "學生收到確定答覆後不再反覆追問進度",
+        "R2:student_a:6-2": "學生不再因同儕既定赴約而勉強追隨",
+        "R3:teacher:1-4": "導師維持短時共讀與正式看管權責界線",
+        "R3:student_a:6-2": "學生改依本人需要選擇是否參與免費閱讀",
+        "R3:student_a:7-3": "學生因改選免費閱讀而減少原付費餐飲意向",
+        "R4:teacher:1-4": "導師明確提供不逾越權限的替代資源",
+        "R4:student_a:10-2": "學生因獲得可查詢資訊而減少反覆追問校內座位",
+        "R4:student_a:6-2": "學生轉向按個人條件選擇去處而非跟從同儕"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

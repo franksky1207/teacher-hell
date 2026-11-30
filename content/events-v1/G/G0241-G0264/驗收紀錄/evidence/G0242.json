@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生說出自己重視的安全停拍經驗，未獲新的合照授權。",
+        "R2": "完成自願短時速寫，未恢復高處架機或取得公開散布許可。",
+        "R3": "學生保留不含第三人肖像的安全場景照，合照請求未被視為已允許。",
+        "R4": "在安全位置由自願協助者拍完一次合規照片，未恢復危險姿勢。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師維持安全拍攝與通道清空要求",
+        "R1:student_a:9-4": "學生親自回顧停拍時辨識的危險",
+        "R1:student_a:12-2": "學生轉而關注自己的記錄，不再只盯導師何時經過",
+        "R2:teacher:9-4": "導師選擇安全位置而非再靠高處拍攝",
+        "R2:student_a:4-4": "學生不再只靠獲得全班公開認同確認創作",
+        "R2:student_a:9-4": "學生接受不用危險架機也能完成記錄",
+        "R3:teacher:9-4": "導師確保替代拍攝仍遵守安全限制",
+        "R3:student_a:9-4": "學生親自改在不妨礙通行的位置取景",
+        "R3:student_a:12-2": "學生將記錄重點從等候導師改為觀察場景",
+        "R4:teacher:9-4": "導師實際完成安全拍攝位置與範圍確認",
+        "R4:student_a:9-4": "學生接受安全取景且不再要求窗邊高位拍攝",
+        "R4:student_a:4-4": "學生接受不必得到最受讚賞的誇張照片"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

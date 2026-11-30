@@ -166,12 +166,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師與學生建立印製前確認步驟，原待查印本維持封存。",
+        "R2": "導師另用確認合法的節錄進行教學，原印本待權責單位處理。",
+        "R3": "未授權印本封存，課程以合法口頭與板書完成當節核心教學。",
+        "R4": "全班獲知合法教材替換安排，印製學生身分未公開，原印本仍待查。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "導師維持不得擅用未授權素材的原則",
+        "R1:student_a:8-3": "學生不再單憑網路可找到就相信可重印",
+        "R1:student_a:12-2": "學生不再憑觀察老師習慣自行猜測印製需求",
+        "R2:teacher:1-3": "導師實際維持合規教材來源及使用方式",
+        "R2:student_a:8-3": "學生核對授權後修正以為節錄必合法的錯誤印象",
+        "R2:student_a:3-3": "學生協助核查新資料來源及頁面整理",
+        "R3:teacher:1-3": "導師維持著作權使用界線而改用合法授課方式",
+        "R3:student_a:8-3": "學生不再把網路可取得視為可自由影印",
+        "R3:student_a:12-2": "學生減少依老師印紙習慣推定需求的關注",
+        "R4:teacher:1-3": "導師依法且不公開學生身分說明教材更換",
+        "R4:student_a:12-2": "學生減少因老師反應而猜測自己是否被公開責怪",
+        "R4:student_a:8-3": "學生開始先確認授權再提出教材來源"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

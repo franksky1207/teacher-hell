@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師退出未成立學生私人隊伍，另提出成人自願邀約而未保證成團。",
+        "R2": "學生更正未經同意的組隊名單，原教師席位撤除且未成立承諾。",
+        "R3": "已釐清實際隊伍壓力並由學生自行更正，教師沒有管理私人遊戲群。",
+        "R4": "學生自行重議課外時段與隊伍人選，教師未加入或管理活動。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "導師依客觀未承諾事實正確處理組隊誤會",
+        "R1:student_a:5-1": "學生見導師拒絕卻清楚履行界線說明而增加信任",
+        "R1:student_a:10-4": "學生主動修正組隊名單並準備與隊員協調",
+        "R2:teacher:3-2": "導師依實際承諾事實釐清錯誤名單",
+        "R2:student_a:10-4": "學生主動向隊員說明並修正參與名冊",
+        "R2:student_a:5-1": "學生了解導師如實說明而不虛稱答應",
+        "R3:teacher:3-2": "導師依具體言行區分失望與威逼",
+        "R3:student_a:5-1": "學生因教師不任意替隊員定罪而增加信任",
+        "R3:student_a:10-4": "學生主動與隊員協調可否更換組隊者",
+        "R4:teacher:3-2": "導師依真實未參與情況維持私人隊伍界線",
+        "R4:student_a:10-4": "學生親自與隊員重新協調時段",
+        "R4:student_a:5-1": "學生因教師清楚告知不參與而減少對失約的疑慮"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

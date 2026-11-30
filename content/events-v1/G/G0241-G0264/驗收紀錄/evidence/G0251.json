@@ -167,12 +167,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "公共播放停止並延後討論，校規允許的個人休息方式照常。",
+        "R2": "沒有取得全員同意，因此未啟動公共播放；另議合法時段。",
+        "R3": "公共播放在本次午休停止，原合法休息規定維持。",
+        "R4": "班務學生明確了解操作與決策差別，午休公共播放未恢復。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "導師依校規界線決定當日公共設備使用",
+        "R1:teacher:9-3": "導師實際完成午休公共班務安排",
+        "R1:student_a:4-3": "班務學生因選曲被否決而暫時較受挫",
+        "R1:student_a:11-2": "班務學生停止處理當下選曲而保留部分休息時間",
+        "R2:teacher:1-2": "導師實際維持公共設備需合規同意的原則",
+        "R2:teacher:9-3": "導師完成當次自願使用界線的班務協調",
+        "R2:student_a:11-2": "班務學生為確認意願耗用有限午休時間",
+        "R2:student_a:4-3": "班務學生因原提案未獲支持而略受挫",
+        "R3:teacher:1-2": "導師依既有午休安靜規則作出明確處置",
+        "R3:teacher:9-3": "導師完成班級公共使用安排",
+        "R3:student_a:11-2": "學生不必再為下一首曲目持續服務",
+        "R3:student_a:4-3": "學生因帶頭放歌被撤而略感挫折",
+        "R4:teacher:1-2": "導師維持班務操作與同意權分開的原則",
+        "R4:teacher:9-3": "導師具體釐清班務工作授權範圍",
+        "R4:student_a:4-3": "學生因原先預期權限縮小感到挫折",
+        "R4:student_a:11-2": "學生停止承擔原來額外的選歌工作"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

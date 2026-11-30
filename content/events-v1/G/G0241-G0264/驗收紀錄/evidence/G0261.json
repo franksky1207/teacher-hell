@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "危險起鬨被制止，重物維持成人處理，合法課程成果確認照常。",
+        "R2": "已建立成人搬運前檢查方式，學生不再以自願代替安全核可。",
+        "R3": "作品於原安全位置展示，非必要危險搬運取消，課程確認維持。",
+        "R4": "非必要搬件展示取消，合法課程成果資料仍保留，無學生危險搬運。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師主動落實危險搬運不得由學生逞強的安全要求",
+        "R1:student_a:9-4": "帶頭學生親自停止危險路段搬運並接受安全交接",
+        "R1:student_a:12-1": "學生降低要求改成冒險抄近路的程序訴求",
+        "R2:teacher:9-4": "導師完成成人核對重量與路線的安全要求",
+        "R2:student_a:9-4": "學生接受物件與路線須先正式檢查",
+        "R2:student_a:12-1": "學生撤回要求以速度代替安全程序的想法",
+        "R3:teacher:9-4": "導師選擇不用危險搬運即可展示的安全方式",
+        "R3:student_a:9-4": "學生協助在安全原位置完成展示安排",
+        "R3:student_a:12-1": "學生放棄要求以抄近路方式調整搬運程序",
+        "R4:teacher:9-4": "導師取消危險搬件並保留安全成果確認",
+        "R4:student_a:9-4": "學生接受不再以危險方式展示重物",
+        "R4:student_a:12-1": "學生不再要求以速度修改正常安全流程"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自行重做一題並列出原引用部分；教師依原規定保留過程稿、示範來源標示，整份未自動合格。",
+        "R2": "導師自寫帶刪改草稿供合法教學；學生自主圈出不理解處並重寫，原網路補件仍未合格。",
+        "R3": "學生口頭說明一題並指出仍不理解的步驟；導師依實際理解記錄回饋，全份作業未合格。",
+        "R4": "學生於正常課內獨立完成新短題並修正一處條件錯誤；舊作業仍依原規則處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生不再以網路公開作為可直接交件的可靠理由，接受來源須標示的區別",
+        "R1:student_a:4-1": "學生親自挑一題重做並對照來源，對完成真正獨立練習更有動力",
+        "R1:teacher:1-4": "導師守住原獨立作業原則，沒有因補註來源就將全份算通過",
+        "R1:teacher:8-3": "導師示範如何辨識網路答案與學生自主成果，未採信公開即無需核實的說法",
+        "R2:student_a:8-3": "學生看見教師以獨立推理修正答案，不再將網路現成解法當成無須檢驗",
+        "R2:student_a:4-1": "學生主動重寫原本不理解的步驟，完成自主學習嘗試",
+        "R2:teacher:4-1": "導師自願獨立示範保留刪改的推理過程，提升自身教學改進動機",
+        "R2:teacher:8-3": "導師透過自寫草稿檢查同題不同解法，不盲信單一標準答案呈現",
+        "R3:student_a:8-3": "學生親口發現網路步驟無法解釋，不再直接信任複製答案",
+        "R3:student_a:4-1": "學生主動要求將來再嘗試其他題，獨立解題動機增加",
+        "R3:teacher:1-4": "導師堅守不能以單題理解抵整份獨立作業的原則",
+        "R3:teacher:4-1": "導師安排並實際檢查學生單題理由，投入教學改進回饋",
+        "R4:student_a:8-3": "學生停止搜尋網路現成答案，改用自己推理完成新題",
+        "R4:student_a:4-1": "學生在新題主動逐行檢查並修正一處條件，學習成就動機增加",
+        "R4:teacher:1-4": "導師維持新題與舊作業分開處理，不以一次補做洗去原規定",
+        "R4:teacher:4-1": "導師實際安排及核對新的獨立解題練習，投入教學修復"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d4b8633cd666edacfdeeadaadb1b9f55220f2d35b5ada9fc1017695c1bf3276a",
+    "draftSha256": "b4c2e7446d142f3ad2c777ef61d6a86597e9ab2a869d14d830a831601bafbc41",
     "seedAssignmentVersion": 1
   }
 }

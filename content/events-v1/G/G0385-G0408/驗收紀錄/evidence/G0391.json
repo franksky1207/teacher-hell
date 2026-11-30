@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師自費購置私人畫筆，家長私筆不被擅自借用且學生無額外購物義務。",
+        "R2": "校內借用尚待核實，家長保留不宜混用的私有畫筆，課程使用既有材料。",
+        "R3": "家長自願示範並限借一支畫筆，原借用範圍與清洗歸還程序得到遵守。",
+        "R4": "各組完成合規試色，家長保留私筆，後續借用尚未成立。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-1": "家長明確說明畫筆清洗與借用須依材質規則，程序要求增加",
+        "R1:guardian_a:10-4": "家長實際協助教師核對合適顏料與清洗方法，協作提升",
+        "R1:teacher:7-3": "導師以自己的費用購買工具，私人資源確實減少",
+        "R2:guardian_a:7-3": "家長將可能被錯用的私人細筆收妥，保留實際資材",
+        "R2:guardian_a:12-1": "家長主動要求使用前核對材質與清洗程序",
+        "R2:teacher:1-2": "導師克制立即分發全部私筆的衝動，先核對授權",
+        "R3:guardian_a:10-4": "家長實際與導師合作完成限定示範，協作提升",
+        "R3:guardian_a:12-1": "家長清楚要求限量、清洗與歸還的具體程序",
+        "R3:teacher:1-2": "導師按承諾而非立即把全盒發下，衝動反應減少",
+        "R4:guardian_a:7-3": "家長將原可能被混用的私筆實際保留，家庭資材增加可用性",
+        "R4:guardian_a:12-1": "家長提出依用途與借還條件先確認的程序要求",
+        "R4:teacher:1-2": "導師停止直接分配整盒畫筆的衝動，改依實際用途詢問"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "依相同接縫技法標準完成檢查，學生保留自選線色，家庭陪練不作額外評量條件。",
+        "R2": "已完成課內共同技法示範；學生可依本人進度練習，無須具備家庭陪練資源。",
+        "R3": "導師已自行完成個人樣布練習；學生色彩選擇與正式技法標準不受樣布限制。",
+        "R4": "學校現有中性色已作自願可選材料；不同學生自行選色，仍用一致技法標準評量。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-4": "學生比較兩次縫法並改善接縫",
+        "R1:student_a:4-3": "學生實際保留自選線色而非接受統一配色",
+        "R1:teacher:3-4": "導師改以技法而非顏色判定完成程度",
+        "R2:student_a:3-4": "學生分享實際失敗與修正經驗，能清楚辨認改進方式",
+        "R2:student_a:7-1": "學生在課內回顧家人實際陪練的支持並表達珍惜",
+        "R2:teacher:3-4": "導師調整成全班可取得的示範與練習",
+        "R3:student_a:3-4": "學生從教師樣布辨認針距問題並提出具體改法",
+        "R3:student_a:4-3": "學生仍自行決定個人作品的配色與修正",
+        "R3:teacher:3-4": "導師親自試縫並由結果調整對接縫難度的理解",
+        "R4:student_a:4-3": "學生在提供替代後仍能自主選擇自己喜歡的色彩",
+        "R4:student_a:3-4": "學生在相同技法要求下以自己的線色完成操作",
+        "R4:teacher:3-4": "導師將材料由統一要求改成既有資源的自願選擇"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "59775e447747a0b03fdf0d1194f8b6c680d294e8c4d9db2cae6c06202ed4afdc",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

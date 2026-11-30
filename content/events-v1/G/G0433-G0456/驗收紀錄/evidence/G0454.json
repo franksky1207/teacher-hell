@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已與受影響老師確認正式通知辨識方式並向班上說明；模仿學生向實際被誤導者更正。",
+        "R2": "學生已向實際被誤導者說明並道歉，原安排已恢復；部分同學仍不滿，未擴大廣播。",
+        "R3": "當日走廊模仿正式指令的活動已停止，相關學生回到正常課間；正式安排已確認恢復。",
+        "R4": "導師已私下了解模仿特徵並釐清誤認成指令的原因，未錄音或再次發出假通知；正式通知仍用既有管道。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-1": "學生實際向被誤導同學清楚說明先前是模仿而非通知",
+        "R1:student_a:1-2": "學生停止再次衝動模仿正式指令的想法",
+        "R1:teacher:3-1": "導師核對並清楚說明正式通知的辨識方式",
+        "R1:teacher:6-3": "導師主動找受影響老師協調並向班上聯繫說明",
+        "R2:student_a:3-1": "學生當面向實際受影響者解釋模仿與正式通知的差別",
+        "R2:student_a:1-2": "學生停止當場起鬨模仿，克制衝動轉為道歉",
+        "R2:teacher:3-1": "導師協助學生限定對象並清楚完成更正說明",
+        "R2:teacher:6-3": "導師主動安排並陪同對實際被誤導者的必要聯繫",
+        "R3:student_a:1-2": "學生抑制再次即興喊集合的衝動，實際停止模仿",
+        "R3:student_a:6-3": "學生主動將被自己邀來的同學帶回正常課間活動",
+        "R3:teacher:1-2": "導師沒有以衝動提高聲量壓制，維持原有停止指令的處置",
+        "R3:teacher:3-1": "導師清楚說明走廊不得再冒用正式通知口吻，並確認安排恢復",
+        "R4:student_a:3-1": "學生實際說明聲調如何造成誤會，提供清楚溝通資訊",
+        "R4:student_a:2-4": "學生在不必再次公開表演的私下交流中因模仿技巧被理解而感到愉快",
+        "R4:teacher:3-1": "導師理解模仿特徵並回頭檢視正式通知應如何清楚發出",
+        "R4:teacher:2-4": "導師在不傷害他人的私下交流中對語氣模仿感到真實有趣"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3583182b8cf0803f16c5829920acf0bb78d1419cd091f0ee036d124476d3c364",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

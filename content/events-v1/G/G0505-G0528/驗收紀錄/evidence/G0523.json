@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "私人相機已交還學生；原跟隨拍攝站位的同學退到安全範圍，正式照片需求仍待確認。",
+        "R2": "全班完成一輪可拒絕的班務意願詢問；學生撤回集合指令，通道保持安全，未拍攝照片。",
+        "R3": "學生自行刪除可辨識反光副本並提醒停止轉發；遠景使用仍待原負責人確認。",
+        "R4": "導師完成安全條件下的無人空景拍攝；學生指出地面接縫並勸退重新集合的同學，照片未獲公開授權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-4": "學生主動提醒其他同學不要跨越階差，實際保護校園安全",
+        "R1:student_a:6-1": "學生停止以自有相機指揮同學排成危險隊形，原跟隨其站位的影響減少",
+        "R1:teacher:9-4": "導師停止借用私人器材並重申安全及肖像限制",
+        "R1:teacher:6-1": "原要回危險位置的同學依導師處置退回安全線，導師對群體安全行為的影響增加",
+        "R2:student_a:6-1": "學生自行撤回原先要求全班排隊的指令，對群體集合的影響下降",
+        "R2:student_a:9-4": "學生辨識排隊會擋通道並帶頭撤回，安全意識提高",
+        "R2:teacher:6-1": "同學在導師說明個別同意後停止排隊並回安全位置，群體行為受其影響",
+        "R2:teacher:9-4": "導師讓班務徵詢不阻礙通道，實際落實安全管理",
+        "R3:student_a:9-4": "學生識別遠景反光中的肖像風險，停止分享且刪除可辨識副本",
+        "R3:student_a:6-1": "學生不再以自己的相機主導全班拍攝安排，降低原集合影響",
+        "R3:teacher:9-4": "導師實際阻止未經確認的影像散布並要求核對可用條件",
+        "R3:teacher:6-1": "旁邊等照片的同學依導師要求停止轉發，群體處置受到影響",
+        "R4:student_a:9-4": "學生主動辨識鏡頭中的地面接縫並提醒拍攝安全",
+        "R4:student_a:6-1": "學生放棄重新召集同學排危險隊形，降低原集合號召",
+        "R4:teacher:9-4": "導師拍照時重新確認動線及安全條件，沒有讓學生冒險入鏡",
+        "R4:teacher:6-1": "原想重排的同學因導師先行無人拍攝與提醒而散開，不再跟原集合"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cc1184c50fd5a10fb22e8cc7f5ae1328024f39a63adb680cf8485168daa8936d",
+    "draftSha256": "00000000000000000000000000000000db19801de7cf8bb0fd011d3924173f1e",
     "seedAssignmentVersion": 1
   }
 }

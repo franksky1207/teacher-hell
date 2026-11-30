@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "陪同資格與分工已獲主持者確認；雙方僅報告親見資料，其餘交由實際負責者查核。",
+        "R2": "主管已收到要求由權責承辦補充的請求，來源仍待核對；同事未被要求代答。",
+        "R3": "導師已提交親見範圍的書面說明，未確認部分保留待查；正式談話視權責需要另行安排。",
+        "R4": "導師已按親見三項向主管報告並指出未確認事項的權責來源；同事未代答或代受責。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:11-3": "同事實際到場提供合法範圍內的陪同協助",
+        "R1:teacher_a:3-2": "同事自行判斷不應代答未經手事項",
+        "R1:teacher:3-2": "導師事先分工並辨認可直接說明的證據範圍",
+        "R2:teacher_a:2-1": "導師沒有把未經手問題強塞給同事，其怒意稍緩",
+        "R2:teacher_a:3-2": "同事依資料來源重新分類，辨認誰能說明什麼",
+        "R2:teacher:3-2": "導師按實際權責區分可回答與須另查的問題",
+        "R3:teacher_a:3-2": "同事核對文件來源並判斷只支持親見部分",
+        "R3:teacher_a:11-3": "同事提供保留書面版本的合法工作協助",
+        "R3:teacher:3-2": "導師整理並清楚限定本人書面證據範圍",
+        "R4:teacher_a:3-2": "同事見導師清楚區分已知三項與待查事項，判斷合作界線更明確",
+        "R4:teacher_a:11-3": "同事仍在本人可協助的資料範圍提供支援，未被迫替答",
+        "R4:teacher:3-2": "導師只呈報自己親見的三項並準確標示未知事項"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cc720c24edd90cea51d063736e6bd34eab733931b0191e741ac351e4109d1c72",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

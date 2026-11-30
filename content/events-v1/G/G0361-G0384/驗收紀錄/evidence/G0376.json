@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已按時如實回覆未定主持範圍；學生未擅發邀請，後續等待核准。",
+        "R2": "導師已準備非必要備用短稿但未獲主持核准；學生沒有被預約徵人。",
+        "R3": "學生自願承接有限的既有資料整理，未代表全班答應主持或拉人。",
+        "R4": "尚未成立的指定主持已取消，班會必要議程正常進行；日後徵詢待核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": null,
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-4": "學生守住未核准不邀人的承諾，即使失望仍維持原則",
+        "R1:student_a:10-2": "導師在約定時點完成實際回覆，學生不必反覆追問相同進度",
+        "R1:teacher:1-4": "導師承擔自己曾允諾回覆的責任，不以未定就逃避說明",
+        "R2:student_a:1-4": "學生不替未核准活動發邀請，維持對承諾的原則",
+        "R2:student_a:10-2": "看到導師自備而非讓他一直問，學生減少催促的必要",
+        "R2:teacher:9-3": "導師實際完成可選用備用稿，為本次班會提供有限自願準備",
+        "R3:student_a:1-4": "學生只承諾自己有能力完成的部分，維持履約原則",
+        "R3:student_a:10-2": "目前接受範圍已確定，學生不再重複催問是否已被指定",
+        "R3:teacher:9-3": "導師親自整理本輪自願分工與未成立工作，班務參與增加",
+        "R4:student_a:1-4": "學生停止為未成立的名額代人承諾，守住原則",
+        "R4:student_a:10-2": "學生要求往後核准前先公開條件，對教師進度督促增加",
+        "R4:teacher:9-3": "導師實際承擔未定主持的正常班會議程與後續徵詢安排，班務參與提高"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "93134892755e5932b507001388dc482d28c45bd2d21c8a54e6e57ff953bf6692",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提出本次有限自願觀察而尚未取得同意；學生保有原正常參與權。",
+        "R2": "導師完成合宜替代分組；學生在原目標下繼續練習而非永久退出。",
+        "R3": "教師自費購飲並完成個人休息；學生正常參與權與必要更正不受影響。",
+        "R4": "教師實際提供合宜個別替代與正常回饋；學生保留原學習參與且未被迫和解。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生改為先釐清而不再衝口反駁",
+        "R1:student_a:12-4": "學生具體要求說明被宣布退出的原因及新選擇",
+        "R1:teacher:1-2": "教師克制立即替學生定案的衝動",
+        "R2:student_a:10-1": "學生明確支持教師將衝突兩組分開的處理立場",
+        "R2:student_a:12-4": "學生要求教師解釋並更正先前退出公告",
+        "R2:teacher:1-2": "教師克制立即定性學生退出的處理衝動",
+        "R3:student_a:10-1": "學生支持分開兩組的既定安全安排",
+        "R3:student_a:12-4": "學生仍要求更正先前退出說法",
+        "R3:teacher:1-2": "教師透過私人休息克制想立即反駁學生的衝動",
+        "R4:student_a:10-1": "學生支持合宜替代分組與個別練習",
+        "R4:student_a:12-4": "學生要求教師維持不以誤稱退出作紀錄",
+        "R4:teacher:1-2": "教師沒有衝動要求學生立刻對全班再表態"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8f9ec3775fa53c01660c95905f047a96c52b85c084897366e946ffb60ff5396f",
+    "draftSha256": "93134892755e5932b507001388dc482d28c45bd2d21c8a54e6e57ff953bf6692",
     "seedAssignmentVersion": 1
   }
 }

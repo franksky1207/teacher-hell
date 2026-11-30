@@ -238,12 +238,72 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "共用方案僅提出、未核准；導師實際整理出本人可用的一套示範材料，家長循正式帳務窗口追查。",
+        "R2": "導師自費取得並完成自用封面，未使用班費；家長保留合法必要材料，原退款待正式確認。",
+        "R3": "導師正式領用已確認可用的校內材料、本人課程不額外要求家庭備材；其他費用仍待正式說明。",
+        "R4": "承辦已受理實際支出核查，退款金額仍未定；家長要求正式表單答覆，導師未代退。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:9-2": "家長在有限共用方案未定時仍願依原已核准範圍準備，不再自行增加份量，對合法安排配合提高",
+        "R1:guardian_a:12-4": "家長要求正式窗口說明已收與未用費用，而非把提案當核定價格，問責要求具體化",
+        "R1:teacher:7-3": "導師從自己既有用品中實際整理出可供本人課內使用的一套示範材料，當次可利用資源增加",
+        "R2:guardian_a:9-2": "家長繼續依合規範圍保留原必要材料，未再自行添購不明份量，安排配合度提升",
+        "R2:guardian_a:12-4": "家長分清私人創作與原班費支出，繼續要求正式帳務說明，問責表達更明確",
+        "R2:teacher:7-3": "導師自費購得安全材料並做成自用封面，實際新增自己持有的私人材料作品",
+        "R3:guardian_a:9-2": "家長看到本人課程有實際可用的合法替代器材，願維持原課程配合，不再準備額外材料",
+        "R3:guardian_a:12-4": "家長仍請正式窗口說明已收支出與待退款項，不將替代教法當退款完成，問責具體化",
+        "R3:teacher:7-3": "導師完成合法器材領用與登記，本人當次可直接使用的課堂材料增加",
+        "R4:guardian_a:10-2": "家長具體追問下一次正式帳務回覆時點與憑證範圍，進度督促上升",
+        "R4:guardian_a:12-4": "家長要求解釋原公布與實際收支的差異，正式問責要求增強"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +316,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7a5e7033cf0bb81f337f42fce8b74a453448557a0e829ee4db63a5cf78745ec2",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "自願工作已拆分並由各人確認範圍；該生只承擔本人段落，未替同伴答應。",
+        "R2": "非必要試演已取消，既有學生作品由本人保留；課內必要工作照常，未強制改派任務。",
+        "R3": "導師實際完成限定範圍的自願整理；學生只提供已同意段落，其餘未認領事項仍存在。",
+        "R4": "學生完成原承諾的有限段落，其他人未認領的工作保持未完成且不歸責該生。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "學生由最初跟著同伴參與轉為按本人意願認領",
+        "R1:student_a:11-3": "學生確實投入既有準備的試演段落",
+        "R1:teacher:6-2": "導師不再跟著全排應該都參與的說法安排工作",
+        "R2:student_a:5-4": "學生因已投入段落被取消而對導師產生不滿",
+        "R2:student_a:11-3": "試演取消後學生不再投入該段額外協助",
+        "R2:teacher:2-2": "導師對取消後已投入者的失望與班級反應產生擔憂",
+        "R3:student_a:11-3": "學生實際完成並交出本人願意承擔的段落",
+        "R3:student_a:6-2": "學生沒有因導師親自投入而盲目多接工作",
+        "R3:teacher:3-3": "導師在合法工作時段親自完成有限整理任務",
+        "R4:student_a:11-3": "學生確實交付已答應的段落",
+        "R4:student_a:2-2": "確認不需代表其他人承擔後，學生焦慮稍緩",
+        "R4:teacher:3-3": "導師按同意範圍完成成果收件和責任分界"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b7cb58ecf2dc617e84adaf6704fea1d6bac4270b1315d2be4bbff01efb9e7e4b",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

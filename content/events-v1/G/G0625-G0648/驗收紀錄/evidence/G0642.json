@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "正式報告已註明成功條件並附其他日排班，同事指出的缺漏已補正；主管尚未作調度決定。",
+        "R2": "共提邀請尚未獲同事署名；雙方核對三次調度紀錄，尚未送出正式調整申請。",
+        "R3": "導師在可填欄位如實記載無代班條件；同事核實日期，未替主管作調度責任認定。",
+        "R4": "成果展示範圍已限於具條件的單次案例；同事自行加註其餘日期限制，未宣稱常態達成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:8-2": "同事看見導師據實補入完整排班，不再質疑其專業報告只挑漂亮案例。",
+        "R1:teacher_a:3-2": "同事辨識並指出資料缺漏，對工作情境的判斷更精確。",
+        "R1:teacher:3-2": "導師將成果與排班條件一併檢核，對專業判斷更加審慎。",
+        "R2:teacher_a:3-2": "同事將擔憂轉成核對三次實際調度的具體判斷，決策更有依據。",
+        "R2:teacher_a:8-2": "導師願先讓其確認文字與署名，他對專業處理方式的疑慮減少。",
+        "R2:teacher:3-2": "導師在未獲授權前不代同事發言，先核實來源與提案條件，判斷更加周全。",
+        "R3:teacher_a:8-2": "同事確認報告不再將單次成果推成常態，專業處理疑慮減少。",
+        "R3:teacher_a:3-2": "同事實際核對日期與排班記錄，判斷資訊更完整。",
+        "R3:teacher:3-2": "導師依具體記錄修正成果描述，不以情緒指控主管，專業判斷增加。",
+        "R4:teacher_a:8-2": "同事看見教師接受不推廣為常態的限制，對報告專業性的疑慮下降。",
+        "R4:teacher_a:3-2": "同事自行補充不同日子的條件資訊，對實際排班差異的判斷增加。",
+        "R4:teacher:3-2": "導師避免以單例作普遍結論，對工作報告的判斷更謹慎。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

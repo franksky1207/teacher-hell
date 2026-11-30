@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "20825696123625b0a820639c28d2162377cfbe8b8e84769a06d69920eb739029",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師改採個別短疑問練習；學生停止跟抄並在合法範圍協助整理。",
+        "R2": "教師提供限定單行說明與回饋；學生實際辨識自己先前跟抄未懂的部分。",
+        "R3": "取消非必要全板展示；學生停止追加板書，開始提出本人閱讀疑問。",
+        "R4": "教師完成私人閱讀疑問筆記；學生板面班務與正常理解回饋維持原界線。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生不再一急就跟著整桌抄完",
+        "R1:student_a:8-1": "學生更肯定教師區分板書與理解的教法",
+        "R1:teacher:9-3": "教師實際重新安排本節課堂練習班務",
+        "R2:student_a:1-2": "學生停止急著抄補整板",
+        "R2:student_a:8-1": "學生肯定教師允許說明不完整並提供回饋的方法",
+        "R2:teacher:9-3": "教師實際組織有限單行口頭理解練習",
+        "R3:student_a:1-2": "學生控制急於把板面寫滿的衝動",
+        "R3:student_a:8-1": "學生更理解並肯定教師重視實際疑問的教法",
+        "R3:teacher:9-3": "教師實際調整本次班務展示與課內閱讀安排",
+        "R4:student_a:1-2": "學生不再急著以整板抄寫取代理解",
+        "R4:student_a:8-1": "學生對教師容許不懂並詢問的處理更肯定",
+        "R4:teacher:1-2": "教師克制把漂亮筆記當作懂了的急促判斷"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "560fcf8115895bef31c0b9dd88a2ad73860dd10e9a94d2a4f9dafe19a591572f",
+    "draftSha256": "20825696123625b0a820639c28d2162377cfbe8b8e84769a06d69920eb739029",
     "seedAssignmentVersion": 1
   }
 }

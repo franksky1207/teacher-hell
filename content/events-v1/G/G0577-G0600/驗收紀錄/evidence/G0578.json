@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "cdeab38c793a6ad931910d005c30923d2226d304f5087fdbc6b0da394f8d39ea",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師確實掃完部分走廊、維持交接；值日生按時離校，本次不再承接額外指揮。",
+        "R2": "導師完成有限收桌；學生本次退出全組額外指揮、保留原本值日責任。",
+        "R3": "教師重申並核實原分工；學生確實完成本人值日項目，不再充當全組指揮。",
+        "R4": "教師提出未來有限自願邀約、尚未取得同意；學生本次退出額外帶領並合法離校。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "學生知道不必因別人的停工延長留校，怒氣下降",
+        "R1:student_a:9-3": "學生本次實際退出額外帶領班務",
+        "R1:teacher:2-1": "教師克制當場責罵而降低怒氣",
+        "R2:student_a:2-1": "學生理解不用代整組善後後怒氣緩和",
+        "R2:student_a:9-3": "學生實際不再指揮額外全組工作",
+        "R2:teacher:9-3": "教師親自接回收桌班務並完成",
+        "R3:student_a:2-1": "學生見原分工能運作而不再持續發怒",
+        "R3:student_a:9-3": "學生實際完成自己的值日工作",
+        "R3:teacher:9-3": "教師實際核實本次班務及人員交接",
+        "R4:student_a:2-1": "學生能說清當日界線、怒氣緩和",
+        "R4:student_a:9-3": "學生本次確實未繼續指揮全組",
+        "R4:teacher:6-1": "教師主動引導分工改為需當事人同意的方式"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "39b45f631ab32d306fba497c51380f7aa4ff744ac5f5fed659045f33d6843fbd",
+    "draftSha256": "cdeab38c793a6ad931910d005c30923d2226d304f5087fdbc6b0da394f8d39ea",
     "seedAssignmentVersion": 1
   }
 }

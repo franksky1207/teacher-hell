@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師已觀察一般校門動線並限縮詢問範圍，接送方案仍待正式確認。",
+        "R2": "已核對正式申請欄位並向家長說明，原住處資訊不外傳，申請未核准。",
+        "R3": "原離校方式維持，親屬僅確認本日原接送，後續變更仍待核准。",
+        "R4": "家長已去除無關家庭位置並向正式窗口詢問，原完整通勤圖未外傳。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:8-4": "家長主動向導師區分親戚估計與確定的接送資訊，傳達增加",
+        "R1:guardian_a:2-2": "明確知道可只提供必要路段後，家長對全家行程暴露的焦慮稍緩",
+        "R1:teacher:1-3": "導師體諒家庭不願公開全部住址時間的需求，同理提升",
+        "R2:guardian_a:8-4": "家長依正式欄位主動補充必要資料並保留私密資訊，傳達增加",
+        "R2:guardian_a:2-2": "不必提交整條住家路線後，家長對資料外洩的焦慮稍緩",
+        "R2:teacher:8-4": "導師主動向家長傳達承辦真正需要的範圍，資訊傳達增加",
+        "R3:guardian_a:7-1": "親屬明確回覆並協助本日原接送，家長實際得到家庭支持",
+        "R3:guardian_a:8-4": "家長主動向親屬確認當日可用安排，資訊傳達提升",
+        "R3:teacher:1-3": "導師體諒家庭照顧變動並不強迫試新路線，同理增加",
+        "R4:guardian_a:8-4": "家長自願整理必要資料並主動向承辦詢問，資訊傳達提高",
+        "R4:guardian_a:2-2": "住址和私人班表沒有外露，家長對資料暴露的焦慮下降",
+        "R4:teacher:8-4": "導師主動說明只需合法路段資訊並防止不必要轉傳，傳達能力提升"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

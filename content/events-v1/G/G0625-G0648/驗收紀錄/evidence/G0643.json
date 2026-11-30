@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "同事自行向學生澄清示範未核准，未挪動任何課務；導師僅提供有限陪同，雙方關係緊張。",
+        "R2": "導師未加入未核准跨課示範，原課程維持；同事收回自行挪課要求，尚未取得主管同意。",
+        "R3": "短片授權尚待確認且未轉傳；同事暫停要求學生參與未核准示範，另思考成人討論。",
+        "R4": "同事開始草擬成人小模型，但邀請未約成且未借用學生時段；原跨課承諾仍待本人妥善澄清。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:1-2": "同事從急著請導師圓場改為自己整理說法，當下衝動傾向降低。",
+        "R1:teacher_a:2-1": "他聽到導師拒絕代說後明顯不悅，怒氣增加。",
+        "R1:teacher:1-2": "導師壓下被同事激怒後立刻代辦的衝動，先確認權責再答覆。",
+        "R2:teacher_a:12-3": "同事停止要求導師立即替自己改動課表，對具體決策的介入下降。",
+        "R2:teacher_a:2-1": "同事雖失望但不再當面激烈要求挪課，怒意稍緩。",
+        "R2:teacher:1-2": "導師未因同事催促而草率答應挪課，臨時衝動反應下降。",
+        "R3:teacher_a:12-3": "同事不再堅持將未授權短片立即塞進他班課程，決策介入程度降低。",
+        "R3:teacher_a:1-2": "他收回先傳再說的念頭，臨場衝動降低。",
+        "R3:teacher:1-2": "導師先查權利與使用範圍而不立即轉傳，衝動決定減少。",
+        "R4:teacher_a:4-1": "同事開始將想完成示範的動機投入成人小模型，成就追求增加。",
+        "R4:teacher_a:12-3": "同事不再要求導師替他挪學生課程，對具體決策介入下降。",
+        "R4:teacher:4-1": "導師在合法範圍提出可行的小規模試講方向，持續追求原教學目標。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

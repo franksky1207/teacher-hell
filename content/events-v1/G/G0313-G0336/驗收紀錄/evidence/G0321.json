@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "非必要歌唱改按個別意願安排，原不合規歌曲仍停用；下次曲目門檻待明確告知。",
+        "R2": "導師已提交本人決策過程供主管檢視，原歌曲仍停用；主管結果未定，學生提出事前告知需求。",
+        "R3": "本次班會改作合法活動，原歌單另約處理；學生要求明確回覆時間。",
+        "R4": "維持原歌停用並說明具體不合適內容；部分同學改以合法歌單流程提問。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-1": "提案學生不能再藉原票數帶動全體參與，群體影響程度小降",
+        "R1:student_a:4-4": "提案未被採用，使學生更在意導師是否肯定其努力",
+        "R1:teacher:6-1": "班級成員實際依導師提供的個別自願原則作選擇，教師對共同班會規範的影響微增",
+        "R2:student_a:4-4": "導師承認自己略過說明，學生不再只用是否稱讚評估其努力，認同依賴略降",
+        "R2:student_a:12-1": "學生明確要求改成投票前先告知合法曲目門檻，程序變更要求增加",
+        "R2:teacher:2-1": "導師面對自身決策被正式檢視而產生短暫惱怒與激動情緒",
+        "R3:student_a:6-1": "原帶頭抵制未再牽動全班，學生在此次班會議題的影響力略降",
+        "R3:student_a:12-1": "學生提出明確另約程序，對改進處理流程的要求提高",
+        "R3:teacher:6-1": "其他學生實際按導師調整的班會安排參與，教師帶動班級活動程度微增",
+        "R4:student_a:6-1": "原帶頭學生不再以票數動員全班反對停用，對群體抵制的影響程度小降",
+        "R4:student_a:12-1": "學生要求投票前先確認內容限制，程序改進訴求明確增加",
+        "R4:teacher:6-1": "多名學生由原先跟著抗議轉向依教師說明詢問合規程序，教師群體影響微增"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

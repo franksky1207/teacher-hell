@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "個人完成紀錄已依實際稿件更正，導師另完成批閱依據與更正原因筆記；團體剩餘段落尚未補齊。",
+        "R2": "已更正個人完成紀錄並重新確認各組員剩餘段落的交接時間；完整團體稿仍待交付。",
+        "R3": "已更正個人完成紀錄並分列團體未完成部分，錯誤原因可追溯；尚缺段落沒有冒稱完成。",
+        "R4": "當事學生完成紀錄已更正，各組員開始依原分工核對本人稿件；尚未完成者仍須各自負責。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "導師更正誤記後，學生由拍桌抗議轉為平靜詢問分工",
+        "R1:student_a:12-4": "導師已交代並記錄原誤判原因，學生對該錯誤決定的解釋要求減少",
+        "R1:teacher:1-1": "導師主動認下原批閱紀錄錯誤並完成更正依據",
+        "R2:student_a:2-1": "學生見已完成部分獲承認且各組員需分別交代後，原誤判引發的怒氣稍緩",
+        "R2:student_a:1-1": "學生清楚確認自己已完成與仍須負責的部分，未推卸本人責任",
+        "R2:teacher:3-2": "導師區分個別完成狀態與整稿交件條件，判斷與交接方式更精確",
+        "R3:student_a:2-1": "學生見個人完成部分得到正式記錄後，不再激動指責",
+        "R3:student_a:12-4": "導師提供具體更正記錄與原因，學生對誤判結果的問責要求降低",
+        "R3:teacher:3-2": "導師實際將個人交付與團體缺稿分開判斷並更正紀錄",
+        "R4:student_a:1-1": "學生實際確認並簽下自己應負且已完成的段落，不替其他組員承擔缺稿",
+        "R4:student_a:12-4": "導師按原稿更正並要求各人確認，使學生對個人誤判的追問下降",
+        "R4:teacher:3-2": "導師改採逐人依原稿和分工核對，不再用整稿狀態推定個人責任"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bd696dd70aa5ddae2fc134c99d0be1143cf7970b73c468e37ac8ae8f108b18da",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

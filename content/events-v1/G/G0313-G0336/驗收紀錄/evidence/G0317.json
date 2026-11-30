@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "c1f5642b04c6b82df02c8a9a7e3a4295aa2e9450847c7de73e6574910bd99633",
+      "checkedAt": "2026-11-30T05:39:38.056Z",
       "resultCausality": {
         "R1": "同事已確認改約並非立即有替代時段，尚未取消當次；教師陪同占用午間時間。",
         "R2": "導師提供私人非醫療錄音，同事自行向院方表達需要；診療結果未預設。",
@@ -123,16 +123,6 @@
           "key": "-2,-1,0,1"
         },
         "R3": {
-          "stateProfileId": "G030",
-          "values": [
-            -1,
-            1,
-            -1,
-            -1
-          ],
-          "key": "-1,1,-1,-1"
-        },
-        "R4": {
           "stateProfileId": "G027",
           "values": [
             -1,
@@ -141,24 +131,34 @@
             1
           ],
           "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:7-4": "同事避免未查證就放棄得來不易的診次，固定就醫節奏維持可能性提高",
         "R1:teacher_a:4-2": "確認取消代價後，同事更重視有保障的診療安排",
         "R1:teacher:11-2": "導師陪同核實時段壓縮自己可自由安排的午間空檔",
         "R2:teacher_a:5-1": "導師守住不陪診界線但仍提供合意鼓勵，同事對其可靠承諾的信任提升",
-        "R2:teacher_a:4-2": "同事能自己向院方說明不安，對外部陪同保障的需求略緩",
+        "R2:teacher_a:4-2": "同事收好鼓勵錄音後轉向自行向院方表述，未再拉導師陪診，對旁人立即陪伴保障的急迫小幅緩和；不是會說需求就安全需求一律下降。",
         "R2:teacher:11-2": "導師製作私人錄音並完成陪同，午間自用時間小幅減少",
         "R3:teacher_a:5-1": "導師確實履行先前約定的陪行範圍，使同事對其履約信任增強",
         "R3:teacher_a:4-2": "進診間前仍需自行處理緊張，同事對安全保障的需求短暫更明確",
         "R3:teacher:11-2": "導師實際陪行耗用短暫午間私人安排時間",
         "R4:teacher_a:4-2": "同事透過可控準備與院方明確回覆，當下需要外部保障的強度稍緩",
         "R4:teacher_a:5-1": "導師依約協助詢問但不越權，對其守信預期增加",
-        "R4:teacher:11-2": "導師陪同與等待占用實際午間可用時間"
+        "R4:teacher:11-2": "導師陪同與等待占用實際午間可用時間",
+        "R1:teacher_a:11-2": "同事用有限午間空檔向院方詢問改約成本、核對聯繫，實際時間餘裕微減；原診次未取消、也未成立新診次，不能把資訊較清楚算生活節奏已穩定。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -171,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "aa83f574b88030b3cf6899e8920368e014a71c24d0e7a1ff40115896673aeea9",
+    "draftSha256": "c1f5642b04c6b82df02c8a9a7e3a4295aa2e9450847c7de73e6574910bd99633",
     "seedAssignmentVersion": 1
   }
 }

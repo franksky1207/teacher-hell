@@ -14,7 +14,7 @@
   "plannedTags": [
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "2b9736eaebf45de0e819d2e257b737b7c0053b0ca3773b261d738b2b8bd45915",
+      "checkedAt": "2026-11-30T05:39:38.065Z",
       "resultCausality": {
         "R1": "書角交接改由實到者確認，本輪空窗已記明且學生用餐保留，教師需後續查核。",
         "R2": "導師實際承接本輪必要書角管理，學生完成正常用餐；往後值班仍須重新協調。",
@@ -103,24 +103,24 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G020",
+          "stateProfileId": "G005",
           "values": [
-            -1,
             -2,
+            -1,
             0,
             1
           ],
-          "key": "-1,-2,0,1"
+          "key": "-2,-1,0,1"
         },
         "R2": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G009",
           "values": [
-            -1,
-            -1,
+            -2,
+            0,
             -1,
             1
           ],
-          "key": "-1,-1,-1,1"
+          "key": "-2,0,-1,1"
         },
         "R3": {
           "stateProfileId": "G013",
@@ -133,14 +133,14 @@
           "key": "-2,1,-1,0"
         },
         "R4": {
-          "stateProfileId": "G030",
+          "stateProfileId": "G024",
           "values": [
             -1,
-            1,
             -1,
-            -1
+            -1,
+            1
           ],
-          "key": "-1,1,-1,-1"
+          "key": "-1,-1,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -151,18 +151,18 @@
         "R2:student_a:8-3": "學生親見導師實到接手，減少以口頭傳聞判斷有無替班的傾向",
         "R2:teacher:11-2": "導師親自承接本輪借閱與安全照看，原可自行安排的時間減少",
         "R3:student_a:11-2": "重複排序實際減少，學生得以用餐和自行安排午休",
-        "R3:student_a:8-3": "學生看見原傳聞的完整分工非必然，對未核實安排的採信略降",
         "R3:teacher:11-2": "導師需交代新必要工作範圍及確認後續值班，時間餘裕微降",
         "R4:student_a:8-3": "學生承認原先依傳聞推定有人接班，往後採信未核實消息傾向下降",
-        "R4:student_a:11-2": "交接準則清楚後，學生可較可靠安排午間吃飯與自由時間",
+        "R4:student_a:11-2": "導師接著查其他人的交代，學生實際回座吃完、不必再耗本輪午休逐人詢問，時間餘裕微增；不是只因將來準則清楚便已多出空檔。",
         "R4:teacher:11-2": "導師需核對多方口頭交代並補記空窗，短期時間餘裕減少",
         "R1:teacher:9-3": "導師親自建立實到確認、補記本輪交接空窗，班務參與提高",
         "R2:teacher:9-3": "導師實際承接本輪書角安全及借閱管理，班務參與增加",
         "R3:teacher:9-3": "導師重新界定書角必要排序並向值日者說明範圍，班務參與提高",
-        "R4:teacher:9-3": "導師逐方核對值日交接並補作班務紀錄，班務參與增加"
+        "R4:teacher:9-3": "導師逐方核對值日交接並補作班務紀錄，班務參與增加",
+        "R3:student_a:9-3": "學生按簡化後的範圍留妥基本借閱登記、向來借的人指出存放處，實際完成本輪書角交接，班務參與微增；不是翻自己的書就算班務。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -175,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5ce199721e71d3cc2f9cb9ad38bfe5ea101e260562058d0f87ffe44b11f411b4",
+    "draftSha256": "2b9736eaebf45de0e819d2e257b737b7c0053b0ca3773b261d738b2b8bd45915",
     "seedAssignmentVersion": 1
   }
 }

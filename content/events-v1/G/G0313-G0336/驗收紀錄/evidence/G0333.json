@@ -15,7 +15,7 @@
     "G05",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "5e66aa4d3dbde8c90cabeefedabb4fc7792f4a0f34fd56b5c08a4c7b42da6e86",
+      "checkedAt": "2026-11-30T05:39:38.070Z",
       "resultCausality": {
         "R1": "已提出正式坐具缺口，尚未核准採購；兩人安全動線已維持，學生不被迫出借墊子。",
         "R2": "同伴自行選擇安全座位並拒絕非必要借墊，通道維持暢通。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G020",
+          "stateProfileId": "G013",
           "values": [
-            -1,
             -2,
-            0,
-            1
+            1,
+            -1,
+            0
           ],
-          "key": "-1,-2,0,1"
+          "key": "-2,1,-1,0"
         },
         "R2": {
           "stateProfileId": "G024",
@@ -124,24 +124,24 @@
           "key": "-1,-1,-1,1"
         },
         "R3": {
-          "stateProfileId": "G013",
+          "stateProfileId": "G030",
           "values": [
-            -2,
+            -1,
             1,
             -1,
-            0
+            -1
           ],
-          "key": "-2,1,-1,0"
+          "key": "-1,1,-1,-1"
         },
         "R4": {
-          "stateProfileId": "G027",
+          "stateProfileId": "G009",
           "values": [
-            -1,
-            0,
             -2,
+            0,
+            -1,
             1
           ],
-          "key": "-1,0,-2,1"
+          "key": "-2,0,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -150,16 +150,16 @@
         "R1:teacher:9-4": "導師確認臨時修補墊不足以替代合法合用坐具，校園安全意識提高",
         "R2:student_a:1-2": "學生看到同伴自行改位後止住拉扯衝動",
         "R2:student_a:9-4": "學生實際辨識可安全選擇的位置，校園安全注意提高",
-        "R2:teacher:9-4": "導師透過現場座位與動線再次確認安全界線，校園安全意識增加",
+        "R2:teacher:9-4": "導師在座位選妥後發現書包仍突出走道，重新確認安全不能只看人已移開，對活動動線的安全意識微增。",
         "R3:student_a:1-2": "學生承認先前急拉人的行為並改先詢問，衝動性下降",
         "R3:student_a:9-4": "學生學會先分清通行安全與同伴需求，校園安全注意增加",
-        "R3:teacher:9-4": "導師辨識不同需求對安全判斷的差異，校園安全意識提高",
+        "R3:teacher:9-4": "教師由同伴要安靜的需求，發現看似空著的角落有視線遮蔽，安全判斷新增可照看條件，9-4微增。",
         "R4:student_a:1-2": "學生從急著硬塞墊子改為先談同意與歸還，衝動性下降",
-        "R4:student_a:9-4": "學生知道修補物件仍須核對通行安全及合用條件，安全意識提高",
-        "R4:teacher:9-4": "導師落實動線與借用界線而不以善意取代安全檢查，校園安全意識提高"
+        "R4:teacher:9-4": "教師從實際借用看見修補邊翹起，確認平整、不滑再用，深化對臨時坐具不只檢查動線的安全意識。",
+        "R4:student_a:11-4": "學生原只有願借的口頭提議，本R確認單次條件後實際自願出借且建立歸還方式，對導師當次安全休息安排的合法資源提供微增；不是有舊墊子就新增資源。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1a320f0112b015bfdd53bcd62dc6db0e0efbd6d558a0dccea3c5f881e69765a9",
+    "draftSha256": "5e66aa4d3dbde8c90cabeefedabb4fc7792f4a0f34fd56b5c08a4c7b42da6e86",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -238,9 +238,9 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "aa846f5df494fe90edcd454875d2c8f35c746f1fc7c34b33e0362c28b30007bd",
+      "checkedAt": "2026-11-30T05:39:38.066Z",
       "resultCausality": {
         "R1": "保留自願且限用途的反思，未彙整個人成績；學生停止代收帶名成績。",
         "R2": "教師已提出合規短段觀課邀請、尚待回覆；學生不再以成績替教師公開爭勝。",
@@ -249,26 +249,6 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G020",
-          "values": [
-            -1,
-            -2,
-            0,
-            1
-          ],
-          "key": "-1,-2,0,1"
-        },
-        "R2": {
-          "stateProfileId": "G024",
-          "values": [
-            -1,
-            -1,
-            -1,
-            1
-          ],
-          "key": "-1,-1,-1,1"
-        },
-        "R3": {
           "stateProfileId": "G013",
           "values": [
             -2,
@@ -278,15 +258,35 @@
           ],
           "key": "-2,1,-1,0"
         },
-        "R4": {
-          "stateProfileId": "G030",
+        "R2": {
+          "stateProfileId": "G027",
           "values": [
             -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
             1,
-            -1,
+            0,
             -1
           ],
-          "key": "-1,1,-1,-1"
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -294,7 +294,7 @@
         "R1:student_a:10-3": "學生願將爭勝要求改成自願、不比較個人成績的回饋方式，協商彈性增加",
         "R1:teacher:2-2": "導師須辨識匿名回饋是否仍可推知身分，產生隱私與後續處理的焦慮",
         "R2:student_a:6-1": "學生不再以聚集成績的方式帶動全組，群體影響微降",
-        "R2:student_a:8-1": "學生看見導師願受專業觀課，對其教學態度的專業肯定增加",
+        "R2:student_a:8-1": "學生看見教師承認觀課也會怕、仍願用專業回饋改課，對其教學改進態度更肯定並想看後續；不是已收到觀課好評。",
         "R2:teacher:2-2": "導師主動接受尚未安排完成的觀課檢視，擔心被指出不足而焦慮上升",
         "R3:student_a:6-1": "帶頭學生由號召全體評比改為個人示範，動員影響程度減弱",
         "R3:student_a:10-3": "學生願接受同儕補充、改以可核對解法交流，協商彈性增加",
@@ -303,8 +303,8 @@
         "R4:student_a:10-3": "學生願意把原提案縮成只表達自身經驗，協商彈性提高",
         "R4:teacher:2-2": "導師新增個別保密回饋與未決學習需求的責任，對處理失當的焦慮增加"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -317,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "10d70b92ff735fb5fad44bd82db70df9c6579b013b2fed54307016efa4a6fb46",
+    "draftSha256": "aa846f5df494fe90edcd454875d2c8f35c746f1fc7c34b33e0362c28b30007bd",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G05",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "df3c8d5e2a0d5361652446114c0cbecd22449103dfa1c363e66bcbf54de859f9",
+      "checkedAt": "2026-11-30T05:39:38.062Z",
       "resultCausality": {
         "R1": "已列出路線失聯時的缺口交家庭核對，當日離校方式不變，學生尚未單獨試路。",
         "R2": "危險轉角已標記並明確停止未確認試路，學生待家庭確認，當日離校方式維持。",
@@ -178,16 +178,6 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G020",
-          "values": [
-            -1,
-            -2,
-            0,
-            1
-          ],
-          "key": "-1,-2,0,1"
-        },
-        "R2": {
           "stateProfileId": "G024",
           "values": [
             -1,
@@ -196,6 +186,16 @@
             1
           ],
           "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
         },
         "R3": {
           "stateProfileId": "G013",
@@ -221,19 +221,19 @@
       "nonZeroDeltaReasons": {
         "R1:student_a:4-3": "學生開始具體參與自己交通方案的選擇，自主需求明顯化",
         "R1:student_a:9-4": "學生辨識車流與失聯風險，對往返校園的安全注意提高",
-        "R1:teacher:4-3": "導師實際把路線准否交回家庭與本人協議，自己想親自決定安排的傾向稍降",
         "R2:student_a:9-4": "學生辨識原未注意的車流盲點，對校園通勤安全的注意提高",
         "R2:student_a:4-3": "學生要求把改道方法交由自己與家人共同討論，自主決定需求增加",
-        "R2:teacher:4-3": "看到未查明的交通風險，導師更強烈想親自掌握路線安排與防護細節，自主決定傾向短暫上升",
         "R3:student_a:9-4": "學生在安全試行中主動停看轉角，對通勤與校園往返的安全注意提高",
         "R3:student_a:4-3": "學生有實際參與練習及決定停看位置，自主需求的表達提升",
-        "R3:teacher:4-3": "學生能在核准範圍自行判斷停看時機，導師對必須親自決定每一步的需求降低",
         "R4:student_a:9-4": "學生辨識過時路線可能造成通勤風險，安全注意提高",
         "R4:student_a:4-3": "學生主動要求與家人重新確認路線並記下查核步驟，自主需求更明確",
-        "R4:teacher:4-3": "導師依權責把路線選擇留給家庭核對，自己想包辦決定的傾向降低"
+        "R1:teacher:9-4": "導師實際核出走錯路及手機失聯時沒有替代聯絡點，對校園往返的應變風險有新增辨識，9-4微增；不把代學生排路線的欲望當本人自主需求。",
+        "R2:teacher:9-4": "導師由路口照片辨識遮蔽來車角度，將單看地圖的判斷補成視線風險標記，安全意識微增；不是管得更細就自主需求提升。",
+        "R3:teacher:9-4": "導師在合規短段練習中看到照片線條與實際車流有差異，對通勤風險的認識深化，安全意識微增。",
+        "R4:teacher:9-4": "導師在正式資料比對中發現舊截圖缺少改線註記，對出發前再查時效的安全必要性有當次新認識，安全意識微增。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e47fddd9e66674123fe685cfdb64141392b98c13e3d692782744ab9e58580bd4",
+    "draftSha256": "df3c8d5e2a0d5361652446114c0cbecd22449103dfa1c363e66bcbf54de859f9",
     "seedAssignmentVersion": 1
   }
 }

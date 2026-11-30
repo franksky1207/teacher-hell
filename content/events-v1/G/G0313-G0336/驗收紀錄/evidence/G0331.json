@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "77f1cd07e4ec493bdc45ed91eb09ea1fce1e471765119ba57b137ea6d1062398",
+      "checkedAt": "2026-11-30T05:39:38.068Z",
       "resultCausality": {
         "R1": "已依同意留私人照片，沙發仍循既定合法清運；同事原搬家時程未因教師喜好更改。",
         "R2": "已確認合法搬運、自取及空間條件，物件依實際可行安排交接，未占公共通道。",
@@ -103,34 +103,34 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G020",
+          "stateProfileId": "G010",
           "values": [
-            -1,
             -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
             0,
             1
           ],
-          "key": "-1,-2,0,1"
-        },
-        "R2": {
-          "stateProfileId": "G024",
-          "values": [
-            -1,
-            -1,
-            -1,
-            1
-          ],
-          "key": "-1,-1,-1,1"
+          "key": "-2,-1,0,1"
         },
         "R3": {
-          "stateProfileId": "G013",
+          "stateProfileId": "G025",
           "values": [
-            -2,
-            1,
             -1,
-            0
+            -1,
+            1,
+            -1
           ],
-          "key": "-2,1,-1,0"
+          "key": "-1,-1,1,-1"
         },
         "R4": {
           "stateProfileId": "G027",
@@ -145,15 +145,15 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher_a:2-4": "同事看到教師逗趣合影，當下愉悅提高",
-        "R1:teacher_a:7-4": "沙發確定依原期程交接而非臨時改搬，搬家日程較可預期",
+        "R1:teacher_a:7-4": "沙發本輪已實際交接、搬家清單結清此項，同事能回新住處按序整理生活必需物，搬遷中的生活安排可預期較穩，微增1；不將原清運規則未變本身加分。",
         "R1:teacher:3-2": "導師比較紀念照片與實物收取的後果，對私人搬運決策的判斷更加熟練",
         "R2:teacher_a:2-4": "同事見沙發有明確合法去向，搬家壓力稍緩並感到高興",
         "R2:teacher_a:7-4": "原待處理物件的交接方式已明確，不再反覆改約，生活節奏穩定提高",
         "R2:teacher:3-2": "導師實際核對搬運成本、空間與合法程序，處理後果的判斷能力提升",
         "R3:teacher_a:2-4": "同事與教師一起用玩笑告別舊物，當下愉悅增加",
-        "R3:teacher_a:7-4": "沙發未再臨時更動去向，搬家交接如期並降低不確定性",
+        "R3:teacher_a:7-4": "沙發本輪已實際交接、搬家清單結清此項，同事能回新住處按序整理生活必需物，搬遷中的生活安排可預期較穩，微增1；不將原清運規則未變本身加分。",
         "R3:teacher:3-2": "導師將想保留回憶與實物搬運風險分開評估，判斷能力小幅提升",
-        "R4:teacher_a:7-4": "同事維持原清運安排、沒有新增搬家工作，生活節奏較穩",
+        "R4:teacher_a:7-4": "沙發本輪已實際交接、搬家清單結清此項，同事能回新住處按序整理生活必需物，搬遷中的生活安排可預期較穩，微增1；不將原清運規則未變本身加分。",
         "R4:teacher_a:2-4": "同事確認事情不會因友情增加麻煩，心情稍輕鬆",
         "R4:teacher:3-2": "導師區分自身喜好與物權決定，提升處理人際與物件風險的判斷",
         "R1:teacher:1-4": "導師雖喜歡老沙發，仍堅持不因一時留戀而干擾原合法清運，原則性微增",
@@ -161,8 +161,8 @@
         "R3:teacher:1-4": "導師放棄索取沙發而遵守原交接，私人點心不與物件交換，原則性提高",
         "R4:teacher:1-4": "導師堅持由同事自行決定物件去留，不以友情施壓，原則性微增"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -175,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3839b92638eb00b5722847d95c033978db058825d9bb380ac4279e907d5bb92c",
+    "draftSha256": "77f1cd07e4ec493bdc45ed91eb09ea1fce1e471765119ba57b137ea6d1062398",
     "seedAssignmentVersion": 1
   }
 }

@@ -14,7 +14,7 @@
   "plannedTags": [
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,9 +166,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "a58e11b71d04695924535d91a0aaad14563119e4af8586d03354d5c32374142e",
+      "checkedAt": "2026-11-30T05:39:38.069Z",
       "resultCausality": {
         "R1": "已在已知受影響小組更正不存在的名次評定，未公開傳話者姓名，正式回饋不變。",
         "R2": "已向全班澄清觀察與評定差異，未公布任何名次，仍依正式方式回饋。",
@@ -177,14 +177,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G020",
+          "stateProfileId": "G005",
           "values": [
-            -1,
             -2,
+            -1,
             0,
             1
           ],
-          "key": "-1,-2,0,1"
+          "key": "-2,-1,0,1"
         },
         "R2": {
           "stateProfileId": "G024",
@@ -197,16 +197,6 @@
           "key": "-1,-1,-1,1"
         },
         "R3": {
-          "stateProfileId": "G013",
-          "values": [
-            -2,
-            1,
-            -1,
-            0
-          ],
-          "key": "-2,1,-1,0"
-        },
-        "R4": {
           "stateProfileId": "G027",
           "values": [
             -1,
@@ -215,24 +205,34 @@
             1
           ],
           "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:5-1": "導師依約先核實且不擴大點名，學生對其可靠性的信任提高",
         "R1:student_a:8-3": "學生在本人確認後不再採信無據名次傳聞，消息輕信程度下降",
-        "R1:teacher:8-3": "導師見到站位被曲解後，更不願以未查證的轉述當作練習結果，採信未核實訊息傾向下降",
         "R2:student_a:8-3": "學生明確否定未查證站位傳聞，接受無據資訊的傾向下降",
         "R2:student_a:5-1": "導師以一致說法保護當事人，學生認為其澄清可靠",
-        "R2:teacher:8-3": "導師實際以正式回饋依據排除自己從他人猜測推斷名次的習慣，採信未核實訊息傾向降低",
         "R3:student_a:8-3": "學生不再根據教師站位猜測他人成績，消息輕信下降",
         "R3:student_a:5-1": "導師明確說明觀察限制而不假裝已評定，學生更信其說明",
-        "R3:teacher:8-3": "導師實際區分觀察不足與未查證推論，不再把站位當評價依據，採信未核實消息減少",
+        "R3:teacher:8-3": "導師未看清細節時，差點採用學生說做對的轉述，最後明記觀察不足另核，不把未核實訊息填作自身紀錄，輕信傾向微減。",
         "R4:student_a:8-3": "學生停止拿二手轉述當完整傳播事實，消息採信傾向降低",
         "R4:student_a:5-1": "導師不強迫學生查人或指名，信任微增",
-        "R4:teacher:8-3": "導師僅採納可核對的直接知情資訊，不再根據輾轉猜測作判斷"
+        "R4:teacher:8-3": "導師把本人親聽與轉聽兩層分開、拒將兩人的說法當完整調查，於本次不完整新資訊練習核證，輕信未核實轉述的傾向微減；不是本人相信自己已評名次。",
+        "R1:teacher:2-2": "導師面對尚有未知轉述者、學生仍把站位當暗號，擔心後續觀察再被誤讀，自己的焦慮可預期微增；不是本人開始不信自己從未宣布的排名。",
+        "R2:teacher:2-2": "導師面對尚有未知轉述者、學生仍把站位當暗號，擔心後續觀察再被誤讀，自己的焦慮可預期微增；不是本人開始不信自己從未宣布的排名。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -245,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9f01fdcc543235fb556a6086cb65eb87fe50fa35416d7c2c970aa7d03c8aa7ab",
+    "draftSha256": "a58e11b71d04695924535d91a0aaad14563119e4af8586d03354d5c32374142e",
     "seedAssignmentVersion": 1
   }
 }

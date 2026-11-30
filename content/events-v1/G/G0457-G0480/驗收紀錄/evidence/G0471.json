@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生已於合法班務時段提出分工建議；成人檢修及場地開放仍待權責決定，作品未移回。",
+        "R2": "學生已收到合法班務工作的個別回饋；窗框仍隔離待修，進度由成人依事實說明。",
+        "R3": "隔離線外已設臨時休息與置物空間；窗框尚未准用，導師親自等候權責檢修交接。",
+        "R4": "本節改採不需走動的合法個別閱讀，隔離維持，作品保留；總務檢修不因換課而視為完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-4": "學生區分班務整理與設備安全驗收，安全意識增強",
+        "R1:student_a:5-3": "學生更敬重導師願承認完成整理不等於可用的原則",
+        "R1:teacher:9-4": "導師維持隔離並把檢修與開放權責明確分開",
+        "R2:student_a:5-3": "學生知道導師承認其安全範圍內已完成的工作，尊重提高",
+        "R2:student_a:9-4": "學生堅持檢修前不得因整理完畢就使用區域",
+        "R2:teacher:3-3": "導師完成個別回饋與正式安全進度回覆",
+        "R3:student_a:9-4": "學生不再靠近未檢修的窗框並提醒同學維持隔離",
+        "R3:student_a:3-3": "學生實際協助轉達安全區置物位置",
+        "R3:teacher:9-4": "導師全程保持隔離安全界線直到成人接手",
+        "R4:student_a:9-4": "學生遵守未檢修區域隔離，未自行拆除警示",
+        "R4:student_a:5-3": "學生看到導師不因展示進度忽略安全，對其處理原則更敬重",
+        "R4:teacher:9-4": "導師調整班級活動而不犧牲必要安全照看"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9b556d30eb0ec74d74e6037b9038755b8b660953ff78b1df74a0775dfa036c88",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

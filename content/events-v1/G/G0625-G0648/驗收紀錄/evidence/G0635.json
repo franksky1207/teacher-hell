@@ -237,12 +237,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生收回一張圖並限定另一張僅供當次使用；教師未新增拍攝或取用。",
+        "R2": "教師自備圖卡完成暖身；學生兩張原圖均未借出，未被要求補交。",
+        "R3": "校內圖卡仍待查借用條件，私人作品未借出或拍攝；當日改用無圖短練習。",
+        "R4": "口頭線索暖身完成，學生保有原兩張圖並正常參與；沒有新增借圖或公開展示。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "學生不再因同桌意見交出兩張圖，從眾傾向下降。",
+        "R1:student_a:11-4": "這次願借出的圖卡由兩張減為一張，提供資源的程度下降。",
+        "R1:teacher:3-2": "導師尊重作者的差別授權，沒有以同儕期待取代本人決定，判斷更審慎。",
+        "R2:student_a:6-2": "學生保留作品而未盲從其他人的捐圖意見，從眾下降。",
+        "R2:student_a:11-4": "兩張圖這次都未提供給班級，實際可借資源減少。",
+        "R2:teacher:3-2": "導師改用自有素材避免強迫授權，採取更審慎的資源處置。",
+        "R3:student_a:6-2": "學生不因同桌期待再借出作品，從眾程度下降。",
+        "R3:student_a:11-4": "學生此次收回原可供借用的圖像資源，提供量減少。",
+        "R3:teacher:3-2": "導師先核對資源借用條件，沒有把尚未取得的公共圖卡說成已可用。",
+        "R4:student_a:6-2": "學生獨立決定不交作品，不再跟從同學的捐圖安排。",
+        "R4:student_a:11-4": "學生兩張作品未供此次班級活動使用，資源提供減少。",
+        "R4:teacher:3-2": "導師以不取用私人作品的方式完成暖身，授權判斷更為周延。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已道歉並停止外貌評分；同事暫不談衣服，也未明確表示原諒。",
+        "R2": "導師已自願承認看不懂展品；同事自願挑選作品並說明喜好，但仍記得先前失言。",
+        "R3": "同事清楚說出自己喜歡的衣著細節；導師沒有追加改造建議。",
+        "R4": "雙方各自說明喜歡的衣著細節，沒有進行排名或要求改裝。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-4": "同事不再急著藉模仿取得肯定，對被認同的需求稍降",
+        "R1:teacher_a:6-4": "同事不再把穿搭不同視為不值得一起看展，對差異的排拒稍降",
+        "R1:teacher:4-4": "導師因道歉後未得到回應，暫時更在意同事是否願意重新接納自己的說法",
+        "R2:teacher_a:4-4": "同事不再等導師評衣服才敢談個人品味，認同需求減少",
+        "R2:teacher_a:6-4": "彼此承認不同觀感仍可談話，對不同品味者的排拒微減",
+        "R2:teacher:4-4": "導師能承認自己的不懂而不求對方稱讚，對立即被認同的需求稍降",
+        "R3:teacher_a:4-4": "同事說出自主喜好後不再把導師讚許當成唯一依據",
+        "R3:teacher_a:6-4": "同事願意保留與導師不完全相同的穿法，對差異的排斥稍減",
+        "R3:teacher:4-4": "導師暫時仍希望自己的克制得到對方理解，認同需求微增",
+        "R4:teacher_a:4-4": "同事保留自己喜歡的穿法，減少仰賴導師認可",
+        "R4:teacher_a:6-4": "兩人接受彼此偏好不同仍能相處，降低對不同品味的排斥",
+        "R4:teacher:4-4": "導師不再以對方是否採納自己的品味衡量關係，認同需求稍降"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

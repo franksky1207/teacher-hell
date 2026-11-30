@@ -167,12 +167,81 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生於正常課內完成自願互說並更正家庭接送通知；晚間加課仍取消。",
+        "R2": "晚間新增課業已明確取消並通知；學生更正接送安排，疑問保留白天處理。",
+        "R3": "學生提出一項自願短問題並依原時間回家；導師於正常工作內分次回覆，無晚間新課。",
+        "R4": "導師確實於私人時間閱讀並保留必要聯繫；學生依原接送回家，隔日疑問回歸正常課內。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生停止聽見晚留傳言就急著改接送，這次先向教師查證",
+        "R1:student_a:8-3": "學生放棄採信同學晚留傳聞，依已取消的正式安排判斷",
+        "R1:student_a:10-1": "學生明確支持教師取消晚間加課的處置，改在課內學習",
+        "R1:teacher:1-2": "導師沒有因學生擔憂就衝動重新加開晚間課程",
+        "R1:teacher:8-3": "導師引導學生依正式已取消資料而非口頭傳言決定接送",
+        "R2:student_a:1-2": "學生先確認已取消的晚段再通知家人，衝動改行程行為減少",
+        "R2:student_a:8-3": "學生以教師明示的正式安排取代同學口頭加課傳言",
+        "R2:student_a:10-1": "學生表示願照正常白天課程處理問題，支持教師不臨時加課",
+        "R2:teacher:1-2": "導師守住不因臨時追問而追加晚間補課的界線",
+        "R2:teacher:8-3": "導師向學生明確釐清傳聞與正式課業安排，未採信錯誤通知",
+        "R3:student_a:1-2": "學生停止急著轉發整串未核題目，先刪除沒確認的內容",
+        "R3:student_a:8-3": "學生辨識部分題目並未正式發布，不再採信同學傳言",
+        "R3:student_a:10-1": "學生願按導師正常工作回覆方式提問，支持既定安排",
+        "R3:teacher:1-2": "導師沒有被臨時訊息推著追加整晚回覆",
+        "R3:teacher:8-3": "導師依學生真正做過的一步判斷問題，避免採用未核實的題串",
+        "R4:student_a:1-2": "學生不再因同學傳聞就臨時改接送，選擇先按已公告安排",
+        "R4:student_a:8-3": "學生確認加課傳言錯誤，改依正式白天課程資訊",
+        "R4:student_a:10-1": "學生主動遵循導師已取消晚課的處置並提出隔日問題",
+        "R4:teacher:1-2": "導師沒有因擔心被要求熱心就再次衝動開晚段",
+        "R4:teacher:8-3": "導師只處理確實存在的隔日疑問，不再隨傳聞備晚間題目"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +254,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1a157e77bf4f11c5914735474f7c00a70e8ec8f1ccfe4884b87467b1bd6a072c",
+    "draftSha256": "f028d54c3e78762de692f262908ad7c569789db5d18841502f2c6fadf4cccaf9",
     "seedAssignmentVersion": 1
   }
 }

@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已在私人時間獨自試玩並停止，未與學生線上共玩；學生了解無須等待教師回覆才開始休息。",
+        "R2": "已建立非急迫問題於工作時段處理的界線；學生不必即時看群組，導師保留合法必要緊急聯繫。",
+        "R3": "導師已停止以休息時間秒回作為鼓勵標準；學生不再為獲稱讚而等待線上互動。",
+        "R4": "作業共通疑問已於正常課內說明，夜間群組不再是必要補課入口；導師增加一次課內資料整理工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "學生決定不再因其他同學留在線上就跟著等訊息",
+        "R1:student_a:4-4": "學生接受休息不必先取得教師肯定或回覆",
+        "R1:teacher:11-2": "導師實際將一段私人可用時間用於自行試玩遊戲",
+        "R2:student_a:11-2": "學生不再整晚等待班群作業回覆，實際取得一段可自行使用的時間",
+        "R2:student_a:4-4": "學生開始休息前沒有再等待導師對自己已讀或報到的肯定",
+        "R2:teacher:11-2": "導師停止非急迫夜間即時互動，實際恢復一段私人可用時間",
+        "R3:student_a:4-4": "學生不再以迅速回訊換取教師認可",
+        "R3:student_a:6-2": "學生不再跟著同儕的在線回覆習慣持續留在群組",
+        "R3:teacher:11-2": "導師停止自行製造夜間即時互動，節省原本投入非急迫訊息的時間",
+        "R4:student_a:11-2": "學生不需再用原可休息時間守候線上作業回答",
+        "R4:student_a:6-2": "學生不再跟著同學以班群在線互動當必要參與",
+        "R4:teacher:11-2": "導師為課內集中回答新增整理共通題目的時間成本"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "05d8740f65b820893ed52564d847afd87934aedc1f340768c9140f661973776a",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

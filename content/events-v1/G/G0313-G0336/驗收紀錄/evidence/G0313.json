@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已確認部分抄傳範圍並更正，另有一筆待查；學生不再以外露袖口作聯絡依據。",
+        "R2": "全班仿寫已制止、袖口已清除；當事學生對隱私曝光較警戒，抄本仍須必要更正。",
+        "R3": "袖口外露號碼已清理；先前流出的副本另依程序處理，學生改考慮不外露的聯絡方式。",
+        "R4": "學生已選擇較隱密的私人記法；必要急件聯絡仍循校內既有程序，外露風險下降。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-4": "學生從曝光經驗改用較安全聯絡記法，應對新情境能力微增",
+        "R1:student_a:5-1": "導師按約未公開家計，學生對其履約信任增強",
+        "R1:teacher:3-4": "導師處理外露號碼與限定更正範圍，學會區分必要查證和過度追查",
+        "R2:student_a:5-1": "即使導師未揭露家計，公開斥止引起猜疑，學生對隱私會否被保護的信任稍降",
+        "R2:student_a:10-4": "學生仍具體同意校方急件窗口銜接，對必要合作意願小增",
+        "R2:teacher:3-4": "導師由公開制止的副作用辨識隱私猜疑，後續改用個別澄清的應對經驗增加",
+        "R3:student_a:3-4": "學生從袖口與書內紙條風險重新比較聯絡方法，適應能力小增",
+        "R3:student_a:5-1": "導師私下處理並不當眾檢查，學生對其守約更有信心",
+        "R3:teacher:3-4": "導師從清除與殘留追查的差異建立更細緻隱私處理判斷",
+        "R4:student_a:3-4": "學生自行淘汰仍可能外露的記錄位置並採用新方式，適應能力提升",
+        "R4:student_a:10-4": "學生願意維持與導師及校內急件窗口的聯絡合作",
+        "R4:teacher:3-4": "導師從學生實際選擇辨識個人記法與正式窗口的分工，後續指引經驗提升"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

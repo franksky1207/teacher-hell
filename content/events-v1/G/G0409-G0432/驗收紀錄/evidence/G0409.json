@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "兩人今天已各自完成可辨識的學習紀錄；停止共同討論後，朋友間的不滿仍需另外處理，沒有新增記過。",
+        "R2": "成人有實際接手才短暫離開，導師按時返回並完成第一輪分別查問；不存在的記過傳聞被澄清，衝突未必消失。",
+        "R3": "學生說明承諾界線並辨別自己回嘴的行為；同桌自行提出補做，兩人的處理沒有互相代替。",
+        "R4": "導師完成限縮範圍的傳聞澄清，學生也向原接收者更正訊息，沒有查出或公開指認傳言起點。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "學生停下替同桌爭辯，怒氣略降",
+        "R1:student_a:8-3": "學生願意先查證處分傳聞而不再直接採信",
+        "R1:teacher:1-1": "導師完成兩人個別行為紀錄並承擔後續處理",
+        "R2:student_a:2-1": "學生能在教師返回後分清憤怒與待查行為",
+        "R2:student_a:8-3": "學生聽到明確澄清而不再視傳聞為事實",
+        "R2:teacher:2-1": "導師有同事接手及短暫降溫後不再帶怒氣追問",
+        "R3:student_a:1-1": "學生說清自己答應幫友的範圍並承認回嘴責任",
+        "R3:student_a:8-3": "學生把未查證的記過消息與已發生行為分開",
+        "R3:teacher:1-1": "導師實際把兩人的行為分開核對而非一併歸責",
+        "R4:student_a:8-3": "學生向原接收朋友主動更正未證實的處分消息",
+        "R4:student_a:2-1": "學生放下追查告密者的怒氣並有限更正",
+        "R4:teacher:8-3": "導師先向實際知情範圍核實再傳達正確資訊"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

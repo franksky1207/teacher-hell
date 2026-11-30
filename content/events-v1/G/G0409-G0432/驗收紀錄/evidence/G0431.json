@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方自願完成單句試唱並記下呼吸問題，未建立固定搭檔或保證完成高音。",
+        "R2": "導師與同事確認沒有固定搭檔義務，雙方按原合唱活動安排練習。",
+        "R3": "指揮在原練習內完成一次共同示範，導師與同事均參與，沒有額外私教安排。",
+        "R4": "導師自行完成一次不成功的高音試唱並停止，未迫同事陪唱；雙方保留自行練習選擇。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:3-2": "同事試唱後判斷自己只適合先練一句而不硬撐整段",
+        "R1:teacher_a:2-2": "兩人可坦白破音後同事對出糗的緊張略緩",
+        "R1:teacher:3-2": "導師依實際高音失敗決定先練單句並記呼吸問題",
+        "R2:teacher_a:2-2": "同事不必固定教唱，怕在眾人面前失誤的焦慮稍降",
+        "R2:teacher_a:3-2": "同事能區分一次對練與永久搭檔的差別",
+        "R2:teacher:3-2": "導師判斷一次試唱與固定搭檔義務並提出界線",
+        "R3:teacher_a:3-2": "同事評估由指揮示範比私下硬教更合適",
+        "R3:teacher_a:2-2": "同事不再獨負教導責任，緊張情緒稍緩",
+        "R3:teacher:3-2": "導師改由有職責的指揮在正式練習中協助判斷音準",
+        "R4:teacher_a:3-2": "同事看見導師自願單獨試音而自行評估之後何時練習",
+        "R4:teacher_a:2-2": "不用當場陪出糗讓同事原本的焦慮降低",
+        "R4:teacher:2-2": "導師真的唱破後自行停下並不再為尚未試過的高音空想緊張"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

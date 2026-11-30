@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "3f72a8ec2eeb59df85841ebcd1f7dff937825b0903a6e08702dec27716bb9426",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提出私人短聚邀約且未約成；同事維持改路隱私，不再被強迫解釋。",
+        "R2": "教師提出自有書短借而未交付；同事明示近期無法承諾借還，不涉及家庭病況。",
+        "R3": "已發出可拒絕的非急短訊邀約，尚未成立固定聯繫；同事未揭露家中私事。",
+        "R4": "教師刪除未發私人辯解，不動正式紀錄；同事的路線與家庭隱私不再受追問。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-4": "同事看見教師不再以改路揣測其動機，不滿稍緩",
+        "R1:teacher_a:12-2": "同事實際留意教師是否遵守新的談話界線",
+        "R1:teacher:3-2": "教師修正先前的武斷推論，改為直接尊重對方意願",
+        "R2:teacher_a:5-4": "同事察覺教師不再因改路而指責，對其不滿降低",
+        "R2:teacher_a:12-2": "同事確認教師是否願意接受借還時間不固定",
+        "R2:teacher:3-2": "教師實際調整對他人改動日常路線的理解",
+        "R3:teacher_a:5-4": "同事因教師不再追究通勤動機而稍減反感",
+        "R3:teacher_a:12-2": "同事仍注意教師是否會再越過私人界線",
+        "R3:teacher:3-2": "教師修正先前以路線推斷動機的想法",
+        "R4:teacher_a:5-4": "同事沒有再被迫承接長篇辯解，不滿稍緩",
+        "R4:teacher_a:12-2": "同事仍觀察教師能否持續尊重其私人界線",
+        "R4:teacher:3-2": "教師抑制先前過度推論與辯解，實際改變回應方式"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b448267eaeb392f94c56b1cc1fedcfb1526e266790f4292b52397c4dd8aa9a84",
+    "draftSha256": "3f72a8ec2eeb59df85841ebcd1f7dff937825b0903a6e08702dec27716bb9426",
     "seedAssignmentVersion": 1
   }
 }

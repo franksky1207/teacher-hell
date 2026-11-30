@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家庭可自選練法，學校未全面採用；家長改聚焦孩子已完成的單題進步。",
+        "R2": "導師私人完成另一題嘗試及替代畫法，未採用全科新教法；家長縮小要求。",
+        "R3": "教法交流僅邀請未約成，未分享私人學生稿件或取得採用承諾。",
+        "R4": "學生自願說明本人解題過程，家長暫不要求全面更換教學安排。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-4": "家長看見孩子一題真正的進步，當次愉悅感提高",
+        "R1:guardian_a:10-3": "家長願將全面更換課程的要求縮到先看單題，協商彈性增加",
+        "R1:teacher:2-4": "導師看見孩子確實獨立作答的前後差異，自己真心感到高興",
+        "R2:guardian_a:10-3": "家長願意把全面採用要求縮小為家庭自選一題練習，協商彈性增加",
+        "R2:guardian_a:12-3": "家長不再堅持介入所有科目的教學安排，決策干預降低",
+        "R2:teacher:3-4": "導師自行嘗試另一題並畫出不同的解題示意，創意表達增加",
+        "R3:guardian_a:2-4": "家長再次確認孩子已完成的獨立作答成果，喜悅上升",
+        "R3:guardian_a:10-3": "家長從要求立刻全科改用轉為願先聽孩子意見，協商彈性提高",
+        "R3:teacher:2-4": "導師看見孩子有證據的單題進步，自己確實為其學習成果高興",
+        "R4:guardian_a:10-3": "家長願意先觀察孩子而非要求立刻全面更換，協商彈性增加",
+        "R4:guardian_a:12-3": "家長收回介入全科教學的要求，決策干預降低",
+        "R4:teacher:3-4": "導師聽見孩子用新記號表達推理，自己也提出不同表示的連結，當次創意表達增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "aa5cad46924491da1bd8c42bdafb29451233b293b5ae9a8ca8263ac24a6e1e2d",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

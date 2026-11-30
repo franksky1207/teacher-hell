@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已提出工具評估請求，當日必要清潔仍按規完成，設備未獲核准。",
+        "R2": "教師已核對並限制合規清掃節奏的使用範圍，基本區域完成。",
+        "R3": "一項清掃工作在自願且合法條件下交接，原值日生準時離班。",
+        "R4": "已確認離班時點及合法接續，學生沒有被臨時追加工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-3": "學生看到導師願檢討工具而非單純責備，對其尊重稍增",
+        "R1:student_a:11-2": "學生依已完成基本區域準時離班，自行可用時間微增",
+        "R1:teacher:11-2": "導師新增總務溝通與交接工作，短期可用時間減少",
+        "R2:student_a:5-3": "學生的方法獲尊重且安全限制被清楚說明，對導師認可微增",
+        "R2:student_a:11-2": "學生未被要求延長清掃，離班前餘裕稍增",
+        "R2:teacher:11-2": "導師另花時間確認安全與動線，自行可用空檔減少",
+        "R3:student_a:11-2": "學生經合法換手獲得原有離班前時間餘裕",
+        "R3:student_a:9-3": "學生感到不必靠幫忙拖時間才能被同學接受，班級歸屬感微增",
+        "R3:teacher:11-2": "導師安排並確認自願換手，減少自己的可用時間",
+        "R4:student_a:11-2": "學生在原定時段完成工作後保留可支配時間",
+        "R4:student_a:9-3": "學生感受完成責任即可被班級公平對待，歸屬感微增",
+        "R4:teacher:11-2": "教師留下核對接續安排，個人可用時間減少"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

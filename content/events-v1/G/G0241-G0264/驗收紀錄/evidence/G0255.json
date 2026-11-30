@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "7dc868946cc2bb5937bc1ed60706ce604eb8fe1cf875cc34edb5acbfe5430cba",
+      "checkedAt": "2026-11-30T02:08:31.740Z",
       "resultCausality": {
         "R1": "錯卡已標示待核，午休競猜停止，原局未判勝負。",
         "R2": "無勝負討論由自願者續談，離開者保留休息，原局停止。",
@@ -103,14 +103,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G038",
+          "stateProfileId": "G024",
           "values": [
-            0,
             -1,
-            -2,
+            -1,
+            -1,
             1
           ],
-          "key": "0,-1,-2,1"
+          "key": "-1,-1,-1,1"
         },
         "R2": {
           "stateProfileId": "G029",
@@ -123,14 +123,14 @@
           "key": "-1,1,-2,0"
         },
         "R3": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G030",
           "values": [
-            1,
             -1,
+            1,
             -1,
             -1
           ],
-          "key": "1,-1,-1,-1"
+          "key": "-1,1,-1,-1"
         },
         "R4": {
           "stateProfileId": "G020",
@@ -151,14 +151,14 @@
         "R2:teacher_a:9-2": "同事接受自行選擇退出的安排",
         "R2:teacher_a:6-2": "同事不再因其他老師仍在猜而勉強跟從",
         "R3:teacher:11-2": "導師為私人試猜花掉一小段原定休息",
-        "R3:teacher_a:8-1": "同事認可導師敢用同一提示限制自試的教學態度",
         "R3:teacher_a:9-2": "同事配合一次限定提示且準時收局",
         "R4:teacher:11-2": "導師主動保留本次剩餘休息時間",
         "R4:teacher_a:9-2": "同事配合先停下並另日核查安排",
-        "R4:teacher_a:8-1": "同事肯定導師不拿錯卡硬判分數的專業態度"
+        "R3:teacher_a:11-2": "同事實際用剩餘午休出題、聽導師試猜並收局，時間餘裕略減；私人猜錯後的笑聲不是教學專業新肯定。",
+        "R4:teacher_a:11-2": "同事原不肯翻卡、想繼續解，這次收回續猜安排並收盒離開，保全原可能繼續耗掉的剩餘休息，餘裕小幅增加；不把公平收局當教學專業肯定。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B11獨立完整核讀一次、集中定向修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -171,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c0248f7750a5f45ef158b9264c1004dce79d333059187fdc7f38563c2959527b",
+    "draftSha256": "7dc868946cc2bb5937bc1ed60706ce604eb8fe1cf875cc34edb5acbfe5430cba",
     "seedAssignmentVersion": 1
   }
 }

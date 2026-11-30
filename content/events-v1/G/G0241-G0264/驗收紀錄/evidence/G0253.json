@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "280a469647741ce6f112185262c1b1abeb6f4bf47fdf5579555aa1d2191ca3dc",
+      "checkedAt": "2026-11-30T02:08:31.738Z",
       "resultCausality": {
         "R1": "完成自願短段對戲且保留學生自選角色，正式分角未核定。",
         "R2": "學生取得具體而非人身的試讀回饋，仍可自行決定修法。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G030",
           "values": [
-            1,
             -1,
+            1,
             -1,
             -1
           ],
-          "key": "1,-1,-1,-1"
+          "key": "-1,1,-1,-1"
         },
         "R2": {
           "stateProfileId": "G013",
@@ -147,19 +147,19 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "導師在試演中維持學生自主與正式分角界線",
         "R1:student_a:5-1": "學生因教師尊重台詞停頓而增加對教師履約信任",
-        "R1:student_a:4-3": "學生在試演後較不因他人反應感到受挫",
         "R2:teacher:1-4": "導師維護自願試演與不做人身評論的原則",
         "R2:student_a:5-1": "學生看到教師守住回饋界線而增添信任",
-        "R2:student_a:4-3": "學生因收到可操作的評論而降低受挫",
         "R3:teacher:1-4": "導師維持角色應由學生自主選擇的原則",
         "R3:student_a:5-1": "學生因自主角色選擇被支持而提高信任",
-        "R3:student_a:4-3": "學生因有第二個可試選項而減少挫折感",
         "R4:teacher:1-4": "導師執行學生平等自主參與試讀的原則",
         "R4:student_a:5-1": "學生看到自己的試讀機會未被他人代分而更信任",
-        "R4:student_a:4-3": "學生因出現角色競爭而略增當下挫折"
+        "R4:student_a:4-3": "發現另一人也想演反派後，學生仍要保留自主選擇、參與比較和協商的空間，自主需求可小幅增強；不是把緊張或角色競爭直接當挫折碼。",
+        "R1:student_a:9-2": "學生自願與導師試演，能當場指出被搶掉的停頓並在重來後完成段落，對具體試演安排的配合略增；不是因較少受挫而降低自主需求。",
+        "R2:student_a:9-2": "學生聽完針對節奏的回饋後自行在稿上做記號，願意進入具體回饋安排，配合度略增；仍可拒絕部分建議，不假稱自主需求減少。",
+        "R3:student_a:9-2": "學生自己再提出一個願試的角色、要求兩個保留，實際配合第二候選比較的安排，配合度略增；不是有第二選項便挫折降低或需求改變。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B11獨立完整核讀一次、集中定向修正及受影響結果複核"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "66d2f91a7800b3e324a4cc6d00f51bd0babe2896323b9dd82b8baeb3bb86632f",
+    "draftSha256": "280a469647741ce6f112185262c1b1abeb6f4bf47fdf5579555aa1d2191ca3dc",
     "seedAssignmentVersion": 1
   }
 }

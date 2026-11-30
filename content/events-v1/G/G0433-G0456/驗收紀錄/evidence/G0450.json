@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已尊重受影響者暫不接受當面道歉的意願，相關學生停止起鬨並承認自身喊話；後續個別處理仍待安排。",
+        "R2": "已完成一次限定範圍回談並確認相關學生近期行為；受影響者未被要求參加，是否完全停止傷害仍須留意。",
+        "R3": "相關學生已各自提出事實說明，導師開始逐人核對；說法仍有差異，未逕行整排處罰或提前結案。",
+        "R4": "已向全班重申合法稱呼方式，部分學生實際停止跟喊綽號；受影響者狀況仍按規定個別追蹤。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生在了解受影響者界線後停止衝動喊話並願意先釐清事實",
+        "R1:student_a:6-2": "學生沒有再跟著旁人起鬨喊綽號，轉為自行確認自己的行為",
+        "R1:teacher:1-2": "導師沒有因同儕起鬨立即衝動施罰，而依當事人意願處理",
+        "R2:student_a:1-2": "學生在回談中停下衝動辯解，改逐項說明已發生的喊話",
+        "R2:student_a:12-1": "導師已實際提供先聽取說明再處理的回談，學生要求改程序的程度略降",
+        "R2:teacher:2-3": "導師額外完成回談與個別追蹤，增加近期疲勞",
+        "R3:student_a:1-2": "學生改以書寫本人實際行為而非繼續跟人喊叫爭辯",
+        "R3:student_a:12-1": "學生看見導師依其要求先聽取個別說明，不再急於要求改查核流程",
+        "R3:teacher:2-3": "導師新增逐人核對紙條的工作，當次疲勞增加",
+        "R4:student_a:6-2": "學生不再跟隨多數人用綽號起鬨，主動表達改叫正式名字",
+        "R4:student_a:12-1": "學生看到導師說明後仍安排個別查核，原本對整排處罰程序的疑慮減少",
+        "R4:teacher:1-2": "導師克制以高聲壓制全班的衝動，改以清楚稱呼與個別程序處理"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5cd21b30dc80d06adf00b05b4b616f83b3ccbab8e091473fcbcbaa0068cb0362",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

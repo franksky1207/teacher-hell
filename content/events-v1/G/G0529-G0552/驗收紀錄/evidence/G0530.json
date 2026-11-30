@@ -166,12 +166,81 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自行確認願意參賽，未獲保勝承諾；先做一題熱身，排名尚未產生。",
+        "R2": "導師在私人空檔獨立試算未完成題目；學生自願寫出半題練習，參賽意願仍未決。",
+        "R3": "短談尚未約成，學生自願說明一項害怕的情境，參賽決定保留；教師維持正常回覆時段。",
+        "R4": "導師撤下自訂公開排名，改保留正常個別學習回饋；學生自主重看練習，正式評量未改。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "學生不再反覆檢視最壞名次而自主確認參賽，焦慮稍緩",
+        "R1:student_a:4-1": "學生主動挑一題熱身並保留上場動機",
+        "R1:student_a:5-2": "學生敢告訴導師自己對家長期待的壓力",
+        "R1:teacher:2-2": "教師確認學生自行決定，不必代為保勝，焦慮稍減",
+        "R1:teacher:4-1": "教師維持以本人選擇而非名次為核心的學習目標",
+        "R2:student_a:2-2": "學生看見老師也會卡題後開始練習，焦慮稍減",
+        "R2:student_a:4-1": "學生自主先完成半題",
+        "R2:student_a:5-2": "學生願意詢問教師親身卡題經驗",
+        "R2:teacher:4-1": "導師主動試陌生題並嘗試另一方向",
+        "R2:teacher:2-2": "導師試題尚未驗算完全，對自身解法感到不確定",
+        "R3:student_a:2-2": "學生說出恐懼的具體場景，焦慮獲得一些整理",
+        "R3:student_a:5-2": "學生向教師說出家庭期待的擔憂，親近增加",
+        "R3:student_a:4-1": "學生仍保留主動選擇是否參賽的學習目標",
+        "R3:teacher:2-2": "導師聽見學生仍害怕向家人解釋失敗，對如何安排支持有所擔憂",
+        "R3:teacher:4-1": "導師提出自願短談並維持有效的學習支持目標",
+        "R4:student_a:2-2": "名次不再公開讓學生較不怕被嘲笑",
+        "R4:student_a:4-1": "學生開始自行翻題找出能練的一題",
+        "R4:student_a:5-2": "學生敢直接詢問家長如何取得個別回饋",
+        "R4:teacher:2-2": "導師撤下不必要的公開名次，對學生受比較的擔憂降低",
+        "R4:teacher:4-1": "導師維持個別學習回饋，投入改善教學的動機"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +253,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "90103b93a2ffa9f520fd3b084c367139a6c9cfe413f6a8965556981c48215179",
+    "draftSha256": "fe1cd4c6f4e720e6922f491dcf8adbb86b4e73d7851c2b536937df5088477915",
     "seedAssignmentVersion": 1
   }
 }

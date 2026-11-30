@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "課堂已回到原題目的教學與核對；辱罵後的個人感受談話另約，尚未進行。",
+        "R2": "導師在下一節已實際改用不同提問方式，學生參與原題；先前失言仍須面對。",
+        "R3": "學生已用自己的語句解釋並修正一道推理步驟；教師收回人格化評語，未聲稱整題完全正確。",
+        "R4": "導師已以書面方式核對並回覆草稿，學生未被強迫當眾重講；雙方關係尚未完全修復。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "學生回到原題目並沒有再以怒氣中斷課程",
+        "R1:student_a:5-2": "傷人的評語未完全修復，學生仍不願立刻親近教師",
+        "R1:teacher:3-2": "導師判斷當下先完成原課程、另談受傷感受",
+        "R2:student_a:8-1": "學生實際感受教師改用不同提問方式仍引導思考",
+        "R2:student_a:2-1": "學生聽見教師承認換教法無法抵銷失言，怒氣稍緩",
+        "R2:teacher:3-2": "導師嘗試並觀察新提問節奏而非沿用固定問句",
+        "R3:student_a:3-2": "學生自己檢驗推理漏洞並補足理由，判斷能力增加",
+        "R3:student_a:2-1": "教師撤回人格化羞辱後學生能回到論證而非怒氣",
+        "R3:teacher:3-2": "導師逐步核對學生推理而非以模仿口吻斷定能力",
+        "R4:student_a:3-2": "學生在書面上分出自己確定與待補證的推理",
+        "R4:student_a:2-1": "避免被當眾模仿盤問讓學生比較能平靜讀批語",
+        "R4:teacher:3-2": "導師以書面核對步驟並指出成立與待補證部分"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

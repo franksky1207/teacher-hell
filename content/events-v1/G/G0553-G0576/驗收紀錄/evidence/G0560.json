@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "33d3443372fc9f3ae1a0664e9161d24fa7ceffd2a310a18c1db1a81874a5aa49",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師自行固定短時間研究棋譜，未要求同事補局；原未完成棋局不計勝負。",
+        "R2": "同事自願同意非即時私人線上新局，雙方自行設定回覆時段；舊局仍未完成。",
+        "R3": "當月私人棋約由導師取消，非棋局日常交流仍自願進行；雙方不追計取消勝負。",
+        "R4": "雙方同意並完成短時間共同殘局研究，未計勝負或承諾固定新棋約。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-3": "同事見導師坦然承認好勝但不強迫補局，更敬重其不轉嫁個人意願的態度",
+        "R1:teacher_a:10-4": "同事表示願在各自有空時交流棋局變化，合作彈性略增，未承諾固定補局",
+        "R1:teacher:7-4": "導師將不穩定的追約空檔改成自己每週可掌握的短研究時間，私人作息穩定性提高",
+        "R2:teacher_a:6-3": "同事主動接受並設定線上新局的交流方式，社交參與意願提高",
+        "R2:teacher_a:10-4": "同事願意與導師協調非即時棋局且自行設通知界線，合作度提高",
+        "R2:teacher:6-3": "導師主動發起雙方可拒絕的線上棋局，私人社交主動性增加",
+        "R3:teacher_a:7-4": "同事不再需反覆配合不穩定棋約，個人午休節奏較可預期",
+        "R3:teacher_a:5-3": "同事理解導師取消約棋是不強迫彼此配合而非責怪，更敬重坦白說明界線",
+        "R3:teacher:7-4": "導師取消自己反覆需要臨時調整的私人棋約，午休時間安排恢復穩定",
+        "R4:teacher_a:10-4": "同事同意共同研究並輪流提出走法，合作意願及實際協調增加",
+        "R4:teacher_a:6-3": "同事主動說下次願帶另一局面，私人社交交流更主動",
+        "R4:teacher:6-3": "導師先提出不計輸贏的共同研究並參與交流，社交主動性提升"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "732d3b9e39937e18216187eaf15737a145d54c05f6eb26afe33eae2f5082d964",
+    "draftSha256": "33d3443372fc9f3ae1a0664e9161d24fa7ceffd2a310a18c1db1a81874a5aa49",
     "seedAssignmentVersion": 1
   }
 }

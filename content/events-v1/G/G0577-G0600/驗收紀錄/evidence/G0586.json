@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "2a95fcc114b05185592f65949b7a6bcb882b3ab15d42e7f2ef450ba8249ef9f1",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師停止對學生加派任務並進行自願徵詢；學生只留原合宜分工，其餘未預設有人承接。",
+        "R2": "教師提出小件歸還排程詢問且未核准；學生停止擅自追加搬運並遵守現行安全保管。",
+        "R3": "教師以自有文字完成並提供有限謝卡；學生不再被追加工作，必要分工照原規。",
+        "R4": "導師親自完成本日名單核對；學生從當次額外工作退出，回座休息。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-1": "學生實際減少由自己承擔的額外工作負荷",
+        "R1:student_a:4-4": "學生不再為取得老師肯定而答應全部工作",
+        "R1:teacher:11-1": "教師親自接回確認未有人承接部分的班務責任",
+        "R2:student_a:9-4": "學生理解並落實小件安全保管與移動限制",
+        "R2:student_a:4-4": "學生不再依老師想法自動加接未授權工作",
+        "R2:teacher:9-4": "教師實際維持本次安全保管並查詢合法排程",
+        "R3:student_a:4-4": "學生理解肯定不以繼續包辦為條件",
+        "R3:student_a:11-1": "學生本次停止承接三項額外工作，負荷下降",
+        "R3:teacher:11-1": "教師親自接回並確認原由學生包辦的工作安排",
+        "R4:student_a:11-1": "學生不再負責本日名單核對，實際減輕工作",
+        "R4:student_a:4-4": "學生不再靠繼續包辦換取教師認可",
+        "R4:teacher:11-1": "教師實際接下並完成本日名單核對負擔"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c7c7c494a42d3eb160b9177422065c351c66f683d86632ec591b2593f9533970",
+    "draftSha256": "2a95fcc114b05185592f65949b7a6bcb882b3ab15d42e7f2ef450ba8249ef9f1",
     "seedAssignmentVersion": 1
   }
 }

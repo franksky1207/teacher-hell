@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "必要問答改由教師及合適任課窗口承接，學生取得可用自習時間，導師新增協調工作。",
+        "R2": "導師已板書提示並制止圍問，學生取得未被打擾的自習時間；教師需持續照看提問。",
+        "R3": "輪替改為自願且可拒絕，當事學生本次退出並保留自己的自習時間。",
+        "R4": "合規短分享設為自願且可退出，本次無人被指定；學生保有原自習時段。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-2": "不再當固定解題台，學生在校內短時段可自行安排的時間增加",
+        "R1:student_a:6-1": "同學改找教師及任課窗口，對該生解題行動的依賴影響程度小降",
+        "R1:teacher:11-2": "導師實際接題及轉介增加可自行運用時間的耗用",
+        "R2:student_a:11-2": "原被同學占用的自習時間實際歸還本人，時間餘裕增加",
+        "R2:student_a:9-1": "學生看到安靜自習規範在提問時仍被遵守，接受度增加",
+        "R2:teacher:11-2": "教師親自拆題與後續查看，使本段可自由安排的時間減少",
+        "R3:student_a:11-2": "學生拒絕輪替後原本要被占用的自習時間得以保留",
+        "R3:student_a:6-1": "分享由其他自願者承接，原主角在該組解題活動的實際帶動程度下降",
+        "R3:teacher:11-2": "導師需逐一確認輪替意願並安排清楚，時間餘裕下降",
+        "R4:student_a:11-2": "學生未被排成固定分享者，當前自習時間不再受占用",
+        "R4:student_a:9-1": "學生認可自習安靜與自願分享有區分的規範，對規範接受度增加",
+        "R4:teacher:11-2": "導師仍需安排可用時段與必要提問窗口，未來協調時間餘裕小降"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師未傳出拉人站台的私人訊息；雙方於適當範圍談話，原交流內容仍須正式核實。",
+        "R2": "已由主持者核對原交流紀錄並在相同範圍補正不當表述；同事仍保留對選例理由的質疑。",
+        "R3": "導師已提供選例理由並依同事回覆補充觀察限制；原公開評價的必要更正仍須留存。",
+        "R4": "公開不當評價已先按原範圍補正，教學討論另於工作時間進行，雙方仍有專業分歧。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-1": "同事不再面對更多旁聽者，激烈怒氣略減",
+        "R1:teacher_a:12-4": "導師未擴散爭議，同事對公開說法的即時追問有所緩和",
+        "R1:teacher:1-2": "導師停止衝動傳訊找人站台的行動",
+        "R2:teacher_a:12-4": "原錯誤公開評價已有可追溯的正式補正，同事不必僅靠口頭追問",
+        "R2:teacher_a:2-1": "同事聽到更正且旁聽者離開，怒意略緩",
+        "R2:teacher:3-1": "導師依實際主持紀錄提出正確說明",
+        "R3:teacher_a:2-1": "雙方改為書面核對具體教學步驟，原當面怒氣稍緩",
+        "R3:teacher_a:12-4": "同事取得選例依據及導師對觀察限制的答覆",
+        "R3:teacher:3-1": "導師實際完成書面說明並接收補充資訊",
+        "R4:teacher_a:12-4": "導師先處理公開評價影響，同事的即時問責需求得到回應",
+        "R4:teacher_a:2-1": "同事不再被迫在門口吵教案，激烈怒氣略緩",
+        "R4:teacher:3-1": "導師分開處理評價補正與教學交流並實際完成溝通"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "eb06958119bdef558636dae1e4cbb6a6d1a9b025381185cb85271def546106ad",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

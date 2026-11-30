@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "2d21e317d46cfdd649dda757f8f17943d5f1d7542b33dfed840c57976a685eef",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "b809c3ca535f2d20217d437a9e82d3ffd5cedb87e11aaf0ece431245f80c2752",
+      "checkedAt": "2026-11-30T15:52:40.486Z",
       "resultCausality": {
         "R1": "家庭可自選練法，學校未全面採用；家長改聚焦孩子已完成的單題進步。",
         "R2": "導師私人完成另一題嘗試及替代畫法，未採用全科新教法；家長縮小要求。",
@@ -104,34 +104,34 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G030",
+          "stateProfileId": "G025",
           "values": [
             -1,
-            1,
             -1,
+            1,
             -1
           ],
-          "key": "-1,1,-1,-1"
+          "key": "-1,-1,1,-1"
         },
         "R2": {
-          "stateProfileId": "G013",
+          "stateProfileId": "G014",
           "values": [
             -2,
             1,
-            -1,
-            0
+            0,
+            -1
           ],
-          "key": "-2,1,-1,0"
+          "key": "-2,1,0,-1"
         },
         "R3": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G006",
           "values": [
+            -2,
             -1,
-            -1,
-            -1,
-            1
+            1,
+            0
           ],
-          "key": "-1,-1,-1,1"
+          "key": "-2,-1,1,0"
         },
         "R4": {
           "stateProfileId": "G028",
@@ -150,16 +150,16 @@
         "R1:teacher:2-4": "導師看見孩子確實獨立作答的前後差異，自己真心感到高興",
         "R2:guardian_a:10-3": "家長願意把全面採用要求縮小為家庭自選一題練習，協商彈性增加",
         "R2:guardian_a:12-3": "家長不再堅持介入所有科目的教學安排，決策干預降低",
-        "R2:teacher:3-4": "導師自行嘗試另一題並畫出不同的解題示意，創意表達增加",
-        "R3:guardian_a:2-4": "家長再次確認孩子已完成的獨立作答成果，喜悅上升",
+        "R2:teacher:3-4": "導師本人發現換題後舊解法不順，改畫另一種示意並重試，依試作結果調整方法，學習適應提高；3-4不是單指創意",
         "R3:guardian_a:10-3": "家長從要求立刻全科改用轉為願先聽孩子意見，協商彈性提高",
         "R3:teacher:2-4": "導師看見孩子有證據的單題進步，自己確實為其學習成果高興",
         "R4:guardian_a:10-3": "家長願意先觀察孩子而非要求立刻全面更換，協商彈性增加",
         "R4:guardian_a:12-3": "家長收回介入全科教學的要求，決策干預降低",
-        "R4:teacher:3-4": "導師聽見孩子用新記號表達推理，自己也提出不同表示的連結，當次創意表達增加"
+        "R3:guardian_a:12-3": "家長在知道不同學科需專業判斷後收起試作，放下立即全科改用的要求，介入導師教學決策的程度下降；不重複計開場已有的喜悅",
+        "R4:teacher:2-4": "導師聽到孩子親自說明獨立解題過程，自己忍不住笑著肯定這個想法，當下愉悅微增；不把學生的新記號或正文未發生的教師新連結算作教師學習適應"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B24依正式SOP及暫行V3獨立完整核讀24篇96R一次、逐人本人因果與58庫審查，集中定向修正且只複核受影響R；原CLI、Stage2測試與工程檢查已通過"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2d21e317d46cfdd649dda757f8f17943d5f1d7542b33dfed840c57976a685eef",
+    "draftSha256": "b809c3ca535f2d20217d437a9e82d3ffd5cedb87e11aaf0ece431245f80c2752",
     "seedAssignmentVersion": 1
   }
 }

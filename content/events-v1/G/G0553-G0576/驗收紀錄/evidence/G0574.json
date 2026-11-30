@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "a20dcc83eb613a03ffd4963cbb64540b60cde01927ee17c575cfcb2d17191229",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "d795d22271dfb0c283ee509ab83b8acfa0b0e33c12e2a09471edd1eb908b6b4b",
+      "checkedAt": "2026-11-30T15:52:40.488Z",
       "resultCausality": {
         "R1": "導師私下分享本人舊稱呼並完成必要更正；學生自行在群組重申正式稱呼並追問教師失當。",
         "R2": "學生自願完成紙上虛構判讀練習且更正原群訊息，未實際散布假消息。",
@@ -178,14 +178,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G028",
+          "stateProfileId": "G027",
           "values": [
             -1,
             0,
-            1,
-            -2
+            -2,
+            1
           ],
-          "key": "-1,0,1,-2"
+          "key": "-1,0,-2,1"
         },
         "R2": {
           "stateProfileId": "G013",
@@ -220,20 +220,20 @@
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:8-4": "學生主動在班群補傳正式稱呼，資訊傳達朝正確內容改善",
-        "R1:student_a:12-4": "學生持續要求導師解釋為何跟著喊不當稱呼，問責要求更明確",
-        "R1:teacher:2-4": "導師說出自己的舊糗事後確實笑了，私人交流使本人愉悅感增加",
         "R2:student_a:8-4": "學生自行標示虛構內容及更正原群訊息，資訊傳達主動性提高",
-        "R2:student_a:12-4": "學生明確要求教師與自己都應說明使用錯誤稱呼的責任，問責意識增加",
         "R2:teacher:8-4": "導師實際向班上主動說明練習與真人事件的界線，並更正不當資訊，傳達主動性提升",
         "R3:student_a:8-4": "學生實際撤回舊訊息並更正稱呼，資訊傳達更負責",
-        "R3:student_a:12-4": "學生指出教師照喊綽號也須負責的問題仍未消失，問責要求更明確",
         "R3:teacher:8-4": "導師主動說明即使換字仍可能指認真人的資訊風險，清楚傳達限制",
         "R4:student_a:8-4": "學生自行對同組及班群更正不當稱呼，傳達主動性提升",
-        "R4:student_a:12-4": "學生要求教師就先前公開照喊提出說明，問責要求增加",
-        "R4:teacher:8-4": "導師在班務巡看時再次主動交代自己的用詞責任，資訊傳達更充分"
+        "R4:teacher:8-4": "導師在班務巡看時再次主動交代自己的用詞責任，資訊傳達更充分",
+        "R1:student_a:6-2": "學生在群組自行補上正式稱呼，不再只因群體喊得熱鬧便跟著叫，當次從眾傾向下降；追問教師不表示問責在開場後必然再上升",
+        "R2:student_a:6-2": "學生自願在紙上辨識人人似乎同意的假象，並自行在群組更正，對群體使用綽號的盲從下降；未虛構正文沒有的新問責發言",
+        "R3:student_a:6-2": "學生自己判斷換一個字仍會指認同學，改寫完全虛構台詞並更正群訊息，不再跟隨原群體玩法，從眾下降",
+        "R4:student_a:6-2": "學生在同組與班群自行說明停止原稱呼，沒有再隨大家起鬨，從眾傾向下降；不以延續原追問就重算問責上升",
+        "R1:teacher:8-4": "導師本人向學生照實承認使用稱呼失當，接續必要資訊更正並回應追問，主動傳達自己的用語責任；私人分享沒有明寫發笑，不據此加教師愉悅"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B24依正式SOP及暫行V3獨立完整核讀24篇96R一次、逐人本人因果與58庫審查，集中定向修正且只複核受影響R；原CLI、Stage2測試與工程檢查已通過"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a20dcc83eb613a03ffd4963cbb64540b60cde01927ee17c575cfcb2d17191229",
+    "draftSha256": "d795d22271dfb0c283ee509ab83b8acfa0b0e33c12e2a09471edd1eb908b6b4b",
     "seedAssignmentVersion": 1
   }
 }

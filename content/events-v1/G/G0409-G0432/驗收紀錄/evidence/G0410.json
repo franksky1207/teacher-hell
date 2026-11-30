@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已將購食困難交由正式值勤窗口處理，學生離開運貨動線，未形成擅自離校或開放側門的承諾。",
+        "R2": "負責單位確實收到開放時間的反映，但班表尚未變動；學生不再把個人經驗當成已核准的入口規則。",
+        "R3": "學生已向原兩位同行者及原群組收回未核實入口說法，三人撤出運貨路線；購食問題未被假裝解決。",
+        "R4": "在安全入口有限等待後改採既有合法替代方式；老師實際投入陪同時間，未進入側門或承諾店家會開門。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生承認先前未詢問入口規定並撤回判斷",
+        "R1:student_a:9-4": "學生撤離運貨動線並遵守安全入口",
+        "R1:teacher:9-4": "導師先把學生帶離貨車倒退路線",
+        "R1:teacher:8-3": "導師只轉達值勤窗口已確認的合法購食方式",
+        "R2:student_a:8-3": "學生承認不能以單次經驗當每日開放規則",
+        "R2:student_a:9-4": "學生不再引導同學進入送貨通道",
+        "R2:teacher:8-3": "導師明確區分窗口已收到反映與尚未調整的班表",
+        "R2:teacher:9-4": "導師未為趕開門而破壞側門安全安排",
+        "R3:student_a:8-3": "學生當面收回沒有查證的側門消息",
+        "R3:student_a:9-4": "學生撤回同行者並離開卸貨危險區",
+        "R3:teacher:9-4": "導師落實引導學生改走正常通道",
+        "R3:teacher:6-3": "導師主動召集原同行者讓誤傳在原範圍得到澄清",
+        "R4:student_a:8-3": "學生從實際等候結果修正把猜測當規則的傾向",
+        "R4:student_a:9-4": "學生忍住繞走側門並依時間撤離",
+        "R4:teacher:9-4": "導師在正常入口陪同並於時限到達後安全改道",
+        "R4:teacher:6-3": "導師實際主動陪同學生在合規入口有限等候"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

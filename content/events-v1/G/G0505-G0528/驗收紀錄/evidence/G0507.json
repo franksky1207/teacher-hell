@@ -167,12 +167,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生在原期限內交出部分完成的黑白稿；導師依原目標記錄完成範圍，未另加時間。",
+        "R2": "導師完成一次私人舊筆試寫並確認斷水；學生改用普通筆接續原練習，未借用私人用品。",
+        "R3": "全班完成短媒材測試並各自選擇工具；學生自行分享試測發現，原練習時間未延長。",
+        "R4": "學生試用校內現有紙材並自行混合媒材完成部分排版；教師說清資源範圍與期限，未承諾效果。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "學生不再與嘲笑者爭吵，轉向動手畫圖，當次憤怒稍緩",
+        "R1:student_a:3-3": "學生在剩餘時間實際完成輪廓與標示並交稿",
+        "R1:teacher:3-3": "導師按原目標完成黑白稿的實際評定",
+        "R1:teacher:8-4": "導師明確向全班傳達本次評定的是練習目標而非畫筆價位",
+        "R2:student_a:2-1": "學生看見教師舊筆也出問題後不再把失敗視為受辱，停止抱怨",
+        "R2:student_a:3-3": "學生實際翻出普通筆接著完成原練習",
+        "R2:teacher:3-3": "導師已用自有舊筆完成私人試寫並確認失效情況",
+        "R2:teacher:8-4": "導師主動向學生說明自己的試寫結果與限制",
+        "R3:student_a:3-3": "學生親自測試媒材並作出可用工具選擇",
+        "R3:student_a:8-4": "學生主動向同學說明哪種紙面與筆跡搭配有效",
+        "R3:teacher:3-3": "導師實際安排並完成有限短測，隨後回到原練習",
+        "R3:teacher:8-4": "導師明確宣布測試範圍與恢復練習的時間",
+        "R4:student_a:3-3": "學生試畫後實際重排版面並完成部分作品",
+        "R4:student_a:7-3": "學生取得並實際使用可用的現成紙材，改善本次創作資源",
+        "R4:teacher:3-3": "導師提供適用紙材並按原時限完成實際交件記錄",
+        "R4:teacher:8-4": "導師明確告知紙張可用數量與不保證效果的限制"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +250,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e1f5e5ec80a08bbe145ae5623b8c16ade53b1d393d7c88bf0ef877ff292ca2da",
+    "draftSha256": "ac672d9e723ee25eeba9b03b8758fa40479e0930f9be12a22e144893d12adb7d",
     "seedAssignmentVersion": 1
   }
 }

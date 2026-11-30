@@ -165,12 +165,73 @@
       "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師已試寫原非必要套表並停止本次重複抄寫要求；學生仍需釐清實際行為，未被要求新增作業。",
+        "R2": "學生已補充自己確知的關鍵事實，未知部分保留待查；不再以重複抄寫取代事實釐清。",
+        "R3": "學生已提出並安全試行一項具體替代動作；既有事件的補救與當事人意願仍需另外確認。",
+        "R4": "已確認受影響者暫不願當面協商並先處理物品狀況；補救尚未完成，導師需續行必要追蹤。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-2": "學生得知導師自己也試寫並承認套表空泛，願意再留在對話中",
+        "R1:student_a:12-1": "導師已停止本次十遍重抄，學生對修改該重抄流程的要求減少",
+        "R1:teacher:3-4": "導師親自試用原套表發現問題並改變處理方式",
+        "R2:student_a:2-1": "學生從激動推回反省紙轉為補寫可確認事實，怒意稍緩",
+        "R2:student_a:5-2": "導師保留學生真正描述的內容，學生願意繼續說明而非拒談",
+        "R2:teacher:3-4": "導師改採逐項核實與保留未知資料的處理方式",
+        "R3:student_a:3-4": "學生依實際試作結果修正並說清可替代原行為的動作",
+        "R3:student_a:12-1": "學生不再集中要求修改抄十次程序，而把焦點移至具體可做的行動",
+        "R3:teacher:3-4": "導師改以安全試作和具體動作取代反覆抄寫的處理方式",
+        "R4:student_a:2-1": "學生聽到不能立即完成道歉結案，明確表現不耐與怒意",
+        "R4:student_a:12-1": "學生再次要求改變等待及補救處理的進行方式",
+        "R4:teacher:3-4": "導師改採先尊重受影響者意願與實際損失的程序，而非只收反省紙"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a41ba6ee65a4a225ae850dd68a3f36fd2fefe5eafc4a2bc1241c552fd0c64d71",
+    "draftSha256": null,
     "seedAssignmentVersion": 1
   }
 }

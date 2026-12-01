@@ -94,12 +94,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "134a5557548f00a21b3878969cb246f67f28fabe4666fa4407a71dbad633fc4a",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已提出限借閱空檔的自願推薦方式，未免紙本或要求學生公開私人心得。",
+        "R2": "已提出閱讀雙軌調整申請，未核准或停止原紙本繳交。",
+        "R3": "正式閱讀單繳交維持，未新增非必要聊書活動。",
+        "R4": "提出本人正常借閱需求及自願口頭推薦安排，尚未取得書或學生參與。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師保留原正式閱讀責任，守原則提高。",
+        "R1:staff_a:2-4": "館員看到有合法交流可能，愉悅增加。",
+        "R1:staff_a:5-1": "教師尊重館員推廣意圖，館員對教師信任提高。",
+        "R1:staff_a:12-1": "館員暫不再要求立即廢除全部紙本，改變要求下降。",
+        "R2:teacher:1-4": "教師先保持原必交規定，守原則提高。",
+        "R2:staff_a:2-4": "館員看見方案已送出，愉悅增加。",
+        "R2:staff_a:5-1": "館員相信教師會如實反映，信任增加。",
+        "R2:staff_a:12-1": "館員仍希望日後改變正式閱讀方式，改變要求提高。",
+        "R3:teacher:1-4": "教師按原權責維持必要繳交，守原則提高。",
+        "R3:staff_a:2-4": "館員期待落空，愉悅下降。",
+        "R3:staff_a:5-1": "館員覺得教師未能接住推廣心意，信任略降。",
+        "R3:staff_a:12-1": "館員仍希望改變閱讀制度，改變要求上升。",
+        "R4:teacher:2-4": "教師對分享自身閱讀興趣感到愉快，愉悅增加。",
+        "R4:staff_a:2-4": "館員看到有自然分享可能，愉悅增加。",
+        "R4:staff_a:5-1": "館員感到教師認真聽自己的想法，信任提高。",
+        "R4:staff_a:12-1": "館員接受不立即廢除原紙本規定，改變要求下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "77014f408d769a7ec2bdbb26eaeb545183fffd72934ddbe9186973dd180d3b04",
+    "draftSha256": "134a5557548f00a21b3878969cb246f67f28fabe4666fa4407a71dbad633fc4a",
     "seedAssignmentVersion": 1
   }
 }

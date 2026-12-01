@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "ae3e5fc7bc8593a2d95da98b13d1c284eb8e9fc38c8291d4a0e8bbf8b528fd31",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "各組提出有限合法意願，未完成正式座位及才藝安排；股長停止逐人求情。",
+        "R2": "提出公開公平抽籤方案並核對必要調整，未執行抽選；股長停止為私人偏好暗留位置。",
+        "R3": "部分超額組員自願調整，整體方案仍待完成；股長不再自行承諾不合法分組。",
+        "R4": "未定才藝短段停止，原必要班會完成；股長撤回不可能的個別承諾。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "教師親自整合組別意願，班務參與增加。",
+        "R1:student_a:4-4": "股長看見沒有每個人都能得到喜歡的位置，對討好認同的依賴略減。",
+        "R1:student_a:10-3": "股長不再替每一組私下作出無法履行的讓步。",
+        "R2:teacher:9-3": "教師親自準備合法抽籤方案，實際班務參與提高。",
+        "R2:student_a:4-4": "股長不再依個別同學稱讚來決定承諾。",
+        "R2:student_a:10-3": "股長停止私下保留位置的過度退讓協商。",
+        "R3:teacher:9-3": "教師新增查核局部重組的班務工作。",
+        "R3:student_a:6-4": "股長首次直接面對同學對人數限制的不滿，而非一味迴避衝突。",
+        "R3:student_a:10-3": "股長明確拒絕替未同意組別擅做讓步。",
+        "R4:teacher:4-1": "教師期待的才藝成果短段取消，成就期待下降。",
+        "R4:student_a:4-4": "股長接受不能以滿足人人要求換取全體喜愛。",
+        "R4:student_a:10-3": "股長收回先前超出實際可行範圍的承諾。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "967418a3463e4c8ac6cce8253091192996cd62460c25e28dd2c3f0b52406d607",
+    "draftSha256": "ae3e5fc7bc8593a2d95da98b13d1c284eb8e9fc38c8291d4a0e8bbf8b528fd31",
     "seedAssignmentVersion": 1
   }
 }

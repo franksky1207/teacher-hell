@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師使用自有正確帽位圖；學生另記安全差異、未公開原肖像。",
+        "R2": "導師同意使用本人肖像但作者未接新作；車主提出安全帽位提醒。",
+        "R3": "車主拒絕公開肖像；作者留個人筆記，未取得雙方展示授權。",
+        "R4": "作者拒絕直接改原件，自行另畫無臉草稿；正式展示未核可。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師重新具體講清安全帽帶位置，而非使用具辨識性的漫畫，安全意識增強。",
+        "R1:student_a:8-4": "學生向同組新指出原畫與正確帽帶間的差異，訊息主動告知增加。",
+        "R1:student_a:10-4": "學生主動與同組商量用不涉及車主肖像的圖核對，協調合作增加。",
+        "R2:teacher:8-4": "教師向全組明確告知自己的肖像同意僅為可拒絕邀請，非已完成畫作，訊息表達增加。",
+        "R2:student_a:8-4": "學生新向同組轉達作者未接受下一張邀約，避免把玩笑當成指派，訊息傳達增加。",
+        "R2:student_a:9-4": "學生再次查覺新肖像也須保持正確帽位示意，不因換人便忽略安全限制。",
+        "R3:teacher:8-4": "教師親自分別確認兩名權利人的意願，並清楚告知不得公開的範圍，資訊傳達增加。",
+        "R3:student_a:8-4": "學生主動向同組說明不展示車主肖像的新限制，訊息告知增加。",
+        "R3:student_a:10-4": "學生與同組重新商量安全說明要點而不強推原畫，協調合作增加。",
+        "R4:teacher:9-4": "教師維持不擅自剪改學生原件且改用非辨識的安全示意，安全判斷提高。",
+        "R4:student_a:9-4": "學生主動將帽帶比例畫成無臉草稿，再次核對靜態安全位置，安全意識增強。",
+        "R4:student_a:10-4": "學生就自有新草稿與同組核對比例，具體合作增加，但未承諾公開。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "04a6818fe67e1f39e367dd115da4c14f3048270dceb742d8e34a6669d4b4400a",
+    "draftSha256": "3a157d561c909f208df858e6b69dd9c4ac17ce02c5a6f75d1caebe71fcd17a19",
     "seedAssignmentVersion": 1
   }
 }

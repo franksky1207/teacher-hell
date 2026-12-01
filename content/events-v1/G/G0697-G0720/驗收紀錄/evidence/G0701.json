@@ -310,12 +310,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生停止自任疏散帶隊，承辦邀請尚待答覆。",
+        "R2": "學生實際比對訊息來源並撤回自己的傳言；無新演練。",
+        "R3": "學生停止集體警戒號召並回到安全位置，手機規定未改。",
+        "R4": "學生在虛構示例補上辨識提醒，未公開傳言來源。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師僅透過正式校安承辦詢問而非自行演練，安全辨識提升",
+        "R1:student_a:8-3": "學生重新分辨傳聞與正式承辦權責，資訊判讀改善",
+        "R1:student_a:9-4": "學生主動不再指揮演練並恢復通道外活動，安全意識加強",
+        "R2:teacher:8-3": "教師以正式來源逐字核對，資訊判斷落實",
+        "R2:student_a:8-3": "學生發現截圖漏字並主動承認，來源辨識能力提高",
+        "R2:student_a:6-1": "學生撤回原先號召集體移動的帶頭指令，本次群體帶動下降",
+        "R3:teacher:9-4": "教師重新劃定通道外安全活動範圍，安全意識具體落實",
+        "R3:student_a:6-1": "學生撤除本次半班集體號召的影響，群體帶動下降",
+        "R3:student_a:9-4": "學生自行離開出口附近並要求同伴不堵路，安全意識提高",
+        "R4:teacher:8-3": "教師用中性示例區分傳聞與公告，資訊辨識判斷改善",
+        "R4:student_a:8-3": "學生辨認缺少年份與正式來源的問題，資訊辨識提高",
+        "R4:student_a:9-4": "學生將不依未核實消息改動疏散安排寫成新提醒，安全考量加強"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -328,7 +389,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c607fcc38cc7238cdbb9f8673a89d8e5b857abbd384b02830aa2df9e02fe97a1",
+    "draftSha256": "38a770653c1f7d03d62a47f611feb1fbcb7b090fb549c33ff6cd80472e4bb5d4",
     "seedAssignmentVersion": 1
   }
 }

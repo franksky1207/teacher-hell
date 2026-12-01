@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "a11e79a5356e571a7bdfe63c324688271682cf6d4b31176d25261e6eecb43b26",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出等值安全清潔分工，尚待班務確認，採購沒有核准。",
+        "R2": "已詢問既有庫存與合法調撥方式，未獲備品或採購核准。",
+        "R3": "教師承接有限進度聯繫及定時回覆，尚未取得物品；學生不再每日跑窗口。",
+        "R4": "正式更換需求已提出，尚未核准、訂購或交付；安全備援照常。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "教師把安全分工與採購決策分開處理，判斷提高。",
+        "R1:student_a:9-1": "學生接受先按安全工作進行的原規範，規範接受提高。",
+        "R1:student_a:10-2": "學生同意先看正式回覆，不再逐節催新貨，督促下降。",
+        "R1:student_a:3-2": "學生理解連署受理不代表採購核准，判斷提高。",
+        "R2:teacher:3-2": "教師區分庫存資訊與可用物品，判斷提高。",
+        "R2:student_a:10-2": "學生仍反覆詢問能否明天領用，進度督促增加。",
+        "R2:student_a:9-1": "學生接受必須由總務核准，規範接受提高。",
+        "R2:student_a:2-4": "學生對可能取得備品感到開心，愉悅增加。",
+        "R3:teacher:3-2": "教師明確界定正式追件與未核准狀態，判斷更周全。",
+        "R3:student_a:10-2": "學生同意改由導師定時回覆，督促下降。",
+        "R3:student_a:9-1": "學生仍按連署提案程序追蹤，規範接受提高。",
+        "R3:student_a:2-4": "學生不必每日催件，情緒較愉快。",
+        "R4:teacher:3-2": "教師將損壞事實送入正確權責流程，判斷提高。",
+        "R4:student_a:9-1": "學生理解並配合連署受理與正式採購分開，規範接受提高。",
+        "R4:student_a:10-2": "學生知道實際進度，不再每日追問，督促下降。",
+        "R4:student_a:2-4": "學生見需求正式提出而感到欣慰，愉悅提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "531422ae7cc33e60bc0432b430073bf7cbc9b461267c0effa7347f83a6378e6d",
+    "draftSha256": "a11e79a5356e571a7bdfe63c324688271682cf6d4b31176d25261e6eecb43b26",
     "seedAssignmentVersion": 1
   }
 }

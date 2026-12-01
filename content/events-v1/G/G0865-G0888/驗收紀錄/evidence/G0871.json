@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "18006f69dce3f88413ad0932976c3be6cb4fb8f3008a006a3f80ee1faea32257",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師已向承辦提出三項差異查詢，收到受理訊息但未取得成本結論；家長未報名或得到減免。",
+        "R2": "已查到既有公開替代活動資訊，但沒有任何轉換資格或減價核定；家長自行保留報名決定。",
+        "R3": "導師提供可公開正式明細並釐清非定價者身分；家長自行向承辦詢問費用名稱差異，無價格核定或退費。",
+        "R4": "教師提供原本可用的免費學習資訊而未創設報名替代資格；家長保留正式問責及報名自主決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "教師與家長把抱怨整理為三項可查證問題，完成實際正式溝通",
+        "R1:guardian_a:6-3": "家長主動提供兩項具體疑問配合查核，溝通更精準",
+        "R1:guardian_a:12-4": "家長將價格疑問正式轉成三項要求釐清的問題，問責更具體",
+        "R2:teacher:6-3": "教師把活動目的和資格限制分開說明，完成具體溝通",
+        "R2:guardian_a:12-4": "家長停止要求導師當場說明替代折扣，改向正式窗口查詢",
+        "R2:guardian_a:6-3": "家長將原本情緒性的漲價抱怨收斂成方案資格的明確提問",
+        "R3:teacher:6-3": "教師向家長清楚區分公開資訊與未確認的成本推論",
+        "R3:guardian_a:12-4": "家長親自整理明細差異並提出正式費用問責",
+        "R3:guardian_a:8-1": "家長明言教師沒有代承諾而仍信任其教學專業，肯定更加具體",
+        "R4:teacher:6-3": "教師把免費練習與自費活動的不同目的說明清楚",
+        "R4:guardian_a:12-4": "家長撤回要求導師替活動保證價值的問責部分，改留正式定價問題",
+        "R4:guardian_a:8-1": "家長對教師不硬推銷而仍提供學習協助表示具體肯定"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "dd0a59d9f2f9656866fce884295e0b493c74c27b4d02264d3177bb6b71a426a1",
+    "draftSha256": "18006f69dce3f88413ad0932976c3be6cb4fb8f3008a006a3f80ee1faea32257",
     "seedAssignmentVersion": 1
   }
 }

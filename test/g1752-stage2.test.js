@@ -1074,3 +1074,77 @@ test('G0686 user-authorized zero requires its exact scope and recorded consent; 
   assert.equal(state.state, 'invalid');
   assert.ok(state.errors.some(e => e.location.includes('state')));
 });
+
+
+test('B31 G0734 and G0740 user-authorized teacher 7-2 zero remain exact single-story exceptions', async () => {
+  const cases = [
+    { storyId: 'G0734', seedId: 'S1140', codes: ['7-2', '8-2', '11-4', '12-3'], npc: 'guardian_a' },
+    { storyId: 'G0740', seedId: 'S1151', codes: ['5-2', '7-2', '9-1', '10-4'], npc: 'student_a' },
+  ];
+  const folder = 'G0721-G0744';
+  for (const { storyId, seedId, codes, npc } of cases) {
+    const mdPath = join(process.cwd(), 'content/events-v1/G', folder, storyId + '.md');
+    const evPath = join(process.cwd(), 'content/events-v1/G', folder, '驗收紀錄/evidence', storyId + '.json');
+    const mdText = await readFile(mdPath, 'utf8');
+    const evidence = JSON.parse(await readFile(evPath, 'utf8'));
+    const assignment = { storyId, seedId, folder, codes };
+    const validate = (md = mdText, ev = evidence, path = mdPath, expected = assignment) =>
+      validateG1752Stage2Story({ mdText: md, evidence: ev, filePath: path, expectedAssignment: expected });
+    const good = validate();
+    assert.equal(good.state, 'stage2-ready-for-review', JSON.stringify(good.errors));
+    assert.equal(evidence.stages.stage2.status, 'in_progress');
+    assert.equal(evidence.stages.stage2.semanticReviewed, false);
+
+    const absent = structuredClone(evidence);
+    delete absent.stages.stage2.playerZeroException;
+    const rejected = validate(mdText, absent);
+    assert.equal(rejected.state, 'invalid');
+    assert.equal(rejected.errors.filter(e => e.location.endsWith('.delta_player_all_zero')).length, 4);
+
+    for (const mutate of [
+      e => { e.stages.stage2.playerZeroException.approvedBy = 'agent'; },
+      e => { e.stages.stage2.playerZeroException.actor = npc; },
+      e => { delete e.stages.stage2.playerZeroException.actor; },
+      e => { e.stages.stage2.playerZeroException.code = '7-1'; },
+      e => { e.stages.stage2.playerZeroException.results = ['R1']; },
+      e => { e.stages.stage2.playerZeroException.reason = ' '; },
+      e => { e.stages.stage2.playerZeroException.authorizationRecord = ''; },
+      e => { e.seedId = 'S0001'; },
+      e => { e.storyId = 'G0001'; },
+    ]) {
+      const fake = structuredClone(evidence);
+      mutate(fake);
+      const bad = validate(mdText, fake);
+      assert.equal(bad.state, 'invalid');
+      assert.ok(bad.errors.some(e => e.location === 'evidence.stage2.playerZeroException'), JSON.stringify(bad.errors));
+    }
+    const wrongPath = validate(mdText, evidence,
+      join(process.cwd(), 'content/events-v1/G/G0697-G0720', storyId + '.md'));
+    assert.equal(wrongPath.state, 'invalid');
+    assert.ok(wrongPath.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
+
+    const wrongAssignment = validate(mdText, evidence, mdPath,
+      { ...assignment, seedId: 'S0001' });
+    assert.equal(wrongAssignment.state, 'invalid');
+
+    const deltaLine = mdText.match(/^- \*\*合法底層增減\*\*：([^\n]+)$/m);
+    assert.ok(deltaLine, storyId + ' missing delta line');
+    const invented = validate(mdText.replace(deltaLine[0], deltaLine[0] + ';teacher:7-2:+1'));
+    assert.equal(invented.state, 'invalid');
+    assert.ok(invented.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
+
+    const parts = deltaLine[1].split(';');
+    const npcParts = parts.filter(part => part.startsWith(npc + ':'));
+    assert.ok(npcParts.length >= 2);
+    const npcRemoved = validate(mdText.replace(deltaLine[0], '- **合法底層增減**：' + npcParts[0]));
+    assert.equal(npcRemoved.state, 'invalid');
+    assert.ok(npcRemoved.errors.some(e => e.location.endsWith('.delta_npc_too_many_zeros')));
+
+    const stateLine = mdText.match(/^- \*\*玩家四狀態\*\*（精神、熱忱、情緒、掌控）：([^\n]+)$/m);
+    assert.ok(stateLine);
+    const invalidState = validate(mdText.replace(stateLine[0],
+      '- **玩家四狀態**（精神、熱忱、情緒、掌控）：0,0,0,0'));
+    assert.equal(invalidState.state, 'invalid');
+    assert.ok(invalidState.errors.some(e => e.location.includes('state')));
+  }
+});

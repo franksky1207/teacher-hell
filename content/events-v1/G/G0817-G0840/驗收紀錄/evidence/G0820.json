@@ -93,12 +93,76 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "456c414f13e871fd1c9380b2618df830878be9d58dffcbfdf47f7987ac0e028b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "備援值日生與原學生自願完成一次等量班務交換；下午垃圾仍由原成人按固定時段清運，無學生單獨搬運或中午棄置。",
+        "R2": "學生在安全公共區完成有限分類核對，垃圾搬送由原成人接續；未改清運時間，未要求學生接觸危險物。",
+        "R3": "教師提供並核對本次下午清運時間、合法動線及成人接手資訊；學生未改輪值或中午棄置，安全接續維持。",
+        "R4": "教師完成一次經原成人確認的安全短段搬送；學生完成原等量室內班務，垃圾仍依固定下午清運，不形成永久代勞。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "教師實際協調並完成一次班務分工調整，班務參與度提高。",
+        "R1:student_a:5-4": "學生的安全需求被納入可行分工，對原排班安排的不滿稍減。",
+        "R1:student_a:10-4": "學生與教師、備援同學共同協調等量交換，協調合作度提高。",
+        "R1:student_a:9-3": "學生參與重新抄寫並確認輪值表，班務參與持續且更具體。",
+        "R2:teacher:9-3": "教師實際重分並確認班務範圍，班務參與度提高。",
+        "R2:student_a:4-2": "學生確認不再走暗巷搬運，安全顧慮獲得部分解除，安全需求下降。",
+        "R2:student_a:5-4": "學生原想交換時段，最後只得到工作內容調整，對安排仍有不滿。",
+        "R2:student_a:9-3": "學生在安全區完成原可承擔的分類工作，持續參與班務。",
+        "R3:teacher:9-3": "教師完成班務資訊整理與當事學生核對，班務參與度提高。",
+        "R3:student_a:4-2": "學生知道不必走原暗巷且有成人接手，安全需求略降。",
+        "R3:student_a:5-4": "學生仍未得到希望的中午時段交換，對原安排的不滿未完全解除。",
+        "R4:teacher:9-3": "教師實際親自承接一次班務搬送，班務參與度提高。",
+        "R4:student_a:5-4": "教師沒有要求學生以多做班務換安全，對安排的不滿降低。",
+        "R4:student_a:10-4": "學生接受一次有限分工並完成室內班務，協調合作度提高。",
+        "R4:student_a:4-2": "本次由教師承接危險路段外的搬送，學生的安全顧慮降低。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e2dcfb79cc2d8b8c8b4e24838b1315c121d6c204cd5034595fbc97ca7d03006d",
+    "draftSha256": "456c414f13e871fd1c9380b2618df830878be9d58dffcbfdf47f7987ac0e028b",
     "seedAssignmentVersion": 1
   }
 }

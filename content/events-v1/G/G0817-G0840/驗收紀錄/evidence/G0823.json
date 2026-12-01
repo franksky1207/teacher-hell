@@ -93,12 +93,78 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "9154857ff343f7db377f4db0f40c2eade2657c50a9722dc25c6827fd4543f576",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師以本人名義提交明室解謎替代案，學生自願匿名補充安全條件；未透露求助者、未核准活動或改變投票結果。",
+        "R2": "學生自願提交匿名安全條件，教師彙整全班意見；未識別個人或承諾刺激活動獲准。",
+        "R3": "教師送出原提案的正式安全與人力審查；學生個別反對立場仍保密，活動未核准、未定案。",
+        "R4": "教師提出安靜替代參與方案供原權責審查；學生表示有條件考慮，未承諾參加、未核准活動。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "教師實際提出並整理班務替代方案，班務參與度提高。",
+        "R1:student_a:4-2": "學生不必公開表明少數意見，暴露風險降低，安全需求略降。",
+        "R1:student_a:5-2": "教師沒有揭露其私下求助，學生對導師的親近感增加。",
+        "R1:student_a:6-2": "學生看到可以不跟隨多數仍有合法提案，獨立意見更能維持。",
+        "R1:student_a:9-3": "學生自願匿名補充班務條件，仍積極參與班會程序。",
+        "R2:teacher:9-3": "教師安排並彙整班會條件蒐集，實際參與班務。",
+        "R2:student_a:4-2": "匿名方式降低被同儕注視的風險，安全需求略降。",
+        "R2:student_a:6-2": "學生能表達不同於多數的意見而不必跟風，獨立性提高。",
+        "R2:student_a:9-3": "學生自願參與條件蒐集，班務參與度提高。",
+        "R3:teacher:4-2": "教師承擔活動安全與退出安排的審查責任，對風險的安全需求提高。",
+        "R3:student_a:4-2": "多數提案仍未改變且結果未定，學生對被注視與參與風險仍有顧慮。",
+        "R3:student_a:5-2": "教師持續保密並明確說不會辨認個別意見，學生親近感增加。",
+        "R3:student_a:6-2": "學生仍保留不跟從多數的立場，獨立性提高。",
+        "R4:teacher:9-3": "教師完成替代參與條件整理並送入原班務程序，班務參與度提高。",
+        "R4:student_a:4-2": "學生得以選擇明亮且可退出的方式，安全顧慮下降。",
+        "R4:student_a:6-2": "學生不必為了多數喜好假裝同意，獨立意見更能維持。",
+        "R4:student_a:9-3": "學生自願提出參與條件，持續參與班務決策。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ebe17dbec7bbf34ec3e408df86b0b066898cf50b1fdacadabd8707ed62dbe47b",
+    "draftSha256": "9154857ff343f7db377f4db0f40c2eade2657c50a9722dc25c6827fd4543f576",
     "seedAssignmentVersion": 1
   }
 }

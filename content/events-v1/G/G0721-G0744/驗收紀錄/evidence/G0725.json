@@ -165,12 +165,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成有限方法對照並補記回饋；學生新增一項進位提醒，沒有追加重做。",
+        "R2": "教師完成自有變式的試解與更正；學生自願指出一處易漏進位。",
+        "R3": "教師公開承認本人非敏感批閱失誤；學生未被識別，教師另記核算提醒。",
+        "R4": "學生結束額外追問並保留已更正的兩法成果；是否去球場由本人決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "導師實際改以兩法對照和精確評語處理原批閱失誤，教學適應提高。",
+        "R1:student_a:3-4": "學生主動補出拆數時新的進位檢查點，方法適應提高。",
+        "R1:student_a:12-4": "學生獲得具體兩法對應說明後，不再需要追問被劃掉的重做評語，解釋要求下降。",
+        "R2:teacher:3-4": "導師親自以新變式檢驗批閱方法並更正漏進位，學習適應增加。",
+        "R2:student_a:3-4": "學生將教師新示例與自己的拆數法對照，理解檢查方式後適應提高。",
+        "R2:student_a:2-1": "學生見導師能承認當場失手而非再推給他，怒意稍緩。",
+        "R3:teacher:3-4": "導師從誤批建立先核算異法再落評語的新處理方式，學習適應提高。",
+        "R3:student_a:2-1": "學生見老師自己承擔錯批且未揭露他，對被誤會的怒意下降。",
+        "R3:student_a:3-4": "學生主動把本次錯批轉成自己可使用的核算提醒，學習適應提高。",
+        "R4:teacher:3-4": "導師將這次誤批納入下次評語核對方法，教學適應提高，並未把原更正重算。",
+        "R4:student_a:11-2": "學生結束額外談話，可自行安排原本午休剩餘時間，個人時間餘裕增加。",
+        "R4:student_a:12-4": "學生確認更正與對照成果可留用後，對原重做評語的額外說明要求減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "548f794e3a305cefffd415f33d97ad36737bbe7088ba480c8173b0601eb97fa8",
+    "draftSha256": "e1ba2c70e870977e702bcb2cb06d5a55008429abb5a55a274f016c343c644f45",
     "seedAssignmentVersion": 1
   }
 }

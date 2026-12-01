@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "bb24e4b6b6772b0364b2fa6c00ffd0136349a41d354b8d53a588baaeb16ba501",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原承辦受理代領與電子確認可行性詢問，兩案均未核准；家長提供可配合時段供正式評估。",
+        "R2": "原主管收到領件制度書面詢問，尚未核定變更；家長改要求提供可查的正式程序條件。",
+        "R3": "導師已具名提出領件可及性改善建議並交正式評估；家長停止要求導師私下帶件，期限與制度均未改。",
+        "R4": "承辦說明正式代理可能條件但未核准本案；家長尋找可詢問的成年代理人，文件仍未交付。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "教師反覆面對制度與家長急迫需求落差，對卡關的現況新增煩躁",
+        "R1:guardian_a:10-4": "家長自願提供可配合時段，具體參與替代方案協商",
+        "R1:guardian_a:12-1": "家長將要求轉成針對兩種方式的正式評估，制度改善訴求更加明確",
+        "R2:teacher:2-1": "教師將反覆口頭爭執轉成正式可追查書面問題，煩躁稍緩",
+        "R2:guardian_a:2-1": "家長開始詢問程序書面條件而非當場催代領，怒氣下降",
+        "R2:guardian_a:12-1": "家長將原本口頭抱怨進一步正式要求說明可行程序",
+        "R3:teacher:2-1": "教師面對主管將改善提案反問責任，當下惱怒增加",
+        "R3:guardian_a:10-4": "家長改接受依法進行評估，停止要求私下違規代領",
+        "R3:guardian_a:12-1": "家長的制度改善訴求獲具體書面提出，持續要求正式答覆",
+        "R4:teacher:2-1": "教師明確澄清合法代理與學生代簽差別後，對違規催促的煩躁略降",
+        "R4:guardian_a:10-4": "家長主動詢問可能成年代理人，願配合正式條件而非要求特例",
+        "R4:guardian_a:12-1": "家長暫以查詢既有代理方式取代立即要求變更整套制度"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ad4e89f78604335d390c70dc3ae65f6bfc594cc08d3adf71298c70b1302d06de",
+    "draftSha256": "bb24e4b6b6772b0364b2fa6c00ffd0136349a41d354b8d53a588baaeb16ba501",
     "seedAssignmentVersion": 1
   }
 }

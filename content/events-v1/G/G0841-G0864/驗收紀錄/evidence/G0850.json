@@ -15,7 +15,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "eb54bd2fac01415d42fa8ba2c7b864cd3711fc88b551bc76e6eeb18d10f7b9f5",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "c864a96631aa6becf0a6bbc10acd81a9721fd00e811af2bc66ae870e0351e313",
+      "checkedAt": "2026-12-01T14:42:43.037Z",
       "resultCausality": {
         "R1": "教師自願以本人外觀作不插電口頭示範，學生無需用電或互相觸碰。",
         "R2": "非必要挑戰停止，正常午休與必要安全處置維持。",
@@ -104,14 +104,14 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G025",
           "values": [
             -1,
             -1,
-            -1,
-            1
+            1,
+            -1
           ],
-          "key": "-1,-1,-1,1"
+          "key": "-1,-1,1,-1"
         },
         "R2": {
           "stateProfileId": "G009",
@@ -145,25 +145,22 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:6-2": "教師不因原群體挑戰而跟著要求用電，從眾傾向下降。",
+        "R1:teacher:6-2": "教師面對當次模仿網路擺拍的起鬨，沒有隨多數採用該玩法，而改成自願口頭建議，從眾略降；不是重算已停止的危險用電。",
         "R1:student_a:6-2": "學生仍維持不跟風的自我選擇，從眾傾向下降。",
         "R1:student_a:8-1": "教師提供不傷人的替代交流，學生對導師專業處理肯定提高。",
-        "R1:student_a:9-4": "學生在安全示範中再次辨認不當用電風險，安全意識提高。",
         "R2:teacher:6-2": "教師沒有迎合群體期待延續不必要挑戰，從眾傾向下降。",
         "R2:student_a:6-2": "學生不再因同儕笑聲屈從，從眾傾向下降。",
         "R2:student_a:8-1": "學生看見教師保護不同選擇，對其專業肯定增加。",
-        "R2:student_a:9-4": "學生接受不以用電競賽決定誰合群，安全意識提高。",
-        "R3:teacher:6-2": "教師不以全班附和逼迫個別學生參與，從眾傾向下降。",
+        "R3:teacher:6-2": "教師在同儕仍催促原提議者說明時不跟著施壓，實際抵住當次群體附和；不是把一般尊重意願一概當成從眾下降。",
         "R3:student_a:6-2": "學生維持獨立判斷，從眾傾向下降。",
         "R3:student_a:8-1": "學生感到教師尊重個別意願，專業肯定提高。",
-        "R3:student_a:9-4": "學生理解參與選擇與安全界線可同時保留，安全意識提高。",
-        "R4:teacher:9-4": "教師提供正確查閱資訊且不自作器材安全保證，校園安全意識提高。",
+        "R4:teacher:9-4": "教師本人查讀既有安全資料後辨認出自己原先只數插頭、忽略額定標示的盲點，增加用電安全辨識；資訊提供不等於已取得專業判定。",
         "R4:student_a:9-4": "學生主動詢問額定負載而非擅自操作，安全意識提高。",
         "R4:student_a:6-2": "學生維持不隨眾操作電器，從眾傾向下降。",
         "R4:student_a:8-1": "學生肯定教師讓問題回到專業判斷，對教師專業肯定提高。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B36 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -176,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "eb54bd2fac01415d42fa8ba2c7b864cd3711fc88b551bc76e6eeb18d10f7b9f5",
+    "draftSha256": "c864a96631aa6becf0a6bbc10acd81a9721fd00e811af2bc66ae870e0351e313",
     "seedAssignmentVersion": 1
   }
 }

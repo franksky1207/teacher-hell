@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "fddbfad830a7721859b694f030b228f06e2c41b9e42a6c3996e1e767930d0b8c",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "2f9b9741312da109f4d450e61dd02132057654e2ac96c816848fc41290b2653d",
+      "checkedAt": "2026-12-01T14:42:43.046Z",
       "resultCausality": {
         "R1": "已提出自願致歉卡邀請，尚未交付或完成原款待。",
         "R2": "已詢問原店家訂購條件，尚未付款或交付。",
@@ -114,14 +114,14 @@
           "key": "-1,-1,-1,1"
         },
         "R2": {
-          "stateProfileId": "G009",
+          "stateProfileId": "G025",
           "values": [
-            -2,
-            0,
             -1,
-            1
+            -1,
+            1,
+            -1
           ],
-          "key": "-2,0,-1,1"
+          "key": "-1,-1,1,-1"
         },
         "R3": {
           "stateProfileId": "G014",
@@ -148,22 +148,21 @@
         "R1:teacher:2-4": "教師聽見卡片無法取代飲料，愉悅下降。",
         "R1:guardian_a:2-4": "家長想起孩子失望，愉悅下降。",
         "R1:guardian_a:5-2": "教師沒有責怪孩子，家長親近感增加。",
-        "R1:guardian_a:12-4": "家長暫不要求立即拍照證明履行，問責減少。",
+        "R1:guardian_a:12-4": "家長當次明說不要求即時拍履行照片，對教師的查問要求減少；並不表示卡片已取代飲料承諾。",
         "R2:teacher:2-4": "教師找到合法可能性，愉悅略增。",
         "R2:guardian_a:2-4": "家長見教師實際查價，愉悅增加。",
         "R2:guardian_a:5-2": "家長感到教師重視承諾，親近感增加。",
         "R2:guardian_a:12-4": "家長暫不再要求立即兌現，問責減少。",
         "R3:teacher:2-4": "學生仍失望，教師愉悅下降。",
         "R3:guardian_a:2-4": "家長心疼孩子期待落空，愉悅下降。",
-        "R3:guardian_a:5-2": "教師如實說明，家長親近感增加。",
-        "R3:guardian_a:12-4": "家長仍要求明確履行時點，問責增加。",
+        "R3:guardian_a:12-4": "家長得知延期仍有不同意見後，明確加強要求下一次回覆履行日期，對教師問責提高；沒有替全班答應延期。",
         "R4:teacher:2-4": "教師用自嘲承認失誤，愉悅增加。",
         "R4:guardian_a:2-4": "家長看見漫畫感到好笑，愉悅增加。",
         "R4:guardian_a:5-2": "教師承擔錯算，家長親近感增加。",
-        "R4:guardian_a:12-4": "家長仍追問原承諾進度，問責增加。"
+        "R4:guardian_a:12-4": "家長在本次漫畫之後明確提高回覆要求，要求教師回報實際日期而不只再給圖，問責增加；不把仍想喝飲料自動算新增要求。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B36 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -176,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fddbfad830a7721859b694f030b228f06e2c41b9e42a6c3996e1e767930d0b8c",
+    "draftSha256": "2f9b9741312da109f4d450e61dd02132057654e2ac96c816848fc41290b2653d",
     "seedAssignmentVersion": 1
   }
 }

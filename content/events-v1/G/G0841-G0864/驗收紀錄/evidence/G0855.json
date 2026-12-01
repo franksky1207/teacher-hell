@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "69407ffcb5b410e79e44a27f1f3d34a346b7d542c7af51494ffaf6216f58a346",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "baca2d6b8ea801abfbc63b5f27db4e723672cb3dac398c3f46474ca1c34ed277",
+      "checkedAt": "2026-12-01T14:42:43.050Z",
       "resultCausality": {
         "R1": "已查詢替代簽法，沒有有效同意或預留名額。",
         "R2": "家長收到合法送件條件，尚未送達有效文件。",
@@ -134,36 +134,32 @@
           "key": "-2,1,0,-1"
         },
         "R4": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G027",
           "values": [
-            -2,
+            -1,
             0,
-            1,
-            -1
+            -2,
+            1
           ],
-          "key": "-2,0,1,-1"
+          "key": "-1,0,-2,1"
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:1-2": "教師先核對規則，不倉促代簽，衝動下降。",
         "R1:guardian_a:1-2": "家長願先等合法確認，衝動下降。",
-        "R1:guardian_a:2-3": "家長仍須安排育兒送件，疲勞增加。",
         "R1:guardian_a:10-4": "家長願配合窗口，合作提高。",
-        "R2:teacher:1-2": "教師拒絕臨時保位，衝動下降。",
         "R2:guardian_a:1-2": "家長接受先確認，衝動下降。",
-        "R2:guardian_a:2-3": "家長需安排家庭送件，疲勞增加。",
         "R2:guardian_a:10-4": "家長自行分工處理，合作提高。",
-        "R3:teacher:1-2": "教師先明確告知程序，衝動下降。",
         "R3:guardian_a:1-2": "家長不再要求立即保位，衝動下降。",
-        "R3:guardian_a:2-3": "家長仍須安排輪班送件，疲勞增加。",
-        "R3:guardian_a:10-4": "即時討論被中止，家長合作投入下降。",
-        "R4:teacher:1-2": "教師先查權限不代勾，衝動下降。",
         "R4:guardian_a:1-2": "家長接受等待，衝動下降。",
-        "R4:guardian_a:2-3": "家長仍須協調送件，疲勞增加。",
-        "R4:guardian_a:10-4": "家長願與正式程序合作，合作提高。"
+        "R4:guardian_a:10-4": "家長願與正式程序合作，合作提高。",
+        "R1:teacher:2-3": "教師本人為本次送件條件與權限增加核對、書面回覆或窗口往返，實際感到疲累；沒有把家長輪班育兒的疲勞算給教師，也不假設原本有代簽衝動。",
+        "R2:teacher:2-3": "教師本人為本次送件條件與權限增加核對、書面回覆或窗口往返，實際感到疲累；沒有把家長輪班育兒的疲勞算給教師，也不假設原本有代簽衝動。",
+        "R3:teacher:2-3": "教師本人為本次送件條件與權限增加核對、書面回覆或窗口往返，實際感到疲累；沒有把家長輪班育兒的疲勞算給教師，也不假設原本有代簽衝動。",
+        "R4:teacher:2-3": "教師本人為本次送件條件與權限增加核對、書面回覆或窗口往返，實際感到疲累；沒有把家長輪班育兒的疲勞算給教師，也不假設原本有代簽衝動。",
+        "R3:guardian_a:10-4": "家長雖不喜歡少了即時商談，仍實際閱讀條件並回覆願按原條件安排、有缺再聯絡，與教師的有限協作意願增加；結束通話不等於合作下降。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B36 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -176,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "69407ffcb5b410e79e44a27f1f3d34a346b7d542c7af51494ffaf6216f58a346",
+    "draftSha256": "baca2d6b8ea801abfbc63b5f27db4e723672cb3dac398c3f46474ca1c34ed277",
     "seedAssignmentVersion": 1
   }
 }

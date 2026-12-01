@@ -15,7 +15,7 @@
     "G02",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,14 +93,14 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "7327443bedc5d9c72b914413539691ce2ffa8b6be770cc583eeb72c324a5fe25",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "48f97cf53ebd091ad0417caa84795bff7ec1ae01d7389b722bed7b4d1623110a",
+      "checkedAt": "2026-12-01T14:42:43.048Z",
       "resultCausality": {
-        "R1": "教師承諾有限受理安排，未核准任何新請假。",
+        "R1": "教師已核對原課表並寫清有限受理時段，未核准任何新請假。",
         "R2": "已完成一般請假程序說明，未揭露學生身分或代核。",
         "R3": "已申請調整本人非急工作，未獲准或減免責任。",
-        "R4": "已提出電子程序使用申請，尚未獲准或變更請假。"
+        "R4": "已提出電子程序使用申請並交付現有步驟與待查權限清單，尚未獲准或變更請假。"
       },
       "state58Combination": {
         "R1": {
@@ -134,36 +134,32 @@
           "key": "-2,1,0,-1"
         },
         "R4": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G027",
           "values": [
-            -2,
+            -1,
             0,
-            1,
-            -1
+            -2,
+            1
           ],
-          "key": "-2,0,1,-1"
+          "key": "-1,0,-2,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-3": "導師新增申請接續工作，疲勞增加。",
-        "R1:teacher_a:2-3": "科任不用再代追空白單，疲勞下降。",
         "R1:teacher_a:9-1": "科任看到規範被遵守，規範接受提高。",
         "R1:teacher_a:12-4": "科任暫不再催導師另交說明，問責下降。",
         "R2:teacher:2-3": "教師另需準備說明，疲勞增加。",
-        "R2:teacher_a:2-3": "科任不必再重述事件，疲勞下降。",
         "R2:teacher_a:9-1": "科任認同原請假規範，規範接受提高。",
         "R2:teacher_a:12-4": "科任暫停重複問責，要求下降。",
         "R3:teacher:2-3": "教師增加申請追蹤，疲勞增加。",
-        "R3:teacher_a:2-3": "科任未被要求額外代看，疲勞下降。",
         "R3:teacher_a:9-1": "科任維持原規範，規範接受提高。",
         "R3:teacher_a:12-4": "科任仍要求後續避免預簽說明，問責提高。",
         "R4:teacher:2-3": "教師需追蹤權限，疲勞增加。",
-        "R4:teacher_a:2-3": "科任不再被要求額外代看，疲勞下降。",
         "R4:teacher_a:9-1": "科任堅持請假應有核准權責，規範接受提高。",
         "R4:teacher_a:12-4": "科任暫緩對紙本方式的反覆追問，問責下降。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B36 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -176,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7327443bedc5d9c72b914413539691ce2ffa8b6be770cc583eeb72c324a5fe25",
+    "draftSha256": "48f97cf53ebd091ad0417caa84795bff7ec1ae01d7389b722bed7b4d1623110a",
     "seedAssignmentVersion": 1
   }
 }

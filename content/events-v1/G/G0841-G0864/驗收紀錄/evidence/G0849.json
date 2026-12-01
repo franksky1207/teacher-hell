@@ -15,7 +15,7 @@
     "G02",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "a11e79a5356e571a7bdfe63c324688271682cf6d4b31176d25261e6eecb43b26",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "013e9e3709bbcb18bc3bce1995317f020974b56f98d6692c9bdb4b78eb760e48",
+      "checkedAt": "2026-12-01T14:42:43.035Z",
       "resultCausality": {
         "R1": "提出等值安全清潔分工，尚待班務確認，採購沒有核准。",
         "R2": "已詢問既有庫存與合法調撥方式，未獲備品或採購核准。",
@@ -124,14 +124,14 @@
           "key": "-2,0,-1,1"
         },
         "R3": {
-          "stateProfileId": "G014",
+          "stateProfileId": "G025",
           "values": [
-            -2,
+            -1,
+            -1,
             1,
-            0,
             -1
           ],
-          "key": "-2,1,0,-1"
+          "key": "-1,-1,1,-1"
         },
         "R4": {
           "stateProfileId": "G010",
@@ -147,23 +147,21 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:3-2": "教師把安全分工與採購決策分開處理，判斷提高。",
         "R1:student_a:9-1": "學生接受先按安全工作進行的原規範，規範接受提高。",
-        "R1:student_a:10-2": "學生同意先看正式回覆，不再逐節催新貨，督促下降。",
         "R1:student_a:3-2": "學生理解連署受理不代表採購核准，判斷提高。",
         "R2:teacher:3-2": "教師區分庫存資訊與可用物品，判斷提高。",
         "R2:student_a:10-2": "學生仍反覆詢問能否明天領用，進度督促增加。",
         "R2:student_a:9-1": "學生接受必須由總務核准，規範接受提高。",
         "R2:student_a:2-4": "學生對可能取得備品感到開心，愉悅增加。",
-        "R3:teacher:3-2": "教師明確界定正式追件與未核准狀態，判斷更周全。",
         "R3:student_a:10-2": "學生同意改由導師定時回覆，督促下降。",
         "R3:student_a:9-1": "學生仍按連署提案程序追蹤，規範接受提高。",
         "R3:student_a:2-4": "學生不必每日催件，情緒較愉快。",
         "R4:teacher:3-2": "教師將損壞事實送入正確權責流程，判斷提高。",
         "R4:student_a:9-1": "學生理解並配合連署受理與正式採購分開，規範接受提高。",
-        "R4:student_a:10-2": "學生知道實際進度，不再每日追問，督促下降。",
-        "R4:student_a:2-4": "學生見需求正式提出而感到欣慰，愉悅提高。"
+        "R4:student_a:2-4": "學生見需求正式提出而感到欣慰，愉悅提高。",
+        "R3:teacher:2-4": "學生接受未核定就照實回覆、收起每日催件紙條後，教師對這份坦白回應被接受感到高興；承諾追件不直接代表判斷能力提高。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B36 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -176,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a11e79a5356e571a7bdfe63c324688271682cf6d4b31176d25261e6eecb43b26",
+    "draftSha256": "013e9e3709bbcb18bc3bce1995317f020974b56f98d6692c9bdb4b78eb760e48",
     "seedAssignmentVersion": 1
   }
 }

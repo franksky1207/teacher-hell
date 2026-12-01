@@ -231,7 +231,7 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
   }
 
   const s2Ev = evidence.stages?.stage2 ?? {};
-  // User-authorized, story-specific exceptions only: G0240, G0415, G0479, G0546 and G0686.
+  // User-authorized, story-specific exceptions only: G0240, G0415, G0479, G0546, G0686, G0734 and G0740.
   // These are NOT a general waiver of per-character nonzero limits.
   const zeroException = s2Ev.playerZeroException;
   const authorizedG0240Zero =
@@ -277,9 +277,29 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
     JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
     typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0 &&
     typeof zeroException?.authorizationRecord === 'string' && zeroException.authorizationRecord.trim().length > 0;
-  const authorizedPlayerZero = authorizedG0240Zero || authorizedG0415Zero || authorizedG0479Zero || authorizedG0546Zero || authorizedG0686Zero;
+  // B31 user authorization: each story's sole teacher-eligible code is 7-2.
+  // Require exact path/assignment, actor, all four R, substantive reason and the recorded consent.
+  const authorizedG0734Zero =
+    storyId === 'G0734' && fileBase === 'G0734' && batchDir === 'G0721-G0744' &&
+    evidence.storyId === 'G0734' && evidence.seedId === 'S1140' &&
+    JSON.stringify(fourCodes) === JSON.stringify(['7-2', '8-2', '11-4', '12-3']) &&
+    zeroException?.type === 'user-approved-single-story-player-zero' &&
+    zeroException?.approvedBy === 'user' && zeroException?.actor === 'teacher' && zeroException?.code === '7-2' &&
+    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
+    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0 &&
+    typeof zeroException?.authorizationRecord === 'string' && zeroException.authorizationRecord.trim().length > 0;
+  const authorizedG0740Zero =
+    storyId === 'G0740' && fileBase === 'G0740' && batchDir === 'G0721-G0744' &&
+    evidence.storyId === 'G0740' && evidence.seedId === 'S1151' &&
+    JSON.stringify(fourCodes) === JSON.stringify(['5-2', '7-2', '9-1', '10-4']) &&
+    zeroException?.type === 'user-approved-single-story-player-zero' &&
+    zeroException?.approvedBy === 'user' && zeroException?.actor === 'teacher' && zeroException?.code === '7-2' &&
+    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
+    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0 &&
+    typeof zeroException?.authorizationRecord === 'string' && zeroException.authorizationRecord.trim().length > 0;
+  const authorizedPlayerZero = authorizedG0240Zero || authorizedG0415Zero || authorizedG0479Zero || authorizedG0546Zero || authorizedG0686Zero || authorizedG0734Zero || authorizedG0740Zero;
   if (zeroException != null && !authorizedPlayerZero) {
-    addErr('evidence.stage2.playerZeroException', '玩家全零例外僅限經使用者授權的G0240／S0359／7-1、G0415／S0588／7-2、G0479／S0693／7-2、G0546／S0838／7-2或G0686／S1062／teacher:7-1各自原四碼與R1～R4，其他事件不可套用');
+    addErr('evidence.stage2.playerZeroException', '玩家全零例外僅限經使用者授權的G0240／S0359／7-1、G0415／S0588／7-2、G0479／S0693／7-2、G0546／S0838／7-2、G0686／S1062／teacher:7-1、G0734／S1140／teacher:7-2或G0740／S1151／teacher:7-2各自原四碼與R1～R4，其他事件不可套用');
   }
   const exceptionZeroResults = [];
   const isPrebuild = evidence.status === 'prebuild-unstarted' && evidence.stages?.stage1?.status === 'not_started';

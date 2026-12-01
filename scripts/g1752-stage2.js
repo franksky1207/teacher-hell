@@ -501,6 +501,9 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
         }
       }
       for (const slot of slots.keys()) {
+        // A frozen Section 3 player slot describes the same player already
+        // checked through canonical teacher deltas above, not a second NPC.
+        if (slots.get(slot) === 'teacher') continue;
         const npcNonzero = fourCodes.filter(c => (rDeltaMap.get(`${slot}:${c}`) ?? 0) !== 0).length;
         const npcZeros = fourCodes.length - npcNonzero;
         if (npcNonzero === 0) {

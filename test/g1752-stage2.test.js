@@ -590,6 +590,22 @@ test('S2-PRE-FIX: frozen Section 3 player teacher slots (G1479, G1515, G1538) pa
       },
     });
     assert.equal(positiveRes.state, 'stage2-ready-for-review');
+
+    // A player-only Section 3 slot is not an additional NPC settlement.
+    // Canonical teacher deltas still have to satisfy the player threshold.
+    const canonicalOnly = await simulateStage2FromFrozenSection3(folder, storyId, {
+      r1Delta: `teacher:${firstPersonalCode}:+1; teacher:${secondPersonalCode}:-1`,
+      nonZeroDeltaReasons: {
+        [`R1:teacher:${firstPersonalCode}`]: '導師本人第一項因果',
+        [`R1:teacher:${secondPersonalCode}`]: '導師本人第二項因果',
+      },
+    });
+    assert.equal(canonicalOnly.state, 'stage2-ready-for-review', JSON.stringify(canonicalOnly.errors));
+    const playerZero = await simulateStage2FromFrozenSection3(folder, storyId, {
+      r1Delta: `teacher:${firstPersonalCode}:0`, nonZeroDeltaReasons: {},
+    });
+    assert.equal(playerZero.state, 'invalid');
+    assert.ok(playerZero.errors.some(e => e.location === 'section5.R1.delta_player_all_zero'));
   }
 
   // Exercise the full validator with an injected relationship delta, not only the ownership helper.
@@ -1087,6 +1103,13 @@ test('B31 G0734 and G0740 user-authorized teacher 7-2 zero remain exact single-s
     const evPath = join(process.cwd(), 'content/events-v1/G', folder, '驗收紀錄/evidence', storyId + '.json');
     const mdText = await readFile(mdPath, 'utf8');
     const evidence = JSON.parse(await readFile(evPath, 'utf8'));
+    // Review status is fixture state; production B31 may already be approved.
+    // Keep its exact authorization and content, without changing source files.
+    evidence.status = 'stage1-passed';
+    Object.assign(evidence.stages.stage2, {
+      status: 'in_progress', semanticReviewed: false, reviewer: null,
+      sourceVersion: null, checkedAt: null,
+    });
     const assignment = { storyId, seedId, folder, codes };
     const validate = (md = mdText, ev = evidence, path = mdPath, expected = assignment) =>
       validateG1752Stage2Story({ mdText: md, evidence: ev, filePath: path, expectedAssignment: expected });

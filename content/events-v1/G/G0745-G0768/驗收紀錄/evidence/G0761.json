@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "1d03457798e276dc11f51f6fab353fcea1fa17d409a9dea7b56b84efaefa735c",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "6b4deb86699aba07fd144bc1efc957fabf4877bf2aca01c2be6b6d3f1f5b00ed",
+      "checkedAt": "2026-12-01T09:11:43.734Z",
       "resultCausality": {
         "R1": "牌局未完成，雙方自願短聊；教師仍按原出發時點離開。",
         "R2": "雙方自願進行限時教師明牌試局，原棄牌不復原，正式牌局勝負仍未結。",
@@ -113,24 +113,24 @@
           "key": "-1,-1,1,-1"
         },
         "R2": {
-          "stateProfileId": "G014",
+          "stateProfileId": "G015",
           "values": [
             -2,
             1,
-            0,
-            -1
+            1,
+            -2
           ],
-          "key": "-2,1,0,-1"
+          "key": "-2,1,1,-2"
         },
         "R3": {
-          "stateProfileId": "G048",
+          "stateProfileId": "G024",
           "values": [
-            1,
             -1,
             -1,
-            -1
+            -1,
+            1
           ],
-          "key": "1,-1,-1,-1"
+          "key": "-1,-1,-1,1"
         },
         "R4": {
           "stateProfileId": "G010",
@@ -152,16 +152,15 @@
         "R2:teacher_a:2-4": "同事在有限玩法裡重新感到有趣，愉悅增加。",
         "R2:teacher_a:5-3": "同事見教師自願承擔不利條件且不反悔，對其守約更敬重。",
         "R3:teacher:2-4": "教師失去完成有趣牌局的機會，當次愉悅略降。",
-        "R3:teacher:11-2": "教師按時離開並保有原安排的私人時間，時間餘裕提高。",
         "R3:teacher_a:2-4": "同事沒能玩完期待的局面，愉悅下降。",
-        "R3:teacher_a:11-2": "同事依原時限停止玩牌，保留其可安排的休閒時間。",
         "R4:teacher:2-4": "教師親身享受新短局，愉悅增加。",
         "R4:teacher:11-2": "教師投入剩餘私人時間完成小局，時間餘裕下降。",
         "R4:teacher_a:2-4": "同事從新的短局獲得實際樂趣。",
-        "R4:teacher_a:11-2": "同事自願用掉原可休閒時間完成新小局。"
+        "R4:teacher_a:11-2": "同事自願用掉原可休閒時間完成新小局。",
+        "R3:teacher_a:5-3": "同事明確敬重導師看出棄牌錯誤仍不擅改規則，對守約原則的尊重增加；按原時限離席本身不算新增時間資源。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B32 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -174,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1d03457798e276dc11f51f6fab353fcea1fa17d409a9dea7b56b84efaefa735c",
+    "draftSha256": "6b4deb86699aba07fd144bc1efc957fabf4877bf2aca01c2be6b6d3f1f5b00ed",
     "seedAssignmentVersion": 1
   }
 }

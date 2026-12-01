@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已向主管提出18份正式分工申請，尚無核准；導師新增截止日核對，同事提出告知條件。",
+        "R2": "同事確認自願接十份，導師保留另外八份並完成交接；正式責任依原規。",
+        "R3": "時程調整待核可；教師新增期限對照，同事自願辨認重交資料。",
+        "R4": "導師接回18份原稿並自負批閱；同事只核對份數，未代批或改動期限。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師親自新增十八份截止日及分工申請整理工作，本人工作負荷提高。",
+        "R1:teacher_a:12-4": "同事見原重複計數已更正且正式提出申請，不再重複追問那兩筆錯算，問責要求略減。",
+        "R1:teacher_a:10-3": "同事主動提出未來實際承接者需先被通知的新條件，協商意願提高。",
+        "R2:teacher:11-1": "教師原本須自行完成十八份的工作中，正式確認十份有限協助後，當批本人負荷降低。",
+        "R2:teacher_a:11-1": "同事自願增加實際十份批閱，原三班工作之外的本人負荷提高。",
+        "R2:teacher_a:10-3": "同事主動將原本爭執的份數改成逐份交接核對方式，協商彈性增加。",
+        "R3:teacher:11-1": "教師在正式期限仍有效時增加一份依急迫性排程核對，當次工作負荷增加。",
+        "R3:teacher_a:12-4": "同事已獲完整十八份計數說明，不再持續要求釐清原二十的來源，問責要求減少。",
+        "R3:teacher_a:10-3": "同事自願在正式答覆前協助辨認重交資料，協商意願增加但未代批。",
+        "R4:teacher:11-1": "教師接回原來試圖委外的整批十八份並排定本人批閱，工作負荷提高。",
+        "R4:teacher_a:12-4": "同事確認不再被擅自簽作代閱者，停止追問自己被算入的原因，問責要求下降。",
+        "R4:teacher_a:10-3": "同事自願有限協助核對交回的十八份份數，不再要求代他處理其他批閱，協商彈性增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "faa38012eeef443b1ed4242ddad2de7136c9317d187edf0cb8eb65882f3164b1",
+    "draftSha256": "344f07b73b2541ce0e87f9a76b2dfb1c319f5a488d35c0158d6caaf532a93552",
     "seedAssignmentVersion": 1
   }
 }

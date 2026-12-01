@@ -94,12 +94,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "204b87c6aaa6bd915b6a5edf8668769d0bb1b7b9e3c8bd424eafefa97baad99e",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成有限自願致謝短談，不發書票、不比較家務，私有紙材仍屬家長。",
+        "R2": "家長自願提供有限半捆書票作閱讀書籤，學生不按家務資格領取。",
+        "R3": "未用書票歸還家長，已交付物不強收，家庭隱私未公開。",
+        "R4": "家長自願提供有限書票作借閱用品，孩子停止家務分等，沒有無限供應。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "教師主動化解家務排名爭執，降低與家長直接衝突傾向。",
+        "R1:guardian_a:6-4": "家長見家務比較停止，減少激起家庭爭論的風險。",
+        "R1:guardian_a:10-1": "家長肯定教師不按家務或購書量評價學生。",
+        "R1:guardian_a:11-4": "家長本輪暫停原擬提供的書票，供給意願下降。",
+        "R2:teacher:6-4": "教師消除依家務分配物品可能引發的衝突。",
+        "R2:guardian_a:6-4": "家長不再依家務排名分紙，減少家族式爭論。",
+        "R2:guardian_a:10-1": "家長肯定教師的無條件自願領用原則。",
+        "R2:guardian_a:11-4": "家長實際提供有限私人書票供班級使用。",
+        "R3:teacher:6-4": "教師避免將家務付出與物品獎勵綁定而起爭議。",
+        "R3:guardian_a:6-4": "家長決定在家自行處理致謝，不再班級比較。",
+        "R3:guardian_a:10-1": "家長支持教師不公開家族帳務的方式。",
+        "R3:guardian_a:11-4": "家長收回未交付書票，班級供給意願下降。",
+        "R4:teacher:6-4": "教師維持物品自願領取而避免家務比較爭議。",
+        "R4:guardian_a:6-4": "家長不再按家務付出評分，家庭爭論壓力下降。",
+        "R4:guardian_a:10-1": "家長肯定教師不以家庭條件排序的作法。",
+        "R4:guardian_a:11-4": "家長確實提供一小疊私有書票供班級借閱角落。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0fa284d2d7ac552ef756811d873d0d60431c376db15c284f0a0f0ab8460ac0d5",
+    "draftSha256": "204b87c6aaa6bd915b6a5edf8668769d0bb1b7b9e3c8bd424eafefa97baad99e",
     "seedAssignmentVersion": 1
   }
 }

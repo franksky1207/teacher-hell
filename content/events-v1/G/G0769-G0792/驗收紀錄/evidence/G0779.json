@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "38e12ac028d25aad76c9a848fe0e6ab8bd4d0bcd8e0a87495c95c6b024b69d82",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原課末檢核有限調整，主卡維持正常使用，未追加作業量。",
+        "R2": "教師即席回答一部分且課後查核補充正解，同事短暫休息，必要教學未取消。",
+        "R3": "原課卡順序及必要進度維持，問題登記待答，未虛稱已解答。",
+        "R4": "完成有限原文定位與必要回饋，任課同事補卡註，尚未完全解答原疑問。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "教師追加核對課末題目的實際工作，疲勞增加。",
+        "R1:teacher:11-2": "教師挪用可支配空檔完成新題目核查。",
+        "R1:teacher_a:3-3": "同事將原編排卡再補上對應段落。",
+        "R1:teacher_a:8-1": "同事見教師保留主卡且妥善銜接，專業肯定提高。",
+        "R2:teacher:2-3": "教師即席教學與課後查核增加疲勞。",
+        "R2:teacher:11-2": "教師使用自己的空檔完成必要補答。",
+        "R2:teacher_a:2-3": "同事從連堂教學中短暫休息，疲勞稍減。",
+        "R2:teacher_a:8-1": "同事見教師不假裝答對全部，專業肯定提高。",
+        "R3:teacher:2-3": "教師避免當場無準備延伸教學，疲勞下降。",
+        "R3:teacher:11-2": "教師保留原可自主使用的課後時間。",
+        "R3:teacher_a:3-3": "同事已排的課卡照正確順序獲得使用。",
+        "R3:teacher_a:11-2": "同事用原可支配空檔休息，該段時間已實際用掉。",
+        "R4:teacher:2-3": "教師完成定位與後續核查工作，疲勞增加。",
+        "R4:teacher:11-2": "教師需額外占用本人可支配空檔核對教材。",
+        "R4:teacher_a:3-3": "同事實際替教學卡加註學生困惑段落。",
+        "R4:teacher_a:8-1": "同事肯定教師用原文定位替代亂答的教學方式。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "76b4523e2e64c84103981ab70f9e9e441365bb5224569e113e886b50b63f0272",
+    "draftSha256": "38e12ac028d25aad76c9a848fe0e6ab8bd4d0bcd8e0a87495c95c6b024b69d82",
     "seedAssignmentVersion": 1
   }
 }

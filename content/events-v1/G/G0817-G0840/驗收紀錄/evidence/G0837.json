@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "5b6ab06d0cd14ec4ebac6ac59958368e761f62b5064200f9cddf5e9f51dc4b98",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提出一次有限共同原則說明意願；任課教師仍負責本科真實紀錄，未接管後續通知或保證家長聯繫完成。",
+        "R2": "教師提出例行通知依學校原管道及時段處理，急迫聯繫不延誤；本科任課教師仍負責真實登記。",
+        "R3": "任課教師依實際紀錄更正本科資料並自行負責說明；導師未代簽、未代改或替其背書。",
+        "R4": "教師提出有限收件協作格式；同事願試整本科日期資料，評量與遲交判定仍由原任課教師負責。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "教師願意直接承接一次必要說明而非迴避同事衝突，衝突迴避傾向下降。",
+        "R1:teacher:7-4": "教師挪出原有私人時間處理同事班務，生活穩定略降。",
+        "R1:teacher_a:6-4": "同事暫時把第一線說明交由導師，自己迴避家長正面衝突的傾向上升。",
+        "R1:teacher_a:9-1": "同事仍認同遲交規範，也願意讓共同原則被清楚說明。",
+        "R2:teacher:3-2": "教師把例行與急迫聯繫分清，判斷及流程更明確。",
+        "R2:teacher:7-4": "固定聯絡時段減少臨時私人打擾，教師生活節奏更可預期。",
+        "R2:teacher_a:6-4": "同事接受正式通知方式並願意面對原規範，不再以迴避衝突為由放水。",
+        "R2:teacher_a:9-1": "同事再次確認並接受原遲交登記規範，規範接受度提高。",
+        "R3:teacher:6-4": "教師直接面對同事並說清責任界線，衝突迴避傾向下降。",
+        "R3:teacher:3-2": "教師區分本科權責與班級共同規範，判斷更清楚。",
+        "R3:teacher_a:6-4": "同事仍不願直接面對家長，迴避衝突的傾向維持並略增。",
+        "R3:teacher_a:9-1": "同事雖感到壓力，仍按事實更正並認同原規範。",
+        "R4:teacher:3-2": "教師先確認資料權限及欄位，避免不當合併，判斷更周全。",
+        "R4:teacher:7-4": "新增欄位權限確認與格式整理，短期打亂教師原有工作節奏。",
+        "R4:teacher_a:6-4": "同事願意共同整理資料而不再迴避協作，衝突迴避傾向下降。",
+        "R4:teacher_a:9-1": "同事願意用可查紀錄落實原規範，規範接受度提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f927dd7bf4281f414d9b4541c7084814526563777d662a68ba9504ae9a982625",
+    "draftSha256": "5b6ab06d0cd14ec4ebac6ac59958368e761f62b5064200f9cddf5e9f51dc4b98",
     "seedAssignmentVersion": 1
   }
 }

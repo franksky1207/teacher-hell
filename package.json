@@ -7,7 +7,7 @@
   },
   "scripts": {
     "calendar:cohort-check": "node scripts/three-year-calendar-check.js",
-    "check": "node scripts/project.js check",
+    "check": "node scripts/project.js check && node scripts/g1752-zero-exception-index.mjs",
     "build": "node scripts/project.js build",
     "preview": "node scripts/project.js preview",
     "test": "node scripts/project.js test regression",
@@ -47,7 +47,9 @@
     "content:draft-check": "node scripts/check-story-draft.mjs",
     "content:production": "node scripts/check-story-production.mjs",
     "test:story-draft": "node --test test/story-draft-validator.test.js",
-    "content:state-matrix": "node scripts/story-state-matrix.mjs"
+    "content:state-matrix": "node scripts/story-state-matrix.mjs",
+    "g1752:zero-index:update": "node scripts/g1752-zero-exception-index.mjs --write",
+    "g1752:zero-index:check": "node scripts/g1752-zero-exception-index.mjs"
   },
   "devDependencies": {
     "acorn": "8.15.0"

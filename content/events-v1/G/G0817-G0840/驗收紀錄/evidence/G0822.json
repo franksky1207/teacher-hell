@@ -94,12 +94,74 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "e6e8884402d038d3c7e5863f3bf7f7434bb928e7a00e0da4fffe40b367cc786f",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願私下提出一項有根據的資料疑點；未重開公開互評、未要求受評組再度接受評論。",
+        "R2": "額外互評短段停止，必要課程回饋與受評組保護照常；學生失去公開笑聲但仍表達不滿。",
+        "R3": "學生自願提交不具識別的事實評論，教師核對後納入原課程回饋；未公開攻擊或重開互評。",
+        "R4": "學生自願評論教師本人非敏感舊簡報，教師接受一項具體修正；未借受評同學作笑料或取消必要回饋。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-4": "學生改以可查證的資料問題表達誠實原則，而非人身嘲諷。",
+        "R1:student_a:4-4": "沒有觀眾笑聲仍願意提出內容，對全班認同的依賴略降。",
+        "R1:student_a:5-4": "教師沒有只用溫和話術帶過，而是認真處理有根據的批評，學生對導師的不滿減少。",
+        "R2:student_a:2-4": "公開互評被停止，學生失去原先取樂的舞台，愉悅下降。",
+        "R2:student_a:4-4": "學生因觀眾反應消失而更在意同儕是否認同，依賴上升。",
+        "R2:student_a:5-4": "學生認為教師再次阻止自己的講評方式，對導師的不滿增加。",
+        "R3:student_a:1-4": "學生先整理可核實內容再提出，原則性表達更清楚。",
+        "R3:student_a:4-4": "他願意在沒有全班掌聲的情況下提出評論，認同依賴略降。",
+        "R3:student_a:5-4": "教師讓真實意見有出口而不公開羞辱，學生對教師的反感下降。",
+        "R4:student_a:1-4": "學生將直言用在具體可改的材料上，誠實原則得到正向實踐。",
+        "R4:student_a:2-4": "學生享受與教師一來一往的自願評論，獲得新的愉悅來源。",
+        "R4:student_a:4-4": "不靠全班笑聲也能完成交流，對群體認同的依賴下降。",
+        "R4:student_a:5-4": "教師願意讓自己的作品受檢，學生對教師過度溫和的抱怨減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7725c529270e54d1e24bd7c9ce71cdeea7a26053134bda894c2b91b411716dab",
+    "draftSha256": "e6e8884402d038d3c7e5863f3bf7f7434bb928e7a00e0da4fffe40b367cc786f",
     "seedAssignmentVersion": 1
   }
 }

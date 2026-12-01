@@ -93,12 +93,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "41034d1fbffd606d1871c6e982ac8a711d4c561a5215707dcf72c41082440c65",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "玩家停止非必要店務彙整，原錯誤訊息已更正，日常消費不受影響。",
+        "R2": "玩家完成正常消費且停止新增店務轉述，未代替老闆發表其他聲明。",
+        "R3": "店家婉拒提供可轉發文字，玩家未轉發或擴大發布；仍維持既有更正。",
+        "R4": "玩家限縮未來店務轉述來源，停止以臆測補充，原錯誤公告維持更正。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "玩家停止原本主動經營的店家消息互動。",
+        "R1:teacher:8-4": "玩家不再自發傳播未查實店務訊息。",
+        "R2:teacher:6-3": "玩家克制主動與熟客延伸店務討論的互動。",
+        "R2:teacher:8-4": "玩家沒有再次傳出未授權的店務判斷。",
+        "R3:teacher:6-3": "玩家停止以店務分享延伸熟客互動的主動邀約。",
+        "R3:teacher:8-4": "玩家接受無轉發授權而不發布新店務消息。",
+        "R4:teacher:3-2": "玩家不再憑店外觀察自行研判並發布店務結論。",
+        "R4:teacher:8-4": "玩家明確停止對未核實消息的主動傳遞。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "074e1c6e8015fa07a6026d1a4802223fa90738d0a183cff02dae1ae18dc5b5cc",
+    "draftSha256": "41034d1fbffd606d1871c6e982ac8a711d4c561a5215707dcf72c41082440c65",
     "seedAssignmentVersion": 1
   }
 }

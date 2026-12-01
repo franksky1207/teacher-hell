@@ -94,12 +94,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "311f176ef02c9c0057050917845ebdfa6c4c82c751050faa94719558afc3333f",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成非識別一般提醒，個案保護照原程序處理；學生身分未公開。",
+        "R2": "成人依班務權責接手收件，學生交回鑰匙；保密與必要個案處理繼續。",
+        "R3": "學生自願確認有限暴露範圍，未公開身分或追查同儕猜測。",
+        "R4": "導師本人運送本次空箱，未改未來分工；學生停止當日收發，個案處理照常。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師新增一般性班級規範提醒與必要銜接工作。",
+        "R1:student_a:4-2": "學生確認自己沒有被公開點名，對同儕排擠的擔心緩和。",
+        "R1:student_a:1-4": "學生見教師不偷看或公開非必要內容，對守保密原則的堅持提高。",
+        "R2:teacher:9-3": "教師親自接管之後的收件班務，參與增加。",
+        "R2:student_a:4-2": "學生不再直接接觸具攻擊性的投件，安全擔心降低。",
+        "R2:student_a:9-3": "學生移交意見箱收發工作，班務參與減少。",
+        "R3:teacher:11-1": "教師額外完成私人暴露範圍記錄工作。",
+        "R3:student_a:4-2": "學生知道不必當公開證人，當下安全焦慮減少。",
+        "R3:student_a:1-4": "學生只依需要提供有限資訊而不翻查內容，守原則意願提高。",
+        "R4:teacher:9-3": "教師親自完成本次意見箱班務運送，參與增加。",
+        "R4:student_a:4-2": "學生不用再走廊拿著箱子接觸他人猜測，安全擔心下降。",
+        "R4:student_a:9-3": "學生本次收發工作由教師接替，班務參與減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d423b0a6fd8c6b9b9d4285182554e728f78be5b792f8e6be5e0bb5677fad8332",
+    "draftSha256": "311f176ef02c9c0057050917845ebdfa6c4c82c751050faa94719558afc3333f",
     "seedAssignmentVersion": 1
   }
 }

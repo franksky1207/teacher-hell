@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方自願於乾燥平台完成有限卷旗；未走濕階或增加場地權限。",
+        "R2": "短掛申請尚未核准；學生識別平台旁濕區並收回旗角。",
+        "R3": "成人接回布旗保管；教師與學生安全回位，學生新增擦鞋提醒。",
+        "R4": "導師完成限必要知情說明；學生主動詢問交接，未取得特殊表揚。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "教師不為證明自己能幹而強搶布旗，選擇與學生協作，自主決定更明確。",
+        "R1:student_a:4-3": "學生從堅持自己獨做轉為自願共同卷旗，控制全部工作方式的需求稍降。",
+        "R1:student_a:5-2": "學生能直接與導師談分工且得到尊重，對教師親近感增加。",
+        "R2:teacher:9-4": "教師將原未注意的平台邊濕區標明並停止靠近，安全意識新增落實。",
+        "R2:student_a:9-4": "學生新發現旗角可能拖向濕區，主動收回以防跌倒，安全意識提高。",
+        "R2:student_a:4-3": "學生自行決定如何在合法安全位置保管自己拿的輕旗，自主選擇增加。",
+        "R3:teacher:9-4": "教師向適當承辦交代濕區動線而非讓學生留在現場，安全意識提高。",
+        "R3:student_a:9-4": "學生主動提醒他人擦乾鞋底防滑，具體安全行動增加。",
+        "R3:student_a:4-3": "學生不再必須抱旗等教師處置，自己決定回正常活動，自主性提高。",
+        "R4:teacher:4-3": "教師不再因主任在場而急著證明自己無需協助，選擇清楚主張有限分工，自主性提高。",
+        "R4:student_a:5-2": "學生看到教師未以自己親近的玩笑取笑他，對導師親近感提高。",
+        "R4:student_a:10-1": "學生主動配合導師如實說明並提出正式交接詢問，對其決策的支持增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2ab647f81843df9591d963d1649b53c41c4fd5c03b3d7eed47a8f937997b76b8",
+    "draftSha256": "1ff51ef10d08147938d1ac1fda9a577ca1c454f264e7452eb03c5e62c92ddb1c",
     "seedAssignmentVersion": 1
   }
 }

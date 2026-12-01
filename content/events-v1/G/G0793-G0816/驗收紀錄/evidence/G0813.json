@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "dde2fe6fbcbc44afd61c27ae04fbb7f2a9612f68795a9afd14f3f04b6c41f181",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "受理具體練習時段疑問但未改規則；學生承認衝動公開背影照，保留合理意見。",
+        "R2": "教師表達本人肖像使用界線，學生承諾不再未經詢問公開相片；正常規定意見仍受理。",
+        "R3": "停止非必要社群追問，學生停止透過限動處理對規定的不滿；正常反映管道保留。",
+        "R4": "安排不含識別資訊的媒體界線教學，學生理解背影使用仍須尊重權益；未公開原帖。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師新增查核具體場地交接時段的工作。",
+        "R1:student_a:1-2": "學生承認衝動發文不妥，願意先確認再發布。",
+        "R1:student_a:5-4": "學生聽到具體時段依據後，對導師限制措施的不滿略減。",
+        "R2:teacher:5-4": "教師因被公開當作抱怨背景而對學生行為不滿增加。",
+        "R2:student_a:1-2": "學生表示今後先詢問影像當事人，不再衝動發布。",
+        "R2:student_a:6-3": "學生暫時停止用外班社群延伸吐槽及轉貼導師照片。",
+        "R3:teacher:5-4": "教師停止糾結社群私下言論，對學生的當下不滿下降。",
+        "R3:student_a:1-2": "學生決定不再衝動以限動處理爭議。",
+        "R3:student_a:6-3": "學生減少以外班社群吐槽作為當次主動互動方式。",
+        "R4:teacher:11-1": "教師另花可調課內時間準備與進行虛構案例教學。",
+        "R4:student_a:1-2": "學生表示後續不再衝動公開未經允許的背影照。",
+        "R4:student_a:6-3": "學生收斂原本以社群公開吐槽的互動方式。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "89c8eb6c1a82e472f8f428acdf6888fde1e5f531999927467f105e358db48e65",
+    "draftSha256": "dde2fe6fbcbc44afd61c27ae04fbb7f2a9612f68795a9afd14f3f04b6c41f181",
     "seedAssignmentVersion": 1
   }
 }

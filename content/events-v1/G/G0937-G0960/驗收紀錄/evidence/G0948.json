@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "具名需求與技工親見資料各自送入審查，尚未裁定。",
+        "R2": "提交後續評估資料並辨識未解照明區域，沒有追加施工。",
+        "R3": "釐清原急件通報與登記方式，技工補註實況，無新增免簽條款。",
+        "R4": "終止價值標籤爭辯並維持安全交接，技工接續既有巡檢。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "具名補實際日期並承擔之後說明。",
+        "R1:staff_a:1-1": "自行補承辦需要的領料實況。",
+        "R1:staff_a:10-1": "明確支持導師照實提出照明需求。",
+        "R2:teacher:9-4": "實際走到階底查漏失的陰影後納入安全資料。",
+        "R2:staff_a:9-4": "另確認現場仍有光線死角。",
+        "R2:staff_a:1-1": "主動補足點位紀錄，未另自行領料。",
+        "R3:teacher:1-1": "查清實際承接電話並交代夜間可找何人。",
+        "R3:staff_a:1-1": "承接自己原漏登的資料並核對日後聯絡。",
+        "R3:staff_a:9-4": "確認夜間有值班接手，將能及時處理照明的號碼更新到手機。",
+        "R4:teacher:1-1": "不加入爭執仍把應轉達的實況留下。",
+        "R4:staff_a:1-1": "停止辦公室辯論並履行原巡檢。",
+        "R4:staff_a:10-1": "明見導師不加入辯護，對導師表態的支持意願稍降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a05207d88177ea487ca46224c97a30a74d0b3868e566910b26dc0c0ebef0fab1",
+    "draftSha256": "aa6e7c531f4dc98044dcbc30e55623a2b412c70c44e1f8f21d68ca6248dc339e",
     "seedAssignmentVersion": 1
   }
 }

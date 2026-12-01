@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "核對個別回覆並依實況分流，未代答家長或變更車次。",
+        "R2": "經允許額外陪等並完成原交接，未取代值班照看。",
+        "R3": "完成合規併車並告知真實延誤，路線維持、交接照原方式。",
+        "R4": "查明下一班路線不適用，學生未移點，原合規安排接續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "查清個別實際回覆後交由承接者處理。",
+        "R1:staff_a:10-3": "依兩家不同答案保留兩種原合規方案。",
+        "R1:staff_a:1-1": "修改標記並接續實際交接。",
+        "R2:teacher:1-1": "依約在候車點完成陪等及原分工。",
+        "R2:staff_a:2-3": "不用再次離座巡確認，能趁等待坐下休息並對名單。",
+        "R2:staff_a:5-3": "看見導師尊重學生及原交接，主動向值班者肯定其配合方式。",
+        "R3:teacher:1-1": "逐一交代真實延誤及不得代答的路線。",
+        "R3:staff_a:1-1": "在實際併車時逐筆核對及確認偏遠站。",
+        "R3:staff_a:2-3": "額外對照路線與交接增加疲勞，出現重複折錯。",
+        "R4:teacher:1-1": "確認路線限制後留原候車點並向必要家長說明。",
+        "R4:staff_a:10-3": "捨棄原擬移點，轉採能及原站的選擇。",
+        "R4:staff_a:1-1": "親自查原承接車回覆，沒有憑空位把人送走。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "061de78d133c8949b998fb026bdd43f37f252508b4b058fb0493d7491f0c6f93",
+    "draftSha256": "5a752b418b268c089603176c36e3e840f4976141d9e23497dbadd20261bc110c",
     "seedAssignmentVersion": 1
   }
 }

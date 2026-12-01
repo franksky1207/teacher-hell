@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師結束群聊排名攻防，當事人轉個別核對並撤下待發圖。",
+        "R2": "明確拒絕以外測追加班級任務，家長縮為個別詢問，課程不變。",
+        "R3": "依原課內資料辨識本人卡點，家長願試原讀書計畫，正式評量範圍不變。",
+        "R4": "提供消費與資料權利資訊，家長自行停續訂並詢問資料，無退費或刪除結果。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "忍住當場回擊排名提問，改用可釐清本人問題的聯絡方式。",
+        "R1:guardian_a:1-2": "自行撤下尚未發送的截圖。",
+        "R1:guardian_a:5-4": "明確表達對回覆速度和處理方式仍有不滿。",
+        "R2:teacher:1-2": "收回原擬拿全班材料立即自證的反應。",
+        "R2:guardian_a:1-2": "打消直接轉發全班測驗提議而先問個別做法。",
+        "R2:guardian_a:5-4": "將導師拒絕加派解讀為不積極，明說不滿。",
+        "R3:teacher:1-2": "先查課內作品再回答個別問題，沒有立即用外測反推學生或全班。",
+        "R3:guardian_a:10-1": "把行動改成試導師原主張的讀書計畫。",
+        "R3:guardian_a:1-2": "先核對實際作業才決定使用什麼資訊。",
+        "R4:teacher:1-2": "不因對方催促立刻承諾代跑退款，只給能核實的管道。",
+        "R4:guardian_a:1-2": "先看訂閱紀錄再聯絡客服，暫緩衝動公開指責。",
+        "R4:guardian_a:5-4": "對教師婉拒代辦明顯不滿。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "aeaf7b43ec83f55ec10d816fef5666681e5d1bc29b3a67f9324acadda2c6c7fb",
+    "draftSha256": "16cd71a96a34a83514094d08b0ab1b594df39e6a0db40b4cf036fe78f66b3c8e",
     "seedAssignmentVersion": 1
   }
 }

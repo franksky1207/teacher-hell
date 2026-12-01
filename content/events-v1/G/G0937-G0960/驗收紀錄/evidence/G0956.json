@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "三份皆有實際有限閱讀，逐份記真實進度，未宣稱讀畢。",
+        "R2": "重排仍待審，科任另處理共同格式，原閱稿期限及分工維持。",
+        "R3": "完成一份逐件回饋，科任提供架構示意，另外兩份仍待閱。",
+        "R4": "雙方同意按原節點回覆，已完成一次真實進度回報，無期限變更。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "實際開始全部草稿並留下可接續的進度。",
+        "R1:teacher_a:10-2": "看見分件進度後不再要求當天同時完成。",
+        "R1:teacher_a:3-3": "立刻依可用成果更新自己的下一輪待辦。",
+        "R2:teacher:11-2": "盤點可挪工作及期限另外占去可自主安排的時間。",
+        "R2:teacher_a:11-2": "把本人半堂空檔用於共同格式核對。",
+        "R2:teacher_a:10-2": "重排未有結果，進一步追問第一份具體時點。",
+        "R3:teacher:3-3": "完成一份可供學生實際接續的回饋。",
+        "R3:teacher_a:3-3": "看到具體架構問題即提供本人可用的示意。",
+        "R3:teacher_a:10-2": "接受先對有進度的一份往下做，未追另外兩份即時回覆。",
+        "R4:teacher:11-2": "移除兩次原擬的零碎說明，留下可用空檔。",
+        "R4:teacher_a:10-2": "取消原提醒並等實際節點才收進度。",
+        "R4:teacher_a:11-2": "已刪掉兩次往返問話的安排，釋出本人時間。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "577946686dd78795fcee29588f751d63a1297e1f1f29356008d25415b5f4a7bd",
+    "draftSha256": "1757ddbb07c98f0a3533e35c86584c159212d7d101ff727364d69e9812ac7d6b",
     "seedAssignmentVersion": 1
   }
 }

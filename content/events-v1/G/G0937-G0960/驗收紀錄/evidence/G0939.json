@@ -92,12 +92,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "補交真實交易資料，未公開私人聯繫，平台未裁定。",
+        "R2": "另購訂單已取消、退款待入帳，原賣家未補件或同意期限。",
+        "R3": "自購補線已出貨，原賣家提出金額，差額未議定或支付。",
+        "R4": "取得適任者初步型號核對，已詢問另購店家，線材尚未確認且未通電。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "把對自己不利的回覆也照實保留。",
+        "R1:teacher:3-3": "完成分開整理原交易及另購證明。",
+        "R2:teacher:6-4": "向原賣家直接表明有異議，沒有把爭點留給自己吞。",
+        "R2:teacher:2-2": "取消已成但原物仍不確定，對何時能使用更焦急。",
+        "R3:teacher:1-4": "協商時仍分清實付運費與原交易欠件，不臨時改寫原價。",
+        "R3:teacher:2-2": "出貨確定後仍面對差額未解，不安轉到雙重支出。",
+        "R4:teacher:3-3": "辨認到尾碼後立即向店家提出具體規格查詢。",
+        "R4:teacher:2-2": "知道問題卡在可查型號條件，減少猜能否插用的不安。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +167,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5b740d0f1b9099fdaa72f4f1f6af0d9a4ee0b4d3e5b1dc883a0b680a26b6ca1b",
+    "draftSha256": "23df5cba6608b5419d957bfc5134a952a4a015b54ab6921f547ac033b47aca74",
     "seedAssignmentVersion": 1
   }
 }

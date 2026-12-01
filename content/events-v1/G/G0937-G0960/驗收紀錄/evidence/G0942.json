@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提供原課可用支持，家長收斂補強範圍，未取得公假。",
+        "R2": "教師拒絕替外部營隊包裝，家長自行詢問改班，尚無結果。",
+        "R3": "家長以真實活動名稱送申請並縮短天數，未核假。",
+        "R4": "完成一次共同諮詢並釐清資格，家長另詢退費，尚未退款或核假。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "見到課內材料能對準真實卡點，願把支持做得更精確。",
+        "R1:guardian_a:10-3": "接受先按孩子的兩個卡點調整原加量要求。",
+        "R1:guardian_a:4-1": "焦點由搶名次轉回兩頁實際內容。",
+        "R2:teacher:2-2": "停止承接無法改變資格的文書，少了怕一句話誤導的壓力。",
+        "R2:guardian_a:10-3": "把原要求改成向營隊查週末班。",
+        "R2:guardian_a:2-2": "現有費用與改班結果都未解，仍明顯擔心。",
+        "R3:teacher:2-2": "家長改以真實資訊送審，降低導師對誤用公假說明的焦慮。",
+        "R3:guardian_a:10-3": "在清楚原課影響後縮小申請範圍。",
+        "R3:guardian_a:4-1": "不再把完整上營當成孩子排名的唯一選擇。",
+        "R4:teacher:2-2": "親自問到清楚資格條件，降低先前怕講錯的焦慮。",
+        "R4:guardian_a:10-3": "接受另查退費而非嘗試以心得換資格。",
+        "R4:guardian_a:2-2": "拿到確切解釋後減少對假別的不確定，能轉向處理費用。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f4f7876f3a049a300f294b82a1787911881f734f1ac85248f38be09d7a9251bf",
+    "draftSha256": "84bbfec0cb33ac79a27152fac24a83385e6c807f5a03eb3853d19dd822fb4e5b",
     "seedAssignmentVersion": 1
   }
 }

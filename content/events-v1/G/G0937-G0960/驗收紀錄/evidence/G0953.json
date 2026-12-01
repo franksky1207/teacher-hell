@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "改用準確口頭說明，學生自願補寫日期，未採梗圖。",
+        "R2": "未定版本送審並補來源，學生撤兩頁，仍待核稿。",
+        "R3": "學生自願說明一處創作動機並留手稿，未核定改版。",
+        "R4": "自嘲開場提案已提交並修短，學生拒絕出演，未採用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "親自選擇口頭形式並調整重述方式，重視能掌握準確資訊。",
+        "R1:student_a:9-3": "即使取消投影仍主動接手日期說明。",
+        "R1:student_a:11-3": "停止再為未用素材追加製作時間。",
+        "R2:teacher:4-3": "處理採用與來源的不確定性後，更希望掌握自己能負責的備案。",
+        "R2:student_a:4-3": "親自選擇撤圖並要求保留可改部分。",
+        "R2:student_a:9-3": "補上本人製作內容的來源資料。",
+        "R3:teacher:4-3": "理解原製作者的理由後，放下替他直接規定創作形式的需求。",
+        "R3:student_a:4-3": "自主說明想達成的效果並提出自己的改法。",
+        "R3:student_a:11-3": "願先在自有手稿試新點子。",
+        "R4:teacher:4-3": "親自重寫並決定以本人而非學生承擔開場。",
+        "R4:student_a:4-3": "拒絕參演並自主說出對笑點的判斷。",
+        "R4:student_a:11-3": "明確不承接額外演出投入。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b449eb4f12b255e133726fe7fca9c85e02f896d16af171e2fb28efb7d4f983ac",
+    "draftSha256": "7708ba03ab56b1046294870ef393cfac33cd64425e848688c3d29c5080372ecd",
     "seedAssignmentVersion": 1
   }
 }

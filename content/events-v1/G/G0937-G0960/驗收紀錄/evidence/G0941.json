@@ -93,12 +93,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "未承諾餘量經同意分小盒，完成部分交付，原承諾維持。",
+        "R2": "留給家人的餘量由家人與本人分享，原領取約定維持，未再烤。",
+        "R3": "兩位原領取者分別維持及同意調整時段，均在適當保存期限內交付。",
+        "R4": "分享食譜與自有經驗，沒有加烤，群友自行練習並回報。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "逐盒計數並實際完成小份分送。",
+        "R1:teacher:8-4": "以明確數量更新對外訊息，避免再由照片猜份量。",
+        "R2:teacher:4-1": "主動放下以追加成品換群組稱讚的動機。",
+        "R2:teacher:8-4": "拒絕再次開放並停止追加發布。",
+        "R3:teacher:3-3": "按不同選擇重新標記並完成兩次交付。",
+        "R3:teacher:8-4": "個別確認可取時間與保存期限，避免誤讀群組通知。",
+        "R4:teacher:8-4": "公開補上失敗經驗並主動追問自製者碰到的困難。",
+        "R4:teacher:4-1": "他人真正嘗試並回報，激起教師改進說明的意願。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "49bbab1eca5ca7c3d0617b916d20d398120762cce20033568ded9547d40a8c6e",
+    "draftSha256": "dfd327bf4f0c095503167fffa4a91fdce3c5e123af222850f60cbfd3975458af",
     "seedAssignmentVersion": 1
   }
 }

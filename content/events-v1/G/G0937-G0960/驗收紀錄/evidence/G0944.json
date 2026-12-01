@@ -93,12 +93,73 @@
       "reviewer": "Codex／跨批定向文字同步語意複核：維持原候選行動、代價、映射及後果方向，非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師停止跨科提前發放，本科原規照行，科任先確認實況。",
+        "R2": "完成無識別練習，科任依既有規範補充做法，未重演本案。",
+        "R3": "提出跨科銜接議題，科任先調整本科收件動作，未通過共同新安排。",
+        "R4": "終止非必要追問，科任撤回待發詢問並先查本班實況。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "原可提前完成的收發改由本人保留到自己課內處理。",
+        "R1:teacher_a:9-1": "看見兩人同樣遵守時段，重新認同桌面規範可公平執行。",
+        "R1:teacher_a:2-1": "見導師實際收回作業，對本科被占用的怒意稍退。",
+        "R2:teacher:11-1": "額外設計並主持練習，班務說明須另排。",
+        "R2:teacher_a:9-1": "主動補出能實作的收納方式並在本科重申。",
+        "R2:teacher_a:8-3": "改用當班親見的疑問處理，不再引用別班傳話。",
+        "R3:teacher:11-1": "準備會談摘要並需另向班上交代收件方式。",
+        "R3:teacher_a:11-1": "取消在自己開課前逐本補收的負擔。",
+        "R3:teacher_a:2-1": "說出最在意的開課干擾後改動自己的環節，少了指責語氣。",
+        "R4:teacher:11-1": "不再為找流言源頭加派自選查問工作。",
+        "R4:teacher_a:8-3": "撤下追源訊息，改以當場詢問確認所見。",
+        "R4:teacher_a:2-1": "未獲流言來源仍直言對副科說法動怒。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bf6ba55c128bddc19c4b8a29572664d73fbf8e7bdf9370f400fee010802bd603",
+    "draftSha256": "e94808e2646c3fad0b224eabecd4cac52df121cc33b547ca305d726125fcb0b5",
     "seedAssignmentVersion": 1
   }
 }

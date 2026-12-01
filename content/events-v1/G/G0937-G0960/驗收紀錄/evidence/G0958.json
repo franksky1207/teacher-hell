@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "不提出班費加購，原活動照常，未阻個人私下合法購買。",
+        "R2": "教師與股長各自表明不參加，活動資格與他人意願未變。",
+        "R3": "查明無對應加購款並提供一般資訊，未辨識受助者或安排款項。",
+        "R4": "保留真實回覆及未回覆狀態，沒有代勾或扣款。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "親自把加購與原活動班務拆開說明。",
+        "R1:student_a:9-3": "落實刪去代收欄並接續原活動名單。",
+        "R1:student_a:7-2": "班費未新增針對全班的支出期待，家庭當次負荷減輕。",
+        "R2:teacher:6-2": "在多數想買的情境實際作出本人不同選擇。",
+        "R2:student_a:6-2": "不再以多數預期代替本人選擇，親自填不參加。",
+        "R2:student_a:9-3": "增列清楚的自願說明並維持活動名單。",
+        "R3:teacher:9-3": "查明資訊並把先看價格的班務建議留下。",
+        "R3:student_a:7-2": "決定不再挪原家庭用途的錢替額外衣服排支出。",
+        "R3:student_a:5-2": "見導師未公開家庭情形，願私下追問及說班務想法。",
+        "R4:teacher:9-3": "親自核對空格標示及統計範圍。",
+        "R4:student_a:9-3": "交出可辨未回標記的真實統計。",
+        "R4:student_a:6-2": "面對同儕要求仍沒有先代填同意。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f9205d449d47ca536e306c0aedc27caaacc09d1abf110d0751cd3fedef16ca68",
+    "draftSha256": "e79c23fd9c9c099b7fb5175b70c1c317bc0713c360795b45fd126abc7e2b6484",
     "seedAssignmentVersion": 1
   }
 }

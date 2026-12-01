@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "師生完成一次自願練習，學生自行選分工，後續分組未定。",
+        "R2": "已取得自願需求，未交換個別回覆，未定分組。",
+        "R3": "評估後完成公平分組，小組同意先從記錄開始，保留原支持。",
+        "R4": "完成一次自願同儕練習，未承諾下一次同組，原通勤安排獲當事人確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "見到有可實際使用的開場方式，教師對如何扶持學生少了一點焦慮。",
+        "R1:student_a:2-2": "本人選出一句可說的合作開場，當次不再僵住。",
+        "R1:student_a:5-2": "導師讓他拒絕照卡念並自己決定何時停，願再次開口討論。",
+        "R2:teacher:2-2": "發現熟朋友也有各自想法，教師更擔心照原來假定的三人安排會漏掉需求。",
+        "R2:student_a:4-2": "把熟人要求縮成可以自述的一項安定條件。",
+        "R2:student_a:5-2": "願意把原先難以開口的具體需求私下交給導師。",
+        "R3:teacher:2-2": "實際放手讓學生坐到陌生組，仍擔心活動中能否用得上約好的求助手勢。",
+        "R3:student_a:2-2": "抽到陌生桌時明顯緊張，仍得面對尚未讀題的環節。",
+        "R3:student_a:4-2": "向同組要求一個自己能先做的任務，主動建立起步條件。",
+        "R4:teacher:2-2": "親見學生能同陌生夥伴完成有限分工，減少教師對起步的焦慮。",
+        "R4:student_a:2-2": "完成半張後發現分工可談，當次對陌生合作的焦慮稍緩。",
+        "R4:student_a:4-2": "能接受對方保留最後一格及不約下次，不再要求合作完全由熟人提供安全感。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bcc43bffdb132c7839ec57023016097dcaac080d1d5919f880553d1cf2cbd733",
+    "draftSha256": "6a07f0c0619a481be3a5e3bc8ce634b8b8df2a7dd491d55a8df244abb6745cb9",
     "seedAssignmentVersion": 1
   }
 }

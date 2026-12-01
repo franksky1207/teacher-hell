@@ -92,12 +92,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "店家同意依原約返修並寫明取件日期，尚未完工。",
+        "R2": "收到有條件退費提議，未同意留鞋、解約或收到退款。",
+        "R3": "送出個案消費反映，店家暫留鞋，雙方未取得裁定或和解。",
+        "R4": "取回現版本，價差未議定，教師決定暫不穿用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "先摸料並核對書面料號，改用可辨條件判斷修鞋選項。",
+        "R1:teacher:11-1": "返修不能趕上原班務，得另外聯絡協調迎賓分工。",
+        "R2:teacher:3-2": "比較退費條件與本人需保留鞋子的需求後沒有倉促同意。",
+        "R2:teacher:6-2": "即使平日熟客多信任店家，也按自身需求判斷沒有接受退款條件。",
+        "R3:teacher:3-2": "將書面約定與現物差異整理成可查證資料，知道該把爭點放哪。",
+        "R3:teacher:7-4": "多年固定社區店家互助關係因改走反映管道暫時中斷，生活便利稍降。",
+        "R4:teacher:3-2": "將是否合腳與是否留情分開，試走後決定不用硬底鞋應付隔天。",
+        "R4:teacher:11-1": "取回鞋仍需另準備明早工作鞋與後續價差協商。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +167,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ed5b0d68e3590df90a9f1d06bb9b0981cf7bb79add4f59562b5b6ccb0fcd582b",
+    "draftSha256": "06bbe10c858014937a40b3131afdf97599c680da123f100b0674ca2483540a96",
     "seedAssignmentVersion": 1
   }
 }

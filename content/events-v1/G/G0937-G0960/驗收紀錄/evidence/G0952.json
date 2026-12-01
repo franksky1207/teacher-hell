@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "照常授課，未加全班反省文章，學生回到課內活動。",
+        "R2": "本人同意評估後未採不適合座位，仍保留正常求助。",
+        "R3": "完成限一項的自願談話，學生決定不擴散並保留日後求助。",
+        "R4": "學生實際使用既有私下聯絡方式一次，必要直接求助維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "知道學生已能回到課內互動，不再擔心每個眼神都是新狀況。",
+        "R1:student_a:2-2": "親見未連坐且正常授課，焦慮下降。",
+        "R1:student_a:12-2": "視線改回課本，少追導師位置。",
+        "R2:teacher:2-2": "原位置問題沒有合適解法，仍擔心他下一堂不敢說。",
+        "R2:student_a:2-2": "確認可以拒絕不適合的座位又保留求助，焦慮稍緩。",
+        "R2:student_a:6-4": "主動把看不清與後續需求直接說給導師，不再只用暗示。",
+        "R3:teacher:2-2": "聽到具體怕失去什麼後，教師對如何回應眼神比較有把握。",
+        "R3:student_a:2-2": "擔憂被聽見又未被擴散，當次稍緩。",
+        "R3:student_a:6-4": "不再以眼色代替向可信成人說明，親口交代真正的顧慮。",
+        "R4:teacher:2-2": "已能用明確一句辨認求助，減少猜眼神的不安。",
+        "R4:student_a:12-2": "實際試用留言後少追蹤教師走動。",
+        "R4:student_a:2-2": "找到可用的說法及時點後較不怕誤報。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ab85b2f015e609bddcf73bacd29fca9b4bc3d59ee37c70dc9473927f8e6e4b84",
+    "draftSha256": "e8e7fba198e3dec160d8f20e0812b260f7de52ce10a788ff688fc1d34cf99f87",
     "seedAssignmentVersion": 1
   }
 }

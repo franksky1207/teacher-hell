@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成一次自願作業問答，家長願先談學習時點，無金錢交付。",
+        "R2": "完成有限自我管理交流，家長留下自用提示，未約定家庭獎勵。",
+        "R3": "家長自行與孩子開啟消費界線談話，未達金額共識；導師維持學習支持。",
+        "R4": "完成無識別學習討論，家長取得可試做法，本人家庭金錢安排未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "家長把討論拉回消費時，明確守住與學生談好的範圍。",
+        "R1:guardian_a:10-3": "接受先以可談的一題取代把作業和零用錢包在一起。",
+        "R1:guardian_a:6-4": "願由本人回家開口詢問而非全交給導師。",
+        "R2:teacher:6-4": "願面對家長懷疑並坦白本人也曾拖延，沒有靠代收錢避開分歧。",
+        "R2:guardian_a:10-3": "接受嘗試另一種開頭，把轉帳改成自己先問一件事。",
+        "R2:guardian_a:5-1": "聽見導師坦白做不到的地方，仍願拿來討論而非要求代管。",
+        "R3:teacher:6-4": "面對家長未談成仍直答不介入金額。",
+        "R3:guardian_a:6-4": "實際在家與孩子談，即使不愉快也未轉給導師。",
+        "R3:guardian_a:10-3": "從原定每次五百改為先聽孩子希望保留的用途。",
+        "R4:teacher:6-4": "家長質疑影射時直接解釋資料來源與隱私界線。",
+        "R4:guardian_a:5-1": "確認本人提議確未被公開，願向導師詢問一般做法。",
+        "R4:guardian_a:10-3": "願把學習方法和給錢的做法分開試。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cba423dbf78a7c0f83c17a0ebcf12d32cb5ffe1d324d71cc9e223303b461d4d3",
+    "draftSha256": "e3e2df4982f9b628193600cac803db3caad8975d705afb93cdd47e9ca01a9e99",
     "seedAssignmentVersion": 1
   }
 }

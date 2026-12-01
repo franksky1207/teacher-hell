@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已標明正式消息來源並實際停止私人背書，家長保留查閱。",
+        "R2": "完成資料欄位識讀示例，家長自行重查選項，未收取資料。",
+        "R3": "家長已提出資料權利詢問，未獲處理結果，只公開窗口資訊。",
+        "R4": "停止動機臆測對話，家長保存更正並維持既有異議。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "在下一則班訊實際維持來源及背書界線。",
+        "R1:guardian_a:12-2": "仍明確表明會逐份留意導師發文。",
+        "R1:guardian_a:2-1": "來源可辨後語氣緩和，轉為說清顧慮。",
+        "R2:teacher:1-4": "辨明示例易被當原頁後主動去掉多餘識別線索。",
+        "R2:guardian_a:1-4": "從抗議轉為向孩子具體說明可不同意的欄位。",
+        "R2:guardian_a:6-2": "不隨群友轉發片段，先依本人判讀查原頁。",
+        "R3:teacher:1-4": "回應時只轉公開聯絡資訊，沒有以未完成的刪除答覆安撫。",
+        "R3:guardian_a:1-4": "實際提問並主動保住孩子資料。",
+        "R3:guardian_a:12-2": "轉而追查導師當初轉發的來源。",
+        "R4:teacher:1-4": "面對點名仍以已核事實為界，不給動機猜測添料。",
+        "R4:guardian_a:12-2": "留存更正並表示將持續檢視導師發文。",
+        "R4:guardian_a:2-1": "私訊仍對教師拒絕延伸猜測表達氣憤。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7403ba673ea57c3949a5048c37b7034d2516ceacbf028b171196e28e3e6435a3",
+    "draftSha256": "1676f126229f19c93c0a051a94f6ef454849b626bc0092b1f5c75b09ea5a3a3e",
     "seedAssignmentVersion": 1
   }
 }

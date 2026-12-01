@@ -93,12 +93,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "確認一次由家人接回的安排，另外日期未移轉。",
+        "R2": "留存必要紀錄及回覆，未追加成果發布，整理既有班務。",
+        "R3": "完成一次自願協調的接送，未改長期分工。",
+        "R4": "完成具名延誤說明及本人交接備忘，既有安全處理不重開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:7-2": "家人實際同意分擔下次一段接送。",
+        "R1:teacher:1-1": "逐一核對接送分工及未有人答應的日期。",
+        "R2:teacher:11-1": "取消多跑一趟採圖及額外成果說明。",
+        "R2:teacher:1-1": "把空出的時間用於真實補正年級聯絡。",
+        "R3:teacher:7-2": "實際用私人空檔多承接一次家庭照護。",
+        "R3:teacher:1-1": "確認並親自履行約定的接送。",
+        "R4:teacher:1-1": "照實承認漏發通知並按主管要求補記下次可接手的對象。",
+        "R4:teacher:9-4": "區分應守安全點與可由權責者承接，留下具體交接備忘。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6c211cb4e7592ecd6b914a10a1fe0a9cec934af40bfaf9d8cab90855e55a8e58",
+    "draftSha256": "52f9e8516dcdb14df0265849b72e986aeeac556fee2a9048557ced4dd9b80b7f",
     "seedAssignmentVersion": 1
   }
 }

@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已反映時程衝突並約協調，尚無新時程。",
+        "R2": "課先開始，缺件另依原流程處理，未免必要查核。",
+        "R3": "提出查核調整並補科任意見，原計畫未變、待核。",
+        "R4": "以文字確認分工及真實缺件，停止額外歸責爭辯。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "補記實際開課時間並接續協調，而非只歸責學生。",
+        "R1:teacher_a:1-1": "把本人等待造成的耗時也寫進紀錄。",
+        "R1:teacher_a:9-1": "看見原作法耽誤教學，不再贊成未收齊就一律等。",
+        "R2:teacher:1-1": "親自承接缺件紀錄與後續查核。",
+        "R2:teacher_a:2-3": "不用同時盯門與撐著等人，當節耗力減少。",
+        "R2:teacher_a:1-1": "照實交回缺件欄並完成當節授課。",
+        "R3:teacher:1-1": "確認需核項目及本人必查事項，未提前施行提案。",
+        "R3:teacher_a:9-1": "看懂必查與全翻差別後，收回對每天全翻的支持。",
+        "R3:teacher_a:1-1": "具體指出仍不可遺漏的必要來訊。",
+        "R4:teacher:1-1": "留下可遵循的文字分工，未要求補假勾。",
+        "R4:teacher_a:1-1": "按說定位置交回真實紀錄。",
+        "R4:teacher_a:9-1": "接受不再以鐘前齊全作唯一目標，依分工留下空格。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1117f236fd73af01bdd754b354b62aba5282e2331aa4cef17aa21b52810d2aaf",
+    "draftSha256": "5d52e502bccb26b8797cee7e73af140941d1ad0df8b83370e744a762531ab7d5",
     "seedAssignmentVersion": 1
   }
 }

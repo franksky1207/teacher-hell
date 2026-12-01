@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成自願安全提醒練習，未增處分權或評獎資格。",
+        "R2": "正式向窗口提出評獎指標問題，無改分或核定。",
+        "R3": "一般判準已說明，未揭露個案資料，學生記錄後續安全做法。",
+        "R4": "具名提議已送並補中性例，無新欄位、分數或獎項。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "實際讓提醒與成人接手分開演練。",
+        "R1:student_a:9-4": "改用清楚提醒並維持人身間距。",
+        "R1:student_a:4-1": "願意練到一句能用，努力方向有具體可做步驟。",
+        "R2:teacher:4-1": "將希望服務做法能被辨識轉為親自整理可查問題。",
+        "R2:student_a:4-1": "將獲獎動機用於辨認既有紀錄，而非盯單一點數。",
+        "R2:student_a:12-4": "改循有權窗口問指標，暫停要求導師就消點再答一次。",
+        "R3:teacher:9-4": "答覆聚焦當事人可採的安全做法而非個人身分。",
+        "R3:student_a:9-4": "將提醒與轉交寫成下次可用動作。",
+        "R3:student_a:12-4": "仍要求導師就先前說明不足負責解釋。",
+        "R4:teacher:4-1": "親自補具體可用例子，願改善服務紀錄品質。",
+        "R4:student_a:4-1": "主動改練可觀察的服務紀錄，仍有獲獎期待。",
+        "R4:student_a:9-4": "把實際減速而非攔人或得點視為當次做法要記的成果。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0330c9e21c0457c4fe02c41b002e8ef411ae787ee73284ac211ae305d078805f",
+    "draftSha256": "dea22deb5a91f39d16654303c0962aa530b7b0a71cd52666ea43dea92d6af7a4",
     "seedAssignmentVersion": 1
   }
 }

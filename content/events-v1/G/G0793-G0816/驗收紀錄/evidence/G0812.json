@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "290b596d00ae8bf5b27fae5543f79a220baf57f06af5acf0a60e96beaf1e3c2d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師劃清本人決策說明權限，科任停止代為要求學生體諒；原正式教學合作不變。",
+        "R2": "完成有限自願規定問答，科任撤回以教師辛勞要求學生體諒的額外勸說。",
+        "R3": "科任自願完成工作語句回顧，承認表述可能造成誤解；未公開家人隱私。",
+        "R4": "教師提出合法額外工作調整申請，尚未獲准；科任停止代為向學生索取體諒。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:5-2": "教師與原本替自己幫腔的同事私人親近感暫時下降。",
+        "R1:teacher_a:10-1": "科任不再主動公開替導師管教決策站台。",
+        "R1:teacher_a:5-2": "科任感到好意遭婉拒，與導師的親近感短暫下降。",
+        "R2:teacher:10-1": "教師親自向學生公開表明現行規定的理由與界線。",
+        "R2:teacher_a:1-3": "科任更能理解學生與導師兩方的實際立場。",
+        "R2:teacher_a:10-1": "科任停止用本人授課時間公開替導師爭取學生體諒。",
+        "R3:teacher:5-2": "雙方實際說明立場後，教師與同事親近感增加。",
+        "R3:teacher_a:1-3": "科任理解學生所受壓力，對學生立場的同理增加。",
+        "R3:teacher_a:10-1": "科任表示下次不再未詢問就替導師公開表態。",
+        "R4:teacher:5-2": "教師不再依賴同事替自己向學生說情，親近互挺程度暫時降低。",
+        "R4:teacher_a:1-3": "科任看見導師親自承擔負荷陳述，對導師困境理解加深。",
+        "R4:teacher_a:10-1": "科任不再公開以導師勞累為理由要求學生支持決策。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8f3d3cb9677df23be3735132fa239ea03db41a46f5e8ad36d2432b668fbc774a",
+    "draftSha256": "290b596d00ae8bf5b27fae5543f79a220baf57f06af5acf0a60e96beaf1e3c2d",
     "seedAssignmentVersion": 1
   }
 }

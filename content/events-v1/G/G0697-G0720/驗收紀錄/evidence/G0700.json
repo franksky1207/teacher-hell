@@ -237,12 +237,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "副班長自願完成流程提示，未代任何人登記。",
+        "R2": "班務內容已說明，副班長主動補充交接責任，無人被代提名。",
+        "R3": "副班長願整理交接資訊，未約成談話或替同學徵選。",
+        "R4": "學生私記未收回；副班長另寫一項實際班務難題。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師以問號自嘲化解僵局而感到片刻愉快",
+        "R1:student_a:9-3": "副班長額外抄清補缺流程，增加本次班務參與",
+        "R1:student_a:1-4": "副班長堅持真人自願登記而不借玩笑代提名，原則更堅定",
+        "R2:teacher:1-4": "教師實際要求以正式職責而非玩笑決定候選，原則落實",
+        "R2:student_a:9-3": "副班長補述交接事項並指明未填欄位，本次班務投入增加",
+        "R2:student_a:10-1": "副班長由贊同撤除玩笑進一步支持教師公開說明職務的決定",
+        "R3:teacher:1-4": "教師維持職務與自願意願分離的處理原則",
+        "R3:student_a:9-3": "副班長主動整理可交接事項，班務參與提高",
+        "R3:student_a:1-4": "副班長拒絕替人決定並堅守正式程序，原則更清楚",
+        "R4:teacher:2-4": "教師見學生將匿名紙折成玩笑但未越程序，新增輕鬆感",
+        "R4:student_a:9-3": "副班長實際寫出班務難處以供自我整理，投入增加",
+        "R4:student_a:1-4": "副班長更明確區分私下玩笑與正式提名，原則強化"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -255,7 +316,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6ddaa2009cb270c9bd6e5ab7f7c729f335974f8c7a75d5017a4965e1c44c890c",
+    "draftSha256": "6ee05683fdd0b58adad738acd77a28715afffdca9b7a39b70192859c633f10f8",
     "seedAssignmentVersion": 1
   }
 }

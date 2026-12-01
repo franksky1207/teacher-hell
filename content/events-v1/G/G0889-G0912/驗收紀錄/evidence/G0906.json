@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "24a764bfe94dfe9f17961f18ca1dd95ec8b75cfe57e5dd6998826bd9c3c8a193",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "孩子自願說出反光問題，教師初步觀察，家長收起指定名單；尚未定座。",
+        "R2": "停止私人指定交涉；家長使用原正式管道提問並另確認收件，必要支持維持。",
+        "R3": "換位照原合法方式完成，保留合理安排；未指定同儕，家長另規劃家庭學習空間。",
+        "R4": "教師完成有限巡看調整與回覆，未換座；學生在一次提示後自行找回漏讀內容。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "親自發起學生需求對話，並把可分享事項主動轉給家長。",
+        "R1:guardian_a:12-3": "接到實際反光線索後收起指定名單，改問孩子本人。",
+        "R1:guardian_a:2-2": "由擔心所有同儕影響縮為能分時段確認的具體問題，語氣與行動不再急著包住座位。",
+        "R2:teacher:6-3": "主動說明正式管道並實際以原聯繫方式回應本人問題。",
+        "R2:guardian_a:6-3": "改以正式書面和電話追查本人問題是否收到，主動聯繫增加。",
+        "R2:guardian_a:2-2": "尚無座位承諾時迫切追加來電，對孩子分心的不安加深。",
+        "R3:teacher:4-3": "在考量正式學習健康需求後親自掌握班級安排，未將配置決定交給家長。",
+        "R3:guardian_a:4-3": "從試圖指定班位轉到本人確實可做的家庭桌角安排，增加自主處理。",
+        "R3:guardian_a:12-3": "不再要求改到指定同儕旁，改問自己孩子當前座位經驗。",
+        "R4:teacher:4-3": "在本人授課時間內自行改巡看策略，實際接手原想借同儕分擔的判斷。",
+        "R4:guardian_a:12-3": "收到實際觀察並聽孩子說讀懂後，放下逐日回報的介入要求。",
+        "R4:guardian_a:4-3": "主動轉為研究自己在家能用的問法，找回本人可行責任。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a79407c8f3ffd4990f309e51c23b634b7965104d244f0428abee5075072f4668",
+    "draftSha256": "24a764bfe94dfe9f17961f18ca1dd95ec8b75cfe57e5dd6998826bd9c3c8a193",
     "seedAssignmentVersion": 1
   }
 }

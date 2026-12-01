@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "40a06ca75ca7fb6b8d206fda8b33e10c79dc7b44203e5a5863c1e5ead03c5fb0",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "本次必要交接完成，追加協作未占午間返家時段，待核項按原通知處理。",
+        "R2": "承辦准午後補非急附件；必要交接照常，科任午後另追問進度。",
+        "R3": "教師完成末項必要核對並正式補交；科任依原作息返家，後續僅接本人授課部分。",
+        "R4": "下一次資料按約提前送至正式收件處，待查項如實留註，科任不再到桌旁催件。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:7-4": "接續兩班聯繫占去固定午間與家裡確認晚餐的時間。",
+        "R1:teacher_a:7-4": "準時返家，實際維持與長輩固定同席的午餐節奏。",
+        "R1:teacher_a:9-2": "接收可確認部分後同意按導師所提的原通知接續待核項。",
+        "R2:teacher:7-4": "為了接午間交接及午後催問，移開與家裡固定的午間聯繫，打斷一次既有生活節奏。",
+        "R2:teacher_a:7-4": "權責准附件延期後無須在門口等，依原時點返家維持固定用餐。",
+        "R2:teacher_a:10-2": "附件延期後由原先取件改為午後親自來問完成進度。",
+        "R3:teacher:7-4": "核對占掉固定午餐及隨餐用藥時點，既有午間生活節奏受擾。",
+        "R3:teacher_a:7-4": "無須等末項，可按多年既有時點陪長輩吃飯。",
+        "R3:teacher_a:5-3": "得知導師實際承擔查核且顧及他的家庭約定，當面肯定其行事。",
+        "R4:teacher:7-4": "為提前重排工作，導師當次錯過下班固定採買時間。",
+        "R4:teacher_a:10-2": "收到明確的資料與待查註後，取消原先到桌前追問的動作。",
+        "R4:teacher_a:7-4": "實際不用留校催件，能維持與長輩的返家午餐時點。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1d88a2f9ef8dc5fe2009013d6d4576b89a8d24556a46b0207940059fa0dc6e8b",
+    "draftSha256": "40a06ca75ca7fb6b8d206fda8b33e10c79dc7b44203e5a5863c1e5ead03c5fb0",
     "seedAssignmentVersion": 1
   }
 }

@@ -93,12 +93,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "d4d9b39a18ecc7655dfcc6556a6280e81d31b87ed5415c2c76ee31a5451a4a0b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "班會公開聽取順序需求，原安全條件維持，未定正式順序。",
+        "R2": "雙方未達換序同意，未送成互換或核准；原排序程序維持。",
+        "R3": "公平抽籤已執行並保留合理調整，他組抽到末位，無先給名次。",
+        "R4": "學生拒絕計時，導師自行主持並以公開計時器執行，順序照原程序。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-3": "聽見另一組的實際限制後，主動表示可從第二改為第三。",
+        "R1:student_a:12-3": "放下桌邊預排的做法，改在相同發言程序提自己需求。",
+        "R2:student_a:10-3": "接受對方只願談一個局部要求，並提出本人可延後的彈性。",
+        "R2:student_a:12-3": "擦掉擬填同意並不再要求導師先排自己的順序。",
+        "R3:student_a:5-2": "熟識未換得順序後，短暫拉開互動，首次未依慣例到桌旁收筆。",
+        "R3:student_a:12-3": "接受抽籤結果回座，改問本人順序下的取材安排，未要求導師改名次。",
+        "R4:student_a:5-2": "直接拒絕仍被尊重，學生自在回組後又主動借筆互動。",
+        "R4:student_a:12-3": "知道計時與排序無關，實際未再桌邊要求前移。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9f28a87332dec92018445b08e09499990d6bc1232e2c10cb025c4d5a5bebd3ad",
+    "draftSha256": "d4d9b39a18ecc7655dfcc6556a6280e81d31b87ed5415c2c76ee31a5451a4a0b",
     "seedAssignmentVersion": 1
   }
 }

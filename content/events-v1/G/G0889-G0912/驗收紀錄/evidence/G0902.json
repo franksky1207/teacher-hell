@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "92989ad4c0876cec83594ff1dfdaf3be3ff4075352be5225592a92715d017e46",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "僅標示一處理解障礙，同事縮減本輪修稿要求，學生作品無代寫。",
+        "R2": "教師未接額外審稿並提供既有支持資訊；同事取消本輪非必要加碼圖表。",
+        "R3": "同事用虛構示例練指導問法，學生原稿未代改；教師重寫一段示範。",
+        "R4": "同事願意口述，發現目標對象待原作者釐清，排回原指導時段，未改寫學生作品。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "回饋占去原本休息用餐的時間。",
+        "R1:teacher:4-1": "見只標一處就能使修訂聚焦，主動打算把此法用於本人教學。",
+        "R1:teacher_a:8-1": "看到一處標記就辨出問題核心，更肯定導師的文字判斷。",
+        "R1:teacher_a:11-1": "實際刪除本輪其他修稿要求，縮減本人要追的項目。",
+        "R2:teacher:2-3": "留住當次午休與用餐，減輕短時疲勞。",
+        "R2:teacher:4-1": "拒絕後難以面對同事，當次對以額外文字協助成就工作的投入意願下降。",
+        "R2:teacher_a:11-1": "當場撤掉非必要圖表，降低本人原排的指導任務。",
+        "R2:teacher_a:4-1": "原本想加碼競逐亮點，親自收起自訂項目，當次爭取獎項的投入下修。",
+        "R3:teacher:2-3": "製作與重寫說明占去午間休息及備課緩衝。",
+        "R3:teacher:4-1": "演示方法能轉成同事實際練習，使教師更願精進本人結構示範。",
+        "R3:teacher_a:8-1": "見示例能拆成一個問題讓自己使用，提升對導師結構教學的肯定。",
+        "R3:teacher_a:11-1": "改用學生自答一個問題取代本人逐句比對，當場縮小這輪指導工項。",
+        "R4:teacher:2-3": "聽完整段並等核筆記，錯過午休用餐。",
+        "R4:teacher:4-1": "一問未能形成可直接使用的清楚結構，只確認要重談，降低當次成就動機。",
+        "R4:teacher_a:8-1": "追問切中三次記錄不一致的關鍵，提升同事對教師抓邏輯的認可。",
+        "R4:teacher_a:11-1": "原稿無法照原預定完成，實際重排並增加一段由本人主持的澄清。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "97fea81c17a1c10ecb3e98b17c395ac52e2fff1c67a89eb45bf643f028bb5477",
+    "draftSha256": "92989ad4c0876cec83594ff1dfdaf3be3ff4075352be5225592a92715d017e46",
     "seedAssignmentVersion": 1
   }
 }

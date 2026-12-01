@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "68a579deb8ab13f59119947d41eedbee18fc1ac62100bda984750cfc77c943a7",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方在已確認條件下完成三圈，剩兩圈保留待後續協商，無強迫。",
+        "R2": "學生拒絕當觀察者，原陪跑承諾仍待履行，無人開跑或代做照看。",
+        "R3": "雙方自願以安全散步替代，確認必要條件後實際履行；學生停止催約。",
+        "R4": "共同跑步時段核准並完成本人與必要條件確認，尚未開跑，圈數未核銷。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "合法條件確認後確實來跑並記下未履行圈數，延續承諾。",
+        "R1:student_a:1-1": "本人依分段安排到場並留存剩餘承諾，不把未完成冒作完成。",
+        "R1:student_a:10-2": "已有實際完成與可核圈數，改為等下次條件確定再問。",
+        "R2:teacher:1-1": "替代遭拒後仍保留原約並當次重新整理可詢時段。",
+        "R2:student_a:1-1": "清楚拒絕把計圈當履約，仍堅持保留原共同承諾。",
+        "R2:student_a:10-2": "替代落空後追加追問導師實際查時點。",
+        "R3:teacher:1-1": "等待本人同意及必要條件齊備後親自完成新約。",
+        "R3:student_a:5-2": "在教師尊重原約後仍選共同活動，願意分享原想相處時聊的事。",
+        "R3:student_a:10-2": "散步依協商確實完成後不再追問圈數。",
+        "R4:teacher:1-1": "按原權責申請並實際確認合法時段與必要同意，正式兌現前保留未完成狀態。",
+        "R4:student_a:1-1": "在得知條件後確認自己能到，並要求只把已完成的階段記實。",
+        "R4:student_a:10-2": "有實際核准時段後把每日帶裝備追問改為期待約定日。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2999976ea553db1aa59f1712361c6a3bc9f0a2ed8b00031ee3f15916090469f9",
+    "draftSha256": "68a579deb8ab13f59119947d41eedbee18fc1ac62100bda984750cfc77c943a7",
     "seedAssignmentVersion": 1
   }
 }

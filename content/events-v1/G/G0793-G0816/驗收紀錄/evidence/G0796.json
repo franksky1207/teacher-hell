@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "a80b97a816f0046058f9833daf0a0d137831c7ccb892156f57e8ead5853b071b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願指出具體保管疑慮並表示不再依匿名消息催促；原核准集中規範未更動。",
+        "R2": "教師自行停用私人手機至午休結束；學生撤回未轉傳的假消息，原學生保管及公務聯繫不變。",
+        "R3": "完成無個資虛構訊息查證練習；學生辨識不足來源並停止傳假訊息，但仍保留對原規範的不滿。",
+        "R4": "學生核對正式公告，停止以假政策支持集中辦法；原制度與既有澄清照常。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師另花可調時間記錄並查核保管疑慮，待辦負荷增加。",
+        "R1:student_a:8-3": "學生承認原誤信匿名消息，改採公告核對。",
+        "R1:student_a:10-1": "學生不再以躲避假沒收政策為由主動催同學交機。",
+        "R2:teacher:11-2": "教師主動放棄本次午休可自行安排的私人手機使用便利。",
+        "R2:student_a:8-3": "學生核對正式公告後主動刪除待轉傳假訊息。",
+        "R2:student_a:10-1": "學生不再以假規定催促同學配合。",
+        "R3:teacher:11-1": "教師使用可調課內時間並增加後續班務整理負荷。",
+        "R3:student_a:8-3": "學生親自辨認虛構公告缺少正式來源，不再輕信該類消息。",
+        "R3:student_a:5-4": "學生明確區分謠言與規範後，仍表達對現行集中方式的反對。",
+        "R4:teacher:4-1": "教師失去原本期待的學生主動配合氛圍，教學管理成就期待降低。",
+        "R4:student_a:8-3": "學生核對後不再相信假校規。",
+        "R4:student_a:10-1": "學生明確撤回以避開假規定為動機的積極支持。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3daa10fee041f7978af425b28c18d7b7226afb9c793aaee6fc9bd0243b2a657d",
+    "draftSha256": "a80b97a816f0046058f9833daf0a0d137831c7ccb892156f57e8ead5853b071b",
     "seedAssignmentVersion": 1
   }
 }

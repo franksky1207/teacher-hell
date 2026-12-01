@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "1c00a39e5e279d2a720c185d2fd4fdc347500ae34cd808eee5ed869b13067643",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "班級依原備援規則接續必要清潔、不增加全班總量；校護同意日後先交接功能限制，傷者健康調整保留。",
+        "R2": "教師提出合法時段內的兩段清潔與交接，未增加總量或動用傷者執行不安全工作；安全衛生規則照常。",
+        "R3": "教師完成一次本人承諾的安全室內整理，未轉嫁全班其他工作或縮減傷者合理調整。",
+        "R4": "校護於合法範圍交接必要功能限制，導師據以調整班務；沒有取得非必要病史或宣告恢復。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "教師實際將傷者不便與其他同學工作負荷一起考量，同理更周全",
+        "R1:staff_a:1-3": "校護理解學生不應為功能限制被要求反覆證明或承擔人情負擔",
+        "R1:staff_a:12-3": "校護承認不應未交接就定完整班級輪值，減少越權介入",
+        "R2:teacher:1-3": "教師顧及傷者行動限制和同學可承擔時段，對不同負擔更有體會",
+        "R2:staff_a:9-4": "校護針對分段拖地新增具體濕滑通行提醒，安全注意更細緻",
+        "R2:staff_a:12-3": "校護改為只提供專業功能與安全提醒，不再替導師決定班級輪值",
+        "R3:teacher:1-3": "教師實際接一小塊工作以避免學生因傷被貼欠人情標籤，同理增加",
+        "R3:staff_a:1-3": "校護看到傷者仍被尊重且無人強迫補工，對其處境的體察提高",
+        "R3:staff_a:12-3": "校護明言班務仍由導師安排，不再自行決定完整輪值",
+        "R4:teacher:1-3": "教師考量學生不必向全班揭露病情，對其處境的同理增加",
+        "R4:staff_a:1-3": "校護將協助方式調整為必要功能資訊，對傷者隱私負擔更有體會",
+        "R4:staff_a:12-3": "校護停止替導師決定完整班務，改依專業權責提供限制"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b4956324ee72331ebb288a0ae68a94ddbc06b2316d549aef191af1512f1414b7",
+    "draftSha256": "1c00a39e5e279d2a720c185d2fd4fdc347500ae34cd808eee5ed869b13067643",
     "seedAssignmentVersion": 1
   }
 }

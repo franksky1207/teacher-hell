@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "000000000000000000000000000000008c712574904cecab14e1857021f682b3",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師依原合法教材回覆同概念，未複製私稿；家長改先查孩子真正錯題，仍未撤回對深度的疑慮。",
+        "R2": "家長自願聽取一題原合法教材的教法說明，開始詢問孩子理解；未核定新課程或導入私稿。",
+        "R3": "教師婉拒非必要私稿借閱，維持原學習支持；家長保留家教安排並要求既有範圍內的學習回饋。",
+        "R4": "原科任表示可依正式安排說明複習重點，尚未排定會談；家長改提出具體單元問題，不新增私稿授權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "教師以已備教材釐清可教範圍後，對被指備課不足的焦慮稍緩",
+        "R1:guardian_a:2-2": "家長開始把注意移至孩子具體卡點，升學焦慮略減",
+        "R1:guardian_a:8-2": "家長看到原教材也能解析同概念，對導師講義不足的質疑略降",
+        "R2:teacher:2-2": "教師完成具體教學示例後，對無法說清備課的焦慮下降",
+        "R2:guardian_a:8-2": "家長理解導師原有教法目的，對講義深度的籠統質疑減少",
+        "R2:guardian_a:2-2": "家長將部分注意從比較頁數轉向確認孩子是否理解，焦慮略緩",
+        "R3:teacher:2-2": "面對家長明確失望與後續要求，教師對親師質疑的焦慮增加",
+        "R3:guardian_a:8-2": "家長將婉拒理解為不願參考，對導師教材深度的疑慮增加",
+        "R3:guardian_a:11-4": "家長收回本次借閱提議，停止對導師提供該私人備課資源",
+        "R4:teacher:2-2": "教師將本科內容確認交由原任課權責後，跨科承諾焦慮稍減",
+        "R4:guardian_a:8-2": "家長開始針對具體單元向原授課者提問，對導師講義深度的籠統質疑下降",
+        "R4:guardian_a:2-2": "家長得到可正式追問的學習重點管道，升學焦慮稍緩"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a67582c456844d128629c5ab4ea97261432cfa9b38ac5a68cf7ad56dc885944f",
+    "draftSha256": "000000000000000000000000000000008c712574904cecab14e1857021f682b3",
     "seedAssignmentVersion": 1
   }
 }

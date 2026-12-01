@@ -308,12 +308,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生完成本日一小段清潔，私人休息卡自行收存；多算區域未追補，公共清潔另依規完成。",
+        "R2": "導師與學生共同完成本日剩餘小段清潔，沒有追補誤算區域；導師另向同學澄清責任界線。",
+        "R3": "值日表已刪除誤算區域；學生完成自己當日小段並協助核對，其他區域另交原責任方處理。",
+        "R4": "學生完成原定小段清潔；導師接回額外整理並說明責任界線，午間可用時間減少。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "學生主動完成今日實屬自己的清潔小段，班務參與增加。",
+        "R1:student_a:10-3": "學生接受不把私人休息與清潔欠帳混算的界線，對責任範圍協商較有彈性。",
+        "R1:teacher:9-3": "導師明確分出私人休息卡與正式值日，並回頭確認剩餘班務，管理投入增加。",
+        "R2:student_a:9-3": "學生實際完成當天合法應做的清潔，不因先前睡過頭而退出班務。",
+        "R2:student_a:10-3": "學生與教師按確認範圍合作，不再要求將多算區域全部重算，協商行動增加。",
+        "R2:teacher:9-3": "導師親自加入最後一段掃地並解釋值日分配，班務參與增加。",
+        "R3:student_a:9-3": "學生完成表上歸自己的一格並參與核對，班務投入提升。",
+        "R3:student_a:10-3": "學生主動詢問另格應由誰完成，尋求合宜分工而非推諉，協商更具彈性。",
+        "R3:teacher:9-3": "導師實際改正值日表並追查剩餘責任，班務工作增加。",
+        "R4:student_a:9-3": "學生完成自己應負責的清潔部分，班務實際參與增加。",
+        "R4:student_a:10-3": "他願意協助說明原班務與誤算額外工作之別，分工協商較主動。",
+        "R4:teacher:9-3": "導師親自接回被錯派的額外工作，班務投入增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

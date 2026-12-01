@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生改向學長口頭致意；無接觸且未替學長決定開球。",
+        "R2": "迎接儀式取消；學生主動解釋避免碰傷的原因，學長未承諾參加。",
+        "R3": "全場改無接觸問候，學生主動示範，未代學長確認健康狀況。",
+        "R4": "學生表達想談招呼方式，學長暫拒；未蒐集醫療資訊。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "教師主動以無接觸手勢參與現場溝通，社交主動性增加。",
+        "R1:student_a:6-3": "學生主動補上對學長的明確口頭問候，社交主動性增加。",
+        "R1:student_a:9-4": "學生堅持不碰護腕且改用無接觸方式，安全意識體現在新處置。",
+        "R2:teacher:9-4": "教師針對本次撤隊形仍保留無接觸安全界線，當次安全判斷更明確。",
+        "R2:student_a:6-3": "學生自願單獨向學長說明，新增社交主動行動。",
+        "R2:student_a:9-4": "學生避免與護具接觸並提出替代問候，安全意識提高。",
+        "R3:teacher:9-4": "教師就本場統一設下避免碰傷的問候方式，安全判讀有新增落實。",
+        "R3:student_a:6-3": "學生面向全場率先示範口頭招呼，主動性增加。",
+        "R3:student_a:9-4": "學生以實際無接觸方式降低護腕碰撞風險，安全意識有新表現。",
+        "R4:teacher:6-3": "教師主動提出不公開對質的個別談話管道，社交溝通主動性提高。",
+        "R4:student_a:6-3": "學生清楚提出自己的問候困惑而非催問傷勢，社交主動性增加。",
+        "R4:student_a:9-4": "學生尊重護腕隱私及避免觸碰的界線，安全考量具體化。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ee6afc6e1eaf8afe2dd19aab477f2924bd766232f13fee93888092163fab5446",
+    "draftSha256": "2195b520ec0ae9a4d90563aaed36b3749d660d61aafe247c8723e60b9eb78e18",
     "seedAssignmentVersion": 1
   }
 }

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家長由展示拍攝功能轉向了解孩子原有預習流程，提出在家試空白清單；未新增校內拍攝許可。",
+        "R2": "家長確認誤傳來源與正式公告不符；孩子在家嘗試既有合法練習，校內課堂限制不變。",
+        "R3": "家長自願示範自有無敏感文字整理，不涉及課堂錄音；教師學到有限技巧，未取得校內設備使用許可。",
+        "R4": "未增加試機與授權；家長決定將平板留作在家整理工具，並停止指導孩子在課堂擅自拍攝。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "教師親自確認課前表單的可用替代方式，調整自身科技預習說明",
+        "R1:guardian_a:3-4": "家長實際把平板操作改成空白清單，不再只展示拍攝快捷鍵",
+        "R1:guardian_a:8-3": "家長聽見孩子實際方式後明言先前買設備等同認真是誤判",
+        "R2:teacher:3-4": "教師把可操作的合法練習方法和適用場所清楚區分",
+        "R2:guardian_a:8-3": "家長親自核對正式來源，撤回對全面無紙化傳言的相信",
+        "R2:guardian_a:10-1": "家長明確支持孩子按校規完成預習及筆記，而非拍攝課堂",
+        "R3:teacher:3-4": "教師親自練習純文字整理步驟，得到實際新工具認識",
+        "R3:guardian_a:3-4": "家長完成適用情境較窄的自有示例教學，增進區分用途的操作能力",
+        "R3:guardian_a:8-3": "家長主動在既有轉傳紀錄註明無紙化消息不實",
+        "R4:teacher:3-4": "教師在本次詢問中學會更清楚區分課堂攝錄禁令與合法在家筆記用途，調整後續回覆方式",
+        "R4:guardian_a:8-3": "家長不再以無紙化傳言主張校內拍攝必要性，收回原錯誤認知",
+        "R4:guardian_a:10-1": "家長決定在家使用並照校內原規範預習，支持合法筆記的方式更明確"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

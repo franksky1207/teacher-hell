@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "ed680d18b41c37743c0b90e8349df471f2014fa8ca28fcacb488fd50ad2fc86d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成一張內審立卡試樣，承辦只提出複核事項，未核准外發。",
+        "R2": "調整工期申請已提出但未核准，同事未承諾加班或追加私紙。",
+        "R3": "教師完成原格式的校名位置修稿並提交核稿，尚未大量印製或外發。",
+        "R4": "電子替代方案送承辦評估但未核准；原必要紙本義務未取消。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "教師自行試折並核對內審樣張，疲勞增加。",
+        "R1:teacher:6-4": "教師主動向承辦展示試樣及限制，不再迴避紙張問題。",
+        "R1:teacher_a:10-2": "同事見試樣已提出且有明確下一步，不再反覆催立即定稿。",
+        "R1:teacher_a:11-4": "同事決定不再追加私人紙材，提供意願減少。",
+        "R2:teacher:2-3": "教師新增與承辦說明原估算及補件的工作，疲勞增加。",
+        "R2:teacher:6-4": "教師直接面對承辦追問而非避談折痕缺陷，迴避傾向下降。",
+        "R2:teacher_a:10-2": "同事得到具體申請進度後，對導師的催促暫減。",
+        "R2:teacher_a:11-4": "同事表明私人供紙上限，不再答應追加材料。",
+        "R3:teacher:2-3": "教師實際重新排版與製作核稿，疲勞增加。",
+        "R3:teacher:6-4": "教師主動把版面問題送交正式承辦，不再迴避缺陷。",
+        "R3:teacher_a:10-2": "同事不再催當天必須印完，改詢問實際核稿節點。",
+        "R3:teacher_a:11-4": "同事確認不須再出私人紙張解決排版錯誤，提供意願減少。",
+        "R4:teacher:2-3": "教師新增向承辦說明電子方案與限制的工作，疲勞增加。",
+        "R4:teacher:6-4": "教師直接回應紙本必要性與電子替代風險，迴避傾向下降。",
+        "R4:teacher_a:10-2": "同事獲知需正式評估後不再急催當場決定。",
+        "R4:teacher_a:11-4": "同事不再以私人供紙作唯一救援，額外提供意願下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ae0ea58613a3aae64278d469e54cef00b6ea81d19ab2ed3c4216f954e4d965a5",
+    "draftSha256": "ed680d18b41c37743c0b90e8349df471f2014fa8ca28fcacb488fd50ad2fc86d",
     "seedAssignmentVersion": 1
   }
 }

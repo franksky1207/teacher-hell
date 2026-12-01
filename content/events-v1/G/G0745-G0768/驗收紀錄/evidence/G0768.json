@@ -93,12 +93,74 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "85b24bc5159ebb56c04fb4c462bf3f5bf973c372c42a1b356c2b146ac9b4331f",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提出換位方案遭同事保留，承辦未核准；原接待流程不變。",
+        "R2": "同事願初看文字用途，但正式作者及承辦尚未核准，無對外發送。",
+        "R3": "同事自願確認原接待位置及有限工作；未改動核定動線或新增演說。",
+        "R4": "原核准接待流程維持，同事自行收好私人貼紙，沒有新增表演或強派工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "教師主動向同事說清改位方案尚未核准及可能擾動流程。",
+        "R1:teacher:2-1": "教師因再次面臨臨時調整受阻而產生當下惱怒。",
+        "R1:teacher_a:2-1": "同事見教師不再替他答應或私改流程，原怒氣稍減。",
+        "R1:teacher_a:10-2": "同事確認沒有核准新入場時點後，不再追催即刻換位。",
+        "R2:teacher:8-4": "教師主動告知文字摘要的權利及核稿界線，資訊傳達增加。",
+        "R2:teacher_a:8-4": "同事實際提出願先看文字版本但不得冒稱核准的要求，傳達主動提高。",
+        "R2:teacher_a:10-2": "同事得知需正式核稿流程後，不再要求當場改定播出進度。",
+        "R3:teacher:8-4": "教師主動向承辦傳達同事自願維持原位置的確認結果。",
+        "R3:teacher_a:8-4": "同事清楚告知願照原分工但仍對取消不滿，資訊傳達提高。",
+        "R3:teacher_a:10-2": "同事得到明確工作位置後，減少追催新入場時點。",
+        "R4:teacher:8-4": "教師主動清楚傳達維持原核准開場及不加演的理由。",
+        "R4:teacher_a:11-4": "同事暫停再額外提供私人貼紙的意願，避免誤用。",
+        "R4:teacher_a:10-2": "同事不再追催未核准的新上場時點，進度督促減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9c5980c7065e270aa054c04f418a6899ea848a8bb216463299031dd23313a231",
+    "draftSha256": "85b24bc5159ebb56c04fb4c462bf3f5bf973c372c42a1b356c2b146ac9b4331f",
     "seedAssignmentVersion": 1
   }
 }

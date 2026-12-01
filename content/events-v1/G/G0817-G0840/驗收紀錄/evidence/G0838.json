@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "4aa9e1e03030af4029f63216cff88ec0c756d97b6b9ec0cb6d717076aee07b8d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師建立原班務權限內固定交接時點，必要進度回覆與收發仍照常；學生未再逐節追問。",
+        "R2": "教師停止本次非必要隨行與臨時差遣，保留正常班務及學生求助管道；學生未再守候洗手間。",
+        "R3": "本週非必要幫手需求停止，成人接回原收發責任；學生仍在班，不受懲罰或取消正常參與。",
+        "R4": "學生自願表達願意保留收發、不願再追問批改；教師依原班務安排確認，未以回答交換肯定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "教師實際建立並執行班務交接節奏，班務參與度提高。",
+        "R1:student_a:10-2": "固定時點已能取得進度，學生反覆追問的督促程度下降。",
+        "R1:student_a:4-4": "學生開始接受不必隨時得到教師肯定也能完成幫手工作，認同依賴下降。",
+        "R1:student_a:9-3": "學生仍按固定時點完成收發交接，班務參與持續。",
+        "R2:teacher:9-3": "教師親自重申並執行班務與私人空間界線，班務參與度提高。",
+        "R2:student_a:4-4": "學生因擔心失去小幫手位置而更在意教師是否肯定自己，認同依賴增加。",
+        "R2:student_a:10-2": "教師已說明不必逐節追問，學生停止當面催進度，督促程度下降。",
+        "R2:student_a:7-1": "學生回家後向父母說明教師的界線，父母支持他保留正常休息，不要求他再守候，家庭支持增加。",
+        "R3:teacher:9-3": "教師重新安排成人收發並確認交接，班務參與度提高。",
+        "R3:student_a:9-3": "本週不再承擔額外收發協助，班務參與量下降。",
+        "R3:student_a:4-4": "失去被稱讚的幫手角色後，學生更在意自己是否仍被肯定，依賴增加。",
+        "R3:student_a:10-2": "不再負責追蹤教師批改，學生進度督促行為減少。",
+        "R4:teacher:9-3": "教師完成一次班務意願確認並依回覆安排，班務參與度提高。",
+        "R4:student_a:9-3": "學生明確選擇保留自己願意做的收發工作，班務參與更自主。",
+        "R4:student_a:10-2": "學生表示不再追問教師批改進度，督促程度下降。",
+        "R4:student_a:4-4": "學生能在不擔心失去教師肯定下說出拒絕，認同依賴下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bdfd139ec4952b40064be75712d2cdcbc7f74730b034f5638654301502b0cc00",
+    "draftSha256": "4aa9e1e03030af4029f63216cff88ec0c756d97b6b9ec0cb6d717076aee07b8d",
     "seedAssignmentVersion": 1
   }
 }

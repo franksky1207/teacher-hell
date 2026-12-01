@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "4fef346b37abb99ff9f9f5cb72f38fad2ca1b06f407aa32b1248b3b51540dff9",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提出有限方法邀請，學生自願提供紙上資訊，未加播音檔。",
+        "R2": "學生新增一項文字製作說明，沒有再播放或插隊。",
+        "R3": "學生依原順序播放完成版並說明製作來源，未取得特別優先權。",
+        "R4": "全班輪播取消，個別回饋保留；學生未再公開插播。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "教師克制立即放寬播放次序的衝動，先顧原發言者。",
+        "R1:student_a:1-2": "學生改用紙本解釋並停止衝動插播。",
+        "R1:student_a:5-4": "學生感到教師願意看真正製作過程，對先前貶低略減不滿。",
+        "R2:teacher:1-2": "教師不受催播帶動，依原公平次序有限回應。",
+        "R2:student_a:1-2": "學生改為克制播放衝動，以文字交代做法。",
+        "R2:student_a:5-4": "學生見教師閱讀製作說明，對教師的私人不滿下降。",
+        "R3:teacher:1-2": "教師依既定次序回饋，克制因插播而立即調整優先權。",
+        "R3:student_a:1-2": "學生按輪次等待、不再衝動插播。",
+        "R3:student_a:12-4": "學生已得到刪序說明及正常回饋，沒有再追究決策理由。",
+        "R4:teacher:1-2": "教師克制立刻加播來安撫抱怨的衝動，依原權限處理。",
+        "R4:student_a:1-2": "學生雖不滿仍未再次衝動插播。",
+        "R4:student_a:5-4": "學生對失去公開播放的決定新增不滿，不把安靜誤判為滿意。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c69c6371b1bf5179ce7637e9c77674f534a08ecdce18beefaf20298f4e320827",
+    "draftSha256": "4fef346b37abb99ff9f9f5cb72f38fad2ca1b06f407aa32b1248b3b51540dff9",
     "seedAssignmentVersion": 1
   }
 }

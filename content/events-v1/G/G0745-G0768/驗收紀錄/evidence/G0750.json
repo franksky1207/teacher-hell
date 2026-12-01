@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "7a83cbbb215c34026c2ed62c2035497989e7df4376de3d086c514fb0830edda3",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自主修正一格尾鰭的逐格畫法；原冊未展示或複製。",
+        "R2": "學生保留未來分享可能，但當次沒有授權新讀者。",
+        "R3": "學生拒借並當場取回小冊；教師沒有扣留或轉借。",
+        "R4": "學生自行收回小冊，教師停止觀看，沒有探問住處或公開原作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師親見學生修正後有趣的翻頁效果，愉悅增加。",
+        "R1:student_a:3-4": "學生把原學技法進一步應用於新畫面修正，能力遷移提高。",
+        "R1:student_a:5-1": "學生確認教師守住私下技法回饋、不探聽家事的約定，信任提高。",
+        "R2:teacher:2-4": "教師期待一起欣賞有趣畫作的機會落空，當下愉悅稍降。",
+        "R2:student_a:5-1": "學生看到教師接受拒絕、沒有私自轉交，信任提高。",
+        "R2:student_a:2-4": "學生仍想分享卻暫時不敢，當下原有歡樂略減。",
+        "R3:teacher:2-4": "教師看到學生自在談論作品且自己翻頁，當下愉悅增加。",
+        "R3:student_a:5-1": "學生見教師接受拒借仍保持原約定，信任提高。",
+        "R3:student_a:2-4": "學生自願再翻頁分享魚游的畫面，當次愉悅增加。",
+        "R4:teacher:2-4": "教師停止原本想繼續觀看的有趣畫面，當下愉悅稍降。",
+        "R4:student_a:5-1": "學生實際取回原冊，教師遵守約定，信任提高。",
+        "R4:student_a:2-4": "學生原希望教師多談幾格，提早結束而稍感失落。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2fbbd9620e26090b708ded4c278d4706e678758324ea8a657d3b4d4c30bc23b7",
+    "draftSha256": "7a83cbbb215c34026c2ed62c2035497989e7df4376de3d086c514fb0830edda3",
     "seedAssignmentVersion": 1
   }
 }

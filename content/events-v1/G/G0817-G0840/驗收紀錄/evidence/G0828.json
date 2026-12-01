@@ -93,12 +93,79 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "dd4101a23084a1752946a8131e0bde3f1315e8c3d2f5df0b7a86e11be0667745",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生在成人陪同下完成一次事實與推測區分；原物已歸還、受影響同學已獲更正，未新增搜查或公開紀錄。",
+        "R2": "教師完成一次不含識別資訊的虛構判斷練習；學生記下觀察與推測區分方式，未接觸他人物件或取得搜查權。",
+        "R3": "學生依原權責暫時改做班務表整理，仍完成班務參與；不再接觸他人物件或執行搜查。",
+        "R4": "教師明確接回成人查核職責，學生僅保留原班務紀錄；未搜查、未公開或擅自處分他人物件。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "教師將觀察事實與未證實推測分開，判斷程序更嚴謹。",
+        "R1:teacher:1-2": "教師放慢處理速度並逐項核對，衝動傾向下降。",
+        "R1:student_a:1-2": "學生看見自己未查證便當眾舉報的問題，衝動傾向收斂。",
+        "R1:student_a:3-2": "學生能重新辨認觀察與推測的差異，判斷力提高。",
+        "R1:student_a:5-4": "教師沒有只責罵其熱心，而是讓他學會正確查證，對導師的不滿下降。",
+        "R2:teacher:3-2": "教師以虛構例子引導判斷，實際完成安全且合規的教學處理。",
+        "R2:teacher:1-2": "教師沒有即時責備或衝動處置，而是安排有限練習，衝動下降。",
+        "R2:student_a:3-2": "學生練習區分外觀與證據，判斷力提高。",
+        "R2:student_a:1-2": "學生先停下來詢問證據，不再急於下結論，衝動降低。",
+        "R3:teacher:9-3": "教師實際協調幹部班務調整並追蹤完成，班務參與度提高。",
+        "R3:student_a:9-3": "學生接受新分工並完成班務紀錄，仍積極參與班務。",
+        "R3:student_a:5-4": "教師沒有永久撤掉其職務，只作有限調整，學生對安排的不滿下降。",
+        "R3:student_a:3-2": "學生理解真正查核須由成人處理，判斷界線更清楚。",
+        "R4:teacher:3-2": "教師明確區分成人查核與學生班務權限，判斷界線更清楚。",
+        "R4:teacher:9-3": "教師接回必要班務監督並確認學生職務範圍，班務參與度提高。",
+        "R4:student_a:1-2": "學生不再立即伸手處理可疑物品，衝動傾向下降。",
+        "R4:student_a:3-2": "學生接受需先由成人查核的判斷程序，判斷力提高。",
+        "R4:student_a:5-4": "學生覺得自己被降格且失去原本的風紀角色，對導師安排的不滿上升。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c9861633db28fcf4256785c1e10e6ab934d39ea8ab1f11e44f5da5ffb3d67dc2",
+    "draftSha256": "dd4101a23084a1752946a8131e0bde3f1315e8c3d2f5df0b7a86e11be0667745",
     "seedAssignmentVersion": 1
   }
 }

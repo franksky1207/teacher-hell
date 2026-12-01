@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "933197a661a77638b5f545d2679e5884023a5bed27b3b0aa3678d9aa884fd656",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "後排完成有限靜態訊息核對，前排閱讀既有資料；安全照看未中斷。",
+        "R2": "經成人同意後完成靜態接收測試，教師記錄漏聽，未作移動演練。",
+        "R3": "全班完成一次靜態覆述並辨識漏聽差異，沒有移動或正式合格判定。",
+        "R4": "教師完成匿名漏聽分布整理，沒有宣告官方演練結果。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G008",
+          "values": [
+            -2,
+            0,
+            -2,
+            2
+          ],
+          "key": "-2,0,-2,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "教師明確交代前後排不同的核對及閱讀工作。",
+        "R1:teacher:9-4": "教師辨認單一成人難以兼顧兩區，維持安全照看。",
+        "R1:student_a:8-4": "學生親自向教師說明後排漏聽處。",
+        "R1:student_a:9-4": "學生再次指出跟著前排移動的安全風險。",
+        "R2:teacher:8-4": "教師主動交代自己實際漏聽的字句。",
+        "R2:teacher:9-4": "教師親自看見位置造成資訊接收風險。",
+        "R2:student_a:8-4": "學生具體說明家庭覆述確認的方法。",
+        "R2:student_a:12-4": "學生得到原判定錯誤的解釋，停止追問。",
+        "R3:teacher:8-4": "教師清楚要求同學依本人聽見的內容回報。",
+        "R3:teacher:9-4": "教師維持不移動的安全規範。",
+        "R3:student_a:9-4": "學生指出同學誤跟前排的風險。",
+        "R3:student_a:12-4": "學生得知原完成判定已撤回，不再反覆詢問。",
+        "R4:teacher:8-4": "教師實際整理並傳達各位置接收差異。",
+        "R4:teacher:9-4": "教師辨認座位差異帶來的安全資訊風險。",
+        "R4:student_a:8-4": "學生具體提醒各人接收內容可能不同。",
+        "R4:student_a:9-4": "學生指出應確認真實接收，不能只看動作。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3e7a194324f70a6e3c927e3adcdcd5e509a499a880735925f10db7f62ed43a44",
+    "draftSha256": "933197a661a77638b5f545d2679e5884023a5bed27b3b0aa3678d9aa884fd656",
     "seedAssignmentVersion": 1
   }
 }

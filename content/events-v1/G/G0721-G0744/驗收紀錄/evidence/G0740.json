@@ -93,12 +93,73 @@
       "reviewer": "Codex／第七輪候選ID、文字與原行動恢復同步定向語意複核（非獨立審查）"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原自願分食照份量完成；學生主動制止比較餐食家庭來源。",
+        "R2": "學生保留本人可支配的一小份，並與幹部重新核對可分享量。",
+        "R3": "學生自願完成私人味覺短記但未交件；合法分食不變。",
+        "R4": "學生自願分享少量合法餐食並協調份量；教師未評價家庭來源。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-1": "教師見學生主動拒絕家人比較，對原不評比便當來源的規範更認同。",
+        "R1:student_a:9-1": "學生實際維護不按家庭來源評價午餐的班規，接受度提高。",
+        "R1:student_a:5-2": "學生敢在導師面前直接拒絕猜父母來源，感受其理解，對教師親近感增加。",
+        "R2:teacher:9-1": "教師看到保留自有餐點與合法分享可並存，對不以家庭來源排名的規範接受提高。",
+        "R2:student_a:10-4": "學生主動和兩名分餐幹部核對保留與分享份數，協調合作提高。",
+        "R2:student_a:9-1": "學生明確拒絕以雙親送餐來源決定分享先後，規範接受提高。",
+        "R3:teacher:9-1": "教師由學生選擇保留私人回憶，對不公開評比家庭料理的規範接受更深。",
+        "R3:student_a:9-1": "學生實際將個人記憶留在私下而不參與來源排名，規範接受提高。",
+        "R3:student_a:5-2": "學生主動告訴導師自己只想寫給自己、不願公開，顯示更願與導師談真實界線，親近感提高。",
+        "R4:teacher:9-1": "教師親自接受只談口味、不評比家庭來源的限制，對原班規接受提高。",
+        "R4:student_a:5-2": "學生願在確認食安後向導師分享少量個人餐點，對其親近感增加。",
+        "R4:student_a:10-4": "學生與幹部重新協調分量和分享限制，實際合作增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d8e2b0e4651ed304590e0d0df79e6418610a642f3b3d88ec498ef8fb6b233ab2",
+    "draftSha256": "94190015ea9ab5673885151eece5da7b90788d43ca7539c1e6bd13c4ba3f9313",
     "seedAssignmentVersion": 1
   }
 }

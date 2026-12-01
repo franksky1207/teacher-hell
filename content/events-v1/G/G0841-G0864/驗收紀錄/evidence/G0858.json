@@ -92,12 +92,72 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "2dd077001bc88c9144623531d7581916a1a84bd262133243a0a36d89fc6beec1",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師保存本人收據並結束活動，未向常客索償或逃避原費用。",
+        "R2": "教師已私下更正常客錯誤計費說法，沒有索賠或認定其故意。",
+        "R3": "教師提出有限價目位置確認請求，尚未取得專人協助或折扣。",
+        "R4": "教師已提出有限價目標示改善建議，未獲採納承諾或補償。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師照實承擔本人已使用的付費服務，守原則提高。",
+        "R1:teacher:6-3": "教師不再找常客爭論費用，當下社交主動性下降。",
+        "R2:teacher:1-4": "教師明確區分提醒與索賠，維持原則提高。",
+        "R2:teacher:6-3": "教師主動向原說話者澄清，社交主動性提高。",
+        "R2:teacher:8-3": "教師不再直接相信會員免費的口耳相傳，輕信傾向下降。",
+        "R3:teacher:1-4": "教師承認自己未查價而非怪罪他人，原則性提高。",
+        "R3:teacher:8-3": "教師決定親自查正式標示，不再相信傳聞，輕信下降。",
+        "R3:teacher:6-3": "教師主動向櫃台提出可拒絕的確認請求，社交主動性提高。",
+        "R4:teacher:1-4": "教師按實際經驗反映而未推卸付款責任，原則性提高。",
+        "R4:teacher:6-3": "教師主動使用正式服務反映管道，社交主動性提高。",
+        "R4:teacher:8-3": "教師選擇查核正式計費標示，不再依傳聞，輕信下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6f0383e7c58f273f8a78d06cf8481893eaf6a129c89149aac409e2ba59057940",
+    "draftSha256": "2dd077001bc88c9144623531d7581916a1a84bd262133243a0a36d89fc6beec1",
     "seedAssignmentVersion": 1
   }
 }

@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "成人暫管失物，集中移交尚未完成，學生保留私人抽屜。",
+        "R2": "教師只公開自身安全雜紙，學生私人用品未展示。",
+        "R3": "教師接回領取接待，學生退出額外值務；爭議物件待核。",
+        "R4": "學生自願對一人劃清公共失物與私人抽屜界線，未公開私事。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "導師接回失物成人保管及待移交清單，新增實際班務投入。",
+        "R1:student_a:4-2": "學生看到私人抽屜未被公開，對再遭翻看的保障需求降低。",
+        "R1:student_a:9-3": "學生主動補述失物分類對照並交接，班務參與增加。",
+        "R2:teacher:6-3": "教師以自願安全的雜紙格轉移當場焦點，社交主動增加。",
+        "R2:student_a:4-2": "學生見私人物品未受公開，對再次被圍觀的保障需求稍降。",
+        "R2:student_a:6-3": "學生新向同學說明領物處位置，社交主動性增加。",
+        "R3:teacher:9-3": "教師親自接回失物領取接待並逐件核對，班務參與增加。",
+        "R3:student_a:9-3": "學生停止本次額外領物接待，後續班務投入減少。",
+        "R3:student_a:4-2": "學生無須再守著個人桌面防止他人靠近，保障需求稍降。",
+        "R4:teacher:6-3": "教師提供限公共領物資訊的可拒絕說明方式，社交主動性增加。",
+        "R4:student_a:6-3": "學生自願當面說明私人桌面界線，社交主動增加。",
+        "R4:student_a:4-2": "學生看到對方尊重抽屜界線，對再被翻看的保障需求減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "eace432d5680ae15f48e29c2dd3cafda44b66e25ab073a4cdc5416613a2c154e",
+    "draftSha256": "efa38f4f4cdad91c405bc06d0e97366ec4a4b09df5e8ad333f832c84a17efd04",
     "seedAssignmentVersion": 1
   }
 }

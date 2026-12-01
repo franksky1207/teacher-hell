@@ -92,12 +92,73 @@
       "reviewer": "Codex／跨批已定位措辭與主詞定向語意複核，非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "f31dd72c78a71b6021a15d5d5a45e2f8a6f98be59edf10b921936875cbb2a350",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師在教練核准的非示範位置完成有限跟跳，未完成整首或領隊。",
+        "R2": "教師退出本輪跟跳並完成有限觀察，未加練或指揮其他成人。",
+        "R3": "教師提前結束私人舞課，未疲勞續跳，教練接續正常授課。",
+        "R4": "教師提出有限喊拍邀請但未獲允許，遵照教練要求休息，沒有帶隊。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G054",
+          "values": [
+            2,
+            -2,
+            -1,
+            -1
+          ],
+          "key": "2,-2,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "教師實際遵守教練安排而不再誤導後排，責任感增加。",
+        "R1:teacher:2-3": "教師又完成短段練習，疲勞加重。",
+        "R1:teacher:11-2": "教師繼續投入自己的下班時間，個人時間餘裕減少。",
+        "R2:teacher:2-3": "教師停止體力跟跳，疲勞下降。",
+        "R2:teacher:4-1": "教師原本希望整首跳完的個人目標未實現。",
+        "R2:teacher:11-2": "教師不再額外占用晚間時間練習，時間餘裕增加。",
+        "R3:teacher:1-1": "教師親自負責停止危險的疲勞跟跳，責任感提高。",
+        "R3:teacher:4-1": "教師本次未達到整首舞蹈的挑戰目標。",
+        "R3:teacher:11-2": "教師提早結束私人活動，保有剩餘晚間時間。",
+        "R4:teacher:1-1": "教師尊重教練掌控課程與安全的權責，責任感提升。",
+        "R4:teacher:4-1": "教師無法用喊拍挽回原本的完跳目標，成就動機下降。",
+        "R4:teacher:11-2": "教師不再加練，保有當晚剩餘自主時間。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7d84127fbb765ef200e66e633c46a50d4690cecf8233cc483ccaad596d454248",
+    "draftSha256": "f31dd72c78a71b6021a15d5d5a45e2f8a6f98be59edf10b921936875cbb2a350",
     "seedAssignmentVersion": 1
   }
 }

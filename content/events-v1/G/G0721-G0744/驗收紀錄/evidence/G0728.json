@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師讀完原詩並給具體個別回饋，學生確認履約，班級交換未延長。",
+        "R2": "提出私人語音回饋但未錄製或交付；學生保留不錄詩的界線。",
+        "R3": "學生未同意交替演讀；保留教師私下閱讀承諾且未公開作品。",
+        "R4": "自有短詩供原活動自願交換；學生詩保留私人用途，閱畢承諾仍待履行。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師讀到學生設計的荒謬收尾並親自發笑，當下愉悅增加。",
+        "R1:student_a:2-4": "學生見原本期待的笑點確實讓導師笑出聲，當下愉悅增加。",
+        "R1:student_a:5-1": "學生聽見導師精確指出伏筆，確認閱讀承諾已履行，信任提高。",
+        "R2:teacher:2-4": "教師未能當場讀到預期的笑點，原本期待的愉悅略降。",
+        "R2:student_a:5-1": "學生見導師沒有假裝已讀完，反而願明說尚欠的承諾，信任略升。",
+        "R2:student_a:12-2": "學生停止原先反覆守著導師空檔催問，對導師行程注意的頻率下降。",
+        "R3:teacher:2-4": "教師想到本人念錯節奏的荒謬可能性而自嘲發笑，當下愉悅增加。",
+        "R3:student_a:2-4": "學生聽見邀請並想像教師讀錯包袱，覺得好笑，愉悅增加。",
+        "R3:student_a:5-1": "學生能拒絕表演而仍被尊重、讀完承諾不取消，對導師守信提高。",
+        "R4:teacher:2-4": "教師本次未能分享原學生設計的笑點，只能使用自己的平淡短詩，當下愉悅略降。",
+        "R4:student_a:5-1": "學生見作品未因替代提案被擅自公開，且教師仍承認未履約，對教師信任增加。",
+        "R4:student_a:12-2": "學生不再守候這次短交換時間，改約以原正常回饋方式確認，注意導師空檔的頻率下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3d0f7949de97a04b26f8eba49d23888837a864b664fc295a30b4caead0672b70",
+    "draftSha256": "00e69613a0f61494436a3fea023a9351c733c3e42128ee7af973157c5dbb35c5",
     "seedAssignmentVersion": 1
   }
 }

@@ -239,12 +239,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成一般出勤補登程序說明且維護他人隱私；學生改為要求程序清楚，不再索取同儕個案資訊。",
+        "R2": "導師已設個人出勤核對提醒並增加兩項待查；學生指出程序誤解來源，未接手同儕監督。",
+        "R3": "學生向好友說明不代監控同學出勤，教師提供正式私下管道並自行承接疑問。",
+        "R4": "成人流程回顧邀請尚未獲接受；學生改提出一般標準說明需求，未取得個人出勤資料。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:12-4": "學生由要求解釋個別遲到者的處置轉為只問一般程序，個案問責要求下降。",
+        "R1:student_a:8-4": "學生主動說明真正擔心的是程序被誤解，資訊傳達更具體。",
+        "R1:teacher:8-4": "導師新增公開範圍內的補登說明，主動傳達資訊增加。",
+        "R2:student_a:8-4": "學生直接向導師指出兩項程序容易被混淆，資訊傳達增加。",
+        "R2:student_a:12-4": "學生沒有再追究同學個別處置，而改提一般程序疑問，問責要求減弱。",
+        "R2:teacher:8-4": "導師設定並補寫個人核對及後續告知內容，資訊主動傳達增加。",
+        "R3:student_a:8-4": "學生親自向好友說明不得代查出勤，資訊表達更積極。",
+        "R3:student_a:12-4": "學生停止要求教師對個案向自己交代，問責態度降低。",
+        "R3:teacher:8-4": "導師將出勤個案查詢改由合法渠道承接，新增主動說明的責任。",
+        "R4:student_a:12-4": "學生轉為要求公開合法程序而非向教師問責另一人個案，問責要求降低。",
+        "R4:student_a:8-4": "學生明確表達對補登標準的疑問，資訊表達增加。",
+        "R4:teacher:8-4": "導師發出權責成人回顧邀請並說清公開說明範圍，溝通資訊主動性提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

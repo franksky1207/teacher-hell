@@ -167,12 +167,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自己念出第三條件並圈定仍成立的解法步驟，教師維持不嘲笑與完整讀題規則。",
+        "R2": "教師完成一題合法變式比較，學生列出兩題條件差異，未改動原題或公開羞辱。",
+        "R3": "教師完成完整條件示範，學生指出原解法的有效與錯誤區段；尚未證明學生可獨立解新題。",
+        "R4": "學生自主修正第三條件的計算並保留原錯誤痕跡，教師不代完成全部步驟。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "學生停止指責題目錯誤，當下憤怒緩和。",
+        "R1:student_a:3-2": "學生重新檢查哪些步驟滿足第三限制，判斷更周全。",
+        "R1:teacher:3-2": "導師依漏讀情況重新評估學生已掌握的推理，而非只判整題對錯，判斷增加。",
+        "R2:student_a:2-1": "學生不再因原答案被質疑而發怒，轉向比較兩題。",
+        "R2:student_a:3-2": "學生自行發現條件差異並保留有效步驟，判斷提高。",
+        "R2:teacher:3-2": "導師藉可比的變式重新辨明學生會與不會的部分，教學判斷增加。",
+        "R3:student_a:2-1": "學生確認教師沒有再貶低其整套方法，當下怒氣減弱。",
+        "R3:student_a:3-2": "學生辨認出原步驟哪些可保留、哪些因第三條件無效，判斷增加。",
+        "R3:teacher:3-2": "導師逐步檢視推理條件並保留真實修改痕跡，專業判斷提高。",
+        "R4:student_a:2-1": "學生由與教師爭辯轉為自行修改算法，當下怒意下降。",
+        "R4:student_a:3-2": "學生親自重新判斷第三限制並修正數字，判斷增加。",
+        "R4:teacher:3-2": "導師沒有替學生秒解而根據其問題提供符號判讀，教學判斷更細緻。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

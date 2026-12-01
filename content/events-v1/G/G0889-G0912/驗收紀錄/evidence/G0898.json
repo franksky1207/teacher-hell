@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "a50edfc5f2ef15ceb36db886ca9a94246ea87b5702723d5c04fe19f5d2f54631",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "可調課間活動在原安全區輪流，正常如廁動線維持；職員補安全箭頭，隔離未解除。",
+        "R2": "導師完成一次有限安全站點觀察與回報，職員自行接續觀察；原隔離與成人照看維持。",
+        "R3": "原窗口收到分別署名的實見紀錄，職員維持原修繕接續，無解除隔離。",
+        "R4": "兩人只核公告視角斷點，職員向承辦核重印；原安全路線未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "實際按活動區大小改輪流並保留既有安全通行，警覺分流增加。",
+        "R1:staff_a:9-4": "見學生認不出轉角，立即補安全箭頭並指引。",
+        "R1:staff_a:10-2": "到場後停止原先逐項催問宣導進度，改對眼前轉向問題處理。",
+        "R2:teacher:9-4": "親見被作業遮擋視線的實際轉向問題，回報具體安全斷點。",
+        "R2:staff_a:1-3": "看到導師實際站過課間後，主動體諒其休息需求並自行承接下節。",
+        "R2:staff_a:9-4": "依可核的時點及轉角問題，親自安排一次成人後續觀察。",
+        "R3:teacher:9-4": "紀錄僅取本人能確認的安全接續，並修正晚到學生可能漏聽的提醒。",
+        "R3:staff_a:10-2": "讀過資料後進一步指定下次確認繞道的時點，督促增加。",
+        "R3:staff_a:12-4": "就導師交件未涵蓋追跑及晚到情況要求具體說明。",
+        "R4:teacher:9-4": "辨明箭頭須配觀看方向，主動用正確視角向同事交接。",
+        "R4:staff_a:9-4": "從走路者拿托盤的實際視角發現漏點，轉原承辦確認標示。",
+        "R4:staff_a:12-4": "找到兩側箭頭有其視角來由後，停止要求導師對矛盾方向負責。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "99f81177ace34744e907f0085b131d9dd3ee3ddba3bfad1135633e8a86d6711b",
+    "draftSha256": "a50edfc5f2ef15ceb36db886ca9a94246ea87b5702723d5c04fe19f5d2f54631",
     "seedAssignmentVersion": 1
   }
 }

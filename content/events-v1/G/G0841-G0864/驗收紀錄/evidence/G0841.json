@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "ec6f0ac816ef25b6791b4dcf7d9f3a10ce1aaa4aafa71913c86e1e2bb832df69",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "新版補充已限縮在導師本人權限內，科任評分和必要錯誤更正不變；科任仍保留不同專業意見。",
+        "R2": "自願修訂稿由導師署名提供並完成一次限時答疑；科任維持本科評分權，沒有同意為修訂稿背書。",
+        "R3": "導師取消本人非必要補充單收繳義務；必要教學與本科評量保持，科任沒有同意跨科稿內容。",
+        "R4": "科任願意先閱讀導師提供的限量題例，尚未答應會談或形成專業共識；學生不必代傳不同意見。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師不為取悅科任全部撤除合法教材，實際保留有用內容並說明界線。",
+        "R1:teacher_a:8-2": "科任看到已刪去無關範圍，對新版本的疑慮較低。",
+        "R1:teacher_a:6-4": "科任主動向導師表達新版仍有不同看法，不再只在考卷上留話。",
+        "R1:teacher_a:1-4": "科任仍明確維持本科評量依課本的原則，沒有讓學生改按他科標準。",
+        "R2:teacher:1-4": "教師自己署名承擔補充材料內容，不將責任推給科任。",
+        "R2:teacher:6-4": "教師主動接住科任對稿件的不同意見並清楚回應，衝突迴避減少。",
+        "R2:teacher_a:8-2": "科任仍質疑這份改寫稿可能與本科考試焦點不同，專業質疑提高。",
+        "R2:teacher_a:6-4": "科任直接提醒教師不要讓學生誤用稿件，不再逃避對話。",
+        "R3:teacher:1-4": "教師維持學生必要學習不受影響的原則，只調整自己有權決定的額外繳交。",
+        "R3:teacher_a:8-2": "自願單不再牽動本科作答，科任對教學干擾的疑慮下降。",
+        "R3:teacher_a:1-4": "科任在學生詢問時再次維持依本科標準評量的教學原則。",
+        "R3:teacher_a:6-4": "科任仍沒有直接進一步討論補充內容，傾向避開與導師的專業衝突。",
+        "R4:teacher:6-4": "教師直接提出可查實例的專業邀約，不再迴避分歧。",
+        "R4:teacher_a:8-2": "科任讀到仍有爭議的具體例題，持續提出專業質疑。",
+        "R4:teacher_a:6-4": "科任願意直接回覆導師並先看題例，不再全靠考卷留言溝通。",
+        "R4:teacher_a:1-4": "科任明確保留本科判準，不因接受先閱讀而放棄原則。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "56f5bffec826c7ebece97e26dbc8d58ec4cc5102bfd60afcbb6bc131b7120750",
+    "draftSha256": "ec6f0ac816ef25b6791b4dcf7d9f3a10ce1aaa4aafa71913c86e1e2bb832df69",
     "seedAssignmentVersion": 1
   }
 }

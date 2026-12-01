@@ -166,12 +166,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "00a1dbcbb8dc88c9ff4397dbe8e3293fb7c1f760fd9bdeefe75646d36e9926d3",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師承認不能重建猜答者推理，已回到正確解法；學生匿名不變。",
+        "R2": "作者自願簡述猜答原因，教師承認選稿限制，原題正解及匿名權利維持。",
+        "R3": "非必要作品投影停止，教師完成原例題教學；學生保有未來自願供稿可能。",
+        "R4": "教師完成猜答驗算及正解說明，未冒認作者推理或公開作者。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師坦白失誤後看到同學理解差別，實際感到開心。",
+        "R1:student_a:2-4": "學生不必假裝有算法而笑著鬆口氣。",
+        "R1:student_a:8-1": "學生看見教師如實說明誤判且補上正解，更肯定其教學專業。",
+        "R1:student_a:12-4": "學生得知選稿原因後不再追問。",
+        "R2:teacher:2-4": "教師期待的趣味錯解解析沒能展開，當下愉悅稍減。",
+        "R2:student_a:2-4": "學生原期待的有趣展示因沒有算法而落空。",
+        "R2:student_a:8-1": "學生見教師沒有硬編答案路徑，對其專業尊重增加。",
+        "R2:student_a:12-4": "學生取得選稿說明後停止反覆追問。",
+        "R3:teacher:2-4": "教師放棄原本期待的作品互動，當下愉悅減少。",
+        "R3:student_a:2-4": "學生失去這次被展示作品的興奮感。",
+        "R3:student_a:9-1": "學生接受自願分享可以撤回且不保證投影的規範。",
+        "R3:student_a:12-4": "學生理解停止投影的理由，不再追問。",
+        "R4:teacher:2-4": "教師因部分巧合引出真實討論而感到愉悅。",
+        "R4:student_a:2-4": "學生看見自己猜中部分條件而笑出聲。",
+        "R4:student_a:8-1": "學生肯定教師能把猜測轉為合法驗算而不冒編推理。",
+        "R4:student_a:12-4": "學生不再糾結教師為何挑到這張。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d5cc82d42085fbe97887f1b6691dc92f3e30670cde8fc13906cfcddb0e767168",
+    "draftSha256": "00a1dbcbb8dc88c9ff4397dbe8e3293fb7c1f760fd9bdeefe75646d36e9926d3",
     "seedAssignmentVersion": 1
   }
 }

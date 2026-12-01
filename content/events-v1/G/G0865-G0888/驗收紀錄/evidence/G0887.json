@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "da45bd3b4b288d5002f83741fc7490933774744a9f8d9a389ade0cd08d8f54d7",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師明確拒用跨班物品監看作班級證據；家長停止傳送其他班學生照片，改先關心本人孩子。",
+        "R2": "教師不延伸他班猜測，家長停止追加照片；原本班內規範維持，未查他班學生物品。",
+        "R3": "家長改以本人孩子的實際感受為詢問主題，未證實被攀比或違規；教師僅提供一般合法資訊。",
+        "R4": "校方正式收到一般物品管理建議但未新增禁令；家長停止每日非必要跨班通報，等待公開回應。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:7-2": "教師因當日追加親師說明，原訂家庭事務延後，家庭責任調配負擔增加",
+        "R1:guardian_a:12-2": "家長刪除準備轉傳的他班照片，停止對導師跨班管教動態的非必要監看",
+        "R1:guardian_a:10-1": "家長明言仍支持導師依規範管理本班，支持立場更具體",
+        "R2:teacher:7-2": "教師晚間處理重複親師追問，擠壓原本家庭分工時間，家庭責任負荷增加",
+        "R2:guardian_a:12-2": "家長不再持續向導師轉報隔班所見物品，對導師跨班表現的盯視降低",
+        "R2:guardian_a:9-1": "家長確認本班仍依原規範執行，對本班規範接受更明確",
+        "R3:teacher:7-2": "教師下班後新增一般親師回覆整理工作，延後原家庭分工，個人家庭負擔增加",
+        "R3:guardian_a:12-2": "家長放棄把他班路過觀察持續轉傳，對導師動態監看下降",
+        "R3:guardian_a:10-1": "家長肯定導師依本班事實處理而非隨意指控，支持更明確",
+        "R4:teacher:7-2": "教師晚間補整理正式一般建議，導致原家庭分工延後，家庭責任負擔增加",
+        "R4:guardian_a:12-2": "家長停止以路過監看結果每日追蹤導師管教，關注減少",
+        "R4:guardian_a:9-1": "家長願意透過正式規範程序等待公開決定，對規範正當性接受提高"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d5226f31662d68b4b2ca269e0e710761f230f64ae4b94c9d4c9d05aeeae7f3fd",
+    "draftSha256": "da45bd3b4b288d5002f83741fc7490933774744a9f8d9a389ade0cd08d8f54d7",
     "seedAssignmentVersion": 1
   }
 }

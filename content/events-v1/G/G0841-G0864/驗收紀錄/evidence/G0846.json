@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "1d0184531d8e22c64d25de76e1e4f6aa817cfaa9347fb13756803d8c3c6e761d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成本人事實音訊備用，尚未送件或取得補償。",
+        "R2": "已提出合法代辦查詢與邀請，未獲授權或受理。",
+        "R3": "已提出客服接續請求並取得案件編號，未取得主管接手或退款。",
+        "R4": "原平台已收到補救申請，尚未核定款項。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "重錄去除氣話，怒氣下降。",
+        "R1:teacher:3-2": "只記可核實的缺件，判斷提高。",
+        "R1:teacher:1-1": "教師不再推給家人，責任感提高。",
+        "R2:teacher:7-1": "家人未能代辦，本次家庭支援減少。",
+        "R2:teacher:3-2": "先確認授權不交帳密，判斷提高。",
+        "R2:teacher:1-1": "教師承擔自己消費事項，責任感提高。",
+        "R3:teacher:2-1": "停止現場爭辯，怒氣下降。",
+        "R3:teacher:3-2": "依案件程序查核，判斷提高。",
+        "R3:teacher:7-1": "家人有限協助整理資料，家庭支持增加。",
+        "R4:teacher:1-1": "本人完成消費申請，責任感提高。",
+        "R4:teacher:3-2": "依可核事實申請，判斷提高。",
+        "R4:teacher:2-1": "停止重複怒罵，怒氣下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4dd4c9bd99016b8fe61ede574cfec965f19fb8bae1e701ba25584a72786af940",
+    "draftSha256": "1d0184531d8e22c64d25de76e1e4f6aa817cfaa9347fb13756803d8c3c6e761d",
     "seedAssignmentVersion": 1
   }
 }

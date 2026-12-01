@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "f2c598814e37496730bed818d0bcc850413f5d447bff03fd5ba637785d5f393a",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已提出覆核改善建議，尚未核准新制度；家長停止追究個別學生姓名。",
+        "R2": "家長同意停止即時電話爭辯，後續面談僅待安排；本次已更正分數不變。",
+        "R3": "提供本人卷既有申覆途徑，未承諾改分；家長不再要求揭露學生批閱者。",
+        "R4": "教師完成單張卷額外合法覆核，不額外討好加分；家長停止個別指責學生批閱者。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師新增覆核流程整理及向主管提案工作。",
+        "R1:guardian_a:2-1": "家長取得可循的正式疑點反映程序後，怒氣緩和。",
+        "R1:guardian_a:1-2": "家長停止要求立即找出學生批閱者的衝動追究。",
+        "R2:teacher:2-1": "教師停止在電話中反覆受責難，怒氣稍退。",
+        "R2:guardian_a:2-1": "家長暫停電話爭執，當下憤怒緩和。",
+        "R2:guardian_a:1-2": "家長由立刻追究個別學生轉為依約再談，衝動程度減少。",
+        "R3:teacher:11-1": "教師增加個別申覆規則說明與可能後續核查工作。",
+        "R3:guardian_a:1-2": "家長不再衝動追究學生批閱者，改走正式疑義程序。",
+        "R3:guardian_a:2-1": "家長知道可核對具體題目後，怒氣稍降。",
+        "R4:teacher:11-1": "教師親自逐題核讀，增加工作負荷。",
+        "R4:guardian_a:2-1": "家長見教師依規完整覆核，怒氣減少。",
+        "R4:guardian_a:1-2": "家長停止要求立刻追究學生批閱者的衝動行為。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c1ce32c47295d023ad33c54f2f23fdf00298e9ec9aaba6f92b51916a19909368",
+    "draftSha256": "f2c598814e37496730bed818d0bcc850413f5d447bff03fd5ba637785d5f393a",
     "seedAssignmentVersion": 1
   }
 }

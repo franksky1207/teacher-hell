@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "本次不使用同事燈架，只以自然光拍靜物；同事停止原額外架燈工作。",
+        "R2": "僅完成原同意靜物照片；同事指出反光位置，未拍攝身體或直播。",
+        "R3": "教師完成私人無人物構圖筆記；同事提供有限燈位建議，未准公開或重新拍攝。",
+        "R4": "教師停止餘下拍攝；同事明確說明不願曝光裝燈過程，僅願有限交流。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-3": "教師親自改用自然光試了兩處靜物角度，當次投入增加。",
+        "R1:teacher_a:11-3": "同事不必再親手架燈調整，額外投入意願所對應的本次工作停止。",
+        "R1:teacher_a:12-3": "同事確認不再直播或拍攝他，停止要求教師進一步更改該影像決策，程序訴求降低。",
+        "R2:teacher:11-3": "教師親自依同意範圍完成靜物拍攝而非利用同事影子，投入增加。",
+        "R2:teacher_a:6-4": "同事在看見影像確實不含本人後，直接說明可接受的範圍，不再迴避衝突。",
+        "R2:teacher_a:12-3": "同事要求撤掉身體入鏡的部分已被落實，本次再要求改拍攝決定的強度下降。",
+        "R3:teacher:11-3": "教師親自用自有紙筆完成一份無人物構圖參考，投入增加。",
+        "R3:teacher_a:6-4": "同事不再迴避與教師討論影像邊界，主動詢問對方真正的創作意圖。",
+        "R3:teacher_a:12-3": "同事見自己影子未被描入，對停止身體拍攝的決策更改要求降低。",
+        "R4:teacher:6-4": "教師直接承認失落並聽取本人隱私界線，衝突迴避傾向下降。",
+        "R4:teacher_a:6-4": "同事不再只想逃避爭執，當面清楚說出自己不願入鏡的原因。",
+        "R4:teacher_a:12-3": "同事發現導師尊重不公開裝燈過程的要求，不再要求額外更改拍攝決定。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "603a79f6b9b5f21c413418faf9f4c4d02796aae1235ddc1aef9df7dc5732236f",
+    "draftSha256": "b688809e17b70f94838313d3871f817fdd62c886d2ab5e2d92f5b6e90681bd46",
     "seedAssignmentVersion": 1
   }
 }

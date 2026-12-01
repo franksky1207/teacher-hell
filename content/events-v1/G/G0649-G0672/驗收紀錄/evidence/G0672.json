@@ -309,12 +309,73 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提供後續查詢指引，家長自行選擇門口等候並保留孩子獨立查詢；沒有額外閱讀任務。",
+        "R2": "孩子婉拒共同查詢並選擇自行詢問館員；家長退回門口，教師僅確認公開指引位置。",
+        "R3": "導師與家長經同意在館門等候；孩子自行向館員提問未取得書，家長未介入書架查詢。",
+        "R4": "教師提供館方既有公開指引；孩子自行進查詢區，家長自願留門口，借閱結果尚未確定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:6-3": "家長主動向孩子提出先詢問需求再陪伴的互動方式，社交發起增加。",
+        "R1:guardian_a:10-3": "家長由準備全程帶查改為願在門口等候，協調立場更具彈性。",
+        "R1:teacher:6-3": "導師主動聯繫館方確認查詢資訊並與家長交代，社交互動的發起增加。",
+        "R2:guardian_a:6-3": "家長主動向孩子說明自己會留在門口可供求助，建立適度互動而非強迫帶查。",
+        "R2:guardian_a:10-3": "家長接受孩子拒絕共同查詢，將全程介入調整為必要時陪伴，協商彈性增加。",
+        "R2:teacher:6-3": "導師主動向館方確認既有指引並和家長明說不能代孩子答應，社交溝通發起增加。",
+        "R3:guardian_a:6-3": "家長參與導師發起的輕鬆互動並主動回應自己仍想等一會兒，社交意願增加。",
+        "R3:guardian_a:10-3": "家長克制原想跟進書架的衝動，願讓孩子自己詢問，協商彈性增加。",
+        "R3:teacher:6-3": "導師親自發起門口互動並詢問家長是否需要休息，社交發起增加。",
+        "R4:guardian_a:6-3": "家長主動說明自己留在門口可供詢問，願在孩子需要時互動而非直接代查。",
+        "R4:guardian_a:10-3": "家長接受孩子先看指引的安排，願調整原本全程引導的做法。",
+        "R4:teacher:6-3": "導師主動向館員確認資訊並傳給親子雙方，增加正當校外教學互動的發起。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

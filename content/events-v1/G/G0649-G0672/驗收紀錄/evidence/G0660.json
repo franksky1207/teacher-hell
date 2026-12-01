@@ -308,12 +308,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "紙條僅暫放後由學生自行收回改寫，尚未交予受謝者；同桌停止起鬨。",
+        "R2": "受謝者婉拒當日致意，學生收回紙條並停止再次邀人起鬨；沒有強迫收件。",
+        "R3": "同桌圍觀已停止，受謝者說明不願固定幫忙；發起者向其道歉並未遞紙條。",
+        "R4": "受謝者明言暫不承接未來協助，學生取消續辦起鬨且紙條未交；沒有指派新任務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-3": "學生改寫成不強求對方回應的感謝，實際顧及受謝者感受，同理增加。",
+        "R1:student_a:6-2": "學生不再順從同桌集體喊謝的方式，獨立決定傳遞界線，從眾下降。",
+        "R1:teacher:1-3": "導師不因學生期待當郵差，先考慮受謝者可拒絕的處境並留選擇空間，同理增加。",
+        "R2:student_a:1-3": "學生在遭拒後尊重對方不想再被注意，實際增加對他人感受的顧及。",
+        "R2:student_a:2-4": "期待的謝意未獲接受，學生當下喜悅減少。",
+        "R2:teacher:1-3": "導師在詢問時尊重對方拒絕，不把發起者的善意凌駕受謝者意願，同理增加。",
+        "R3:student_a:1-3": "學生聽懂對方不願被固定指派並主動道歉，對其處境的理解增加。",
+        "R3:student_a:6-2": "學生停止跟隨整桌歡呼，改成自己決定暫不送紙條，從眾降低。",
+        "R3:teacher:1-3": "導師實際隔開起鬨並讓受謝者自己說出界線，對他人需求的顧及更細緻。",
+        "R4:student_a:1-3": "學生理解對方不願被持續要求協助，改以尊重其自主意願，同理增加。",
+        "R4:student_a:2-4": "學生對未來再有相同熱鬧幫忙的期待落空，當下愉悅下降。",
+        "R4:teacher:1-3": "導師把一次感謝與續派工作分清，具體照顧受謝者不願長期投入的需要。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

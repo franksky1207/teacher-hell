@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "60bd478439e20956a1f782480d6171539ce067e8d21e91b4a70fb301e022ded4",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成必要事實與安全接續，停止額外用詞爭辯；生輔人員停止當眾追問。",
+        "R2": "完成個別安全回饋，學生表示日後依安全動線上車；不追加集體處罰。",
+        "R3": "提出正式動線資料確認，尚待承辦回覆；原安全處置與權責不變。",
+        "R4": "教師提出正式互動改善請求，尚未裁定；生輔人員表示願意改為適當場合溝通。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "教師未繼續當眾爭辯，當下怒氣下降。",
+        "R1:staff_a:1-2": "生輔人員停止衝動當眾發難。",
+        "R1:staff_a:12-4": "生輔人員不再追加公開問責要求，原正式查核仍在。",
+        "R2:teacher:11-1": "教師增加個別路線回饋工作。",
+        "R2:staff_a:1-2": "生輔人員停止當場衝動擴大問責。",
+        "R2:staff_a:12-4": "生輔人員接受必要個別處理資訊，不再要求全班檢討。",
+        "R3:teacher:11-1": "教師新增正式動線資訊查核工作。",
+        "R3:staff_a:1-2": "生輔人員由衝動催告改為等待權責確認。",
+        "R3:staff_a:12-4": "生輔人員停止要求導師立即張貼未核實動線圖。",
+        "R4:teacher:5-4": "教師對生輔同仁當眾發難的作法仍感不滿，因而正式提出界線。",
+        "R4:staff_a:1-2": "生輔人員承認當時衝動問話不妥。",
+        "R4:staff_a:12-4": "生輔人員表示往後不再用當眾質問作為主要問責方式。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2742b3ea3599da8514a7884f156f64158d6cc0817b5065d67ba1ccc6fd4afad3",
+    "draftSha256": "60bd478439e20956a1f782480d6171539ce067e8d21e91b4a70fb301e022ded4",
     "seedAssignmentVersion": 1
   }
 }

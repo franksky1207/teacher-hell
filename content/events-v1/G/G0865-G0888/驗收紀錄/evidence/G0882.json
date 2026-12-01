@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "87b133fba15f8b22c74189721e47bf45d7bd6f5bf534fc717eb553b3805ea18a",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師只回覆公開班務與本人可知資訊；家長決定先關心自己孩子，未取得他人個案資料。",
+        "R2": "教師調整往後非必要公告語句，保留所有必要通知；家長減少公開猜測，仍會依法關心安全事件。",
+        "R3": "原公開公告已刪去非必要可反推語句，必要紀錄與通知保留；家長自行停止向熟識家長擴散猜測。",
+        "R4": "導師提出一般親子安全資訊需求但尚未取得資料；家長停止揪團猜測，保留正式求助途徑。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "教師將公開班務與私人個案界線說明清楚，完成具體溝通",
+        "R1:guardian_a:6-3": "家長暫停以熟識家長串聯打聽個案的行動，社交追問減少",
+        "R1:guardian_a:4-2": "家長轉為親自詢問孩子是否感到不安，對孩子心理安全的需求更明確",
+        "R2:teacher:6-3": "教師實際示範更清楚的公開通知方式，提升班級資訊溝通",
+        "R2:guardian_a:12-2": "家長不再反覆解析非必要個別提醒字眼，對群組細節監看稍減",
+        "R2:guardian_a:6-3": "家長停止串聯其他家庭猜測個案，改走本人正式詢問",
+        "R3:teacher:6-3": "教師對文字修正與個案程序的關係做出明確說明，增加溝通能力",
+        "R3:guardian_a:12-2": "家長不再用該句公告作為猜測依據，監看與解讀下降",
+        "R3:guardian_a:6-3": "家長主動向原聯繫對象制止繼續猜人，串聯追問減少",
+        "R4:teacher:6-3": "教師清楚溝通一般支持與私人個案資料不可混用的界線",
+        "R4:guardian_a:6-3": "家長停止組織其他家長打聽班級個案，主動聯繫減少",
+        "R4:guardian_a:4-2": "家長選擇先向自己的孩子了解感受，對心理安全需求更具體"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2b2e2c7394046f8135b9864dfb0c9304fc085a5e561d81de976266894e56d4d6",
+    "draftSha256": "87b133fba15f8b22c74189721e47bf45d7bd6f5bf534fc717eb553b3805ea18a",
     "seedAssignmentVersion": 1
   }
 }

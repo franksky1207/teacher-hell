@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "3b6842fb653c29f880445d0ee9c10a692a4dbe078049cf4fadb9c6312e8b5890",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "課務提供原系統查詢方式，兩人以待確認回覆；原課務照常，無調課核准。",
+        "R2": "同事自願共同核對三項資訊，各自正式送件；原課表維持，尚無核定。",
+        "R3": "科任未代發通知，另就本人資料回覆課務；導師只轉發後來實際核定版本。",
+        "R4": "同事自願做雙人紙上對照，按原管道補資料，未劃核准記號；原課表維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G002",
+          "values": [
+            -2,
+            -2,
+            1,
+            1
+          ],
+          "key": "-2,-2,1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "取得可靠來源後，導師主動以實際狀態向原群澄清。",
+        "R1:teacher_a:8-4": "對照系統後主動在原群補發未核定及原課表資訊。",
+        "R1:teacher_a:11-2": "他自用部分下午空檔來學查詢，當日可自由支配時間減少。",
+        "R2:teacher:11-2": "共同核對及分送縮短教師可自行支配的午餐時間。",
+        "R2:teacher_a:9-2": "本人同意依導師提出的分項方法共同核對，並主動表示願再照做。",
+        "R2:teacher_a:11-2": "午餐空檔拿來核對辨正與送本人資料，當日時段實際縮減。",
+        "R3:teacher:8-4": "親自等到核定內容到手後即向受影響者轉達，新增本次通知投入。",
+        "R3:teacher_a:9-2": "接受導師的分工，未搶先轉傳並只沿課務原管道補本人資料。",
+        "R3:teacher_a:11-2": "免代發後實際恢復一段空堂，去裝水與處理本科事項。",
+        "R4:teacher:11-2": "等同事看完補件並交叉確認，實際延誤導師自用時間。",
+        "R4:teacher_a:8-4": "辨清消息性質後主動向原窗口回報自己負責的補件。",
+        "R4:teacher_a:9-2": "本人自願參與紙上對照，依雙方約定將無核定的狀態留白。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3715e718b4448c9803cefbb77faa52b1ba1b2bfcc9c11e55f3e409216a77a989",
+    "draftSha256": "3b6842fb653c29f880445d0ee9c10a692a4dbe078049cf4fadb9c6312e8b5890",
     "seedAssignmentVersion": 1
   }
 }

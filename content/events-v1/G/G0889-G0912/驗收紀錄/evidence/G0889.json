@@ -237,12 +237,74 @@
       "reviewer": "ChatGPT／指定三篇共同必要責任定向修正及實際語意核讀，修正者自審"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "f3aa4621632e3482d618b5df2443a8d744d7729949410e9f62c391bc7bd6e1a4",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "科任僅替本班調欄寬，導師當日照實送出三項進度，未替其他班處理。",
+        "R2": "導師已送真實檢討表，主管收到四十七分鐘的填報紀錄，當日欄位未調整。科任向兩位同事撤回套文建議。",
+        "R3": "主管准本班明早第一節前補齊，導師先報待補項，科任當晚取消自願代排的追加工作。",
+        "R4": "兩位同事使用空白版式，各自填報不同班級進度。科任補答排版問題，導師額外回覆填報問答。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "key": "1,-2,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "key": "-2,1,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "重查聯絡簿與更正日期使導師延後離校，當次疲勞增加。",
+        "R1:teacher_a:11-3": "見到只需調欄寬，他願意動手替導師完成排版。",
+        "R1:teacher_a:2-3": "原可收工時又坐回去排版，做完接連打呵欠，短時疲勞增加。",
+        "R2:teacher:2-3": "空堂被填報占去，習作批註還得接著做，休息減少。",
+        "R2:teacher_a:1-2": "他看到實記時間後先收回自己尚未送出的範文，改用可核實的耗時談負荷，減少當次衝動拍板。",
+        "R2:teacher_a:6-1": "先前跟進他的兩位同事聽見他本人撤回建議，直接受他帶動改停套文。",
+        "R3:teacher:2-3": "本晚不用核對待補項，提早離校坐下吃飯，疲勞略緩。",
+        "R3:teacher_a:2-3": "今晚停止原本準備繼續的三份附件排版，減少額外疲勞。",
+        "R3:teacher_a:11-3": "他主動告知同事今晚不再接排版，當次額外投入收窄。",
+        "R4:teacher:6-1": "提出空版後有兩位同事跟進並依她在群裡的回覆分開寫本班內容，教師在同事間的影響得到具體回應。",
+        "R4:teacher:2-3": "額外回覆群組問題占去原本喝咖啡稍歇的時間。",
+        "R4:teacher_a:11-3": "除了交出可用空版，他又主動接手回答跨頁問題。",
+        "R4:teacher_a:6-1": "他親自示範跨頁修改，原先接連追問的同事隨即按他的說明自行填寫。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -255,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "86ff3d7f39e04220ca07f020d5cf0f1eace2ea28b54c1a8ab6f014e7e307f18a",
+    "draftSha256": "f3aa4621632e3482d618b5df2443a8d744d7729949410e9f62c391bc7bd6e1a4",
     "seedAssignmentVersion": 1
   }
 }

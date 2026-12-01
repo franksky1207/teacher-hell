@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "347291edabb9787d0fb03076a92d654850912029080f94ade1fad8bd82dbfd35",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "貼紙全數由職員收回入庫；原隔離續行，職員調回警示牌，導師等候清理接續。",
+        "R2": "物資數量與規格列入主管配置比對，未核發貼紙；原隔離維持。",
+        "R3": "原職員與導師確認正式補查時點，未補簽舊紀錄；貼紙仍未核用，職員另回報續滲。",
+        "R4": "設施端依既有核可位置鋪吸水墊，濕區繼續隔離；防滑貼未用並退庫。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "從牆邊續滲看出表面拖乾後仍須留意濕線，當次環境判斷更精細。",
+        "R1:staff_a:5-4": "把本次拒領連到前次延誤，已明說對導師重複做法更不滿。",
+        "R1:staff_a:9-4": "拒領後仍自行沿界線查驗並修正警示位置，主動警戒增加。",
+        "R2:teacher:3-2": "實際以兩處路面坡度差異辨認風險，修正只比濕線長度的想法。",
+        "R2:staff_a:11-4": "從口頭把貼紙交給熟人改為提供可調度庫存及規格，明確願依核定提供。",
+        "R2:staff_a:3-2": "比較兩處水線及坡面後主動指出現有評估仍缺資料，當次風險研判更細。",
+        "R3:teacher:3-2": "確認事後應補的是本人到場查核，辨清紀錄補正和追認舊檢查的不同。",
+        "R3:staff_a:5-4": "導師具體承擔自己漏接的工作並確認到場，職員改願放下本案針對的指責。",
+        "R3:staff_a:9-4": "議定補查後留意水色變化，留守隔離線並通知再查，警戒行動增加。",
+        "R4:teacher:3-2": "看到門內可固定與門外濕線的差別後，能依真實安全動線指引學生。",
+        "R4:staff_a:3-2": "本人查看雨傘滴水來源，據此修正墊的位置。",
+        "R4:staff_a:9-4": "確認現場措施後仍維持既有隔離，把施工材料退回等評估。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3265052df84fb4f8254c037ec59a0f954d63555a7d9265ad3903140603e9a0ea",
+    "draftSha256": "347291edabb9787d0fb03076a92d654850912029080f94ade1fad8bd82dbfd35",
     "seedAssignmentVersion": 1
   }
 }

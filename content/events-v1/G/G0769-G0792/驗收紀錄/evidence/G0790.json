@@ -94,12 +94,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "6906bea5e2b0bdc326f1e0cac7710492df3dca1f1cbc40b8a25df1a62d21a87b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成原成人交接、合法離室及斷電，學生於照明公共區由原成人接手。",
+        "R2": "教師取消本人私人邀約並完成原允許時段照看，未延長學生留校或留燈。",
+        "R3": "學生自願在合法明亮公共區閱讀，按原時點完成成人交接，未新增留校。",
+        "R4": "教師有限陪等及既定成人交接完成，未改返家安排、留校時限或斷電規定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "教師確認明亮公共區及成人交接已依規安排，安全感提高。",
+        "R1:teacher:9-3": "教師完成離室交接及原班務收整責任。",
+        "R1:student_a:4-2": "學生有可預見的明亮等候場所，安全感提高。",
+        "R1:student_a:9-3": "學生實際完成原值日收整工作。",
+        "R2:teacher:4-2": "教師按原時段維持明亮公共區照看，安全感提高。",
+        "R2:teacher:9-3": "教師實際完成必要交接及收整。",
+        "R2:student_a:4-2": "學生在既定交接前持續獲成人陪等，安全感增加。",
+        "R2:student_a:9-3": "學生完成原值日後依原程序離室。",
+        "R3:teacher:4-2": "教師持續確認合法公共區照明及照看，安全感增加。",
+        "R3:teacher:9-3": "教師完成必要交接及離室班務。",
+        "R3:student_a:4-2": "學生因成人陪等與光線可見而提高安全感。",
+        "R3:student_a:1-2": "學生沒有再因催關燈衝口拒絕，衝動反應減少。",
+        "R4:teacher:4-2": "教師守住明亮公共區及成人照看，安全感增加。",
+        "R4:teacher:9-3": "教師親自完成班務及返家交接。",
+        "R4:student_a:4-2": "學生在可見環境與陪等中安全感略升。",
+        "R4:student_a:1-2": "學生不再衝口拒絕必要離室安排。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5afd9ac8c5042cf163771eb6bd615c4a1405ad4b0791ce25ca38c9e7de96e17d",
+    "draftSha256": "6906bea5e2b0bdc326f1e0cac7710492df3dca1f1cbc40b8a25df1a62d21a87b",
     "seedAssignmentVersion": 1
   }
 }

@@ -93,12 +93,78 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "2699af915a1dcea9daddf27b2e240ad3501b364393037c3b215851010a9b646a",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生修正本人署名數據，其他組責任不免除，正式截止協調不變。",
+        "R2": "兩組同意有限互讀，第三組保留拒絕，未全稿校對或移轉原責任。",
+        "R3": "教師提供兩項匿名檢查提醒，學生完成自己組更正，未公開個人錯稿。",
+        "R4": "教師承擔有限三組各一問，學生完成本人更正，沒有代校全稿或免除各組責任。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "教師直接面對各組責任而非繼續迴避麻煩。",
+        "R1:student_a:2-4": "學生減少跨組抓錯樂趣。",
+        "R1:student_a:6-4": "學生親自說明不再代校，逃避拒絕傾向降低。",
+        "R1:student_a:9-2": "學生照原安排完成自己組更正。",
+        "R1:student_a:11-1": "學生解除跨組多份校對，個人負擔降低。",
+        "R2:teacher:11-1": "教師新增協調有限互讀的人工作負擔。",
+        "R2:student_a:2-4": "學生有限示範對讀仍感到有趣。",
+        "R2:student_a:6-4": "學生明確拒接第三組工作，逃避拒絕傾向降低。",
+        "R2:student_a:11-1": "學生不再承擔全組額外校對，工作壓力減少。",
+        "R3:teacher:6-4": "教師用匿名提醒避免引發同儕衝突，降低衝突風險。",
+        "R3:student_a:2-4": "學生失去公開抓錯的趣味。",
+        "R3:student_a:9-2": "學生依安排完成本人組別核對。",
+        "R3:student_a:11-1": "學生不再接手別組全稿，工作負擔下降。",
+        "R4:teacher:11-1": "教師新增回應三組限定問題的工作壓力。",
+        "R4:student_a:6-4": "學生不再逃避拒絕他組追加校對。",
+        "R4:student_a:9-2": "學生按原安排先完成自己組稿。",
+        "R4:student_a:11-1": "學生解除跨組多份校對負擔，壓力下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cd001ebbd3a7ff7d71e824d68038be858c105a8b37f8e464969bd09557067a98",
+    "draftSha256": "2699af915a1dcea9daddf27b2e240ad3501b364393037c3b215851010a9b646a",
     "seedAssignmentVersion": 1
   }
 }

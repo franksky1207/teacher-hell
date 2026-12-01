@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "cde4d84d7478b3dbb6bd770d2027507f8fc017a69fa545d8e65c0007647eb1a0",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "同桌自願短借一頁標記供核對，未借全本、代替理解或提前揭結局。",
+        "R2": "學生自願指出教師已讀筆記一處待查線索，未核定全書解讀或揭露結局。",
+        "R3": "學生完成限已讀頁的原文分享並留下待查解讀，未偷翻或代用全份筆記。",
+        "R4": "共讀只整理已讀範圍線索，未擅揭結局或宣稱全書解讀完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "教師察覺原回饋可能不足，對後續處理感到焦慮。",
+        "R1:student_a:2-2": "學生有可核對的範圍，分享焦慮略降。",
+        "R1:student_a:8-2": "學生辨認只記情節不足以分清說話者，專業質疑具體化。",
+        "R1:student_a:9-1": "學生仍按章核對，認同不偷翻原規則。",
+        "R2:teacher:2-2": "教師須重新核讀已讀筆記而增加焦慮。",
+        "R2:student_a:2-2": "學生有具體線索可說，分享焦慮下降。",
+        "R2:student_a:8-2": "學生具體挑戰只記情節的讀法，專業質疑提高。",
+        "R2:student_a:10-2": "學生得到教師回應後，不再催他先讀完整本書。",
+        "R3:teacher:2-2": "教師見學生能從原文形成有限論述，回饋焦慮下降。",
+        "R3:student_a:2-2": "學生完成有限分享，說不出答案的焦慮下降。",
+        "R3:student_a:9-1": "學生依原章節順序讀而未偷看結局。",
+        "R3:student_a:10-2": "學生不再催教師搶先讀完後面頁數。",
+        "R4:teacher:2-2": "教師不再須當場硬給未讀結論，焦慮下降。",
+        "R4:student_a:2-2": "學生有線索可整理，分享焦慮下降。",
+        "R4:student_a:8-2": "學生將對情節記錄方式的質疑化為具體問題。",
+        "R4:student_a:9-1": "學生主動遵守按章不偷翻的約定。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "07d5b894e4727a5663b17b516c1dd7ddba544e26fda19d616cbc1968c9608d15",
+    "draftSha256": "cde4d84d7478b3dbb6bd770d2027507f8fc017a69fa545d8e65c0007647eb1a0",
     "seedAssignmentVersion": 1
   }
 }

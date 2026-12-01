@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生列出剩餘事項，未約成談話或延長收拾。",
+        "R2": "教師拍攝自有模型，學生只協助核對單一位置。",
+        "R3": "學生停止全套重演並記錄未完部分，未延長放學。",
+        "R4": "共同起鬨者分擔少量歸位，學生完成最後清單核對。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "教師本次收拾有停點後，個人3-3出現細微改變；是否充分仍待Agent核讀。",
+        "R1:student_a:1-4": "學生你邀他另談，學生先問『今天做到這裡算完了嗎』，因此本人1-4相較開場有實際變化。",
+        "R1:student_a:3-3": "學生在收拾有停點中採取新的選擇，令本人3-3有所變化，待Agent重判方向。",
+        "R2:teacher:3-3": "教師本次老師自己拍模型後，個人3-3出現細微改變；是否充分仍待Agent核讀。",
+        "R2:student_a:1-4": "學生你只拍自己的模型備課，學生站在旁邊確認沒有把其他人的名字拍入，因此本人1-4相較開場有實際變化。",
+        "R2:student_a:3-3": "學生在老師自己拍模型中採取新的選擇，令本人3-3有所變化，待Agent重判方向。",
+        "R3:teacher:3-3": "教師本次復原到這裡就好後，個人3-3出現細微改變；是否充分仍待Agent核讀。",
+        "R3:student_a:1-4": "學生你按真正復原的部分給回饋，學生說自己本來想再把整桌重排一次，因此本人1-4相較開場有實際變化。",
+        "R3:student_a:3-3": "學生在復原到這裡就好中採取新的選擇，令本人3-3有所變化，待Agent重判方向。",
+        "R4:teacher:3-3": "教師本次不是只有他會收後，個人3-3出現細微改變；是否充分仍待Agent核讀。",
+        "R4:student_a:1-4": "學生起鬨組員各歸位兩顆零件，學生把原本攥在手裡的一把螺絲放回桌上，因此本人1-4相較開場有實際變化。",
+        "R4:student_a:3-3": "學生在不是只有他會收中採取新的選擇，令本人3-3有所變化，待Agent重判方向。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9e2758255f080e0f943ff7e9c5c2f61c638a81f056f289c89e69f6b474a6a790",
+    "draftSha256": "321455dbb87c0d1e2196175a530c7955044d620aa703413199cbcf5bd4f4d50e",
     "seedAssignmentVersion": 1
   }
 }

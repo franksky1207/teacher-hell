@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c1aabefa29e7697cc1e84f1a4ec49217d6609bab22bb5c9a2c054c41012d5b8f",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師停止對該家長新增非必要邀請；家長保有既有志工紀錄，未獲孩子加分或虛增時數。",
+        "R2": "家長收到既有公開分配原則，停止索取他人個別名單；無加分或資格承諾。",
+        "R3": "家長自願收下私人致謝信，原服務時數與孩子評量程序不變。",
+        "R4": "雙方同意限例行非緊急聯繫時段，必要通知與原核定權責不變；家長停止重複臨時催問。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師須自行另行安排未來非必要活動支援，工作負荷增加。",
+        "R1:guardian_a:7-2": "家長不必再為新增非必要志工邀請挪用照顧長輩時間，家庭負擔壓力稍減。",
+        "R1:guardian_a:10-2": "家長明確停止要求即刻給孩子加分的反覆催促。",
+        "R2:teacher:11-1": "教師花費額外時間說明原則，原待辦負荷增加。",
+        "R2:guardian_a:12-2": "家長不再追查其他學生個別分配動向。",
+        "R2:guardian_a:10-2": "家長由重複催證明轉為確認一般程序，不再催立即核發。",
+        "R3:teacher:11-2": "教師用掉本可自行安排的一段休息時間撰寫私信。",
+        "R3:guardian_a:10-2": "家長收信後暫停當場反覆催問加分，保留後續依程序詢問權利。",
+        "R3:guardian_a:11-3": "家長認為自己的實際志工勞動被具體看見，對未來在能力範圍提供協助的意願提高。",
+        "R4:teacher:11-1": "例行詢問集中一次處理，教師被臨時打斷的工作負荷降低。",
+        "R4:guardian_a:10-2": "家長依約一次集中詢問，不再連日反覆催促。",
+        "R4:guardian_a:7-2": "家長不必頻繁中斷照顧安排打電話，家庭時段衝突減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "30038dfa312d5df49ae67e136313cecaab6b652c7318a51668deb2c849c1597a",
+    "draftSha256": "c1aabefa29e7697cc1e84f1a4ec49217d6609bab22bb5c9a2c054c41012d5b8f",
     "seedAssignmentVersion": 1
   }
 }

@@ -16,7 +16,7 @@
     "G06",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,9 +94,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "d4a8b0248f84a3049e2eedbd5f8e8e7e6dfd7974a5aadfa00903be39d1ac2cfa",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "8c726f4bb97b497a32455660aa0f2fc89488824671c7509fb4f51fe57edb4372",
+      "checkedAt": "2026-12-01T13:44:38.251Z",
       "resultCausality": {
         "R1": "家長收到既有輔導資訊並表示先行了解；未取得服務、診斷或新增校內處罰，家庭金流仍由家長處理。",
         "R2": "家長取得銀行平台及家庭處理資訊；未交付卡片或密碼，教師未代管款項、代罰或承諾退款。",
@@ -125,48 +125,45 @@
           "key": "-2,0,-1,1"
         },
         "R3": {
-          "stateProfileId": "G024",
+          "stateProfileId": "G025",
           "values": [
             -1,
             -1,
-            -1,
-            1
-          ],
-          "key": "-1,-1,-1,1"
-        },
-        "R4": {
-          "stateProfileId": "G010",
-          "values": [
-            -2,
-            0,
             1,
             -1
           ],
-          "key": "-2,0,1,-1"
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-4": "教師提供適當資訊後，家長不再要求越權代罰，對話氣氛稍緩。",
         "R1:guardian_a:5-1": "家長感受到教師沒有把孩子貼標籤，對其妥善處理的信任增加。",
-        "R1:guardian_a:6-4": "家長仍想避免回家正面衝突，衝突迴避傾向維持並略增。",
         "R1:guardian_a:10-3": "家長願意先了解輔導方式而非堅持由教師決定罰則，協商彈性提高。",
         "R2:teacher:6-4": "教師直接說清校方與家庭的責任界線，沒有迴避可能不舒服的對話。",
         "R2:teacher:2-4": "家長沉默且話題不再輕鬆，教師當下愉悅感下降。",
         "R2:guardian_a:5-1": "家長仍相信教師會把資訊和責任說明清楚，信任維持並略增。",
         "R2:guardian_a:10-3": "家長接受由自己處理家庭金流與管教，願意調整原本外包要求。",
-        "R2:guardian_a:6-4": "家長仍不願直接面對孩子，迴避家庭衝突的傾向沒有消失。",
-        "R3:teacher:6-4": "教師直接協助家長面對家庭界線而不接管，衝突迴避傾向下降。",
         "R3:teacher:2-4": "家長願意自行承擔溝通，對話有進展，教師感到較踏實愉快。",
         "R3:guardian_a:5-1": "家長信任教師協助整理而未越權決定罰則，信任增加。",
         "R3:guardian_a:6-4": "家長願意準備親自與孩子談，面對家庭衝突的意願提高。",
         "R3:guardian_a:10-3": "家長接受由自己承擔談話與後續處理，協商彈性提高。",
         "R4:teacher:6-4": "教師明確拒絕越權角色，沒有為維持好感而迴避界線。",
         "R4:teacher:2-4": "家長未再回訊，原本輕鬆的互動暫停，教師愉悅下降。",
-        "R4:guardian_a:5-1": "家長感到教師不再願意替自己接手處理，對其可靠性信任略降。",
+        "R4:guardian_a:5-1": "家長本人明說不太放心再把本事件交給教師，對教師處理此事的可靠性信任下降；不從隔天未傳訊推定其心情或家庭談話結果。",
         "R4:guardian_a:10-3": "家長接受懲罰決定必須留在家庭，願意調整原本要求教師全權處理的立場。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B35 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -179,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d4a8b0248f84a3049e2eedbd5f8e8e7e6dfd7974a5aadfa00903be39d1ac2cfa",
+    "draftSha256": "8c726f4bb97b497a32455660aa0f2fc89488824671c7509fb4f51fe57edb4372",
     "seedAssignmentVersion": 1
   }
 }

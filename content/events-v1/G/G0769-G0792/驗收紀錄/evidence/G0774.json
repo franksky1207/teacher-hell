@@ -92,12 +92,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "d50d375a22df6694f1e7ecccd313e17e5e861304739bc71d0494e34ca4d8be76",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "另一組拒絕加入，未強制配對；學生自行改選安全空場邊練球。",
+        "R2": "雙打邀請未獲全員同意，未開賽，原自主配對與安全界線不變。",
+        "R3": "學生自願完成有限個人控球練習，其他人正常邀約不受干擾。",
+        "R4": "雙方自願完成三球開球練習，後續邀約自由，未形成固定配對。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "教師在對方拒絕後尊重原安全人數與自主配對界線。",
+        "R1:student_a:4-3": "學生自行選擇新的合法練球位置。",
+        "R1:student_a:9-1": "學生接受不能依技術或老師好意強制選人的原規則。",
+        "R1:student_a:11-3": "學生這輪未能投入原本期待的共同練球支援，暫停提供額外教球。",
+        "R2:teacher:4-3": "教師主動提出邀請後仍尊重每個人的拒絕權，自主判斷增加。",
+        "R2:student_a:4-3": "學生接受自己須重新選擇活動，而非靠老師搶回對手。",
+        "R2:student_a:9-1": "學生不強迫新同學因被教過而陪自己打球，維持規範。",
+        "R2:student_a:11-3": "學生此輪暫停向新球友繼續提供額外練球支援。",
+        "R3:teacher:4-3": "教師提供可拒絕的安全獨練選擇，而非替學生強制安排對手。",
+        "R3:student_a:4-3": "學生自主決定練球節奏及位置。",
+        "R3:student_a:9-1": "學生接受原規則不因技術高低強制配對。",
+        "R3:student_a:11-3": "學生這輪改為專心自己練習，停止追加教球支援。",
+        "R4:teacher:4-3": "教師維持雙方自主邀約，不將短練擴成長期配對義務。",
+        "R4:student_a:4-3": "學生自行接受短練後各自邀人的安排。",
+        "R4:student_a:9-1": "學生尊重新人不因受教就欠他固定陪練的規則。",
+        "R4:student_a:11-3": "學生實際提供備用球和短時教學，也明說願意再教新人。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3e31d0a6c1d168025ddedf7f973da8d96af3a4a31a19b3442fdebafd74169572",
+    "draftSha256": "d50d375a22df6694f1e7ecccd313e17e5e861304739bc71d0494e34ca4d8be76",
     "seedAssignmentVersion": 1
   }
 }

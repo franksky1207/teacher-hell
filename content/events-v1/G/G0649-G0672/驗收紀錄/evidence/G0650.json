@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "各組已用自檢表先核對，同事只回饋原約定一組並獲短暫休息；其餘疑問由導師處理。",
+        "R2": "同事完成一組有限回饋後坐下休息；其餘組以導師自製卡片及直接答疑完成當次核對。",
+        "R3": "同事坐著完成限單組口頭協助並獲休息；導師接全場提問且本人新增走動及說明負荷。",
+        "R4": "未來協教尚未約成；同事交回原組紀錄後離開休息，班級未接獲未核准的新安排。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-3": "同事實際閉眼休息數分鐘而非持續應付全班詢問，當下疲勞稍緩。",
+        "R1:teacher_a:4-1": "同事完成原定一組的關鍵步驟回饋，對可達成的小目標更有把握。",
+        "R1:teacher:2-3": "導師多次跑組解決疑難並修正表格，新增本人身體與注意力負荷。",
+        "R2:teacher_a:2-3": "同事完成一組後沒有被其他組繼續打斷，確實獲得一段休息。",
+        "R2:teacher_a:4-1": "他將原約定的小組關鍵步驟教完，完成有限教學目標的意願增強。",
+        "R2:teacher:2-3": "導師實際接下卡片不能回答的兩組問題，當堂疲勞增加。",
+        "R3:teacher_a:2-3": "同事停止對全班反覆喊話、手也得以休息，當下疲勞降低。",
+        "R3:teacher_a:4-1": "同事完成唯一承諾的小組回饋，不再因無法照看整班否定既定目標。",
+        "R3:teacher:2-3": "導師一節內接全場疑問而未喝水、肩膀僵硬，身體負擔增加。",
+        "R4:teacher_a:2-3": "同事完成今日原約定工作後確實結束額外討論並去休息，當下疲勞緩和。",
+        "R4:teacher_a:4-1": "同事把有限工作成果交接清楚，保留改善教學的目標而不承諾全班。",
+        "R4:teacher:4-1": "導師主動列出可能可行的協教時段並準備正常教學備案，教學目標投入增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

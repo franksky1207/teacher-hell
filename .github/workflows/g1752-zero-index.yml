@@ -34,6 +34,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Verify index generator regression tests
+        run: node --test test/g1752-zero-exception-index.test.js
       - name: Sync from original Evidence on branch push / schedule / manual dispatch
         if: github.event_name != 'pull_request'
         run: node scripts/g1752-zero-exception-index.mjs --write

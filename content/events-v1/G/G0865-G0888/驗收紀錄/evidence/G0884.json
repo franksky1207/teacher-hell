@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "ec2bc257bf4d024f68320f128d90253d20852d6adefba3e32696a5d23560fe7f",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師停止本次額外補件要求，學生在健康照看下留下學習停點；必要學習與家庭責任仍依原程序處理。",
+        "R2": "取得學生同意後僅在原筆記可標區寫入學習停點，不代完成內容；健康照看與必要教學接續不變。",
+        "R3": "學生自願留下單一具體疑問，未繼續做題或取得解答；健康程序及原必要學習仍維持。",
+        "R4": "原任課者收到健康可行的有限口頭回顧詢問，未核准時段或進行回顧；學生保留自願與休息權利。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "教師在這次選擇中暫放對立即完成筆記的成就要求，降低自己追進度的衝動",
+        "R1:student_a:4-1": "學生接受本次可停在原進度而非硬補，對立刻完成的成就追求稍降",
+        "R1:student_a:5-3": "學生明言教師並未把休息視為不努力，對導師敬重提高",
+        "R2:teacher:4-1": "教師克制想替學生完成整頁的表現導向，降低即刻求完成的成就衝動",
+        "R2:student_a:4-1": "學生接受留下未完斷點，不再堅持當場整頁補齊",
+        "R2:student_a:5-3": "學生對教師尊重作品且不強迫補寫表示更信任與敬重",
+        "R3:teacher:4-1": "教師這次放下當場解完題目的成就追求，改讓學生安全停止",
+        "R3:student_a:4-1": "學生不再要求立即完成抄寫，而願意只保留一個待解問題",
+        "R3:student_a:5-3": "學生感受到導師願意記住問題卻不逼他繼續，敬重增加",
+        "R4:teacher:4-1": "教師降低立即把半頁補滿的表現導向，將學習成果交回健康可行安排",
+        "R4:student_a:4-1": "學生由當場補滿改為願意日後以理解內容回顧，短期成就焦慮減少",
+        "R4:student_a:5-3": "學生感受到教師仍在意其學習但尊重休息，對教師敬重提高"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a5e28916828f31014923df964ffc2806aefd30d613fc9ee4d00fefacadcd4f70",
+    "draftSha256": "ec2bc257bf4d024f68320f128d90253d20852d6adefba3e32696a5d23560fe7f",
     "seedAssignmentVersion": 1
   }
 }

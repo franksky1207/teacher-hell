@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師以合法逐字稿完成有限討論；同事新增文字停頓保留提醒，無音檔播放。",
+        "R2": "教師完成自有示範並提供本人的字稿；同事撤回本輪額外音檔分享。",
+        "R3": "教師做完本人適量拍掌；同事本輪撤回分享意願並要求重新說明用途。",
+        "R4": "同事新同意原班本節使用指定正常聲段，不含噴嚏、上傳或重錄。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-1": "教師實際依尊重權利與各組發言的班規處理新問題，規範接受與落實提高。",
+        "R1:teacher_a:5-4": "同事看到大家不再拿自己的噴嚏取笑，對導師上次玩笑的不滿稍緩。",
+        "R1:teacher_a:9-1": "同事新要求逐字稿不得加失真的舞台提示，對原規範的支持與接受提高。",
+        "R2:teacher:11-4": "教師自願向學生提供本人可合法分享的簡短字稿，分享資源意願增加。",
+        "R2:teacher_a:5-4": "同事見導師不再以其沙啞或噴嚏取笑，對導師的不滿稍減。",
+        "R2:teacher_a:11-4": "同事親自收回本次原擬提供的額外私人音檔，這輪對可分享聲音素材的意願下降。",
+        "R3:teacher:2-3": "教師親自帶有限拍掌節奏後需要額外收束不同小組聲量，當次疲勞稍增。",
+        "R3:teacher_a:5-4": "同事聽到教師又將節奏活動和其噴嚏並談，對導師前次玩笑的不滿增強。",
+        "R3:teacher_a:11-4": "同事明確停止這一輪額外音檔分享，分享意願減少，並非音檔被教師取得。",
+        "R4:teacher:9-1": "教師依本人授權範圍實際告知本班使用限制，對權利規範的接受與落實提高。",
+        "R4:teacher_a:5-4": "同事看到導師明確遵守不剪噴嚏和不公開的界線，對前次嘲弄的不滿下降。",
+        "R4:teacher_a:11-4": "同事自願新提供僅限本班本節的正常朗讀聲段使用同意，分享意願具體增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e11a8cfb9b018b3715e4228088a814d305bfa4e343edf87fc3dff036f784f25b",
+    "draftSha256": "93e9e5ed7f262507d35c5345cf263d16f4480d53749974454c7ef96e6f907224",
     "seedAssignmentVersion": 1
   }
 }

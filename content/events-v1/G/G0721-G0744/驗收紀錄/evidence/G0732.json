@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成單一受邀節奏回應；同事自記停頓改法，未追加演出。",
+        "R2": "雙方停止本次額外私人試聽，未約定新的演出或解除原責任。",
+        "R3": "教師遵守無聲旁聽至段落結束；同事完成私人試說，未錄音。",
+        "R4": "同事未同意雙人即興；雙方坦白分歧，無演出或錄製。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "教師主動說明節奏建議而不迴避同事在意的插話問題，衝突迴避下降。",
+        "R1:teacher_a:3-4": "同事以新方式重新標記停頓，技巧適應提高。",
+        "R1:teacher_a:10-3": "同事願把比好笑轉成只討論一個節奏點，協商彈性增加。",
+        "R2:teacher:2-4": "教師放棄原本期待的雙人好笑互動，當次愉悅略降。",
+        "R2:teacher_a:2-4": "同事本來享受這輪練習，提早結束使當下趣味略減。",
+        "R2:teacher_a:10-3": "同事願意把繼續爭笑點改成此回各自返家，對安排的協商彈性增加。",
+        "R3:teacher:2-4": "教師完整聽見同事原笑點而真心發笑，當次愉悅增加。",
+        "R3:teacher_a:2-4": "同事能照原節奏說完包袱並得到自然反應，愉悅增加。",
+        "R3:teacher_a:3-4": "同事從本次獨立試說觀察到何處須慢下來，技巧適應提高。",
+        "R4:teacher:6-4": "教師直接坦承想接話並接受可能被拒絕的答案，衝突迴避下降。",
+        "R4:teacher_a:6-4": "同事當面說出目前不願加人的原因，不再含糊避開競爭，衝突迴避下降。",
+        "R4:teacher_a:10-3": "同事未否決未來所有合作，而提出先排順單人版的有限條件，協商彈性增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "470888d61e83d875a99a27aea37bae7444ef6631c657f268b7f89127a9237882",
+    "draftSha256": "adcba62a988116edab3475eb013cb162ccd798e55e2aa3f411a6cabe0fae5a7c",
     "seedAssignmentVersion": 1
   }
 }

@@ -238,12 +238,73 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師自費取得本人另一本私書，未碰同事藏書；同事仍保留原袋並自行決定是否提供。",
+        "R2": "導師拒收本次藏書；同事自行分類並帶走全袋，未承諾捐贈或借出。",
+        "R3": "教師明確致歉並承諾不再未經允許動用、拍攝藏書；同事保留所有藏書且未原諒或同意贈送。",
+        "R4": "教師提供館方公開資訊未代捐；同事自行圈記待查條件並保留整袋，沒有轉讓授權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-1": "同事確認導師沒有以私購要求交換原書，當下被侵犯的怒意稍緩。",
+        "R1:teacher_a:11-4": "同事明確保留整袋不再提供借用，對導師資源提供意願下降。",
+        "R1:teacher:1-4": "導師選擇自費滿足私人閱讀而非再動用他人未同意書籍，對財物界線更堅持。",
+        "R2:teacher_a:2-1": "同事看到教師確實未再取書，對先前越界的怒意稍減。",
+        "R2:teacher_a:11-4": "他將整袋書收回私人處置，不再提供課堂使用，資源提供意願下降。",
+        "R2:teacher:1-4": "導師讓物主完全保留處分權，不因書籍可用便私自借出，原則性提高。",
+        "R3:teacher_a:2-1": "同事聽到教師承認越權且具體保證，不再持續提高聲量，當下怒意減少。",
+        "R3:teacher_a:4-2": "同事獲得書籍不再被任意借拍的實際承諾後，對財物安全保障的新增需求稍緩。",
+        "R3:teacher:1-4": "導師正式承認並訂下尊重所有權界線，守住不擅動私人物品的原則。",
+        "R4:teacher_a:2-1": "同事確認教師不再代捐或代決定處分，怒意略減。",
+        "R4:teacher_a:11-4": "同事仍將原書全部保留，對外提供資源意願降低。",
+        "R4:teacher:1-4": "導師只提供公開資訊並將私人書籍處分留給物主，尊重權責原則增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

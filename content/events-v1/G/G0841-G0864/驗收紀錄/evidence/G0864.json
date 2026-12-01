@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "d5906e07c22bf5bed96c8afbe7b102fb0831253502a48ab66161c8858f584f80",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師承諾一次有限維護進度追蹤，尚未取得工程日期或改善結果。",
+        "R2": "已提出安全位置資訊自願邀請，尚未收到資料或取得志工授權。",
+        "R3": "已提供原正式交通窗口資訊，未取得施工承諾或改變學生安全交接。",
+        "R4": "已提出可公開維護紀錄查詢，權責與時程未確認，未完成工程。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "教師增加限時聯繫追蹤，時間餘裕下降。",
+        "R1:guardian_a:4-2": "家長仍注意斑馬線視線風險，安全需求提高。",
+        "R1:guardian_a:11-2": "家長仍耗用提早到校的一段時間追蹤，時間餘裕下降。",
+        "R1:guardian_a:12-4": "家長知道有回覆方式而暫不反覆追問，問責下降。",
+        "R2:teacher:4-2": "教師仍對待核實視線位置提高安全警覺，安全需求增加。",
+        "R2:guardian_a:4-2": "家長仍擔心視線遮蔽，安全需求提高。",
+        "R2:guardian_a:11-2": "家長知道無須每日站候，個人可用時間增加。",
+        "R2:guardian_a:12-4": "家長接受直接向權責回饋而非催導師保證，問責降低。",
+        "R3:teacher:2-4": "家長對無法立即答覆失望，教師愉悅下降。",
+        "R3:guardian_a:4-2": "家長對未定的通行風險仍擔心，安全需求提高。",
+        "R3:guardian_a:12-4": "家長接受改向正式窗口查詢，對導師問責下降。",
+        "R3:guardian_a:11-2": "家長不必再等導師私下答覆，可用時間增加。",
+        "R4:teacher:11-2": "教師新增正式查詢工作，時間餘裕下降。",
+        "R4:guardian_a:4-2": "家長仍關注未定視線風險，安全需求提高。",
+        "R4:guardian_a:12-4": "家長接受等待可查紀錄，對導師即時問責下降。",
+        "R4:guardian_a:11-2": "家長不用再到場反覆問相同問題，個人時間餘裕增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2106e2a0c9e63e4a108108736a627677d6bcf5d9bad92e7e8be569d3fe3e6b4c",
+    "draftSha256": "d5906e07c22bf5bed96c8afbe7b102fb0831253502a48ab66161c8858f584f80",
     "seedAssignmentVersion": 1
   }
 }

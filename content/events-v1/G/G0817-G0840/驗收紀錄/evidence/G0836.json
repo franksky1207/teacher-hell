@@ -165,12 +165,74 @@
       "reviewer": "Codex／跨批已定位措辭與主詞定向語意複核，非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "290cb0b41128a36e0c729eb5e616a2a7ad9ac5b27de88c629dbd46639cb598cd",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師結束本場觀看並正式提出退票需求；櫃台依原條件未同意退費，留下服務紀錄，未強制驅離他人。",
+        "R2": "工作人員依場規提醒干擾者，未立即驅離；教師留在安全座位並留下服務意見，未取得補償。",
+        "R3": "教師完成原服務條件內的補看查詢並留下聯繫方式；未取得新票、補看核准或退款。",
+        "R4": "教師依安全動線結束本場觀影並離場；未取得補償或退款，票款仍由教師承擔。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "教師完成正式退票申請與服務紀錄確認，執行行動明確。",
+        "R1:teacher:4-3": "教師自行決定結束本場服務，不再受鄰座衝突牽制，自主需求得到滿足。",
+        "R1:teacher:2-1": "離開現場後不再持續爭辯，當下怒氣下降。",
+        "R2:teacher:2-1": "鄰座仍持續干擾且處理未立即見效，教師怒氣上升。",
+        "R2:teacher:3-3": "教師透過工作人員與服務意見完成原可行處理步驟，執行力提高。",
+        "R2:teacher:4-3": "教師選擇等待場方處理，當下可自主安排的休閒空間受到限制。",
+        "R3:teacher:3-3": "教師完成補看條件查詢及後續聯繫步驟，執行力提高。",
+        "R3:teacher:4-3": "教師主動取得替代方案資訊，恢復部分自主決定空間。",
+        "R3:teacher:2-1": "將處理交給場方後不再直接對峙，當下怒氣下降。",
+        "R4:teacher:2-1": "教師停止現場爭辯並離開，怒氣逐漸下降。",
+        "R4:teacher:3-3": "教師確實完成離場及結束本場服務，執行力提高。",
+        "R4:teacher:4-3": "教師主動收回自己的私人時間，不再受現場衝突牽制，自主需求提高。",
+        "R4:teacher:7-3": "本次票款已支付且未獲退款，個人可用生活資源減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cc533071a6f535a108bf5fe673291ff8780e5566747ec1431409dc2a36986194",
+    "draftSha256": "290cb0b41128a36e0c729eb5e616a2a7ad9ac5b27de88c629dbd46639cb598cd",
     "seedAssignmentVersion": 1
   }
 }

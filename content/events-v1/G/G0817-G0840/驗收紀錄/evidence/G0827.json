@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "6b0c58a6d483db6efe38926ae96421b80737080bbb518acd2e911be7daac531f",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "輔導人員提出一次自願支持談話，學生同意後另行安排；器材檢查及必要安全處置由成人接續，未取得診斷。",
+        "R2": "教師提交本人可核實的分工追蹤缺漏及支援申請；學生自願說明負擔，未取得支援核准或免除必要保護。",
+        "R3": "教師在原授課權限內完成一次安全任務重分；成人確認後才執行，學生未搬洗或接觸碎片。",
+        "R4": "學生完成等值個人練習，不再負責器材搬洗；原評量標準及必要成人清理照常。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "教師處理事故、整理資訊並銜接輔導窗口，當日疲勞增加。",
+        "R1:student_a:2-3": "學生已停止搬洗並獲得休息，當下疲勞稍降。",
+        "R1:student_a:4-4": "學生開始接受支持不必靠導師稱讚或完美配合換取，認同依賴略降。",
+        "R1:student_a:9-2": "學生願意依自願安排與適任人員談一次，配合度提高。",
+        "R2:teacher:2-3": "教師承擔事故後續與工作檢討，當日疲勞增加。",
+        "R2:student_a:5-3": "學生看見教師承認自己漏看分工，對教師行事原則的敬重增加。",
+        "R2:student_a:4-4": "學生不必再以沉默配合換取教師認可，對認同的依賴略降。",
+        "R2:student_a:2-3": "事故後已先休息，並不再獨自承擔搬洗，疲勞稍降。",
+        "R3:teacher:2-3": "任務重分後教師不再緊盯學生獨自搬洗，現場壓力略降。",
+        "R3:student_a:9-2": "學生接受明確且安全的個別任務，配合度提高。",
+        "R3:student_a:4-4": "學生不再以全盤配合導師安排來證明自己，認同依賴略降。",
+        "R3:student_a:5-3": "教師實際修正原分工缺漏，學生對其行事原則的敬重增加。",
+        "R4:teacher:2-3": "改用等值個人方式後，教師不必持續處理原組的即時衝突，疲勞略降。",
+        "R4:student_a:2-3": "學生不再承擔搬洗工作，身體疲勞下降。",
+        "R4:student_a:4-4": "學生不必靠留在原組或討好同儕換取認可，依賴下降。",
+        "R4:student_a:9-2": "學生接受個人方式並依期限完成，配合度提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c924d8d47a48f9aedcec6b9d8a4614a9fa12f1b9d595f53cc59d146aae7cbd8c",
+    "draftSha256": "6b0c58a6d483db6efe38926ae96421b80737080bbb518acd2e911be7daac531f",
     "seedAssignmentVersion": 1
   }
 }

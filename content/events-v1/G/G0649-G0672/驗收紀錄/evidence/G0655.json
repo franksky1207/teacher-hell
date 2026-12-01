@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "班上完成虛構狀況資訊辨識，學生明確指出未知欄且不代他組報平安；沒有實際災害通報。",
+        "R2": "學生受到肯定後仍未代報未知傷情，並分開已知與待查欄；示例沒有被當作實際校安通報。",
+        "R3": "每人自願圈出資訊缺漏，學生新增來源疑問且不代他人作答；未假設無聲者平安。",
+        "R4": "教師公開強調待確認並制止搶喊未知，學生指出具體缺口、未代報傷情；全程為紙上模擬。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-2": "學生區分兩張紙各自可證明的事實，判斷更精確。",
+        "R1:student_a:9-4": "學生提醒同學不可以把模擬未確認項目當真實平安訊息，安全警覺提高。",
+        "R1:teacher:9-4": "導師新加入未知資訊欄並說明通報須依權責成人，安全教學更具體。",
+        "R2:student_a:6-1": "學生不再一人帶領全桌直接說全員平安，這次對群體發言的支配降低。",
+        "R2:student_a:9-4": "學生主動說明傷情需由有權成人確認，安全處置觀念更加具體。",
+        "R2:teacher:9-4": "導師以公開回饋強化不代報未知安全資訊的課堂界線，安全教育投入增加。",
+        "R3:student_a:3-2": "學生發現案例缺少來源欄而提出補查需求，判斷更細緻。",
+        "R3:student_a:6-1": "學生暫停帶頭統一作答，讓同學獨立處理，當次群體支配下降。",
+        "R3:teacher:3-2": "導師依學生提出的來源疑問改變原教學判讀方式，專業判斷加強。",
+        "R4:student_a:3-2": "學生要求明確指出未知欄而非隨意喊口號，資訊判斷更具依據。",
+        "R4:student_a:9-4": "學生堅持不能以搶喊取代查證，安全意識提高。",
+        "R4:teacher:9-4": "導師及時修正自己容易誘發搶喊的說法，重新確立安全資訊查證規則。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

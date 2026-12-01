@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "8f6a4ee0e5a7404ab19af92186590faa957095b1b08a51fffc36282484236e83",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師完成安全情節新稿供參考；學生自願提出可笑的合法台詞，未重拍、發布或取得新授權。",
+        "R2": "學生在原課內完成無動作台詞演讀及修正，未拍攝、演出危險行為或取得發布許可。",
+        "R3": "學生完成合法片段的試排並列出缺少的示意素材，尚未重剪成片或取得新授權；影片仍不得發布。",
+        "R4": "學生另存僅含合法安全門示意的短草稿，原檔保留且未發布；反面危險橋段不被送出使用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "教師親自完成可供選擇的短稿，實際增加安全教學創作行動",
+        "R1:student_a:3-3": "學生當場把反面噱頭改寫成安全門台詞，完成新可用片段",
+        "R1:student_a:9-4": "學生主動改以正確逃生行動作為主要記憶點，安全判斷提高",
+        "R2:teacher:6-3": "教師以合法演讀活動與學生完成一次安全訊息溝通",
+        "R2:student_a:3-3": "學生實際修改台詞，補入判讀指示的步驟",
+        "R2:student_a:9-4": "學生辨認只說安全門仍可能誤導，進一步補強安全前提",
+        "R3:teacher:6-3": "教師與學生具體釐清影片要讓觀眾先理解的安全訊息",
+        "R3:student_a:3-3": "學生親自試排時間軸並列出素材缺口，新增實際剪輯工作",
+        "R3:student_a:9-4": "學生主動將正確引導置前，改善對安全宣導重點的判斷",
+        "R4:teacher:6-3": "教師對學生具體解釋為何安全片段與原搞笑片目標不同，完成溝通",
+        "R4:student_a:3-3": "學生實際完成有限示意草稿並保存原片",
+        "R4:student_a:9-4": "學生接受危險反面動作不進發布候選，安全取捨更加明確"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "facb3c10a9facda3f9dd7e144850d1d4d407698e2c8d3f7ac0e994c9c6634c53",
+    "draftSha256": "8f6a4ee0e5a7404ab19af92186590faa957095b1b08a51fffc36282484236e83",
     "seedAssignmentVersion": 1
   }
 }

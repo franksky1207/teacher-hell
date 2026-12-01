@@ -166,12 +166,77 @@
       "reviewer": "Codex／跨批已定位措辭與主詞定向語意複核，非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "6f86f6072ee4b7da5a09f5a7e29b0d5e01109a0fbe2b2d4e3bfb6fe20561fb28",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "短暫暫停並保留真實比分，續打待成人安全安排。",
+        "R2": "教師依規則棄權，保留原比分與學生真實得分，未虛構勝分。",
+        "R3": "雙方同意停止未完局並保留原比分，未改勝負或安全界線。",
+        "R4": "體育老師自願有限觀察並指出回位要點，原安全及比分不變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師維持分場安全、不再跨入鄰場。",
+        "R1:student_a:4-1": "學生暫時失去立即取勝的機會。",
+        "R1:student_a:5-3": "學生見教師坦承出界且不竄改分數，敬重提高。",
+        "R1:student_a:9-4": "學生辨識鄰場碰撞危險，接受暫停。",
+        "R2:teacher:9-4": "教師不拿越界風險交換續打，安全判斷提高。",
+        "R2:student_a:4-1": "學生未親自打出勝分，成就期待落空。",
+        "R2:student_a:5-3": "學生見教師誠實承擔棄權，敬重增加。",
+        "R2:student_a:8-2": "學生見教師不再強辯原回位，教法質疑減少。",
+        "R3:teacher:9-4": "教師維持分場線及不臨時改分的安全原則。",
+        "R3:student_a:4-1": "學生錯失立即完成勝局的機會。",
+        "R3:student_a:5-3": "學生見教師如實保留未完狀態，敬重提高。",
+        "R3:student_a:9-4": "學生接受原安全緩衝線。",
+        "R4:teacher:9-4": "教師遵照體育專業指導守住落點安全。",
+        "R4:student_a:5-3": "學生見教師願接受糾正，敬重增加。",
+        "R4:student_a:8-2": "學生得到具體回位說明，專業質疑減少。",
+        "R4:student_a:9-4": "學生辨認跨入鄰場的碰撞風險。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4281bcdfca95f87e97ffa2d2455345650c8421fa9434b5ef9d5017c8c13e1546",
+    "draftSha256": "6f86f6072ee4b7da5a09f5a7e29b0d5e01109a0fbe2b2d4e3bfb6fe20561fb28",
     "seedAssignmentVersion": 1
   }
 }

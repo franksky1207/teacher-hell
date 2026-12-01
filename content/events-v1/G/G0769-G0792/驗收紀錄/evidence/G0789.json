@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "1c9e965c7b01e72686edeacf358268e79635a645365e390053b385d524857714",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生同意保留一句私人回饋，未公開或發卡；家人遵守不拍攝。",
+        "R2": "學生自願完成未看稿朗讀，教師提供具體回饋，無發卡或拍攝。",
+        "R3": "學生自願完成個別朗讀，家人不拍攝，無新增正式評量。",
+        "R4": "低價卡改為無條件自願領取，學生自主拒收並完成有限原練習。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "教師完成實際聽讀及具體回饋，教學目標進展。",
+        "R1:student_a:4-1": "學生獲得達成脫稿目標的具體反饋。",
+        "R1:student_a:5-4": "學生見教師不再嘲笑求獎，舊不滿降低。",
+        "R1:student_a:12-3": "學生得知不會再按表現發卡，不再催改。",
+        "R2:teacher:4-1": "教師實際完成聆聽與回饋的教學目標。",
+        "R2:student_a:4-1": "學生獨立完成本次脫稿朗讀。",
+        "R2:student_a:5-4": "學生見教師不以獎卡敷衍，舊怨略減。",
+        "R2:student_a:12-3": "學生確認停止原提案後減少要求改決定。",
+        "R3:teacher:4-1": "教師完成有限個別教學回饋目標。",
+        "R3:student_a:4-1": "學生完成這次自願個人朗讀挑戰。",
+        "R3:student_a:5-4": "學生不再被老師拿愛領獎開玩笑，舊怨減少。",
+        "R3:student_a:7-1": "家人尊重學生不拍的意願，支持感增加。",
+        "R4:teacher:4-1": "教師維持原學習回饋及練習目標。",
+        "R4:student_a:4-1": "學生完成一次原課內朗讀。",
+        "R4:student_a:5-4": "學生見原嘲笑沒有被重新拿來排名，舊怨減少。",
+        "R4:student_a:12-3": "學生確認卡不再以表現分發，催改減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "755f3e3528a44b4efb832e9947c7ee49378e24aaefd67859b1578fa90a5c9f61",
+    "draftSha256": "1c9e965c7b01e72686edeacf358268e79635a645365e390053b385d524857714",
     "seedAssignmentVersion": 1
   }
 }

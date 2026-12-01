@@ -309,12 +309,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "群體離席號召已終止，學生改保留個人反映。",
+        "R2": "學生個別說明困擾，沒有擴大集體移動。",
+        "R3": "提出校內資源詢問，尚未取得新場地。",
+        "R4": "學生改以本人問題個別陳述，沒有蒐集他人名義。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "導師在不是全班一起抗議的本次實際處置中產生本人對應碼的變化，須由獨立驗收重新確認方向及因果。",
+        "R1:student_a:2-1": "當事人於本結果中同學回座後，他仍生氣，卻自己收起那張打算帶整班走的便條，新增本人2-1相關反應。",
+        "R1:student_a:6-1": "當事人依本次處置出現的具體選擇影響6-1，方向待獨立逐碼重判。",
+        "R2:teacher:2-1": "導師在門邊只有一個聲音的本次實際處置中產生本人對應碼的變化，須由獨立驗收重新確認方向及因果。",
+        "R2:student_a:2-1": "當事人於本結果中他跟到門邊低聲說住處凌晨還在施工，承認自己不是真要搬空教室，新增本人2-1相關反應。",
+        "R2:student_a:6-1": "當事人依本次處置出現的具體選擇影響6-1，方向待獨立逐碼重判。",
+        "R3:teacher:2-1": "導師在詢問不等於換教室的本次實際處置中產生本人對應碼的變化，須由獨立驗收重新確認方向及因果。",
+        "R3:student_a:2-1": "當事人於本結果中你向正式承辦詢問可用安靜休息處，學生先問今天能不能去，新增本人2-1相關反應。",
+        "R3:student_a:6-1": "當事人依本次處置出現的具體選擇影響6-1，方向待獨立逐碼重判。",
+        "R4:teacher:2-1": "導師在抱怨不用連署的本次實際處置中產生本人對應碼的變化，須由獨立驗收重新確認方向及因果。",
+        "R4:student_a:2-1": "當事人於本結果中學生把原先記了別人名字的紙折起來，另寫自己的睡眠困擾，新增本人2-1相關反應。",
+        "R4:student_a:6-1": "當事人依本次處置出現的具體選擇影響6-1，方向待獨立逐碼重判。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -327,7 +388,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "35bd4d0290cd479fac63b7bdb92b302c492f421b3ce33b9528e1ac3a75cdc161",
+    "draftSha256": "a6bef1cb1f9d144293bbaf7c832250ae44e5ccc5f0e11ab46d808d6cc8b92e96",
     "seedAssignmentVersion": 1
   }
 }

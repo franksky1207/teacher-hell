@@ -1,0 +1,43 @@
+name: G1752 daily zero-exception backstop
+
+# Lives on the default branch so GitHub's schedule actually runs.
+# Safeguards the active G1752 work branch even when its commits say [skip ci].
+on:
+  schedule:
+    - cron: '20 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: g1752-zero-exception-daily
+  cancel-in-progress: false
+
+jobs:
+  sync-work-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out active G1752 branch
+        uses: actions/checkout@v4
+        with:
+          ref: work/g1752-preproduction-setup-20261126
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm generator handles new exceptions
+        run: node --test test/g1752-zero-exception-index.test.js
+      - name: Regenerate ledger using original Evidence
+        run: node scripts/g1752-zero-exception-index.mjs --write
+      - name: Commit index changes to G1752 work branch
+        run: |
+          if git diff --quiet -- 'docs/G1752-SOP/G1752-第二階段B01-B73批次進度帳.md'; then
+            echo 'Already synchronized.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 'docs/G1752-SOP/G1752-第二階段B01-B73批次進度帳.md'
+          git commit -m 'Daily auto-sync G1752 zero-exception index [skip ci]'
+          git push origin HEAD:work/g1752-preproduction-setup-20261126

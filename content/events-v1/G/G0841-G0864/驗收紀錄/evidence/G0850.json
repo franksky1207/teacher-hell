@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "eb54bd2fac01415d42fa8ba2c7b864cd3711fc88b551bc76e6eeb18d10f7b9f5",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師自願以本人外觀作不插電口頭示範，學生無需用電或互相觸碰。",
+        "R2": "非必要挑戰停止，正常午休與必要安全處置維持。",
+        "R3": "已提出自願個人設計說明邀請，原提議者未接受，未進行用電活動。",
+        "R4": "既有安全資訊已提供，未核准私人器材或現場操作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-2": "教師不因原群體挑戰而跟著要求用電，從眾傾向下降。",
+        "R1:student_a:6-2": "學生仍維持不跟風的自我選擇，從眾傾向下降。",
+        "R1:student_a:8-1": "教師提供不傷人的替代交流，學生對導師專業處理肯定提高。",
+        "R1:student_a:9-4": "學生在安全示範中再次辨認不當用電風險，安全意識提高。",
+        "R2:teacher:6-2": "教師沒有迎合群體期待延續不必要挑戰，從眾傾向下降。",
+        "R2:student_a:6-2": "學生不再因同儕笑聲屈從，從眾傾向下降。",
+        "R2:student_a:8-1": "學生看見教師保護不同選擇，對其專業肯定增加。",
+        "R2:student_a:9-4": "學生接受不以用電競賽決定誰合群，安全意識提高。",
+        "R3:teacher:6-2": "教師不以全班附和逼迫個別學生參與，從眾傾向下降。",
+        "R3:student_a:6-2": "學生維持獨立判斷，從眾傾向下降。",
+        "R3:student_a:8-1": "學生感到教師尊重個別意願，專業肯定提高。",
+        "R3:student_a:9-4": "學生理解參與選擇與安全界線可同時保留，安全意識提高。",
+        "R4:teacher:9-4": "教師提供正確查閱資訊且不自作器材安全保證，校園安全意識提高。",
+        "R4:student_a:9-4": "學生主動詢問額定負載而非擅自操作，安全意識提高。",
+        "R4:student_a:6-2": "學生維持不隨眾操作電器，從眾傾向下降。",
+        "R4:student_a:8-1": "學生肯定教師讓問題回到專業判斷，對教師專業肯定提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "df682c065039a558df5fa83ca754289de5986de4922933e7daeb122aaa09dfd7",
+    "draftSha256": "eb54bd2fac01415d42fa8ba2c7b864cd3711fc88b551bc76e6eeb18d10f7b9f5",
     "seedAssignmentVersion": 1
   }
 }

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c0ac6b48f9d49238e3566b9488b2a29cccea139392d9170b85fb2e5dc2c95f71",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原工讀窗口說明調整須審查，未保留名額或批准時段；學生自行保留是否申請的選擇。",
+        "R2": "學生取得既有輔導預約方式，尚未預約或接受評估；保留自行決定是否分享家庭資訊的權利。",
+        "R3": "學生自主選出兩項待了解的既有支持資訊，尚未申請或取得資源；原工作及家庭責任未改。",
+        "R4": "學生自願說明不涉隱私的時間安排，教師停止非必要代排；沒有改變工讀資格或家庭義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "教師看到學生需同時顧及家庭接送與打工，對其處境理解增加",
+        "R1:student_a:4-3": "學生明確表達不願預先承諾固定時段，更重視自主排程",
+        "R1:student_a:5-3": "學生看見教師代問但不強迫接受，對教師的敬重略增",
+        "R2:teacher:1-3": "教師在學生不願反覆揭露家庭難處時調整協助方式，對其處境的同理增加",
+        "R2:student_a:4-3": "學生主動要求決定自身資訊揭露範圍，自主需求更明確",
+        "R2:student_a:5-3": "學生感受教師尊重保密與選擇界線，敬重有所提高",
+        "R3:teacher:1-3": "教師理解學生須以真實接送時間考量資源條件，對其處境同理增加",
+        "R3:student_a:4-3": "學生親自篩選合乎生活安排的兩項資訊，增進自主決定意願",
+        "R3:student_a:5-3": "學生感受到教師沒有替自己決定方案，對教師敬重提高",
+        "R4:teacher:1-3": "教師聽懂時段空白其實是家庭接送緩衝，對學生生活壓力的同理提高",
+        "R4:student_a:4-3": "學生清楚說明自己安排的理由，對掌控時段的自主需求更明確",
+        "R4:student_a:5-3": "學生看到教師願意聽完而不施壓，對導師的敬重增加"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5fc1955573c26fe2f06c8aaf289ddd2d07cb14fb5dffeb35b781cecb0ae627ca",
+    "draftSha256": "c0ac6b48f9d49238e3566b9488b2a29cccea139392d9170b85fb2e5dc2c95f71",
     "seedAssignmentVersion": 1
   }
 }

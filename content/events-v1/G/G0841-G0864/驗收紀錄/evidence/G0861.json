@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "6e04e69d6f22182179b7815ffaeaf93c582bdc08541ce385a532089fef9a5a39",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提出合法操作文件閱覽邀請，未取得同意、文件或硬體。",
+        "R2": "已提出正式教學試用協調，原紙本替代與資料安全權責維持。",
+        "R3": "已提出限一小段教學試用申請，未取得場地、設備或資料安全核准。",
+        "R4": "教師提出本人自願非敏感示例學習邀請，尚未取得時段、設備或完成教學。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "教師清楚提出文件與硬體分開的範圍，溝通提高。",
+        "R1:teacher_a:3-1": "科任解釋公開文件和私用權限差別，溝通增加。",
+        "R1:teacher_a:4-3": "科任仍想自主掌握完整教學流程，自主需求增加。",
+        "R1:teacher_a:11-4": "科任沒有立即借出平板，當次提供資源意願下降。",
+        "R2:teacher:3-1": "教師將試用限制向權責說明清楚，溝通提高。",
+        "R2:teacher_a:3-1": "科任願提供流程資料以供評估，溝通增加。",
+        "R2:teacher_a:4-3": "科任仍希望掌握試用設計方向，自主需求提高。",
+        "R2:teacher_a:11-4": "科任願意正式提供自己準備的試用資源，資源提供意願增加。",
+        "R3:teacher:3-1": "教師說清小規模及可及替代條件，溝通提高。",
+        "R3:teacher_a:3-1": "科任願整理短段內容與教師討論，溝通增加。",
+        "R3:teacher_a:4-3": "科任仍想自主安排新流程，需求提高。",
+        "R3:teacher_a:11-4": "科任願將自有流程與平板納入正式小段評估，資源提供意願增加。",
+        "R4:teacher:3-1": "教師主動說明可用示例和自願學習範圍，溝通提高。",
+        "R4:teacher_a:3-1": "科任開始討論教師本人如何操作，溝通增加。",
+        "R4:teacher_a:4-3": "科任不再堅持由自己直接決定全班流程，對完全自主安排的需求降低。",
+        "R4:teacher_a:11-4": "科任暫不承諾提供私有硬體，提供資源意願下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c3b3270d903c867e63150da6595475c000cb1938d04128b176f4072b92d4242d",
+    "draftSha256": "6e04e69d6f22182179b7815ffaeaf93c582bdc08541ce385a532089fef9a5a39",
     "seedAssignmentVersion": 1
   }
 }

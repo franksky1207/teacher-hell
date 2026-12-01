@@ -93,12 +93,73 @@
       "reviewer": "Codex／跨批已定位措辭與主詞定向語意複核，非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "5b45ffef379367835462b5449ab4a8013fcbb6192207ac8cbf040d21f32b9a01",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "正式補件規格與申請窗口已確認，原遺失調查持續，未採購或私借。",
+        "R2": "教師以既有紙本完成課程；管理員暫停本次私借提議，公物查核未結案。",
+        "R3": "教師婉拒私借並完成有限板繪授課；管理員不提供本次私人線材，正式補件仍待辦。",
+        "R4": "教師提出私借可行性查詢；物主提出可供審核期限，尚未借出、核准或補足公物。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": null,
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師新增確認設備規格與補件流程的工作。",
+        "R1:staff_a:1-1": "管理員重新核對登記簿並持續追查原件，公物保管責任感增加。",
+        "R1:staff_a:10-3": "本次先照正式規格查核而非協商相容品，管理員減少替代品協商。",
+        "R2:teacher:11-1": "教師用紙本逐桌補充說明，當節工作量增加。",
+        "R2:staff_a:11-4": "管理員收回本次無償提供家用備品的具體安排。",
+        "R2:staff_a:10-3": "本次不再就替代線進行協商，協商意願下降。",
+        "R3:teacher:11-1": "教師實際多花時間與力氣重畫教學圖。",
+        "R3:staff_a:11-4": "管理員本次私有線材無償提供計畫被婉拒。",
+        "R3:staff_a:1-1": "管理員確認原遺失責任沒有以私借帶過，持續追查公物。",
+        "R4:teacher:11-1": "教師新增正式借用申請與保管條件整理工作。",
+        "R4:staff_a:10-3": "管理員實際協商可行借期與使用條件。",
+        "R4:staff_a:11-4": "管理員明確確認本次願在合法核准後提供私人備品。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3c2dc13e39846f3221e871677fd5750937c1d65bd605e946f4c04cf53470a79b",
+    "draftSha256": "5b45ffef379367835462b5449ab4a8013fcbb6192207ac8cbf040d21f32b9a01",
     "seedAssignmentVersion": 1
   }
 }

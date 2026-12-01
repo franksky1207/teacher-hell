@@ -310,12 +310,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "第二張卡由教師收起，學生完成原一題並主動向隊友澄清單題約定，未強制加賽。",
+        "R2": "學生完成原定一題並主動向隊友說明錯字，沒有追加輪次或公開家庭練習比分。",
+        "R3": "學生自願以書面完成原一題並指出漏字；未公開個別比分，也沒有延長正式作答。",
+        "R4": "學生自願使用一次公共提示卡並完成原題，向隊友說明使用範圍，沒有新增第二題。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-4": "學生當面向隊友說清原單題約定及答錯部分，資訊傳達增加。",
+        "R1:student_a:10-3": "學生未接受新的加題談判，選擇維持原上限，當次協商退讓減少。",
+        "R1:teacher:8-4": "導師向隊友明確重述單題約定而不公布家庭成績，資訊溝通增加。",
+        "R2:student_a:8-4": "學生親口解釋漏掉哪個字而非只轉傳比分，資訊表達增加。",
+        "R2:student_a:10-3": "學生願在被起鬨後仍與隊友約定未來可再談，而不硬接當下第二題，協商彈性提升。",
+        "R2:teacher:8-4": "導師清楚告知一次性題數公平適用，不讓他人情緒代替學生同意，資訊說明增加。",
+        "R3:student_a:8-4": "學生向教師說明自己漏看何字，直接資訊表達增加。",
+        "R3:student_a:10-3": "學生願將隊友的比速度提議留到下次，而非直接拒絕所有交流，協商彈性增加。",
+        "R3:teacher:8-4": "導師實際說明書面自願與不排名規則，主動資訊傳達增加。",
+        "R4:student_a:8-4": "學生自己向隊友說清提示適用範圍，資訊傳達增加。",
+        "R4:student_a:10-3": "學生願將未來增加題數改為另外協商，彈性增加。",
+        "R4:teacher:8-4": "導師明確交代提示卡同等可用及不增加題數，資訊表達增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

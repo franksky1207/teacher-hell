@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "7b447ab0eba05aa23a992cd266468bd600638e309db43a38a041c9a86c727261",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "正式資源需求已提出但未核准採購或授權；科任停止要求學生保密分送安排。",
+        "R2": "科任準備一題本人合法補充例題供原本科評估，未變更班級早自習或取得新題庫權限。",
+        "R3": "教師與科任提出正式可調教學方案比較，原權責尚未核定新安排或題庫用途；私人帳號不被納入必要作業。",
+        "R4": "數位權責受理授權可行性詢問，尚未核准全班共用；科任查閱個人授權並停止要求學生共享登入。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "導師選擇先循主管資源程序處理，而未與科任直接談清教學分歧，衝突迴避增加",
+        "R1:teacher_a:6-4": "科任願向正式窗口說明本人使用情形，不再透過學生傳話迴避",
+        "R1:teacher_a:12-2": "科任停止私下盯早自習以評估自己的題庫是否更有用，關注稍降",
+        "R2:teacher:6-4": "導師仍未直接處理科任對本人讀書計畫的疑慮，改循本科授課界線，迴避傾向略增",
+        "R2:teacher_a:6-4": "科任開始直接提出一題合法補充，不再完全躲在學生私訊後面",
+        "R2:teacher_a:8-2": "科任仍明言懷疑導師原早自習安排的成效，專業質疑更明確",
+        "R3:teacher:6-4": "教師主動公開本人可調計畫供比較，直接面對同事疑慮，迴避下降",
+        "R3:teacher_a:6-4": "科任親自把教學難點交正式比較，停止完全迴避與導師討論",
+        "R3:teacher_a:8-2": "科任看到導師願讓教學方案接受評估，對其專業態度的疑慮稍減",
+        "R4:teacher:6-4": "導師以正式授權窗口取代直接談教學差異，衝突迴避傾向略升",
+        "R4:teacher_a:6-4": "科任主動查看並直接回應原授權限制，不再透過學生私下傳話",
+        "R4:teacher_a:12-2": "科任停止只靠觀察導師早自習決定是否秘密分送帳號的做法，對導師動態監看下降"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "80613a20211907fb86948935178c80e66033f7dc95cfe378536462ef9f0bb61a",
+    "draftSha256": "7b447ab0eba05aa23a992cd266468bd600638e309db43a38a041c9a86c727261",
     "seedAssignmentVersion": 1
   }
 }

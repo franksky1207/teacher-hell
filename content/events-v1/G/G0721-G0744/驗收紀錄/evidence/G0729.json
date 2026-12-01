@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "停止非必要公開展示；成人按事實記錄各人責任，學生完成有限剩餘區域。",
+        "R2": "各人依原有限分區完成並交接，未採延留懲罰。",
+        "R3": "本班用品領取點在既有權限內調整；學生收回舊標示，必要清理仍續行。",
+        "R4": "導師自願完成有限清理；學生仍負本人區域，其他人的責任未免除。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "教師把各人真正須負的清潔責任登記清楚，責任承擔增加。",
+        "R1:teacher:6-2": "教師拒絕跟隨同學要公開示眾的主張，從眾傾向下降。",
+        "R1:student_a:1-1": "學生主動完成自身未清完的小區，而非只把畚斗舉給人看，責任感增加。",
+        "R1:student_a:2-1": "學生看到教師記下全組事實而非只怪自己，怒氣略緩。",
+        "R2:teacher:1-1": "教師逐人點收真實分區而不讓單人代負他人責任，責任感落實。",
+        "R2:teacher:9-1": "教師實際依公平交接規範對所有參與者同樣核對，規範接受提高。",
+        "R2:student_a:1-1": "學生本人完成分到的邊線並正式交接，不再只要求別人承認，責任感增加。",
+        "R2:student_a:2-1": "學生見先前撇清者也回來清掃，怒氣小幅下降。",
+        "R3:teacher:1-1": "教師仍追蹤原未完清理並修正本班用品領取流程，責任承擔增加。",
+        "R3:teacher:9-1": "教師主動改回合法共用取物規範而未動他班權限，規範接受與落實增加。",
+        "R3:student_a:1-1": "學生自願收回舊標示並說明新位置，對自身班務責任的承擔增加。",
+        "R3:student_a:6-2": "學生未再跟隨同組把清潔袋往鄰班丟的做法，從眾傾向降低。",
+        "R4:teacher:1-1": "教師親自做有限份量且維持每人必要交接，責任承擔提高。",
+        "R4:teacher:6-2": "教師拒絕順從同學把剩餘清潔全塞給自己的起鬨，從眾傾向下降。",
+        "R4:student_a:1-1": "學生主動接完本人最後一撮紙屑並完成交接，責任感增加。",
+        "R4:student_a:2-1": "學生見教師未把全組過錯推給自己，當下怒氣略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2c3f8da9c11a434bad481571e544fda1a313056ed4bfe8c6c70f85fb6de73948",
+    "draftSha256": "fa925bf0415a3773149b44c2956deedc4820936cdcbfb33fc80d658033e14e7d",
     "seedAssignmentVersion": 1
   }
 }

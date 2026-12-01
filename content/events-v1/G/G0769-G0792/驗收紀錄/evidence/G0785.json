@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "815c2c89d98875cca22a11b54ffc6d3df96bed89e3bfe23a6a541f4764d62c62",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "下一位拒絕延後，未加測；原一次成功照實保留且輪候正常。",
+        "R2": "學生只同意有限桌角暫放而非公開展示，教師按原約定歸還，成功不重算。",
+        "R3": "學生自願提供一項有限安全操作提醒，未替人操作，原成功及輪候保持。",
+        "R4": "學生選擇安全休息並保留正常排隊權利，首成功不撤銷。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "教師當場確認既有成功不需因拒絕重測而焦慮，焦慮略減。",
+        "R1:student_a:2-2": "學生見成功紀錄不被抹除，焦慮降低。",
+        "R1:student_a:4-1": "學生承認原已完成獨立抓取的成就。",
+        "R1:student_a:12-3": "學生接受不得以重測要求暫緩判定，減少催促。",
+        "R2:teacher:2-2": "教師接受學生限制並保存真實成功紀錄，焦慮下降。",
+        "R2:student_a:2-2": "學生確認成品不會被擅自公開，焦慮下降。",
+        "R2:student_a:4-1": "學生因自己成功抓球而成就動機獲得滿足。",
+        "R2:student_a:12-3": "學生見教師未判失敗，不再要求暫緩結果。",
+        "R3:teacher:4-1": "教師完成一次有限引導與回饋，教學目標得到具體進展。",
+        "R3:student_a:4-1": "學生確認自己的獨立成功可成為真實經驗。",
+        "R3:student_a:10-3": "學生與下一位協商一項操作提醒，策略溝通增加。",
+        "R3:student_a:12-3": "學生不再要求教師延後原判定。",
+        "R4:teacher:2-2": "教師不再因擔心學生失敗而額外加測，焦慮減少。",
+        "R4:student_a:2-2": "學生知道首成功保留，失敗恐懼下降。",
+        "R4:student_a:4-1": "學生仍以已完成獨立抓球獲得成就感。",
+        "R4:student_a:12-3": "學生不再要求暫緩或重判原成功結果。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e21c869f1701cf8597b0c5daa44d8f7103fcd7fb2fd408bcfb5b0e74768f288f",
+    "draftSha256": "815c2c89d98875cca22a11b54ffc6d3df96bed89e3bfe23a6a541f4764d62c62",
     "seedAssignmentVersion": 1
   }
 }

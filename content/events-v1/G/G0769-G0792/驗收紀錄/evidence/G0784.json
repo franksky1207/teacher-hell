@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "f8e0528c11da7df2005c5220b1ce45c36fc1f47c4f4de82832bb6d6d808d42dc",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "支援評估送教務但未核定調派，原合法交接維持，同事未被私下派課。",
+        "R2": "教師提交本人溝通更正，未替同事承諾代課；原教務派課程序繼續。",
+        "R3": "教師退出非必要私人協調但保留既有責任，正式調派仍由教務辦理。",
+        "R4": "教師停止非必要私下轉派，既有責任及正式通知仍維持；無新增派課核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師堅持派課由正式權責處理，不當私人欠款。",
+        "R1:teacher_a:1-4": "同事再次守住不當作私人欠課的立場。",
+        "R1:teacher_a:2-1": "同事見教師沒有私下答應代課，當下怒氣稍減。",
+        "R1:teacher_a:8-4": "同事向必要人清楚轉述教務尚未核定的狀態。",
+        "R2:teacher:1-4": "教師主動維持正式派課權責並留下自身更正。",
+        "R2:teacher_a:1-4": "同事確保空堂不被當私人代課義務。",
+        "R2:teacher_a:2-1": "同事見錯誤被正式更正，怒氣稍減。",
+        "R2:teacher_a:8-4": "同事親自轉述已知正式變更資訊。",
+        "R3:teacher:1-4": "教師維持職權分際，不再把同事空堂視為人情欠款。",
+        "R3:teacher_a:1-4": "同事堅持私人空堂不構成代課義務。",
+        "R3:teacher_a:2-1": "同事見教師退出非必要指派，怒氣下降。",
+        "R3:teacher_a:5-4": "同事感覺過去嘲弄已不再延續，舊怨略減。",
+        "R4:teacher:1-4": "教師拒絕再以私人方便繞過正式派課程序，原則提高。",
+        "R4:teacher_a:1-4": "同事堅持空堂不是私人欠課，原則提高。",
+        "R4:teacher_a:2-1": "同事因減少被私下催代課而怒氣稍減。",
+        "R4:teacher_a:8-4": "同事主動說清往後須用教務正式通知的管道。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d0c6150a33321052d0b211fe8ee126b9f1939028beb1a2a330af5b38ceb8eeef",
+    "draftSha256": "f8e0528c11da7df2005c5220b1ce45c36fc1f47c4f4de82832bb6d6d808d42dc",
     "seedAssignmentVersion": 1
   }
 }

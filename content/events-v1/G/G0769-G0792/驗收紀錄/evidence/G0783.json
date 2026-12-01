@@ -93,12 +93,76 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "df59d194f497f4eb378a15438ef9dad36f9455a4913d79348add008420ebb63e",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生在原安全速度完成有限練習，教師僅留個人動作回饋，無觀眾評分。",
+        "R2": "在既有安全觀察位有限輪換，原安全距離與成人指示不變，沒有追加助跑。",
+        "R3": "未新增助跑；在原教學內完成有限合法動作圖比較，成人照看維持。",
+        "R4": "學生自願接受一次原安排內觀察，教師坦白觀察限制，安全線未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師維持安全速度與落點線，安全判斷增加。",
+        "R1:student_a:2-4": "學生完成原安全助跑，練習愉悅增加。",
+        "R1:student_a:9-4": "學生實際守住落點區與緩衝線。",
+        "R1:student_a:10-2": "學生不再催教師重畫線讓朋友看。",
+        "R2:teacher:9-4": "教師維持既有安全線而不因觀眾需求縮距。",
+        "R2:student_a:2-4": "學生因朋友真正看到其動作而開心。",
+        "R2:student_a:9-4": "學生遵循落點淨空及安全輪換。",
+        "R2:student_a:11-3": "學生自願向其他同學解釋輪換站位方式，協助帶動。",
+        "R3:teacher:9-4": "教師不為觀眾要求追加未安排助跑，安全判斷提高。",
+        "R3:student_a:9-4": "學生辨識落點與動作示意的安全界線。",
+        "R3:student_a:10-2": "學生停止催促重新畫線加跳。",
+        "R4:teacher:9-4": "教師遵循體育教師安全線且承認自身觀察限制。",
+        "R4:student_a:2-4": "學生因教師願看而感到有限愉悅。",
+        "R4:student_a:9-4": "學生仍在安全落點範圍練習，不為觀眾冒險。",
+        "R4:student_a:10-2": "學生不再催新增練習給遠處朋友看。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ed38ef6098f4d967708c1905bf092386030013d24853bc28d1552cdc0d3395a9",
+    "draftSha256": "df59d194f497f4eb378a15438ef9dad36f9455a4913d79348add008420ebb63e",
     "seedAssignmentVersion": 1
   }
 }

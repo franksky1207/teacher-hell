@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b7835670d53031b07d4d2569a0b705b42fd073d031b5d4f1eae298e0fd35aac4",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "下次可調一般練習用個人報告，原正式評量與成績不變。",
+        "R2": "教師安排一次限原課程的個別草稿回饋，不改本次分數。",
+        "R3": "已提出自願個人回饋邀請，未取得答覆或判定他人責任。",
+        "R4": "提出下次評量方案，未核准或變更本次評分。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "教師重設個人練習以改善學習評估，成就動機提高。",
+        "R1:guardian_a:2-1": "家長得到可行的下次安排，怒氣略降。",
+        "R1:guardian_a:4-1": "家長仍期待孩子成果被看見，成就動機提高。",
+        "R1:guardian_a:12-1": "家長暫緩要求立即變更正式評量，改變要求下降。",
+        "R2:teacher:4-1": "教師願親自查核學習，成就動機提高。",
+        "R2:guardian_a:2-1": "家長見有個人回饋，怒氣下降。",
+        "R2:guardian_a:4-1": "家長盼望個人努力被評價，成就動機提高。",
+        "R2:guardian_a:12-1": "家長暫不要求立即改制，改變要求下降。",
+        "R3:teacher:2-1": "教師停止與家長爭論分工，怒氣下降。",
+        "R3:guardian_a:2-1": "家長未得立即結論，怒氣上升。",
+        "R3:guardian_a:4-1": "家長仍期待個人成果，成就動機提高。",
+        "R3:guardian_a:12-1": "家長持續要求下次改制，改變要求提高。",
+        "R4:teacher:4-1": "教師提出具體評量改進，成就動機提高。",
+        "R4:guardian_a:2-1": "家長願等正式回覆，怒氣下降。",
+        "R4:guardian_a:4-1": "家長重視個人努力，成就動機提高。",
+        "R4:guardian_a:12-1": "家長仍推動正式方式調整，改變要求提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d5b88315b71e26cf3ac13778cefb035ee14304d236b8ed6a11bb32407ef11148",
+    "draftSha256": "b7835670d53031b07d4d2569a0b705b42fd073d031b5d4f1eae298e0fd35aac4",
     "seedAssignmentVersion": 1
   }
 }

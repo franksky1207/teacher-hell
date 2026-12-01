@@ -93,12 +93,78 @@
       "reviewer": "Codex／第七輪候選ID、文字與原行動恢復同步定向語意複核（非獨立審查）"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "176d7bf427ca5e10e531904d17dbc88c1701652fa048123692d61bfe5cb63c1a",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提供原有練習資源資訊；家長暫停轉傳投訴截圖並詢問自願使用方式，閱讀課與全班作業量不變。",
+        "R2": "閱讀課依原核定內容進行，未新增全班刷題；家長表示將循正式管道反映，尚未提出正式申訴或改變課表。",
+        "R3": "家長自願閱讀一段原課程材料並提出疑問；未承諾成績提升、未改課表或增加全班作業。",
+        "R4": "學生自願提供閱讀需求回饋，教師轉交原課程承辦；家長暫緩要求立即改課，課表未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "家長不再當場要求立即改課，教師面對群體施壓的怒氣下降。",
+        "R1:guardian_a:2-1": "家長收到可用練習資訊後暫緩情緒性轉傳，怒氣降低。",
+        "R1:guardian_a:12-3": "家長暫停直接要求導師改課表，決策介入程度下降。",
+        "R1:guardian_a:4-1": "家長把注意力轉向孩子可自行使用的練習資源，成績成就動機仍在且更明確。",
+        "R2:teacher:2-1": "家長明確表示要向主任反映，教師預期後續壓力而怒氣上升。",
+        "R2:guardian_a:2-1": "家長認為要求未被採納，對課程安排更加不滿並動怒。",
+        "R2:guardian_a:12-3": "家長仍試圖透過越級反映影響導師的課程決策，介入程度增加。",
+        "R2:guardian_a:6-1": "家長持續以群組附和作為施壓依據，帶動他人意見的行動仍在。",
+        "R3:teacher:2-1": "家長質疑閱讀價值，教師感到被施壓與不耐，怒氣上升。",
+        "R3:teacher:4-1": "教師願意以具體閱讀材料說明課程價值，教學成就動機提高。",
+        "R3:guardian_a:2-1": "家長願意先讀材料而非立即投訴，怒氣稍降。",
+        "R3:guardian_a:4-1": "家長仍強烈在意成績，但開始檢視閱讀內容是否有實際價值，成就動機更聚焦。",
+        "R3:guardian_a:12-3": "家長接受先了解材料而非立即要求改課，決策介入下降。",
+        "R4:teacher:11-1": "教師整理學生回饋並轉交承辦，實際增加任務負荷。",
+        "R4:guardian_a:12-3": "家長接受等待原權責評估，直接介入導師決策的程度下降。",
+        "R4:guardian_a:6-1": "家長不再動員群組附和作為立即施壓手段，群體帶動下降。",
+        "R4:guardian_a:2-1": "家長願意等待正式回覆，當下怒氣下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "410da7e604cd4b4828b1bad0557e97cb11c4fb6c5882ca250e90f49bc7e63989",
+    "draftSha256": "176d7bf427ca5e10e531904d17dbc88c1701652fa048123692d61bfe5cb63c1a",
     "seedAssignmentVersion": 1
   }
 }

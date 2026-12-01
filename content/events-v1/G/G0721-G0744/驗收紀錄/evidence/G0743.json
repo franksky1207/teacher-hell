@@ -94,12 +94,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師代讀邀請尚待原作者用途同意；學生新增兩種同意的版本對照。",
+        "R2": "額外展示排程暫停；學生新增朗讀意願欄，依有限文字工作進行。",
+        "R3": "全組完成有限版本差異回饋；撤回演讀者的文字保留，未新增演出。",
+        "R4": "本次加演取消；學生核對凍結文字並交還版本表，不新增朗讀。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "教師主動向全組告知原稿保留與朗讀授權不同，資訊傳達更加精確。",
+        "R1:student_a:3-4": "學生運用新學的版本比較法把兩種用途拆開核對，學習適應增加。",
+        "R1:student_a:8-4": "學生又向教師明確指出尚待哪位作者同意，不重覆既有撤回訊息，主動告知增加。",
+        "R2:teacher:3-4": "教師由原展示計畫改採依作者意願的延期安排，教學適應提高，並未擅排下次。",
+        "R2:student_a:3-4": "學生將版本對照擴充為文字狀態與演讀意願分開的表，學習適應增加。",
+        "R2:student_a:9-2": "學生實際依本次不展示、只整理文字的安排完成工作，配合度提高。",
+        "R3:teacher:3-4": "教師以版本差異取代缺席朗讀展示，教學方式適應新情況。",
+        "R3:student_a:3-4": "學生新分辨修辭與意思更動的差異，版本比較能力提高。",
+        "R3:student_a:8-4": "學生主動向撤回者說明原文字不因不演出而刪除，訊息告知增加。",
+        "R4:teacher:8-4": "教師當場明確告知原文字可保留但本次不加演的界線，資訊告知增加。",
+        "R4:student_a:3-4": "學生實際修正版本欄位並核對文字未被刪，學習適應提高。",
+        "R4:student_a:9-2": "學生依本次僅文字回饋規則完成交件，不再要求填補朗讀空位，配合度增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7e636f5847f5239efbc3620278341df89fc932629e03efccc5e4c7bc2141c4c8",
+    "draftSha256": "736ec855b5778942ecd2d5e0daa5a8edba83b6729c21e0fb2c6ca31c6617dcb3",
     "seedAssignmentVersion": 1
   }
 }

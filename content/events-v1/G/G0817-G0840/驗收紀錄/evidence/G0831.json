@@ -93,12 +93,79 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "7f0f6a3a057260f39245b00cb5dc019d3e70fc3b345eddd70979826e35dc4dbb",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成本人範例精簡並邀同事自願檢視；同事提出一項具體修改，未取得全科標準或正式核准。",
+        "R2": "導師與科任形成限本科的例外說明方案；其他科評量及格式維持原教師決定，未改全班跨科規則。",
+        "R3": "教師提出跨科共同原則釐清；科任提交本科匿名範例，各科尚未形成共識或改變正式評量。",
+        "R4": "教師僅精簡本人權限內的非必要欄位；科任保留本科評量決定，未取得跨科一致或全面取消格式。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "教師願意用自己的教材接受檢查並修正，責任承擔提高。",
+        "R1:teacher:2-2": "公開讓同事挑錯使教師對自己範例是否站得住腳感到焦慮。",
+        "R1:teacher_a:10-4": "同事願意依具體範例共同檢視，協調合作提高。",
+        "R1:teacher_a:12-3": "同事把討論縮回本科範例，不再要求導師取消全班跨科規則。",
+        "R1:teacher_a:2-2": "同事看到有可討論的例子，對本科訂正是否浪費時間的焦慮稍降。",
+        "R2:teacher:1-1": "教師承擔向學生說明本科差異的責任，責任感提高。",
+        "R2:teacher:2-2": "新增雙格式說明使教師擔心學生混淆，焦慮增加。",
+        "R2:teacher_a:10-4": "同事與導師共同整理本科例外及適用範圍，協調合作提高。",
+        "R2:teacher_a:12-3": "同事接受例外限於本科，不再要求介入其他科決策。",
+        "R2:teacher_a:2-2": "同事確認本科方法能保留，不再擔心學生做無效訂正，焦慮下降。",
+        "R3:teacher:2-2": "等待各科回覆且標準可能不同，教師對後續說明感到焦慮。",
+        "R3:teacher:1-1": "教師負責維持協調與追蹤回覆，責任承擔提高。",
+        "R3:teacher_a:10-4": "同事願意透過正式管道提供本科範例，協調合作提高。",
+        "R3:teacher_a:12-3": "同事接受由各科權責共同釐清，不再要求自己決定全班跨科規則。",
+        "R4:teacher:1-1": "教師只改自己能決定的欄位並保留必要要求，責任界線清楚。",
+        "R4:teacher:2-2": "同事仍質疑格式差異可能造成學生困惑，教師對後續反應感到焦慮。",
+        "R4:teacher_a:12-3": "同事再次要求導師把精簡擴大到全班跨科規則，介入意願增加。",
+        "R4:teacher_a:10-4": "同事認為共同格式未被完整採用，合作意願下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "655b90de024b5e06206f026c801726bdb8e32309783d125ce47d60e9ef1932ce",
+    "draftSha256": "7f0f6a3a057260f39245b00cb5dc019d3e70fc3b345eddd70979826e35dc4dbb",
     "seedAssignmentVersion": 1
   }
 }

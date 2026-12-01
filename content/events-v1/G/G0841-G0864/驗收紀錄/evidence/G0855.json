@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "69407ffcb5b410e79e44a27f1f3d34a346b7d542c7af51494ffaf6216f58a346",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已查詢替代簽法，沒有有效同意或預留名額。",
+        "R2": "家長收到合法送件條件，尚未送達有效文件。",
+        "R3": "已正式書面回覆必要條件，未取得有效同意。",
+        "R4": "已提出電子核對協助意願，未取得授權或文件。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "教師先核對規則，不倉促代簽，衝動下降。",
+        "R1:guardian_a:1-2": "家長願先等合法確認，衝動下降。",
+        "R1:guardian_a:2-3": "家長仍須安排育兒送件，疲勞增加。",
+        "R1:guardian_a:10-4": "家長願配合窗口，合作提高。",
+        "R2:teacher:1-2": "教師拒絕臨時保位，衝動下降。",
+        "R2:guardian_a:1-2": "家長接受先確認，衝動下降。",
+        "R2:guardian_a:2-3": "家長需安排家庭送件，疲勞增加。",
+        "R2:guardian_a:10-4": "家長自行分工處理，合作提高。",
+        "R3:teacher:1-2": "教師先明確告知程序，衝動下降。",
+        "R3:guardian_a:1-2": "家長不再要求立即保位，衝動下降。",
+        "R3:guardian_a:2-3": "家長仍須安排輪班送件，疲勞增加。",
+        "R3:guardian_a:10-4": "即時討論被中止，家長合作投入下降。",
+        "R4:teacher:1-2": "教師先查權限不代勾，衝動下降。",
+        "R4:guardian_a:1-2": "家長接受等待，衝動下降。",
+        "R4:guardian_a:2-3": "家長仍須協調送件，疲勞增加。",
+        "R4:guardian_a:10-4": "家長願與正式程序合作，合作提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "65951da586bb710330c20958aa4b79638167d637fd117d6b3e6ac5b078af7ab7",
+    "draftSha256": "69407ffcb5b410e79e44a27f1f3d34a346b7d542c7af51494ffaf6216f58a346",
     "seedAssignmentVersion": 1
   }
 }

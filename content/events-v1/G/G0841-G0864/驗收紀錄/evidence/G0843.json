@@ -166,12 +166,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b3295f9ec934a69c9ad82a286f692b9a7aa2529fc569519fff47ed04c6635332",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "會計職員同意有限本班對讀安排，別班資料仍由原權責管理；尚未完成對帳或核准錯誤憑證。",
+        "R2": "本班抬頭更正需求已送達廠商，仍待新憑證；會計原核帳及期限不變。",
+        "R3": "教師提交限本班差異清單；會計職員保留獨立驗證職責，原憑證尚待核實更正。",
+        "R4": "教師提出後續供應商比較評估申請並附本人實證，現約及憑證更正照辦；未換商或列黑名單。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "教師清楚提出可負責的對讀範圍，溝通提高。",
+        "R1:staff_a:2-1": "會計職員看見本班分工能確定，當場怒氣略降。",
+        "R1:staff_a:10-4": "職員與教師同意按知情權責分工，合作程度提高。",
+        "R1:staff_a:9-2": "職員願依既定對帳程序先處理可核本班部分，配合程度提高。",
+        "R2:teacher:3-1": "教師向廠商明確說明本班需更正的範圍，溝通有效。",
+        "R2:staff_a:2-1": "職員看見教師不再要求先用錯單結帳，怒氣稍降。",
+        "R2:staff_a:9-2": "職員仍按必要原憑證與期限程序核帳，配合度提高。",
+        "R2:staff_a:10-4": "職員與教師分工留存原件並等待更正，合作增加。",
+        "R3:teacher:3-1": "教師清楚書面列示可查資料，溝通提高。",
+        "R3:staff_a:2-1": "職員不必再逐張重問教師差異，當場怒氣稍減。",
+        "R3:staff_a:9-2": "職員保留查原件要求，配合必要程序提高。",
+        "R3:staff_a:10-4": "兩人改為依清單分工，合作效率提升。",
+        "R4:teacher:2-1": "教師因廠商一再出錯仍感不滿，主動提出更換評估時怒氣增加。",
+        "R4:staff_a:2-1": "會計職員接受以事實提出後續評估而非當場處罰，怒氣略降。",
+        "R4:staff_a:10-4": "職員協助確認可提出的實證範圍，協調合作提高。",
+        "R4:staff_a:9-2": "職員堅持現有契約與對帳責任不因提案中止，對原程序配合持續。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "88140a851eee6fd5b009fdd53ac6cc3160b0324ca2fbfc7345745c9212a62143",
+    "draftSha256": "b3295f9ec934a69c9ad82a286f692b9a7aa2529fc569519fff47ed04c6635332",
     "seedAssignmentVersion": 1
   }
 }

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "7061ca4afdd06386d9241c96bc9b0694ecc39d24ca4b7b49188a0ad7de523afa",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生作品未投影；教師展示自有頭像，學生收回額外委畫承諾。",
+        "R2": "當次投影取消；學生保留作品及後續自主提展的可能，縮減未履行的接稿。",
+        "R3": "教師提出單張展示邀請但未獲新同意；沒有投影，學生拒絕催稿。",
+        "R4": "學生自行提出私人閱覽詢問但未獲同意；作品沒有轉交或公開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "教師以原可休息午休展示自有作品，時間餘裕下降。",
+        "R1:student_a:6-2": "學生當面拒絕跟風接下整排委畫，從眾減少。",
+        "R1:student_a:12-3": "學生不再要求導師代替決定展示名單，決策介入減少。",
+        "R2:teacher:11-2": "教師停止追加投影調整並實際恢復原休息，時間餘裕增加。",
+        "R2:student_a:6-2": "學生不再隨同儕起鬨答應整排委畫，從眾下降。",
+        "R2:student_a:11-2": "學生減少額外接稿，保有更多能自主安排的午休時間。",
+        "R3:teacher:11-2": "教師額外整理未定名單及用途限制，減少本人午休時間。",
+        "R3:student_a:6-2": "學生拒絕同儕用張數施壓，從眾下降。",
+        "R3:student_a:12-3": "學生改由自己決定是否展示，不再要求教師立即替他改定。",
+        "R4:teacher:11-2": "教師完成當次不展示的補記及說明，消耗部分休息時間。",
+        "R4:student_a:6-2": "學生未因同儕壓力強行公開作品，從眾減少。",
+        "R4:student_a:12-3": "學生自行徵詢讀者，不再透過導師介入替他決定展示。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d34d06364e9bbd8304eda4a40f7caa8cef8f92479409474e5520ef863b423bdb",
+    "draftSha256": "7061ca4afdd06386d9241c96bc9b0694ecc39d24ca4b7b49188a0ad7de523afa",
     "seedAssignmentVersion": 1
   }
 }

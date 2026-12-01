@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師提供可核事實，科任收回一項跨班比較，沒有作風氣評定。",
+        "R2": "茶水間公評停止，科任改用原工作管道提出一則具體詢問，導師已答覆。",
+        "R3": "科任回傳一次課內觀察，兩人各調整備書與頁碼提示，無個別追查。",
+        "R4": "科任婉拒當日私談並停止另外找人談，具體觀察未提出。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G051",
+          "values": [
+            1,
+            0,
+            -1,
+            -2
+          ],
+          "key": "1,0,-1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "茶水間交談拖延批改，原休息短段被擠掉。",
+        "R1:teacher_a:8-2": "認出自己少看一段後，收回用跨班比較判斷導師教學的話。",
+        "R1:teacher_a:6-3": "沒再把話題接成拉其他同事聊天的公開比較。",
+        "R2:teacher:2-3": "改走正式事實回覆多用一段空堂，當日疲勞上升。",
+        "R2:teacher_a:6-3": "撤下原想再聊的群組訊息，減少公開主動開話題。",
+        "R2:teacher_a:12-2": "改從原工作管道主動追查導師班一個日期的實況。",
+        "R3:teacher:2-3": "查分發時間及重新搬備書增加當日奔波。",
+        "R3:teacher_a:8-2": "親見借書和自己提示過晚的原因後，降低對導師管控的概括質疑。",
+        "R3:teacher_a:12-2": "轉向自己授課能看到的那一段，減少在課間另外留意導師班。",
+        "R4:teacher:2-3": "私談未佔用空檔，教師得以休息片刻。",
+        "R4:teacher_a:6-3": "主動婉拒談話並回座，停止再找同事紓壓。",
+        "R4:teacher_a:2-3": "把五分鐘留給喝水與休息，短時疲勞稍緩。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b27d56a7d49e37e953d67214553bb666bd03c21dd8634bf45a049b6f3df11552",
+    "draftSha256": "d085bab0ee6827cdc8e1af25ac871047a634d20aa1586c0c6287b6a9fb473b6e",
     "seedAssignmentVersion": 1
   }
 }

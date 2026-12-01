@@ -94,12 +94,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "經同意完成一次短段觀課，科任主動配合原班務的收件時段，本科評量維持。",
+        "R2": "一組學生自願提出困難，由科任使用原課末時段處理，沒換組或改評量標準。",
+        "R3": "科任依既有權限領用薄板並換示範材料，學生不須另購，未新增採購。",
+        "R4": "送出個案協調說明，科任保留自行表達，當週本科課照原計畫，未改班級慣例。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-2": "教師親自看見學生調整成品，少了一點順著其他班只刷題的依賴。",
+        "R1:teacher_a:9-2": "見導師遵守約定只觀察，主動協調既有收件時段。",
+        "R1:teacher_a:12-1": "眼前的教學不再受私下停作要求干擾，當次暫不再催導師立刻改全班慣例。",
+        "R2:teacher:6-2": "先看實際趕車困難並回絕照隔壁班切回刷題的暗示，較不隨同事慣例。",
+        "R2:teacher_a:9-2": "採用導師轉來的實際時程困難並配合溝通。",
+        "R2:teacher_a:6-2": "直接調整原課內收尾，不跟其他科用全部停作處理時間衝突。",
+        "R3:teacher:6-2": "教師重寫提醒，也放棄照別班以家庭添購補庫存的捷徑。",
+        "R3:teacher_a:6-2": "材料不足仍自行試出合法替代法，沒有隨慣例停做或讓家庭補缺。",
+        "R3:teacher_a:9-2": "照導師提供的校用資訊取得材料，主動回報數量以便班級說明一致。",
+        "R4:teacher:6-2": "停止口頭私下遊說並撤掉自己未送出的統一提醒，降低跟著同事做法的傾向。",
+        "R4:teacher_a:12-1": "透過既有協調管道明確追加更改班級備忘的要求。",
+        "R4:teacher_a:9-2": "拒絕再由導師代轉立場，縮小他願意配合導師協調的範圍。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4d5d3610c76093d050013179dc87033da221823078392d7725484e9b77b4ec25",
+    "draftSha256": "3d5979732fa5d947b92eaec6cbc7ef8f4d2bede4a8857e002f473b565e64bd9e",
     "seedAssignmentVersion": 1
   }
 }

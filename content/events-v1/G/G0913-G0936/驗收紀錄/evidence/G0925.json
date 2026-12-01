@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成自願同題問答，留下一項不明，學生不再代補新版。",
+        "R2": "三人各自說明本人實作，記錄分開保留，未定後續評量。",
+        "R3": "三人提交偏好，尚未定題或增量，教師保留各意見按規接續。",
+        "R4": "只受理一份正式主題成果，另份退由學生保留，無追溯改分。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "親自主持可能露出分歧的問答，少用替兩邊補話避開衝突。",
+        "R1:student_a:6-4": "被提醒後忍住代答，容許組員自己留下答不出的部分。",
+        "R1:student_a:2-2": "看見答不上也可以照實記，撤回當晚再重做的準備。",
+        "R2:teacher:6-4": "分別面對相互衝突的實作說法並留痕，少靠和氣帶過。",
+        "R2:student_a:6-4": "不再替二人把貢獻說成一樣，接受各人說法未必對得上。",
+        "R2:student_a:10-4": "主動與導師核對本人圖表並要求由教師分別確認他人說明。",
+        "R3:teacher:6-4": "當面保留少數意見，少靠順手宣告多數來結束分歧。",
+        "R3:student_a:10-4": "主動以完整偏好資料配合原課務協調，而非代同組拍板。",
+        "R3:student_a:2-2": "版本仍未選定，反覆確認決定日，交件焦慮加深。",
+        "R4:teacher:6-4": "明確當著組員區分受理與未受理版本，承受不悅而未模糊帶過。",
+        "R4:student_a:6-4": "自己說明第二本未送，未再用雙交件避免兩人不高興。",
+        "R4:student_a:2-2": "正式成果已有單一收件，當晚無須再使用家中設備趕新稿。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a39f30f871290767379443905e2a33117ab1fdb0ae90a6506e785f62f4f1a9a4",
+    "draftSha256": "fa18e9da87978ac25124788e803b1da4ffc3a814482983bb9dbe2e08b0d9e98a",
     "seedAssignmentVersion": 1
   }
 }

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "未追加課外閱讀回饋，學生完成原課務後依可用範圍自選閱讀。",
+        "R2": "完成一次自願無敏感設定展示，設備未轉交，原使用範圍維持。",
+        "R3": "學生自願口頭談一段閱讀興趣，保留設備與書庫隱私，無新任務。",
+        "R4": "議題送進既有班務程序，學生提交自寫建議，自習當下安排不改。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "取消額外心得後原本應做的事項仍順利收尾，教師減少控制課外閱讀的需要。",
+        "R1:student_a:4-3": "自行設定閱讀停點且把記號留給自己。",
+        "R1:student_a:9-1": "先完成原自習事項才依規閱讀，接受既有自習安排。",
+        "R2:teacher:4-3": "看見學生能自己把展示控制在約定功能，教師較不需要親自接手操作。",
+        "R2:student_a:5-2": "看到導師遵守只看指定設定，願意坦白自己不想外借的顧慮。",
+        "R2:student_a:4-3": "自己決定展示多大字以及何時切回，不交出設備控制。",
+        "R3:teacher:4-3": "只問自選段落便有實際交流，教師減少掌控學生整段閱讀的需求。",
+        "R3:student_a:4-3": "自行限定分享段落及設備借用界線。",
+        "R3:student_a:5-2": "願和導師分享故事進度，並能直接要求保留後文。",
+        "R4:teacher:4-3": "回到有固定短段的議程後，教師更想依自己可掌握的時間處理全班討論。",
+        "R4:student_a:4-3": "主動保留由本人先提出使用條件的選擇。",
+        "R4:student_a:9-1": "刪去價格理由並依當下範圍自習，接受現行規則仍有效。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "65a7a6e7e9739bad585d5a7a491ba3d216f2e912a5805a40dcc4e5d254d27d50",
+    "draftSha256": "eed676a3c87e4ab3aea36b514c6a1baf8e31f352635f799217871105a10d9c21",
     "seedAssignmentVersion": 1
   }
 }

@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "相關家長已取得本人可核課務範圍，學生帶動同組拆開剩餘分工，未分享他家地址。",
+        "R2": "各組在原課內自行確認分工，部分版本尚未合併，無新聚會。",
+        "R3": "已提供並補註自編結構示例，一組改用兩種觀察並列，正式期限維持。",
+        "R4": "學生自願回到本人分工，跨組問題由各組與導師接續，家庭恢復原晚上安排。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "實際分辨各家追問與必要課務範圍，用同一事實釐清今晚並非共同截止。",
+        "R1:student_a:3-1": "把籠統的趕工轉述成兩張剩圖及可分開處理的方法。",
+        "R1:student_a:6-1": "向同組指出可拆開的分工，數人隨他的解釋收拾各自材料。",
+        "R2:teacher:3-1": "在各桌間把原統包式詢問改成逐組確認困難。",
+        "R2:student_a:6-1": "號召併桌被拒後接受各組自行決定，跨組主導程度降低。",
+        "R2:student_a:3-1": "把原來一句全班來做改成向自己組精確詢問缺頁。",
+        "R3:teacher:3-1": "面對實際疑問重新說清示例可改，避免讓格式被理解為答案。",
+        "R3:student_a:3-1": "把兩張圖的衝突說成可討論的兩種觀察，讓組員知道各自要補什麼。",
+        "R3:student_a:5-2": "願意對導師直接說範例套不進去，再回組處理。",
+        "R4:teacher:3-1": "接回直接聯絡後親口修正一組收到的期限誤傳。",
+        "R4:student_a:6-1": "主動放下各組聯絡中心的位置，將問題交回各組自行決定。",
+        "R4:student_a:7-4": "家中客廳與晚間作息實際恢復，住處的生活穩定度略升。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cfe75df6fc9877472b01e61260dea5f772dd07a1b30dba91eb506ed3fe01130d",
+    "draftSha256": "c14b5611a2c0fd254e388f0a9d4174b8f79fef0a850e5beb49e55b4c7729e0d4",
     "seedAssignmentVersion": 1
   }
 }

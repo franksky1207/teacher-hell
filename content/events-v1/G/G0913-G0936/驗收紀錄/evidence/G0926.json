@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "收到並轉達核實停用狀態，社團學生撤下舊時間，未獲開放日。",
+        "R2": "報修聯絡由成人直接接續，學生停止充當中介並提醒同伴。",
+        "R3": "學生自願說明失去的時段並留自用備忘，成人安全流程照常，未安排替代場地。",
+        "R4": "當次陪練在原許可及照看下完成，學生調整動作並主動提出傳達場地限制，原停用照常。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "按專業回覆向學生明說仍停用，強化以核實資訊控管現場。",
+        "R1:student_a:8-4": "改為明確轉告同伴停用資訊，沒再淡化問題。",
+        "R1:student_a:9-4": "主動阻止同伴按舊安排接近確認停用的區域。",
+        "R2:teacher:9-4": "實際收回學生中介並確認成人交接，排除學生重回疑點風險。",
+        "R2:student_a:9-4": "接受自己不必到欄邊指認，主動提醒同伴別照舊去問。",
+        "R2:student_a:8-4": "擦掉自己要繼續去查問的備註，減少代傳維修進展。",
+        "R3:teacher:4-3": "傾聽後發現可排時段比預想窄，教師更希望能自己決定後續可協助的時間。",
+        "R3:student_a:5-2": "願向導師說自己真正怕失去的時段，並明講哪些資訊希望留在兩人間。",
+        "R3:student_a:4-3": "把想保有的練習空段自己寫下，主動考慮本人能選的替代。",
+        "R4:teacher:9-4": "陪練時按核可條件看顧空間並收回動線，增強以場域條件安排活動。",
+        "R4:student_a:9-4": "自己察覺椅子會擋腳步並改動步幅。",
+        "R4:student_a:8-4": "提出主動向新來的人說明場地限制，願說完整。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "dada2abd957cab35fafc6f63b449cc6b40a3067d6ef51353714b01c5fba1b60b",
+    "draftSha256": "bb7b82bdbef2ed0b8273ac31c5afe4f493170d4e2ea9a0985743910cad8ba0e7",
     "seedAssignmentVersion": 1
   }
 }

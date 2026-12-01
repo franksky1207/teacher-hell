@@ -92,12 +92,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成本戶當次安檢並查看紀錄，晚餐延後。",
+        "R2": "查到現有公告位置並將查詢方式傳給鄰居，本戶本次尚未查檢。",
+        "R3": "已私下限於親見事實回覆管理方，對群聊沒有追加評論，當次未完成安檢。",
+        "R4": "家人同意電話陪同，經既有核對完成本戶安檢，未約定長期陪同。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "核對身分後親見安檢完成，門內等待時的焦慮緩和。",
+        "R1:teacher:4-2": "看見對方願意先逐項說明再動手，更重視保有看清楚才同意進門的條件。",
+        "R2:teacher:8-4": "取得可核對的通知位置後主動轉給同樣沒看到的鄰居。",
+        "R2:teacher:2-2": "確認舊通知仍可能漏接，要自己再找空檔，對下次來訪仍焦慮。",
+        "R3:teacher:8-4": "選擇收回原本準備公開回擊的文字，主動對群組發訊的傾向降低。",
+        "R3:teacher:2-2": "有人追問住戶位置，教師離開玄關等待，仍因注意力轉到自家而更加不安。",
+        "R4:teacher:7-1": "原本不能到場的家人實際挪出睡前時間陪通話，教師得到當次家庭支援。",
+        "R4:teacher:2-2": "開門時有熟悉聲音陪伴並完成核對及檢查，當次焦慮稍減。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +167,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e4913ebca45a1d6e467cc31a51b7b92302609f95ef0ec77eed0b986052605ef7",
+    "draftSha256": "9681971e7af5f6c7714d2c53deb1169e96c23bcc2a57ebc47b076e6c28b86847",
     "seedAssignmentVersion": 1
   }
 }

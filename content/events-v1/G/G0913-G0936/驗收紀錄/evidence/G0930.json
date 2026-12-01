@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "經同意完成一次觀察，科任未接管，暫擱常態介入要求。",
+        "R2": "停止非必要課間爭辯，課務已交接，科任用原空檔試投影，班會程序未改。",
+        "R3": "主持人自願辨明一項卡點並同意有限轉述，科任暫退介入要求，未增設職務。",
+        "R4": "導師受主持者邀請依序發言，主持仍由學生負責，科任暫收主動介入排程。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "觀察後多等交接時間，導師本人的可用空檔減少。",
+        "R1:teacher_a:12-1": "親見具體卡點後收回當下要求常態盯場的主張。",
+        "R1:teacher_a:11-2": "實際多留一段作觀察，縮短自己下節備課空檔。",
+        "R2:teacher:11-2": "省下課間爭辯時間，完成本人班會記錄。",
+        "R2:teacher_a:11-2": "改用原留給談話的時間提前測投影。",
+        "R2:teacher_a:10-1": "保留公事交接，暫時不再表態支持原班會做法。",
+        "R3:teacher:11-2": "散會後留時間聽自述並確認可轉述範圍。",
+        "R3:teacher_a:2-1": "知道學生實際喊過停，收回原來認為大家只胡鬧的情緒。",
+        "R3:teacher_a:12-1": "把想直接接管的要求改為詢問現行主持可用材料。",
+        "R4:teacher:11-2": "留在可調短段等主持點名，少了布置下一段班務的時間。",
+        "R4:teacher_a:10-1": "看出學生確有維持發言順序，對導師維持學生主持的立場稍支持。",
+        "R4:teacher_a:12-1": "親見原流程運作後，刪掉自己準備要求的常態介入時段。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cccc6a37a8ab00a9d59cd89251764d5e73ac1ed7a439d36a784e0a3c9f997540",
+    "draftSha256": "1d3b44892b5e42aa015cff373b2c8b68569ce39af0b7156ecf7610d68e3be881",
     "seedAssignmentVersion": 1
   }
 }

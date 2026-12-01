@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原衛生及個案程序接續，無全班訓話，股長完成原開窗巡視。",
+        "R2": "一次合法借後成人核對已完成，教室次早無遺留垃圾，未新增學生值勤。",
+        "R3": "轉達可公開的借用與未填紀錄狀態，股長修正自用紀錄，責任未判。",
+        "R4": "管理者收到點交建議，未核准改制，股長調整異常反映方式而無額外義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "自己承接多出的借用回問及原早讀班務。",
+        "R1:student_a:2-1": "看到成人實際接手垃圾，停止逐桌找人，火氣稍退。",
+        "R1:student_a:9-3": "從被迫想包辦清潔轉回主動完成原通風檢查。",
+        "R2:teacher:9-3": "自己進行一次借後核對，承接平常留給早上發現的班務。",
+        "R2:student_a:5-1": "親見乾淨現場且得知導師照先前說的完成核對，對履約信任升高。",
+        "R2:student_a:2-1": "隔早未再遇到同樣的垃圾，原有的怒氣緩解。",
+        "R3:teacher:9-3": "親自查清權責可公開範圍並接手衛生班務說明。",
+        "R3:student_a:5-1": "聽到導師說明可知和未知後，採用導師提供的清查範圍。",
+        "R3:student_a:2-1": "接受空白紀錄不能定人責任，把怒氣改成確認當前環境。",
+        "R4:teacher:9-3": "提交建議並加上自己要追的回覆日期，實際增加班務投入。",
+        "R4:student_a:9-3": "主動調整原股長巡視後回報方式，仍願意做本來的開門工作。",
+        "R4:student_a:5-1": "知道教師確已提交並約定現行成人接手路徑，願先照該分工做。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a69ce4ce377b56fc353e553d56ec97dd1e35fecde33144402043ba2fd2e6fcb4",
+    "draftSha256": "c9ba8ae470ca34604ed61b4198c8fc3afbd17b7c108fa471e07a5957c87e34ee",
     "seedAssignmentVersion": 1
   }
 }

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自選一份既有正式練習，無加量或命中承諾。",
+        "R2": "學生取得既有聯絡資訊，自行保留後續選擇，當天無會談或診斷。",
+        "R3": "原課完成一題新例練習並留下個別訂正，無正式加考或外部試題。",
+        "R4": "教師完成自有錯例重看，學生自願觀察並留下一項自選練習，無預測。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "兩邊材料在桌上同時被比較，教師開始反覆確認自己能負荷的課務安排。",
+        "R1:student_a:6-2": "看到同學揮外部卷仍主動收手，自選正式既有材料。",
+        "R1:student_a:4-1": "把在意名次轉成先試一頁並主動定位解答。",
+        "R2:teacher:2-2": "學生明說會自己掌握聯絡，教師停止守手機候覆，當次焦慮稍減。",
+        "R2:student_a:2-2": "知道當下可先拒絕會談，並實際留出休息時間，眼前焦慮稍鬆。",
+        "R2:student_a:6-2": "不再照同儕安排加做一節外部卷，保留自己的節奏。",
+        "R3:teacher:4-1": "看到學生在陌生例能找出一個條件，更想確認自己教的遷移步驟是否扎實。",
+        "R3:student_a:10-1": "親見自己的錯題訂正能用，回到導師主張的抓卡點。",
+        "R3:student_a:4-1": "主動補進一個新漏項，將成績目標化成可做的準備。",
+        "R4:teacher:4-1": "親見舊備課有未說清的跳步，主動重排並留下成果。",
+        "R4:student_a:2-2": "見到教師也會卡而仍能重算，少了當下怕不會就落後的焦慮。",
+        "R4:student_a:10-1": "由一次親見的錯例重做，轉為主動用導師所倡議的方式複習。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ec3c69156aecce1c8f32528e72223ebcb871d5db4fc5bd14d6734218d23907c7",
+    "draftSha256": "5cd05aad7a3f7111a8ba527968cf78f355ad5ec907d67111204a19ef7b6b983b",
     "seedAssignmentVersion": 1
   }
 }

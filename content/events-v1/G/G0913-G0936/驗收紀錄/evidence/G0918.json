@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "以教師自編例說明修訂證據，家長撤下催件清單，未增設作品配額。",
+        "R2": "教師完成個人試作並分享自有修訂紀錄，家長自行試作，未要求學生加交。",
+        "R3": "學生自願談一件既有作品並保留原件，家長得知學生同意轉述的範圍，未作上傳。",
+        "R4": "依課程節點完成一次進度回覆，家長將問題合併，未增加件數承諾。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G051",
+          "values": [
+            1,
+            0,
+            -1,
+            -2
+          ],
+          "key": "1,0,-1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "看出家長只抓成品外觀，改用同題的連續修訂帶他辨認歷程。",
+        "R1:guardian_a:3-4": "實際將注意點由美觀換成留存改稿，掌握另一種記錄方式。",
+        "R1:guardian_a:10-2": "當面刪掉當次催件清單，只留下對方法的詢問。",
+        "R2:teacher:3-4": "試作後找出書寫空間不足，實際重做並更新自己可用的範例。",
+        "R2:guardian_a:3-4": "自己動手確認欄位限制，轉向研究如何記下實際修訂。",
+        "R2:guardian_a:8-1": "看見導師把卡住的地方也做成示例，明確肯定其教學示範。",
+        "R3:teacher:3-4": "發現學生希望保存失敗部分後，當場把整理課改成由本人圈選。",
+        "R3:guardian_a:3-4": "從要求改挑完整作品轉為詢問被劃掉的線的原因，開始辨認歷程價值。",
+        "R3:guardian_a:10-2": "談完立刻追問是否下週選第二件，對導師的進度督促增加。",
+        "R4:teacher:3-4": "將分散每日訊息改用同一節點彙整並修正自己的回覆方式。",
+        "R4:guardian_a:10-2": "取消每日催促提醒並把多個問題合併為一次。",
+        "R4:guardian_a:3-4": "學會按實際課程節點核對進度，重整原先重複的問題。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e5e4fe511c8789f2f215ea3df739556babe1c590f8109d53e81e3a15d2eb4c48",
+    "draftSha256": "529fa8880d41d30182bbd02f8fdae8c9d95416251e31074d9f153f31870a40c5",
     "seedAssignmentVersion": 1
   }
 }

@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "校安提供並更正公開使用圖，學生停止試動鎖扣，保留原通風措施。",
+        "R2": "獲當次同意並完成自願短休，留班者有成人照看，少講一題，設施未變。",
+        "R3": "獲當節冷氣例外並由值班人啟用，原防墜及通風措施維持，無往後授權。",
+        "R4": "通風評估已申請並補上原紀錄與教室觀察，未完成現勘，當堂改口答。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "親自確認圖示與現場差異後，用教室圖說明安全界線。",
+        "R1:staff_a:3-4": "實地比對舊圖和後台編號，更新對新設備的操作辨識。",
+        "R1:staff_a:9-4": "發現舊圖可能誘使學生嘗試調扣，主動抽換圖示。",
+        "R2:teacher:9-4": "實際執行分流前先核對留班照看與往返路線，更重視分流安全。",
+        "R2:staff_a:9-4": "主動查看樓梯動線，改道推器材以免和學生交叉。",
+        "R2:staff_a:12-3": "核實安全條件後保留教務與導師的休息安排，減少直接插手取消的傾向。",
+        "R3:teacher:9-4": "實際向班上交代當節例外的限制，避免同學自行操作。",
+        "R3:staff_a:9-4": "確認開冷氣後安全限開與必要通風仍被遵守。",
+        "R3:staff_a:12-3": "改以提供窗況協助有權者作決定，減少由自己主導教室操作。",
+        "R4:teacher:3-4": "發現設備紀錄的資訊限制後，改用座位觀察補足對教室的理解。",
+        "R4:staff_a:3-4": "比對申請需求後，辨明後台只顯示限開狀態，重標紀錄的用途。",
+        "R4:staff_a:12-3": "收回把限開資料當通風結論的做法，交由專業人員進一步評估。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "481cefb030f13802d1bc7e31b3de44a9eb43e702af971ef61effbe16a621605e",
+    "draftSha256": "1eed4b9389d6ac36b8905e01f1d0c4942c10329facbbf220367d08a2a7ff3727",
     "seedAssignmentVersion": 1
   }
 }

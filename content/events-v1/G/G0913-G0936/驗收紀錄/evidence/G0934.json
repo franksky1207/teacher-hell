@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "查得並使用原核可備援印出已核部分，資訊同仁補傳設備限制。",
+        "R2": "已核部分依原規接續，未核維持原狀，兩種狀態分開對必要對象說明。",
+        "R3": "透過原核可管道提供數筆當事人可查資訊，紙本仍待原接續。",
+        "R4": "提交班級列印時點及協調參與申請，資訊同仁已記錄需求，無列席與改期核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "分批印與搬運占空堂並造成實際疲勞。",
+        "R1:staff_a:8-4": "主動補充當次確已查到的備援限制。",
+        "R1:staff_a:10-4": "查找並交接可用時段，使班務在原規接續。",
+        "R2:teacher:2-3": "分批核對及回覆補問占去本人休息。",
+        "R2:staff_a:10-4": "針對實際兩種狀態提供可以分開接續的做法。",
+        "R2:staff_a:4-3": "看清班務有不同節點後，放棄自行用整批狀態替班上作主。",
+        "R3:teacher:8-4": "依已核實收件範圍主動提供可查資訊與接續說明。",
+        "R3:staff_a:8-4": "主動分享現有個別查詢步驟並修正原制式答覆。",
+        "R3:staff_a:10-4": "與導師核對實際支援範圍，促成部分家長自行取得資料。",
+        "R4:teacher:8-4": "親自整理並送出實際節點，收到追問後又核實補答。",
+        "R4:staff_a:10-4": "將班級需求納入下一次協調備忘並追問可替代的節點。",
+        "R4:staff_a:4-3": "改把導師的節點列入維護前協調，降低自己單獨排定的傾向。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "89d3c448f465eb293596ed3bf0eefe30cfb3608a6effb3cf55ef9b2d9a6761a3",
+    "draftSha256": "554a77875f92ccabc52599897e4b59a1ab4092b5e35cfd43d7e39b304b370944",
     "seedAssignmentVersion": 1
   }
 }

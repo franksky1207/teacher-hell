@@ -166,12 +166,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家長帶走既有諮詢資訊，暫緩代打電話，學生自行挑題。",
+        "R2": "學生自願留下一項目標的照片，家長空下星期四，離校手續照常。",
+        "R3": "公開班級資料新增課後資訊並標出舊頁，家庭資料未公開，點名制度未改。",
+        "R4": "學生自行出席一次既有短談，家長未代答，方向仍待家庭商談。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "臨時找資料吃掉休息，教師更想自己決定後續能投入的時間。",
+        "R1:guardian_a:4-3": "被孩子要求先別代打電話後，家長改由自家掌握探索步調。",
+        "R1:guardian_a:12-1": "話題轉向自家如何使用資訊，家長暫擱對導師改全班點名的要求。",
+        "R2:teacher:4-3": "家長插手改字拖長對話，教師更希望能自己決定支持的方式與時間。",
+        "R2:guardian_a:4-3": "放棄代訂作品集目標，主動騰出一晚讓自家安排。",
+        "R2:guardian_a:6-2": "捨棄比照別家進度從作品集開始的打算，讓孩子先做有興趣的畫。",
+        "R3:teacher:6-2": "承受改寫資訊的額外班務，親自採用有別於校內慣例的說法。",
+        "R3:guardian_a:12-1": "看見新舊資訊並存後，向導師提出明確的班級資訊整理要求。",
+        "R3:guardian_a:6-2": "公開的不同做法讓他敢把自家背景留在家裡，仍按自己規劃走。",
+        "R4:teacher:4-3": "孩子自己選了空檔與交談形式，教師不再覺得非得親自安排整場談話。",
+        "R4:guardian_a:4-3": "放棄在門內代答，讓家裡能照孩子自己的疑問探索。",
+        "R4:guardian_a:12-1": "回到家內商談方向，散場前暫時擱下改全班點名的要求。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a658f0e24b35b6ca0fc5e11e73edeadb56fc49eb135312cefc19fe3ca6d0f241",
+    "draftSha256": "ef0f9b9eebc40d95739641cdfda8f4fab63c7aa95f93b7b0689ba41d26721fdf",
     "seedAssignmentVersion": 1
   }
 }

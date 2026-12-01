@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "受理一項本人登錄疑點並開始核對，其他人成績與標準未動。",
+        "R2": "學生找到正式標準，暫不和導師繼續談匿名貼文，申覆仍可提出。",
+        "R3": "當面說明一份本人作答，依規記錄單筆漏閱更正，學生端更新尚待同步。",
+        "R4": "班級完成匿名情境練習，原帖與來訪學生身分未公開，其他班務提示縮短。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "親手把網傳內容與單筆登錄分開核查，降低受整班傳言牽動判斷的傾向。",
+        "R1:student_a:8-3": "改用自己的原登錄頁定位疑點，沒再用匿名貼文概括全班。",
+        "R1:student_a:5-1": "看見導師願受理具體疑問並留下紀錄，恢復部分對原程序與導師處理的信任。",
+        "R2:teacher:2-1": "交付出處後仍被解讀成嫌煩，教師壓住被誤解的怒意。",
+        "R2:student_a:8-3": "自行查到日期與正式版本後收起原截圖。",
+        "R2:student_a:5-1": "將連結回覆感受到疏遠，這次不再把剩餘疑問交由導師處理。",
+        "R3:teacher:1-2": "被質疑後忍住立刻反駁，逐欄核對才處理漏閱。",
+        "R3:student_a:5-1": "看見導師實際承認漏閱並照規留存更正，提升對處理的信任。",
+        "R3:student_a:2-1": "逐題說清楚後不再把整件事視為故意刁難，願冷靜指出自己也看錯的部分。",
+        "R4:teacher:8-3": "設計並看到截句翻面改變判斷，教師更願先查完整上下文。",
+        "R4:student_a:8-3": "自行提出補找上半句，以全文取代直接採信截句。",
+        "R4:student_a:1-2": "下課有人追問時收起螢幕，沒有再當場把傳聞接著講。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "94261dbace3775aa66c4c4669868c4da62256578d0e1c1f5cf48466e49085325",
+    "draftSha256": "4adffcfe3c8024725b4c7490f97a56bacf8afc87cd3c98b04e853d439e0e2b28",
     "seedAssignmentVersion": 1
   }
 }

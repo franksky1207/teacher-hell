@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生查得美術室現有資訊，當次未借用，家人同意多留家用畫室時段。",
+        "R2": "導師提供必要說明，學生自行送件並調整希望時段，申請仍未核。",
+        "R3": "學生依現有校規完成紙筆構圖，顏料作品仍待在家接續。",
+        "R4": "一次自願舊作回饋已完成，只看學生選定一角，未安排新實作或借用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:7-1": "想依例借家中大桌完成圖稿時，家人當晚無法配合，可用的家庭協助減少。",
+        "R1:student_a:7-1": "家人同意延長家中畫室可用時間並留燈。",
+        "R1:student_a:9-2": "美術室沒有空檔仍照約定上課只拿筆記本。",
+        "R2:teacher:7-1": "保留午間空檔後與家人實際得到家人留湯等他一起吃的照應。",
+        "R2:student_a:5-4": "把導師不代追感受成少幫一次，當面表露仍不滿。",
+        "R2:student_a:10-3": "接受自行辦理，並把堅持原午休時段改成等可用回覆。",
+        "R3:teacher:7-1": "與家人分享也想回家接著畫後，對方實際把可用的桌面清出來。",
+        "R3:student_a:9-2": "在合規位置實際只用紙筆，沒有在原課間使用顏料。",
+        "R3:student_a:10-3": "接受先構圖後上色，找到能保留自己做法的兩段折衷。",
+        "R4:teacher:7-1": "家人實際以家中書籍及共讀時間陪教師整理沒答好的問題。",
+        "R4:student_a:5-4": "導師此次遵守只看選定角落的約定，減輕學生部分反感。",
+        "R4:student_a:10-3": "自選一角接受既有短段回饋，以有限交流接續原創作需求。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a6af0c8d2b2a8c93b77140363ff76f38979cef94052a953d9c97583f954b7d79",
+    "draftSha256": "2e19e913fa6c07035a3b68184456d58bd039c5e70a8e4b5fb92d72639ca6df3a",
     "seedAssignmentVersion": 1
   }
 }

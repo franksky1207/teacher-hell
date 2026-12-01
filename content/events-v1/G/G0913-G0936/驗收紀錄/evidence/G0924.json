@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提供財物異議管道，櫃主提出留存狀態，拆鎖學生留下時序，賠償未判。",
+        "R2": "學生自願口頭練習先找成人並自行回座，未碰物或取得和解。",
+        "R3": "取消非必要班級示範，原個案依程序接續，學生撤下自行公開解釋。",
+        "R4": "既有規範釋義經確認補入說明欄，學生補充個案陳述，無新規或賠償決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "依原程序將資訊提供接到可追的實物交接，教師實際完成個案處理步驟。",
+        "R1:student_a:2-1": "見原物狀態有成人保全，停止當場以怒氣搶著定人違規。",
+        "R1:student_a:1-4": "自行補上自己的行為時序並同意同一原程序檢視自己。",
+        "R2:teacher:2-1": "學生肯把定罪式開場換成可查內容，教師原本因他不服氣而起的火緩和。",
+        "R2:student_a:3-3": "實際練出可立即執行的第一句與後續離開方式。",
+        "R2:student_a:10-1": "願依導師提出的安全求助方式處理同一規則，接受導師的處置立場。",
+        "R3:teacher:1-4": "頂著學生對速度的不滿，守住個案與全班處理分際。",
+        "R3:student_a:10-1": "明說仍嫌處理過慢，對導師當次決策的支持下降。",
+        "R3:student_a:3-3": "收起原本已準備的公開解釋，自行落實他原擬公開處理的程度降低。",
+        "R4:teacher:1-4": "公開澄清執行界線，也把維護規則的責任留在教師與有權者。",
+        "R4:student_a:1-4": "主動將自己也放回同一原則下，將兩項行為分開陳述。",
+        "R4:student_a:10-1": "看見支持導師沒有得到所想的公開認可，一時較不認同導師的說明方式。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ace4c176d1369eb0f322f5a81d21bb3e22f87dbdf57ebba661139cce80f15597",
+    "draftSha256": "12d2826280781ba2d94f0a16b755b3c61e049b96dbaaa2d2864e3cbcd0ba1833",
     "seedAssignmentVersion": 1
   }
 }

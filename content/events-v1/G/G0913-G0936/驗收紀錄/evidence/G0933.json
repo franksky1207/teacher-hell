@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "本人份量在原食安條件下轉讓，本班最後一人領取，未添購或擴場。",
+        "R2": "物主同意並依食安區分可帶回材料及應處理的原物，未硬發剩餘食物。",
+        "R3": "學生主動向原受邀者收回當日邀約，知道下次申請管道，未擴場。",
+        "R4": "幹部自願核對本班既有份量，主辦學生停止額外分配，成人維持原秩序。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G051",
+          "values": [
+            1,
+            0,
+            -1,
+            -2
+          ],
+          "key": "1,0,-1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "轉讓後主動邀兩位原本只旁觀的學生過來交換看法。",
+        "R1:student_a:9-1": "仍按食品原標示供本人選擇，拿白水而非另訂甜飲補給導師。",
+        "R1:student_a:6-3": "遇到熟識外班同學只約另日見面，降低當場邀入的主動程度。",
+        "R2:teacher:6-3": "收拾後取消原本想去招呼同事吃喝的動作，當次少了一次主動邀約。",
+        "R2:student_a:11-3": "依確認的條件實際留下來分袋收整。",
+        "R2:student_a:7-1": "家人親自接回能留的食材，免學生獨自處理剩物。",
+        "R3:teacher:6-3": "取消另邀隔壁導師湊份的想法，減少當次自己主動擴社交的做法。",
+        "R3:student_a:6-3": "主動收回自己原先的即興邀請，往後先確認場地再約人。",
+        "R3:student_a:9-1": "選擇和原受邀者明說界線，接受班內可用的活動安排。",
+        "R4:teacher:6-3": "撥出原本要重點份量的時間，主動與幫忙同事道謝並確認收桌。",
+        "R4:student_a:11-3": "接受幹部已完成核對，放下自己原想多做的一輪分配。",
+        "R4:student_a:9-1": "實際依已確認的本班份量停止追加，保持原規範。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5a3a0c41ffc5d01d4cde2bec34e82a51270b40677895d6356c5f49805ef68b5a",
+    "draftSha256": "a738a79cb5b5003c91f3eb55475a693c60395b5a91961169ab0e8622b0c4ae78",
     "seedAssignmentVersion": 1
   }
 }

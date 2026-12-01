@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成私下致謝，家長勸退再次帶工具，導師向原兩位說清後續分工。",
+        "R2": "教師留下具名限知情陳述，各家長分別提供親見事項，責任仍待權責釐清。",
+        "R3": "查得既有協作路徑，志工有自願填報，既無新施工資格也未再次邀修。",
+        "R4": "總務接續並核老五金外盒，原志願者刪掉工具任務，無新修繕。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-1": "導師接著對兩位說明由總務檢查，兩人依說明停止再跑一趟。",
+        "R1:guardian_a:6-1": "主動通知兩位同伴別再動員，兩人撤掉借梯子的準備。",
+        "R1:guardian_a:11-3": "致謝後選擇把自己的工具留店，不再準備重做。",
+        "R2:teacher:6-1": "導師釐清限本人親見的分際，兩位在場家長採用同一方式各自陳述。",
+        "R2:guardian_a:5-3": "明見導師也願留下自己沒做到的一步，回以自己坦承行為的做法。",
+        "R2:guardian_a:6-1": "請原同行者不替自己作保，把其他人的陳述帶回個人所見。",
+        "R3:teacher:6-1": "導師澄清兩條路徑後，原三家按說明轉查既有登記，不再照原維修邀約。",
+        "R3:guardian_a:6-1": "把同伴帶到一般志工的自主登記，停止原擬組隊修繕。",
+        "R3:guardian_a:11-3": "依實際可配合的非修繕項目填報本人時段。",
+        "R4:teacher:6-1": "對原志願者的說明促使他們實際撤掉工具任務。",
+        "R4:guardian_a:11-3": "依承接者要求僅交外盒資料，放下再赴校出力的準備。",
+        "R4:guardian_a:6-1": "說服原兩位同行者留在各自工作處，不為轉接到校。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a952f84ac33e4384dae1c96a8a7aa8e8edaec1cc797d1fa4cd5dd787a687ccee",
+    "draftSha256": "1203a4a5f9d56997d362911f79fc93d4a41ad296748d444936938cff197c4a72",
     "seedAssignmentVersion": 1
   }
 }

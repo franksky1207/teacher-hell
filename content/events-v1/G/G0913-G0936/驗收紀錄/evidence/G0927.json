@@ -93,12 +93,69 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "封室維持，主任帶隊跳過現場，已提供有限安全事實。",
+        "R2": "具名通報已交接，紀錄保留已知範圍，未查得原因或開門。",
+        "R3": "承辦以原授權兩張照片替代現場畫面，照片標示為歷史素材，維持封室。",
+        "R4": "權責者接續正式公告，導師退出非必要群聊，封室狀態維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "在參訪壓力下主動重定位停用標示，防止未聞說明者誤入。",
+        "R1:teacher:3-3": "當場促成隊伍跳站，確實維持隔離動線。",
+        "R2:teacher:6-4": "具名並直接面對主管與同事追問，減少用他人出面避開衝突。",
+        "R2:teacher:2-2": "主任拿名字追問責任使教師更擔心交接如何被追究。",
+        "R3:teacher:9-4": "面對補拍提議仍以隔離為先，另核對替代圖像的誤導風險。",
+        "R3:teacher:3-3": "親自追圖說及承辦採用情況，讓無須入室的展示替代真正完成。",
+        "R4:teacher:6-4": "面對同事誤會仍退出可爭辯的私下話題，傾向迴避當場衝突。",
+        "R4:teacher:3-3": "把實際編號交正式承接者並確認其已接上公告。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8f22d3ad69e6d4784310df20a174c79b52227ad0cf2420ee508dac7d2024faed",
+    "draftSha256": "b6dcbe264706638dd9511856a0253cba2c9d6b8a8433010029a2fc2861e21811",
     "seedAssignmentVersion": 1
   }
 }

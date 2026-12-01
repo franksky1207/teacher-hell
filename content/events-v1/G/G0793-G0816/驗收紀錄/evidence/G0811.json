@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "3454bba3165ca5d366a14b7ad083f57bf239262426cda6b5312318ba7a63268b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "組員自願以真實草圖作有限說明，外包海報不展；原評量規則不變。",
+        "R2": "提出往後協助界線並停止額外外包修稿建議；家長未承諾改變對導師的態度。",
+        "R3": "部分組員自願分享實作半成品，其餘不強迫；商業海報不作自製評量。",
+        "R4": "已提出合法等值補作申請，尚未核准或完成；組員整理自作範圍。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師額外核對組員實際製作與分享範圍。",
+        "R1:guardian_a:5-4": "家長因精裝海報未獲展示而對導師不滿加深。",
+        "R1:guardian_a:3-3": "家長本次迅速外包完成作品的執行成果未獲採用，對立即替孩子包辦的意願下降。",
+        "R2:teacher:11-1": "教師新增向家長說明實作範圍的聯繫工作。",
+        "R2:guardian_a:5-4": "家長因被限制外包協助而對導師不滿增加。",
+        "R2:guardian_a:6-4": "家長這次直接說出不滿，不再完全避開正面討論。",
+        "R3:teacher:2-4": "教師看見學生能說出自己的原創過程而感到欣慰。",
+        "R3:guardian_a:5-4": "家長見商業海報仍不能替孩子取得成績，對導師不滿增加。",
+        "R3:guardian_a:3-3": "本次迅速外包的成品未成為學生展示核心，家長對此類即刻代工行動意願降低。",
+        "R4:teacher:11-1": "教師新增等值補作的申請與追蹤工作。",
+        "R4:guardian_a:5-4": "家長不滿外包成果不能直接計分。",
+        "R4:guardian_a:6-4": "家長當面直接要求能否加署名，迴避衝突傾向下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "95d67375244ac8262544b195badaf859245784d4a5ce1e727a08bff988f89447",
+    "draftSha256": "3454bba3165ca5d366a14b7ad083f57bf239262426cda6b5312318ba7a63268b",
     "seedAssignmentVersion": 1
   }
 }

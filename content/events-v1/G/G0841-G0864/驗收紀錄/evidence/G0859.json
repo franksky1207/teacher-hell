@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "789f34d84d5a98f9c72a3a0200bf444b6e23263def3737c2169f0b30d9b3f18a",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已提出分段核帳申請，未核准或完成對帳。",
+        "R2": "教師接下本週有限正常催件，學生免額外追欠件；正式財務權仍屬成人。",
+        "R3": "教師安排虛構公私帳分類練習，私人飲料票據未公開。",
+        "R4": "已提出成人對帳支援需求，未取得人力或變更原財務核對。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "教師主動協調合法班費流程，班務參與提高。",
+        "R1:student_a:2-3": "學生不必當場熬夜補完全部資料，疲勞稍降。",
+        "R1:student_a:5-2": "教師願協助釐清而非責怪，學生親近感提高。",
+        "R1:student_a:10-3": "學生願配合不同核對時段，協商彈性提高。",
+        "R2:teacher:9-3": "教師親自處理本週班務追件，班務參與提高。",
+        "R2:student_a:2-3": "學生免做額外催件，疲勞下降。",
+        "R2:student_a:5-2": "學生感到被理解，與教師親近感提高。",
+        "R2:student_a:10-3": "學生願依有限分工調整處理，協商彈性提高。",
+        "R3:teacher:9-3": "教師安排與班務相關的合規練習，班務參與提高。",
+        "R3:student_a:2-3": "學生不需公開解釋私人消費，情緒疲勞下降。",
+        "R3:student_a:5-2": "學生感受教師保護私事，親近感提高。",
+        "R3:student_a:10-3": "學生接受以虛構案例學習分類，協商彈性提高。",
+        "R4:teacher:9-3": "教師主動聯繫正式班費協作窗口，班務參與提高。",
+        "R4:student_a:2-3": "學生不必獨自承擔全部新增核對壓力，疲勞略降。",
+        "R4:student_a:5-2": "學生感到教師支持，親近感增加。",
+        "R4:student_a:10-3": "學生願接受正式成人協助可能性，協商彈性提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f25c202f0eafcd039b29ffd1151540d650e3391cda530517847cc08f2ee0424d",
+    "draftSha256": "789f34d84d5a98f9c72a3a0200bf444b6e23263def3737c2169f0b30d9b3f18a",
     "seedAssignmentVersion": 1
   }
 }

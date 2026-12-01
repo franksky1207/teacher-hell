@@ -15,7 +15,7 @@
     "G02",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -237,12 +237,12 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "146e3c33747e362f5cbd22af8358abe39df7741955fa8a43e3e970d88657cbb5",
+      "checkedAt": "2026-12-01T02:27:33.864Z",
       "resultCausality": {
         "R1": "無聲範本仍待授權確認；學生自行標記未同意音軌停用並做私人純文字示意，未公開播放。",
-        "R2": "導師同意本人聲音單次替代但尚未完成錄製；學生完成候選台詞並標記舊聲軌停用。",
+        "R2": "導師已同意本人聲音單次替代，尚未錄製存檔；學生在替代工作副本移除未同意音軌、完成候選台詞，舊版另標停用，新片頭未完成。",
         "R3": "學生自願說明一處剪接選擇並以示意線區分授權，未播放原檔；額外改作尚未完成。",
         "R4": "作者尚未同意新配音方案，已標記原音軌限制並自製私人文字備案；未取得可播新片頭。"
       },
@@ -258,14 +258,14 @@
           "key": "-2,1,0,-1"
         },
         "R2": {
-          "stateProfileId": "G025",
+          "stateProfileId": "G027",
           "values": [
             -1,
-            -1,
-            1,
-            -1
+            0,
+            -2,
+            1
           ],
-          "key": "-1,-1,1,-1"
+          "key": "-1,0,-2,1"
         },
         "R3": {
           "stateProfileId": "G024",
@@ -293,7 +293,7 @@
         "R1:student_a:3-3": "學生實際製作一份不含同桌聲音的私人標題示意，實作參與增加。",
         "R1:teacher:8-4": "導師明確向學生說明素材尚待授權及原聲軌不能重播，資訊傳達更具體。",
         "R2:student_a:3-3": "學生自行寫出可供教師錄製的候選台詞，新增實作成果而非已完成成品。",
-        "R2:student_a:8-4": "他主動明示舊版含未同意音軌不得使用，資訊傳達更積極。",
+        "R2:student_a:8-4": "學生主動向教師指出替代副本已移除哪些音軌、新錄音仍空白，傳達本次工作的實際完成邊界；私人檔案標註本身不等於已向人傳達。",
         "R2:teacher:8-4": "導師直接說清同意範圍不等於聲音已錄製或取得其他人授權，傳達準確度增加。",
         "R3:student_a:8-4": "學生主動用不含他人聲音的圖示說清音軌來源，資訊說明更完整。",
         "R3:student_a:2-4": "原期待全片獲稱讚未實現，學生完成後的喜悅稍減。",
@@ -302,8 +302,8 @@
         "R4:student_a:3-3": "學生實際製作不含原人聲的文字備案，新增可供自己檢查的工作成果。",
         "R4:teacher:8-4": "導師以明確提問保留作者決定權，沒有將提案冒充已獲新授權，資訊說明增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B28 V4：實際獨立核讀24篇96R，集中定向修正並只複核受影響R，依正式SOP驗收"
     },
     "stage3": {
       "status": "not_started",
@@ -316,7 +316,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2afd97fcd8ecae40dec8cde6cfe67d18f66d8d8b7824311aed3d80f51492bd18",
+    "draftSha256": "146e3c33747e362f5cbd22af8358abe39df7741955fa8a43e3e970d88657cbb5",
     "seedAssignmentVersion": 1
   }
 }

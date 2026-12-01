@@ -15,7 +15,7 @@
     "G02",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -238,9 +238,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "e7033d3a5a385ed28e395a1f5887b4e38abaa2e65d48fff4d06fbc923793cb58",
+      "checkedAt": "2026-12-01T02:27:33.850Z",
       "resultCausality": {
         "R1": "班上完成虛構狀況資訊辨識，學生明確指出未知欄且不代他組報平安；沒有實際災害通報。",
         "R2": "學生受到肯定後仍未代報未知傷情，並分開已知與待查欄；示例沒有被當作實際校安通報。",
@@ -279,32 +279,32 @@
           "key": "-2,1,0,-1"
         },
         "R4": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G027",
           "values": [
-            -2,
+            -1,
             0,
-            1,
-            -1
+            -2,
+            1
           ],
-          "key": "-2,0,1,-1"
+          "key": "-1,0,-2,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:3-2": "學生區分兩張紙各自可證明的事實，判斷更精確。",
         "R1:student_a:9-4": "學生提醒同學不可以把模擬未確認項目當真實平安訊息，安全警覺提高。",
         "R1:teacher:9-4": "導師新加入未知資訊欄並說明通報須依權責成人，安全教學更具體。",
-        "R2:student_a:6-1": "學生不再一人帶領全桌直接說全員平安，這次對群體發言的支配降低。",
         "R2:student_a:9-4": "學生主動說明傷情需由有權成人確認，安全處置觀念更加具體。",
         "R2:teacher:9-4": "導師以公開回饋強化不代報未知安全資訊的課堂界線，安全教育投入增加。",
         "R3:student_a:3-2": "學生發現案例缺少來源欄而提出補查需求，判斷更細緻。",
-        "R3:student_a:6-1": "學生暫停帶頭統一作答，讓同學獨立處理，當次群體支配下降。",
         "R3:teacher:3-2": "導師依學生提出的來源疑問改變原教學判讀方式，專業判斷加強。",
         "R4:student_a:3-2": "學生要求明確指出未知欄而非隨意喊口號，資訊判斷更具依據。",
         "R4:student_a:9-4": "學生堅持不能以搶喊取代查證，安全意識提高。",
-        "R4:teacher:9-4": "導師及時修正自己容易誘發搶喊的說法，重新確立安全資訊查證規則。"
+        "R4:teacher:9-4": "導師及時修正自己容易誘發搶喊的說法，重新確立安全資訊查證規則。",
+        "R2:student_a:6-1": "學生本次請同學各自說明已知資訊，旁人因他的話改為自行報告缺口，實際帶動群體表達增加；不把不代全桌保證誤作所有影響力下降。",
+        "R3:student_a:9-4": "學生本R辨認傷情判斷連確認來源都未記，標出不可據以保證安全的缺口，新增安全證據辨識；開場已勸別一人代報，不再重算退出帶頭。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B28 V4：實際獨立核讀24篇96R，集中定向修正並只複核受影響R，依正式SOP驗收"
     },
     "stage3": {
       "status": "not_started",
@@ -317,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f1d1849e5b1c258ccb3e60e5d849ed82a296769a6f5e8a3fb8dde970ece9e67b",
+    "draftSha256": "e7033d3a5a385ed28e395a1f5887b4e38abaa2e65d48fff4d06fbc923793cb58",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,9 +167,9 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "081054cc9f84652cedcadce712008eb0148b12f67b0d234c3aca5dbbaf45f7c3",
+      "checkedAt": "2026-12-01T02:27:33.849Z",
       "resultCausality": {
         "R1": "學生未接受課後邀請；他明確指出後排未發言名單，導師接續按正常順序處理。",
         "R2": "學生與一位自願同學交換看法，未替後排學生決定；導師逐桌確認獨做者仍有回饋。",
@@ -208,14 +208,14 @@
           "key": "-1,1,-2,0"
         },
         "R4": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G027",
           "values": [
-            -2,
+            -1,
             0,
-            1,
-            -1
+            -2,
+            1
           ],
-          "key": "-2,0,1,-1"
+          "key": "-1,0,-2,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -232,8 +232,8 @@
         "R4:student_a:12-3": "學生再提醒須尊重後排學生自主決定，對教師決策程序介入增強。",
         "R4:teacher:3-2": "導師辨識自己先前不公平的點名習慣，修訂實際發言次序，判斷更加周延。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B28 V4：實際獨立核讀24篇96R，集中定向修正並只複核受影響R，依正式SOP驗收"
     },
     "stage3": {
       "status": "not_started",
@@ -246,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e0a28d0ed42d345ae39130b96d2b112b1077ff9dc75712f85f2e0087f710536c",
+    "draftSha256": "081054cc9f84652cedcadce712008eb0148b12f67b0d234c3aca5dbbaf45f7c3",
     "seedAssignmentVersion": 1
   }
 }

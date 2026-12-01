@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師製作明示虛構的短聲音；原聲仍停用，未產出新片或取得新授權。",
+        "R2": "停止非必要輸出；學生加註未同意重疊點，未核可新的預聽程序。",
+        "R3": "單一聲段修改尚未取得全部權利人同意；學生更新時間軸標記，無新成品。",
+        "R4": "教師完成有限文字回饋；學生補註前後文，未播放未同意聲音。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "教師親自向組員清楚區分本人假轉場與未獲授權原聲的用途，表達更精確。",
+        "R1:student_a:3-1": "學生用時間軸新增一處重疊點說明，清楚交代誤讀怎樣發生，表達能力提高。",
+        "R1:student_a:12-1": "學生進一步明確要求未來應先完整預聽而非只核單聲，程序變更要求增加。",
+        "R2:teacher:3-1": "教師向組員清楚交代原檔保管與新成品不能輸出的差別，表達更明確。",
+        "R2:student_a:3-1": "學生用一筆完整註記說出聲音重疊風險，表達能力提高。",
+        "R2:student_a:12-1": "學生提出日後先完整預聽的新流程請求，程序更改要求增加，尚未獲准。",
+        "R3:teacher:3-1": "教師把誰的聲音及哪些修改尚需授權說清楚，不以部分答應冒稱完整權利，表達更精確。",
+        "R3:student_a:3-1": "學生自己區分兩段聲音的權利與順序，說明能力提高。",
+        "R3:student_a:12-1": "學生見教師已依程序逐人詢問，這次對改剪輯順序的催促需求稍降，仍需待授權。",
+        "R4:teacher:3-1": "教師以文字方式清楚區分聲音誤讀與表達問題，溝通表達增加。",
+        "R4:student_a:3-1": "學生主動補完整句前後文，重新說清笑點並非嘲諷他人，表達能力提高。",
+        "R4:student_a:2-3": "學生不用再勉強重播自己疲倦時的咳嗽，也無額外錄製，當次疲勞稍緩。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "374db683ed049cb02278b443bf46ab69decbf50bb8f21a19dcb20e49e03fcf4b",
+    "draftSha256": "f345455821ab101f8ead31a7e91c6c0fdd1226d90192404812c1bb249f467842",
     "seedAssignmentVersion": 1
   }
 }

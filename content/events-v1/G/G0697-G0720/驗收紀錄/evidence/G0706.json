@@ -309,12 +309,73 @@
       "reviewer": "Codex／B4定向修正與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師精簡私人通知文字，學生用本人聲音念短句，不再發出大聲模仿。",
+        "R2": "教師自行演示非敏感糗話，學生停止續傳模仿。",
+        "R3": "學生主動取消追加模仿，午休安靜界線維持。",
+        "R4": "學生以無聲文字代替模仿，未交件或揭露作者。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "教師本次通知少了尾音後，個人3-2出現細微改變；是否充分仍待Agent核讀。",
+        "R1:student_a:2-2": "學生你把下一則普通通知縮成兩句，學生看完卻說『老師這樣一點都不像老師』，因此本人2-2相較開場有實際變化。",
+        "R1:student_a:11-2": "學生在通知少了尾音中採取新的選擇，令本人11-2有所變化，待Agent重判方向。",
+        "R2:teacher:3-2": "教師本次本尊親自演糗後，個人3-2出現細微改變；是否充分仍待Agent核讀。",
+        "R2:student_a:2-2": "學生你在允許的短班務時間用自己的聲音演一句忘關麥的糗話，學生先愣住，接著笑到抬不起頭，因此本人2-2相較開場有實際變化。",
+        "R2:student_a:11-2": "學生在本尊親自演糗中採取新的選擇，令本人11-2有所變化，待Agent重判方向。",
+        "R3:teacher:3-2": "教師本次老師承認尾音長後，個人3-2出現細微改變；是否充分仍待Agent核讀。",
+        "R3:student_a:2-2": "學生你承認平常通知愛拖尾音，學生說他原本只想讓大家笑，沒想到會吵到休息的人，因此本人2-2相較開場有實際變化。",
+        "R3:student_a:11-2": "學生在老師承認尾音長中採取新的選擇，令本人11-2有所變化，待Agent重判方向。",
+        "R4:teacher:3-2": "教師本次紙上的聲音後，個人3-2出現細微改變；是否充分仍待Agent核讀。",
+        "R4:student_a:2-2": "學生你提供無聲短句紙，學生畫出『老師拖尾音』的文字泡泡，自己先收筆不再模仿出聲，因此本人2-2相較開場有實際變化。",
+        "R4:student_a:11-2": "學生在紙上的聲音中採取新的選擇，令本人11-2有所變化，待Agent重判方向。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -327,7 +388,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e83c978662d13201ab42381d038fd4cef18b5d6841fd6e8e6180f493664c26f8",
+    "draftSha256": "e59b7e268cbc25cbee4f16c34e2d35e60abb50ae05532e81cf7c03c4bf9dd3ab",
     "seedAssignmentVersion": 1
   }
 }

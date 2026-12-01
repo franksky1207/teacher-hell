@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願畫紙偶草稿並確認安全界線；未取得正式拍攝授權。",
+        "R2": "本課完成有限平面鏡位圖，傷者未被要求出鏡或配音。",
+        "R3": "教師提出本人正常步態示範；學生另核傷者意願，尚未開拍或取得旁白同意。",
+        "R4": "改以文字短讀；學生撤除腳部拍攝註記，無影像或錄音授權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "教師依受傷同學本人反應限制活動只用虛構紙偶，對當事人處境的同理增加。",
+        "R1:student_a:1-3": "學生主動避開拿崴腳當笑點，改畫虛構腳型，同理增加。",
+        "R1:student_a:9-4": "學生新提醒同組紙偶架設須固定、不可要求傷者步行，安全意識提高。",
+        "R2:teacher:1-3": "教師將鏡頭練習轉成不要求傷者走動的平面討論，對其處境同理提高。",
+        "R2:student_a:2-3": "學生不用再勉強構思實拍動作，完成一張後依原安排休息，疲勞略減。",
+        "R2:student_a:9-4": "學生自行標出傷者安全坐位及不可模仿傷態的限制，安全意識增加。",
+        "R3:teacher:9-4": "教師重申本人示範不得借受傷學生傷態、拍攝仍須取得權利人同意，安全意識提高。",
+        "R3:student_a:1-3": "學生主動詢問受傷同學是否介意笑點，照顧他人感受的同理增加。",
+        "R3:student_a:5-2": "學生看到導師願自己承擔可笑角色且不逼同學配音，對教師親近感提高。",
+        "R4:teacher:1-3": "教師採用讓傷者可拒絕且無需示範傷態的短讀，對其處境同理提高。",
+        "R4:student_a:1-3": "學生主動停止把慢走當笑點並刪除拍腳註記，同理增加。",
+        "R4:student_a:9-4": "學生親自標記不用腳部拍攝且不得以文字同意代錄音授權，安全意識增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bb8e254270c7d46a03c1721ecf052317627ff1134d5dacab1dce30e3173d5a83",
+    "draftSha256": "1a46c442f4dbbd26f3d237c3bd492ac75d39811d12157202f4030362a1445413",
     "seedAssignmentVersion": 1
   }
 }

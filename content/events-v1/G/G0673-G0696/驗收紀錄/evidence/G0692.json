@@ -238,12 +238,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提供不含個資的順序卡並完成各組核對；學生轉述自身安排而未追問就醫者。",
+        "R2": "自願短談尚未約成；學生直接提出本人準備時間需求並拒絕代問就醫資訊。",
+        "R3": "導師未反嗆並按更新順序續課；學生告知同儕目前排序且停止追問病情。",
+        "R4": "學生提出兩個個人可用時段，其餘同儕各自表達意願；未改正式課務或取得全員同意。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-1": "學生清楚向同學說明更新順序的本人部分，溝通能力增加。",
+        "R1:student_a:12-4": "學生停止要求教師交代個別就醫原因，問責要求降低。",
+        "R1:teacher:3-1": "導師向各組主動核對同版順序資訊，增加有效溝通。",
+        "R2:student_a:3-1": "學生從帶眾人抱怨轉為具體表達本人準備需求，溝通增加。",
+        "R2:student_a:12-4": "學生不再要求教師解釋其他人的醫療原因，個案問責要求減少。",
+        "R2:teacher:3-1": "導師將學生代表式抱怨轉為本人需求交流，實際溝通增加。",
+        "R3:student_a:3-1": "學生親自轉述目前正確的報告順序，溝通增加。",
+        "R3:student_a:12-4": "他由要求解釋病情改為要求確認自身時間，問責程度降低。",
+        "R3:teacher:2-1": "導師克制當場爭勝而轉向辦理既定課務，本人怒意行動減弱。",
+        "R4:student_a:3-1": "學生由替大家答覆轉為明確說出自身可用時段，溝通增加。",
+        "R4:student_a:12-4": "他不再要求教師透露調序個案原因，轉為談可行時間，問責下降。",
+        "R4:teacher:3-1": "導師逐人確認自願時段而不蒐集家庭醫療資訊，溝通投入增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",

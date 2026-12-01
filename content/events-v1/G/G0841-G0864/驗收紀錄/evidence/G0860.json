@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "349306dac0d73cb5bb57467ff56df30211e0b67db84372d488b5e5a89b3ceab7",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "本班原抽背與必要支持維持，未新增全班默寫負擔。",
+        "R2": "教師完成有限自願單題問答安排，原正式學習與抽背標準不變。",
+        "R3": "教師結束非急門口面談，原學習與合法聯繫維持。",
+        "R4": "教師提出有限個案面談邀請，尚未約定或改變抽背。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "教師不因家長臨時要求便加碼，衝動下降。",
+        "R1:guardian_a:2-2": "家長仍因孩子成績波動而焦慮。",
+        "R1:guardian_a:5-3": "家長看到教師守住班級公平安排，敬重增加。",
+        "R1:guardian_a:12-1": "家長仍希望改變早自習方式，改變要求提高。",
+        "R2:teacher:1-2": "教師沒衝動加派默寫而先聽學生實際疑問，衝動下降。",
+        "R2:guardian_a:2-2": "家長仍對練習量不足焦慮。",
+        "R2:guardian_a:5-3": "教師保留原必要學習，家長敬重略增。",
+        "R2:guardian_a:12-1": "家長暫時不再要求加碼全班兩遍，改變要求下降。",
+        "R3:teacher:1-2": "教師不被現場施壓推動臨時加碼，衝動下降。",
+        "R3:guardian_a:2-2": "家長未得到即時改制，焦慮仍高。",
+        "R3:guardian_a:5-3": "家長覺得教師未繼續聽完，敬重稍降。",
+        "R3:guardian_a:12-1": "家長仍想改變早自習練習方式，改變要求提高。",
+        "R4:teacher:1-2": "教師先走正常親師流程，不衝動改全班練習，衝動下降。",
+        "R4:guardian_a:2-2": "家長仍擔心孩子成績而焦慮。",
+        "R4:guardian_a:5-3": "教師願按孩子實際問題討論，家長敬重增加。",
+        "R4:guardian_a:12-1": "家長暫停要求立刻改成天天默寫，改變要求下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "133c919d7ce90092f129e9dcc2793b77008688a4eb0c02342167f8bff1fde73e",
+    "draftSha256": "349306dac0d73cb5bb57467ff56df30211e0b67db84372d488b5e5a89b3ceab7",
     "seedAssignmentVersion": 1
   }
 }

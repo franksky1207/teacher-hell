@@ -165,12 +165,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願另寫平行結尾，原稿保留，共同展示未定。",
+        "R2": "教師取消本人長講；學生自行念出原句，展示未核准。",
+        "R3": "各作者意願尚未全部一致，原展示未定案。",
+        "R4": "額外公開展示已取消，學生保留自己原稿，未追加評分。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "教師實際提供不替人刪稿的替代完成途徑，自己完成作品的動機提升",
+        "R1:student_a:2-4": "學生又寫出第二種荒謬結尾，愉悅增加",
+        "R1:student_a:4-1": "學生自願完成另一個收尾，完成動機提升",
+        "R2:teacher:2-4": "教師聽見學生重新演出有趣收尾而感到愉悅",
+        "R2:student_a:2-4": "學生重新欣賞自己原句而再次發笑，愉悅提高",
+        "R2:student_a:12-4": "教師承認原先隨意刪稿且保留原句後，學生對此處置再追問的需求降低",
+        "R3:teacher:4-1": "教師實際改採個別作者確認的完成程序，完成動機有所強化",
+        "R3:student_a:9-1": "學生接受按原共同創作規範逐位詢問，規範接受度提高",
+        "R3:student_a:12-4": "學生見教師沒有再擅定展示後，當次追問說明的迫切程度下降",
+        "R4:teacher:2-4": "教師失去原先期待的全班作品展示，短暫愉悅減少",
+        "R4:student_a:2-4": "學生原期待全班看到胡鬧結尾，展示取消使愉悅略降",
+        "R4:student_a:12-4": "教師已更正與保留原稿，學生不再要求說明其原句去向"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b3e5d60d2b15cba1d68e0f27c066074282ea40d651f7cbb33d2290c1d8a9dee4",
+    "draftSha256": "820b2b636f233a3a79b2c58f0cefb9f949b8d701eef085928e329da957bc18fd",
     "seedAssignmentVersion": 1
   }
 }

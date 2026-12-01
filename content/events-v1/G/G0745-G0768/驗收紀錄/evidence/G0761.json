@@ -92,12 +92,76 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "7ff3ab306d74161e572d3e30d91de4a200ccefd8fdac068ff52a1a8134e67ea2",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "牌局未完成，雙方自願短聊；教師仍按原出發時點離開。",
+        "R2": "雙方自願進行限時教師明牌試局，原棄牌不復原，正式牌局勝負仍未結。",
+        "R3": "原局停止且未完，棄牌不復原；教師按原出發時間離開。",
+        "R4": "雙方自願完成一輪獨立短局，未更動前局未完事實，教師按時離開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師從臨別前的短聊得到真實愉悅。",
+        "R1:teacher_a:2-4": "同事放下對未完牌局的遺憾，因聊天重新享受相處。",
+        "R1:teacher_a:12-2": "同事得到明確原出發資訊後，不再反覆關注教師何時走。",
+        "R2:teacher:2-4": "教師實際享受自願明牌玩法，愉悅增加。",
+        "R2:teacher:11-2": "教師用掉部分可自用的出發前時間，時間餘裕下降。",
+        "R2:teacher_a:2-4": "同事在有限玩法裡重新感到有趣，愉悅增加。",
+        "R2:teacher_a:5-3": "同事見教師自願承擔不利條件且不反悔，對其守約更敬重。",
+        "R3:teacher:2-4": "教師失去完成有趣牌局的機會，當次愉悅略降。",
+        "R3:teacher:11-2": "教師按時離開並保有原安排的私人時間，時間餘裕提高。",
+        "R3:teacher_a:2-4": "同事沒能玩完期待的局面，愉悅下降。",
+        "R3:teacher_a:11-2": "同事依原時限停止玩牌，保留其可安排的休閒時間。",
+        "R4:teacher:2-4": "教師親身享受新短局，愉悅增加。",
+        "R4:teacher:11-2": "教師投入剩餘私人時間完成小局，時間餘裕下降。",
+        "R4:teacher_a:2-4": "同事從新的短局獲得實際樂趣。",
+        "R4:teacher_a:11-2": "同事自願用掉原可休閒時間完成新小局。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5e86f978ecafb2d4844422f5f05c58dedaa51bb21b2fa0179b151d92bea86b48",
+    "draftSha256": "7ff3ab306d74161e572d3e30d91de4a200ccefd8fdac068ff52a1a8134e67ea2",
     "seedAssignmentVersion": 1
   }
 }

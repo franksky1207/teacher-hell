@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "3510cb362ddee994af3825871f1c09c05d619e9a6367067aa4ef6bbe9ba9479c",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師自行購買私人鐘款並清楚告知不代他人選購；同事繼續自主比較。",
+        "R2": "店員完成一般功能介紹，同事自述選購條件，無代購或健康判定。",
+        "R3": "教師取得店家公開試用退換資訊，同事自行保留購買決定，未成交或保證可退。",
+        "R4": "教師完成公開規格比較，同事自行記錄型號，沒有試響或成交。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "教師主動說明自己的購買選擇不應套用在同事身上，傳達更明確。",
+        "R1:teacher_a:5-4": "同事見教師未拿私人睡眠困擾開玩笑，對其不滿略減。",
+        "R1:teacher_a:12-2": "同事不再持續注意教師是否又看自己出糗，關注減少。",
+        "R2:teacher:8-4": "教師把公開商品設定清楚轉述同事，資訊傳達增加。",
+        "R2:teacher_a:8-4": "同事主動說明自身所需功能，資訊傳達增加。",
+        "R2:teacher_a:5-4": "教師不再以聽錯鈴聲當笑話，同事原不滿減少。",
+        "R3:teacher:8-4": "教師主動清楚轉述店家公開退換限制，資訊傳達提高。",
+        "R3:teacher_a:8-4": "同事新向店員說明自身想試的條件，傳達主動增加。",
+        "R3:teacher_a:12-2": "同事不再追蹤教師購物去向而改專注自己需求，關注減少。",
+        "R4:teacher:8-4": "教師將公開規格差異主動說明給同事，資訊傳達增加。",
+        "R4:teacher_a:8-4": "同事向教師清楚說出真正需要的規格，傳達主動提高。",
+        "R4:teacher_a:5-4": "教師不嘲弄同事聽錯鈴聲，同事對教師的不滿略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0310bf073d8394eaf0b0fede9306d1355eabcdb24fc6b2356fa3b7ef39df1412",
+    "draftSha256": "3510cb362ddee994af3825871f1c09c05d619e9a6367067aa4ef6bbe9ba9479c",
     "seedAssignmentVersion": 1
   }
 }

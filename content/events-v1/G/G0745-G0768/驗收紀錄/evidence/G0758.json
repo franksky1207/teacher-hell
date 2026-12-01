@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "cf3c76cf570400670d2afcd2a13a1bc82fb288dea2555485acf54e26f5e49ebd",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成自有紙張技法例件，未使用或複製家長私人簽名。",
+        "R2": "父親自願了解試印條件，未印製、署名或要求孩子跟用。",
+        "R3": "孩子自選原學校材料，父親自行保留私人紙張，沒有新增材料使用授權。",
+        "R4": "私人原紙返還父親；未取得捐贈或複製同意，正常教學繼續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-4": "教師停止以成品換家長認可的衝動，降低對他人肯定的依賴。",
+        "R1:guardian_a:8-2": "父親見教師示例保留材料界線，對教法的專業質疑減少。",
+        "R1:guardian_a:4-4": "父親沒有再要求孩子立即稱讚其手藝，對認同的依賴下降。",
+        "R2:teacher:4-4": "教師不再以家長是否讚許決定教學安排，認同依賴下降。",
+        "R2:guardian_a:4-4": "父親聽見孩子尊重其自願選擇，較少需要孩子立即認可。",
+        "R2:guardian_a:8-2": "父親確認教師沒有強迫孩子使用署名紙，對其教法質疑降低。",
+        "R3:teacher:4-4": "教師尊重孩子的材料選擇而不追求家長稱讚，認同依賴下降。",
+        "R3:guardian_a:4-4": "父親接受孩子不使用私紙，對被肯定的依賴降低。",
+        "R3:guardian_a:11-4": "父親不再要求將這份私紙交班上用，當次資源提供意願下降。",
+        "R4:teacher:4-4": "教師不為取得家長好感而虛假接受材料，認同依賴下降。",
+        "R4:guardian_a:11-4": "父親收回原紙並暫停提供給學校的意願。",
+        "R4:guardian_a:4-4": "父親不再要求孩子當場肯定自己供料決定，認同依賴下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9d5d13817b0f1580f01d7e6ab5559935aa33a43827c76701c90ffd7a06cf0636",
+    "draftSha256": "cf3c76cf570400670d2afcd2a13a1bc82fb288dea2555485acf54e26f5e49ebd",
     "seedAssignmentVersion": 1
   }
 }

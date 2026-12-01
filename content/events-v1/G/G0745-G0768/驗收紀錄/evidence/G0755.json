@@ -92,12 +92,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "fcfb4a293c4097270a446909a8dae1967f9672089e3865d6933b43fcd34b5237",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生把退回設計改為不具指路用途的圖案練習，正式門牌不變。",
+        "R2": "學生自願指出教師自製練習一處鏡射錯誤；雙方未製作或更換正式標示。",
+        "R3": "學生收回原圖並自行標記修正方向，未公開張貼或更動正式門牌。",
+        "R4": "教師用既有中性圖完成有限翻面教學；學生補充方向差異，門口動線未受影響。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "教師把原本用於正式標示的翻面檢查方法轉用到練習例子。",
+        "R1:student_a:3-4": "學生實際將鏡射技巧改用於無班號圖案，應用增加。",
+        "R1:student_a:2-1": "學生看到作品仍可用於練習，落選怒意略減。",
+        "R2:teacher:3-4": "教師以自身姓名把鏡射判斷實際轉用於新練習題。",
+        "R2:student_a:3-4": "學生將翻面檢驗應用於教師的新稿，能力遷移增加。",
+        "R2:student_a:12-4": "學生得到可討論的技術問題後，暫停重複追問已說明的落選決策。",
+        "R3:teacher:3-4": "教師將標示檢核經驗轉為個別回饋的實際修正方法。",
+        "R3:student_a:3-4": "學生把新學的翻面檢驗用於原稿背面標記。",
+        "R3:student_a:10-2": "學生確認取得原圖後，不再反覆催教師返還或公告。",
+        "R4:teacher:3-4": "教師將門牌問題轉用為中性圖的翻面教學，方法遷移增加。",
+        "R4:student_a:3-4": "學生實際運用翻面檢驗解釋閱讀方向差異。",
+        "R4:student_a:2-1": "學生不再把原圖落選視為完全否定技巧，怒意稍減。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4bf521b37c5e9a0f734377f9d6b4663ef26fa9b112761b3fb3677a91e48719fe",
+    "draftSha256": "fcfb4a293c4097270a446909a8dae1967f9672089e3865d6933b43fcd34b5237",
     "seedAssignmentVersion": 1
   }
 }

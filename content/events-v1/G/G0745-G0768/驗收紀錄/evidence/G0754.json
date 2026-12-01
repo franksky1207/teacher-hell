@@ -93,12 +93,77 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "28b4bb9ea3474387133c683f72c35824df768bb281018949b617c482c8ec36ff",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生拒絕未成立的演員指派，只保留原已答應的有限剪接工作。",
+        "R2": "學生只提供原有合法可借道具資訊，沒有承擔新演出或代剪工作。",
+        "R3": "作者自願試作一小段字幕，尚未完成整部影片改作；學生不被指定演員。",
+        "R4": "教師提出有限協助邀請，尚未獲全員同意或收檔；學生自主整理原工作範圍。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "教師主動出面與拍攝同伴協調自願角色界線，社交主動提高。",
+        "R1:teacher:11-1": "教師新增追蹤原有限剪接分工的班務負擔。",
+        "R1:student_a:4-4": "學生不再因想得同儕認可而被迫接演，認同依賴降低。",
+        "R1:student_a:6-3": "學生親自向同伴提出不出演的立場，社交主動提高。",
+        "R2:teacher:6-3": "教師主動聯繫並釐清借物與勞務的差別。",
+        "R2:teacher:11-1": "教師新增核對道具用途及歸還的工作負擔。",
+        "R2:student_a:4-4": "學生不再靠全包工作換認可，認同依賴降低。",
+        "R2:student_a:11-1": "學生拒絕新增剪接與出演任務，原已過重的工作負荷減少。",
+        "R3:teacher:6-3": "教師主動向原作者提出可拒絕的替代呈現方式。",
+        "R3:teacher:11-1": "教師新增核對試作及原截止安排的工作。",
+        "R3:student_a:4-4": "學生不再用被喜歡的程度決定是否出演，認同依賴下降。",
+        "R3:student_a:6-3": "學生主動向作者討論可拒絕的字幕方案，社交主動增加。",
+        "R4:teacher:6-3": "教師主動開口協調有限剪接支援，社交主動增加。",
+        "R4:teacher:11-1": "教師因新增自身可投入支援的盤點而承擔工作負荷。",
+        "R4:student_a:4-4": "學生不再為求同儕認可答應全部工作，認同依賴下降。",
+        "R4:student_a:11-1": "學生主動釐清三組欠件與可拒絕範圍，過量任務負荷減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "76e6f9aabf943ef8ca393e7831244adff24f3b5fccd4193addb9c6c795750e51",
+    "draftSha256": "28b4bb9ea3474387133c683f72c35824df768bb281018949b617c482c8ec36ff",
     "seedAssignmentVersion": 1
   }
 }

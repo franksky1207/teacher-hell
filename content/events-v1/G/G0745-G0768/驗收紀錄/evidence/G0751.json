@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "0969a51c77fbbf7b599adefddb251f62a6a2954a40700124bbd1ebf32a232405",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生保留兩欄發音對照並自主補註，無公開展示或額外重抄。",
+        "R2": "學生自願私下說明兩欄用途；沒有公開發音或強制改寫。",
+        "R3": "學生自願私下教一句並糾正教師跟讀；沒有錄音、公開或宣稱已學會。",
+        "R4": "教師完成有限資料查核且明示無法判定部分；學生保留原欄未被要求公開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "教師多花時間閱讀並回饋雙欄原稿，疲勞小幅增加。",
+        "R1:student_a:3-4": "學生重新用已學填格法整理兩欄用途，技巧運用增加。",
+        "R1:student_a:5-4": "學生見教師接受原稿保留，對先前公開貶低的不滿降低。",
+        "R2:teacher:2-3": "教師實際用額外空檔作個別回饋，疲勞增加。",
+        "R2:student_a:3-4": "學生將雙欄資料方法轉為明確用途說明，應用程度增加。",
+        "R2:student_a:5-4": "教師坦承公開用語不當且守住私下範圍，學生不滿減少。",
+        "R3:teacher:3-4": "教師把原有模仿讀音的方法實際用於新的方言單句練習，遷移運用增加。",
+        "R3:student_a:3-4": "學生將對照經驗轉成教教師辨認語音差別，運用增加。",
+        "R3:student_a:5-4": "教師願意受糾正而未再貶低家用發音，學生不滿略減。",
+        "R4:teacher:2-3": "教師實際查核並區分可證與未定資料，增加工作疲勞。",
+        "R4:student_a:3-4": "學生將填格方法用於標記已查及待查的兩種資料。",
+        "R4:student_a:5-4": "教師不再以課本有無作武斷評語，學生原不滿降低。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "de9a88daea0fc1071ae96e80c8b2468292aaef70089e549a4ef226fd44ceeb35",
+    "draftSha256": "0969a51c77fbbf7b599adefddb251f62a6a2954a40700124bbd1ebf32a232405",
     "seedAssignmentVersion": 1
   }
 }

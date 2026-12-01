@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "1cd9983f460dbb80f319ddee64339b8ab91808fa11c91bc038b3182ddbb14291",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成有限播音交接，學生未補演，正式公告仍由原管道提供。",
+        "R2": "正式消息來源已廣播提示；學生收拾設備並協助指出公告位置。",
+        "R3": "播音按時結束，正式資訊由文字頁提供；學生自行規劃下次提示方式。",
+        "R4": "學生自願用剩餘時間補一句提醒，未超時；正式公告仍由文字頁提供。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "教師實際以簡短說明接續播音並指向正式資訊，表達運用提高。",
+        "R1:student_a:2-2": "學生失去自行收尾機會而更緊張失落，緊張程度略增。",
+        "R1:student_a:9-2": "學生依安排交還麥克風並結束本次工作，配合增加。",
+        "R2:teacher:3-1": "教師以明確而有限的口頭指引銜接文字資訊，表達能力運用增加。",
+        "R2:student_a:2-2": "學生知道不需硬背完公告後，上台緊張略減。",
+        "R2:student_a:9-2": "學生主動照既定工作將下一位引至資訊來源，配合度提高。",
+        "R3:teacher:2-2": "教師在按時結束並完成必要資訊交接後，當次緊張減少。",
+        "R3:student_a:2-2": "學生理解無需硬背完整公告，緊張下降。",
+        "R3:student_a:9-2": "學生依原工作將器材歸位並配合既定收尾。",
+        "R4:teacher:2-2": "教師在等待學生自願回答時實際承擔短暫救場壓力，緊張增加。",
+        "R4:student_a:2-2": "學生完成自選收尾後，上台緊張減少。",
+        "R4:student_a:3-1": "學生首次用自己選的話清楚說明正式公告的必要性，表達提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "704613ba90664b26bdb90520890593925e7120d9e25baf6ebdb70c98ba932f61",
+    "draftSha256": "1cd9983f460dbb80f319ddee64339b8ab91808fa11c91bc038b3182ddbb14291",
     "seedAssignmentVersion": 1
   }
 }

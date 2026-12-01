@@ -15,7 +15,7 @@
     "G03",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -309,25 +309,25 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "94ace80fc8d291eb455842c3859efe7dae1efd9b1cc5bfe3de087b6127f1e86b",
+      "checkedAt": "2026-12-01T05:05:21.048Z",
       "resultCausality": {
-        "R1": "群體離席號召已終止，學生改保留個人反映。",
+        "R1": "同學依規回座，學生收回離席便條；面對回座後的新嘀咕又出言反駁，教師仍接續個人反映而未放任群體出走。",
         "R2": "學生個別說明困擾，沒有擴大集體移動。",
         "R3": "提出校內資源詢問，尚未取得新場地。",
         "R4": "學生改以本人問題個別陳述，沒有蒐集他人名義。"
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G024",
           "values": [
-            -2,
-            0,
-            1,
-            -1
+            -1,
+            -1,
+            -1,
+            1
           ],
-          "key": "-2,0,1,-1"
+          "key": "-1,-1,-1,1"
         },
         "R2": {
           "stateProfileId": "G013",
@@ -350,19 +350,19 @@
           "key": "-2,0,-1,1"
         },
         "R4": {
-          "stateProfileId": "G027",
+          "stateProfileId": "G028",
           "values": [
             -1,
             0,
-            -2,
-            1
+            1,
+            -2
           ],
-          "key": "-1,0,-2,1"
+          "key": "-1,0,1,-2"
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:2-1": "教師見學生在已攔下群體離席後仍想帶人走，對反覆維持秩序新增些微惱怒。",
-        "R1:student_a:2-1": "學生對自己的困難仍無人能立即解決感到更不服氣，當下怒氣增加。",
+        "R1:teacher:2-1": "學生已收回離席號召，本次又對同儕輕忽作出帶火氣的回話，導師當場新增不耐怒意；不是把他已停下的號召虛構成再次帶人走。",
+        "R1:student_a:2-1": "同學在回座後又嘀咕其小題大作，學生新回嘴「你又沒整晚聽過」，本次被輕忽的怒氣加重；不把原開場的怒氣再計一次。",
         "R1:student_a:6-1": "學生自行收起號召便條，不再以集體離席帶動同學，群體影響下降。",
         "R2:teacher:2-1": "教師理解學生夜間施工困擾後，原本對他帶班走動的不耐煩下降。",
         "R2:student_a:2-1": "學生能單獨說明自己的困難，不再對全班大聲發作，當下怒氣稍減。",
@@ -372,10 +372,10 @@
         "R3:student_a:6-1": "學生不再號召同伴集體換休息處，本次群體影響降低。",
         "R4:teacher:2-1": "教師見學生不再要求代全班發言，原先因集體離席造成的怒氣下降。",
         "R4:student_a:2-1": "學生將陳述聚焦自身睡眠問題，情緒不再隨他人反應升高，怒氣稍減。",
-        "R4:student_a:6-1": "學生撕去未詢問同學的名字，不再召集他們聯名，本次群體帶動下降。"
+        "R4:student_a:6-1": "學生將原列別人名字的紙折起、不再用人數號召，改以自己的問題反映，當次群體帶動下降；正文沒有撕去名字，不虛構動作。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B30 24篇96R獨立完整核讀、集中修正及受影響R定向複核／2026-12-01"
     },
     "stage3": {
       "status": "not_started",
@@ -388,7 +388,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "470442392308e6c1e730464a221dc8d8a618f44be112116553987e181007fd99",
+    "draftSha256": "94ace80fc8d291eb455842c3859efe7dae1efd9b1cc5bfe3de087b6127f1e86b",
     "seedAssignmentVersion": 1
   }
 }

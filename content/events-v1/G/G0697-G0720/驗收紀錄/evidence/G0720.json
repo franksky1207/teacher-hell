@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -237,35 +237,35 @@
       ]
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "67361241681d633275fec044efe3b68cac150a818eec10c6c837c47cf54c8b8c",
+      "checkedAt": "2026-12-01T05:05:21.073Z",
       "resultCausality": {
         "R1": "學生尚未同意示範，先收妥印面並提醒尊重姓名。",
         "R2": "本次追加印製停止，原合法作品分別帶回。",
-        "R3": "學生在紙上自願畫教師姓名變體，未加印、未刻製外號章。",
+        "R3": "學生在教師自願提供姓名的紙旁添「怪」字，教師同意限該張收尾紙；未加印、刻新章或替未同意同學取外號。",
         "R4": "學生按本人意願完成有限本名試印，未增加互選外號。"
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G009",
+          "stateProfileId": "G028",
           "values": [
-            -2,
-            0,
             -1,
-            1
-          ],
-          "key": "-2,0,-1,1"
-        },
-        "R2": {
-          "stateProfileId": "G010",
-          "values": [
-            -2,
             0,
             1,
-            -1
+            -2
           ],
-          "key": "-2,0,1,-1"
+          "key": "-1,0,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
         },
         "R3": {
           "stateProfileId": "G029",
@@ -278,14 +278,14 @@
           "key": "-1,1,-2,0"
         },
         "R4": {
-          "stateProfileId": "G028",
+          "stateProfileId": "G010",
           "values": [
-            -1,
+            -2,
             0,
             1,
-            -2
+            -1
           ],
-          "key": "-1,0,1,-2"
+          "key": "-2,0,1,-1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -294,16 +294,16 @@
         "R1:student_a:11-4": "學生明確暫停原本願提供的額外紙墨試印，對本次提供材料的意願暫時減少；既有作品未被收走。",
         "R2:teacher:2-4": "教師看到學生失望，自己原先對趣味印章收尾的愉悅略降。",
         "R2:student_a:6-3": "學生主動提醒其他人各自取回合法姓名成品，新增社交溝通行動。",
-        "R2:student_a:12-1": "學生停止要求把原本各印本名改成互選外號，本次程序變更要求減弱。",
-        "R3:teacher:2-4": "教師親眼看自己名字變成滑稽字形而發笑，當下愉悅增加。",
+        "R3:teacher:2-4": "教師看到本人名字旁新添的「怪」字而實際笑出聲，當下愉悅增加；不是將學生紙上試寫算成已得到新印章。",
         "R3:student_a:6-3": "學生主動邀附近同學只在紙上挑選形容教師的字，不再找其他同學未同意的外號，社交主動性增加。",
-        "R3:student_a:12-1": "學生由要求改成互選同學外號，轉為只用教師自願提供的名字作紙上趣味收尾，程序變更要求下降。",
         "R4:teacher:2-4": "教師看學生逐一詢問並尊重拒絕者，對穩妥收尾感到些微愉快。",
         "R4:student_a:6-3": "學生主動逐位向未輪到者確認意願，社交主動性增加。",
-        "R4:student_a:12-1": "學生停止要求將原本人名試印改為互選外號，程序變更要求下降。"
+        "R4:student_a:12-1": "學生停止要求將原本人名試印改為互選外號，程序變更要求下降。",
+        "R2:student_a:2-4": "學生明確抱怨最有趣的互選未玩成，本次愉悅下降；停止印製是教師決定，不足推定學生已撤回程序異議。",
+        "R3:student_a:2-4": "學生見教師主動把自己名字交出作趣味收尾而笑，這個新笑點使本人愉悅增加；沒有宣稱他對原來所有改玩法要求都已消失。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B30 24篇96R獨立完整核讀、集中修正及受影響R定向複核／2026-12-01"
     },
     "stage3": {
       "status": "not_started",
@@ -316,7 +316,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ebad96924ae050f0cd630253e9c2f13a9132030254a7adef3266c83780eed450",
+    "draftSha256": "67361241681d633275fec044efe3b68cac150a818eec10c6c837c47cf54c8b8c",
     "seedAssignmentVersion": 1
   }
 }

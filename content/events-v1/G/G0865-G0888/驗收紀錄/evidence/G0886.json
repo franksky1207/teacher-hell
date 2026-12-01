@@ -93,12 +93,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "82815618ed6ca00152098b20ef310def50cad88f13d62a82097e9c6e2f6ae574",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師自行保管私文件，學生刪除未傳出的猜測訊息；未公開私人檔案或新增人事公告。",
+        "R2": "完成無識別虛構資訊辨認活動；學生自行更正箱子與離職的錯誤連結，未公開匿名帳號。",
+        "R3": "教師維持正常班務而未公開私人近況；學生發現匿名貼文缺乏具體來源，不再以紙箱當證據。",
+        "R4": "學生自願猜教師可公開物件，教師僅展示紙膠帶；學生更正紙箱並非人事證據，私文件未公開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-4": "教師不再急著靠公開私物證明自己並未離職，對形象認可的需求下降",
+        "R1:student_a:8-3": "學生明白箱子不足以支持匿名離職消息，對該謠言的相信下降",
+        "R1:student_a:12-2": "學生停止繼續盯教師私文件找人事蛛絲馬跡",
+        "R2:teacher:4-4": "教師選擇以通用辨認練習而非反覆證明個人去向回應，對形象認可需求減少",
+        "R2:student_a:8-3": "學生實際區分觀察與推測，對離職假消息的相信下降",
+        "R2:student_a:12-2": "學生不再把一般桌面整理當成需繼續監看的重大人事動態",
+        "R3:teacher:4-4": "教師面對學生仍質疑而想再解釋自己的專業形象，認可需求增加",
+        "R3:student_a:8-3": "學生自己發現匿名貼文無可查來源，對消息的信任下降",
+        "R3:student_a:12-2": "學生停止把一般收納動作當作持續監測教師去向的線索",
+        "R4:teacher:4-4": "教師以有限公開物件互動取代形象自證，對被認可的急迫下降",
+        "R4:student_a:8-3": "學生明言看見普通物件並非重大人事線索，對傳言的相信下降",
+        "R4:student_a:12-2": "學生停止以私物箱做後續人事猜測，關注程度減少"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ad10a4db1bf270953f35b8b81789d0c4643f702227c116974fc388e1f342ced6",
+    "draftSha256": "82815618ed6ca00152098b20ef310def50cad88f13d62a82097e9c6e2f6ae574",
     "seedAssignmentVersion": 1
   }
 }

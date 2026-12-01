@@ -92,12 +92,76 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "320e4e1c3544d5f30e4baf49321e3801d861982cb8d1c515a6acdbb8685e2f16",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師修正一處實際影響執行的文字；其他純措辭爭議未延長討論，未改變班規實質權益。",
+        "R2": "教師補充一個有限執行例示；科任願意帶回檢視但未承諾採用，原評量權責不變。",
+        "R3": "教師提出單一實務爭議的正式釐清；科任提供本科匿名例子，主管尚未裁定或改動規則。",
+        "R4": "教師完成兩個有限情境檢驗並確認一處需修正；科任自願參與，未取得全規則認可或擴大爭論。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "教師把討論限縮後仍完成必要文字核對，使用了部分原有時間餘裕。",
+        "R1:teacher_a:2-1": "同事看到實際誤導被修正，當場語氣與怒氣緩和。",
+        "R1:teacher_a:8-2": "同事確認真正有問題的句子已修正，對教師文字專業的質疑下降。",
+        "R1:teacher_a:9-2": "同事接受教師限縮核對範圍並配合完成實務修正，安排配合提高。",
+        "R2:teacher:11-2": "教師製作並核對新例示，實際占用原本可用時間。",
+        "R2:teacher_a:8-2": "同事認為例子能改善理解，對教師說明專業的疑慮稍降。",
+        "R2:teacher_a:9-2": "同事願意帶回檢視並依原流程回覆，對教師提出的有限安排配合提高。",
+        "R3:teacher:2-1": "同事質疑把文字問題送正式流程，教師感到被挑戰，怒氣上升。",
+        "R3:teacher:11-2": "教師須整理資料並追蹤主管回覆，使用原有時間餘裕。",
+        "R3:teacher_a:8-2": "科任仍認為原文可能影響本科作答，對教師專業說明的質疑維持並提高。",
+        "R3:teacher_a:9-2": "同事認為正式流程拖慢處理，對教師目前安排的配合意願下降。",
+        "R4:teacher:2-1": "同事指出原句確有缺漏，教師面對專業挑戰仍感不服，怒氣略升。",
+        "R4:teacher:11-2": "現場檢驗占用下課時間，原有時間餘裕減少。",
+        "R4:teacher_a:8-2": "教師願意依情境修正，科任對其專業文字的質疑下降。",
+        "R4:teacher_a:9-2": "科任願意共同檢驗而非單方面挑錯，配合程度提高。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f3aeba3351379ccb3a6c63f3e74e4983574c475fc422ee97460c0ed46dc35e72",
+    "draftSha256": "320e4e1c3544d5f30e4baf49321e3801d861982cb8d1c515a6acdbb8685e2f16",
     "seedAssignmentVersion": 1
   }
 }

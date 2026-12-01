@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,9 +166,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "5f92c3c0f2c61b27e65523aa54a4e13fc8ce842a3c1ad7feed47a991803ea911",
+      "checkedAt": "2026-12-01T06:29:31.821Z",
       "resultCausality": {
         "R1": "成人暫管失物，集中移交尚未完成，學生保留私人抽屜。",
         "R2": "教師只公開自身安全雜紙，學生私人用品未展示。",
@@ -187,34 +187,34 @@
           "key": "-2,1,-1,0"
         },
         "R2": {
-          "stateProfileId": "G029",
+          "stateProfileId": "G028",
           "values": [
             -1,
+            0,
             1,
-            -2,
-            0
+            -2
           ],
-          "key": "-1,1,-2,0"
+          "key": "-1,0,1,-2"
         },
         "R3": {
-          "stateProfileId": "G027",
+          "stateProfileId": "G005",
           "values": [
+            -2,
             -1,
             0,
-            -2,
             1
           ],
-          "key": "-1,0,-2,1"
+          "key": "-2,-1,0,1"
         },
         "R4": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G025",
           "values": [
-            -2,
-            0,
+            -1,
+            -1,
             1,
             -1
           ],
-          "key": "-2,0,1,-1"
+          "key": "-1,-1,1,-1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -235,8 +235,8 @@
         "R3:teacher:6-3": "導師新增主動向認領者解釋合法查證程序的本人社交行動，社交主動增加。",
         "R4:teacher:9-3": "導師新增本班失物認領範圍的班務註記並接回後續解說，班務參與增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B31 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -249,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "251ba4ea0de46292c875e5b481e0a51355fb23d52ebf0deb5c775d76ba19e6fc",
+    "draftSha256": "5f92c3c0f2c61b27e65523aa54a4e13fc8ce842a3c1ad7feed47a991803ea911",
     "seedAssignmentVersion": 1
   }
 }

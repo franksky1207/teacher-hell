@@ -15,7 +15,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,9 +166,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "f222ed9526346d405c38aa3892ad3df8d6f52a63755d0cf57700c37b2e6bcc5c",
+      "checkedAt": "2026-12-01T06:29:31.841Z",
       "resultCausality": {
         "R1": "雙方自願於乾燥平台完成有限卷旗；未走濕階或增加場地權限。",
         "R2": "短掛申請尚未核准；學生識別平台旁濕區並收回旗角。",
@@ -177,24 +177,24 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G031",
-          "values": [
-            -1,
-            1,
-            0,
-            -2
-          ],
-          "key": "-1,1,0,-2"
-        },
-        "R2": {
-          "stateProfileId": "G013",
+          "stateProfileId": "G006",
           "values": [
             -2,
-            1,
             -1,
+            1,
             0
           ],
-          "key": "-2,1,-1,0"
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
         },
         "R3": {
           "stateProfileId": "G009",
@@ -207,19 +207,18 @@
           "key": "-2,0,-1,1"
         },
         "R4": {
-          "stateProfileId": "G029",
+          "stateProfileId": "G024",
           "values": [
             -1,
-            1,
-            -2,
-            0
+            -1,
+            -1,
+            1
           ],
-          "key": "-1,1,-2,0"
+          "key": "-1,-1,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher:4-3": "教師不為證明自己能幹而強搶布旗，選擇與學生協作，自主決定更明確。",
-        "R1:student_a:4-3": "學生從堅持自己獨做轉為自願共同卷旗，控制全部工作方式的需求稍降。",
+        "R1:student_a:4-3": "學生由堅持獨自包辦改為自願分一端給導師，仍可選折法，對獨自掌控全程的需求稍降；不表示能力下降。",
         "R1:student_a:5-2": "學生能直接與導師談分工且得到尊重，對教師親近感增加。",
         "R2:teacher:9-4": "教師將原未注意的平台邊濕區標明並停止靠近，安全意識新增落實。",
         "R2:student_a:9-4": "學生新發現旗角可能拖向濕區，主動收回以防跌倒，安全意識提高。",
@@ -227,12 +226,13 @@
         "R3:teacher:9-4": "教師向適當承辦交代濕區動線而非讓學生留在現場，安全意識提高。",
         "R3:student_a:9-4": "學生主動提醒他人擦乾鞋底防滑，具體安全行動增加。",
         "R3:student_a:4-3": "學生不再必須抱旗等教師處置，自己決定回正常活動，自主性提高。",
-        "R4:teacher:4-3": "教師不再因主任在場而急著證明自己無需協助，選擇清楚主張有限分工，自主性提高。",
         "R4:student_a:5-2": "學生看到教師未以自己親近的玩笑取笑他，對導師親近感提高。",
-        "R4:student_a:10-1": "學生主動配合導師如實說明並提出正式交接詢問，對其決策的支持增加。"
+        "R4:student_a:10-1": "學生明確支持導師按安全要求分工、在平台交接的具體處理，再詢問交接事項；不以問問題自動視為支持。",
+        "R1:teacher:9-4": "導師卷旗前親自檢查坐位與旗尾避開濕區，安全意識增加；不將尊重學生自主算成本人自主需求。",
+        "R4:teacher:9-4": "導師向主任具體說明空手扶欄與平台交接的安全理由，本人安全意識增加，非把學生的自主性借給教師。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B31 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -245,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1ff51ef10d08147938d1ac1fda9a577ca1c454f264e7452eb03c5e62c92ddb1c",
+    "draftSha256": "f222ed9526346d405c38aa3892ad3df8d6f52a63755d0cf57700c37b2e6bcc5c",
     "seedAssignmentVersion": 1
   }
 }

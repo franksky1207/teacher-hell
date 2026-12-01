@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "47e1ec7711f2d5272f2c1ddca70df35f949e59587fd87b0353bb3eeffccf6e1f",
+      "checkedAt": "2026-12-01T06:29:31.846Z",
       "resultCausality": {
         "R1": "確認備份只可核實部分錯法，未偽造遺失順序；教師承擔誤移交接。",
         "R2": "本次額外共同討論停止；同事照原面談，資料保管與遺失紀錄維持。",
@@ -134,19 +134,18 @@
           "key": "-1,1,0,-2"
         },
         "R4": {
-          "stateProfileId": "G027",
+          "stateProfileId": "G005",
           "values": [
+            -2,
             -1,
             0,
-            -2,
             1
           ],
-          "key": "-1,0,-2,1"
+          "key": "-2,-1,0,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-1": "教師主動登記自己端走原盤造成的缺件，保留未能重建部分，責任感提高。",
-        "R1:teacher_a:10-3": "同事願從還原全盤改成只討論可確認的兩項，協商彈性提高。",
         "R1:teacher_a:2-3": "同事不再被迫重新排列整盤猜測順序，當次額外整理疲勞稍減。",
         "R2:teacher:1-1": "教師未因停止額外討論就放任原資料缺失，親自完成保管與遺失登記，責任承擔增加。",
         "R2:teacher_a:2-3": "同事不用再在必要面談前追加共同判讀，當次疲勞略降。",
@@ -156,10 +155,11 @@
         "R3:teacher_a:2-3": "同事額外口述後明確感到累而停止，當次疲勞增加，未要求再講。",
         "R4:teacher:2-3": "教師在原待改本子之外追加現存兩張共同判讀，當次疲勞微增。",
         "R4:teacher_a:1-1": "同事如實指出第二張證據不全，沒有為了補原盤虛構錯誤內容，責任感增加。",
-        "R4:teacher_a:10-3": "同事願把原還原整盤要求調整為兩張有限判讀，協商彈性增加。"
+        "R1:teacher_a:1-1": "同事將能確認的資料放好並接受不可偽造遺失順序，實際保全可供學生回饋的依據，責任感增加；不重算開場已同意縮到兩張的協商。",
+        "R4:teacher_a:2-3": "同事在原批閱與面談之外又逐張分析現存兩份，新增認知工作使疲勞略增，不重算開場的縮小協商。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B31 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b44e50b2da8ba7e6a40fbe076127605dab7b73523487407fc062978352842bfe",
+    "draftSha256": "47e1ec7711f2d5272f2c1ddca70df35f949e59587fd87b0353bb3eeffccf6e1f",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,35 +93,35 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "ce78d62be5d804a1a5b44a95d2130c7d28e68c959dc853fad325a68c4a586e20",
+      "checkedAt": "2026-12-01T06:29:31.826Z",
       "resultCausality": {
         "R1": "教師使用自有正確帽位圖；學生另記安全差異、未公開原肖像。",
-        "R2": "導師同意使用本人肖像但作者未接新作；車主提出安全帽位提醒。",
+        "R2": "導師同意使用本人肖像但作者未接新作；作者向同組補充正確帽位提醒。",
         "R3": "車主拒絕公開肖像；作者留個人筆記，未取得雙方展示授權。",
         "R4": "作者拒絕直接改原件，自行另畫無臉草稿；正式展示未核可。"
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G013",
+          "stateProfileId": "G024",
           "values": [
-            -2,
-            1,
             -1,
-            0
+            -1,
+            -1,
+            1
           ],
-          "key": "-2,1,-1,0"
+          "key": "-1,-1,-1,1"
         },
         "R2": {
-          "stateProfileId": "G029",
+          "stateProfileId": "G028",
           "values": [
             -1,
+            0,
             1,
-            -2,
-            0
+            -2
           ],
-          "key": "-1,1,-2,0"
+          "key": "-1,0,1,-2"
         },
         "R3": {
           "stateProfileId": "G027",
@@ -134,14 +134,14 @@
           "key": "-1,0,-2,1"
         },
         "R4": {
-          "stateProfileId": "G010",
+          "stateProfileId": "G005",
           "values": [
             -2,
+            -1,
             0,
-            1,
-            -1
+            1
           ],
-          "key": "-2,0,1,-1"
+          "key": "-2,-1,0,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -149,17 +149,17 @@
         "R1:student_a:8-4": "學生向同組新指出原畫與正確帽帶間的差異，訊息主動告知增加。",
         "R1:student_a:10-4": "學生主動與同組商量用不涉及車主肖像的圖核對，協調合作增加。",
         "R2:teacher:8-4": "教師向全組明確告知自己的肖像同意僅為可拒絕邀請，非已完成畫作，訊息表達增加。",
-        "R2:student_a:8-4": "學生新向同組轉達作者未接受下一張邀約，避免把玩笑當成指派，訊息傳達增加。",
-        "R2:student_a:9-4": "學生再次查覺新肖像也須保持正確帽位示意，不因換人便忽略安全限制。",
+        "R2:student_a:8-4": "畫者主動向同組說明換成教師肖像仍須遵守的帽位，新增明確告知，非借用車主台詞。",
+        "R2:student_a:9-4": "畫者以原漫畫重新核對帽沿高度，指出不能為露額頭推高，安全辨識增加；未借用A分支的通用圖。",
         "R3:teacher:8-4": "教師親自分別確認兩名權利人的意願，並清楚告知不得公開的範圍，資訊傳達增加。",
         "R3:student_a:8-4": "學生主動向同組說明不展示車主肖像的新限制，訊息告知增加。",
         "R3:student_a:10-4": "學生與同組重新商量安全說明要點而不強推原畫，協調合作增加。",
-        "R4:teacher:9-4": "教師維持不擅自剪改學生原件且改用非辨識的安全示意，安全判斷提高。",
         "R4:student_a:9-4": "學生主動將帽帶比例畫成無臉草稿，再次核對靜態安全位置，安全意識增強。",
-        "R4:student_a:10-4": "學生就自有新草稿與同組核對比例，具體合作增加，但未承諾公開。"
+        "R4:student_a:10-4": "學生就自有新草稿與同組核對比例，具體合作增加，但未承諾公開。",
+        "R4:teacher:8-4": "導師主動向同組告知新稿仍是試稿、不供展示，資訊傳達增加；不把著作權同意當校園安全意識。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B31 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3a157d561c909f208df858e6b69dd9c4ac17ce02c5a6f75d1caebe71fcd17a19",
+    "draftSha256": "ce78d62be5d804a1a5b44a95d2130c7d28e68c959dc853fad325a68c4a586e20",
     "seedAssignmentVersion": 1
   }
 }

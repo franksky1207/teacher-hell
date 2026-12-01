@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,9 +93,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "296d25e7ac8a1df547945290e0d589df7607308624d7a042fd29d9df1c6c2b40",
+      "checkedAt": "2026-12-01T06:29:31.845Z",
       "resultCausality": {
         "R1": "已向主管提出18份正式分工申請，尚無核准；導師新增截止日核對，同事提出告知條件。",
         "R2": "同事確認自願接十份，導師保留另外八份並完成交接；正式責任依原規。",
@@ -104,24 +104,24 @@
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G013",
+          "stateProfileId": "G027",
           "values": [
-            -2,
-            1,
             -1,
-            0
+            0,
+            -2,
+            1
           ],
-          "key": "-2,1,-1,0"
+          "key": "-1,0,-2,1"
         },
         "R2": {
-          "stateProfileId": "G030",
+          "stateProfileId": "G024",
           "values": [
             -1,
-            1,
             -1,
-            -1
+            -1,
+            1
           ],
-          "key": "-1,1,-1,-1"
+          "key": "-1,-1,-1,1"
         },
         "R3": {
           "stateProfileId": "G009",
@@ -134,20 +134,20 @@
           "key": "-2,0,-1,1"
         },
         "R4": {
-          "stateProfileId": "G027",
+          "stateProfileId": "G005",
           "values": [
+            -2,
             -1,
             0,
-            -2,
             1
           ],
-          "key": "-1,0,-2,1"
+          "key": "-2,-1,0,1"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:11-1": "教師親自新增十八份截止日及分工申請整理工作，本人工作負荷提高。",
-        "R1:teacher_a:12-4": "同事見原重複計數已更正且正式提出申請，不再重複追問那兩筆錯算，問責要求略減。",
-        "R1:teacher_a:10-3": "同事主動提出未來實際承接者需先被通知的新條件，協商意願提高。",
+        "R1:teacher_a:12-4": "同事看到新的正式分工申請有實際18份與期限可查，不再追究導師是否私下亂派；只就新安排提出先告知條件，非重算開場更正。",
+        "R1:teacher_a:10-3": "同事從只願接熟悉十份，改為可先提供份數核對的有限協助，調整合作內容，彈性增加。",
         "R2:teacher:11-1": "教師原本須自行完成十八份的工作中，正式確認十份有限協助後，當批本人負荷降低。",
         "R2:teacher_a:11-1": "同事自願增加實際十份批閱，原三班工作之外的本人負荷提高。",
         "R2:teacher_a:10-3": "同事主動將原本爭執的份數改成逐份交接核對方式，協商彈性增加。",
@@ -155,11 +155,11 @@
         "R3:teacher_a:12-4": "同事已獲完整十八份計數說明，不再持續要求釐清原二十的來源，問責要求減少。",
         "R3:teacher_a:10-3": "同事自願在正式答覆前協助辨認重交資料，協商意願增加但未代批。",
         "R4:teacher:11-1": "教師接回原來試圖委外的整批十八份並排定本人批閱，工作負荷提高。",
-        "R4:teacher_a:12-4": "同事確認不再被擅自簽作代閱者，停止追問自己被算入的原因，問責要求下降。",
+        "R4:teacher_a:12-4": "導師實際撤回代閱邀請並接回原稿後，同事不再追問接任範圍；不捏造他已被簽入名單。",
         "R4:teacher_a:10-3": "同事自願有限協助核對交回的十八份份數，不再要求代他處理其他批閱，協商彈性增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B31 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "344f07b73b2541ce0e87f9a76b2dfb1c319f5a488d35c0158d6caaf532a93552",
+    "draftSha256": "296d25e7ac8a1df547945290e0d589df7607308624d7a042fd29d9df1c6c2b40",
     "seedAssignmentVersion": 1
   }
 }

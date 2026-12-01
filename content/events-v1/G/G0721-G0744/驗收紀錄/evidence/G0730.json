@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,9 +166,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": null,
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "259a5895c04939807ff70d5fa6998e0fd378bd03f2fbd66d3ae10018830989c1",
+      "checkedAt": "2026-12-01T06:29:31.836Z",
       "resultCausality": {
         "R1": "教師只提供本人肖像速寫，原黑板畫未經同意更動；學生重新量出合法可用邊界。",
         "R2": "使用既有合法作品照片；學生核對照片範圍並完成有限板書整理。",
@@ -197,14 +197,14 @@
           "key": "-2,0,-1,1"
         },
         "R3": {
-          "stateProfileId": "G031",
+          "stateProfileId": "G024",
           "values": [
             -1,
-            1,
-            0,
-            -2
+            -1,
+            -1,
+            1
           ],
-          "key": "-1,1,0,-2"
+          "key": "-1,-1,-1,1"
         },
         "R4": {
           "stateProfileId": "G027",
@@ -219,7 +219,7 @@
       },
       "nonZeroDeltaReasons": {
         "R1:student_a:3-2": "學生重新比對必要板書與作者可用角度，判斷更準確。",
-        "R1:student_a:12-3": "學生不再堅持原半面全留，改為等待作者確認的有限區塊，決策變更要求降低。",
+        "R1:student_a:12-3": "畫者從要求保留指定一角改為若妨礙板書可不留，降低對導師空間決策的介入，不捏造原先要求整面或另一位作者。",
         "R2:teacher:9-3": "教師親自完成合法照片回饋與必要板書交接，班務參與提高。",
         "R2:student_a:3-2": "學生實際判斷照片與不應入鏡資料的界線，資訊辨識改善。",
         "R2:student_a:9-3": "美術股長主動完成本次黑板必要區塊整理，班務投入增加。",
@@ -231,8 +231,8 @@
         "R4:student_a:12-3": "學生撤回這回一定保留指定整塊黑板的要求，決策變更訴求下降。",
         "R1:teacher:3-2": "教師重新判斷速寫短段與必要板書區域的空間配置，做出新的具體判斷，判斷能力提高。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B31 全24篇96R獨立語意驗收（2026-12-01）"
     },
     "stage3": {
       "status": "not_started",
@@ -245,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "610178bc5ad15cb182ae9ab4b155a6c9a96f4bff2adf6a438fd896d88361b238",
+    "draftSha256": "259a5895c04939807ff70d5fa6998e0fd378bd03f2fbd66d3ae10018830989c1",
     "seedAssignmentVersion": 1
   }
 }

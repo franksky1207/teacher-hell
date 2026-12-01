@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,14 +93,14 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "4e7c90d5b5d67ae442caa1eeede3a17784eeface5c81997877e0dba28e1adf26",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "b64c6e2b0dafaf79ff2bb12e21d6c295c4521099033a96ba7eee86b6eae64730",
+      "checkedAt": "2026-12-01T16:16:07.050Z",
       "resultCausality": {
         "R1": "成人接起原合法交接，校內領取方案已確認，講義尚未交到病假生，學生不送件。",
         "R2": "家庭確認當日休息，必要補學留待健康可行；學生停止加傳筆記，無送件。",
         "R3": "學生自願指出自己傳送的舊內容，成人完成補充更正，未要求學生接管。",
-        "R4": "正確修正頁已整理；學生自願在校裝訂兩份後離校，成人接剩餘及交付。"
+        "R4": "正確修正頁已整理；學生自願在校裝訂兩份後離校，成人接續核對並通知家庭版本，尚未交付。"
       },
       "state58Combination": {
         "R1": {
@@ -134,14 +134,14 @@
           "key": "-2,1,-1,0"
         },
         "R4": {
-          "stateProfileId": "G004",
+          "stateProfileId": "G009",
           "values": [
             -2,
+            0,
             -1,
-            -1,
-            2
+            1
           ],
-          "key": "-2,-1,-1,2"
+          "key": "-2,0,-1,1"
         }
       },
       "nonZeroDeltaReasons": {
@@ -152,18 +152,18 @@
         "R2:teacher:1-3": "依家方當日休息需求調回可負擔的學習時點。",
         "R2:teacher:8-4": "教師主動用正式通道說清當日不用做與下一次接續。",
         "R2:student_a:8-4": "本人撤下原擬再傳的三張課堂筆記，減少當日額外資訊傳達。",
-        "R2:student_a:1-3": "得知對方需要休息，停問完成進度並免其回應。",
+        "R2:student_a:1-3": "在得知教師今天並未要求交作業後，想到不必讓病中的同學再應付追問，主動取消要問的題目並讓對方不用回訊。",
         "R3:teacher:8-4": "辨清舊筆記後親自向原範圍補傳更正，增加具體資訊工作。",
         "R3:teacher:1-3": "保留熱心同學可拒的範圍並接回剩餘更正，避免把差錯及壓力交給孩子。",
         "R3:student_a:11-3": "自願在校內花時間找出本人筆記的原題，提供實際線索。",
         "R3:student_a:8-4": "本人及時把錯格位置清楚提供導師，補足原更正所需資訊。",
-        "R4:teacher:8-4": "將更正內容親製成可辨識版本並整理至成人正式接續。",
+        "R4:teacher:8-4": "將修正頁逐本核對後，教師主動透過原通道告知家庭交付的正確版本。",
         "R4:teacher:1-3": "照顧學生離校時間，同時接回同學真正需要收到的資料。",
         "R4:student_a:11-3": "本人裝訂兩份並指出一張反頁，確實投入限定校內協助。",
-        "R4:student_a:1-3": "確認正反頁免病家再猜版本後，把後續留給成人，學習關心也能有界線。"
+        "R4:student_a:1-3": "學生替缺課同學辨出容易翻反的頁角，把可能妨礙閱讀的部分指出後才交回教師。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b38_independent_review"
     },
     "stage3": {
       "status": "not_started",
@@ -176,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4e7c90d5b5d67ae442caa1eeede3a17784eeface5c81997877e0dba28e1adf26",
+    "draftSha256": "b64c6e2b0dafaf79ff2bb12e21d6c295c4521099033a96ba7eee86b6eae64730",
     "seedAssignmentVersion": 1
   }
 }

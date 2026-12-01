@@ -15,7 +15,7 @@
     "G01",
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,35 +93,35 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "9d934b6d8f87a07b020ae7b68c7486e9a4f98005ecc7044d1460614f971fa292",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "4145a845b4a0aa0c062d8c319b84b7a8d9ebf00507243dd6fe86bcc51c51f86a",
+      "checkedAt": "2026-12-01T16:16:07.025Z",
       "resultCausality": {
         "R1": "師生自願完成一次假表公式教學，未交檔或處理真紀錄，學生準時回課。",
-        "R2": "完成離線假資料測試，查出空列誤計條件，未上線，正式資料仍按原方式核對。",
+        "R2": "完成離線假資料測試並查出空列誤計，未上線；學生另核自己權限內的紙本初登錄，成人照原方式複核。",
         "R3": "學生自願交一張無識別流程圖，教師試用個人提醒，未依賴學生追蹤或移轉系統。",
         "R4": "校方回覆既有教師端功能已查見，未新增權限或匯入；學生按原班務交初登錄。"
       },
       "state58Combination": {
         "R1": {
-          "stateProfileId": "G014",
+          "stateProfileId": "G012",
           "values": [
             -2,
             1,
-            0,
-            -1
+            -2,
+            1
           ],
-          "key": "-2,1,0,-1"
+          "key": "-2,1,-2,1"
         },
         "R2": {
-          "stateProfileId": "G013",
+          "stateProfileId": "G006",
           "values": [
             -2,
-            1,
             -1,
+            1,
             0
           ],
-          "key": "-2,1,-1,0"
+          "key": "-2,-1,1,0"
         },
         "R3": {
           "stateProfileId": "G024",
@@ -150,7 +150,7 @@
         "R1:student_a:3-4": "他把完整表拆成兩欄、用配對說明括號，當場學會把自己的操作變成可教的步驟。",
         "R2:teacher:3-4": "教師親手變更假資料驗出誤計條件，當場掌握一種核對方法。",
         "R2:student_a:3-4": "他提出第二筆反例並用假資料找到可改的條件，增進試算表除錯能力。",
-        "R2:student_a:9-3": "他辨明測試值不能算實際缺交，回到原初登錄範圍主動保住班務正確性。",
+        "R2:student_a:9-3": "發現空列誤計後自願重核本人原初登錄，不把空列當成未交，增加實際班務核對。",
         "R3:teacher:3-4": "從手繪步驟立即找出自己易漏時點並改用前置提醒。",
         "R3:student_a:12-2": "原經常觀察導師抄錄，這次主動止於交圖，明說不再沿桌邊看提醒。",
         "R3:student_a:5-2": "教師收下圖且接受其拒絕後續監看，學生願以熟悉口氣直說顧慮。",
@@ -158,8 +158,8 @@
         "R4:student_a:9-3": "確認分工後親自完成原初登錄，並辨明兩個不能填的欄位。",
         "R4:student_a:12-2": "得知教師有既有入口後主動留意下次是否真的少抄一張，對此項工作習慣關注增加。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b38_independent_review"
     },
     "stage3": {
       "status": "not_started",
@@ -172,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9d934b6d8f87a07b020ae7b68c7486e9a4f98005ecc7044d1460614f971fa292",
+    "draftSha256": "4145a845b4a0aa0c062d8c319b84b7a8d9ebf00507243dd6fe86bcc51c51f86a",
     "seedAssignmentVersion": 1
   }
 }

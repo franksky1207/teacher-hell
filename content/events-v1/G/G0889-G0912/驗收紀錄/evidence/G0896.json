@@ -14,7 +14,7 @@
   "plannedTags": [
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,9 +92,9 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "12a2d023b70c29df092a6fcadb1cef6e9008800897ee5eeadfef2d3acc5e6fbf",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "60cc878bd7c5c475d5c5f361d6c310e66eacd14adf689a7f709f333c0b356df1",
+      "checkedAt": "2026-12-01T16:16:07.028Z",
       "resultCausality": {
         "R1": "教師逐一處理缺件，一份補回；家長不代催，個別資訊未外流。",
         "R2": "僅提供一次去識別比例，未披原因或名單；回收進度按原節點處理。",
@@ -113,14 +113,14 @@
           "key": "-2,-1,1,0"
         },
         "R2": {
-          "stateProfileId": "G023",
+          "stateProfileId": "G024",
           "values": [
             -1,
             -1,
-            -2,
-            2
+            -1,
+            1
           ],
-          "key": "-1,-1,-2,2"
+          "key": "-1,-1,-1,1"
         },
         "R3": {
           "stateProfileId": "G047",
@@ -133,21 +133,21 @@
           "key": "1,-1,-2,0"
         },
         "R4": {
-          "stateProfileId": "G020",
+          "stateProfileId": "G044",
           "values": [
-            -1,
+            1,
             -2,
-            0,
-            1
+            -1,
+            0
           ],
-          "key": "-1,-2,0,1"
+          "key": "1,-2,-1,0"
         }
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-3": "為避免學生被猜身分，導師實際多花時間逐人核對並私下處理。",
         "R1:guardian_a:1-3": "理解由教師逐份確認的負擔後，明說自己不再多加群組催促。",
         "R1:guardian_a:10-2": "她得知個別提醒已發後，停止這次加問人數及另啟催辦。",
-        "R2:teacher:1-3": "即使遇到追問，仍照顧被猜測家庭而拒以比例推斷原因。",
+        "R2:teacher:1-3": "想到家庭接收通知的情況各異，主動阻止以比例揣測他們沒有看通知。",
         "R2:guardian_a:10-2": "收到比例便追加問下一次數字，追進度頻率增加。",
         "R2:guardian_a:5-4": "教師未接受額外更新要求後，她從笑著問轉為直接反詰並冷淡結束。",
         "R3:teacher:1-3": "聽到她怕被當成無理催促，刪去會刺傷人的回覆，僅保留必要溝通。",
@@ -155,10 +155,10 @@
         "R3:guardian_a:10-2": "對話結束後只確認期限，不再延伸追問收件量。",
         "R4:teacher:1-3": "考量家長也不必一直盯手機等變動，將必要資訊集中在明示時點。",
         "R4:guardian_a:10-2": "接受具體時點並實際等到該節點，不再追每張。",
-        "R4:guardian_a:2-4": "得到可記的日期後自行調整互動，以笑臉回覆並保持輕鬆接續。"
+        "R4:guardian_a:5-4": "接受改在正式時點接收資訊後，她仍直接回訊表示對本次收件節奏不滿，比開場的客套催問明白。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b38_independent_review"
     },
     "stage3": {
       "status": "not_started",
@@ -171,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "12a2d023b70c29df092a6fcadb1cef6e9008800897ee5eeadfef2d3acc5e6fbf",
+    "draftSha256": "60cc878bd7c5c475d5c5f361d6c310e66eacd14adf689a7f709f333c0b356df1",
     "seedAssignmentVersion": 1
   }
 }

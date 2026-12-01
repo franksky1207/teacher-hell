@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-passed",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -237,14 +237,14 @@
       "reviewer": "ChatGPT／指定三篇共同必要責任定向修正及實際語意核讀，修正者自審"
     },
     "stage2": {
-      "status": "in_progress",
-      "sourceVersion": "b6384e584d0e6ab541e57ea1d9c15be4a39ad5b144366456d79fee7a8698a211",
-      "checkedAt": null,
+      "status": "passed",
+      "sourceVersion": "8a68221bcef8d4a9be10535a5114d28fcad5a0d291ae7c274a71ed0f458e313c",
+      "checkedAt": "2026-12-01T16:16:07.012Z",
       "resultCausality": {
         "R1": "科任僅替本班調欄寬，導師當日照實送出三項進度，未替其他班處理。",
         "R2": "導師已送真實檢討表，主管收到四十七分鐘的填報紀錄，當日欄位未調整。科任向兩位同事撤回套文建議。",
         "R3": "主管准本班明早第一節前補齊，導師先報待補項，科任當晚取消自願代排的追加工作。",
-        "R4": "兩位同事使用空白版式，各自填報不同班級進度。科任補答排版問題，導師額外回覆填報問答。"
+        "R4": "兩位同事使用空白版式並回報可用，各自交件。科任補答排版問題，導師額外回覆填報問答。"
       },
       "state58Combination": {
         "R1": {
@@ -278,14 +278,14 @@
           "key": "1,-2,-1,0"
         },
         "R4": {
-          "stateProfileId": "G012",
+          "stateProfileId": "G013",
           "values": [
             -2,
             1,
-            -2,
-            1
+            -1,
+            0
           ],
-          "key": "-2,1,-2,1"
+          "key": "-2,1,-1,0"
         }
       },
       "nonZeroDeltaReasons": {
@@ -297,14 +297,14 @@
         "R2:teacher_a:6-1": "先前跟進他的兩位同事聽見他本人撤回建議，直接受他帶動改停套文。",
         "R3:teacher:2-3": "本晚不用核對待補項，提早離校坐下吃飯，疲勞略緩。",
         "R3:teacher_a:2-3": "今晚停止原本準備繼續的三份附件排版，減少額外疲勞。",
-        "R3:teacher_a:11-3": "他主動告知同事今晚不再接排版，當次額外投入收窄。",
-        "R4:teacher:6-1": "提出空版後有兩位同事跟進並依導師在群裡的回覆分開寫本班內容，教師在同事間的影響得到具體回應。",
+        "R3:teacher_a:11-3": "導師接回待補項後，科任取消原擬替導師排版的工作，也把另外兩份自願代排留待之後。",
+        "R4:teacher:6-1": "兩位同事採用導師提議的空版，分開依本班進度填報並回報版式可用。",
         "R4:teacher:2-3": "額外回覆群組問題占去原本喝咖啡稍歇的時間。",
         "R4:teacher_a:11-3": "除了交出可用空版，他又主動接手回答跨頁問題。",
-        "R4:teacher_a:6-1": "他親自示範跨頁修改，原先接連追問的同事隨即按他的說明自行填寫。"
+        "R4:teacher_a:6-1": "他加入群組解釋跨頁方式，兩位試用者得到可操作的做法後結束追問。"
       },
-      "semanticReviewed": false,
-      "reviewer": null
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b38_independent_review"
     },
     "stage3": {
       "status": "not_started",
@@ -317,7 +317,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b6384e584d0e6ab541e57ea1d9c15be4a39ad5b144366456d79fee7a8698a211",
+    "draftSha256": "8a68221bcef8d4a9be10535a5114d28fcad5a0d291ae7c274a71ed0f458e313c",
     "seedAssignmentVersion": 1
   }
 }

@@ -237,12 +237,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "只取得分類資訊，幹部改用客觀特徵記錄，沒有核准認領。",
+        "R2": "幹部完成中性編碼，物權爭議尚待核實。",
+        "R3": "幹部新增雙方特徵紀錄，失物仍由成人保管。",
+        "R4": "幹部完成交接，後續由成人查證。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "導師在分類不等於判主人的本次實際處置中產生本人對應碼的變化，須由獨立驗收重新確認方向及因果。",
+        "R1:student_a:3-3": "當事人於本結果中承辦目前只有中性分類清單，沒有可直接證明傘主的照片，新增本人3-3相關反應。",
+        "R1:student_a:9-3": "當事人依本次處置出現的具體選擇影響9-3，方向待獨立逐碼重判。",
+        "R2:teacher:3-3": "導師在花名到此為止的本次實際處置中產生本人對應碼的變化，須由獨立驗收重新確認方向及因果。",
+        "R2:student_a:3-3": "當事人於本結果中幹部嘴上說『小花比較好認』，還是拿筆逐把編成中性號碼，新增本人3-3相關反應。",
+        "R2:student_a:9-3": "當事人依本次處置出現的具體選擇影響9-3，方向待獨立逐碼重判。",
+        "R3:teacher:3-3": "導師在老師袖口的小花的本次實際處置中產生本人對應碼的變化，須由獨立驗收重新確認方向及因果。",
+        "R3:student_a:3-3": "當事人於本結果中你把貼紙挪到自己袖口，學生笑了一聲，才把兩個人說的傘骨差異逐字記下，新增本人3-3相關反應。",
+        "R3:student_a:9-3": "當事人依本次處置出現的具體選擇影響9-3，方向待獨立逐碼重判。",
+        "R4:teacher:3-3": "導師在貼標機終於休息的本次實際處置中產生本人對應碼的變化，須由獨立驗收重新確認方向及因果。",
+        "R4:student_a:3-3": "當事人於本結果中你接回後續認領，幹部交出編號、照片與未決爭議清單，新增本人3-3相關反應。",
+        "R4:student_a:9-3": "當事人依本次處置出現的具體選擇影響9-3，方向待獨立逐碼重判。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -255,7 +316,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f35604015e1955245dc9d2db23f96e15d567624ccd4403356eb0617b9621d80c",
+    "draftSha256": "0b576e7cc6a308251af54fa43d5dc9281b3eeb105bd4a21bb8278e2d33975351",
     "seedAssignmentVersion": 1
   }
 }

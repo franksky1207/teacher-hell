@@ -93,12 +93,74 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提出個人有限接任申請並附工作時段，未核准、排課或替同事答應。",
+        "R2": "教師交還未受託卷件並表明不代批；雙方正面爭執，正式派工未變。",
+        "R3": "同事自願列明既有工作時段；導師依實際資料轉交，未代其允諾任務。",
+        "R4": "教師提出規格限縮申請並準備差異清單；同事直接說明負荷，尚未核准調整。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師為本人有限接任新增正式課務時段整理與申請工作，當次負荷增加。",
+        "R1:teacher_a:2-1": "同事看見導師不再擅自推薦自己，對原誤述的惱怒略緩。",
+        "R1:teacher_a:6-4": "同事新明確表示若仍有派工必須由本人確認，不再只對主任客氣帶過，衝突迴避下降。",
+        "R2:teacher:2-1": "教師受原擅自推薦及卷件壓力刺激，當場怒氣增加。",
+        "R2:teacher:6-4": "教師直接表明不接受額外代批並要求在正式場合說明，衝突迴避下降。",
+        "R2:teacher_a:2-1": "同事因教師推回卷件的激烈口氣再次生氣，當下惱怒升高。",
+        "R2:teacher_a:6-4": "同事不再保持原先對主任的表面客氣，直接指出導師的誤述與推託，衝突迴避下降。",
+        "R3:teacher:6-4": "教師直接請當事人說明本人工作負荷且向窗口如實呈現，不再迴避原推薦造成的衝突。",
+        "R3:teacher_a:6-4": "同事自主向導師列出三段既有工作並要求不得視為可派空堂，衝突迴避下降。",
+        "R3:teacher_a:5-3": "同事看見導師願改正擅自薦人的做法，對其敢說真話的敬重略增。",
+        "R4:teacher:11-1": "教師為待核准的新工作另行整理必要與非必要內容，當次工作負荷增加。",
+        "R4:teacher_a:2-1": "同事見導師不再將自己空堂視為隨時可派工，原有惱怒稍降。",
+        "R4:teacher_a:6-4": "同事主動在主管面前清楚說明既定工作已排滿，不再迴避正面協商，衝突迴避降低。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6904ceae09dfa361dd86aba79c183af08ebb00caf348feeb4341630c6fac8e22",
+    "draftSha256": "ac106752f5a39369c5b5feb4e34b1bb016ffbb4db7139690c68cc06cf8cfc15f",
     "seedAssignmentVersion": 1
   }
 }

@@ -166,12 +166,73 @@
       "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "87f9ab6d5b9a16a44ff66e41acb3672ce9abd08c27005da79469fa76e918fc62",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "案件回原正式窗口核查，科任補列親見事實；未核准懲處或由導師私下背書。",
+        "R2": "導師在本人合法欄位記錄不同意見，科任準備補充其親見課堂紀錄；處分仍未核准。",
+        "R3": "案件依原規定送交有權者，尚待學生說明及必要查核；導師未對建議處分額外背書。",
+        "R4": "導師完成本人可核實事實確認，未核准處分；科任保存資料待原承辦續查。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "教師被同事把不背書視為不理解，當下煩躁增加",
+        "R1:teacher_a:5-1": "科任因未獲私人支持，對導師會站在自己這邊的信任暫降",
+        "R1:teacher_a:12-3": "科任停止以私人催章介入，改將案件交回正式程序",
+        "R2:teacher:2-1": "面對同事強迫立即贊成，教師怒氣升高並直接表明異議",
+        "R2:teacher_a:2-1": "科任見不同意見寫入正式欄位，當場怒氣更高",
+        "R2:teacher_a:5-1": "科任對導師會支持本次建議的信任下降",
+        "R3:teacher:2-1": "教師避免把同事催章直接變成爭執，當下怒氣稍緩",
+        "R3:teacher_a:12-3": "科任撤回要求導師替其加強懲處意見，介入他人判斷減少",
+        "R3:teacher_a:5-1": "科任見導師仍協助合法送審程序，對其公允配合的信任提高",
+        "R4:teacher:2-1": "教師把催促拆成清楚的事實確認責任後，怒氣略緩",
+        "R4:teacher_a:5-1": "科任看到導師沒有刪其親見事實，對公允處理的信任回升",
+        "R4:teacher_a:8-1": "科任理解導師區分事實與裁定的專業理由，對班級處置專業肯定提高"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "11d1f19bc42c3f80cc5a9deca89ac4ee6210b6da7e19cf1e6b401de0860b657d",
+    "draftSha256": "87f9ab6d5b9a16a44ff66e41acb3672ce9abd08c27005da79469fa76e918fc62",
     "seedAssignmentVersion": 1
   }
 }

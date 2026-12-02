@@ -15,7 +15,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "66f67ebfa751f674fc287c135f3f00ded8fbd484153ef53eaa054f14a331cb09",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出並被收件的備用卡借還管理申請，未正式核准登記；原異常刷卡仍待查明。",
+        "R2": "完成本人非敏感卡片盤點並依收回紀錄修正；異常刷卡使用人仍未知、門禁權限未變。",
+        "R3": "提出備用卡權限縮減請求並列明理由；未正式撤權、銷卡或認定異常使用人。",
+        "R4": "教師提出不揭個案的門禁資料解讀說明建議，設備組員尚未同意；原紀錄與必要調查維持。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師實際檢視本人備用卡可能造成的權限追溯風險，提高校園門禁安全意識。",
+        "R1:staff_a:8-2": "設備組員看到導師按制度處理卡片，而非私下要求掩蓋紀錄，對其專業作法的質疑稍緩。",
+        "R1:staff_a:9-4": "設備組員進一步分辨不同卡別的合法管理方式，增進門禁安全警覺。",
+        "R2:teacher:3-4": "教師學會核對舊卡繳回紀錄而非只憑記憶盤點，增進本人管理資訊的適應能力。",
+        "R2:staff_a:8-2": "設備組員見到導師願按證據修正清單，對其管理專業的疑慮稍緩。",
+        "R2:staff_a:3-4": "設備組員透過比對盤點與收回紀錄，增進本人系統資料核對的操作經驗。",
+        "R3:teacher:9-4": "教師辨識持有不必要卡片的風險並提出合規縮權要求，提高安全意識。",
+        "R3:staff_a:9-4": "設備組員核對卡片必要職務後才討論縮權，對門禁權限風險更審慎。",
+        "R3:staff_a:8-2": "設備組員看到導師主動處理可能多餘的權限，對其卡片管理專業質疑稍緩。",
+        "R4:teacher:9-4": "教師明確區分門禁卡號與實際操作者，增進本人對校園安全紀錄的判讀警覺。",
+        "R4:staff_a:8-2": "設備組員承認卡號不能單獨認定操作者，對導師的專業質疑稍緩。",
+        "R4:staff_a:3-4": "設備組員重新檢視卡號與使用者辨識的資料邏輯，對系統資料判讀更熟練。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ed1a7364a1287c43fdcf55ee9eb93104a9016aa8c3a90a6739005e7c96b20ef3",
+    "draftSha256": "66f67ebfa751f674fc287c135f3f00ded8fbd484153ef53eaa054f14a331cb09",
     "seedAssignmentVersion": 1
   }
 }

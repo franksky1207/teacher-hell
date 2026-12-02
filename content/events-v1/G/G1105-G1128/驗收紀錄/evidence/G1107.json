@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "5145b763c4b6d559651ad700294a8bfba6b26adaf7538c56b14559b26d39b309",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成去識別自願感受徵詢，家長補充適應情況；未改兩週輪換制度或揭露來信者。",
+        "R2": "完成孩子自願座位適應交流，未使其替家長站隊；家長要求尚存、班級程序未變。",
+        "R3": "教師提出額外班務說明邀請並收到家長問題，未實際召開或取得其他家長出席同意。",
+        "R4": "維持本輪既有座位程序，接收並區分個別需求與制度意見；未立即改制，家長保留原要求。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "教師實際把零散座位感受整理為不具名可比較的班務資訊，組織能力略增。",
+        "R1:parent_a:6-4": "家長在保護身分的條件下補充具體適應資料，稍微減少逃避溝通的行為。",
+        "R1:parent_a:12-1": "家長聽到學生不同感受後，不再要求立即改成整學期固定，程序修改要求略緩和。",
+        "R2:teacher:1-3": "教師實際讓學生在不受逼迫下表達與家長不同的適應感受，當次同理增加。",
+        "R2:parent_a:6-4": "家長同意孩子可以拒談或表達不同看法，較願意面對分歧。",
+        "R2:parent_a:12-1": "家長在聽聞不同需求後暫緩強調立即改制，程序變更要求稍降。",
+        "R3:teacher:3-1": "教師整理一般座位程序說明與可公開問題，提升本人班務安排的條理。",
+        "R3:parent_a:12-1": "家長願先以問題參與說明而非堅持直接改制，程序變更要求略緩。",
+        "R3:parent_a:6-4": "家長仍反覆要求隱匿來信，顯示面對公開分歧的迴避傾向略強。",
+        "R4:teacher:1-4": "教師明確守住必要個別調整與一般程序變更須分開處理的原則。",
+        "R4:parent_a:12-1": "家長對未立即改制仍表達不滿並保留要求，程序修改意願持續提高。",
+        "R4:parent_a:6-4": "家長直接表達自己認為未被聆聽的意見，而非完全迴避衝突，迴避傾向略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "59db42e4d69073b3f2178f1f84cbd7051d32bce8a7ec3335b4582d44ccd5ead8",
+    "draftSha256": "5145b763c4b6d559651ad700294a8bfba6b26adaf7538c56b14559b26d39b309",
     "seedAssignmentVersion": 1
   }
 }

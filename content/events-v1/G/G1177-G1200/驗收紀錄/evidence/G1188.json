@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "cab758e9d54794c157e4886521a47daa7890deacab881cb8d6674e8b9d2989fc",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成本人可核實的統計定義與缺漏說明，數值未改、未公開個資；對外呈現尚待決定，未代全校發言。 教師四態：核表耗精神；對外用途未定減熱忱；情緒持平；本人定義與署名範圍清楚使掌控略增。",
+        "R2": "明確拒絕被代署並完成本人界線草稿，未送聯名或代他人發言；真實資料義務維持，友情有距離。 教師四態：寫草稿與衝突耗精神；熱忱持平；友情拉開使情緒下降；取回本人表達範圍使掌控略增。",
+        "R3": "完成額外議程提出，窗口只確認收到、未排會議；各自意見分開，資料照實且未外露個資。 教師四態：準備議程耗精神；願意推動討論提升熱忱；仍要等待使情緒略降；結果未定掌控無淨變化。",
+        "R4": "拒絕額外聯名，必要真實資料已交；未改數值、未代好友撤意見，主管未給後續承諾，關係暫有隔閡。 教師四態：交表及衝突耗精神；少了好友並肩使熱忱下降；隔閡使情緒下降；明確拒額外聯名而完成本人工作使掌控增加。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -1,
+          -1,
+          -2,
+          2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "面對漂亮呈現要求仍將原值與缺漏註記並存，落實真實原則。",
+        "R1:teacher_a:1-4": "讀過定義後支持保留具體缺漏說明，將真實原則落到呈現。",
+        "R1:teacher_a:5-2": "放下猜測並主動坐近詢問導師的計算，親近小增。",
+        "R2:teacher:6-2": "不隨好友默認共同陣線，明確獨立表達範圍。",
+        "R2:teacher_a:5-2": "被當面指出不能代署後拉開座位、離開不再等候，親近降低。",
+        "R2:teacher_a:1-4": "接受表達須先徵本人同意的界線，不再用私交代作承諾。",
+        "R3:teacher:6-2": "在主管欲淡化及好友欲代言時仍按本人範圍提出議程。",
+        "R3:teacher_a:6-2": "不再以我們綁定導師，另寫自己的不同意見。",
+        "R3:teacher_a:5-2": "雙方刻意分開表達且保留歧見，當次熟稔親近稍降。",
+        "R4:teacher:6-2": "頂住好友質問仍不隨行聯名，按本人範圍工作。",
+        "R4:teacher_a:5-2": "拒絕後不再等導師同行，親近暫降。",
+        "R4:teacher_a:6-2": "停止拉旁人認同與代導師答話，轉為各自表達。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c53c15542230cae04e80e0d639001aceaa0f4ee2e08e4a6f757bb800ad58f212",
+    "draftSha256": "cab758e9d54794c157e4886521a47daa7890deacab881cb8d6674e8b9d2989fc",
     "seedAssignmentVersion": 1
   }
 }

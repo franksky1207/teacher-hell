@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,12 +165,53 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "9954c4ea6cd34f09c1b008b5c618b16feae8e833a7fca25b15daf07450fb53a1",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已問一般換貨條件與期限，未換貨、未取得差價；保留必要家用、包裝與憑證。 教師四態：詢問重算耗精神；未取得可行退差價稍挫熱忱；捨不得與不能回收現款使情緒下降；掌握條件且未提前花差價使掌控增加。",
+        "R2": "已保存包裝、核實期限並暫緩使用處分至明日工作後；付款及必要家用按現況保留，未退換。 教師四態：反覆查條件耗精神；私人休息被商品占住使熱忱下降；延後享受使情緒略降；期限與憑證有序使掌控增加。",
+        "R3": "已真實詢問退貨與現場核對方式，未獲退款承諾或退刷；包裝留存、必要付款照常。 教師四態：查詢與準備耗精神；熱忱無新增明顯變化；再跑一趟的難堪使情緒下降；取得確實處理入口使掌控略增。",
+        "R4": "核實私人可支配餘額足夠後保留商品，取消本人兩次未成立非必要消費意願；未減他人必要支出。 教師四態：逐項核算大耗精神；少了兩個期待使生活熱忱略減；留下喜愛外套使情緒增加；後續記帳與克制支出仍占心力使掌控略減。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -2,
+          2
+        ],
+        "R2": [
+          -1,
+          -2,
+          -1,
+          2
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          2,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "停止直接帶去換的急決定，先逐項核實條件。",
+        "R1:teacher:2-4": "發現差價未必可回收、摸袖仍捨不得，愉悅降低。",
+        "R2:teacher:1-2": "數次想立即試穿仍停住，保留翌日核實後決定。",
+        "R2:teacher:4-3": "延後使用仍反覆想依本人喜好穿出去，自主需求小增。",
+        "R3:teacher:1-2": "按查得條件準備現場核對，不憑急迫心情先認退款。",
+        "R3:teacher:2-4": "面對再次到櫃位的難堪與未退刷現實，當次愉悅下降。",
+        "R4:teacher:1-2": "留衣前逐項計算並刪除其他消費意願，減少隨手再刷的衝動。",
+        "R4:teacher:2-4": "實際留下喜歡且合身的外套，當次愉悅增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +224,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "976840e124469996f191ff752f469fdf815fbad16938302bb38a709cb014eea5",
+    "draftSha256": "9954c4ea6cd34f09c1b008b5c618b16feae8e833a7fca25b15daf07450fb53a1",
     "seedAssignmentVersion": 1
   }
 }

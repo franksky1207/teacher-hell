@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,75 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "90d3e096dc306ecd1cf3cf7b759d732caa930835c83ffb1228f31a30b0c09aa6",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師提出合作語氣溝通，職員直言盤點表延誤與本次事故具關聯且未退讓，不影響其依規定提報；導師承受批評並區分自身疏失與現場搶修程序。",
+        "R2": "導師提交通用設備入班說明建議但未獲主管立即採納排程，未增加強制搜查或預設學生違規；資訊職員認為徒增流程而未領情。",
+        "R3": "導師完成合法離線教學備案，確保斷網時能維持基礎教學但形式較單調；資訊職員重申備案不替代設備報修與管理責任，雙方緊張未解也未惡化。",
+        "R4": "導師提出學習權限內基礎檢查的請求，職員以安全與專責為由未當場指導亦未授與權限，僅稱須待報修清完再議；導師未自行操作設備。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "被當面頂回並重提盤點舊失，導師當下對抗與被指責的火氣略升。",
+        "R1:teacher:3-4": "在被嗆聲中仍分清盤點疏失與現場溝通界線，對行政協作磨合有所學習。",
+        "R1:staff_a:2-1": "認為導師還在計較語氣而沒先檢討舊帳，職員當下火氣再起。",
+        "R1:staff_a:5-4": "對導師的反感因這場不快對話而略微加深。",
+        "R2:teacher:3-4": "從本次斷網經驗轉為提出制度性預防建議，嘗試適應校內設備管理問題。",
+        "R2:staff_a:5-4": "覺得導師不先補齊舊表單卻去向主管提新建議，職員對導師的不滿增加。",
+        "R2:staff_a:10-4": "認為導師繞過自己直接找主管，與導師協調配合的意願降低。",
+        "R3:teacher:3-4": "從突發斷網經驗中迅速調整備課方式，建立可應對斷網的離線教學能力。",
+        "R3:staff_a:10-4": "見導師自己先做好停網應變而非只等資訊組救火，後續共事摩擦略減。",
+        "R3:staff_a:2-1": "發現導師務實準備備案而非抱怨資訊組慢，當下對導師的火氣消退一些。",
+        "R4:teacher:3-4": "主動尋求學習合規的基礎故障辨識，展現從事件中提升應變能力的意願。",
+        "R4:teacher:2-1": "放下被指責的火氣與好勝心，改以務實請教面對問題，對抗情緒下降。",
+        "R4:staff_a:2-1": "見導師態度軟化且尊重專業權限界線，職員原本的怒氣明顯緩和。",
+        "R4:staff_a:5-4": "對方願意主動補課並遵守專責規範，職員對導師的反感略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e3321497022513d3aa87d62e770e973b3486c529802e3307a4e0875e8ace13bf",
+    "draftSha256": "90d3e096dc306ecd1cf3cf7b759d732caa930835c83ffb1228f31a30b0c09aa6",
     "seedAssignmentVersion": 1
   }
 }

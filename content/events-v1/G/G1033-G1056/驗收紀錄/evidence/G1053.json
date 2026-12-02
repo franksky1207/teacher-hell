@@ -16,7 +16,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,70 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "379707f270cc04612f217d3c2c312d309e5dfabddfb4b7de8029e08a9b39aabe",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A（寫具體感謝送主管）：以可核實事實具名向總務主任說明職員先拆隱患之舉；主管僅簡覆收到，補條與銷分仍待後續。",
+        "R2": "B（邀談如何不一人扛）：職員婉拒深談並坦言總務僅兩人難以增援，僅口頭約定日後拆修在門口留紙條告知。",
+        "R3": "C（提供報修管道）：向學生提供公開報修分機與網路入口並維持成人巡查；學生對報修速度存疑，使用意願低。",
+        "R4": "D（班會談非個案例子）：以假設地磚鬆動討論修繕與破壞之別，未指責巡查人；部分學生理解，衛生股長仍掛心競賽分數。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:6-2": "看見導師沒有隨便敷衍過去，更願意堅持不走表面門面的現場處理態度。",
+        "R1:staff_a:8-1": "導師替自己具名澄清還寫感謝送主管，對導師帶班與處事的專業肯定提高。",
+        "R1:teacher:3-3": "迅速將可核實的現場協助事實整理成書面送交主管。",
+        "R2:staff_a:3-3": "與導師口頭約定日後拆修順手留紙條通知，微調現場執行細節。",
+        "R2:staff_a:8-1": "導師願意體諒總務人手不足而非一味責怪，對導師的專業肯定度提升。",
+        "R2:teacher:6-2": "不跟風推給公文往返，務實尋找跨處室能落地的小做法。",
+        "R3:staff_a:8-1": "得知導師在班上講明報修分工而未把錯推給總務，對導師專業更認可。",
+        "R3:staff_a:9-4": "知道班級有了明確危險通報入口，對校園防跌安全銜接更放心。",
+        "R3:teacher:9-4": "向學生講清通報不代拆與成人巡查責任，強化校園安全規範界線。",
+        "R4:staff_a:3-3": "聽聞導師在班會釐清拆除不等於破壞，後續現場排除危險更放得開。",
+        "R4:staff_a:9-4": "看到班級開始討論安全先於分數，對校園安全意識推廣更有信心。",
+        "R4:teacher:6-2": "不從眾只看整潔競賽分數，用非個案例子帶學生看真實安全。",
+        "R4:teacher:9-4": "帶全班辨識隱患拆除與公物損壞的區別，提升校園安全意識。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5d9d07d9074fc36b5a6fb3ed69c32e4a639882b85b1a7f4265dd1e9ca95cc033",
+    "draftSha256": "379707f270cc04612f217d3c2c312d309e5dfabddfb4b7de8029e08a9b39aabe",
     "seedAssignmentVersion": 1
   }
 }

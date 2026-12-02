@@ -16,7 +16,7 @@
     "G09",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,70 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "4ed9aec7aa6bef47f879213f0fb8be950f1b82ab75f042bde425afabd5f08ba3",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A（請提醒者讓出時間）：請提醒者退到門邊長椅並維持必要防詐查證與家長聯繫；當事同學不願當場多說，提醒者覺得被潑冷水。",
+        "R2": "B（提供公開防詐資訊）：提供已核實 165 宣導單且未取代必要查證；受騙同學未多言，提醒者對紙本效果存疑。",
+        "R3": "C（私下問如何發現）：完成不觸及私碼的三分鐘經驗交流；提醒者期待被表揚，導師提醒須顧及同儕隱私。",
+        "R4": "D（提班上求助約定）：班會討論遇疑點找成人的簡短約定並納入私密管道，重申不得強拉或碰手機，全班尚未拍板。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-2": "看見導師堅持把防詐查證與私下詢問分開，對資安處理的安全邊界多一層認識。",
+        "R1:student_a:9-1": "被要求退到門邊別搶答後自覺熱心被潑冷水，對導師當下處理規矩產生彆扭。",
+        "R1:teacher:3-4": "臨場將兩人空間隔開，應對同儕急於代答造成的溝通僵局。",
+        "R2:student_a:3-4": "翻閱核實過的 165 宣導單，對照補齊假獎金頁面的辨識步驟。",
+        "R2:student_a:4-2": "拿到正式查證入口資料，對財產安全保障更有依據。",
+        "R2:teacher:4-2": "確認校內提供的是已核實公開資訊而非原釣魚連結，守住資安把關。",
+        "R3:student_a:3-4": "向導師說明辨識假網址的實務經驗，加深自己的操作判斷。",
+        "R3:student_a:7-1": "分享家裡平常討論防詐的習慣，感受到家庭支持在關鍵時刻派上用場。",
+        "R3:teacher:3-4": "從學生口中掌握同儕近期容易點開的釣魚話術與操作細節。",
+        "R4:student_a:4-2": "聽見全班討論私密求助管道，理解安全通報也可兼顧同儕隱私。",
+        "R4:student_a:9-1": "雖被修正不能強拉同學，仍點頭接受不碰他人手機的班級規範。",
+        "R4:teacher:3-4": "依班上對隱私的顧慮即時調整求助做法，寫入可選管道。",
+        "R4:teacher:4-2": "明確區分「找成人查證」與「不得強拉翻手機」的安全規範界線。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3e9500b837f39da9e5128aae4b7cb1d8bc1fd93358ca667e15d0a0f951e0ff04",
+    "draftSha256": "4ed9aec7aa6bef47f879213f0fb8be950f1b82ab75f042bde425afabd5f08ba3",
     "seedAssignmentVersion": 1
   }
 }

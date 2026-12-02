@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,76 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c77e63a2c7442c6785a1a2dbea40d783587ecb9f70e63cd498a283511ed18bcc",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師具名提交通用捐物與選拔界線說明建議但未獲主管採納另發公告，未揭露家庭隱私；家長感到被影射而略帶委屈，班級選拔公平維持不變。",
+        "R2": "學生自願表達多元準備偏好並一度產生爭執，導師收斂意見並重申公開選拔規則不變，未追認捐書特例；家長贈書箱仍未完成接收。",
+        "R3": "家長婉拒提供書目並抱回整箱書籍，班級未受贈亦未建立必讀書單；選拔維持原有公開標準，親子與親師互動轉冷。",
+        "R4": "家長拒絕無條件捐贈並收回書箱，未進入校規受贈程序；導師明確承諾不影響該生正常參選權益，維持選拔公平。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "提案未被採用又被家長反過來質疑小題大作，導師原本的心情明顯變沉。",
+        "R1:teacher:4-1": "堅持把制度界線向體制反映，對維護教育公平目標的投入度略增。",
+        "R1:parent_a:2-4": "原本孩子得獎的亢奮喜悅被這場懷疑風波沖淡不少。",
+        "R1:parent_a:10-3": "覺得善意被制度化防範，家長對後續跟導師協商的彈性下降。",
+        "R2:teacher:4-1": "積極引導學生聚焦公開公平的準備方式，在班務推進上展現目標感。",
+        "R2:parent_a:4-1": "發現導師把準備方式交給全班討論且未採納自家那套書當基準，替孩子搶佔優勢的企圖受阻。",
+        "R2:parent_a:11-4": "因班上討論與自己預期不同，捐出該批書籍的意願跟著動搖。",
+        "R3:teacher:2-4": "好言提出折衷卻被家長冷淡抱箱離開，導師當下心情略顯低落。",
+        "R3:parent_a:11-4": "拒絕被降格成只給書單，家長乾脆把整箱實體資源收回自用。",
+        "R3:parent_a:10-3": "不接受導師的折衷方案，協商彈性明顯收縮。",
+        "R3:parent_a:2-4": "本來興致勃勃想分享榮耀卻無功而返，家長愉悅感下降。",
+        "R4:teacher:4-1": "清楚把受贈程序與競賽公平切開並履行承諾，展現穩健的專業操守。",
+        "R4:parent_a:10-3": "雖收回書籍，但在確認孩子參選權益不受影響後，接受各自按規則來的結果。",
+        "R4:parent_a:11-4": "取消對班級的物資捐贈，將資源留回自家使用。",
+        "R4:parent_a:4-1": "把書帶回家專心準備下個月的公開選拔，幫孩子爭取成績的動機不減反增。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ebc233ccc1bf8d8a0d14a4ef09973ff1a05bd78ac3a2581bc6c2f8ecee74ad69",
+    "draftSha256": "c77e63a2c7442c6785a1a2dbea40d783587ecb9f70e63cd498a283511ed18bcc",
     "seedAssignmentVersion": 1
   }
 }

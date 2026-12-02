@@ -15,7 +15,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,58 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "cd08b65874c80a135d64eefbdd47c5e30cb627aa033d1b9fdfb24f645c2ec4f3",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出成人教學協調邀請，未取代全班體力保證；學生疲勞與紀律分開處理，必要休息與停止強迫搬運維持。",
+        "R2": "完成自願匿名相處建議徵詢，未追查拒搬者；學生拒絕權明確，發起者情緒受挫。",
+        "R3": "提供合法公開自願服務資訊，未代為報名；學生收下資訊但仍想投入服務，教師須持續留意其負荷。",
+        "R4": "導師拒絕本人下次非必要服務邀約以保留休息，未決定學生自願權；額外合作減少，非自願搬運維持停止。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R2": [
+          -1,
+          0,
+          -2,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          0,
+          -2,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-3": "撐過第一節課後的疲憊並未因討論而消退，反而隨情緒鬆懈顯現。",
+        "R1:student_a:11-3": "見老師出面替全班向科任緩頰負荷問題，暫時收起再搶著出力的衝動。",
+        "R1:teacher:2-3": "處理突發課堂睡倒與安撫科任後，累積疲勞上升。",
+        "R1:teacher:8-4": "主動向科任說明緣由並發起成人教學銜接溝通。",
+        "R2:student_a:6-1": "看見同學匿名表達想拒絕的真實困擾，意識到自己的號召帶給大家壓力。",
+        "R2:student_a:8-4": "對自己在班群直接發急徵訊息的做法產生猶豫，主動發訊意願下降。",
+        "R2:teacher:6-1": "在班上引導建立不傷和氣的拒絕文化，對班級群體互動產生正向影響。",
+        "R3:student_a:2-3": "連日多頭忙碌加上今日事件，疲勞感持續累積。",
+        "R3:student_a:11-3": "看到有其他適齡校內服務管道，心裡又燃起下個月再投入服務的念頭。",
+        "R3:teacher:8-4": "主動整理並提供合法公開服務資訊給學生。",
+        "R4:student_a:6-1": "少了導師一起帶頭響應額外服務，原本一呼百應的熱血號召力略降。",
+        "R4:student_a:11-3": "見連導師都選擇保留休息不再硬扛，原本想繼續搶著投入服務的衝勁收斂了些。",
+        "R4:teacher:2-3": "果斷推掉後續非必要服務邀約，讓自己不必再透支體力硬撐。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +230,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "01c648bd420149ba6bf898bb85b8625d24621f17b8ef1625faa89070cb3d2fb0",
+    "draftSha256": "cd08b65874c80a135d64eefbdd47c5e30cb627aa033d1b9fdfb24f645c2ec4f3",
     "seedAssignmentVersion": 1
   }
 }

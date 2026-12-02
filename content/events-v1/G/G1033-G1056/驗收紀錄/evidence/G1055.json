@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,71 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "6a2c5538de80fcf10226baa45a1c74cbdb9ab98a71bdcc8ef57a71e96f9cc411",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A（向賽務查外班評讀）：詢問外班成人評讀支援遭以段考人力吃緊婉拒；教師守住利益迴避，代表產生方式未定。",
+        "R2": "B（邀意願者自願試讀）：舉行不計分、不作選拔的午休公開自願試讀，部分同學拒絕；教師駁回試讀等於入選的聯想。",
+        "R3": "C（課間只當聽眾不打分）：完成單獨有限試讀傾聽且未給比較評價或名額承諾；學生難掩失望，制度未改。",
+        "R4": "D（保留意願者抽籤）：維持合法公開抽籤方案並提供一般準備支持；幹部抱怨不平且失望，代表仍待抽籤產生。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-1": "眼看報名截止日逼近，仍急著想爭取憑實力出線的比賽機會。",
+        "R1:student_a:12-1": "聽到外班評讀無著，更焦急追問能不能改用其他班內程序。",
+        "R1:teacher:9-3": "主動向賽務尋求外班成人評讀支援以兼顧班際競賽公平。",
+        "R2:student_a:4-1": "在午休自願上台展現準備成果，想贏得代表資格的成就動機更明顯。",
+        "R2:student_a:9-3": "積極配合班內不計分的公開試讀交流活動。",
+        "R2:teacher:4-1": "願意投入午休觀察學生實務表現，嘗試兼顧準備度與公平。",
+        "R2:teacher:9-3": "在班內搭起不計分的公開試讀交流場域，處理班級代表推派爭議。",
+        "R3:student_a:5-2": "導師願意撥出課間單獨當聽眾，感覺自己受師長重視而更親近。",
+        "R3:student_a:12-1": "導師明確表態當聽眾不代表支持改制，要求立刻改辦海選的氣勢略降。",
+        "R3:teacher:4-1": "被學生對競賽的投入觸動，願意多花心思關注其準備過程。",
+        "R4:student_a:4-1": "努力寫稿卻得和隨意報名者一起抽籤碰運氣，爭取名次的衝勁受挫。",
+        "R4:student_a:5-2": "自覺與導師親近卻未獲採納改制，情感親近感略為降溫。",
+        "R4:teacher:4-1": "明知抽籤未必能替班上拿下最佳名次，主動放下對競賽成績的追求。",
+        "R4:teacher:9-3": "守住班級代表推派規則的穩定與程序公平。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8fe8766f88c426cd8836e70d86654eb3883cdf1f1bf739f99ee9e1d84b485426",
+    "draftSha256": "6a2c5538de80fcf10226baa45a1c74cbdb9ab98a71bdcc8ef57a71e96f9cc411",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,59 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c5bf5686c95c3bd8e387f9bd7acb3fd4655518322c744070c3b93846268a053b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出課間自願觀賞邀請，僅兩組同意短暫展示；正課與科任評量權維持，家長追問未消。",
+        "R2": "向年級提出跨科負荷協調建議，未替各科改量；同事反應保留，正課照常進行。",
+        "R3": "刪減導師額外重複練習並保留必要目標，重改本週教案；科任未保證高分，學生時間仍各別安排。",
+        "R4": "未增辦說明會，維持必要真實回覆；家長私訊續追問，科任仍感孤立。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-1": "見導師願意把課間時間留給學生作品而非要求停課自習，當場怒氣略降。",
+        "R1:teacher_a:8-2": "發現導師願意理解實作過程，對其只顧筆試排程的專業質疑略減。",
+        "R1:teacher_a:10-3": "在確認不干預評分後，願意協助詢問學生意願並撥出三分鐘展示。",
+        "R1:teacher:2-1": "回到座位仍見家長群組連番追問為何還做作品，心裡浮起煩躁火氣。",
+        "R1:teacher:6-2": "未順著考前刷題風氣要求副科讓路，維持不盲從借課慣例的立場。",
+        "R2:teacher_a:8-2": "見導師願推動跨科總量檢視而非單壓副科，對其專業排程疑慮略減。",
+        "R2:teacher_a:10-3": "願在後續年級協調中分享減量作法，展現協商彈性。",
+        "R2:teacher:6-2": "不隨私校考前默許借課的風氣，主動提出公開跨科檢視負荷。",
+        "R3:teacher_a:2-1": "見導師實際刪減額外重複練習而非只口頭敷衍，當場怒氣緩和。",
+        "R3:teacher_a:8-2": "見導師不再只顧筆試刷題而實質騰出時間，對其專業質疑下降。",
+        "R3:teacher:6-2": "頂住考前越刷越多的從眾壓力，主動刪減本人額外重複練習。",
+        "R4:teacher_a:8-2": "擔心導師只照常規回覆無法擋住家長壓力，對其處理考前排程疑慮略增。",
+        "R4:teacher_a:10-3": "見導師未另開說明會或跨科協調，覺得折衷空間有限而收緊彈性。",
+        "R4:teacher:2-1": "面對家長私訊持續追問要自習、不理會課程說明，心頭浮起壓抑火氣。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +158,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "40538175a861b2b4a6506a9d5da4b0df0157f8ce3333728d92a7186b8092d3e6",
+    "draftSha256": "c5bf5686c95c3bd8e387f9bd7acb3fd4655518322c744070c3b93846268a053b",
     "seedAssignmentVersion": 1
   }
 }

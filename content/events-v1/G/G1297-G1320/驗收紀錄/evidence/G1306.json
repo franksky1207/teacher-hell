@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,74 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師依已有紀錄完成有限文字補充，未補造分數或排名；家長接受底線卻仍為紀錄缺口感到焦慮。",
+        "R2": "導師維持原評語資料與一致標準，保留自身課間工作時間；家長自認未獲充分回應，預告將向教務處反映。",
+        "R3": "導師耗用二十分鐘完成原評語細部解讀，未創設量化排名；家長焦慮略緩並停止逼問，但仍掛心升學呈現方式。",
+        "R4": "導師提供全班自願依原評語重講練習且未回改原評量；該生未參加，僅三名學生自願接受口頭指導。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:2-2": "看見補充筆記仍有兩個未記錄的時間點，擔心校外顧問無法評估貢獻比重而持續焦慮。",
+        "R1:parent_a:3-1": "讀完具體片段後能理性圈出紀錄缺口並討論比重，溝通聚焦於具體證據而非籠統逼問。",
+        "R1:parent_a:12-4": "見導師坦白說明紀錄範圍並守住不補分底線，停止強求事後補列排名。",
+        "R1:teacher:3-1": "以既有課堂筆記提供有限文字補充並誠實說明紀錄限制，展現專業溝通界線。",
+        "R2:parent_a:2-2": "認為只拿到簡短制式說明無法向校外顧問交代，對孩子升學落點的焦慮明顯升高。",
+        "R2:parent_a:12-4": "不滿意未獲額外長談，離去前預告將寫信向教務處詢問評量標準，外部問責強度上升。",
+        "R2:teacher:2-2": "雖保住課間時間，但面對家長揚言向教務處反映，對後續行政說明壓力感到些許擔憂。",
+        "R3:parent_a:2-2": "聽完二十分鐘逐項拆解後掌握了孩子在台風與協調上的實際表現，升學焦慮稍有緩和。",
+        "R3:parent_a:12-4": "獲得充分解讀並記下回家與孩子溝通的重點後，停止逼問為何沒有全班名次。",
+        "R3:teacher:3-1": "完整將原質性評語逐條轉譯為家長聽得懂的具體表現細節，溝通熟練度提升。",
+        "R4:parent_a:2-2": "得知重講不計分也不改原評量後仍只掛念沒有落點可交差，升學焦慮持續存在。",
+        "R4:parent_a:12-4": "見導師願意額外指導卻堅守不回改評量原則，未再繼續質問。",
+        "R4:teacher:2-2": "看到三名學生自願上台練習並獲得實質口頭建議，放下對家長是否買單的焦慮，專注於評語本身的教學價值。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +246,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c6fed773cb04e420e5b3216352849dcfb28820850b73ce57a0e4ac8e3f532c11",
+    "draftSha256": "ea9684c9b7f6edae41659b516f530819bf0dc0cd36ceab80e4329da4a79d7d8c",
     "seedAssignmentVersion": 1
   }
 }

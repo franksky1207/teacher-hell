@@ -16,7 +16,7 @@
     "G02",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,54 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師帶回不點名的學生搬桌不便意見，科任同意停搬卻因擔心被負評而緊繃戒備。",
+        "R2": "雙方互看十分鐘課堂後對上「長講解段斜坐容易分心」的原因，同事不再躲避眼神。",
+        "R3": "協議維持併桌只調座向，科任不再私下叫搬桌，但私下仍質疑書寫空間擠迫。",
+        "R4": "導師改寫不搬桌教案請科任紅筆批改，雙方從暗中角力轉為當面具體爭論，教室不再莫名排回單排。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [-1, -1, -1, 1]
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [-2, 2, -1, -1]
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [0, -1, -2, 1]
+        },
+        "R4": {
+          "stateProfileId": "G015",
+          "values": [-2, 1, 1, -2]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "未迴避問題而帶著實際回饋與同事直面溝通。",
+        "R1:teacher_a:6-4": "擔心成為學生抱怨對象而更加緊繃防備。",
+        "R1:teacher_a:8-2": "看見學生反映搬桌撞倒水壺的困擾，對自身做法略作修正。",
+        "R1:teacher_a:9-1": "認同不能再讓走道與秩序混亂。",
+        "R1:teacher_a:12-3": "停止單方介入要求學生搬桌。",
+        "R2:teacher:6-4": "主動邀請互看課堂，徹底走出迴避模式。",
+        "R2:teacher_a:6-4": "不再躲著偷偷搬桌，願意直面講出具體教學困難。",
+        "R2:teacher_a:8-2": "看見分組課運作邏輯，降低對併桌的籠統負評。",
+        "R2:teacher_a:12-3": "同意先共同尋找解法而不再擅自要求改排。",
+        "R3:teacher:6-4": "主動約談並提出折衷方案。",
+        "R3:teacher_a:8-2": "試行後認為書寫空間擠迫，對併桌的質疑不減反增。",
+        "R3:teacher_a:9-1": "遵守導師協調維持教室整體動線秩序。",
+        "R3:teacher_a:12-3": "停止私自介入變更桌型。",
+        "R4:teacher:6-4": "坦誠害怕被嫌並主動把教案攤出來給同事批。",
+        "R4:teacher_a:6-4": "從不敢當面講變成願意直接在桌前爭論十分鐘。",
+        "R4:teacher_a:8-2": "具體寫出對現有分組活動的專業質疑。",
+        "R4:teacher_a:12-3": "停止用叫學生搬桌的方式消極干預。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +154,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7b06e9db027c830b7a1c8e2fce8ccd27b31122d92af0137caddce41065f59484",
+    "draftSha256": "13fdf3017a9a7c6fe61dad4a1d31c4f1f9c5aba25e632c12b4f11c576f6b4640",
     "seedAssignmentVersion": 1
   }
 }

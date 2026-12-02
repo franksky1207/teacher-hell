@@ -16,7 +16,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,73 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師徵得家長同意後查詢正式補助資格與期限並據實回覆，未承諾必得名額；家長解除扣分疑慮但仍猶豫是否申請。",
+        "R2": "導師查詢並提供已公布之下一梯場次與費用資訊，未承諾未來補助或降價；家長暫緩焦慮，孩子對延後測驗略顯失落。",
+        "R3": "導師完成澄清後停止本次額外推介且未向家長洩漏孩子私下詢問；家長卸下費用焦慮，保留家庭與學生日後自主詢問空間。",
+        "R4": "導師依校內規範探詢私人代繳可行性並徵詢家庭意願，最終因公平顧慮與家長婉拒而未付款；雙方皆意識到界線分寸的壓力。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:2-2": "獲得不影響校內成績的明確保證與補助查詢回覆，焦慮略減。",
+        "R1:parent_a:9-1": "見導師依正式門檻與期限據實回覆、不輕易承諾，對學校規範更信任。",
+        "R1:teacher:2-2": "夾在幫孩子找機會與怕讓家長為難之間，仍掛心等待家庭決定。",
+        "R2:parent_a:2-2": "得知可延至下一梯次提早規劃預算且不扣分，當下焦慮下降。",
+        "R2:parent_a:12-2": "更留意班群與下一梯正式報名公告時程，持續追蹤相關訊息。",
+        "R2:teacher:2-2": "看見孩子對錯過本梯的失落卻無法代為決定，內心仍有一絲掛慮。",
+        "R3:parent_a:2-2": "徹底確認不報名不吃虧且未受追加推介壓力，焦慮大幅緩解。",
+        "R3:parent_a:9-1": "認同學校規矩透明且不會變相強迫自費，對規範更放心。",
+        "R3:teacher:2-2": "明知孩子有興趣卻守住不擅洩私談界線，心頭留下一份無奈掛念。",
+        "R4:parent_a:9-1": "即使家計吃緊仍守住不收教師私款的分際，重視學校制度規範。",
+        "R4:parent_a:2-2": "雖感激好意卻因擔心欠人情與被特殊看待而產生新的不安。",
+        "R4:teacher:2-2": "面對家長婉拒與校內公平觀感提醒，懊惱自己一時心軟讓界線尷尬。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3cb6981f9eb3d76eaecc353c5dbf2f3dc1eba76af9996354756170113a176982",
+    "draftSha256": "bb18333459d4bcaf6279ef8f979f120d3c827a24bc2e5a00b32f92ecbc5f43fc",
     "seedAssignmentVersion": 1
   }
 }

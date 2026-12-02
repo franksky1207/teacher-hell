@@ -16,7 +16,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,57 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師設定鬧鐘切出午休進班看水壺，職員深感敬重；翌日廠商改期未停水，導師白忙一趟。",
+        "R2": "導師核實並帶班認路別棟飲水點，職員補充資訊並敬重其務實；翌日停水時替代點仍大排長龍。",
+        "R3": "導師嚴守正式公告才提醒的原則，資訊無誤但通知太晚，多數學生未及先裝水。",
+        "R4": "導師提前口頭說明未定停水，雖降低缺水風險卻遭學生轉述失真，晚間耗時向家長群澄清。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [-2, 1, -1, 0]
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [-2, 0, -1, 1]
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [0, -1, -2, 1]
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [-2, 0, 1, -1]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "為防範缺水預先切出私人午休時間進班查看。",
+        "R1:teacher:8-4": "未提前向班上發布尚未確認的停水消息。",
+        "R1:staff_a:4-2": "得知導師親自兜底，對飲水風險的擔憂下降。",
+        "R1:staff_a:5-3": "見導師設鬧鐘細心投入更感敬重。",
+        "R1:staff_a:10-1": "更願意配合班級維護與備用供水協助。",
+        "R2:teacher:4-2": "預先確認並帶班走訪替代飲水動線。",
+        "R2:teacher:8-4": "主動向全班傳達並演練替代飲水方案。",
+        "R2:staff_a:5-3": "肯定導師親自帶班認路的務實態度。",
+        "R2:staff_a:8-4": "現場主動補充各台飲水機出水量資訊。",
+        "R2:staff_a:10-1": "在走廊主動提供協助支援。",
+        "R3:teacher:4-2": "未提前預作裝水準備導致臨場補水不及。",
+        "R3:teacher:8-4": "選擇不傳達未定預警，嚴格延後至正式公告。",
+        "R3:staff_a:4-2": "見學生果然來不及裝水，對飲水防護更感憂心。",
+        "R3:staff_a:8-4": "見導師謹慎態度，對私下提前通報轉趨保守。",
+        "R3:staff_a:10-1": "覺得善意提醒未獲採納，配合熱度略降。",
+        "R4:teacher:4-2": "提前讓學生裝水降低了停水當下的缺水風險。",
+        "R4:teacher:8-4": "主動將未定資訊提前傳達給班級。",
+        "R4:staff_a:4-2": "班上水壺已先裝滿，對飲水安全的擔心降低。",
+        "R4:staff_a:5-3": "見導師主動承擔家長解釋負荷更敬重。",
+        "R4:staff_a:8-4": "因轉述風波而對私下提前透漏消息更猶豫。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +157,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "76a5718e081b63e258dcb29f241303b4f99f6bc90594b9ec5341a7ce4a7a5909",
+    "draftSha256": "0b62a5dcab22e804cbc041840efb42e2423b8755103e2d4fa3a3f8453bc046f1",
     "seedAssignmentVersion": 1
   }
 }

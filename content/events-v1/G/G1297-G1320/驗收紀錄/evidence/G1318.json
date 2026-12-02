@@ -16,7 +16,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,74 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方在導師陪同下完成短段合作談話，確認未來換班須書面或正式報備的原則；同儕關係未完全修復但停止推諉。",
+        "R2": "衛生股長依程序送出短期班務減量申請待審，未以失誤作為退職處罰；導師須另行協調過渡期間的資收接手安排。",
+        "R3": "輪值異動確認集中由導師接收並完成公告施行，衛生股長免除轉傳中介責任，導師日常登記與核對負擔增加。",
+        "R4": "導師徵得同意後與科展指導教師協調撞期並爭取到初稿分段繳交，未代為保證延期亦維持必要班務責任；學生心懷感謝仍感尷尬。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "與代班同學釐清傳話落差且未獨自吞下責難，焦慮略減。",
+        "R1:student_a:12-3": "雙方建立往後須書面或正式報備的共識，不再私下口頭更動輪值。",
+        "R1:teacher:11-1": "導師額外撥出午休時間主持三方短段協調，工作負荷增加。",
+        "R2:student_a:11-1": "依程序送出短期班務減量申請，預期可騰出時間應付科展。",
+        "R2:student_a:9-3": "擔心被同學誤會出包就退縮，對幹部角色與班級歸屬感有所動搖。",
+        "R2:teacher:11-1": "導師須協助跑減量程序並另行協調過渡期間的資收接手，負荷增加。",
+        "R3:student_a:11-1": "卸下替同學轉傳換班的中介責任，班務負荷明顯減輕。",
+        "R3:student_a:2-2": "不再擔心他人私下爽約算在自己頭上，焦慮緩解。",
+        "R3:student_a:12-3": "換班確認集中回導師登記，股長不再私自或代為異動輪值。",
+        "R3:teacher:11-1": "導師直接承接全班換班便條登記與核對，日常管理負荷明顯上升。",
+        "R4:student_a:2-2": "科展指導教師同意初稿分段繳交，燃眉之急稍緩、焦慮略減。",
+        "R4:student_a:9-3": "見導師願意出面協調撞期而非責怪，對班級與師長的歸屬安全感回升。",
+        "R4:teacher:11-1": "導師額外花費課間時間跨科協調撞期，工作負荷微增。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +247,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6be0b5c45ea5d129dcaf59260078fd5659c033366718dcdb51dbc0280367bff9",
+    "draftSha256": "2f4fbf6954d4f3b798d9a28f777394e6d1f268e8a120b6be67160f904b5e5163",
     "seedAssignmentVersion": 1
   }
 }

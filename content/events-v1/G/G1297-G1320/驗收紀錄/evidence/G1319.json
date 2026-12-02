@@ -16,7 +16,7 @@
     "G09",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,77 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師於班會以一般虛構情境主持同儕價值討論且未揭露當事人；通報學生感到被支持但對同儕眼神仍有顧忌，班級風氣尚未立即扭轉。",
+        "R2": "導師陪同向權責單位確認可採不具名方式記錄，但學生因顧慮被猜出身分與使用公用設備處境而暫緩送件。",
+        "R3": "導師於班上完成匿名公開肯定且未公布姓名，兩名嘲諷者仍有暗中指認舉動；通報學生照常使用公用設備但對後續通報轉趨謹慎。",
+        "R4": "導師分別約談兩名嘲諷者討論言語影響且未強迫公開道歉，其中一人仍以玩笑辯解；通報學生繼續使用公用電腦但同儕壓力未完全解除。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-4": "見導師在班會公開肯定守規矩立場，對自身原則的堅持獲得支撐。",
+        "R1:student_a:9-4": "班會公開討論未登出風險與通報意義，校園數位安全意識更穩固。",
+        "R1:teacher:1-4": "面對後排冷言仍堅定維護正直原則，不隨消極風氣退讓。",
+        "R1:teacher:9-4": "主動將校園資安與旁觀責任帶入班會討論，強化校園安全引導。",
+        "R2:student_a:1-4": "確認正確通報行為符合制度肯定方向，原則信念維持正向。",
+        "R2:student_a:3-4": "在詢問行政流程時學會評估匿名紀錄與人際曝光風險的權衡。",
+        "R2:teacher:3-4": "陪同詢問不具名紀錄機制並學會拿捏公開肯定與隱私保護界線。",
+        "R2:teacher:9-4": "持續追蹤資安通報後的不具名肯定流程，落實安全規範管理。",
+        "R3:student_a:9-4": "班上公開匿名肯定強化了公用電腦登出安全意識。",
+        "R3:student_a:1-4": "雖獲匿名肯定仍感受同儕暗中指認壓力，對日後主動通報轉趨猶豫。",
+        "R3:teacher:1-4": "堅持公開肯定正確通報且嚴守不揭露通報者身分的保密原則。",
+        "R3:teacher:3-4": "在保護隱私與公開肯定之間實際拿捏說法，累積敏感情境應對經驗。",
+        "R4:student_a:1-4": "見導師要求嘲諷者為言語負責，對守住原則的價值感到肯定。",
+        "R4:student_a:3-4": "在導師保護下繼續使用校內公用電腦完成作業，穩定應對同儕壓力。",
+        "R4:teacher:1-4": "拒絕縱容只是玩笑的卸責說詞，守住尊重通報者的原則底線。",
+        "R4:teacher:9-4": "透過個別約談再次釐清帳號未登出風險與安全通報的必要性。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +250,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "24293733b002d98209cea46ab636a675e72a6d702c1a16f26744bf7ec7140ec0",
+    "draftSha256": "8aa2183d3f5d00025c650f010a8baf378740440cd72c8aa9332597b14d86796d",
     "seedAssignmentVersion": 1
   }
 }

@@ -16,7 +16,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,75 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "選項A：導師與家長約定私訊詢問管道後，家長不再誤發公文信箱，但每週頻繁截圖私訊詢問班級細節。",
+        "R2": "選項B：導師坦承喜歡信中稱讚但明確要求不得以教師名義募款，家長在被點破後收手卻略感尷尬冷淡。",
+        "R3": "選項C：導師依校規與隱私許可安排家長現場看正常投影畫面與窗簾反光，家長親眼確認誤判後不再提換機。",
+        "R4": "選項D：導師已完成澄清並邀家長自行補發撤回建議，家長面子掛不住仍補寄撤回信，雙方互動轉趨客氣疏離。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "晚上多出逐條回覆家長私訊細節的視窗，導師日常輕鬆感下降。",
+        "R1:teacher:3-2": "導師將誤報攔在發信前並掌握後續溝通節奏，風險判斷更精準。",
+        "R1:parent_a:2-4": "家長覺得找到省事的直接詢問管道而開心笑開。",
+        "R1:parent_a:3-2": "家長學會先查證照片細節再下結論，不再直接當成機器故障。",
+        "R1:parent_a:12-2": "家長看班群照片看得更起勁並頻繁截圖發問，對班級動態關注度升高。",
+        "R2:teacher:2-4": "導師大方收下家長對自己帶班用心的肯定，心情有受到鼓舞。",
+        "R2:teacher:3-2": "導師及早看清家長可能動念募款的風險並當面設下清楚界線。",
+        "R2:parent_a:2-4": "熱心起頭的念頭被當面點破擋下，家長尷尬冷了半截。",
+        "R2:parent_a:12-2": "家長打消在群組起頭與繼續介入設備議題的念頭，關注投入降溫。",
+        "R3:teacher:3-2": "導師透過現場對照拉開與拉齊窗簾的畫面，展現精準有效的問題拆解判斷。",
+        "R3:parent_a:2-4": "家長當場看見自己看錯而笑容掛不住，開朗興致受挫。",
+        "R3:parent_a:3-2": "家長親眼看到反光差異後修正自身原本以商業會議室推論的誤判。",
+        "R3:parent_a:12-2": "家長不再緊盯設備照片並表示以後不敢再那麼篤定，干預關注下降。",
+        "R4:teacher:2-4": "親手讓熱絡家長陷入面子受損與生疏氣氛，導師愉悅感下降。",
+        "R4:teacher:3-2": "導師判斷不應替家長包辦善後，堅持由本人收拾自己寄出的信件。",
+        "R4:parent_a:2-4": "面子掛不住又得親自補寄撤回信，家長原本的好心情與熱絡大幅消退。",
+        "R4:parent_a:3-2": "家長正視自己善意過快的誤判並自行補信收尾。",
+        "R4:parent_a:12-2": "家長經歷撤回風波後轉趨客氣疏離，對班級事務的主動關注減少。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0450765b4c549853ee421d62e645ae8786a582a5835e46bb5c3a3c3599ed1e48",
+    "draftSha256": "fb182695c9ea47a43bae8341d2ade09e2cafaeea1589ca5ab6a670bc693cb164",
     "seedAssignmentVersion": 1
   }
 }

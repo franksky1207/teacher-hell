@@ -15,7 +15,7 @@
     "G08",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,75 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "選項A：導師請學生於下課休息教一項平台現有功能，師生角色短暫倒轉，導師學會快捷操作，學生也看見舊系統權限設計脈絡。",
+        "R2": "選項B：導師說明固定版本限制與正式反映管道並交由學生自行送件，學生雖自主填寫送出卻因覺得被當一般客服而興致下降。",
+        "R3": "選項C：導師安排資訊組與學生短談，學生聽完舊型裝置相容與合約限制後從質問轉為理解，導師另付出協調心力。",
+        "R4": "選項D：導師替學生詢問校內概念設計展示機會並重申不等於採購上線，學生興奮投入但仍懷抱過高改版期待。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "在輕鬆吐槽與互動中學會少點三層選單，導師心情愉悅。",
+        "R1:teacher:3-4": "導師實際跟著學生學會平台批次下載與快捷搜尋功能。",
+        "R1:student_a:2-4": "擔任小老師幫導師解決困擾，學生開朗自信地笑出聲。",
+        "R1:student_a:3-4": "學生理解平台選單是為了配合舊式帳號權限設計，對系統限制有新認識。",
+        "R1:student_a:12-4": "學生收起原本的質問態度，認可老系統並非一無是處。",
+        "R2:teacher:2-4": "學生送件後路過辦公桌沒再多聊半句，互動冷清讓導師愉悅略降。",
+        "R2:student_a:2-4": "覺得像被丟回官方客服頁面，學生興沖沖的笑意明顯淡掉。",
+        "R2:student_a:3-4": "學生學會依校內正式管道自行整理並送出意見表單。",
+        "R2:student_a:12-4": "轉入正式表單送件後，學生停止繼續在辦公室口頭質問。",
+        "R3:teacher:3-4": "導師旁聽資訊組說明合約與裝置相容性限制，更掌握平台維護脈絡。",
+        "R3:student_a:2-4": "得知這學期無法動原始碼，學生原本要求改版的興致略降。",
+        "R3:student_a:3-4": "學生多問了兩個匯出格式的替代技巧，從實際限制中學習變通。",
+        "R3:student_a:12-4": "學生從原本質問要求改版軟化成理解現況，問責力道明顯下降。",
+        "R4:teacher:2-4": "得一再拉住學生過高的期待免得日後落空，導師心情有些緊繃。",
+        "R4:teacher:3-4": "導師協助查詢跨活動展示機會並練習區分概念創作與系統採購界線。",
+        "R4:student_a:2-4": "聽到可能有展示機會，學生眼睛發亮並興奮規劃互動網頁。",
+        "R4:student_a:3-4": "學生著手將吐槽清單轉化為具體可展示的介面概念設計。",
+        "R4:student_a:12-4": "學生重心轉往創作概念展示，不再單純追著要求這週改版。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e156aceed9915f7c625d63c1eee8efbbf7d2295466039ccd55d386a89ced3dc6",
+    "draftSha256": "d949f75aab51b49e0b2dca3b115559634a70bd21195d2040dbda3eea28982be1",
     "seedAssignmentVersion": 1
   }
 }

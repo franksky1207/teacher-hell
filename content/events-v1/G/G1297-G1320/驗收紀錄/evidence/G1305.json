@@ -16,7 +16,7 @@
     "G04",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,73 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "師生約定午餐前私下求助短句與聯絡方式，並釐清必要照護界線；學生願意在保有自尊下改用求助管道。",
+        "R2": "導師避開當日情境，於三天後向全班不點名重申既有代餐管道；原學生未被曝光，後續另有同學私下詢問使用。",
+        "R3": "經學生同意後導師與其家長聯繫，家長因經濟現實僅能接受既有午餐補助申請；學生仍介意家境被知悉而略顯疏離。",
+        "R4": "導師犧牲個人休息時間安靜陪學生吃完補充餐點，未另塞食物或取代照看；師生關係緩和，但導師壓縮了備課時間。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-1": "導師設計不傷自尊的「借支紅筆」私下暗號並肯定他關心同學，學生鬆下肩膀並答應不再硬撐，對導師信任加深。",
+        "R1:student_a:10-1": "學生主動詢問同學沒帶時能否代為借紅筆，願意改透過校內緊急代餐支援而不自我挨餓。",
+        "R1:teacher:1-3": "體貼學生怕被同學看穿的窘迫，花心思設計不公開點名的私下求助暗號。",
+        "R2:student_a:5-1": "見導師依約不在當日提起、三天後也只不點名宣導行事曆般說明代餐，確認導師守信而維持信任。",
+        "R2:student_a:10-1": "在安全不曝光的氛圍下看到校內支援管道實際運作，對學校制度的信任與支持提高。",
+        "R2:teacher:1-3": "刻意延後三天並避開眼神暗示，細膩保護兩名少年的自尊。",
+        "R3:student_a:5-1": "雖點頭同意致電，但見家裡難處被告知家長且家長無奈道歉，隔天進教室刻意避開導師視線，信任略為退縮。",
+        "R3:student_a:10-1": "在家長同意下開始銜接學校平常午餐補助申請，實際接觸校內制度支援。",
+        "R3:teacher:1-3": "致電家長前先再三徵詢學生意願並小心避開責備語氣，顧及經濟壓力家庭的顏面。",
+        "R4:student_a:5-1": "導師不追問家境也沒說教，只是安靜陪著吃完補充餐盒，學生神色明顯放鬆，對導師信任大幅增加。",
+        "R4:student_a:10-1": "實際接受導師與學校提供的補充餐食與休息陪伴照護，對班級與導師支援的接納度提升。",
+        "R4:teacher:1-3": "因心疼學生挨餓而主動放棄自己的休息時間安靜陪吃，以實際陪伴展現高度同理。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5b2139d7ca0ed768259eaed5e23024d83ea7e00ae96935a9b40f65fd45d0eac1",
+    "draftSha256": "175a0fcd7d6a44836cbbeb42b9ef4d82dd7e1da3dd495307f1479807f2bf0787",
     "seedAssignmentVersion": 1
   }
 }

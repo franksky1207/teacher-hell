@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,69 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "選項A：導師將衣物拆為可回家晾與必須烘乾兩部分，減少等候卻未能排解被搶機的悶火。",
+        "R2": "選項B：導師改用兩台小型機分批烘乾，雖避開衝突但多花錢與精力翻動衣物，不甘心仍存。",
+        "R3": "選項C：導師選擇沉默並退坐角落等下一台大機，避開公開口角卻整段時間懊惱沒把話說出口。",
+        "R4": "選項D：導師賭氣抱走衣物放棄順位去買熱飲再折返重排，雖多花錢與時間卻換回一絲自主選擇感。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "導師將台詞吞回並看著被搶走的機器，壓抑的悶火仍持續累積。",
+        "R1:teacher:4-3": "導師自行依洗標與家中晾衣空間拆解衣物，不照單全收乾等的安排。",
+        "R1:teacher:6-4": "導師選擇不與陌生男子當面理論，退到靠牆排椅等候。",
+        "R2:teacher:2-1": "多花零錢與兩頭顧機的折騰讓導師覺得替別人的粗魯買單，怒氣升高。",
+        "R2:teacher:4-3": "導師寧可多花一點錢自己分批處理，按自身節奏把衣服烘完。",
+        "R2:teacher:6-4": "導師直接轉向小型機，避開與對方眼神接觸或開口爭論。",
+        "R3:teacher:2-1": "盯著倒數燈號反覆懊惱沒開口，怒氣一路悶到收衣服。",
+        "R3:teacher:3-1": "導師話卡在喉嚨終究沒能把先來後到說出口，當場溝通表現退縮。",
+        "R3:teacher:6-4": "導師完全退到最遠角落長椅等候，徹底迴避公共場所衝突。",
+        "R4:teacher:2-1": "離開洗衣店吹風喝熱奶茶後，喉嚨裡的硬氣與火氣稍微順下去一點。",
+        "R4:teacher:4-3": "導師不願裝作沒事，乾脆自行抱走衣物去買飲料，抓回晚間自主選擇權。",
+        "R4:teacher:6-4": "導師以直接離開店面取代當場理論，依然避開與陌生人的正面衝突。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +167,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "44e2bfca4e8bd06697797acd402b863af7d4e912810ed1bdab7c88774c233fac",
+    "draftSha256": "cb346d32a01af86ef6f194ad6644d70492725223bf48315f348cb42593e80591",
     "seedAssignmentVersion": 1
   }
 }

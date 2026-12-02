@@ -16,7 +16,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,73 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "選項A：導師與學生以教室既有材料完成防誤拿辨識並移往內側格位，家長未增加花費但仍憂心斜雨與摸黑錯穿。",
+        "R2": "選項B：導師用課間陪學生演練乾鞋裝袋與書包收納，學生操作變熟練，但家長對班規未改仍感無奈。",
+        "R3": "選項C：導師向總務承辦申請鞋架合法移位，因場地評估需時日，家長面對午後雷陣雨預報更加焦慮。",
+        "R4": "選項D：學生自願以既有鞋袋每日帶回乾淨鞋，保管自主性提升，但家長覺得通勤負重仍是自家承擔。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "導師既守住教室後方衛生秩序，又實際協助標示與內移鞋位以降低誤拿風險。",
+        "R1:parent_a:4-2": "家長仍擔心斜雨與摸黑拿錯，對鞋子安全保障的焦慮升高。",
+        "R1:parent_a:10-3": "教室後櫃破例未獲准，家長感受到班規管理未見鬆動。",
+        "R1:parent_a:12-1": "得知不改放進教室的規定後，家長暫停繼續要求調整班規。",
+        "R2:teacher:4-2": "導師親自確認乾鞋才能裝袋的衛生安全步驟並陪同練習。",
+        "R2:parent_a:4-2": "看到孩子熟練收納動作，家長對鞋子受損的即時擔憂略減。",
+        "R2:parent_a:10-3": "導師願意花休息時間個別陪練，家長感受到照顧上的彈性與善意。",
+        "R2:parent_a:12-1": "確認這只是個人練習而非修改班規後，家長對改制的推進回落。",
+        "R3:teacher:4-2": "導師依消防通道安全提出合法鞋架移位申請並維持現有防雨措施。",
+        "R3:parent_a:4-2": "面對大雨預報與評估空窗期，家長對鞋子安全的保護需求更為迫切。",
+        "R3:parent_a:10-3": "校方與導師願意受理移位評估，展現一定程度的制度調整空間。",
+        "R3:parent_a:12-1": "事件進入正式場地配置調整申請流程，制度變動預期提高。",
+        "R4:teacher:4-2": "導師確保乾濕鞋分流衛生並保留原存放權益，守住安全底線。",
+        "R4:parent_a:4-2": "鞋子隨身帶回不再怕淋雨或被穿錯，家長對財物安全的擔憂降低。",
+        "R4:parent_a:7-2": "家長認為孩子每天多背一雙鞋通勤，實際照顧負擔仍落在自家身上。",
+        "R4:parent_a:12-1": "家長不再要求修改教室放鞋班規，改由自家執行攜帶方案。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f99620b9a076199877d58426541fbdfe4ad2d29e93b600d8cd2b20df97184bcd",
+    "draftSha256": "460c20fd8313c1ceffdb890703da158a4ada085182e4433a4041e5a646ba6e29",
     "seedAssignmentVersion": 1
   }
 }

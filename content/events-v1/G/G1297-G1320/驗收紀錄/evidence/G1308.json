@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,75 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師親自帶領本次無配樂伸展並讓學生暫時休息，課後說明並非永久撤換；師生雙方情緒仍有餘波。",
+        "R2": "學生於放學前完成設備配對、音量與曲目安全測試練習；導師未立即恢復配樂，保留後續場景許可確認。",
+        "R3": "導師完成與鄰班任課教師之時段協調，學生主動抄錄禁用時段並理解跨班教學干擾，本週多數時段改為無配樂。",
+        "R4": "兩名學生於核可時段共同練習與互核播音操作，導師在場負最終安全把關；伸展可用時間因確認流程而縮短。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "經過被停播並暫代帶操後，意識到不能未確認音量就衝動按下播放鍵。",
+        "R1:student_a:2-4": "原本開朗想炒熱氣氛卻嚇到鄰班並被暫時接手帶操，整段低頭沉默，正向情緒明顯下降。",
+        "R1:teacher:2-4": "剛被重低音嚇到加上教室裡的尷尬餘波未散，當下心情沉重。",
+        "R1:teacher:3-2": "在仍有情緒下未公開羞辱學生，先穩住現場再於課後私下釐清暫代原因，展現妥適判斷。",
+        "R2:student_a:1-2": "實際照表練習檢查藍牙配對與起始音量後，收起憑經驗直接播出的衝動。",
+        "R2:student_a:3-2": "發現自己上次連預設輸出都沒看而臉紅，學會按步驟核對設備與環境安全，判斷能力明顯提升。",
+        "R2:teacher:3-2": "建立先測試後再視場景許可恢復的明確把關原則，不因學生急切而草率放行。",
+        "R3:student_a:3-2": "陪同向鄰班確認小考與閱讀時段後，理解不能只顧自己班上提神而干擾他人教學，情境判斷更成熟。",
+        "R3:student_a:9-2": "沒有抱怨配樂受限，回班上主動把禁用時段抄在黑板角落配合全班與鄰班秩序。",
+        "R3:teacher:3-2": "主動跨班協調明確禁用時段並將鄰班教學需求納入決策考量，處置周延。",
+        "R4:student_a:1-2": "多了一道搭檔互核與聽門外音量的步驟，有效抑制單人衝動直接播音的傾向。",
+        "R4:student_a:2-4": "見副班長自願當搭檔並友善協助聽音量，緊繃拘束的心情緩和下來，稍微露出笑容。",
+        "R4:student_a:9-2": "從單打獨鬥改為與同儕互核配合，維持積極參與班務的合作態度。",
+        "R4:teacher:1-2": "面對學生想趕快恢復音樂的期待，放慢步調堅持雙重確認並親自盯場把關，不急躁放行。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "62c6426c6092928c732c1abd03bd45d602992f5f76e0aaf7a56f57fb3f7d90f5",
+    "draftSha256": "acdb171683f19ef03db11e5fdb629731660d649d1ec8aeb5e39e4044bf14b92d",
     "seedAssignmentVersion": 1
   }
 }

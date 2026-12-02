@@ -16,7 +16,7 @@
     "G04",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,76 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方實測後僅對走道寬鬆座位試採桌側擺放，寬口水壺與窄走道座位維持後方放置並照常給水補時，未全面改規。",
+        "R2": "依學生自願調整部分座位至近水壺櫃處，未公開病況且尊重婉拒者原位；科任對未改規則仍有保留。",
+        "R3": "導師記錄適用款式尺寸並向校方詢問核可權限，未核准前不購買亦未取得設備；科任婉拒私人代墊，當日飲水照護照常。",
+        "R4": "兩位教師完成各一堂課的取水動線匿名觀察，找出第三排繞行死角，後續討論聚焦於動線微調而未蒐集病況。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:11-1": "部分走道寬鬆座位改放桌側後，科任不必盯所有咳嗽生起身，負荷略降。",
+        "R1:teacher_a:12-1": "科任親自實測並促成桌側擺放局部試點，推動規定微調。",
+        "R1:teacher_a:4-2": "實測確認近身飲水可行範圍並維持咳嗽隨時起身，安全防護感提升。",
+        "R1:teacher:11-1": "導師須逐排確認水壺與桌側空間並承擔滲漏留意責任，負荷略增。",
+        "R2:teacher_a:1-3": "見學生因怕被特殊標記而婉拒換位，科任更能體諒學生處境。",
+        "R2:teacher_a:12-1": "維持後方放置原規定而未放寬桌面擺放，科任對改規推動暫緩。",
+        "R2:teacher:1-3": "導師私下徵詢且尊重學生婉拒換位、不公開病況，展現同理心。",
+        "R2:teacher:11-1": "導師須協助對調部分座位並兼顧未換位學生的補時照護，工作略增。",
+        "R3:teacher_a:11-1": "見導師願接手查核設備方案，科任緊繃負擔略微舒緩。",
+        "R3:teacher_a:12-1": "導師以走校方程序為前提接下協調，科任停止催促立即改規。",
+        "R3:teacher:4-2": "導師記錄不擋動線的規格並向總務處詢核，尋求兼顧飲水與乾燥的防護方案。",
+        "R3:teacher:11-1": "導師額外承擔查款式、送總務處詢核與後續追蹤的繁瑣工作。",
+        "R4:teacher_a:11-1": "已過勞的科任多承擔一堂課的取水動線觀察記錄，負荷微升。",
+        "R4:teacher_a:4-2": "透過實地記錄發現第三排轉角繞行阻礙，更重視飲水動線安全。",
+        "R4:teacher:11-1": "導師同樣多花一堂課記錄動線並與科任對照彙整，工作量增加。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d6b5cbfc328f46945a34849df5ebe6fd7980304e574d4e6ee3860a725a782fed",
+    "draftSha256": "c42a79adae799f1fff78b2971e0c0d98ba20226c47c3f2ae76593403dd6ecfc0",
     "seedAssignmentVersion": 1
   }
 }

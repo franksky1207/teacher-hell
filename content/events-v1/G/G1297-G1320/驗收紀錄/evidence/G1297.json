@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,59 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師陪同科任向教學組詢問查核規範，明確界線反而讓怕鬧大的科任更緊繃，兩名師長耗去一節課間。",
+        "R2": "導師僅協助約定時段並拒絕代問，科任臨場退縮改以極簡短詢問敷衍過去，抄襲疑點仍未釐清。",
+        "R3": "導師建議補寫解題思路，雖避開正面對質卻仍出現相同錯字，原則派科任陷入扣分與否的兩難。",
+        "R4": "導師坦承不自在並陪科任三次演練開場白，使科任從推工作轉為願意自行開口面對。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [-1, -1, -1, 1]
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [-1, -2, 0, 1]
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [0, -1, -2, 1]
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [-2, 1, 0, -1]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "堅持陪同向權責單位依規定查核，守住作業評量原則。",
+        "R1:teacher:6-4": "未迴避程序而實際陪同面對行政查核流程。",
+        "R1:teacher_a:1-4": "抄下評量要點仍想依規定處理。",
+        "R1:teacher_a:2-2": "得知正式步驟後更擔心變成正式查辦而加劇焦慮。",
+        "R1:teacher_a:6-4": "因怕鬧大與家長衝突而更想退縮。",
+        "R1:teacher_a:10-1": "覺得導師把請託導向正式行政流程，支援感略降。",
+        "R2:teacher:1-4": "守住不代問原則並提醒不可臨時取消約談。",
+        "R2:teacher:6-4": "拒絕替同事當黑臉並要求其自行面對已約好的學生。",
+        "R2:teacher_a:1-4": "臨場想用聯絡簿敷衍了事，放低查核原則。",
+        "R2:teacher_a:2-2": "擔心學生家長不好溝通而更緊張。",
+        "R2:teacher_a:6-4": "刻意縮短詢問、逃避深入對質。",
+        "R2:teacher_a:10-1": "覺得導師沒替自己擋下談話而略感疏離。",
+        "R3:teacher:1-4": "守住客觀查證與科任評量權責邊界。",
+        "R3:teacher:2-2": "未替人背黑臉，壓力稍降。",
+        "R3:teacher_a:1-4": "認真比對補寫思路不願隨便放水。",
+        "R3:teacher_a:2-2": "改用書面補充避開直接對質，焦慮略緩。",
+        "R3:teacher_a:10-1": "認可導師提供的折衷解法。",
+        "R4:teacher:2-2": "坦承自己也怕衝突且陪練過程略感緊繃。",
+        "R4:teacher:6-4": "直接示範如何面對衝突而非迴避。",
+        "R4:teacher_a:2-2": "演練後對如何開口的焦慮稍降。",
+        "R4:teacher_a:6-4": "從推給導師轉為願意自行練習開口面對。",
+        "R4:teacher_a:10-1": "感受到導師的實質同理與支持。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +158,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "266b914fa2fd2f4509a6e66d277e11cc140842ce7b9940c57a1b1de5f9e0e02b",
+    "draftSha256": "267e8957856ee7d2c875aaeaf49974abeced0dd6149a6566e7b7bc03d36cc7f9",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師向行政查詢機器分頁支援但當日無法取得，未強留學生且學生照常安全返程；後續仍須教師自行預作處理或等待隔日支援。",
+        "R2": "導師停止非必要裝訂並與學生準時各自返程，隔日按原課程完整發放未裝訂教材；教師承擔現場對頁碼的管理麻煩。",
+        "R3": "導師調整明日活動為小組共用部分材料並保留個別必要學習單，學生未留校協助而正常返程，教師承擔晚間重備工作。",
+        "R4": "導師婉拒學生留校並確認其安全返程，獨自完成四十份講義分裝；學生雖免於加班但帶著未能幫上忙的失落離開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-1": "見導師願意向行政系統求助分頁服務而非拉著學生硬撐，信任感上升。",
+        "R1:student_a:2-3": "未留校分裝講義並按時安全返程，減少體力消耗。",
+        "R1:teacher:1-3": "體恤學生連日熬夜疲憊，堅持不讓其留校分裝。",
+        "R1:teacher:2-3": "當日分頁服務排程已滿，導師仍須預作隔日備案，疲勞微增。",
+        "R2:student_a:1-3": "見導師坦承疲憊並接受自己的體貼停手休息，心頭的擔心獲得回應。",
+        "R2:student_a:2-3": "與導師一同準時離校回家休息，緩解連日疲勞。",
+        "R2:student_a:5-1": "導師不硬撐的坦率讓師生之間的信任更踏實。",
+        "R2:teacher:2-3": "停止非必要裝訂準時返家休息，減輕當晚身心消耗。",
+        "R3:student_a:12-2": "意識到導師為省去裝訂反而要回家重備小組活動，對師長辛勞更留意。",
+        "R3:student_a:2-3": "未留校加班而正常返程休息，疲勞略減。",
+        "R3:teacher:1-3": "寧可自己重備活動也不願讓疲倦學生留校分紙，展現體恤。",
+        "R3:teacher:2-3": "晚間須重調明日小組共用版本與簡報節奏，增加備課疲勞。",
+        "R4:student_a:2-3": "被明確婉拒後準時返家休息，身體疲勞減輕。",
+        "R4:student_a:5-1": "雖知導師是為自己好，但心意被完全擋在門外仍有一絲疏離失落。",
+        "R4:teacher:1-3": "堅決把學生身體休息擺在第一位，婉拒其留校分擔雜務。",
+        "R4:teacher:2-3": "獨自完成四十份講義分裝與收尾，身心疲勞明顯加重。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ed01c775d92594ccf8de65e8ddaa45216f8949c6622f9b52c25243fd9ecf2cbe",
+    "draftSha256": "23de10009d96d3fec433484bc75b74e3bf1b5244a43c42bee1b1b960284810d2",
     "seedAssignmentVersion": 1
   }
 }

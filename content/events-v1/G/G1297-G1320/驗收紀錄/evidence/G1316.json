@@ -16,7 +16,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,73 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師於合法可用時段自願入班同步閱讀且不監控翻頁速度，午後十分鐘維持純靜默進行，未採行抽問試行。",
+        "R2": "保留午後十分鐘安靜原則，後五分鐘開放自願靜默自問筆記且不批閱不強制分享，提案學生接受折衷並實際嘗試。",
+        "R3": "午後靜默閱讀維持不變；提案學生改於課間自願交流但因參與人數不足而受挫，未將成本轉嫁全班。",
+        "R4": "導師與學生完成不蒐集個資且不強迫測驗的觀察方法討論，學生暫緩全面試行要求，原靜默閱讀維持現狀。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-2": "見教室內仍有人盯著窗外發呆，學生對純靜讀效率低落的質疑未消。",
+        "R1:student_a:12-1": "見導師親自入班陪讀且未改制度，學生收回立刻要求改規的行動。",
+        "R1:teacher:3-3": "導師在合法時段實際執行同步靜讀且不監控翻頁速度，展現穩定執行力。",
+        "R2:student_a:10-3": "接受後五分鐘改為靜默自問筆記的折衷方案並實際試行，彈性提升。",
+        "R2:student_a:3-3": "依調整後的規則實際動筆自問，維持對自我學習計畫的執行。",
+        "R2:teacher:3-3": "導師明確界定兩段式規則並落實不批閱、不強迫的自問筆記試行。",
+        "R3:student_a:3-3": "課間自願互問因同學忙於休息而湊不齊人，執行計畫受挫。",
+        "R3:student_a:12-1": "體認多數人不願犧牲課間配合，不再堅持推動修改午後靜讀班規。",
+        "R3:teacher:3-3": "導師守住午後靜讀時段且未將額外協調成本轉嫁自己或全班，執行穩健。",
+        "R4:student_a:8-2": "經釐清無法輕易量化專注的限制後，學生對原制度的單向批評略為收斂。",
+        "R4:student_a:10-3": "同意暫緩直接套用全班試行，先回頭修正觀察與比較方式。",
+        "R4:teacher:3-3": "導師實際撥出放學時間陪學生逐條拆解評估邏輯，落實把關執行。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a21b16b67b8b104c5cf09e68e7b0e6292a5eb12040efdfa267a7cbd4e7f31c9a",
+    "draftSha256": "fde7204986cce437c34ba88951938d554b0c16c58d0d2a5aac85ce68db899801",
     "seedAssignmentVersion": 1
   }
 }

@@ -16,7 +16,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,77 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師為孩子找好課間涼爽位置，家長肯定個別照護卻仍對整體教室環境不滿。",
+        "R2": "導師申請試行二十六度後排略舒緩但前排喊冷，家長仍不滿足，導師夾在前後排體感間進退兩難。",
+        "R3": "導師邀總務與家長說明，總務照條文回覆引爆家長不滿，導師居中承受全部壓力。",
+        "R4": "導師親坐後排上課並向總務反映出風口問題，家長感受到誠意態度軟化，但仍擔憂短期難改善。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "守住全班定溫規範不擅自更改。",
+        "R1:teacher:4-2": "替該生另覓涼爽課間位置減輕悶熱。",
+        "R1:parent_a:1-4": "仍堅持學校基本環境應到位。",
+        "R1:parent_a:2-3": "連日奔波工作後回覆訊息更顯疲憊。",
+        "R1:parent_a:12-4": "見導師有實際處理課間安置，質問力道稍緩。",
+        "R2:teacher:2-3": "來回申請與確認前後排體感耗神疲勞。",
+        "R2:teacher:4-2": "依程序申請降溫照顧後排健康需求。",
+        "R2:parent_a:1-4": "仍堅持環境應以不讓孩子起疹為底線。",
+        "R2:parent_a:4-2": "見溫度調降一度，對悶熱危險的擔憂略減。",
+        "R2:parent_a:12-4": "認可導師有依規定爭取調整而態度緩和。",
+        "R3:teacher:1-4": "在衝突現場仍明確守住校規與照護原則。",
+        "R3:teacher:2-3": "居中承受三方壓力身心疲憊。",
+        "R3:parent_a:1-4": "被公文規定頂回來後更堅持付費應有舒適環境。",
+        "R3:parent_a:2-3": "白跑一趟又沒解決問題更加疲累。",
+        "R3:parent_a:12-4": "未獲降溫承諾而提高對校方與導師的問責強度。",
+        "R4:teacher:2-3": "在悶熱後排上課兼顧教學動線較為吃力。",
+        "R4:teacher:4-2": "親身確認環境風險並據實反映出風口問題。",
+        "R4:parent_a:2-3": "感受到老師站在孩子立場承擔，緊繃疲憊略減。",
+        "R4:parent_a:4-2": "得知後排確實偏悶後更留意替孩子準備衣物防護。",
+        "R4:parent_a:12-4": "信任導師有實際處理而不再強硬質問。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f384ef4f03c582aab5ab4e26b1b0aeecbc1c85968d20948a2bfcd84c1e693da9",
+    "draftSha256": "2f09b36cb572e84e718047efd41bf9570168c47f352c0c94b6b3f24f110866e0",
     "seedAssignmentVersion": 1
   }
 }

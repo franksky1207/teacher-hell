@@ -14,7 +14,7 @@
   "plannedTags": [
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "676aeb5a7dacfbe47cf05028e8c7efcfe753531e69e5b947a19a0db76515124a",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出舊事交流邀約，同事未拒絕但尚未約定；無共同創作、署名或舊怨和解。",
+        "R2": "同事確認原作分工並決定自行整理流程圖，未完成圖稿或取得共同署名資格。",
+        "R3": "完成署名條件與可能分工的初步討論，未成立共同創作或提交作品。",
+        "R4": "教師完成拒絕非必要複審協作；同事仍以原作者身分處理作品，未新增掛名。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "導師主動碰觸先前借室衝突而非迴避，降低本人衝突迴避傾向。",
+        "R1:teacher_a:5-4": "同事聽到喜訊時仍被提起舊事，對導師的私人不滿暫時加重。",
+        "R1:teacher_a:6-4": "同事明確表達今天不願談舊事，而非含糊應付，迴避傾向略降。",
+        "R2:teacher:6-4": "教師直接說明真實署名與貢獻要求而不以客套迴避，衝突迴避略減。",
+        "R2:teacher_a:8-1": "同事聽見導師能清楚辨識教案分工與署名問題，更肯定其教學專業判斷。",
+        "R2:teacher_a:6-4": "同事正面詢問對方是否質疑原稿，增加直接面對分歧的行動。",
+        "R3:teacher:6-4": "教師正面釐清潛在署名爭議及雙方責任，降低本人迴避衝突傾向。",
+        "R3:teacher_a:8-1": "同事看到導師重視比賽規範及作品品質，對其專業肯定提高。",
+        "R3:teacher_a:5-4": "導師沒有趁合作機會翻舊帳，同事對其個人的不滿稍緩。",
+        "R4:teacher:6-4": "教師面對可能傷感情的邀約直接拒絕，不以含糊拖延，減少衝突迴避。",
+        "R4:teacher_a:5-4": "同事對再次合作未成感到掃興，原本對導師的不滿略增。",
+        "R4:teacher_a:2-4": "比賽複審的喜悅受到合作遭拒的情緒干擾，當次愉快感略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +155,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b1d21172a6841788a4dfa8bce76047e18e527ff3022e154a2faa13a81dc1562d",
+    "draftSha256": "676aeb5a7dacfbe47cf05028e8c7efcfe753531e69e5b947a19a0db76515124a",
     "seedAssignmentVersion": 1
   }
 }

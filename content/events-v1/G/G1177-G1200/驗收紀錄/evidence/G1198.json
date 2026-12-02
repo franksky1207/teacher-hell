@@ -16,7 +16,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -238,12 +238,57 @@
       "reviewer": "Codex／第十輪施工者輕量觀察後定向核讀受影響故事的七候選、共通責任、同一前提、ID映射與方向；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c36c4b8763b81cca93d8d56af22b8acb6aae2fa57a17f59ec78fe59fa0173e08",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成虛構範例及第二版修訂，不含真實個案或對照；未取得家庭申請。 教師四狀態：重做範例耗精神，實際找出步驟問題使熱忱增；被不耐煩回應帶來情緒小降，真實服務未展開，掌控沒有增加。",
+        "R2": "已送出不列名的一對一諮詢建議並補人力限制，窗口尚未核可服務。 教師四狀態：補人力限制及協調耗精神，無法啟動服務挫熱忱；情緒無強烈新變化，建議已具體送出使掌控略增。",
+        "R3": "完成無個案的一般提醒並核對日期，未建立影子名單或代辦申請。 教師四狀態：逐條核實日期耗精神，反覆阻止影子名單使熱忱和情緒略降；完成可用提醒使掌控增。",
+        "R4": "已具名送出一般流程問題並收到待確認回覆；未附個案、未取得新授權。 教師四狀態：另寫送件耗精神，遭疑告狀使熱忱下降；信寄出後鬆一口氣使情緒小增，正式答案仍待確認且職員不聯名使掌控小降。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          -1,
+          1,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "實際協作完成並重走範例，落實工具的執行熟練小增。",
+        "R1:staff_a:3-3": "本人拆分示例與正式用途並完成修訂。",
+        "R1:staff_a:10-3": "接受改為分段確認而非沿用原填法。",
+        "R2:teacher:1-1": "本人承接提案的人力限制補件與後續協調責任。",
+        "R2:staff_a:10-3": "願調整原想報名單的方式，接受先估服務量。",
+        "R2:staff_a:3-3": "把現有人力可行界線整理成送件資料。",
+        "R3:teacher:3-3": "完成提醒的來源核對及定稿，新增實際執行熟練。",
+        "R3:staff_a:10-3": "接受不留畫記對照的協商調整。",
+        "R3:staff_a:1-1": "主動刪掉未核實日期並維護提醒正確性，責任感小增。",
+        "R4:teacher:1-1": "本人承擔具名追問及接續釐清的責任。",
+        "R4:staff_a:10-3": "雖拒聯名，仍協助校對並同意等正式回答。",
+        "R4:staff_a:3-3": "實際校正窗口名稱，讓流程詢問可送達正確對象。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +301,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "279c2939d5e249b4ee144f30b1d0047101cbfce6eec0fb389202932ca97f19e3",
+    "draftSha256": "c36c4b8763b81cca93d8d56af22b8acb6aae2fa57a17f59ec78fe59fa0173e08",
     "seedAssignmentVersion": 1
   }
 }

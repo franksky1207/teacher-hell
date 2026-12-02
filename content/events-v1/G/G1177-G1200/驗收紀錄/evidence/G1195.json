@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "f0d6842a5d70917ee2b13b1cdb0dcee90fb71c8c52ff3cb8c4b9196de75eda84",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已提出且記錄觀察安排，尚未執行或取得成效；家長收回倒數表，仍追問後續。 教師四狀態：核時段與安全條件耗神，催促使熱忱略挫，受拿錶比較而不服的煩躁延續加深；能決定本人的觀察安排與承諾邊界，掌控增。",
+        "R2": "完成一般索引並採用不涉及收課時間的編排建議；未改課程或離校順位。 教師四狀態：製作重排索引耗精神，熱忱未見明顯新增變化；家長仍嫌等候帶來不快，工具完成使掌控略增。",
+        "R3": "已重整本人通知及工作步驟，未提前結束課程；家長暫不介入第七節但保留觀察。 教師四狀態：提前整理及記步驟耗精神，找到本人能動的部分帶來熱忱；家長仍監看使情緒略降，無法保證放學秒數，掌控未新增。",
+        "R4": "已查得並轉述公開分流圖，未取得個別優先；家長撤去收課要求並改依接送點等候。 教師四狀態：查詢及補充圖說耗神，家長嫌資訊不足挫熱忱；情緒無顯著新增變化，確認可回覆的範圍使掌控略增。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -2,
+          2
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "將額外觀察落實為可用時段並整理執行條件，執行能力小幅增加。",
+        "R1:parent_a:12-3": "收回要求照自己倒數表收課的介入。",
+        "R1:parent_a:10-2": "轉為追問觀察回覆時間，對導師進度督促仍小增。",
+        "R2:teacher:3-3": "實際完成並修訂額外索引工具。",
+        "R2:parent_a:12-3": "放下自行填入收課時間，僅提供提醒排列建議。",
+        "R2:parent_a:10-2": "接受先看幾天，當次不再逐秒追問。",
+        "R3:teacher:3-3": "把本人通知形成可執行步驟並實際整理。",
+        "R3:parent_a:12-3": "明言暫不介入第七節安排。",
+        "R3:parent_a:10-2": "由即刻要求承諾轉為先觀察，督促減少。",
+        "R4:teacher:3-3": "完成資訊詢問並將易混箭頭整理為可用說明。",
+        "R4:parent_a:12-3": "刪除要求第七節提早抄簿的具體介入。",
+        "R4:parent_a:10-2": "放下要求立即報秒數，改在既定位置等候。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9ce3cb5d30c7c9eabfbac5f4b80f7e19999ae6c5e87be601f6a9306a6faff5d7",
+    "draftSha256": "f0d6842a5d70917ee2b13b1cdb0dcee90fb71c8c52ff3cb8c4b9196de75eda84",
     "seedAssignmentVersion": 1
   }
 }

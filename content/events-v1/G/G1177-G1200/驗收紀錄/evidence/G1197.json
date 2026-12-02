@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,53 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b379166534f91df113c96d83538352bb65408cdf90689d9ea694af327c74d800",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已詢問並取得一般訂製資訊，未下訂付款或取得交期。 教師四狀態：詢問比色耗精神，得知交期未定挫熱忱與情緒；理解訂製條件並守住未付款使掌控增。",
+        "R2": "完成自願短交流，未拍攝、購物或取得免費教學承諾。 教師四狀態：交流注意力耗精神，作品取捨喚起好奇使熱忱增；情緒無強烈新增變化，臨近收攤的有限交流時段由對方決定，掌控略降。",
+        "R3": "明確拒絕本次交易並離開，未購買、不占留貨；私人預算未新增支出。 教師四狀態：離開仍反覆回看耗精神，購物興致略降，內疚造成情緒下降較明顯；自己完成拒買並離場使掌控增。",
+        "R4": "已提出附預算的正常付訂請求；攤主未收訂、未接單，僅提供公開追蹤資訊。 教師四狀態：交涉等待耗精神，對創作興趣仍在而熱忱未明顯變化；未成交的失落使情緒下降較明顯，清楚預算與未接單界線使掌控略增。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -2,
+          2
+        ],
+        "R4": [
+          -1,
+          0,
+          -2,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "依本人喜好確認條件，不因人情選替代現貨。",
+        "R1:teacher:2-4": "得知色差與交期未定，立即購物的愉悅減少。",
+        "R2:teacher:1-3": "從實際交流理解攤主製作及不賣瑕疵品的取捨。",
+        "R2:teacher:4-3": "沒有以人情負擔改變自己的購買意願。",
+        "R3:teacher:4-3": "頂住內疚仍維持自己不買的選擇。",
+        "R3:teacher:2-4": "離開後仍有內疚，原本輕鬆購物心情下降。",
+        "R4:teacher:4-3": "明確按自己喜好與預算提出請求，不以同情買現貨。",
+        "R4:teacher:2-4": "請求未成交且等待無保證，愉悅下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +151,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "024a21633376b2910c19a4b7ecd26e5195fe9ee4258f65129cb586fcbb09618b",
+    "draftSha256": "b379166534f91df113c96d83538352bb65408cdf90689d9ea694af327c74d800",
     "seedAssignmentVersion": 1
   }
 }

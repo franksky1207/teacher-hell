@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,72 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "sourceVersion": "5ab830471454f0fe840ede54781b36aa587cc57b72f164c0d3e963a662faa9c6",
+      "checkedAt": "2026-12-02T15:10:03.605Z",
+      "resultCausality": {
+        "R1": "導師引導學生自願繪製非個資傘架分區草圖，並約定須經物主同意始得實施；學生完成草圖，目前尚未徵詢物主亦未更動傘架。",
+        "R2": "導師承擔交辦模糊之責並於工作餘裕自行完成傘架公物與地面收尾，未動任何私傘；學生未再代勞並準時離校，兩把黑傘仍待後續確認歸屬。",
+        "R3": "導師已明確調整班務交辦範圍並明定不得重插私傘，學生口頭接受並理解界線；惟學生對秩序感仍有執念，傘架尚未另行重整。",
+        "R4": "導師停止本次額外傘架整理委託並維持學生正常班務參與，未作懲罰性禁令；學生先離校返家，惟對自身協助能力仍感沮喪。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G043",
+          "values": [
+            1,
+            -2,
+            -2,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "將學生衝動收尾轉化為先擬草圖再徵詢的合規流程，執行引導有效。",
+        "R1:student_a:3-3": "習慣立刻動手整頓卻必須停下來畫圖等物主同意，即時執行節奏放慢。",
+        "R1:student_a:5-1": "看見導師沒有因闖禍就否定他，反而給出參與改善的機會，信任度提升。",
+        "R1:student_a:9-2": "願意配合導師先徵詢再實施的新要求完成草圖。",
+        "R2:teacher:3-3": "額外花下班前餘裕親自收尾公物，壓縮教師原本後續任務的執行時間。",
+        "R2:student_a:3-3": "想搶著幫忙卻被導師攔下，無法用快速補救來抵消愧疚。",
+        "R2:student_a:5-1": "聽見導師主動分擔交辦模糊的責任而非全怪自己，對導師更為信任。",
+        "R2:student_a:9-2": "原本總是立刻配合老師指示動手，這次被要求停手離校而對配合界線產生遲疑。",
+        "R3:teacher:3-3": "明確修訂班務交辦界線，提升後續班務管理的執行清晰度。",
+        "R3:student_a:3-3": "原本憑快手直接重插整排的做法被明確禁止，執行方式受限。",
+        "R3:student_a:9-2": "認真聽懂並願意配合導師重新劃定的班務授權範圍。",
+        "R4:teacher:3-3": "少了一名高效率幫手協助整頓，且後續仍須另行處理傘架與兩傘爭議。",
+        "R4:student_a:3-3": "被停掉額外整理工作，無法再發揮快手整頓的執行力。",
+        "R4:student_a:5-1": "誤以為導師雖口頭安慰實則不再信任他能把事做好。",
+        "R4:student_a:9-2": "擔心再主動配合反而添亂，對承接班務指示的積極度下降。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8431168d08beb1250720ef5e21cef468780e16c25db07d04bd1029dcc7a832e3",
+    "draftSha256": "5ab830471454f0fe840ede54781b36aa587cc57b72f164c0d3e963a662faa9c6",
     "seedAssignmentVersion": 1
   }
 }

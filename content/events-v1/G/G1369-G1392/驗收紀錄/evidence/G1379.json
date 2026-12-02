@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,71 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "e172463ebe3fef1ebaa000c47ceb2e17e20315fd79a90c67e6a7af5afca20b0b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師與老友約定賽前自願安全練球一場且不交換勝負結果；老友點破導師好勝心後仍接受練球，正式賽首輪對決維持不變。",
+        "R2": "導師向主辦查明抽籤後退賽不退費之規範，未謊報理由亦未正式送出退賽；老友尚在等待導師決定，首輪賽程暫無變動。",
+        "R3": "導師主動詢問並確認老友僅想一起出門運動、並不在意一輪遊；雙方釐清各自期待，未要求更動賽程，維持正常參賽。",
+        "R4": "導師坦承心虛並提出自願負擔共同交通費，未附帶讓賽條件；老友笑稱不必賄賂並婉拒該筆交通費，雙方維持公平參賽。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "即使首輪遇上老友仍主動約練球且表明正式賽認真打，維持明確的競賽追求。",
+        "R1:teacher:3-3": "面對尷尬賽程不拖延，迅速與老友協調並敲定週四賽前練習時段，執行能力展現。",
+        "R1:teacher:7-1": "家人看到約練訊息後笑著打氣，家庭對個人休閒活動的支持氛圍小幅提升。",
+        "R2:teacher:3-3": "報名時說衝就衝，查完不退費規範後卻停在螢幕前猶豫未決，當下果斷執行力下降。",
+        "R2:teacher:4-1": "因顧慮送老友一輪遊而認真考慮退賽，追求奪冠晉級的成就動機降溫。",
+        "R2:teacher:8-4": "未先向老友講明心中打算，僅簡短回覆查完再決定，主動分享訊息的程度降低。",
+        "R3:teacher:8-4": "導師主動向老友坦誠詢問真實期待並說明自己想贏的想法，資訊溝通主動性提升。",
+        "R3:teacher:4-1": "確認老友並不在意一輪遊後卸下內疚，重新對準第一輪認真取勝的目標。",
+        "R4:teacher:4-1": "即使提出補償車錢的心意仍明確表示場上照樣認真打，不因友情放水。",
+        "R4:teacher:8-4": "導師直接把心虛、抱歉與想贏的態度一併向老友講白，主動溝通。",
+        "R4:teacher:7-1": "家人旁觀笑鬧打氣，家庭對這段休閒互動的支持氛圍維持正向。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9e967edcd0bdc5ae180800888a008dbcba9dfdd503bd792d6a3c143994401376",
+    "draftSha256": "e172463ebe3fef1ebaa000c47ceb2e17e20315fd79a90c67e6a7af5afca20b0b",
     "seedAssignmentVersion": 1
   }
 }

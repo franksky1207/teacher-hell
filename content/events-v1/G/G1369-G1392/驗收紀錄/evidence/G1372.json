@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,74 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "sourceVersion": "4f00c8bb5b64c1c380569c81b2af8916b10a2b2eb67ce6de64df2bc228a5f524",
+      "checkedAt": "2026-12-02T15:10:03.605Z",
+      "resultCausality": {
+        "R1": "導師婉拒收受及照顧三盆黃金葛，並協助家長將兩大一小盆栽安全搬回校門核准交接處；植物未入教室或公共花台，家長好意未能留在班上。",
+        "R2": "導師提出少量受贈申請並明確限定僅小盆具資格，家長已將兩大盆帶回並暫時帶走小盆備齊底盤；受贈核准、安全位置及自願照顧人尚待確認。",
+        "R3": "導師於班內完成自願照護意願徵詢，因未達穩定照顧共識而未成立受贈，亦未洩漏他生資料；家長將兩大一小三盆全數帶回。",
+        "R4": "導師婉拒當日收物並邀請家長自願提出不占窗台的空間構想供後續評估，未承諾現成位置；家長將三盆全數帶回，尚未決定是否提案。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "果斷婉拒並實際協助安全搬回交接處，執行門禁與安全界線明確。",
+        "R1:teacher:11-2": "早自習前額外花時間與體力協助搬運三盆植栽，壓縮原訂課前時間餘裕。",
+        "R1:parent_a:3-3": "一早高執行力搬來三盆卻原封不動搬回，行動推進受挫。",
+        "R1:parent_a:5-1": "雖獲導師幫忙搬運，仍對先前以為導師會欣然收下的信任感到些微落空。",
+        "R1:parent_a:12-3": "親身經歷未事先確認而整批退回，暫時收回自行介入教室布置的想法。",
+        "R2:teacher:3-3": "按安全條件篩出小盆並啟動正式受贈申請，兼顧程序與務實處理。",
+        "R2:teacher:11-2": "額外花時間填寫與追蹤受贈申請，減少早自習前可用空檔。",
+        "R2:parent_a:5-1": "看見導師沒有一口回絕而是願意協助跑申請，對導師的信任略增。",
+        "R2:parent_a:12-3": "接受兩大一小三盆無法一次進班的容量現實，配合縮減介入規模。",
+        "R3:teacher:11-2": "早自習前額外主持班務徵詢並折返校門回覆，消耗時間餘裕。",
+        "R3:parent_a:3-3": "等待班務徵詢後仍得整批搬回，高執行力沒能落地。",
+        "R3:parent_a:5-1": "原先信任學生與導師會樂意接手，結果落空而感到些許失落。",
+        "R3:parent_a:12-3": "認清班級未必需要或能負擔植栽，降低自行決定布置的介入度。",
+        "R4:teacher:3-3": "執行力明確守住未核可不擺的安全線，並引導改走合規構想提案。",
+        "R4:parent_a:3-3": "習慣說做就做卻被要求先提書面構想再等評估，實作推進受阻。",
+        "R4:parent_a:11-2": "本來想趁今天有空一次辦妥，結果還要另花時間搬回與思考提案。",
+        "R4:parent_a:12-3": "被導師要求改走正式構想評估後，無法直接決定教室擺設。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4c64a43892d0d62785ce4ce418589740bff405fcdaa2e12e21c6a0fa4e08a7f8",
+    "draftSha256": "4f00c8bb5b64c1c380569c81b2af8916b10a2b2eb67ce6de64df2bc228a5f524",
     "seedAssignmentVersion": 1
   }
 }

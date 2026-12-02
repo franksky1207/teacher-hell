@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,70 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b6c36cf472ea865a006823f75340eebc94d0e79b384c69dfd1de3debbf912384",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方成人合意以平手結束本局，未假報勝負；導師保留未分勝負的遺憾感，但避免進一步體力透支並準時返家休息。",
+        "R2": "本局以未完狀態收場，導師提出另日自願續局邀約；隊友與對手反應保留，未約定明確日期，後續能否成行尚未確定。",
+        "R3": "導師坦白勝負執念並結束本人參與，不再要求隊友陪打；另向場館查詢個人自費安全練習時段並取得時段表，尚未預約成立。",
+        "R4": "導師提出合意一球決勝負的休閒替代方式並明訂可自由拒絕；因對手與隊友均婉拒，最終仍依約以平手收場，未改變原判。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "導師在關鍵平手時刻放下贏球執念、接受未分勝負收兵，當場成就動機下降。",
+        "R1:teacher:1-4": "導師雖不甘心仍如實記為平手、不假報勝利或模糊結果，守住計分誠實原則。",
+        "R1:teacher:11-1": "提早收兵返家休息，避免晚間過度消耗把疲累拖進原本繁重的工作週，負荷緩解。",
+        "R2:teacher:4-1": "導師不甘心草率算平手而堅持記下未完比數等待續局，執著於分出勝負的成就動機上升。",
+        "R2:teacher:6-1": "導師提議另約續局時隊友與對手反應保留、無人敲定日期，場上群體影響力下降。",
+        "R3:teacher:6-1": "導師不再以號召力動員全隊咬牙撐完，主動退場解除對隊友的帶動壓力。",
+        "R3:teacher:1-4": "導師坦白勝負執念並自己承擔加練成本、不強迫他人配合，守住公平與尊重界線。",
+        "R3:teacher:11-1": "在工作週已繁重的情況下仍向櫃檯索取時段表打算另排自費練習，預期負荷增加。",
+        "R4:teacher:1-4": "導師原本堅持正式計分規則到底，為求收尾改提一球定勝負的變通尺度，原則性略降。",
+        "R4:teacher:6-1": "導師提出的替代決勝方式遭對手與隊友婉拒，未能帶動全場配合。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "be5f00fb1bfeef75456159aea2df5a6c8053c40916f8922a056d40a862f0d20e",
+    "draftSha256": "b6c36cf472ea865a006823f75340eebc94d0e79b384c69dfd1de3debbf912384",
     "seedAssignmentVersion": 1
   }
 }

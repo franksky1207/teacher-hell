@@ -15,7 +15,7 @@
     "G03",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,71 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "sourceVersion": "8c3fc9518a7238e8de45e162eb071a97809cd1f9a91b94f5f27d43daaf84e699",
+      "checkedAt": "2026-12-02T15:10:03.605Z",
+      "resultCausality": {
+        "R1": "科任教師於班級時段完成一次自願經驗分享，學生自由提問互動，未強制致謝或測驗認人；感謝卡維持自願交付，部分學生仍未參與。",
+        "R2": "雙方完成一次成人對談，科任教師具體表達對課堂回顧引導的疑慮；卡片更正與既有交付程序照常維持，導師僅記錄建議未立即改制。",
+        "R3": "導師完成並交付個人署名的同事致謝便箋，未更動學生卡片與既有交付流程；科任教師收下同事情誼，但對學生是否記住自己仍感失落。",
+        "R4": "導師完成自願親交意願詢問並維持拒絕不失權益；兩名學生親自交付、部分由幹部代送、少數學生自行收回不送，科任教師對親交期待仍有落差。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "導師克制被質疑時反駁的衝動，改以班會借光安排自願分享。",
+        "R1:teacher_a:1-2": "在班會聽見幾名學生主動提問後，收起早上的衝動質問。",
+        "R1:teacher_a:8-2": "親見導師未強迫致謝卻仍促成真實交流，對導師引導的專業質疑略減。",
+        "R1:teacher_a:12-1": "獲得被學生看見的機會後，不再堅持更改班級送卡程序。",
+        "R2:teacher:1-2": "導師壓住防衛反應，平靜聽完科任批評並記錄具體建議。",
+        "R2:teacher_a:8-2": "在成人對談中更具體說出並維持對導師引導學生回顧節奏的專業疑慮。",
+        "R2:teacher_a:12-1": "說出被認錯的真正失落後，不再把氣出在改變學生交卡程序上。",
+        "R3:teacher:1-2": "受同感觸動而坦率表露自己也在意被記住，未經防備地寫下私人致謝。",
+        "R3:teacher_a:1-2": "收到同事真誠便箋後情緒沉澱，收起早上的衝動情緒。",
+        "R3:teacher_a:7-4": "同事情誼承接部分失落，讓他緊繃的日常教職氛圍略為回穩。",
+        "R3:teacher_a:12-1": "將便箋夾進備課本後，不再執著要求修改學生卡片交付方式。",
+        "R4:teacher:1-2": "導師依程序協調自願親交並守住不強迫底線，未衝動迎合或施壓學生。",
+        "R4:teacher_a:8-2": "看見僅兩人親交、部分學生收回卡片後，仍對班級引導深度存疑。",
+        "R4:teacher_a:12-1": "親自體驗程序調整後的實際落差，不再進一步要求強制親交。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ed2616ffe12308a851c565eba09c7c9fbde1cd6ba381229fd097a538b17dd581",
+    "draftSha256": "8c3fc9518a7238e8de45e162eb071a97809cd1f9a91b94f5f27d43daaf84e699",
     "seedAssignmentVersion": 1
   }
 }

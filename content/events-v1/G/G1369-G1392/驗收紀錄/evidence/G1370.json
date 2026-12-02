@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,75 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "sourceVersion": "27093a56fda49f19cf272b5975c7e5dc1d12a9b3adef0896e38c16a36577ff62",
+      "checkedAt": "2026-12-02T15:10:03.605Z",
+      "resultCausality": {
+        "R1": "導師完成短段編輯說明並凍結送審版本，未將口述當作已審；學生停止每節換版，但審稿與今晚家庭列印仍未定案。",
+        "R2": "導師明確拒絕今晚私印並提出核可後的有限普通印務方案，不保證彩色設備；稿件留待完整核讀及授權確認，學生與家庭今晚不進行列印。",
+        "R3": "導師調整可延工作並完成現稿核讀，發現兩處缺授權內容而未予核可；學生須回頭徵詢當事人同意，當晚無法交由家庭列印。",
+        "R4": "導師終止本期非必要班級出版安排並保留學生個人創作權，禁止私印他人作品或冒用班名；學生停止催審，班刊計畫中止。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G043",
+          "values": [
+            1,
+            -2,
+            -2,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "導師主動立下凍結送審版本規則，取回審稿節奏的自主掌控。",
+        "R1:student_a:4-3": "配合凍結亮黃版而暫停臨時改色調字，創作自主空間受限。",
+        "R1:student_a:10-2": "理解反覆換版會拖慢審稿後，暫時停止每節下課進辦公室催促。",
+        "R2:teacher:2-4": "雖欣賞封面成品卻得面對學生對黑白印務的失落，愉悅感下降。",
+        "R2:teacher:4-3": "拒絕被家庭今晚列印時程推著走，維持自身審稿與工作節奏自主。",
+        "R2:student_a:2-4": "期待今晚彩印成真的開朗興致因可能改黑白與延後而受挫。",
+        "R2:student_a:7-1": "父母今晚準備好的彩色列印支持無法如期派上用場。",
+        "R2:student_a:10-2": "得知今晚確定不印且須等完整核讀後，停止繼續催審。",
+        "R3:teacher:2-4": "壓縮自己可延工作趕審卻仍得因缺授權退件把關，愉悅感下降。",
+        "R3:teacher:4-3": "為配合急件臨時挪動原本工作排序，自身時間自主略減。",
+        "R3:student_a:2-4": "原以為老師立刻審完就能回家印，結果未過關而明顯洩氣。",
+        "R3:student_a:7-1": "家中連紙都裁好的家庭印刷支持被迫擱置。",
+        "R3:student_a:10-2": "親見第三頁缺授權卡關，不再催促導師快點放行。",
+        "R4:teacher:4-3": "果斷中止無法把關的非必要出版，守住教師決策自主與辦公界線。",
+        "R4:student_a:2-4": "心血排版無法以班刊發行，開朗興奮期待大幅受挫。",
+        "R4:student_a:4-3": "原本主導全刊編排的設計構想被叫停，自主發揮受阻。",
+        "R4:student_a:7-1": "父母原本支持的家庭彩印計畫隨班刊中止而落空。",
+        "R4:student_a:10-2": "出版計畫既已終止，不再有催審的理由與動作。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +247,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b531773c8795e24c95ed2eec6bd13939d94e0544fb101c7126389d161f7644a0",
+    "draftSha256": "27093a56fda49f19cf272b5975c7e5dc1d12a9b3adef0896e38c16a36577ff62",
     "seedAssignmentVersion": 1
   }
 }

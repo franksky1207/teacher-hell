@@ -16,7 +16,7 @@
     "G08",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,72 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "f6f8fd7bea13d4ce613f17d5119b4be203f9ab9f1bc8786df0ec7e6081d428c3",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師未同意立即停用所有紙本，經逐項核對後確認部分項目尚無正式停用授權；職員暫停現場催促並回處室釐清授權，導師本週維持核准備援申報。",
+        "R2": "導師詢問合法借用設備與權限，職員實際看見舊桌機運作落差並回報公用機需排程；設備尚未取得前，導師維持核准備援完成本週申報。",
+        "R3": "導師整理去識別的閃退時序與畫面交由職員送技術窗口，未捏造結論；職員改為承接轉報修復流程並暫停催促停紙本，導師延後批改作業，本週申報維持核准備援。",
+        "R4": "導師提出停止本人非必要示範用戶的正式請求並維持必要有效申報；職員因好意被拒而語氣轉冷，未再現場催促，申請尚待核定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "導師面對新系統導入壓力時主動核對正式停用授權與資料承接界線，展現穩健的制度適應能力。",
+        "R1:staff_a:10-2": "經導師逐項核對出尚未發正式停用通知後，資訊職員暫停現場催促停交紙本。",
+        "R1:staff_a:12-1": "資訊職員發現停用授權尚未齊全，收回立刻全面改純雲端程序的要求。",
+        "R2:teacher:3-4": "導師不把硬體落差歸咎於自己不適應新系統，改以查詢核准設備應對新工具磨合。",
+        "R2:staff_a:8-1": "資訊職員看見舊桌機確實卡頓後，仍認可導師清楚區分設備限制與操作問題的專業度。",
+        "R2:staff_a:10-2": "確認公用設備尚須排程且未借到前，資訊職員停止催促導師立刻停紙本。",
+        "R3:teacher:3-4": "導師整理去識別的閃退時序與畫面協助系統除錯，展現處理新系統故障的適應與拆解能力。",
+        "R3:staff_a:10-2": "收到實際閃退證據後，資訊職員從連日催促改為轉報技術窗口，進度督促強度明顯下降。",
+        "R3:staff_a:12-1": "在技術問題未釐清前，資訊職員不再堅持要求立即改成純雲端程序。",
+        "R4:teacher:3-4": "導師主動申請退出搶先試用新系統的示範角色並退回常規核定流程，當下積極適應新制意願略降。",
+        "R4:staff_a:8-1": "被導師直白拒絕「你一定最快」的稱讚與示範期待後，資訊職員的正面專業肯定熱度降溫。",
+        "R4:staff_a:10-2": "導師正式提出停止非必要示範角色的申請後，資訊職員停止再針對示範進度催促。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b2be095478a0be5fc890c6a1d1c3f89cddcb029ecaf04301849f1d52deda7d4c",
+    "draftSha256": "f6f8fd7bea13d4ce613f17d5119b4be203f9ab9f1bc8786df0ec7e6081d428c3",
     "seedAssignmentVersion": 1
   }
 }

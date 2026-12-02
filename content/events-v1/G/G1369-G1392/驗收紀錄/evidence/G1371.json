@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,71 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "sourceVersion": "af1820883f6005812460d06a732a32e2b7f9e6ba3e8ea6c2730e101081f00b7e",
+      "checkedAt": "2026-12-02T15:10:03.605Z",
+      "resultCausality": {
+        "R1": "導師維持夜間十分鐘原則並提出跨同仁共同會談的同意詢問，未作時間保證；家長對問題是否被放大存疑且尚未回覆同意，後續時段未定。",
+        "R2": "導師婉拒壓軸延長並提供另約白天工作通話的邀請，家長已排入十分鐘常規時段；家長雖表體諒仍感可惜，另日通話尚未預約。",
+        "R3": "導師維持十分鐘面談並啟用安全正式管道書面交流，家長已提交長篇近況；導師於工作時段先行書面回覆部分內容，家長對現場深談仍有期待。",
+        "R4": "導師完成並傳送僅含本人確知觀察的簡短近況，明確承認未知處且未代科任背書；夜間十分鐘面談照常維持，家長對跨科資訊仍有未滿足之處。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:7-4": "下班前額外花時間來回澄清並啟動同仁協調，打亂原本穩定的傍晚作息。",
+        "R1:parent_a:8-2": "見導師提出邀同仁共談而非單純延長面談，對問題是否被放大與溝通方式疑慮加深。",
+        "R1:parent_a:10-3": "原以為自己體貼排最後就能多聊，遇此回應後協商態度轉趨保守。",
+        "R1:parent_a:12-2": "擔心漏看孩子狀況說明，更緊盯班級訊息與老師後續回覆。",
+        "R2:teacher:7-4": "守住夜間清場與準時下班界線，避免單日生活作息被壓軸延時拖垮。",
+        "R2:parent_a:8-2": "仍認為十分鐘談不深且拆成兩次溝通不夠連貫，專業疑慮未消。",
+        "R2:parent_a:10-3": "自認體貼排最後卻被婉拒，對調整自己配合時間的意願略降。",
+        "R3:teacher:7-4": "額外承接長篇書面閱讀與限定回覆作業，壓縮日常備課與下班前穩定餘裕。",
+        "R3:parent_a:10-3": "雖偏好現場深談，仍願意配合改以先寫書面提問作為折衷。",
+        "R3:parent_a:12-2": "密切追蹤正式管道回覆進度，對導師每字回應更加關注。",
+        "R4:teacher:7-4": "用會前有限整理換取夜間準時結束與返程時間，守住下班生活節奏。",
+        "R4:parent_a:7-4": "提前拿到班上近況整理，能安心照既定作息安排十分鐘面談。",
+        "R4:parent_a:8-2": "看見導師事前用心整理且誠實標明已知與未知，對專業態度疑慮略減。",
+        "R4:parent_a:10-3": "接受以會前書面補底、現場聚焦十分鐘的彈性做法。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +243,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6571756a42f356b757cd37d7168f74591257525b2a6a98c7d690da2c4aee8301",
+    "draftSha256": "af1820883f6005812460d06a732a32e2b7f9e6ba3e8ea6c2730e101081f00b7e",
     "seedAssignmentVersion": 1
   }
 }

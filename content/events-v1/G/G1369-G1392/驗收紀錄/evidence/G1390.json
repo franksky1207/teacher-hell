@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成可公開分組原則整理並提出固定工作窗口約定，正常申訴與緊急聯絡管道不變；家長表面接受約定但互動轉為生分。",
+        "R2": "同意書如期收妥且未延誤班務；家長婉拒另約正式時段，對教師辦事效率仍表肯定但舊怨未進一步釐清。",
+        "R3": "同意書準時收齊入檔且未新增非必要會談；家長維持表面配合離去，心結仍未解開。",
+        "R4": "家長拒絕第三方陪同協調，未拉人評理；教師已先行整理紀錄，家長因感被過度正式對待而不滿升高。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:7-3": "額外耗用個人備課與下班休息資源撰寫公開分組原則及聯絡界線說明。",
+        "R1:parent_a:5-4": "被明確劃出固定工作窗口界線後感到生分，私人不滿微升。",
+        "R1:parent_a:10-4": "表面接受今後非必要班務建議集中於固定窗口的協作約定。",
+        "R2:teacher:7-3": "不在收件桌前拖延翻舊帳，當場保住課間休息與個人生活緩衝。",
+        "R2:parent_a:8-1": "見導師先把同意書收齊不耽誤班務，對其辦事專業仍表肯定。",
+        "R2:parent_a:10-4": "婉拒另約正式時段談論舊事，未願進一步配合溝通釐清。",
+        "R3:teacher:7-3": "未新增非必要會談或私下安撫，節省個人時間與心力資源。",
+        "R3:parent_a:5-4": "覺得導師並未接住自己的抱怨暗示，心底微慍未消。",
+        "R3:parent_a:10-4": "準時交件並完成表面收尾，維持基本事務配合。",
+        "R4:teacher:7-3": "為預備第三方協調而先行整理紀錄與調整日程，耗損個人生活資源。",
+        "R4:parent_a:5-4": "只想發牢騷卻被提議找第三方陪同，感覺被過度正式對待而不滿升高。",
+        "R4:parent_a:10-4": "明確拒絕第三方陪同協調，不願配合進一步正式溝通。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "92ad2712f4f50eca55c6eecfd9b675545f1b5b2b55b3387c9d9cd39b403b4600",
+    "draftSha256": "e5ef89e0a35b62e61edd876abd4473772b7ec75d50ac986cfb62870b7aba65ca",
     "seedAssignmentVersion": 1
   }
 }

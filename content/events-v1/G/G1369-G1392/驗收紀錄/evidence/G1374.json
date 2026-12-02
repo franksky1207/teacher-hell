@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,71 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "sourceVersion": "abdbf83958d16031026044923b3faa01b593eac747981ff18bc228eca48725f9",
+      "checkedAt": "2026-12-02T15:10:03.605Z",
+      "resultCausality": {
+        "R1": "導師明確劃定情緒支持與評分不背書之溝通邊界，未代改分或免除學生正式說明；科任教師對導師未表態力挺感到失落，雙方對尺度認同出現落差。",
+        "R2": "雙方完成一次自願知情會談且未交換改分或強迫道歉；女生已表達借文具經過，科任教師仍維持原扣分決定，情緒餘波未完全消散。",
+        "R3": "導師已向教學窗口取得一般考場借用文具公開流程說明並未預斷個案；科任教師認為此舉多此一舉而略感不悅，本次扣分與學生委屈維持原狀。",
+        "R4": "導師完成情緒安撫與正式申復管道告知並婉拒代理溝通；科任教師對導師未介入感到滿意，女生尚未決定是否自行提出申復。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "頂住同事要求站隊的壓力，堅持導師支持學生與不背書評分的雙重原則。",
+        "R1:teacher_a:1-4": "被直白拒絕背書後，更加固守自己考場零交談扣五分的原則。",
+        "R1:teacher_a:5-1": "原以為導師會站在同一陣線卻遭劃清界線，對導師的信任明顯下降。",
+        "R1:teacher_a:9-1": "開始懷疑導師班實際執行考場紀律時是否真與自己一致。",
+        "R2:teacher:1-4": "主持中立會談不偏袒也不交換改分，守住程序與同理並重的原則。",
+        "R2:teacher_a:5-1": "見導師沒有逼自己讓步改分而是讓雙方把話說開，對導師的信任增加。",
+        "R2:teacher_a:7-4": "面對乖巧學生落淚與原則的拉扯，原本安穩平靜的教職心情受到擾動。",
+        "R3:teacher:1-4": "堅持讓全班都有一致可依循的公開借物程序，維護規則透明原則。",
+        "R3:teacher_a:5-1": "覺得導師繞去問教學窗口是在質疑他沒講清楚，對導師信任略降。",
+        "R3:teacher_a:7-4": "原本在熟悉的班級安穩照規矩評量，因教學窗口介入而感到日常節奏被攪動。",
+        "R4:teacher:1-4": "守住只提供支持與申復資訊、不代學生向同事求情的職責原則。",
+        "R4:teacher:7-4": "不額外承攬代理協調工作，維持自身原有課務與辦公節奏穩定。",
+        "R4:teacher_a:5-1": "看見導師尊重本科評量權且未代學生施壓，對導師的信任加深。",
+        "R4:teacher_a:9-1": "認為導師以行動支持考場規範獨立運作，對班級規範一致性的認同提升。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8e71618e1d8da9f761f185f86d668bce1ec34e89a1082d607f651f9642c0244f",
+    "draftSha256": "abdbf83958d16031026044923b3faa01b593eac747981ff18bc228eca48725f9",
     "seedAssignmentVersion": 1
   }
 }

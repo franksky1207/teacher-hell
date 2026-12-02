@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成已收齊回條的裝袋準備並保住午休聯絡界線；科任好友接回四位家長的聯絡責任，三點前仍缺四張之事實未變。",
+        "R2": "教師完成有限聯絡並留下真實紀錄，未冒簽或代結案；科任好友接受先交三十六張與缺件註記，仍對無法當日全齊感到焦急。",
+        "R3": "教師提出後續本科收件分工調整並維持必要支持；科任好友不再於課間探頭盯催，雙方互動轉為較客氣的工作距離。",
+        "R4": "教師婉拒額外代催並維持正常學生支持與缺件接續；科任好友自行處理本科統計，與教師的私交親近感明顯降溫。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "面對好友以交情催促，教師仍堅持午休不代打電話與不代簽結案的原則立場。",
+        "R1:teacher_a:1-4": "坦承自己不願白天致電家長後，鬆動原本「沒收齊絕不送出」的強硬堅持。",
+        "R1:teacher_a:5-2": "發現好友劃清午休與聯絡責任界線後，對導師的親近撒嬌感略降。",
+        "R1:teacher_a:10-2": "接回聯絡清單後停止每節下課向導師催進度。",
+        "R2:teacher:1-4": "雖親自撥打四通電話並留下真實紀錄，仍堅守口頭確認不冒充紙本簽名的原則。",
+        "R2:teacher_a:1-4": "看到實際通話紀錄後接受先交三十六張並註記缺件，原則態度略作調整。",
+        "R2:teacher_a:5-2": "感謝導師在午休空檔仍抽空幫忙致電家長，維持彼此親近情誼。",
+        "R2:teacher_a:10-2": "取得通話紀錄後不再反覆向導師追問進度，改回科內先交件。",
+        "R3:teacher:1-4": "明確劃出今後本科回條自設窗口、不再代轉傳催收的立場，原則性提升。",
+        "R3:teacher_a:5-2": "面對導師把日後收件公事化切割，態度轉為客氣而微生疏。",
+        "R3:teacher_a:10-2": "確認導師不再代催後，停止在辦公室向導師督促回條進度。",
+        "R3:teacher_a:12-2": "明白盯緊導師在座位上的時段也無法換得代辦，明顯減少探頭關注。",
+        "R4:teacher:1-4": "在好友當面以交情施壓時仍堅決婉拒代催，守住職責原則。",
+        "R4:teacher_a:1-4": "被婉拒後更加堅持本科須按三點統計自理的立場，不混為一談。",
+        "R4:teacher_a:5-2": "覺得交情未獲通融，刻意繞過導師座位而明顯拉開親近距離。",
+        "R4:teacher_a:10-2": "被婉拒代催後停止向導師追問缺件進度。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8e2e9e2b9bd07e28cb9986e2f744a7b9b57371ed463b6591f9fb9b6ac9d71150",
+    "draftSha256": "48f9e981c8f36587523b25e1505fb49f7a26c55fb8a0423d05464499b1d55a45",
     "seedAssignmentVersion": 1
   }
 }

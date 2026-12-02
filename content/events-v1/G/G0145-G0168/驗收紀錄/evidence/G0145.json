@@ -169,8 +169,8 @@
     },
     "stage2": {
       "status": "passed",
-      "sourceVersion": "dae78e25ff1faf72d8cf45d65151eb185014d09ee2d2dbd057c51a0c71bfaa94",
-      "checkedAt": "2026-11-29T22:05:11.687Z",
+      "sourceVersion": "48d3be4efbc1cf658c4ba3109a796b1802239fcaa6efb71ecc0a34ec816237a2",
+      "checkedAt": "2026-12-02T00:22:07.433Z",
       "resultCausality": {
         "R1": "課務已收到導師當日合法支援申請，尚未核准；同事已完成當日原課務並提出後續代課上限。",
         "R2": "課務收到減少額外紀錄的建議，尚未核定；同事具體要求確認代課期限。",
@@ -234,7 +234,24 @@
         "R4:teacher_a:7-1": "同事實際獲得家人送餐與問候的即時支持"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "dae78e25ff1faf72d8cf45d65151eb185014d09ee2d2dbd057c51a0c71bfaa94",
+            "checkedAt": "2026-11-29T22:05:11.687Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R1",
+            "R2"
+          ]
+        }
+      ]
     },
     "stage3": {
       "status": "not_started",
@@ -247,7 +264,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "dae78e25ff1faf72d8cf45d65151eb185014d09ee2d2dbd057c51a0c71bfaa94",
+    "draftSha256": "48d3be4efbc1cf658c4ba3109a796b1802239fcaa6efb71ecc0a34ec816237a2",
     "seedAssignmentVersion": 1
   }
 }

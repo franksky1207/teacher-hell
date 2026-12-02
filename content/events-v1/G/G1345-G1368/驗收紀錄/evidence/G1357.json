@@ -16,7 +16,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,74 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "ready_for_review",
+      "sourceVersion": "968c01e428a63bbf1d7c2d8677a58c782950cbef3abefee6ec2e0fd321d240ef",
+      "checkedAt": "2026-12-02T14:51:17.821Z",
+      "resultCausality": {
+        "R1": "導師於課間聽完組長個人開頭試講並給出語速建議；其餘組員未留校配合排演，後半段全組銜接仍待各自準備。",
+        "R2": "導師審閱並修正一頁站位草圖，全組未於放學後留校排練；實際口語銜接效果仍未驗證。",
+        "R3": "全組於課間自願完成兩輪交接句確認，未占用放學乘車時間；其餘段落內容由各組員自行熟記。",
+        "R4": "任課老師婉拒額外課內排練時間，僅允第一組提前架設器材；組長須在未全組彩排下迎接翌日報告。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "導師於課間陪組長完成開頭試講並點出語速問題，對明日報告失控的擔憂略減。",
+        "R1:teacher:6-1": "導師收斂組長動員全組的節奏，僅以一對一試講穩住組長而未干擾其他組員放學。",
+        "R1:student_a:2-2": "組長對導師試講完第一段開頭後，面對明日上台的不安與焦慮略微下降。",
+        "R1:student_a:6-1": "組長聽從建議未再動員其餘五名組員留校，暫時收斂群體號召行動。",
+        "R1:student_a:10-3": "組長接受不排全組十分鐘快練的折衷安排，改為先由本人單獨試講開頭。",
+        "R2:teacher:2-2": "導師雖守住放學乘車安全，但意識到一頁站位草圖無法取代口語合唸，對明日報告流暢度仍有掛心。",
+        "R2:student_a:10-3": "組長退一步改以紙上站位草圖協作取代強留全組排練，展現協商彈性。",
+        "R2:student_a:12-3": "組長不再強行拍板要求全組留校排練時程，收回擅自決定的放學動線安排。",
+        "R3:teacher:6-1": "導師在課間有限時間內引導組長與組員聚焦交接句，有效收斂小組練習秩序。",
+        "R3:student_a:6-1": "組長配合精簡流程並帶動組員於課間完成兩輪交接句確認，維持小組連動。",
+        "R3:student_a:10-3": "組長願意咬牙劃掉三段說明以配合趕車組員時間，展現協商調整彈性。",
+        "R3:student_a:12-3": "組長依導師與趕車同學提醒收手，不再私下加碼內容或擅自延長排練時程。",
+        "R4:teacher:2-2": "跨科協調課內準備遭婉拒後，導師對該組明日直接上台的臨場銜接仍有擔憂。",
+        "R4:student_a:2-2": "組長得知明日課堂無額外準備時間後，對報告第一句接不上的焦慮上升。",
+        "R4:student_a:12-3": "組長接受任課老師評量進度限制，未再試圖介入改動明日課堂時程安排。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4868d36568c3776fdcc13b1247389ba15c3ffc4ce51a214772fe58f6c330cd23",
+    "draftSha256": "968c01e428a63bbf1d7c2d8677a58c782950cbef3abefee6ec2e0fd321d240ef",
     "seedAssignmentVersion": 1
   }
 }

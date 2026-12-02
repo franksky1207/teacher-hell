@@ -16,7 +16,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,77 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "sourceVersion": "55fbf3823b3d8ea71fed1280dee70ccd0d1ebd1b0de3f6955d7b20ca2a618d55",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "該生免除口頭輪值並改以自願書面替代形式參與，其他同學也開始提出調整需求，導師需額外花時間逐一協調。",
+        "R2": "導師自願承擔一週早自習帶讀且不強迫學生開口，幹部對導師信任回升，但下週輪值制度如何調整仍未定案。",
+        "R3": "女同學婉拒兩人合讀方案，口頭輪值暫停維持安靜參與；股長體認到同理與尊重自主的差別，但原規劃未能成立。",
+        "R4": "早自習全面改為自願帶讀與安靜閱讀，僅一人登記；幹部對整體帶讀朝氣消失感到失落，導師需另思維繫班級閱讀氣氛。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "主動顧及怯場女同學的焦慮處境並安排書面替代參與方式。",
+        "R1:teacher:9-3": "重新調整並承擔個別學生的班務輪值替代設計與協調。",
+        "R1:student_a:1-3": "看見保護怯場同學的同理訴求獲得採納而強化顧及他人之心。",
+        "R1:student_a:5-1": "見導師確實停下強迫並提供替代方案，對導師的信任提升。",
+        "R1:student_a:8-2": "對強制站立朗誦的專業質疑略減，但仍擔心後續標準如何拿捏。",
+        "R1:student_a:9-3": "接下協助確認替代參與形式的班級輪值調整工作。",
+        "R2:teacher:1-3": "實際退一步體諒學生壓力並親自代為帶讀一週。",
+        "R2:teacher:9-3": "親自承擔一週早自習帶讀班務並多花備稿心力。",
+        "R2:student_a:5-1": "看見導師願意自己承擔減壓成本而非推託，對導師信任明顯提升。",
+        "R2:student_a:8-2": "當下對制度僵化的質疑緩解，但對下週恢復後仍留疑問。",
+        "R2:student_a:9-3": "原本由學藝股長排定的每日輪值暫停，其班務主導減少。",
+        "R3:teacher:1-3": "顧及女同學自主意願未強推合讀，也花時間安撫受挫的股長。",
+        "R3:teacher:9-3": "合讀方案未成立，原早自習輪值仍須另行調整。",
+        "R3:student_a:1-3": "從女同學婉拒中體認到同理與尊重對方自主意願的差別。",
+        "R3:student_a:8-2": "合讀計畫落空後，對早讀機制究竟該如何調整仍存疑慮。",
+        "R3:student_a:9-3": "原本想靠自己共同代勞解決的班務排班計畫未能成立。",
+        "R4:teacher:1-3": "透過全面改為自願制保護不願公開發聲學生的心理安全。",
+        "R4:teacher:9-3": "放棄固定輪值安排，早讀帶讀班務運作明顯萎縮。",
+        "R4:student_a:5-1": "覺得導師直接拆掉整個帶讀制度，與原本期待的細緻保護不同。",
+        "R4:student_a:8-2": "對全面改自願後早讀冷清的教學效果產生新的質疑。",
+        "R4:student_a:9-3": "原本負責排班與推動帶讀的幹部班務幾乎停擺。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7396fc270dd47c80e65ceb941ac0dab204fa8f28f70ffa0e232483f442c89fad",
+    "draftSha256": "55fbf3823b3d8ea71fed1280dee70ccd0d1ebd1b0de3f6955d7b20ca2a618d55",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,72 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師以本人不涉他人的反思示例供家長挑剔，未動用學生原稿亦未答應改版；家長語氣略緩但對升學成效的擔憂仍未完全消散。",
+        "R2": "導師守住全班反思單設計並提供家庭自願檢討建議；家長在家自行推動陪讀不易且未交回成果，後續轉向追問校內補強班。",
+        "R3": "經學生同意後安排親師生短談，孩子自主說明部分學習觀察；家長看見孩子並非空白交差，對段考排名的焦慮仍未消除。",
+        "R4": "導師提出保留探索欄並評估增設自選學習困難欄的折衷方向，未先承諾改定；家長對自由選填效果存疑，導師亦面臨後續評估負荷。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "當場寫出個人挫折示例並接受家長挑剔，承擔被質疑專業的壓力與緊張。",
+        "R1:teacher:11-2": "額外耗費課間時間撰寫示例與回應回饋，壓縮原本工作餘裕。",
+        "R1:parent_a:8-2": "親眼看見具體反思示例並非空談，對教師設計初衷的專業疑慮略降。",
+        "R1:parent_a:12-4": "暫時收起要求立即改題的逼問，轉為先回去再看孩子作品。",
+        "R2:teacher:2-2": "守住課堂設計界線且未攬下額外批改重擔，對家長施壓的焦慮略減。",
+        "R2:parent_a:8-2": "認為老師把分數檢討推回家庭，對教師是否重視升學的質疑略升。",
+        "R2:parent_a:11-2": "實際嘗試在家自行引導孩子檢討後發現耗時費力，原本充裕的餘裕感下降。",
+        "R2:parent_a:12-4": "在家推進不順後，轉而在聯絡簿追問學校加強班安排。",
+        "R3:teacher:11-2": "事前徵詢學生意願加上放學前陪同三方短談，占去原本下班前餘裕。",
+        "R3:parent_a:2-2": "親耳聽到孩子講出具體學習策略，對孩子沒在用功的焦慮稍微緩和。",
+        "R3:parent_a:8-2": "實際看到反思單確實能引出學生的學習方法觀察，降低對該欄無用的質疑。",
+        "R4:teacher:2-2": "擔心折衷加欄後既增加工作又讓學生覺得在寫成績檢討，產生新的壓力。",
+        "R4:teacher:11-2": "後續須額外評估全班負荷與校規並準備可能改版，壓縮時間餘裕。",
+        "R4:parent_a:8-2": "不滿只是評估且採自由選填，對教師執行魄力仍存質疑。",
+        "R4:parent_a:12-4": "見教師有回應調整方向，暫時停止當場逼簽改題。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "046267c36c7087026ff5ca5f696e2867624b5c2dac7b0a2e5515d4ea5c06f2d1",
+    "draftSha256": "2bd042fbc870f6d03c13fd9b84e95432ae526440b2589e58d3f4944556648ba5",
     "seedAssignmentVersion": 1
   }
 }

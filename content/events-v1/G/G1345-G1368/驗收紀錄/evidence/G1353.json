@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,75 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "sourceVersion": "52bd6f3b2675f0b8d5749cc527a263c320d260dd4a828dd96a92f9cae988b19d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師完成合法自願補充時段詢問與意願調查，僅兩名學生登記；任課教師因學生參與不如預期而仍對導師心存不滿。",
+        "R2": "導師額外彙整學生自願問題供科任下節課內回應，任課教師暫時接受分次收尾並態度稍緩，後續準時下課仍待觀察。",
+        "R3": "雙方完成可公開收尾設計的自願互檢並各自指出超時盲點，敵意略降但尚未確立明確約定，導師空堂時間受損。",
+        "R4": "三方完成課間銜接協調並重申準時下課底線，任課教師口頭應允盡量配合，但因感受受壓而對導師不滿上升。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "主動協助向教務處詢問合法自願補充時段，兼顧學生休息與科任需求。",
+        "R1:teacher:11-2": "額外跑行政協調與調查學生意願，壓縮自身空堂餘裕。",
+        "R1:teacher_a:1-1": "仍堅持想把本科重點講透的高度教學責任感。",
+        "R1:teacher_a:5-4": "見學生幾乎不願報名加課，認為導師未幫忙推動而更不滿。",
+        "R1:teacher_a:11-2": "原本想挪出來加課的空堂時間沒有順利對接上。",
+        "R2:teacher:1-1": "額外協助整理學生疑問清單，承擔課務銜接責任。",
+        "R2:teacher:11-2": "花二十分鐘彙整學生問題單，明顯壓縮自身課間空堂。",
+        "R2:teacher_a:4-3": "同意把原本一次講完的節奏拆到下次合法課內再接續。",
+        "R2:teacher_a:5-4": "看見導師真的幫忙整理疑問，對導師的敵意略為下降。",
+        "R3:teacher:1-1": "願意攤開自身班務收尾設計供同事檢視，對教學與班務負責。",
+        "R3:teacher:4-3": "主動讓同事挑毛病，放下單方面主導的防衛姿態。",
+        "R3:teacher:11-2": "印製表件與雙邊對談占去課間空堂餘裕。",
+        "R3:teacher_a:4-3": "在互相檢視中維持自己對講解時間與收尾節奏的判斷主見。",
+        "R3:teacher_a:5-4": "坦白交鋒並互點盲點後火氣稍退，不再只拿借課舊怨頂人。",
+        "R4:teacher:1-1": "主動拉起三方協調，負起守住學生下課休息權益之責。",
+        "R4:teacher:11-2": "約集多方空檔協調收尾節奏，耗去自身課間餘裕。",
+        "R4:teacher_a:4-3": "在第三位同事面前被迫收斂堅持拖滿五分鐘的主見。",
+        "R4:teacher_a:5-4": "覺得導師找下一節老師三方施壓，對導師的不滿反而增加。",
+        "R4:teacher_a:11-2": "被佔去原本寬鬆的空堂時間參與三方協調。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2ac2585ac48475b6db3ea778f9be830a9faae88aaa018d4ec9c4a0b4395a0de7",
+    "draftSha256": "52bd6f3b2675f0b8d5749cc527a263c320d260dd4a828dd96a92f9cae988b19d",
     "seedAssignmentVersion": 1
   }
 }

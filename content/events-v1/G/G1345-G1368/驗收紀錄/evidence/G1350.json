@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,12 +165,70 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師放棄追討本次一百五十元差額且未參加下一輪尚未成立的團購，維持鄰里表面和氣但承擔現金損失並減少社區互動。",
+        "R2": "導師延至次日當面出示明細與主購核對並獲退還一百五十元，保住現金但承擔一夜惦記且鄰居互動略生疏。",
+        "R3": "導師私下先問單價並核對批價單與冷鏈運費分攤，確認實際差額為七十元並獲退還，雙方釐清帳目且未傷和氣。",
+        "R4": "主購核對確認誤收一百五十元後提供現有食材供選，導師自願僅以一顆高麗菜折抵七十元並實拿入庫，其餘八十元約定次日轉帳，未收不合用辣醬。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "今晚不必再傳訊息跟主購來回解釋對帳，保留下班後的休息精力。",
+        "R1:teacher:6-3": "為避免日後再算帳尷尬而退出下一團，減少與社區鄰里的日常團購互動。",
+        "R1:teacher:7-2": "自行吸收一百五十元誤差又失去之後團購省錢管道，生活開銷負擔微增。",
+        "R2:teacher:2-3": "雖然當晚沒處理，但惦記了一夜加上隔天蹲點等對帳仍增加疲勞。",
+        "R2:teacher:3-1": "現場拿明細條理說明兩筆單價，順利讓愛面子的主購看懂並退費。",
+        "R2:teacher:7-2": "次日順利核對取回誤收的一百五十元，減輕不必要的生活開銷負擔。",
+        "R3:teacher:2-3": "晚間又多花一輪對帳與傳訊核實，增加當天疲勞。",
+        "R3:teacher:3-1": "先問單價而非直接定罪，條理核對後釐清運費分攤並避免誤會鄰居。",
+        "R3:teacher:6-3": "客氣查證反而化解對方防衛，維持社區團購群組的良好互動。",
+        "R3:teacher:7-2": "取回實際多付的七十元差額，精準守住生活開銷。",
+        "R4:teacher:2-3": "為省一趟路卻在睡前來回協商品項與折抵金額，顯著加重晚間疲勞。",
+        "R4:teacher:3-1": "清楚拒絕不合用的辣醬並把實物折抵與待轉餘額算明，溝通界線清楚。",
+        "R4:teacher:7-2": "取得剛好需要的食材補差七十元且其餘八十元已確認待轉，減少部分買菜支出。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +241,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "17d9cfb31a2effcd5c8cf2df60bdfff0ca559006e616dbf12549a45febbc1215",
+    "draftSha256": "66981ed9e942547324f082b01a080cb1542fc5cc3af536db6cd77fad648b3d81",
     "seedAssignmentVersion": 1
   }
 }

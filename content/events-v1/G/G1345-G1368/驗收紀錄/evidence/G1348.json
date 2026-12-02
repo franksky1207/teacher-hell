@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,72 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師彙整雙方可行時段供科任老師進行正式調課確認，未代他人同意亦未擅改黑板；科任因怕當面開口而延後協調，部分節次未換成。",
+        "R2": "導師婉拒代調並維持第七節班務自習，科任雖一度尷尬退縮，最終仍自行依程序與他師協調出測驗時間；兩人短期互動因情面壓力轉生疏。",
+        "R3": "導師守住班務時段並利用備課餘裕協助分裝空白測驗紙張；科任工作量略減但仍須另排考試時間，導師則壓縮自身備課進度。",
+        "R4": "導師陪同科任老師向課務窗口完成正式詢問並由科任自行說明；窗口回覆本週空間有限尚未調成，但科任已實際面對正式程序。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "額外幫同事對照雙方課表並追蹤後續，增加自身近期工作疲勞。",
+        "R1:teacher_a:6-4": "原本以為導師幫忙就能少面對面溝通，輪到自己問他科老師時依舊退縮拖延。",
+        "R1:teacher_a:8-1": "感受到導師體諒其疲憊又專業梳理時段，對導師正面評價提高。",
+        "R1:teacher_a:12-3": "接受調課須經正式確認的界線，未再擅自更動黑板上的班級安排。",
+        "R2:teacher:6-4": "沒有因為怕場面僵硬就替同事硬扛調課，正面劃清權責界線。",
+        "R2:teacher_a:2-3": "少了導師協助對表，拖著疲憊自己查課表與聯絡花去更多心力。",
+        "R2:teacher_a:6-4": "沒人代打後被迫自己硬著頭皮去跟其他老師開口協調，稍微跨出迴避。",
+        "R2:teacher_a:8-1": "當場被拒感到難堪，對導師的正面肯定與親切感略降。",
+        "R3:teacher:2-3": "自己原本也累卻多扛下分裝考卷的瑣務，加重身體與備課疲勞。",
+        "R3:teacher_a:2-3": "空白試卷有人協助分裝整理，稍微減輕手邊繁瑣庶務的疲憊。",
+        "R3:teacher_a:8-1": "看見導師願意實質分擔體力活而非只講規定，肯定導師人情與專業分寸。",
+        "R3:teacher_a:12-3": "接受班務時段不可讓渡，不再試圖改動黑板節次。",
+        "R4:teacher:2-3": "陪跑課務窗口耗盡課間休息時間，疲勞度上升。",
+        "R4:teacher_a:6-4": "在導師陪同下實際進處室自行開口說明，降低對正式協調的迴避。",
+        "R4:teacher_a:12-3": "走過正式窗口詢問後，確認調課須依制度辦理並不再私改黑板。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4c6dcef6cec161c33b09ed7ee53a5355f0a74c996b40d2f073cbdd999ef201fb",
+    "draftSha256": "573cae11b4716ed24e1856b16a67237752de0f09ef7ec69c59d7befd179c223a",
     "seedAssignmentVersion": 1
   }
 }

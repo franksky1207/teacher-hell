@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,76 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "sourceVersion": "0566fc8b5699723821fb4ff24a5a2fe7921189131d841bfdd36f2d7dc88b3253",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "未來分享改採單一自願者輪候與準時收尾安排，控時界線成立；發起學生因無法延續接龍熱鬧而興致降溫，全班輪候仍待下週消化。",
+        "R2": "導師著手向校方詢問合法不公開個資的音檔分享管道，尚待審核與作者同意；學生因失去現場互動感而主動性下降。",
+        "R3": "師生約定下次若於合法班會恢復分享，由導師先示範可中止短講並由學生按鈴計時，最終控時責任仍歸導師；導師需額外準備分享內容。",
+        "R4": "本學期口頭分享活動正式停止並改為自願留言卡形式，徹底消除拖堂風險；發起學生明顯失落，導師需另行維繫留言板運作與班級氣氛。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G033",
+          "values": [
+            -1,
+            2,
+            -1,
+            -2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "堅定守住班會控時原則，不被學生熱情牽著延長時間。",
+        "R1:teacher:6-1": "冷卻全班接龍氣氛，短期對班上熱絡活動的帶動減弱。",
+        "R1:student_a:4-3": "無法照自己想一氣呵成主持全場的節奏推進活動。",
+        "R1:student_a:5-2": "因導師不肯通融多幾人接龍而略感疏遠。",
+        "R1:student_a:6-1": "一呼百應帶動全場接力笑鬧的舞台空間明顯縮小。",
+        "R2:teacher:4-3": "主動規劃可控的校內音檔管道詢問，掌握活動規範邊界。",
+        "R2:student_a:4-3": "主持自由度受限於預錄審核與本人授權規範。",
+        "R2:student_a:6-1": "失去現場即時起鬨互動與帶動全班笑聲的號召效果。",
+        "R2:student_a:7-1": "回家向長輩提起老師協助詢問合法錄音管道，家人仍支持其表達嘗試。",
+        "R3:teacher:4-3": "為示範準時收尾，自願讓出主導並接受被學生按鈴打斷。",
+        "R3:teacher:6-1": "以身作則示範控時，維持師生與班級間的正向互動氣氛。",
+        "R3:student_a:4-3": "獲得實際掌管計時器與主持收尾的自主責任。",
+        "R3:student_a:5-2": "看見導師坦白檢討自己並邀他合作，師生親近感加深。",
+        "R3:student_a:6-1": "在同學眼中仍保有核心主持與控時帶動位置。",
+        "R4:teacher:4-3": "果斷拍板停止本學期口頭輪流活動，完全收回時程主導權。",
+        "R4:teacher:6-1": "取消全班共樂的即時分享，教室放學氣氛明顯轉冷。",
+        "R4:student_a:4-3": "主導的口頭分享活動被完全叫停，失去依自己節奏發揮的空間。",
+        "R4:student_a:5-2": "因心愛的班級傳統被收掉而對導師感到失落與疏遠。",
+        "R4:student_a:6-1": "無法再靠麥克風一呼百應帶動全班笑聲。",
+        "R4:student_a:7-1": "回家向家人分享校園歡樂趣事的題材中斷，家庭熱烈回應機會減少。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "06e8b483057bdc5bee856d15cf798be2fbb8dcc5be81fc3e22f54c525566c909",
+    "draftSha256": "0566fc8b5699723821fb4ff24a5a2fe7921189131d841bfdd36f2d7dc88b3253",
     "seedAssignmentVersion": 1
   }
 }

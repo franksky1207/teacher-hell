@@ -16,7 +16,7 @@
     "G06",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師重申評量規準並請親子自行溝通，未增加指導或保證升學；導師保住下班作息穩定，家長仍感未獲背書而略顯冷淡。",
+        "R2": "經學生同意後孩子自主向家長說明選老相機的初衷，家長未再強推高階器材；導師延後離校時間協助雙方釐清界線。",
+        "R3": "導師下班後查證公開學習歷程指引並回覆家長，家長對社團神話略感鬆動卻仍半信半疑，導師付出額外查詢時間。",
+        "R4": "導師於合法成人時段傾聽家長分享老相機創業經歷，未挪用學生素材或承諾加分；家長放下器材執念，導師付出個人休息餘裕。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:7-4": "明確劃定不擔任私人升學作品顧問的界線，保住下班後的日常生活穩定。",
+        "R1:teacher:8-3": "未受親子社團器材說法動搖，維持查證與規準判斷。",
+        "R1:parent_a:8-3": "未獲教師進一步安撫或查證，心裡仍傾向相信社團的器材迷思。",
+        "R1:parent_a:9-1": "雖覺得被敷衍，仍遵守不替孩子代拍與尊重規準的班級界線。",
+        "R2:teacher:7-4": "課後額外協調並陪同這段親子溝通，延後個人離校與晚間作息。",
+        "R2:parent_a:8-3": "親耳聽見孩子看重的是真實故事而非器材規格，對網路社團說法的迷信鬆動。",
+        "R2:parent_a:9-1": "更加認同導師不強迫用專業器材與尊重本人創作的班級規範。",
+        "R2:parent_a:11-4": "理解孩子有自己的題材方向，不再堅持把整套專業設備推給孩子用。",
+        "R3:teacher:7-4": "下班後花時間查證公開資料並整理回覆，打亂原本晚間休息節奏。",
+        "R3:teacher:8-3": "透過實際查核公開指引確認社團說法缺乏依據，強化不輕信傳言的判斷。",
+        "R3:parent_a:7-4": "原先自信靠專業資源就能幫到孩子的踏實感被打破，心裡多了一點焦躁。",
+        "R3:parent_a:8-3": "看到白紙黑字的公開說明後，對社團宣稱的採信度動搖。",
+        "R4:teacher:7-4": "多約一段成人交流時段傾聽經歷，占用原本的個人休息餘裕。",
+        "R4:parent_a:7-4": "在被傾聽的過程中重新看見自己過往奮鬥與家庭舊物的意義，心境較踏實穩定。",
+        "R4:parent_a:8-3": "體會到老相機本身的真實故事遠比器材價格更有重量，放下社團器材迷思。",
+        "R4:parent_a:11-4": "不再執著要出借專業相機與工作室來證明自己幫上忙。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "20f18a1089e452a5596cd32325420a216ccbb40d40dcbe45e53b88bbe49d128e",
+    "draftSha256": "ed5d00ce9901bed96459b20ff27caa8ca5599ae0e24861d1e55d3a1c2774aec2",
     "seedAssignmentVersion": 1
   }
 }

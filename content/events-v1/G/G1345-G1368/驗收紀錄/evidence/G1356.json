@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,74 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "sourceVersion": "18cf4739275feca4f41c7c9e28972ac9fa80679d6624b61168dff16d3cb05986",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "部分水壺依程序移交校方正式失物櫃，病假生外套仍留班安全保管並聯繫家長；幹部配合完成移交，但對失去直接管理班級招領區感到微失落。",
+        "R2": "導師於班務短段完成不點名實物展示並領回三件失物，病假生與缺席者物品維持安全保管；其餘十餘件仍未領走，師生額外耗費整理與搬放時間。",
+        "R3": "師生共同訂出明確的教室整頓授權範圍與物權底線，避免日後憑口頭一句話擅自處分；幹部雖願意配合，但高執行力衝勁因規範約束而略降。",
+        "R4": "導師依許可移走個人非必要備課書，替分類失物與病假生外套騰出安全保管架位；幹部對導師付出自身便利深感觸動並更積極配合維護秩序，但失物仍待物主陸續領回。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "確實執行跨處室詢問與部分失物分流移交作業。",
+        "R1:teacher:11-2": "多出詢問、清點與交接工作，減少自身課間餘裕。",
+        "R1:student_a:9-3": "部分失物移交校方後，在班上直接管理招領的參與感減少。",
+        "R1:student_a:10-4": "配合導師與處室規定完成移交，不再擅自處分他人物品。",
+        "R2:teacher:9-3": "撥出班務短段主持不點名實物展示。",
+        "R2:teacher:11-2": "占用班務與課間協助搬放整理，時間餘裕減少。",
+        "R2:student_a:3-3": "整理分類的成果在實物展示中實際發揮部分效用。",
+        "R2:student_a:9-3": "維持並推動班級失物招領事務的參與。",
+        "R2:student_a:11-2": "課餘又多花時間重新排列與搬回未領物品。",
+        "R3:teacher:3-3": "落實書面授權邊界制定，補強原本口頭隨口交辦的疏漏。",
+        "R3:teacher:11-2": "花課間陪生活股長逐條擬定規則，時間餘裕減少。",
+        "R3:student_a:3-3": "原本習慣說動就動的執行節奏被書面規範放慢。",
+        "R3:student_a:10-4": "學會先問再做，與導師達成明確的合作分工邊界。",
+        "R3:student_a:11-2": "課餘時間花在討論授權規則而非繼續動手整理。",
+        "R4:teacher:3-3": "以實際行動移走私人備課書並妥善安置分類失物。",
+        "R4:teacher:9-3": "為維持班級整潔與物權保障付出自身便利。",
+        "R4:student_a:9-3": "見導師親自讓出空間，更認真維護該層招領架秩序。",
+        "R4:student_a:10-4": "與導師共同把失物安全安頓好，合作意願明顯提升。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9092d9edf2ae1a0978690aff4b0d3fd50d997ffc2106d00c698c5f4b7a6a07fc",
+    "draftSha256": "18cf4739275feca4f41c7c9e28972ac9fa80679d6624b61168dff16d3cb05986",
     "seedAssignmentVersion": 1
   }
 }

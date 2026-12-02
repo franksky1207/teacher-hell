@@ -266,16 +266,48 @@
   },
   "checkpoint": {
     "lastCompleted": "B40／G0960-R4",
-    "lastContentCommit": "016d441622477acdab3892b60dcdff4b7863c321",
+    "lastContentCommit": "7ea009693da1211c5fef9f54961da760033154a7",
     "next": null,
     "nextSource": null,
     "nextBefore": null,
-    "resume": "只核遠端HEAD、工作樹、本摘要，直接從next施工；信任已完成批次，不重跑CLI。",
+    "resume": "本輪481R已全部實質擴寫、正式核准並推送；無下一個目標。不自行啟動B41、Stage3、main、PR、Actions或發布。",
     "remainingIncludes": "G0761-R3已於B32實質擴寫134→198字並正式核准，不再列待施工",
     "scope": "僅B21～B40；排除前輪338R，不啟動B41、Stage3、main、PR、Actions或發布",
-    "checks": "中途完整批次檢查點；最終整體回歸尚待本輪全部施工完畢再執行"
+    "checks": "結案：原Stage2 Node19／19通過；npm run check通過（292 JS／128模組、7篇28R原全零例外）。各批原CLI及來源＝draft＝核准SHA沿用當批成功結果，未反覆複驗。"
   },
   "next": null,
+  "completion": {
+    "status": "已完成",
+    "date": "2026-12-02",
+    "expanded": 481,
+    "preserved": 0,
+    "pending": 0,
+    "beforeMean": 128.56,
+    "afterMean": 181.15,
+    "addedCharacters": 25294,
+    "rangeAfter": [
+      144,
+      213
+    ],
+    "raisedTo140": 481,
+    "below140": 0,
+    "apiSuccess": 232,
+    "cliRuns": 19,
+    "nodeTests": {
+      "passed": 19,
+      "failed": 0
+    },
+    "projectCheck": "passed",
+    "environmentRecovery": "npm run check初次因缺acorn未啟動；npm ci --ignore-scripts --no-audit --no-fund依鎖定檔安裝後重跑通過，依賴檔未改",
+    "contentCommitsThisSegment": [
+      "c41ac1298",
+      "ee698e33a",
+      "9817ebb54",
+      "11ee4b26a",
+      "7ea009693"
+    ],
+    "scope": "480個前次保留R＋G0761-R3；原338R與B01～B20未施工；B37無本輪目標"
+  },
   "targets": [
     {"batch":"B21","key":"G0487-R3","before":129,"after":171,"status":"已補強","note":"補出缺卡疑問與接送時停止的協調"},
     {"batch":"B21","key":"G0491-R3","before":139,"after":204,"status":"已補強","note":"補同桌再邀與本人守住閱讀空檔"},

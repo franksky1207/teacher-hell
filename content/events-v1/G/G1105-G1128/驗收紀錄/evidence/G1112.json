@@ -15,7 +15,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "2bcf6a366e3c4dd5d5054b7f8ee4406e76d73d8694ef201da265d5633463dce5",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成自願個人經驗分享並澄清學生無監督義務；學生略能表達焦慮，未被迫揭露他人。",
+        "R2": "提供支持資源並說明自願及保密界線；學生暫未選用，抄襲疑慮另依法查證。",
+        "R3": "提出跨同儕自願題目討論，受邀者因課務未參與；未強制配對或透露學生內疚內容。",
+        "R4": "停止非必要追問並保留必要支持，學生返回課務；未要求指認或作出同儕違規結論。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "教師主動分享自己曾有的衝突猶豫並直接談界線，減少本人迴避困難話題的行為。",
+        "R1:student_a:2-2": "學生得知未勸阻朋友不等於有罪，當次自責焦慮稍減。",
+        "R1:student_a:5-3": "教師沒有要求以揭發證明忠誠，學生對其行事原則的敬重增加。",
+        "R2:teacher:6-4": "教師明確向學生說明支持與保密的真實界線，沒有因害怕難堪而含糊承諾。",
+        "R2:student_a:2-2": "學生知道可自行決定是否使用資源，不再以立即報名作為義務，焦慮稍降。",
+        "R2:student_a:9-1": "學生看見導師依規定獨立查明而不逼同學互相指認，更認同規範公平性。",
+        "R3:teacher:6-4": "教師主動向另一名學生提出清楚有界線的邀請並接受拒絕，減少迴避互動的傾向。",
+        "R3:student_a:2-2": "學生確認沒有被迫與朋友切割，對可能的新互動焦慮稍降。",
+        "R3:student_a:6-4": "學生能說出擔心被人得知秘密的顧慮，較願面對人際衝突感受。",
+        "R4:teacher:6-4": "教師直接說明不能把朋友過錯歸到學生身上，面對尷尬問題而非迴避。",
+        "R4:student_a:2-2": "停止追問與澄清責任使學生當次自責焦慮減輕。",
+        "R4:student_a:5-3": "學生看見導師沒有利用內疚逼供，對其公平行事原則更尊重。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a18a1a2ee48a6c7ac61478d4c89e412a4c520ac32df3a6904499f44e347b6185",
+    "draftSha256": "2bcf6a366e3c4dd5d5054b7f8ee4406e76d73d8694ef201da265d5633463dce5",
     "seedAssignmentVersion": 1
   }
 }

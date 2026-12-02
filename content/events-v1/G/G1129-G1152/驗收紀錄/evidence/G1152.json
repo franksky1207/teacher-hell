@@ -15,7 +15,7 @@
     "G07",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "經工友明確同意，教師於可行空檔完成普通雨傘短程送交；無醫療物品運送。",
+        "R2": "工友表示未來一般任務交流意願，未約定時間或完成交流；無病情詢問。",
+        "R3": "教師在安全交接完成後結束額外協助並完成部分課務準備；工友自行核對正式窗口。",
+        "R4": "查明現有窗口與尚無固定備援表；工友自願提供器材位置，無新班表或人力核派。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "教師主動詢問並完成一次成人自願小物協助，社交發起增加。",
+        "R1:staff_a:5-1": "工友見導師只依同意送傘而未越界，對其可靠履約信任增加。",
+        "R1:staff_a:6-3": "工友主動提出具體送傘請求並傳訊致謝，交流主動性略增。",
+        "R2:teacher:6-3": "教師主動邀請日後同事交流，社交主動增加。",
+        "R2:staff_a:5-1": "工友確認導師不追問家事，對其妥善處理的信任略升。",
+        "R2:staff_a:6-3": "工友主動補充日後想談的庫房問題，交流意願增加。",
+        "R3:teacher:6-3": "教師停止延伸同事互助交流，返回個人課務，本次社交發起略減。",
+        "R3:staff_a:5-1": "工友確認導師如實提供已接手窗口，對其可靠交接信任增加。",
+        "R3:staff_a:9-4": "工友自行向窗口核對安全交接，不再只依賴私人託付。",
+        "R4:teacher:9-4": "教師查明備援資訊實際缺口，對安全接續條件辨識增加。",
+        "R4:staff_a:9-4": "工友補充器材位置供日後核對，對正式安全接續重視增加。",
+        "R4:staff_a:6-3": "工友主動傳送器材資訊並表達可再詢問，社交發起增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ac3f543a4cd6c5bd62e2c31854eb56f0f5054ab6d9fea18ee108e86e89d42b3b",
+    "draftSha256": "0ae733e804aefc2e27d9cf259051c5ce3e44a73cdecb295937910408e70c322a",
     "seedAssignmentVersion": 1
   }
 }

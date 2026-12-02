@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師重編延伸課程並核實試用步驟；同事完成步驟紀錄，未宣稱教學已有效。",
+        "R2": "教師完成問答變式的部分規則，活動及學生參與尚未發生；同事自行記錄流程。",
+        "R3": "僅交換第二版構想，同事暫不承諾合作；分工及署名未成立。",
+        "R4": "教師提出自願說明圖活動並做草圖；同事試走操作、標出疑點，無學生參與或成效保證。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          1,
+          -1,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "教師將既定課程實際重編為比較反思，增加落實能力。",
+        "R1:teacher_a:3-3": "同事完成逐項試用紀錄，將口頭報喜落實為可用資料。",
+        "R1:teacher_a:2-4": "同事發現試用未如自認成功，當下愉悅下降。",
+        "R2:teacher:2-4": "教師把吃味化成自己願參與的問答，當下覺得有趣而稍愉快。",
+        "R2:teacher_a:8-1": "同事見導師願受挑戰且設核對欄，增加對其教學設計的肯定。",
+        "R2:teacher_a:12-2": "同事把導師新流程抄入備課本，對其備課動態關注增加。",
+        "R3:teacher:3-3": "教師把模糊合作邀請整理為具體分工問題和待辦，增加落實程度。",
+        "R3:teacher_a:2-4": "同事面對實際工作量，原先立即再做的興奮下降。",
+        "R3:teacher_a:12-2": "同事主動追問導師明日銜接方式，對其動態關注增加。",
+        "R4:teacher:3-3": "教師實際製作說明圖草稿與待核問題，推進課程準備。",
+        "R4:teacher_a:3-3": "同事實際試走教具並標記漏項，提升具體執行。",
+        "R4:teacher_a:8-1": "同事看到導師將既有活動轉作操作說明，增加專業肯定。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f1e67b23a157a776453eaef99f94d8ee7098965350d248fe2f9d6fcd9953c04a",
+    "draftSha256": "9ec32cd6d8c8cbe29346f2552848f4a1943064319561cda06455a3be0ba3f782",
     "seedAssignmentVersion": 1
   }
 }

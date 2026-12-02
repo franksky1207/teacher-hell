@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,61 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "在場組員自主接受縮減版本並列收尾事項，未代全組同意或預定名次。",
+        "R2": "幹部自願短談並詢問兩名同學各自目標；責任更正及返程維持，未統一全班目標。",
+        "R3": "已提出私人預算詢價，尚無報價、付款、作者授權或印製；幹部整理原稿。",
+        "R4": "取得一般申請條件，尚未核准或徵得同意；幹部自主刪除未成立集合時間。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "教師額外參與現有作品規格與收尾核對，班務參與增加。",
+        "R1:teacher:8-4": "教師將縮減提案寫給未在場組員徵詢意見，主動傳達新資訊。",
+        "R1:student_a:4-1": "幹部接受保留未完成角落，爭取第一的迫切動機略降。",
+        "R1:student_a:8-4": "幹部重新列明可做收尾內容供在場組員知悉，資訊傳達主動性增加。",
+        "R2:teacher:9-3": "教師投入額外課間了解幹部班務困境，增加本人班務參與。",
+        "R2:teacher:8-4": "教師主動說明作品確認與提議的角色差別，資訊傳達增加。",
+        "R2:student_a:4-1": "幹部開始容納不同目標，要求全班一同爭第一的迫切程度下降。",
+        "R2:student_a:8-4": "幹部主動詢問並傳達具體作品期待，資訊交流增加。",
+        "R3:teacher:4-1": "教師因自己也想贏而實際投入額外詢價，本次成就動機上升。",
+        "R3:teacher:9-3": "教師追加參與壁報尺寸與輸出規格的班務協調。",
+        "R3:student_a:4-1": "幹部看到可能的輸出方案，對爭取名次的動機再升。",
+        "R3:student_a:9-3": "幹部實際重新整理可供評估的原稿，班務投入增加。",
+        "R4:teacher:9-3": "教師額外查詢並說明班務活動申請條件，增加參與。",
+        "R4:teacher:8-4": "教師主動整理並寫出查得的申請條件，資訊傳達增加。",
+        "R4:student_a:8-4": "幹部主動把未定條件寫清楚，增加資訊傳達。",
+        "R4:student_a:9-3": "幹部實際整理申請資訊，投入合規籌備。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +233,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6703251ec23687f3e816ba5eaadbb236d98306d7e116172d23f8f723e5473f3f",
+    "draftSha256": "3d052513db476077694569e55555332b0c395a2dbf14adf7fa0fbf7f8f8c9717",
     "seedAssignmentVersion": 1
   }
 }

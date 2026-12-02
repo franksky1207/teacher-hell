@@ -15,7 +15,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出額外成人交流邀請，學生拒絕當日談話；無主持人安排或和解。",
+        "R2": "場地調度請求待查，未換教室；教師先整理教材，學生停止擴大風險說法。",
+        "R3": "提供獨立申訴資訊，學生自願了解並轉傳安全處置訊息；無減處或申訴結果。",
+        "R4": "取得並說明可公開的報修與停用資訊，無完工承諾；學生刪除無據日期。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "教師因學生質疑邀請是圍攻而更戒備，防衛傾向略升。",
+        "R1:student_a:5-4": "學生把額外成人邀請感受為可能圍攻，對導師不滿增加。",
+        "R1:student_a:6-1": "學生當場仍能使身旁同學轉向聽從其說法，群體影響略增。",
+        "R2:teacher:4-2": "教師為可能搬動提前整理教材並持續等候，防衛戒備增加。",
+        "R2:student_a:5-4": "學生見導師實際提出調度詢問，對其反感稍減。",
+        "R2:student_a:9-4": "學生將停用與專業處置分開確認，不再以整排墜落代替具體風險。",
+        "R3:teacher:4-2": "教師不再被迫以當眾辯解自保，當次防衛傾向略降。",
+        "R3:student_a:5-4": "學生確認申訴未被安全議題封住，對導師不滿略降。",
+        "R3:student_a:9-4": "學生將未修復與已停用的事實分開轉告同學，安全辨識增加。",
+        "R4:teacher:9-4": "教師核對停用範圍及可公開安全資訊，深化本人安全辨識。",
+        "R4:student_a:9-4": "學生區分報修登記與完工保證，不再散布無據日期。",
+        "R4:student_a:5-4": "導師照實提供可查資訊而未敷衍保證，學生反感略減。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f7bb7af64d38237a35ed37904f38908a22cd1cd4df64cf0cc005d65df673eade",
+    "draftSha256": "16857f288dd6f5246399fbb3ebde9f3908e513a40d8a683b6afee10caad34e55",
     "seedAssignmentVersion": 1
   }
 }

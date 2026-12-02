@@ -15,7 +15,7 @@
     "G03",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "取得私人小份餐點詢問回覆，未下單付款；家長自行退出未成立訂單，無校內聚餐。",
+        "R2": "取得未來活動一般條件，未核准或收受未來物資；家長表明日後合法供應意願。",
+        "R3": "教師拒絕代揪全班；家長只取得一戶日後聯絡意願，無場地確認或聚餐執行。",
+        "R4": "物主拒絕本次保管協商並帶走未移交物品；未形成校產或日後發放承諾。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          0,
+          -2,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師以私人購餐自嘲並與家長說笑，當下愉快略升。",
+        "R1:parent_a:4-1": "家長接受勝利慶祝不必立刻擴大，爭勝後展示榮耀的迫切程度略降。",
+        "R1:parent_a:2-4": "家長放下現場慶功構想，贏球亢奮有所回落。",
+        "R2:teacher:2-4": "教師在慶功散去後仍需整理繁複條件，當下愉悅略減。",
+        "R2:parent_a:2-4": "家長因不能即時慶功，贏球亢奮明顯回落。",
+        "R2:parent_a:11-4": "家長明確提出日後依規再提供密封飲料的資源意願。",
+        "R3:teacher:2-4": "教師放下共同吃一口的期待、獨自收尾，當下愉悅下降。",
+        "R3:parent_a:6-1": "家長現場邀約僅一戶回應，這次號召影響略減。",
+        "R3:parent_a:2-4": "未形成熱鬧大團，家長亢奮回落。",
+        "R4:teacher:2-4": "教師對自願禮物用途未談成感到可惜，愉悅略降。",
+        "R4:parent_a:11-4": "家長拒絕留下物資，本次對導師資源提供意願略減。",
+        "R4:parent_a:4-1": "家長轉而看比賽照片，不再急於以大規模請客延續勝利展示。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6e6ed5b6f8d008b0f3e2a78199ae8d5fa5b4fc1ed172cb2b2b3d5b140b67467f",
+    "draftSha256": "f5915884d89c3181019e815602b9bd1c36aefb67ff452c54f115ce71a3ae5061",
     "seedAssignmentVersion": 1
   }
 }

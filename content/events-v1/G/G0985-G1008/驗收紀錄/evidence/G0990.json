@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -237,12 +237,57 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師拒絕額外自願支援並維持必要調度配合；原成人照看持續，職員另行協調。",
+        "R2": "完成並修正通知草稿，交權責者審定未發布；導師未多接班，成人照看另依正式安排。",
+        "R3": "完整成人交接經確認核定後執行有限支援，無空班；導師準時交接並返回原工作。",
+        "R4": "已詢問合法自願監考互換但同事拒絕，未送成交換或取得核准；本次支援未與之綁定。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:2-3": "實際重查支援表並繼續逐個聯絡，累積額外協調疲勞。",
+        "R1:staff_a:10-3": "接受不以空堂交換支援，改核對正式通知方式，調整協商要求。",
+        "R1:teacher:2-3": "反覆解釋空堂安排後出現頸部緊繃與重讀同一行，累積實際疲勞。",
+        "R2:staff_a:2-3": "導師完成文書草稿使其可坐下核對而免從頭輸入，當次疲勞負擔稍減。",
+        "R2:staff_a:5-1": "導師接受主詞修正且不越權發布，增加對其按約提供草稿的信任。",
+        "R2:teacher:2-3": "實際製稿與反覆校對後眼睛乾澀需眨眼，增加本人疲勞。",
+        "R3:staff_a:10-3": "從認為分段麻煩轉為接受明確時限並調整未來詢問方式，協商彈性增加。",
+        "R3:staff_a:5-1": "親見導師按時且完整交接，增加其可靠履約的信任。",
+        "R3:teacher:2-3": "實際進班照看與返回備課間切換造成注意力疲倦，增加本人疲勞。",
+        "R4:staff_a:10-3": "接受監考與自習支援分開談，調整原先綁定交換的協商方式。",
+        "R4:staff_a:5-1": "導師明確區分尚未換成與是否支援，降低其對承諾誤會的疑慮並增加信任。",
+        "R4:teacher:2-3": "實際來回詢問與查表後揉眼靠椅休息，累積本人疲勞。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -255,7 +300,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a4552869025cfc75e2fd7f8ec25183f26e483acbf572d5b604248b574eaaf5ad",
+    "draftSha256": "cfcb93d80e8f2338c992f69c9af9131de57c8e28506cec88782841996751baf8",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "具名意見已送主管並補明範圍，尚無新指示；未交名單、個別推銷或拒辦必要正式工作。",
+        "R2": "完成一次公開資訊事實校對及限定複核，職員向文案窗口傳修稿；無個別推薦或未公布承諾。",
+        "R3": "已提公開自願說明會建議與題目清單，未核場地人力、不保證出席人數或獎學金。",
+        "R4": "招生端形成公開自願徵詢草稿並傳主管評估，未獲准徵詢、取得名單或限定只許稱讚。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "具名提出並遇職員反駁後，新增對主管與同事如何回應的擔心。",
+        "R1:staff_a:10-2": "轉而要求導師補說明並追問主管何時回覆，具體進度追問增加。",
+        "R1:staff_a:2-2": "把具名反映理解為可能被指亂用資料，對自身責任的焦慮增加。",
+        "R2:teacher:3-2": "依已公布辦法識別過滿承諾，區分可核實條件與未公布內容。",
+        "R2:staff_a:8-4": "主動把修正條件與新版本傳回正式文案窗口。",
+        "R2:staff_a:10-2": "增加下午複核及定稿時間的具體追問。",
+        "R3:teacher:8-4": "向主管主動提出公開說明會構想並交代自願界線，實際傳達可評估方案。",
+        "R3:staff_a:8-4": "主動彙整已知與待查題目交主管，不再只傳他校搶人訊息。",
+        "R3:staff_a:3-2": "開始區分可回答與尚待確認的招生內容，改善本次方案可行性判斷。",
+        "R4:teacher:3-2": "辨明真實分享與預選正面代言的差異，具體拒絕先挑三戶的捷徑。",
+        "R4:staff_a:3-2": "將推薦措辭改成經驗分享，開始辨別自願分享與指定背書不同。",
+        "R4:staff_a:8-4": "完成公開自願邀請草稿，實際傳給主管請示可行形式，未代稱已徵得家長同意。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "91a73633fa35ac6a200d5c0c26c0f74394ed024869d8a5b22b96b7484b815bbd",
+    "draftSha256": "a76d0550ba909a7151b0b510f5092272ea72b63a70f309c6adb2fd490e310c0f",
     "seedAssignmentVersion": 1
   }
 }

@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,55 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A行動已實際執行；本人撤報申請已送出並留存受理訊息；未取得退費或復出許可。 四直接狀態：申請與失落耗精神、熱忱情緒下降；完成可自行決定的撤報，卸下參賽承諾使掌控明顯上升。",
+        "R2": "B行動已實際執行；已放棄保留配對名額；球友另行組隊，未保證原搭配或本人可參賽。 四直接狀態：不再保證趕上讓本人喘息、精神略回復；失去原配對使熱忱與情緒下降，其他人安排不轉作本人掌控。",
+        "R3": "C行動已實際執行；完成自願紙上球路小挑戰並尊重僅一張的條件；未作身體測試或許諾復出。 四直接狀態：紙上推敲耗精神卻恢復本人熱忱；輸贏笑意與不甘相抵，尊重對方結束條件使掌控下降。",
+        "R4": "D行動已實際執行；暫停非必要群訊且保留賽務聯絡；未因此退賽、阻止球友聊天或改變照護。 四直接狀態：少追群訊讓本人精神喘息；錯過聊天使熱忱情緒下降，賽務和復出未定不算掌控增加。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -2,
+          -1,
+          2
+        ],
+        "R2": [
+          1,
+          -1,
+          -2,
+          0
+        ],
+        "R3": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R4": [
+          1,
+          -2,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "實際完成資料核對、撤報送出及受理信保存。",
+        "R1:teacher:4-1": "主動放下本次追逐名次的目標，對此賽成就動機降低。",
+        "R1:teacher:6-3": "停止追加約戰並退出本次配對討論，社交發起略減。",
+        "R2:teacher:6-3": "不再主動介入本次搭檔與戰術討論，減少社交發起。",
+        "R2:teacher:4-1": "放下趕上此搭配競賽的迫切追求，成就動機略降。",
+        "R3:teacher:3-3": "完成紙上路線與錯漏紀錄，不停在空口挑戰。",
+        "R3:teacher:4-1": "紙上落敗後仍想再比，保留並提高戰術挑戰的成就動機。",
+        "R3:teacher:6-3": "主動發起並約未定期的下一次紙上互動。",
+        "R4:teacher:6-3": "這晚未再主動另揪互動，降低非必要社交發起。",
+        "R4:teacher:3-3": "落實分開必要聯絡、關閉提醒與整理照護用品。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +153,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0262941623f127308ec081e90833839d7e0be8cacdea3b760e65edec74046cd2",
+    "draftSha256": "da4da07155781c12823ae02caad43b0abd74dfbec477949edae310b0be6ecd32",
     "seedAssignmentVersion": 1
   }
 }

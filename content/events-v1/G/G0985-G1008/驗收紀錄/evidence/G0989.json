@@ -15,7 +15,7 @@
     "G02",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "自願換位完成且位置確認適合；成人清潔追蹤持續，未認定症狀改善或灰塵為過敏原因。",
+        "R2": "學生暫停非必要新拍照，保留既有照片及表達權；導師接續成人追蹤，清潔未完成。",
+        "R3": "學生同意每週非緊急集中討論並完成首次回覆；急迫健康需求即時處理，未承諾清洗日期。",
+        "R4": "完成課間傾聽並記錄主觀時段，未做診斷或暴露試驗；仍由成人追蹤設備與健康需求。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "自行確認視線並補新座位圖，實際增加班務參與。",
+        "R1:student_a:8-2": "看見導師同時保留成人追蹤及提供可用位置，對只把人移開的處置疑慮稍降。",
+        "R1:teacher:9-3": "親自核對自願座位與動線，增加實際班務參與。",
+        "R2:student_a:9-3": "實際停止原先額外環境拍照工作，當次班務投入量減少，非責任感下降。",
+        "R2:student_a:10-2": "不再拍照仍要求明日進度，對導師後續追問增加。",
+        "R2:teacher:9-3": "主動接手追進度電話並說明追蹤階段，增加本人班務參與。",
+        "R3:student_a:10-2": "接受集中討論後不再天天重複催問，降低追問頻率。",
+        "R3:student_a:9-3": "主動選討論時間並聚焦下次確認環節，增加具體追蹤參與。",
+        "R3:teacher:9-3": "建立並實際履行固定進度回覆，增加本人班務參與。",
+        "R4:student_a:9-3": "補充具體時段協助班級環境追蹤，增加實際班務參與。",
+        "R4:student_a:8-2": "看見導師不以自身無感否定其感受，願意補細節，對其處置判斷的疑慮稍降。",
+        "R4:teacher:9-3": "投入課間傾聽並記錄環境與感受時段，增加本人班務參與。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5646f9e50b7162feb21c55282cc8cea8825d944a472af57a249ab362d7ad4ecd",
+    "draftSha256": "0c278c8684ee54c8ad11d62fa37d20a71951d34e60778f23c1941471a91846ee",
     "seedAssignmentVersion": 1
   }
 }

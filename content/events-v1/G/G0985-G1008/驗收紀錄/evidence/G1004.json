@@ -15,7 +15,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已向權責者提出分享建議並提供公開介紹，無業者同意或活動核准；個案請假另送審。",
+        "R2": "家庭自願暫撤自加字數、保留孩子三格觀察問題，未代免校方要求或核准請假。",
+        "R3": "教師閱讀公開資訊並完成自願職涯短談，清楚拒絕現勘背書；家長自行查問現場限制。",
+        "R4": "查詢並提供既有探索資訊，家庭比較後不採用；未取得名額、代報名或保證個案核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "將未確認事項逐項註明並承接可行性追問，對本人提案負責而未冒稱核准。",
+        "R1:parent_a:10-4": "限定自身可提供的公開介紹並完成資料交接，形成有限分工。",
+        "R1:parent_a:1-1": "明確分開分享邀約與此次請假，帶回申請資料繼續依法送辦。",
+        "R2:teacher:6-2": "沒有跟著成人以長篇心得證明認真的預設，提出並支持孩子自選問題。",
+        "R2:parent_a:1-1": "實際聽取孩子目的並修正自加要求，將學習規劃責任落到本人興趣。",
+        "R2:parent_a:10-4": "接受先聽一題的有限討論方式，與導師協調家庭自加要求。",
+        "R3:teacher:1-1": "承認術語與現場資訊不足，拒絕把網頁閱讀寫成安全背書。",
+        "R3:parent_a:1-1": "刪除不實的老師看過說法並承接向業者查問限制的責任。",
+        "R3:parent_a:10-4": "接受導師有限資訊範圍，重新分清各自查問與提供意見的工作。",
+        "R4:teacher:6-2": "面對現成資源仍允許家庭依實際差異不採用，未因校內方案存在便要求跟隨。",
+        "R4:parent_a:6-2": "閱讀比較後按想看設計流程的目的拒絕不合需求的方案，未因學校提供就跟從。",
+        "R4:parent_a:10-4": "明確告知差異、取回自行查問責任並讓教師免代報名，完成有限協調。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "dd83a0894940e96f033f0f7e70bc9cb8ebac5aa55424e04e69d261275cf406f3",
+    "draftSha256": "2c4e1f2ce536da25a83d8b4a7db3801cb6746568679a4307083698d65efb1364",
     "seedAssignmentVersion": 1
   }
 }

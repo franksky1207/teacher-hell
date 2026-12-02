@@ -15,7 +15,7 @@
     "G07",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出排程資訊建議並區分搶修，未核定新制度；工友改先確認施工配置。",
+        "R2": "工友拒絕玩笑，導師收回邀請；必要安全安排不變，兩人額外交談中止。",
+        "R3": "成人短談完成但未另訂施工規程；未聽見回應不得自行判定可移梯，細節待權責者確認。",
+        "R4": "未追加會談，既有安全分工維持；工友先確認再工作，與導師額外寒暄減少。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:1-2": "畫記路線前先詢問師傅而非逕自動手，降低當次衝動。",
+        "R1:staff_a:9-4": "主動再確認上方施工人員，增加對梯具連帶風險的注意。",
+        "R1:teacher:9-4": "在實際協商中辨識臨時搶修例外，不將公告視為安全保證。",
+        "R2:staff_a:5-3": "認為導師將師傅受困的害怕說輕，對其行事分寸減少敬重。",
+        "R2:staff_a:6-3": "拒絕後結束額外交談，經過導師時不再主動停下寒暄。",
+        "R2:teacher:1-2": "被提醒後停止用玩笑補救的衝動，收住第二次緩和話語。",
+        "R3:staff_a:1-2": "伸手後停下並重新詢問確認方式，不再逕自移動梯具。",
+        "R3:staff_a:9-4": "理解喊聲可能未被聽見，注意未獲回應不能視為可收梯。",
+        "R3:teacher:6-3": "主動邀集成人並在有限時間中促成對話，增加本人社交主動。",
+        "R4:staff_a:1-2": "未獲額外會談仍先詢問負責人再搬器材，減少逕自行動。",
+        "R4:staff_a:6-3": "對是否還該幫忙有顧慮，結束原本想延續的寒暄。",
+        "R4:teacher:9-4": "實際說清協助與事先確認的界線，不因免會談省去安全要求。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "113725b997ec4f7f74cfaa1f863b0f05287a478569e23351c718cfe87ac0ee41",
+    "draftSha256": "0294519be40a89cd236db8c1f9c0ea70c3eeff2e9ed1625dcda88637a45bf3f5",
     "seedAssignmentVersion": 1
   }
 }

@@ -16,7 +16,7 @@
     "G09",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,53 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "研習分享提案經修改後留待評估，未排定；未公開原班群或人士資料。",
+        "R2": "已取得並實際使用非緊急查證窗口，未證實訊息未轉出；急迫危險仍按規定通報。",
+        "R3": "本人分享限於正式可確認警訊；新圖片未補來源即未轉傳，實際急迫危險仍即時處理。",
+        "R4": "完成虛構素材日期辨識活動；辨明轉貼與發生日期，部分混淆仍待後續教學。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "製作替代教材時逐項核對日期及來源，不再只憑標題採信。",
+        "R1:teacher:4-4": "送件後反覆查看承辦回覆，對能否獲正面評價的依賴增加。",
+        "R2:teacher:8-3": "對新貼文先查日期與地點並詢問窗口，未證實即不轉出。",
+        "R2:teacher:4-4": "面對群組催促與主任未特別肯定仍保留未確認狀態，減少靠搶快獲認同。",
+        "R3:teacher:8-3": "對新裁圖要求原始連結並在未確認時拒絕擴散，降低輕信轉傳。",
+        "R3:teacher:4-4": "即使遭比較別班仍不藉搶發消息證明積極，實際減少由外部認同支配決定。",
+        "R4:teacher:1-1": "實際整理學生未懂之處並承擔後續教學，不將活動停在自我辯解。",
+        "R4:teacher:8-3": "在示範中回查原始出處並區分時間，練習降低只憑表面標題採信。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +226,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7183b77b372bae4bc7b7861aac0596869943d459133e6965982c2e61c275cf38",
+    "draftSha256": "120061790f56308c2ad95143711edd96a773b6af4fed371dcd9ef469d59168d9",
     "seedAssignmentVersion": 1
   }
 }

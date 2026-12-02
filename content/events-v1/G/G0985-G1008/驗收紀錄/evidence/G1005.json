@@ -15,7 +15,7 @@
     "G07",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "校護自願示範一般關心措辭，教師修正質問式問法；未代諮商或增加個案照護條件。",
+        "R2": "已完成非個案化自願討論並將一般困難告知校護，未推定學生已學會拒絕或揭露個案。",
+        "R3": "學生拒絕額外短談，教師停止追問並完成既有照護交接；校護僅知拒談，未推定原因。",
+        "R4": "取得通用衛教資料與公開來源，修正教師過度概括，未代醫護訂個別活動限制。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "學會將當下不適與必要照護優先，不以追問隱瞞取代傷勢注意。",
+        "R1:staff_a:5-1": "見導師主動修正質問措辭並記住照護界線，更信其可自行接續關心。",
+        "R1:staff_a:2-4": "成人練習中能自嘲問錯並愉快回應，交流帶來當次輕鬆心情。",
+        "R2:teacher:9-4": "具體辨識掃興壓力可能阻礙休息與示警，增加對班級運動安全的理解。",
+        "R2:staff_a:9-4": "由導師回報得知一般同儕壓力，不再只將不參與困難理解為活動安排。",
+        "R2:staff_a:2-4": "得知仍有人怕被嘲掃興，原本愉快的表情轉為擔心。",
+        "R3:teacher:1-4": "在學生拒談後仍維持照護、停止追問，實際落實自願與照護不交換原則。",
+        "R3:staff_a:5-1": "得知導師尊重拒談仍完成交接，對其可靠照護的信任增加。",
+        "R3:staff_a:1-4": "明確重申沉默不能當無事，維持依評估照護而非以回答判斷的原則。",
+        "R4:teacher:9-4": "經校護糾正後分清通用資訊與個別活動限制，不再自行追加休一週。",
+        "R4:staff_a:5-1": "見導師實際刪除錯誤概括並重讀，對其妥善轉用資訊的信任提高。",
+        "R4:staff_a:1-4": "當面拒絕把通用單張變成統一個別醫囑，明確維持專業界線。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3f0b1ea76be45bb6c2c0cae6ad3eed0ec05b7bf42d1cde71752121cf1e73c663",
+    "draftSha256": "65991d37c8627eeab63ca541bb38ac4618072d704d23fbb058620888880beb96",
     "seedAssignmentVersion": 1
   }
 }

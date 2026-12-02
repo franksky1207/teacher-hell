@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,79 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "086799d01ff6a774ee79112ca98fbabb5409ad9bb1920392c48e38eb2a180931",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "取得同意後完成收納改善，調查與物品交接仍依程序；家長暫停借物。",
+        "R2": "公共備品已申請未取得；停止追加私人借用，原損壞責任與歸還處理不撤。",
+        "R3": "物主同意後完成安全親送與原狀核對，教師實付車資；非賠款、不終結責任程序。",
+        "R4": "正式成人協調完成且確認接續窗口，未揭無關個資、未判賠；家長不在班群點名。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2",
+          "stateProfileId": "G023"
+        },
+        "R3": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0",
+          "stateProfileId": "G006"
+        },
+        "R4": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1",
+          "stateProfileId": "G009"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "實際完成可行改善，使本人面對責難的煩躁稍降。",
+        "R1:parent_a:2-1": "看見具體保管修正後怒氣稍緩。",
+        "R1:parent_a:5-3": "明確認可教師承認保管疏失的行事態度。",
+        "R2:teacher:2-1": "被誤解成切斷往來且備品未得，當次煩躁增加。",
+        "R2:parent_a:11-4": "明確撤回另一備用器材及未來借物意願。",
+        "R2:parent_a:5-3": "仍認可教師不把私人善意當必須供應的原則。",
+        "R3:teacher:7-3": "本人確實支付親送往返車資，可用生活資源減少。",
+        "R3:parent_a:5-3": "認可教師親自安全交還、重視物權的態度。",
+        "R3:parent_a:11-4": "交接後仍明確停止未來出借。",
+        "R4:teacher:2-1": "陪同釐清後不必承受無頭反覆來電，本人煩躁稍緩。",
+        "R4:parent_a:5-3": "肯定教師親自到場而未躲避。",
+        "R4:parent_a:11-4": "會後仍明確終止私人器材提供意願。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "authorStateReview": {
+        "R1": "整理協調耗精神熱忱，具體改善增加可控。",
+        "R2": "衝突耗情緒精神，未來借用範圍清楚。",
+        "R3": "親送耗時間精神，妥善交還有少量安心，但歉疚未消。",
+        "R4": "陪同及會後確認耗心，緊張仍在，窗口明確增加掌控。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4b21e6d2d72fd944e066025dc00827a72bb6b835b8dc3f42abc18680cfd0c3e4",
+    "draftSha256": "086799d01ff6a774ee79112ca98fbabb5409ad9bb1920392c48e38eb2a180931",
     "seedAssignmentVersion": 1
   }
 }

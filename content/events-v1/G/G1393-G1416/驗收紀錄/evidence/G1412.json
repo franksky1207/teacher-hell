@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,79 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "6ded2e1ba9abc98db1ea80e49094037efffeab8327c3966c6360ac8d44195266",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "成人說明已完成；家長撤回換主管要求與點心意願，學生時段保留。",
+        "R2": "兩人自願彩排、一人拒絕；學生分享照原安排，家長不再介入講者並撤回點心。",
+        "R3": "完成適切性審閱及來源補正後提供自願參考；無商業頁、無時段交換。",
+        "R4": "家長修正為本人非商業五分鐘經驗分享；送審未核准，學生原時段不動。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1",
+          "stateProfileId": "G024"
+        },
+        "R2": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0",
+          "stateProfileId": "G006"
+        },
+        "R3": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1",
+          "stateProfileId": "G009"
+        },
+        "R4": {
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1",
+          "stateProfileId": "G014"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "實際完成額外成人說明並維持原分享安排。",
+        "R1:parent_a:12-3": "明確停止要求主管取代學生時段。",
+        "R1:parent_a:11-4": "撤回本次公司點心供應意願。",
+        "R2:teacher:3-3": "完成有限自願彩排支持，未把拒絕者強拉進來。",
+        "R2:parent_a:12-3": "停止替班會另挑講者。",
+        "R2:parent_a:11-4": "取消點心預留而不再提供本次資源。",
+        "R3:teacher:3-3": "追完修訂與審閱並完成合法提供。",
+        "R3:parent_a:3-3": "實際修改簡報並補齊資料來源。",
+        "R3:parent_a:12-3": "接受資料不作班會主菜，撤回換學生要求。",
+        "R4:teacher:3-3": "完成可用時段核對及修正申請送件。",
+        "R4:parent_a:3-3": "親自改稿並縮至五分鐘。",
+        "R4:parent_a:12-3": "撤回主管介紹與替換議程要求。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "authorStateReview": {
+        "R1": "解釋耗力且失去善意支援難受，原議程確定。",
+        "R2": "額外勞動耗精神與持續投入餘力，現場學生自行完成令情緒改善。",
+        "R3": "審閱修訂耗精神，來回阻力惹煩，內容可控。",
+        "R4": "促成可行提案有投入感，核稿耗力且等待核定降低可控。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fb218558ab818e083e00c7345c458882c6db9b82d87d5e0f25acad93d5ae30db",
+    "draftSha256": "6ded2e1ba9abc98db1ea80e49094037efffeab8327c3966c6360ac8d44195266",
     "seedAssignmentVersion": 1
   }
 }

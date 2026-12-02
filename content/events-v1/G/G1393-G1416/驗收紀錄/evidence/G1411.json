@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,79 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "71d20c125bd222804ae9b288b89d9b5829ec4936a7b4d53c8c8e601e055769bd",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已告知並實行有限回覆時段；必要資訊照常，未提供排名或私人作品服務。",
+        "R2": "私人追加輔導未成立；家長暫停一筆尚未購買材料，正常參賽支持保留。",
+        "R3": "公平示例已完成並公開自願使用；無新門檻，家長轉而支持保留學生原創過程。",
+        "R4": "一般問題已轉交；問答時段仍待核定，未暗示名單。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1",
+          "stateProfileId": "G024"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2",
+          "stateProfileId": "G019"
+        },
+        "R3": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0",
+          "stateProfileId": "G013"
+        },
+        "R4": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "守住可完成的教學工作目標，將注意力拉回備課。",
+        "R1:parent_a:10-1": "認為有限回覆不足以支持其準備，對此決定支持降低。",
+        "R1:parent_a:12-2": "開始逐則留意教師實際回覆時間。",
+        "R2:teacher:4-1": "額外指導期待受阻與衝突使投入競賽輔導的動機略降。",
+        "R2:parent_a:10-1": "直言公開管道不足，反對教師不追加服務的處理。",
+        "R2:parent_a:7-3": "明確暫停下一批材料採買，保留原會支出的可用資源。",
+        "R3:teacher:4-1": "完成公平說明作品並持續投入教學目標。",
+        "R3:parent_a:10-1": "表明支持保留學生本人的準備過程。",
+        "R3:parent_a:12-2": "仔細追看教師示例內容並逐項詢問。",
+        "R4:teacher:4-1": "主動完成公平資訊協調的具體工作。",
+        "R4:parent_a:10-1": "肯定公開問答比私下猜測好並支持此方向。",
+        "R4:parent_a:12-2": "開始持續追蹤教師及承辦的後續訊息。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "authorStateReview": {
+        "R1": "頻繁交涉耗心與耐性，工作切割較可控。",
+        "R2": "關係冷卻耗熱忱，拒絕額外服務讓工作範圍明確。",
+        "R3": "多做示例消耗精神，完成教學投入有熱忱收益，受影射情緒仍差。",
+        "R4": "協調與等待耗精神熱忱，窗口明確增加少量掌控。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a18e5b828a19bdd6b4d806ee6aa439ad60d408b89f5da04e6b3111a0c99699b8",
+    "draftSha256": "71d20c125bd222804ae9b288b89d9b5829ec4936a7b4d53c8c8e601e055769bd",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,79 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "e7d1b56b473cd299aa5f7c23a6263c4d016dada974c7bf9d1c221aa9a496c793",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "有限時段經確認後只講一個必要觀念，其餘自習保留；專業質疑未撤。",
+        "R2": "必要資料已提供，同事自行走課務程序未獲結果；未加借課或代辦。",
+        "R3": "科任同意且授權後教師完成有限印裝；不代批卷、不換撤回質疑，借課未定。",
+        "R4": "授權適合部分後自願提供，不替代必要教學、不借補講時段；科任降低後續協作意願。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2",
+          "stateProfileId": "G023"
+        },
+        "R3": {
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1",
+          "stateProfileId": "G014"
+        },
+        "R4": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1",
+          "stateProfileId": "G009"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "協調有限教學與學生自習需求增加本人的工作任務。",
+        "R1:teacher_a:10-4": "實際共同切分重點並按協調時段銜接。",
+        "R1:teacher_a:11-1": "已完成一題必要補講，少一項待處理教學任務。",
+        "R2:teacher:4-4": "承受對方不認同仍維持工作界線，不靠認可改決定。",
+        "R2:teacher_a:8-2": "認為導師未處理自己造成的進度困難，專業疑慮加深。",
+        "R2:teacher_a:10-4": "明言暫停講義互助，協作意願降低。",
+        "R3:teacher:11-1": "額外完成印裝使本人新增工作負荷。",
+        "R3:teacher_a:11-1": "合法印裝任務已由導師完成，實際負荷減少。",
+        "R3:teacher_a:10-4": "接受有限分工並主動銜接核對頁次份數。",
+        "R4:teacher:11-1": "核對內容用途及印務分發增加本人工作。",
+        "R4:teacher_a:10-4": "明示不願反覆整理協作，耐性降低。",
+        "R4:teacher_a:11-1": "本次另花工夫刪選可獨立參考頁面，增加任務負荷。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "authorStateReview": {
+        "R1": "多方確認耗精神熱忱，時段清楚較可控。",
+        "R2": "同事疏遠使情緒受損，工作範圍可掌控。",
+        "R3": "額外工作耗精神，實際幫忙維持投入感，借課未定仍不可控。",
+        "R4": "審閱分發耗精神、僵局惹煩，資料範圍較可控。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0c348f6565f8a41cdf463875e55cfc22a78b8acc2991ef8181c5c6f9d82434f4",
+    "draftSha256": "e7d1b56b473cd299aa5f7c23a6263c4d016dada974c7bf9d1c221aa9a496c793",
     "seedAssignmentVersion": 1
   }
 }

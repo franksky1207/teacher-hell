@@ -16,7 +16,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,79 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "1a21b32d8438a9e6328ba47387446b5fc27bc5fd33acfeaec39c2176bc5847d0",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已蒐集一般需求並採低負荷安排；不依連署或多數撤除照護，學生修正代表範圍。",
+        "R2": "合法核定的自願安靜時段已由教師本人全程照看；不交換勞務、不減原午休權益、不預設續辦。",
+        "R3": "雙軌試行因互擾停止，教師留班改安靜休息；未把少數需要標記為破壞活動。",
+        "R4": "十分鐘必要班務完成，餘三十五分鐘無新增活動作業並由教師照看；未追加補償時段。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        },
+        "R2": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0",
+          "stateProfileId": "G013"
+        },
+        "R3": {
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2",
+          "stateProfileId": "G004"
+        },
+        "R4": {
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1",
+          "stateProfileId": "G020"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "額外整理並逐項回應不同需求增加本人疲勞。",
+        "R1:student_a:12-3": "不再替全班要求唯一方案，縮減介入範圍。",
+        "R1:student_a:6-1": "同學當面不接受其代表，這次群體號召力受挫。",
+        "R2:teacher:2-3": "實際用私人午休清醒照看，失去本人休息而更疲倦。",
+        "R2:student_a:2-3": "實際安靜喘息後自述疲倦稍緩。",
+        "R2:student_a:12-3": "不再要求教師次日繼續加開。",
+        "R3:teacher:2-3": "實際監控雙軌及處理互擾增加疲勞。",
+        "R3:student_a:4-2": "試行打斷休息使其對喘息能否受保障的需求更強。",
+        "R3:student_a:12-3": "教師承擔判斷後，停止串聯同學向教師施壓。",
+        "R4:teacher:2-3": "整節持續照看並控制班務時間有實際疲勞。",
+        "R4:student_a:2-3": "獲得完整三十五分鐘安靜休息，疲勞稍緩。",
+        "R4:student_a:12-3": "停止要求補足前十分鐘或繼續改方案。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "authorStateReview": {
+        "R1": "整理耗精神與餘勁，需求邊界釐清較可控。",
+        "R2": "本人失去休息耗精神，願意支持學生保留熱忱，疲倦使情緒下降。",
+        "R3": "互擾與失望耗心情熱忱，果斷停辦使現場重新可控。",
+        "R4": "照看仍耗力，放掉原活動較失落熱忱低，時間界線可控。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +252,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3d05b6df9cad94e711ab78d3a607a93f398584f36f8dbdbd094e372a99cb597b",
+    "draftSha256": "1a21b32d8438a9e6328ba47387446b5fc27bc5fd33acfeaec39c2176bc5847d0",
     "seedAssignmentVersion": 1
   }
 }

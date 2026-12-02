@@ -16,7 +16,7 @@
     "G02",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "2e0f0ce7298588f5e5fb761d721ac28804fbaa1ce553a4713d4cda8b0303e6fd",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "師生完成自願一般規畫交流，各自修正空白計畫；學生維持合理自主預習。",
+        "R2": "完成小組自願時間管理經驗交流，未公布成績或指派學生擔任助教。",
+        "R3": "教師製作並提供自願空白規畫卡，主角學生選擇不使用；未變成強制填報。",
+        "R4": "教師實際提供自願提問時間並維持合理自主學習；學生依需求參與，未以考試全對設特權。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "教師親自重新安排自己的工作表而非堅持學生照教師模板，提升本人自主規畫需求。",
+        "R1:student_a:4-3": "學生實際保有並調整已完成必要任務後的自主讀書安排，自主需求獲得具體實踐。",
+        "R1:student_a:9-2": "學生自願配合教師提出的共同規畫交流，對具體邀請的配合程度提升。",
+        "R2:teacher:1-1": "教師明確保留未完成者的必要支持與完成者的學習權益，提升自身課務責任實踐。",
+        "R2:student_a:4-3": "學生自選分享範圍與方法，當次自主安排需求更獲實踐。",
+        "R2:student_a:9-2": "學生在自主同意的範圍內實際配合教師小組交流安排，安排配合度增加。",
+        "R3:teacher:1-1": "教師實際製作不侵犯學生私人讀書安排的支持工具，當次課務責任落實增加。",
+        "R3:student_a:4-3": "學生明確選擇繼續使用自己的筆記本而非被迫採新卡，自主需求獲具體表達。",
+        "R3:student_a:9-2": "學生配合教師說明聽取自願工具用途，仍以合意方式參與原班務安排。",
+        "R4:teacher:1-1": "教師親自回答學生實際提出的問題並兼顧自主學習界線，課務責任落實增加。",
+        "R4:student_a:4-3": "學生在已完成必要任務後確實自主選擇預習內容，自主需求得到實踐。",
+        "R4:student_a:9-2": "學生在明確知道自願提問與自主預習並存後配合合理課務安排，配合度增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +157,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "28d75641e5a8a69897f8b9477a713e5d0a165571ca1f14eb70d7b568ab1df900",
+    "draftSha256": "2e0f0ce7298588f5e5fb761d721ac28804fbaa1ce553a4713d4cda8b0303e6fd",
     "seedAssignmentVersion": 1
   }
 }

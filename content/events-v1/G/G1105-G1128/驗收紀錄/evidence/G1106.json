@@ -16,7 +16,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "306e6b36d26da76926564bc4f35239f38d00660d0de3727e52212575b91ceb6d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師與股長完成非公開趣味互動；股長通知參與策劃者停止突襲，未向壽星公開生日或送禮。",
+        "R2": "股長依意願低聲祝福，同學拒絕公開驚喜；未關燈、唱歌或強送點心。",
+        "R3": "股長完成私人卡片並獲本人同意收下；沒有拍照、公開姓名生日或擴大活動。",
+        "R4": "股長自行通知停止突襲並保留點心；未曝光壽星意願細節或增加任何活動。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師實際參與輕鬆問答，當次愉快感增加。",
+        "R1:student_a:1-3": "股長親口向策劃同學撤回突襲，開始顧及壽星不願被注視的感受。",
+        "R1:student_a:2-4": "原本期待的熱鬧驚喜落空，股長當次開朗情緒稍受挫。",
+        "R2:teacher:1-3": "教師主動設計低壓詢問並尊重壽星意願，當次同理行動加深。",
+        "R2:student_a:1-3": "股長親自確認壽星不想被公開圍觀，改用符合其意願的祝福方式。",
+        "R2:student_a:9-3": "股長自行通知相關同學改變班內非必要活動方式，班務參與更周到。",
+        "R3:teacher:1-3": "教師配合不公開的卡片設計，具體照顧壽星的個人界線。",
+        "R3:student_a:1-3": "股長因壽星拒絕拍照而停止招呼他人，實際尊重對方感受。",
+        "R3:student_a:9-3": "股長自行重整班級關懷活動形式並完成個別詢問，班務參與有所提升。",
+        "R4:teacher:1-3": "教師把不願受公開祝福者的感受納入處置，當次同理行動更明確。",
+        "R4:student_a:1-3": "股長向策劃者說明避免讓壽星不舒服，顧及對方界線。",
+        "R4:student_a:2-4": "原本愉快期待落空且遭同學抱怨，股長的愉悅感下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +157,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "17e23fd7e40d568cf7be3f00cb82bc817c3d949aa04005e0d6e8a5e40b5cacfc",
+    "draftSha256": "306e6b36d26da76926564bc4f35239f38d00660d0de3727e52212575b91ceb6d",
     "seedAssignmentVersion": 1
   }
 }

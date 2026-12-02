@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師完成保留兩版與創作過程說明之申請並待承辦及作者回覆，尚未定稿張貼；學藝股長仍執著比賽視覺得分，組員對整理過程說明持觀望態度。",
+        "R2": "各方同意於合法午休時段試行共同重製且不熬夜，尚未完成新成品；學藝股長配合回歸組內協作，但對犧牲現成效率與視覺水準仍感不甘。",
+        "R3": "在不損作品下完成兩版並排比對與評準確認，由組員共同參與而非股長獨決；受傷組員願意恢復溝通並肯定部分排版，但三方尚未達成最終定稿合意。",
+        "R4": "導師承認在意名次並承諾於合法餘裕內協助經同意後的普通裁貼，不代選成品；學藝股長對先前單方蓋貼產生反省並退回等待討論，組員尚未完全和解。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "向承辦送出並陳申請並保護兩方作品原貌，盡到公平把關責任。",
+        "R1:teacher:4-1": "為守住創作尊重與程序，暫時擱置直接搶快爭取第一名的做法。",
+        "R1:student_a:4-1": "仍執著比賽視覺名次，擔心並陳過程會拉低評分。",
+        "R1:student_a:12-3": "受限於承辦規範與作者同意程序，無法再單方強推大字版定稿。",
+        "R2:teacher:1-1": "守住合法時段重製且不讓學生熬夜趕工的班務責任。",
+        "R2:teacher:9-3": "將對立雙方拉回共同製作合寫版本，強化班級共創歸屬。",
+        "R2:student_a:4-1": "接受可能趕不上最完美水準的折衷，追求冠軍的衝勁受挫。",
+        "R2:student_a:9-3": "配合組員意願把印紙收起，回到班級團隊協作行列。",
+        "R3:teacher:1-1": "堅守事先約定的分工與合理評準，不偏袒單方版本。",
+        "R3:teacher:9-3": "讓受傷組員重獲決策參與權，修復班級團隊歸屬感。",
+        "R3:student_a:9-3": "聽見組員肯定其排版遠看優點，減少被排斥感並願意繼續討論。",
+        "R3:student_a:12-3": "從原先擅自蓋貼的獨斷方式退回與組員共同比較討論。",
+        "R4:teacher:4-1": "坦承自己同樣在意班級競賽成績與表現目標。",
+        "R4:teacher:9-3": "自願承接裁貼雜務與學生站在同一陣線，展現班級歸屬與共擔。",
+        "R4:student_a:1-1": "意識到幹部責任不只是搶贏，也包含尊重分工與等待組員討論。",
+        "R4:student_a:12-3": "主動放下單方蓋貼定稿的干預姿態，把剪刀交回組員。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1f25124f2ce0085a7001c442f30c62e63d18e54238a276a4b6d565c082514f93",
+    "draftSha256": "467312b772234169719774cdd5facedc3dd640316bf8484902b7ed1890b21c05",
     "seedAssignmentVersion": 1
   }
 }

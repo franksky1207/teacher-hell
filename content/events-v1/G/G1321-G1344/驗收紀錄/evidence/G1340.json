@@ -15,7 +15,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -237,12 +237,51 @@
       "reviewer": "ChatGPT／第十二輪額外品質抽查後G1340定向修正與語意核讀；非全批審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "警衛接手維持滅火器前淨空，導師完成安全交接後準時返回原課務，未與送貨員再起口角。",
+        "R2": "導師完成現場安全交接後額外向主管提出雙人導護配置需求，主管僅記錄未核可，原值勤責任不變。",
+        "R3": "現場安全交接與移車完成後，導師自願向警衛請教非衝突口頭提醒方式，未取代既有導護與通報責任。",
+        "R4": "在警衛到場安全支援下，導師自願留在安全位置親口向送貨員提出移往核定卸貨處的清楚要求，未自行搬物或爭吵。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [0, -1, -2, 1],
+          "key": "0,-1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [-1, 1, -1, -1],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [-2, 1, -1, 0],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [-2, 0, -1, 1],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "導師避開正面講道理後回辦公室，因沒說出口而胸口悶著無處發洩的火氣。",
+        "R1:teacher:6-4": "導師在交接完成後選擇直接轉身回原課務，強化了迴避與陌生人當面起衝突的傾向。",
+        "R1:teacher:9-4": "導師親眼確認滅火器前方確實由警衛接手維持淨空後才離開，落實校園安全把關。",
+        "R2:teacher:4-4": "導師主動向主管開口提出需要雙人導護，放下一個人看起來果斷完美的形象包袱，認同依賴度降低。",
+        "R2:teacher:9-4": "導師在交接後進一步向主管反映該時段外包送貨擋道風險，對校園安全配置的警覺提高。",
+        "R3:teacher:4-4": "導師自願在警衛面前暴露自己不知如何對外人開口的不自在，減少過度護面子的執念。",
+        "R3:teacher:6-4": "導師向警衛學會直接點出消防通道且不帶火藥味的說法，對陌生人衝突的恐懼迴避稍微下降。",
+        "R4:teacher:2-1": "導師在警衛支援下親口把移車要求說完整且見對方推車離開，原本卡在喉嚨的悶氣明顯消減。",
+        "R4:teacher:6-4": "導師頂住對方不耐與旁觀目光完成當面溝通，實質克服了原本迴避陌生人衝突的退縮。",
+        "R4:teacher:9-4": "導師清楚指出滅火器依法不得堆貨並確認推車移往核定卸貨區，強化現場消防安全把關。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -255,7 +294,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d41eb0607e3a46cbf562f0f2deb08c5bb2bd5c355c89aae6495ea79f40f9f004",
+    "draftSha256": "8a61cedcd5c727a042588af56dbfce9c4fcb17d14418cd7520b3d96ef49a12f5",
     "seedAssignmentVersion": 1
   }
 }

@@ -16,7 +16,7 @@
     "G03",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,79 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A 由導師陪同進行一般同意經驗交流後，學生以更尊重不參與的方式運用號召力，惟班內仍存在猜測誰撤稿的風險。",
+        "R2": "B 撤除所有個人玩笑並改為共同事件回顧後，熱鬧趣味消退令學生感到可惜，仍配合完成改稿。",
+        "R3": "C 暫停本次非必要公開回顧後，學生因帶頭籌備無成果而有挫折，但收起草稿時也鬆了口氣。",
+        "R4": "D 導師以自身不涉他人隱私的小糗事示範本人刪改權後，學生直觀領悟撤回意義，班內不再追問撤回段落。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "面對班內私下猜測撤稿身分的風險與額外班務對話，當下愉悅感略降。",
+        "R1:teacher:6-1": "引導班級在尊重界線下討論同意與撤回，建立良性群體影響。",
+        "R1:teacher:8-3": "明確破除網路「互虧才是真熟」的未查證說法。",
+        "R1:student_a:2-4": "從原本帶動笑聲轉為反思後悔，當下愉悅感下降。",
+        "R1:student_a:6-1": "學著以尊重他人不參與的方式運用自己的群體號召力。",
+        "R1:student_a:8-3": "親身經驗修正了對網路破冰話術的輕信。",
+        "R1:student_a:12-1": "更堅定希望日後回顧保留公開前再次確認定稿的程序。",
+        "R2:teacher:2-4": "重改稿件並面對班級熱鬧感消退，愉悅度略減。",
+        "R2:student_a:2-4": "看到生動好笑的段落全數退場，明顯感到可惜與失落。",
+        "R2:student_a:6-1": "改為制式共同事件後，原本靠趣事帶動同學的號召感減弱。",
+        "R2:student_a:8-3": "理解網路式互虧並不適合放進公開班級紀錄。",
+        "R2:student_a:12-1": "實際經歷了回顧形式從個人玩笑轉為共同事件的調整。",
+        "R3:teacher:2-4": "暫停公開使先前的活動準備沒有成果，愉悅度略降。",
+        "R3:teacher:8-3": "重申不把網路互虧說法當成班級互動標準。",
+        "R3:student_a:2-4": "覺得帶頭籌備卻沒成品有些挫折，但同時也因不必擔心後悔而鬆口氣。",
+        "R3:student_a:6-1": "原本在班上號召大家寫回顧的行動暫時收手。",
+        "R3:student_a:8-3": "放棄用網路互虧話術來證明友誼的做法。",
+        "R4:teacher:2-4": "自身小糗事當場被學生取笑，情緒與愉悅度略降。",
+        "R4:teacher:6-1": "用真實示範帶動全班理解尊重與自主撤回權。",
+        "R4:student_a:2-4": "看見老師親身示範而釋懷一笑，心情較為輕鬆。",
+        "R4:student_a:8-3": "徹底打破「好朋友就該被寫出來笑」的網路說法。",
+        "R4:student_a:12-1": "更理解並支持公開前須由本人再次確認定稿的程序調整。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +179,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "043f7b19b0a1001ee89f07e6fd5d900f3206475ddd951e2d9f76182f608776f5",
+    "draftSha256": "77c4b2f21ba9a9f809192d941003ed4f455d76ee22c5be69870f38aae314dd64",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A 精簡群組公告並退回教育辯論後，熱心家長因未獲互動回應而冷卻，部分家長私下對溝通空間仍有疑慮。",
+        "R2": "B 將討論轉入正式表單管道後，熱心家長把主見改填進表單並號召填寫，導師承接彙整去私事共通疑問的整理工作。",
+        "R3": "C 暫停非緊急推播以保護教師工作時段後，熱心家長對老師關靜音感到受傷並降低支持意願，其他家長亦質疑冷處理。",
+        "R4": "D 停止群組文字接龍並邀約合法時段面談後，熱心家長在協調中聽見真實接送需求，稍減將放學納入管制的堅持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "明確劃定群組公告精簡條列與不接教育辯論的自主界線。",
+        "R1:teacher:6-3": "主動抽離班群對話，大幅減少在群組內的互動回應。",
+        "R1:parent_a:4-3": "認為導師未接話回應，更加堅持自身原本的嚴格管理主見。",
+        "R1:parent_a:6-3": "在群組試探未獲接話後，當日發言互動熱度轉冷。",
+        "R1:parent_a:10-1": "覺得幫老師站台卻未獲正面回應，對導師立場的支持意願下降。",
+        "R1:parent_a:12-2": "公告轉為精簡且不再展開辯論後，緊盯群組等候表態的關注度略降。",
+        "R2:teacher:4-3": "堅持依校方權責與正式管道彙整疑問，不隨群組起鬨表態。",
+        "R2:teacher:6-3": "將公開群聊轉為單向正式表單收件，減少群組社交參與。",
+        "R2:parent_a:4-3": "把管理主見改填進正式表單，持續維持自身立場。",
+        "R2:parent_a:6-3": "無法在群裡接龍後，改為在群組內號召熟識家長一同填表。",
+        "R2:parent_a:12-2": "送出建議表單後，更密切關注導師何時發布共同規範回覆。",
+        "R3:teacher:4-3": "明確捍衛下班與批改工作時段，暫停非緊急群組推播。",
+        "R3:teacher:6-3": "關閉非緊急推播通知，暫時抽離班群即時互動。",
+        "R3:parent_a:6-3": "見老師關靜音後，在群裡帶頭熱絡發言的勁頭受挫。",
+        "R3:parent_a:10-1": "覺得稱讚老師反換來關靜音與冷處理，支持導師意願明顯下降。",
+        "R3:parent_a:12-2": "因白天未獲即時回應，更頻繁查看群組動態與留言。",
+        "R4:teacher:6-3": "主動出面邀約雙方另約合法時段會談，積極搭建溝通橋樑。",
+        "R4:parent_a:4-3": "在協調中聽見其他家長的實際接送需求後，不再堅持連放學也一併管制。",
+        "R4:parent_a:6-3": "積極響應會談邀約並參與多方時間協調。",
+        "R4:parent_a:10-1": "見導師願意正式邀談而非單方面切割，對導師處理方式的配合意願回升。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "75cede76a79ce0e0c9a6e9b19fa4227fe1aa740f19639a2ca7ce9f5ed9561996",
+    "draftSha256": "4c186cc379beec707775f3d186577e7b76436c43b351245019c44a1ca6af0cc1",
     "seedAssignmentVersion": 1
   }
 }

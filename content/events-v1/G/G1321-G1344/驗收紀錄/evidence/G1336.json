@@ -15,7 +15,7 @@
     "G04",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A 允許恢復後自願選讀短段且不補罰，學生肯定導師體諒並略微緩解疲勞，但仍對無法跟上早讀感到失落。",
+        "R2": "B 在照護與聯繫前提下邀輔導同仁協助溝通，卻觸動學生擔心家境曝光的防備，教師額外承擔安撫負荷。",
+        "R3": "C 先陪學生盤點可溝通的晨間雜務，雖更親近但直面經濟現實的無奈使學生心理負擔感增加。",
+        "R4": "D 額外查詢公開公車班次供家裡參考，學生感動但坦白指出早市生計才是難處，作息仍待家庭評估。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "額外安排彈性閱讀與完成必要家庭聯繫，增加工作疲勞感。",
+        "R1:student_a:2-3": "依健康中心規範短休且不補罰早讀，當下疲勞略微緩解。",
+        "R1:student_a:5-2": "感受到導師的體諒與不責罰保護，對導師親近感增加。",
+        "R1:student_a:8-1": "更肯定導師兼顧讀書風氣與個別處境的帶班用心。",
+        "R2:teacher:2-3": "聯繫輔導同仁並花大量心力安撫學生隱私焦慮，疲勞感明顯上升。",
+        "R2:student_a:2-3": "在健康中心獲得短暫休息，身體疲勞略減。",
+        "R2:student_a:5-2": "擔心家境私事被多一位大人知道而緊繃防備，對導師親近感略退。",
+        "R2:student_a:8-1": "仍理解導師想多方找支持協助的善意。",
+        "R3:teacher:2-3": "課間額外個別深談並準備家庭聯繫，增加工作疲勞。",
+        "R3:student_a:2-3": "健康中心短休使當下體力略微恢復。",
+        "R3:student_a:5-2": "願意在導師面前攤開家裡實際勞動分工，師生更親近。",
+        "R3:student_a:7-2": "盤點後發現哪項都難捨去，對家庭生計負擔的沉重感上升。",
+        "R4:teacher:2-3": "額外花私人空檔查詢並整理公開公車班次表，疲勞感明顯增加。",
+        "R4:student_a:2-3": "健康中心休息後當下疲勞感略降。",
+        "R4:student_a:5-2": "感受到導師真切心疼與細心查車次，對導師親近感大幅提升。",
+        "R4:student_a:8-1": "對導師用心照顧學生的正面肯定與信任顯著提高。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b78b84a000ef5190502f992c49fe3a0ded1b5c01b4628fea2e95ec38bf98c048",
+    "draftSha256": "965783eaa109dcbcfc28a4890d3f254bfb7f344ab8f5ee40bc4039cfc9f05bda",
     "seedAssignmentVersion": 1
   }
 }

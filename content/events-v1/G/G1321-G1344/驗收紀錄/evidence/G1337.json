@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,74 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A 申請校方共用耗材庫評估並說明不收則照約領回，家長雖配合送審但對物資未能留給本班感到遺憾。",
+        "R2": "B 整理品項供家長自行向店家詢問退貨條件，家長承擔退貨與運費煩惱，正視衝動下單的代價。",
+        "R3": "C 拍攝去識別化櫃區空間示意讓家長親眼看見收納困難，家長收斂堅持但導師仍須安撫其敏感愧疚。",
+        "R4": "D 陪同向健康中心確認真實庫存與酒精儲放上限後，家長打消捐贈念頭並約定領回三箱物資。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "依正式共用庫評估程序慢下來處理，未衝動拆箱收下。",
+        "R1:teacher:4-2": "重視教室動線安全與校方保管規範，不隨意堆放酒精耗材。",
+        "R1:parent_a:1-2": "經過正式程序與等待審核，原本一急就送物資的衝動降溫。",
+        "R1:parent_a:9-2": "雖有遺憾，仍願意配合導師送共用庫評估的程序。",
+        "R2:teacher:1-2": "冷靜整理品項清單，不被家長人情壓力推著當場收受。",
+        "R2:teacher:4-2": "堅持不讓過量酒精濕巾佔據教室空間，維護安全規範。",
+        "R2:parent_a:1-2": "面對退貨運費與手續，深刻體會未經確認就衝動下單的代價。",
+        "R2:parent_a:9-2": "好意被婉拒且要自行聯絡退貨，合作配合的熱度略降。",
+        "R2:parent_a:11-4": "改走退貨方向後，實際能提供給班級的物資資源減少。",
+        "R3:teacher:4-2": "守住通道安全與個人工作空間的明確界線。",
+        "R3:parent_a:1-2": "親眼看見櫃位容量不足後，對自己衝動寄送的行為有所收斂。",
+        "R3:parent_a:4-2": "看到備品櫃已放滿校內備品，對班上欠缺防護的焦慮略降。",
+        "R4:teacher:1-2": "按跨單位詢問程序陪家長確認需求，未擅自移物。",
+        "R4:teacher:4-2": "確認健康中心遵循酒精儲放規範與安全上限。",
+        "R4:parent_a:1-2": "親耳聽見校內不缺後，下次下單前會更謹慎。",
+        "R4:parent_a:4-2": "得知校內防疫備品充足，對環境防護的擔憂下降。",
+        "R4:parent_a:9-2": "見導師願意陪著跑流程確認，依然肯定並配合導師安排。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a96686854b0627d863505c33243648c1e8237ab41a1a0f31671436bdceea1bad",
+    "draftSha256": "e2ad863603d477c117e114edd6810d0896ba35bacf8ba94d6dc379a1051a54fe",
     "seedAssignmentVersion": 1
   }
 }

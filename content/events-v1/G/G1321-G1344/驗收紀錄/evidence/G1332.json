@@ -15,7 +15,7 @@
     "G03",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,75 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "選項A邀約另談運動防護與眼鏡固定，家長認定導師迴避追責而憤憤掛斷。",
+        "R2": "選項B額外整理不含個資的事件時序供向家人說明，卻成為全家聯手追問更多細節的起點。",
+        "R3": "選項C協調體育教師空堂或課後共同說明，家長暫願等親見者但仍緊盯當日給出時間。",
+        "R4": "選項D坦承快發火並請主管於合法時段共同正式回覆，與一般限時回電不同，雖壓住咆哮卻升高家長被校方壓制的防備與溝通成本。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:2-1": "覺得導師迴避追究，火氣不減反升。",
+        "R1:parent_a:7-1": "更覺得只有家裡自己護著孩子，向家庭抱團取暖。",
+        "R1:parent_a:10-2": "掛電話前仍緊咬要求學校給個交代。",
+        "R1:teacher:2-1": "好意轉向防護卻被指為推責，心裡也湧上一股火氣。",
+        "R2:parent_a:2-1": "家人看完紀錄仍覺得缺細節，持續不滿。",
+        "R2:parent_a:7-1": "太太與家人共同參與檢視紀錄，家庭聯手護子強度上升。",
+        "R2:parent_a:10-2": "拿著時序繼續追問更多過程細節，要求查核的監督壓力加大。",
+        "R2:parent_a:12-2": "緊盯書面與訊息往來動態。",
+        "R2:teacher:2-1": "午休沒吃到飯寫完紀錄還被逐句挑毛病，按捺著火氣。",
+        "R3:parent_a:2-1": "願意等在場親見者一起談，當下暴衝火氣略微降溫。",
+        "R3:parent_a:10-2": "仍限定要導師今天給出明確時間，持續盯進度。",
+        "R3:parent_a:12-2": "密切留意後續排程回覆。",
+        "R3:teacher:2-1": "夾在急躁家長與欠人情的同事之間，心裡煩躁上升。",
+        "R4:parent_a:2-1": "主管正式在場使家長克制住當場咆哮，表面怒氣收斂。",
+        "R4:parent_a:7-1": "覺得被學校端升高層級對待，轉向與家人商量下一步應對。",
+        "R4:parent_a:10-2": "升高為有主管參與的正式回覆後，對校方處理的緊盯與問責規格提高。",
+        "R4:parent_a:12-2": "持續關注校方正式回覆後續。",
+        "R4:teacher:2-1": "不必獨自硬扛連環電話轟炸，當下快爆發的怒氣得以緩和。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +247,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0a44504a2ab57cd0986e9909b913a2dbd3da5044af15983252f891a83d596276",
+    "draftSha256": "a805513f6f0962d687627603783148990080c76c0db7355ed6ea83a7a43bdd8d",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,76 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A 進行自願短通話釐清撞期，確認一家不參加、另一家保留原期限，科任老師減緩部分急迫感但仍緊盯最後一格。",
+        "R2": "B 坦白催問壓力並承諾名單確定後協助普通分裝，科任老師停止每節催問且鬆一口氣，導師則攬下更多手工工作。",
+        "R3": "C 先交已確認名單並嚴禁先印未定者，守住名單準確性，但雙方皆增加分批印製與後續補交工時。",
+        "R4": "D 徵詢先整備電子原檔，科任老師雖對整段空堂被打亂感到可惜，仍配合班務等待程序。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "在正常聯絡時段主動協助家長釐清撞期細節且不逼當場答應。",
+        "R1:teacher:11-2": "課間額外撥打與回覆電話，壓縮了原本的時間餘裕。",
+        "R1:teacher_a:9-1": "看見導師尊重家長意願並積極聯繫，對導師班務程序更認同。",
+        "R1:teacher_a:10-2": "確認其中一家狀況後，下課來催問的急迫感略降。",
+        "R1:teacher_a:11-2": "等候最後一格名單期間，下午原本預留的空堂印製時間被耗去部分。",
+        "R2:teacher:1-1": "明確守住未經家長同意不列名單的原則，並承擔約定分裝。",
+        "R2:teacher:11-2": "攬下教材分裝工作，大幅壓縮自身備課與行政時間餘裕。",
+        "R2:teacher_a:9-1": "尊重導師劃出的聯絡與不催促界線，配合等待正式名單。",
+        "R2:teacher_a:10-2": "被坦白告知壓力並獲得分裝協助後，停止每節課間的催問監督。",
+        "R2:teacher_a:11-2": "卸下後續分頁裝訂工作，自己的空堂與準備時間餘裕增加。",
+        "R3:teacher:1-1": "確實把關已確認與未確認名單，不讓未同意者被列入。",
+        "R3:teacher:11-2": "需分兩次核對與補交名單，減少部分時間餘裕。",
+        "R3:teacher_a:1-1": "雖嫌分次麻煩，仍依負責態度先完成已確認名單的印製。",
+        "R3:teacher_a:10-2": "拿到第一批名單先動工後，追問頻率降低。",
+        "R3:teacher_a:11-2": "分兩次印製與等待補交，使時間餘裕略減。",
+        "R4:teacher:1-1": "提出兼顧教材準備與不浪費資源的協調方案。",
+        "R4:teacher_a:1-1": "轉為先精修電子原檔，維持教學準備責任。",
+        "R4:teacher_a:9-1": "願意配合班務等待，調整原本想立刻印完的步調。",
+        "R4:teacher_a:10-2": "有事可做後，不再一直跑來催問名單。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +248,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7f67c21cae96b6c901eaf2ab90087365fa239afd4d646e5200c77663f8adc198",
+    "draftSha256": "500a61eff643efe9b3d443c56ee341a2b1d656293bda20f74d5e1ba8a2c69516",
     "seedAssignmentVersion": 1
   }
 }

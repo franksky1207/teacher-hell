@@ -16,7 +16,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "全班於校規範圍內試行調整座向與既有送風，未開啟大窗；部分連署學生停止起鬨，發起聯名學生認為導師只是敷衍而心懷更深不滿。",
+        "R2": "導師於合法課間親自體驗指定座位並記錄主觀感受，未作醫療或儀器檢測，亦未承諾開大窗；發起聯名學生對教師態度略為緩和，仍質疑現行規定。",
+        "R3": "導師提出於合法天候許可下暫停冷氣採自然通風之替代方案供討論，未直接實施；部分連署學生不願承擔失去冷氣的體感代價，削弱連署氣勢。",
+        "R4": "導師於合法班務時間徵詢全班對悶熱與噪音等多元體感，未以投票推翻規範；同儕不同需求公開後，發起聯名學生撤回紙張，同儕關係出現裂痕。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "在合規範圍內調整送風與座向，兼顧學生體感健康與節能安全。",
+        "R1:teacher:6-1": "部分原本連署同學接受折衷調整並停止起鬨，班級引導力回穩。",
+        "R1:student_a:5-4": "認為導師只是敷衍打發，對導師累積的不滿進一步加深。",
+        "R1:student_a:6-1": "部分連署同學低頭收筆不再起鬨，削弱其原先一呼百應的號召力。",
+        "R2:teacher:4-2": "親自坐進最悶座位體驗並記錄感受，強化對教室空氣體感的重視。",
+        "R2:teacher:6-1": "親自體驗的誠意讓旁觀同學安靜下來，緩和部分對立氣氛。",
+        "R2:student_a:5-4": "看見導師願意坐下來實地體會，對教師從不聽話的怨氣略微下降。",
+        "R2:student_a:12-1": "仍堅持大窗不開還是會悶，未放棄要求修改冷氣門窗規定。",
+        "R3:teacher:4-2": "提出合法天候條件下暫停冷氣採自然通風的替代方案供討論。",
+        "R3:teacher:6-1": "攤開規定代價後讓多數同學自行權衡，導師對班級討論的影響力提升。",
+        "R3:student_a:6-1": "失去冷氣的體感代價浮現後連署同學動搖，其班上號召力明顯下滑。",
+        "R3:student_a:12-1": "關冷氣方案使強推「開冷氣配大開窗」的改規訴求失去支撐。",
+        "R4:teacher:4-2": "將悶熱與室外噪音等多元健康與環境體感同時納入討論。",
+        "R4:teacher:6-1": "讓未簽名多數發聲，打破少數連署綁架全班意見的局面。",
+        "R4:student_a:5-4": "覺得導師當眾讓自己被同學拆台下不了台，對導師的不滿增加。",
+        "R4:student_a:6-1": "其他同學公開表達不同需求後，其一呼百應的同儕凝聚力受挫。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f2862fc0e82278224a6e8578525f7312bb67897c7cc67aab8f3899e576c2c887",
+    "draftSha256": "794a9ff9f398f108cebf9bbc2c2054c53e640066ddd6e3a5578de51cc5bb0fd1",
     "seedAssignmentVersion": 1
   }
 }

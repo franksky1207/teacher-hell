@@ -15,7 +15,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "必要保護與科任查核持續進行；導師額外於合法課間留班看顧，學生獲准正常休息而未擔任糾察。",
+        "R2": "導師於合法班級時間進行不辨識個案之同儕互動討論，未模仿或指認當事人；學生肯定教師面對班級風氣。",
+        "R3": "學生自願書面表達期待，導師依權責逐項回覆可承諾範圍，未把書寫列為受理條件且未承諾特定處分。",
+        "R4": "導師重申查核優先與自願修復原則，不要求被嘲者或求助者當場對質；學生雖仍急切，但接受不強迫當事人出面。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [-2, 1, -1, 0],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [-2, 1, 0, -1],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [-1, 0, -2, 1],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [-1, -1, -1, 1],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "導師主動留班看顧並允許他去走廊吹風休息，使他暫時卸下緊盯後排的緊張，怒氣下降。",
+        "R1:student_a:5-3": "聽見導師坦承自己也很火且真的多留一個課間照顧，學生對導師的敬重提升。",
+        "R1:teacher:1-3": "導師顧及這名強忍怒火的學生其實也在硬撐英雄責任，主動留班讓他喘口氣，展現同理。",
+        "R1:teacher:2-1": "導師親口承認自己對學舌嘲弄也很生氣，顯露當下對不當行為的憤怒情緒。",
+        "R2:student_a:2-1": "看見導師在班會正面處理說話界線，學生原本激動的火氣緩和許多。",
+        "R2:student_a:5-3": "學生肯定導師不是只私下罵兩人交差，而是認真面對班級風氣，對導師敬重增加。",
+        "R2:student_a:9-2": "學生看到師生共同維護尊重說話的班級氣氛，更願意配合老師處理。",
+        "R2:teacher:1-3": "導師刻意設計不點名、不讓當事人示範的討論情境，保護受嘲弄同學的處境與尊嚴。",
+        "R3:student_a:2-1": "雖然仍對不能立刻記過感到不甘心，但學生沒有發火並收下紙條等待查核，怒氣稍降。",
+        "R3:student_a:5-3": "導師逐條劃線認真回覆可承諾與不可承諾之處，維持了學生對導師正派辦事的敬重。",
+        "R3:student_a:9-2": "學生願意收下回覆並口頭答應等老師查完，守住交由師長處理的配合約定。",
+        "R3:teacher:2-1": "導師冷靜逐條回覆未依情緒答應立刻記過，壓住急躁與氣憤。",
+        "R4:student_a:1-3": "導師提醒不能逼口吃同學當場對質後，學生聲音矮了半截，更能顧及被嘲同學的難堪。",
+        "R4:student_a:2-1": "聽到不急著現在對質，學生一度急著反駁擔心對方裝沒事，當下怒氣上升。",
+        "R4:student_a:9-2": "學生雖急切但最終默默點頭退回教室，仍守住交由導師查核處理的合作底線。",
+        "R4:teacher:1-3": "導師堅持不為了給旁人交代而強迫受嘲同學出席對質，體現對被害者處境的同理保護。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0483daa93af0c65eb3c70a59500fed1dbd5dcacf029a8154366c2b9582fcbd6c",
+    "draftSha256": "44e6b2ad53b13a2b9904cf5dcba9cc70b8e86d6799e0befba1a11eaaccf2f1e4",
     "seedAssignmentVersion": 1
   }
 }

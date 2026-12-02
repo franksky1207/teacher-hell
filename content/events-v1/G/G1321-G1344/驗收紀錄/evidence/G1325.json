@@ -15,7 +15,7 @@
     "G03",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,71 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "樣衣暫不預設採用，待需求與預算討論完成後再併同其他合預算提案比較；家長口頭接受程序，但先串聯的印象已使部分學生感受無形消費壓力。",
+        "R2": "導師拒絕將樣衣作首輪提案，樣衣由家長自行帶回保管，班會將從需求與負擔範圍談起；家長因前期投入未被接納而明顯降溫。",
+        "R3": "導師不替任何款式背書，徵求自願學生主持班會需求討論並由導師守住程序公平；家長仍認可導師正派，但對無法獲得教師加持感到失望與擔憂。",
+        "R4": "導師徵得家長同意後向廠商確認樣衣屬免費借樣且無強制購買義務，未代付費或承諾採用；家長雖退一步配合釐清風險，內心仍未完全接受落選可能。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-1": "守住班會需求與預算程序，維持導師在班級決策中的公信力。",
+        "R1:parent_a:5-3": "肯定導師處事公平不偏頗，維持對導師正派為人的敬重。",
+        "R1:parent_a:6-1": "先打好樣衣的消息已在部分家長與學生間傳開，消費壓力影響仍在發酵。",
+        "R1:parent_a:12-3": "接受不能直接拍板採用，同意等班會流程跑完再與其他提案比較。",
+        "R2:teacher:6-1": "堅決不讓高價樣衣作首輪起點，守住導師引導班會公平討論的主導權。",
+        "R2:parent_a:5-3": "覺得一番熱心與前期打樣被當場擱置，對導師的敬重與熱絡度微降。",
+        "R2:parent_a:6-1": "現成樣衣被擋在班門外，先前在家長群預先串聯的氣勢受阻。",
+        "R2:parent_a:12-3": "未能將既成樣衣直接推進班級採購流程，單方干預受挫。",
+        "R3:teacher:6-1": "主動退居程序守護者、不以導師偏好背書，短期內直接導向影響力減弱。",
+        "R3:parent_a:5-3": "雖失望導師不替其款式加持，內心仍認可導師確實正派不偏私。",
+        "R3:parent_a:12-3": "明白導師不會替任何款式背書後，暫時收起要求立即拍板的催促。",
+        "R4:teacher:6-1": "透過釐清借樣不強制收費的退還條件，降低後續班會被既成事實綁架的壓力。",
+        "R4:parent_a:7-3": "被正式提醒落選時的樣衣處置風險後，開始意識到打樣背後的資源與人情成本。",
+        "R4:parent_a:12-3": "同意先問明借樣退還條件，不再要求導師當場直接採用。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b7c6026bdc5039b588b25eb5aa487c21f08f976fd7963429d06d708d260a9eeb",
+    "draftSha256": "08fb66540c4b258721b1f43b61411a01e81885bdf30c7efeb81d3deca7cb54d6",
     "seedAssignmentVersion": 1
   }
 }

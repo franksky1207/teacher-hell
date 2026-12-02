@@ -15,7 +15,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,76 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "選項A守住十五分鐘總時段僅聽一項意見，家長被迫取捨並對準備整晚卻未完整展開感到挫折。",
+        "R2": "選項B完成簽領並承諾代詢正式說明機會，擋下現場議程介入卻與家長的急切產生程序摩擦。",
+        "R3": "選項C另約短段談聯絡人工作邊界，未否定提案權但讓過勞家長懷疑自己被嫌多事。",
+        "R4": "選項D婉拒新增座談並建議暫停非必要聯絡，不再用熬夜換稱職，是否休息交由家長本人決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:2-3": "熬夜趕單卻趕著收尾，身心疲憊未獲緩解。",
+        "R1:parent_a:4-4": "只被聽完一題就散會，渴望獲得完整肯定的需求更受挫。",
+        "R1:parent_a:12-3": "受限時間框架，未能把三項爭議全數推入現場討論。",
+        "R1:teacher:2-3": "緊盯節奏控場並消化情緒，耗費精神。",
+        "R2:parent_a:2-3": "白忙一場還得等後續協調，疲勞感加深。",
+        "R2:parent_a:4-4": "熱心準備的提案無法當場展現成果，被肯定的渴望落空。",
+        "R2:parent_a:12-3": "明確被導師以代表性與程序界線擋下，現場介入議程受阻。",
+        "R2:teacher:2-3": "在維持程序與安撫熱心之間拉鋸，增加疲勞。",
+        "R2:teacher:4-4": "清楚守住不迎合少數人臨時加開議程的界線。",
+        "R3:parent_a:2-3": "雖結束今日行程，卻又多記上一場要應付的約談，疲憊未減。",
+        "R3:parent_a:4-4": "被約談工作邊界讓他強烈擔心自己沒有被認可為稱職代表。",
+        "R3:parent_a:7-1": "為自己辯護時更強調全家支持他投入，依賴家庭支持的感受升高。",
+        "R3:parent_a:12-3": "暫時收起討論單，未在現場繼續推進議程。",
+        "R3:teacher:2-3": "額外排入後續談話並安撫對方防備心理，耗費心力。",
+        "R4:parent_a:2-3": "至少今日未再拖延四十五分鐘座談，得以準時離開休息。",
+        "R4:parent_a:4-4": "被提議暫停聯絡工作讓他產生是不是被撤換的強烈失落與認同焦慮。",
+        "R4:parent_a:12-3": "明確收手並未繼續推動額外座談議程。",
+        "R4:teacher:2-3": "預見接下來得自己接回非必要聯絡事務，增添疲勞。",
+        "R4:teacher:4-4": "明確放下用彼此熬夜換稱職形象的期待，認同依賴降低。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "549a9f40efd5fe3206dc5106885845aaa1ae04fe1393e0affcdd7b03ff436b6e",
+    "draftSha256": "b42170ca9c43d76654e27fa6d5aab11c82a4136550f9bf57cd0459c2ea2940fe",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,70 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師與科任協商將本科非必要代催降為每週固定核對一次，必要期限通知與支持照常；雙方日常摩擦減少，但導師對單日作業繳交狀態掌握度下降。",
+        "R2": "雙方於合法短段討論過催繳互動並具體指出語氣與氣氛問題；科任對導師的不滿略降並仍認同大方向班規，但寬嚴尺度差異尚未消弭。",
+        "R3": "導師整理不含家庭個資的一般公平疑問請科任說明，未洩漏學生隱私；科任同意對全班說明原則，但認為導師以問責施壓而不滿加深。",
+        "R4": "導師坦承當眾更正的尷尬並提出合法課間觀摩邀約，未讓學生配合演出或揭家庭個資；科任拒絕多花空堂時間旁觀，雙方風格落差維持未解。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "體諒科任同事從容步調與高中生自主空間，改為每週核對不再天天緊逼。",
+        "R1:teacher_a:5-4": "導師不再每日代催本科作業，原本覺得被管太緊的不滿情緒下降。",
+        "R1:teacher_a:9-1": "在每週固定核對共識下，仍維持大方向上的作業繳交秩序。",
+        "R2:teacher:1-3": "擱置表格聽進同事刺耳評價，試著同理他與學生當下感受到的壓迫感。",
+        "R2:teacher_a:5-4": "有機會把長期累積的微詞講出口，對導師的不滿略微消減。",
+        "R2:teacher_a:9-1": "口頭再次肯定導師維持班級秩序的大方向依然有用。",
+        "R3:teacher:1-3": "顧著反映全班公平疑問與守住隱私，在同事眼中顯得少了對他個別通融的體諒。",
+        "R3:teacher_a:1-3": "仍堅持對家中忙碌學生給予私下寬限是出於同理心。",
+        "R3:teacher_a:5-4": "認為導師整理全班公平疑問是拿問責施壓，對導師不滿明顯加深。",
+        "R3:teacher_a:9-1": "因溝通不快，對配合導師統一對齊班級秩序標準的意願下降。",
+        "R4:teacher:1-3": "願意主動敞開自身班務做法，試圖從同事視角理解彼此寬嚴落差。",
+        "R4:teacher_a:5-4": "看見導師坦白尷尬又低姿態邀看，心中氣勢平復使不滿略降。",
+        "R4:teacher_a:9-1": "仍各自依大方向班務規範分工，未額外增設旁觀。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2767e3ef77c50585b5617de3623f60a65250806c14f62ab59dc12acc889f91ed",
+    "draftSha256": "3157f6e1832fd5a46b22f696b300a6cee1bfcd757a252017f1be765346cc46df",
     "seedAssignmentVersion": 1
   }
 }

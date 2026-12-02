@@ -16,7 +16,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -238,12 +238,77 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "選項A在確認合格人員接續高窗後，經主管核准代理一段地面普通巡視，減輕校安負荷但導師錯過車次且事後微感後悔。",
+        "R2": "選項B由有資格成人依法承接現場關窗，導師經同意整理既有清場回報分攤文書負荷。",
+        "R3": "選項C請值班主管正式調度有權成人接續後上車，守住分工卻使校安仍獨自面對剩餘樓層與些許疏離。",
+        "R4": "選項D確認安全接續後提出下週工作日限定互助巡檢方案，兩個疲倦成人以對等互惠取代默默丟包。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:2-3": "少走一段地面巡視，得以早一點收尾休息，疲勞稍緩。",
+        "R1:staff_a:9-4": "見同事願意一起補齊夜間防風查核，對校園安全維護更有把握。",
+        "R1:staff_a:11-1": "地面巡視獲核准分擔，今晚工作負荷實質減輕。",
+        "R1:teacher:2-3": "錯過接駁車又在晚風中巡視，疲勞明顯增加。",
+        "R1:teacher:9-4": "實際參與防風巡檢，提升對校園安全細節的警覺。",
+        "R1:teacher:11-1": "額外承接一段地面普通巡視，工作負荷上升。",
+        "R2:staff_a:2-3": "減少現場巡完還得整理表格的消耗，疲勞略減。",
+        "R2:staff_a:11-1": "非現場既有回報整理分出去，工作負荷降低。",
+        "R2:staff_a:12-2": "回報表格理順後，不必再自己緊盯零碎班級回報動態。",
+        "R2:teacher:2-3": "延後離校多做文書整理，疲勞增加。",
+        "R2:teacher:11-1": "增加一筆整理既有清場回報的額外工作。",
+        "R3:staff_a:2-3": "雖有主管調度本班關窗，自己仍要跑完剩餘三層樓，疲勞持續上升。",
+        "R3:staff_a:9-4": "確認制度有派員接續高窗，安全防線守住。",
+        "R3:staff_a:11-1": "未獲得額外分攤，原有夜間巡檢負荷照舊。",
+        "R3:teacher:2-3": "在站牌緊盯訊息等待確認才趕上車，精神略感疲累。",
+        "R4:staff_a:9-4": "高窗有資格人員接續，安全顧慮放下。",
+        "R4:staff_a:11-1": "獲得下個工作日分擔一段普通巡檢的互惠承諾，預期負荷略緩。",
+        "R4:staff_a:12-2": "見導師主動配合交接，不必再緊盯本班放學動態。",
+        "R4:teacher:9-4": "確認安全接續後才離開，重視校園安全程序。",
+        "R4:teacher:11-1": "承諾下個工作日分擔一段普通巡檢，增加未來工作排程。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +321,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "38ca34274f9ed718f0f4c9a1ac6741204a958ee202ffe7301e9149d39d5e5960",
+    "draftSha256": "a5425c80f427c8767adf136624432477c9ec7e46da7a71e41990bac8ff852073",
     "seedAssignmentVersion": 1
   }
 }

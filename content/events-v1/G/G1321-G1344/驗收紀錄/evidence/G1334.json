@@ -16,7 +16,7 @@
     "G08",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,75 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A 透過不輸真帳密的操作走查，讓資訊組同仁親眼看見長輩家長的跳轉與字體放大卡點並記下待修處。",
+        "R2": "B 向有權單位申請正式客服協助，守住同仁午休界線，但短期內仍需依賴既有核准備援消化來電。",
+        "R3": "C 正式提出合規簡易驗證改版評估並保留備援，同仁雖感心血像被退貨仍依職責接下試算評估。",
+        "R4": "D 將已發生之接聽與人工抄寫工時明細呈報主管請求分工，同仁覺得好心幫忙卻惹上抱怨，辦公氣氛轉僵。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "負起責任安排家長實測走查，確保報名流程不遺漏人。",
+        "R1:teacher:3-4": "透過觀察長輩操作過程，學會從非技術使用者角度檢視系統介面。",
+        "R1:staff_a:1-1": "看見實測卡點後正視表單可用性責任，當場記下待調整細節。",
+        "R1:staff_a:3-4": "從真實家長卡點中體會跨齡介面設計的盲點與適應需求。",
+        "R1:staff_a:11-3": "願意接下走查回饋並納入後續介面調整協助範圍。",
+        "R2:teacher:1-1": "依正式行政程序申請客服支援，不私下消耗同事休息時間。",
+        "R2:staff_a:3-4": "體認到善意幫忙仍須透過正式工時與制度承接的職場現實。",
+        "R2:staff_a:7-4": "不必再賠上午休趕工支援，維持原本安穩的工作節奏。",
+        "R2:staff_a:11-3": "業務回歸正式申請流程，當下額外個人支援的投入減少。",
+        "R3:teacher:1-1": "兼顧資安規範與家長報名權益，正式提出改版評估案。",
+        "R3:teacher:3-4": "協調行政、資安與雙軌備援流程，累積處理數位落差的經驗。",
+        "R3:staff_a:1-1": "雖感心血受挫，仍基於職務責任接下替代方案的試算評估。",
+        "R3:staff_a:3-4": "開始嘗試從純資安最高標準調整為兼顧使用者門檻。",
+        "R3:staff_a:11-3": "心血被退回評估後，對主動額外支援的熱情略降。",
+        "R4:teacher:1-1": "如實整理並呈報已發生的工作負荷，負起釐清權責的責任。",
+        "R4:teacher:7-4": "與同室同仁因分工爭議氣氛轉僵，日常辦公環境安穩度略降。",
+        "R4:staff_a:7-4": "原本安穩的職場氛圍因被呈報工時明細而產生波動。",
+        "R4:staff_a:11-3": "覺得好心幫忙反被拿去向主管告狀，後續支援導師的意願大幅下降。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8bbc126eac767dc243729a5bf99408ed2a99731075a904307d7bec5851d21e05",
+    "draftSha256": "3ae83e68695f5c6c5904c750b7329654dd55a61208c68a76aab11c241fdb071f",
     "seedAssignmentVersion": 1
   }
 }

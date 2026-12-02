@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,54 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師於合法工作段實際承擔一輪掃具歸還整理，未公開點名；衛生股長取消黑板掛名要求並體會師長共擔。",
+        "R2": "教室改採低個資的歸還當下勾記方式，漏記人數減少；衛生股長對「減少錯漏」取代「抓人名單」仍在適應。",
+        "R3": "班上成立自願副手輪流整理掃具；原衛生股長減輕部分勞動，但對分擔工作與認可感到矛盾。",
+        "R4": "維持私下登記本追蹤，建立每週固定流程回顧時段；衛生股長接受不公開掛名，逐步轉向檢視制度盲點。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [-2, 1, -1, 0],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [-2, 0, -1, 1],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [-1, -1, -1, 1],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [-1, 1, -2, 0],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "衛生股長看到導師真的站在掃具間一起等同學歸還，感受到在班務上被支持與接納，班級歸屬感提升。",
+        "R1:student_a:12-1": "衛生股長體會現場難處後，收起登記本不再要求改成黑板公開掛名。",
+        "R1:teacher:4-4": "導師親自下場陪著整理掃具，不把自己擺在被推崇的嚴師靠山位置，降低形象包袱。",
+        "R1:teacher:8-4": "導師在掃具間現場主動喊住忘記簽名的同學補簽並示範溝通，資訊傳達主動性提高。",
+        "R2:student_a:4-4": "衛生股長雖猶豫沒抓到人少了威風，但看到漏勾減少仍承認勾記表較省事，降低依賴抓錯求誇獎的執念。",
+        "R2:student_a:12-1": "衛生股長接受改用門邊勾記表，停止推動黑板公開點名制度。",
+        "R2:teacher:8-4": "導師主動設計並清楚告知全班低個資的新勾記流程，資訊傳達主動性提升。",
+        "R3:student_a:4-4": "副手也能記齊掃具讓原衛生股長感到「只有我能管」的光環被分走，更加在意自己的管理認可度。",
+        "R3:student_a:9-3": "原衛生股長把一半檢查工作交出後產生失落感，對自己原本幹部角色的歸屬認同略降。",
+        "R3:teacher:8-4": "導師在班會主動公開說明自願副手輪流整理的規則與界線，提高班務資訊透明傳達。",
+        "R4:student_a:8-4": "衛生股長週五準時抱著登記本與導師對帳並一起找出社團課前空白高峰，主動回報資訊焦點更精準。",
+        "R4:student_a:12-1": "衛生股長接受不改黑板，不再執意推動公開點名新制。",
+        "R4:teacher:8-4": "導師約定每週固定十分鐘與幹部對帳流程盲點，持續主動與學生溝通班務細節。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +153,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "da849815676c2a2056683c43648b813917e5c3193f3156c1476babe657e97364",
+    "draftSha256": "450254663d385d24b4da1a4dfd66c4aa34d68db9f46af80afadcd36b69521a5c",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,61 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "合意接收三箱並改採低耗材方案，餘物家長取回；學生不全滿意，教師私人採買延期。",
+        "R2": "提出未來限量徵詢、不保證供應；本次合意取回餘箱，教師量空間延誤私人行程。",
+        "R3": "合意詢問但媒合未成，依物權安全返還；家長限縮等待與日後投入，教師私人安排延期。",
+        "R4": "明確提出私人請求但家長拒絕，未取得或挪用箱子；班級物權另行確認，教師整理計畫重排。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R3": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:10-4": "願意核對尺寸並明確分清贈與和取回數量。",
+        "R1:parent_a:11-3": "自願再投入搬回餘箱的實際人力。",
+        "R1:teacher:7-4": "額外交接使原定私人採買節奏中斷並改期。",
+        "R2:parent_a:12-2": "表示不再每日盯班群猜需求。",
+        "R2:parent_a:11-3": "撤下原擬下週繼續送箱的額外人力安排。",
+        "R2:teacher:7-4": "量測收納空間導致既定私人採買行程失序。",
+        "R3:parent_a:10-4": "提出明確等待界線後仍配合清點返還。",
+        "R3:parent_a:11-3": "表明不再無限等待並限縮下次未確認需求的送貨投入。",
+        "R3:teacher:7-4": "額外媒合延誤原定回家整理的生活安排。",
+        "R4:parent_a:10-4": "能分開私人與班級需求並繼續協調交接。",
+        "R4:teacher:7-4": "私人整理計畫原擬使用箱材但未取得，需重新安排。",
+        "R4:parent_a:12-2": "聽到教師另有私人需求後留意其尺寸與尷尬反應，主動提替代箱；未成立的另送不冒稱已取消人力投入。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "playerStateReasons": {
+        "R2": "量測與需求改寫增加精神消耗，延後私人採買帶來輕度不快及追加活動意願下降；明確限量並履行物權返還，提高的是本人需求界線掌控。",
+        "R4": "私人請求及交接耗心力，整理計畫落空與自覺說太快帶來有限失落，削弱繼續張羅的意願；接受拒絕且不混班級物品支持界線掌控，非重度情緒打擊。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +233,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d4337de19440910d0e6341c12168f6f2ed54bf7c1909846fc23e62c82b90bcac",
+    "draftSha256": "fba56e5018aac6ce04af0ce3d5452b5f8cffa84a094f96833043ec49004bac61",
     "seedAssignmentVersion": 1
   }
 }

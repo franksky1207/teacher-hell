@@ -166,12 +166,57 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原獎勵與替代已依時程兌現，未來不新增物質承諾；家長保留失望但停止頻繁催問。",
+        "R2": "已製作並使用不排名個別回饋，原獎勵另行兌現；家長支持但要求更高頻率，教師限定可行節點並增加工時。",
+        "R3": "自願公開題提問實際進行，教師承認漏看條件並重算；原獎勵無交換條件，家長轉向支持提問。",
+        "R4": "已詢問並取得合法範例，篩選但未宣稱成效；原獎勵照辦，家長暫接受觀望且降低催問。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -2,
+          2,
+          -1,
+          -1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:10-2": "確認原承諾已兌現且未來不另開獎品後停止頻繁催問。",
+        "R1:parent_a:2-4": "原本期待延續獎勵的興致因未來不再新增而略降。",
+        "R1:teacher:1-4": "清楚區別已成立承諾與未來決定，實際守住原獎勵。",
+        "R2:parent_a:9-2": "收到示例後願依教師個別回饋方式和孩子談學習。",
+        "R2:parent_a:10-2": "把追問轉為是否每週提供回饋，督促新成果頻率增加。",
+        "R2:teacher:1-4": "面對每週要求只承諾實際可行節點，避免再次隨口開支票。",
+        "R3:parent_a:9-2": "得知真實互動後願意配合非獎品導向的提問方式。",
+        "R3:parent_a:10-2": "確認原獎勵完成後不再追下一包點心。",
+        "R3:teacher:2-4": "雖有出糗尷尬，學生認真找條件的互動仍使當次心情稍微愉快。",
+        "R4:parent_a:10-2": "獲得明確的參考與尚未採用界線後拉長追問間隔。",
+        "R4:parent_a:9-2": "同意先觀察非物質鼓勵，不要求立刻加新獎品。",
+        "R4:teacher:1-4": "不把查詢當成已有效實施，明說未採用並兌現原承諾。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d945e336270d25be13df3ae9461774ce9c0ecdeddfdbb75c19fea2abdf443ff5",
+    "draftSha256": "3e8ccc757dba206364cec5eca6851576d2dc6e2e7d8a38b33fa06ca6db897bc9",
     "seedAssignmentVersion": 1
   }
 }

@@ -16,7 +16,7 @@
     "G06",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,60 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成自願學生交流及經同意的轉述；家長暫停另套加購並核對內容，退出程序獨立。",
+        "R2": "查閱正式資料但無該課評鑑，不給推薦結論；家長撤回無來源的保證說法，保留經驗判斷。",
+        "R3": "拒絕額外推薦但維持必要送辦支持；家長另尋專業者、停止廣告轟炸，仍不滿。",
+        "R4": "提供既有入口，家庭僅自行查詢未獲諮詢或插約；家長列問題並尊重孩子暫不預約。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R3": [
+          -1,
+          -1,
+          -2,
+          2
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:10-4": "願意接收經孩子同意的興趣訊息並共同核對。",
+        "R1:parent_a:8-3": "不再僅依證書網文決定新增購買，轉查實際課程。",
+        "R1:teacher:3-2": "取得學生具體興趣且分清家長期待，提升當次分析課程選擇情境的判斷。",
+        "R2:parent_a:8-3": "撤回把無來源網文當學校保證的說法。",
+        "R2:parent_a:10-4": "接受有限交流結束在未知而不繼續強迫背書。",
+        "R2:teacher:3-2": "分清正式資料能證明與不能證明之處，不以投入時間保證課程效益。",
+        "R3:parent_a:10-4": "對額外協助被拒不滿，減少與教師討論課程的意願。",
+        "R3:parent_a:8-3": "表示改問合適專業者而不繼續以廣告當判斷依據。",
+        "R3:teacher:3-2": "辨明必要送辦與商業推薦的權責差異，未憑個人經驗給無據結論。",
+        "R4:parent_a:10-4": "接受不插約及孩子先查詢的界線，配合列出問題。",
+        "R4:parent_a:8-3": "從要求立即判廣告價值轉向核實課程負荷。",
+        "R4:teacher:3-2": "辨明現有諮詢入口、預約與實際諮詢的差異，沒有越權插約或假定結果。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "playerStateReasons": {
+        "R4": "額外解釋入口、查詢及不插約耗神，反覆要求造成有限情緒壓力；沒有明確教學熱忱升降，也無重大情緒重挫；守住資訊提供與實際預約的權責界線，掌控有限提高。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +160,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c9f861693d53897481075ce05c99d40fe0859987bc3265bcbf74dea7f66ead29",
+    "draftSha256": "c70b733a682bb7e5abc7278e4ed09feb4455878e61f5f0f8d60920d173d47aa7",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提供工具，學生自願試排一天並縮減額外投入；不索取日程、不改公平補交。",
+        "R2": "以自有草稿完成自願交流，拒讓學生代改；學生決定縮減額外筆記美化，報告仍待補交。",
+        "R3": "學生自願暫停未被要求的筆記美化，保留自行確認答疑承諾；公平補交及成人支持不變。",
+        "R4": "完成自有課程索引供自選；轉學生選自行查閱，助人者停止追加筆記但失落，未視為補教完成。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -1,
+          1,
+          -2,
+          0
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -2,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-3": "自行刪去一半額外筆記協助時段。",
+        "R1:student_a:5-2": "願向教師坦承怕被認為自私的感受。",
+        "R1:teacher:1-3": "聽懂其內疚而未將工具使用當服從要求。",
+        "R2:student_a:5-2": "敢直接指出教師草稿不漂亮並自然互動。",
+        "R2:student_a:11-3": "決定減少額外筆記美化投入。",
+        "R2:teacher:1-3": "面對批評仍理解其完美壓力，未將工作轉給他。",
+        "R3:student_a:11-3": "具體停止封面配色與重抄索引的額外投入。",
+        "R3:student_a:5-2": "願向教師說出怕被認為嫌麻煩的顧慮。",
+        "R3:teacher:1-3": "分辨學生的內疚與實際承諾，沒有粗暴取消助人。",
+        "R4:student_a:11-3": "收回原擬追加的筆記整理工作。",
+        "R4:student_a:5-2": "對教師提供替代材料感到自己不再被需要，當次較疏離。",
+        "R4:teacher:1-3": "注意助人者失落並不以有索引便要求他開心。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "75437f555f27511277cad10d63883cbf5636ee8b30c39a3dee817ad200edb219",
+    "draftSha256": "e7a7068e1b4cf3133f6828708ae2c94d821b6cbe4ebbbca6ef686e0ca293123e",
     "seedAssignmentVersion": 1
   }
 }

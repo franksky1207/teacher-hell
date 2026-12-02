@@ -15,7 +15,7 @@
     "G07",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,60 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "以教師本人事實反映負荷且尊重校護不公開意願，未獲減班；校護另調整一次紀錄確認時間。",
+        "R2": "教師有限整理真實紀錄，未完成處留白；校護接受分列及延後確認，不將照片當全面完成證據。",
+        "R3": "教師已安全完成限定表面日常擦拭與紀錄，校護尊重範圍並接續其他成人分工，未宣稱全面消毒。",
+        "R4": "提出非必要照片用途檢視，校護僅同意之後說明一項，尚未核准調整或取消紀錄。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:9-2": "主動配合教師課務，調整來確認紀錄的時間。",
+        "R1:staff_a:10-1": "支持教師先詢同意、只提實際負荷的處理立場。",
+        "R1:teacher:2-3": "額外寫信及補註記擠掉休息，增加真實疲勞。",
+        "R2:staff_a:9-2": "接受分項紀錄及稍後核對的具體安排。",
+        "R2:staff_a:10-1": "聽過原回報後支持不預填完成的判斷。",
+        "R2:teacher:2-3": "兩輪核對造成眼睛發澀與額外疲勞。",
+        "R3:staff_a:2-3": "兩個門把由教師完成，實際少了一段需本人補做的勞務。",
+        "R3:staff_a:9-2": "接受限定範圍，改接原分工而非再要求教師包辦。",
+        "R3:teacher:2-3": "親自擦拭及趕補課前註記帶來額外疲累。",
+        "R4:staff_a:10-1": "指出自己也少用的重複照片，部分支持檢視用途。",
+        "R4:staff_a:9-2": "拒絕當下多開討論，只接受忙後有限說明。",
+        "R4:teacher:2-3": "延長交流擠掉飲水休息，出現喉乾疲憊。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "playerStateReasons": {
+        "R4": "短談擠掉休息且未能當下展開，精神、再追加討論意願及情緒各有輕度消耗；維持必要紀錄並明確不擅刪欄位，支持有限掌控，正文不足以支持重大情緒重挫。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +159,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3d4f7791b976b8dd867f532f841f104bc4051c23dba39eaca0bf1e33000702da",
+    "draftSha256": "07fea681e3af0e3128ba9cd97e5e669a7faf6580f1fc16f2439553a6a3f225be",
     "seedAssignmentVersion": 1
   }
 }

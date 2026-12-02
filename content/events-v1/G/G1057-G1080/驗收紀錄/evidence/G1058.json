@@ -167,12 +167,60 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出分時試行，取得願意者一節試行並實際觀察切換；未全班合意，必要安靜和求助仍受保障。",
+        "R2": "暫不新增討論段並提供非強制課間交流；必要個別求助照常，班長停止額外轉達，學生仍有不滿。",
+        "R3": "小範圍自願對話形成部分求助替代方法，未全體一致；班長明確退出額外調停。",
+        "R4": "完成板書及本人聲音示例，學生指出聽感差異；未宣稱共識或取消不存在活動，必要安排不變。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -1,
+          0,
+          -2,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "不再代導師遊說兩邊，改投入自己的報告，額外班務參與減少。",
+        "R1:student_a:10-2": "親見教師到場試行後，不再反覆跑辦公室，只提出一次具體時間問題。",
+        "R1:teacher:9-3": "親自留班觀察分時切換並修正提醒，班務實際投入增加。",
+        "R2:student_a:10-2": "得到當日明確回覆後停止反覆催裁決。",
+        "R2:student_a:9-3": "交回登記本，停止額外代轉爭議。",
+        "R2:teacher:9-3": "教師自行聽取不滿與處理必要個別求助，接回班務。",
+        "R3:student_a:9-3": "明確不再擔任兩派中間人，額外協調參與下降。",
+        "R3:student_a:10-2": "看到導師直接接談後停止高頻追問。",
+        "R3:teacher:9-3": "親自主持需求對話及處理插話，班務參與提高。",
+        "R4:student_a:10-2": "發現標準確有差異後停止要求立即一翻兩瞪眼。",
+        "R4:student_a:9-3": "不再負責替教師推定全班音量共識。",
+        "R4:teacher:1-4": "面對示範遭質疑仍承認限制，不以已示範冒充已達共識。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "playerStateReasons": {
+        "R4": "教師明寫壓住火氣且對示範失靈沮喪，情緒有較明顯消耗；當次未呈現教學意願大幅下降，熱忱維持0。短段示範耗神，能把抽象爭議拆成可談問題支持有限掌控。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +233,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bc89808e5cae1d85b0e756f189c17125110307eae2a4ca482b05b5641ba4eb36",
+    "draftSha256": "96865eaf193327331f42323f0eb16ac3e6ebaf26b72c6366a7723ee49214e4da",
     "seedAssignmentVersion": 1
   }
 }

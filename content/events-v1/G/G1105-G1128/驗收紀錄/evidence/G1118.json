@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,12 +165,53 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "3bb5c364f7e34296aeb19f8e95fc5807b611d4ff2d36e7ebf7ae5a622991870a",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成自願短暫陪伴與明確掛號狀態說明；未完成掛號，鄰居自行決定向醫療窗口確認。",
+        "R2": "教師結束當下非必要協助並提供公開聯繫資訊；未承諾回訪或代辦掛號。",
+        "R3": "教師提出自願求助選項並確認公開服務資訊；未替鄰居聯絡親友、傳帳密或完成掛號。",
+        "R4": "教師完成依公開資料核實的大字位置圖；未掛號、安排交通或保證看診。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師在原先已耗四十分鐘之外又花額外時間陪伴，私人任務負荷小幅增加。",
+        "R1:teacher:1-3": "教師改從鄰居真正擔心跑錯診間的感受出發，當次同理行動增進。",
+        "R2:teacher:3-2": "教師判斷自身已疲累且帳號操作超出合宜協助範圍，決定先恢復休息，判斷更清楚。",
+        "R2:teacher:11-1": "教師停止新增的非必要私人協助工作，避免進一步增加當晚負荷，僅相對於本R後續減少。",
+        "R3:teacher:3-2": "教師區分可公開求助入口與不得代持個人帳密的界線，增進本人判斷。",
+        "R3:teacher:1-3": "教師顧及鄰居怕打擾親友的心情而提供不強迫的選擇，當次同理增加。",
+        "R4:teacher:11-1": "教師在已疲勞的夜晚額外核對院區資料並製圖，本人任務負荷增加。",
+        "R4:teacher:3-2": "教師發現舊院區資訊後改以正式更新公告核實，增進本人資料判斷。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +224,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "da7cd81e2556c259d99adf64702639be0dcc386fd153af4e1673527ff92019de",
+    "draftSha256": "3bb5c364f7e34296aeb19f8e95fc5807b611d4ff2d36e7ebf7ae5a622991870a",
     "seedAssignmentVersion": 1
   }
 }

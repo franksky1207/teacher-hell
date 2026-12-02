@@ -15,7 +15,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,72 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "d379e2b4feae5598d6c782d9fea84f30825c89080472e7d409a1ad8ec789011e",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "自願通用交流完成，未揭求助；股長嘗試留下待分工作而不再代工，必要支持與評量另辦。",
+        "R2": "經授課者同意縮減非必要展示，保留個人核心學習；股長拒接刪減裝飾，未公開求助。",
+        "R3": "授課者核可等值可辨認個人交付；股長交自己版本未代簽，整合變慢，未依單方陳述扣分。",
+        "R4": "明確撤回超額承擔期待，學生拒絕公開介紹並獲尊重；保留實際貢獻紀錄與必要支持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "先確認學生害怕被認出的處境並限制交流內容。",
+        "R1:teacher:9-3": "額外主持班級通用分工交流。",
+        "R1:student_a:6-4": "雖緊張仍當面留下待分項目而非全數接回。",
+        "R1:student_a:4-4": "沒有為維持好人形象再次攬下組員檔案。",
+        "R2:teacher:1-3": "回應學生把縮減誤認為能力否定的焦慮。",
+        "R2:teacher:9-3": "實際額外協調班級成果展示支持。",
+        "R2:student_a:6-4": "面對組員要求仍說出不再代做。",
+        "R2:student_a:4-4": "願接受不華麗的成果而非靠超額裝飾爭取認可。",
+        "R3:teacher:9-3": "為班內分工與公平交付增加實際協調。",
+        "R3:teacher:6-4": "面對組員抱怨仍維持核實後的分工界線。",
+        "R3:student_a:6-4": "受抱怨仍未答應重新包辦。",
+        "R3:student_a:4-4": "方案改變後仍更急於向導師確認好股長認可。",
+        "R4:teacher:1-3": "面對學生受傷反應留時間理解並具體澄清。",
+        "R4:teacher:4-4": "承受被學生誤會仍不靠稱讚代工討取好老師認可。",
+        "R4:student_a:4-4": "最終只交自己工作，不再以代工追求導師認可。",
+        "R4:student_a:6-4": "直接向導師拒絕公開介紹而非勉強配合。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e91fd6ea04b503c7cb0a214d6650bb27ab43e5bda954767b1ec51b42f65c41e3",
+    "draftSha256": "d379e2b4feae5598d6c782d9fea84f30825c89080472e7d409a1ad8ec789011e",
     "seedAssignmentVersion": 1
   }
 }

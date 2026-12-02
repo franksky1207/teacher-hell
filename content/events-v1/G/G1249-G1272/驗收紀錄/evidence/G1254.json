@@ -15,7 +15,7 @@
     "G03",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,68 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "d110e3d29aaa660a219c624d64c03ae55520ab26750713041a6fc5c2b0a1e1d4",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "額外安全提案送達，待現場評估；必要查證仍進行，家長接受未定責仍要求進度。",
+        "R2": "額外跨班面談完成，初步說法有出入待查；家長改補線索，不承諾道歉賠償。",
+        "R3": "婉拒額外代談並完成正式窗口銜接，必要照護維持；家長收到窗口但明言失望。",
+        "R4": "合法成人共同說明完成，未定責判賠；家長整理問題並同意不自行對質，教師增加會談紀錄工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "向同事分開說明個案未明與動線風險。",
+        "R1:parent_a:2-1": "接獲具體作為後語速與火氣稍緩。",
+        "R1:parent_a:5-1": "教師未空口保證且確實交件，使可靠感增加。",
+        "R2:teacher:3-1": "整理並回覆已確認與待查項目，避免混同。",
+        "R2:parent_a:3-1": "依差異重新整理孩子可補充的線索。",
+        "R2:parent_a:5-1": "看見導師按約帶回具體而不虛假的進度。",
+        "R3:parent_a:5-1": "把教師不額外代談解讀為不願承擔，可靠感下降。",
+        "R3:parent_a:3-1": "接上承辦後將訴求整理為三項問題。",
+        "R4:teacher:3-1": "在主持範圍內清楚說明照護與班務事項。",
+        "R4:parent_a:2-1": "聽完各方已知未明後降低當場怒氣。",
+        "R4:parent_a:3-1": "把指責改列為兩項可查問題。",
+        "R3:teacher:3-1": "將本人支持範圍、正式窗口及已送達事項說明清楚，完成聯絡銜接。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +167,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "195bb4819ffb93533faac54c2c18d9a899268b83a9dddc3e6aaa00cc60463033",
+    "draftSha256": "d110e3d29aaa660a219c624d64c03ae55520ab26750713041a6fc5c2b0a1e1d4",
     "seedAssignmentVersion": 1
   }
 }

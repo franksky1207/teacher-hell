@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,68 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c60cfbae4169f43be72253b42a7f0f523f04797c76a1d2e0330ccc9d163a859b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "合法限閱經確認後完成；家長整理待補與核實項目向附議者說明，案件未結清。",
+        "R2": "主管參與頻率協商，集中一般額外追問但不減法定公開與更正；未承諾憑證到件日期。",
+        "R3": "合規自願共同說明完成並提供必要摘要；家長縮減當晚追問，待補憑證仍未到。",
+        "R4": "額外核對申請獲限縮服務範圍的回覆，需補對照表，無核對無誤結論；家長續催。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "現場分開說明核實款項與待補資料，練習條理表達。",
+        "R1:parent_a:3-1": "查閱後將已見與未補分項說明。",
+        "R1:parent_a:10-2": "由要求立即全貼改為等下次確認進度。",
+        "R2:teacher:3-1": "將公開義務與額外追問分項向主管家長說明。",
+        "R2:parent_a:10-2": "實際同意集中一般問題到約定更新。",
+        "R2:parent_a:6-1": "獲附議者改由其彙整問題，號召角色更集中。",
+        "R3:teacher:3-1": "主持多人問答並將帳況與個資限制說清。",
+        "R3:parent_a:3-1": "把廣泛要求整理為三項款項問題並摘要。",
+        "R3:parent_a:10-2": "表示當晚不再逐項催訊，等既定進度。",
+        "R4:teacher:1-4": "面對家長壓力仍不把形式說明冒稱完整核對。",
+        "R4:parent_a:3-1": "依承辦範圍列出送件與補件項目。",
+        "R4:parent_a:10-2": "得知仍待補正後追加具體進度追問。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +167,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3d9b35cecef294914e001f81fec3c16a1b9bbae3048df518ee4763f789bede24",
+    "draftSha256": "c60cfbae4169f43be72253b42a7f0f523f04797c76a1d2e0330ccc9d163a859b",
     "seedAssignmentVersion": 1
   }
 }

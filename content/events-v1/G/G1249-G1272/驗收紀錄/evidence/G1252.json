@@ -15,7 +15,7 @@
     "G02",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,72 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "13ebf72ecdb3877d765419a3dccd99501d629ea69309553a4ce15f53d09043c1",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "主管檢視說明完成，科任補充必要目擊位置；處分仍依權責事實，未因其期待加重。",
+        "R2": "權責單位主持必要事實釐清，目擊時間補正並留紀錄；未討論私下罰分或預定加罰。",
+        "R3": "拒絕額外私人追報，正式窗口必要回覆維持；科任續交補件但仍對聯絡方式有火氣。",
+        "R4": "個別職務原則回覆完成，科任補站位資訊；未曝光學生隱私或承諾其期待處分。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "在主管前條列已知未知與處理依據。",
+        "R1:teacher:2-1": "受質疑仍完成逐項回應，火氣稍退。",
+        "R1:teacher_a:2-1": "聽到具體處理依據後聲音緩下。",
+        "R1:teacher_a:8-4": "主動補上原先未說的必要位置資訊。",
+        "R2:teacher:3-1": "協助釐清轉述與原始目擊來源。",
+        "R2:teacher:8-4": "將必要資訊直接銜接承辦而不私下留置。",
+        "R2:teacher_a:3-1": "自行重排混淆的兩個時間點。",
+        "R2:teacher_a:2-1": "發現釐清有用後由不耐轉為完成紀錄。",
+        "R3:teacher:8-4": "把必要進度來源清楚告知且接通正式窗口。",
+        "R3:teacher_a:2-1": "將界線感受為被排除，語帶不滿。",
+        "R3:teacher_a:8-4": "不悅仍依承辦需求主動補交目擊時間。",
+        "R4:teacher:3-1": "面對追問清楚區分通報、查證及處分權責。",
+        "R4:teacher:8-4": "將新增站位資訊接續傳給承辦。",
+        "R4:teacher_a:2-1": "確認風險已列入後身體與語氣稍緩。",
+        "R4:teacher_a:8-4": "回覆中主動補充站位事實。",
+        "R3:teacher:3-1": "面對追問清楚說明職務知情範圍及正式回覆來源。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "65ec44faee7ae48b49b0100e40d4d40b868cd384651442adc5608ce0d2805351",
+    "draftSha256": "13ebf72ecdb3877d765419a3dccd99501d629ea69309553a4ce15f53d09043c1",
     "seedAssignmentVersion": 1
   }
 }

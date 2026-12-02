@@ -16,7 +16,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b79631a4745244f9728b56dd54aaee92b920db2f8cc259a69c365ef10e3f56a4",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成以教師自有文具為題的自願收納討論；無實作震動、重新扣分或正式安全認證。",
+        "R2": "教師與校安完成官方圖卡核對，停止原非必要扣分競賽；校安未承諾日後採用教材。",
+        "R3": "完成並送出一般收納安全問題單，尚未取得專業答覆或核可新的競賽標準。",
+        "R4": "停止當次非必要扣分競賽並恢復班會議程；保留必要防災提醒，校安未表示完全認同。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "教師實際整理不同收納方案與必要使用條件，增進本人組織能力。",
+        "R1:staff_a:4-1": "校安暫時放下比賽計分板轉向討論實際使用需求，競爭心略緩。",
+        "R1:staff_a:9-4": "校安開始把正常取用用品與真正妨礙動線的情況分開判斷，安全辨識更細緻。",
+        "R2:teacher:9-4": "教師對照正式防災圖示辨別通道風險與日常用品，增進本人安全意識。",
+        "R2:staff_a:9-4": "校安發現自己原競賽標準與官方圖示不一致，修正對安全風險的理解。",
+        "R2:staff_a:4-1": "校安接受先不以扣分競賽評量，暫時減少爭勝心。",
+        "R3:teacher:3-1": "教師將學生疑問分類整理成具體可查項目，增進本人組織能力。",
+        "R3:staff_a:9-4": "校安把自身無法確認的收納安全問題轉送專業單位，風險判斷更審慎。",
+        "R3:staff_a:4-1": "校安暫不再爭取立即評分，而願等待適當的專業說明，競爭心稍緩。",
+        "R4:teacher:9-4": "教師分辨必要防災與過度剝奪日常用品的差異，當次安全判斷更明確。",
+        "R4:staff_a:4-1": "當次競賽被停止，校安暫時無法再以分數追求示範成績，爭勝心略降。",
+        "R4:staff_a:10-1": "校安認為導師當場終止其方案而未支持比賽安排，對其具體處理立場支持略減。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +230,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c524759e8f892d084112f09e494f181e736a8bbb18b7b79dda60dfa767438d2c",
+    "draftSha256": "b79631a4745244f9728b56dd54aaee92b920db2f8cc259a69c365ef10e3f56a4",
     "seedAssignmentVersion": 1
   }
 }

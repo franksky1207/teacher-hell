@@ -16,7 +16,7 @@
     "G04",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "8c707bcc3eadb0409790fbe0ae9e82cbd7cd046261f62f01e17db630bc2ba24c",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成不涉及真實混合液的廣告辨識交流，學生辨識偏方證據不足；正式安全處置繼續。",
+        "R2": "教師停止額外活動並維持合法安全處置；學生重新採信大量網路留言，沒有進行混合液操作。",
+        "R3": "師生自願完成一張原創紙書籤樣品；未使用不明液、替代安全處置或強迫其他學生參與。",
+        "R4": "教師整理並提供正式清潔用品公開資訊，學生撤回未發出的偏方連結；無新液體操作或解除安全處置。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "教師親自核查清潔廣告缺乏的成分及安全證據，降低本人輕信無據宣稱的傾向。",
+        "R1:student_a:8-3": "學生看出原影片只以個人說法代替測試資料，對偏方的輕信下降。",
+        "R1:student_a:4-4": "學生開始接受不必以危險清潔成果換取導師稱讚，認同依賴略減。",
+        "R2:teacher:2-4": "教師聽到學生更依賴未經查證的留言，當次愉快情緒下降。",
+        "R2:student_a:8-3": "學生新近以大量留言壓過正式指引判斷，對網路偏方的輕信程度上升。",
+        "R2:student_a:4-4": "學生擔心失去導師稱讚而否定自己未來的幫忙，對教師認同依賴增加。",
+        "R3:teacher:2-4": "教師親自與學生完成不涉風險的紙材創作，當次愉快情緒略增。",
+        "R3:student_a:4-4": "學生改以自己喜歡的圖案決定作品，不再只追問教師會否稱讚，認同依賴下降。",
+        "R3:student_a:10-1": "學生實際參與符合導師安全界線的班級創作，對其具體安排的支持增加。",
+        "R4:teacher:8-3": "教師核對正式用品適用限制而非信任天然口號，對不明宣稱的輕信略降。",
+        "R4:student_a:8-3": "學生查見正式用品也有材質限制並刪除偏方連結，對原網路說法的輕信明顯降低。",
+        "R4:student_a:10-1": "學生主動決定未來先循正式清潔窗口，對導師安全處置立場的支持增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +230,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2843f6ee5dc1b3a348a24c9509e064deedaac7243d523af32b91ed4b737f6073",
+    "draftSha256": "8c707bcc3eadb0409790fbe0ae9e82cbd7cd046261f62f01e17db630bc2ba24c",
     "seedAssignmentVersion": 1
   }
 }

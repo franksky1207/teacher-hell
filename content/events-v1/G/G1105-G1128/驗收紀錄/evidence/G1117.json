@@ -15,7 +15,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "18dde18e210f8fa234a52e264f7e1983c288944dc8343dfcfbbd388e4413c74c",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願完成準備流程圖草稿並拒絕公開照片；未舉行朝會表揚或公布作品。",
+        "R2": "教師提供合法公開的複賽準備資訊，未報名、保證獎項或安排朝會表揚。",
+        "R3": "教師提出自願公開題材問答邀請並開始備題，學生尚未約定時間，朝會標準不變。",
+        "R4": "家長發出私下鼓勵詢問，孩子回覆稍後再談；未公開表揚、未替孩子決定慶祝方式。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "教師依孩子意願與學校公開標準分辨流程分享與得獎表揚，增進本人判斷。",
+        "R1:parent_a:12-4": "家長同意先不催促朝會，對導師未安排表揚的問責要求減輕。",
+        "R1:parent_a:3-2": "家長見到孩子重視過程而非曝光，調整自己原先把掌聲視為自信來源的判斷。",
+        "R2:teacher:3-2": "教師依賽項與主辦資格過濾資源，增進本人評估適用性的判斷。",
+        "R2:parent_a:12-4": "家長將追問轉向主辦條件而非責怪導師未表揚，對導師問責要求降低。",
+        "R2:parent_a:3-2": "家長開始查資源是否適用本項賽事，而非認為所有資源都保證成功，判斷更具體。",
+        "R3:teacher:2-4": "教師因與學生可能互相挑戰題目的趣味而產生當次愉快情緒。",
+        "R3:parent_a:2-4": "家長見孩子對非公開問答露出興趣，晉級喜悅進一步增加。",
+        "R3:parent_a:12-4": "家長暫時不再追問為何沒有朝會安排，問責要求減弱。",
+        "R4:teacher:3-2": "教師判斷孩子的實際意願比立即公開表揚更適合作為安排依據。",
+        "R4:parent_a:3-2": "家長依孩子回覆重新衡量鼓勵時機，調整原先急著趁熱公開的判斷。",
+        "R4:parent_a:12-4": "家長不再把未安排上台當成教師漏報，對導師的問責要求下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b62ce2d2d6732522951f175fcdd52190f38445f1779c8a93cf4d81d67efcd111",
+    "draftSha256": "18dde18e210f8fa234a52e264f7e1983c288944dc8343dfcfbbd388e4413c74c",
     "seedAssignmentVersion": 1
   }
 }

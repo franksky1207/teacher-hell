@@ -15,7 +15,7 @@
     "G02",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "5e22ed88b10504df4db53ee29ae3d283896cd8ff367d37c19c4d2ce83f78ac61",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已交本人檢討並實行少量多趟搬運；未增記學生負面紀錄，後續處理未定。",
+        "R2": "蒐集三項一般問題並送權責窗口待核；每人可直接提供，不設學生巡查或發言把關。",
+        "R3": "取得匿名致謝同意並依約完成；未讓學生上台，學生仍保留對教師示範的疑慮。",
+        "R4": "合法動線詢問完成且分批搬運完成；無新增人力設備核准，另報轉角情況待查。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "reason": "額外寫檢討及多趟搬運耗精神，正式面對錯誤使情緒與熱忱受挫，但本人工作安排變得可控。",
+          "stateProfileId": "G004"
+        },
+        "R2": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "整理跟進耗精神，讓多種安全聲音出現支持熱忱；被反駁的尷尬壓低情緒，尚待核實使掌控不增。",
+          "stateProfileId": "G013"
+        },
+        "R3": {
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "公開承認失誤的羞愧情緒較重，徵詢與班務耗精神；守住匿名同意帶來有限掌控，熱忱持平。",
+          "stateProfileId": "G027"
+        },
+        "R4": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "額外走動協調耗精神並挫折熱忱，落實改法稍緩情緒；資源未准掌控持平。",
+          "stateProfileId": "G006"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "檢討後實際改用不妨礙閉門的少量多趟搬運，安全風險更納入本人工作判斷。",
+        "R1:student_a:2-1": "確認教師沒有把自己記成鬧事者後放下戒備姿勢，當場激動下降。",
+        "R1:student_a:9-4": "主動提醒同學別卡門並讓開通道，安全注意具體延續。",
+        "R2:teacher:9-4": "整理不同安全使用情況並區分待核實事項，細化本人安全注意。",
+        "R2:student_a:6-1": "同學不再經由他統一收件，他也交回紙條，對全班意見的主導略降。",
+        "R2:student_a:8-1": "看見教師保留兩方說法並交權責者查核，略肯定處理具體問題的方法。",
+        "R3:teacher:9-4": "公開承認錯誤後再承諾落實本人搬運安全，深化安全自我提醒。",
+        "R3:student_a:2-1": "致謝未強迫曝光且教師制止起鬨，學生能平靜說明仍有疑慮。",
+        "R3:student_a:8-1": "教師照匿名約定處理且維持班務，學生略恢復對處理分寸的肯定。",
+        "R4:teacher:9-4": "實走合法替代動線並維持閉門，不再以便利凌駕安全。",
+        "R4:student_a:2-1": "得知不會用裝置撐門且看見教師實行替代走法後不再高聲質問。",
+        "R4:student_a:8-1": "親見教師承擔多趟搬運而非找漏洞，略恢復對實務處理的肯定。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "705c6d65f2c8cf8186e27def77853afaf6901c5b035718342d7c5bee3db5f040",
+    "draftSha256": "5e22ed88b10504df4db53ee29ae3d283896cd8ff367d37c19c4d2ce83f78ac61",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,74 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "bb0b7d44579132959511e04e43ba84a15c2535c336c22714e619d2d903e92592",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願改圖並送審，未核定刊用或成立護送隊；署名仍待確認。",
+        "R2": "完成自願一般需求整理並轉交；未蒐個人路線排班，未形成護送或每日陪走承諾。",
+        "R3": "新增勤務查看申請未獲當日安排；完成公開資訊核對，未私自同行或認證環境。",
+        "R4": "查得成人制度與資格並完成說明；學生未入隊未受派勤務，無新增活動承諾。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "改稿送審耗精神，學生願改支持熱忱；尚待審核降低掌控，情緒持平。",
+          "stateProfileId": "G014"
+        },
+        "R2": {
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "整理占精神，學生受挫帶來情緒壓力；釐清資料界線增加掌控，熱忱持平。",
+          "stateProfileId": "G027"
+        },
+        "R3": {
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "reason": "聯繫耗精神，坦白後的互動支持熱忱情緒；申請未成使掌控受挫。",
+          "stateProfileId": "G015"
+        },
+        "R4": {
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "reason": "查詢耗精神而無可接續機會使熱忱下降，資格邊界明確增加掌控，情緒持平。",
+          "stateProfileId": "G020"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "陪改與送審占用本人原可自由安排的工作餘裕。",
+        "R1:student_a:11-2": "自願投入課後改稿，實際減少自己的空閒。",
+        "R1:student_a:9-4": "修正保證陪走的誤導語句，能區分資訊提醒與接送責任。",
+        "R2:teacher:11-2": "額外班務討論與整理占用本人可支配時間。",
+        "R2:student_a:6-1": "同學拒絕被編排且未形成每日號召，其主導範圍縮小。",
+        "R2:student_a:9-4": "改以匿名一般環境需求整理，減少把安全責任壓在個人排班的做法。",
+        "R3:teacher:9-4": "提出合規查看需求並核對正式求助資訊，更細緻掌握本人安全責任。",
+        "R3:teacher:11-2": "申請聯繫及陪核對資訊耗去本人額外時間。",
+        "R3:student_a:5-2": "得知導師也怕黑仍願實際申請，主動留下來共同核對資訊，拉近距離。",
+        "R3:student_a:9-4": "收起認證要求並補記正式求助窗口，安全理解更完整。",
+        "R4:teacher:11-2": "核對志工制度與個別說明實際占用本人時間餘裕。",
+        "R4:student_a:5-2": "認為教師早知資格不符仍讓自己期待，互動轉疏遠。",
+        "R4:student_a:9-4": "看清路口協助與接送保障不同，補足安全責任辨識。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c01ca914dfb2dce14876e8311e39fbe2ad7efc14ecb647e84255d24dcca33669",
+    "draftSha256": "bb0b7d44579132959511e04e43ba84a15c2535c336c22714e619d2d903e92592",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G03",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "2d95fd3f40747fd95780b0b8e1d6a4b4a04331bb67c3b740a10eeaabdc08cbed",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "經全組自願及公平課程核對，有限借一件基本支架；家長未入班代作，歸還尚待完成。",
+        "R2": "完成自願親子設計說明；未借用未入班，家長自行帶物離開，課務照常。",
+        "R3": "教師完成有限額外陪等；孩子自選搭車，家長自行帶道具離開，未借用或強迫善後。",
+        "R4": "婉拒額外佈景協調，家長帶回物品並確認正常課程支持；未借用、親子尚未談。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "協調清點耗精神，支架確實可用支持熱忱；家長持續焦慮牽動情緒，歸還未完掌控持平。",
+          "stateProfileId": "G013"
+        },
+        "R2": {
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "對話耗精神，學生能說明作品支持熱忱；親子未和緩壓低情緒，家庭結果不由教師控制。",
+          "stateProfileId": "G029"
+        },
+        "R3": {
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "reason": "長時間陪等耗精神，守住自選仍有熱忱與情緒上的些微釋然；親子結果不可控且延後離校使掌控下降。",
+          "stateProfileId": "G015"
+        },
+        "R4": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "正常澄清耗精神，拒絕帶來熱忱情緒損耗；額外介入確實收止提高有限掌控。",
+          "stateProfileId": "G024"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "承擔公平確認與後續歸還責任，對借用爭議的擔心略增。",
+        "R1:parent_a:5-1": "教師實際讓全組討論並清楚完成有限借用，略增對妥善處理的信任。",
+        "R1:parent_a:11-3": "想入班調整被拒後將多數道具收回，願再親自出力的程度稍退。",
+        "R2:teacher:2-2": "陪同衝突並須維持課務與自主界線，本人擔憂略增。",
+        "R2:parent_a:2-2": "親見模型能站住，對作品完全無法完成的焦慮略減。",
+        "R2:parent_a:5-1": "教師給其聽孩子說明的機會並維持課務支持，略增信任。",
+        "R3:teacher:2-2": "額外陪等承接家長失落與孩子壓力，本人擔憂增加。",
+        "R3:parent_a:2-2": "等候後仍遭孩子拒絕同車，對親子及成果焦慮增加。",
+        "R3:parent_a:11-3": "明言不想再白忙，未形成新支援承諾，投入意願下降。",
+        "R4:teacher:2-2": "拒絕後需承接家長對評分的擔憂並澄清，新增本人緊張。",
+        "R4:parent_a:5-1": "覺得教師擋下好意而反覆確認課務，對妥善處理的信任稍降。",
+        "R4:parent_a:11-3": "明示不再送入學校並後悔請假，親自支援意願下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6d9763e2f56a73dfa339c49b6144fa1604014d0226a594fd4ddbe6140c7ee476",
+    "draftSha256": "2d95fd3f40747fd95780b0b8e1d6a4b4a04331bb67c3b740a10eeaabdc08cbed",
     "seedAssignmentVersion": 1
   }
 }

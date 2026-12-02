@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c6e0aa0de6a3497c86c2beaa8fd60d4f23b8dd3cbe7a1a6bde9c4aff482e627c",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "公開資格查核完成但不適用；未申報不實資料、未取得補助，未向孩子洩露家計。",
+        "R2": "完成一次自願成人演練並交還本人語句；親子尚未談、未宣稱接受或財務改善。",
+        "R3": "自願興趣談話完成並依同意轉達重點；未洩家計、未勸退或代承諾報名。",
+        "R4": "兩項低費資訊已核實交付；孩子不接受等同說法，未報名付款，家庭負擔未減。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "reason": "查核耗精神，無方案使熱忱情緒受挫；資格與資訊界線查明提高掌控。",
+          "stateProfileId": "G004"
+        },
+        "R2": {
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "reason": "額外通話耗精神、承接責怪壓低情緒，實際陪練支撐熱忱並完成有限任務帶來掌控。",
+          "stateProfileId": "G012"
+        },
+        "R3": {
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "個別時間耗精神，理解學生興趣支持熱忱；夾在期待間傷情緒，家庭未決使掌控持平。",
+          "stateProfileId": "G029"
+        },
+        "R4": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "reason": "查核耗精神，替代未被接受挫熱忱；交付確切差異增加有限掌控，情緒持平。",
+          "stateProfileId": "G005"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "查核無可用補助後需面對家長更緊的期待，本人擔憂增加。",
+        "R1:parent_a:2-2": "原期待的補助不適用，費用壓力再度迫近而焦慮增加。",
+        "R1:parent_a:10-4": "失望後仍回電共同確認可詢問範圍，維持並增加具體協調。",
+        "R2:teacher:2-2": "演練中承接家長對親子失和的擔心，未確知後果而本人焦慮增加。",
+        "R2:parent_a:5-3": "教師願陪練且守住不代編理由，對其行事原則略增敬重。",
+        "R2:parent_a:10-4": "兩次依自己的話調整表達並選擇留下句子，實際投入共同協調。",
+        "R3:teacher:2-2": "更理解孩子期待後仍須承接家長誤會與費用拉扯，本人擔憂略增。",
+        "R3:parent_a:2-2": "發現孩子具體想學且未被勸退，對如何回應更焦慮。",
+        "R3:parent_a:10-4": "釐清教師沒有代家庭答應後，仍共同確認下一步可自行詢問的內容。",
+        "R4:teacher:2-2": "替代資訊未能化解衝突且須承接家長急切，本人擔憂增加。",
+        "R4:parent_a:2-2": "孩子拒絕替代後對費用與失望更焦慮。",
+        "R4:parent_a:10-4": "放下等同宣稱，與導師再核對公開內容，協調更具體。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f010ce0657e32f3cc7536d541dca52c8d24c7e0e09d810cd1bf72d8577ebaea5",
+    "draftSha256": "c6e0aa0de6a3497c86c2beaa8fd60d4f23b8dd3cbe7a1a6bde9c4aff482e627c",
     "seedAssignmentVersion": 1
   }
 }

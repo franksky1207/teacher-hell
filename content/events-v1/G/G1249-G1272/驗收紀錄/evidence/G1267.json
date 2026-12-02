@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,57 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "db307bc09b4e4d1bfe2e82d76967e73f9351423076503f8c2a63563ac1e848d2",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已拒絕額外陪聊並交公開窗口，完成一般檢索提示；未形成書單。",
+        "R2": "完成自願限時傾聽及交接；未開書單，未續約。",
+        "R3": "完成自願共同公開檢索，親子記下館藏資訊；未判定專業內容或承諾書單。",
+        "R4": "完成窗口查詢轉交，孩子拒絕不合興趣活動；未轉介或報名。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -1,
+          -2,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "本人在追加要求下仍明確維持非專業顧問的自主判斷。",
+        "R1:parent_a:5-2": "本人將有限協助感受為交情降溫，停止日常閒聊。",
+        "R1:parent_a:10-2": "收到窗口與檢索提示後停止連續催約，只保留單次問題。",
+        "R2:teacher:4-3": "本人面對家長插話仍守住有限傾聽與專業界線。",
+        "R2:parent_a:4-3": "本人接受子女只談照片，不再由自己主導全部談話方向。",
+        "R2:parent_a:5-2": "本人獲得一次確實到場的陪伴，仍願與教師親近互動。",
+        "R3:teacher:4-3": "本人拒絕代選專業書單並要求親子共同作決定。",
+        "R3:parent_a:4-3": "本人讓孩子改關鍵字與先看目錄，減少一手決定探索路線。",
+        "R3:parent_a:10-2": "本人轉為自行研究並接受有檢索問題才再聯絡，不再催教師交書單。",
+        "R4:teacher:4-3": "本人在查無合適資源後決定不無限追加私人聯繫。",
+        "R4:parent_a:5-2": "本人認為繞路仍無所得，與導師互動冷淡。",
+        "R4:parent_a:10-2": "本人對既有回覆不滿，再追加尋找帶隊老師的進度要求。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "52ba22bb68e6d5db2e2411e046f30528176ebcd8bc73091984eae297221d280f",
+    "draftSha256": "db307bc09b4e4d1bfe2e82d76967e73f9351423076503f8c2a63563ac1e848d2",
     "seedAssignmentVersion": 1
   }
 }

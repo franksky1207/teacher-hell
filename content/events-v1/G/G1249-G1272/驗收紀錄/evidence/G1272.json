@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,57 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "752b498d53a412d53cb04f00155d14f4fe8ec3b309d137a5b42a62e9d9210d56",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "個資表依規處理，完成自願一般討論；未採工具、未指認個人。",
+        "R2": "拒用工具並依規處理資料，原保管程序完成；學生未承接監督。",
+        "R3": "合規純倒數試用兩次，制止起鬨後調整提醒；無個人紀錄、學生不操作監督。",
+        "R4": "取得附條件同意後完成公開謝意，守住不展示個資及不採工具；必要保管照常。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "本人在討論出現指認時即時制止並完成既定主持。",
+        "R1:student_a:10-4": "本人聽取同學感受後交回修訂方案，願繼續協作。",
+        "R1:student_a:9-1": "本人聽到倒數壓力後，對原先準點強制提醒的規範認同稍降。",
+        "R2:teacher:3-3": "本人在學生失落及起身時仍執行既定不採工具與權責界線。",
+        "R2:student_a:5-2": "本人被拒後不再留下閒聊，親近互動減少。",
+        "R2:student_a:10-4": "本人收起提案並停止主動參與這次協助，合作意願下降。",
+        "R3:teacher:3-3": "本人發現起鬨即執行停止與調整，維持不記名界線。",
+        "R3:student_a:9-1": "本人目睹提醒造成緊繃，對原先精確倒數管控的認同降低。",
+        "R3:student_a:10-4": "本人雖不甘願仍接受教師操作並讓出位置，具體合作增加。",
+        "R4:teacher:3-3": "本人確實依同意條件完成道謝及當場澄清，不臨時採用工具。",
+        "R4:student_a:5-2": "本人確認導師守住不提表格的約定後，願再次走近談話。",
+        "R4:student_a:10-4": "本人提出下次先協商再製作，合作方式更願與導師銜接。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c093577949e698e2dd990c382798f84d208b0b3ede882bae55c1a4e1444d4f54",
+    "draftSha256": "752b498d53a412d53cb04f00155d14f4fe8ec3b309d137a5b42a62e9d9210d56",
     "seedAssignmentVersion": 1
   }
 }

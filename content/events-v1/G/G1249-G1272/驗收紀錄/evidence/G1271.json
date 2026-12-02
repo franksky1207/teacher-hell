@@ -16,7 +16,7 @@
     "G02",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,57 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "7c431cac89005487bccede7d2c1cceeff6a39771bc3ae8723b8486db78203264",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "經科任有限確認後完成自願分享，修正一處並保留未答題；不取代必要教學。",
+        "R2": "完成協商及核心優先試行，課外題部分答覆、其餘明示未處理。",
+        "R3": "完成自願問題整理及代表題回應，未書寫者仍能求助；其他題未保證解答。",
+        "R4": "尊重本科複習節奏並確認基本求助，未新增無限解題承諾；部分學生不滿。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          -2,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "本人增加安排主持、收題與傳回修正工作。",
+        "R1:teacher_a:11-1": "本人額外核對兩題與一處更正，雖有限仍增加任務。",
+        "R1:teacher_a:8-2": "本人見導師守住分享與專業解答界線，減少對其作法的專業疑慮。",
+        "R2:teacher:11-1": "本人新增收題篩理與逐項回覆狀態的負荷。",
+        "R2:teacher_a:11-1": "本人減少被臨場塞整本題本而中斷核心複習的負荷。",
+        "R2:teacher_a:12-1": "本人接受一次分流試行，降低立即全面限題源的修改要求。",
+        "R3:teacher:11-1": "本人增加協助表述、整理與回覆未選需求工作。",
+        "R3:teacher_a:8-2": "本人看見導師方案能辨識基礎困難，降低對其開放問答安排的疑慮。",
+        "R3:teacher_a:12-1": "本人願採代表題回應，不再堅持立刻一律只准指定題源。",
+        "R4:teacher:11-1": "本人承接新增班級說明與個別疑問，負荷增加。",
+        "R4:teacher_a:11-1": "本人這次免承擔額外偏題即席解答要求。",
+        "R4:teacher_a:12-1": "本人獲得節奏尊重與具體說明後，不再催導師立刻另訂全面禁問規則。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +230,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d37b321d68e21748865f80f36cef68344466442038c6d5005b8925a260e20fd9",
+    "draftSha256": "7c431cac89005487bccede7d2c1cceeff6a39771bc3ae8723b8486db78203264",
     "seedAssignmentVersion": 1
   }
 }

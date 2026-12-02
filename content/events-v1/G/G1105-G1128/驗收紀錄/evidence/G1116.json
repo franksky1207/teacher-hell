@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,12 +165,53 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "00000000000000000000000000000000865b967ff9ff3ee73f2fc10a6648d9f1",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成本次合意付款並提出無消費交換的散步邀請；朋友未確認下次行程，未追加請客。",
+        "R2": "經全桌確認後教師實際多支付兩道加點菜的差額；其餘人依同意方式結帳，無強迫請客。",
+        "R3": "店家依條件提供部分打包，只有願意者帶走；不安全的食物未強留，已合意帳款不變。",
+        "R4": "教師完成公開教學資訊詢問，未取得私有配方、未付費或報名；本次帳款維持合意結果。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "導師承認自身帶頭加點而不將成本轉給較拮据朋友，落實原先公平原則。",
+        "R1:teacher:4-3": "導師改提出不依賴聚餐消費的自主相處方式，對自行安排私人聚會的需求提高。",
+        "R2:teacher:7-3": "教師在原本應付帳款之外確實多支付兩道菜差額，可用私人經濟資源下降。",
+        "R2:teacher:1-4": "教師承擔自己未先徵詢而帶頭加點的成本，落實公平不強迫分攤的原則。",
+        "R3:teacher:1-4": "教師依自願與食品安全條件處理剩菜，不把節省或打包義務強加他人，實踐不浪費原則。",
+        "R3:teacher:4-3": "教師自行選擇如何處理可打包的份量而不靠起鬨決策，個人安排自主需求略增。",
+        "R4:teacher:4-3": "導師主動探索自己學做料理的方式，不再僅以帶動他人加點達到私人用餐願望，自主需求提高。",
+        "R4:teacher:1-4": "導師將不勉強朋友消費轉化為自行學習的打算，對公平用餐的原則實踐略增。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +224,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "00047c49b130949e0c03aeb288f63e01ae86869257cc50a182d4e22c081ce68d",
+    "draftSha256": "00000000000000000000000000000000865b967ff9ff3ee73f2fc10a6648d9f1",
     "seedAssignmentVersion": 1
   }
 }

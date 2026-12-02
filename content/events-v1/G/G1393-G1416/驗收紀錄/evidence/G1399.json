@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,81 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "5e0e667c3a28a40bcb7d5b05672a61d8b74b02962800f87fb5a86c972c3d67d5",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已確認者部分退款；一人未回覆仍須處理，教師未收餐飲。",
+        "R2": "發起者自願保留食品並負擔成本，退款通知已發但兩筆未確認。",
+        "R3": "正式成人已協助退款溝通，缺口仍待核清，未啟動懲處。",
+        "R4": "學生拒絕同行，店家拒退；教師本人咖啡自費，學生同意自行保留及退款但尚待確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1",
+          "stateProfileId": "G024"
+        },
+        "R2": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1",
+          "stateProfileId": "G009"
+        },
+        "R3": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        },
+        "R4": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0",
+          "stateProfileId": "G006"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "拒絕延伸非必要活動後，當次主動社交投入收縮。",
+        "R1:student_a:6-3": "受挫後明言不再主動揪這類團。",
+        "R1:student_a:7-3": "用本人零用錢先退已確認款項，當次可用資源減少。",
+        "R1:student_a:12-2": "離開時刻意不再看教師杯子，關注退縮。",
+        "R2:teacher:6-3": "實際投入逐筆核算與學生來回確認，當次主動互動增加。",
+        "R2:student_a:7-3": "自願保留食品並另支出退款，實際資源減少。",
+        "R2:student_a:8-1": "見教師辨清墊款與退款差別，願意採用其核算方法。",
+        "R3:teacher:6-3": "主動聯絡窗口並陪同溝通，增加本人社交行動。",
+        "R3:student_a:6-3": "因正式介入尷尬，當場由熱心推銷轉為少言退縮。",
+        "R3:student_a:8-1": "把教師轉介視為事情被放大，對其處理表現產生保留。",
+        "R4:teacher:6-3": "邀請遭拒後仍親自詢問並回覆，維持主動聯繫。",
+        "R4:teacher:7-3": "實際自費購買本人咖啡，資源支出。",
+        "R4:student_a:7-3": "退換遭拒後願承擔食品成本並退款，後續可用零用錢下降。",
+        "R4:student_a:12-2": "主動回訊向教師表達真正動機，持續注意教師是否高興。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "authorStateReasons": {
+        "R1": "必要追蹤耗神，互動退縮使熱忱情緒下滑；款項界線仍可控。",
+        "R2": "核算吃掉休息且仍有未確認款項，精神情緒下降；帳務可追蹤。",
+        "R3": "聯絡陪同耗神，學生的不滿壓低熱忱；正式窗口增加處理可控性。",
+        "R4": "多走一趟耗神且心意落差損熱忱；能直接聽見動機稍有安慰，退款未結。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +253,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "45ce0de32d29a36954bf5cac59f04cb72a0cdddb5380d6e71e0c1e533f3a1ab0",
+    "draftSha256": "5e0e667c3a28a40bcb7d5b05672a61d8b74b02962800f87fb5a86c972c3d67d5",
     "seedAssignmentVersion": 1
   }
 }

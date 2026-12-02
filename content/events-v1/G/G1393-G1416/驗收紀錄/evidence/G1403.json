@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,79 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "1e4cbe629c576bd4caad46f52d9d006a24d3bbbf1770bc1bbdb4c6d709b3bc73",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方同意有限共通講解，卷子隔天發；個別批改仍待完成，教師調整晚間安排。",
+        "R2": "經同意完成有限觀摩、未帶走個資；本人已改安排，科任不保證提前批完。",
+        "R3": "有限試行與一般回饋已完成，科任調整翌日說明次序，長期流程未定案。",
+        "R4": "本人已重排晚間材料，隔天完成發還；當晚即時個別訂正機會減少。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        },
+        "R2": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1",
+          "stateProfileId": "G009"
+        },
+        "R3": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0",
+          "stateProfileId": "G006"
+        },
+        "R4": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1",
+          "stateProfileId": "G024"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "辨清共通概念無法代替個別批改，據此調整自己安排。",
+        "R1:teacher_a:10-3": "接受當天有限共通講解但清楚提出負擔上限。",
+        "R1:teacher_a:9-2": "願在原時間配合提供已核實重點及銜接時段。",
+        "R2:teacher:3-2": "親見同答案不同錯因後修正時程判斷，不再只追求快速發還。",
+        "R2:teacher_a:10-3": "願意在原工作中有限開放觀摩並討論銜接。",
+        "R2:teacher_a:9-2": "看過教師改動後願配合可行銜接，不承諾額外趕工。",
+        "R3:teacher:3-2": "保留互異回饋而不以票數判斷專業，調整具體空檔。",
+        "R3:teacher_a:10-3": "依一般感受調整說明次序而非拒絕所有變動。",
+        "R3:teacher_a:12-1": "試行提供可行折衷後，不再急於要求一次永久改定整套程序。",
+        "R4:teacher:3-2": "以既有教材承接空檔而非用晚間需要逼科任趕批。",
+        "R4:teacher_a:9-2": "教師先調整後，願配合隔日交還銜接。",
+        "R4:teacher_a:10-3": "實際發還後仍願商量細節，不僵守單一方式。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "authorStateReasons": {
+        "R1": "重排及協調耗神損熱忱，時段範圍可控。",
+        "R2": "觀摩與重排耗神，改掉原計畫仍不甘；可據實安排較有掌控。",
+        "R3": "收整回饋耗神損熱忱，談到實際步驟有情緒收益；長期仍未定。",
+        "R4": "重排和回應抱怨耗神、損熱忱與情緒；明確銜接隔日發還增掌控。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "946eefc515ce3a061f71b95f9aa1d8234d0c732de1dd3c2b38f30064894d46e3",
+    "draftSha256": "1e4cbe629c576bd4caad46f52d9d006a24d3bbbf1770bc1bbdb4c6d709b3bc73",
     "seedAssignmentVersion": 1
   }
 }

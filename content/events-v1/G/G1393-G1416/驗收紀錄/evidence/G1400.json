@@ -15,7 +15,7 @@
     "G02",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,80 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "1daeda708f54b90aab3570409bc9045a26e9301bf49b48aa5be996df5065abad",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "原整理保留、未追加責任，學生收起自發增做的裝飾。",
+        "R2": "學生拒絕共同維護，教師撤下未成立約定，保留原作品並聽完投入細節。",
+        "R3": "學生私存無個資照片、不公開；教師實際聽看成果，委屈尚未全消。",
+        "R4": "教師完成額外收尾，未改必要輪值，學生表明不願默認承包後續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2",
+          "stateProfileId": "G023"
+        },
+        "R2": {
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1",
+          "stateProfileId": "G010"
+        },
+        "R3": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        },
+        "R4": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0",
+          "stateProfileId": "G006"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-4": "承受未能立即換得學生諒解，未追加儀式求得認可。",
+        "R1:student_a:4-4": "下課仍再次追問教師是否認可成果，依賴未解。",
+        "R1:student_a:5-1": "覺得感謝輕帶過，對教師能否看見付出的信任受損。",
+        "R2:teacher:4-4": "放下靠共同工作立刻彌補疏忽的期待，承受邀請被拒。",
+        "R2:student_a:4-4": "不再以加做換肯定，直接表達自己想被看見的需求。",
+        "R2:student_a:5-1": "教師接受拒絕並聽完製作細節，信任稍回升。",
+        "R3:teacher:3-3": "完成拍攝條件核對並親自走查成果，當次執行更確實。",
+        "R3:student_a:4-4": "照片自行保存而未傳給教師討評語，認可依附小降。",
+        "R3:student_a:5-1": "教師承認照片不能代替關注並實際看成果，信任恢復。",
+        "R4:teacher:3-3": "本人實際完成可承接的整理收尾。",
+        "R4:teacher:4-4": "不以要求學生留下或再出力換取對自己道歉的認可。",
+        "R4:student_a:4-4": "獲具體回應後離開，不再守著等重複誇獎。",
+        "R4:student_a:5-1": "見教師真正動手並接住不願承包的要求，信任增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "authorStateReasons": {
+        "R1": "帶著未解委屈繼續上課耗神傷情緒與熱忱；維持課程和責任邊界掌控明確。",
+        "R2": "聽談延後急件耗神且打亂工作控制；聽懂真意帶來情緒安慰。",
+        "R3": "協調與走查耗神且擠壓原工作熱忱；私存界線及成果確認可控。",
+        "R4": "收尾耗體力擠工作熱忱；關係稍修復使心情回暖，後續分工仍未重訂。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +252,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d7daeae9fd7bc92c7b138a5d39e852e3181b6fd9c58e2f74535c04dfefa77d46",
+    "draftSha256": "1daeda708f54b90aab3570409bc9045a26e9301bf49b48aa5be996df5065abad",
     "seedAssignmentVersion": 1
   }
 }

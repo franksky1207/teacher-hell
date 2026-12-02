@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,83 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "d2b557f706e91add6476796def89be0e4860b8311264fb3937ac6e391188fa93",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "本人完成說明，承辦僅答應核對；科任願先等待，調課舊怨未解。",
+        "R2": "已申請本人說明並收到初步約談，必要關係人尚未排除，科任回原工作。",
+        "R3": "書面本人立場已收件，承辦要求補資料，未形成共同聲明或解除歧見。",
+        "R4": "私下談妥先由本人回應，保留必要事實更正；舊調課怨仍待另談。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2",
+          "stateProfileId": "G023"
+        },
+        "R2": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0",
+          "stateProfileId": "G006"
+        },
+        "R3": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1",
+          "stateProfileId": "G009"
+        },
+        "R4": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "即使解圍痛快仍接回事實說明，不順勢加入反擊。",
+        "R1:teacher:3-1": "親自逐項說明歧見並清楚界定發言責任。",
+        "R1:teacher_a:1-2": "接受下回先等本人開口，衝動插話收斂。",
+        "R1:teacher_a:5-4": "被截話後覺得支持遭嫌，私人不滿增加。",
+        "R2:teacher:1-2": "不延續被護航的快感，親自承擔正式說明準備。",
+        "R2:teacher:3-1": "整理本人說明次序與可能問題，表達準備更具體。",
+        "R2:teacher_a:1-2": "停止現場搶話，轉為提供原通知供核對。",
+        "R2:teacher_a:10-1": "明言仍認為原則正確，維持並強化對該決策支持。",
+        "R3:teacher:1-2": "拒絕將火氣用語寫入正式說明，衝動回擊下降。",
+        "R3:teacher:3-1": "以日期差異替代評語，書面表達更精準。",
+        "R3:teacher_a:3-1": "看見如何把口頭反問轉為可核實日期，補充指向具體資料。",
+        "R3:teacher_a:10-1": "肯定教師留下本人立場，仍站在該決策一側。",
+        "R4:teacher:3-1": "清楚區分支持、舊怨與代答界線，溝通更具體。",
+        "R4:teacher_a:1-2": "同意先等待教師本人回應，抑制搶話。",
+        "R4:teacher_a:5-4": "教師沒有抹去舊怨而願另談，不滿稍緩。",
+        "R4:teacher_a:10-1": "私下直接確認本次支持立場。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "authorStateReasons": {
+        "R1": "接回衝突耗神並傷情緒熱忱；記錄清楚、本人發言掌控增加。",
+        "R2": "額外準備耗神損熱忱，被支持仍有情緒收益；人員安排未定。",
+        "R3": "撰文補件耗神、質疑未撤使心情沉；立場留下可追溯紀錄。",
+        "R4": "額外對談犧牲備課耗神，舊怨使熱忱受損；合作界線較清楚。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +182,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "24e965d43f578ce9c60bd5e14fc63836b291495453169c17254a6fd64136a3d8",
+    "draftSha256": "d2b557f706e91add6476796def89be0e4860b8311264fb3937ac6e391188fa93",
     "seedAssignmentVersion": 1
   }
 }

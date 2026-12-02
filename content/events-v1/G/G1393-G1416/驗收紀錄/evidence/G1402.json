@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,81 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "48be6ca48fc61cf14c18c25bc2cb18fa142b54668142453ae5f21aae1ef85885",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "未公開個案、未加罰；學生一般提問仍受理，不認同與催詢尚未止息。",
+        "R2": "自願演練並實際作一般回應，未揭露個案，害怕同儕反應尚存。",
+        "R3": "一般規則已重申並阻止猜名，未公開進度；班務一項延後。",
+        "R4": "經本人同意完成一般界線說明，未揭露求助或個案，同儕未認錯。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2",
+          "stateProfileId": "G023"
+        },
+        "R2": {
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1",
+          "stateProfileId": "G010"
+        },
+        "R3": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        },
+        "R4": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0",
+          "stateProfileId": "G006"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-4": "容許學生不滿而不拿認可或公開懲處換好評。",
+        "R1:student_a:9-1": "口頭認為隱私界線迴避公平，對導師規範接受下降。",
+        "R1:student_a:10-2": "改以一般問題再追問有無例外，催詢延續。",
+        "R2:teacher:4-4": "不以學生當場勇敢或感謝作自己的成功證明。",
+        "R2:teacher:6-2": "未隨同儕催罰壓力改變處理節奏。",
+        "R2:student_a:6-2": "選擇只回一般界線，未繼續替同儕催問。",
+        "R2:student_a:10-2": "本次不再追加個別處理進度問題。",
+        "R3:teacher:6-2": "公開說明仍不迎合同儕猜名與催罰。",
+        "R3:student_a:9-1": "理解一致標準後明言準時交有意義，規範認同增加。",
+        "R3:student_a:10-2": "聽完標準後催詢強度下降，雖仍好奇個案。",
+        "R4:teacher:4-4": "承受包庇指控仍不求以懲處展示獲認可。",
+        "R4:teacher:6-2": "直接面對群體質問而未跟隨催罰壓力。",
+        "R4:student_a:6-2": "自行表示不再替同儕跑腿催詢。",
+        "R4:student_a:10-2": "明確停止當天再次向教師追問交差。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "authorStateReasons": {
+        "R1": "反覆疑問耗神且傷情緒熱忱；守住評量與公開範圍掌控較明確。",
+        "R2": "演練耗掉課間且無法掌控同儕後續；看見他自行回話稍有安慰。",
+        "R3": "說明擠班務耗神和熱忱；標準變清楚但議論未止。",
+        "R4": "現場質問耗神損熱忱，學生說清界線稍得安慰；群體反應仍不可控。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +180,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b1300e630280a5f26fad8b30245a90b366607d87b67f89aa9397e68a98c17eb1",
+    "draftSha256": "48be6ca48fc61cf14c18c25bc2cb18fa142b54668142453ae5f21aae1ef85885",
     "seedAssignmentVersion": 1
   }
 }

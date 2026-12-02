@@ -15,7 +15,7 @@
     "G02",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,39 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "f5209d169b37344c139523339aaee7ad4b2042b78835609e30516613943c26e3",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師提出自願改衣交流且未辦評比；課間有少數同學圍觀討論，未解決奇裝定義爭議。",
+        "R2": "導師給出具體局部審美回饋，未替全校服儀標準背書；學生接受局部肯定並返班。",
+        "R3": "學生於課間示範領巾綁法，師生互動氣氛輕鬆；未取走衣物，亦不影響服儀規定認定。",
+        "R4": "學生拒絕私人留影提議，導師尊重其決定未索取照片；學生自行返班上課。"
+      },
+      "state58Combination": {
+        "R1": [-2, 1, -1, 0],
+        "R2": [-2, 0, -1, 1],
+        "R3": [-2, 1, 1, -2],
+        "R4": [-1, -1, -1, 1]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-4": "原本期待導師直接誇帥卻被轉去聊改衣心得，當下興奮感略減。",
+        "R1:student_a:6-2": "在多數穿帽Ｔ的同儕面前被提醒找同好，對群體目光的在意度微升。",
+        "R1:teacher:2-4": "看到學生願意跟有興趣的同學分享手作細節，感到些許欣慰。",
+        "R1:teacher:3-3": "課間花時間引導與留意走廊互動，排擠了原本預計處理其他班務的執行時間。",
+        "R2:student_a:2-4": "手作縫線的細節被導師真實看見並說出原因，感到開心。",
+        "R2:student_a:5-2": "導師不敷衍也不說教的真誠回應，拉近了師生日常距離。",
+        "R2:teacher:2-4": "與學生有一段坦率輕鬆的審美對話，當下心情不錯。",
+        "R3:student_a:2-4": "被導師主動請教領巾綁法還看老師手笨，成就感與愉悅大增。",
+        "R3:student_a:5-2": "師生在課間輕鬆互動笑成一片，對導師的親近感提升。",
+        "R3:teacher:2-4": "被學生的亮色領巾與現場示範逗樂，心情跟著輕快起來。",
+        "R3:teacher:3-3": "課間花在學綁領巾上，延後了原本要整理的班務進度。",
+        "R4:student_a:5-2": "覺得導師提拍照沒抓到自己想單純穿開心的點，親近對話沒接下去。",
+        "R4:student_a:6-2": "明確拒絕為拍照迎合外界目光，更堅定只為自己穿搭的不從眾立場。",
+        "R4:teacher:3-3": "迅速尊重學生拒絕並收住話題提醒進班上課，執行節奏俐落。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +138,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4cf8550087c22b49a820a35e9aa9eca737291895a5937e05330408f6bd84c3ad",
+    "draftSha256": "f5209d169b37344c139523339aaee7ad4b2042b78835609e30516613943c26e3",
     "seedAssignmentVersion": 1
   }
 }

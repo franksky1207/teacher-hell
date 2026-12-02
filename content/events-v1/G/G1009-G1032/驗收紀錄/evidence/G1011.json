@@ -15,7 +15,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,62 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c3e867922daf30ebdc29e9f17b97817b72619f4963c290d90c0d65950801123b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成關心界線短談，危機照護維持由成人承擔；發起者收起加油紙但對受限仍有不服。",
+        "R2": "短暫安靜共坐後發起者體會場面壓迫感；教師自行承擔後續事務，未讓學生扛責。",
+        "R3": "改為自願書寫並暫留個人手中，未公開內容；部分同學放棄書寫，發起者仍感無力。",
+        "R4": "提出私下一般活動建議但遭死黨婉拒；發起者理解不能強迫陪同，失落感尚未消化。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          1,
+          -2
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          -2,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "知道已有成人接手陪著死黨，焦慮略減。",
+        "R1:student_a:5-1": "覺得導師不領情還把好意講成越界，對導師的信任略降。",
+        "R1:teacher:1-3": "先肯定學生在意朋友的出發點再談界線，展現理解與同理。",
+        "R1:teacher:2-2": "順利把危機照護與學生責任分開，對現場風險的焦慮降低。",
+        "R2:student_a:1-3": "透過教師坦露被聲量嚇到，開始同理當事人被圍住的壓力。",
+        "R2:student_a:2-2": "安靜坐下來後，急躁焦慮的情緒稍緩。",
+        "R2:student_a:5-1": "看見導師沒有高高在上指責而是坦誠對話，信任感上升。",
+        "R2:teacher:1-3": "願意在學生面前展現真實感受，拉近彼此理解。",
+        "R2:teacher:2-2": "靠這段短暫靜坐讓自己受到驚嚇的心跳與焦慮平復。",
+        "R3:student_a:2-2": "覺得加油卡片送不出去幫不上忙，擔心死黨的焦慮反而上升。",
+        "R3:student_a:6-1": "原本靠號召帶頭的集體行動被改為各自保留，在群體中的帶頭勢頭受挫。",
+        "R3:teacher:2-2": "遏止了可能造成二次壓力的集體公開送卡，對場面失控的擔憂下降。",
+        "R3:teacher:6-1": "主動引導全組改變互動方式並設下保密規則，發揮班級領導力。",
+        "R4:student_a:1-3": "經歷遭拒後開始體會對方可能真的需要空間而非熱鬧。",
+        "R4:student_a:6-1": "發現並非靠號召就能讓朋友開心出門，對人際號召的依賴下降。",
+        "R4:teacher:1-3": "體貼死黨不願被成績貼標籤的處境，引導轉向一般相處。",
+        "R4:teacher:6-1": "並未親自替學生召集活動，退居建議角色。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +161,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d3f06cbc8adfdb70b1b75de614ad7ee9904d58081b64fe55834e372ae01f0922",
+    "draftSha256": "c3e867922daf30ebdc29e9f17b97817b72619f4963c290d90c0d65950801123b",
     "seedAssignmentVersion": 1
   }
 }

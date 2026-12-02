@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,59 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "6f58abb581e56bdc1707d5145153ce8619f250b4f98cff4f0d2a4086cb27d011",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成學生自願作業困難短談並提供必要學習支持，未承諾課後留校；家長得知卡點後仍對進度存疑。",
+        "R2": "額外向主管提出課後工時建議但未獲採納，本案必要學習支持照常提供；家長得知後不滿升溫。",
+        "R3": "提出由家庭自願安排三方資訊交流的建議，未聯絡或取得家教介入；家長以時間與費用考量婉拒，必要學習資料照常提供。",
+        "R4": "拒絕額外課後盯寫並設立非緊急回覆時段界線，必要聯繫與學生支持照常維持；家長表達不滿並中止當次對話。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          1,
+          -2,
+          -2,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:2-2": "得知孩子作業卡在解法混淆後，焦慮略為下降。",
+        "R1:parent_a:10-2": "暫時停止連續追問何時留人，但仍保留疑慮。",
+        "R1:teacher:11-1": "占用下課空檔進行學生短談與家長回報，增加工作負荷。",
+        "R2:parent_a:2-2": "聽聞教師提出課後工時界線，更擔心孩子沒人盯。",
+        "R2:parent_a:10-2": "晚上傳訊語氣轉硬，加強向導師施壓追蹤。",
+        "R2:teacher:11-1": "額外整理紀錄向主管提案，增加工作負荷。",
+        "R2:teacher:2-2": "提案未獲採納且面對家長反彈，對後續工作壓力感到擔憂。",
+        "R3:parent_a:7-3": "顧慮家教鐘點費成本而不願額外付費排時段對齊。",
+        "R3:parent_a:11-1": "一想到還要自己協調三方時間就感到事務負荷更重。",
+        "R3:teacher:11-1": "未代為聯絡家教對齊，省下額外多方協調負荷。",
+        "R4:parent_a:2-2": "被拒絕留校盯寫後，對孩子缺交作業更焦慮。",
+        "R4:parent_a:10-2": "被設下五點前固定回覆界線，無法再全天候傳訊催促。",
+        "R4:teacher:11-1": "擋掉天天課後盯寫與下班回訊，實際工作負荷減輕。",
+        "R4:teacher:2-2": "家長甩話掛電話並已讀不回，仍需掛心後續親師摩擦。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +158,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "87a2613904330f072e14b5e66a3696d6925ac18153c3bb5ca5e6ba07269561c1",
+    "draftSha256": "6f58abb581e56bdc1707d5145153ce8619f250b4f98cff4f0d2a4086cb27d011",
     "seedAssignmentVersion": 1
   }
 }

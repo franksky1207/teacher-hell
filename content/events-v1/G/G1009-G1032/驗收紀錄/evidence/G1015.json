@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,40 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "1e08f05849ec8b6cec568c7f42a2b59be0df0afbc314974884d5025963705cdb",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "家長同意嘗試列問題與孩子討論，未改動已排定課程時段；准假權責與正課規定不變。",
+        "R2": "家長分享公開課程內容後未獲固定請假背書；教師僅增進課程認識，未認證升學加分。",
+        "R3": "家庭接手詢問改課事宜，未保證換課或退費結果；週五正課進度與請假規範維持。",
+        "R4": "導師婉拒私人課程規劃，維持依法送辦請假與課務協助；家長態度轉冷，後續送件未定。"
+      },
+      "state58Combination": {
+        "R1": [-2, -1, 0, 1],
+        "R2": [-2, 1, -1, 0],
+        "R3": [-2, 0, -1, 1],
+        "R4": [-1, -1, -1, 1]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:2-4": "發現不能直接談妥固定請假還要另列問題，原本興奮心情略降。",
+        "R1:parent_a:3-2": "被提醒從孩子學習討論角度檢視，對履歷安排多一層判斷。",
+        "R1:teacher:2-4": "反覆應對家長把請假當報備的堅持，當下心情略受影響。",
+        "R1:teacher:3-2": "明確區分親子討論與請假審核條件，維持清晰處事判斷。",
+        "R2:parent_a:2-4": "有機會熱情分享精挑細選的公開課程內容，當下心情更愉快。",
+        "R2:parent_a:5-1": "發現導師聽完課程仍不願背書固定請假，對導師開明配合的預期略降。",
+        "R2:teacher:2-4": "聽聞少見的馬術訓練細節，滿足了單純的好奇心。",
+        "R2:teacher:3-2": "一度被家長帶偏話題聊太久，花了不少時間才拉回重點。",
+        "R3:parent_a:2-4": "被提醒可能需要重喬難搶的時段與面對改課不確定性，愉悅感明顯下降。",
+        "R3:parent_a:7-3": "已預付的排課時段面臨可能無法彈性調整的資源損耗風險。",
+        "R3:teacher:3-2": "冷靜點出非上課時段選項並把費用協商留給家庭，維持合理判斷。",
+        "R4:parent_a:2-4": "興沖沖報喜卻被冷靜劃清界線，原本的高興心情轉淡。",
+        "R4:parent_a:5-1": "原本認定導師開明好商量，遭婉拒私人規劃後信任與期待明顯落空。",
+        "R4:teacher:2-4": "承受家長語氣轉冷與被質疑不夠開明的壓力，愉悅感下降。",
+        "R4:teacher:3-2": "守住導師職責邊界，未因人情接下無權處理的私人課程安排。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +139,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1c44d532db514be0a38018faba966cd4a258e214c09366102fe8fcc644c36612",
+    "draftSha256": "1e08f05849ec8b6cec568c7f42a2b59be0df0afbc314974884d5025963705cdb",
     "seedAssignmentVersion": 1
   }
 }

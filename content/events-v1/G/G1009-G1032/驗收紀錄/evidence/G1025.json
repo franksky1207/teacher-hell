@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,58 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "2e3274be15897ac8a7ee54c70a4d571c5daa703e8ae482084acb1665e05636d5",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "縮減本人非必要班務以保留合法自主閱讀，未代同事授課；同事停止對導師問責，但本科進度壓力未消除。",
+        "R2": "查詢並提供既有合法課程支援資料，未保證適用或代其採用；同事未採用該材料，仍須自行補足授課進度。",
+        "R3": "自願整理可協調時段資訊供課務評估，未核定換課；同事感謝協助但調課仍未確定，導師空堂工作延後。",
+        "R4": "完成成人私下對話並釐清誤責感受，未要求對方免於真實課務壓力；雙方表面誤會消除，日常互動轉趨客套。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -1,
+          -2,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-3": "正課被佔且自主閱讀無法完全取代進度，對授課節奏掌握度受挫。",
+        "R1:teacher_a:5-1": "看到導師拿出誠意調班務協助而非敷衍，信任微幅回穩。",
+        "R1:teacher_a:12-4": "核實公文與調整後停止繼續追究導師責任。",
+        "R1:teacher:4-3": "自主縮減非必要班務，維持不代課的處理分際。",
+        "R2:teacher_a:2-3": "補充材料不適用仍得自己補錄，連日疲勞加劇。",
+        "R2:teacher_a:12-4": "確認導師確實有幫忙查詢資源，不再繼續問責。",
+        "R2:teacher:2-3": "額外花空堂翻找與整理教學支援資料，增加疲憊。",
+        "R3:teacher_a:2-3": "有人分擔時段整理，緊繃疲憊稍微緩口氣。",
+        "R3:teacher_a:5-1": "感受到導師願意撥空幫忙查表，重新確認彼此信任。",
+        "R3:teacher:2-3": "犧牲原本批改聯絡簿的空堂整理時段，疲勞上升。",
+        "R4:teacher_a:5-1": "雖理虧道歉但仍覺委屈，兩人原本無隔閡的信任出現裂痕。",
+        "R4:teacher_a:12-4": "被點出誤責後收起對導師的問責態度。",
+        "R4:teacher:4-3": "主動約談表達自身底線，拒絕替行政調度背黑鍋。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +157,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "998536ec564c2b980cf81d51d89f86984b0e62d2064b13238254c8dd04bacc1d",
+    "draftSha256": "2e3274be15897ac8a7ee54c70a4d571c5daa703e8ae482084acb1665e05636d5",
     "seedAssignmentVersion": 1
   }
 }

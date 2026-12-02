@@ -15,7 +15,7 @@
     "G02",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,58 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "30f434e927ab66dfeebc957b9bd7421e7f508fcbc9adc921f91d2cca9cff4092",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "提出不妨礙正式記錄的同步通知建議；同事未承諾必先通知，僅視空檔告知。",
+        "R2": "表達合作感受，未要求撤紀錄；同事認為期待不合理，兩人關係出現摩擦。",
+        "R3": "取得既有舊版禁用飲食提醒，無合適新版；承辦未增訂處罰或新宣導。",
+        "R4": "學生提出進教室前集中置放飲料的試辦辦法，未增加勞役或無證據連坐；成效待觀察。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R3": [
+          -1,
+          0,
+          -2,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:6-4": "面對導師邀談同步通知，以多一道工為由推託而僅答應有空再傳，維持保留距離。",
+        "R1:teacher_a:9-2": "不願承諾每次記簿前必先通知導師，在協作配合上留有保留。",
+        "R1:teacher:6-4": "主動約談任課同事確認通知界線，不因怕尷尬而只吞下疑問。",
+        "R2:teacher_a:2-1": "聽見導師表達被晾在外面的感受後，語氣轉硬並強調公事公辦。",
+        "R2:teacher_a:6-4": "不再維持表面和氣，直接反問導師難道記簿前還要先報備。",
+        "R2:teacher:2-1": "私下吐露悶氣後心境稍平，未將不滿延燒到後續配課合作。",
+        "R2:teacher:6-4": "選擇直說自己的合作感受，不為迴避摩擦而繼續隱忍。",
+        "R3:teacher_a:2-1": "見導師轉向張貼禁用飲食提醒而未再針對記簿爭執，現場火氣稍緩。",
+        "R3:teacher_a:9-2": "後續仍照既定使用規範與紀錄簿流程配合專科教室管理。",
+        "R3:teacher:2-1": "將注意力轉向找尋既有提醒海報以改善現況，不陷入對同事的不滿。",
+        "R4:teacher_a:2-1": "得知導師帶班討論飲料置放辦法而非指責個人後，對班級管理的怒氣降低。",
+        "R4:teacher_a:9-2": "願意觀察班級試辦成效，維持專科教室日常配合。",
+        "R4:teacher:6-4": "在班會中正面處理環境風險而不迴避問題，並引導學生不指責外人。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +157,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6fb2a37ff46d8ca678eeadc3188c6a821f5da2b052bf045e5f35202cb8656dcb",
+    "draftSha256": "30f434e927ab66dfeebc957b9bd7421e7f508fcbc9adc921f91d2cca9cff4092",
     "seedAssignmentVersion": 1
   }
 }

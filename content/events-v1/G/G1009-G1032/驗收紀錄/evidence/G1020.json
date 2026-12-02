@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,39 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "e00bd7101d650110219ca621fc1eddbad5c44ad795fda9b2a0a5f9f32183905b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "館員同意試行挑出部分單行本分批上架，其餘仍待編目；教師未代定時程或預告借閱日。",
+        "R2": "導師以空堂提供有限安全協助，未取得優先借閱；書箱仍餘大半，館員須另尋人力。",
+        "R3": "導師以一般資格加入借閱輪候並拒絕留書；館員情緒緩和，但人力支援問題尚未解決。",
+        "R4": "依校規公開招募無特權志工僅一人登記；全校公平借閱維持，館員仍缺足夠人手。"
+      },
+      "state58Combination": {
+        "R1": [-2, 1, -1, 0],
+        "R2": [-2, 0, -1, 1],
+        "R3": [-1, -1, 1, -1],
+        "R4": [-2, -1, 0, 1]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:2-4": "面對要拆批上架與應付學生追問的麻煩，原本高漲的辦事興致略降。",
+        "R1:staff_a:10-4": "採納部分透明分批建議，重新調整與各班公開借閱的協作方式。",
+        "R1:teacher:3-1": "清楚說明分批公告如何消弭班際猜疑，促成有效溝通。",
+        "R2:staff_a:2-4": "發現一個人支援仍消化不完大批書箱，對進度落後的煩惱增加。",
+        "R2:staff_a:10-4": "獲得導師空堂實質協助貼標搬書，維持跨處室正向協作。",
+        "R2:teacher:2-4": "忙完一節卻只消化一小部分且還沒備完課，心情略顯疲累。",
+        "R2:teacher:7-4": "挪用自己的備課空堂協助上架，壓縮了原本穩定的教學準備時間。",
+        "R3:staff_a:2-4": "與導師笑著聊起新書並化解先前的特權尷尬，心情回穩。",
+        "R3:staff_a:10-4": "導師只表態個人排隊而未在當下敲定人力協助，上架協調暫時擱置。",
+        "R3:teacher:2-4": "放棄優先便利後確定得等上許久才能讀到想看的書，略感可惜。",
+        "R3:teacher:3-1": "用輕鬆直白的方式說清個人排隊立場，自然化解同僚間的尷尬。",
+        "R4:staff_a:2-4": "看到原本五個人縮水成只有一人自願，對上架人力不足感到失落。",
+        "R4:staff_a:10-4": "班級能提供的合作人力遠低於預期，原訂分工計畫受阻。",
+        "R4:teacher:3-1": "公開向全班講明無特權的志工條件，維持透明溝通。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +138,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "58c0c714c90db25a0fae67c72f99deeec5a460be1740532f86c8939eeea06711",
+    "draftSha256": "e00bd7101d650110219ca621fc1eddbad5c44ad795fda9b2a0a5f9f32183905b",
     "seedAssignmentVersion": 1
   }
 }

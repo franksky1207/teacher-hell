@@ -15,7 +15,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,38 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b31765e09bcb435239d6f0fe3b7d10abf3727a71f2b92e04f19a4fe52421e8e8",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生表達想搭車返校但家庭尚未達成一致；申請仍待校方核准，未更改交接規定。",
+        "R2": "導師具名提出未來返校時間規劃建議，未改動本次申請與交接；家長仍等待核准結果。",
+        "R3": "完成交通耗時比較討論，教師未保證不塞車；家長維持自行接回申請並待校方核定。",
+        "R4": "提供公開交通資訊入口，未代家庭決定或保證準時返校；家長暫時觀望未定案。"
+      },
+      "state58Combination": {
+        "R1": [-2, 1, -1, 0],
+        "R2": [-2, 0, -1, 1],
+        "R3": [-2, -1, 0, 1],
+        "R4": [-1, -1, -1, 1]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:4-2": "得知孩子想隨班返校，原本篤定掌控回程安全的計畫出現變數。",
+        "R1:parent_a:9-2": "願意停下來先與孩子討論，暫未直接固執拒絕溝通。",
+        "R1:teacher:4-2": "先確認學生意願與實際乘車想法，對後續交接風險多一層掌握。",
+        "R2:parent_a:7-4": "聽到導師也認同應早點返校的作息想法，對生活作息被打亂的焦慮略降。",
+        "R2:parent_a:9-2": "得知本次仍須依既定審核程序辦理且不先留名額，配合意願略降。",
+        "R2:teacher:6-2": "不顧同事可能覺得掃興而具名提出較早返校建議，展現不從眾立場。",
+        "R3:parent_a:4-2": "在自己車上塞車也比團體等車安心，更強化自接帶來的安全掌控感。",
+        "R3:parent_a:6-2": "比對後仍堅持不隨全班同車，維持不從眾的獨立決定。",
+        "R3:teacher:4-2": "透過客觀比較點出路況變數且不代為保證，維持安全風險判斷。",
+        "R3:teacher:7-4": "額外花費個人備課空檔陪同推算家庭交通時間，工作作息略受排擠。",
+        "R4:parent_a:4-2": "得知預計返校時間只是參考且申請未必核准，對準時回家的把握度下降。",
+        "R4:parent_a:9-2": "未獲導師明確背書，回覆轉趨觀望，對後續配合安排暫時停下。",
+        "R4:teacher:7-4": "未替家庭代為規劃交通或承擔保證責任，守住自身日常工作邊界。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +210,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3db90ebfa39b9d2f990493908c09a07cb0c92f1c4fcaa2b6b7a0b23cc7c538f5",
+    "draftSha256": "b31765e09bcb435239d6f0fe3b7d10abf3727a71f2b92e04f19a4fe52421e8e8",
     "seedAssignmentVersion": 1
   }
 }

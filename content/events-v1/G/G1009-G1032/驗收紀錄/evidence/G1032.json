@@ -15,7 +15,7 @@
     "G01",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,58 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c27c78930326a766be21deee08d053e33e250335a1cac22411ffabd0168ab486",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "停發受限冊子，學生自願介紹原創整理方法而未散布原文；已印成品不作課堂發放。",
+        "R2": "教師自費印發原創空白討論單維持當日討論，未發放受限冊子；課程內容較原計畫精簡。",
+        "R3": "向權利人詢問授權未獲免費許可；學生確認印本無法使用，班級討論須另行調整。",
+        "R4": "延期非必要討論活動並維持原必要教學，未發受限冊子；未要求學生自費重印補償。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          -2,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-1": "雖三十本冊子停發，仍負責地將自己原創的分類目錄與脈絡講解給同學聽。",
+        "R1:student_a:8-3": "經歷這次停發並向全班交代授權問題後，不再輕信網路無限制免費轉印說法。",
+        "R1:teacher:1-1": "陪學生把框架抄上黑板並親自向全班承擔停發決定，扛起教師把關責任。",
+        "R1:teacher:8-3": "清楚區分原創目錄與受限原文，落實來源與授權判讀。",
+        "R2:student_a:5-2": "看見導師自掏腰包扛紙墨印空白單救場，連忙想拿零用錢貼補，對導師更感親近。",
+        "R2:student_a:8-3": "確認原冊受限不能發放，修正對網路免費轉印訊息的誤信。",
+        "R2:teacher:1-1": "自費趕印原創空白單並現場口頭補述背景，負起讓討論課開成的教學責任。",
+        "R3:student_a:1-1": "聽完權利人回覆後知道無法兌現對全班的講義承諾，責任感受到打擊而顯得低落。",
+        "R3:student_a:8-3": "親耳聽到權利人窗口說明需購團體方案，徹底破除論壇錯誤轉傳的誤解。",
+        "R3:teacher:8-3": "當場向權利人查證授權條件並確認不可發冊，以實證釐清資訊真偽。",
+        "R4:student_a:5-2": "見導師主動向全班扛下調整進度的說明而未讓他單獨面對眼光，對導師信任加深。",
+        "R4:student_a:8-3": "確認三十本印本不得使用且不重印補償，修正對授權規範的輕忽。",
+        "R4:teacher:1-1": "向全班說明進度調整並維護原訂課文教學進度，負起課程把關責任。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +230,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "794780f1ae74fce6d43031f843414544a24c5e65cd2c39fb165e1abeb983a5b4",
+    "draftSha256": "c27c78930326a766be21deee08d053e33e250335a1cac22411ffabd0168ab486",
     "seedAssignmentVersion": 1
   }
 }

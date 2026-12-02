@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,56 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "242b98d644128b68941a2552f0b8c3ff6e66fc909db83925dfa3adb3019ac661",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成自願私人對話並致歉，未以留遊戲為條件；物主收下致意後仍先行離場，當晚原定主遊戲聚會取消。",
+        "R2": "向主辦提出未來開局共識建議，未形成正式新規；物主未參與討論即離場，當晚聚會氣氛冷卻。",
+        "R3": "結清本人費用後主動退出當晚聚會；物主照常離場，其餘團友是否續局由其自行決定。",
+        "R4": "自費購買短局桌遊並提出下次自願邀約，未要求原物主參與；現場團友未當場承諾赴約，當晚聚會解散。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -2,
+          0,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "私下主動承認起鬨失言並收住辯解，降低當次衝動。",
+        "R1:teacher:2-1": "聽完物主批評後不再對抗爭執，原先火氣退去。",
+        "R1:teacher:6-1": "停止在桌邊帶風向逼表決，收斂群體號召。",
+        "R2:teacher:4-3": "明確向主辦提出開局節奏與規則共識需求，未強迫他人配合。",
+        "R2:teacher:6-1": "在團友嫌麻煩後未再強行帶頭起鬨，降低主導影響。",
+        "R3:teacher:1-2": "在局面僵住時克制不再多話，選擇結清費用退場。",
+        "R3:teacher:4-3": "依自身節奏決定退出不合拍的聚會，守住自主選擇。",
+        "R3:teacher:6-1": "主動退局不再拉整桌照自己節奏進行。",
+        "R4:teacher:1-2": "因不甘心被指責而當場自費買新遊戲另起一局，衝動反應升高。",
+        "R4:teacher:2-1": "心頭仍帶著被說只想快的火氣與不平。",
+        "R4:teacher:4-3": "堅持以自己偏好的短局方式另開邀約空間。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +154,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7db2a54e8e4bbd96398413b6ed2d073dc09ecf29c7880309bb25bbda3b5d008f",
+    "draftSha256": "242b98d644128b68941a2552f0b8c3ff6e66fc909db83925dfa3adb3019ac661",
     "seedAssignmentVersion": 1
   }
 }

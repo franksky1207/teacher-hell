@@ -16,7 +16,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,60 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "64bdf4c42fd9e886fec1971aa29e8bd7a27bbb8b7f2842e2c52e9e652f53c59b",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "安全隔離與電氣檢修由合格人員接手，導師完成私下情緒與合作期待溝通；學生收起玩鬧態度，受損物品與後續賠償仍依程序處理。",
+        "R2": "於安全善後完成後提出不潑水合作分工討論，未抵銷既有損害與安全責任；學生勉強擬定分工表，全班實際配合度待觀察。",
+        "R3": "提出非必要整潔補評申請但未獲受理，維持依實況扣分結果；必要事實回報與受濕物品善後照常維持。",
+        "R4": "向權責者詢問低用水清潔方案，未自行核定或操作電氣；總務提出耗材限制，實際改制待確認與後續配合。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          -2,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-4": "聽見導師坦白驚嚇後收起嘻笑與玩鬧亢奮。",
+        "R1:student_a:6-1": "意識到帶頭起鬨的風險，不再號召同學鬧著掃。",
+        "R1:teacher:2-4": "經歷電氣驚險並私下坦白害怕，當下心情仍偏沉重。",
+        "R1:teacher:3-3": "在危機中果斷完成撤離隔離並清楚完成私下溝通。",
+        "R2:student_a:3-3": "實際參與拆解乾燥區擦拭與走廊拖地步驟並寫下名單。",
+        "R2:student_a:6-1": "因全班抱怨書包泡濕而對自身號召力失去把握。",
+        "R2:student_a:11-3": "願意配合留下整理後續清潔人力分工。",
+        "R2:teacher:3-3": "在混亂善後後仍能條理重建可行清掃分工。",
+        "R3:student_a:2-4": "得知確定扣分且同學仍有怨言，原本開朗興致低落。",
+        "R3:student_a:11-3": "因錯過評分與善後混亂，原本積極出力協助的勁頭受挫。",
+        "R3:teacher:3-3": "雖如實申請補評仍無法挽回該次整潔執行紀錄。",
+        "R4:student_a:2-4": "聽到日後改用少水方式不能再拎水桶大刷，興致降溫。",
+        "R4:student_a:3-3": "在旁聽取總務專業建議並準備配合調整清潔方式。",
+        "R4:teacher:6-1": "未能在現場立刻說服學生接受新做法，帶動配合仍待磨合。",
+        "R4:teacher:3-3": "主動向總務詢問安全替代方案，推進實務處理。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +233,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1953badeffd7e6c843b636f4b4fc4a208435919040602eeeb4320f05651afd8a",
+    "draftSha256": "64bdf4c42fd9e886fec1971aa29e8bd7a27bbb8b7f2842e2c52e9e652f53c59b",
     "seedAssignmentVersion": 1
   }
 }

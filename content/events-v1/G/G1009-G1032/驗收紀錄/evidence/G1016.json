@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,59 @@
       "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "06673ec6ad9db0ee56c11a5c2f064f0891c0a251c98df97c1a7385c378fd30be",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成自願需求討論但班內無明確意願，跨校聯課未定案；同事暫緩後續推動。",
+        "R2": "查明無現成可用資源與預算，跨校聯課未獲核准；導師拒絕在核准前動員班級。",
+        "R3": "導師親自向友校說明合作界線，未替校方承諾；同事感到沒面子，雙方交流暫停。",
+        "R4": "導師要求列明實際分工再評估，未承諾接任；同事未補齊清單，聯課暫無進展。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:6-3": "跨校交流構想未獲多數學生響應，主動推展合作的氣勢受挫。",
+        "R1:teacher_a:12-3": "看到班級實際反應冷淡，暫時收住繼續替導師班定案的介入動作。",
+        "R1:teacher:6-3": "主動在班內發起公開討論收集學生意願，展現班務互動主動性。",
+        "R2:teacher_a:10-3": "原本以為只要兩位老師微調時間就能成局，被行政程序卡住後可調整空間縮小。",
+        "R2:teacher_a:12-3": "行政明確要求正式簽呈，使其無法繼續以私交推進班級決策。",
+        "R2:teacher:6-3": "主動跨出辦公室向教務處查詢既有資源，增加校內橫向聯繫。",
+        "R2:teacher:7-4": "確認無須在缺乏行政預算下硬接額外跨校帶隊，維持原有工作節奏穩定。",
+        "R3:teacher_a:6-3": "在友校主任面前被導師直接跳過並劃清界線，社交顏面受損。",
+        "R3:teacher_a:12-3": "被明確拒絕代行決定後，停止繼續代為敲定合作細節。",
+        "R3:teacher:6-3": "親自聯絡友校主任建立直接溝通管道，主動掌握對外互動。",
+        "R3:teacher:7-4": "同事當場臉色難看且辦公室氣氛轉僵，日常共事環境穩定度略降。",
+        "R4:teacher_a:10-3": "面對具體分工要求，開始試著在草圖上重新調整與檢視配合項目。",
+        "R4:teacher_a:12-3": "發現導師要求白紙黑字列明責任，暫緩原本想直接送公文的推動。",
+        "R4:teacher:6-3": "堅持先列權責清單讓同事覺得計較，兩人當下的社交合作意願略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +158,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c84bb7a25fffed2e57ecfc3256b3686a2c301b4ab7cc642b2fe7f9ddbbf219ab",
+    "draftSha256": "06673ec6ad9db0ee56c11a5c2f064f0891c0a251c98df97c1a7385c378fd30be",
     "seedAssignmentVersion": 1
   }
 }

@@ -167,8 +167,8 @@
     },
     "stage2": {
       "status": "passed",
-      "sourceVersion": "df81336da083b01b1bb42d06788f67f324bf9279847df2969c1c766f06ca122b",
-      "checkedAt": "2026-11-29T22:41:32.692Z",
+      "sourceVersion": "32e3a2a4b2644157281662ded00cafafe8e1fa23e1dae12a5e8768a413cad7d8",
+      "checkedAt": "2026-12-02T00:27:42.785Z",
       "resultCausality": {
         "R1": "主管收到工作負荷資料但尚未重排，同事未接受新增請託。",
         "R2": "本次新增請託已撤回，導師自行完成必要版本，兩項非必要修飾刪去。",
@@ -236,7 +236,37 @@
         "R4:teacher:1-3": "同事問是不是互抵人情，導師察覺自己急於證明回報，改說清時間範圍讓對方選，對不想再被綁住的處境理解略增。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
+      "reviewer": "Codex／第二輪＜140字補強修後複核：負荷表保留本人工作及支援工時，不列同事名字",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "df81336da083b01b1bb42d06788f67f324bf9279847df2969c1c766f06ca122b",
+            "checkedAt": "2026-11-29T22:41:32.692Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "505d85df55ea1f8ae500e0f84ab1849ea637423d5fac89030ac11a4f234aae20",
+            "checkedAt": "2026-12-02T00:27:10.273Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核"
+          },
+          "scope": "同組修後複核：負荷表只註臨時支援工時，不揭露同事身分，保留原先只報本人工作與不預派他人的界線。",
+          "resultIds": [
+            "R1"
+          ]
+        }
+      ]
     },
     "stage3": {
       "status": "not_started",
@@ -249,7 +279,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "df81336da083b01b1bb42d06788f67f324bf9279847df2969c1c766f06ca122b",
+    "draftSha256": "32e3a2a4b2644157281662ded00cafafe8e1fa23e1dae12a5e8768a413cad7d8",
     "seedAssignmentVersion": 1
   }
 }

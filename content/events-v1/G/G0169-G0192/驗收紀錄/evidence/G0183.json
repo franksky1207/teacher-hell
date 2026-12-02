@@ -168,8 +168,8 @@
     },
     "stage2": {
       "status": "passed",
-      "sourceVersion": "f4df32d16787de79b14ad68a23dd7575be469bceab0dc6b0bebd9ac53a664a40",
-      "checkedAt": "2026-11-29T22:41:32.691Z",
+      "sourceVersion": "64163952dd7592965970b70914fd94b55d82301590dd44ce5743b34faabf259d",
+      "checkedAt": "2026-12-02T00:27:10.268Z",
       "resultCausality": {
         "R1": "已提出課堂調整建議，後續課務與照看仍待權責確認。",
         "R2": "已送出請假及接續申請，准假與實際人力仍待確認。",
@@ -237,7 +237,23 @@
         "R4:teacher:11-2": "導師徵詢同意、致電診所並整理接診資訊，消耗本人午休中的短時空檔，時間餘裕稍減；不是以同事的牙痛記為導師焦慮。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "f4df32d16787de79b14ad68a23dd7575be469bceab0dc6b0bebd9ac53a664a40",
+            "checkedAt": "2026-11-29T22:41:32.691Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R3"
+          ]
+        }
+      ]
     },
     "stage3": {
       "status": "not_started",
@@ -250,7 +266,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f4df32d16787de79b14ad68a23dd7575be469bceab0dc6b0bebd9ac53a664a40",
+    "draftSha256": "64163952dd7592965970b70914fd94b55d82301590dd44ce5743b34faabf259d",
     "seedAssignmentVersion": 1
   }
 }

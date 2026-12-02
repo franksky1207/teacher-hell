@@ -94,12 +94,68 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "主管協調回報方式，安全處理持續；校安補說明且對教師更不滿。",
+        "R2": "私人逐張辯論停止，正式說明增加；校安不滿未解，緊急處置照常。",
+        "R3": "私下談清舊摩擦，未交換撤報；額外繞班減少，教師耗費工作空檔。",
+        "R4": "共同確認滴水來源並送設備需求，尚未核准改裝；校安完整回報且少一次額外巡查。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "具名協調後被要求補附件，新增實際工作。",
+        "R1:staff_a:5-4": "把具名時序視為針對，散會拒絕寒暄。",
+        "R1:staff_a:11-1": "為說明巡檢另補一份資料，負荷增加。",
+        "R2:teacher:11-1": "正式逐圖說明新增文書負荷。",
+        "R2:staff_a:5-4": "認為導師拒絕合作，正式信件仍表不滿。",
+        "R2:staff_a:11-1": "改以公務信箱整理四張照片及要求，增加整理負擔。",
+        "R3:teacher:11-1": "談話占用備課時段，教材工作延後。",
+        "R3:staff_a:5-4": "導師承認當眾語氣後，不再以舊話追責。",
+        "R3:staff_a:11-1": "停止額外繞班，減少本人巡檢之外的負擔。",
+        "R4:teacher:9-4": "現場辨識反覆滴水原因並提出設備安全需求。",
+        "R4:staff_a:9-4": "從單一缺失照補入清理全景及源頭觀察。",
+        "R4:staff_a:11-1": "已有共同確認，取消一次額外查看。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "417cf25d60e42b317525e9bc1621627d46f6ada52266ff7d4486c2721fd6616a",
+    "draftSha256": "2aec735d2e7fb6c051a285aa7f95551e54e08b119da2c355b43d3efbc50f9111",
     "seedAssignmentVersion": 1
   }
 }

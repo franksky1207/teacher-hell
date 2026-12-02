@@ -93,12 +93,68 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "正式授權後安全保管轉交，科任監考；學生分別依健康恢復及規定排考展延。",
+        "R2": "完成時段彙整更新，未保證恢復日；科任保管監考並實際依規展延。",
+        "R3": "共同申請未獲即時支援，無代排人員；科任依規展延，雙方增加協調負擔。",
+        "R4": "正常午餐共餐完成，教師未接當日加派或未來監考；科任自行保管排考且仍有失落。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "實際等授權及依封存規範簽收轉交。",
+        "R1:teacher_a:2-3": "保管攜卷工作由授權教師實際分擔。",
+        "R1:teacher_a:8-1": "見導師依規保管轉交，增加對其執行專業肯定。",
+        "R2:teacher:2-3": "多趟核對與更新占用工作空檔，增加疲勞。",
+        "R2:teacher_a:1-4": "實際按健康與規定處理展延，未因結算急迫破例。",
+        "R2:teacher_a:8-1": "採用導師核對的合法空檔表，肯定其協調能力。",
+        "R3:teacher:2-3": "陪同聯絡及確認回覆實際耗費心力。",
+        "R3:teacher_a:2-3": "額外跑申請而無即時支援，疲勞增加。",
+        "R3:teacher_a:8-1": "對導師如實確認且不亂承諾的工作表現稍增肯定。",
+        "R4:teacher:2-3": "實際吃完正常午餐，疲勞稍獲緩解。",
+        "R4:teacher_a:2-3": "停止催促並坐下用餐，暫緩本人消耗。",
+        "R4:teacher_a:1-4": "收回當天應試要求並自行依規等恢復後排考，實際維持原則。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +167,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8f8335f0365c03e8e30d5e2a164663c0cc2b9a5ceba327dd64e1c5af27d68ef0",
+    "draftSha256": "25fc25d47c5d49f5677016e0a290ceba6421c0ab1fc9da0f335a7eaac6359c9e",
     "seedAssignmentVersion": 1
   }
 }

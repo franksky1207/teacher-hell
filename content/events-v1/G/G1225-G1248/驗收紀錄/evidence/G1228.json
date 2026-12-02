@@ -94,12 +94,68 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成同意後轉交及權責答覆；家長減少催問並停止轉傳無校名貼文。",
+        "R2": "自願會談確認真實需求及詢問窗口，未申請或核准補助；家長焦慮稍降，家庭負擔仍在。",
+        "R3": "協調後完成出納會面，釐清現行費項；家長停止催保證，教師付出陪同時間。",
+        "R4": "同意後完成權責通話，謠言採信下降；家長對轉接語氣仍受傷，教師關係壓力持續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "本人對照匿名內容與正式答覆，降低未查證採信。",
+        "R1:parent_a:8-3": "實際發現貼文未列校名並收回轉傳。",
+        "R1:parent_a:10-2": "收到正式答覆後不再高頻催問導師。",
+        "R2:teacher:2-2": "在需求未能立即解決及延後備課下，增加掛心。",
+        "R2:parent_a:2-2": "把虛構收費移出預算後能轉談具體交通支出。",
+        "R2:parent_a:8-3": "不再把匿名費用當成確定開支。",
+        "R3:teacher:2-2": "權責說明完成後減少本人怕轉述錯誤的掛慮。",
+        "R3:parent_a:8-3": "當場對照正式項目後不再採信維護費傳聞。",
+        "R3:parent_a:10-2": "自行記錄公開窗口，表示停止反覆催導師保證。",
+        "R4:teacher:2-2": "因表達邊界傷到關係而持續掛慮。",
+        "R4:parent_a:8-3": "通話後明確承認匿名消息無證據。",
+        "R4:parent_a:10-2": "停止反覆催導師，改整理權責問題。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b5d75a2e9974ced71e2d6c68a8c5d40bfbbc6603094bcde4d1ecf3b3cd28c62f",
+    "draftSha256": "f4a915a63d78feb8c0368538f6cd1ff335432ca7abc520e2486b1537f868a49e",
     "seedAssignmentVersion": 1
   }
 }

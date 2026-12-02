@@ -93,12 +93,68 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "本次裁切修正，下次試行共同檢視完成；家長只承諾一次，教師終審及協作耗時。",
+        "R2": "合法交檔並經一次退修後完成合版；家長調整構圖但不承諾額外長期修圖。",
+        "R3": "完成分工會談，家長拒絕本月額外整理；教師承接選片修圖，曝光不交換出力。",
+        "R4": "本次必要修正由教師完成；家長收回惡意指控但暫停額外修圖合作，關係未完全和解。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "受指責後仍等逐張查核才送出，抑制匆促回應。",
+        "R1:parent_a:11-3": "實際到場共同檢視全班可公開版面。",
+        "R1:parent_a:12-4": "發現版面問題可具體檢查後停止針對惡意的追問。",
+        "R2:teacher:1-2": "未因催件與不滿直接送出，實際停下核對構圖。",
+        "R2:parent_a:10-3": "接受退修要求並交出兼顧全班的第二版。",
+        "R2:parent_a:11-3": "實際投入兩版修圖工作。",
+        "R3:teacher:1-2": "會談中先釐清意願，未因委屈立即要求家長加做。",
+        "R3:parent_a:10-3": "願重議工作範圍而非以曝光回報交換。",
+        "R3:parent_a:11-3": "明確撤回本月額外整理投入。",
+        "R4:teacher:1-2": "表達感受仍先修照片，沒有衝動扣住更正作交換。",
+        "R4:parent_a:12-4": "收回故意裁切的問責指控。",
+        "R4:parent_a:11-3": "當次拒絕新增修圖協助並結束談話。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +167,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4c498d5e20368f87aab121653012a041fac3afe575799e37c4c5a4b21dbea8db",
+    "draftSha256": "17c5ddfa42414c10d7039771b24414075d496f7259571eb4f897d1be5ce47475",
     "seedAssignmentVersion": 1
   }
 }

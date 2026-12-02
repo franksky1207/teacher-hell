@@ -16,7 +16,7 @@
     "G07",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "211a7b1c1ad0f190238e31363f351a673834552886f02b4360f2cd88df42284d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師在本人課堂試作合法紙本活動並修正題目；科任僅參考資料，未放寬集中保管規範。",
+        "R2": "完成公開研究摘要與譯文初步比對，科任撤回以譯文要求改制的理由；未完成正式研究評析或變更校規。",
+        "R3": "完成合規課前說明腳本，科任尚未決定使用；手機保管及必要支持不變。",
+        "R4": "教師拒絕額外改制協作並重申既有必要程序；科任暫依原規範，對工作負擔仍有意見。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "導師完成額外備課與實作修改，本人疲勞程度因新增工作小幅上升。",
+        "R1:teacher_a:8-3": "科任對照實際活動後，不再把單篇譯文當成唯一判斷依據，輕信程度下降。",
+        "R1:teacher_a:10-1": "科任看見導師提供不違反校規的替代教法，對其維持專注規範的立場支持增加。",
+        "R2:teacher:8-3": "教師親自比對譯文與原研究範圍，降低對片面說法的採信。",
+        "R2:teacher_a:8-3": "科任核對後承認原先過度概括，明確減少對該論壇說法的輕信。",
+        "R2:teacher_a:6-4": "科任願直接承認自己誤讀並撤回主張，減少以迴避衝突取代說明的行為。",
+        "R3:teacher:2-3": "教師投入額外空堂協作腳本，增加本人當次工作疲勞。",
+        "R3:teacher_a:6-4": "科任主動提出難回答的緊急聯絡問題並練習說明，較願正面處理規範分歧。",
+        "R3:teacher_a:8-3": "科任放棄將論壇焦慮說法一概套用，開始區分適用情境。",
+        "R4:teacher:6-4": "教師直接向同事拒絕未核准方案並承受不滿，降低本人迴避衝突傾向。",
+        "R4:teacher_a:10-1": "科任對導師拒絕協助自己尋找減負方式感到失望，當次對處理立場支持稍降。",
+        "R4:teacher_a:2-3": "科任仍須獨自處理繁重課務而感到更疲憊，本人疲勞略增。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +157,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f3e5eed3f811ee627ba8e97c708a8064233a6edb7d3e3b14937484af5a7551fb",
+    "draftSha256": "211a7b1c1ad0f190238e31363f351a673834552886f02b4360f2cd88df42284d",
     "seedAssignmentVersion": 1
   }
 }

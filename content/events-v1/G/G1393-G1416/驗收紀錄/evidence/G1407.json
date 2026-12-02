@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,75 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "d83711b1d8384e1e1203c37d0c149379bb927bb27029d2193ef6dcf9a58c59fc",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "公告已完成，私下談清場合界線；學生未被公開點名，仍對玩笑限制有些不服。",
+        "R2": "有限自嘲互動冷場後正常完成公告；學生自願提供表達建議，未要求全班配合笑。",
+        "R3": "學生自願提醒一次後遭同儕揶揄，教師接回秩序責任並完成公告，未成立常態糾察工作。",
+        "R4": "以板書與問答完成公告並更正誤讀；學生減少帶笑，改用清楚問句協助同桌理解。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "教師將場合界線說清並核對理解，溝通表達獲實際練習。",
+        "R1:student_a:2-4": "學生被提醒後心情不如原先愉快。",
+        "R1:student_a:5-3": "學生見教師未誣指惡意也不公羞，對其行事原則更敬重。",
+        "R2:teacher:3-1": "教師依具體回饋練習停頓表達。",
+        "R2:teacher:2-4": "冷場造成教師當下愉悅感下降。",
+        "R2:student_a:3-1": "學生把模仿拆成可理解示範，表達能力獲練習。",
+        "R2:student_a:5-3": "教師接受真實意見而不逼笑，學生更敬重其為人。",
+        "R3:teacher:3-1": "教師把自願協助與秩序責任分清楚，溝通更具體。",
+        "R3:student_a:2-4": "被同學說倒戈使學生當下心情受挫。",
+        "R3:student_a:6-1": "提醒未能帶動同儕且遭揶揄，群體影響力短暫下降。",
+        "R4:teacher:3-1": "教師改寫重點並確認理解，表達有實際調整。",
+        "R4:teacher:2-4": "額外改寫使教師失去原先輕鬆愉悅。",
+        "R4:student_a:2-4": "書面節奏使學生原本愉快的玩笑氣氛降低。",
+        "R4:student_a:3-1": "學生改寫問句向同桌解釋，清楚表達獲練習。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ff72053339d4b64607568dc9810856e05548980bff6264de2a33081bd323c809",
+    "draftSha256": "d83711b1d8384e1e1203c37d0c149379bb927bb27029d2193ef6dcf9a58c59fc",
     "seedAssignmentVersion": 1
   }
 }

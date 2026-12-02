@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b147f66dec9641ff6c8580175bcc6b65f1738bd94e8eb0a08b409e1600f455b5",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願談財物安全疑慮並同意轉達有限問題；責任查證未結，未承諾免交管。",
+        "R2": "已提供正式進度與轉交學生要求；學生仍不滿集中保管規範，責任及回覆日期未定。",
+        "R3": "經學生及家長同意完成詢價，未委修或付款；報價供申訴參考，責任仍未定。",
+        "R4": "導師陪同正式協調並確認補查聯繫；未認定責任或達成賠償，學生降低對原保管規範的認同。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "聽見尚未解除的保管風險，教師自身對安全保障的需求提高。",
+        "R1:student_a:2-1": "學生能說出擔心後手鬆開，當下怒氣降低。",
+        "R1:student_a:4-2": "學生明確要求下次交管前有保障，安全需求提高。",
+        "R2:teacher:4-2": "保管疑慮尚待窗口釐清，教師對保障條件更在意。",
+        "R2:student_a:2-1": "學生覺得未被親自支持，怒氣再起。",
+        "R2:student_a:9-1": "學生質疑集中保管規定本身，規範接受降低。",
+        "R3:teacher:4-2": "確認刮傷難復原使教師更重視財物保障需求。",
+        "R3:student_a:2-1": "另買報價令學生再次生氣。",
+        "R3:student_a:4-2": "學生更要求保管與損害保障，不等同安全能力提升。",
+        "R4:teacher:4-2": "協調暴露保障尚不明確，教師對安全保障需求提高。",
+        "R4:student_a:2-1": "學生把問題說完並留下副本，怒氣較入場降低。",
+        "R4:student_a:9-1": "學生明確不認同原保管方式，非僅不願配合。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "140e57076e4451a034853db78d8b6c293bda95a0d20029f5462d0d31d46b72db",
+    "draftSha256": "b147f66dec9641ff6c8580175bcc6b65f1738bd94e8eb0a08b409e1600f455b5",
     "seedAssignmentVersion": 1
   }
 }

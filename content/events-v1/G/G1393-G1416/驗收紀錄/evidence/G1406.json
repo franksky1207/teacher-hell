@@ -15,7 +15,7 @@
     "G08",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,76 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "d21110fbf111255efd26bb59af4c956e30de533392fe7e7836519fc3b3fd31eb",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成家長聯繫，家庭自主一起查來源；未透露待遇或阻止合法陳情，學生不再準備收信。",
+        "R2": "學生比較公開資訊與網文，承認若干主張無證據；未獲私人考績資訊，未代寫信。",
+        "R3": "謝意已送達家庭並補充澄清；未透露個案或動員，家庭保留自主表達權，誤讀未完全消失。",
+        "R4": "完成不辨識個案的一般討論，學生自願帶查證表回家；未公開其誤信或掃地爭議。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "額外電話與隔日說明耗用教師時間餘裕。",
+        "R1:student_a:7-1": "父母陪同釐清而非責怪，學生獲得家庭支持。",
+        "R1:student_a:8-3": "學生開始核對日期與來源，片面採信傾向降低。",
+        "R2:teacher:11-2": "核實並整理公開入口耗用課前時間。",
+        "R2:teacher:8-3": "教師透過核實來源減少採信未證實訊息。",
+        "R2:student_a:8-3": "學生開始保留未知而非直接相信網文。",
+        "R2:student_a:11-2": "學生實際花原本空閒時間比對資料。",
+        "R3:teacher:11-2": "感謝文字與追加澄清耗用私人時間。",
+        "R3:student_a:7-1": "家庭共同接住學生關心並回覆，支持感增加。",
+        "R3:student_a:8-3": "學生願意區分感謝與事實證據，降低片面採信。",
+        "R4:teacher:11-2": "準備與進行討論使用教師班務餘裕。",
+        "R4:teacher:8-3": "教師實際練習查來源而非採信片面資訊。",
+        "R4:student_a:8-3": "學生提出不把猜測當規定，採信傾向降低。",
+        "R4:student_a:9-1": "學生認同不以猜測擴散的班級界線。",
+        "R4:student_a:11-2": "學生投入課間取表與查證時間。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9db0895bcb8b01a4bb0c9619cd76565eb9755e471ad3ef746ce796992ca2e812",
+    "draftSha256": "d21110fbf111255efd26bb59af4c956e30de533392fe7e7836519fc3b3fd31eb",
     "seedAssignmentVersion": 1
   }
 }

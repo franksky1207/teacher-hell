@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,12 +165,74 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "f59f6451186e70fb296808f5b491ca2a5cbc0a36df15e22204a2c2fc6a20ff27",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "朋友只同意餐點代領，教師自行宣布不赴約並結清本人責任；未把領隊或道歉轉嫁朋友，翌日正常到校。",
+        "R2": "未來邀約未獲確認，明早餐點經店家及朋友同意交接；教師取消今次行程並負擔本人不可退費用。",
+        "R3": "朋友討論後自願接受請客，店家確認代領且教師付清原訂整單實際餐費；教師退出健行，未換得重新邀約承諾。",
+        "R4": "即時取消並完成經成人與店家同意的餐點交接；教師負擔本人不可退費用，未要求朋友代送全單。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "教師停下包辦衝動，重新確認可行分工。",
+        "R1:teacher:2-2": "交接明確且不趕步道，早課焦慮降低。",
+        "R1:teacher:3-3": "教師核對授權與金額完成交接，執行力獲練習。",
+        "R2:teacher:1-2": "教師不衝動塞入更多日期，降低即刻答應傾向。",
+        "R2:teacher:2-2": "取消今次趕行程並停止追約，對早課焦慮減少。",
+        "R2:teacher:7-3": "教師確實支付本人不可退費用，生活資源小幅減少。",
+        "R3:teacher:7-3": "教師自願支付全體餐點實際總額，生活資源比本人損失減少更多。",
+        "R3:teacher:2-2": "朋友不承諾下次仍令教師擔心失信，焦慮增加。",
+        "R3:teacher:3-3": "確認接受與店家交接後才付清，實際善後執行完成。",
+        "R4:teacher:1-2": "教師承認衝動承諾並改為先查課表，衝動傾向降低。",
+        "R4:teacher:2-2": "交接確定且恢復正常起床時間，早課焦慮降低。",
+        "R4:teacher:3-3": "教師逐一核實同意並完成交接，執行力獲練習。",
+        "R4:teacher:7-3": "教師支付本人不可退餐費，生活資源減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "051c91c0eddb7e6637aebb8d281106d4bbcdbe268af80ab8e801a6bccfef586e",
+    "draftSha256": "f59f6451186e70fb296808f5b491ca2a5cbc0a36df15e22204a2c2fc6a20ff27",
     "seedAssignmentVersion": 1
   }
 }

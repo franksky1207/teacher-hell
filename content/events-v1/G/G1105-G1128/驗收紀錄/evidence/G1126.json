@@ -16,7 +16,7 @@
     "G04",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "f12cd0e9d90bb4afbdd15e3c2be54d38bafdb103d5e76b19d643bfde35d41560",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師實際重編本人額外選題練習並保留必要補救，未擅改他科或校定評量。",
+        "R2": "完成去識別的自願負荷感受整理，未公布他生資料或調整他科考試。",
+        "R3": "教師完成本人合法可公開的評量目的對照說明，未改校定考試或揭露其他科資訊。",
+        "R4": "教師實際調整本人一次可調額外小考為不計分練習，必要評量及回饋仍維持。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "教師依學生負荷差異實際重編練習，增進本人對不同學習需求的同理。",
+        "R1:parent_a:8-2": "家長看見導師在合法範圍具體調整練習，對其專業作法的質疑稍緩。",
+        "R1:parent_a:12-4": "家長得到可核實的調整說明，對導師未處理負荷的問責要求下降。",
+        "R2:teacher:1-3": "教師聽取不同學生學習負擔且保護隱私，當次同理實踐增加。",
+        "R2:parent_a:8-2": "家長聽到負荷與測驗作用存在不同意見，對導師全面失當的專業質疑稍減。",
+        "R2:parent_a:12-4": "家長接受可公開整理結果而非具名名單，對導師的問責要求降低。",
+        "R3:teacher:1-3": "教師認真回應不同學生的評量負荷與支持需求，同理行動略增。",
+        "R3:parent_a:8-2": "家長得知教師能清楚區分可調與必要評量，對其專業疑慮稍降。",
+        "R3:parent_a:12-4": "家長由籠統問責轉向具體成效提問，對導師的問責要求減少。",
+        "R4:teacher:1-3": "教師依學生可能承受的負荷實際改動額外測驗，同理實踐增加。",
+        "R4:parent_a:8-2": "家長看到導師在自身權限內具體改善安排，對其專業質疑稍減。",
+        "R4:parent_a:12-4": "家長見到實際調整，對導師未回應負荷的問責要求降低。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +157,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f7a4de88bf52bb642804d0946056d47970ac62cf7f47f46f9df0e7dc36bfeab0",
+    "draftSha256": "f12cd0e9d90bb4afbdd15e3c2be54d38bafdb103d5e76b19d643bfde35d41560",
     "seedAssignmentVersion": 1
   }
 }

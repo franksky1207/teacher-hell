@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "a0a1554bb4f618cea3a6c3248e63c33cda40172218a6ecbf0e8133081e22080e",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成成人負擔與制度說明，家長停止當場要求代掃；未決定月輪調或解除必要清潔責任。",
+        "R2": "提出並開始整理一般掃區工作量資料，家長補充實際情形；未讓學生危險試作或更動分配。",
+        "R3": "完成成人清潔資源詢問但未獲人力，家長表達協助意願；未同意家長入校代掃。",
+        "R4": "提出須同意與負擔相當的局部交換方向，沒有任何學生被指定交換；家長保留輪調訴求。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "教師面對家長打斷並質疑其動機，當次本人怒氣略升。",
+        "R1:parent_a:2-1": "家長經具體聽取負擔問題而放下當場動手要求，怒氣稍緩。",
+        "R1:parent_a:12-1": "家長由立刻全班月輪調轉而願先看實際工作量，程序變更要求稍降。",
+        "R2:teacher:1-2": "教師沒有即刻迎合家長改制要求，而先查可核實負擔，降低衝動決定傾向。",
+        "R2:parent_a:2-1": "家長轉而提供具體工作量資料，當次怒氣稍緩。",
+        "R2:parent_a:12-1": "家長接受先檢視負擔而非當場拍板，立即改制要求略降。",
+        "R3:teacher:1-2": "教師先查核人力權責與安全條件，未受家長急迫情緒帶動草率決定，衝動程度降低。",
+        "R3:parent_a:11-3": "家長明確提出願意投入可合法安排的協助人力，意願增加但未獲進場資格。",
+        "R3:parent_a:12-1": "家長願把部分訴求轉為查專業資源，立即改制要求略緩。",
+        "R4:teacher:1-2": "教師拒絕未經合意就指定他生接手，採較審慎而非衝動的處置。",
+        "R4:parent_a:12-1": "家長願先看等量清單再談制度變動，立即全面改制要求稍降。",
+        "R4:parent_a:2-1": "家長雖未得到立即交換，仍願進一步核對條件，當次怒氣略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6119dc230a20dc69467fc216f25fb4b596846bdb8c48a412a9613510bb88a603",
+    "draftSha256": "a0a1554bb4f618cea3a6c3248e63c33cda40172218a6ecbf0e8133081e22080e",
     "seedAssignmentVersion": 1
   }
 }

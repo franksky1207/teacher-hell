@@ -15,7 +15,7 @@
     "G02",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "61e0ffc1a2f9fe72c6d73c65f7fc44e6e02fbd2957b065959cf32313a65bbdf1",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師在後續本人班務實際使用低干擾計時提醒並準時交接；未增加學生值勤職務。",
+        "R2": "教師拒絕單方提前清場並提出課務協調申請；科任保留時間要求，未核定新規則。",
+        "R3": "教師實際試行本人班務的事前書面徵詢並完成課內必要確認；科任順利進班，原課務仍維持。",
+        "R4": "教師提出正式成人班務觀課申請並完成目的說明；未獲核准或實際觀課，原交接責任維持。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師額外設計並調整自己班務的計時與追蹤方式，當次任務負荷略增。",
+        "R1:teacher_a:2-1": "科任見到實際準時交接，對拖堂的不滿怒氣稍緩。",
+        "R1:teacher_a:12-1": "科任看到教師採自我提醒改善，對強制提前五分鐘清場的改制要求稍降。",
+        "R2:teacher:2-1": "教師面對科任要求縮短必要課程的強烈質問而產生當次惱怒。",
+        "R2:teacher_a:12-1": "科任仍強調須修改收尾程序並追求明確界線，程序變更要求增加。",
+        "R2:teacher_a:2-1": "科任確認問題進入正式協調而非被忽略，當次怒氣稍緩。",
+        "R3:teacher:11-1": "教師新增書面整理與必要口頭確認作業，當次工作負荷增加。",
+        "R3:teacher_a:2-1": "科任看到本次順利交接，對導師拖堂的怒氣下降。",
+        "R3:teacher_a:12-1": "科任因交接改善而稍減要求固定提前清場的強度。",
+        "R4:teacher:11-1": "教師在現有課務之外新增觀課申請及說明文件，當次任務負荷上升。",
+        "R4:teacher_a:12-1": "科任看到導師願意檢視自身收尾，略減要求立即統一提前清場的強度。",
+        "R4:teacher_a:2-1": "科任聽到觀課只針對教師本人方法，當次怒氣稍緩。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "71c8f2e52804e9fa7c1a5e1348f3b13399b5f097a2319c72825f57f434507d7e",
+    "draftSha256": "61e0ffc1a2f9fe72c6d73c65f7fc44e6e02fbd2957b065959cf32313a65bbdf1",
     "seedAssignmentVersion": 1
   }
 }

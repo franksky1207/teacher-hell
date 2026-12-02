@@ -16,7 +16,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "000000000000000000000000000000002178ff9730f333dbf1fb9d599e7c49b4",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "使用現有合規收納位置，校安紀錄真實改善及待維持動線；未購置工具或刪除巡檢紀錄。",
+        "R2": "教師提出非急迫意見書面交換並完成本次真實紀錄；校安未承諾全面採行，必要通報不變。",
+        "R3": "教師完成合法查閱程序詢問並整理本人改善紀錄；尚未取得完整巡檢資料或變更原登記。",
+        "R4": "教師完成並修正一般消防位置圖卡；未操作器材、未取得專業認證，原缺失紀錄仍在。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師重新辨認滅火器取用動線與容易再堆放的位置，增進本人安全警覺。",
+        "R1:staff_a:9-4": "校安再確認易堵路線並提出維持要求，對消防動線風險更仔細。",
+        "R1:staff_a:5-4": "教師不再辯解缺失並實際維持動線，使校安對其個人的不滿稍緩。",
+        "R2:teacher:1-1": "教師親自補齊本次消防缺失和改正紀錄，對本人職責的落實提升。",
+        "R2:staff_a:12-4": "已取得完整本次處理紀錄後，校安對此次決策追問的急迫程度稍降。",
+        "R2:staff_a:5-4": "校安把書面溝通提議解讀為疏遠，對導師的不滿略增。",
+        "R3:teacher:1-1": "教師記錄可核實的改善時間線並依正規程序查閱，當次責任落實提高。",
+        "R3:staff_a:12-4": "校安因導師提出查閱而更想要求說明動機，問責要求略增。",
+        "R3:staff_a:5-4": "校安將查閱意圖聯想到舊事，對導師的不滿暫時加深。",
+        "R4:teacher:9-4": "教師依專業指引修正器材取用圖示，增進本人消防安全意識。",
+        "R4:staff_a:9-4": "校安具體核對圖卡中的取用空間問題，進一步強化對安全細節的注意。",
+        "R4:staff_a:5-4": "導師願修改不精確圖示，讓校安對其敷衍安全工作的疑慮與個人不滿稍緩。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +157,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c8bd4d063ba26db1bdaf45a9229c62153b6da702ed308e3a01dd07bd2e152894",
+    "draftSha256": "000000000000000000000000000000002178ff9730f333dbf1fb9d599e7c49b4",
     "seedAssignmentVersion": 1
   }
 }

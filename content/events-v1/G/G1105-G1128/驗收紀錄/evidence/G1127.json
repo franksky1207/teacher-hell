@@ -16,7 +16,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "11b5c3536fc4dcecb15e3b11b26b83d4de669356726a3d3ada1c576e16347bfa",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提出並修正自費展示盒草圖，詢問安全條件；未付款、施工或取得場地許可，週報保留。",
+        "R2": "完成成人即時通報與週報區分交流，校安表達後續做法；未改既有通報義務或撤銷週報。",
+        "R3": "完成合規低處擺放條件詢問並記下待確認事項；未取得場地許可，原安全處置及週報維持。",
+        "R4": "教師完成拒絕非必要私訊保證的告知；校安改循正式管道傳達資訊，安全處置及週報均未變動。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師核對低矮展示盒的動線風險後修改草圖，提升本人校園安全警覺。",
+        "R1:staff_a:9-4": "校安發現低處展示也可能擋住逃生轉角，安全風險辨識更細。",
+        "R1:staff_a:10-1": "校安看見導師先交權責端評估而非私自擺放，對其安全處理立場支持略增。",
+        "R2:teacher:6-4": "教師直接與校安談延遲通知造成的職場衝突，降低本人逃避正面溝通的傾向。",
+        "R2:staff_a:6-4": "校安當面承認怕爭執且具體回答即時通報問題，衝突迴避傾向稍降。",
+        "R2:staff_a:4-4": "校安正視自己因急於讓主管肯定巡檢而延後通知，對外部認同的依賴略減。",
+        "R3:teacher:9-4": "教師從單純防墜延伸檢查逃生路線與絆倒風險，提升本人校園安全意識。",
+        "R3:staff_a:9-4": "校安親自核對低處擺設的動線危險，安全辨識增加。",
+        "R3:staff_a:10-1": "校安看到導師先依權責確認場地安全而非自行決定，對其做法支持略增。",
+        "R4:teacher:6-4": "教師直接表達不接受私下默契並承受校安不滿，當次衝突迴避傾向降低。",
+        "R4:staff_a:6-4": "校安改以正式文字說明已知事情而不只發貼圖賠笑，減少逃避工作衝突的行為。",
+        "R4:staff_a:10-1": "校安對導師拒絕私下善意說明方式感到疏遠，對其處理立場支持略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +230,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "20536ee65683cf4225e33cf34d95757b82a87ed2ff4185542afb3a0293eb8544",
+    "draftSha256": "11b5c3536fc4dcecb15e3b11b26b83d4de669356726a3d3ada1c576e16347bfa",
     "seedAssignmentVersion": 1
   }
 }

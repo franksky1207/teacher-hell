@@ -16,7 +16,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,71 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師婉拒占用班會入班分享，提出書面職涯素材送審方案；家長同意協助詢問講者改寫意願，後續核對與校方審核結果尚未確定。",
+        "R2": "導師婉拒單班代辦送審，提供輔導處既有職涯人才庫登記管道由家長自行處理，不保證受邀；家長雖照收資訊但熱絡度明顯降溫。",
+        "R3": "導師婉拒本學期新增外賓講座並提供下學期正式提案管道，守住當期班會時程，但家長講者下學期時間未定，該次職涯分享資源本期未落地。",
+        "R4": "導師未先占用班會時間並主動向相關科任教師詢問共同送審可能，家長配合意願提升，但科任課務排程與課綱契合度未明，尚未形成核准合作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "雖免去調整班會時程，但須額外抽空核對書面職涯素材，時間餘裕略減。",
+        "R1:parent_a:5-1": "雖然講者無法進班面對面互動，仍信任導師的排程判斷並配合詢問改寫。",
+        "R1:parent_a:10-3": "再度展現高度協商彈性，接受從入班演講退一步為書面素材送審。",
+        "R1:parent_a:11-2": "須額外花時間與業界朋友溝通重整文字稿，原時間餘裕略微減少。",
+        "R2:teacher:11-2": "婉拒單班額外代辦送審，守住原本緊繃的教師時間餘裕。",
+        "R2:parent_a:5-1": "覺得自己一退再退仍被推回統一人才庫表單，對導師的信任熱絡度微降。",
+        "R2:parent_a:7-3": "原本想動用自身寬裕人脈直接引進班上的業界資源未能即時落地。",
+        "R2:parent_a:10-3": "連番配合退讓仍無法單獨進班，繼續主動協商調整的意願轉冷。",
+        "R3:teacher:11-2": "免去本學期臨時送審與更動班會的額外時間消耗，保留時間餘裕。",
+        "R3:parent_a:5-1": "雖理解學校規矩，但面對一再延後仍對這段配合感到些許失落。",
+        "R3:parent_a:11-2": "本學期剛好交接完有空的時間窗口，無法配合下學期未定的排程。",
+        "R4:teacher:11-2": "額外承接跨教師協調與講者來回傳話工作，時間餘裕大幅縮水。",
+        "R4:parent_a:5-1": "感受到導師真的重視其好意並願意幫忙奔走，對導師的信任上升。",
+        "R4:parent_a:10-3": "樂意配合將分享併入既有課程共同送審的新方向，展現高度彈性。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0de2106b83395df7bfbafc4763e4f3e8c7aeaf548170be0508c559e86c5f6e9f",
+    "draftSha256": "fd2faccef52f214729f3aed70f0a53487b706ef9279686912f1b4b54eb7bf7bc",
     "seedAssignmentVersion": 1
   }
 }

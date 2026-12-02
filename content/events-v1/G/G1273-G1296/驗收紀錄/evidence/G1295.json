@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師查核校方校外教學送審天數、保險與館方本週閉展時程，確認本週已無足夠時間完成法定核准程序；學生參訪正式取消，亦未私下代課離校或虛構下週延展。",
+        "R2": "教師建立「僅限週末自行合法觀展學生自願分享」之有條件校內活動備忘，不強迫參觀亦不列為作業；目前尚無已確定分享者，成果仍屬未定。",
+        "R3": "教師核實公開展訊及本週閉展限制後發送予班上親子，由各家庭自行決定是否參觀；未以班級或校方名義舉辦參訪，教師保留了午休用餐時間。",
+        "R4": "教師與 teacher_a 核對本週六日館方開放時段，提出僅限成人私人時段、自費前往的觀展邀約；未帶學生離校亦未冒校方名義，具體成行仍待 teacher_a 確認家務排程。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-2": "不跟隨好友先上車後補票的便宜行事，穩住合規立場。",
+        "R1:teacher:8-4": "確認無法成行後刻意壓住消息不在班上擴散，主動傳達範圍收斂。",
+        "R1:teacher_a:5-2": "看著好友當面問完就喊停，雖知是規定使然，心裡仍覺得少了點默契支持。",
+        "R1:teacher_a:6-2": "被迫接受行政流程限制，原本不愛守一板一眼進度的衝勁受挫。",
+        "R1:teacher_a:8-4": "得知本週確定辦不成，只好把剛想分享出去的展覽訊息收回來。",
+        "R2:teacher:6-2": "不硬跟好友的即興熱情做保證有成果的活動，寧可留白。",
+        "R2:teacher:8-4": "把合法且有條件的分享機制清楚傳達給同事與班級預備。",
+        "R2:teacher_a:5-2": "感受到導師還是想辦法幫他的好點子留了一扇合法小門，交情維持暖意。",
+        "R2:teacher_a:8-4": "雖擔心沒人去，仍決定在自己課上口頭補提一次公開展訊讓學生自己知道。",
+        "R3:teacher:8-4": "核實並主動發出準確且附帶閉展期限限制的公開展訊。",
+        "R3:teacher_a:5-2": "覺得好友反應太務實冷靜，私交裡的熱血默契略微降溫。",
+        "R3:teacher_a:8-4": "眼見原本想主動推動的專題小隊只變成一則群組公告，分享動力收斂。",
+        "R4:teacher:6-2": "不照辦公室只趕進度的無趣節奏，願意在私人界線內保有藝文興趣。",
+        "R4:teacher_a:5-2": "導師在拒絕對學生違規後仍願意私人相約看展，兩人交情明顯加溫。",
+        "R4:teacher_a:7-3": "把原本常接觸藝文資源的生活興趣順利延續到私人約定。",
+        "R4:teacher_a:8-4": "開心拿出手機核對展期與動線，分享熱情獲得回應。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9f5dbb88c7799a4f6e40c043e74683099c3911bc46833780d034b26860e0ce00",
+    "draftSha256": "1d3a4b588de041c8ac014af6fdffff4114bfed5b5df12b9f654b8ab29688d2cd",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,72 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師獲得多數課間安靜休息時間，僅於約定短時段回應一次；未額外收受新物資，亦未對健康恢復進度作任何保證。",
+        "R2": "導師於可調課段改採書面互動並維持必要教學解說，未讓學生監測恢復進度；學生轉以書面表達關心，導師增加課後整理時間。",
+        "R3": "導師保留本次可調課間的完整休息，未揭露私人病情亦未阻斷緊急照護管道；帶頭學生停止門口探望，但對師生互動產生生疏距離。",
+        "R4": "導師建立非同步書面關心管道並保有課間安靜，未承諾回覆亦未蒐集醫療資訊；帶頭學生停止門口緊盯，導師新增課後閱讀負擔。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G045",
+          "values": [
+            1,
+            -2,
+            0,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "導師體諒學生心意而保留一次短段見面，顧及對方感受。",
+        "R1:student_a:6-1": "student_a 接受次數限制並攔住同伴，減少在班上帶隊赴辦公室的號召行動。",
+        "R1:student_a:10-2": "student_a 不再每節下課緊盯喝水，督促強度明顯下降。",
+        "R1:student_a:12-2": "student_a 因被限制探問次數，對導師課間動態的關注略為收斂。",
+        "R2:teacher:6-1": "導師主動以書面互動引導全班表達與上課節奏，展現班級引導影響力。",
+        "R2:student_a:1-3": "student_a 配合老師省嗓子改用圖文關心，同理心轉為較體貼的方式。",
+        "R2:student_a:10-2": "改為課堂書面互動後，student_a 不再到辦公室門口緊盯催促。",
+        "R3:teacher:1-3": "導師因疲憊直接張貼字條拒絕探望，當下較少顧及學生受挫的感受。",
+        "R3:student_a:6-1": "student_a 主動叫同伴退開，停止號召送暖行動。",
+        "R3:student_a:10-2": "見字條後不敢再來門口緊盯，監督催問大幅下降。",
+        "R3:student_a:12-2": "student_a 因擔心自己過度打擾而刻意迴避留意導師動態。",
+        "R4:teacher:1-3": "導師設置便條盒接住學生關心同時保有休息，兼顧體貼與界線。",
+        "R4:student_a:1-3": "student_a 理解老師需要安靜而不去敲門，改以字條傳達關心。",
+        "R4:student_a:10-2": "student_a 不再每節守在門口催問，緊盯行為下降。",
+        "R4:student_a:12-2": "透過便條盒持續關注導師近況與精神狀態，關注傾向仍高。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ca75b782b7e2744185f6d8f9b602608f9b361a03c928b82bf6ffcd1a510940e4",
+    "draftSha256": "6dcdffefaf737f11f7779be9c97f35e9316413595c9146509ac94c2f5b4524f6",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G06",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,75 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師完成限必要資訊的親師生需求溝通，未將家長焦慮直接等同學生健康事實；下午戶外體育課依當日實際空品與規定照常辦理。",
+        "R2": "導師犧牲晨間班務時間完成個別官方資料比對，未保證全天數值不變；家長撤回停課要求，下午戶外體育課依實況與規範照常進行。",
+        "R3": "導師提出明確正常聯絡時段協商並保留緊急聯繫管道，未阻斷家長通報；家長勉強同意非緊急延後處理，但對溝通語氣仍有不滿。",
+        "R4": "導師完成三方原則說明協調並轉達體育老師實務處理方式，未承諾當日必成通話或隨意免課；下午戶外課依實況及規範照常辦理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G008",
+          "values": [
+            -2,
+            0,
+            -2,
+            2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "早自習被打斷又另約親師生短談，導師上午工作節奏延後而更疲勞。",
+        "R1:teacher:4-2": "導師藉由讓學生直接表達實際需求，確保戶外課處置穩妥不冒失。",
+        "R1:parent_a:1-2": "parent_a 聽見孩子親口說明後冷靜下來，衝動反應明顯收斂。",
+        "R1:parent_a:4-2": "確認孩子並無不適且帶水即可，parent_a 過度的安全焦慮略降。",
+        "R1:parent_a:12-2": "parent_a 發現是自己看錯推播而非導師疏忽，對班群動態的緊盯略減。",
+        "R2:teacher:1-2": "導師壓住被打斷的不耐，陪家長逐項核對日期與測站，處事更穩。",
+        "R2:teacher:2-3": "花費晨間班務時間逐條比對資料，增添導師疲勞感。",
+        "R2:parent_a:1-2": "parent_a 面對明確官方數據後自知誤讀，收起衝動要求。",
+        "R2:parent_a:2-3": "parent_a 昨晚本就過勞，在電話中尷尬致歉後疲憊感更明顯。",
+        "R3:teacher:2-3": "晨間應對緊張通話並處理班務延宕，導師疲勞度上升。",
+        "R3:teacher:4-2": "導師明確劃出非緊急聯絡時段，保護正常教學秩序與安全處置界線。",
+        "R3:parent_a:1-2": "parent_a 被要求留待午休彙整詢問，暫時抑止一早直接來電的衝動。",
+        "R3:parent_a:4-2": "parent_a 擔心早上無法即時問清異常，安全防護焦慮反而略升。",
+        "R3:parent_a:12-2": "因被提醒勿逐則訊息緊盯，parent_a 短期對班群追問略微收手。",
+        "R4:teacher:2-3": "導師整個上午在體育老師與家長之間來回聯絡，疲勞顯著增加。",
+        "R4:parent_a:1-2": "等待科任空堂與正式原則轉達的過程讓 parent_a 收斂急切衝動。",
+        "R4:parent_a:4-2": "得知體育老師有樹蔭休息與補水配套後，parent_a 對孩子安全的擔憂降低。",
+        "R4:parent_a:12-2": "理解課務權責歸屬後，parent_a 不再單方面緊盯導師個人即時回報。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f48407e57fd85e21f3cbeb75d347c3d88d0d15ba7b0a840ce0e07ddde9b36544",
+    "draftSha256": "0d6b924a7da252938f5583c5192e841a8c8ffd153a0935dc4648fc2e5b31f791",
     "seedAssignmentVersion": 1
   }
 }

@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,49 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師誠實詢問改晚赴約未獲友人同意，依約未硬行延遲而先將未完成書架安全平放後準時赴約；書架仍待日後補購合規螺絲再行組裝，原訂今晚一次完工的計畫未能實現。",
+        "R2": "導師安全放置書架後先赴約用餐，友人婉拒飯後登門檢視組裝，僅飯後順道陪看店家已打烊；書架未硬行組裝亦未強求友人動工，缺件待週末另購。",
+        "R3": "導師查詢配送與代購費用後，因運費遠高於零件本身而未委託亦未付費，隨即安全收納書架赴約；既省下額外開銷，書架缺件則留待日後自行購買。",
+        "R4": "導師已先告知友人繞路購物並於五金行確認規格，因店家缺貨且拒絕不合規替代螺絲而空手離開，未發生購買與硬鎖；隨後遲到赴約，書架仍安全放置待日後補件。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [-1, -1, 1, -1]
+        },
+        "R2": {
+          "stateProfileId": "G022",
+          "values": [-1, -2, 2, -1]
+        },
+        "R3": {
+          "stateProfileId": "G035",
+          "values": [0, -2, -1, 1]
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [-2, 0, -1, 1]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "興致勃勃想今晚組完書架卻被現實打斷，愉悅感略降。",
+        "R1:teacher:3-3": "原訂一口氣完成的組裝計畫被迫中斷延後。",
+        "R1:teacher:11-2": "當晚未收掉家務，日後還需另挪時間購買螺絲。",
+        "R2:teacher:2-4": "與老友開玩笑互動愉快，未因缺件壞了整晚心情。",
+        "R2:teacher:3-3": "當晚未能完成書架組裝。",
+        "R2:teacher:7-2": "雖留著未完家務，但心情輕鬆未感到生活負擔加重。",
+        "R3:teacher:2-4": "被高昂急送運費打斷動手興致，愉悅感略降。",
+        "R3:teacher:7-2": "精打細算放棄委託後，仍留著日後得自己跑一趟的生活瑣事負擔。",
+        "R3:teacher:11-2": "未能解決缺件，須另擠出日後時間採買。",
+        "R4:teacher:2-4": "趕在打烊前衝去五金行卻撲空又遲到，原本好心情明顯消退。",
+        "R4:teacher:3-3": "堅持拒絕不合規替代螺絲硬鎖，維持安全執行原則。",
+        "R4:teacher:11-2": "白跑一趟耗掉時間又遲到，且書架家務仍未解決。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +147,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d22204570c490dd437a025c1b38cf322701cfafe355890853d7b85039d44f55a",
+    "draftSha256": "b9f45fd0a6d2c086aa637e298aa252e8a4841dd8cd0280fdd12f1b9bff6c2337",
     "seedAssignmentVersion": 1
   }
 }

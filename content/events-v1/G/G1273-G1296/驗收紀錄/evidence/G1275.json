@@ -16,7 +16,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,75 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "前門走廊未設試辦動線，導師與校安完成較寬候選區勘查；新位置尚待權責核可後始得設置，目前維持既有通行與防滑規範。",
+        "R2": "導師彙整去識別通行回饋交付校安參考，安全規格仍由權責人員評估；前門未試辦動線，現場維持既有防滑措施。",
+        "R3": "導師於放學時段陪同模擬空間配置，未讓學生參與測試；雙方確認前門寬度不足以設單行甩水動線，尚未實施任何新設動線。",
+        "R4": "經確認通道無礙後僅設置局部防滑擦鞋墊，未設單行甩水動線；防滑效果有限，導師增加地墊清潔與乾燥維護協調。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G026",
+          "values": [
+            -1,
+            -1,
+            2,
+            -2
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師陪校安另覓寬闊處並守住前門逃生通道安全，安全判斷更穩固。",
+        "R1:staff_a:2-4": "staff_a 無法在前門當場試辦，剛修好水溝的亢奮愉悅感明顯降溫。",
+        "R1:staff_a:4-3": "staff_a 雖仍不捨原案，仍讓步放下前門單行線的自主堅持。",
+        "R1:staff_a:10-4": "staff_a 與導師一同實地勘查替代區，維持跨處室協作。",
+        "R2:teacher:4-3": "導師主動收集並整理學生實際困難作為溝通依據，展現帶班自主判斷。",
+        "R2:teacher:9-4": "導師藉由彙整門檻積水與人流瓶頸，強化班級門口防滑安全把關。",
+        "R2:staff_a:2-4": "staff_a 看見學生意見潑冷水，原本高漲的興致略為回落。",
+        "R2:staff_a:4-3": "staff_a 面對實際使用問題，不再堅持原前門單行道設計。",
+        "R2:staff_a:9-4": "staff_a 注意到先前漏算的門檻積水問題，防滑安全考量更周延。",
+        "R3:teacher:2-4": "導師被校安的好心情感染，放學共同實排後氣氛輕鬆。",
+        "R3:teacher:9-4": "導師透過實測步距確認前門過窄，避免讓學生承擔人流擠壓風險。",
+        "R3:staff_a:4-3": "staff_a 親手實量後認清前門寬度不足，放下原先的主見。",
+        "R3:staff_a:9-4": "staff_a 實測發現前門會堵住走道，強化走廊動線安全意識。",
+        "R3:staff_a:10-4": "與導師放學共同實排並互相體諒，顯著提升組織協作度。",
+        "R4:teacher:9-4": "導師主動察覺雨後濕墊可能成為新滑倒點，另找值日生留意清潔乾燥。",
+        "R4:staff_a:2-4": "staff_a 的三角錐單行道構想未獲採納，原本愉悅興致明顯低落。",
+        "R4:staff_a:4-3": "staff_a 接受僅鋪設擦鞋墊的限縮方案，放棄自創動線主張。",
+        "R4:staff_a:10-4": "staff_a 仍配合把防滑墊鋪平並提醒晾乾，維持基本協作。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9b630209fd1d5ef132cd43893c4badd4e47459f02b081cd03e1d3dcd8fd1d02b",
+    "draftSha256": "fd15e3cfe8fad5e27f89747ecc489f554d684e51ef9ca877cb1fe10a5aebbefc",
     "seedAssignmentVersion": 1
   }
 }

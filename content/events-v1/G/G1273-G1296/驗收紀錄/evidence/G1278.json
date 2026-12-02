@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,75 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師於課間陪同使用全新無個資紙材重新創作班級裝飾，原含個資卡片依規妥善處置；未強迫公開任何生日資訊，亦未推論全班年齡。",
+        "R2": "導師完成個別領回意願徵詢並依規妥善處理未領卡片，未進行任何公開展示或同儕轉交；低調學生隱私獲完整保護，股長情緒略有失落。",
+        "R3": "導師審視並實施不含個人識別資訊的匿名月份主題布置，原個資卡片已依規封存處置；班上未再出現個資外洩或猜測，牆面規模較原計畫縮減。",
+        "R4": "本次不再製作任何生日牆面，原個資卡片由導師依法收整處理；康樂股長保留正常職務位置，但因提案未獲保留而感到失落。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G034",
+          "values": [
+            0,
+            -2,
+            -2,
+            2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "導師陪學生把心意轉成無個資共同創作後，看著股長重新亮起的眼神感到欣慰。",
+        "R1:teacher:9-3": "與股長共同完成不傷及任何人的班級裝飾，導師對班級歸屬感提升。",
+        "R1:student_a:2-4": "student_a 面對熬夜舊卡無法直接沿用的事實，原本開朗心情仍略受打擊。",
+        "R1:student_a:5-3": "看見導師親自陪剪新氣球又講明界線，student_a 對導師更為敬重。",
+        "R1:student_a:10-4": "student_a 主動接手邊角剪紙並配合重設主題，展現高度協作配合度。",
+        "R2:teacher:9-3": "導師藉由逐一私下徵詢守住兩名低調學生的安全感，維持班級整體接納氛圍。",
+        "R2:student_a:2-4": "student_a 看見多數卡片沒被公開展示甚至未領回，開朗興致明顯下降。",
+        "R2:student_a:5-3": "student_a 理解導師逐人顧及隱私的作法，對導師的敬重略增。",
+        "R2:student_a:9-3": "原先想藉生日牆凝聚全班的計畫收攤，student_a 在班上的投入歸屬感略減。",
+        "R3:teacher:9-3": "導師協助把活動調整為不洩漏個資的匿名月份牆，守住班級共融與安全感。",
+        "R3:student_a:2-4": "牆面改為稀疏的匿名月份卡，與原先預期落差讓 student_a 愉悅度略降。",
+        "R3:student_a:9-3": "即使縮減規模仍完成班級月份牆，student_a 維持為班級付出的歸屬感。",
+        "R3:student_a:10-4": "student_a 配合老師封存舊卡並依匿名規則重排牆面，展現良好協作。",
+        "R4:teacher:2-4": "導師雖守住個資卻得親手終止學生熬夜準備的牆面並獨自收整，心情略沉。",
+        "R4:teacher:9-3": "導師同時護住兩名同學隱私並保留股長職務，維持班級基本接納秩序。",
+        "R4:student_a:2-4": "熬夜製作的四十張卡片全數封存不再佈置，student_a 開朗情緒大幅低落。",
+        "R4:student_a:5-3": "看見導師既守住原則又保留自己幹部位置，student_a 對導師仍維持敬重。",
+        "R4:student_a:9-3": "提案未獲留用而安靜收起剪刀回座，student_a 的班級活動參與歸屬感暫時受挫。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1d529e9af2cc123befc25a024b5370935873ce8256868824bf3b4b6f0627f02e",
+    "draftSha256": "11119afb6800c09c4b394cabf7ef2fe63444022adf26689b3ceae42fa3a802df",
     "seedAssignmentVersion": 1
   }
 }

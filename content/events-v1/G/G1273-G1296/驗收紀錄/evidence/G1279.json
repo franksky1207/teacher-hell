@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,12 +165,71 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "場館依規拒絕暫停與補時，導師與同行友人全數提前結束該場密室逃脫，未達成零提示通關紀錄，頭暈友人獲得持續休息與陪同。",
+        "R2": "導師依規單獨退出密室並於休息區陪同頭暈友人，其餘兩名友人留場使用一次免費提示後通關，導師個人未取得零提示通關紀錄。",
+        "R3": "導師依自設界線僅嘗試一組具體解法未果後即依規離場，未取得通關紀錄，並準時前往休息區陪同友人。",
+        "R4": "導師依規放棄本人挑戰並陪同友人等候全組計時結束，在不干擾續玩同伴的前提下於場後聽取工作人員解說，未取得零提示通關紀錄。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G036",
+          "values": [
+            0,
+            -2,
+            1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "顧及休息區友人與門邊同伴狀態，放下手中最後推算並一同退出。",
+        "R1:teacher:3-3": "因詢問暫停規則與帶頭收手而中斷原本即將完成的解謎節奏。",
+        "R1:teacher:4-1": "主動放棄刷新場館零提示通關紀錄，好勝企圖落空。",
+        "R1:teacher:6-2": "見兩位同伴都流露想退出喘口氣的意願後，順應大家氣氛一同離場。",
+        "R2:teacher:1-3": "主動放棄最後一題挑戰，前往休息區為頭暈友人倒水並陪同聊天。",
+        "R2:teacher:4-1": "單獨離場且聽聞同伴靠提示通關後，個人無提示紀錄徹底無緣。",
+        "R2:teacher:6-2": "不跟隨留場友人使用提示通關，也不要求全團配合自己退出。",
+        "R3:teacher:1-3": "守住向友人承諾的單次嘗試界線，未拖延前往休息區陪同的時間。",
+        "R3:teacher:3-3": "唯一一次具體密碼嘗試未能解鎖，當場執行推算受挫。",
+        "R3:teacher:4-1": "好勝企圖被自己設下的停損界線壓下，帶著未竟遺憾收手。",
+        "R3:teacher:6-2": "拒絕場內同伴趁剩餘時間再試一次的勸留，堅持依自設底線離場。",
+        "R4:teacher:1-3": "先確認休息區友人穩定並遵守不干擾續玩同伴的規則，於場外陪同等候。",
+        "R4:teacher:3-3": "放棄親自拆解最後一道密碼機關，改為等待工作人員事後講解。",
+        "R4:teacher:4-1": "明確放棄零提示通關紀錄，在聽完解說後接受只差一步的遺憾。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +242,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a213491c535e161de72b97b9d845718f3280a33b3771d0cb73f817b7e260a281",
+    "draftSha256": "d155c62d661d869c1e85e6a15d8e4767233686a4ca7e1944029308a0631200b5",
     "seedAssignmentVersion": 1
   }
 }

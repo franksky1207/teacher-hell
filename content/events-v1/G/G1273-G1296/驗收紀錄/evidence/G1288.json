@@ -16,7 +16,7 @@
     "G07",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,73 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師完成有限文字理解協助，指出題幹可能產生誤讀之處，未介入該科專業判斷或代為改分；好友因疲憊與好勝心受挫而顯得不悅，後續是否調整配分仍待其依本科程序自行決定，導師則損耗午休前辦公時間。",
+        "R2": "導師提出於正常工作時段協商命題負荷之建議（減量與否仍須由有權責者處理），未代為改分亦未保證減量；好友對被視為能力不足有所防備而未當場應允會談，惟已正視過勞對審題之影響。",
+        "R3": "導師明確拒絕替未經確認之試題正當性背書，並提出下班私人短談邀約（限成人感受交流、不涉及學生個資），該科爭議仍由科任依規處理；好友因忠言逆耳而顯受傷且尚未決定是否赴約，導師亦須預留私人時間成本。",
+        "R4": "導師婉拒非必要陪聊與共同審題並維持正常班務，未阻斷學生正式反映管道；導師保留原訂辦公時間，惟過勞求安慰的好友感到被冷落，雙方私交出現明顯降溫。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G034",
+          "values": [
+            0,
+            -2,
+            -2,
+            2
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "午休前額外花時間陪同事讀題，當下工作負荷增加。",
+        "R1:teacher_a:4-1": "被摯友指出題意確實有誤讀可能，好勝心受挫。",
+        "R1:teacher_a:5-2": "期待好友力挺卻反被指正，親近感略受影響。",
+        "R1:teacher_a:10-1": "覺得導師未替自己撐住嚴格評量的立場。",
+        "R2:teacher:11-1": "主動攬下後續跨時段檢視協調的工作負荷。",
+        "R2:teacher_a:4-1": "因被點出過勞出題失準，擔心被視為能力不足而好勝心受刺激。",
+        "R2:teacher_a:5-2": "感受到好友真的關心自己過勞處境而非只敷衍安慰。",
+        "R2:teacher_a:10-1": "看見導師願意在工作制度上提供協助與支援。",
+        "R3:teacher:11-1": "主動讓出下班私人時間預留短談邀約，增加時間負擔。",
+        "R3:teacher_a:4-1": "想靠冷門題壓住學生的好勝心被當面點破。",
+        "R3:teacher_a:5-2": "被好友直白拒絕當同溫層，親近關係明顯受傷。",
+        "R3:teacher_a:10-1": "覺得親近同事在職場上不願站自己這邊，支援感受下降。",
+        "R4:teacher:11-1": "婉拒陪聊與審題並專心收尾班務，減輕自身額外工作負荷。",
+        "R4:teacher_a:5-2": "過勞討拍被好友冷處理，雙方私交明顯降溫。",
+        "R4:teacher_a:10-1": "感覺同事不願伸手接住自己的困境，組織支援感下降。",
+        "R4:teacher_a:11-1": "爭議未獲緩衝仍須獨自面對下午學生抗議與過勞，負荷加重。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "56467b3575da35404d22f8da03b336f39e6c721f431bae442d64d25e43953bf6",
+    "draftSha256": "3f1ddcbe962639e57618176e2cf3eebca52e707329d59bdaf2ad39f151d6625f",
     "seedAssignmentVersion": 1
   }
 }

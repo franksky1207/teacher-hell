@@ -16,7 +16,7 @@
     "G09",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,71 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師完成親師及總務技工的正常時段共同說明，未對設備做額外拆除或永久安全保證；吊扇依原核定條件照常使用，清潔仍按總務排程進行。",
+        "R2": "導師犧牲課間與學生完成原片來源及語境查證，未推翻技工專業檢查結果；吊扇維持核定方式使用，學生停止要求立即停用全班風扇。",
+        "R3": "吊扇暫時維持低段速運轉，未拆機或停用全班風扇；學生情緒暫緩，但班內出現通風舒適度不均與同儕抱怨，導師仍需持續觀察調整。",
+        "R4": "導師在未認定設備有危險的前提下完成自願公平換位，原吊扇依核定條件正常運作；學生暫離正下方區域，但仍需適應新座位視線及同儕詢問。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師與技工及家長當面釐清設備安全界線與通報方式，對班級安全處置基準更篤定。",
+        "R1:student_a:8-3": "student_a 聽見技工向家長具體說明積灰與結構差異後，降低對誇張短片的輕信。",
+        "R1:student_a:9-4": "student_a 確認異常時有正常報修機制，校園安全意識從恐慌轉為務實。",
+        "R1:student_a:12-4": "家長未再要求拆扇，student_a 不再以追問姿態要求導師停用設備。",
+        "R2:teacher:8-3": "導師親手拆解短片剪輯造假脈絡，對未查證網路訊息更為審慎。",
+        "R2:teacher:9-4": "導師以實際比對守住設備安全判斷基準，未因謠言動搖。",
+        "R2:student_a:8-3": "student_a 親眼看見原片出處與教室毫無關聯，大幅降低輕信網路災難片的傾向。",
+        "R2:student_a:12-4": "student_a 察覺自己被標題誤導，對導師要求停用的質問態度明顯收斂。",
+        "R3:teacher:9-4": "導師先確認通風熱安全再調降風速，並提醒學生不可擅碰開關，維持設備安全界線。",
+        "R3:student_a:7-1": "student_a 感受到安全顧慮被接納，符合家中長輩重視防護的期待。",
+        "R3:student_a:12-4": "風速調降且晃動減少後，student_a 暫時停止向導師施壓停用。",
+        "R4:teacher:9-4": "導師在換位同時當場澄清設備安全無虞，守住不因誤信假裝危險的安全界線。",
+        "R4:student_a:7-1": "student_a 獲准避開正下方座位，較能對關心安全的家人有所交代。",
+        "R4:student_a:8-3": "換位後不再緊盯頭頂與反覆看片，對網路災難說法的執著略減。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "61c4cb20acf4d62af56c644f42ca3231935756bfd931b7dd1590f3f8be60ba71",
+    "draftSha256": "f0ad8b4b1e9b2515b647c17c7da8644a7131bfedddbbc444634996de5692305a",
     "seedAssignmentVersion": 1
   }
 }

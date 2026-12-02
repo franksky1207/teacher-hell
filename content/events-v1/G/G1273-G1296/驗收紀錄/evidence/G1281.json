@@ -15,7 +15,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,72 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
+      "semanticReviewed": false,
+      "reviewer": null,
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師未代約學生或安排週末練習，家長同意暫試一個週末不談訓練，但對導師未協助勸說仍感失落，親子長期期待落差尚未消除。",
+        "R2": "導師完成個別家長傾聽會談，區分成人期待與學生休養意願，未代定任何訓練計畫；家長承認自身焦慮並暫停要求導師勸練。",
+        "R3": "導師協助檢視家長所寫訊息並標出隱含訓練條件，家長雖感不快仍刪去條件句，但是否轉交及學生是否閱讀均未確定。",
+        "R4": "導師完成一次不以訓練為目標的學生個別傾聽，確認學生休息意願並明確回覆家長不代推減量計畫，家長對導師親近感下降且親子仍待自行磨合。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "主動建議空出週末練習時間，放下為學生多擠訓練進度的成果催促。",
+        "R1:parent_a:4-1": "勉強答應先試一個週末不談練習，好勝的備戰執念暫時被迫收斂。",
+        "R1:parent_a:5-2": "覺得導師沒有順著自己的退讓幫忙勸孩子，對導師的親近熱絡度下降。",
+        "R1:parent_a:10-3": "雖感可惜仍願意彈性接受先試一個週末不提練習的建議。",
+        "R2:teacher:4-1": "明確不以恢復訓練或成效作為家長會談的目標。",
+        "R2:parent_a:4-1": "說出怕孩子落後的焦慮後，對即刻推進減量加練的執念稍有鬆動。",
+        "R2:parent_a:5-2": "導師願意專心傾聽自己的擔憂而不敷衍，維持了彼此的親近信任。",
+        "R2:parent_a:10-3": "接受先把焦慮與孩子意願分開擺，暫停逼迫導師課間勸練。",
+        "R3:teacher:4-1": "拒絕拿親師交情去換取學生點頭接受訓練，堅守不施壓原則。",
+        "R3:parent_a:4-1": "被點破訊息暗藏交換條件後刪去下次選拔承諾，暫時收起成果要求。",
+        "R3:parent_a:5-2": "被熟識的導師用紅字指出仍在施壓，面子掛不住而與導師關係轉疏。",
+        "R3:parent_a:10-3": "雖感到被刺到，最後仍展現配合彈性將夾帶條件的後半段刪除。",
+        "R4:teacher:4-1": "當場把減量練習表收進抽屜，明確不替家長推動任何加練目標。",
+        "R4:parent_a:5-2": "得知導師聽完孩子心聲後完全不代推計畫，感到親近交情不被買單而失落疏遠。",
+        "R4:parent_a:7-4": "原本依安穩生活規劃好的週末家庭備戰步調被打亂，在家更顯無所適從。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a715eb64f424d303690e318da6f1a2ef5a16e702de32865b83237c46dacddfb6",
+    "draftSha256": "8dc0ef1ea12aeafd3887037b6da6c2f2fdb9e52d71325ff8fe76ea1b875c64fc",
     "seedAssignmentVersion": 1
   }
 }

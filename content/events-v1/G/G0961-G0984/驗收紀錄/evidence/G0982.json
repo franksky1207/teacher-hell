@@ -15,7 +15,7 @@
     "G10",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,69 @@
       "reviewer": "Codex／第九輪施工者逐篇語意核讀：開場、七候選、資格時段、共同責任、候選ID與A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "店方同意不加價換角落，限時不變；朋友自行去留，教師更正群組錯訊。",
+        "R2": "放棄本人預付消費，朋友分別去留；三人另店各自付費，無新集體訂位。",
+        "R3": "朋友依意願縮短相聚，各自消費；未約成下次，教師不再轉傳未查證店家名單。",
+        "R4": "教師親自查兩家價格與現況並回報，僅一友同行；未預付、訂位或替人同意。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "逐項對照店方說明與推文並更正不限時訊息，降低本次未查證採信。",
+        "R1:teacher:2-3": "來回試聽及在音樂間斷中持續交談，使本人當晚疲勞增加。",
+        "R2:teacher:7-3": "明確放棄已預付而未使用的本人消費，造成新增確定損失。",
+        "R2:teacher:6-1": "轉場邀請僅部分朋友接受，當次集體號召範圍縮小。",
+        "R3:teacher:8-3": "刪除尚未查證的網紅店名單，不再憑推文替下一次作主。",
+        "R3:teacher:6-1": "改期邀約僅收到貼圖而未形成共同時間，當次號召力受挫。",
+        "R4:teacher:2-3": "本人額外步行探兩店並折返，明確增加腿痠與疲勞。",
+        "R4:teacher:8-3": "親自觀察空位音量與價格後才報告，取代直接相信推薦文的行動。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +168,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1f56106cca3e2ad5d5674ac192f8d120c4df27320b94f1147dc944879a76c5fd",
+    "draftSha256": "dc6a9098c717b1229c00f94ed742844db03a12376a3875014768f7113122e19f",
     "seedAssignmentVersion": 1
   }
 }

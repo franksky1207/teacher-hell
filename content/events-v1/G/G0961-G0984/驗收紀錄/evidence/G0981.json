@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,73 @@
       "reviewer": "Codex／第九輪施工者逐篇語意核讀：開場、七候選、資格時段、共同責任、候選ID與A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "查得不同作品的替代館藏資訊，未借到；家長決定收回私藏，損害處理另續。",
+        "R2": "家長自願提供兩句經確認的匿名閱讀分享，拒絕錄音與續借推定；追還修復維持。",
+        "R3": "私人借閱請求被暫拒，教師接受；記錄物主保存註記的意願，未作修復或賠償保證。",
+        "R4": "經家長同意收取三份自願無隱私感想，未換取續借或免除損害協商。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "實際查詢館藏並接續追還與解釋，增加本人處理疲勞。",
+        "R1:parent_a:11-4": "物主決定收回完整收藏，不再提供本次班級藏書資源。",
+        "R1:parent_a:4-4": "不再為維持熱心形象勉強續借，明說自己要全部取回。",
+        "R2:teacher:4-4": "接受只得到短句而非完整感人故事，不再追求漂亮的家長分享成果。",
+        "R2:parent_a:4-4": "拒絕表演式錄音並刪掉廣告口吻，按本人意願選擇分享形式。",
+        "R2:parent_a:11-4": "實際授權提供兩句閱讀經驗作為合法班級閱讀素材。",
+        "R3:parent_a:11-4": "明確暫拒教師私人借閱，收回本人第一冊資源。",
+        "R3:parent_a:4-4": "即使面對導師請求仍表明怕再出借，沒有勉強維持大方形象。",
+        "R4:teacher:4-4": "保留批評結尾的真實感想，不藉整齊謝卡追求漂亮成果。",
+        "R4:parent_a:4-4": "明確拒絕泛泛的熱心爸爸稱讚，能接受具體而有批評的閱讀回應。",
+        "R4:parent_a:10-1": "看到學生確實閱讀並有各自判斷，重新肯定導師讓閱讀發生的方向而未撤回追還要求。",
+        "R3:teacher:4-4": "接受物主暫拒私人借閱，沒有以親自閱讀換取被肯定或要求對方證明信任。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2ffe6b354c57652795be327f4e0eb00aa477b052f504a7e5b18408223c812c0e",
+    "draftSha256": "ffa3da06476a66360309ba4c66e4f83439181a0f9f08fc2d28b7aa9cf5bbd69f",
     "seedAssignmentVersion": 1
   }
 }

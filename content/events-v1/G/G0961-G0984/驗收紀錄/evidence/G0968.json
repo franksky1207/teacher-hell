@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,57 @@
       "reviewer": "Codex／第九輪施工者逐篇語意核讀：開場、七候選、資格時段、共同責任、候選ID與A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A已完成行動後，具名預算建議已送出但未核准；物主停止提供餐盒，衛生與損害處理另行持續。 教師四狀態依其本人本段實際投入、情緒與能決定的範圍判定，非NPC感受。",
+        "R2": "B已完成行動後，既有校方資源查詢完成但無可用長期供應；停止默認物主持續提供。 教師四狀態依其本人本段實際投入、情緒與能決定的範圍判定，非NPC感受。",
+        "R3": "C已完成行動後，自願協作部分落實但缺清洗人力；物主僅願提供整理箱，餐盒共享未恢復。 教師四狀態依其本人本段實際投入、情緒與能決定的範圍判定，非NPC感受。",
+        "R4": "D已完成行動後，物主有條件願意日後只借三盒；目前仍停用，衛生確認及最後同意均須完成。 教師四狀態依其本人本段實際投入、情緒與能決定的範圍判定，非NPC感受。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          1,
+          -2,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "額外提出並補答班級備用餐具管理問題，增加實際班務投入。",
+        "R1:student_a:10-1": "認同導師願為減塑爭取成人管理，而非再靠個人物資。",
+        "R1:student_a:11-4": "明確停止提供自己的餐盒並收回物資。",
+        "R2:teacher:9-3": "完成資源查詢並向全班說清自行準備的安排。",
+        "R2:student_a:11-4": "不再拿出備用品供同學借用。",
+        "R2:student_a:6-1": "退出帶動全班借用的角色，只回應個別收納詢問。",
+        "R3:teacher:9-3": "逐項核對自願承諾與缺口，實際參與班級協作協調。",
+        "R3:student_a:11-4": "將提供範圍由整批餐盒縮為僅整理箱。",
+        "R3:student_a:10-1": "自願方案無法處理髒污，使其對導師本次減塑協作立場支持下降。",
+        "R4:teacher:9-3": "協調並寫清小規模點交與不代洗條件，實際增加班務參與。",
+        "R4:student_a:11-4": "自願提供的資源由二十盒縮至有條件三盒。",
+        "R4:student_a:10-1": "導師接受物主限制且不強迫續借，使其支持有限減塑方案。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bea44c8a1f4af14d6a7a9b1ed7637631c74f7f7d0eb85d4048acb51a34f50877",
+    "draftSha256": "b50b315a90b722e410dbc601f32519535f7250aa28c7ac88fedf87a307e4aaff",
     "seedAssignmentVersion": 1
   }
 }

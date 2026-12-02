@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,57 @@
       "reviewer": "Codex／第九輪施工者逐篇語意核讀：開場、七候選、資格時段、共同責任、候選ID與A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "A已完成行動後，完成一次成人適合的共同清潔；未核准輪調，導師須重新檢視負擔。 教師四狀態依其本人本段實際投入、情緒與能決定的範圍判定，非NPC感受。",
+        "R2": "B已完成行動後，限權限內試行已開始；出現工具交接缺漏並補教，兩週後仍須檢討。 教師四狀態依其本人本段實際投入、情緒與能決定的範圍判定，非NPC感受。",
+        "R3": "C已完成行動後，提出下次志願方案並收集反對意見；當次不變，下次分配方式未定。 教師四狀態依其本人本段實際投入、情緒與能決定的範圍判定，非NPC感受。",
+        "R4": "D已完成行動後，互換管道開放但無雙方同意案件；重複工作已更正，固定掃區維持。 教師四狀態依其本人本段實際投入、情緒與能決定的範圍判定，非NPC感受。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          0,
+          -2,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "親自完成清潔後承接核對各區工作量的責任。",
+        "R1:student_a:1-1": "不因提案未獲採納而漏掃，主動補完角落。",
+        "R1:student_a:12-1": "看見教師理解實際困難後再次具體要求輪調。",
+        "R2:teacher:1-1": "承擔試行交接與清潔核對，不把管理推給提案學生。",
+        "R2:student_a:1-1": "承認自己輪調表的缺漏並交出具體交接提醒。",
+        "R2:student_a:5-4": "導師真正開始有限試行，使其對只圖省事的不滿減輕。",
+        "R3:teacher:1-1": "對公開提議承擔補齊超額空缺分配說明的責任。",
+        "R3:student_a:5-4": "眼前掃區維持，使其對導師仍不滿。",
+        "R3:student_a:12-1": "要求下次事前提出完整分配辦法，而非接受口頭提議。",
+        "R4:teacher:1-1": "實際核對與更正重複負擔，未把公平責任推給學生。",
+        "R4:student_a:5-4": "互換未能改善本人掃區，仍對導師方案不滿。",
+        "R4:student_a:12-1": "明確保留輪調要求，不把減少重複工作當程序改革。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2e707eca4d034042fd33823f66f1f62442375e57cb0c4f85d3bcbfb317218625",
+    "draftSha256": "889ddf3b66080a699f6e9c27466873057a7e16eb68a321264dfb4fd822106372",
     "seedAssignmentVersion": 1
   }
 }

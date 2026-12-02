@@ -16,7 +16,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,74 @@
       "reviewer": "Codex／第九輪施工者逐篇語意核讀：開場、七候選、資格時段、共同責任、候選ID與A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "婉拒額外跨科合作，科任依自身權限決定先確認學習狀況；未換課或假報進度。",
+        "R2": "採用清楚正確舊版並說明接寫方式；科任拒絕額外批閱，兩人各自維持課程。",
+        "R3": "提出期限協調建議並交現有日期資料，尚未改期；教師承擔彙整，科任限定自身工作範圍。",
+        "R4": "後續共備邀請獲有限回應，科任僅同意提供既用短文；無成品、排程或當日換課。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "聽見同事澄清後辨明其幫忙動機，沒有把提案當逃避授課。",
+        "R1:teacher_a:3-2": "核對實際期限後修正對學生拖延的猜測並調整本人課內判斷。",
+        "R1:teacher_a:10-4": "原跨科協助遭婉拒，本次共同分工意願受挫並收回學習單。",
+        "R2:teacher:2-3": "停止非必要排版並實際坐下檢讀，減少本次新增的疲勞。",
+        "R2:teacher:3-2": "確認內容與作答空間後區分必要可讀性與非必要美編。",
+        "R2:teacher_a:2-3": "明確拒絕額外批閱並回座休整，未再增加原擬承擔的耗力。",
+        "R2:teacher_a:10-4": "以指出閱讀難點的有限協助取代全疊批閱，實際完成一次可承擔合作。",
+        "R3:teacher:2-3": "另外彙整多科期限並說明現況，增加本人實際工作疲勞。",
+        "R3:teacher_a:3-2": "以日期與課程依存關係核對負荷，判斷不再只靠學生喊累。",
+        "R3:teacher_a:10-4": "確認本人期限並標示可談日期，完成有限協調分工。",
+        "R4:teacher:1-3": "聽見週末負擔的拒絕後收窄提案，實際考量同事疲勞。",
+        "R4:teacher_a:10-4": "在拒絕全面共備後提出可提供短文的有限分工。",
+        "R4:teacher_a:3-2": "辨別共備構想過大並要求先以單段可用材料界定範圍。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8ec8acf0a5d4ede461b800056dbf9409cdef26ee0d72d328f39c2fb6674213e6",
+    "draftSha256": "bd34ed3e7a348d8adc5a024daa404a44ec8a37b869b13598c5b11d5a62e7dd52",
     "seedAssignmentVersion": 1
   }
 }

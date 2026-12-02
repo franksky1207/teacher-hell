@@ -15,7 +15,7 @@
     "G01",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,73 @@
       "reviewer": "Codex／第九輪施工者逐篇語意核讀：開場、七候選、資格時段、共同責任、候選ID與A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "後續短任務設計已調整並保留口述佐證方式；本次仍依規定查明補正，未追溯造證。",
+        "R2": "教師具名提出紀錄工時建議並修清工作內容；職員轉呈且未核定，本次補正持續。",
+        "R3": "共同標準建議與爭點清單已送主管，尚未訂規則；職員保留本次補正及紀錄保存疑問。",
+        "R4": "已完成兩人自願匿名範例討論並修正說明用語；未替本次缺證背書或消除學生異議。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "沒有以新表取代本次據實查明，明確維持證據與時間界線。",
+        "R1:staff_a:8-2": "見到具體評分項目與口述紀錄方式，對後續評量嚴謹性的疑慮小幅下降。",
+        "R1:staff_a:12-4": "仍就本次缺證重新圈列並要求逐項說明，具體問責更明確。",
+        "R2:teacher:2-2": "具名提出後承擔同事與主管如何看待提案的具體擔憂。",
+        "R2:staff_a:12-4": "要求逐項拆分工時與整理步驟，對導師說明的追問更具體。",
+        "R2:staff_a:8-2": "看見實際工作步驟且導師未拒辦補正，對其只憑裁量行事的疑慮小幅減少。",
+        "R3:teacher:2-2": "需向各科解釋提案且保存爭點未解，新增對後續討論的擔憂。",
+        "R3:staff_a:8-2": "聽到討論與實作差異後改問具體教學情境，減少一概認為導師隨興評分的疑慮。",
+        "R3:staff_a:2-2": "對保存期限仍無共識，對日後複查所需資料仍添不安。",
+        "R4:teacher:2-2": "聽見學生對表達偏好仍有異議，增加對說明是否充分的擔憂。",
+        "R4:staff_a:8-2": "核讀具體匿名範例與修正後條件，對導師說明專業性的疑慮降低。",
+        "R4:staff_a:2-2": "已有可供回應詢問的清楚範例，不再全靠口頭裁量解釋，部分複查焦慮減輕。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "095ebe315b7c29019097dddb35d2b9d3e6916408aa18357deb81dd12e168d7ef",
+    "draftSha256": "7546e4e04707d8a1a5b333d09741ae1ecef3d645196a6430e28bfac9b92797e0",
     "seedAssignmentVersion": 1
   }
 }

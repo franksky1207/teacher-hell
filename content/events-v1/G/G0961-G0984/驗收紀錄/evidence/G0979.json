@@ -15,7 +15,7 @@
     "G03",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第九輪施工者逐篇語意核讀：開場、七候選、資格時段、共同責任、候選ID與A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願小規模試玩後修改提案，未核准全班活動；未要求同學消費或參與。",
+        "R2": "自願解說實際完成；課堂注意力部分留在解題，請客未被禁止；另例縮短。",
+        "R3": "教師婉拒受贈並完成自願請教；學生主動問題，未推定友誼或停止請客。",
+        "R4": "未新增請客限制，已處理具體排擠言語；學生自願付費與號召持續，效果未解。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-1": "邀請使學生實際投入非消費提案，教師對本次活動方向有小幅影響。",
+        "R1:student_a:4-4": "同伴自行離開時未用請客留下人，暫時承受未被全員注目的落差。",
+        "R1:student_a:6-1": "實際找人試玩並依拒絕修改玩法，形成非金錢的號召經驗。",
+        "R2:teacher:6-1": "新增分享環節讓同學實際延續討論解題內容，教師對課堂注意力有具體影響。",
+        "R2:student_a:6-1": "舉手機未再立即轉移全班注意，當次號召效果下降。",
+        "R2:student_a:12-2": "察覺分享安排後反覆觀察並直接追問導師是否針對自己。",
+        "R3:teacher:4-4": "承認自己的吃味且不要求學生和好，放下藉當場和諧獲得肯定的期待。",
+        "R3:student_a:12-2": "持續注意導師與原解題者談話並自行靠近提問。",
+        "R3:student_a:4-4": "將教師婉拒解讀成只喜歡成績好者，表達了對教師認可的急切需要。",
+        "R4:teacher:6-1": "即時制止不合群的指責，使拒絕者實際可離開，維持當次互動底線。",
+        "R4:student_a:7-3": "實際支付原先自願請客的飲料費，可用零用錢減少。",
+        "R4:student_a:6-1": "續邀隔日飲料並吸引更多同學聚集，當次號召影響擴大。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9e0478be63b409ec5c7d344c6ec3b3b2a4138d3c8f3f6b18ce7a24158065c159",
+    "draftSha256": "0d10a0fb2683fcebda5211bf54bcf1281b566784e4e30ac773711a0a6d2aac16",
     "seedAssignmentVersion": 1
   }
 }

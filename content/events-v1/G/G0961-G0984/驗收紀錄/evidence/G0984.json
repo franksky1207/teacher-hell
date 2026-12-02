@@ -15,7 +15,7 @@
     "G03",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Codex／第九輪施工者逐篇語意核讀：開場、七候選、資格時段、共同責任、候選ID與A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自願回顧並辨識喊成人的機會，未自責或重演；即時危險疑問交校安，調查分開。",
+        "R2": "一方拒絕，自願對話未成；保留各自意願與陳述，不強迫和解或免責。",
+        "R3": "完成自願私箋與教師閱讀回應，尊重不向同學公開；學生提出先喊人但未和解，調查維持。",
+        "R4": "已向權責者提出並補充觀察通報建議，未改制度或撤學生職務；學生要求保留示警價值。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "透過實際位置回顧辨識轉角成人與安全距離，增加本次求助風險辨識。",
+        "R1:student_a:9-4": "自行指出可先喊成人的位置並區分安全距離，不再只想徒手搶桶。",
+        "R1:student_a:2-1": "教師明確不把回顧當認錯後，從繃肩反駁轉為能畫圖提問。",
+        "R2:teacher:1-4": "接受拒談而不強迫見面，實際維持自願原則。",
+        "R2:teacher:9-4": "將樓下行人與被撞風險分別記錄，細化對此事件兩種安全風險的辨識。",
+        "R2:student_a:2-1": "在未強迫和解的陪伴下由攥拳轉為鬆手、能說明自己看見的風險。",
+        "R2:student_a:9-4": "聽見被撞感受也須保留，開始把推擠風險納入事件而不只計樓下危險。",
+        "R3:teacher:1-4": "確實允許不寫且按學生限制保管短箋，不把表達當悔過或公開材料。",
+        "R3:teacher:9-4": "從來不及的擔憂辨識學生欠缺即時求助替代方案，明確記下先喊人的可行方向。",
+        "R3:student_a:2-1": "具體委屈獲回應後能補寫下次求助想法，怒氣部分緩和而未被要求原諒。",
+        "R3:student_a:9-4": "親自補寫下次先喊人，安全做法不再只剩徒手攔阻。",
+        "R4:teacher:9-4": "向校安釐清觀察通報與徒手攔阻界線，增加本人對學生協作風險的辨識。",
+        "R4:student_a:9-4": "聽明白示警仍必要、無徒手強制期待，辨明安全職責界線。",
+        "R4:student_a:1-4": "要求保留主動示警價值而非退出責任，具體堅持遇危險不能不管的原則。",
+        "R1:teacher:1-4": "答應如實記下學生觀察而不把回顧當全錯自白，落實分別查明與自願回顧原則。",
+        "R4:teacher:1-4": "把示警價值補入提案，不因學生反駁便將其撤職或把責任一概推給學生，維持職責界線。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8837adc0a5e9f61330908507efae113c24a34e3a36ef907f41a54808aa3a4751",
+    "draftSha256": "7ee0d7e5542e0c149e1e826458e3abb53375d83908ac6c26932901a3498211b9",
     "seedAssignmentVersion": 1
   }
 }

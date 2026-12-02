@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,59 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "6870fb4c0bc6eb14aeb16a1baaa5593e342623a97bcaefe97a9a0123431c644a",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "當下未辦賓果，班會慶祝僅邀約未排定；發起者停止替全班預約。 教師四態：重說及承接失望耗精神熱忱情緒；當日時間邊界確定增掌控。",
+        "R2": "完成學生自願主持的短賓果，教師參與兼監督，未分勝負即準時停止。 教師四態：參與兼監督耗精神；原工作未完挫熱忱；同樂增情緒；兼顧遊戲與控場使掌控下降。",
+        "R3": "完成安靜紙上半局，因傳遞耗時準時收尾；未承諾下次活動。 教師四態：寫提示及收紙耗精神；熱忱無另變；掃興及未完耗情緒；逐輪規則與停止可控增掌控。",
+        "R4": "教師主持限時短版並準時結束，保留不參與空間；學生加輪要求未採納。 教師四態：主持耗精神；補寫原工作挫熱忱；同樂增情緒；場面有限完成掌控無另變。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          2,
+          -1
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "教師再次清楚主動向班內說明未排定的現況。",
+        "R1:student_a:2-4": "當下慶祝被拒使愉悅明顯下降。",
+        "R1:student_a:12-3": "學生改為等確定時段才號召，不替全班決定。",
+        "R2:teacher:2-4": "教師實際參與遊戲感到愉快。",
+        "R2:teacher:8-4": "教師主動以手勢即時傳達音量提醒。",
+        "R2:student_a:6-1": "發起者號召自願參與並帶大家準時停下。",
+        "R2:student_a:8-4": "學生主持時清楚告知停止理由。",
+        "R3:teacher:8-4": "教師額外以書面清楚傳遞各輪提示及規則。",
+        "R3:student_a:2-4": "形式不如預期且只玩半局使愉悅小降。",
+        "R3:student_a:12-3": "學生改為詢問未來輪數，不再先替班級決定。",
+        "R4:teacher:2-4": "教師主持中實際感到同樂的愉快。",
+        "R4:teacher:8-4": "教師主動告知輪數停止及音量界線。",
+        "R4:student_a:2-4": "完成短版慶祝使學生愉悅增加。",
+        "R4:student_a:6-1": "學生帶動同學收紙，影響群體準時停止。",
+        "R4:student_a:12-3": "學生提出加輪後接受教師拒絕，不自行續局。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +158,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "67a9ad075353e8074dcaa968b1bd6256f0920d5ee0b6035874dc5b75c423afe6",
+    "draftSha256": "6870fb4c0bc6eb14aeb16a1baaa5593e342623a97bcaefe97a9a0123431c644a",
     "seedAssignmentVersion": 1
   }
 }

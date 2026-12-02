@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,56 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "dd91cc90f15190bcc38290bbfc4bf7919754e32fc5749751d41fc048616fe4d1",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成自願三方會談；家長先改後巷接送三天，未申請晚自習。 教師四態：會談與重說耗精神；親子能各自表達增熱忱；質疑及拉扯使情緒下降；僅三天暫案掌控未另增。",
+        "R2": "已查得名額條件並告知；學生拒絕後未送申請，家長改後巷接送。 教師四態：查詢回覆耗精神；熱忱無新增；查詢被嫌沒用使情緒下降；確認不送申請與接離規則增掌控。",
+        "R3": "親子完成路線熟悉並確認先用後巷；未申請晚自習，日常接送仍由家長負責。 教師四態：陪走壓縮收尾耗精神並挫熱忱；親子找到可用安排使情緒稍緩；後續仍待自行接送掌控不另增。",
+        "R4": "動線需求已送且補充標示需求；指引未完成，當天採既有安全後巷。 教師四態：彙整補件耗精神；公共改善動機增熱忱；情緒不另變；公告時程不在手上使掌控下降。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -1,
+          0,
+          -2,
+          1
+        ],
+        "R3": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R4": [
+          -2,
+          1,
+          0,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "教師經會談更重視安全接送與自主留校分開評估。",
+        "R1:parent_a:10-3": "家長調整原偏好先試後巷。",
+        "R1:parent_a:9-1": "家長仍接受不由導師代孩子同意的留校界線。",
+        "R2:teacher:4-2": "教師實際核對安全接離規則，強化安全需求考量。",
+        "R2:parent_a:10-3": "家長接受改走後巷而不強送申請。",
+        "R2:parent_a:9-1": "家長對須本人同意才能留校的班務界線認同小降。",
+        "R3:teacher:4-2": "教師陪走時實際確認交接需求。",
+        "R3:parent_a:10-3": "家長核對後願採不額外留校的方案。",
+        "R3:parent_a:4-2": "家長經實地確認更重視接離位置的安全安排。",
+        "R4:teacher:4-2": "教師彙整安全接離疑點並排除無看顧等待。",
+        "R4:parent_a:10-3": "家長面對等待轉要求清楚標示才肯接受後續安排。",
+        "R4:parent_a:9-1": "家長當日仍依既有安全接離方式改道。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +228,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e5b44f7d4ac1ccf8769cd96e8a8947331958414800cd7453d037a5a6233be40d",
+    "draftSha256": "dd91cc90f15190bcc38290bbfc4bf7919754e32fc5749751d41fc048616fe4d1",
     "seedAssignmentVersion": 1
   }
 }

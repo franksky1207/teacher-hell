@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,56 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "ef8fa43ff82aea97bdce922183ccf090ec19f86a291d3bc4be5f09eb9571c090",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成數日去識別比較；家長改提時段分區調整但續追資料，非照度或醫療檢測。 教師四態：連日整理耗精神；找到具體差異增熱忱；情緒無另變；追加要求擠壓原安排使掌控下降。",
+        "R2": "依程序完成現場觀察；家長願改談局部需求並接受後續當面聯絡，非永久解決採光。 教師四態：陪同耗精神；熱忱不另變；擔心爭執及解釋耗情緒；面談後需求位置清楚增掌控。",
+        "R3": "設備評估已申請待材料預算確認；家長暫停自購但增加催評估要求，日常照明調整持續。 教師四態：轉達核對耗精神；熱忱無另變；反覆催促耗情緒；未收材料及範圍界線清楚增掌控。",
+        "R4": "完成當天分區角度調整與兩輪確認；家長暫接受依回饋調整，光線仍隨時段變化。 教師四態：反覆確認耗精神並壓縮原工作挫熱忱；可讀性改善使情緒緩和；日照仍變掌控無新增。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          0,
+          -2,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "教師從實際回饋更重視不同座位的安全需求。",
+        "R1:parent_a:12-3": "家長放下整下午全關的具體要求。",
+        "R1:parent_a:10-2": "家長在比較後仍要求追加次日紀錄。",
+        "R2:teacher:6-4": "教師實際陪同面對面說明兩側需求，不避衝突。",
+        "R2:parent_a:6-4": "家長克服迴避到校並願意再面談。",
+        "R2:parent_a:12-3": "家長從全關要求改提局部調整。",
+        "R3:teacher:6-4": "教師直接拒絕未確認材料先送入校的要求。",
+        "R3:parent_a:10-2": "家長要求催評估與時程。",
+        "R3:parent_a:12-3": "家長暫撤自行買材料立即安裝的介入。",
+        "R4:teacher:4-2": "教師實際逐排確認並重調不適位置。",
+        "R4:parent_a:10-2": "得到具體調整回覆後停止當天反覆催問。",
+        "R4:parent_a:12-3": "家長暫接受不採固定全關而依回饋調整。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +155,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "57882e1ce8d1e50664253a34e4d7c0e13868289e666ad0b06d18a449f518ec22",
+    "draftSha256": "ef8fa43ff82aea97bdce922183ccf090ec19f86a291d3bc4be5f09eb9571c090",
     "seedAssignmentVersion": 1
   }
 }

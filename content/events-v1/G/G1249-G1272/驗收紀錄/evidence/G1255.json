@@ -16,7 +16,7 @@
     "G09",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,58 @@
       "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "0a3e969f4ace82c307b3a51f89be34257cfce4ef3a14d0f7d55d1ee8cfe907b7",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "自願小組完成虛構案例練習；股長拒絕報告但改寫群組回覆，非新水質檢驗。 教師四態：準備主持耗精神；學生能辨證據增熱忱；情緒無另變；額外小組壓縮原工作使掌控下降。",
+        "R2": "依平台管道提出反映並取得自動受理；原文未確認更正，未揭本班資料。 教師四態：查管道耗精神；願共同處理增熱忱；等待無回音及原誤導引發情緒耗損；受理後無新增掌控。",
+        "R3": "完成匿名班內說明並制止猜人；學生仍尷尬，但阻止舊照再傳。 教師四態：補說明收設備耗精神；熱忱不另變；學生仍難堪使情緒下降；班內資訊界線釐清增掌控。",
+        "R4": "個別短談完成，回覆草稿未送；股長續任衛生工作但暫停主動設備提醒。 教師四態：短談耗精神；熱忱不另變；見退縮及承接追問情緒下降；回覆界線和可求助方式確定增掌控。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R2": [
+          -1,
+          1,
+          -2,
+          0
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          0,
+          -2,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "教師實作區別來源與結論的判讀。",
+        "R1:teacher:9-3": "教師額外準備主持班內小組。",
+        "R1:student_a:3-2": "股長辨認銷售保證非證據並補機型來源。",
+        "R1:student_a:8-3": "股長停止以單一經驗直接採信貼文。",
+        "R2:teacher:3-2": "教師區別公開機型說明與班群私人資訊。",
+        "R2:student_a:8-3": "學生決定停止轉傳未查證原文。",
+        "R2:student_a:3-2": "學生主動確認換芯與水質報告不同。",
+        "R3:teacher:9-3": "教師另用班務時間完成全班說明。",
+        "R3:teacher:3-2": "教師分辨三份紀錄可證明的界線。",
+        "R3:student_a:8-3": "股長阻止舊照片被再次當警訊轉傳。",
+        "R3:student_a:12-4": "股長仍向導師指出匿名說明未消除被猜到的壓力。",
+        "R4:teacher:9-3": "教師投入個別班務支持及後續追問。",
+        "R4:student_a:9-3": "股長縮減原本主動設備提醒的班務參與。",
+        "R4:student_a:12-4": "股長不再要求導師替自己對同學給交代，暫存本人回覆。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +231,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "93ee174a5fb15a21f5f285aa12cf9ca663d2f52fb34a4d768d1a5c10cdcc30ca",
+    "draftSha256": "0a3e969f4ace82c307b3a51f89be34257cfce4ef3a14d0f7d55d1ee8cfe907b7",
     "seedAssignmentVersion": 1
   }
 }

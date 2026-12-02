@@ -15,7 +15,7 @@
     "G10",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,53 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b842cceb661b0b403b9f6228552e24ab06812657554a6210bd9cac8906901d0e",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成可核實的私人使用心得並保護個資；故障成因與退換結果仍未確定。",
+        "R2": "完成正式消費申訴並取得受理編號；未收到退款、換貨或故障鑑定。",
+        "R3": "提出有上限的書面送檢條件請求；未獲承接、未付款、未查明故障原因。",
+        "R4": "完成朋友自願陪讀保固條款並列出疑問；未取得專業鑑定或退換承諾。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "導師自行查核交易紀錄並明確區分體驗與未證實的業配推測，降低輕信不明評論的傾向。",
+        "R1:teacher:2-1": "寫下具體事實而非與網友吵架，使本人怒氣略為減輕。",
+        "R2:teacher:8-3": "導師改按交易證據和正式管道求證，不再直接採信原推薦或客服單方面說法。",
+        "R2:teacher:2-1": "完成可行申訴步驟，減少部分無處發洩的怒氣。",
+        "R3:teacher:8-3": "教師不再依未驗證的評測推斷產品狀態，而要求可核對的原廠書面條件，降低輕信。",
+        "R3:teacher:2-1": "逐項問清送檢限制後，對無法處置故障的惱怒稍有緩和。",
+        "R4:teacher:8-3": "導師對照保固條款與客服說法，降低對單一網路評論的依賴。",
+        "R4:teacher:2-1": "願意把尷尬告訴朋友並釐清問題，使當次怒氣稍降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +225,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "99376f49621c1def437211e3a3fdf8fa4816bb21f8aaaf99d075b2e7aa091e3f",
+    "draftSha256": "b842cceb661b0b403b9f6228552e24ab06812657554a6210bd9cac8906901d0e",
     "seedAssignmentVersion": 1
   }
 }

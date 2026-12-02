@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "5c2fa1b55e3622ba7950aff138bc0f75859425011a37f79cae5b61457eaa5cd7",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師完成自己講桌的合法整理，科任當節日誌記載用品可用；過去真實紀錄未刪。",
+        "R2": "完成備用品合規詢問與需求分類，尚未取得物資或改變日誌紀錄權限。",
+        "R3": "教師完成日誌記載原則詢問並整理事實時間線；科任願意補具體描述，未修改既有紀錄。",
+        "R4": "完成有限成人舊怨交流並記下本人可承擔的交接事項；科任未撤回真實日誌或保證和解。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "教師親自整理本人有權處理的講桌物品，落實課務交接責任。",
+        "R1:teacher_a:12-2": "科任在本節確認物品可用後，對導師環境細節的緊迫盯視稍減。",
+        "R1:teacher_a:5-4": "教師實際改善用品位置，使科任對其個人的不滿略緩。",
+        "R2:teacher:1-1": "教師釐清真正必要的用品及合法領用途徑，提升本人課務責任落實。",
+        "R2:teacher_a:12-2": "科任確認導師有按程序處理用品需求，對其細節監看的強度稍緩。",
+        "R2:teacher_a:5-4": "教師沒有否認缺失並實際追查資源，科任個人不滿稍降。",
+        "R3:teacher:1-1": "教師核對正式記錄應寫實際課務缺失而非印象，當次責任實踐增加。",
+        "R3:teacher_a:12-2": "科任同意往後改記具體物品狀態，減少對導師個人的無差別盯視。",
+        "R3:teacher_a:5-4": "科任把教師查詢指引理解成質疑其工作，對導師個人的不滿暫時加深。",
+        "R4:teacher:1-1": "教師親自核對調課通知與交接責任並記錄改善事項，責任性提高。",
+        "R4:teacher_a:5-4": "科任實際說出先前改課的負擔並獲聆聽，對導師個人不滿稍減。",
+        "R4:teacher_a:12-2": "科任能把舊怨與當節物品缺失分開，不再只因舊事特別緊盯導師。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +229,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b287d53be6a0c0d4281beef359e76fd0a41acdc8b5ab5b10ef8999c4dd3f3572",
+    "draftSha256": "5c2fa1b55e3622ba7950aff138bc0f75859425011a37f79cae5b61457eaa5cd7",
     "seedAssignmentVersion": 1
   }
 }

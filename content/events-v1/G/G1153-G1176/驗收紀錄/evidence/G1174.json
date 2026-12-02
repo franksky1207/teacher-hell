@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,12 +165,59 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "雙方完成原賽程，球友自主同意並完成十分鐘非排名練習；失業話題未被追問。",
+        "R2": "完成原賽程後各自離場，教師險勝；沒有額外陪伴或省出新增時段的結算。",
+        "R3": "改非排名請求被球友與賽制拒絕；雙方完成原賽程並如實報分，教師未擅自放棄他人權益。",
+        "R4": "教師正常競爭並贏得本場拉鋸賽，無放水或保證冠軍；對手自主回應並表達練習方向。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -2,
+          -1,
+          2
+        ],
+        "R4": [
+          -2,
+          1,
+          0,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "教師從對手補強反手與決勝局反應修正必勝判斷。",
+        "R1:teacher:11-2": "教師實際多打十分鐘並收拾，消耗當晚可用時間。",
+        "R2:teacher:3-2": "教師依實際拉鋸修正只靠反手漏洞即可輕勝的判斷。",
+        "R2:teacher:4-1": "賽後對爭冠證明自己的急迫略減，不等於失去競賽意願。",
+        "R3:teacher:1-3": "教師聽見對手自主需求後修正把失業等同需要讓賽的同理方式。",
+        "R3:teacher:3-2": "教師根據賽制與對手明確回應修正對可改賽程的判斷。",
+        "R4:teacher:3-2": "教師從對手預判回球學到須修正單一破口戰術。",
+        "R4:teacher:4-1": "被對手實際挑戰後教師的競賽成就動機增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "state58Reasons": {
+        "R1": "原賽後再練十分鐘耗精神與持續競賽熱忱，對手願練使情緒略升；對其人生處境的掌控不變。",
+        "R2": "完成拉鋸賽消耗精神，贏球後熱忱與情緒均淡；重新判斷對手站位使本人掌控略升，不計拒接加賽為時間收益。",
+        "R3": "請求遭拒後仍完成拉鋸賽耗精神，爭冠與社交熱忱受挫，說錯關心使情緒下降；明白賽制與對手界線使掌控增加。",
+        "R4": "激烈競爭耗精神，被對手挑戰激起熱忱；情緒無明顯變，原以為必勝的單一打法失效使掌控下降。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +230,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7d4fdcda78b12640c32029f9743d9595b3e40723c46c8f4ae114e23c930ab9c2",
+    "draftSha256": "4f852bf00c76d184bac9988a0949b3354b374263dcbbf44a8b6a96f93bfecfbc",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,59 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師清除待送非必要附圖並完成未送出的去敏感文字草稿；正式後續依原窗口持續，不重算既有收回與通報。",
+        "R2": "教師完成虛構資料核對工具並發現另一入口的顯示差異，增修適用限制；沒有使用真資料測試或取得零風險保證。",
+        "R3": "成人明確同意十分鐘虛構案例交流並完成局部檢視，非全面稽核；教師辨識鼓勵與趕工混合的動機。",
+        "R4": "教師完成一般功能建議與假資料示意補件，資訊端收件待評估，介面與既有責任均未改變。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "教師額外逐句核對與重寫至第三版，疲勞增加。",
+        "R1:teacher:3-4": "教師改採去敏感文字並能操作分離待送附件，適應傳達方式略增。",
+        "R2:teacher:2-3": "額外反覆測試與修訂耗神，增加本人疲勞。",
+        "R2:teacher:3-4": "教師學會辨識不同匯出入口的差異並修正工具，學習適應增加。",
+        "R3:teacher:1-3": "教師透過交流重新辨識孩子需要真實關心而非快速報喜，細化同理。",
+        "R3:teacher:3-4": "教師學會分開匯出與聯絡視窗的工作方式。",
+        "R4:teacher:3-4": "教師在補件時學會以假資料清楚描述介面差異。",
+        "R4:teacher:8-4": "教師主動向合適資訊窗口送出具體可辨識的改善說明。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null,
+      "state58Reasons": {
+        "R1": "額外改寫三版耗精神與熱忱，家長後續追問使情緒下降；實際撤圖與分離未送草稿使掌控增加。",
+        "R2": "反覆虛構測試耗精神，熱忱未明顯變；工具仍有疏漏令人失落，但能識別第二入口使掌控略升。",
+        "R3": "交流並面對失誤耗精神，找到局部問題使熱忱略升；被追問趕工動機使情緒下降，未全面檢視使掌控不變。",
+        "R4": "重畫假資料與補件耗精神與熱忱；情緒無明顯變，完成可明確表述的建議使掌控略升，不把收件當更版。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +158,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6c4256449b53fcda927c9ccfaaadb07e2bba20527cc9e80d72ac4573b00abe64",
+    "draftSha256": "eaec388ebf0baa367ab12af432a757b907f0a391e185dddb7cd2ee3211f388a9",
     "seedAssignmentVersion": 1
   }
 }

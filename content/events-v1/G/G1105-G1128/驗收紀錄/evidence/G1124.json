@@ -15,7 +15,7 @@
     "G01",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,57 @@
       "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "3f9527d8e9cb5a1c2e91f17fdce2f7f8f67a326b1533b6d3939adcf3ddd8d198",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "完成成人對教材焦慮來源的自願交流；家長將先確認孩子需求，未購買新題本或承諾分數。",
+        "R2": "家長與孩子實際完成有限合法練習及錯誤辨識；未新增強制題量或保證考試表現。",
+        "R3": "孩子自願列出兩項學習需求，家長聆聽後未立即加購；未公開弱點或作正式評定。",
+        "R4": "教師完成非敏感教材使用紀錄分享；家長打算先盤點現有資料，尚無新增購書。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師堅持不以猜題保證安撫家長，而按合法課程目標說明，原則性增加。",
+        "R1:parent_a:2-2": "家長把含糊的落後焦慮拆成可詢問的具體學習疑問，焦慮略緩。",
+        "R1:parent_a:6-2": "家長不再只看其他家庭買書情況，減少受到同儕購書風氣影響的傾向。",
+        "R2:teacher:1-4": "教師以真實學習需求而非購書潮流決定建議，堅持不作不實成效保證。",
+        "R2:parent_a:2-2": "家長看到孩子能指出具體讀題困難，對未知考試落差的焦慮稍減。",
+        "R2:parent_a:9-2": "家長實際依教師提出的有限練習建議和孩子執行，對具體安排的配合增加。",
+        "R3:teacher:1-4": "教師堅持由孩子自行說明需求，不讓家長焦慮代替學生事實，維持原則性。",
+        "R3:parent_a:2-2": "家長聽到孩子具體學習需求，減少對外部題庫不足的模糊焦慮。",
+        "R3:parent_a:6-2": "家長暫不跟隨其他家庭搶購題本，從眾傾向減少。",
+        "R4:teacher:1-4": "教師如實呈現本人教材使用的不完美，而不以誇大例子作成績保證，原則性增加。",
+        "R4:parent_a:2-2": "家長由購買焦慮轉向可核對的完成量，當次焦慮略減。",
+        "R4:parent_a:6-2": "家長決定不急著跟風下單，減少受其他家庭購物行為帶動的傾向。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +156,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6fc59465baf3a5d36b59bb1e247e005f1effc375b0d847f6e45e33900bbea64a",
+    "draftSha256": "3f9527d8e9cb5a1c2e91f17fdce2f7f8f67a326b1533b6d3939adcf3ddd8d198",
     "seedAssignmentVersion": 1
   }
 }

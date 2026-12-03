@@ -14,7 +14,7 @@
   "plannedTags": [
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,76 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "76b7d7f7681efb324aa30620254c59272783f857d372d4e9c72369b4baaa4b3d",
+      "checkedAt": "2026-12-03T05:49:06.558Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A誠懇致謝借線並致歉，準時進班授課後於下課買咖啡還線；同事喝到咖啡後對先前會議不滿大幅消解，教師課間未休息且破費。",
+        "R2": "教師執行B先借線準時授課，下課還線時補講上次會議替大家擋表脈絡；同事累到無力深談僅略微釋懷，教師課間耗在無果解釋而心悶。",
+        "R3": "教師執行C接過私備線準時上課並承諾放學前歸還；下午如約妥善還線，惟同事因教師早上未回應抱怨而對其冷淡，舊有不滿未解。",
+        "R4": "教師執行D以幽默接住嘴硬心軟後衝去上課，下課買飲料致謝還線；同事被逗笑冷臉破功、怨氣散去，教師課間未休息並支出飲料費用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "課前狂奔加上下課買咖啡未獲休息大耗精神且荷包微損略減熱忱，但同事氣消讓關係回暖、情緒上升，掌控平穩。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "下課站著解釋會議脈絡耗去精神且遭累壞的同事冷回使情緒下降，但主動把擋表實情講出來展現共事誠意與熱忱。"
+        },
+        "R3": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          "reason": "省下找線與報修折騰未多耗精神且準時上課還線保住掌控，但辦公室冷戰對峙讓熱忱與情緒下降。"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "reason": "衝進教室加上下課跑合作社買飲料耗費精神且無暇顧及下節備課讓掌控微降，但成功逗笑同事化解火藥味使情緒上升。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "狂奔進班授課又利用下課買咖啡還線，課間完全沒休息，疲勞度上升。",
+        "R1:teacher_a:2-3": "喝到熱咖啡且心裡悶氣散去大半，緊繃疲態略微舒緩。",
+        "R1:teacher_a:5-4": "收到誠懇致歉與實質請客，對上次會議的不滿大幅消解。",
+        "R1:teacher_a:10-1": "因不滿化解，更願意繼續支持導師日常帶班。",
+        "R2:teacher:2-3": "整節掛心同事酸言加上下課十分鐘站著解釋無果，身心疲勞感增加。",
+        "R2:teacher_a:2-3": "極度疲憊下還要聽導師講會議脈絡，更覺勞累。",
+        "R2:teacher_a:5-4": "得知導師其實也幫忙擋了兩張表，對導師的不滿略微減輕。",
+        "R2:teacher_a:10-1": "雖仍累得不想多聽，大方向上還是理解並支持導師。",
+        "R3:teacher:2-3": "有私備線救急讓整堂課順利授課、省去臨時改教案或跑總務處的額外勞累，疲勞度較危機中略減。",
+        "R3:teacher_a:5-4": "見導師拿了線就走、隻字不提上次會議，心裡嘀咕不滿微升。",
+        "R3:teacher_a:11-4": "因導師確實如約妥善保管並準時歸還全新轉接線，日後仍願意出借物資救急。",
+        "R4:teacher:2-3": "課前衝進教室加上下課跑合作社買飲料還線，佔用課間休息使疲勞微增。",
+        "R4:teacher_a:2-3": "被逗笑後情緒放鬆，原本緊繃累積的疲態稍有緩解。",
+        "R4:teacher_a:5-4": "一句幽默加上下課飲料讓同事原本的不滿大幅消散。",
+        "R4:teacher_a:10-1": "恢復平常對導師的支持與關心，主動過問設備狀況。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5f856e6dbd7840a95a347ac6d5678ee45f48aeee680d2123f3e35e65a0b9d132",
+    "draftSha256": "76b7d7f7681efb324aa30620254c59272783f857d372d4e9c72369b4baaa4b3d",
     "seedAssignmentVersion": 1
   }
 }

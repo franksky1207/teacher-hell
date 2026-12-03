@@ -16,7 +16,10 @@ const root=resolve(import.meta.dirname,'..');
 const plans=JSON.parse(await readFile(join(root,'data/g1752-batch2-sopv2-authored-plan.json'),'utf8')).entries;
 const supplement=JSON.parse(await readFile(join(root,'data/g1752-batch2-sopv2-reviewed-supplement-0616-0720.json'),'utf8')).entries;
 let supplementUsed=0, supplementOverlapped=0;
-for(const [id,plan] of Object.entries(supplement)){
+for(const [rawId,plan] of Object.entries(supplement)){
+ const num=Number(rawId.slice(1));
+ const id='G'+String(num).padStart(4,'0');
+ if(!/^G\d+$/.test(rawId)||!Number.isInteger(num)||num<616||num>720)throw Error('Invalid supplement story ID: '+rawId);
  if(plans[id]){ supplementOverlapped++; continue; }
  plans[id]=plan; supplementUsed++;
 }

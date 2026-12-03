@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,12 +165,73 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "961a48959facc651b1e5a49cef6ddbbd83105e52e15882e961ac1596611f7d7d",
+      "checkedAt": "2026-12-03T00:22:17.146Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "已明確拒絕影像使用並提出僅限去識別化文字之有限同意範圍；路人收低手機但口頭抱怨，尚無法確認是否實際刪片或遵守範圍。",
+        "R2": "已現場重申拒絕後離開，並查詢正式法律諮詢預約入口了解權利；尚未實際委任或提告，亦未確認對方是否上傳影像。",
+        "R3": "已當面明確拒絕並請求對方自願停止與刪除，未伸手奪機；對方口頭表示已刪除並離去，實際是否徹底刪除仍無法保證。",
+        "R4": "經店家同意改於背對排隊區之合法空位內用完餐，並已重申拒絕影像使用；路人取餐後自行離去，未攔人強刪亦無法保證其未留存畫面。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "現場劃清文字授權界線耗微幅精神，下班好心情被打斷使熱忱與情緒略降，守住去識別化界線讓掌控上升。",
+          "stateProfileId": "G024"
+        },
+        "R2": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "下班後查詢法律諮詢預約大耗精神、熱忱持平，晚餐放涼使情緒受壓，掌握正式權利管道讓掌控上升。",
+          "stateProfileId": "G009"
+        },
+        "R3": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "現場堅持拒絕並等對方停拍耗微幅精神，被說掃興且熟店氣氛僵冷使熱忱略降、情緒明顯受壓，迫使對方停拍讓掌控明顯提升。",
+          "stateProfileId": "G023"
+        },
+        "R4": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "撐著改內用並消化同場尷尬大耗精神，不讓鏡頭奪走晚餐節奏讓熱忱微升，熟店氣氛變調使情緒微壓、掌控持平。",
+          "stateProfileId": "G013"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "明確劃定僅限去識別化文字、拒絕影像使用的原則界線。",
+        "R1:teacher:2-4": "下班買熟店晚餐的好心情被路人拍攝與抱怨打斷，愉悅度下降。",
+        "R1:teacher:8-4": "經歷隨手被拍後，對外在陌生場合主動分享交流的意願降低。",
+        "R2:teacher:1-4": "不當場亂喊違法而改查正式法律諮詢入口，貫徹理性守原則作風。",
+        "R2:teacher:2-4": "邊吃冷掉的晚餐邊查預約流程，下班愉悅心情受損。",
+        "R2:teacher:7-4": "原本輕鬆穩定的下班生活節奏因查詢諮詢程序而被打亂。",
+        "R3:teacher:1-4": "在全場注視下堅定要求停止拍攝與自願刪除，原則堅持度大幅提升。",
+        "R3:teacher:2-4": "面對僵持冷場與被指掃興，下班愉悅情緒明顯下降。",
+        "R3:teacher:8-4": "在熟店經歷衝突後，對外主動與人攀談分享轉趨保守。",
+        "R4:teacher:1-4": "重申拒絕被拍作素材，未向鏡頭退讓。",
+        "R4:teacher:2-4": "雖未退場但熟店氣氛已變，下班輕鬆愉悅感仍受損。",
+        "R4:teacher:7-4": "經店家同意改內用吃完晚餐，保住日常固定用餐的生活節奏。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "dd76d68b85e19912bd69c5e3b12eb106ed1d169ad578dda1e7d0f4e1351b5780",
+    "draftSha256": "961a48959facc651b1e5a49cef6ddbbd83105e52e15882e961ac1596611f7d7d",
     "seedAssignmentVersion": 1
   }
 }

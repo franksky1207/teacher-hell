@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,80 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "75bb3fc8c6f93d3054ef8d5e84bc01f789d461acef18b4dd9a60c6e961ad0e6d",
+      "checkedAt": "2026-12-03T00:21:31.355Z",
+      "resultCausality": {
+        "R1": "正常成績資料依期限交付，已另邀同事擇期處理先前排課不滿；同事未當場答應會談時間，對統計方式之質疑仍在。",
+        "R2": "已於小會議室進行有限直接成人對話並制止公開羞辱；雙方未完全釋懷且佔用休息時間，必要資料仍依既有格式按時交付。",
+        "R3": "已婉拒額外專用轉檔重工，維持既有合法資料交付與期限；同事認定教師不配合，雙方關係明顯降溫。",
+        "R4": "已於核實合規後自願完成當次額外欄位格式轉換並交付，未上傳未核可系統亦未保證相容；同事將此視為既有做法落後之證明，後續恐成常態要求。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "正常交表並另約談舊怨耗微幅精神、熱忱持平，對方未當場答應且仍質疑效率使情緒明顯受壓，拆開議題讓掌控略升。",
+          "stateProfileId": "G027"
+        },
+        "R2": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "犧牲休息在小會議室直球對話大耗精神，不願忍受公開羞辱讓熱忱略升，雙方未釋懷使情緒受挫、掌控持平。",
+          "stateProfileId": "G013"
+        },
+        "R3": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "堅持不另做專用轉檔耗微幅精神，承受關係降溫與隔桌冷場壓低熱忱與情緒，守住資安與界線讓掌控略升。",
+          "stateProfileId": "G024"
+        },
+        "R4": {
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "午休重工核對轉檔大耗精神，為完成業務協作讓熱忱略升，情緒暫穩，但開了特例先例讓掌控略降。",
+          "stateProfileId": "G014"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "冷靜將舊排課不滿與成績交付拆開，降低當場怒氣。",
+        "R1:teacher:6-2": "不隨辦公室新系統風向起舞，堅持自有核對節奏。",
+        "R1:teacher_a:2-1": "被直接點出舊怨後收住高聲指責，怒氣略降。",
+        "R1:teacher_a:5-4": "看見教師願另約處理排課舊怨，不滿略降。",
+        "R1:teacher_a:8-2": "臨走仍斜眼質疑紙本統計表，專業疑慮未消反略升。",
+        "R2:teacher:2-1": "不忍在全辦公室被喊懶，直球邀談並壓住火氣直接面對。",
+        "R2:teacher_a:2-1": "在小會議室正面交鋒時臉色漲紅，怒氣略升。",
+        "R2:teacher_a:5-4": "認為教師小題大作，私人不滿略升。",
+        "R2:teacher_a:8-2": "嘴硬別班都能配合，對教師做法質疑仍升。",
+        "R3:teacher:2-1": "壓住情緒冷靜拒絕非必要重工，憤怒感下降。",
+        "R3:teacher:6-2": "明確拒絕跟風未核可新系統，獨立判斷提升。",
+        "R3:teacher_a:2-1": "遭拒後蓋上螢幕冷嘲熱諷，怒氣上升。",
+        "R3:teacher_a:5-4": "認定教師頑固不配合，私人不滿明顯升高。",
+        "R3:teacher_a:8-2": "更確信教師效率落後又推託，專業質疑明顯升高。",
+        "R4:teacher:2-1": "忍著被當成落後者的不甘加班轉檔，內心悶氣略升。",
+        "R4:teacher:6-2": "為順應對方新系統格式而多做一次妥協。",
+        "R4:teacher_a:2-1": "拿到轉檔後如願以償，當場火氣明顯消退。",
+        "R4:teacher_a:6-2": "更深信辦公室流行的新工具確實比手工統計強。",
+        "R4:teacher_a:8-2": "將教師妥協轉檔視為原本流程落後的證明。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +179,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bb7a51a3f3ab4a0f9f9103f9cffae8e32a03d0be0284890e79983b426422c504",
+    "draftSha256": "75bb3fc8c6f93d3054ef8d5e84bc01f789d461acef18b4dd9a60c6e961ad0e6d",
     "seedAssignmentVersion": 1
   }
 }

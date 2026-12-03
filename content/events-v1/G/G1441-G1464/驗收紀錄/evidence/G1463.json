@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,12 +165,73 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "b2c7db1d9c2a71940f3095f30a8b59549b3d83b39c78a88d8ac704e60becc282",
+      "checkedAt": "2026-12-03T00:22:26.683Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師依契約條件送出部分退費申請並留存紀錄，退款尚待平台審核；教師接受可預期金錢折損與中斷挫折，保住晚間睡眠備課節奏。",
+        "R2": "教師關閉同儕進修群與促銷通知一週並記清退費期限，未新增消費或追課；須獨自承受落後焦慮與沉沒感，成功止住衝動再買。",
+        "R3": "教師保留權限但放棄直播，僅在契約範圍看錄影作零散參考；保住日常作息，但多數已付資源閒置且成就期待調降。",
+        "R4": "教師去信詢問能否依約轉較小方案並確認價差權利，尚未獲專員實質回覆；結果未定但成功避免在焦慮中倉促決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          "stateProfileId": "G035",
+          "reason": "保住晚間睡眠與備課節奏(0)、中斷進修計畫自我懷疑(-2)、看著幾千元折損肉痛(-1)、果斷止血衝動消費(+1)。"
+        },
+        "R2": {
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "stateProfileId": "G044",
+          "reason": "暫停追課保住休息(+1)、暫停學習交流與比較(-2)、學費沉沒感與怕落後焦慮(-1)、止住再買但退留未定(0)。"
+        },
+        "R3": {
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "stateProfileId": "G048",
+          "reason": "放棄直播保住作息(+1)、豪華方案縮水成零散參考(-1)、承認系統化突破落空(-1)、多數資源閒置且進度緩慢(-1)。"
+        },
+        "R4": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "stateProfileId": "G024",
+          "reason": "熬夜查條款與發信詢問(-1)、折衷等待消磨興致(-1)、結果未明仍懸著一顆心(-1)、穩住衝動先核實權利(+1)。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "迅速冷靜比對條款並送出退費止血，大幅修正昨晚的衝動消費。",
+        "R1:teacher:2-2": "雖然仍看同儕筆記，但買回喘息時間後焦慮感有所緩解。",
+        "R1:teacher:4-1": "放棄一年進修計畫，短期內對自我能力突破的動力下降。",
+        "R1:teacher:7-3": "扣除已開通行政手續費造成實質幾千元的金錢資源折損。",
+        "R2:teacher:1-2": "靜音群組與促銷推播，切斷比較與限時倒數引發的衝動觸發。",
+        "R2:teacher:2-2": "少看消息後獨自面對沉沒學費，擔心錯過新工具的焦慮微升。",
+        "R2:teacher:4-1": "暫停追課與加購證明自己，對進修成就的投入暫時降溫。",
+        "R3:teacher:1-2": "務實放棄跟不上的直播班級，不再強求一次全包。",
+        "R3:teacher:4-1": "清楚一年內只能消化不到三成，大幅調降原本的突破期待。",
+        "R3:teacher:7-3": "高價豪華方案多數內容確定閒置，等於實質浪費部分已投入資源。",
+        "R4:teacher:1-2": "沒有立刻認賠也沒有衝動硬吞，穩住節奏先釐清契約權利。",
+        "R4:teacher:2-2": "等待專員回覆期間問題仍懸在桌上，不確定感使焦慮略升。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1727979c43606555dd0b066a005ee65a2c8a74dfd5ce505a4f1fba00cad6570e",
+    "draftSha256": "b2c7db1d9c2a71940f3095f30a8b59549b3d83b39c78a88d8ac704e60becc282",
     "seedAssignmentVersion": 1
   }
 }

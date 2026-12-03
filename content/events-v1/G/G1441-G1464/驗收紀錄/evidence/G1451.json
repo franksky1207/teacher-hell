@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,71 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "bf197dd7cdac17875adc8b6e4ebd5bc9c0af0ffda7a09d2c7e3f3b5551104d04",
+      "checkedAt": "2026-12-03T00:22:18.240Z",
+      "resultCausality": {
+        "R1": "已放棄當晚追加熬夜自學並維持正常休息與明日工作準備；高價課程學費損失與學習計畫落空仍存。",
+        "R2": "已向老友提出未來固定短時聯絡之自願約定；未要求任何學費補償，對方對時間設限略顯客氣疏離，錯過課程仍無法補回。",
+        "R3": "已完成本人已分享合法公開轉職資訊之短索引整理並明確界定不代辦求職；未傳他人私聯絡且不保證就業，自身錯過之進修仍未補足。",
+        "R4": "已承認失落與不甘並查核合法可行、可負擔之未來成人進修條件；尚未完成新課程報名付款，預算須再調整且名額不保證取得，亦未向友人追討損失。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "reason": "回家正常休息不熬夜讓精神微幅回升，錯失高價進修與學費損失使熱忱明顯受挫、情緒略感肉痛遺憾，未補回該堂課內容讓掌控持平。",
+          "stateProfileId": "G044"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "傳訊與老友約好未來固定短時聯絡耗微幅精神，學費損失與對方略顯客氣設限使熱忱與情緒略降，守住往後下班時間不被臨時長談拖走讓掌控上升。",
+          "stateProfileId": "G024"
+        },
+        "R3": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "回家後另花二十分鐘整理公開轉職資訊短索引耗較多精神，熱忱持平，自己錯過的課堂依然空白使情緒略低，明確劃出不再逐一代辦的界線讓掌控上升。",
+          "stateProfileId": "G009"
+        },
+        "R4": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "回家後逐條查核下個月可行成人進修條件與課表大耗精神，正視自己仍想成長的渴望讓熱忱回升，算著額外支出與遺憾使情緒略降，名額尚未確定讓掌控持平。",
+          "stateProfileId": "G013"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "陪伴失業老友走出低潮後平和收尾，維持對友人的溫暖同理。",
+        "R1:teacher:4-1": "選擇放棄當晚追趕補課而直接休息，短期自我進修成就推進受挫。",
+        "R2:teacher:1-3": "在維持友誼關懷的前提下，溫和向老友提出未來短時聯絡方式。",
+        "R2:teacher:4-1": "錯過高價進修工作坊且未在當晚補回，成長期待落空。",
+        "R2:teacher:8-4": "主動清楚傳達自己平日作息與未來聯絡節奏的資訊界線。",
+        "R3:teacher:1-3": "體恤剛遭裁員的老友不易消化零散對話，主動幫忙整理公開資源。",
+        "R3:teacher:4-1": "私人時間再次用來整理他人求職索引，自身學習進度依舊未補。",
+        "R3:teacher:8-4": "將已分享的合法公開轉職入口系統化整理成短索引，資訊傳達主動性顯著提升。",
+        "R4:teacher:4-1": "不甘心進修計畫落空，立刻著手查核並規劃下一場可行成人課程，成就動機大幅回升。",
+        "R4:teacher:7-3": "面對舊學費損失與新課程預算考量，須縮減其他私人消費，生活資源餘裕略緊。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +169,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "14a376fc46e661733c74df25ee9441b4555780ef33b224df466902337f0a1cd5",
+    "draftSha256": "bf197dd7cdac17875adc8b6e4ebd5bc9c0af0ffda7a09d2c7e3f3b5551104d04",
     "seedAssignmentVersion": 1
   }
 }

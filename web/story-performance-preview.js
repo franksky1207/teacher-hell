@@ -27,7 +27,7 @@ export async function loadStoryIndex(base){
  return index.stories.map(item=>({...item,sourceCommit:index.sourceCommit,sourceBranch:index.sourceBranch}));
 }
 
-export async function loadStoryPreview(base,summary){
+export async function loadStoryPreview(base,summary,trigger=null){
  if(!validId(summary.storyId))throw Error('故事編號不符');
  // Pages may serve the new index before a detail (or vice versa).
  // Retry by re-reading the *whole version pair*; never silently show an old R.
@@ -45,14 +45,14 @@ export async function loadStoryPreview(base,summary){
  const expectedResults=expectedResultIds(detail);
  if(detail?.storyId!==summary.storyId||typeof detail.opening!=='string'||
   !hasIds(detail.options,[...'ABCD'])||!hasIds(detail.results,expectedResults))throw Error('這篇故事的開場、四個選項或'+(expectedResults.length===4?'四':'八')+'種結果不完整');
- return preparePreview(detail);
+ return preparePreview(detail,trigger);
 }
 
 export function loadAvgDemo(){return preparePreview(AVG_DEMO_DETAIL);}
 
-function preparePreview(detail){
+export function preparePreview(detail,trigger=null){
  const preview={detail,...compileStoryPreview(detail)};
- return {...preview,sample:sampleWorld(preview)};
+ return {...preview,sample:sampleWorld(preview,trigger)};
 }
 
 async function readJson(url){
@@ -65,17 +65,18 @@ async function readJson(url){
  return response.json();
 }
 
-function sampleWorld(preview){
+export function sampleWorld(preview,trigger=null){
  // The published reader has no player or saved cast. Bind declared slots to
  // isolated sample identities, then use the same identity-to-art projection.
  const {detail,slots}=preview;
- const date=detail.quotaDate??null;
+ const date=trigger?.date??detail.quotaDate??null;
  const year=date?Number(date.slice(0,4)):null;
  const semester=Number(detail.topicId?.[1]);
- const grade=Number.isInteger(semester)&&semester>=1&&semester<=6?Math.ceil(semester/2):1;
+ const explicitStartYear=trigger?.startYear??(trigger?.date?2026:null);
+ const grade=trigger?.grade??(Number.isInteger(semester)&&semester>=1&&semester<=6?Math.ceil(semester/2):date&&explicitStartYear?gradeAt(date,explicitStartYear):1);
  const day=date?calendarDay(date,grade,CALENDAR_VERSION):null;
- const startYear=day?year-grade+1-(gradeAt(date,year)===1?0:1):null;
- const slot=day?.slots.find(s=>s.id==='early')??day?.slots[0];
+ const startYear=explicitStartYear??(day?year-grade+1-(gradeAt(date,year)===1?0:1):null);
+ const slot=(trigger?.slotId?day?.slots.find(s=>s.id===trigger.slotId):null)??day?.slots.find(s=>s.id==='early')??day?.slots[0];
  const initial=Array.from({length:40},(_,i)=>'avg-preview-student-'+i);
  const actors=new Map([['teacher','avg-preview-teacher']]);
  const profiles={},people={};

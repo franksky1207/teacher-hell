@@ -45,9 +45,11 @@ test('15-D: six casual outfit cells are not six emotional expression cells',()=>
 });
 test('15-D: calendar controls uniform outfit with no current-time randomization',()=>{
  const a=storyCostume(world('2026-08-03','p2'));
- const b=storyCostume(world('2026-12-03','p2'));
+ const b=storyCostume(world('2026-12-02','p2'));
+ const c=storyCostume(world('2026-12-03','p2'));
  assert.equal(a.wear,'uniform-summer');
  assert.equal(b.wear,'uniform-winter');
+ assert.equal(c.wear,'sports-winter');
  assert.deepEqual(a,storyCostume(world('2026-08-03','p2')));
 });
 test('15-D: formal scene emits outfit and adult silhouette canvas without changing cast labels',()=>{

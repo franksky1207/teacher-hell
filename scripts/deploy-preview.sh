@@ -45,7 +45,13 @@ for music in school conflict serious home playful touching absurd; do
   test -s "$preview_tmp/site/$target_prefix/web/assets/music/$music.ogg"
 done
 test ! -e "$versioned_art"
-sed "s#\\./web/#./assets/$version/web/#g" dist/index.html > "$preview_tmp/site/$target_prefix/index.html"
+full_sha=$(git rev-parse HEAD)
+branch_name=$(git rev-parse --abbrev-ref HEAD)
+published_at=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+sed "s#<meta charset=\"utf-8\">#<meta charset=\"utf-8\"><meta http-equiv=\"Cache-Control\" content=\"no-cache, no-store, must-revalidate\"><meta http-equiv=\"Pragma\" content=\"no-cache\"><meta http-equiv=\"Expires\" content=\"0\"><meta name=\"preview-version\" content=\"$version\"><meta name=\"preview-target\" content=\"$target_prefix\">#;s#\\./web/#./assets/$version/web/#g" dist/index.html > "$preview_tmp/site/$target_prefix/index.html"
+printf '{"previewVersion":"%s","sourceCommit":"%s","sourceBranch":"%s","publishedAt":"%s","targetPrefix":"%s"}\n' \
+  "$version" "$full_sha" "$branch_name" "$published_at" "$target_prefix" > "$preview_tmp/site/$target_prefix/preview-release.json"
+test -s "$preview_tmp/site/$target_prefix/preview-release.json"
 test -f "$preview_tmp/site/$target_prefix/assets/$version/web/game.js"
 test -f "$preview_tmp/site/$target_prefix/assets/$version/web/notebook-view.js"
 test -f "$preview_tmp/site/$target_prefix/assets/$version/src/runtime/views.js"

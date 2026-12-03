@@ -19,6 +19,10 @@ import {
   storyPreviewProjection,
   renderStoryPerformancePreview,
   adjacentAvgResultId,
+  currentPreviewAppVersion,
+  isIsolatedBatchPreview,
+  detectPreviewUpdate,
+  classifyPreviewLoadError,
 } from '../web/story-performance-preview.js';
 import { validateReaderIndex, validateReaderDetail } from '../story-reader/reader-core.js';
 
@@ -497,4 +501,54 @@ test('Isolated Batch 1 preview export includes validated Batch 1 G stories witho
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
+});
+
+test('Isolated preview version detection, error classification, and update banner', async () => {
+  assert.equal(currentPreviewAppVersion('https://example.test/g1752-batch1-test/preview/assets/e274cb26f066/web/game.js', null), 'e274cb26f066');
+  assert.equal(isIsolatedBatchPreview('https://franksky1207.github.io/teacher-hell/g1752-batch1-test/preview/'), true);
+  assert.equal(isIsolatedBatchPreview('https://franksky1207.github.io/teacher-hell/preview/'), false);
+  assert.equal(isIsolatedBatchPreview('http://127.0.0.1:4173/preview/', { previewMode: 'unofficial-g1752-batch1-test' }), true);
+
+  assert.equal(
+    detectPreviewUpdate({
+      appVersion: 'e274cb26f066',
+      publishedPreview: { previewVersion: 'e274cb26f066', sourceCommit: 'a'.repeat(40) },
+      storyRelease: { sourceCommit: 'a'.repeat(40) },
+      loadedSourceCommit: 'a'.repeat(40),
+    }),
+    null,
+  );
+  const appUpd = detectPreviewUpdate({
+    appVersion: '43b4051cd95f',
+    publishedPreview: { previewVersion: 'e274cb26f066', sourceCommit: 'b'.repeat(40) },
+  });
+  assert.equal(appUpd?.reason, 'app');
+  assert.equal(appUpd?.previewVersion, 'e274cb26f066');
+
+  const storyUpd = detectPreviewUpdate({
+    appVersion: 'e274cb26f066',
+    publishedPreview: { previewVersion: 'e274cb26f066', sourceCommit: 'b'.repeat(40) },
+    storyRelease: { sourceCommit: 'b'.repeat(40) },
+    loadedSourceCommit: 'a'.repeat(40),
+  });
+  assert.equal(storyUpd?.reason, 'stories');
+
+  assert.match(classifyPreviewLoadError(new Error('Failed to fetch'), { isolated: true }), /^第一大批測試故事載入失敗：網路連線暫時失敗/);
+  assert.match(classifyPreviewLoadError(new Error('故事索引格式不符'), { isolated: true }), /^第一大批測試故事載入失敗：故事索引格式不正確/);
+  assert.match(classifyPreviewLoadError(new Error('故事版本仍未同步'), { isolated: true }), /^第一大批測試故事載入失敗：故事索引與單篇故事版本不一致/);
+  assert.match(classifyPreviewLoadError(new Error('any'), { isolated: true, updateAvailable: true }), /偵測到新版 AVG 預覽/);
+  assert.match(classifyPreviewLoadError(new Error('Failed to fetch'), { isolated: false }), /^正式故事清單載入失敗：/);
+
+  const rendered = renderStoryPerformancePreview({
+    preview: null,
+    updateAvailable: appUpd,
+    loading: false,
+    error: '',
+    indexError: '',
+  });
+  assert.match(rendered.html, /偵測到新版 AVG 預覽/);
+  assert.match(rendered.html, /data-action="avg-load-latest"/);
+
+  const gameSrc = await readFile('web/game.js', 'utf8');
+  assert.match(gameSrc, /if\(avgPreview\.isolated\|\|!localPreview\)throw error;/);
 });

@@ -238,12 +238,79 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生當日依約離開，隔日午休完成十五分鐘優先談話；教師承認失言，仍有未談完議題。",
+        "R2": "導師陪學生與同桌至校門口簡短安撫；私人長談尚未進行，已告知另約正式時段。",
+        "R3": "教師完成走廊短談並放行學生；排程誤會釐清，失言與私密議題仍未完整處理。",
+        "R4": "學生寫下核心疑問並當日離去，教師翌晨完成書面回覆與失言說明；個別面談待自願另約。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師額外安排談話耗神，學生願意理解排程使投入增加；舊傷仍需處理。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師額外陪行耗神，學生願再聯繫帶來投入；未完成的私密對話仍需安排。"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師調整溝通方式耗神，守住走廊公開環境的界線，但核心委屈未解。"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "教師為書面回應與後續界線耗神，學生焦慮下降但私下談話尚未完成。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "教師主動承認排程疏忽並完成隔日個別對話，社交主動性增加。",
+        "R1:student_a:2-2": "學生實際獲得優先傾聽，對被排除的焦慮下降。",
+        "R1:student_a:5-4": "教師直接承認『太黏』失言，學生原有不滿減少。",
+        "R1:student_a:10-2": "學生願按約另談而不追催延長，督促下降。",
+        "R1:student_a:6-3": "學生主動出席並說出被拒絕的擔憂，互動增加。",
+        "R2:teacher:6-3": "教師主動陪行並澄清排程與界線，交流主動性提高。",
+        "R2:student_a:2-2": "學生確知並非被排除，也守住同行約定，焦慮減輕。",
+        "R2:student_a:5-4": "教師在合宜範圍承認失言，原有不滿下降。",
+        "R2:student_a:10-2": "學生接受長談另約，不再要求立即談完，進度催促減少。",
+        "R2:student_a:6-3": "學生主動說明焦慮並表示未來願意再約，互動增加。",
+        "R3:teacher:6-3": "教師主動陪行並詢問是否需要另約，增加人際互動。",
+        "R3:student_a:2-2": "學生確認最後排程並非被排斥，焦慮減輕。",
+        "R3:student_a:10-2": "學生同意自行決定另約而不追催，督促下降。",
+        "R3:student_a:6-3": "學生願短談及提出之後再安排的可能，社交主動性增加。",
+        "R4:teacher:6-3": "教師主動撰寫回覆並開放自願面談，互動主動性增加。",
+        "R4:student_a:2-2": "學生得到明確願意傾聽的答覆，害怕被排除的焦慮減輕。",
+        "R4:student_a:5-4": "教師承認先前玩笑不妥，學生不滿略降。",
+        "R4:student_a:10-2": "學生不再追催當日加談，接受後續自行預約。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +323,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f0df1dd429ed0c497f5f489ca8334c65d6f075d5badfd4fdf16b4e0e7005f43e",
+    "draftSha256": "a1dfb4b87e5a802250fc084afafa76b0848a288205a8c00ad4ff09a2cb7f41c4",
     "seedAssignmentVersion": 1
   }
 }

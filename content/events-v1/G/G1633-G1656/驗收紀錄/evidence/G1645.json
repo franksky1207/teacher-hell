@@ -15,7 +15,7 @@
     "G01",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,81 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "作廢所有勾選並召集組員逐人清點，發現缺頁、重新標示，尚未完成交件。",
+        "R2": "讓已完成頁排版，兩頁待補明確紅字留白且保留補件義務。",
+        "R3": "全班同一截止，已完成先記錄，缺頁仍待在課內追補，不私下延期。",
+        "R4": "劃除不實勾選，學生向組員坦承未完並改每人短句進度，重整分工。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "召回組員盤點耗神，堅持規範有教學投入，現場催件使情緒不穩，進度僅持平。"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "reason": "教師雖有把握區分完成與待補，但仍因留白、組員催促付出時間與心力。"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "reason": "守住全班相同截止期限提高掌控，但班內補件催促與無法如期完成造成明顯熱忱及情緒消耗。"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "reason": "當場修正誤導勾選、處理組員不滿耗神，誠實溝通後稍感釋懷，完成進度仍受限。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "綠勾誤導曝光後，學生重新查證論壇符號和真實完成度。",
+        "R1:student_a:9-1": "學生重新認同老師要求逐人確認的規範。",
+        "R1:student_a:11-1": "學生須協助補上已被誤認完成的缺漏內容，負荷增加。",
+        "R1:student_a:12-1": "錯誤勾選已作廢，要求更改進度程序的迫切性下降。",
+        "R1:teacher:11-1": "教師須額外召集組員逐項盤點。",
+        "R2:student_a:8-3": "學生由錯認打勾轉為辨識哪些頁面真正已完成。",
+        "R2:student_a:9-1": "學生認同已完成和待補須清楚區別的交件規則。",
+        "R2:student_a:11-1": "未完成的兩頁須自己追補，任務負荷增加。",
+        "R2:student_a:12-1": "在留白與補件上繼續要求調整進度呈現方法。",
+        "R2:teacher:11-1": "導師必須協調組長支援及補件追蹤。",
+        "R3:student_a:8-3": "學生實際把圖示改成誠實進度，修正資訊判讀。",
+        "R3:student_a:9-1": "全班同截止規則得到再次確認，學生願意遵守。",
+        "R3:student_a:11-1": "課內壓力與未完成兩頁工作造成負荷增加。",
+        "R3:student_a:12-1": "單組額外延期要求未被採納，暫時收回程序改動訴求。",
+        "R3:teacher:11-1": "教師協調統一截止與缺件追蹤，增加工作負荷。",
+        "R4:student_a:8-3": "學生把論壇勾選改成可以追問的文字，資訊判讀改善。",
+        "R4:student_a:9-1": "學生逐人確認而重新接受導師的交件規範。",
+        "R4:student_a:11-1": "同伴願意幫忙查一筆資料，學生自身立即查找工作稍減，但正文責任仍在。",
+        "R4:student_a:12-1": "採用短句確認方式後不再要求額外改程序。",
+        "R4:teacher:11-1": "教師陪同釐清誤導並協調學生當面說明進度，工作量增加。"
+      }
     },
     "stage3": {
       "status": "not_started",

@@ -16,7 +16,7 @@
     "G03",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,81 @@
       "reviewer": "ChatGPT／第十三輪定向修正及語意核讀；非原CLI獨立驗證"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "334236a5b492bc8d2e713bd6a7b14866b4d758b130ed4efa09863bb66a909d09",
+      "checkedAt": "2026-12-03T01:54:44.996Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "正式幹部表決照紙本程序完成，教師執行A帶全班討論好玩與可信的差異；全班停止起鬨跟風，製作者作品未獲採用而略顯失落。",
+        "R2": "正式議案照合法程序完成，教師執行B以自備紙本假票帶領自願重投模擬；學生直觀體驗防重投難處，教師額外投入材料與時間。",
+        "R3": "正式表決照紙本完成，教師執行C向行政窗口查詢合規數位工具確認暫無現成系統；學生改革期待落空，全班換系統風潮退燒。",
+        "R4": "正式議案照紙本完成，教師執行D現場檢核私人網站無法完全離線且不傳資料，依約取消網頁操作並改為口頭分享構想。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "花班會時間壓下全班起鬨耗費精神與情緒，但守住程序與隱私界線。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "準備與帶領假票模擬耗盡精神，但成功把公信力討論轉為有熱度的體驗。"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "跑行政窗口查證卻無現成工具令人無奈，但穩住正式表決程序。"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "reason": "現場逐項檢核技術離線條件費神，雖取消示範但完全守住資料治理底線。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-4": "從班級討論中理解公信力與資料安全邊界的新情境要求。",
+        "R1:student_a:6-1": "全班不再一面倒跟風起鬨，其在同儕間的推波助瀾減弱。",
+        "R1:student_a:9-3": "私人作品未獲班會採用而略感挫折，投入熱度微降。",
+        "R1:teacher:3-4": "迅速把失控的班會氣氛轉化為民主與個資邊界討論。",
+        "R1:teacher:6-1": "在班上穩住不跟風與保障少數人隱私的主導力。",
+        "R2:student_a:3-4": "透過假票灌票模擬體驗到防重投與匿名驗證的實務難題。",
+        "R2:student_a:6-1": "在自願模擬活動中仍能帶動同學參與互動與討論。",
+        "R2:student_a:9-3": "雖未啟用私站，仍積極參與班會後的程序實驗。",
+        "R2:teacher:6-1": "親自設計並帶動替代活動，而非僅扮演掃興的禁止者。",
+        "R2:teacher:7-3": "額外耗用個人紙張印製與備課時間資源。",
+        "R2:teacher:9-3": "更投入班務民主實驗的設計與現場帶領。",
+        "R3:student_a:6-1": "得知校方暫無系統且私站不保證入選，原本帶頭換系統的風潮退燒。",
+        "R3:student_a:9-3": "因行政窗口暫無現成工具而對改革提案的投入期待微降。",
+        "R3:teacher:3-4": "釐清校內現有合規數位表決資源的實際限制與邊界。",
+        "R3:teacher:7-3": "額外跑行政處室查詢耗用可調度時間資源。",
+        "R4:student_a:3-4": "現場測試發現線上連線依賴，具體學會離線與不傳資料檢核條件。",
+        "R4:student_a:6-1": "網頁操作依約取消後同學雖嘆氣仍接受原則，跟風推力回落。",
+        "R4:student_a:9-3": "接受規則限制後仍表示願改寫純本機版，保留班務參與意願。",
+        "R4:teacher:3-4": "落實先驗證離線不傳資料再決定是否展示的技術判斷。",
+        "R4:teacher:6-1": "在同學嘆氣聲中仍穩住不破例操作未過檢網站的班級秩序。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +254,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "901991c534f82219f26eda29d43d524a219cacebba219eff56ee3f7d173c2eb5",
+    "draftSha256": "334236a5b492bc8d2e713bd6a7b14866b4d758b130ed4efa09863bb66a909d09",
     "seedAssignmentVersion": 1
   }
 }

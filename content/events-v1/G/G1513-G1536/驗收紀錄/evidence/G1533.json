@@ -15,7 +15,7 @@
     "G02",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,81 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "8473b6241db0bcefd5519099f33b04413d2eeb4ec1f5bcff50b50240e12c109d",
+      "checkedAt": "2026-12-03T01:54:44.996Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "學生已完成健康評估與減負，教師執行A承認因被肯定而省力並親自接手完成一項學生原自願攬下的佈告欄整理；學生減負、教師多工時。",
+        "R2": "學生停止過量工作並接受健康評估與休養，教師執行B不預立非必要復任計畫；學生負荷下降但短期內因空下來而仍感不安。",
+        "R3": "學生當下全面停止雜務並接受健康照護，教師執行C約定日後若身體允許再縮至單一有限角色；學生負荷減輕但仍擔憂被降級。",
+        "R4": "學生已完成健康評估與減負，教師執行D於班會公開自願認領並將無人接手的非必要工作當場劃掉；學生壓力緩解而班務規模縮減。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "reason": "額外留校釘佈告欄耗費精神與體力，但主動承擔且不讓學生繼續硬撐。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "守住不急著預排復任的界線，但面對學生離開前仍頻頻回頭感到沉重。"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "花心神拆解減量不是降級的焦慮，但把當下減負與後續界線談清楚。"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "面對班會冷場並果斷縮小班務消耗心力，但真正替學生卸下開天窗的恐懼。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "見導師親自接手且語氣溫和，擔心讓老師失望的焦慮略降。",
+        "R1:student_a:8-1": "感受到導師不把他的付出當理所當然，對導師專業與為人更添敬佩。",
+        "R1:student_a:11-1": "實際卸下一項原本自行攬下的非必要佈告欄整理負荷。",
+        "R1:teacher:2-2": "親手接回雜務後，卸下心裡因學生過度硬撐而產生的不安。",
+        "R1:teacher:11-1": "額外留校親自完成佈告欄整理，任務負荷增加。",
+        "R2:student_a:2-2": "驟然沒有具體班務可抓，短期內對失去存在感更焦慮。",
+        "R2:student_a:9-3": "配合休養暫時退出額外班務參與。",
+        "R2:student_a:11-1": "當下停止過量雜務，實際任務負荷下降。",
+        "R2:teacher:2-2": "看見學生放手後仍不安追問，替其身心狀態多掛一份心。",
+        "R2:teacher:9-3": "暫時減少班級額外雜務的推動力度。",
+        "R3:student_a:2-2": "擔心日後只接一件小事等於被降級，認可焦慮仍在。",
+        "R3:student_a:8-1": "肯定導師沒有敷衍撤換，仍認真與他約定後續界線。",
+        "R3:student_a:11-1": "當下已全面暫停額外雜務並休養，任務負荷減輕。",
+        "R3:teacher:9-3": "著手重整班務分工與後續合理自願參與範圍。",
+        "R3:teacher:11-1": "多出後續追蹤休養適應與重訂角色範圍的協調負荷。",
+        "R4:student_a:2-2": "親眼見導師直接劃掉無人認領的工作，不必再怕班上開天窗。",
+        "R4:student_a:9-3": "個人原本攬下的班務參與量實際大幅縮減。",
+        "R4:student_a:11-1": "過重的班務任務負荷確實解除。",
+        "R4:teacher:2-2": "親手刪減無人認領的非必要工作，不必再擔心學生偷偷硬撐。",
+        "R4:teacher:9-3": "縮減部分非必要班級佈置與活動規模。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +253,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "205ee31984d07c3c322f9dd199c1ea068064b1146a6420f22daeef1b33f13c3c",
+    "draftSha256": "8473b6241db0bcefd5519099f33b04413d2eeb4ec1f5bcff50b50240e12c109d",
     "seedAssignmentVersion": 1
   }
 }

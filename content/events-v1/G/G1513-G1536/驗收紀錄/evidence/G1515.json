@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,72 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b23678c93d6f668c9b7b7c7c95c402e1eaf7ccebf6173578fa5cfc125c09e67e",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A完成並刪修僅限親歷事實的私人草稿且未公開發布；未另花錢但耗去晚間休息時間，修繕爭議仍待處理。",
+        "R2": "教師執行B正式向店家提出私下補救與退費要求並留存對話紀錄；店家僅願折抵下次費用、未同意退費，爭議未解。",
+        "R3": "教師執行C確認無急迫安全風險並保留證據與法定期限後即行休息；未發文也未聯繫店家，爭議與損失維持未解。",
+        "R4": "教師執行D取得合格業者的書面補救報價作為參考，但尚未正式委託施工或支付新費用；原先修繕爭議仍待決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "熬夜整理並刪修草稿到近十一點耗費精神且餘氣未消，但忍住不亂發文拿回掌控感。"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "下班後與客服交涉卻遭折價券敷衍使精神、熱忱與情緒俱損，但留住證據並設三日底線保有高掌控。"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "reason": "及時關掉頁面去睡覺保住隔天精神，但爭議懸而未決使熱忱、情緒與掌控微降。"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "晚間拍照詢價耗費精神且看見價差更覺氣悶，但取得客觀行情準備後續應對使熱忱微升。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "透過書寫與刪修把當下想立刻開罵的怒氣降下來。",
+        "R1:teacher:8-4": "忍住立刻對地方社團公開發文的傳播衝動。",
+        "R1:teacher:11-1": "下班後還花大段私人時間整理證據與草稿，主觀負荷增加。",
+        "R2:teacher:2-1": "收到店家敷衍折價券回覆後，被壓住的火氣反而更悶更煩。",
+        "R2:teacher:8-4": "暫停在公開社團發文提醒他人，改採私下協商。",
+        "R2:teacher:11-1": "下班晚間仍得整理照片與跟店家往返交涉，增添事務負荷。",
+        "R3:teacher:2-1": "暫時抽離螢幕與文字戰場，當下激動情緒略微降溫。",
+        "R3:teacher:8-4": "完全擱置公開發文或對外提醒的打算。",
+        "R3:teacher:11-1": "果斷把非急迫爭議移出今晚待辦，減少當晚多餘的負荷。",
+        "R4:teacher:8-4": "把心力轉向私下詢價比較，沒有急著在社團公開發文。",
+        "R4:teacher:11-1": "晚間額外花時間拍照詢價與比對工項，負荷上升。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +170,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4887747145d0f5b77ee10fd51fb1aa687c3907c8ae6d01bcb3330b8618c2be47",
+    "draftSha256": "b23678c93d6f668c9b7b7c7c95c402e1eaf7ccebf6173578fa5cfc125c09e67e",
     "seedAssignmentVersion": 1
   }
 }

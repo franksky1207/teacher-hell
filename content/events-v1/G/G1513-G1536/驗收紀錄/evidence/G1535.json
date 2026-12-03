@@ -15,7 +15,7 @@
     "G03",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,79 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "3bdd8410418f11f9bc1655f4e8ac1337c0c1791e11ef7ca7ff11219f85bc6fde",
+      "checkedAt": "2026-12-03T01:54:44.996Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "假吵架傳聞已完成必要更正且未揭露家境，教師執行A額外陪練不談家境的簡短拒絕句；學生實際向好友說出拒絕且未再編新故事。",
+        "R2": "教師執行B完成必要事實更正與支持並止住謠言續傳，未額外加碼人際訓練；學生回歸正常節奏但未來遇追問仍有衝動亂編風險。",
+        "R3": "教師執行C完成謠言更正並提供合規助學資源公開簡章，未強迫申請或揭露家境；學生強烈排斥被貼上求助標籤，暫未提出申請。",
+        "R4": "必要謠言更正完成，教師執行D於不刺探家計前提下陪學生自願盤點日常支出與可負擔邀約次數；學生正視負擔界線並減少編藉口衝動。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "額外留十分鐘陪練消耗精神與情緒，但成功幫學生立住拒絕句界線。"
+        },
+        "R2": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "reason": "省下額外訓練的時間精力，但對學生未來仍可能嘴快留有一絲隱憂。"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "印簡章提供資源卻碰上學生強烈排斥令人無奈，但尊重本人意願。"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "多留空檔陪算花費耗費精神，但師生在體面與現實間找到喘息空間。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學會先用預備好的短句應對，降低被追問時脫口亂編的衝動。",
+        "R1:student_a:6-4": "雖仍緊張臉紅，願意在不過度暴露的前提下正面說出拒絕。",
+        "R1:student_a:8-4": "平常愛分享近況的習慣開始學著適度留白。",
+        "R1:teacher:1-2": "在學生急著找藉口圓場時保持冷靜陪練，不急躁代答。",
+        "R1:teacher:6-4": "陪伴學生直接練習面對同儕詢問，而非一味替他擋掉。",
+        "R2:student_a:1-2": "未經額外演練，面對下次突發追問的衝動反應風險仍在。",
+        "R2:student_a:8-4": "經導師及時止住謠言後，暫時收斂繼續向外編說故事的傾向。",
+        "R2:teacher:1-2": "克制住想加碼說教或全面改造學生的衝動。",
+        "R2:teacher:6-4": "選擇點到為止，避免把尷尬約談拉得太長。",
+        "R3:student_a:6-4": "被問及補助後更怕在同儕間顯露窘迫，迴避社交關注的傾向升高。",
+        "R3:student_a:7-2": "正面對上家裡開銷吃緊與不想讓同學知道的現實拉扯。",
+        "R3:teacher:6-4": "仍願意在敏感經濟議題上主動提出資源選項，不因怕尷尬而迴避。",
+        "R3:teacher:8-4": "主動查詢並提供學校合規助學資源的公開簡章資訊。",
+        "R4:student_a:1-2": "事先算清楚可承擔的次數，減少臨時被約時亂扯理由的衝動。",
+        "R4:student_a:6-4": "在安全不刺探家計的環境下，願意承認想去卻負擔不起的實情。",
+        "R4:student_a:7-2": "釐清日常開銷界線後，因人際硬撐帶來的生活壓力略減。",
+        "R4:teacher:6-4": "主動碰觸金錢與面子的敏感界線，不閃躲學生難堪。",
+        "R4:teacher:8-4": "引導出不揭露家庭隱私卻實質可行的溝通與盤點方式。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +251,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "00578fed4e692e4129132ee330b1e775b5c7e9f5aba938f22d9ee0ae190d3f6c",
+    "draftSha256": "3bdd8410418f11f9bc1655f4e8ac1337c0c1791e11ef7ca7ff11219f85bc6fde",
     "seedAssignmentVersion": 1
   }
 }

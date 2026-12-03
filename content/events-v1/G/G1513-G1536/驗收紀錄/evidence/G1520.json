@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "344cec163fb83abf2d4acaae488b92d34eb5472be6e054aaab44d7e2c5d6657a",
+      "checkedAt": "2026-12-03T01:54:27.756Z",
+      "resultCausality": {
+        "R1": "已完成有限自願私下對話，學生說出被臨時調組的感受並提及曾向家長反映；分組維持原案未變動，師生疏離尚未解除。",
+        "R2": "已提出自願親師生交流但遭學生當場婉拒，未強制約談；導師額外傳訊向家長如實說明情況，學生對導師戒心升高。",
+        "R3": "教師已當面承擔未先徵詢之溝通疏失且未強求學生立刻和好；學生僅簡短回應「嗯」並維持低調距離，但刻意迴避動作減少。",
+        "R4": "已完成正常作業肯定與班務交接提醒，未觸碰冷戰原因；學生持續維持高水準班務執行，但對導師的疏離與潛在怨氣仍未處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "走廊邀談被冷淡對待消耗較多精神，未破冰熱忱持平，得知已回家抱怨且依舊戴回耳機使情緒微挫，不強求認同並守住對話界線讓掌控提升。",
+          "stateProfileId": "G009"
+        },
+        "R2": {
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "reason": "被學生誤會藉家長施壓並得放學前緊急發訊說明大耗精神，主動補救親師誤解使熱忱微升，被當面嗆拒談讓情緒受挫，及時發訊穩住溝通讓掌控提升。",
+          "stateProfileId": "G012"
+        },
+        "R3": {
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "放下賭氣當面承認疏失耗微幅精神，主動承擔溝通責任使熱忱微升，只換來一聲嗯與安靜距離讓情緒微落，無法掌握何時真正破冰使掌控略降。",
+          "stateProfileId": "G030"
+        },
+        "R4": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "刻意壓著不問冷戰只談公事耗微幅精神，面對冷牆消磨熱忱，潛在怨氣未解使情緒微悶，穩住班務交接與評量公平讓掌控提升。",
+          "stateProfileId": "G024"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "實際承受學生冷淡回應並調整溝通姿態，累積處理師生冷戰的應對經驗。",
+        "R1:student_a:5-4": "獲得不強迫認同的表達出口，壓抑的不滿情緒略微釋放。",
+        "R1:student_a:9-3": "在區分情緒與班務後，仍維持穩定的新組班務參與。",
+        "R2:teacher:9-3": "在學生拒絕約談後仍主動向家長補充說明分組與表現，維持班務親師溝通。",
+        "R2:student_a:5-4": "誤以為導師想藉家長施壓，對導師的不滿反彈上升。",
+        "R2:student_a:7-1": "確認自己在家已先說明且敢當面拒絕約談，家庭後盾感更明顯。",
+        "R3:teacher:3-4": "放下冷戰輸贏並當面承擔溝通疏失，應對人際僵局能力提升。",
+        "R3:student_a:5-4": "導師不帶交換條件的坦承疏失，明顯緩和心中的怨氣。",
+        "R3:student_a:3-4": "情緒略微緩和後，更平穩地適應新組日常互動節奏。",
+        "R4:teacher:9-3": "在關係緊繃下仍維持對學生班務成果的公平肯定與正常交接。",
+        "R4:student_a:9-3": "在公事公辦的互動下持續穩定投入新組班務。",
+        "R4:student_a:5-4": "見導師完全不問調組委屈只談公事，不被理解的不滿微幅累積。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5aef8c40045347a73ab5db0da8240d60ddcade52173142d8654a55200dd3c6d8",
+    "draftSha256": "344cec163fb83abf2d4acaae488b92d34eb5472be6e054aaab44d7e2c5d6657a",
     "seedAssignmentVersion": 1
   }
 }

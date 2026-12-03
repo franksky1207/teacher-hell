@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,78 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "4882681085c5cc9e9f1d4312323ca35b7f89024f57f5154a2f5a66431b728d44",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A婉拒跨科活動並交回科任於正課依規改寫；科任收起笑意但接受界線，自行承擔今晚重寫負荷。",
+        "R2": "教師執行B陪科任盤點四班批改負荷，協議縮減為兩組改寫例句並延至下週；科任減輕本週壓力，教師多花課間協調負荷。",
+        "R3": "教師執行C建議本週改用既有通用示範、原錯法留私下回饋；科任雖覺可惜但同意最保險且省下重編負荷。",
+        "R4": "教師執行D提供本人可合法公開的笨拙舊稿給科任參考；科任大笑減壓但尚未決定是否採納，教師多出翻找整理負荷。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "婉拒熱心同事並看著他掃興有些過意不去，但守住班務時間與學生隱私維持掌控。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "課間沒休息幫忙盤點進度耗神且同感批改沉重，但關心同事過勞使熱忱上升。"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "reason": "為守住隱私與負荷放棄最貼近學生的教材對照使熱忱受挫，但確認安全可行維持掌控。"
+        },
+        "R4": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "reason": "翻找舊稿耗神且把糗稿交出去不知是否採納讓掌控下降，但兩人一起自嘲大笑緩和情緒。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-4": "原本興沖沖想一起玩的對照活動被婉拒，愉悅感下降。",
+        "R1:teacher_a:10-3": "接受導師界線，願意配合把教材拉回自己正課依規定改寫處理。",
+        "R1:teacher_a:11-1": "少了導師協作且須自己抽空重寫去識別句子，工作負荷增加。",
+        "R1:teacher:3-1": "清楚而禮貌地表達拒絕額外活動並守住去識別原則。",
+        "R2:teacher_a:2-4": "面對還沒改完的現實進度收起興頭，愉悅感略降。",
+        "R2:teacher_a:10-3": "願意依自身負荷調整原計畫，縮減並延後為下週兩組改寫例句。",
+        "R2:teacher_a:11-1": "透過減量延後調整，避免了本週被額外大份教材壓垮。",
+        "R2:teacher:3-1": "有效引導同事盤點實際負荷並達成減量共識。",
+        "R2:teacher:11-1": "課間多花時間陪同事梳理進度，自身暫時多了協調負荷。",
+        "R3:teacher_a:2-4": "沒能讓全班看到這組絕妙誤答對照，興致略減。",
+        "R3:teacher_a:10-3": "採納折衷建議，保留原錯法作私下個別回饋並改用通用示範。",
+        "R3:teacher_a:11-1": "不必趕著重寫整張新練習卷，省下額外編寫負荷。",
+        "R3:teacher:3-1": "提出兼顧隱私與可行性的教學替代方案並說服同事接受。",
+        "R4:teacher_a:2-4": "聽到導師願意自嘲提供舊稿當反例，笑意大開、心情明顯愉悅。",
+        "R4:teacher_a:3-1": "順著導師提案清楚討論例句與評分規準的銜接。",
+        "R4:teacher:2-4": "與同事一起自嘲大笑，緩和了辦公室的疲勞氣氛。",
+        "R4:teacher:11-1": "課間額外花時間翻找並整理自己的舊稿寄出，任務負荷微增。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cac70dc8a083d98b947a69f5c0e91b5266660ad88dedc6727acd8fae3be22385",
+    "draftSha256": "4882681085c5cc9e9f1d4312323ca35b7f89024f57f5154a2f5a66431b728d44",
     "seedAssignmentVersion": 1
   }
 }

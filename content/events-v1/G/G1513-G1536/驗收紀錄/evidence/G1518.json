@@ -16,7 +16,7 @@
     "G05",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,74 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "98a1f05811913894859a8fef6b03168b2a2e4d9aa7ff47fb7d54602c7f637332",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A完成不同讀書環境班級討論並保護家境隱私，依規轉交退出申請（尚未核准）；部分跟風生收起退出單，原班務微延後。",
+        "R2": "教師執行B公開表明不以留校人數要求留校並照常受理退出申請；更多觀望生前來領單，教師承擔評價壓力但與該生維持尊重。",
+        "R3": "教師執行C完成五分鐘界線討論且未要求學生改口或留校；學生減少誇大說詞掩飾家境的壓力，退出申請仍待核准。",
+        "R4": "教師執行D辦理自願學習需求比較活動且未增設退出門檻，已送出退出申請待核准；教師增加整理工作，部分跟風生顯露敷衍。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "守住學生隱私且穩住部分跟風生使熱忱微升，但擠掉原班務進度待補使精神、情緒與時間掌控微降。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "坦誠卸下留校人數面子保有熱忱，但面對領單人數增加與評價壓力消耗精神與情緒。"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "擠出休息課間談界線且顧及學生壓力消耗精神與情緒，明確不勸留並守住界線保有掌控。"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "reason": "晚上須額外整理全班需求表消耗精神，面對少數敷衍填寫使熱忱微降，掌握全班真實需求保有掌控。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-1": "透過中立且具說服力的班級引導，穩住部分原本跟風動搖的學生。",
+        "R1:student_a:4-3": "自己的時間安排未被拿出來公審，放學自主權獲得尊重。",
+        "R1:student_a:9-1": "感受到導師在制度與尊重間的分寸，對班級規範保持正面認同。",
+        "R2:teacher:4-3": "不再強迫自己維持「人多才好帶」的外部標準，自主選擇坦誠帶班方式。",
+        "R2:teacher:6-1": "主動放棄用導師期望綁住留校人數，對留校風氣的群體號召收斂。",
+        "R2:student_a:4-3": "徹底卸下必須為班級風氣負責的愧疚，更安心執行自己的打工與家務安排。",
+        "R2:student_a:9-1": "看見導師不拿規矩當面子工具，內心更認同導師的帶班原則。",
+        "R3:teacher:4-3": "尊重並支持學生自己決定如何回應同儕，不替他代言。",
+        "R3:student_a:4-3": "在同儕壓力下保住個人隱私與選擇權，自主感提升。",
+        "R3:student_a:6-1": "不再用「留校沒有效率」帶動話風，對跟風同學的群體影響減弱。",
+        "R4:teacher:6-1": "用非強迫的需求比較讓全班看到真實學習條件，引導群體不再盲目跟風。",
+        "R4:student_a:4-3": "清楚寫出自己放學規劃並維持自主選擇。",
+        "R4:student_a:9-1": "在不必交成果證明的前提下認真配合這項班級活動。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2a34374e9e815e76f1d19766a974286f84ebb4309a9629343d80ac1c96560a5c",
+    "draftSha256": "98a1f05811913894859a8fef6b03168b2a2e4d9aa7ff47fb7d54602c7f637332",
     "seedAssignmentVersion": 1
   }
 }

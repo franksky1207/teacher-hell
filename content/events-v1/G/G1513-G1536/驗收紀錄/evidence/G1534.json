@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,76 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "9c67eb03212bc46d6c9688be94157759366ec6607966f7ca82bebff2d2d98a00",
+      "checkedAt": "2026-12-03T01:54:44.996Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "早自習維持安靜晨讀，教師執行A與同事進行無學生資料的成人假情境備課推演；未實測學生反應，同事暫時收回介入早自習的要求。",
+        "R2": "早自習照舊晨讀，教師執行B投入備課空檔與同事進行無鈴成人模擬；未拿模擬保證學生有效，同事認同班規並撤回借早自習的念頭。",
+        "R3": "早自習維持晨讀，教師執行C向校內窗口詢問正式教學交流空間確認近期排滿；同事收起教具且對支持落空略感失落。",
+        "R4": "早自習維持原狀且未搶答，教師執行D協調改由學生課間自願匿名填寫紙上構想回饋；同事見學生多元需求後修正預判並收回試跑要求。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "耗掉半節空堂推演且頂住同事嫌保守的壓力，但穩住安靜晨讀。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "犧牲備課空檔陪試耗費精神且被笑反應慢，但同事關係維持熱度。"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "多跑行政窗口詢問卻排不到近期場地令人無奈，但守住早自習規範。"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "reason": "協調並收整匿名回饋單耗費心力，但讓同事自己看見學生真實需求。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:3-4": "從成人假情境推演中修正原本過度依賴聲光的題組節奏設計。",
+        "R1:teacher_a:9-1": "雖覺得導師偏保守，仍尊重並配合守住晨讀安靜規範。",
+        "R1:teacher_a:12-3": "離席前主動收起按鈴，暫時收回直接介入早自習試跑的要求。",
+        "R1:teacher:3-4": "將同事的新點子轉化為無風險的成人備課推演能力。",
+        "R2:teacher_a:9-1": "見導師用私人空檔回應熱情，更願意遵守晨讀不鳴鈴的規範。",
+        "R2:teacher_a:10-1": "感受到導師的支持態度，對導師決策的認同與體諒上升。",
+        "R2:teacher_a:12-3": "主動收好教具，放下把整套活動直接搬進早自習的念頭。",
+        "R2:teacher:3-4": "親自擔任受試者實作新教學法流程，累積對新教具節奏的適應經驗。",
+        "R3:teacher_a:10-1": "得知近期無空教室且導師未放行早自習，對支持度微感落空。",
+        "R3:teacher_a:12-3": "把按鈴先冰起來，停止試圖介入導師早自習安排。",
+        "R3:teacher:3-4": "熟悉校內教學實驗場地申請與段考前排程限制的實務判斷。",
+        "R4:teacher_a:3-4": "從學生匿名回饋修正「全班都想一大早搶答提神」的預判。",
+        "R4:teacher_a:9-1": "看見學生確實需要安靜晨讀或補眠後，更認同原本班規。",
+        "R4:teacher_a:12-3": "收回直接進早自習試跑的要求，改花時間整理回饋。",
+        "R4:teacher:3-4": "運用低干擾匿名回饋收集真實需求，而不倉促更動班務規範。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3e43a5382a629644a773f0de698d1d89383e1db2ff38248c32b5da12888c4180",
+    "draftSha256": "9c67eb03212bc46d6c9688be94157759366ec6607966f7ca82bebff2d2d98a00",
     "seedAssignmentVersion": 1
   }
 }

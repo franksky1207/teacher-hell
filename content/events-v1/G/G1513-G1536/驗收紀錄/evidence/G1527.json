@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,78 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "192c153fde1e509764355eccf0e33d29b6386c3e90bdbcd188c836297a5490ba",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A請主管釐清當日排程獲准明早交件且守住正課與晤談；同事停止連催但對鬧到主管重排仍心存不滿。",
+        "R2": "教師執行B取得一名非急晤談學生同意改期並與同事對完共題送件；同事解除卡關且不滿緩和，教師疲勞增加並對學生略感食言。",
+        "R3": "教師執行C忍住反擊並押上今晚私人空檔核對且不保證疲勞時硬簽；同事暫停催促但對今晚未拿到件仍不滿，教師休息報銷。",
+        "R4": "教師執行D在合法分工下放棄午休趕核共題；同事短暫協助指點後如期送件，雙方疲勞均進一步累積。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "奔走協調且遲交攤在主管前耗神洩氣、同事臉色僵冷，但守住正課與晤談並取得明確排程。"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "連軸核題耗盡精神且對改期學生有食言悶感，但順利送出共題解除年級卡關。"
+        },
+        "R3": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "reason": "預支今晚私人休息又被連催委屈煩躁，但忍住反擊並守住不草率簽核的專業底線。"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "放棄午休直連下午正課精力嚴重透支且緊繃，但扛下進度守住分工使熱忱微升。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-4": "雖由主管重新排開時程，但對導師遲交到須主管出面調整仍心有不滿。",
+        "R1:teacher_a:10-2": "主管已訂出明早第一節交件順序並分擔封面彙整，暫時停止當面催促。",
+        "R1:teacher:2-3": "向主管釐清排程與承擔遲交檢討額外消耗精神，疲勞度上升。",
+        "R1:teacher:3-3": "因未準時完成共題而須主管介入重排，對自身執行節奏的把握略降。",
+        "R2:teacher_a:2-3": "當日順利對完共題結案，不必再撐著等件或熬夜補核，疲勞略緩。",
+        "R2:teacher_a:5-4": "見導師實際騰出時段坐下來核對送件，先前積累的不滿緩和下來。",
+        "R2:teacher_a:10-2": "共題確認表已對完送出，不再需要催促。",
+        "R2:teacher:2-3": "把原本騰出的課間全投入高強度核題，疲勞感增加。",
+        "R2:teacher:3-3": "妥善協商非急晤談改期並實際完成積壓的共題核對。",
+        "R3:teacher_a:5-4": "聽到不保證疲勞時硬交，覺得今晚仍沒拿到確切交件而心存不滿。",
+        "R3:teacher_a:10-2": "得到導師明確的今晚處理承諾，暫時停止當面連催改等明早結果。",
+        "R3:teacher:2-3": "把今晚原本可休息的私人空檔全押給核題，疲勞度明顯上升。",
+        "R4:teacher_a:2-3": "午休沒休息又多坐十分鐘指點題目，疲勞進一步累積。",
+        "R4:teacher_a:5-4": "見導師立刻放棄午休趕核且沒有推託，不滿情緒消退不少。",
+        "R4:teacher_a:10-2": "共題已於午間對完送出，停止催促。",
+        "R4:teacher:2-3": "放棄午休趕工核對並緊接下午正課，疲勞度大幅上升。",
+        "R4:teacher:3-3": "在合法分工不漏下高效率完成共題核對。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "db30662cc8382ba68ed738bbd31b98395a6cfa2bd64da924852511433d94bc08",
+    "draftSha256": "192c153fde1e509764355eccf0e33d29b6386c3e90bdbcd188c836297a5490ba",
     "seedAssignmentVersion": 1
   }
 }

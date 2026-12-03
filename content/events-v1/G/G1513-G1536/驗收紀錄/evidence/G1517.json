@@ -15,7 +15,7 @@
     "G02",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,76 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "9af690ecb238f939ebeb07f7ffb4a21c2c1576196834ecf3e3b8ac18ca309daa",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A完成班級不點名公平討論並守住不搜書包底線，依法另行查證傳聞；家長對未抽查書包表達明確不滿。",
+        "R2": "教師執行B以本人立場承擔不翻包決定並另約正式親師說明；家長同意赴約但立場強硬，會面尚未舉行且傳聞仍在核實中。",
+        "R3": "教師執行C完成一般合法程序說明且未揭露個案資訊，照程序處理傳聞；家長未接受解釋，仍認為處置軟弱。",
+        "R4": "教師執行D釐清家長子女放學等車與聯絡的實際困擾並告知彈性申請途徑，未翻包亦未令孩子蒐證；家長語氣緩和但仍期待查處。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "抽出班務帶討論耗費精神且被家長嫌太理想消耗情緒，守住法治教育原則使熱忱微升。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "少掉備課空檔且準備正面迎戰強硬家長耗費精神與情緒，直球承擔不推給法規使熱忱微升。"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "被家長貼上軟弱標籤消耗情緒與通話精神，但穩住程序與個案隱私界線保有掌控。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "花通話心力接住家長情緒並引導回具體需求消耗精神、熱忱與情緒，成功讓對方降溫拿回掌控。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "頂住家長施壓，堅守不無差別翻查學生書包的法治原則。",
+        "R1:teacher:3-1": "在班級現場妥善引導正反意見，沒有讓討論失控變成公審。",
+        "R1:parent_a:9-1": "對導師手機管理能否真正抓出違規產生動搖，規範接受度微降。",
+        "R1:parent_a:12-3": "見導師已明確執行不同路線且不翻包，當場強推突擊抽查的力道被迫收斂。",
+        "R2:teacher:1-4": "不借法規擋箭，親自站出來扛住守住學生隱私的原則。",
+        "R2:teacher:3-1": "正面且清楚地向強勢家長表達自身立場並約定正式對談。",
+        "R2:parent_a:1-4": "因導師不推託的態度而更堅持自己「公平必須有交代」的原則立場。",
+        "R2:parent_a:12-3": "同意先改約正式面談聽說明，暫時停止要求今天下午立刻抽查。",
+        "R3:teacher:1-4": "面對「不想得罪人」的質疑仍不鬆口揭露個案或違法翻包。",
+        "R3:teacher:3-1": "有條理地把一般程序與隱私界線講清楚，未被對方邏輯帶偏。",
+        "R3:parent_a:9-1": "覺得既有規範缺乏嚇阻與強制力，對現行班規認同微降。",
+        "R3:parent_a:12-3": "因不滿導師說法而仍想持續施壓，要求更強硬的介入作法。",
+        "R4:teacher:3-1": "精準把高張力的全班要求轉回具體子女需求，成功打開對話。",
+        "R4:parent_a:3-1": "從單向輸出正義論述轉為說出自家孩子的真實困擾，溝通更貼近焦點。",
+        "R4:parent_a:12-3": "看見自己孩子困擾有解後，對要求全班突擊抽查的強硬干預明顯降溫。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e235bc32ce248e631f31cff4f9bbeb53deded7e2fdd37af8475afa294d1cb27d",
+    "draftSha256": "9af690ecb238f939ebeb07f7ffb4a21c2c1576196834ecf3e3b8ac18ca309daa",
     "seedAssignmentVersion": 1
   }
 }

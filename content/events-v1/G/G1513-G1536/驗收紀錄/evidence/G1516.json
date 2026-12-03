@@ -14,7 +14,7 @@
   "plannedTags": [
     "G02"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,76 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b929ab239754ce652c272475f665867df061b5a2ae05b8f99bba516fa7eb1a26",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A實施自願錯開起身的短期試用並保留擦寫板；最後一桌不再固定殿後，但尖峰時段仍出現排隊須教師協調。",
+        "R2": "教師執行B在可調時段自願排最後清洗且未改全班常態規定；倡議學生主動向最後一桌了解等候感受，新流程尚未定案。",
+        "R3": "教師執行C完成處室洗手台分流查詢但尚未獲核准；班上維持原有各自清洗，學生暫時收起擦寫板等待回覆。",
+        "R4": "教師執行D主持各桌自願代表有限協商並佔去部分班務時間；釐清彼此在意時段但尚未定案新規，學生擦除原爭議排次準備重改。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "維持通道暢通與公平氣氛保有掌控，但十二點二十仍擠成一團須現場盯場消耗精神與情緒。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "少掉午間喘息空檔且自己排最後耗費精神與情緒，但以身作則帶動學生反思使熱忱微升。"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "主動向處室查核場地保有掌控，但多跑協調且問題暫時未解使精神、熱忱與情緒微降。"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "佔去班務時間且聽各方抱怨消耗精神與情緒，但促成學生願意動手修改爭議表格使熱忱微升。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "現場實際引導並維持錯開試用的秩序與通道安全，落實折衷安排。",
+        "R1:student_a:3-3": "原本自豪能縮短等待的分桌規劃被擱置，執行成效不如預期。",
+        "R1:student_a:11-4": "自己提供的擦寫板分工表被擦掉大半，工具實際發揮的功用下降。",
+        "R1:student_a:12-1": "看見最後一桌反彈後暫時收回強制分桌的要求。",
+        "R2:teacher:3-3": "以自身實際行動示範並維持照看與體驗的平衡。",
+        "R2:student_a:9-1": "更認同導師在減塑與公平之間兼顧大家的帶班原則。",
+        "R2:student_a:12-1": "看見老師親身站到隊尾後，不再執著立刻硬推原本的固定分桌表。",
+        "R3:teacher:3-3": "依權責主動向處室查核場地與分流可行性。",
+        "R3:student_a:9-1": "見導師認真對待減塑清洗衍生的動線問題，對班級規範更認同。",
+        "R3:student_a:11-4": "擦寫板暫時收進櫃子，現階段未再提供班級使用。",
+        "R3:student_a:12-1": "理解須等處室空間評估，暫緩在班內強推變更流程。",
+        "R4:teacher:3-3": "成功在有限時間內組織各桌代表完成溝通而不拖過午休。",
+        "R4:student_a:3-3": "聽見現場需求後開始著手修正原本粗糙的分工表，執行思考更周延。",
+        "R4:student_a:11-4": "願意繼續保留並配合全班修改自己的擦寫板工具。",
+        "R4:student_a:12-1": "放棄原本單方面提出的固定分桌改制要求。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4630a1a57196fac36814855c372e100e6f0e03bed2cc7b238acc791e9037090a",
+    "draftSha256": "b929ab239754ce652c272475f665867df061b5a2ae05b8f99bba516fa7eb1a26",
     "seedAssignmentVersion": 1
   }
 }

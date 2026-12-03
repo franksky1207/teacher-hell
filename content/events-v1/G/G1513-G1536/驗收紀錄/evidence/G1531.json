@@ -15,7 +15,7 @@
     "G06",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,80 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "f9e50b6afae2a03ca29ddd0ca8d39aa0faf4052197911c7d2dc27464e1cc2383",
+      "checkedAt": "2026-12-03T01:54:44.996Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A婉拒逐人到家追蹤並維持必要風險聯絡；家長接受界線但仍不放心，轉而在群內號召結伴走大路並持續緊盯校門看顧。",
+        "R2": "教師執行B於下班後投入私人時間踏查公共通學環境並通報路燈故障，同時重申非警方安全保證；家長緊繃感略緩並停止轉傳，但仍追問行蹤。",
+        "R3": "教師執行C保留公開核實說明並私訊傾聽家長具體擔憂；家長面子被照顧後主動回群呼籲停轉舊圖，群內恐慌暫時降溫。",
+        "R4": "教師執行D向校內有權窗口提出一般放學安全說明需求（未成會）；家長理解學校權責分工而暫停轉傳，但對排程仍有追問。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "劃清逐人追蹤界線守住掌控，但承受家長未放心與持續盯哨的緊繃消耗。"
+        },
+        "R2": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "reason": "下班額外踏查耗費精神與情緒，但主動通報路燈且守住非安全保證界線。"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "另開私訊安撫家長耗費心力，但成功讓核心家長轉向協助穩住群組秩序。"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "協調校內行政窗口費神且排程未定，但清楚區分導師與校方權責分工。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:4-2": "對校外路段的擔憂未獲逐人追蹤保證而微升。",
+        "R1:parent_a:6-1": "轉而在群組內號召其他家長結伴走大路，維持群體帶頭作用。",
+        "R1:parent_a:12-2": "雖接受界線，仍持續緊盯導師每日放學看顧動態。",
+        "R1:teacher:6-1": "在班群公開穩住權責邊界與秩序主導力。",
+        "R1:teacher:8-4": "清楚主動傳達可核實與不可承諾的照看範圍。",
+        "R2:parent_a:4-2": "得知導師實地確認照明並通報路燈故障後，安全焦慮略降。",
+        "R2:parent_a:8-4": "獲得實地回報後暫停繼續轉傳未證實截圖。",
+        "R2:parent_a:12-2": "因導師親自踏查而追問幾點走到巷口，關注度微升。",
+        "R2:teacher:4-2": "親自走過路段並轉報具體路燈問題後，對該處的懸心略減。",
+        "R2:teacher:8-4": "主動回報踏查所見並重申此舉不等於安全保證。",
+        "R3:parent_a:4-2": "私訊被傾聽具體擔憂後，對未證實傳聞的緊繃感略降。",
+        "R3:parent_a:6-1": "私訊獲得台階後，主動回班群帶頭呼籲停止轉傳舊圖。",
+        "R3:parent_a:8-4": "主動收住未經查證訊息的轉傳行為。",
+        "R3:teacher:6-1": "透過私訊順利轉化核心家長在班群的號召方向。",
+        "R3:teacher:8-4": "維持公開核實貼文並以私訊補足必要溝通。",
+        "R4:parent_a:8-4": "得知教師已向正式窗口提出說明需求後暫緩轉傳截圖。",
+        "R4:parent_a:12-2": "理解安全宣導屬校方整體分工，對導師個人的緊盯微降。",
+        "R4:teacher:4-2": "面對排程未定與家長追問，更謹慎守住風險與權責界線。",
+        "R4:teacher:8-4": "主動向校內有權窗口提出說明需求並如實告知尚未成會。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +179,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "884cc27a51f6f1b904591f8b5046b7425d85cf2be1f565298a73881273fd456f",
+    "draftSha256": "f9e50b6afae2a03ca29ddd0ca8d39aa0faf4052197911c7d2dc27464e1cc2383",
     "seedAssignmentVersion": 1
   }
 }

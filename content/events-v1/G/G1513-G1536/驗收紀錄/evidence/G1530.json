@@ -15,7 +15,7 @@
     "G10",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "89f3533fc6217f1ba190001bc65e7300a6e332206f28752286e2caa1ce9fca89",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A依官方條件取消次期自動續約並準時進班；本期訂單是否來得及止損仍待後續空檔處理。",
+        "R2": "教師執行B打客服排到第二號時因預備鐘響準時掛斷進班；訂單尚未取消且待大下課重排，焦慮升高。",
+        "R3": "教師執行C向發卡行官方窗口確認權益且未謊報盜刷；確認無法單方止付本人授權交易，仍須找賣方交涉。",
+        "R4": "教師執行D準時帶完早自習與第一節課，大下課查看時訂單已出貨，須改走後續收件退貨流程且退款未定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "一早緊盯條款耗神且懊惱衝動刷卡、本期損失未定，但先切斷次期續約並準時進班。"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "盯鐘聽等待音樂極耗神且差兩號掛斷焦躁，但守住進班底線未耽誤學生。"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "急電銀行耗神且得知無法止付挫敗煩悶，但釐清真實規則且沒亂報盜刷維持掌控。"
+        },
+        "R4": {
+          "stateProfileId": "G008",
+          "values": [
+            -2,
+            0,
+            -2,
+            2
+          ],
+          "reason": "強壓焦慮帶完早自習與正課耗神、看到已出貨沮喪心痛，但完全守住職場責任。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "先切斷下一期自動續約的無底洞並穩住不亂按，焦慮感略降。",
+        "R1:teacher:3-3": "在十分鐘內冷靜依官方條件完成次期解約並準時進班。",
+        "R1:teacher:8-3": "記取教訓逐字核對條款而非再輕信頁面倒數提示，未查證輕信傾向大幅下降。",
+        "R2:teacher:2-2": "排到第二位卻被迫掛斷、眼看出貨時間逼近，焦慮感明顯升高。",
+        "R2:teacher:8-3": "經歷這次吃虧後對網購限時話術更警惕，輕信傾向下降。",
+        "R2:teacher:11-1": "今天接下來的課間又多出一通得重排隊的客服任務，負荷微增。",
+        "R3:teacher:2-2": "確認發卡行無法直接止付自願刷卡交易，荷包失血的擔憂仍在。",
+        "R3:teacher:3-3": "在短空檔迅速向官方窗口查清真實權益且不亂報盜刷，執行俐落。",
+        "R3:teacher:8-3": "親自向官方查證後更明白不能憑臆測行事，輕信傾向下降。",
+        "R4:teacher:2-2": "眼看訂單已轉為出貨、得走較麻煩的退貨流程，焦慮感增加。",
+        "R4:teacher:8-3": "這次實質代價讓他對限時網文更加戒慎，輕信傾向下降。",
+        "R4:teacher:11-1": "錯過攔截出貨後，後續多出收件與申請退貨的工作負荷。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "02e4883aec3314adc0f95248716c1e121abae5369ffd77f05eff678a4da8edf8",
+    "draftSha256": "89f3533fc6217f1ba190001bc65e7300a6e332206f28752286e2caa1ce9fca89",
     "seedAssignmentVersion": 1
   }
 }

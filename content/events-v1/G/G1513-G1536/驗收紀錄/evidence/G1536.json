@@ -15,7 +15,7 @@
     "G01",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,78 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "5f28179edb2f1f8a1d2ee5eca9bbf5157664e7433fd1c3c57880551a5b121158",
+      "checkedAt": "2026-12-03T01:54:44.996Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A依標準承認合格公版作業並僅留簡短私人肯定回饋，未追加約談或催促；學生收下回饋後仍維持公版選題與朋友同步推進。",
+        "R2": "作業依標準收件，教師執行B在全班公平開放一次自願改題機會且不私開後門；截至期限學生仍因顧慮同儕目光而未送出改題單。",
+        "R3": "教師執行C投入私人時間整理既有非敏感討論亮點交還本人參考且不強迫翻案；學生收下紙條但明確選擇維持公版完成本學期任務。",
+        "R4": "合格作業照標準受理，教師執行D不點名個案帶領全班討論選題與同儕眼光；學生雖未改題但班內對跟風的顧慮略有鬆動。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          "reason": "沒額外加班但看著好點子被放下令熱忱受挫，守住公平批閱掌控。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "額外設計公平改題機制仍未見他換回原題，略感失落但守住程序。"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "下班多花時間抄寫筆記耗神，學生未翻案微遺憾但仍保有教學熱情。"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "挪出課堂時間引導敏感話題耗神，但成功讓班上跟風顧慮鬆動一點。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "最終仍維持跟著朋友一起交公版的安全從眾選擇。",
+        "R1:student_a:9-2": "感受到導師守住合格標準、沒有為難他的安排配合度。",
+        "R1:teacher:1-1": "謹守公平批閱標準，不因個人偏好而退件或為難學生。",
+        "R1:teacher:6-2": "意識到自己沒跟著只追求亮眼作品的風向走，守住對學生選擇的尊重。",
+        "R2:student_a:1-1": "認真思考了改題的責任與代價，而非敷衍應付。",
+        "R2:student_a:6-2": "在全班多數未換題的氣氛下，依然選擇留在同儕安全區。",
+        "R2:teacher:1-1": "堅持以公開公平機制處理改題機會，不為單一學生開後門。",
+        "R2:teacher:3-4": "從學生最終未改題體認到同儕壓力大於單純給機會。",
+        "R3:student_a:3-4": "保留了先前觀察構想的核心脈絡，供日後需要時再轉用。",
+        "R3:student_a:6-2": "現階段仍決定順著同儕公版節奏走完這學期。",
+        "R3:student_a:9-2": "對導師尊重其意願且不強迫翻案感到安心並配合完成任務。",
+        "R3:teacher:1-1": "多花私人時間整理筆記交還本人並守住不強迫底線。",
+        "R3:teacher:3-4": "調適自己對「好作品必須被交出來」的執念。",
+        "R4:student_a:3-4": "從班級討論中聽見不同同學對從眾與看法的真實反應。",
+        "R4:student_a:6-2": "發現朋友其實未必真在意別人寫什麼，從眾壓力微鬆。",
+        "R4:teacher:3-4": "將個案困境轉化為不傷及隱私的班級文化對話。",
+        "R4:teacher:6-2": "主動引導班上鬆動單一跟風氣氛。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8df622f47e06750a8c3721d3d6039ecf58693fccb7f5f79a51885f0f49026578",
+    "draftSha256": "5f28179edb2f1f8a1d2ee5eca9bbf5157664e7433fd1c3c57880551a5b121158",
     "seedAssignmentVersion": 1
   }
 }

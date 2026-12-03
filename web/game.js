@@ -56,7 +56,7 @@ let ui4PreviewCase='phone',ui4PreviewPage=0;
 let scenePreviewCase='opening',scenePreviewCast='two',scenePreviewWear='auto';
 const AVG_MODES=[['formal','正式故事演出'],['reader','故事閱讀'],['free','自由演出'],['scene','場景測試']];
 const avgPreview={index:[],base:null,storyId:null,indexLoading:false,indexError:'',preview:null,castSelection:{},page:0,resultPage:0,selected:null,showingResult:false,resultId:'R1',loading:false,error:''};
-const avgPicker={kind:'T',term:'all',topic:'all',group:'all',pClass:'all',event:'all',query:'',page:0};
+const avgPicker={kind:'T',term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'all',event:'all',query:'',page:0};
 // The modal is a transaction: its selected story/cast never alters the stage until confirmed.
 let avgDraft=null;
 const storyReaderUrl=new URL('../stories/',document.baseURI);
@@ -178,10 +178,11 @@ function refreshAvgSearchResults(){
 }
 function updateAvgPicker(key,value){
  if(key==='kind'){
-  Object.assign(avgPicker,{kind:value,term:'all',topic:'all',group:'all',pClass:'all',event:'all',query:'',page:0});
+  Object.assign(avgPicker,{kind:value,term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'all',event:'all',query:'',page:0});
  }else{
   avgPicker[key]=value;avgPicker.page=0;
   if(key==='term')avgPicker.topic='all';
+  if(key==='majorBatch')avgPicker.batch='all';
   if(key==='pClass'){avgPicker.event='all';avgPicker.group='all';}
   if(key==='event')avgPicker.group='all';
  }
@@ -635,7 +636,13 @@ app.addEventListener('click',async event=>{
     else if(storyAction==='previous')avgPreview.page=Math.max(0,avgPreview.page-1);
     else if(storyAction==='select'&&avgPreview.page===last&&avgPreview.preview.detail.options.some(o=>o.id===optionId))avgPreview.selected=optionId;
     else if(storyAction==='cancel')avgPreview.selected=null;
-    else if(storyAction==='confirm'&&avgPreview.selected){avgPreview.showingResult=true;avgPreview.resultPage=0;}
+    else if(storyAction==='confirm'&&avgPreview.selected){
+     const choiceIdx=['A','B','C','D'].indexOf(avgPreview.selected);
+     if((avgPreview.preview.detail.type==='G'||avgPreview.preview.detail.results.length===4)&&choiceIdx>=0){
+      avgPreview.resultId=avgPreview.preview.detail.results[choiceIdx]?.id??('R'+(choiceIdx+1));
+     }
+     avgPreview.showingResult=true;avgPreview.resultPage=0;
+    }
    }
    showFormalPreview();return;
   }

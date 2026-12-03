@@ -71,14 +71,14 @@ try {
  let opening=1;while(await evaluate(`!!document.querySelector('[data-story-action="next"]')`)){await click('[data-story-action="next"]');opening++;if(opening>50)throw Error('Too many pages');}
  await capture(id,'choices');await wait('[data-story-action="select"]');const options=await evaluate(`document.querySelectorAll('[data-story-action="select"]').length`);
  await click('[data-story-action="select"]');await click('[data-story-action="confirm"]');await wait('[data-avg-result]');
- let resultPages=0;for(let n=1;n<=8;n++){
+ let resultPages=0;const resultCount=await evaluate(`document.querySelector('[data-avg-result]').options.length`);for(let n=1;n<=resultCount;n++){
  await evaluate(`{const select=document.querySelector('[data-avg-result]');select.value='R${n}';select.dispatchEvent(new Event('change',{bubbles:true}));}`);
  if(n===1)await capture(id,'result');resultPages++;while(await evaluate(`!!document.querySelector('[data-story-action="next"]')`)){await click('[data-story-action="next"]');resultPages++;if(resultPages>200)throw Error('Too many R pages');}
  }
- results.push({id,opening,options,resultPages});
+ results.push({id,opening,options,resultCount,resultPages});
  }
  console.log(JSON.stringify({base,versions,results,diagnostic},null,2));
- for(const r of results)if(!r.error&&(r.options!==4||r.resultPages<8))throw Error('Incomplete playback '+r.id);
+ for(const r of results)if(!r.error&&(r.options!==4||r.resultPages<r.resultCount))throw Error('Incomplete playback '+r.id);
  if(results.some(r=>r.error)||diagnostic.some(d=>d.kind==='exception'))process.exitCode=1;
 
 } catch(error){console.error(error);console.error('DIAGNOSTICS:',JSON.stringify(diagnostic,null,2));process.exitCode=1;}

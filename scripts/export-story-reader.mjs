@@ -30,16 +30,29 @@ export function parseReaderStory(markdown,entry){
   emotional:row[2]==='true',action:row[3]??'',tradeoff:row[4]??''
  }));
  if(options.length!==4||options.map(x=>x.id).join('')!=='ABCD')throw Error('四選項缺漏：'+entry.storyId);
+ const isG=entry.type==='G'||/^G\d{4}$/.test(entry.storyId);
+ const expectedCount=isG?4:8;
  const resultHeads=[...s5.matchAll(/^### (R[1-8])｜([^\r\n]+)/gm)];
- if(resultHeads.length!==8||resultHeads.some((m,i)=>m[1]!=='R'+(i+1)))
-  throw Error('八結果缺漏：'+entry.storyId);
+ if(resultHeads.length!==expectedCount||resultHeads.some((m,i)=>m[1]!=='R'+(i+1)))
+  throw Error((isG?'四':'八')+'結果缺漏：'+entry.storyId);
+ const matrixStart=s5.indexOf('### 四選項對八共用結果的權重');
+ if(isG&&matrixStart>=0)throw Error('G故事不得含4×8矩陣：'+entry.storyId);
  const results=resultHeads.map((m,i)=>{
-  const part=s5.slice(m.index,resultHeads[i+1]?.index??s5.length).split(/^### 四選項對八共用結果的權重/m)[0];
+  const end=Math.min(resultHeads[i+1]?.index??s5.length,matrixStart<0?s5.length:matrixStart);
+  const part=s5.slice(m.index,end);
   const field=label=>part.match(new RegExp('^\\s*-\\s*\\*\\*'+label+'\\*\\*[^：\\r\\n]*：([^\\r\\n]*)','m'))?.[1]?.trim()??'';
+  if(isG&&field('對應選項')!=='ABCD'[i])throw Error(m[1]+'對應選項須為'+'ABCD'[i]+'：'+entry.storyId);
   return {id:m[1],title:m[2],text:requireValue(field('玩家可見結果'),m[1]+'結果文字'),
    consequence:field('客觀後果'),deltas:field('合法底層增減'),playerStates:field('玩家四狀態')};
  });
- const matrixStart=s5.indexOf('### 四選項對八共用結果的權重');
+ if(isG){
+  return {
+   ...readerRecord(entry),opening,options,results,
+   matrix:null,
+   seedId:entry.seedId??null,
+   sourceMarkdown:markdown
+  };
+ }
  if(matrixStart<0)throw Error('缺少4×8矩陣：'+entry.storyId);
  const matrixRows=tableRows(s5.slice(matrixStart)).filter(row=>/^[ABCD]$/.test(row[0]));
  if(matrixRows.length!==4||matrixRows.some((row,i)=>row[0]!=='ABCD'[i]||row.length!==9||row.slice(1).some(v=>!['0','1','2','4'].includes(v))))

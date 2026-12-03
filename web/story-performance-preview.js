@@ -9,7 +9,10 @@ import {renderStoryView} from './story-view.js';
 import {previewCastWorld,overridePreviewAdultArt} from './story-preview-cast.js';
 
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const validId=id=>typeof id==='string'&&/^(?:T[1-6]-\d+|G-\d+|P[1-6]-\d+)$/.test(id);
+const officialGId=/^G(?:000[1-9]|00[1-9]\d|0[1-9]\d{2}|1[0-6]\d{2}|17[0-4]\d|175[0-2])$/;
+const validId=id=>typeof id==='string'&&(officialGId.test(id)||/^(?:T[1-6]-\d+|P[1-6]-\d+)$/.test(id));
+const isGStory=detail=>detail?.type==='G'||officialGId.test(detail?.storyId??'');
+const expectedResultIds=detail=>Array.from({length:isGStory(detail)?4:8},(_,i)=>'R'+(i+1));
 const hasIds=(items,ids)=>Array.isArray(items)&&items.length===ids.length&&ids.every(id=>items.some(item=>item?.id===id&&typeof item.text==='string'));
 
 export async function loadStoryIndex(base){
@@ -39,8 +42,9 @@ export async function loadStoryPreview(base,summary){
   if(detail?.sourceCommit===expected.sourceCommit&&detail?.sourceBranch===expected.sourceBranch)break;
   if(attempt===2)throw Error('故事版本仍未同步（索引 '+expected.sourceCommit?.slice(0,8)+'、故事 '+(detail?.sourceCommit?.slice(0,8)??'未知')+'），拒絕顯示舊劇情');
  }
+ const expectedResults=expectedResultIds(detail);
  if(detail?.storyId!==summary.storyId||typeof detail.opening!=='string'||
-  !hasIds(detail.options,[...'ABCD'])||!hasIds(detail.results,Array.from({length:8},(_,i)=>'R'+(i+1))))throw Error('這篇故事的開場、四個選項或八種結果不完整');
+  !hasIds(detail.options,[...'ABCD'])||!hasIds(detail.results,expectedResults))throw Error('這篇故事的開場、四個選項或'+(expectedResults.length===4?'四':'八')+'種結果不完整');
  return preparePreview(detail);
 }
 
@@ -137,11 +141,14 @@ export function adjacentAvgResultId(preview,currentId,direction){
 
 export function renderStoryPerformancePreview(state){
  const projection=state.preview?storyPreviewProjection(state.preview,state):null;
+ const isG=isGStory(state.preview?.detail);
+ const resultCountLabel=isG?'四':'八';
+ const resultRangeLabel=isG?'R1～R4':'R1～R8';
  const available=projection?.page.annotated?'本頁已套用演出標記。角色與時段採試演設定。':
-  state.preview?.hasAnnotations?'本頁沒有新的演出標記。':'這篇尚未提供演出標記。可閱讀文字及測試四個選項與八種結果。';
+  state.preview?.hasAnnotations?'本頁沒有新的演出標記。':'這篇尚未提供演出標記。可閱讀文字及測試四個選項與'+resultCountLabel+'種結果。';
  const resultControl=state.showingResult&&state.preview?`
   <button type="button" class="avg-result-step" data-action="avg-result-prev" aria-label="上一個結果" title="上一個結果">‹</button>
-  <label class="avg-compact-results"><span>故事結果</span><select data-avg-result aria-label="切換 R1～R8 結果">${state.preview.detail.results.map(r=>
+  <label class="avg-compact-results"><span>故事結果</span><select data-avg-result aria-label="切換 ${resultRangeLabel} 結果">${state.preview.detail.results.map(r=>
   `<option value="${r.id}"${state.resultId===r.id?' selected':''}>${esc(r.id+'｜'+r.title)}</option>`).join('')}</select></label>
   <button type="button" class="avg-result-step" data-action="avg-result-next" aria-label="下一個結果" title="下一個結果">›</button>`:'';
  const activeId=state.preview?.detail.storyId;
@@ -154,6 +161,6 @@ export function renderStoryPerformancePreview(state){
    ${resultControl}
   </nav>
   ${projection?renderStoryView(projection.view):'<section class="avg-preview-empty">請點左上角「設定」，選擇故事並開始試演。</section>'}
-  <p class="ui2-preview-caption" role="status">${esc(state.error|| (state.loading?'正在載入故事…':activeLabel?activeLabel+'｜'+available+(state.showingResult?' 八種結果皆可手動試演。':'') : '試演不會改動玩家存檔。'))} ${esc(state.indexError)} <span data-avg-background-status></span></p>
+  <p class="ui2-preview-caption" role="status">${esc(state.error|| (state.loading?'正在載入故事…':activeLabel?activeLabel+'｜'+available+(state.showingResult?' '+resultCountLabel+'種結果皆可手動試演。':'') : '試演不會改動玩家存檔。'))} ${esc(state.indexError)} <span data-avg-background-status></span></p>
  </main>`};
 }

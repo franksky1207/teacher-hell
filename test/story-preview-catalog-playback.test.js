@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,rm} from 'node:fs/promises';
-import {readStoryCatalog} from '../scripts/story-catalog.js';
+import {readStoryCatalog,isUnfinishedGStory} from '../scripts/story-catalog.js';
 import {exportReaderData} from '../scripts/export-story-reader.mjs';
 import {loadStoryIndex,loadStoryPreview,storyPreviewProjection} from '../web/story-performance-preview.js';
 import {pickAvgStories} from '../web/story-preview-picker.js';
@@ -11,12 +11,14 @@ import {pickAvgStories} from '../web/story-preview-picker.js';
 test('every catalog story survives export, picker, versioned loading and every P/R page',async t=>{
  const output='work/catalog-playback-test-'+process.pid;
  const entries=await readStoryCatalog('content/events-v1');
+ const finished=[];
+ for(const entry of entries)if(!await isUnfinishedGStory(entry))finished.push(entry);
  await exportReaderData({output,sourceCommit:'playback-test',sourceBranch:'content/events-production-v1'});
  const before=globalThis.fetch;
  globalThis.fetch=async url=>({ok:true,json:async()=>JSON.parse(await readFile(output+new URL(url).pathname.replace('/data',''),'utf8'))});
  t.after(async()=>{globalThis.fetch=before;await rm(output,{recursive:true,force:true});});
  const base=new URL('https://example.test/data/'),index=await loadStoryIndex(base);
- assert.equal(index.length,entries.length);
+ assert.equal(index.length,finished.length);
  for(const item of index){
   await t.test(item.storyId,async()=>{
    assert.ok(pickAvgStories(index,{kind:item.type,query:item.storyId}).some(s=>s.storyId===item.storyId));

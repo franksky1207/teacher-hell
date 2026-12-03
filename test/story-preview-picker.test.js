@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {pickAvgStories,renderAvgStoryPicker,storyPickerGroup} from '../web/story-preview-picker.js';
 
 const make=(prefix,n,extra={})=>Array.from({length:n},(_,i)=>({
- storyId:prefix+'-'+String(i+1).padStart(prefix==='G'?4:3,'0'),title:prefix+' 故事 '+(i+1),...extra
+ storyId:prefix==='G'?'G'+String(i+1).padStart(4,'0'):prefix+'-'+String(i+1).padStart(3,'0'),title:prefix+' 故事 '+(i+1),...extra
 }));
 test('AVG story picker: T is grouped by term and official topic',()=>{
  const stories=[...make('T1',60,{type:'T'}),...make('T2',10,{type:'T'})]
@@ -13,12 +13,19 @@ test('AVG story picker: T is grouped by term and official topic',()=>{
  assert.equal(pickAvgStories(stories,{kind:'T',topic:'T1-2'}).length,30);
  assert.match(renderAvgStoryPicker(stories,{kind:'T',term:'T1'}),/T1-2/);
 });
-test('AVG story picker: all 1752 G are in 36 groups with a final pair',()=>{
+test('AVG story picker: all 1752 G support Stage 3 5 major batches and 73x24 batches',()=>{
  const stories=make('G',1752,{type:'G'});
- assert.equal(pickAvgStories(stories,{kind:'G',group:'1'}).length,50);
- assert.equal(pickAvgStories(stories,{kind:'G',group:'35'}).length,50);
- assert.deepEqual(pickAvgStories(stories,{kind:'G',group:'36'}).map(s=>s.storyId),['G-1751','G-1752']);
- assert.equal((renderAvgStoryPicker(stories,{kind:'G',group:'36'}).match(/data-action="avg-select-story:/g)??[]).length,2);
+ assert.equal(pickAvgStories(stories,{kind:'G',majorBatch:'1'}).length,360);
+ assert.equal(pickAvgStories(stories,{kind:'G',majorBatch:'5'}).length,312);
+ assert.equal(pickAvgStories(stories,{kind:'G',batch:'B01'}).length,24);
+ assert.equal(pickAvgStories(stories,{kind:'G',batch:'B73'}).length,24);
+ assert.equal(pickAvgStories(stories,{kind:'G',batch:'B73'})[0].storyId,'G1729');
+ assert.equal(pickAvgStories(stories,{kind:'G',batch:'B73'}).at(-1).storyId,'G1752');
+ assert.equal(pickAvgStories(stories,{kind:'G',group:'36'}).map(s=>s.storyId).join(','),'G1751,G1752');
+ const html=renderAvgStoryPicker(stories,{kind:'G',majorBatch:'1'});
+ assert.match(html,/第1大批（B01～B15｜G0001～G0360）/);
+ assert.match(html,/B01（G0001～G0024）/);
+ assert.doesNotMatch(html,/B16（/);
  assert.equal((renderAvgStoryPicker(stories,{kind:'G'}).match(/data-action="avg-select-story:/g)??[]).length,50);
 });
 test('AVG story picker: P1/P2 fifty per group, P4 events independently fifty per group',()=>{

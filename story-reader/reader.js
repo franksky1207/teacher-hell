@@ -118,14 +118,20 @@ function addTechnical(detail){
   ['正式故事池',detail.poolId||'無'],['配額日期',detail.quotaDate||'無'],
   ['四碼種子',detail.seedId||'無'],['G分類標籤',tags]
  ])appendLabelValue(info,label,value);
- root.append(info,make('h4','','4×8 因果權重矩陣'));
- const matrixRows=['A','B','C','D'].map(id=>({label:id,values:detail.matrix?.[id]??[]}));
- // Display 4/2/1/0 as relative weights, never as percentages.
- root.append(technicalTable(['R1','R2','R3','R4','R5','R6','R7','R8'],matrixRows,{firstHeader:'選項'}));
- root.append(make('p','technical-hint','權重說明：4＝高、2＝中、1＝低、0＝不可達；每個選項各自換算機率，不是百分比。'));
+ const isG=detail.type==='G'||detail.results?.length===4;
+ if(isG){
+  root.append(info,make('h4','','固定四選四對應'));
+  root.append(make('p','technical-hint','G 故事採固定一對一對應：A→R1、B→R2、C→R3、D→R4，不使用 4×8 權重矩陣。'));
+ }else{
+  root.append(info,make('h4','','4×8 因果權重矩陣'));
+  const matrixRows=['A','B','C','D'].map(id=>({label:id,values:detail.matrix?.[id]??[]}));
+  // Display 4/2/1/0 as relative weights, never as percentages.
+  root.append(technicalTable(['R1','R2','R3','R4','R5','R6','R7','R8'],matrixRows,{firstHeader:'選項'}));
+  root.append(make('p','technical-hint','權重說明：4＝高、2＝中、1＝低、0＝不可達；每個選項各自換算機率，不是百分比。'));
+ }
 
  const parsed=readerTechnicalTables(detail.results);
- root.append(make('h4','','教師四狀態｜八結果對照'));
+ root.append(make('h4','','教師四狀態｜'+(isG?'四':'八')+'結果對照'));
  root.append(technicalTable(READER_STATES,parsed.rows.map(x=>({
   label:x.id,values:x.stateValues??READER_STATES.map(()=>null)
  }))));
@@ -177,6 +183,7 @@ function presentStory(source,record,{reset=true}={}){
  addSummary(detail);
  setText('opening-content',detail.opening??'');
  addOptions(detail);
+ setText('results-heading',detail.type==='G'||detail.results?.length===4?'固定結果 R1～R4':'共用結果 R1～R8');
  addResults(detail);
  addTechnical(detail);
  if(reset)resetSections();

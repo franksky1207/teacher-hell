@@ -15,7 +15,7 @@
     "G02",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,76 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "d077039f879f6dd26a1babb8fd730ef207cc0e38397eda82f2fd2d30de7f2142",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生收回自有坐墊，教師公開重申統一留座規則，未到場者未被代為指認或議論。",
+        "R2": "教師先取得物主同意，只當日限定借用坐墊並歸還；既有留位規則沒有因借物改變。",
+        "R3": "學生當面澄清共用原意，教師旁聽並維護未到同學不被議論；坐墊由物主收回。",
+        "R4": "經物主同意，坐墊移到講桌旁限時自由借用並歸還；既有留座由導師另行管理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師公開說明留座與私人物權耗精神，見學生準時仍欣慰，失落與議論造成情緒壓力。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師需確認物主授權與使用界線，精神耗損而樂見學生分享，但須澄清占位誤解。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師陪學生澄清並維護未到者不被取笑，耗精神熱忱，學生敢開口令心情稍穩。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師協調限時借用耗精神熱忱，但歸還規則明確，後續較可掌控。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-4": "學生雖失望，仍因本週首次準時並獲教師肯定而感到欣慰。",
+        "R1:student_a:10-1": "學生接受教師統一留位而不由同學占位的決策，支持其公平處置。",
+        "R1:student_a:11-4": "學生收回原擬提供的私人坐墊，當次可供班上使用的資源減少。",
+        "R1:teacher:2-4": "教師看到學生第一次準時到校且願意維護公平，心情較為愉快。",
+        "R2:student_a:2-4": "學生在授權範圍分享後收回坐墊，對準時到班及分享感到開心。",
+        "R2:student_a:10-1": "學生支持導師先確認物主同意再安排臨時共用的決策。",
+        "R2:student_a:11-4": "學生明確同意限時借出乾淨私人坐墊，可供班級借用資源增加。",
+        "R2:teacher:2-4": "教師看到學生自願有界線地分享物品，感到欣慰。",
+        "R3:student_a:2-4": "學生當面說清善意且得到部分理解，原先失落緩和，愉悅增加。",
+        "R3:student_a:10-1": "學生願依導師留位規則收回坐墊，支持當次處理。",
+        "R3:student_a:11-4": "學生選擇把坐墊收回，未再提供班上借用資源，提供度下降。",
+        "R3:teacher:2-4": "教師看到學生敢於澄清而部分解除誤會，當次感到欣慰。",
+        "R4:student_a:2-4": "物品借用後乾淨歸還，學生保住分享的愉悅。",
+        "R4:student_a:10-1": "學生接受導師按既有座位規則另行安排，不拿借墊當占位，支持度上升。",
+        "R4:student_a:11-4": "學生自願提供坐墊供合規位置短暫借用，資源提供增加。",
+        "R4:teacher:2-4": "教師見學生分享有明確同意且順利歸還，當次感到欣慰。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cf6212aea6220d0bd627e463125e4970846b4122ae8c00af92bbd3aef31ae3f1",
+    "draftSha256": "d077039f879f6dd26a1babb8fd730ef207cc0e38397eda82f2fd2d30de7f2142",
     "seedAssignmentVersion": 1
   }
 }

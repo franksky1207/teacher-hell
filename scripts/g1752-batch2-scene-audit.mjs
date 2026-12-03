@@ -1,3 +1,4 @@
+// Final post-fix audit: read only, does not rewrite AVG or Evidence.
 import {readFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {gBatchInfo} from './story-catalog.js';

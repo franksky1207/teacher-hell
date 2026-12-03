@@ -1,0 +1,38 @@
+name: G1752 Batch2 Chat AVG Authoring
+on:
+  push:
+    branches:
+      - work/g1752-preproduction-setup-20261126
+    paths:
+      - scripts/g1752-chat-batch2.mjs
+permissions:
+  contents: write
+jobs:
+  author-batch2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Generate and validate G0361-G0720
+        run: node scripts/g1752-chat-batch2.mjs
+      - name: Project checks
+        run: npm run check
+      - name: Stage3 integration tests
+        run: node --test test/g1752-stage3-infra.test.js
+      - name: Commit verified Batch2 content only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/events-v1/G docs/G1752-SOP/G1752-第三階段AVG五大批製作決議與交接-20261203.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Complete G1752 Stage3 Batch2 Chat AVG and validate 360 stories"
+            git push origin HEAD:work/g1752-preproduction-setup-20261126
+          fi

@@ -242,7 +242,9 @@ async function loadAvgIndex({force=false}={}){
  if(avgPreview.indexLoading)return;
  if(force){avgPreview.base=null;avgPreview.indexSourceCommit=null;}
  if(avgPreview.base)return;
- avgPreview.indexLoading=true;avgPreview.indexError='';showFormalPreview();
+ avgPreview.indexLoading=true;avgPreview.indexError='';
+ if(app.querySelector('.overlay .avg-settings-body'))refreshAvgSettings();
+ else showFormalPreview();
  try{
   const releaseInfo=await loadStoryReleaseInfo(storyReaderUrl);
   if(isIsolatedBatchPreview(document.baseURI,releaseInfo))avgPreview.isolated=true;

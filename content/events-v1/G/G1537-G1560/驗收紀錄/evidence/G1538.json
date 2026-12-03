@@ -15,7 +15,7 @@
     "G10",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,70 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "c359d46312af8c104a349a27e3e79f9fa27c8491feda332500faae5f2e51cc43",
+      "checkedAt": "2026-12-03T04:24:00.000Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A依原約結清出勤費並詢問部分折抵可能，但婉拒師傅現場卡位推銷未先約新場；準時赴校，開關箱尚未檢修且仍糾結是否為省兩百再約。",
+        "R2": "教師執行B依約取消並結清出勤費，於通勤車上將舊圖日期與官網來源存為核對提醒；準時赴校但損失車上休息時間。",
+        "R3": "教師執行C依原約結清早晨出勤費並提出下班本人親在時段之正常檢視協商；師傅說明夜間需另加費且報價待傳，教師準時赴校並等待報價核實。",
+        "R4": "教師執行D依約處理出勤費後，主動在私人群貼出三年前原始日期並坦承烏龍，未怪罪群友；止住舊圖擴散但承受公開出糗與已發生費用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "一早趕車處理轉帳消耗精神、白花錢又被推銷卡位讓情緒煩躁，但穩住底線沒為折抵亂加約保住掌控。"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "reason": "早起處理烏龍加搭車整理核對提醒消耗大量精神、白花費用略挫生活熱忱，但建立具體查證步驟找回掌控。"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "一早趕路加上午抽空等報價耗費精神，認真處理居家安全讓生活熱忱微升，但夜間費用與時段未定使掌控略降。"
+        },
+        "R4": {
+          "stateProfileId": "G040",
+          "values": [
+            0,
+            1,
+            -2,
+            -1
+          ],
+          "reason": "公開自爆出糗並被笑哭貼圖洗版使情緒重挫、場面尷尬失控，但及時止住舊圖誤導鄰居保住正向熱忱。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "沒有為了救回兩百元折抵就當場衝動再約一趟。",
+        "R1:teacher:3-2": "釐清折抵條件與原約界線，冷靜拒絕對方現場卡位推銷。",
+        "R1:teacher:4-2": "雖未當場加約，但對住處老舊開關箱的安全疑慮仍掛在心上。",
+        "R2:teacher:3-2": "把看錯年份的烏龍轉化為查核日期與原始來源的固定步驟，判斷力提升。",
+        "R2:teacher:8-3": "經過白花出勤費的教訓，顯著降低對未查證轉傳訊息的採信傾向。",
+        "R3:teacher:3-2": "沒有一口答應夜間出勤加價，要求先核對正式報價再決定。",
+        "R3:teacher:4-2": "即使可能多付再訪費用仍選擇排核正式檢視，對居家安全保障需求升高。",
+        "R4:teacher:1-2": "面對出糗沒有衝動怪罪群友或裝沒事，主動澄清收尾。",
+        "R4:teacher:8-3": "公開拆解舊網圖日期誤區，對社群轉傳訊息更加審慎。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +242,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "66adbfcaa94f701a22266dcbb2e1e6205184e41e85483b8699b1eb998a73514a",
+    "draftSha256": "c359d46312af8c104a349a27e3e79f9fa27c8491feda332500faae5f2e51cc43",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G04",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "aeaf0161ca658826ad6ed159ca9b37ad45da30324dd2442730b0d5cb81317ef2",
+      "checkedAt": "2026-12-03T04:24:00.000Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師於權責確認復用與替代飲水維持下，執行A邀學生寫下一個想問的問題；學生寫完後選擇暫不送交窗口，焦慮略浮現但停止重複追問。",
+        "R2": "教師於權責復用與替代飲水維持下，執行B留課間陪學生聊非機器話題；學生緊繃緩和但仍繞開原飲水機。",
+        "R3": "教師於權責復用與替代飲水維持下，執行C不追加接近練習或檢查任務；學生整日安靜避開原機，安全感尚待時間恢復。",
+        "R4": "教師經學生同意後執行D詢問輔導室合格專業人員後續焦慮支持是否可行；學生一度擔心被貼標籤，初步晤談時程尚待確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "陪他寫便條斟酌字句消耗精神與情緒、見他越想越多略挫熱忱，但成功收斂無止境追問拿回談話掌控。"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "reason": "犧牲課間陪伴大耗精神、看他仍繞路裝水略顯無奈而降熱忱，但煞住催促念頭穩住師生節奏掌控。"
+        },
+        "R3": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          "reason": "未加額外任務省下精神並守住課務掌控，但看著學生孤單繞路裝水讓熱忱與情緒下降。"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "課間聯絡輔導室與安撫標籤恐懼耗費精神，替學生爭取專業支援讓熱忱微升，但晤談未定且學生起防備使掌控略降。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "用只寫一個問題的具體方式協助學生釐清焦慮焦點，溝通引導更精準。",
+        "R1:student_a:2-2": "在書寫問題時反覆回想剛才的異味，焦慮短時間反而浮高。",
+        "R1:student_a:3-1": "把混亂的擔心整理成具體可問的句子，表達條理提升。",
+        "R1:student_a:5-2": "感受到導師沒有敷衍他的擔心，願意保留對話而不靠重複拉扯。",
+        "R2:teacher:2-2": "放下想趕快證明機器安全、催促學生立刻恢復正常的急躁焦慮。",
+        "R2:teacher:9-4": "在守住設備停用與權責復用程序之餘，兼顧學生心理安全感。",
+        "R2:student_a:2-2": "從緊盯飲水機的緊張狀態暫時抽離，當下焦慮略為緩和。",
+        "R2:student_a:5-2": "發現不必一直靠提問或表現勇敢也能獲得老師陪伴，對導師更親近。",
+        "R2:student_a:9-4": "知道通報被認真對待且有人照顧，對校園安全環境較為安心。",
+        "R3:teacher:9-4": "守住校園安全與不過度干預的界線，不派學生去當設備檢查員。",
+        "R3:student_a:2-2": "不必被逼著練習靠近原機，當下被迫面對的焦慮壓力減輕。",
+        "R3:student_a:9-4": "雖知程序已確認復用，心裡對該處設備的不安全感仍未消除。",
+        "R4:teacher:3-1": "清楚向學生與專業人員傳達需求與不貼標籤的界線，減少誤解。",
+        "R4:student_a:2-2": "聽見要轉介專業人員時一度擔心被貼標籤，焦慮暫時升高。",
+        "R4:student_a:3-1": "在導師協助下願意清楚表達近期睡不好與緊張的狀況。",
+        "R4:student_a:5-2": "因擔心被當成有問題而對導師提議產生一絲防備，親近感微降。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "87f09b67fb84e5bfb9cca49e68eff2cec391e73cf588550935872448e9fedfed",
+    "draftSha256": "aeaf0161ca658826ad6ed159ca9b37ad45da30324dd2442730b0d5cb81317ef2",
     "seedAssignmentVersion": 1
   }
 }

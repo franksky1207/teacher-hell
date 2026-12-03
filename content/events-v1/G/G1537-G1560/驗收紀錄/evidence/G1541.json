@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "61ceee744c49a4a2e0cc6b6df8f92182ad4baa256179ef0fbb179b4fd272f5bb",
+      "checkedAt": "2026-12-03T04:24:00.000Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師於確保不當零分撤回與合法評分接續後，執行A陪同事盤點可合規分擔之批改手順；同事情緒略緩但實際行政支援仍待確認。",
+        "R2": "教師於必要更正落實後，執行B經同意與合法課務安排陪同事進班坐定支持；同事完成當面致歉，學生仍在消化不滿，教師損失空堂。",
+        "R3": "教師於合法更正與必要告知接妥後，執行C婉拒代寫代言；同事獨自承擔後續進班壓力並覺被推開，雙方互動轉淡。",
+        "R4": "教師於成績更正落實後，執行D安排自願關係修復會面；兩名學生拒談、兩名學生訴說驚嚇，同事直面真實感受但修復仍待時間。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "盤點過載工作耗費精神與情緒、現實可拆手順有限略挫熱忱，但未代評亦未亂開支票保住掌控。"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "少空堂陪進班大耗精神，陪同事正面承擔責任讓熱忱微升，但教室氣氛緊繃且無法替他收尾使掌控略降。"
+        },
+        "R3": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          "reason": "未多攬代言工作省下精神並守住權責掌控，但看著同事落寞走回座位讓熱忱與情緒下降。"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "協調學生意願與陪場耗費精神與情緒、半數學生拒談與進度難料使掌控略降，但促成願意談的學生說出心聲並讓科任真正聽進去而使熱忱微升。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "克制不對過勞失言的同事急著訓話或代他下保證。",
+        "R1:teacher:11-1": "額外撥出課間幫同事盤點批改手順，自身工作負荷略增。",
+        "R1:teacher_a:1-2": "見導師冷靜協助盤點後收斂情緒，未再急著硬撐或失言。",
+        "R1:teacher_a:11-1": "將混成一團的批改事務拆出可分擔項目後，主觀過載感微降。",
+        "R2:teacher:1-2": "在班上克制替同事搶話辯解或幫學生吞委屈的衝動，只安靜陪場。",
+        "R2:teacher:11-1": "少了一節空堂陪同進班，當日工作負荷增加。",
+        "R2:teacher_a:1-2": "有導師在後排撐住而未因慌張再次失言，照實認錯。",
+        "R2:teacher_a:9-1": "更正後仍依班級署名規範與合法評分原則把話講清楚，對規範運作更踏實。",
+        "R2:teacher_a:11-1": "當眾承受學生追問與致歉壓力，心理與工作負荷增加。",
+        "R3:teacher:1-2": "忍住不急著替好友代寫或代打救場，克制衝動插手他人責任。",
+        "R3:teacher_a:7-1": "職場尷尬未能靠同事代打，更依賴下班後家人分擔與接住情緒。",
+        "R3:teacher_a:9-1": "獨自完成進班補救說明後，對班級署名與評分程序的界線更清楚。",
+        "R4:teacher:1-2": "沒有急著替雙方撮合或逼學生當場說沒關係。",
+        "R4:teacher:11-1": "額外協調學生意願與在場銜接占去課間，工作負荷增加。",
+        "R4:teacher_a:1-2": "聽見學生真實驚嚇後收斂急躁，更警惕不能隨口喊罰。",
+        "R4:teacher_a:7-1": "撐完尷尬會面耗盡力氣，更依賴家人日常分擔來回神。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7b0e4ce2ef39bb0263e403c031d40b9bfcb7956e9e1615ae06ca4de835a370dd",
+    "draftSha256": "61ceee744c49a4a2e0cc6b6df8f92182ad4baa256179ef0fbb179b4fd272f5bb",
     "seedAssignmentVersion": 1
   }
 }

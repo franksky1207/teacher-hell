@@ -16,7 +16,7 @@
     "G03",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -168,12 +168,76 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "4c3a00e982529453213847be4ddaa92acbce4bf0462ee45e94e76fac4d4c6b0c",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師承認先前誤判並帶併桌者退到空桌；獨坐同學留在原位安靜用餐。",
+        "R2": "教師私下告知安靜需求，發起人自行說明並帶熟人復位；朋友不滿尚在。",
+        "R3": "導師直接要求後來併桌者復位，保障原獨坐學生留在原位；發起人仍感失落。",
+        "R4": "併桌群體解散、桌椅復位；導師私下關心發起人近期家庭用餐作息，獨坐者繼續原位用餐。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師當場認錯並搬桌，精神消耗而更願照顧不同需求；發起人失落帶來情緒壓力。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師私下說明與幫忙復位耗神，學生願自行承擔讓熱忱提高，友誼摩擦仍令人擔憂。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師即刻維護原座位而耗精神，但保住安靜吃飯稍有欣慰，仍需處理熱心學生受挫。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師重新安置座位又傾聽家庭困擾，耗精神熱忱，卻能守住用餐邊界而稍提高掌控。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-3": "發起人聽懂獨坐不等於需要陪伴，開始換位思考他人用餐需求。",
+        "R1:student_a:5-2": "學生願在導師旁邊吃飯並問自己好意為何不被接受，情感親近增加。",
+        "R1:student_a:6-1": "原本號召熟人靠攏的安排被撤回，當次號召群體的影響力下降。",
+        "R1:teacher:1-3": "教師主動承認自己誤把熱鬧當照顧，實際回應獨坐學生感受，展現同理。",
+        "R2:student_a:1-3": "學生願承認沒問對方意願，理解安靜吃飯的需要，同理增加。",
+        "R2:student_a:5-2": "學生被要求獨立收拾併桌後對導師有些疏離，親近下降。",
+        "R2:student_a:6-1": "學生撤回自己召集的併桌，無法再以群體方式影響靠窗同學，群體影響減少。",
+        "R2:teacher:1-3": "教師私下告知受影響者需求並避免叫其公開作證，同理增加。",
+        "R3:student_a:1-3": "發起人知道自己的熱心造成打擾，也開始理解需要先問對方意願。",
+        "R3:student_a:5-2": "教師直接打斷原併桌安排，發起人覺得不被肯定，對導師親近下降。",
+        "R3:student_a:6-1": "學生原先號召的併桌群散去，當次群體影響力減少。",
+        "R3:teacher:1-3": "教師先保護受干擾者在原位吃飯，不把回座責任推給他，展現同理。",
+        "R4:student_a:1-3": "學生由自己的家中用餐困擾理解他人也可能需要不同用餐方式，同理增加。",
+        "R4:student_a:5-2": "學生私下向導師說起家中作息不便，情感親近增加。",
+        "R4:student_a:6-1": "原來被他號召的人已各自復位，當次群體影響力減弱。",
+        "R4:teacher:1-3": "教師聽見學生在家用餐不便仍區分他人的安靜需求，展現同理。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -186,7 +250,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5bd9e9dc4b3dfdf66ce97e6bf204c3fa22a3b42190d5e9c0fe33a975dd65e4c1",
+    "draftSha256": "4c3a00e982529453213847be4ddaa92acbce4bf0462ee45e94e76fac4d4c6b0c",
     "seedAssignmentVersion": 1
   }
 }

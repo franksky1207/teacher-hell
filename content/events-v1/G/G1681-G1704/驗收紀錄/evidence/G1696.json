@@ -15,7 +15,7 @@
     "G01",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,80 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "0caafb9a18dbeda2083be49c54cef1834a12b68ae782e3b02ad2f56ccebd9bfb",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師退回誤交稿並補回反例，於各輪黑板公布版本提示；後續收件一致，但增加轉場時間。",
+        "R2": "退回誤交稿補反例後，經設計者同意分發班內版號卡試用；部分組別反映增加填卡負擔。",
+        "R3": "教師先退還誤稿並補回反例，取得學生同意後展示自製卡供自願參考，學生回座完成補稿。",
+        "R4": "退回誤交稿補反例，依各組意願進行有限跨組互閱；不同意者由導師核對，部分稿件仍待修。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師退稿、處理同儕誤會並逐輪提示版本，精神耗損，願維護清楚收件，但課堂節奏受壓。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師影印分發並教學版號卡，耗神但看見學生工具有用使熱忱增加；部分組覺得麻煩造成壓力。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師確認素材授權並安排補稿耗精神熱忱，同學願協助稍安心，仍擔心學生疲倦。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師尊重組別自願互閱並逐份核對，精神熱忱受耗，未完稿仍形成壓力但權責較清楚。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-3": "學生近期疲勞仍須補回反例與逐組說明，當次疲勞並未消失且增加工作負荷。",
+        "R1:student_a:3-3": "學生補回反例並實際向兩組核對版本，執行力提高。",
+        "R1:student_a:12-1": "學生提出每輪黑板同步版本的程序變更，教師當次採行，要求度提高。",
+        "R1:teacher:2-3": "導師多花轉場時間核對版本並處理混稿，疲勞增加。",
+        "R1:teacher:3-3": "導師確實逐輪在黑板公布版本並完成收件，執行力提高。",
+        "R2:student_a:2-3": "學生疲倦仍需補反例並示範兩桌填卡，當次疲勞增加。",
+        "R2:student_a:3-3": "學生設計並協助推行版號卡試用，實際執行能力提高。",
+        "R2:student_a:12-1": "學生提出班內新版送稿流程並促成試用，程序變更要求上升。",
+        "R2:teacher:2-3": "教師額外影印與示範分發版號卡，當次疲勞增加。",
+        "R2:teacher:3-3": "教師確實補救誤稿且完成全班試卡，執行力提高。",
+        "R3:student_a:2-3": "學生雖被准回座仍須補上反例，原來的疲憊加上實際修稿使疲勞增加。",
+        "R3:student_a:3-3": "學生按教師退回要求補齊反例，實際完成工作能力提高。",
+        "R3:student_a:12-1": "學生主動提出將自製卡放黑板供參考，對收件流程改變的要求提高。",
+        "R3:teacher:2-3": "教師處理授權、補稿及課堂版本提醒，當次疲勞增加。",
+        "R3:teacher:3-3": "導師徵得同意後展示版號卡並完成原稿修復，執行力提高。",
+        "R4:student_a:2-3": "學生身體疲累卻額外核對兩組稿，疲勞增加。",
+        "R4:student_a:3-3": "學生實際幫兩組查到缺引用並補齊本組反例，執行力提高。",
+        "R4:student_a:12-1": "學生要求明確版本及對稿流程，推動班內試辦互閱，程序要求增加。",
+        "R4:teacher:2-3": "教師逐份核稿並處理不同意互閱組別，當次疲勞增加。",
+        "R4:teacher:3-3": "教師依同意範圍完成退稿、交接與核對，執行力提高。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +253,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "688aeac7f2fc05c08cf18f8e83211e1f26424ed36397ebe7814049e0a0cb30b9",
+    "draftSha256": "0caafb9a18dbeda2083be49c54cef1834a12b68ae782e3b02ad2f56ccebd9bfb",
     "seedAssignmentVersion": 1
   }
 }

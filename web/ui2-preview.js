@@ -1,6 +1,7 @@
 /** UI-2 developer-only visual fixtures; all rendering goes through formal story-view.
  * No event engine, save slots, world mutations, or fictional disclosures. */
 import {renderStoryView} from './story-view.js';
+import {sharedAssetUrl} from './shared-assets.js';
 import {mountStoryPortraits} from './story-portraits.js';
 import {FULL_SHEET_EXPRESSIONS} from './full-sheet-preview.js';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
@@ -43,8 +44,8 @@ export function ui2PreviewProjection(state){
 }
 export function renderUi2Preview(state,modeControl=null){
  const chosen=UI2_CASES.find(x=>x[0]===state.caseId);
- const desktop=new URL('./web/assets/backgrounds/desktop/school-classroom-day.webp',document.baseURI).href;
- const mobile=new URL('./web/assets/backgrounds/mobile/school-classroom-day.webp',document.baseURI).href;
+ const desktop=sharedAssetUrl('./web/assets/backgrounds/desktop/school-classroom-day.webp',document.baseURI);
+ const mobile=sharedAssetUrl('./web/assets/backgrounds/mobile/school-classroom-day.webp',document.baseURI);
  return `<main class="game game--story ui2-preview" style="--ui2-bg-desktop:url('${desktop}');--ui2-bg-mobile:url('${mobile}')">
   <div class="top">${modeControl??'UI-2｜正式劇情畫面視覺驗收・示範資料，不會寫入遊戲'}</div>
   <nav class="ui2-preview-tools" aria-label="劇情預覽控制">

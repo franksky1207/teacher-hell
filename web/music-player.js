@@ -2,6 +2,7 @@
  * Browser user gesture controls playback (especially iOS Safari).
  */
 import {MUSIC_TRACKS,MUSIC_KEYS} from '../src/runtime/story-music.js';
+import {sharedAssetUrl} from './shared-assets.js';
 export {MUSIC_TRACKS,MUSIC_KEYS};
 export const MUSIC_STORE_KEY='teacher-hell:music:v1';
 export function parseMusicSettings(text){
@@ -11,7 +12,7 @@ export function parseMusicSettings(text){
  };} catch {return {enabled:true,volume:0.65};}
 }
 export class MusicPlayer {
- constructor({doc=document,store=globalThis.localStorage,AudioClass=globalThis.Audio,assetBase=new URL('./web/assets/music/',document.baseURI).href}={}){
+ constructor({doc=document,store=globalThis.localStorage,AudioClass=globalThis.Audio,assetBase=sharedAssetUrl('./web/assets/music/',document.baseURI)}={}){
   this.doc=doc;this.store=store;this.AudioClass=AudioClass;this.assetBase=assetBase;
   let saved=null;try{saved=store?.getItem(MUSIC_STORE_KEY)}catch{}
   this.settings=parseMusicSettings(saved);this.unlocked=false;this.mood='school';

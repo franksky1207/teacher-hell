@@ -24,6 +24,7 @@ import {
   detectPreviewUpdate,
   classifyPreviewLoadError,
 } from '../web/story-performance-preview.js';
+import { sharedAssetBaseUrl, sharedAssetUrl } from '../web/shared-assets.js';
 import { validateReaderIndex, validateReaderDetail } from '../story-reader/reader-core.js';
 
 function makeValidStage3GMd({
@@ -551,4 +552,34 @@ test('Isolated preview version detection, error classification, and update banne
 
   const gameSrc = await readFile('web/game.js', 'utf8');
   assert.match(gameSrc, /if\(avgPreview\.isolated\|\|!localPreview\)throw error;/);
+});
+
+test('Shared asset base resolves formal, isolated batch 1..5, meta override, and local dev URLs', () => {
+  assert.equal(
+    sharedAssetBaseUrl('https://franksky1207.github.io/teacher-hell/preview/', null),
+    'https://franksky1207.github.io/teacher-hell/preview/',
+  );
+  assert.equal(
+    sharedAssetBaseUrl('https://franksky1207.github.io/teacher-hell/g1752-batch1-test/preview/', null),
+    'https://franksky1207.github.io/teacher-hell/preview/',
+  );
+  assert.equal(
+    sharedAssetBaseUrl('https://franksky1207.github.io/teacher-hell/g1752-batch3-test/preview/', null),
+    'https://franksky1207.github.io/teacher-hell/preview/',
+  );
+  assert.equal(
+    sharedAssetBaseUrl('http://127.0.0.1:4173/preview/', null),
+    'http://127.0.0.1:4173/preview/',
+  );
+  const fakeDoc = {
+    querySelector: sel => (sel === 'meta[name="shared-asset-base"]' ? { getAttribute: () => '../../preview/' } : null),
+  };
+  assert.equal(
+    sharedAssetUrl('./web/portrait-calibration.json', 'https://example.test/custom/preview/', fakeDoc),
+    'https://example.test/preview/web/portrait-calibration.json',
+  );
+  assert.equal(
+    sharedAssetUrl('./web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png', 'https://franksky1207.github.io/teacher-hell/g1752-batch1-test/preview/', null),
+    'https://franksky1207.github.io/teacher-hell/preview/web/assets/characters/students/student-001/student-001-full-sheet-uniform-summer.png',
+  );
 });

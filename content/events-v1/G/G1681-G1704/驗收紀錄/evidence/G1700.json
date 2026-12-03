@@ -15,7 +15,7 @@
     "G10",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -238,12 +238,76 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "2140fe4ea685f45461d82b43dfb2c9c7f001ba1067f65ccb53c0360373b695d2",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師作廢錯誤寄件條並帶回圖冊核對，隔日早晨依正確規則重新寄出，朋友收件時間延後。",
+        "R2": "教師作廢誤單並提出有條件的車站面交，朋友明確婉拒；導師隔日依正確規則重寄。",
+        "R3": "教師作廢錯單、自費重購正確運單並當晚刷入物流系統；支付額外費用。",
+        "R4": "教師停止錯單並改採現場核對資料的合法宅配，付款後交寄圖冊；費用增加。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師攔下錯單、帶回核對並隔日重寄耗精神，寄送延後讓情緒有壓力。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師詢問朋友面交意願並尊重婉拒、隔日寄出，精神耗損而願避免讓別人承擔失誤，仍有壓力。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師緊急作廢重購運單耗精神熱忱，確認上車稍安心，但多付費用仍是代價。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師改宅配逐項核對耗精神熱忱，費用上升造成情緒壓力，處理流程較可掌控。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師守住寄件資料正確原則，選擇撤單重寄而非讓錯地址上車。",
+        "R1:teacher:2-2": "教師完成地址核對後不再擔心包裹會直接送錯方向，焦慮降低。",
+        "R1:teacher:7-4": "原定下班寄件行程延到隔日清晨，生活穩定性下降。",
+        "R1:teacher:8-3": "教師查核正式門市規則後不再採信地方社團不實通用說法，輕信傾向下降。",
+        "R2:teacher:1-4": "教師先作廢錯單並尊重朋友拒絕面交，沒有硬把未同意交付算完成。",
+        "R2:teacher:2-2": "朋友明確婉拒且包裹未上錯車，對錯送的焦慮減少。",
+        "R2:teacher:7-4": "原本當晚寄出的私人安排延期，日常節奏受干擾。",
+        "R2:teacher:8-3": "教師核對正式寄件條款而非繼續信社團留言，輕信下降。",
+        "R3:teacher:1-4": "教師不拿錯單冒險寄出並自費修正，維持寄件資料真實原則。",
+        "R3:teacher:2-2": "正確運單已刷入物流後，對寄送城市印反的焦慮下降。",
+        "R3:teacher:7-4": "原本熟悉的預付寄件流程臨時中斷，生活穩定性略降。",
+        "R3:teacher:8-3": "教師依店家正式規則確認城市及運單，不再輕信網友通用說法。",
+        "R4:teacher:1-4": "教師停止錯單並逐字核對宅配收退件欄，堅持寄送正確原則。",
+        "R4:teacher:2-2": "宅配收據與箱面一致後，寄錯城市的焦慮降低。",
+        "R4:teacher:7-4": "原來固定超商預付寄件方式被迫改動，生活節奏受到干擾。",
+        "R4:teacher:8-3": "教師改查正式服務條款和現場承辦確認，資訊輕信傾向下降。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +320,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d0625a1bdb831f9ae2b068bbc839c970ee6d8aa59b611522b499f2aa0fdff930",
+    "draftSha256": "2140fe4ea685f45461d82b43dfb2c9c7f001ba1067f65ccb53c0360373b695d2",
     "seedAssignmentVersion": 1
   }
 }

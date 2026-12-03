@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,76 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "41980e897cfe7364c3053135b4e97cf93de40f14e57057c19f4e9c6e42b9ee5d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師制止起鬨，經學生同意另約課間並如約完整聽其音軌；學生失去全班當場見證。",
+        "R2": "學生同意且確認班內授權後公開播放完整音軌，班上給出具體技術回饋；作者自行決定修稿。",
+        "R3": "教師當堂僅聽學生精華兩分鐘並準時備下一班，放學前依序補聽三位作者完整音軌。",
+        "R4": "教師先依序補聽先前被忽略兩名作者，再聽學生完整音軌；下一班備課時間受壓縮。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師制止起鬨並另約完整試聽耗精神，願保障學生創作，現場失落帶來壓力。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師公開播放並引導真實批評耗精神，學生被看見提升投入，分歧回饋仍有情緒壓力。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師分開兩次聆聽與放學補齊，精神熱忱受耗，但同等對待後段作者稍感安心。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師依次補聽三人完整音軌，精神熱忱消耗且備課時間被壓縮，公平順序比較清楚。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-4": "學生接受改約課間個別完整試聽，而非堅持全班當場聽，適應力增加。",
+        "R1:student_a:5-2": "導師如約完整聽完作品並給具體回饋，學生對導師親近增加。",
+        "R1:student_a:12-2": "教師已完成完整試聽，學生不必再持續盯著導師是否提前離場，關注度減少。",
+        "R1:teacher:3-4": "教師把原課堂試聽改為另約完整聆聽，安排適應能力提高。",
+        "R2:student_a:3-4": "學生同意由單人耳機改成班內公開播放，能因應不同回饋方式。",
+        "R2:student_a:5-2": "導師認真引導具體批評而非只敷衍稱讚，學生對其更親近。",
+        "R2:student_a:6-1": "學生的現場試聽促使全班提出具體混音回饋，群體影響增加。",
+        "R2:teacher:3-4": "教師因應學生願公開而改播放裝置與回饋形式，教學適應增加。",
+        "R3:student_a:3-4": "學生接受先挑兩分鐘、放學再聽完整三人的折衷方式，適應力提高。",
+        "R3:student_a:5-2": "教師實際履行補聽承諾並提供技術意見，學生對導師親近增加。",
+        "R3:student_a:12-2": "已獲完整回饋，學生不再因擔心教師先走而緊盯其動線，關注下降。",
+        "R3:teacher:3-4": "教師將兩分鐘精華和放學完整試聽分開安排，適應力提高。",
+        "R4:student_a:3-4": "學生接受先聽其他兩位被略過作者再輪自己，適應原公平順序。",
+        "R4:student_a:5-2": "教師承認漏聽並如實完整聆聽她的音軌，情感親近提高。",
+        "R4:student_a:12-2": "聆聽已完成，學生不用再關注教師是否慣常提前離開，關注下降。",
+        "R4:teacher:3-4": "教師調整試聽順序並挪動備課時間，實際適應教學安排。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e498853aa1e3afd637c73c016e9edcc1c715feb042f6bb5c9c10c2e2c0ef4dc9",
+    "draftSha256": "41980e897cfe7364c3053135b4e97cf93de40f14e57057c19f4e9c6e42b9ee5d",
     "seedAssignmentVersion": 1
   }
 }

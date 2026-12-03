@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,76 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "2f3d0ff820006471fb9ff272b424ce0e71cb8772b0730e582c5640b216445dac",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師現場逐筆還原私人行事曆誤改項目，另覓早餐，進校時間較趕但未要求商家收回已售餐點。",
+        "R2": "教師依商家一般程序另訂明日上午餐點並當日改買超商早餐，未空腹到校；新訂單待翌日領取。",
+        "R3": "教師另買咖啡與三明治並準時到校，午休補查其他改期提醒；早餐預訂失誤未由商家承擔。",
+        "R4": "保留原改期訂單供下次使用，當日購簡易早餐準時進校，教師放學後調整私人行事曆操作方式。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師逐筆復原日程耗費精神，願阻止後續差錯，但趕上班造成情緒壓力。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師另行訂餐與採買耗精神，願承擔錯誤而投入整理；錯過原早餐有失落。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師臨時改採替代早餐並午休複查，精神熱忱消耗，準時進校略感安心。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師保留改期訂單及放學後調整習慣耗精神熱忱，但日程控制稍提高。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "教師冷靜逐筆檢查私人日期而不衝動要求店家追回已售餐點，衝動傾向下降。",
+        "R1:teacher:3-4": "教師調整行事曆誤改方式並改找早餐，適應能力提高。",
+        "R1:teacher:7-4": "固定熟客早餐日被改動且早晨變得匆忙，生活穩定性下降。",
+        "R1:teacher:11-1": "教師額外逐筆清查私人提醒與重新採買，任務負荷增加。",
+        "R2:teacher:1-2": "教師先確認店家額度再依一般規則重新預約，沒有衝動要求臨時補一份。",
+        "R2:teacher:3-4": "教師改採超商早餐且重新設定單一預訂，適應力提高。",
+        "R2:teacher:7-4": "原固定早餐時程被改期，當次生活規律受干擾。",
+        "R2:teacher:11-1": "重新付款、設定預約與超商採買增加當日待辦負荷。",
+        "R3:teacher:1-2": "教師克制當場亂按批次功能或逼老闆重做餐點的衝動，衝動傾向下降。",
+        "R3:teacher:3-4": "教師改採能準時進校的替代早餐並安排午休查提醒，適應增加。",
+        "R3:teacher:7-4": "早晨固定早餐被迫換品項與店家，生活穩定性短暫下降。",
+        "R3:teacher:11-1": "教師午休另加逐筆檢查私人提醒的工作，任務負荷增加。",
+        "R4:teacher:1-2": "教師不衝動要求老闆回復已放棄的當日餐點，按改期程序處理。",
+        "R4:teacher:3-4": "教師改買飯糰與逐筆核對日期，適應力提高。",
+        "R4:teacher:7-4": "原固定早晨早餐節奏被打亂，生活穩定暫降。",
+        "R4:teacher:11-1": "教師放學後另需移除快捷改期並核對私人行事曆，負荷增加。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +248,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cc0c6247bec04c0b4dbf86ee108ba8009b3290d0ce57e59cb6b58bec88876cd0",
+    "draftSha256": "2f3d0ff820006471fb9ff272b424ce0e71cb8772b0730e582c5640b216445dac",
     "seedAssignmentVersion": 1
   }
 }

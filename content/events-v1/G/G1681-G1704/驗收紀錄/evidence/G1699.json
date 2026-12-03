@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,76 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "cd9c79e21eea96afe3357dbed2570a4e411a5c677c85fc992d063a462ab0cf6e",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師尊重原題作者決定，由短解先講且分別標示題目與解法來源，原題的逐步解法保留供參考。",
+        "R2": "兩人各自完成具名思路卡張貼班級公布欄，沒有占用課堂時間；實際參閱者有限。",
+        "R3": "導師在黑板以雙框明列題目與短解署名並讓兩人說明；短解者感到額外發言壓力。",
+        "R4": "教師分列兩種貢獻並安排雙方各講關鍵思路；討論延長，後續兩道練習移為課後自選。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師協助原創者選擇並核對雙方署名耗精神，尊重學生創作提升投入，仍有人只記住短解。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師協助兩人課間寫卡並貼公布欄，精神耗損，盼分清貢獻但閱讀人數有限。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師加框署名並現場說明耗精神熱忱，短解者受到壓力造成情緒負擔。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師延長題目與解法說明耗精神熱忱，其他題時間被擠壓，但貢獻分工更清楚。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-4": "學生堅持題目設計與短解來源分開署名，守住原則。",
+        "R1:student_a:5-3": "導師尊重原創者自主決定且不貶抑短解者，學生更敬重教師行事原則。",
+        "R1:student_a:10-3": "學生讓短解先上台並保留自己逐步解法供參考，協商彈性增加。",
+        "R1:teacher:1-4": "教師不因短解精彩就抹去出題者貢獻，守住公正署名原則。",
+        "R2:student_a:1-4": "學生親手寫出原題設計的關鍵思路並具名貼出，原創來源原則被維持。",
+        "R2:student_a:5-3": "導師協助兩人各自署名且不搶課時，學生敬重其公平態度。",
+        "R2:student_a:10-3": "學生同意與短解者並排貼卡而非要求獨享展示，協商彈性提高。",
+        "R2:teacher:1-4": "教師要求兩張卡各自確認來源，不把不同貢獻混成單一作者。",
+        "R3:student_a:1-4": "學生堅持在黑板區分題目創作與解法來源，原則更清楚。",
+        "R3:student_a:5-3": "教師護住原題署名又明言短解同樣有權書寫，學生更敬重其原則。",
+        "R3:student_a:10-3": "學生接受短解者先展示，再補充自己的題目設計思路，願意協商。",
+        "R3:teacher:1-4": "教師公開標示兩種來源，拒絕用任何一方獨占功勞，原則提高。",
+        "R4:student_a:1-4": "學生向全班說清原題設計的來源與限制，沒有把短解誤稱自己創作。",
+        "R4:student_a:5-3": "導師以兩欄公正對待出題與解題，學生更尊重其立場。",
+        "R4:student_a:10-3": "學生同意將發言時段分給短解者並共同回應提問，協商彈性增加。",
+        "R4:teacher:1-4": "教師完整分列兩人貢獻且不拿解題快慢抹去出題責任，堅持原則。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "33eafb3dbc4020870f35f87be57fff216aa2e28fcbca135331d142c712fdf52c",
+    "draftSha256": "cd9c79e21eea96afe3357dbed2570a4e411a5c677c85fc992d063a462ab0cf6e",
     "seedAssignmentVersion": 1
   }
 }

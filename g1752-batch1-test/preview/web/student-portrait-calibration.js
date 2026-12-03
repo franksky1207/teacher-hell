@@ -5,7 +5,17 @@ let calibrationRequest=null;
 export const portraitCalibrationUrl=base=>new URL('./web/portrait-calibration.json',base).href;
 export function loadPortraitCalibration(base=document.baseURI){
  if(!calibrationRequest){
-  calibrationRequest=fetch(portraitCalibrationUrl(base)).then(r=>r.ok?r.json():null).catch(()=>null);
+  const url=portraitCalibrationUrl(base);
+  calibrationRequest=fetch(url).then(r=>{
+   if(!r.ok){
+    console.warn('Student portrait calibration unavailable:',r.status,url);
+    return null;
+   }
+   return r.json();
+  }).catch(error=>{
+   console.warn('Student portrait calibration failed to load:',url,error?.message??error);
+   return null;
+  });
  }
  return calibrationRequest;
 }

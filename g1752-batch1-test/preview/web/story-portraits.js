@@ -90,7 +90,10 @@ async function paintStudent(canvas,manifest){
    canvas.closest('.story-actor')?.classList.add('story-actor--art-ready');
    canvas.closest('.notebook-student-portrait')?.classList.add('notebook-student-portrait--art-ready');
   }
- }catch{ /* Keep existing neutral shape, never block game or saves. */ }
+ }catch(error){
+  console.warn('Student portrait unavailable:',id,wear,error?.message??error);
+  /* Keep existing neutral shape, never block game or saves. */
+ }
 }
 async function paintAdult(canvas){
  const id=canvas.dataset.storyAdult,pose=canvas.dataset.adultPose??'neutral';

@@ -14,7 +14,7 @@
   "plannedTags": [
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,80 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "5803d87d604d9b1852dbadc602eaa030101e130525981c433ea52bba3316471a",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師當眾更正功勞歸屬並親自補標最後一項；科任確認內容後完成交接。",
+        "R2": "疲倦科任先休息，導師暫存最後一件；隔日兩人共同核對並補標完成，當晚未開放領用。",
+        "R3": "導師私下了解不滿並與科任共同完成最後一件標示交接；對學生的公開更正尚未執行。",
+        "R4": "導師補標最後一件並當面誇張道謝，科任核對後歸位；對學生公開更正尚待實現。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師當眾更正功勞並親補材料標示，精神耗損而認真維護同事付出，尷尬仍在。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師安排暫存與隔日共同核對，耗精神且尊重同事休息，延遲歸位造成壓力。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師花時間傾聽同事不滿並補標，精神熱忱耗損，但對方願續作使情緒稍有緩和。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師因愧疚親補材料又當面誇張致謝，精神熱忱耗損，玩笑沒完全解除不滿而有壓力。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:subject_teacher:2-3": "科任連堂勞累又撐到最後核對一件標籤，當次疲勞增加。",
+        "R1:subject_teacher:3-3": "科任親自確認教師補標的格式與內容，完成最後驗收，執行力得到實踐。",
+        "R1:subject_teacher:5-4": "教師公開還原整理功勞，科任對導師的不滿降低。",
+        "R1:teacher:2-3": "導師額外補標並公開更正，忙碌與疲勞增加。",
+        "R1:teacher:3-3": "教師親手按規格補標最後一件並完成交接，執行力提高。",
+        "R2:subject_teacher:2-3": "科任在先前連堂與收件後仍疲憊，當次不適未立刻消除。",
+        "R2:subject_teacher:3-3": "科任隔日親自核對最後標籤後完成歸位，執行力提高。",
+        "R2:subject_teacher:5-4": "教師尊重其疲勞並約定隔日共同確認，對導師不滿稍減。",
+        "R2:teacher:2-3": "教師接手保管、隔日再核對兩次處置，疲勞增加。",
+        "R2:teacher:3-3": "教師確實暫存、標記禁止領用並隔日完成交接，執行力提高。",
+        "R3:subject_teacher:2-3": "科任連堂後還等導師理解再共同標示，當次疲勞增加。",
+        "R3:subject_teacher:3-3": "科任坐下休息後仍親自參與最後標示和簽收，執行力提高。",
+        "R3:subject_teacher:5-4": "導師正面理解『順手』貶低勞動的問題，科任不滿稍減，尚未完全消除。",
+        "R3:teacher:2-3": "教師多花課間聽取不滿與完成標示，疲勞增加。",
+        "R3:teacher:3-3": "教師參與最後一件標示與交接，執行工作完成度提高。",
+        "R4:subject_teacher:2-3": "科任連堂疲累仍留下核對最後標籤，當次疲勞增加。",
+        "R4:subject_teacher:3-3": "科任親自核對標示並把材料歸位，執行力提高。",
+        "R4:subject_teacher:5-4": "教師雖以笑話道謝但承認此前說錯，科任不滿略有降低，仍要求正式更正。",
+        "R4:teacher:2-3": "教師當面補標與道歉，疲勞增加。",
+        "R4:teacher:3-3": "教師按科任格式完成最後一件標籤、數量與存放位置核對，執行力提高。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +252,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "db6c1a91be0d619bced8e7040fb4e35da95b6beb17cae23778872ec933451566",
+    "draftSha256": "5803d87d604d9b1852dbadc602eaa030101e130525981c433ea52bba3316471a",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,6 +15,26 @@ const isGStory=detail=>detail?.type==='G'||officialGId.test(detail?.storyId??'')
 const expectedResultIds=detail=>Array.from({length:isGStory(detail)?4:8},(_,i)=>'R'+(i+1));
 const hasIds=(items,ids)=>Array.isArray(items)&&items.length===ids.length&&ids.every(id=>items.some(item=>item?.id===id&&typeof item.text==='string'));
 
+export const AVG_G_COSTUME_DATES=Object.freeze({
+ 'summer:uniform':'2026-11-09',
+ 'summer:sports':'2026-11-10',
+ 'winter:uniform':'2026-12-16',
+ 'winter:sports':'2026-12-17'
+});
+export const DEFAULT_G_COSTUME_CONTEXT=Object.freeze({season:'summer',dayType:'uniform'});
+export function resolveGCostumeTrigger(context={}){
+ const season=context?.season==='winter'?'winter':'summer';
+ const dayType=context?.dayType==='sports'?'sports':'uniform';
+ const date=AVG_G_COSTUME_DATES[`${season}:${dayType}`];
+ const label=(season==='winter'?'冬季':'夏季')+'／'+(dayType==='sports'?'運動服日':'制服日');
+ return {season,dayType,date,slotId:'p2',label};
+}
+export function withGPreviewCostumeContext(preview,context={}){
+ if(!preview||!isGStory(preview.detail))return preview;
+ const trigger=resolveGCostumeTrigger(context);
+ return {...preview,costumeContext:trigger,sample:sampleWorld(preview,trigger)};
+}
+
 export async function loadStoryIndex(base){
  const index=await readJson(new URL('index.json',base));
  if(index?.schemaVersion!==1||!Array.isArray(index.stories)||index.count!==index.stories.length)throw Error('故事索引格式不符');
@@ -51,7 +71,7 @@ export async function loadStoryPreview(base,summary,trigger=null){
 export function loadAvgDemo(){return preparePreview(AVG_DEMO_DETAIL);}
 
 export function preparePreview(detail,trigger=null){
- const preview={detail,...compileStoryPreview(detail)};
+ const preview={detail,...compileStoryPreview(detail),...(trigger?.label?{costumeContext:trigger}:{})};
  return {...preview,sample:sampleWorld(preview,trigger)};
 }
 
@@ -156,12 +176,13 @@ export function renderStoryPerformancePreview(state){
  const activeLabel=activeId===AVG_DEMO_ID?'完整演出示範':activeId;
  const sample=state.preview?.sample;
  const music=eventMusic(state.preview?.music,contextMusic(sample?.context));
+ const costumeLabel=isG&&state.preview?.costumeContext?.label?'模擬情境：'+state.preview.costumeContext.label+'（測試用代表日，非正式遊戲日期）。':'';
  return {music,entry:projection?.entry,html:`<main class="game game--story ui2-preview avg-story-preview">
   <nav class="ui2-preview-tools avg-compact-tools" aria-label="正式故事測試">
    <button type="button" data-action="avg-settings" aria-label="開啟 AVG 試演設定" title="選故事、選人與測試操作">⚙ 設定</button>
    ${resultControl}
   </nav>
   ${projection?renderStoryView(projection.view):'<section class="avg-preview-empty">請點左上角「設定」，選擇故事並開始試演。</section>'}
-  <p class="ui2-preview-caption" role="status">${esc(state.error|| (state.loading?'正在載入故事…':activeLabel?activeLabel+'｜'+available+(state.showingResult?' '+resultCountLabel+'種結果皆可手動試演。':'') : '試演不會改動玩家存檔。'))} ${esc(state.indexError)} <span data-avg-background-status></span></p>
+  <p class="ui2-preview-caption" role="status">${esc(state.error|| (state.loading?'正在載入故事…':activeLabel?activeLabel+'｜'+costumeLabel+available+(state.showingResult?' '+resultCountLabel+'種結果皆可手動試演。':'') : '試演不會改動玩家存檔。'))} ${esc(state.indexError)} <span data-avg-background-status></span></p>
  </main>`};
 }

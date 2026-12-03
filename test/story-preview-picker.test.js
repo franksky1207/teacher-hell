@@ -68,8 +68,8 @@ test('AVG settings selector exposes explicit confirmation and does not autostart
  assert.match(src,/async function chooseAvgDraftStory\(id\)/);
  assert.match(src,/if\(action\.startsWith\('avg-select-story:'\)\)\{await chooseAvgDraftStory/);
  assert.match(src,/if\(action==='avg-start'\)\{confirmAvgDraft\(\)/);
- assert.match(src,/draft\.preview=await loadStoryPreview\(avgPreview\.base,summary\)/);
- assert.match(src,/if\(same\)\{\s*avgPreview\.castSelection=/);
+ assert.match(src,/draft\.preview=await loadStoryPreview\(avgPreview\.base,summary(?:,trigger)?\)/);
+ assert.match(src,/if\(same\)\{\s*(?:avgPreview\.preview=nextPreview;\s*)?avgPreview\.castSelection=/);
  assert.doesNotMatch(src,/async function startAvgPreview\(\)/);
 });
 

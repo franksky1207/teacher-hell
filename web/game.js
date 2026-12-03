@@ -1,4 +1,4 @@
-import {loadStoryIndex,loadStoryPreview,renderStoryPerformancePreview,adjacentAvgResultId} from './story-performance-preview.js';
+import {loadStoryIndex,loadStoryPreview,renderStoryPerformancePreview,adjacentAvgResultId,DEFAULT_G_COSTUME_CONTEXT,resolveGCostumeTrigger,withGPreviewCostumeContext} from './story-performance-preview.js';
 import {choosePreviewCast,renderPreviewCastControls} from './story-preview-cast.js';
 import {renderAvgStoryPicker,pickAvgStories} from './story-preview-picker.js';
 import {MusicPlayer,MUSIC_TRACKS} from './music-player.js';
@@ -55,7 +55,7 @@ let ui2PreviewState=makeUi2PreviewState();
 let ui4PreviewCase='phone',ui4PreviewPage=0;
 let scenePreviewCase='opening',scenePreviewCast='two',scenePreviewWear='auto';
 const AVG_MODES=[['formal','正式故事演出'],['reader','故事閱讀'],['free','自由演出'],['scene','場景測試']];
-const avgPreview={index:[],base:null,storyId:null,indexLoading:false,indexError:'',preview:null,castSelection:{},page:0,resultPage:0,selected:null,showingResult:false,resultId:'R1',loading:false,error:''};
+const avgPreview={index:[],base:null,storyId:null,indexLoading:false,indexError:'',preview:null,castSelection:{},costumeContext:{...DEFAULT_G_COSTUME_CONTEXT},page:0,resultPage:0,selected:null,showingResult:false,resultId:'R1',loading:false,error:''};
 const avgPicker={kind:'T',term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'all',event:'all',query:'',page:0};
 // The modal is a transaction: its selected story/cast never alters the stage until confirmed.
 let avgDraft=null;
@@ -85,15 +85,32 @@ function showFormalPreview(){
  });
  void mountStoryPortraits(app);
 }
+const isGStoryId=id=>typeof id==='string'&&/^G\d{4}$/.test(id);
+function renderGCostumeControls(context={}){
+ const season=context?.season==='winter'?'winter':'summer';
+ const dayType=context?.dayType==='sports'?'sports':'uniform';
+ return '<section class="avg-settings-costume" aria-label="G 故事服裝情境"><h3>G 故事服裝情境</h3>'+
+  '<label>季節 <select data-avg-g-season>'+
+   '<option value="summer"'+(season==='summer'?' selected':'')+'>夏季</option>'+
+   '<option value="winter"'+(season==='winter'?' selected':'')+'>冬季</option>'+
+  '</select></label> '+
+  '<label>平日服裝情境 <select data-avg-g-daytype>'+
+   '<option value="uniform"'+(dayType==='uniform'?' selected':'')+'>制服日</option>'+
+   '<option value="sports"'+(dayType==='sports'?' selected':'')+'>運動服日</option>'+
+  '</select></label>'+
+  '</section>';
+}
 function avgSettingsContent(){
  const draft=avgDraft;
  const ready=!!draft?.preview&&!draft.loading;
  const active=ready&&avgPreview.preview?.detail.storyId===draft.storyId;
  const title=draft?.preview?.detail.title??avgPreview.index.find(s=>s.storyId===draft?.storyId)?.title??'尚未選擇故事';
+ const showGCostume=isGStoryId(draft?.storyId);
  return '<div class="avg-settings-body">'+
   avgModeControl('formal')+
   renderAvgStoryPicker(avgPreview.index,avgPicker,draft?.storyId??'')+
   '<p class="avg-settings-selection" role="status">已選故事：'+esc(draft?.storyId??'尚未選擇')+'｜'+esc(title)+'</p>'+
+  (showGCostume?renderGCostumeControls(draft?.costumeContext):'')+
   '<section class="avg-settings-cast"><h3>人物選擇</h3>'+
   (draft?.loading?'<p>正在讀取故事及人物槽位…</p>':
    draft?.preview?renderPreviewCastControls(draft.preview,draft.castSelection):
@@ -101,7 +118,7 @@ function avgSettingsContent(){
   '</section>'+
   (draft?.error?'<p class="error" role="alert">'+esc(draft.error)+'</p>':'')+
   '<nav class="avg-settings-actions" aria-label="試演操作">'+
-  button(active?'確認套用人物':'確認並開始試演','avg-start',ready?'':'disabled')+
+  button(active?'確認套用設定':'確認並開始試演','avg-start',ready?'':'disabled')+
   (avgPreview.showingResult?button('回到開場','avg-back-opening'):'')+
   (avgPreview.indexError?button('重新載入故事清單','avg-reload-index'):'')+
   button('返回測試中心','dev-center')+
@@ -111,7 +128,7 @@ function openAvgSettings(){
  if(screen!=='avg-formal')return;
  if(document.querySelector('.overlay'))return;
  avgDraft={storyId:avgPreview.preview?.detail.storyId??null,preview:avgPreview.preview,
-  castSelection:{...avgPreview.castSelection},loading:false,error:''};
+  castSelection:{...avgPreview.castSelection},costumeContext:{...avgPreview.costumeContext},loading:false,error:''};
  dialog('AVG 試演設定',avgSettingsContent());
 }
 function refreshAvgSettings(focusSelector=null){
@@ -131,7 +148,8 @@ async function chooseAvgDraftStory(id){
  if(avgDraft.storyId===id&&avgDraft.preview)return;
  const draft=avgDraft;
  if(avgPreview.preview?.detail.storyId===id){
-  draft.storyId=id;draft.preview=avgPreview.preview;
+  draft.storyId=id;
+  draft.preview=isGStoryId(id)?withGPreviewCostumeContext(avgPreview.preview,draft.costumeContext):avgPreview.preview;
   draft.castSelection={...avgPreview.castSelection};draft.loading=false;draft.error='';
   refreshAvgSettings();return;
  }
@@ -140,7 +158,8 @@ async function chooseAvgDraftStory(id){
  try{
   if(!avgPreview.base)throw Error('故事清單尚未載入，請稍後再試');
   const summary=avgPreview.index.find(item=>item.storyId===id);
-  draft.preview=await loadStoryPreview(avgPreview.base,summary);
+  const trigger=isGStoryId(id)?resolveGCostumeTrigger(draft.costumeContext):null;
+  draft.preview=await loadStoryPreview(avgPreview.base,summary,trigger);
  }catch(error){draft.error='無法讀取故事：'+error.message;}
  finally{
   draft.loading=false;
@@ -152,17 +171,21 @@ function confirmAvgDraft(){
  if(!draft?.preview||draft.loading||screen!=='avg-formal')return;
  const same=avgPreview.preview?.detail.storyId===draft.storyId;
  const preservedResult=avgPreview.resultId;
+ const nextPreview=isGStoryId(draft.storyId)?withGPreviewCostumeContext(draft.preview,draft.costumeContext):draft.preview;
  if(same){
+  avgPreview.preview=nextPreview;
   avgPreview.castSelection={...draft.castSelection};
+  avgPreview.costumeContext={...draft.costumeContext};
   avgPreview.error='';
  }else{
   Object.assign(avgPreview,{
-   storyId:draft.storyId,preview:draft.preview,castSelection:{...draft.castSelection},
+   storyId:draft.storyId,preview:nextPreview,castSelection:{...draft.castSelection},
+   costumeContext:{...draft.costumeContext},
    page:0,resultPage:0,selected:null,showingResult:false,
-   resultId:draft.preview.detail.results[0]?.id??'R1',error:''
+   resultId:nextPreview.detail.results[0]?.id??'R1',error:''
   });
  }
- // A re-confirmation of the same story only changes its cast, never its position.
+ // A re-confirmation of the same story only changes its cast/costume scenario, never its position.
  if(same)avgPreview.resultId=preservedResult;
  avgDraft=null;close();showFormalPreview();
 }
@@ -574,6 +597,17 @@ app.addEventListener('change',event=>{
   if(changed.error)avgDraft.error=changed.error;
   else{avgDraft.castSelection=changed.selection;avgDraft.error='';}
   refreshAvgSettings('[data-avg-cast-role="'+role+'"]');
+ }
+ else if(screen==='avg-formal'&&(field.matches('[data-avg-g-season]')||field.matches('[data-avg-g-daytype]'))&&avgDraft){
+  const isSeason=field.matches('[data-avg-g-season]');
+  avgDraft.costumeContext={
+   ...avgDraft.costumeContext,
+   ...(isSeason?{season:field.value}:{dayType:field.value})
+  };
+  if(avgDraft.preview&&isGStoryId(avgDraft.storyId)){
+   avgDraft.preview=withGPreviewCostumeContext(avgDraft.preview,avgDraft.costumeContext);
+  }
+  refreshAvgSettings(isSeason?'[data-avg-g-season]':'[data-avg-g-daytype]');
  }
  else if(screen==='avg-formal'&&field.matches('[data-avg-result]')&&avgPreview.preview?.detail.results.some(r=>r.id===field.value)){
   avgPreview.resultId=field.value;avgPreview.resultPage=0;

@@ -207,3 +207,94 @@ test('D. Same G event keeps costume consistent across paging, back, choice selec
   assert.equal(rerender.view.sceneView.cast[0].wear, 'sports-summer');
   assert.equal(JSON.stringify(preview.sample.world.position), initialPos);
 });
+
+import { readFile } from 'node:fs/promises';
+import { calendarDay } from '../src/calendar/calendar.js';
+import {
+  AVG_G_COSTUME_DATES,
+  DEFAULT_G_COSTUME_CONTEXT,
+  resolveGCostumeTrigger,
+  withGPreviewCostumeContext,
+  renderStoryPerformancePreview,
+} from '../web/story-performance-preview.js';
+
+test('E. Test center G costume scenario switcher uses 4 legal G school dates, preserves progress, and leaves T/P unaffected', async () => {
+  assert.deepEqual(DEFAULT_G_COSTUME_CONTEXT, { season: 'summer', dayType: 'uniform' });
+
+  const expected = [
+    [{ season: 'summer', dayType: 'uniform' }, 'uniform-summer', '夏季／制服日'],
+    [{ season: 'summer', dayType: 'sports' }, 'sports-summer', '夏季／運動服日'],
+    [{ season: 'winter', dayType: 'uniform' }, 'uniform-winter', '冬季／制服日'],
+    [{ season: 'winter', dayType: 'sports' }, 'sports-winter', '冬季／運動服日'],
+  ];
+
+  // 1. All 4 representative dates are legal G school days (no exam, no fixed activity)
+  for (const [ctx, expectedWear, expectedLabel] of expected) {
+    const trigger = resolveGCostumeTrigger(ctx);
+    assert.equal(trigger.label, expectedLabel);
+    assert.equal(trigger.date, AVG_G_COSTUME_DATES[`${ctx.season}:${ctx.dayType}`]);
+    const day = calendarDay(trigger.date, 1, CALENDAR_VERSION);
+    assert.equal(day.kind, 'school');
+    assert.equal(day.exam, false);
+    assert.equal(day.activities.length, 0);
+    assert.equal(day.quota.kind, 'school-day');
+    assert.equal(storyCostume(worldAt(trigger.date, trigger.slotId)).wear, expectedWear);
+  }
+
+  // 2. Switching scenarios on the same G story preserves text, artId, expression, and current R2 progress
+  const detail = makeInformalGDetail();
+  let preview = withGPreviewCostumeContext(preparePreview(detail), DEFAULT_G_COSTUME_CONTEXT);
+  let artId = null;
+  for (const [ctx, expectedWear, expectedLabel] of expected) {
+    preview = withGPreviewCostumeContext(preview, ctx);
+    const proj = storyPreviewProjection(preview, {
+      page: 1,
+      resultPage: 0,
+      selected: 'B',
+      showingResult: true,
+      resultId: 'R2',
+      castSelection: {},
+    });
+    if (artId === null) artId = proj.view.sceneView.cast[0].artId;
+    assert.equal(proj.view.sceneView.cast[0].artId, artId);
+    assert.equal(proj.view.sceneView.cast[0].wear, expectedWear);
+    assert.equal(proj.view.sceneView.cast[0].expression, 'sad');
+    assert.equal(proj.view.page.text, 'R2難過回應');
+
+    const rendered = renderStoryPerformancePreview({
+      preview,
+      page: 1,
+      resultPage: 0,
+      selected: 'B',
+      showingResult: true,
+      resultId: 'R2',
+      castSelection: {},
+      error: '',
+      indexError: '',
+      loading: false,
+    });
+    assert.match(rendered.html, new RegExp(`模擬情境：${expectedLabel}（測試用代表日，非正式遊戲日期）`));
+  }
+
+  // 3. T stories are not altered by withGPreviewCostumeContext
+  const tDetail = {
+    ...detail,
+    storyId: 'T1-001',
+    type: 'T',
+    topicId: 'T1-1',
+    quotaDate: '2026-08-24',
+    results: Array.from({ length: 8 }, (_, i) => ({ id: 'R' + (i + 1), title: 'T結果' + (i + 1), text: 'T正文' + (i + 1) })),
+    sourceMarkdown: detail.sourceMarkdown.replace(/results:\{[\s\S]*\}/, 'results:{}'),
+  };
+  const tPreview = preparePreview({
+    ...tDetail,
+    sourceMarkdown: detail.sourceMarkdown.split('```avg')[0] + '```avg\n{"opening":{"P01":{"scene":"school:classroom","enter":["student_a"],"speaker":"student_a"}}}\n```',
+  });
+  assert.equal(withGPreviewCostumeContext(tPreview, { season: 'winter', dayType: 'sports' }), tPreview);
+
+  // 4. game.js exposes G-only costume controls and preserves position on same-story confirmation
+  const gameSrc = await readFile(new URL('../web/game.js', import.meta.url), 'utf8');
+  assert.match(gameSrc, /showGCostume\?renderGCostumeControls\(draft\?\.costumeContext\):''/);
+  assert.match(gameSrc, /data-avg-g-season/);
+  assert.match(gameSrc, /data-avg-g-daytype/);
+});

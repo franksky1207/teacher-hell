@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "a7a5f957c4006c8fab78ba87fecdf8b5f8c9b31d53fe42e5a1125a464526ed3c",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A提出本人一次合法補測監督支援但批改仍依各科權責；資深同事信任微升但質疑仍在，教師因壓抑火氣與規劃支援而疲勞增、姿態轉軟。",
+        "R2": "教師執行B向教務窗口詢問共同工作支援卻無本週人力；同事因期待落空更顯疲憊但信任老師願協助協調，教師協調無果疲勞增。",
+        "R3": "教師執行C整理真實補測紀錄交專業窗口釐清；同事對正式化留案感到不信任且質疑仍在，教師加班製表疲勞大增但站穩依規立場。",
+        "R4": "教師執行D當眾說明一般教學理由不提個資；同事當眾未占上風而群體氣勢受挫、信任降且質疑升，教師守住專業話語權但耗神。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "當眾被質疑仍壓住火氣提出支援空堂，情緒消耗大但主動給出可行方案。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "打內線協調人力卻無本週支援，無奈洩氣但守住學生必要補考權。"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "reason": "額外整理真實補測簡表送交正式窗口，耗費大量精力但拉回客觀掌控。"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "reason": "當眾說清一般教學理由站穩專業掌控，但公開對峙耗費大量精神與同事情誼。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-1": "見導師未當眾翻臉還主動寫下監督支援時段，信任微升。",
+        "R1:teacher_a:8-2": "認為監督不能解決批改負荷與門檻鬆緊問題，專業質疑仍在。",
+        "R1:teacher:2-3": "壓抑火氣並額外規劃支援時段，身心疲勞增加。",
+        "R1:teacher:6-1": "未當眾強硬辯贏而提出務實退讓，在旁觀同事眼中姿態較軟。",
+        "R2:teacher_a:2-3": "聽到教務處本週無人力可調派，面對成堆作文更顯疲憊。",
+        "R2:teacher_a:5-1": "看到導師確實打電話替他爭取共同支援，信任感微增。",
+        "R2:teacher:2-3": "多了一輪協調聯繫卻未取得人力，疲勞感上升。",
+        "R3:teacher_a:5-1": "覺得導師把直說抱怨轉成正式窗口留案，信任下降。",
+        "R3:teacher_a:8-2": "在窗口釐清結果出來前，對導師補測做法仍維持質疑。",
+        "R3:teacher:2-3": "額外加班整理全班真實補測紀錄與簡表，疲勞明顯增加。",
+        "R3:teacher:6-1": "以正式文件與合規流程站穩立場，展現依規行事的態度。",
+        "R4:teacher_a:5-1": "覺得當眾被回敬沒給台階下，對導師的信任度略降。",
+        "R4:teacher_a:6-1": "當眾反駁未占上風，在旁觀同事前的群體氣勢與影響力略受挫。",
+        "R4:teacher_a:8-2": "認為導師只講教學道理未減輕實務負荷，專業質疑升高。",
+        "R4:teacher:2-3": "公開對峙兩分鐘耗神，疲勞微增。",
+        "R4:teacher:6-1": "當眾清楚說明一般教學理由，在辦公室同儕間維持專業話語權。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "42f598535a2dcdf41b131b46db44e2d77abcda562a55b6a273175922184f3737",
+    "draftSha256": "a7a5f957c4006c8fab78ba87fecdf8b5f8c9b31d53fe42e5a1125a464526ed3c",
     "seedAssignmentVersion": 1
   }
 }

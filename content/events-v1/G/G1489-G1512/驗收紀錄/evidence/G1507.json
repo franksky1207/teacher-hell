@@ -15,7 +15,7 @@
     "G01",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "df30fdec66239495ab6e35d01c7ff93d570b4777daa886a2959d673b79b9dab0",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A刪減非必要重抄並保留四項核心欄；學生自主空間略增、質疑稍降並認同核對立場，教師主動放寬格式堅持。",
+        "R2": "教師執行B拿自有教材試畫心智圖；學生見老師親試而質疑大減、支持大增，教師展現自行驗證的自主需求。",
+        "R3": "教師執行C邀全班自願談表格困難；學生聽見多元需求後降低單一自訂執念、認同公開蒐集意見，教師自主調整空間微減。",
+        "R4": "教師執行D提出兩週有限可讀性試用；學生獲試用與家庭報備空間但對嚴格標準仍觀望，教師訂出檢核準則。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "刪減重抄花費微幅溝通心力且退讓部分整齊格式，換取學生暫時配合試交。"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "reason": "額外花時間親自畫自有教材心智圖消耗精神，但師生互動有火花且未承諾全面改制。"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "reason": "班會蒐集意見消耗精力並冒出更多分散格式需求，掌控感明顯下降。"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "建立兩週試用追蹤標準提升掌控感，但須緊盯可讀性且學生仍觀望使情緒微磨。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-3": "獲准刪去非必要重抄並保留心智圖對應空間，自主學習意願微升。",
+        "R1:student_a:8-2": "見教師願意刪減無謂重抄，對統一表格僵化的專業質疑略降。",
+        "R1:student_a:10-1": "認同教師保留四項核心欄以追蹤全班進度的教學立場。",
+        "R1:teacher:4-3": "為兼顧個別適性，主動放寬自己原本堅持的統一全表格式要求。",
+        "R2:student_a:4-3": "自製心智圖獲得教師認真試作對待，持續維持自主整理需求。",
+        "R2:student_a:8-2": "見教師親身願試心智圖體驗耗時，對只圖方便的專業質疑明顯下降。",
+        "R2:student_a:10-1": "更支持教師推動每週反思與理解學生方法的用心。",
+        "R2:teacher:4-3": "決定親自實作驗證方法耗時，展現自行決斷調整工具的自主需求。",
+        "R3:student_a:4-3": "聽見全班多元需求後，單純追求個人完全自訂的執念略降。",
+        "R3:student_a:8-2": "理解教師維持統一基礎格式的班級考量，專業質疑微減。",
+        "R3:student_a:10-1": "認同教師公開蒐集意見但不以投票決定的處理立場。",
+        "R3:teacher:4-3": "打開全班討論後，無法只憑教師一人偏好決定格式，自主空間微減。",
+        "R4:student_a:4-3": "取得兩週有限試用權，維持自主摸索整理方法的動機。",
+        "R4:student_a:7-1": "將明確的兩週試用約定帶回家報備，獲得家庭穩定支持。",
+        "R4:student_a:8-2": "被要求證明兩分鐘內可讀，對教師嚴格標準仍存保留與觀望。",
+        "R4:teacher:4-3": "主動訂立可讀性試用準則與檢核日，掌握教學試驗方向。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "346560f371409469de0f8c73c5166a4223429816da4c58c7dfb6a1f552171d66",
+    "draftSha256": "df30fdec66239495ab6e35d01c7ff93d570b4777daa886a2959d673b79b9dab0",
     "seedAssignmentVersion": 1
   }
 }

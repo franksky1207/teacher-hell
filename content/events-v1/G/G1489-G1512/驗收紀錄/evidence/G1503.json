@@ -15,7 +15,7 @@
     "G04",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,81 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "9bf24f31102437b62a1fdc4dfda30acf064caa1f3127268b9bb4fd64073c4c5d",
+      "checkedAt": "2026-12-03T01:30:12.361Z",
+      "resultCausality": {
+        "R1": "已向全班提供一般文具標示與通風說明且未展示恐嚇圖；當事學生焦慮略緩，部分原本不知情同學反起好奇詢問。",
+        "R2": "已婉拒新增禁用規定並維持正常使用與通風支持；學生停止公開要求禁用，但對網路傳言仍存疑慮且對處理方式有所保留。",
+        "R3": "已交付載明已核實範圍與未確定界線之書面短說明，並回應後續追問；學生降低盲信轉傳，改以界線核對資訊。",
+        "R4": "已向校內有權窗口提出一般使用問答邀請且未預先對班宣布；窗口本週無空檔尚待下週協調，未能保證阻斷學生私下轉傳。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "整理一般資料又應付同學好奇打聽大耗精神，當事學生安心讓熱忱微升，被反向追問使情緒略煩、掌控持平。",
+          "stateProfileId": "G013"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "承受學生懷疑老師不管大家的眼神耗精神與熱忱，善意被誤解為冷處理使情緒明顯受挫，堅守查證不設禁令讓掌控大幅提升。",
+          "stateProfileId": "G023"
+        },
+        "R3": {
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "額外寫界線紙條又逐一回答追問大耗精神，情緒持平，接連被追問佔去時間使掌控略降，看見學生學會用界線看消息讓熱忱上升。",
+          "stateProfileId": "G014"
+        },
+        "R4": {
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "聯繫專業窗口又被追問時程耗微幅精神，學生願意配合等待理性說明讓熱忱微升，本週無空檔且難攔私下轉傳使情緒與掌控略降。",
+          "stateProfileId": "G030"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "體諒學生擔心同學的出發點並提供一般正確資料。",
+        "R1:teacher:8-3": "以實質查證代替採信恐慌訊息，輕信傾向下降。",
+        "R1:student_a:6-2": "看過官方標示說明後減少跟風恐慌。",
+        "R1:student_a:8-3": "對未查證網路截圖的輕信度下降。",
+        "R1:student_a:9-1": "認同教師以正確規範與通風取代禁用的作法。",
+        "R2:teacher:6-2": "不隨班上群組傳言起舞，保持獨立查證立場。",
+        "R2:teacher:8-3": "堅持依核實資料判讀而非輕信網文。",
+        "R2:student_a:6-2": "因感受不到額外防範動作，仍受群組同儕恐慌影響。",
+        "R2:student_a:8-3": "未完全放下對貼文的疑慮，繼續採信傳言的傾向仍在。",
+        "R2:student_a:9-1": "對導師不設新禁令的規範決定認同度略降。",
+        "R3:teacher:1-3": "同理學生的不安並坦誠說明未知界線。",
+        "R3:teacher:8-3": "以透明界線落實嚴謹查證，遠離未查證採信。",
+        "R3:student_a:1-3": "感受到真實關心並學習更負責任地保護同學。",
+        "R3:student_a:6-2": "不再盲從群組轉傳恐慌消息。",
+        "R3:student_a:8-3": "學會用資料界線核對訊息，大幅降低輕信謠言的傾向。",
+        "R3:student_a:9-1": "對班級理性查證規範的認同上升。",
+        "R4:teacher:1-3": "顧及學生擔憂而協助尋求校內正式專業窗口。",
+        "R4:teacher:8-3": "堅持不憑未查證傳言定論。",
+        "R4:student_a:8-3": "看見導師願意對接專業說明，對匿名截圖的盲信略降。",
+        "R4:student_a:9-1": "願意配合等待正式專業問答安排，對規範接受度略升。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +180,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "80746e8f88103548a8eff1e9b5f58f2b6887aedd4280fbd2237e9e829a40939e",
+    "draftSha256": "9bf24f31102437b62a1fdc4dfda30acf064caa1f3127268b9bb4fd64073c4c5d",
     "seedAssignmentVersion": 1
   }
 }

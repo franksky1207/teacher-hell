@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,79 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "b723ac00d031a6583fbaa0611d3a2e8741f66f72601ead6088d6ce793b7ccf20",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A以合法例題親自試作並坦承算錯；學生大喜且更敬重老師並協助補條件，教師愉悅與教學適應力上升。",
+        "R2": "教師執行B將分享納入下週公平方法交流排程；學生雖感失落仍尊重公平原則、主動傳播微收，教師推動多元交流主動性升。",
+        "R3": "教師執行C留課內五分鐘讓學生自願示範限定題型；學生獲舞台而愉悅與傳播動機升、並學會界定限制，教師臨場應變升。",
+        "R4": "教師執行D邀學生比較正反兩例；學生自行抓出盲點而適應力大增、但沒拿到好評使愉悅與傳播降，教師指導應變升但心情偏平淡。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "早自習即席試作耗費精神且當場算錯略失節奏，但師生互動真誠使熱忱上升。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "多出下週排程負擔並承接學生失落，但守住全班公平原則。"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "擠掉五分鐘練習使原訂進度順延，但學生有舞台表現使教學熱忱微升。"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "花掉課間引導學生自覺限制有成就感，但須承接其沒獲好評的小失落。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-4": "看到老師親自試作自己的口訣還坦然認錯，非常開心。",
+        "R1:student_a:3-4": "在老師試作卡關時即時察覺盲點，對適用限制更有體會。",
+        "R1:student_a:5-3": "敬重老師不擺架子又守住正確教學的態度。",
+        "R1:teacher:2-4": "和學生一起試題認錯的互動真誠有趣，當下心情愉悅。",
+        "R1:teacher:3-4": "親身試作陌生例題並即時修正，鍛鍊新情境教學適應。",
+        "R2:student_a:2-4": "期待當場全班推廣落空，當下愉悅感略降。",
+        "R2:student_a:5-3": "雖感失望仍尊重老師維持全班公平交流的原則。",
+        "R2:student_a:8-4": "無法立刻取得全班曝光舞台，主動傳播的衝勁微收。",
+        "R2:teacher:8-4": "建立公平開放的班級學習交流管道，主動推動多元分享。",
+        "R3:student_a:2-4": "獲得五分鐘正式上台示範機會，成就感與愉悅大增。",
+        "R3:student_a:3-4": "面對同學追問變形題，現場學著更精準界定適用條件。",
+        "R3:student_a:8-4": "能在課堂向全班分享自學心得，傳播動機獲正向回饋。",
+        "R3:teacher:3-4": "臨場調整課內節奏並即時補充防呆界線，提升課堂應變。",
+        "R4:student_a:2-4": "沒拿到期待的好評背書反而發現盲點，得意感小降。",
+        "R4:student_a:3-4": "透過正反例對比真正學會辨識方法邊界，學習適應力大增。",
+        "R4:student_a:8-4": "意識到未經檢驗不能隨便推廣，主動傳播轉趨謹慎。",
+        "R4:teacher:2-4": "用掉課間休息且學生興致轉低，當下心情偏平淡。",
+        "R4:teacher:3-4": "以正反例引導學生自行發現盲點，累積個別指導適應力。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "21bec71f5fd19f8e1f04119d6e0dd86a8cf093b43806fa3bfd8707c4ac69c235",
+    "draftSha256": "b723ac00d031a6583fbaa0611d3a2e8741f66f72601ead6088d6ce793b7ccf20",
     "seedAssignmentVersion": 1
   }
 }

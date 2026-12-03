@@ -1,0 +1,39 @@
+name: G1752 Batch2 final targeted scene cues
+on:
+  push:
+    branches:
+      - work/g1752-preproduction-setup-20261126
+    paths:
+      - scripts/g1752-batch2-final-scene-fixes.mjs
+permissions:
+  contents: write
+jobs:
+  targeted-scene-fixes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/g1752-batch2-final-scene-fixes.mjs
+      - run: npm run check
+      - run: node --test test/g1752-stage3-infra.test.js
+      - name: Commit only targeted stories and evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/events-v1/G/G0361-G0384/G0377.md content/events-v1/G/G0361-G0384/驗收紀錄/evidence/G0377.json
+          git add content/events-v1/G/G0529-G0552/G0538.md content/events-v1/G/G0529-G0552/驗收紀錄/evidence/G0538.json
+          git add content/events-v1/G/G0673-G0696/G0676.md content/events-v1/G/G0673-G0696/驗收紀錄/evidence/G0676.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Validate G0377/G0538 exits and G0676 classroom transition"
+            git fetch origin work/g1752-preproduction-setup-20261126
+            git rebase origin/work/g1752-preproduction-setup-20261126
+            git push origin HEAD:work/g1752-preproduction-setup-20261126
+          fi

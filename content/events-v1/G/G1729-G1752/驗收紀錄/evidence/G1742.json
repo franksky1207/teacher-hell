@@ -165,12 +165,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師提議後與朋友協商取消當晚正式共讀，改為閒聊；疲倦科任獲休息，另一朋友稿件待另約。",
+        "R2": "教師衝動收稿並宣布取消後遭拒，立即道歉歸還；朋友自願分區讀稿與休息，外出未成行。",
+        "R3": "朋友同意改為不挑錯字的讀後感共讀，科任自願朗讀笑話；部分朋友仍需要日後深入修改回饋。",
+        "R4": "科任自願只任聽眾並中途休息，其他朋友照原計畫完成共讀；科任笑話未朗讀。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "reason": "教師從批稿壓力中短暫恢復精神，但須承擔朋友稿件延後帶來的尷尬。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師越界造成尷尬與情緒壓力，立即歸還稿件仍無法消掉所有不滿。"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師維持共讀秩序仍耗神，科任願意說笑帶來熱忱，深度編修無法當晚完成。"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "reason": "教師協調保留原活動耗神，私下休息界線較清楚，仍須顧及雙方感受。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "導師停止當晚逐字共讀、改為閒聊，自己的閱讀疲勞減輕。",
+        "R1:subject_teacher:2-3": "科任實際不再讀稿與抓錯字，當晚疲勞減少。",
+        "R1:subject_teacher:5-2": "教師理解同事過勞而提議休息，科任情感親近感增加。",
+        "R1:subject_teacher:10-4": "科任接受大家協商的純聊天方案並參與，合作增加。",
+        "R2:teacher:2-3": "教師因衝動收稿引發爭執與道歉善後，精神疲勞增加。",
+        "R2:subject_teacher:2-3": "科任獲得不用讀稿的休息選擇，當晚工作式疲勞減輕。",
+        "R2:subject_teacher:5-2": "導師雖處理失禮但確實顧及科任疲倦，同事感到被關心，親近略增。",
+        "R2:subject_teacher:10-4": "科任主動提出各人自行選擇分區，協助朋友間取得實際安排。",
+        "R3:teacher:2-3": "導師把原逐字修改改成讀後交流，當晚批稿疲勞降低。",
+        "R3:subject_teacher:2-3": "科任不需替朋友抓錯字，疲勞實際減少。",
+        "R3:subject_teacher:5-2": "同事被允許自由朗讀笑話而不必接受校稿，親近感增加。",
+        "R3:subject_teacher:10-4": "科任配合新規則朗讀並參與分享，合作意願提高。",
+        "R4:teacher:2-3": "教師不再為科任臨時代讀或修改稿件，私人聚會負擔減輕。",
+        "R4:subject_teacher:2-3": "科任免除朗讀與修改責任並實際休息，疲勞降低。",
+        "R4:subject_teacher:5-2": "教師允許他自由退為聽眾且中途離席，親近感提升。",
+        "R4:subject_teacher:10-4": "科任接受不打斷他人共讀的聽眾分工，合作意願增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +248,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b4335dfaad691e577b501b79b1c91743fb0c48cc1db9cdd1b12cf8a7317619b8",
+    "draftSha256": "55a0ef988580d1707c4a31af85bb30171b185ec584697d645fd85d17e487bc31",
     "seedAssignmentVersion": 1
   }
 }

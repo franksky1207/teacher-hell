@@ -165,12 +165,73 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師打包未動熟口味餐、自費另點並吃完原選苦味料理；雙份餐費由自己負擔，朋友仍有尷尬。",
+        "R2": "友人自願分食熟口味餐，導師自費品嚐並吃完小份苦味料理；彼此同意下次改單先詢問。",
+        "R3": "導師吃完被改的熟口味餐、清楚重申下次自行選餐；本晚未試原苦味，友人承認越界。",
+        "R4": "當晚接受並吃完熟口味餐，另與友人約定日後自行選味挑戰；尚無日期或正式訂位。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "教師多花餐費取回選擇，精神情緒受耗且氣氛尷尬。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師追加支出但保留關係，溝通耗神且獲得一些安心。"
+        },
+        "R3": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "reason": "教師放下當晚挑戰換得氣氛和緩，仍留一點遺憾。"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師保住晚餐互動，但未能在今天作自主試味，留有情緒壓力。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "導師因友人擅自改餐而強勢堅持重點，當次怒氣維持偏高。",
+        "R1:teacher:3-1": "導師當面清楚說明自行承擔試味與消費的意願。",
+        "R1:teacher:4-3": "教師強烈要求親自決定口味，掌控需求提升。",
+        "R2:teacher:2-1": "教師與友人溝通並獲承認越界，怒氣減輕。",
+        "R2:teacher:3-1": "導師清楚表達自己願承擔味覺試錯的界線。",
+        "R2:teacher:4-3": "教師仍堅持由本人決定另點餐點，自主掌控需求增強。",
+        "R3:teacher:2-1": "導師停止現場爭吵並完成平和晚餐，怒氣下降。",
+        "R3:teacher:3-1": "教師清楚重申往後須由自己選擇餐點的意願。",
+        "R3:teacher:4-3": "教師沒有再強求當晚補回原菜，當次控制欲降低。",
+        "R4:teacher:2-1": "教師把當場怒氣轉為未來協商，憤怒下降。",
+        "R4:teacher:3-1": "教師具體說明未來要自行挑選並自負餐費後果。",
+        "R4:teacher:4-3": "導師仍希望透過下次挑戰重掌選餐決定權，控制需求增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "40dcc56b21525ad8f07de7f4e911e55c392ec7649c4f87a89069e72166a795e6",
+    "draftSha256": "5a75e055fbf6ef697d0da8d626e1df32e622fc222dce2099206eb7a45b55c8d3",
     "seedAssignmentVersion": 1
   }
 }

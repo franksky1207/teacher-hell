@@ -93,12 +93,81 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "已確定物品先發還，兩件同款貼條待查；下節查實一件歸屬，另一件仍暫存。",
+        "R2": "有標記物品已發還，爭議物件依既有失物待領程序登記保管；部分歸屬尚未確定。",
+        "R3": "教師要求獨立描述特徵後比對，確認一件已發還；另一件缺可靠特徵，持續暫存查證。",
+        "R4": "教師陪三位學生逐件辨物、發還已核對物件，未確認同款仍暫存；完成逐項交接紀錄。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師額外追查耗神，學生願負責讓熱忱增加，仍留一件未結案。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師額外陪辦失物流程耗神，但物件保管清楚，現場可控。"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師與學生逐件比對耗神且有情緒壓力，確認後才交還較可掌握。"
+        },
+        "R4": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "reason": "教師課間全數投入分類與衝突處理耗神，學生勇於負責帶來熱忱與掌控。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "導師阻止草率認領並逐項等待查證，衝動性下降。",
+        "R1:teacher:9-3": "教師實際參與器材比對與下節追查，班務參與增加。",
+        "R1:student_a:1-2": "學生沒有再衝動猜歸屬，而是依待查程序暫存。",
+        "R1:student_a:9-3": "學生協助挑出無爭議物件及貼條，實際完成班務。",
+        "R1:student_a:5-3": "學生親見教師以查證取代責備，對其原則敬重增加。",
+        "R2:teacher:1-2": "導師沒有因趕結案而臨時猜測物主，處理更審慎。",
+        "R2:teacher:9-3": "教師帶學生完成班務器材與失物待領交接，班務投入增加。",
+        "R2:student_a:1-2": "學生不再衝動把同款物品交錯主人，行動較審慎。",
+        "R2:student_a:9-3": "學生親自完成標記核對及登記，班務參與增加。",
+        "R2:student_a:5-3": "導師把失誤與補救分開評價，學生對教師行事原則更敬重。",
+        "R3:teacher:1-2": "教師要求先留下獨立特徵再核對，未衝動決定歸屬。",
+        "R3:teacher:9-3": "導師實際主持辨物與待查紀錄，班務參與增加。",
+        "R3:student_a:1-2": "學生不再為快交差而亂分物件，衝動性下降。",
+        "R3:student_a:9-3": "學生協助紀錄特徵與待查物件，實際班務投入增加。",
+        "R3:student_a:5-3": "教師不以認不出為由責罵同伴，學生對原則敬重增加。",
+        "R4:teacher:1-2": "教師堅持核對特徵而不因臨近上課亂發，衝動性下降。",
+        "R4:teacher:9-3": "教師當場協助清點、分類及交接紀錄，班務參與提升。",
+        "R4:student_a:1-2": "學生由衝動混收改為逐項查驗，衝動性下降。",
+        "R4:student_a:9-3": "學生全程清點並完成已領回項目記錄，班務參與提升。",
+        "R4:student_a:5-3": "教師鼓勵承認錯誤而不亂認主人，學生對其行事原則更加敬重。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +180,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "50e0b6b8e94a5d5b751ad0d492fdb28c9d312c2e1225cc1dd908b948195ef569",
+    "draftSha256": "17ee0b057e47b73ca3ef1c13ff9ebd6d02fc44ebfd8ed9a52edb2bf3fc745648",
     "seedAssignmentVersion": 1
   }
 }

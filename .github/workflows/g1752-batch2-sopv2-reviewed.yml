@@ -1,10 +1,6 @@
 name: G1752 Batch2 SOP V2 source-reviewed staging
 on:
-  push:
-    branches:
-      - work/g1752-preproduction-setup-20261126
-    paths:
-      - scripts/g1752-batch2-sopv2-apply-reviewed-plan.mjs
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

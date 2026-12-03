@@ -231,77 +231,9 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
   }
 
   const s2Ev = evidence.stages?.stage2 ?? {};
-  // User-authorized, story-specific exceptions only: G0240, G0415, G0479, G0546, G0686, G0734 and G0740.
-  // These are NOT a general waiver of per-character nonzero limits.
-  const zeroException = s2Ev.playerZeroException;
-  const authorizedG0240Zero =
-    storyId === 'G0240' && fileBase === 'G0240' && batchDir === 'G0217-G0240' &&
-    evidence.storyId === 'G0240' && evidence.seedId === 'S0359' &&
-    JSON.stringify(fourCodes) === JSON.stringify(['5-1', '7-1', '9-1', '11-3']) &&
-    zeroException?.type === 'user-approved-single-story-player-zero' &&
-    zeroException?.approvedBy === 'user' && zeroException?.code === '7-1' &&
-    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
-    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0;
-  const authorizedG0415Zero =
-    storyId === 'G0415' && fileBase === 'G0415' && batchDir === 'G0409-G0432' &&
-    evidence.storyId === 'G0415' && evidence.seedId === 'S0588' &&
-    JSON.stringify(fourCodes) === JSON.stringify(['5-1', '7-2', '10-4', '12-2']) &&
-    zeroException?.type === 'user-approved-single-story-player-zero' &&
-    zeroException?.approvedBy === 'user' && zeroException?.code === '7-2' &&
-    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
-    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0;
-  const authorizedG0479Zero =
-    storyId === 'G0479' && fileBase === 'G0479' && batchDir === 'G0457-G0480' &&
-    evidence.storyId === 'G0479' && evidence.seedId === 'S0693' &&
-    JSON.stringify(fourCodes) === JSON.stringify(['5-1', '7-2', '10-2', '12-1']) &&
-    zeroException?.type === 'user-approved-single-story-player-zero' &&
-    zeroException?.approvedBy === 'user' && zeroException?.code === '7-2' &&
-    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
-    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0 &&
-    typeof zeroException?.authorizationRecord === 'string' && zeroException.authorizationRecord.trim().length > 0;
-  const authorizedG0546Zero =
-    storyId === 'G0546' && fileBase === 'G0546' && batchDir === 'G0529-G0552' &&
-    evidence.storyId === 'G0546' && evidence.seedId === 'S0838' &&
-    JSON.stringify(fourCodes) === JSON.stringify(['5-3', '7-2', '11-3', '12-4']) &&
-    zeroException?.type === 'user-approved-single-story-player-zero' &&
-    zeroException?.approvedBy === 'user' && zeroException?.code === '7-2' &&
-    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
-    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0 &&
-    typeof zeroException?.authorizationRecord === 'string' && zeroException.authorizationRecord.trim().length > 0;
-  const authorizedG0686Zero =
-    storyId === 'G0686' && fileBase === 'G0686' && batchDir === 'G0673-G0696' &&
-    evidence.storyId === 'G0686' && evidence.seedId === 'S1062' &&
-    JSON.stringify(fourCodes) === JSON.stringify(['5-2', '7-1', '10-1', '11-4']) &&
-    zeroException?.type === 'user-approved-single-story-player-zero' &&
-    zeroException?.approvedBy === 'user' && zeroException?.actor === 'teacher' && zeroException?.code === '7-1' &&
-    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
-    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0 &&
-    typeof zeroException?.authorizationRecord === 'string' && zeroException.authorizationRecord.trim().length > 0;
-  // B31 user authorization: each story's sole teacher-eligible code is 7-2.
-  // Require exact path/assignment, actor, all four R, substantive reason and the recorded consent.
-  const authorizedG0734Zero =
-    storyId === 'G0734' && fileBase === 'G0734' && batchDir === 'G0721-G0744' &&
-    evidence.storyId === 'G0734' && evidence.seedId === 'S1140' &&
-    JSON.stringify(fourCodes) === JSON.stringify(['7-2', '8-2', '11-4', '12-3']) &&
-    zeroException?.type === 'user-approved-single-story-player-zero' &&
-    zeroException?.approvedBy === 'user' && zeroException?.actor === 'teacher' && zeroException?.code === '7-2' &&
-    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
-    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0 &&
-    typeof zeroException?.authorizationRecord === 'string' && zeroException.authorizationRecord.trim().length > 0;
-  const authorizedG0740Zero =
-    storyId === 'G0740' && fileBase === 'G0740' && batchDir === 'G0721-G0744' &&
-    evidence.storyId === 'G0740' && evidence.seedId === 'S1151' &&
-    JSON.stringify(fourCodes) === JSON.stringify(['5-2', '7-2', '9-1', '10-4']) &&
-    zeroException?.type === 'user-approved-single-story-player-zero' &&
-    zeroException?.approvedBy === 'user' && zeroException?.actor === 'teacher' && zeroException?.code === '7-2' &&
-    JSON.stringify(zeroException?.results) === JSON.stringify(RESULT_IDS) &&
-    typeof zeroException?.reason === 'string' && zeroException.reason.trim().length > 0 &&
-    typeof zeroException?.authorizationRecord === 'string' && zeroException.authorizationRecord.trim().length > 0;
-  const authorizedPlayerZero = authorizedG0240Zero || authorizedG0415Zero || authorizedG0479Zero || authorizedG0546Zero || authorizedG0686Zero || authorizedG0734Zero || authorizedG0740Zero;
-  if (zeroException != null && !authorizedPlayerZero) {
-    addErr('evidence.stage2.playerZeroException', '玩家全零例外僅限經使用者授權的G0240／S0359／7-1、G0415／S0588／7-2、G0479／S0693／7-2、G0546／S0838／7-2、G0686／S1062／teacher:7-1、G0734／S1140／teacher:7-2或G0740／S1151／teacher:7-2各自原四碼與R1～R4，其他事件不可套用');
+  if (s2Ev.playerZeroException != null) {
+    addErr('evidence.stage2.playerZeroException', '所有 G1752 故事一律適用一般非零規則，不得設定或套用 playerZeroException');
   }
-  const exceptionZeroResults = [];
   const isPrebuild = evidence.status === 'prebuild-unstarted' && evidence.stages?.stage1?.status === 'not_started';
   if (isPrebuild) {
     if (s2Ev.status !== 'not_started' || s2Ev.resultCausality !== null || s2Ev.state58Combination !== null || s2Ev.nonZeroDeltaReasons !== null) {
@@ -488,11 +420,7 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
         const playerNonzero = playerCodes.filter(c => (rDeltaMap.get(`teacher:${c}`) ?? 0) !== 0).length;
         const playerZeros = playerCodes.length - playerNonzero;
         if (playerNonzero === 0) {
-          if (authorizedPlayerZero && playerCodes.length === 1 && playerCodes[0] === zeroException.code) {
-            exceptionZeroResults.push(rId);
-          } else {
-            addErr(`section5.${rId}.delta_player_all_zero`, `${rId} 玩家合法個人碼（${playerCodes.join('／')}）不得全無／全零`);
-          }
+          addErr(`section5.${rId}.delta_player_all_zero`, `${rId} 玩家合法個人碼（${playerCodes.join('／')}）不得全無／全零`);
         } else if (playerZeros > 2) {
           addErr(
             `section5.${rId}.delta_player_too_many_zeros`,
@@ -531,10 +459,6 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
         rStatesMap[rId] = parts.map(Number);
       }
     }
-  }
-
-  if (authorizedPlayerZero && JSON.stringify(exceptionZeroResults) !== JSON.stringify(RESULT_IDS)) {
-    addErr('evidence.stage2.playerZeroException', '單篇例外僅限經授權篇章R1～R4的玩家唯一合法個人碼全部維持0，不得夾帶任何其他玩家結算');
   }
 
   if (visibleTexts.length === 4 && new Set(visibleTexts).size !== 4) {

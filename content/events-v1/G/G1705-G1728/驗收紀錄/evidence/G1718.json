@@ -167,12 +167,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "全班當日停用爭議流行梗，改成組名與主題開場；組員仍對臨時撤換不滿。",
+        "R2": "取消共用流行梗，各組自行改寫開場並重新排練；部分組別轉場耗時且未完整排完。",
+        "R3": "導師自嘲解圍，組員共同改寫並完成新開場排練；學生向組員說明試講發現。",
+        "R4": "學生現場示範語氣，組員部分接受風險並改寫關鍵詞；對示範是否誇大仍有不同看法。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師調整全班開場耗費心力，氣氛變平但資訊界線較清楚。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師投入協調與重排耗神，學生能共同改寫使教學投入增加，排練未盡仍有壓力。"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師承受公開自嘲並花時間陪排練，學生重建合作增添投入，仍有尷尬。"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "教師主持意見釐清耗神，分歧未消仍須掌握討論秩序。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-2": "導師停止跟隨全班流行梗的做法，依語意風險獨立改變安排。",
+        "R1:student_a:3-1": "學生向組員解釋語境差異並釐清誤讀，實際運用語意辨識。",
+        "R1:student_a:6-2": "學生從跟著流行梗開場轉而接受直接介紹，從眾傾向下降。",
+        "R1:student_a:8-4": "學生主動向教師與組員說明可能傷人的聽法，資訊傳達增加。",
+        "R2:teacher:6-2": "教師未順從班級集體口號，轉讓各組自行形成合意表述。",
+        "R2:student_a:3-1": "學生具體比較同一句的兩種聽法並提出改寫方向，語意判斷增進。",
+        "R2:student_a:6-2": "學生敢提出和群體流行不同的開場版本，從眾減少。",
+        "R2:student_a:8-4": "學生將語境風險告知組員並參與重新核對開場詞，資訊傳達主動性增加。",
+        "R3:teacher:6-2": "教師沒有配合多數組員沿用熱門笑話，而是主動以不同聽法介入。",
+        "R3:student_a:3-1": "學生說明與哥哥試講後的語意對照，清楚分析不同聽眾理解。",
+        "R3:student_a:8-4": "學生向全組傳達試講發現的誤讀風險，資訊分享提升。",
+        "R3:student_a:6-2": "學生願意背離原本的流行開場，與組員協商出新說法。",
+        "R4:teacher:6-2": "導師未迎合沿用熱門說法的集體期待，選擇具體對照聽法。",
+        "R4:student_a:3-1": "學生親自示範脫離原語境後的讀法，增進清楚表述差異的能力。",
+        "R4:student_a:8-4": "學生另向準備照搬的組別主動通報修改仍未完成，資訊傳達增加。",
+        "R4:student_a:6-2": "學生敢與其他組員對流行語提出不同判斷，從眾傾向下降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +250,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9dd047d657d30799aebaf4e78109f66dcd3d67864b802126e20a2fbf8b417cfa",
+    "draftSha256": "dfd3844e28bbbbf7aeb1d12345c311fab7307e8ad39fd02620aa09e8027ea7cb",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,82 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "e393adcbee9f08ffff208537f0bed12dba3a49723bc36f5ed81027de73abe60e",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師當眾點破查重與校譽風險並正式拒絕灌水提議，同科教師皆聽見對話；同事失了面子，後續兩天停止來桌邊催交與寒暄。",
+        "R2": "導師拒絕舊稿灌水並依約於班上口頭鼓勵真實新稿，最終僅交出兩篇新稿；同事維持表面禮貌但對未達五篇感到失望。",
+        "R3": "導師以帶刺玩笑推回報名表嚴正拒絕造假，辦公室瞬間冷場；同事不再催交湊數，雙方日常互動降至純公事往來。",
+        "R4": "導師堅定回絕舊稿改標題，維持依真實意願交件；同事當場收斂但未放棄業績目標，隔日換成擴寫舊心得話術再度試探。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2",
+          "reason": "當眾把話講開承受辦公室壓力耗神(-1)，同事冷掉磨損職場互動熱忱(-1)，場面僵硬情緒大降(-2)，徹底堵住灌水要求掌控大增(+2)。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1",
+          "reason": "先安撫同事又回班多宣傳一輪耗神(-1)，交出真實兩篇還被嫌少磨損熱忱(-1)，看對方皺眉失望心裡有點悶(-1)，依承諾守住誠信完成交件掌控微升(+1)。"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1",
+          "reason": "被連催三天加上硬頂回去耗神(-1)，守住學生不造假原則熱忱持平(0)，辦公室冷場十幾秒氣氛難堪情緒大降(-2)，對方不再來盧掌控微升(+1)。"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "reason": "連續被磨又要應付新話術精神大耗(-2)，重複擋這種灌水要求磨損熱忱(-1)，表面維持禮貌沒起正面衝突情緒持平(0)，依然穩穩守住真實交件底線掌控微升(+1)。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "清楚點出查重與校譽風險，表達立場明確有力。",
+        "R1:teacher:6-3": "在辦公室當眾講得太白，後續兩天與該同事幾乎無社交往來。",
+        "R1:teacher_a:3-1": "慣用的圓滑話術當場被戳破，只剩乾笑收場。",
+        "R1:teacher_a:6-3": "面子掛不住，後續兩天停止端茶過來寒暄。",
+        "R1:teacher_a:10-2": "停止對導師班進度的緊迫盯人催交。",
+        "R2:teacher:3-1": "既守住底線又兼顧同事面子，溝通分寸得宜。",
+        "R2:teacher:6-3": "主動接住對方焦慮並配合口頭宣導，維持職場互動。",
+        "R2:teacher_a:4-1": "最終件數未達標，衝刺全校業績的目標受挫。",
+        "R2:teacher_a:10-2": "截止交件後雖失望但未再繼續催逼導師。",
+        "R3:teacher:3-1": "話裡帶刺引起辦公室冷場，溝通方式較衝動。",
+        "R3:teacher:6-3": "關係轉為只談公事，減少與該同事日常交流。",
+        "R3:teacher_a:6-3": "當場被嗆到笑不出來，之後連日常招呼都省了。",
+        "R3:teacher_a:10-2": "徹底放棄向導師班催交湊數。",
+        "R4:teacher:3-1": "笑著堅定表達立場，不卑不亢守住原則。",
+        "R4:teacher_a:3-1": "被拒後隔天立刻換擴寫兩百字算新篇的新話術再來遊說。",
+        "R4:teacher_a:4-1": "不肯放棄業績指標，隔天繼續想辦法衝數字。",
+        "R4:teacher_a:10-2": "隔天大下課依舊準時來盯導師班進度。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +181,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f40ffef73c0e06375e0ac203566f5fed9dd045ad1ce064f8af3eae7f2a727498",
+    "draftSha256": "e393adcbee9f08ffff208537f0bed12dba3a49723bc36f5ed81027de73abe60e",
     "seedAssignmentVersion": 1
   }
 }

@@ -16,7 +16,7 @@
     "G03",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -168,12 +168,78 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "5297a2f89ad5fca9e82b6c63fb299dd28b6ea81bea94f86255dfee0ee9f239da",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A開立合法影印授權便條請空堂組員印製並準時進班；因組員拖延未印，海報至午休仍無著落，該生焦慮加劇。",
+        "R2": "教師執行B於課間門口促成組員確認下午四點半接手分工；該生得以專心剪貼並於五點準時返家顧弟，教師則錯失課間休息。",
+        "R3": "教師執行C先安排學生處理底紙並準時進班，再循正規行政窗口印出交件；兼顧正課秩序與海報進度。",
+        "R4": "教師執行D嚴肅拒絕冒險遲到，約定下節大下課親自帶去印；該生委屈但止住催促，教師大下課親自陪印完畢。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          "reason": "開便條後準時進班未額外耗損精神，但午休發現組員落空、學生乾著急讓熱忱與情緒下降，自己的上課節奏仍維持掌控。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "課間三分鐘急忙拉人對接且連水都沒喝大耗精神，看見學生鬆一口氣能準時顧家讓熱忱上升，場面趕促略感煩躁使情緒微降，掌控持平。"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "進班授課又抽空對接行政窗口大耗精神，依程序完成工作熱忱持平，過程緊繃讓情緒微降，秩序與海報雙雙到位維持掌控。"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "大下課泡湯陪印消耗精神，被三度催促太陽穴直跳又看見學生委屈讓情緒明顯下降，熱忱持平，守住準時進班與承諾兌現保住掌控。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "選擇放手讓組員自行處理輸出，放下親自替學生趕工達標的執著。",
+        "R1:student_a:4-1": "因空堂組員未去印製而進度落後，不想輸的焦慮與好勝心反增。",
+        "R1:student_a:10-2": "改向組員追蹤進度，暫時減少對導師辦公室的催促。",
+        "R1:student_a:11-3": "受限於圖檔未印出且放學無法留校，實際可投入進度受阻。",
+        "R2:teacher:4-1": "在極短課間仍積極協調促成小組進度接軌，推動任務達成。",
+        "R2:student_a:4-1": "確認放學前有人接棒後，將好勝心轉為專注趕工剪貼。",
+        "R2:student_a:7-2": "五點準時返家顧弟的責任不再與海報輸出衝突，家庭負荷拉扯緩解。",
+        "R2:student_a:10-2": "接手人選確定後，停止三度衝來辦公室催促導師。",
+        "R2:student_a:11-3": "分工明確後立刻投入白天可完成的手寫與剪貼工作。",
+        "R3:teacher:4-1": "同時守住全班正課教學目標與協助學生完成海報輸出。",
+        "R3:student_a:4-1": "大下課取得印好的海報後立刻衝刺剪貼進度。",
+        "R3:student_a:10-2": "看見老師依約循行政管道印出，不再反覆追問。",
+        "R3:student_a:11-3": "先完成底紙再接續剪貼圖檔，實際勞力投入增加。",
+        "R4:teacher:4-1": "即使被催煩且犧牲大下課，仍守住承諾親自帶去印出海報。",
+        "R4:student_a:4-1": "被嚴肅制止後氣勢略挫，不再執著於當下立刻搶贏進度。",
+        "R4:student_a:10-2": "被明確要求別再進辦公室催促後，停止高頻追問。",
+        "R4:student_a:11-3": "大下課順利印出後隨即投入剪貼製作。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -186,7 +252,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "02ee37bd175f270ab64117b57ac6009bf9a8e0201a908650f2b26fe73c521aff",
+    "draftSha256": "5297a2f89ad5fca9e82b6c63fb299dd28b6ea81bea94f86255dfee0ee9f239da",
     "seedAssignmentVersion": 1
   }
 }

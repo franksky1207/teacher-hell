@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,74 @@
       "reviewer": "Antigravity／第十四輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c34322d24080723caa29e16eef6d164f79252c82a5258b599864e7a34b3cc0ef",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A於群組笑著婉拒總召與簡報職務；原提案社團大姊出面接任總召，教師恢復普通團員身分並保住私人休息時間。",
+        "R2": "教師執行B對過考卷時程後老實以忙碌為由婉拒兩個月職務；團友理解並另尋人選，教師保住週末時間但與社團成員多了職業身分的距離感。",
+        "R3": "教師執行C順水推舟接下總召與簡報整理，並約定聚會飲料慰勞；下個月私人休息時間確定需投入活動籌備。",
+        "R4": "教師執行D推辭總召主責並邀請原提案大哥出任，自願退居照片彙整副手；大幅減少籌備負荷，但仍須承擔部分協調與主召可能放空的風險。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "reason": "保住下個月週末喘息使精神回升，主動退出主導圈讓社團活動熱忱降低，前後反差造成一點小尷尬使情緒微降，順利脫身掌控持平。"
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "reason": "未接下額外事務保住週末精神，對完要改的考卷並把職業忙碌攤在交友圈讓熱忱、情緒與社團人際掌控略降。"
+        },
+        "R3": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "reason": "被團友誇獎又約到飲料慰勞讓情緒高漲，但確定要花私人時間加班做簡報大耗精神，又把自己搞成班長讓熱忱與自控略降。"
+        },
+        "R4": {
+          "stateProfileId": "G049",
+          "values": [
+            1,
+            -1,
+            0,
+            -2
+          ],
+          "reason": "退居副手省下大半籌備精力使精神回升，僅催收照片熱忱略降、情緒持平，但把主導權交給隨興大哥怕得救火使掌控明顯下降。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "刻意收起職業病式的過度責任感，不把私人社團事務往自己身上攬。",
+        "R1:teacher:4-4": "未為了維持最罩的誇獎而勉強接任，降低對外部認同的依賴。",
+        "R1:teacher:6-3": "主動從群組中心帶頭位置退回安靜的普通團員角色。",
+        "R2:teacher:1-1": "拒絕在私人生活繼續扛起額外組織責任。",
+        "R2:teacher:3-4": "快速評估學校批改考卷與社團雙邊負荷並調整應對策略。",
+        "R2:teacher:4-4": "不在意團友覺得掃興而老實婉拒，減少為迎合他人認同而接事。",
+        "R3:teacher:1-1": "接下成果聚會總召與簡報重任，責任感再次全面上線。",
+        "R3:teacher:4-4": "因團友誇獎感到受用而順從期待接任，對外部肯定的依賴度升高。",
+        "R3:teacher:6-3": "順勢成為群組核心召集人，社交主動性提高。",
+        "R4:teacher:1-1": "仍承擔有限度的副手照片彙整責任，未完全撒手。",
+        "R4:teacher:3-4": "靈活調整自己在私人社團的參與角色，找到折衷定位。",
+        "R4:teacher:4-4": "主動讓出主召光環給原提案人，不執著於自己包辦受誇。",
+        "R4:teacher:6-3": "留在群組互動節點中負責催收照片，維持社交連結。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "12cc70f03e292fd7570e0b57e33d065baa1e7864d5ee91239046d72a45ccb571",
+    "draftSha256": "c34322d24080723caa29e16eef6d164f79252c82a5258b599864e7a34b3cc0ef",
     "seedAssignmentVersion": 1
   }
 }

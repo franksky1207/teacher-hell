@@ -15,7 +15,7 @@
     "G03",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,76 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "0901c276ccd032608c7cafeeb2677e2e4e488fb98c525f9001b0ba5987a6553f",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "趕車學生準時離校，隔日班務時間雙方同意重新確認清掃交接順序；未壓縮午休。",
+        "R2": "趕車學生準時搭車；導師親自陪搭檔完成最後五分鐘清掃，未將原分工改為教師永久承擔。",
+        "R3": "學生自願延後一班車陪搭檔收尾並說明新通勤，兩人釐清誤會；當日回家時間延後。",
+        "R4": "兩人改為分區獨立完成並各自回報，趕車學生準時離校，搭檔失去原期待的同場陪伴。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師核對分工並安排隔日重議耗精神，願保障通勤作息，對搭檔失望感到情緒壓力。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師親自多留五分鐘收尾耗神，幫學生趕車讓熱忱提高，但兩人誤會仍未解。"
+        },
+        "R3": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "reason": "教師促成當面修補卻讓學生晚一班車，精神熱忱受耗，現場溝通成功仍有負擔。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師重建分區與簽收流程耗精神熱忱，對搭檔失落有壓力，程序掌控提高。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-3": "學生能自行依通勤安排完成分區後離校，對工作時段自主的需求獲保障。",
+        "R1:student_a:6-2": "學生不因搭檔期待同場就繼續留下，從眾傾向下降。",
+        "R1:student_a:7-4": "本次準時搭上搬家後固定車班，使近期生活穩定免受班務干擾。",
+        "R1:teacher:6-2": "教師不因搭檔要求一起留校而強迫學生陪伴，減少從眾。",
+        "R2:student_a:4-3": "學生如實完成自己分區後由自己決定按時搭車，自主需求得到保障。",
+        "R2:student_a:6-2": "學生不被『一起收工』的同儕期待牽住，按自己的車班離校。",
+        "R2:student_a:7-4": "學生趕上搬家後的固定班車，生活作息穩定得到維護。",
+        "R2:teacher:6-2": "教師不隨搭檔希望兩人同時離校的壓力，自己承接剩餘短工。",
+        "R3:student_a:4-3": "學生為維持搭檔陪伴而延後原想自行決定的離校時間，自主安排空間受限。",
+        "R3:student_a:6-2": "學生依搭檔對同場陪伴的期待多留下十分鐘，從眾傾向增加。",
+        "R3:student_a:7-4": "學生當日錯過固定班車，搬家後剛建立的生活穩定受到干擾。",
+        "R3:teacher:6-2": "教師為滿足搭檔共同收尾期待，要求學生延後班車，當次受群體期待影響增加。",
+        "R4:student_a:4-3": "學生能分區簽收並按自己的通勤時間離校，自主安排得到保障。",
+        "R4:student_a:6-2": "學生不再因搭檔習慣一起走就跟著留校，從眾傾向下降。",
+        "R4:student_a:7-4": "固定車班未因清掃分工打亂，生活穩定提高。",
+        "R4:teacher:6-2": "教師以客觀簽收取代同伴期待，不從眾要求同時離校。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0001132313964f22c655516c76373fd2f7ccf960df20410854246a549b1c430e",
+    "draftSha256": "0901c276ccd032608c7cafeeb2677e2e4e488fb98c525f9001b0ba5987a6553f",
     "seedAssignmentVersion": 1
   }
 }

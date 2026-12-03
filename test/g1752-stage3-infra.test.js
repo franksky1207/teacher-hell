@@ -436,7 +436,7 @@ test('Stage 3 mechanical validator detects invalid/missing AVG, leaked slot keys
   assert.equal(staleRes.state, 'stage3-in-progress');
 });
 
-test('Real G0001 is stage3-validated (unapproved) and G0361 (Batch 2) is not_started', async () => {
+test('Real G0001 is stage3-validated (unapproved) and G0361 (Batch 2) remains unapproved during authoring', async () => {
   const md1 = await readFile('content/events-v1/G/G0001-G0024/G0001.md', 'utf8');
   const ev1 = JSON.parse(await readFile('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0001.json', 'utf8'));
   const res1 = validateG1752Stage3Story({ mdText: md1, evidence: ev1, filePath: 'content/events-v1/G/G0001-G0024/G0001.md' });
@@ -448,7 +448,8 @@ test('Real G0001 is stage3-validated (unapproved) and G0361 (Batch 2) is not_sta
   const md361 = await readFile('content/events-v1/G/G0361-G0384/G0361.md', 'utf8');
   const ev361 = JSON.parse(await readFile('content/events-v1/G/G0361-G0384/驗收紀錄/evidence/G0361.json', 'utf8'));
   const res361 = validateG1752Stage3Story({ mdText: md361, evidence: ev361, filePath: 'content/events-v1/G/G0361-G0384/G0361.md' });
-  assert.equal(res361.state, 'not_started');
+  assert.ok(['stage3-in-progress', 'stage3-validated'].includes(res361.state));
+  assert.equal(ev361.stages?.stage3?.semanticApproved, false);
   assert.equal(res361.staleApproval, false);
   assert.deepEqual(res361.errors, []);
 });

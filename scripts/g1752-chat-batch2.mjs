@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Chat-authored Batch 2 G1752 AVG baseline. Exact approved text is preserved
+ * Chat-authored Batch 2 G1752 AVG baseline (production authoring pass). Exact approved text is preserved
  * within the result pages. The official stage3 apply/validate script is the
  * only writer of G Markdown/Evidence. Does not approve semantic content.
  */

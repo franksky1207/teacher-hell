@@ -1,11 +1,6 @@
 name: G1752 Batch2 Chat AVG Authoring
 on:
-  push:
-    branches:
-      - work/g1752-preproduction-setup-20261126
-    paths:
-      - scripts/g1752-chat-batch2.mjs
-      - test/g1752-stage3-infra.test.js
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

@@ -167,12 +167,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "出借學生親自向等候者說明並選擇當場請熟人換桌，完成新手接手；原玩家不滿、可用時間有限。",
+        "R2": "雙方徵詢中出現等候者不同意，維持原定立即輪替；新人獲桌位，兩人因時間限制僅看規則。",
+        "R3": "原玩家依最後兩回合縮短結算並完成換桌；勝負非完整正式對局，下一桌已接手。",
+        "R4": "出借學生依既定時刻親自請原玩家離桌，新手立即接手且獲開局說明；熟人失落。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師陪伴處理排隊爭執耗神；學生自行承諾並履行，教學投入略增，現場尷尬仍在。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師花時間逐人詢問而耗費精力，未能取得全體同意讓熱忱受挫；原輪替得以掌握。"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "教師耗心力管倒數與爭執，仍能讓各桌交換順序，掌控略有回升。"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師介入熱鬧桌位造成尷尬與情緒消耗，見出借者願教新手令熱忱增加。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-1": "教師明確把承諾與輪替程序交還出借者，當場引導兩桌協商。",
+        "R1:student_a:5-1": "學生見導師沒有繞過他的借物決定權，對教師守約的信任增加。",
+        "R1:student_a:9-2": "學生最後依輪替約定親自換桌並交接，配合實際安排。",
+        "R1:student_a:11-4": "學生繼續提供自己的桌遊供下一批使用。",
+        "R2:teacher:6-1": "導師親自主持有否決權的現場徵詢，維護既有輪替約定。",
+        "R2:student_a:5-1": "導師不以多數同意壓過個別等候者，學生看見教師履約。",
+        "R2:student_a:9-2": "學生在未獲全體同意後按原定時刻交出桌遊。",
+        "R2:student_a:11-4": "學生仍將自己的盒裝桌遊交給新手桌使用。",
+        "R3:teacher:6-1": "教師設定明確倒數與交接時點，引導兩桌遵守新收尾規則。",
+        "R3:student_a:9-2": "學生照倒數說明並落實交接，具體配合導師安排。",
+        "R3:student_a:5-1": "等候者按時接手且教師沒有反悔，出借學生對教師的可靠處理較信任。",
+        "R3:student_a:11-4": "學生持續出借桌遊而非中途收回，資源提供增加。",
+        "R4:teacher:6-1": "教師維持既定輪替並督促實際交接，班級現場引導能力提高。",
+        "R4:student_a:9-2": "學生親自執行當場輪替，不再替熟人拖延。",
+        "R4:student_a:5-1": "教師按先前承諾讓新人上桌，學生對教師履約較信任。",
+        "R4:student_a:11-4": "學生繼續提供桌遊與說明書，讓新手真正開始遊玩。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +250,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3f0d2fc98a27e8887d9b272844a6b8637d43cc9d61197ea48e456b57f1233807",
+    "draftSha256": "d1037067d877d5b7be75bb78141fb8abf56e288a2db14aec60870ad3cb4a7c05",
     "seedAssignmentVersion": 1
   }
 }

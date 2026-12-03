@@ -1,0 +1,28 @@
+name: G1752 Batch2 SOP V2 read-only verification
+on:
+  push:
+    branches:
+      - work/g1752-preproduction-setup-20261126
+    paths:
+      - .github/workflows/g1752-batch2-sopv2-readonly-check.yml
+permissions:
+  contents: read
+jobs:
+  verify-current-batch2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Validate all G0361-G0720 Stage3 and Evidence
+        run: node scripts/g1752-verify-stage3.mjs --major-batch 2
+      - name: Project architecture checks
+        run: npm run check
+      - name: Stage3 integration checks
+        run: node --test test/g1752-stage3-infra.test.js
+      - name: Build without publishing
+        run: npm run build

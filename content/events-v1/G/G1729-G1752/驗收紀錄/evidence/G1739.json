@@ -239,12 +239,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師婉拒當日額外跟進者，原自願人手安全完成搬運；未形成永久義務。",
+        "R2": "教師擦除長期排班欄、保留真正自願的當次人力安全完成搬運；一人撤回協助，導師補位。",
+        "R3": "教師改列短時段供自願選擇、實際依可用時間分批完成搬運；未成立永久排班。",
+        "R4": "僅記錄本日實際協助者並完成安全收尾，後續招募終止；未建立固定值班。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師安排收尾和回應同學耗神，學生能守界線帶來投入。"
+        },
+        "R2": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "reason": "教師擦名單並接下撤回者份額耗神，部分同學困惑引起情緒壓力，界線清楚。"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師重新詢問時段耗神，但人力安排符合意願，仍承受短時段交接的繁瑣。"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "教師清單管理費心且未解決下次招募，但現場誰做什麼更可掌握。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "導師明確堅持一次熱心不等於長期義務的原則。",
+        "R1:student_a:5-3": "學生看見教師守住不以熱心評價同學的原則，敬重增加。",
+        "R1:student_a:11-3": "學生按自己承諾完成本次有限度搬運，實際協助增加。",
+        "R1:student_a:1-4": "學生持續清楚表達只能協助一次的原則，沒有被群體舉手帶偏。",
+        "R2:teacher:1-4": "導師公開撤除永久排班並尊重撤回意願，原則性提高。",
+        "R2:student_a:5-3": "學生看到教師將一次熱心與永久義務分離，對其行事原則更敬重。",
+        "R2:student_a:11-3": "學生仍協助本日分批搬運，沒有放棄自己同意的那一次。",
+        "R2:student_a:1-4": "學生在集體氣氛下堅持不成為永久人力，原則性增加。",
+        "R3:teacher:1-4": "導師堅持不以當眾舉手當長期義務，按實際空檔安排。",
+        "R3:student_a:5-3": "學生看到教師尊重每個人的家務及時間，對原則更加敬重。",
+        "R3:student_a:11-3": "學生完成當次整理箱協助，維持實際人力投入。",
+        "R3:student_a:1-4": "學生沒有為符合群體熱情勉強再答應後段工作，守住界線。",
+        "R4:teacher:1-4": "導師清楚區分本日登記與未來徵求，不將一次參與擴張義務。",
+        "R4:student_a:5-3": "學生對教師拒絕義務擴張的處理立場更敬重。",
+        "R4:student_a:11-3": "學生完成本次已承諾的搬運與整理，實際協助增加。",
+        "R4:student_a:1-4": "學生當場確認只做一次仍守住原有家庭責任界線。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -257,7 +322,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "43c9dc8ae3a3baa64cf44f412e821e72921200e1cb53aa333da6403caa038304",
+    "draftSha256": "1a71a0c3dc6bba7986f41b9f91be6e8e5a41cb14748daa26b98f3cfa92b3f0ca",
     "seedAssignmentVersion": 1
   }
 }

@@ -1,10 +1,6 @@
 name: G1752 Batch2 SOP V2 read-only verification
 on:
-  push:
-    branches:
-      - work/g1752-preproduction-setup-20261126
-    paths:
-      - .github/workflows/g1752-batch2-sopv2-readonly-check.yml
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

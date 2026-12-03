@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,76 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "9fcc71a005057df14fdb19fd4f363722c469d717c75a4c2ab4af50cc9ca6bd97",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師逐件清點三項實物與經手人，重抄完成且與現物一致；部分學生稍晚離校。",
+        "R2": "導師核實當日器材去向並完成收件，學生隔日提出班內全名對照表試行，跨社團名稱尚待確認。",
+        "R3": "教師帶實物逐一唱名核對並完成當日交接；學生提出的固定新流程尚未採行。",
+        "R4": "三名經手學生共同核對並重寫完整交接單，當日清點完成；新增欄位僅待後續討論。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師重抄兼逐件查驗耗費精神，正確交接使熱忱提高，趕車壓力尚在。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師核實今日並協助隔日試表耗神，學生提出改善讓教師投入提高；名稱歧異帶來情緒壓力。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師帶實物逐項唱名耗神而熱忱受挫，今日清點成功讓情緒稍穩，後續新法未定。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師協調三人延後離校並核對物品，精神熱忱受耗，對爭執有壓力但單據可追查。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "學生不再跟著大家沿用模糊縮寫，而要求當面核實全名，從眾下降。",
+        "R1:student_a:8-4": "他主動找來三位經手者、逐項報全名並貼錯誤警示，資訊傳達主動性提高。",
+        "R1:student_a:12-1": "學生提出日後交接須先確認完整名稱，並付諸活動警示，程序改善要求增加。",
+        "R1:teacher:8-4": "教師逐項口述清點並重抄正確全名，主動傳遞物品資訊增加。",
+        "R2:student_a:6-2": "學生不再因同學習慣簡寫就跟著省略品名，從眾下降。",
+        "R2:student_a:8-4": "他自發設計並交來全名對照表，主動傳達改善資訊。",
+        "R2:student_a:12-1": "他正式提出隔日試行對照表，程序變更要求提高。",
+        "R2:teacher:8-4": "教師核實當日物品並公開補寫完整名稱，資訊傳達主動性提高。",
+        "R3:student_a:6-2": "學生指出大家共用縮寫造成誤解，不再跟從同儕省略全名的習慣。",
+        "R3:student_a:8-4": "他協助翻頁核對並提醒品名問題，資訊傳達更加主動。",
+        "R3:student_a:12-1": "他當場提議保留家裡採用的全名交班方法，程序變更要求仍在。",
+        "R3:teacher:8-4": "教師逐件唱名並補齊清單，使資訊清楚傳達給經手人。",
+        "R4:student_a:6-2": "學生不再沿用三位同學相同縮寫，堅持各人說出全名，從眾減少。",
+        "R4:student_a:8-4": "他召集三位經手者共同核對完整表單，資訊傳達主動性增加。",
+        "R4:student_a:12-1": "學生提出新增經手人確認欄且要求後續討論，程序變更要求增加。",
+        "R4:teacher:8-4": "教師要求逐項確認實物及完整名稱，主動讓各人知道正確資訊。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bb2cbb333858441dcae52410836bad7bbfd786834f95d6f83788c7eadb7c4025",
+    "draftSha256": "9fcc71a005057df14fdb19fd4f363722c469d717c75a4c2ab4af50cc9ca6bd97",
     "seedAssignmentVersion": 1
   }
 }

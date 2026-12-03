@@ -167,12 +167,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "經學生同意將安全可用的無個資舊紙暫存辦公室草稿盒，原課堂僅發需要的一頁；部分紙仍需另分類。",
+        "R2": "學生自行保留夾子與部分紙，另同意少量安全紙暫置講桌作共用草稿；教師接手後續核對。",
+        "R3": "全班領取實需單頁，學生帶回剩餘家庭紙材與夾子並另留誤印題自用；未強迫捐贈。",
+        "R4": "原學生與好友共同完成五分鐘拆夾分類並澄清實需份量；安全可再用紙留下，其他材料歸還。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師額外整理草稿盒耗神，學生願意修正做法增添投入。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師需逐項確認收存界線而耗神，主人意願明確且現場可控。"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師花課間整理與說明而耗神，學生願承擔失誤增添教學投入。"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "教師協助核對安全紙材耗神，學生與好友共同善後讓分工較可掌控。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "教師確認學生物權並親自完成草稿盒分類與管理，責任感增加。",
+        "R1:student_a:1-1": "學生在誤判份量後主動拆夾分類並完成交接，負責態度提高。",
+        "R1:student_a:11-3": "學生協助整理整疊舊紙及可用草稿紙，實際人力投入增加。",
+        "R1:student_a:6-2": "學生表示今後先核實需求，不再只因朋友準備大量就盲從。",
+        "R2:teacher:1-1": "教師尊重出紙學生對紙與夾子的所有權，負責安排可用紙收存。",
+        "R2:student_a:1-1": "學生主動區分可提供及應帶回的物品，完成負責任的交接。",
+        "R2:student_a:11-3": "學生自行整理可供共用的紙張並標註，實際幫忙增加。",
+        "R2:student_a:6-2": "學生在同儕取笑下仍自行決定分配，不再盲跟朋友的印量。",
+        "R3:teacher:1-1": "導師釐清實際需求並確保私人物料歸還，責任心增加。",
+        "R3:student_a:1-1": "學生主動完成單頁發放並整理其餘物品，責任行動增加。",
+        "R3:student_a:11-3": "學生實際把多印紙與夾子拆分整理，提供班務勞務。",
+        "R3:student_a:6-2": "學生發現盲從朋友誤印的不合理，明確表示下次先核對需求。",
+        "R4:teacher:1-1": "教師安排共同誤判者核對無個資紙並完成分類，履行管理責任。",
+        "R4:student_a:1-1": "學生主動帶好友一起完成拆夾與說明，受託責任落實。",
+        "R4:student_a:11-3": "學生親自投入額外五分鐘分類並協助通知同學，勞務投入提高。",
+        "R4:student_a:6-2": "學生和好友明確承認印量未確認，下次不再只互相附和。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +250,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9ea2ff0f09ecc0c456dd5d239ceac294139fedadcfbcfe62a528442e27cf70dc",
+    "draftSha256": "10a8030afd0f36dcd2e06f1958438972ab51337908b2083b912ea1cd1db62d35",
     "seedAssignmentVersion": 1
   }
 }

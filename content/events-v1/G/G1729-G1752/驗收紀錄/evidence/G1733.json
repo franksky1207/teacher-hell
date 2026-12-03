@@ -93,12 +93,81 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師示範原核對步驟、科任親自更正貼反答案；學生完成核實，兩師均發現後續待修細節。",
+        "R2": "科任當堂承認印誤收回錯頁，導師維持原題進度；正確版本課後核對，學生新題尚待正式勘誤。",
+        "R3": "導師幽默抽回錯頁、科任公開承認並完成題號釐清；部分學生將互抓漏當笑話，需後續溝通。",
+        "R4": "科任親自保留錯頁反推找出貼反位置、完成公開勘誤；原題進度延後且新增課件檢核工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師多花心力核錯但學生理解步驟，熱忱增加；雙師公開互抓錯留下些許情緒負擔。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師替同事維持進度而增加負荷，公開錯誤仍待下堂處理；當次控場較明確。"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師以自嘲換取氣氛放鬆，但科任在意被當笑話，使情緒與精神承壓。"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "教師配合勘誤耗神，核對方法能被實作使掌控提升，但延後課程帶來壓力。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "導師當場與科任協作展示核對與勘誤，溝通主動性提升。",
+        "R1:teacher:11-1": "導師為課堂核對增加講解與後續修正任務，工作負荷增加。",
+        "R1:subject_teacher:8-2": "科任在教師協作下實際完成正確勘誤，對導師核對教法的專業質疑下降。",
+        "R1:subject_teacher:1-2": "科任面對錯頁停止急於插話，轉為逐項核對，當次衝動性下降。",
+        "R1:subject_teacher:6-3": "科任當眾接續教師示範並與學生討論錯置頁，互動增加。",
+        "R2:teacher:6-3": "導師主動私下協助科任宣布錯誤並完成教學轉場，交流增加。",
+        "R2:teacher:11-1": "教師新增核對科任新版頁碼的課後工作，任務負荷增加。",
+        "R2:subject_teacher:1-2": "科任停下倉促當堂重印，先核實答案，衝動性下降。",
+        "R2:subject_teacher:8-2": "導師不藉機否定科任專業而協助保留進度，科任對其教學判斷的質疑降低。",
+        "R2:subject_teacher:6-3": "科任自己向班上承認錯誤並交接課後更正，互動主動性增加。",
+        "R3:teacher:6-3": "教師主動以幽默介入兩師爭執並完成公開核對，互動增加。",
+        "R3:teacher:11-1": "教師追加私下向科任釐清玩笑與核對頁碼的工作，負荷增加。",
+        "R3:subject_teacher:1-2": "科任停止急於替錯頁辯解而先承認貼誤，衝動處理下降。",
+        "R3:subject_teacher:8-2": "經共同核對且導師保留其更正權責，科任對導師原方法的質疑下降。",
+        "R3:subject_teacher:6-3": "科任自己當眾說明更正內容，參與交流增加。",
+        "R4:teacher:6-3": "教師主動與科任共同主持勘誤及補充檢查方法，溝通增加。",
+        "R4:teacher:11-1": "教師配合延後原定題目並另需調整下堂進度，任務負荷增加。",
+        "R4:subject_teacher:1-2": "科任沒有再以趕工直接發答案，改逐步反推檢核，衝動性下降。",
+        "R4:subject_teacher:8-2": "科任親眼見導師原核對方法有實際效用，對其專業質疑減少。",
+        "R4:subject_teacher:6-3": "科任當場獨立承認、示範並回應學生疑問，互動增加。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +180,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ed938f0c5af1d3baaf6806e542355f446b37cbef90a411c4890de7f1a1da7513",
+    "draftSha256": "54d28714ffc311aeb280c599fd0fcfc4cde7504c6317f9c36a83d731c3ff11db",
     "seedAssignmentVersion": 1
   }
 }

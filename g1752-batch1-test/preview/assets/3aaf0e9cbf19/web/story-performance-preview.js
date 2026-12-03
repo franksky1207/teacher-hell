@@ -75,14 +75,53 @@ export function preparePreview(detail,trigger=null){
  return {...preview,sample:sampleWorld(preview,trigger)};
 }
 
-async function readJson(url){
+async function readJson(url,fetchImpl=fetch){
  // Reader data is regenerated independently of the versioned preview runtime.
  // A fresh story must not reuse an old cached single-page script after publishing.
  const fresh=new URL(url.href);
  fresh.searchParams.set('preview_refresh',String(Date.now()));
- const response=await fetch(fresh,{cache:'no-store'});
+ const response=await fetchImpl(fresh,{cache:'no-store'});
  if(!response.ok)throw Error('無法讀取故事資料（'+response.status+'）');
  return response.json();
+}
+export function currentPreviewAppVersion(moduleUrl=import.meta.url,doc=globalThis.document){
+ const meta=doc?.querySelector?.('meta[name="preview-version"]')?.getAttribute?.('content')?.trim();
+ if(meta)return meta;
+ const match=String(moduleUrl??'').match(/\/assets\/([a-f0-9]{7,40})\/web\//i);
+ return match?.[1]??null;
+}
+export function isIsolatedBatchPreview(baseUrl=globalThis.location?.href??globalThis.document?.baseURI,releaseInfo=null){
+ if(String(releaseInfo?.previewMode??'').startsWith('unofficial-g1752-'))return true;
+ return /\/g1752-batch\d+-test(?:\/|$)/.test(String(baseUrl??''));
+}
+export async function loadPreviewReleaseInfo(previewBaseUrl=globalThis.document?.baseURI,fetchImpl=fetch){
+ try{return await readJson(new URL('./preview-release.json',previewBaseUrl),fetchImpl);}
+ catch{return null;}
+}
+export async function loadStoryReleaseInfo(storiesBaseUrl,fetchImpl=fetch){
+ try{return await readJson(new URL('./release.json',storiesBaseUrl),fetchImpl);}
+ catch{return null;}
+}
+export function detectPreviewUpdate({appVersion=null,publishedPreview=null,storyRelease=null,loadedSourceCommit=null}={}){
+ const nextApp=typeof publishedPreview?.previewVersion==='string'&&publishedPreview.previewVersion.trim()?publishedPreview.previewVersion.trim():null;
+ if(appVersion&&nextApp&&nextApp!==appVersion){
+  return {reason:'app',previewVersion:nextApp,sourceCommit:publishedPreview?.sourceCommit??storyRelease?.sourceCommit??null};
+ }
+ const nextStory=typeof storyRelease?.sourceCommit==='string'&&storyRelease.sourceCommit.trim()?storyRelease.sourceCommit.trim():null;
+ if(loadedSourceCommit&&nextStory&&nextStory!==loadedSourceCommit){
+  return {reason:'stories',previewVersion:nextApp,sourceCommit:nextStory};
+ }
+ return null;
+}
+export function classifyPreviewLoadError(error,{isolated=false,updateAvailable=false}={}){
+ const prefix=isolated?'第一大批測試故事載入失敗：':'正式故事清單載入失敗：';
+ const msg=String(error?.message??error??'');
+ if(updateAvailable)return prefix+'偵測到新版 AVG 預覽，請先點選「載入最新版」後再試。';
+ if(msg.includes('故事版本仍未同步'))return prefix+'故事索引與單篇故事版本不一致，請重新載入故事清單。';
+ if(msg.includes('故事索引格式不符')||msg.includes('故事索引缺少來源發布版本')||error instanceof SyntaxError||/JSON/i.test(msg)){
+  return prefix+'故事索引格式不正確，無法解析故事清單。';
+ }
+ return prefix+'網路連線暫時失敗或資料尚未就緒，請稍後再試。';
 }
 
 export function sampleWorld(preview,trigger=null){
@@ -177,11 +216,13 @@ export function renderStoryPerformancePreview(state){
  const sample=state.preview?.sample;
  const music=eventMusic(state.preview?.music,contextMusic(sample?.context));
  const costumeLabel=isG&&state.preview?.costumeContext?.label?'模擬情境：'+state.preview.costumeContext.label+'（測試用代表日，非正式遊戲日期）。':'';
+ const updateBanner=state.updateAvailable?`<div class="avg-update-banner" role="status"><span>偵測到新版 AVG 預覽${state.preview?'（載入最新版將會重新整理頁面，目前的 AVG 演出進度會重新開始）':''}</span> <button type="button" data-action="avg-load-latest">載入最新版</button></div>`:'';
  return {music,entry:projection?.entry,html:`<main class="game game--story ui2-preview avg-story-preview">
   <nav class="ui2-preview-tools avg-compact-tools" aria-label="正式故事測試">
    <button type="button" data-action="avg-settings" aria-label="開啟 AVG 試演設定" title="選故事、選人與測試操作">⚙ 設定</button>
    ${resultControl}
   </nav>
+  ${updateBanner}
   ${projection?renderStoryView(projection.view):'<section class="avg-preview-empty">請點左上角「設定」，選擇故事並開始試演。</section>'}
   <p class="ui2-preview-caption" role="status">${esc(state.error|| (state.loading?'正在載入故事…':activeLabel?activeLabel+'｜'+costumeLabel+available+(state.showingResult?' '+resultCountLabel+'種結果皆可手動試演。':'') : '試演不會改動玩家存檔。'))} ${esc(state.indexError)} <span data-avg-background-status></span></p>
  </main>`};

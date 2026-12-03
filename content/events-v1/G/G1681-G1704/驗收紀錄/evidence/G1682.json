@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,80 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "58e7e70b8486f2df0170092de16235d3e0a277de073218eed0e2e27d5a3bd472",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "學生自行向同桌說明並重新提交正確練習表；爭執尚未和解。",
+        "R2": "原草稿作廢，全班重新簽名；新表未代簽，教學時間減少近五分鐘。",
+        "R3": "導師當面劃除代簽欄並收妥待核草稿；學生停止反覆追問，但尚須面對同桌疑問。",
+        "R4": "學生親自更正並補註代簽欄，約定下節課與同桌核對；對方尚未表態。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師讓學生自行更正且陪同核對，承擔溝通心力與同儕摩擦，卻讓責任歸位，掌控稍增。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師重發全班表單多耗精神與時間，願保護紀錄正確，面對抱怨有情緒負擔。"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師親自劃除錯字並承擔同桌疑問，精神耗損而樂見學生停止反覆追問，誤解仍未完全可控。"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師陪學生親手更正並排後續核對，精神與熱忱受耗；學生願承擔使情緒稍穩，未能掌控同桌反應。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-4": "學生堅持代簽不可行，親自與同桌說明並重新提交，原則堅持得到實踐。",
+        "R1:student_a:6-2": "學生沒有再跟從同桌代簽做法，實際撤回從眾行為。",
+        "R1:student_a:5-2": "學生願向導師完整坦承與討論困難，與導師的情感親近增加。",
+        "R1:student_a:10-2": "更正稿交回後學生不再反覆催問導師何時處理，進度督促減少。",
+        "R1:teacher:1-4": "教師拒絕用替同學遮掩換取表面和氣，守住出席紀錄原則。",
+        "R1:teacher:6-2": "教師不隨兩位同學原先求省事的做法，堅持按出席事實處理。",
+        "R2:student_a:1-4": "學生在全班重簽時只簽自己，不再替缺席者留下錯誤紀錄，守住原則。",
+        "R2:student_a:6-2": "學生不再因同桌習慣代簽而跟著寫，從眾傾向下降。",
+        "R2:student_a:10-2": "全班重新簽到後他停止追問導師是否已核對，督促下降。",
+        "R2:teacher:1-4": "教師作廢草稿並逐人重簽，堅持真實出席紀錄原則。",
+        "R2:teacher:6-2": "教師不因同學希望快點開始課程而沿用錯誤草稿，從眾傾向下降。",
+        "R3:student_a:1-4": "學生明確承認原代簽不對並接受教師劃掉，原則更堅定。",
+        "R3:student_a:5-2": "他向導師坦言怕失去同桌友誼，願分享擔憂使親近增加。",
+        "R3:student_a:10-2": "教師當場更正後他不再每節下課催問結果，進度督促減少。",
+        "R3:teacher:1-4": "教師即使學生羞愧仍記明真實缺席，不為求安慰而放棄紀錄原則。",
+        "R4:student_a:1-4": "學生親自劃除代簽並補註更正，不再以同桌友誼取代出席原則。",
+        "R4:student_a:6-2": "他沒有跟著同桌維持代簽，而是親手更正，從眾減少。",
+        "R4:student_a:5-2": "學生仍願與導師約定核對並談自己的擔心，親近增加。",
+        "R4:teacher:1-4": "教師不強逼同桌即刻道歉，卻堅持按出席事實更正紀錄，原則堅持增加。",
+        "R4:teacher:6-2": "教師不因學生擔心被朋友怪罪就保留錯誤姓名，從眾減少。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +179,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "58fcadf5387a061f68a25b2db8c75984814cb29bd8291b7baaf08ba5c5a02ab8",
+    "draftSha256": "58e7e70b8486f2df0170092de16235d3e0a277de073218eed0e2e27d5a3bd472",
     "seedAssignmentVersion": 1
   }
 }

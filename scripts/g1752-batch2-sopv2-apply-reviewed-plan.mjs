@@ -3,6 +3,7 @@
  * G1752 Stage3 SOP V2: source-reviewed AVG presentation authoring for Batch 2.
  * Requires all 348 unfinished stories to have source-specific scene / agency
  * review metadata (including the documented G0616-G0720 supplement).
+ * Adds only exact, individually selected, source-backed character quotations.
  * This remains a structured authoring pass, not proof of manual semantic approval.
  * Never generates unsupported dialogue or changes source prose.
  */

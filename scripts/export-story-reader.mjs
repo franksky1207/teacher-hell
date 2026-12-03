@@ -91,14 +91,17 @@ async function isStage3PreviewEligible(entry,previewIdSet){
 export async function exportReaderData({storyRoot=join(ROOT,'content/events-v1'),output=DEFAULT_OUTPUT,sourceCommit,sourceBranch,previewGMajorBatch=null}={}){
  let previewIdSet=null;
  if(previewGMajorBatch!==null&&previewGMajorBatch!==undefined){
-  if(String(previewGMajorBatch)!=='1')throw Error('隔離預覽匯出目前僅限第一大批（--preview-g-major-batch 1）');
-  previewIdSet=new Set(resolveGStoryRange('major:1').storyIds);
+  if(!['1','2'].includes(String(previewGMajorBatch)))throw Error('隔離預覽匯出僅限已承接的第一、二大批（--preview-g-major-batch 1|2）');
+  previewGMajorBatch=Number(previewGMajorBatch);
+  previewIdSet=new Set(resolveGStoryRange(`major:${previewGMajorBatch}`).storyIds);
  }
  const entries=await readStoryCatalog(storyRoot),dir=outputDirectory(output);
  const generated=[],index=[],ids=new Set(),warnings=[];
  const counts=new Map();
  for(const {storyId} of entries)counts.set(storyId,(counts.get(storyId)??0)+1);
  for(const entry of entries){
+  // Explicit isolation also excludes any approved G outside the selected batch.
+  if(previewIdSet&&entry.type==='G'&&!previewIdSet.has(entry.storyId))continue;
   const unfinished=await isUnfinishedGStory(entry);
   let previewOnly=false;
   if(unfinished){
@@ -129,12 +132,12 @@ export async function exportReaderData({storyRoot=join(ROOT,'content/events-v1')
   for(const [file,data] of generated)await writeFile(join(staging,file),data,'utf8');
   await writeFile(join(staging,'index.json'),JSON.stringify({
    schemaVersion:1,sourceCommit,sourceBranch,count:index.length,warnings,stories:index,
-   ...(previewIdSet?{previewMode:'unofficial-g1752-batch1-test',previewMajorBatch:1}:{})
+   ...(previewIdSet?{previewMode:`unofficial-g1752-batch${previewGMajorBatch}-test`,previewMajorBatch:previewGMajorBatch}:{})
   }), 'utf8');
   await rm(dir,{recursive:true,force:true});
   await rename(staging,dir);
  }catch(error){await rm(staging,{recursive:true,force:true});throw error}
- return {count:index.length,output:relative(ROOT,dir),previewMode:previewIdSet?'unofficial-g1752-batch1-test':null};
+ return {count:index.length,output:relative(ROOT,dir),previewMode:previewIdSet?`unofficial-g1752-batch${previewGMajorBatch}-test`:null};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const argv=process.argv.slice(2);
@@ -145,7 +148,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   else{badArgs=true;break;}
  }
  if(badArgs){
-  console.error('用法：node scripts/export-story-reader.mjs [--output work/story-reader-data] [--preview-g-major-batch 1]');
+  console.error('用法：node scripts/export-story-reader.mjs [--output work/story-reader-data] [--preview-g-major-batch 1|2]');
   process.exitCode=2;
  }else{
   exportReaderData({output,sourceCommit:process.env.STORY_SOURCE_COMMIT,sourceBranch:process.env.STORY_SOURCE_BRANCH,previewGMajorBatch}).then(result=>console.log(JSON.stringify(result)))

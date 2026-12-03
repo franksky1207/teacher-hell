@@ -499,7 +499,17 @@ test('Isolated Batch 1 preview export includes validated Batch 1 G stories witho
     assert.equal(idx.stories[0].storyId, 'G0001');
     assert.equal(idx.stories[0].previewOnly, true);
 
-    await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 2 }));
+    // Even formally approved stories from another batch must remain excluded.
+    g1Ev.stages.stage3.semanticApproved = true;
+    await writeFile(join(b1Ev, 'G0001.json'), JSON.stringify(g1Ev), 'utf8');
+    const batch2Res = await exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 2 });
+    assert.equal(batch2Res.count, 1);
+    assert.equal(batch2Res.previewMode, 'unofficial-g1752-batch2-test');
+    const idx2 = JSON.parse(await readFile(join(previewOut, 'index.json'), 'utf8'));
+    assert.equal(idx2.previewMajorBatch, 2);
+    assert.deepEqual(idx2.stories.map(story => story.storyId), ['G0361']);
+    assert.equal(idx2.stories[0].previewOnly, true);
+    await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 3 }));
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

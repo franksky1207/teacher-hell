@@ -167,12 +167,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師改展示其他作品，署名卡暫不公開並依學生後續要求退還；是否再提交由作者決定。",
+        "R2": "署名版已撤下歸還，新匿名版本經作者同意後展示；原先笑點刪改，開場稍延。",
+        "R3": "署名原件已完整返還學生並由本人保管，教師改用自編開場，未留存未授權學生作品。",
+        "R4": "作者同意後教師僅口頭引用內容，未展示署名原紙；同儕曾猜測來源，教師未揭露，原件歸還。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師臨時改展示流程耗心力，學生隱私有保障，開場效果受損。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師改稿與再次確認同意耗神，學生主動重寫帶來投入；課程時間被壓縮。"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師臨時改開場耗費心力，學生得以安心使投入增加，尷尬仍在。"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "教師須守住口頭匿名與現場猜測的界線，耗心力但能掌握公開範圍。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "導師未因卡片已排好就衝動公開，主動按作者意願調整。",
+        "R1:student_a:1-2": "學生拿回署名原件，改採先思考再決定是否公開，衝動性下降。",
+        "R1:student_a:5-3": "導師守住玩笑場合與署名界線，學生對其原則敬重增加。",
+        "R1:student_a:12-4": "教師已回應並撤下卡片，學生不再追問為何仍列待展示，問責要求減少。",
+        "R2:teacher:1-2": "導師沒有急著展出新卡，先再次確認作者知情同意，衝動性下降。",
+        "R2:student_a:1-2": "學生收回衝動提交的署名版並另行自選安全稿，行動更審慎。",
+        "R2:student_a:5-3": "教師守住未授權作品不公開的界線，學生對導師原則更敬重。",
+        "R2:student_a:12-4": "教師立即回應撤卡要求，學生對該決定不再持續質問。",
+        "R3:teacher:1-2": "教師先處理學生撤回需求，沒有因臨場缺笑點就擅自公開，衝動下降。",
+        "R3:student_a:1-2": "學生收回衝動送出的署名原件，日後可自行決定如何使用。",
+        "R3:student_a:5-3": "學生看到教師言行確實尊重玩笑與保密界線，敬重增加。",
+        "R3:student_a:12-4": "教師立即撤掉原件並當面退還，學生對導師展示決定的質問減少。",
+        "R4:teacher:1-2": "導師先徵求實質同意而非照原排程直接朗讀，衝動降低。",
+        "R4:student_a:1-2": "學生在答應前思量署名辨識風險，較原本直接送件審慎。",
+        "R4:student_a:5-3": "教師即使被同學猜測也沒有揭露作者，學生對處理原則更敬重。",
+        "R4:student_a:12-4": "教師已依學生要求處理不公開署名，問責要求減少。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +250,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "422e269daefe0ec8fc9f4bf6ff274b6453ef6aa662cc02faefba26c8b0ab890e",
+    "draftSha256": "9ce67f8743a78e318cda7b6e939f01d9fe2280f63263530ec1d892724feea31e",
     "seedAssignmentVersion": 1
   }
 }

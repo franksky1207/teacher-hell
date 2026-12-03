@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,80 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "e907451d84d58b8bdbecd12037586dcd5bb243695e7b741f6a44c45ae5c7c044",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師撤下未經授權私評，組稿恢復同桌原段落；學生保留個人回饋，組內結論仍有分歧。",
+        "R2": "撤除私評並將結尾留白退回，組員自行決定下次討論；原試稿未流通。",
+        "R3": "教師更正收件稿與私評來源，兩名學生自願附具名札記；小組保留不同閱讀觀點。",
+        "R4": "教師更正試稿並親寫兩張私人鼓勵便條；兩學生開始討論，但小組結尾仍待修訂。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師釐清私評來源並把修改責任交回組員，耗精神而更願維護作者權限；結論尚有摩擦。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師撤回錯用文字、安排組員自行再談，耗精神但重視創作責任，面對不滿仍有情緒壓力。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師逐人確認札記與署名而耗精神熱忱，尊重不同意見讓情緒稍穩，無法控制他人認同。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師親寫私人便條耗用課間時間與精神，仍需留給學生自行協商，分歧造成情緒壓力。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-4": "學生要求撤下冒用的教師評語，沒有因同桌想幫忙而放棄正文與私評的界線。",
+        "R1:student_a:5-2": "他願意向導師說明不認同的心情，對導師情感親近增加。",
+        "R1:student_a:8-4": "學生放學時向同桌說明那句話不是組員原創，而是個人回饋，資訊傳達主動性提高。",
+        "R1:teacher:1-4": "教師堅持導師私評不能冒名成小組共同意見，原則更加明確。",
+        "R1:teacher:8-4": "教師主動把來源區別說給學生與小組知道，資訊傳達主動性提高。",
+        "R2:student_a:1-4": "學生同意撤掉未授權私評，維持對引用真實性的要求。",
+        "R2:student_a:5-2": "學生向教師求助、談怕被視作告狀的擔憂，情感親近增加。",
+        "R2:student_a:8-4": "他對教師提出需要向同桌說明修稿原因，主動溝通來源與版本。",
+        "R2:teacher:1-4": "教師撤回不當引文並拒絕替學生指定結論，遵守寫作與授權原則。",
+        "R2:teacher:8-4": "教師向組員說明版本不合適並註明原稿未流通，主動釐清來源。",
+        "R3:student_a:1-4": "學生堅持教師私評不能假裝全組立場，接受兩條具名札記而不造假共識。",
+        "R3:student_a:5-2": "學生和導師核對個人私評與署名界線，親近增加。",
+        "R3:student_a:8-4": "他自己撰寫一條具名感想給同組看，資訊表達主動性提高。",
+        "R3:teacher:1-4": "教師保留作者各自的主張，不替全組合成虛假結論，原則更堅定。",
+        "R3:teacher:8-4": "教師逐人確認札記來源與署名後提供正確版，資訊傳達更主動。",
+        "R4:student_a:1-4": "學生仍堅持不以教師短評充當小組結論，協助標記待修稿。",
+        "R4:student_a:5-2": "學生收下私人鼓勵並向教師道謝，情感親近增加。",
+        "R4:student_a:8-4": "學生與同桌開始討論並把原稿標為待修，主動傳達版本狀態。",
+        "R4:teacher:1-4": "教師先撤回私評才補寫鼓勵，遵守來源及授權界線。",
+        "R4:teacher:11-2": "教師多花課間親寫兩張私人便條，可用時間餘裕減少。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +179,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "987ae33f9d29c2f3436814aad2816c123abdafff1307a21a653985fe9cb9f91d",
+    "draftSha256": "e907451d84d58b8bdbecd12037586dcd5bb243695e7b741f6a44c45ae5c7c044",
     "seedAssignmentVersion": 1
   }
 }

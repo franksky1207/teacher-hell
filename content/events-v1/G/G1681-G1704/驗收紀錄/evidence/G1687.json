@@ -15,7 +15,7 @@
     "G01",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,76 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "70098087efc3745bf6be86bd04441a5b7e1a96590561f6da4f5e2d399a5dd629",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "課堂只播放兩段各三十秒對照；原長空白版保留未擅改，完整測試與定稿尚未完成。",
+        "R2": "導師先取得下一組明確同意借三分鐘，於可用時段播放長空白核心片段，未強借五分鐘；原完整成品保留。",
+        "R3": "學生親手剪出保留半段空白的新測試檔並試播，原版未被覆蓋；定稿與授權確認待續。",
+        "R4": "學生先取得拍攝組員對素材使用的個別意見，原長版只供授權範圍回看；正式公開試播延期。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師拆兩版片段並主持討論耗精神，尊重學生實驗帶來投入，但完整試放仍未實現。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師徵求下一組同意、重排時段耗神，願維護創作卻對公平與誤解感到壓力。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師協助匯出新版本耗精神熱忱，看到學生主導稍安心，定稿尚未可控。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師協助徵詢素材授權且延後展示耗精神熱忱；分歧尚在但權限範圍明確。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-4": "學生改以三十秒雙版本測試節奏而非堅持單一長版，展現調整適應。",
+        "R1:student_a:4-3": "學生自行決定截取兩版且保留原檔，不讓教師代剪，自主需求獲滿足。",
+        "R1:student_a:8-1": "學生認可教師以比較而非強制刪減來引導節奏的專業做法。",
+        "R1:teacher:3-4": "教師將原刪減教學改為雙版節奏比較，展現教學適應。",
+        "R2:student_a:3-4": "學生接受下一組只借三分鐘，改挑核心片段試播，適應調整提高。",
+        "R2:student_a:4-3": "學生有權自行選擇保留原完整檔和播放片段，創作自主感提高。",
+        "R2:student_a:11-3": "學生親自向下一組協商、整理片段並參與播放，協助實務投入增加。",
+        "R2:teacher:3-4": "教師依組別實際同意時間調整播放方式，教學應變提高。",
+        "R3:student_a:3-4": "學生自主匯出保留半段靜默的測試版，調整適應能力提高。",
+        "R3:student_a:4-3": "學生親自操控剪輯且仍能保留原檔，自主需求受尊重。",
+        "R3:student_a:8-1": "學生肯定教師指導取捨又不代做的專業方式。",
+        "R3:teacher:3-4": "教師以試剪與回饋方式調整原本刪減教學，適應能力提高。",
+        "R4:student_a:3-4": "學生由要求立即播放改為先核對素材授權，能調整作品處理方式。",
+        "R4:student_a:4-3": "學生保留自己長版創作但接受權責限制，實際自主選擇空間明確。",
+        "R4:student_a:11-3": "學生親自召集素材小組、逐位記錄用途意見，協助投入增加。",
+        "R4:teacher:3-4": "教師因授權意見分歧將展示改成素材確認工作，教學安排適應提高。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +249,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a11b1bcb26c31492475a2df258326b79a73eb893e1e77a3ee04218de0e4e80e8",
+    "draftSha256": "70098087efc3745bf6be86bd04441a5b7e1a96590561f6da4f5e2d399a5dd629",
     "seedAssignmentVersion": 1
   }
 }

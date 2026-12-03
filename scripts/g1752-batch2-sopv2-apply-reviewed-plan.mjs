@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
  * G1752 Stage3 SOP V2: source-reviewed AVG presentation authoring for Batch 2.
- * Only stories with an individually recorded source-specific stage decision get
- * revised. Never generates unsupported dialogue or changes source prose.
+ * Requires all 348 unfinished stories to have source-specific scene / agency
+ * review metadata (including the documented G0616-G0720 supplement).
+ * This remains a structured authoring pass, not proof of manual semantic approval.
+ * Never generates unsupported dialogue or changes source prose.
  */
 import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -12,6 +14,17 @@ import {gBatchInfo} from './story-catalog.js';
 
 const root=resolve(import.meta.dirname,'..');
 const plans=JSON.parse(await readFile(join(root,'data/g1752-batch2-sopv2-authored-plan.json'),'utf8')).entries;
+const supplement=JSON.parse(await readFile(join(root,'data/g1752-batch2-sopv2-reviewed-supplement-0616-0720.json'),'utf8')).entries;
+let supplementUsed=0, supplementOverlapped=0;
+for(const [id,plan] of Object.entries(supplement)){
+ if(plans[id]){ supplementOverlapped++; continue; }
+ plans[id]=plan; supplementUsed++;
+}
+const expectedIds=Array.from({length:358},(_,i)=>'G'+String(i+363).padStart(4,'0'))
+ .filter(id=>Number(id.slice(1))<366||Number(id.slice(1))>375);
+const missing=expectedIds.filter(id=>!plans[id]);
+if(expectedIds.length!==348||missing.length||Object.keys(plans).length!==348)
+ throw Error('SOP V2 348篇設計清單不完整：'+JSON.stringify({expected:expectedIds.length,have:Object.keys(plans).length,missing}));
 const stories={},reports=[];
 const legalScenes=new Set(['school:counselling-corner','school:classroom','school:teachers-office','school:corridor','school:counseling','school:administration','school:gate','school:courtyard','school:field','school:stairwell','school:auditorium','school:health-room','school:meeting-room','home:living-room','home:bedroom','outside:street','outside:cafe','outside:hospital','outside:neutral','fieldtrip:grade1-fall','fieldtrip:grade1-spring','fieldtrip:grade2-fall','graduation:rest-stop','graduation:creative-park','graduation:hotel-lounge','graduation:amusement-park','graduation:old-street','graduation:evening-party']);
 const legalMusic=new Set(['school','conflict','serious','home','playful','touching','absurd']);
@@ -118,5 +131,5 @@ try{
  execFileSync(process.execPath,[join(root,'scripts/g1752-apply-stage3-avg.mjs'),payload],{cwd:root,stdio:'inherit',maxBuffer:16*1024*1024});
  execFileSync(process.execPath,[join(root,'scripts/g1752-verify-stage3.mjs'),'--major-batch','2'],{cwd:root,stdio:'inherit'});
 }finally{await rm(temp,{recursive:true,force:true});}
-const summary={reviewedPlans:entries.length,applied:entries.length,results:entries.length*4,pages:reports.filter(x=>x.kind==='authored_from_individual_plan').reduce((n,x)=>n+x.numberOfPages,0),dialogue:reports.filter(x=>x.kind==='authored_from_individual_plan').reduce((n,x)=>n+x.dialogueCount,0),unresolvedQuotes:reports.filter(x=>x.kind==='quote_not_found'),notes:'Only explicitly individually reviewed stories changed; no semantic approval'};
+const summary={reviewedPlans:entries.length,supplementUsed,supplementOverlapped,applied:entries.length,results:entries.length*4,pages:reports.filter(x=>x.kind==='authored_from_individual_plan').reduce((n,x)=>n+x.numberOfPages,0),dialogue:reports.filter(x=>x.kind==='authored_from_individual_plan').reduce((n,x)=>n+x.dialogueCount,0),unresolvedQuotes:reports.filter(x=>x.kind==='quote_not_found'),notes:'Only explicitly individually reviewed stories changed; no semantic approval'};
 console.log('G1752_SOP_V2_REVIEWED_PLAN_RESULT '+JSON.stringify(summary));

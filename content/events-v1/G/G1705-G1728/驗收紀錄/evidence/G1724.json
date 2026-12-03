@@ -93,12 +93,77 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師公布正解並匿名檢視改答依據，暫停下次公開搶答；部分學生不滿，初步發現多人受影響。",
+        "R2": "已以變體小題試行保留初答再舉手，兩名學生分別核對依據；課程進度壓縮。",
+        "R3": "教師更正題目並協助兩人保留可辨識初判與改答依據，肯定同桌判斷；原始擦除部分無法完整還原。",
+        "R4": "原課程進度維持，學生課後核對短片與變題差異並形成提醒；尚未向同桌當面澄清。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師額外核對同儕影響耗神，暫停搶答讓氣氛受挫，修正依據較清楚。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師加題與帶討論耗神，學生能自己核對增添投入，但後續進度延後。"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師當場承擔節奏問題與紀錄查核耗神，同桌重新獲肯定使教學投入提升。"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "教師保住進度但同桌情緒未處理，仍承擔後續溝通壓力。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "教師不把少數錯紙推成全班結論，依實際資料核對影響，資訊判斷改善。",
+        "R1:student_a:8-3": "學生發現短片缺少對變題條件的核對方法，對未查證速答法的依賴減少。",
+        "R1:student_a:9-1": "學生接受先寫個人依據再公開討論的班級規範，規範接受增加。",
+        "R1:student_a:10-3": "學生願配合暫停搶答並重新核對題紙，協商彈性提高。",
+        "R2:teacher:8-3": "教師依變體作實際比較，而非直接相信一次搶答能代表理解。",
+        "R2:student_a:8-3": "學生在新題中發現網路速答仍忽略限制，重新核實自己的判斷。",
+        "R2:student_a:9-1": "學生實際遵守各自留下初答的班級練習程序。",
+        "R2:student_a:10-3": "學生接受三分鐘後才舉手，調整原本由自己搶答的習慣。",
+        "R3:teacher:8-3": "導師區分能核對與已擦除的原紀錄，不憑空聲稱完全還原。",
+        "R3:student_a:8-3": "學生把網路速答與題面實際條件逐項比對，資訊判斷改善。",
+        "R3:student_a:9-1": "學生依要求保留自己初答而不再只依他人舉手，接受班規。",
+        "R3:student_a:10-3": "學生接受教師要求圈初判與核對變更條件，願修正搶答習慣。",
+        "R4:teacher:8-3": "教師引導直接核對短片與題面，而不是照信速答資訊。",
+        "R4:student_a:8-3": "學生親自重看來源並辨明短片適用限制，資訊判斷顯著改善。",
+        "R4:student_a:10-3": "學生接受課後自我檢視的替代方式，願調整原搶答主張。",
+        "R4:student_a:9-1": "學生重新接受題面條件必須獨立核對的課堂原則。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "98bb4abc937db73bb8c2673ab13afcd2bbaade9f86702fe448cd25f5d5ba9f94",
+    "draftSha256": "7a807b8c5ef808f96895e05348f142c630316591966887cfed1dbb8bd09efc3b",
     "seedAssignmentVersion": 1
   }
 }

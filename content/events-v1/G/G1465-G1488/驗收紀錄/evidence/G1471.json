@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,79 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "93699cb7f40e31aad8c49b63e11aac9226a9a570c23825171f6036a83f3b8df1",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "執行A婉拒追加初審角色並維持原互評；學生當場失落未再爭取，教師守住評量權責與互評機制。",
+        "R2": "執行B以教師自身非私密短評草稿進行有限對等練習；學生積極圈改指正並加深信任，教師花費課間並重修範例。",
+        "R3": "執行C請學生以本人短文寫示範回饋；學生依約完成但略感大材小用，教師新增審稿作業。",
+        "R4": "執行D進行有限自願學習目標交流；學生釐清真實需求並自選公開範文練習，教師消耗課間但緩下急切。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "reason": "未多加班精神0，看熱心學生失落熱忱-1、心情微悶情緒-2，守住評量邊界掌控+1。"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "課間陪看草稿精神-1，看見學生投入熱忱+1，被挑毛病面子微窘情緒-1，開放受評掌控-1。"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "新增審稿作業精神-1，學生略顯落差熱忱-1，氣氛微悶情緒-1，維持合規掌控+1。"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "課間被佔用精神-2，陪談引導目標熱忱+1，交流平穩情緒0，尚未產出成果掌控-1。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "明確守住評量權責與互評節奏，教學適應與界線維持穩定。",
+        "R1:student_a:4-1": "想擔任同儕初審以展現能力的成就期待落空。",
+        "R1:student_a:5-1": "滿懷信任主動提議卻被直接婉拒，信任親近感略降。",
+        "R1:student_a:10-1": "未能取得額外協助舞台，對新活動的支持衝勁退回一般參與。",
+        "R2:teacher:3-4": "靈活改以自身草稿作對等練習示範，教學調整能力提升。",
+        "R2:teacher:4-1": "願意攤開自身草稿接受學生指正並反思精進文本。",
+        "R2:student_a:3-4": "在實際拆解成人草稿的過程中磨練具體評論能力。",
+        "R2:student_a:4-1": "雖未當成同儕初審，仍透過挑老師毛病獲得高挑戰成就感。",
+        "R2:student_a:5-1": "看見教師願意讓自己評論其草稿，對導師的信任明顯加深。",
+        "R2:student_a:10-1": "更真心認同並支持這項短文互評活動。",
+        "R3:teacher:3-4": "將學生能力引導至合法的個人示範回饋，教學調度得當。",
+        "R3:student_a:3-4": "實際整理並寫出結構完整的示範回饋，要領掌握更熟練。",
+        "R3:student_a:4-1": "原本想審全班卻只能評自己，成就舞台縮水而略感落差。",
+        "R3:student_a:10-1": "仍願意配合交出例稿支持班上互評活動。",
+        "R4:teacher:3-4": "透過目標交流釐清學生需求並引導至合規練習方向。",
+        "R4:student_a:3-4": "釐清自己真正想練的是比較視角與標準，學習方向更明確。",
+        "R4:student_a:4-1": "意識到評分地位不等於能力成長，最初急切表現欲降溫。",
+        "R4:student_a:5-1": "導師願意花課間傾聽其真實想法，維持正向信任。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b9c4241cb00edd845070644aa7a3a0f188791cfb7f3bc11fd278dc75b5e08c6c",
+    "draftSha256": "93699cb7f40e31aad8c49b63e11aac9226a9a570c23825171f6036a83f3b8df1",
     "seedAssignmentVersion": 1
   }
 }

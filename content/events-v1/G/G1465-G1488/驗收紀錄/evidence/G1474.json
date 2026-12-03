@@ -15,7 +15,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,76 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "0e19f5af9bcf9c9f8897f0b90ce17d44595fcecfbf20bbf165a394cd3908df91",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "執行A邀家長直接與有權承辦正式對談並有限陪同；家長聽清規範後火氣略降並改追補件，新品仍待審。",
+        "R2": "執行B協助核對新品合法退貨入口但不代決；家長反問是否嫌麻煩並未當場決定，捐贈停滯。",
+        "R3": "執行C親口回電說清能再問一次但無法保證核准日；家長不滿沒拿到保證但停止逼問導師，教室照常降溫。",
+        "R4": "執行D婉拒再額外逐次催件並依正常進度聯絡；家長怒氣升高且後悔自費購買，通話不歡而散。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "耗掉課間陪同接待精神-2，陪走正式程序熱忱-1，不必單獨挨罵情緒+1，轉由權責窗口對口掌控0。"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "查退貨又被曲解精神-1，好意被嫌熱忱-1，被反嗆情緒-2，守住未核准不收私物界線掌控+2。"
+        },
+        "R3": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "reason": "硬著頭皮直接回電精神-2，被嫌不夠熱心熱忱-1，不再含糊敷衍吐一口氣情緒+2，沒有實權被反酸掌控-1。"
+        },
+        "R4": {
+          "stateProfileId": "G001",
+          "values": [
+            -2,
+            -2,
+            0,
+            2
+          ],
+          "reason": "聽完整通怒火抱怨精神-2，面對不歡而散熱忱-2，保持冷靜不接招情緒0，守住不無限代辦底線掌控+2。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "交由權責窗口說明後，不必獨自扛著兩邊受氣，煩躁感略降。",
+        "R1:parent_a:2-1": "聽見承辦攤開用電負載與財產規範後，原本的怒氣稍微降溫。",
+        "R1:parent_a:10-2": "把追進度的對象對準正式窗口，改盯補件與審查時程。",
+        "R1:parent_a:11-4": "當場仍未獲准受贈插電，資源提供進度依舊卡在待審。",
+        "R2:teacher:2-1": "好意查退貨入口卻被反咬嫌麻煩，心裡升起煩躁。",
+        "R2:parent_a:2-1": "覺得熱心被當成要自己收尾的麻煩，怒氣上升。",
+        "R2:parent_a:11-4": "考慮退回私用後，提供給班上的電扇資源幾乎退回原點。",
+        "R3:teacher:2-1": "直白說清界線雖坦然，但承受對方反酸仍有情緒張力。",
+        "R3:parent_a:2-1": "沒拿到盡快的保證，當場覺得被頂回來而不滿。",
+        "R3:parent_a:7-1": "家人原本以為出錢最快，遇到明確制度阻礙後共識略受挫。",
+        "R3:parent_a:10-2": "確認導師無核准權後，對導師的連環催促暫緩。",
+        "R4:teacher:2-1": "承受家長連環抱怨與質疑，內心煩躁感升高。",
+        "R4:parent_a:2-1": "被拒絕額外催件後怒氣明顯升高。",
+        "R4:parent_a:10-2": "更認定學校推拖，緊盯進度的執念上升。",
+        "R4:parent_a:11-4": "開始後悔自費購買，提供資源的意願轉冷。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7036b4c3fefac28f4cd30657989c63b186fa8604f65719434ca02e54f07ddeb7",
+    "draftSha256": "0e19f5af9bcf9c9f8897f0b90ce17d44595fcecfbf20bbf165a394cd3908df91",
     "seedAssignmentVersion": 1
   }
 }

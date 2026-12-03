@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,79 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "08374c5d897ddb3a6635a13c64a14fa23efc114ccd872ee736c3eef398189c5d",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "執行A教師犧牲個人課間在文字區陪場；學生不好意思再擠回剪紙桌並開始動筆，進度推展一半。",
+        "R2": "執行B邀全組暫停核對各區進度；學生退出主圖桌並重新對齊分工，全組付出協調時間且略有抱怨。",
+        "R3": "執行C保留原分工由學生自提完成時點；學生口頭保證明天午休前補齊但尚未動筆，教師仍須追蹤。",
+        "R4": "執行D約定剪完手邊一小片安全收好工具後轉回；學生雖一度想續聊但在提醒下依約切換回文字區。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "reason": "犧牲課間精神-2，陪學生把冷門區做起來熱忱+2，沒能休息且聽他嘀咕情緒-1，靠陪坐才動掌控-1。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "打斷製作盯全組精神-2，組員願意討論調整熱忱+1，部分組員抱怨佔時間情緒-1，尚待執行掌控0。"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "要記著明天核對精神-1，對空頭保證無奈熱忱-1，看他笑嘻嘻敷衍情緒-1，訂出檢核時點掌控+1。"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "在旁盯著切換節點精神-1，一般常規引導熱忱0，看他差點又黏回去情緒-2，如期轉回掌控+1。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-2": "沒有跟著湊向熱鬧桌，選擇坐在冷門區陪場。",
+        "R1:teacher:11-2": "犧牲自己的課間休息時間陪學生工作，時間餘裕明顯減少。",
+        "R1:student_a:5-1": "看見導師願意犧牲休息陪自己做冷門工作，信任感大增。",
+        "R1:student_a:6-2": "離開大家圍坐的熱鬧桌，回到獨立的文字區位置。",
+        "R1:student_a:10-4": "體會合作也包含守住沒人搶的冷門分工。",
+        "R1:student_a:11-2": "原本晃來晃去的時間餘裕實際投入文字資料整理。",
+        "R2:teacher:11-2": "花課間介入整組進度盤點與協調，消耗部分時間餘裕。",
+        "R2:student_a:6-2": "當眾看見各區失衡後，意識到盲目從眾擠在一起的問題。",
+        "R2:student_a:10-4": "參與全組實際溝通協調，重新對齊各自負責的分工。",
+        "R2:student_a:11-2": "空閒時間被拉回處理原定文字區分工。",
+        "R3:teacher:11-2": "必須留下明天午休前追蹤檢核成品的時間成本。",
+        "R3:student_a:5-1": "導師未當場拆穿或強硬管束，維持對導師的信任。",
+        "R3:student_a:10-4": "只給出口頭承諾而未接上現場進度，實質合作表現打折。",
+        "R3:student_a:11-2": "當下尚未開始動筆，仍保有餘裕充足的錯覺。",
+        "R4:teacher:11-2": "課間須在旁盯著十分鐘後的切換節點，耗去部分餘裕。",
+        "R4:student_a:6-2": "剪完彩紙後仍差點順口留下聊天，從眾慣性依舊明顯。",
+        "R4:student_a:10-4": "最終在提醒下依約切換回文字區，守住基本協作約定。",
+        "R4:student_a:11-2": "依約轉回文字區後，餘裕開始用於實際動筆。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0fc61c4d7ee39881a5dcc282d36a43bf03dd5374e587b5f56ddefd47e3388e1f",
+    "draftSha256": "08374c5d897ddb3a6635a13c64a14fa23efc114ccd872ee736c3eef398189c5d",
     "seedAssignmentVersion": 1
   }
 }

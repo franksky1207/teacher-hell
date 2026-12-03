@@ -15,7 +15,7 @@
     "G06",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,76 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "2aedb3d05875af1187f23f2f1265c80858916e41e31513c8a654b68e7a3c2e85",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "執行A明確婉謝四十份點心且未毀包裝；家長體面理解但語帶惋惜，班上維持既有合法方案。",
+        "R2": "執行B另邀以純家長身分參與茶會並維持食品獨立審查；家長同意送審且不保證出席，兩者皆未底定。",
+        "R3": "執行C坦承嘴饞並按原價自費購買自己那份；家長笑著配合公私分明程序，教師負消費與觀感風險。",
+        "R4": "執行D於核可後收原封點心並作一般來源說明；家長認同不附推銷，少數家庭私訊疑問需再解釋。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G044",
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "reason": "省下後續行政溝通精神+1，婉拒熱心好意熱忱-2，聽出家長惋惜情緒-1，穩住零爭議界線掌控0。"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "多出接待與追蹤審查準備精神-2，保留親師互動善意熱忱+1，對話客氣平穩情緒0，人與餅乾皆未定掌控-1。"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "reason": "留意避免被誤會背書精神-1，公私分明無負擔熱忱0，坦率互動氣氛鬆開情緒+1，自費且方案未定掌控-2。"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "發公告又覆私訊質疑精神-2，守住食安標示與善意熱忱+1，被質疑替店家曝光有點煩情緒-1，依規核可說明掌控0。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "在電話中清楚且得體地說明校內避嫌考量並婉謝贈品。",
+        "R1:parent_a:3-1": "遭婉謝後仍能保持圓融體面的溝通態度。",
+        "R1:parent_a:10-3": "尊重校方顧慮，配合調整並收回原本的贊助提議。",
+        "R1:parent_a:11-4": "原本準備提供的四十份點心資源未獲採納，提供意願退回。",
+        "R2:teacher:3-1": "將家長出席與點心獨立審查分開談妥，溝通條理清晰。",
+        "R2:parent_a:10-3": "接受人與食品分開處理的彈性方案。",
+        "R2:parent_a:11-4": "點心尚待獨立審查，實際資源提供暫時懸而未決。",
+        "R3:teacher:3-1": "坦率說明公私界線與自費原則，溝通真誠有效。",
+        "R3:teacher:7-4": "自費按正常公開價格購買點心，產生小額私人消費支出。",
+        "R3:parent_a:3-1": "對導師的直率回應得體，互動自然順暢。",
+        "R3:parent_a:10-3": "理解公私分明，完全配合不打折及獨立審查程序。",
+        "R4:teacher:3-1": "妥善向全班說明保留法定標示的食安理由。",
+        "R4:parent_a:7-4": "自家合法烘焙產品依正常程序被採納，事業與聲譽穩定。",
+        "R4:parent_a:10-3": "配合不附傳單推銷與一般來源說明的協商條件。",
+        "R4:parent_a:11-4": "經核可後成功無償提供全班四十份合規點心。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +175,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d546983a96ffc98b3856d1b31cedb54253b46bd41be7519af21176216d8f1470",
+    "draftSha256": "2aedb3d05875af1187f23f2f1265c80858916e41e31513c8a654b68e7a3c2e85",
     "seedAssignmentVersion": 1
   }
 }

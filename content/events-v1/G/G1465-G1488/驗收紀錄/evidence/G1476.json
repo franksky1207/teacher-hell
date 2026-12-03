@@ -15,7 +15,7 @@
     "G02",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,79 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "7d42d83afd9c19f1c49184b4a5347bd17b9d034ab10f6c424840135c55b5625e",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "執行A當面攤開新增分工不再口頭全接；科任暫緩一刀切開罰但仍存怨氣，教師撕掉好配合標籤。",
+        "R2": "執行B具體協商常見遲坐情況的合法比例回應；科任嫌麻煩但口頭承認不能一律罰，實際執行仍待觀察。",
+        "R3": "執行C另約談過去處理的不滿並維持當次依事實辦；科任宣洩部分怨氣且未發洩在學生身上，氣氛仍緊。",
+        "R4": "執行D另請有權主管共同釐清可行範圍；科任收回單方面宣布但怨氣與負荷加深，雙方轉為公事公辦。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "正面談分工很耗心力精神-2，職場協作冷卻熱忱-1，不再委屈全吞情緒+1，雖分清但氣氛僵住掌控0。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "課間逐案協商精神-2，努力把比例原則談進共識熱忱+1，聽對方嫌麻煩無奈情緒-1，課堂現場非己控掌控0。"
+        },
+        "R3": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "reason": "聽完一輪抱怨與解釋精神-2，主動修補關係熱忱+1，承受指責心裡很悶情緒-2，攔住怨氣轉嫁學生掌控+1。"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "reason": "開正式協調會耗神精神-1，面對同事冷戰疙瘩熱忱-2，不一人硬扛風險情緒0，由正式程序劃清界線掌控+1。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "堅持成人之間的工作分工原則，不拿無差別罰學生交換和平。",
+        "R1:teacher:11-1": "明確拒絕口頭全接被轉嫁的新增工作，避免負荷繼續無上限疊加。",
+        "R1:teacher_a:5-4": "見導師不再像以前一樣好配合，不滿轉為冷硬距離感。",
+        "R1:teacher_a:11-1": "沒能把課前收心全交給導師接手，高負荷感依舊沉重。",
+        "R1:teacher_a:12-3": "暫時收回單方面強硬介入班級管教的決定。",
+        "R2:teacher:1-4": "守住比例原則與正當程序，不因同事抱怨就放行一刀切。",
+        "R2:teacher:11-1": "額外花課間逐案對焦情境，增加溝通協調負荷。",
+        "R2:teacher_a:1-4": "從死板的「一律站立反省」稍微退讓到承認須看身體與原因。",
+        "R2:teacher_a:12-3": "同意不照單方面口頭宣布的一刀切方式執行。",
+        "R3:teacher:1-4": "堅持把成人舊怨與學生當次合規處置分開辦理。",
+        "R3:teacher:11-1": "額外承擔高張力的成人情緒溝通工作，負荷上升。",
+        "R3:teacher_a:5-4": "過去累積的怨氣有機會當面說開，不滿略微鬆動。",
+        "R3:teacher_a:12-3": "情緒稍微降溫後，強行介入單方面立規的衝動減弱。",
+        "R4:teacher:1-4": "依正式職權程序釐清規範，不私相授受或互相保證。",
+        "R4:teacher:11-1": "把衝突拉進正式協調會議，增加行政說明負擔。",
+        "R4:teacher_a:5-4": "覺得導師把事情正式化找主管壓人，怨氣明顯加深。",
+        "R4:teacher_a:11-1": "被拉進正式說明程序，原本爆表的負荷雪上加霜。",
+        "R4:teacher_a:12-3": "在主管面前只能依現行規定退回單方面決策。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +178,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f8c211f571a113e0e14b943e166982f0a56f187ef3f5efcbee24da3b989c546b",
+    "draftSha256": "7d42d83afd9c19f1c49184b4a5347bd17b9d034ab10f6c424840135c55b5625e",
     "seedAssignmentVersion": 1
   }
 }

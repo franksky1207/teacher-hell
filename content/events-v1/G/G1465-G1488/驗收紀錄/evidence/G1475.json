@@ -16,7 +16,7 @@
     "G05",
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,77 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "bcf7a32f1715028340f8e873d0f04cd1b3ffe95eff3da0d5f31e4fef06a87c3f",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "執行A提供本人合法樣書一次有限借閱；家長肯定專業並暫緩買書，教師新增借還管理與比照詢問風險。",
+        "R2": "執行B核對合法免費公開練習連結；家長肯定用心並讓孩子先試用再評估購買，教師消耗備課時間。",
+        "R3": "執行C全班公告寫清用途與限制；該家長解惑決定不買，但已買家庭私訊疑惑需再安撫。",
+        "R4": "執行D多編一小組全班可選原創練習；家長高度肯定並確定省下兩百元，教師新增編題與回饋負擔。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "多管樣書借還與比照風險精神-2，實際幫到注重家計家庭熱忱+1，擔心後續排隊困擾情緒-1，規則清楚掌控0。"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "額外搜題核對授權精神-2，提供公平免費資源熱忱+1，說明有限性無波瀾情緒0，資源無法完全取代掌控-1。"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "寫公告又覆已買家長私訊精神-2，一般資訊釐清熱忱0，被私訊質疑有點悶情緒-1，把規則講清楚掌控+1。"
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "reason": "自己扛下編題與批改精神-2，把教學放買書之前熱忱+2，被順勢省錢哭笑不得情緒-1，自找額外工作負荷掌控-1。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "守住自由選購與不買不扣分原則，同時提供合規借閱管道。",
+        "R1:parent_a:1-4": "確認學校照原則辦事，更加清楚不必為保成績硬買。",
+        "R1:parent_a:7-2": "暫時省下這筆兩百元非必要開銷，家庭經濟壓力微幅舒緩。",
+        "R1:parent_a:8-1": "更肯定導師不推銷又務實的專業態度。",
+        "R2:teacher:1-4": "嚴守著作權不翻印付費本，也誠實不誇大免費資源效果。",
+        "R2:parent_a:7-2": "先以免費資源頂著試寫，暫緩這筆兩百元支出。",
+        "R2:parent_a:8-1": "對導師費心尋找合法公開資源感到佩服與肯定。",
+        "R2:parent_a:12-2": "更密切留意班群後續發布的免費練習通知。",
+        "R3:teacher:1-4": "把選購資訊公開透明寫給全班，不私下對單一家庭保證。",
+        "R3:parent_a:1-4": "對自由選購與必考範圍的界線獲得書面釐清，原則感滿足。",
+        "R3:parent_a:8-1": "認可導師公開透明的專業說明。",
+        "R3:parent_a:12-2": "疑問解開後，不再緊盯這則購買通知追問。",
+        "R4:teacher:1-4": "用實際編題行動證明正常教學就能支撐學習，不靠買書保底。",
+        "R4:parent_a:7-2": "確定省下兩百元教材費，減輕小額家庭開支。",
+        "R4:parent_a:8-1": "對導師親手編題的專業投入給予高度肯定。",
+        "R4:parent_a:12-2": "更加期待並關注導師接下來發出的原創練習。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a1ca5513f2f45513eab13d8e7373b9c799b9ca15561e1f492bde8998d1d089a0",
+    "draftSha256": "bcf7a32f1715028340f8e873d0f04cd1b3ffe95eff3da0d5f31e4fef06a87c3f",
     "seedAssignmentVersion": 1
   }
 }

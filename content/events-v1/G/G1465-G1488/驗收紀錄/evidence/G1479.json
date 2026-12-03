@@ -15,7 +15,7 @@
     "G02",
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,74 @@
       "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "e2bdee4a4ab70741a0e9275e9f60f99c577ae644b5699a0949ad0107363b0f24",
+      "checkedAt": "2026-12-03T00:42:19.332Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "導師未在夜間向學生傳訊交辦，僅記錄個人工作備忘；學生免於夜間加班與過度打擾，導師嗓音未再過度消耗，但因記掛明早事務而延遲入睡。",
+        "R2": "導師僅作一次簡短收件回覆，未派夜間勞務也未提前交代細部步驟；幹部停止追問，但導師因克制主動指揮慣性而產生餘慮與精神消耗。",
+        "R3": "導師刪除未送出長指令並暫停非必要通知，實際飲水休息並接納家人關心；明早拖把問題留待到校再處理，當晚疲勞惡化獲得微幅緩解。",
+        "R4": "導師在限時五分鐘內傳達可行詢問順序並準時停止；學生獲得明確的隔日待辦方向且未被要求夜間行動，但導師睡前額外消耗使疲勞微升。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "stateProfileId": "G030",
+          "reason": "記掛明早事務延遲入睡消耗精神，讓學生免於夜間加班維持熱忱，放不下班務情緒微降，未確定借得物資掌控下降。"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "stateProfileId": "G024",
+          "reason": "克制慣性消耗精神，無法展開指導熱忱略降，床邊反覆猶豫情緒下降，停在一句明確回覆使掌控回升。"
+        },
+        "R3": {
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "stateProfileId": "G048",
+          "reason": "及時停止看螢幕喝溫水讓精神回升，暫離班務熱忱略降，空落感使情緒微降，承受未知使掌控下降。"
+        },
+        "R4": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "stateProfileId": "G009",
+          "reason": "睡前五分鐘急促梳理大幅消耗精神，熱忱持平，緊繃情緒微降，守住停點且排定順序使掌控回升。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "克制在深夜向學生群組主動傳達指示的溝通慣性。",
+        "R1:teacher:9-3": "把借拖把的事務攬進自己備忘裡準備明早親自跑一趟。",
+        "R1:teacher:2-3": "雖未發訊但腦中反覆順動線而延遲入睡，疲勞感微升。",
+        "R2:teacher:8-4": "刻意將主動發訊壓縮成一句簡短回覆，大幅減少訊息傳達。",
+        "R2:teacher:9-3": "練習放下遠端細部交代，降低對班務瑣事的即時介入。",
+        "R2:teacher:2-3": "克制後的床邊猶豫消耗精神，入睡品質仍受影響。",
+        "R3:teacher:2-3": "刪除訊息並靜音通知後安靜飲水休息，緩解當晚疲勞惡化。",
+        "R3:teacher:7-1": "真正把遠方家人的關心叮嚀落實進當晚休息中。",
+        "R3:teacher:9-3": "允許自己暫時退開非急迫班務掌控，大幅降低過度介入。",
+        "R3:teacher:8-4": "果斷刪除未送出的長篇指揮訊息，停下傳訊慣性。",
+        "R4:teacher:8-4": "在五分鐘限時內完成清晰可行的隔日詢問順序傳達。",
+        "R4:teacher:9-3": "維持高班務參與度，親自排定隔日處室詢問順序。",
+        "R4:teacher:2-3": "睡前急促梳理與盯螢幕五分鐘，讓沙啞嗓音與腦袋更顯疲累。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "08bf64a5bb5bb3c6e068e5ef146b22174c6c2a202107be0b4e822499c5541cb7",
+    "draftSha256": "e2bdee4a4ab70741a0e9275e9f60f99c577ae644b5699a0949ad0107363b0f24",
     "seedAssignmentVersion": 1
   }
 }

@@ -1,0 +1,37 @@
+name: G1752 Batch2 SOP V2 source-reviewed staging
+on:
+  push:
+    branches:
+      - work/g1752-preproduction-setup-20261126
+    paths:
+      - scripts/g1752-batch2-sopv2-apply-reviewed-plan.mjs
+permissions:
+  contents: write
+jobs:
+  apply-verified-review-plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Apply source-reviewed AVG and validate all Batch2
+        run: node scripts/g1752-batch2-sopv2-apply-reviewed-plan.mjs
+      - name: Project check
+        run: npm run check
+      - name: Stage3 integration tests
+        run: node --test test/g1752-stage3-infra.test.js
+      - name: Commit reviewed story content and evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/events-v1/G
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply source-reviewed G1752 Stage3 Batch2 AVG staging"
+            git push origin HEAD:work/g1752-preproduction-setup-20261126
+          fi

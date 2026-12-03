@@ -15,7 +15,7 @@
     "G06",
     "G10"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,75 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "b0da8c7a795ae04ebe47bf6a317e636b4d1ee1a38f4ff078c5d4af178d05ce45",
+      "checkedAt": "2026-12-03T00:00:38.806Z",
+      "resultCausality": {
+        "R1": "已向總務提出正式成人諮詢需求並轉傳公開檢測連結；未收外購私水，諮詢時間待承辦回覆，不開放設備參觀。",
+        "R2": "已告知公開查詢管道並婉拒代辦與搬全班私水；學生自帶水與校內供水照常，家長失落仍存。",
+        "R3": "家長暫停搬全班水並改以子女自帶水為主；教師拒絕在班群擴散未查證提醒，無法保證家長私下不再轉述。",
+        "R4": "經核可陪同家長查看走廊公開維護標示，未開設備亦未代收私水；家長仍保留部分疑慮。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "早自習前處理電話與聯繫總務耗微幅精神，家長仍追問使熱忱與情緒受壓，但成功擋下私水並啟動正式諮詢讓掌控回升。",
+          "stateProfileId": "G024"
+        },
+        "R2": {
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "reason": "早自習前硬擋住熱情家長並承受對方失落冷場耗精神也壓低情緒與熱忱，將私水與額外代辦擋在線外讓掌控明顯提升。",
+          "stateProfileId": "G004"
+        },
+        "R3": {
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "早自習前溝通收斂範圍耗微幅精神、熱忱持平，承受對方想拉全班下水的拉扯使情緒明顯受壓，縮回個人自帶水帶來有限掌控。",
+          "stateProfileId": "G027"
+        },
+        "R4": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "撥出工作空檔申請並陪同接待大耗精神，協助焦急家長讓熱忱略升，對方臨走仍質疑濾芯內部使情緒受挫、掌控持平。",
+          "stateProfileId": "G013"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "處理飲水安全諮詢並守住不收外購私水界線，強化對校園安全規範的把握。",
+        "R1:teacher:8-3": "轉傳公開檢測連結而非未查證截圖，維持資訊查證原則。",
+        "R1:parent_a:5-3": "看見教師協助對接總務正式諮詢窗口，對導師為人處事的尊重略升。",
+        "R1:parent_a:11-3": "暫緩請假搬水至警衛室，改為等候總務回覆，當日人力投入下降。",
+        "R2:teacher:4-2": "明確守住不代收全班私水的校園飲水安全界線。",
+        "R2:parent_a:5-3": "被婉拒額外代辦並自行扛回已搬上車的水，對導師的體諒與尊重略降。",
+        "R2:parent_a:8-3": "未獲個別逐項釋疑，仍停留在對群組未查證消息的戒心。",
+        "R2:parent_a:11-3": "請假搬水提案遭明確拒絕並把水扛回家，人力投入大幅下降。",
+        "R3:teacher:8-3": "明確拒絕在班群擴散未查證截圖提醒，強化不輕信轉傳立場。",
+        "R3:parent_a:4-2": "將對全班飲水安全的過度焦慮收斂回自家孩子書包水壺範圍。",
+        "R3:parent_a:11-3": "停止每天請假搬全班水的行動，人力投入大幅縮減。",
+        "R4:teacher:4-2": "經核可陪同家長現場核對維護紀錄卡與合格標示，強化安全管理實務。",
+        "R4:parent_a:5-3": "親見教師願意撥空陪同查看公開標示，對導師誠意與為人尊重明顯上升。",
+        "R4:parent_a:8-3": "親眼看見實際檢測日期與維護卡後，對匿名截圖的盲信略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +174,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b3efcc948a4590b8a2f9350c542cdf7b129f4c01c2f0c51cfc0e573a82bdac7a",
+    "draftSha256": "b0da8c7a795ae04ebe47bf6a317e636b4d1ee1a38f4ff078c5d4af178d05ce45",
     "seedAssignmentVersion": 1
   }
 }

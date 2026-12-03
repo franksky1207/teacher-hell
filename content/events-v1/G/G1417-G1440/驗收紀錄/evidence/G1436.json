@@ -15,7 +15,7 @@
     "G07",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "db4f642de63f2f6683e6140d8413ca5198f3fb1cf527993bade61065ef8e8ccd",
+      "checkedAt": "2026-12-02T23:59:58.688Z",
+      "resultCausality": {
+        "R1": "已由科任提出自願簡短版並重申不填不受罰；未替行政強制補交，學生仍感多出一次詢問與確認。",
+        "R2": "已陪同科任向承辦說明兩套訊息困擾與真實顧慮；承辦未當場做成決定，同事關係轉趨拘謹。",
+        "R3": "已解除非必要私下共同立場並維持自願真實資訊；學生不再混淆命令，同事間原有默契明顯降溫。",
+        "R4": "已完成必要自願原則更正並婉拒代為圓場或善後；科任自行收回未填表單，雙方關係轉為疏離客氣。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "重申自願與回應學生詢問耗精神，學生無奈令情緒略低，守住不替行政補交底線增掌控，熱忱持平。",
+          "stateProfileId": "G009"
+        },
+        "R2": {
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "reason": "陪科任跑處室耗精神，氣氛拘謹壓低熱忱與情緒，但把真實立場講明白讓局面較為可控。",
+          "stateProfileId": "G004"
+        },
+        "R3": {
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "reason": "失去原有職場默契重挫熱忱並耗精神與情緒，但各自說清權責邊界使課務掌控度提高。",
+          "stateProfileId": "G019"
+        },
+        "R4": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "不替同事圓場留下一室尷尬與疏離令情緒受挫、熱忱略降，守住課務邊界耗少許精神但提升掌控。",
+          "stateProfileId": "G023"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "配合科任改採簡短版並額外向學生重申自願，原有班務節奏略作讓步。",
+        "R1:teacher_a:4-3": "自己動筆刪改出簡短版並照自己課堂步調處理，維持教學自主。",
+        "R1:teacher_a:6-4": "雖改簡短版仍優先考量不得罪處室與交代得過去，衝突迴避傾向仍在上升。",
+        "R2:teacher:6-4": "主動撥出時間陪同同事前往處室向承辦說明，直接面對潛在摩擦使迴避下降。",
+        "R2:teacher_a:6-4": "在導師陪同下勉強向承辦說出真實顧慮，未完全逃避溝通。",
+        "R2:teacher_a:10-1": "感受到導師未逼自己獨扛並一起出面說明，對導師立場的支持度略增。",
+        "R3:teacher:4-3": "不再綁定非必要私下共同立場，確立自身清楚說明選擇的自主步調。",
+        "R3:teacher_a:10-1": "察覺導師不再當同盟擋事，對導師處理方式的決策支持度下降。",
+        "R3:teacher_a:7-4": "退回公事公辦距離並把表單壓回抽屜，重新守住自己安穩的教職環境。",
+        "R4:teacher:6-4": "拒絕替同事圓場或代收善後，不再為了表面和氣退讓而降低衝突迴避。",
+        "R4:teacher_a:10-1": "因導師未給台階而在尷尬中自行收回表單，對導師的支持感下降。",
+        "R4:teacher_a:6-4": "事後僅以客氣訊息回報並拉開距離，更傾向迴避與導師及處室的正面摩擦。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "889cecc826e90814db2365f53bb1dfd30efb83cec8a2ff459cdf5f94ea0ded59",
+    "draftSha256": "db4f642de63f2f6683e6140d8413ca5198f3fb1cf527993bade61065ef8e8ccd",
     "seedAssignmentVersion": 1
   }
 }

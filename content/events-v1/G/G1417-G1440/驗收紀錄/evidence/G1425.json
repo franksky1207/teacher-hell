@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -165,12 +165,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "23d6a618b7f6bd0096412c6c98f18bd08399d7743eab93fc7100bab7efdacd51",
+      "checkedAt": "2026-12-02T23:59:46.399Z",
+      "resultCausality": {
+        "R1": "熟同學自由同意於金額上限內代付第一輪飲料，雙方已約定明確無息還款日；導師承擔實質還款義務與私下露窘的人情壓力。",
+        "R2": "全員同意改為共享小點由導師負擔、飲料各自選付，並已完成實際點單；導師免於超支，請客規模縮水。",
+        "R3": "導師於點餐前撤回請客並離席，未產生未付帳款；聚會中止且未來碰面尚未確定，導師保留了生活預算但錯過此次重逢。",
+        "R4": "於點餐前獲得同學同意改為各自消費，導師僅負擔本人點單費用；生活預算未受損，但當眾收回請客承諾留下尷尬印象。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "為面子私下周旋借款耗精神，靠代付撐場降熱忱；未當眾翻車緩解情緒，欠下人情與還款使掌控持平。",
+          "stateProfileId": "G006"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "reason": "當場協商改點共享小點耗精神，請客縮水降熱忱；同學配合聊開緩解情緒，場面主導折損使掌控微降。",
+          "stateProfileId": "G025"
+        },
+        "R3": {
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "reason": "點餐前離席省下應酬耗神，錯過久別重逢重挫熱忱；爽約錯愕感壓低情緒，自主止損使掌控持平。",
+          "stateProfileId": "G044"
+        },
+        "R4": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "留下來撐完聚會耗精神並降熱忱，當眾被調侃羞窘重挫情緒；成功止損並完成消費掌控上升。",
+          "stateProfileId": "G023"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "因手頭不足轉向同學私下借款代付，自主掌控感下降。",
+        "R1:teacher:7-2": "背負下個月發薪日需償還的金額，家庭財務負擔感升高。",
+        "R1:teacher:1-2": "私下收拾殘局並設下金額上限，衝動性格略微收斂。",
+        "R2:teacher:1-2": "在點餐前及時煞住原本豪氣請客的衝動。",
+        "R2:teacher:6-3": "請客規模縮水且未再主動主導全場點單，社交主動性略降。",
+        "R2:teacher:4-3": "依自己能負擔的預算重新主導替代方案，守住生活自主。",
+        "R3:teacher:6-3": "直接退出久別同學的聚會，社交主動性明顯下降。",
+        "R3:teacher:4-3": "果斷依自身財務狀況決定離席，守住個人生活界線。",
+        "R3:teacher:1-2": "在點餐前及時撤回未成立的衝動請客。",
+        "R4:teacher:1-2": "當眾收回請客並承受調侃，對一時衝動產生明確警惕。",
+        "R4:teacher:6-3": "聚會中話變少且僅點基本飲料，社交主動性下降。",
+        "R4:teacher:4-3": "不硬撐面子、堅持依真實預算各自消費，守住生活自主。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -183,7 +244,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "40d62267cf6365f4b912e555c6755b0694492d34046eed6c6c902904c384eae5",
+    "draftSha256": "23d6a618b7f6bd0096412c6c98f18bd08399d7743eab93fc7100bab7efdacd51",
     "seedAssignmentVersion": 1
   }
 }

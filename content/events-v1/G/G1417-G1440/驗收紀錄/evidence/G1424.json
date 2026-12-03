@@ -15,7 +15,7 @@
     "G01",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,74 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "06915ab4f439f6986e484b9adb4e607451d1623e72309898a83b84fb055cf429",
+      "checkedAt": "2026-12-02T23:59:46.398Z",
+      "resultCausality": {
+        "R1": "已完成兩題真實條件對照，學生確認口訣有適用界線；其仍保留對考試出題比例的疑慮，正式課程評量要求維持不變。",
+        "R2": "完成同題並排演練與條件核實；導師方法耗時較長的事實已呈現在黑板上，學生認可推導之檢驗價值但仍計畫優先使用速解。",
+        "R3": "已完成評量依據說明與必要概念提醒；學生表示將依規定書寫推導，但對其課外教材與校內教法之落差仍存疑慮。",
+        "R4": "維持原課程評量要求與正常提問管道，未增設課間個別演練；學生對教師教法之疑慮未消，且認定教師不願討論其教材。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "課間寫兩題對照檢查耗精神，實證有效提振熱忱；學生仍不服氣降情緒，疑問未全解使掌控微降。",
+          "stateProfileId": "G030"
+        },
+        "R2": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "壓下火氣並排演練耗精神，學生認同推導穩健升熱忱；速度落後與刺耳話降情緒，未放棄速解掌控持平。",
+          "stateProfileId": "G013"
+        },
+        "R3": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "課後耐心解釋評量依據耗精神，未能實證說服降熱忱；未起衝突情緒微緩，學生半信半疑掌控持平。",
+          "stateProfileId": "G006"
+        },
+        "R4": {
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "reason": "省下課間加課保留精神，學生冷淡轉身離開重挫熱忱與情緒；維持原課程規定使掌控持平。",
+          "stateProfileId": "G044"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "以已核實的兩個條件例題進行講解，堅守教學驗證原則。",
+        "R1:student_a:8-2": "親眼看見口訣在變換前提後失效，對教法的專業質疑略降。",
+        "R1:student_a:1-4": "雖不甘心但仍認同例題對照的邏輯檢驗原則。",
+        "R1:student_a:6-2": "不再單純隨著門口同學附和的風向起鬨。",
+        "R2:teacher:1-4": "接受同題比較並補齊檢驗步驟，守住教學原則。",
+        "R2:student_a:8-2": "看見導師坦然接受並排比較且點出漏步，專業質疑下降。",
+        "R2:student_a:1-4": "承認推導較穩健但仍按自身效率原則計畫先用口訣。",
+        "R3:teacher:1-4": "清楚重申評量邏輯與前提成立的教學原則。",
+        "R3:student_a:8-2": "理解批改標準非針對個人後，對評量方式的質疑略降。",
+        "R3:student_a:7-1": "想到家裡花錢買講義卻派不上全場，更在意家庭支持投入的價值。",
+        "R4:teacher:6-2": "不被門口起鬨的班上風向牽著額外加碼。",
+        "R4:student_a:8-2": "認定教師不願討論其教材，對教學專業質疑明顯升高。",
+        "R4:student_a:6-2": "更傾向與同儕站在一起相信補習班速解風向。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +173,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9435a1f52294d8837b28a2f658638c9d909ba3c074e2cc41a6707deb8f6db39e",
+    "draftSha256": "06915ab4f439f6986e484b9adb4e607451d1623e72309898a83b84fb055cf429",
     "seedAssignmentVersion": 1
   }
 }

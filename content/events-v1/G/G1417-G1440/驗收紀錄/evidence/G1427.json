@@ -15,7 +15,7 @@
     "G02",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "c2767ce12987850d3846a7f9ac05b4d660c614c1eb01b569a99d6217160f2b6a",
+      "checkedAt": "2026-12-02T23:59:46.401Z",
+      "resultCausality": {
+        "R1": "已陪同學生依正式反映管道送出一般安全意見；學生未進入工區或直接催件，修繕排程與回覆時間仍未確定。",
+        "R2": "已完成一次總務處進度確認並如實轉告學生；總務處尚未排定施工日期，導師亦未承諾每日追蹤催件。",
+        "R3": "維持既有報修排程與安全異常通報管道，未追加額外催件；學生對行政節奏與導師不願再催感到失望。",
+        "R4": "導師完成本人受影響搬運路線核對並提出合法替代路線需求；學生停止每日追問催件，替代動線是否核准待定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "陪寫正式意見耗精神，引導走正當管道升熱忱；他仍追問回覆時間降情緒，排程不在己手掌控持平。",
+          "stateProfileId": "G013"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "打內線與應付追問耗精神，總務處未給日期降熱忱與情緒；守住不每日催界線取回掌控。",
+          "stateProfileId": "G024"
+        },
+        "R3": {
+          "values": [
+            1,
+            -2,
+            -1,
+            0
+          ],
+          "reason": "省下反覆催件保留精神，見親近學生失望離開重挫熱忱與情緒；守住行政分寸使掌控持平。",
+          "stateProfileId": "G044"
+        },
+        "R4": {
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "自己核對搬運路線提申請耗精神，學生停止倒數升熱忱；情緒持平，替代路線未核准使掌控微降。",
+          "stateProfileId": "G014"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "陪同學生以條理清楚的方式書寫正式意見反映。",
+        "R1:teacher:9-4": "守住不讓學生跨越警示區當監工的安全界線。",
+        "R1:student_a:3-1": "將口才轉為條理明確的書面正式意見。",
+        "R1:student_a:10-2": "完成正式送件後，直接向導師催促的頻率略降。",
+        "R1:student_a:5-2": "導師願意陪同走正式管道，維持師生親近信任。",
+        "R2:teacher:3-1": "向總務處禮貌確認後再清楚轉達界線給學生。",
+        "R2:student_a:10-2": "得知尚未排定且導師不每日催後，每日追問進度略降。",
+        "R2:student_a:9-4": "表示會繼續幫忙留意警示膠帶是否鬆脫，維持安全意識。",
+        "R2:student_a:5-2": "因未獲得承諾每日追蹤，對導師的親近依賴略降。",
+        "R3:teacher:9-4": "維持既有安全異常通報管道並堅持不越界催件。",
+        "R3:student_a:5-2": "平常親近卻被明確拒絕催件，失落使親近度明顯下降。",
+        "R3:student_a:10-2": "雖然被拒但心裡仍掛記修繕進度，督促念頭仍在。",
+        "R4:teacher:3-1": "整理課表與受影響時段，條理明確地提出替代動線需求。",
+        "R4:teacher:9-4": "以成人自身合法動線安全提出改善，不讓學生代盯。",
+        "R4:student_a:10-2": "看見導師自己也受影響並提報，停止每日跑來倒數催促。",
+        "R4:student_a:5-2": "發現老師與自己同感困擾且認真處理，親近感回升。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4f6c19226613e379af13a063fb3a31b68c38110062f2ddd753f45f3f0f51e50e",
+    "draftSha256": "c2767ce12987850d3846a7f9ac05b4d660c614c1eb01b569a99d6217160f2b6a",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "deec73ac1736632e8184f534ae8453ed26b089b6a97e5e9e3ea326223dddf5ca",
+      "checkedAt": "2026-12-02T23:59:58.693Z",
+      "resultCausality": {
+        "R1": "已確認學生健康意願並提出漸進補測方案供有權者評估；未保證兩天結清，待教務核定。",
+        "R2": "已婉拒兩天內催考並維持依法等恢復之補測權益；同事自行面對稽核壓力，雙方私交明顯降溫。",
+        "R3": "已提出本人有限合規監督時段並堅持等學生適任後由有權者排定；尚未正式排考，教師預留時間增加。",
+        "R4": "已於同意下完成親師時間核對並將真實限制交有權者安排；排程無法壓縮至兩天內，家長略增擔憂且同事仍焦慮。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "來回對課表與健康耗精神，兼顧恢復與協作增熱忱，同事嫌欄空降情緒，待教務核定掌控持平。",
+          "stateProfileId": "G013"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "守住病假補考原則增掌控，老友冷臉疏遠令情緒與熱忱受挫，並耗少許精神。",
+          "stateProfileId": "G023"
+        },
+        "R3": {
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "預留監督空檔耗精神，願出勞力挺老友增熱忱，情緒持平，須等適任與教務排定降掌控。",
+          "stateProfileId": "G014"
+        },
+        "R4": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "多一輪親師聯繫與安撫耗精神，家長擔憂與同事抱怨夾擊降情緒，拉回真實限制增掌控，熱忱持平。",
+          "stateProfileId": "G009"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "依校內病假補測原則與學生健康狀況提出漸進分段方案。",
+        "R1:teacher_a:2-2": "因成績欄尚未能立即結清，對評量稽核的焦慮依然存在並微升。",
+        "R1:teacher_a:10-4": "看見導師願意來回協調分段補測時程，同意先送教務評估而展現合作。",
+        "R2:teacher:1-4": "不因私交而破例催考，堅守病假合理補測與健康優先原則。",
+        "R2:teacher_a:5-2": "覺得平常親近的導師不願在急事上通融幫忙，兩人親近度明顯下降。",
+        "R2:teacher_a:2-2": "被婉拒後須自行向教務說明，面對稽核期限的焦慮持續升高。",
+        "R3:teacher:2-2": "框出自己喘息時間等待排考，因不知何時能成行而心生掛慮。",
+        "R3:teacher_a:5-2": "感受到導師願意多出監督人力分擔，對老友的親近感略為回溫。",
+        "R3:teacher_a:1-4": "看見導師仍堅持須等學生確實適任才能排定，同時體認到對方的原則。",
+        "R4:teacher:1-4": "如實收集學生體力與作息限制交由有權者排程，依真實原則辦事。",
+        "R4:teacher_a:2-2": "見家長回覆時間擠不進兩天內，擔心稽核來不及而更加焦慮。",
+        "R4:teacher_a:10-4": "抱怨導師一問反而把時程拉長，對這次協調配合的滿意度略降。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d02f9b0574aab186e88508a4d5008b6b9cbfe88f997c5aa8226017649946a8b1",
+    "draftSha256": "deec73ac1736632e8184f534ae8453ed26b089b6a97e5e9e3ea326223dddf5ca",
     "seedAssignmentVersion": 1
   }
 }

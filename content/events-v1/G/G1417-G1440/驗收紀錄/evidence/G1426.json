@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,78 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "80bf4ae7ddd1528db7e3b5126501f147bb7a231033f28b2b360a450dd7e626c0",
+      "checkedAt": "2026-12-02T23:59:46.400Z",
+      "resultCausality": {
+        "R1": "經受助同學同意後送出無回覆壓力的問候短箋；未干擾原一對一筆記協助，該生離桌返回座位。",
+        "R2": "完成全班一般性的同意與互助界線練習，未揭露個人醫療資訊；該生理解原則但仍懷疑練習係針對自己。",
+        "R3": "完成一對一課間溝通，學生明白單純想幫忙仍可能造成他人負擔並同意改善，但情緒上感到受挫。",
+        "R4": "經核實缺漏與當事人同意後，完成一份必要講義影本協助；未再圍桌干擾，該生有限度參與了實際幫忙。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "陪寫便條並徵詢意願耗精神，引導學生換方式關心升熱忱；擔心受助者僅出於禮貌降情緒，掌控持平。",
+          "stateProfileId": "G013"
+        },
+        "R2": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "帶全班一般練習耗精神，學生私下追問是否針對自己降情緒；立下班級互助界線取回掌控，熱忱持平。",
+          "stateProfileId": "G009"
+        },
+        "R3": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "走廊個別談耗精神，見學生眼眶泛紅低落降熱忱與情緒；講開不再圍桌干擾大幅提升掌控。",
+          "stateProfileId": "G023"
+        },
+        "R4": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "來回核對缺漏與交接耗精神，為一張講義折騰降熱忱；未吵到傷者且學生有出口緩解情緒，掌控持平。",
+          "stateProfileId": "G006"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "陪伴學生將關心轉化為無回覆壓力的問候短箋，展現同理。",
+        "R1:teacher:11-2": "花課間協助寫箋與兩邊徵詢，減少時間餘裕。",
+        "R1:student_a:1-3": "理解不打擾對方才是真正的體貼，同理心轉趨細膩。",
+        "R1:student_a:6-2": "從眾圍桌的行為停止，不再跟著人群湊在傷者桌旁。",
+        "R1:student_a:10-1": "看見導師幫忙找到不干擾人的關心方式，支持度上升。",
+        "R2:teacher:1-3": "以不點名方式引導全班練習先問再幫，兼顧當事人感受。",
+        "R2:teacher:11-2": "午休前額外帶班務互動練習，耗用時間餘裕。",
+        "R2:student_a:6-2": "意識到人多圍過去不代表有誠意，降低盲目跟風。",
+        "R2:student_a:10-1": "聽懂並認同全班通用的先問再幫原則。",
+        "R3:teacher:11-2": "占用課間進行一對一溝通，減少時間餘裕。",
+        "R3:student_a:1-3": "得知對方其實在桌底縮腳後，更能體會他人不適。",
+        "R3:student_a:6-2": "承諾不再跟著大家一窩蜂湊上去，從眾行為大幅下降。",
+        "R3:student_a:10-1": "原以為在支持導師互助立場卻被指出造成麻煩，支持熱度受挫。",
+        "R4:teacher:11-2": "來回核對筆記缺漏、徵詢同意與交接影印，耗用時間餘裕。",
+        "R4:student_a:11-2": "利用自己的課間空檔去教務處幫忙印講義，時間餘裕略減。",
+        "R4:student_a:10-1": "獲得明確且不干擾人的協助任務，更支持導師調度。",
+        "R4:student_a:1-3": "在外完成必要影本後只在門外確認安全即回座，同理不越界。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +250,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "415ad03fd55e5d2ae01da8f9ab6f4a6219212a4dbc007818a37de50c5ddd745f",
+    "draftSha256": "80bf4ae7ddd1528db7e3b5126501f147bb7a231033f28b2b360a450dd7e626c0",
     "seedAssignmentVersion": 1
   }
 }

@@ -15,7 +15,7 @@
     "G04",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -166,12 +166,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "7d0cc9ed52f86bbf7492c770098184725a759dc214e6e2804b343d664ffa6791",
+      "checkedAt": "2026-12-02T23:59:58.691Z",
+      "resultCausality": {
+        "R1": "已完成斷電照護並確認可交未完整作品之規定；學生本人依現況提交作品，未編理由且比賽結果未定。",
+        "R2": "已執行停工照護並向有權承辦提出延期詢問；尚未獲准改期，學生仍焦急試圖爭取通融。",
+        "R3": "已停工照護並向合法指導者提出安全設計諮詢；指導者尚未回覆，作品暫維持未貼完狀態。",
+        "R4": "已停工照護並於合規條件下陪同至收件窗口問清規則；未獲破例通融，教師空檔時間耗盡。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "依規安全交件提升掌控，陪學生面對缺片落寞令情緒與熱忱受挫，並耗少許精神。",
+          "stateProfileId": "G023"
+        },
+        "R2": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "停工照護與聯繫承辦耗精神，學生焦急感染降情緒，至少先守住安全停工線增掌控，熱忱持平。",
+          "stateProfileId": "G009"
+        },
+        "R3": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "聯繫指導者耗精神，尋找安全合法替代解法增熱忱，學生擔心來不及降情緒，未回電掌控持平。",
+          "stateProfileId": "G013"
+        },
+        "R4": {
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "陪跑窗口耗光空檔精神，理解不甘而相伴添熱忱，情緒持平，無破例可期使掌控略降。",
+          "stateProfileId": "G014"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "堅持停用高溫膠槍並依規提交現況作品，守住校園安全原則。",
+        "R1:student_a:4-1": "接受無法貼完兩片的現實並親自交件，執著完美的好勝心略退。",
+        "R1:student_a:12-3": "未再爭執要求拿回工具，停止試圖影響教師現場停工決定。",
+        "R2:teacher:9-4": "將膠槍鎖櫃並強制停工補水休息，嚴格落實安全照護把關。",
+        "R2:student_a:2-3": "被迫停下趕工並留在辦公室喝水休息，極度疲勞略獲喘息。",
+        "R2:student_a:12-3": "仍急著追問能否通融延半天或暫緩回報停工，繼續試圖介入決定。",
+        "R3:teacher:2-3": "額外耗費整節課間聯繫作品指導者並等待回電，教師疲勞感增加。",
+        "R3:student_a:9-4": "聽見不動用高溫工具改問安全設計調整，重新正視安全操作規範。",
+        "R3:student_a:4-1": "仍緊盯桌上兩片紙板等消息，想完成作品的成就動機持續高張。",
+        "R4:teacher:2-3": "挪出下午僅有的空檔陪同跑收件窗口，導致休息時間耗盡、疲勞大增。",
+        "R4:student_a:9-4": "遵守不帶熱工具赴窗口的約定，安全意識在實際行動中落實。",
+        "R4:student_a:12-3": "一路上未再爭辯工具處置，親耳聽見規則後不再干預教師決定。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -184,7 +245,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8f5269289fe9d2ad3f8cc28472f3b4340849f1d5cdc9fa2f617eac7fca3cb2b6",
+    "draftSha256": "7d0cc9ed52f86bbf7492c770098184725a759dc214e6e2804b343d664ffa6791",
     "seedAssignmentVersion": 1
   }
 }

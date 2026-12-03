@@ -14,7 +14,7 @@
   "plannedTags": [
     "G11"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,73 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "4e559617ff01c788739766cb6206482d60e0a7ac34e5bedadebd5c5b23538b28",
+      "checkedAt": "2026-12-03T00:00:38.806Z",
+      "resultCausality": {
+        "R1": "確認食安與對方意願後自費購買替代晚餐換回一盒未開封熟食；其餘已拆封食物未收回，任務負荷與飯局時間債仍在。",
+        "R2": "自費取得正常晚餐並向群組提出下週可行空檔待確認；未討回贈出熟食，家人知悉實情。",
+        "R3": "以既有安全食物完成晚餐並靜音非必要社交群組；未取消聚餐，留待隔日核對時間。",
+        "R4": "已正式向熟人收回聚餐邀約並保留原贈與食物；無須再排程，熟人略有掃興。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "reason": "高負荷下跑去買晚餐換盒大耗精神、熱忱略降、時間更緊使掌控再減，換回家人心意讓情緒大幅回溫。",
+          "stateProfileId": "G007"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "reason": "自費買餐與對行事曆耗精神與熱忱，飯局仍待協調使掌控略降，吃飽熱食與坦承後獲得家人關心讓情緒微升。",
+          "stateProfileId": "G025"
+        },
+        "R3": {
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "自己煮簡單晚餐與克制看訊息耗微幅精神與社交熱忱，掛心群組動態讓情緒微沉，把時間留回給工作讓掌控上升。",
+          "stateProfileId": "G024"
+        },
+        "R4": {
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "reason": "承受坦白失信尷尬與社交退縮大耗精神並壓低熱忱與情緒，徹底清掉時間債與應酬讓掌控明顯提升。",
+          "stateProfileId": "G004"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "為一時衝動分送付出自費換餐的折騰代價，衝動性略收斂。",
+        "R1:teacher:7-1": "珍視遠方家人特別留給加班的熟食並設法換回一盒，強化家庭支持連結。",
+        "R1:teacher:11-1": "多跑一趟採買與延後待改考卷，當晚任務負荷進一步升高。",
+        "R2:teacher:6-3": "面對群組熱烈起鬨不再隨口應承，改依實際行程給出有限空檔。",
+        "R2:teacher:7-1": "對家人坦白實情並收到心疼關心，家庭支持連結增強。",
+        "R2:teacher:11-1": "增加外出買晚餐與後續排程協調事項，負荷微升。",
+        "R3:teacher:1-2": "克制住立刻回訊接話的衝動，未在群組繼續加碼承諾。",
+        "R3:teacher:6-3": "高社交者首次把熟人群組調成靜音，明顯壓低即時社交主動性。",
+        "R3:teacher:11-1": "省下外出與聊天時間推進兩頁教案，當晚任務負荷略減。",
+        "R4:teacher:1-2": "因負荷過重親手收回自己衝動發出的聚餐邀約，大幅抑制衝動。",
+        "R4:teacher:6-3": "坦白沒空取消聚會，在熟人面前收斂熱絡社交主動性。",
+        "R4:teacher:11-1": "徹底卸下一筆未來飯局時間債得以專心清待辦，任務負荷減輕。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +171,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3c04081b3a26e6144becd563894d8791fb528e15a1ff4c4ba26c5eee37607901",
+    "draftSha256": "4e559617ff01c788739766cb6206482d60e0a7ac34e5bedadebd5c5b23538b28",
     "seedAssignmentVersion": 1
   }
 }

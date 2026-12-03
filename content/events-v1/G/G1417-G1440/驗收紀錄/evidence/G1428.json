@@ -15,7 +15,7 @@
     "G01",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,78 @@
       "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "55ab614df3126ab2fbd4060b3498a348a74e6c17138be1c02b55cd3fcdc95527",
+      "checkedAt": "2026-12-02T23:59:46.402Z",
+      "resultCausality": {
+        "R1": "學生免除本次上台分享並獲得安全照護；其已同意於精神恢復後自願繳交簡短文字替代，尚未完成繳交。",
+        "R2": "學生已暫停上台並接受休息安排；雙方約定恢復後盤點可自主刪減之任務，因多數負荷來自校外安排，實際能減幅度有限。",
+        "R3": "導師臨時改為全班低負荷短閱讀承接空檔，未動用其他學生代打亦未公開該生狀況；學生獲安全休息，原訂交流形式取消。",
+        "R4": "已依權限延後該生分享時程並安排休息，未記作懲罰；後續時間尚未重排定，學生仍擔憂影響他人順序。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "現場安頓與另開書面管道耗精神，保住學生準備心意升熱忱；見他累極仍怕扣分降情緒，待繳交使掌控微降。",
+          "stateProfileId": "G030"
+        },
+        "R2": {
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "處理突發與約盤點耗精神，學生願正視負荷升熱忱；能減空間有限降情緒，家庭契約難動使掌控持平。",
+          "stateProfileId": "G013"
+        },
+        "R3": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "臨時改短閱讀自己扛耗精神，原本交流落空降熱忱；未讓他硬撐緩解情緒，掌控持平。",
+          "stateProfileId": "G006"
+        },
+        "R4": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "reason": "安頓現場與重排時程耗精神，見他仍擔心擠到同學降熱忱；未起衝突情緒持平，接管重排取回掌控。",
+          "stateProfileId": "G005"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "先讓學生休息未強推流程，避免現場緊繃惡化自身疲勞。",
+        "R1:teacher:11-1": "額外增加後續個別追蹤與收閱簡短文字的任務。",
+        "R1:student_a:2-3": "免除當下上台硬撐，得以坐下喝水緩解即時疲勞。",
+        "R1:student_a:9-2": "在不會扣分的前提下，仍願意配合於恢復後補交幾行字。",
+        "R1:student_a:11-1": "當日不必再承受上台展示的即時任務壓力。",
+        "R2:teacher:11-1": "下週需額外安排個別時間協助學生盤點行程負荷。",
+        "R2:student_a:2-3": "暫停上台先休息，減輕當下精神透支。",
+        "R2:student_a:7-3": "盤點時更清楚感受多數行程是由家庭資源排滿。",
+        "R2:student_a:9-2": "願意配合導師下週一起檢視可刪減的班務。",
+        "R3:teacher:2-3": "臨時接手講台帶讀並承擔現場照看，精神疲勞上升。",
+        "R3:teacher:11-1": "額外扛下臨時備課與帶讀空檔，任務負荷明顯增加。",
+        "R3:student_a:2-3": "獲安全休息且不必擔心被代打尷尬，緊繃疲勞大幅下降。",
+        "R3:student_a:9-2": "因未能照原順序完成分享配合，心裡留有遺憾。",
+        "R4:teacher:11-1": "需重新協調後續班會分享週次，增加排程負荷。",
+        "R4:student_a:2-3": "延後上台得以先休息恢復體力，疲勞略降。",
+        "R4:student_a:11-1": "卸下當下三分鐘上台的即時任務壓力。",
+        "R4:student_a:9-2": "仍掛念其他同學排好的順序，高度配合的心態不減。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +177,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fe91fe43510c01baf78897cad09a00e783b352d1778686eb4f2bdebed8bdd520",
+    "draftSha256": "55ab614df3126ab2fbd4060b3498a348a74e6c17138be1c02b55cd3fcdc95527",
     "seedAssignmentVersion": 1
   }
 }

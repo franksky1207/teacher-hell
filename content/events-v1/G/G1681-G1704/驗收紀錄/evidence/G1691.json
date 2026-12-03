@@ -15,7 +15,7 @@
     "G02",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,80 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "89da53d5ab4c9c96e7f71c892fb8e0b38f9667fa2d7720714c011f234b42bc98",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師改坐最後排聽展示，學生組回原位，門邊搶先優勢消失；部分細節觀看仍受視線限制。",
+        "R2": "發起人自行向組員說明並移回原訂區域，教師依原時間巡看；組員埋怨尚未消失。",
+        "R3": "教師改為逐組兩分鐘定點展示，全部組別完成說明；自由討論時間受壓縮。",
+        "R4": "導師以現場公開抽籤決定觀看順序，各組回原位置並獲同等時間；多耗一分鐘抽籤。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師改坐後排與調整投影而耗精神，想讓每組公平觀看使投入提高，視線問題仍有壓力。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師要求發起人自行解釋與復位耗精神，願讓學生負責但組內怨懟增加情緒負擔。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師改成兩分鐘定點展示，耗精神熱忱，互動被截斷令人失落，課程時程可控。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師公開抽籤並重排動線耗精神熱忱，公平可核對但部分人仍有疑慮。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-4": "學生主動告訴組員別再按進門路線佈置，改以公平規則說明位置。",
+        "R1:student_a:9-1": "學生接受展示位置公平規範，認同導師所定原則增加。",
+        "R1:student_a:10-3": "學生願將搶先被看見的安排改回原位，展現協商彈性。",
+        "R1:student_a:12-2": "教師不再固定由前門優先巡看，學生減少觀察導師路線的動機與注意。",
+        "R1:teacher:8-4": "教師主動向全班說明後排觀看與視線補救方式，資訊傳達增加。",
+        "R2:student_a:8-4": "發起人親口向組員說明搬回原位的原因，資訊傳達主動性提高。",
+        "R2:student_a:9-1": "學生承認原搶門口做法不公平，對教師展示規則接受增加。",
+        "R2:student_a:10-3": "學生願在組員埋怨下撤回卡位想法，協商彈性提高。",
+        "R2:student_a:12-2": "他將注意力從導師每日走哪道門轉向向組員解釋展示，對老師動線關注減少。",
+        "R2:teacher:8-4": "教師明確對發起人說明公平觀看與復位理由，資訊傳達主動性提高。",
+        "R3:student_a:8-4": "學生改為向組員提醒兩分鐘內如何講清楚，資訊傳達更主動。",
+        "R3:student_a:9-1": "學生接受按定點計時的公平規則，對教師規範接受提高。",
+        "R3:student_a:10-3": "學生願由卡位策略改按固定兩分鐘說明，協商彈性增加。",
+        "R3:student_a:12-2": "不再追查教師進門方向，而關注計時表，對教師動線關注降低。",
+        "R3:teacher:8-4": "教師向各組清楚公布展示順序及時間限制，主動傳達規則。",
+        "R4:student_a:8-4": "學生向組員傳達抽籤後新順序與展示準備，資訊傳達更主動。",
+        "R4:student_a:9-1": "學生接受公平抽籤結果，對教師規範的認同提高。",
+        "R4:student_a:10-3": "學生願放棄門邊優勢並依抽籤重排，協商彈性提高。",
+        "R4:student_a:12-2": "學生停止依教師走路方向預先卡位，減少對導師動態的過度關注。",
+        "R4:teacher:8-4": "導師公開抽籤與公布觀看次序，主動使各組知道規則。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +179,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ce5e2e20cbe6df7a86cd70b7aebf6284032b48dcabc8113a73d9f5891c51fd92",
+    "draftSha256": "89da53d5ab4c9c96e7f71c892fb8e0b38f9667fa2d7720714c011f234b42bc98",
     "seedAssignmentVersion": 1
   }
 }

@@ -92,7 +92,7 @@ for(let n=OLD_START;n<=END;n++){
   if(md.includes('【待填：階段三AVG】')){
     payload[id]=newAvg(md,id);generated++;
   }else{
-    const match=md.match(/^\\x60\\x60\\x60avg\r?\n([\s\S]*?)^\\x60\\x60\\x60[ \t]*$/m);
+    const match=md.match(/^\x60\x60\x60avg\r?\n([\s\S]*?)^\x60\x60\x60[ \t]*$/m);
     const music=md.match(/^\|[ \t]*\x60?music\x60?｜事件配樂[ \t]*\|[ \t]*([^|\r\n]+)/m)?.[1].trim();
     if(!match||!music)throw Error(id+': 前段已有文字但AVG/music不完整');
     payload[id]={music,avg:JSON.parse(match[1])};reused++;

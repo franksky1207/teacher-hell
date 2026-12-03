@@ -61,6 +61,7 @@ try {
 
  for(const id of ids){
  if(results.length)await click('[data-action="avg-settings"]');
+ await click('[data-action="avg-kind:'+id[0]+'"]');
  await evaluate(`{const input=document.querySelector('[data-avg-search]');input.value=${JSON.stringify(id)};input.dispatchEvent(new Event('input',{bubbles:true}));}`);
  await click('[data-action="avg-select-story:'+id+'"]');
  for(let n=0;n<100;n++){if(await evaluate(`!document.querySelector('[data-action="avg-start"]')?.disabled`))break;await sleep(100);}

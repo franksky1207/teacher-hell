@@ -393,23 +393,27 @@ test('Stage 3 mechanical validator detects invalid/missing AVG, leaked slot keys
     },
   });
 
+  const replaceMusic = (md, m) => md.replace(/^(\|[ \t]*`?music`?[^|]*\|)[ \t]*[^|\r\n]*\|[ \t]*$/m, `$1 ${m} |`);
+  const replaceAvg = (md, b) =>
+    /【待填：階段三AVG】/.test(md)
+      ? md.replace('【待填：階段三AVG】', b)
+      : md.replace(/^[ \t]*```avg[ \t]*\r?\n[\s\S]*?^[ \t]*```[ \t]*$/m, b);
+
   // Valid Stage 3
-  const validMd = baseMd.replace('【待填：階段三定稿前確認】', 'school').replace('【待填：階段三AVG】', avgBlock);
+  const validMd = replaceAvg(replaceMusic(baseMd, 'school'), avgBlock);
   const okRes = validateG1752Stage3Story({ mdText: validMd, evidence: makeEv(validMd, true), filePath: 'content/events-v1/G/G0001-G0024/G0001.md', expectedAssignment: assignment });
   assert.equal(okRes.state, 'stage3-passed');
   assert.equal(okRes.staleApproval, false);
   assert.deepEqual(okRes.errors, []);
 
   // Invalid music
-  const noMusicMd = baseMd.replace('【待填：階段三定稿前確認】', 'invalid_track').replace('【待填：階段三AVG】', avgBlock);
+  const noMusicMd = replaceAvg(replaceMusic(baseMd, 'invalid_track'), avgBlock);
   const noMusicRes = validateG1752Stage3Story({ mdText: noMusicMd, evidence: makeEv(noMusicMd), filePath: 'content/events-v1/G/G0001-G0024/G0001.md', expectedAssignment: assignment });
   assert.equal(noMusicRes.state, 'invalid');
   assert.ok(noMusicRes.errors.some(e => e.location === 'avg.compile'));
 
   // avg placed after ### 開場
-  const badOrderMd = baseMd
-    .replace('【待填：階段三定稿前確認】', 'school')
-    .replace('【待填：階段三AVG】', '')
+  const badOrderMd = replaceAvg(replaceMusic(baseMd, 'school'), '')
     .replace('### 四個最終教師選項', avgBlock + '\n\n### 四個最終教師選項');
   const badOrderRes = validateG1752Stage3Story({ mdText: badOrderMd, evidence: makeEv(badOrderMd), filePath: 'content/events-v1/G/G0001-G0024/G0001.md', expectedAssignment: assignment });
   assert.equal(badOrderRes.state, 'invalid');
@@ -427,11 +431,70 @@ test('Stage 3 mechanical validator detects invalid/missing AVG, leaked slot keys
   assert.equal(staleRes.state, 'stage3-in-progress');
 });
 
-test('Real G0001 (stage2-passed, stage3 not_started) is classified not_started by Stage 3 validator', async () => {
-  const mdText = await readFile('content/events-v1/G/G0001-G0024/G0001.md', 'utf8');
-  const evidence = JSON.parse(await readFile('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0001.json', 'utf8'));
-  const res = validateG1752Stage3Story({ mdText, evidence, filePath: 'content/events-v1/G/G0001-G0024/G0001.md' });
-  assert.equal(res.state, 'not_started');
-  assert.equal(res.staleApproval, false);
-  assert.deepEqual(res.errors, []);
+test('Real G0001 is stage3-validated (unapproved) and G0361 (Batch 2) is not_started', async () => {
+  const md1 = await readFile('content/events-v1/G/G0001-G0024/G0001.md', 'utf8');
+  const ev1 = JSON.parse(await readFile('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0001.json', 'utf8'));
+  const res1 = validateG1752Stage3Story({ mdText: md1, evidence: ev1, filePath: 'content/events-v1/G/G0001-G0024/G0001.md' });
+  assert.equal(res1.state, 'stage3-validated');
+  assert.equal(res1.staleApproval, false);
+  assert.deepEqual(res1.errors, []);
+  assert.equal(ev1.stages?.stage3?.semanticApproved, false);
+
+  const md361 = await readFile('content/events-v1/G/G0361-G0384/G0361.md', 'utf8');
+  const ev361 = JSON.parse(await readFile('content/events-v1/G/G0361-G0384/驗收紀錄/evidence/G0361.json', 'utf8'));
+  const res361 = validateG1752Stage3Story({ mdText: md361, evidence: ev361, filePath: 'content/events-v1/G/G0361-G0384/G0361.md' });
+  assert.equal(res361.state, 'not_started');
+  assert.equal(res361.staleApproval, false);
+  assert.deepEqual(res361.errors, []);
+});
+
+test('Isolated Batch 1 preview export includes validated Batch 1 G stories without altering formal export', async () => {
+  const temp = await mkdtemp('work/g1752-preview-test-');
+  try {
+    const storyRoot = join(temp, 'events');
+    const b1Dir = join(storyRoot, 'G', 'G0001-G0024');
+    const b1Ev = join(b1Dir, '驗收紀錄', 'evidence');
+    const b2Dir = join(storyRoot, 'G', 'G0361-G0384');
+    const b2Ev = join(b2Dir, '驗收紀錄', 'evidence');
+    await mkdir(b1Ev, { recursive: true });
+    await mkdir(b2Ev, { recursive: true });
+
+    const g1Md = makeValidStage3GMd({ storyId: 'G0001' });
+    const g1Ev = makeEvidenceForMd(g1Md, { storyId: 'G0001', stage3Approved: false });
+    g1Ev.stages.stage3.avgValidated = true;
+    g1Ev.stages.stage3.sourceVersion = sha256(g1Md);
+    await writeFile(join(b1Dir, 'G0001.md'), g1Md, 'utf8');
+    await writeFile(join(b1Ev, 'G0001.json'), JSON.stringify(g1Ev), 'utf8');
+
+    const g361Md = makeValidStage3GMd({ storyId: 'G0361' });
+    const g361Ev = makeEvidenceForMd(g361Md, { storyId: 'G0361', stage3Approved: false });
+    g361Ev.stages.stage3.avgValidated = true;
+    g361Ev.stages.stage3.sourceVersion = sha256(g361Md);
+    await writeFile(join(b2Dir, 'G0361.md'), g361Md, 'utf8');
+    await writeFile(join(b2Ev, 'G0361.json'), JSON.stringify(g361Ev), 'utf8');
+
+    const formalOut = join(temp, 'formal-out');
+    const formalRes = await exportReaderData({ storyRoot, output: formalOut, sourceCommit: 'test', sourceBranch: 'test' });
+    assert.equal(formalRes.count, 0);
+
+    const previewOut = join(temp, 'preview-out');
+    const previewRes = await exportReaderData({
+      storyRoot,
+      output: previewOut,
+      sourceCommit: 'test',
+      sourceBranch: 'test',
+      previewGMajorBatch: 1,
+    });
+    assert.equal(previewRes.count, 1);
+    assert.equal(previewRes.previewMode, 'unofficial-g1752-batch1-test');
+
+    const idx = JSON.parse(await readFile(join(previewOut, 'index.json'), 'utf8'));
+    assert.equal(idx.previewMode, 'unofficial-g1752-batch1-test');
+    assert.equal(idx.stories[0].storyId, 'G0001');
+    assert.equal(idx.stories[0].previewOnly, true);
+
+    await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 2 }));
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
 });

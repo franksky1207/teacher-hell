@@ -15,7 +15,7 @@
     "G01",
     "G03"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -238,12 +238,76 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "ed0b37e6c4d2be9efa357a2f6a4b9397536b6e655f1b0029234f6070c97771fe",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師先道歉並取得兩人同意，協調同桌先述困惑、後問者展示拆題；示範時間增加。",
+        "R2": "經兩人同意，同桌先解釋原始困惑，後問者接續展示拆題問法；教師承認先前漏接。",
+        "R3": "取得雙方同意後合併為共同提問示範，原兩次提問來源保留；學生失去個人獨享表揚。",
+        "R4": "導師取得雙方同意並列兩種問法完成示範，當眾說明上週漏接責任，留下備課提醒。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師向兩人道歉並協調示範耗精神，樂見學生發問進步，時間壓力仍在。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師安排先後示範並承認漏接耗精神，願修復被忽略者感受，但少了獨享肯定帶來壓力。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師合併問題後需引導全班比較，精神熱忱受耗，學生仍有落差但互相理解略增。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師把兩種問法並列又公開承認漏接，精神熱忱受耗，但示範流程可控制。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-3": "教師承認上週漏接並公平徵得兩人意願，學生更敬重導師原則。",
+        "R1:student_a:8-1": "教師協調不同問法並引導拆題示範，學生對專業教法的肯定提高。",
+        "R1:student_a:10-2": "示範已排定並完成，學生不再連續催問老師何時示範，進度督促減少。",
+        "R1:teacher:2-4": "教師看見兩人能分別提出與拆解問題，當次愉悅感增加。",
+        "R2:student_a:5-3": "導師主動承認忽略同桌提問並給其先說明的機會，學生更加敬重。",
+        "R2:student_a:8-1": "學生肯定教師讓原始卡點與後來拆題互相補充的教學方法。",
+        "R2:student_a:10-2": "兩人已在課堂完成示範，學生停止反覆催促安排。",
+        "R2:teacher:2-4": "兩名學生共同解釋問題並互相理解，教師因學習成果感到欣慰。",
+        "R3:student_a:5-3": "教師不把共同提問變成爭名次而保留各自貢獻，學生更敬重其原則。",
+        "R3:student_a:8-1": "教師把兩種疑問合成可供全班驗證的教學範例，專業肯定提高。",
+        "R3:student_a:10-2": "合併示範已完成，學生不再追問個人題目何時要講。",
+        "R3:teacher:2-4": "教師看見學生願以共同問題理解步驟而感到欣慰。",
+        "R4:student_a:5-3": "教師承認漏接同桌問題並保留兩人不同表達，學生更尊重教師公正原則。",
+        "R4:student_a:8-1": "並列兩種問法的示範讓學生看到解題引導價值，專業肯定提高。",
+        "R4:student_a:10-2": "兩人各自問法已在課堂呈現，學生不再催進度。",
+        "R4:teacher:2-4": "學生能彼此承認不同問法有用，教師對教學進步感到愉悅。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -256,7 +320,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8c13c4ce418582388a1c662fee2a721f649086533ae995fc7e2ba8c044e7581d",
+    "draftSha256": "ed0b37e6c4d2be9efa357a2f6a4b9397536b6e655f1b0029234f6070c97771fe",
     "seedAssignmentVersion": 1
   }
 }

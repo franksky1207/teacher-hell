@@ -1,5 +1,6 @@
 import {PORTRAIT_PREVIEW_STAGE,analyzePortraitSheet,portraitDestination} from './student-portrait-layout.js';
 import {loadPortraitCalibration,calibrationEntry,calibratedPortraitLayout} from './student-portrait-calibration.js';
+import {sharedAssetUrl} from './shared-assets.js';
 // Complete student six-cell preview: four six-expression uniforms/sportswear and one six-scene casual sheet.
 export const STUDENT_ART_IDS=Object.freeze(Array.from({length:44},(_,i)=>'student-'+String(i+1).padStart(3,'0')));
 export const STUDENT_ART_OUTFITS=Object.freeze([
@@ -30,7 +31,7 @@ export function fullSheetCrop(expression,width=1536,height=2304){
 const option=(value,label)=>`<option value="${value}">${label}</option>`;
 // Always load the current published PNG directory, not a snapshot under a versioned JS module.
 export function fullSheetAssetUrl(id,wear,baseUrl,nonce){
- const url=new URL(`./web/assets/characters/students/${id}/${id}-full-sheet-${wear}.png`,baseUrl);
+ const url=new URL(sharedAssetUrl(`./web/assets/characters/students/${id}/${id}-full-sheet-${wear}.png`,baseUrl));
  url.searchParams.set('refresh',String(nonce));
  return url.href;
 }

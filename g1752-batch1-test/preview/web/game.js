@@ -1,4 +1,5 @@
 import {loadStoryIndex,loadStoryPreview,renderStoryPerformancePreview,adjacentAvgResultId,DEFAULT_G_COSTUME_CONTEXT,resolveGCostumeTrigger,withGPreviewCostumeContext,currentPreviewAppVersion,isIsolatedBatchPreview,loadPreviewReleaseInfo,loadStoryReleaseInfo,detectPreviewUpdate,classifyPreviewLoadError} from './story-performance-preview.js';
+import {sharedAssetUrl} from './shared-assets.js';
 import {choosePreviewCast,renderPreviewCastControls} from './story-preview-cast.js';
 import {renderAvgStoryPicker,pickAvgStories} from './story-preview-picker.js';
 import {MusicPlayer,MUSIC_TRACKS} from './music-player.js';
@@ -42,8 +43,8 @@ const app=document.querySelector('#app');
 const music=new MusicPlayer();
 let musicPreviewMood='school';
 // Resolve original shared art from the published preview root, not versioned JS.
-const gateDesktop=new URL('./web/assets/backgrounds/desktop/school-gate-day.webp',document.baseURI).href;
-const gateMobile=new URL('./web/assets/backgrounds/mobile/school-gate-day.webp',document.baseURI).href;
+const gateDesktop=sharedAssetUrl('./web/assets/backgrounds/desktop/school-gate-day.webp',document.baseURI);
+const gateMobile=sharedAssetUrl('./web/assets/backgrounds/mobile/school-gate-day.webp',document.baseURI);
 app.style.setProperty('--fallback-gate-desktop',`url("${gateDesktop}")`);
 app.style.setProperty('--fallback-gate-mobile',`url("${gateMobile}")`);
 // Keep former preview careers intact; the clean eventless preview uses

@@ -1,8 +1,9 @@
 /** Shared *final* portrait calibration. Published alongside the current preview art.
  * Formal dialogue never rescans PNG alpha; incomplete/missing art keeps the placeholder. */
 import {PORTRAIT_PREVIEW_STAGE} from './student-portrait-layout.js';
+import {sharedAssetUrl} from './shared-assets.js';
 let calibrationRequest=null;
-export const portraitCalibrationUrl=base=>new URL('./web/portrait-calibration.json',base).href;
+export const portraitCalibrationUrl=base=>sharedAssetUrl('./web/portrait-calibration.json',base);
 export function loadPortraitCalibration(base=document.baseURI){
  if(!calibrationRequest){
   const url=portraitCalibrationUrl(base);

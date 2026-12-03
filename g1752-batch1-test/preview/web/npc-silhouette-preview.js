@@ -1,4 +1,5 @@
 import {PORTRAIT_PREVIEW_STAGE,analyzePortraitSheet,portraitExpressionScales,portraitDestination} from './student-portrait-layout.js';
+import {sharedAssetUrl} from './shared-assets.js';
 
 // Fixed 18 identities, filenames and relative display heights from the 15-B silhouette SOP.
 const TYPES=Object.freeze([
@@ -17,7 +18,7 @@ export const NPC_SILHOUETTE_POSES=Object.freeze([
  ['arms-open','雙臂微張'],['gesture','單手示意'],['weight-shift','偏重心']
 ]);
 export function npcSilhouetteAssetUrl(id,baseUrl,nonce){
- const url=new URL('./web/assets/characters/adults/'+id+'.png',baseUrl);
+ const url=new URL(sharedAssetUrl('./web/assets/characters/adults/'+id+'.png',baseUrl));
  url.searchParams.set('refresh',String(nonce));
  return url.href;
 }

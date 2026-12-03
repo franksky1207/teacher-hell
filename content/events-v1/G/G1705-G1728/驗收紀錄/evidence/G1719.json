@@ -310,12 +310,77 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
+      "status": "in_progress",
       "sourceVersion": null,
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "導師獨自離班，科任留班主持；學生討論逐漸恢復，導師僅收到事後紀錄。",
+        "R2": "導師在黑板記不記名要點、科任回講台主持；討論恢復但仍有學生在意兩位教師同在。",
+        "R3": "兩位教師各加入一組平等討論，部分學生恢復發言，另組仍受成人在場影響；全班觀察不完整。",
+        "R4": "匿名收取座位意見，兩位教師依課務改到前方與側邊；討論稍恢復但仍有互相矛盾的建議。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師放棄現場觀察資料而耗損投入，但成人分工重新清楚。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師投入整理與轉移職務耗神，學生活躍增添教學熱忱，部分觀察目的未完成。"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師投入小組並控制發言耗神，參與感增強但觀察範圍有限。"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "教師花心力整理意見，課堂討論被壓縮，部分掌握學生需要。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "導師公開向全班解釋離場並向科任交接，主動處理人際壓力。",
+        "R1:subject_teacher:5-3": "科任看到導師願自行離場承擔觀察缺口，對其行事原則更敬重。",
+        "R1:subject_teacher:6-3": "科任獨自引導各組說話與提問，互動主動性增加。",
+        "R1:subject_teacher:10-3": "科任接受單獨帶班並重回前方主持，實際調整原觀察方式。",
+        "R2:teacher:6-3": "導師主動在全班可見處與科任分工整理討論，增加互動。",
+        "R2:subject_teacher:5-3": "科任看到導師願放下旁觀地位共同承擔工作，對其原則更敬重。",
+        "R2:subject_teacher:6-3": "科任回前方邀請各組交換並回答不同意見，主動互動增加。",
+        "R2:subject_teacher:10-3": "科任接受退出後排、改回講台引導的分工，協商彈性提高。",
+        "R3:teacher:6-3": "導師主動加入小組並與學生互換想法，增加實際交流。",
+        "R3:subject_teacher:5-3": "科任體會導師為沉默者讓出發言空間的堅持，敬重增加。",
+        "R3:subject_teacher:6-3": "科任親自加入討論並回應組員，社交主動性增加。",
+        "R3:subject_teacher:10-3": "科任發現學生拘謹後主動讓出首輪發言，調整原本的引導方式。",
+        "R4:teacher:6-3": "導師直接邀學生不記名表達意見並向科任共同確認安排，互動主動性提高。",
+        "R4:subject_teacher:5-3": "科任欣賞導師避免公開逼學生表態的做法，對其原則更敬重。",
+        "R4:subject_teacher:10-3": "科任依匿名意見移到前方，實際調整位置與主持方式。",
+        "R4:subject_teacher:9-1": "科任親自維持本班討論規範，支持不記名發言及成人看顧。"
+      },
+      "semanticReviewed": false,
+      "reviewer": null
     },
     "stage3": {
       "status": "not_started",
@@ -328,7 +393,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "406618ba40d992d00259b625ffc239247f435e002a50a7fcfcfc24d21deb6188",
+    "draftSha256": "aa5cfa8fc3a8972f9c750ea79f28e26311c07d96b4a70efcfe1b3271f211bfd1",
     "seedAssignmentVersion": 1
   }
 }

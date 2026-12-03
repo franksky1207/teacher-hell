@@ -14,7 +14,7 @@
   "plannedTags": [
     "G06"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -92,12 +92,74 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "622487682a6927ba1e1b616338224430099859214f5b701e3a2ec4ac5e80a484",
+      "checkedAt": "2026-12-03T05:31:51.316Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "承接選項A婉拒家長開場造勢發言，家長起初略感失落但最終配合於座談會安靜旁聽，座談會得以蒐集其他家長真實意見。",
+        "R2": "承接選項B未安排造勢發言並請其擔任門口接待發資料，家長在門口仍忍不住逢人稱讚導師用心，炒熱氣氛也讓導師略感尷尬。",
+        "R3": "承接選項C婉拒現場發言並引導改寫會後回饋單，座談會順利維持開放提問與務實討論，導師會後收到家長手寫回饋單。",
+        "R4": "承接選項D以自嘲求饒語氣直接婉拒開場造勢，家長爽朗大笑收起講稿，雙方維持良好互動並確保座談會自然雙向交流。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "小心拿捏語氣安撫熱情家長又開完座談耗神（精神-2），潑了一點冷水略感抱歉（熱忱-1），沒上演造勢會鬆口氣（情緒+1、掌控0）。"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "reason": "盯著門口怕他又講太嗨耗神（精神-1），被熱心逗得哭笑不得（情緒+1），對管不住的稱讚有點失去掌握（熱忱0、掌控-2）。"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "reason": "辦完務實座談會還是很累（精神-2），收到暖心手寫回饋心情不錯（情緒+1），現場仍須費心引導話題（熱忱0、掌控-1）。"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "reason": "被造勢企劃嚇到差點噴水又尷尬求饒（精神-1、熱忱-1、掌控-1），對方大笑收起講稿氣氛轉好（情緒+1）。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "順利守住座談會真實雙向溝通、沒上演尷尬造勢，心頭鬆了口氣而感欣慰。",
+        "R1:parent_a:2-4": "準備好的三點造勢講稿沒派上用場，興沖沖的愉悅感略為降溫。",
+        "R1:parent_a:10-4": "雖有失落仍尊重導師安排，現場安靜旁聽配合節奏。",
+        "R2:teacher:2-4": "雖被熱情家長搞得哭笑不得，看著原本拘謹的家長破冰微笑也覺有趣。",
+        "R2:parent_a:2-4": "雖沒上台講話，但在門口熱心接待依然玩得很開心。",
+        "R2:parent_a:8-1": "見導師信任自己擔任接待，對導師的肯定維持高檔。",
+        "R2:parent_a:10-4": "確實依約只在門口發資料、未干預正式發言環節。",
+        "R3:teacher:2-4": "座談會順利進行且會後收到暖心手寫回饋單，心情明顯愉悅。",
+        "R3:parent_a:2-4": "改用會後回饋單寫滿鼓勵，依然開朗享受支持老師的過程。",
+        "R3:parent_a:10-4": "完全配合導師引導，未於現場干預議程。",
+        "R4:teacher:2-4": "被對方的爽朗大笑感染，自己也忍不住笑出聲，緊繃感一掃而空。",
+        "R4:parent_a:2-4": "被導師幽默自嘲逗得哈哈大笑，開朗心情絲毫未減。",
+        "R4:parent_a:10-4": "爽快收起講稿配合導師期待，展現高度協調合作。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -110,7 +172,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9e35834d2cdaba457bfa23c8747499c9983fc67670cf6faf0c50231b437ed06e",
+    "draftSha256": "622487682a6927ba1e1b616338224430099859214f5b701e3a2ec4ac5e80a484",
     "seedAssignmentVersion": 1
   }
 }

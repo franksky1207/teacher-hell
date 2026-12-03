@@ -15,7 +15,7 @@
     "G02",
     "G08"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "befd9e7bd7e53b5d203760e6616d7c117491ea353a8a9b34c3cd692e6d476634",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A拒絕私下破例並陪同學生赴學務處詢問專案公假，得知須培訓單位正式蓋章公文與家長簽名；核准前仍依舊制，教師耗費半節空堂。",
+        "R2": "教師執行B婉拒自擬切結書並重申提前紙本或家長當日致電補假規定；學生因預期家長白天漏接電話而顯洩氣，離校門禁規定未鬆動。",
+        "R3": "教師執行C幽默退回無效切結書並現場指點正確假單與專案申請欄位要件；學生心情轉佳記下流程，教師耗費課間指導，正式程序未減。",
+        "R4": "教師執行D拒絕口頭放行並指導學生向培訓單位爭取固定月課表；學生接受建議但預期培訓單位難配合臨時加練，仍須自行取捨。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "帶去學務處多跑一趟耗精神，願意替認真學生找合法解套讓熱忱微升，但公文開不開得出來不在自己手上使掌控略降。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "守住離校門禁底線讓掌控穩固，但看著原本自信滿滿的學生洩氣離去略耗精神、情緒與教學熱忱。"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "reason": "花半節空堂陪學生改表格耗費精神，幽默互動讓氣氛輕鬆情緒微升，但正規流程繁瑣且外部變數仍在使掌控略降。"
+        },
+        "R4": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          "reason": "不用多跑行政省下精神並明確守住校規掌控，但知道校外單位常臨時調課、學生回去大概率碰壁讓熱忱與情緒下降。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "清楚向學生與生輔組說明需求並引導合規管道，溝通精準。",
+        "R1:student_a:3-1": "親身參與跨處室詢問，學到正規行政溝通要件。",
+        "R1:student_a:10-3": "配合改走正規專案管道，不再堅持自擬切結書。",
+        "R1:student_a:12-1": "明白不能靠自製承諾書改規定，要求變更程序的念頭收斂。",
+        "R2:teacher:3-1": "肯定創意同時溫和堅定地講清離校安全與權責底線。",
+        "R2:student_a:7-1": "意識到家長雖支持培訓但白天工作未必能配合即時接聽確認電話，家庭支援出現現實限制。",
+        "R2:student_a:10-3": "原以為有彈性的方案被全數退回，協商空間縮小。",
+        "R2:student_a:12-1": "打消自擬特權切結書的念頭。",
+        "R3:teacher:3-1": "用幽默化解尷尬並有效指導學生掌握正式申請表單溝通重點。",
+        "R3:student_a:3-1": "現場學會正式公文與假單的精簡表達方式。",
+        "R3:student_a:10-3": "接受退回並願依正規欄位與家長及教練協調。",
+        "R3:student_a:12-1": "不再要求修改校規，改為配合既有格式。",
+        "R4:teacher:3-1": "清楚引導學生從問題源頭與培訓單位溝通固定排程。",
+        "R4:student_a:7-1": "打算請家長一起協助向培訓單位反映需要固定課表。",
+        "R4:student_a:10-3": "願意嘗試轉向與外部單位協商排程彈性。",
+        "R4:student_a:12-1": "停止向學校要求更改請假制度。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d1b7362c00c58f311d76acbe34ff6a2f60594177e7f2fff99db6ab8d56c2e159",
+    "draftSha256": "befd9e7bd7e53b5d203760e6616d7c117491ea353a8a9b34c3cd692e6d476634",
     "seedAssignmentVersion": 1
   }
 }

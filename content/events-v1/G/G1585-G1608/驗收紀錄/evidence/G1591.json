@@ -15,7 +15,7 @@
     "G01",
     "G04"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,80 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "faf7a67d5bf3c9c4d094ec4b27fdecfe37f67e8d21f2f3b0bf201d4cc74a9587",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A以幽默語氣限定僅收單一自選版本；學生笑著猶豫近五分鐘後自行選出第三版留置桌面待閱，另兩版帶回，導師消耗約五分鐘課間空檔。",
+        "R2": "教師執行B引導學生先找兩位同學互讀三版再交最終版；學生雖不甘仍於午休完成同儕互讀比較，決定當晚自行整合修改後再交。",
+        "R3": "教師執行C退回前兩版並約定週五統一只看單一定稿；學生當場失落但未再提前催問，晚自習自行刪改比對三版，導師保住批改進度。",
+        "R4": "教師執行D花兩分鐘給予第三版大標題修改方向並禁止週末前再印新版；學生忍住未印新稿送閱，但私下在筆記本重擬多組小標，導師備課空檔被切碎。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "reason": "僅耗去課間五分鐘且笑著化解催問，情緒微暖，但桌上週記紋絲不動且節奏被打亂使精神、熱忱與掌控微降。"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "口頭引導省下當場看三版而拿回掌控，但被學生小聲質疑同學看不出門道且後續仍待收件，精神、熱忱與情緒略降。"
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "reason": "成功守住週五單一定稿界線保住批改空檔，但見學生當場肩膀垮掉且掛念是否收得太急，熱忱微降、情緒偏低。"
+        },
+        "R4": {
+          "stateProfileId": "G018",
+          "values": [
+            -2,
+            2,
+            0,
+            -2
+          ],
+          "reason": "備課空檔被切碎且週記得帶回家改導致精神與掌控大降，但學生信任肯定且守約未印新稿使教學熱忱大振。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "克制未當場發火或破例代選，以幽默方式限定僅留單張。",
+        "R1:student_a:1-2": "從一天衝動印三版停下來自行比對篩選，留下一版待閱。",
+        "R1:student_a:4-4": "挑選時仍站在桌邊反覆試探，渴望聽見老師稱讚哪一版更有氣勢。",
+        "R1:student_a:8-1": "笑著接受導師的專業限定與提醒，未強行插隊批改。",
+        "R1:student_a:10-2": "放下連續追問，按規矩留單張在桌面後回教室。",
+        "R2:teacher:1-2": "面對學生小聲抱怨同儕看不出門道，仍克制未心軟直接代看。",
+        "R2:student_a:1-2": "停下衝動送件，坐下來聽兩位同儕討論版本差異。",
+        "R2:student_a:4-4": "心裡仍惦記想聽老師親口誇獎，對同儕互評半信半疑。",
+        "R2:student_a:8-1": "覺得老師把自己推給同學看，對當下立即獲得專業肯定的期待落空。",
+        "R2:student_a:10-2": "放學前未再抱著稿子衝進辦公室追問進度。",
+        "R3:teacher:1-2": "面對學生當場失落追問仍克制不心軟破例先看大標題。",
+        "R3:student_a:1-2": "徹底收斂一天印三版的衝動，晚自習靜下心自行劃刪比對。",
+        "R3:student_a:4-4": "開始練習不完全依賴老師稱讚決定優劣，學習自己割愛。",
+        "R3:student_a:10-2": "接下來兩天遵守週五約定，不再跑辦公室催問。",
+        "R4:teacher:1-2": "控制自己在兩分鐘講完大標題方向後即收手喊停。",
+        "R4:student_a:1-2": "遵守約定未再去影印第四版送來辦公室。",
+        "R4:student_a:4-4": "被點出方向後更興奮，連夜重擬五組小標想在週末後獲誇。",
+        "R4:student_a:8-1": "覺得導師兩分鐘就點超準，對導師指導專業高度肯定。",
+        "R4:student_a:10-2": "未再於週末前衝進辦公室催問批閱。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +179,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6585e39c64b9b49e121033a02e36bb322eb95d25e6b651a1c6ecb6210b0af795",
+    "draftSha256": "faf7a67d5bf3c9c4d094ec4b27fdecfe37f67e8d21f2f3b0bf201d4cc74a9587",
     "seedAssignmentVersion": 1
   }
 }

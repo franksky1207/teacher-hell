@@ -15,7 +15,7 @@
     "G01",
     "G07"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -93,12 +93,77 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
-      "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "status": "in_progress",
+      "sourceVersion": "a6a49834bb1bf2c4de6f0c3a8b33b024eb64dfda67e9c3b54588dbdff932175f",
+      "checkedAt": "2026-12-03T05:32:12.020Z",
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A當場宣布兩輪分別採原案與學號排法以維持活動進行；學生因更換動線一度混亂，同事配合收尾卻未化解既有跨科不滿與專業質疑。",
+        "R2": "教師執行B以帶刺語氣維持原組先行測試並將同事置於現場驗證位置；同事退開冷眼旁觀且第二組一度受阻，雙方合作氣氛降至冰點。",
+        "R3": "教師執行C不爭辯動線對錯並引導同事協助後門動線，即時微調桌距讓活動順利完成；同事雖照常支援人力與收尾，卻因覺得建議被忽略而心存疙瘩。",
+        "R4": "教師執行D當場採納同事建議完成後半段活動，課後私下溝通拆台界線並得知對方先前跨科作業心結；同事不滿與質疑略降，導師承擔現場威信受損與情緒消耗。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "臨時圓場且看學生換動線混亂耗損精神、熱忱與情緒，至少沒讓活動停擺維持住場面掌控。"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "reason": "被頂後硬氣回敬耗神、熱忱持平，當下出口氣讓情緒微升，但同事退開冷眼旁觀且第二組一度卡住使掌控大降。"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "被冷臉應對又得自己盯桌距救場耗費精神，熱忱持平，對方丟下冷話讓情緒微沉，順利跑完流程使掌控微升。"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "當場吞委屈加上課後私談耗費精神，主動溝通解開心結展現熱忱，現場威信受損讓情緒微降，掌控持平。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "臨時改採兩套動線造成學生換位混亂，活動執行流暢度打折。",
+        "R1:teacher_a:3-3": "依然把第二輪換位與收拾器材盯完，展現執行力。",
+        "R1:teacher_a:5-4": "認為導師只是兩邊敷衍討好且舊怨未解，不滿微升。",
+        "R1:teacher_a:8-2": "目睹學生換兩套動線混亂，對導師規劃的專業質疑增加。",
+        "R2:teacher:3-3": "帶刺把同事架在旁邊導致合作裂痕，且第二組確實一度擠住，現場執行協調失分。",
+        "R2:teacher_a:5-4": "在學生面前被反將一軍，對導師的不滿明顯升高。",
+        "R2:teacher_a:8-2": "親眼看到第二組在轉角擠住，對導師動線設計的質疑加深。",
+        "R2:teacher_a:11-3": "原本賣力搬器材盯秩序，被嗆後退開不再主動支援。",
+        "R3:teacher:3-3": "迅速分配站位並即時出聲拉開桌距，順利完成活動執行。",
+        "R3:teacher_a:3-3": "即使不情願仍盡責顧好後門動線與器材歸位。",
+        "R3:teacher_a:5-4": "覺得建議被導師跳過未採納，不滿略增。",
+        "R3:teacher_a:11-3": "繼續投入人力顧後門秩序並協助器材歸位。",
+        "R4:teacher:3-3": "當場穩住活動流暢度，課後也實際完成私下溝通界線。",
+        "R4:teacher_a:3-3": "後半段照其建議順利跑完，執行順暢。",
+        "R4:teacher_a:5-4": "課後把上次跨科作業的悶氣講開，對導師不滿略為緩解。",
+        "R4:teacher_a:8-2": "見導師當場採納建議並穩住流程，專業質疑略降。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -111,7 +176,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "02ce4f5ecc301636467ca5483e22421f3f28c31c45b3ea10d4663e27b5b8b1ea",
+    "draftSha256": "a6a49834bb1bf2c4de6f0c3a8b33b024eb64dfda67e9c3b54588dbdff932175f",
     "seedAssignmentVersion": 1
   }
 }

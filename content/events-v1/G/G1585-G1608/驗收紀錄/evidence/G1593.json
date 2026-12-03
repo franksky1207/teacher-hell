@@ -16,7 +16,7 @@
     "G08",
     "G09"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-ready-for-review",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -94,12 +94,80 @@
       "reviewer": "Antigravity／階段一英文角色代號清理與語意複核"
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "c10c6f32c33608b4536e37b1e1a89e9ba83aca6176eb03cd26b3faa1d6849fc6",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "semanticReviewed": false,
+      "reviewer": null,
+      "resultCausality": {
+        "R1": "教師執行A陪同前往總務處核實規範，經總務明確禁用該工業背膠後，同事收起三大捲材料並於教師群組更正訊息；導師耗費課間陪同跑一趟。",
+        "R2": "教師執行B攔下強膠貼條並邀同事共同送出公發可拆式止滑墊申請（待核發），先借舊地墊應急；同事接受建議並將自購貼條改作自家用途。",
+        "R3": "教師執行C拒絕私貼並借用總務處立式防滑警示牌擺放轉角；同事收起材料並停止群組推銷，因心意未獲採用而略顯失落。",
+        "R4": "教師執行D以幽默警告及時制止撕開背膠保住地磚；同事回辦公室雖被起鬨略糗，仍主動借來吸水拖把協助擦乾轉角積水。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "由總務處明確定調保住地磚而維持掌控，但多跑一趟給予台階且見熱心同事被當場打槍，精神、熱忱與情緒微降。"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "同事願意一起送申請單且未鬧僵使熱忱微升，但花課間寫單借地墊加上公發止滑墊尚待核發，精神、情緒與掌控微降。"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "快速借警示牌立好大幅提升現場掌控，但拒絕熱心同事的心意看著他落寞離開，精神、熱忱與情緒皆下降。"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "reason": "笑場化解尷尬使情緒微升，但及時攔阻圓場耗神、見同事出糗有點可惜且長遠止滑設備尚待處理，精神、熱忱與掌控微降。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "主動透過行政窗口核實並向同事傳達正確校產維護規範。",
+        "R1:teacher:9-4": "兼顧走廊濕滑安全與磨石子地磚校產維護邊界。",
+        "R1:teacher_a:8-4": "得知禁貼規範後主動在教師群組補發更正訊息以免他班誤買。",
+        "R1:teacher_a:9-4": "修正對工業強膠會毀損校產地磚的安全與維護認知。",
+        "R1:teacher_a:10-3": "雖感失落仍順應總務與導師意見收起材料不強貼。",
+        "R2:teacher:8-4": "明確向同事說明強膠除膠風險並提出合規替代資訊。",
+        "R2:teacher:9-4": "同時守住校產安全與先借舊地墊處理濕滑防跌。",
+        "R2:teacher_a:9-4": "理解除膠風險後調整校園防滑做法，配合申請公發止滑墊。",
+        "R2:teacher_a:10-3": "願意放下自費材料，配合導師一起填寫公發止滑墊申請單。",
+        "R3:teacher:8-4": "以醒目的立式警示牌向師生傳達轉角濕滑警訊。",
+        "R3:teacher:9-4": "拒絕毀損地磚並立即以合法移動警示牌防範滑倒。",
+        "R3:teacher_a:8-4": "材料未被採用且遭冷處理後，停止在群組繼續推銷。",
+        "R3:teacher_a:9-4": "雖落寞仍認同立式警示牌的安全警示功能。",
+        "R3:teacher_a:10-3": "尊重導師決定，沒有堅持要貼而將捲筒拿回辦公室。",
+        "R4:teacher:8-4": "用幽默話語即時點出毀損地磚的嚴重後果。",
+        "R4:teacher:9-4": "及時按住手攔下撕膠動作，保住走廊磨石子地磚。",
+        "R4:teacher_a:8-4": "在辦公室被起鬨後感到不好意思，收斂群組推銷衝動。",
+        "R4:teacher_a:9-4": "轉而主動借吸水拖把擦乾轉角積水，以合規方式顧及安全。",
+        "R4:teacher_a:10-3": "爽快接受幽默提醒並主動補位擦乾走廊。"
+      }
     },
     "stage3": {
       "status": "not_started",
@@ -112,7 +180,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d3461b8630fad0d8f9303926bc79ae67de60fd6b42937ee3f854b384b3c75195",
+    "draftSha256": "c10c6f32c33608b4536e37b1e1a89e9ba83aca6176eb03cd26b3faa1d6849fc6",
     "seedAssignmentVersion": 1
   }
 }

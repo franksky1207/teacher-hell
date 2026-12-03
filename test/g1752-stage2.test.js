@@ -1018,10 +1018,10 @@ test('G0546 user-authorized zero requires its exact scope and recorded consent; 
   assert.equal(otherStory.state, 'invalid');
   assert.ok(otherStory.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
 
-  const invented = validate(mdText.replace('guardian_a:5-3:+1;guardian_a:7-2:-1;guardian_a:11-3:-1', 'guardian_a:5-3:+1;guardian_a:7-2:-1;guardian_a:11-3:-1;teacher:7-2:+1'));
+  const invented = validate(mdText.replace('guardian_a:7-2:-1;guardian_a:11-3:-1', 'guardian_a:7-2:-1;guardian_a:11-3:-1;teacher:7-2:+1'));
   assert.equal(invented.state, 'invalid');
   assert.ok(invented.errors.some(e => e.location === 'evidence.stage2.playerZeroException'));
-  const npc = validate(mdText.replace('guardian_a:5-3:+1;guardian_a:7-2:-1;guardian_a:11-3:-1', 'guardian_a:5-3:+1'));
+  const npc = validate(mdText.replace('guardian_a:7-2:-1;guardian_a:11-3:-1', 'guardian_a:7-2:-1'));
   assert.equal(npc.state, 'invalid');
   assert.ok(npc.errors.some(e => e.location.endsWith('.delta_npc_too_many_zeros')));
   const state = validate(mdText.replace('-2,1,-1,0', '0,0,0,0'));

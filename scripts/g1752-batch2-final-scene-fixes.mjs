@@ -4,6 +4,7 @@ import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {gBatchInfo} from './story-catalog.js';
+// Respect any story already corrected on the remote branch; apply only remaining cues.
 const root=resolve(import.meta.dirname,'..'),payload={};
 const fixes=[
  {id:'G0377',rid:'R1',end:'這件事並未因轉介就結案。',exit:'guardian_a'},

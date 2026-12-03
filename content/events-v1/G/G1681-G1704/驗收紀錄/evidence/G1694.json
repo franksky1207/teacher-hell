@@ -15,7 +15,7 @@
     "G04",
     "G05"
   ],
-  "status": "stage1-passed",
+  "status": "stage2-in-progress",
   "stages": {
     "stage1": {
       "status": "passed",
@@ -167,12 +167,80 @@
       ]
     },
     "stage2": {
-      "status": "not_started",
-      "sourceVersion": null,
+      "status": "in_progress",
+      "sourceVersion": "cf817052d3e9287dec54a119faac3e6c161c0884475b8ad613d8743000ece6e4",
       "checkedAt": null,
-      "resultCausality": null,
-      "state58Combination": null,
-      "nonZeroDeltaReasons": null
+      "resultCausality": {
+        "R1": "教師當日承擔整份末段點交，學生與組員準時離校；隔天輪值表修正確認。",
+        "R2": "教師取得相關學生同意後調整到早段交接，已通知組員並完成當日點交，趕車學生準時離校。",
+        "R3": "導師向全組道歉並在放學前五分鐘協同完成點交，全員準時離校；須改善提前通知。",
+        "R4": "導師立即承擔漏排與當日點交，學生準時趕車；新版輪值表待翌日公布核對。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "教師補救漏排而親做整份交接，精神耗損，重視學生通勤但面對質疑有壓力。"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "教師重排已據以行動的組員分工，精神耗損而欣慰學生趕車，仍有組內不安。"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "reason": "教師臨時安排全組點交耗精神熱忱，順利完成稍感安心，但時間緊迫。"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "教師親自留校收尾耗精神熱忱，受質疑而有情緒壓力，當日點交仍可控。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-2": "學生能分辨教師漏改舊表與自己未告知不同，對交接安排的判斷更清楚。",
+        "R1:student_a:5-2": "教師承認錯誤並接手，學生願繼續與導師討論自己通勤安排，親近增加。",
+        "R1:student_a:7-4": "學生準時搭上搬家後固定班車，當次生活穩定獲維護。",
+        "R1:student_a:12-4": "教師當面承擔並完成後續交接，學生對已作決策的問責需求減少。",
+        "R1:teacher:3-2": "教師辨識舊輪值表與新車次衝突並採責任補救，判斷能力得到實踐。",
+        "R2:student_a:3-2": "學生和組員核對早段有可用空檔，對交接時序判斷更清楚。",
+        "R2:student_a:5-2": "教師依早先談過的需求重排，學生對導師親近增加。",
+        "R2:student_a:7-4": "學生按新車次準時離校，原建立的生活節奏受到維護。",
+        "R2:student_a:12-4": "教師回應漏排並逐人確認新版，學生減少追究原決策責任的要求。",
+        "R2:teacher:3-2": "教師核實各人同意及早段合法空檔，再改時序，判斷更細緻。",
+        "R3:student_a:3-2": "學生認清共同點交和舊尾段獨留不同，對時序判斷提高。",
+        "R3:student_a:5-2": "導師向全組致歉並帶領協作，學生對其情感親近增加。",
+        "R3:student_a:7-4": "學生在固定車班前完成工作，維持搬家後通勤穩定。",
+        "R3:student_a:12-4": "導師已公開承擔漏排且修復當日交接，學生問責要求減少。",
+        "R3:teacher:3-2": "教師辨識仍須逐件確認而非趕工亂簽，改善現場判斷。",
+        "R4:student_a:3-2": "學生能分辨本次資料已由導師完整接手，對交接狀態判斷更清楚。",
+        "R4:student_a:5-2": "導師不要求他誤車補過失，學生願繼續向導師說明安排，親近增加。",
+        "R4:student_a:7-4": "學生沒有因教師漏排而錯過固定班車，生活穩定獲維護。",
+        "R4:student_a:12-4": "導師當面承責並完成點交，學生對當次漏排的問責需求降低。",
+        "R4:teacher:3-2": "教師判斷漏排應由本人接手而非壓學生誤車，處置判斷增加。"
+      },
+      "semanticReviewed": false
     },
     "stage3": {
       "status": "not_started",
@@ -185,7 +253,7 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c50dae202de902a986e96bb7eb174c8cbb710fc8e5683ef0c197bd8166a27139",
+    "draftSha256": "cf817052d3e9287dec54a119faac3e6c161c0884475b8ad613d8743000ece6e4",
     "seedAssignmentVersion": 1
   }
 }

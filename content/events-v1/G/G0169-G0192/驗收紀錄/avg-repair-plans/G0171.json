@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0171",
+  "sourceSha256": "ecfa33c01adada054afa0c999173984e9148dd3f70c83bcb94c429f652045c48",
+  "evidenceSha256": "01aaf08477317b92fd0467f294aafa15baf52315c76b6b56fbc222f810c97a01",
+  "reviewedBy": "Dot（B08 橫向語意補修設計）",
+  "reason": "走廊停練後回教室練節拍，正式發聲沒獲准；隔壁教師原話只在可定位問答顯示，回班後不殘留。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        4,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 45,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        1,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_adjacent_teacher"
+          ]
+        },
+        {
+          "end": 72,
+          "presentation": "dialogue",
+          "speaker": "context_adjacent_teacher"
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_adjacent_teacher"
+          ]
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_adjacent_teacher": {
+      "kind": "staff",
+      "label": "隔壁老師",
+      "source": {
+        "section": "R4",
+        "text": "你陪他走到隔壁老師面前，他把自己只聽了同學一句話就帶人出去的經過講完。"
+      }
+    }
+  }
+}

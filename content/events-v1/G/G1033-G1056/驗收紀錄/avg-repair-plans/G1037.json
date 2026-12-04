@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1037",
+  "sourceSha256": "e7d55280c3b901748ea0a3c7c133b8b729e5065fa8fccb9405e2c55fcbaa51ae",
+  "evidenceSha256": "6a121171a2f68531fc4febbf716cd45aafb1a812d06bea003615503d0ca13a07",
+  "reviewedBy": "Dot（B44 橫向語意補修設計）",
+  "reason": "家長電話不登場；R3隔天實際學生另進場。晚自習退出不是技職工作環境核准。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 78,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 121,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 122,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 119,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 151,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 119,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ],
+          "expression": {
+            "context_child": "happy"
+          }
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 118,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R3",
+        "text": "隔天問孩子時，孩子高興地"
+      }
+    }
+  }
+}

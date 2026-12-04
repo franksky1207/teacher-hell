@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1048",
+  "sourceSha256": "888b8c52a9458342618464cb0ab83b6b3692d5e0834748a1a4ff0506a5fc54cd",
+  "evidenceSha256": "d88b42490fb3ac7721d410a6cc5936080f34bb30b90e6e4f8470ae36bab3d96b",
+  "reviewedBy": "Dot（B44 橫向語意補修設計）",
+  "reason": "捐贈與選拔分流；聯絡簿轉述、教室討論及家長離場分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "parent_a"
+          ],
+          "pose": {
+            "parent_a": "neutral"
+          }
+        },
+        {
+          "end": 75,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_award"
+          ]
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "pose": {
+            "parent_a": "gesture"
+          }
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 195,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 215,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 190,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 222,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_award": {
+      "kind": "student",
+      "label": "得獎同學",
+      "source": {
+        "section": "R2",
+        "text": "那位得獎同學在座位上"
+      }
+    }
+  }
+}

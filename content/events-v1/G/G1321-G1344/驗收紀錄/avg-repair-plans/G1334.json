@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1334",
+  "sourceSha256": "21fcbd1c210133533d385697aaf65d74d0ed32ae63235bc02712264b18b430b8",
+  "evidenceSha256": "4f01a5a9d955bc2026372c92775fd24ae2bb9a1719a06e65fa4c4081062c650d",
+  "reviewedBy": "Dot（B56 橫向語意補修設計）",
+  "reason": "正式資訊 staff_a 槽位漏辨保留原話；來電家長不入場，授權測試與主管報備分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 46,
+          "presentation": "phone",
+          "speaker": "context_line"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_test"
+          ]
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_test"
+          ]
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_lead"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_line": {
+      "kind": "guardian",
+      "label": "家長",
+      "source": {
+        "section": "opening",
+        "text": "五位家長連這頁都看不到"
+      }
+    },
+    "context_test": {
+      "kind": "guardian",
+      "label": "自願的家長",
+      "source": {
+        "section": "R1",
+        "text": "兩位自願的家長"
+      }
+    },
+    "context_lead": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R4",
+        "text": "主管則只先收下清單"
+      }
+    }
+  }
+}

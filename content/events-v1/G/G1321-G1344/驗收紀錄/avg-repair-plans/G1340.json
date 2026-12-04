@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1340",
+  "sourceSha256": "b2bf333afe0059d2400f963d850c9863386cb6dce8d38da09ce028889ad02fd1",
+  "evidenceSha256": "8cb424000140109bc3fd99197c664254df0bf8ca00747fb5da7cc2d53bf3bf5a",
+  "reviewedBy": "Dot（B56 橫向語意補修設計）",
+  "reason": "teacher_self 是導師視角，送貨員與警衛各自據源進退；回想原話不重播為對白。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_delivery"
+          ]
+        },
+        {
+          "end": 54,
+          "presentation": "dialogue",
+          "speaker": "context_delivery"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 111,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_guard"
+          ]
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:stairwell",
+          "exit": [
+            "context_guard",
+            "context_delivery"
+          ]
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 8,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_guard"
+          ]
+        },
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_lead"
+          ],
+          "exit": [
+            "context_guard",
+            "context_delivery"
+          ]
+        },
+        {
+          "end": 70,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_lead"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_guard"
+          ],
+          "exit": [
+            "context_delivery"
+          ]
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:stairwell",
+          "exit": [
+            "context_guard"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_guard"
+          ]
+        },
+        {
+          "end": 84,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "dialogue",
+          "speaker": "context_delivery"
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_delivery"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_delivery": {
+      "kind": "staff",
+      "label": "送貨員",
+      "source": {
+        "section": "R1",
+        "text": "示意送貨員停下"
+      }
+    },
+    "context_guard": {
+      "kind": "staff",
+      "label": "警衛",
+      "source": {
+        "section": "R1",
+        "text": "警衛快步走進穿堂"
+      }
+    },
+    "context_lead": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R2",
+        "text": "主管抬頭"
+      }
+    }
+  }
+}

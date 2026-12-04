@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1121",
+  "sourceSha256": "5a9d347b87bed0215f8d5c6eec33b0169136ba0ab336c01a321afd245cf02e6c",
+  "evidenceSha256": "2db615eb124e0f76d9def77b3c6f11a7549bc6fa20287689f2db021d8272b751",
+  "reviewedBy": "Dot（B47 橫向語意補修設計）",
+  "reason": "組長／任課與班務學生分開，採購、查閱與書面日誌不已核定；下一節進班才見科任。 R2科任確實在場說出挖苦句，與總務書面回覆不混。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 76,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 86,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_duty"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "teacher_a",
+            "context_duty"
+          ]
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a",
+            "context_duty"
+          ]
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a",
+            "context_duty"
+          ],
+          "enter": [
+            "context_admin"
+          ]
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_admin"
+          ],
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_duty"
+          ]
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_duty": {
+      "kind": "student",
+      "label": "值日生",
+      "source": {
+        "section": "opening",
+        "text": "你看見值日生站在門外"
+      }
+    },
+    "context_admin": {
+      "kind": "staff",
+      "label": "教學組長",
+      "source": {
+        "section": "R3",
+        "text": "你請教學組長說明"
+      }
+    }
+  }
+}

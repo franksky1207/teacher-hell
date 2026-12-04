@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1107",
+  "sourceSha256": "463d5e10890520e6d5fe6d8791148f614c902e11d6db59d15e8fcad293f62940",
+  "evidenceSha256": "ba59afc55f8ee710ef2176a0b8779e3b20ac597d9fc956c1000b53023730c328",
+  "reviewedBy": "Dot（B47 橫向語意補修設計）",
+  "reason": "家長當面來信與後續回訊分開；個別孩子不出現在公開討論，群組不披露身分。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "parent_a"
+          ],
+          "pose": {
+            "parent_a": "neutral"
+          }
+        },
+        {
+          "end": 84,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 106,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 123,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 50,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_student"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 76,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R2",
+        "text": "你再私下向學生提出自願交流"
+      }
+    }
+  }
+}

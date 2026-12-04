@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0456",
+  "sourceSha256": "5a7f45d264e5a6e95f0af11b207d52f37ee9bfc73958e16c24385748367265e3",
+  "evidenceSha256": "d48f59053302a014389cc927887341a53e19801b8ea51403aa0d116823ea2bf5",
+  "reviewedBy": "Dot（B19 橫向語意補修設計）",
+  "reason": "開場未邀落單同學，不預先呈現；受邀後可入場但不暗示換座，R4回座即撤出。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 36,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 157,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 224,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 60,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 224,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "opening",
+        "text": "那位同學還沒被邀到這張桌"
+      }
+    }
+  }
+}

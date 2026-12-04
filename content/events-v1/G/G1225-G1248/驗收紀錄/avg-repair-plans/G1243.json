@@ -4,7 +4,7 @@
   "sourceSha256": "41790cc7961fbe035b1ec44c08b4469c9703003813c3bd9124e65e045e313a70",
   "evidenceSha256": "ff68fd1f8a5140559129f68797d8979fecfdc074e319018971ed192bb71edebf",
   "reviewedBy": "Dot（B52 橫向語意補修設計）",
-  "reason": "常駐校安 numeric 不可解析不造替身，原文旁白；器材合規後才施工和拍照。",
+  "reason": "常駐校安 numeric 不可解析不造替身，原文旁白；器材合規後才施工和拍照。；正式槽位辨識修正：校安進班量與貼護角的時點區別；未明示的轉角叫聲不強指為校安。",
   "operations": [
     {
       "type": "repage",
@@ -25,7 +25,10 @@
           "end": 23,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 45,
@@ -34,8 +37,8 @@
         },
         {
           "end": 69,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 88,
@@ -44,8 +47,8 @@
         },
         {
           "end": 112,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 138,
@@ -70,7 +73,10 @@
           "end": 39,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 61,
@@ -82,12 +88,15 @@
           "end": 90,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 106,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 145,
@@ -98,7 +107,10 @@
           "end": 152,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 173,
@@ -109,7 +121,10 @@
         {
           "end": 192,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -141,18 +156,29 @@
         {
           "end": 78,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 103,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 132,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "end": 142,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 149,
@@ -184,12 +210,18 @@
           "end": 26,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 57,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 71,
@@ -219,7 +251,10 @@
         {
           "end": 185,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -248,9 +283,14 @@
           "speaker": null
         },
         {
-          "end": 97,
+          "end": 78,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 126,
@@ -267,7 +307,10 @@
           "end": 192,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     }

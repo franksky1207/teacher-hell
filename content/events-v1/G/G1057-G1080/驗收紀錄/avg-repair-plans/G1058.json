@@ -4,7 +4,7 @@
   "sourceSha256": "6ab4b6756fe74b8298d8783d239177dfde74d4ea17dd96278f904addd81c1684",
   "evidenceSha256": "1c395d0e202bc3217d2aa1ac741c4a6d4ca913a73cb814eeb3de00b68fd1ec7f",
   "reviewedBy": "Dot（B45 橫向語意補修設計）",
-  "reason": "主角是第三區 numeric student_a 現任本班班長；目前呈現層未辨識為學生，先用原文旁白保留而不新增替身，保留實際同學分焦。待解析修復後補班長合法說話、立繪。",
+  "reason": "主角是第三區 numeric student_a 現任本班班長；目前呈現層未辨識為學生，先用原文旁白保留而不新增替身，保留實際同學分焦。待解析修復後補班長合法說話、立繪。 原正式角色恢復沿用既有剪影；實際遠端或轉述不當場演出。",
   "operations": [
     {
       "type": "repage",
@@ -16,12 +16,20 @@
           "end": 38,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 47,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 65,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 130,
@@ -114,11 +122,19 @@
           ]
         },
         {
-          "end": 124,
+          "end": 112,
           "presentation": "narration",
           "speaker": null,
           "exit": [
             "context_lunch"
+          ]
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
           ]
         },
         {

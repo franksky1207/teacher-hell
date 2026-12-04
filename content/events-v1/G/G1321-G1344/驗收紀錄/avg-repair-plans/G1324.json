@@ -4,7 +4,7 @@
   "sourceSha256": "c75558019ff510d155d3e06d525dec5e6f5e970d47b23622b1872aa263c76adf",
   "evidenceSha256": "f0f8f3887c16de7d31c3f8e4d451f2509eeabfab5a0f56909e02684316124e24",
   "reviewedBy": "Dot（B56 橫向語意補修設計）",
-  "reason": "正式學藝股長 student_a 不改別名；另一手繪組的現場發話和兩版比較照來源。",
+  "reason": "本班現任學藝股長沿用原合法數值槽 student_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。手繪組同學仍是各自人物；比較、意願和最後採用均照原稿。",
   "operations": [
     {
       "type": "repage",
@@ -13,13 +13,22 @@
       "to": 6,
       "parts": [
         {
-          "end": 51,
+          "end": 27,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:classroom",
           "enter": [
-            "context_draw"
-          ]
+            "context_draw",
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 51,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 60,
@@ -27,9 +36,14 @@
           "speaker": "context_draw"
         },
         {
-          "end": 128,
+          "end": 107,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         }
       ],
       "discardCues": [

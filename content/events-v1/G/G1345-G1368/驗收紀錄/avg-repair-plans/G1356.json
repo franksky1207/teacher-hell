@@ -4,7 +4,7 @@
   "sourceSha256": "c02e88bf7142964c0da2d061e0e1b9b6f8542aab8d9bb3780ff62aa1d309e8da",
   "evidenceSha256": "c01ba749b0e626ab47de4e52b9075f821f7608e6e50295cccf54f4143d8df16b",
   "reviewedBy": "Dot（B57 橫向語意補修設計）",
-  "reason": "生活股長正式 student_a 開場至 R4 漏辨，原話為逐字旁白無別名；真正到展示才出現領物者。",
+  "reason": "本班現任生活股長沿用原合法數值槽 student_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。僅還原生活股長，不把物品原主人或個別領取者算作他。",
   "operations": [
     {
       "type": "repage",
@@ -13,10 +13,26 @@
       "to": 7,
       "parts": [
         {
-          "end": 45,
+          "end": 24,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 36,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 45,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 69,
@@ -24,9 +40,19 @@
           "speaker": "teacher"
         },
         {
-          "end": 122,
+          "end": 102,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 122,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         }
       ],
       "discardCues": [

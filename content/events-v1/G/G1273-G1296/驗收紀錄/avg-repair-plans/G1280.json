@@ -4,7 +4,7 @@
   "sourceSha256": "4009c12a8b290347bace64d57aa4ba33b06542757176f522e87fe937c21bc714",
   "evidenceSha256": "deb8d98541205255725c9cf7f8f846b882de4b627b47a59c79d39048bceef8dd",
   "reviewedBy": "Dot（B54 橫向語意補修設計）",
-  "reason": "書面整改、私訊、走廊和正式會談不混，主任只在三方真正到場時出鏡。 開場與 R1–R4：常駐校安職員的數值槽位 staff_a 已知，現有預演不識別職稱；原詞保留旁白、不造替身，正式畫面待恢復話者／立繪。；獨立覆核：回覆已收好發出於電子往返，不是走廊現場對話；漏辨校安仍留原字。",
+  "reason": "書面整改、私訊、走廊和正式會談不混，主任只在三方真正到場時出鏡。 開場與 R1–R4：常駐校安職員的數值槽位 staff_a 已知，現有預演不識別職稱；原詞保留旁白、不造替身，正式畫面待恢復話者／立繪。；獨立覆核：回覆已收好發出於電子往返，不是走廊現場對話；漏辨校安仍留原字。；正式槽位辨識修正：正式通報後的原話屬訊息，現場擦身、私談、三方會議才有校安立繪。",
   "operations": [
     {
       "type": "repage",
@@ -52,8 +52,8 @@
         },
         {
           "end": 119,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "chat",
+          "speaker": "staff_a"
         },
         {
           "end": 125,
@@ -62,13 +62,13 @@
         },
         {
           "end": 129,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "chat",
+          "speaker": "staff_a"
         },
         {
           "end": 142,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "chat",
+          "speaker": "staff_a"
         },
         {
           "end": 169,
@@ -86,7 +86,7 @@
         2,
         3,
         4,
-        5
+        7
       ],
       "from": 1,
       "parts": [
@@ -107,15 +107,31 @@
           "speaker": null
         },
         {
-          "end": 252,
+          "end": 211,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 228,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 252,
+          "presentation": "narration",
+          "speaker": null
         },
         {
           "end": 271,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -127,7 +143,7 @@
         null,
         2,
         3,
-        5
+        6
       ],
       "from": 1,
       "parts": [
@@ -148,15 +164,26 @@
           "speaker": null
         },
         {
-          "end": 198,
+          "end": 175,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 198,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 228,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -189,7 +216,8 @@
           "speaker": null,
           "scene": "school:meeting-room",
           "enter": [
-            "context_staff"
+            "context_staff",
+            "staff_a"
           ]
         },
         {
@@ -216,7 +244,7 @@
         2,
         3,
         4,
-        5
+        7
       ],
       "from": 1,
       "parts": [
@@ -229,12 +257,25 @@
         {
           "end": 103,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 162,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 201,
@@ -245,7 +286,10 @@
           "end": 229,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     }

@@ -45,6 +45,14 @@ export function storySlotKind(identity){
  return null;
 }
 
+// Existing art buckets only: scoped by the declared slot, not inferred from a
+// mention in the prose. Keep recognized roles and player-POV slots unchanged.
+function storyKnownSchoolRoleKind(role,identity){
+ if(/^student_[a-z0-9_]+$/.test(role)&&/本班(?:現任|在籍)?(?:[\p{Script=Han}]{0,5}(?:股長|班長|幹部|組長)|自願編輯)$/u.test(identity))return 'student';
+ if(/^staff_[a-z0-9_]+$/.test(role)&&/(?:(?:校安|安全管理|資訊|圖書館|場地調度|生輔|總務(?:設備維護|設備|巡檢|修繕|場地管理))職員|總務技工|常駐(?:設備組員|(?:總務修繕)?工友))$/.test(identity))return 'staff';
+ return null;
+}
+
 export function storyPreviewSlots(markdown){
  const section=sectionThree.exec(markdown)?.[1]??'';
  const slots=new Map(),seen=new Set();
@@ -52,10 +60,20 @@ export function storyPreviewSlots(markdown){
   if(!slotKey.test(role)||role==='teacher'||constraints.length!==2)reject('非法角色槽位 '+role);
   if(seen.has(role))reject('重複角色槽位 '+role);
   seen.add(role);
-  const kind=storySlotKind(storySlotIdentity(description));
+  const identity=storySlotIdentity(description);
+  const kind=storySlotKind(identity)??storyKnownSchoolRoleKind(role,identity);
   if(kind)slots.set(role,kind);
  }
  return slots;
+}
+
+// These newly recognized school positions do not identify a roster student.
+export function storyPreviewYouthRoles(markdown){
+ const section=sectionThree.exec(markdown)?.[1]??'';
+ return new Set(storySlotRows(section).flatMap(([role,description])=>{
+  const identity=storySlotIdentity(description);
+  return !storySlotKind(identity)&&storyKnownSchoolRoleKind(role,identity)==='student'?[role]:[];
+ }));
 }
 
 function legacySpeaker(label,roles,marked){

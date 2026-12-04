@@ -4,7 +4,7 @@
   "sourceSha256": "207f3314e3cf5a1c38f9bb29d6ae20dbf681c3cbfb723147ddac7f12aa449341",
   "evidenceSha256": "b92a5f7f07304a4f7f7882bafdefb84ec5cb73675069d08e2a86a1b885635e7b",
   "reviewedBy": "Dot（B53 橫向語意補修設計）",
-  "reason": "工友為正式 staff_a 但目前工具漏辨，開場與四結局維持逐字旁白、不另建工友；學生實際在場及教室／總務動線另分。",
+  "reason": "工友為正式 staff_a 但目前工具漏辨，開場與四結局維持逐字旁白、不另建工友；學生實際在場及教室／總務動線另分。；正式槽位辨識修正：工友實際推車離開後才回憶；修繕單、下午回話、與孩子現場接觸按來源復位。",
   "operations": [
     {
       "type": "repage",
@@ -16,12 +16,18 @@
           "end": 78,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:stairwell"
+          "scene": "school:stairwell",
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 151,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 170,
@@ -49,10 +55,18 @@
       "to": 4,
       "parts": [
         {
-          "end": 54,
+          "end": 34,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:administration"
+          "scene": "school:administration",
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 54,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 118,
@@ -63,7 +77,10 @@
           "end": 194,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
         }
       ],
       "cueMap": [
@@ -92,10 +109,23 @@
           "scene": "school:administration"
         },
         {
-          "end": 128,
+          "end": 75,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:administration"
+          "scene": "school:administration",
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 86,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
         },
         {
           "end": 188,
@@ -119,10 +149,23 @@
       "to": 7,
       "parts": [
         {
-          "end": 76,
+          "end": 22,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:stairwell"
+          "scene": "school:stairwell",
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 34,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
         },
         {
           "end": 129,
@@ -131,6 +174,9 @@
           "scene": "school:corridor",
           "enter": [
             "context_peer"
+          ],
+          "exit": [
+            "staff_a"
           ]
         },
         {
@@ -139,13 +185,19 @@
           "speaker": null,
           "exit": [
             "context_peer"
+          ],
+          "enter": [
+            "staff_a"
           ]
         },
         {
           "end": 191,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         }
       ],
       "cueMap": [
@@ -175,16 +227,27 @@
           "presentation": "narration",
           "speaker": null,
           "enter": [
-            "context_child"
+            "context_child",
+            "staff_a"
           ]
         },
         {
-          "end": 159,
+          "end": 107,
           "presentation": "narration",
           "speaker": null,
           "exit": [
             "context_child"
           ]
+        },
+        {
+          "end": 125,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
         },
         {
           "end": 190,

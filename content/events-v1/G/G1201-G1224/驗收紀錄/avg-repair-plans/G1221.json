@@ -4,7 +4,7 @@
   "sourceSha256": "8025886e73f623b603a8178f6d83869138676c92db60f3314a9d1975851b9c4b",
   "evidenceSha256": "a72063d07dba779f8375cd3e2da9fd4fe18f54cf82b1d92871a15a88228ffb0d",
   "reviewedBy": "Dot（B51 橫向語意補修設計）",
-  "reason": "合法 staff_a 校安職員未辨型（開場與 R1–R4），保留原句及遠端環境，不另設替身；現場權責不因觀察而轉移。",
+  "reason": "校安遠端來電不放現場立繪，抵達後實體接手；門禁權責不轉移。依第3區恢復正式 staff_a；明確原話才加說話者，不使用替身。",
   "operations": [
     {
       "type": "repage",
@@ -24,10 +24,15 @@
       "from": 1,
       "parts": [
         {
-          "end": 68,
-          "presentation": "narration",
+          "end": 39,
+          "presentation": "phone",
           "speaker": null,
           "scene": "school:teachers-office"
+        },
+        {
+          "presentation": "phone",
+          "speaker": "staff_a",
+          "end": 68
         },
         {
           "end": 113,
@@ -36,9 +41,14 @@
           "scene": "school:gate"
         },
         {
-          "end": 169,
-          "presentation": "narration",
-          "speaker": null
+          "end": 135,
+          "presentation": "phone",
+          "speaker": "staff_a"
+        },
+        {
+          "presentation": "phone",
+          "speaker": null,
+          "end": 169
         }
       ]
     },
@@ -58,7 +68,7 @@
       "parts": [
         {
           "end": 114,
-          "presentation": "narration",
+          "presentation": "phone",
           "speaker": null,
           "scene": "school:gate",
           "exit": [],
@@ -66,7 +76,7 @@
         },
         {
           "end": 141,
-          "presentation": "narration",
+          "presentation": "phone",
           "speaker": null,
           "scene": "school:teachers-office"
         },
@@ -101,14 +111,17 @@
         },
         {
           "end": 109,
-          "presentation": "narration",
+          "presentation": "phone",
           "speaker": null,
           "scene": "school:gate"
         },
         {
           "end": 134,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 184,
@@ -133,7 +146,7 @@
       "parts": [
         {
           "end": 60,
-          "presentation": "narration",
+          "presentation": "phone",
           "speaker": null,
           "scene": "school:teachers-office",
           "exit": [],
@@ -141,13 +154,18 @@
         },
         {
           "end": 117,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 149,
           "presentation": "narration",
           "speaker": null
         },
         {
-          "end": 189,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "phone",
+          "speaker": null,
+          "end": 189
         }
       ]
     },
@@ -160,24 +178,32 @@
         1,
         2,
         2,
-        3,
-        3
+        4,
+        4
       ],
       "from": 1,
       "parts": [
         {
           "end": 55,
-          "presentation": "narration",
+          "presentation": "phone",
           "speaker": null,
           "scene": "school:gate",
           "exit": [],
           "enter": []
         },
         {
-          "end": 130,
+          "end": 84,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:gate"
+          "scene": "school:gate",
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 130
         },
         {
           "end": 194,

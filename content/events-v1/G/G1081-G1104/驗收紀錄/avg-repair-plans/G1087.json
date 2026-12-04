@@ -4,7 +4,7 @@
   "sourceSha256": "a90d04e4bbab1bce914bac0934b58b37022a7fc86fe3f00bee5e0ac636edfe91",
   "evidenceSha256": "f29bbb82d831a82ccfe741346d0330ef8da9758f2c69739f3cc320de8b8b865d",
   "reviewedBy": "Dot（B46 橫向語意補修設計）",
-  "reason": "當面慫恿換書與另一班幹部遠端問海報分開；返家閱讀前不帶學生回家，方案仍待核。 編譯保守呈現：原角色 本班圖書幹部 的數值槽位 student_a 已確定，但現有預演不識別該職稱；原句保留為旁白且不新增替身，正式畫面待補角色辨識。",
+  "reason": "當面慫恿換書與另一班幹部遠端問海報分開；返家閱讀前不帶學生回家，方案仍待核。 編譯保守呈現：原角色 本班圖書幹部 的數值槽位 student_a 已確定，但現有預演不識別該職稱；原句保留為旁白且不新增替身，正式畫面待補角色辨識。 原正式角色恢復沿用既有剪影；實際遠端或轉述不當場演出。",
   "operations": [
     {
       "type": "repage",
@@ -25,12 +25,15 @@
           "end": 19,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ]
         },
         {
           "end": 40,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 50,
@@ -39,8 +42,8 @@
         },
         {
           "end": 67,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 100,
@@ -144,7 +147,10 @@
           "end": 206,
           "presentation": "narration",
           "speaker": null,
-          "scene": "home:living-room"
+          "scene": "home:living-room",
+          "exit": [
+            "student_a"
+          ]
         }
       ]
     },

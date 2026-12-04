@@ -4,7 +4,7 @@
   "sourceSha256": "cd5a6fde6198d85b0d784b93346457f3383cb948589d051f0f41e446e84e7962",
   "evidenceSha256": "e354126c3de63ea65a3ac129fc9accf8cf8520b4ec4e7dea6ae07cf57802908f",
   "reviewedBy": "Dot（B57 橫向語意補修設計）",
-  "reason": "學藝股長正式 student_a 開場及 R1–R4 未被工具辨識，不用別名；實際徵詢女同學才讓她出場。",
+  "reason": "本班現任學藝股長沿用原合法數值槽 student_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。學藝股長與另有意願的女同學是不同角色。",
   "operations": [
     {
       "type": "repage",
@@ -13,10 +13,26 @@
       "to": 6,
       "parts": [
         {
-          "end": 37,
+          "end": 20,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 28,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 37,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 65,

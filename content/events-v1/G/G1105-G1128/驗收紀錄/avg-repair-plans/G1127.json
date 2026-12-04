@@ -4,7 +4,7 @@
   "sourceSha256": "e424b0da81c0883c98257da00a5a5ca3d3dbac783ac54be8f2d8f72ac4be2a46",
   "evidenceSha256": "95a8bcce1a557b81deb46e3d89081aa54d3a0115fc36664bd8be556b2729acee",
   "reviewedBy": "Dot（B47 橫向語意補修設計）",
-  "reason": "開場校安遠端貼圖、R2確實面談、R4正式訊息與刪除草稿分開；校安辨型未支援不另立替身。 合法 staff_a 現行無法辨型，保留原句旁白與其他正確場景／人物，不加替身。",
+  "reason": "開場校安遠端貼圖、R2確實面談、R4正式訊息與刪除草稿分開；校安辨型未支援不另立替身。 合法 staff_a 現行無法辨型，保留原句旁白與其他正確場景／人物，不加替身。 原正式角色恢復沿用既有剪影；實際遠端或轉述不當場演出。",
   "operations": [
     {
       "type": "repage",
@@ -29,13 +29,23 @@
         },
         {
           "end": 65,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "chat",
+          "speaker": "staff_a"
         },
         {
           "end": 82,
           "presentation": "chat",
           "speaker": "teacher"
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "chat",
+          "speaker": "staff_a"
         },
         {
           "end": 159,
@@ -78,12 +88,18 @@
           "end": 135,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 198,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -105,7 +121,10 @@
           "end": 31,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 65,
@@ -160,7 +179,10 @@
         {
           "end": 127,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 190,
@@ -176,9 +198,9 @@
       "cueMap": [
         1,
         2,
-        3,
         4,
-        5
+        5,
+        6
       ],
       "from": 1,
       "parts": [
@@ -189,9 +211,14 @@
           "scene": "school:teachers-office"
         },
         {
-          "end": 81,
+          "end": 61,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "end": 81,
+          "presentation": "chat",
+          "speaker": "staff_a"
         },
         {
           "end": 106,

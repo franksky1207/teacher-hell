@@ -4,7 +4,7 @@
   "sourceSha256": "8ea8e0910cad5737d225b75cf05462dba6dec2a40e1b9c664de8877acb30ed75",
   "evidenceSha256": "1b61c566cc5ad6561a5aa95ba0657317f1472c4b0fdd5b8c1eba003b9dbdd841",
   "reviewedBy": "Dot（B48 橫向語意補修設計）",
-  "reason": "常駐工友 numeric 角色不被預覽辨識；保留原話為旁白無假立繪。安全已交接，私人需求與必要程序分離。",
+  "reason": "保留雨天交接與緊急請假，辦公室收到訊息不見工友。依第3區恢復正式 staff_a；明確原話才加說話者，不使用替身。",
   "operations": [
     {
       "type": "repage",
@@ -23,9 +23,12 @@
       "parts": [
         {
           "end": 19,
-          "presentation": "narration",
-          "speaker": null,
-          "scene": "school:corridor"
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 38,
@@ -39,8 +42,8 @@
         },
         {
           "end": 95,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 110,
@@ -98,7 +101,10 @@
           "end": 131,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 157,
@@ -144,7 +150,10 @@
         {
           "end": 162,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -168,7 +177,10 @@
           "enter": [
             "context_adult"
           ],
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 40,
@@ -187,6 +199,9 @@
           "scene": "school:gate",
           "exit": [
             "context_adult"
+          ],
+          "enter": [
+            "staff_a"
           ]
         },
         {
@@ -203,7 +218,10 @@
           "end": 198,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -222,7 +240,10 @@
           "end": 25,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 45,

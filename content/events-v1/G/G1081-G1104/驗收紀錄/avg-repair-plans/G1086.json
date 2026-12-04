@@ -4,7 +4,7 @@
   "sourceSha256": "ddf65b8ebfe629ae6035e5f581b6335ef9aefad0482ae0f6d19b942aaa8a8ec0",
   "evidenceSha256": "c81764c819af680abfd62d9ae582a8a1684069204e9ac03b2e37d7654db290e6",
   "reviewedBy": "Dot（B46 橫向語意補修設計）",
-  "reason": "點名股長、導師及班會實際發言同學分開，教師會議不把學生帶入。 編譯保守呈現：原角色 本班點名股長 的數值槽位 student_a 已確定，但現有預演不識別該職稱；原句保留為旁白且不新增替身，正式畫面待補角色辨識。；獨立覆核：兩種排名感受與另名支持發話者分開、主持人不承接與會者不同立場；點名股長仍用數值槽位未相容時的旁白降級。",
+  "reason": "點名股長、導師及班會實際發言同學分開，教師會議不把學生帶入。 編譯保守呈現：原角色 本班點名股長 的數值槽位 student_a 已確定，但現有預演不識別該職稱；原句保留為旁白且不新增替身，正式畫面待補角色辨識。；獨立覆核：兩種排名感受與另名支持發話者分開、主持人不承接與會者不同立場；點名股長仍用數值槽位未相容時的旁白降級。 原正式角色恢復沿用既有剪影；實際遠端或轉述不當場演出。",
   "operations": [
     {
       "type": "repage",
@@ -25,9 +25,12 @@
       "parts": [
         {
           "end": 24,
-          "presentation": "narration",
-          "speaker": null,
-          "scene": "school:teachers-office"
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ]
         },
         {
           "end": 36,
@@ -46,13 +49,13 @@
         },
         {
           "end": 90,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 107,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 115,
@@ -61,8 +64,8 @@
         },
         {
           "end": 128,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 157,
@@ -113,8 +116,8 @@
       "cueMap": [
         null,
         2,
-        7,
-        8
+        8,
+        9
       ],
       "from": 1,
       "parts": [
@@ -122,7 +125,10 @@
           "end": 44,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "student_a"
+          ]
         },
         {
           "end": 58,
@@ -133,7 +139,7 @@
           ]
         },
         {
-          "end": 91,
+          "end": 82,
           "presentation": "narration",
           "speaker": null,
           "exit": [
@@ -141,6 +147,14 @@
           ],
           "enter": [
             "context_hurt"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
           ]
         },
         {
@@ -197,7 +211,10 @@
           "end": 42,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "student_a"
+          ]
         },
         {
           "end": 81,
@@ -207,7 +224,10 @@
         {
           "end": 113,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
         },
         {
           "end": 139,
@@ -243,7 +263,10 @@
           "end": 38,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
         },
         {
           "end": 117,
@@ -272,6 +295,9 @@
           "scene": "school:classroom",
           "exit": [
             "context_host"
+          ],
+          "enter": [
+            "student_a"
           ]
         },
         {

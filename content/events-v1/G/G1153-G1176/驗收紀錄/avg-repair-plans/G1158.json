@@ -4,7 +4,7 @@
   "sourceSha256": "f9a643e69a20415efaf2c7d3fdd43dcddbd5920be4aea1112dcef99a4365df16",
   "evidenceSha256": "a9051806a42438c0e41fc5abcda65e4e0107c5cf44dd786e956c349a62c44571",
   "reviewedBy": "Dot（B49 橫向語意補修設計）",
-  "reason": "第3區常駐總務修繕職員暫未被角色解析識別，保留其原話旁白不換替身；主管會議及學生風險分場。",
+  "reason": "修繕職員私下演練、會議與現場照實，主管不作替身。依第3區恢復正式 staff_a；明確原話才加說話者，不使用替身。",
   "operations": [
     {
       "type": "repage",
@@ -27,12 +27,20 @@
           ]
         },
         {
-          "end": 78,
+          "end": 52,
           "presentation": "narration",
           "speaker": null,
           "exit": [
             "context_pupil"
+          ],
+          "enter": [
+            "staff_a"
           ]
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "end": 78
         },
         {
           "end": 86,
@@ -63,15 +71,35 @@
       "to": 5,
       "parts": [
         {
-          "end": 59,
+          "end": 10,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:corridor"
         },
         {
-          "end": 138,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "end": 26
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 59
+        },
+        {
+          "end": 68,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "end": 84
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 138
         },
         {
           "end": 189,
@@ -143,6 +171,9 @@
           "scene": "school:meeting-room",
           "enter": [
             "context_meeting"
+          ],
+          "exit": [
+            "staff_a"
           ]
         },
         {
@@ -163,6 +194,9 @@
           "scene": "school:corridor",
           "exit": [
             "context_chief"
+          ],
+          "enter": [
+            "staff_a"
           ]
         },
         {
@@ -185,10 +219,15 @@
       "to": 4,
       "parts": [
         {
-          "end": 81,
+          "end": 57,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:corridor"
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "end": 81
         },
         {
           "end": 154,
@@ -198,7 +237,10 @@
         {
           "end": 180,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 201,

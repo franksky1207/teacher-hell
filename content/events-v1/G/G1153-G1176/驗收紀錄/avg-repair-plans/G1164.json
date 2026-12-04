@@ -4,7 +4,7 @@
   "sourceSha256": "be4e3989f82c159bdf7128c54b95672dc72a8d1355a485451b732e70397834ef",
   "evidenceSha256": "f7336f3a1ee887308d32f4c9d83e6a9479cda54332a8641214d5a3c39ce064fd",
   "reviewedBy": "Dot（B49 橫向語意補修設計）",
-  "reason": "第3區常駐資訊職員確為staff_a，現行角色解析未辨識，開場與R1–R4用原話旁白保留且不造替身；靜態流程及不可投遞的模擬未產生正式通知。",
+  "reason": "離線演示不等於正式通知；寄圖和草稿不使資訊職員現身。依第3區恢復正式 staff_a；明確原話才加說話者，不使用替身。",
   "operations": [
     {
       "type": "repage",
@@ -13,15 +13,28 @@
       "to": 8,
       "parts": [
         {
-          "end": 73,
-          "presentation": "narration",
-          "speaker": null,
-          "scene": "school:teachers-office"
+          "end": 26,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ]
         },
         {
-          "end": 155,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "end": 73
+        },
+        {
+          "end": 106,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 155
         }
       ],
       "discardCues": [
@@ -50,17 +63,26 @@
         {
           "end": 86,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 155,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 195,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ],
       "cueMap": [
@@ -82,7 +104,10 @@
           "end": 25,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 96,
@@ -123,7 +148,10 @@
         {
           "end": 87,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 148,
@@ -158,9 +186,14 @@
           "scene": "school:teachers-office"
         },
         {
-          "end": 135,
+          "end": 120,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "end": 135
         },
         {
           "end": 201,

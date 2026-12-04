@@ -4,7 +4,7 @@
   "sourceSha256": "3338647a88468b7b32417b6622c119b319ba66fb6dbe5ec7b2bfb2a9667fec07",
   "evidenceSha256": "429ed66945d8a03bbf2435176982cbf5f24b07b3b779aa914f649ad24d0cd62d",
   "reviewedBy": "Dot（B50 橫向語意補修設計）",
-  "reason": "副班長與人身查明分開；另找下課自願談、班務一般說明回班，拒絕把學生派去追人。 編譯保守呈現：本班副班長的角色身份及數值槽位 student_a 確定，現有預演不識別其職稱；原句保留為旁白且不新增替身，正式畫面待補角色識別。",
+  "reason": "副班長的已知線索與查明權責、私人課間分開。依第3區恢復正式 student_a；明確原話才加說話者，不使用替身。",
   "operations": [
     {
       "type": "repage",
@@ -24,14 +24,17 @@
       "parts": [
         {
           "end": 4,
-          "presentation": "narration",
-          "speaker": null,
-          "scene": "school:stairwell"
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:stairwell",
+          "enter": [
+            "student_a"
+          ]
         },
         {
           "end": 27,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 50,
@@ -45,8 +48,8 @@
         },
         {
           "end": 104,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 120,
@@ -93,8 +96,8 @@
         },
         {
           "end": 47,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 63,
@@ -125,24 +128,35 @@
       "to": 5,
       "cueMap": [
         null,
-        2,
         3,
         4,
-        5
+        5,
+        6
       ],
       "from": 1,
       "parts": [
         {
-          "end": 35,
+          "end": 15,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:stairwell"
         },
         {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 35,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
           "end": 53,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ]
         },
         {
           "end": 126,
@@ -157,7 +171,10 @@
         {
           "end": 190,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
         }
       ]
     },
@@ -205,7 +222,10 @@
         {
           "end": 169,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
         },
         {
           "end": 192,
@@ -221,11 +241,11 @@
       "cueMap": [
         null,
         2,
-        5,
         6,
         7,
         8,
-        10
+        9,
+        11
       ],
       "from": 1,
       "parts": [
@@ -241,9 +261,14 @@
           "speaker": null
         },
         {
-          "end": 48,
+          "end": 47,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "end": 48
         },
         {
           "end": 53,
@@ -279,7 +304,10 @@
         {
           "end": 191,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
         }
       ]
     }

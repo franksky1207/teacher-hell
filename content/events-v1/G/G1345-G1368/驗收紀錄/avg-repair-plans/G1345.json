@@ -4,7 +4,7 @@
   "sourceSha256": "b464c34db42dada4d3fb35a6f982f424647e35a13f1463b114f9ed0d3a0547bc",
   "evidenceSha256": "9b476c376bd6fa17338c2a6e9f681f0e01a97f02fbf7e3d9b12186263de409fa",
   "reviewedBy": "Dot（B57 橫向語意補修設計）",
-  "reason": "圖書館職員正式 staff_a 漏辨，開場與 R1–R4 逐字旁白不設代理；閱讀角的股長是另一名學生，入館與回辦公室依動線。",
+  "reason": "常駐圖書館職員沿用原合法數值槽 staff_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。回館、庫房與圖書股長原演出不替代。",
   "operations": [
     {
       "type": "repage",
@@ -13,10 +13,31 @@
       "to": 6,
       "parts": [
         {
-          "end": 66,
+          "end": 28,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 33,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 54,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null
         },
         {
           "end": 86,
@@ -33,8 +54,8 @@
         },
         {
           "end": 127,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         }
       ],
       "discardCues": [
@@ -68,9 +89,17 @@
           "scene": "school:corridor"
         },
         {
-          "end": 194,
+          "end": 127,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ],
       "cueMap": [
@@ -97,9 +126,23 @@
           "speaker": null
         },
         {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
           "end": 186,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         }
       ],
       "cueMap": [
@@ -132,16 +175,30 @@
           "end": 115,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
-          "end": 183,
+          "end": 148,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:classroom",
           "enter": [
             "context_peer"
           ]
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         }
       ],
       "cueMap": [
@@ -179,7 +236,10 @@
           "end": 186,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         }
       ],
       "cueMap": [

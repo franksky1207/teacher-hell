@@ -4,7 +4,7 @@
   "sourceSha256": "926c9e251dab165e8692664b471069ec646e5067103808c6fe5413badb35beaa",
   "evidenceSha256": "364fff3d4fef8887c97d4c55d1407d9dbcbb62ca58dc7027dce4eb9b626790d1",
   "reviewedBy": "Dot（B56 橫向語意補修設計）",
-  "reason": "正式校安 staff_a 槽位漏辨；保留原話無替身，按原班、東側樓梯口、課務與教室分段。",
+  "reason": "常駐校安職員沿用原合法數值槽 staff_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。改道現場與辦公室不混；後排學生話不冒作校安。",
   "operations": [
     {
       "type": "repage",
@@ -13,15 +13,41 @@
       "to": 7,
       "parts": [
         {
-          "end": 56,
+          "end": 24,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 36,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 62,
           "presentation": "dialogue",
           "speaker": "teacher"
+        },
+        {
+          "end": 70,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 82,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 130,
@@ -49,7 +75,10 @@
           "end": 25,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:stairwell"
+          "scene": "school:stairwell",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 78,
@@ -60,12 +89,21 @@
         {
           "end": 143,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 164,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 195,
@@ -124,17 +162,34 @@
           "scene": "school:administration",
           "enter": [
             "context_office"
+          ],
+          "exit": [
+            "staff_a"
           ]
+        },
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null
         },
         {
           "end": 121,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 154,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 185,
@@ -175,6 +230,9 @@
           "scene": "school:classroom",
           "enter": [
             "context_row"
+          ],
+          "exit": [
+            "staff_a"
           ]
         },
         {

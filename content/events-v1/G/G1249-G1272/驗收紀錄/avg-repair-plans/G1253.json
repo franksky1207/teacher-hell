@@ -4,7 +4,7 @@
   "sourceSha256": "b7e94df8586587f4cbfec2c8807bfbb358619cb02d485ad703c193ddf64fb616",
   "evidenceSha256": "738cb84d877fdf1abe570b952497171313d528ce5bd73166a394825ab91321bb",
   "reviewedBy": "Dot（B53 橫向語意補修設計）",
-  "reason": "關懷股長正式 student_a 漏辨，開場及四結果逐字旁白、不以組員代演；組內外及成人的在場另分。",
+  "reason": "關懷股長正式 student_a 漏辨，開場及四結果逐字旁白、不以組員代演；組內外及成人的在場另分。；正式槽位辨識修正：股長在走廊親自求助與詢問，不用旁人假代；R2 同框有兩位組員時保留較清楚的角色配置。",
   "operations": [
     {
       "type": "repage",
@@ -13,10 +13,28 @@
       "to": 8,
       "parts": [
         {
-          "end": 62,
+          "end": 13,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 28,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 62,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 73,
@@ -25,8 +43,8 @@
         },
         {
           "end": 98,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 124,
@@ -37,12 +55,17 @@
           ]
         },
         {
-          "end": 154,
+          "end": 134,
           "presentation": "narration",
           "speaker": null,
           "exit": [
             "context_peer"
           ]
+        },
+        {
+          "end": 154,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         }
       ],
       "discardCues": [
@@ -114,13 +137,18 @@
       "to": 5,
       "parts": [
         {
-          "end": 66,
+          "end": 53,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:corridor",
           "enter": [
             "context_teacher"
           ]
+        },
+        {
+          "end": 66,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 90,
@@ -145,6 +173,9 @@
           "speaker": null,
           "enter": [
             "context_child"
+          ],
+          "exit": [
+            "student_a"
           ]
         }
       ],
@@ -217,10 +248,20 @@
       "to": 5,
       "parts": [
         {
-          "end": 80,
+          "end": 25,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:corridor"
+        },
+        {
+          "end": 39,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null
         },
         {
           "end": 161,

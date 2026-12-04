@@ -4,7 +4,7 @@
   "sourceSha256": "c6c235f35de5d0e268b459774431130207a3f0d58ac05dde5a6f99d4e62feefa",
   "evidenceSha256": "ba0152e5a74bede9e442fa5857680f302d83394c3f45fbbac3a9b7d6a67e2caf",
   "reviewedBy": "Dot（B58 橫向語意補修設計）",
-  "reason": "校安原身分明確卻無辨型；核定導護、匿名問條、自願錯峰彼此獨立。 開場與 R1–R4：常駐校安職員正式槽位 staff_a 已知，現行辨型缺口以原句旁白保留，不造替身；正式畫面應恢復本人話者及立繪。；獨立覆核：R1 鐘響後分兩批為實際校門路線，R4 在班上發問條後才找校安；保留正式漏辨職員。",
+  "reason": "常駐校安職員沿用原合法數值槽 staff_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。發匿名問條階段不讓校安在教室場景等候；實際協作非提前全班放學。",
   "operations": [
     {
       "type": "repage",
@@ -22,14 +22,20 @@
       "parts": [
         {
           "end": 15,
-          "presentation": "narration",
-          "speaker": null,
-          "scene": "school:teachers-office"
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 23,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 44,
@@ -43,8 +49,8 @@
         },
         {
           "end": 83,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 116,
@@ -68,12 +74,21 @@
           "end": 73,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 124,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 139,
@@ -84,7 +99,10 @@
         {
           "end": 188,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -95,7 +113,7 @@
       "cueMap": [
         null,
         2,
-        3
+        5
       ],
       "from": 1,
       "parts": [
@@ -103,7 +121,26 @@
           "end": 57,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 103,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 128,
@@ -131,7 +168,26 @@
           "end": 103,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 150,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 193,
@@ -155,7 +211,10 @@
           "end": 62,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 117,
@@ -166,7 +225,13 @@
           "end": 181,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         }
       ]
     }

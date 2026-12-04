@@ -4,7 +4,7 @@
   "sourceSha256": "1b2067d05b91d5d85626313998fe96fd4553b19034213c7b3d14e35de326912d",
   "evidenceSha256": "b78260516b2f3dc6024af077fd7bb4f149ad8d2257527bee35a2608e139efcfb",
   "reviewedBy": "Dot（B56 橫向語意補修設計）",
-  "reason": "正式校安 staff_a 不改別名，保真正在通話與核准後地面巡視。",
+  "reason": "常駐校安職員沿用原合法數值槽 staff_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。站牌遠端通話無在場剪影，僅同在值班室桌旁的第二結果啟用；不把校門接駁變同場。",
   "operations": [
     {
       "type": "repage",
@@ -14,14 +14,19 @@
       "parts": [
         {
           "end": 15,
-          "presentation": "narration",
+          "presentation": "phone",
           "speaker": null,
           "scene": "school:gate"
         },
         {
+          "end": 30,
+          "presentation": "phone",
+          "speaker": "staff_a"
+        },
+        {
           "end": 42,
           "presentation": "phone",
-          "speaker": null
+          "speaker": "staff_a"
         },
         {
           "end": 58,
@@ -29,13 +34,18 @@
           "speaker": "teacher"
         },
         {
+          "end": 71,
+          "presentation": "phone",
+          "speaker": "staff_a"
+        },
+        {
           "end": 84,
           "presentation": "phone",
-          "speaker": null
+          "speaker": "staff_a"
         },
         {
           "end": 126,
-          "presentation": "narration",
+          "presentation": "phone",
           "speaker": null
         }
       ],
@@ -58,9 +68,14 @@
       "parts": [
         {
           "end": 48,
-          "presentation": "narration",
+          "presentation": "phone",
           "speaker": null,
           "scene": "school:gate"
+        },
+        {
+          "end": 79,
+          "presentation": "phone",
+          "speaker": null
         },
         {
           "end": 125,
@@ -99,14 +114,28 @@
           "scene": "school:administration"
         },
         {
-          "end": 150,
+          "end": 129,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 150,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 183,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ],
       "cueMap": [

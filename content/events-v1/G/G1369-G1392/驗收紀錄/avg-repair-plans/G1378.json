@@ -4,7 +4,7 @@
   "sourceSha256": "1cc434008f25ed931dca926378e4c0e952152dd95ebb259ac9b097fbf45a49f0",
   "evidenceSha256": "0f9d2f8ccfea158f262de176caf275af00db5bd0edbc47a58c048f1756da114a",
   "reviewedBy": "Dot（B58 橫向語意補修設計）",
-  "reason": "合法備援與示範身分分開；常駐資訊職員顯示缺口不造替身，教師自己說出的話仍可演。 開場與 R1–R4：常駐資訊職員正式槽位 staff_a 已知，現行辨型缺口以原句旁白保留，不造替身；正式畫面應恢復本人話者及立繪。",
+  "reason": "常駐資訊職員沿用原合法數值槽 staff_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。備援及紀錄不改；教師仍用自己的話者。",
   "operations": [
     {
       "type": "repage",
@@ -24,12 +24,18 @@
           "end": 31,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 54,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 71,
@@ -38,8 +44,8 @@
         },
         {
           "end": 80,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 88,
@@ -60,7 +66,7 @@
       "cueMap": [
         null,
         2,
-        3
+        5
       ],
       "from": 1,
       "parts": [
@@ -71,14 +77,37 @@
           "scene": "school:teachers-office"
         },
         {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 70,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
           "end": 109,
           "presentation": "narration",
           "speaker": null
         },
         {
-          "end": 194,
+          "end": 147,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -127,7 +156,7 @@
       "to": 2,
       "cueMap": [
         null,
-        4
+        6
       ],
       "from": 1,
       "parts": [
@@ -141,6 +170,16 @@
           "end": 66,
           "presentation": "dialogue",
           "speaker": "teacher"
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 143,
@@ -160,7 +199,7 @@
       "to": 2,
       "cueMap": [
         null,
-        4
+        6
       ],
       "from": 1,
       "parts": [
@@ -176,6 +215,16 @@
           "speaker": "teacher"
         },
         {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 104,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
           "end": 126,
           "presentation": "narration",
           "speaker": null
@@ -183,7 +232,10 @@
         {
           "end": 187,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     }

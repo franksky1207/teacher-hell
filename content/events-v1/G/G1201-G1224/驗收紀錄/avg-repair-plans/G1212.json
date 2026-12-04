@@ -4,7 +4,7 @@
   "sourceSha256": "0a8def551386334728cbfd03546a4a2afc4888fb3c3f7841701d2bd7ad11c570",
   "evidenceSha256": "96d4e66edb71c39e4d0f9dad1bfacab03f55a5adb8f4eeee0f12b843a27379ff",
   "reviewedBy": "Dot（B51 橫向語意補修設計）",
-  "reason": "合法 student_a 副班長辨型缺口（開場及 R1–R4），保留原句旁白；邀約不是第三成人已到班。",
+  "reason": "副班長自行質疑，邀約與第三成人實際到班分開。依第3區恢復正式 student_a；明確原話才加說話者，不使用替身。",
   "operations": [
     {
       "type": "repage",
@@ -21,15 +21,23 @@
       "from": 1,
       "parts": [
         {
-          "end": 42,
+          "end": 11,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:classroom"
         },
         {
-          "end": 69,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "end": 42,
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 69,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 99,
@@ -37,9 +45,14 @@
           "speaker": "teacher"
         },
         {
-          "end": 156,
+          "end": 119,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "end": 156
         }
       ]
     },
@@ -61,14 +74,29 @@
           "presentation": "narration",
           "speaker": null,
           "scene": "school:teachers-office",
-          "exit": [],
+          "exit": [
+            "student_a"
+          ],
           "enter": []
         },
         {
-          "end": 191,
+          "end": 69,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 82
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 191
         }
       ]
     },
@@ -89,14 +117,29 @@
           "presentation": "narration",
           "speaker": null,
           "scene": "school:teachers-office",
-          "exit": [],
+          "exit": [
+            "student_a"
+          ],
           "enter": []
         },
         {
-          "end": 189,
+          "end": 62,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 78
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 189
         }
       ]
     },

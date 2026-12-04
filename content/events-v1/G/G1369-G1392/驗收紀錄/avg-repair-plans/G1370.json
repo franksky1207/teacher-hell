@@ -4,7 +4,7 @@
   "sourceSha256": "b710b652615c0c5cf1d15737e0835d77872a8b5251a378ca8de33813eafcbbb5",
   "evidenceSha256": "12fad8890b829928bb33017c31e8f2ceab662b388c01e05caa43e9b9b3ef5ecc",
   "reviewedBy": "Dot（B58 橫向語意補修設計）",
-  "reason": "家中印務不是正式核准；現任自願編輯槽位確定但引擎未辨型，保留原句不造替身。 開場與 R1–R4：本班在籍自願編輯正式槽位 student_a 已知，現行辨型缺口以原句旁白保留，不造替身；正式畫面應恢復本人話者及立繪。",
+  "reason": "本班在籍自願編輯沿用原合法數值槽 student_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。同學稿件仍未獲授權；不是替家庭彩印背書。",
   "operations": [
     {
       "type": "repage",
@@ -25,17 +25,23 @@
           "end": 24,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
         },
         {
           "end": 36,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 51,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 69,
@@ -44,8 +50,8 @@
         },
         {
           "end": 86,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 100,
@@ -82,9 +88,23 @@
           "speaker": null
         },
         {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
           "end": 157,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
         }
       ]
     },
@@ -146,6 +166,16 @@
           "speaker": null
         },
         {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
           "end": 181,
           "presentation": "narration",
           "speaker": null
@@ -181,9 +211,17 @@
           "speaker": null
         },
         {
-          "end": 162,
+          "end": 153,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
         }
       ]
     }

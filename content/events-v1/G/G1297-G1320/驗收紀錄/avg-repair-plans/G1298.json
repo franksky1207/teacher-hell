@@ -4,7 +4,7 @@
   "sourceSha256": "5a22a34f91853c1b6f5ac67bc2887e1fcc1e9b7842bd06d570ce31ded9834285",
   "evidenceSha256": "b95c6b4263a041a2b9b6d7d7a668288b7024044c5f88c993b015ae9c852d1458",
   "reviewedBy": "Dot（B55 橫向語意補修設計）",
-  "reason": "校內總務設備維護職員 staff_a 開場與 R1–R4 辨型缺口，只保留精確原話旁白不替身；公告、跨棟飲水與班群謠言分開。",
+  "reason": "總務設備維護職員沿用原合法數值槽 staff_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。總務留在正式公告之外；隔天、跨棟與班群照原演出，班群未知作者不指派職員。",
   "operations": [
     {
       "type": "repage",
@@ -26,12 +26,23 @@
           "end": 24,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 39,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 54,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 63,
@@ -39,9 +50,14 @@
           "speaker": "teacher"
         },
         {
+          "end": 69,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
           "end": 98,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 146,
@@ -74,7 +90,10 @@
           "end": 129,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 187,
@@ -101,20 +120,31 @@
           "presentation": "narration",
           "speaker": null,
           "scene": "school:stairwell",
-          "exit": [],
+          "exit": [
+            "staff_a"
+          ],
           "enter": []
         },
         {
           "end": 91,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 116,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 190,
@@ -146,7 +176,10 @@
         {
           "end": 90,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 144,
@@ -185,7 +218,10 @@
           "end": 78,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 113,
@@ -200,7 +236,13 @@
         {
           "end": 198,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         }
       ]
     }

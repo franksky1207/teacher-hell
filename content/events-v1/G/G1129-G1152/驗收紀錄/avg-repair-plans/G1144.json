@@ -4,7 +4,7 @@
   "sourceSha256": "44bd23e3f60983d95abd9f1932b83af5922f490a1853f2aba5a5a7fb38196f29",
   "evidenceSha256": "1e34044d6a54d97667d382bd1c391a60dd5bca8b02b67e54d4e24e6454e087a5",
   "reviewedBy": "Dot（B48 橫向語意補修設計）",
-  "reason": "總務股長 numeric 槽位暫無法編譯，原話保持旁白；模擬紙片、正式返還及生活支持各自獨立。",
+  "reason": "模擬紙片、正式返還及支持資源分開。依第3區恢復正式 student_a；明確原話才加說話者，不使用替身。",
   "operations": [
     {
       "type": "repage",
@@ -23,9 +23,12 @@
       "parts": [
         {
           "end": 19,
-          "presentation": "narration",
-          "speaker": null,
-          "scene": "school:teachers-office"
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ]
         },
         {
           "end": 49,
@@ -39,8 +42,8 @@
         },
         {
           "end": 106,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 130,
@@ -73,9 +76,14 @@
           "scene": "school:teachers-office"
         },
         {
-          "end": 64,
+          "end": 50,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 64
         },
         {
           "end": 97,
@@ -90,7 +98,10 @@
         {
           "end": 165,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
         },
         {
           "end": 194,
@@ -119,9 +130,14 @@
           "scene": "school:teachers-office"
         },
         {
-          "end": 46,
+          "end": 35,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 46
         },
         {
           "end": 64,
@@ -134,9 +150,19 @@
           "speaker": null
         },
         {
-          "end": 132,
+          "end": 111,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 122
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 132
         },
         {
           "end": 160,
@@ -166,12 +192,23 @@
           "end": 38,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
         },
         {
-          "end": 65,
+          "end": 53,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 65
         },
         {
           "end": 105,
@@ -191,7 +228,10 @@
         {
           "end": 197,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
         }
       ]
     },
@@ -216,9 +256,14 @@
           "scene": "school:teachers-office"
         },
         {
-          "end": 58,
+          "end": 41,
           "presentation": "narration",
           "speaker": null
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 58
         },
         {
           "end": 84,
@@ -243,7 +288,10 @@
         {
           "end": 198,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
         }
       ]
     }

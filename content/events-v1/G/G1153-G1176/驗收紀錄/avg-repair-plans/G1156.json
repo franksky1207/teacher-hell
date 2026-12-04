@@ -4,7 +4,7 @@
   "sourceSha256": "8d819daa0f5a1d1ce08abf4b7d67669999aeb6239774b1bd374ec96aeb0b3157",
   "evidenceSha256": "b50fc655d76429f34dd9563f750888550c8a82d7a138e816431f1ed0c1f7f3c3",
   "reviewedBy": "Dot（B49 橫向語意補修設計）",
-  "reason": "風紀股長身份已知、但角色解析未讀取第3區本班風紀股長，開場與R1–R4的本人話保旁白且不造替身；熟友與另名同學為情境。",
+  "reason": "風紀股長、熟友與新同學分開。依第3區恢復正式 student_a；明確原話才加說話者，不使用替身。",
   "operations": [
     {
       "type": "repage",
@@ -13,15 +13,23 @@
       "to": 8,
       "parts": [
         {
-          "end": 78,
+          "end": 17,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "end": 78
         },
         {
           "end": 101,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 116,
@@ -66,7 +74,7 @@
           ]
         },
         {
-          "end": 116,
+          "end": 79,
           "presentation": "narration",
           "speaker": null,
           "exit": [
@@ -74,9 +82,22 @@
           ]
         },
         {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 95
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 116
+        },
+        {
           "end": 196,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
         }
       ],
       "cueMap": [
@@ -100,12 +121,17 @@
           "scene": "school:classroom"
         },
         {
-          "end": 100,
+          "end": 90,
           "presentation": "narration",
           "speaker": null,
           "enter": [
             "context_read"
           ]
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 100
         },
         {
           "end": 153,
@@ -156,12 +182,22 @@
           "speaker": null
         },
         {
-          "end": 126,
+          "end": 83,
           "presentation": "narration",
           "speaker": null,
           "exit": [
             "context_asks"
           ]
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 99
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 126
         },
         {
           "end": 183,

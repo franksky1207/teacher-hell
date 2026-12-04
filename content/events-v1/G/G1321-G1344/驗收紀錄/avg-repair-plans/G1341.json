@@ -4,7 +4,7 @@
   "sourceSha256": "ab13f8a2ebc04a04c653ff65387b48c8ebc8d301517c3aa383d23a809090d456",
   "evidenceSha256": "187fa7dc849e46b5481b8003c4efdaad6cf71f7b0bdb9599d9e98aba3774e66c",
   "reviewedBy": "Dot（B56 橫向語意補修設計）",
-  "reason": "正式衛生股長 student_a 漏辨維持逐字原話旁白，班會副手不替代；拆跨日及辦公室。",
+  "reason": "本班現任衛生股長沿用原合法數值槽 student_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。同班副手另有本人，流程引文不是股長新臺詞。",
   "operations": [
     {
       "type": "repage",
@@ -13,15 +13,31 @@
       "to": 5,
       "parts": [
         {
-          "end": 49,
+          "end": 21,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 49,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 75,
           "presentation": "dialogue",
           "speaker": "teacher"
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 122,
@@ -64,12 +80,22 @@
           ]
         },
         {
-          "end": 186,
+          "end": 118,
           "presentation": "narration",
           "speaker": null,
           "exit": [
             "context_sign"
           ]
+        },
+        {
+          "end": 136,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
         }
       ],
       "cueMap": [
@@ -90,6 +116,16 @@
           "presentation": "narration",
           "speaker": null,
           "scene": "school:classroom"
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 131,
@@ -116,10 +152,15 @@
       "to": 2,
       "parts": [
         {
-          "end": 59,
+          "end": 36,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:teachers-office"
+        },
+        {
+          "end": 59,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 101,
@@ -154,10 +195,15 @@
       "to": 3,
       "parts": [
         {
-          "end": 50,
+          "end": 30,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:teachers-office"
+        },
+        {
+          "end": 50,
+          "presentation": "dialogue",
+          "speaker": "student_a"
         },
         {
           "end": 103,

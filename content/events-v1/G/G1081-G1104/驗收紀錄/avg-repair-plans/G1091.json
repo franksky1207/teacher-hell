@@ -4,7 +4,7 @@
   "sourceSha256": "0883d4d2fbc626a86ff6cb3940fb16781c566b988ef1be4ca73a80762550f491",
   "evidenceSha256": "8e6be3c2391fb06ee53b9df957371abf718bb620dff4d5b81f07d216d4a24dbd",
   "reviewedBy": "Dot（B46 橫向語意補修設計）",
-  "reason": "拿遙控器的科任與封插座技工不是同人；課後訊息只轉述，搬工具與合法借用不等於拆封。 §3 總務技工是 staff_a；預演未辨識該槽，保留原文旁白且不以情境替身代替。",
+  "reason": "拿遙控器的科任與封插座技工不是同人；課後訊息只轉述，搬工具與合法借用不等於拆封。 §3 總務技工是 staff_a；預演未辨識該槽，保留原文旁白且不以情境替身代替。 原正式角色恢復沿用既有剪影；實際遠端或轉述不當場演出。",
   "operations": [
     {
       "type": "repage",
@@ -45,16 +45,19 @@
         },
         {
           "end": 66,
-          "presentation": "narration",
-          "speaker": null,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
           "exit": [
             "context_peer"
+          ],
+          "enter": [
+            "staff_a"
           ]
         },
         {
           "end": 77,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 100,
@@ -68,8 +71,8 @@
         },
         {
           "end": 136,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 150,
@@ -111,7 +114,10 @@
         {
           "end": 118,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 156,
@@ -199,6 +205,9 @@
           "scene": "school:classroom",
           "enter": [
             "context_peer"
+          ],
+          "exit": [
+            "staff_a"
           ]
         },
         {
@@ -222,12 +231,18 @@
           "speaker": null,
           "exit": [
             "context_peer"
+          ],
+          "enter": [
+            "staff_a"
           ]
         },
         {
           "end": 211,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -251,6 +266,9 @@
           "scene": "school:administration",
           "enter": [
             "context_staff"
+          ],
+          "exit": [
+            "staff_a"
           ]
         },
         {
@@ -264,13 +282,19 @@
           "speaker": null,
           "exit": [
             "context_staff"
+          ],
+          "enter": [
+            "staff_a"
           ]
         },
         {
           "end": 148,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 176,

@@ -4,7 +4,7 @@
   "sourceSha256": "21fcbd1c210133533d385697aaf65d74d0ed32ae63235bc02712264b18b430b8",
   "evidenceSha256": "4f01a5a9d955bc2026372c92775fd24ae2bb9a1719a06e65fa4c4081062c650d",
   "reviewedBy": "Dot（B56 橫向語意補修設計）",
-  "reason": "正式資訊 staff_a 槽位漏辨保留原話；來電家長不入場，授權測試與主管報備分開。",
+  "reason": "常駐資訊職員沿用原合法數值槽 staff_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。家長測試、行政申請和資訊同仁回應分開，不讓遠端家長入鏡。",
   "operations": [
     {
       "type": "repage",
@@ -16,12 +16,33 @@
           "end": 26,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 46,
           "presentation": "phone",
           "speaker": "context_line"
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 88,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 100,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 122,
@@ -51,6 +72,9 @@
           "scene": "school:teachers-office",
           "enter": [
             "context_test"
+          ],
+          "exit": [
+            "staff_a"
           ]
         },
         {
@@ -59,7 +83,13 @@
           "speaker": null,
           "exit": [
             "context_test"
-          ]
+          ],
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 181,
@@ -83,7 +113,10 @@
           "end": 73,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 108,
@@ -93,7 +126,13 @@
         {
           "end": 181,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         }
       ],
       "cueMap": [
@@ -111,12 +150,21 @@
           "end": 69,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 129,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 184,
@@ -140,7 +188,10 @@
           "end": 13,
           "presentation": "phone",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 76,
@@ -150,7 +201,13 @@
         {
           "end": 145,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 170,

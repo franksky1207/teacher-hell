@@ -4,7 +4,7 @@
   "sourceSha256": "85f5e8498a9fd2f9a1121adc610dd206adc0f24798df4214d6d682742a2a49fe",
   "evidenceSha256": "9569ecd7a0cc0ca4c0876e971456aa57aa0baed10935137033a0ed6fd5ab3d09",
   "reviewedBy": "Dot（B51 橫向語意補修設計）",
-  "reason": "合法 student_a 總務股長未辨型（開場與 R1–R4）；以原句旁白、不把其他學生套入，正式暫支與徵收追認分開。",
+  "reason": "總務股長財務責任、暫支與徵收追認分開。依第3區恢復正式 student_a；明確原話才加說話者，不使用替身。",
   "operations": [
     {
       "type": "repage",
@@ -28,8 +28,11 @@
         },
         {
           "end": 71,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "enter": [
+            "student_a"
+          ]
         },
         {
           "end": 110,
@@ -37,9 +40,14 @@
           "speaker": "teacher"
         },
         {
-          "end": 163,
+          "end": 127,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "end": 163
         }
       ]
     },
@@ -107,18 +115,28 @@
       "cueMap": [
         1,
         1,
-        2,
-        2
+        4,
+        4
       ],
       "from": 1,
       "parts": [
         {
-          "end": 134,
+          "end": 90,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:classroom",
           "exit": [],
           "enter": []
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "end": 99
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 134
         },
         {
           "end": 195,

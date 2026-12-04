@@ -4,7 +4,7 @@
   "sourceSha256": "0abe97e60e423da17a85da57022f0fe211769f61046ec213ea430fb3b3fbe5f6",
   "evidenceSha256": "9a44b0bb91a919eeec492ae988537fe1ea3511d9fb9477a3d805d6dff5b33a77",
   "reviewedBy": "Dot（B54 橫向語意補修設計）",
-  "reason": "前門雨具尚未設置；穿堂、教室意見、辦公室回饋及放學空走廊分開。 開場與 R1–R4：常駐校安職員的數值槽位 staff_a 已知，現有預演不識別職稱；原詞保留旁白、不造替身，正式畫面待恢復話者／立繪。",
+  "reason": "前門雨具尚未設置；穿堂、教室意見、辦公室回饋及放學空走廊分開。 開場與 R1–R4：常駐校安職員的數值槽位 staff_a 已知，現有預演不識別職稱；原詞保留旁白、不造替身，正式畫面待恢復話者／立繪。；正式槽位辨識修正：校安在前門協調、實地重排及鋪墊時在場；隔至午休、散場不繼續留置。",
   "operations": [
     {
       "type": "repage",
@@ -24,7 +24,10 @@
           "end": 27,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:corridor"
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ]
         },
         {
           "end": 50,
@@ -33,8 +36,8 @@
         },
         {
           "end": 79,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 107,
@@ -43,8 +46,8 @@
         },
         {
           "end": 125,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 154,
@@ -103,7 +106,10 @@
           "end": 49,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 84,
@@ -114,7 +120,10 @@
           "end": 157,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office"
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -150,7 +159,10 @@
         {
           "end": 175,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     },
@@ -179,7 +191,10 @@
         {
           "end": 161,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
         }
       ]
     }

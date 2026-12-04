@@ -4,7 +4,7 @@
   "sourceSha256": "b7f4b20301cf96b388799ce002d60537b2005834f92c0084911aa976e231b8f4",
   "evidenceSha256": "3d63c8c67728e69eb9e9318a8bea2c50d91b527db295f646f218a421c124bc1b",
   "reviewedBy": "Dot（B59 橫向語意補修設計）",
-  "reason": "常駐場地調度職員 staff_a 開場及 R1–R4 未辨型，保留原句不套角；原核准、黑板口頭練習與實際展示分開。；獨立覆核：R3 在班上練習，組員拿隨身碟指出問題；正式場地職員仍不冒用別名。",
+  "reason": "常駐場地調度職員沿用原合法數值槽 staff_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。職員本人和學生、主管是不同人，未說完及事後收件照原時序。",
   "operations": [
     {
       "type": "repage",
@@ -24,17 +24,33 @@
           "end": 27,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:administration"
+          "scene": "school:administration",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 34,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 50,
-          "presentation": "narration",
-          "speaker": null
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 80,
           "presentation": "dialogue",
           "speaker": "teacher"
+        },
+        {
+          "end": 94,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
         },
         {
           "end": 115,
@@ -51,9 +67,9 @@
         1,
         1,
         2,
-        3,
         4,
-        5
+        5,
+        6
       ],
       "from": 1,
       "parts": [
@@ -66,15 +82,32 @@
           "enter": []
         },
         {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
           "end": 135,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         },
         {
           "end": 156,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 189,
@@ -96,13 +129,13 @@
       "cueMap": [
         1,
         1,
-        2,
-        3
+        4,
+        5
       ],
       "from": 1,
       "parts": [
         {
-          "end": 118,
+          "end": 27,
           "presentation": "narration",
           "speaker": null,
           "scene": "school:administration",
@@ -110,10 +143,23 @@
           "enter": []
         },
         {
+          "end": 39,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
           "end": 146,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 231,
@@ -142,7 +188,9 @@
           "presentation": "narration",
           "speaker": null,
           "scene": "school:classroom",
-          "exit": [],
+          "exit": [
+            "staff_a"
+          ],
           "enter": []
         },
         {
@@ -157,7 +205,13 @@
         {
           "end": 227,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
         }
       ]
     },
@@ -195,7 +249,10 @@
           "end": 169,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
         },
         {
           "end": 179,

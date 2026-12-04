@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0799",
+  "sourceSha256": "13bd2437df216c06729af3dab48154d1038e87f900689fbe8274757ef55eb45d",
+  "evidenceSha256": "5dba1c6e66c38f0e8efa145f91c4a7c3f801bd77705b279382aaf9812c75368c",
+  "reviewedBy": "Dot（B34 橫向語意補修設計）",
+  "reason": "零分兩問原話不等於可登錄；R1家庭陪伴為回家後另段，R3笑在草稿旁、離開後焦點回導師。；獨立覆核：R1切開校內申請、回家與父母實際同席，以及導師總結，不讓家庭陪伴留在空台。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 35,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "context_parent"
+          ]
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_parent",
+            "student_a"
+          ],
+          "scene": "school:classroom"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 7,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 55,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 53,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_parent": {
+      "kind": "guardian",
+      "label": "父母",
+      "source": {
+        "section": "R1",
+        "text": "父母照舊陪他吃水果"
+      }
+    }
+  }
+}

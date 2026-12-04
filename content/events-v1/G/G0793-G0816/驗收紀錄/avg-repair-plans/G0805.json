@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0805",
+  "sourceSha256": "32a5005ef8a79d178f82adfc14499fc36a8ae6c9755280b3212bcd8f008fb683",
+  "evidenceSha256": "d8a10bd79932884a3b2a14a3405199ae5f74ed13ba443c507531ffe3e95f6f10",
+  "reviewedBy": "Dot（B34 橫向語意補修設計）",
+  "reason": "老闆當面說明與群組近況分開，R1辯解草稿刪掉，R2/R3當面保留店主權利，R4回家不再延續店內立繪。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_owner"
+          ],
+          "pose": {
+            "context_owner": "neutral"
+          }
+        },
+        {
+          "end": 22,
+          "presentation": "dialogue",
+          "speaker": "context_owner"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 7,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_owner"
+          ]
+        },
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_owner"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 52,
+          "presentation": "dialogue",
+          "speaker": "context_owner"
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_owner"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_family"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_owner": {
+      "kind": "guardian",
+      "label": "老闆",
+      "source": {
+        "section": "opening",
+        "text": "老闆把冰箱型錄推來"
+      }
+    },
+    "context_family": {
+      "kind": "guardian",
+      "label": "家人",
+      "source": {
+        "section": "R4",
+        "text": "回家時家人問你今天吃了什麼"
+      }
+    }
+  }
+}

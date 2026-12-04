@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0811",
+  "sourceSha256": "9f4a8cbb60d7b59822263f6d5b8323716052ce7d204d03bcb040629a8cd75c82",
+  "evidenceSha256": "67152f20eb303eefc615362eb4faeb6085ec9ecf7133df3ceccea76a9e1f6358",
+  "reviewedBy": "Dot（B34 橫向語意補修設計）",
+  "reason": "學生主體在教室，外包家長開場及R3回訊不出場、R2電話不出場；R1先私訊後另據文字電話，R4待審不當成交件核可。；獨立覆核：R3對草圖有異議、指出自己配色、選擇不發言的不同學生分焦，直到原文確定同意的組員分享才回到分享者。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 7,
+      "cueMap": [
+        1,
+        2,
+        3,
+        null,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child",
+            "context_peer"
+          ]
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 214,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 8,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ],
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 41,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 50,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 74,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 94,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 9,
+      "cueMap": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        null,
+        10,
+        11
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_color"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_declines"
+          ],
+          "exit": [
+            "context_color"
+          ]
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_declines"
+          ]
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 229,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 242,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 264,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child",
+            "context_peer"
+          ]
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child",
+            "context_peer"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "opening",
+        "text": "精裝海報幾乎遮住孩子整個人"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R3",
+        "text": "有學生說畫得太醜，有人卻指出"
+      }
+    },
+    "context_color": {
+      "kind": "student",
+      "label": "配色",
+      "source": {
+        "section": "R3",
+        "text": "有人卻指出那是自己整晚想配色的結果"
+      }
+    },
+    "context_declines": {
+      "kind": "student",
+      "label": "另一名組員",
+      "source": {
+        "section": "R3",
+        "text": "另一名組員選擇不發言"
+      }
+    }
+  }
+}

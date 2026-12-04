@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0800",
+  "sourceSha256": "b1d34e2f416b3283a5c48913fe67a46369c35d96b296417dfdadeeb6637fe32c",
+  "evidenceSha256": "c3826c36428b5bd6fc11547eb1aeb70e7237ecfd162f257e9082250d4d3d79ab",
+  "reviewedBy": "Dot（B34 橫向語意補修設計）",
+  "reason": "兩句自退位置屬股長，換人與壓軸由同學提出不同要求；同意局部，不假裝已排定、已抽籤。；獨立覆核：R1原承諾組員和抱怨窗邊者、R2詢問留壓軸者各用情境錨點，在現場問答而非由股長一人代演。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 9,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_original"
+          ]
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_original"
+          ],
+          "enter": [
+            "context_window"
+          ]
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_window"
+          ]
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_ask"
+          ]
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_ask"
+          ]
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        3,
+        6,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 59,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_member"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 7,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_member": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R3",
+        "text": "有人說願意換，隨即又問"
+      }
+    },
+    "context_original": {
+      "kind": "student",
+      "label": "組員",
+      "source": {
+        "section": "R1",
+        "text": "有組員又拉住他說"
+      }
+    },
+    "context_window": {
+      "kind": "student",
+      "label": "有人抱怨",
+      "source": {
+        "section": "R1",
+        "text": "有人抱怨不能保證窗邊"
+      }
+    },
+    "context_ask": {
+      "kind": "student",
+      "label": "有人問",
+      "source": {
+        "section": "R2",
+        "text": "有人問能否先把壓軸留給朋友"
+      }
+    }
+  }
+}

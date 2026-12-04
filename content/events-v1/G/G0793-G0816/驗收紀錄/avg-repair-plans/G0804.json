@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0804",
+  "sourceSha256": "7a98455cabd8dad5b463d68de74fb59f46684f7a9b621b4b044da980c4174c9a",
+  "evidenceSha256": "656fbd06ca256da0bcf983d6eb57788983c7e5bdd1ba8d62f98fb9f440ebfaaf",
+  "reviewedBy": "Dot（B34 橫向語意補修設計）",
+  "reason": "同桌朋友有提早走及留下者，R3離店才退出餐桌，手機草稿未送不得作聊天。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_friend"
+          ],
+          "pose": {
+            "context_friend": "neutral"
+          }
+        },
+        {
+          "end": 117,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 7,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_departing"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_departing"
+          ],
+          "enter": [
+            "context_staying"
+          ]
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ],
+          "enter": [
+            "context_confidant"
+          ]
+        },
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "guardian",
+      "label": "老同學",
+      "source": {
+        "section": "opening",
+        "text": "老同學還問"
+      }
+    },
+    "context_departing": {
+      "kind": "guardian",
+      "label": "一位老同學",
+      "source": {
+        "section": "R1",
+        "text": "一位老同學說他還有車要趕"
+      }
+    },
+    "context_staying": {
+      "kind": "guardian",
+      "label": "另一位",
+      "source": {
+        "section": "R1",
+        "text": "另一位留下來問你"
+      }
+    },
+    "context_confidant": {
+      "kind": "guardian",
+      "label": "一位老友",
+      "source": {
+        "section": "R2",
+        "text": "一位老友是否願意留下聽你講幾句近況"
+      }
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1700",
+  "sourceSha256": "521087494612192310bd4b31f9180e0ac7d908512d49b7c472e9ca7f1b4d4a40",
+  "evidenceSha256": "0865e7da29e073c3effec4a61a9067d0c869ed13c14c6355604fba379f93d518",
+  "reviewedBy": "Dot（B71 橫向語意補修設計）",
+  "reason": "寄件點、回家及確認回訊分開，作廢單不當正式紀錄。；獨立覆核：實際印單、看著教師詢問是否寄件的是現場店員，不把朋友遠端轉述捏成原話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 199,
+          "presentation": "dialogue",
+          "speaker": "context_staff"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": []
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 238,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": []
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 249,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 7,
+      "cueMap": [
+        null,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": []
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 245,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": []
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 254,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "店員",
+      "source": {
+        "section": "R1",
+        "text": "我立刻請店員停止刷入寄件條"
+      }
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1681",
+  "sourceSha256": "cc957610722a972e4271e1e807dbd7f666d19de703322ac039afa1aac1c10b67",
+  "evidenceSha256": "c687bbd1c2f2332caaaa54ab8ef46923ced21f007d1b7d96fd9503ac8a0e9db8",
+  "reviewedBy": "Dot（B71 橫向語意補修設計）",
+  "reason": "原晤談室不進入；學長、發起人及安靜替代方案分場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:stairwell"
+        },
+        {
+          "end": 147,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 201,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_other"
+          ],
+          "exit": []
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 225,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        null,
+        1,
+        2,
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 243,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 7,
+      "cueMap": [
+        null,
+        1,
+        null,
+        3,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 232,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_staff"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a",
+            "context_other"
+          ],
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 249,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "學長",
+      "source": {
+        "section": "R3",
+        "text": "學長經過時"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R1",
+        "text": "請練唱的學生安靜散回教室"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "巡堂老師",
+      "source": {
+        "section": "R4",
+        "text": "去找附近巡堂老師"
+      }
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0522",
+  "sourceSha256": "4681eb935afd224795718321072a33b24e227aec6e8af180d735f896aecdcb1d",
+  "evidenceSha256": "f711a1a110dac9bdd92e40cbc1604c0bf82434fecd43691ed2501d7a1bcde6e5",
+  "reviewedBy": "Dot（B22 橫向語意補修設計）",
+  "reason": "原位是合法休息處，兩段當面原話；R1休息與教師工作分拍，R2各自醒及回工作，R3回辦公室才談，R4沒換到另一處。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 17,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:counselling-corner",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 30,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:counselling-corner",
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ],
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 48,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ]
+}

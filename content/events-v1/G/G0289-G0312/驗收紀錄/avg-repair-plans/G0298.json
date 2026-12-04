@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0298",
+  "sourceSha256": "e1d4975d1ddc94227e0082c88b6f09d49100e02275e7e7b1ec4bf05a01910669",
+  "evidenceSha256": "67965d502b03e9a5ea4e810a7f3bae2ee1473f5b3ac227c1309353fe94573517",
+  "reviewedBy": "Dot（B13 橫向語意補修設計）",
+  "reason": "家長兩句原話不代表座位已換；R2觀察整堂期間不掛家長，R3從門邊看才進畫面；R4孩子實際表意可加入。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "dialogue",
+          "speaker": "guardian_a",
+          "scene": "school:classroom",
+          "enter": [
+            "guardian_a"
+          ],
+          "pose": {
+            "guardian_a": "gesture"
+          }
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R4",
+        "text": "孩子知道試坐不是被貼上特別照顧的標籤後"
+      }
+    }
+  }
+}

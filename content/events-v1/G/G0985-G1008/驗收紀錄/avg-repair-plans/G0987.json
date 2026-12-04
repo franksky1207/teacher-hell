@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0987",
+  "sourceSha256": "f3885420c78b736ff2f3ea093952bc140f9b4b9983b7aaa7aa683a80e1ca86db",
+  "evidenceSha256": "3e982f818967a3615a6f21eee0967502622efb67393c8737b1ab67e2543c854a",
+  "reviewedBy": "Dot（B42 橫向語意補修設計）",
+  "reason": "群組更正與未送出的辯解分開；R2是真的送出，R4只用虛構貼文教日期。；獨立覆核：R4從標題猜測、翻找日期到追問上次查證各自聚焦當場學生；群組確實發送與未送草稿仍分清。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 56,
+          "presentation": "chat",
+          "speaker": "context_group_parent"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "chat",
+          "speaker": "context_group_parent"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_title"
+          ]
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_title"
+          ],
+          "enter": [
+            "context_date"
+          ]
+        },
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_date"
+          ],
+          "enter": [
+            "context_laugh"
+          ]
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_laugh"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_group_parent": {
+      "kind": "guardian",
+      "label": "家長",
+      "source": {
+        "section": "opening",
+        "text": "家長群每跳一個問號"
+      }
+    },
+    "context_title": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R4",
+        "text": "有人只看標題便說危險"
+      }
+    },
+    "context_date": {
+      "kind": "student",
+      "label": "旁邊同學",
+      "source": {
+        "section": "R4",
+        "text": "旁邊同學翻到日期欄"
+      }
+    },
+    "context_laugh": {
+      "kind": "student",
+      "label": "有學生",
+      "source": {
+        "section": "R4",
+        "text": "有學生笑說老師上次也沒找"
+      }
+    }
+  }
+}

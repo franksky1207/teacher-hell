@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0986",
+  "sourceSha256": "2e8d836ac9e4e3653a2c9492e6771b01376b38ddb755d61d8584c9ef917695d1",
+  "evidenceSha256": "9854461c3ebf38aeef2ca18d7b4cbba6cf7b3fae986fe1836fdda5c4c768967e",
+  "reviewedBy": "Dot（B42 橫向語意補修設計）",
+  "reason": "學生被保管的手機不是來電者；家長確實通話，R1空堂後文字與R4拒談分開。；獨立覆核：R2回答找導師者與追問未接的孩子分開；R3同事意見與監考提醒分焦，電話家長不留教室。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 82,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 78,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 55,
+          "presentation": "dialogue",
+          "speaker": "context_question",
+          "enter": [
+            "context_question"
+          ],
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_question"
+          ]
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        4,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ],
+          "enter": [
+            "context_second"
+          ]
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_second"
+          ],
+          "enter": [
+            "context_proctor"
+          ]
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_proctor"
+          ]
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 73,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 96,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 124,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "opening",
+        "text": "孩子指著袋子說自己從頭沒碰"
+      }
+    },
+    "context_student": {
+      "kind": "student",
+      "label": "有學生",
+      "source": {
+        "section": "R2",
+        "text": "有學生直接說找導師"
+      }
+    },
+    "context_question": {
+      "kind": "student",
+      "label": "另一個",
+      "source": {
+        "section": "R2",
+        "text": "另一個問："
+      }
+    },
+    "context_peer": {
+      "kind": "staff",
+      "label": "一位同事",
+      "source": {
+        "section": "R3",
+        "text": "一位同事說聲音確實影響考試"
+      }
+    },
+    "context_second": {
+      "kind": "staff",
+      "label": "另一位",
+      "source": {
+        "section": "R3",
+        "text": "另一位問既然手機已交出"
+      }
+    },
+    "context_proctor": {
+      "kind": "staff",
+      "label": "原監考老師",
+      "source": {
+        "section": "R3",
+        "text": "原監考老師提醒你"
+      }
+    }
+  }
+}

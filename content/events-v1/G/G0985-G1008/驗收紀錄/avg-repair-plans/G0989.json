@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0989",
+  "sourceSha256": "469f5066e2d974be6c3d76cc77fc54008fe810719e263f97929087c050334a47",
+  "evidenceSha256": "7a994b0375d41e3c8e91b24f1ecb6c2812c28f60e382eb66d7464b8fdc13fd29",
+  "reviewedBy": "Dot（B42 橫向語意補修設計）",
+  "reason": "股長症狀、實際換座及成人清潔進度只按原文，保留未形成病因的狀態。；獨立覆核：R1換座涉及的同學及R4問清洗時點者入鏡，股長不代替旁人表態。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 67,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 144,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_seat"
+          ]
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_seat"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 7,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 81,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_asks"
+          ]
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_asks"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_seat": {
+      "kind": "student",
+      "label": "另一位同學",
+      "source": {
+        "section": "R1",
+        "text": "還提醒另一位同學別為了讓位"
+      }
+    },
+    "context_asks": {
+      "kind": "student",
+      "label": "旁邊同學",
+      "source": {
+        "section": "R4",
+        "text": "旁邊同學問你坐一次就能催到清洗嗎"
+      }
+    }
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1006",
+  "sourceSha256": "f673e6f0b6838dbf95a9ba28756ce169a387579e38e8f0a8f6efcdee0dfa0d5a",
+  "evidenceSha256": "7da91b1628dd0f1e211b7c99d205af13b18535a43f92120122e5b1986f9d59f5",
+  "reviewedBy": "Dot（B42 橫向語意補修設計）",
+  "reason": "班長不是班級所有人；匿名志願不是表單公開或保障，R2學生留座，抽籤不公開必要個案。；獨立覆核：R1填表、R2先前承諾及R3中間座位的不同現場提問分焦，不由班長代答或洩漏個別需求。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_lead"
+          ]
+        },
+        {
+          "end": 78,
+          "presentation": "dialogue",
+          "speaker": "context_lead"
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "dialogue",
+          "speaker": "context_lead"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_asks"
+          ]
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_asks"
+          ]
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_calls"
+          ]
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_calls"
+          ]
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_draw"
+          ]
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_draw"
+          ]
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_lead": {
+      "kind": "student",
+      "label": "班長",
+      "source": {
+        "section": "opening",
+        "text": "班長把四十份志願統計打開"
+      }
+    },
+    "context_asks": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R1",
+        "text": "同學立刻問填表是不是白填"
+      }
+    },
+    "context_calls": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R2",
+        "text": "有人仍喊老師早點說就好"
+      }
+    },
+    "context_draw": {
+      "kind": "student",
+      "label": "抽到中間的同學",
+      "source": {
+        "section": "R3",
+        "text": "抽到中間的同學問為什麼有人不用抽"
+      }
+    }
+  }
+}

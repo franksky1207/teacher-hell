@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0328",
+  "sourceSha256": "c3a71908e9604967198a95c4a531aae0327007e3fceb763c096b453243bf601c",
+  "evidenceSha256": "833cbc7f5c79c23a8cccb09d39f5c82f1763b48c20194127f33e0143e2ea9c84",
+  "reviewedBy": "Dot（B14 橫向語意補修設計）",
+  "reason": "開場媒介未確定，辦公室維持旁白不閃現家長。R1/R4明確通話採遠端，R2家長轉訊與R3另錄語音有各自時點；教師家人只描述，不新增立繪。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 76,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 101,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 110,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0317",
+  "sourceSha256": "9643c26e03d8f7d8547fa03769ea0a51d5e3874bfd4951a5b67dbb08816b1e09",
+  "evidenceSha256": "b861dcdbd5500f246343e05a4c337408833c8ddb9a119dad7c4ecc385531fbce",
+  "reviewedBy": "Dot（B14 橫向語意補修設計）",
+  "reason": "診所同事及櫃檯區分；播放既有聲音用旁白，訊息為遠端同事而非街上重新現身。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "weight-shift"
+          }
+        },
+        {
+          "end": 26,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_desk"
+          ]
+        },
+        {
+          "end": 80,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_desk"
+          ]
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a",
+            "context_desk"
+          ],
+          "scene": "outside:street"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        5,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ],
+          "scene": "outside:street"
+        },
+        {
+          "end": 117,
+          "presentation": "chat",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "chat",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        5,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_desk"
+          ]
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a",
+            "context_desk"
+          ],
+          "scene": "outside:street"
+        },
+        {
+          "end": 165,
+          "presentation": "chat",
+          "speaker": "teacher_a"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_desk": {
+      "kind": "staff",
+      "label": "櫃檯",
+      "source": {
+        "section": "R1",
+        "text": "櫃檯說尚須依預約狀況確認"
+      }
+    }
+  }
+}

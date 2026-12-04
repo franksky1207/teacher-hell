@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0331",
+  "sourceSha256": "3145ebf34a76ac72ed234d96a803b5a5ac7930c5cc0438235835577f00537a03",
+  "evidenceSha256": "e81d15782fad4d572186bea88bce786135498eefbabd462b0d731b8d2bbed7b2",
+  "reviewedBy": "Dot（B14 橫向語意補修設計）",
+  "reason": "兩句原話與前後手續分拍；邀小點心沒有真正移動到咖啡店，移除R3錯景。R4清運者於明示處理時短暫在場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "arms-open"
+          }
+        },
+        {
+          "end": 38,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 223,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        null,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 238,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_collection"
+          ]
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_collection"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_collection": {
+      "kind": "staff",
+      "label": "清運人員",
+      "source": {
+        "section": "R4",
+        "text": "清運人員只按正式程序處理"
+      }
+    }
+  }
+}

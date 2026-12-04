@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1447",
+  "sourceSha256": "0768ba9767a333e544a2e02452c5068178852684cf395f5ee84149275e97b981",
+  "evidenceSha256": "0e34e8c7e7d56b90b2b7c051284e17d0ccbf939cafe938d087ac8fcfa7ccce45",
+  "reviewedBy": "Dot（B61 橫向語意補修設計）",
+  "reason": "開場私訊，R2 真正打電話；R3 家長和孩子坐桌前才進場；不把廣告原句當發話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "chat",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 128,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 281,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 11,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 57,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 215,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 264,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "parent_a",
+            "context_child"
+          ]
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 254,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 290,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 225,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 282,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R3",
+        "text": "孩子低頭翻著桌上的書包帶子"
+      }
+    }
+  }
+}

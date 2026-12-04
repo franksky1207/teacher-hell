@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0355",
+  "sourceSha256": "d51c29bb8ccddc6f3a740ef13f6f5dffe698974e6debcfdacd0a2e113008108d",
+  "evidenceSha256": "cb752d1fa1d17d618316c6261a8d7b5fd733b9a56cc296177f3d6dcbee51963b",
+  "reviewedBy": "Dot（B15 橫向語意補修設計）",
+  "reason": "學生的兩次出勤提問獨立。R2先報到再進班、幾日後核對不是同一早晨；R4合法家長與學生同場，家長離開前的回話保留。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 41,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_parent"
+          ],
+          "pose": {
+            "context_parent": "neutral"
+          }
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_parent": {
+      "kind": "guardian",
+      "label": "家長",
+      "source": {
+        "section": "R4",
+        "text": "你與家長核對實際可預期的通勤安排"
+      }
+    }
+  }
+}

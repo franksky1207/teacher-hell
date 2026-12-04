@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0339",
+  "sourceSha256": "6949c918ad335bc899d6b2a77d3fb7ba0bd9c4a354d27a1154394984eef1a869",
+  "evidenceSha256": "22231e3134904e36394269bb5fbf6996159a5a33306b2a2c9d4dee24f9da41b6",
+  "reviewedBy": "Dot（B15 橫向語意補修設計）",
+  "reason": "原座主人到場才有立繪；R1按另找位置的時點切換焦點至遞吸管的朋友，不合併身份。R2學生的追問保留。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 81,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_seat_owner"
+          ]
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_seat_owner"
+          ],
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        4,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_seat_owner"
+          ]
+        },
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_seat_owner"
+          ]
+        },
+        {
+          "end": 80,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ],
+          "enter": [
+            "context_seat_owner"
+          ]
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_seat_owner"
+          ]
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_seat_owner"
+          ]
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_seat_owner": {
+      "kind": "student",
+      "label": "原座同學",
+      "source": {
+        "section": "R1",
+        "text": "原座同學來了"
+      }
+    },
+    "context_friend": {
+      "kind": "student",
+      "label": "朋友",
+      "source": {
+        "section": "R1",
+        "text": "朋友遞過吸管"
+      }
+    }
+  }
+}

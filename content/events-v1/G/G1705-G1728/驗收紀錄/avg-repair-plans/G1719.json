@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1719",
+  "sourceSha256": "32a8bac4f193945ce025c884c8bb02b64dd209b8477db056be8d0dbdf9c80716",
+  "evidenceSha256": "4d2c48a0e0481c960b93c274f4f10904de1b97b9a65ad7c6d3da48c4887ba3bf",
+  "reviewedBy": "Dot（B72 橫向語意補修設計）",
+  "reason": "我離場後校內課況僅由科任紀錄轉述；書面匿名意見不變台詞。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "subject_teacher"
+          ],
+          "pose": {
+            "subject_teacher": "neutral"
+          }
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "dialogue",
+          "speaker": "subject_teacher"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "subject_teacher"
+          ]
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "subject_teacher"
+          ]
+        },
+        {
+          "end": 234,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 236,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "subject_teacher"
+          ]
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "subject_teacher"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 238,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 251,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R2",
+        "text": "第一個願意說話的同學"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "一名學生",
+      "source": {
+        "section": "R4",
+        "text": "一名學生把小紙條折起來"
+      }
+    }
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1712",
+  "sourceSha256": "5be6ccd28f07abb3533ad6cac0d1baee47c99b19afa885cec513e66d45b3efc8",
+  "evidenceSha256": "fb61b0fe421617489dd3bb8d52a3e78546b07a97039721fa1890e75eb2fb259e",
+  "reviewedBy": "Dot（B72 橫向語意補修設計）",
+  "reason": "場外安全線、音量權責人與晚到同學區分；播歌是環境聲。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 181,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 243,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 241,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field"
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 226,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 245,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 235,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 262,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer",
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "晚到的兩位",
+      "source": {
+        "section": "R1",
+        "text": "晚到的兩位聽見笑聲跑來"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "工作人員",
+      "source": {
+        "section": "R2",
+        "text": "工作人員告訴我們"
+      }
+    }
+  }
+}

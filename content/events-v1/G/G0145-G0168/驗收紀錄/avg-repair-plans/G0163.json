@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0163",
+  "sourceSha256": "e534054569f3cc381f7c31f276797a436ecce43ae6d4d2aecda179dad79803a0",
+  "evidenceSha256": "b4950285a7907ace904c1b72b7798a551b6cb6984d735ffea689b9cc441b4cbf",
+  "reviewedBy": "Dot（B07 橫向語意補修設計）",
+  "reason": "開場真實來電只用電話旁白，掛斷後才到同場說話；家事不補寫，孩子於離開後才從陪等中退出。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a",
+            "context_gate_child"
+          ],
+          "pose": {
+            "guardian_a": "weight-shift"
+          }
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 61,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 81,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_gate_child"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 43,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_gate_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "opening",
+        "text": "孩子抬手拍她的背，拍了兩下，又把手放回書包帶上。"
+      }
+    }
+  }
+}

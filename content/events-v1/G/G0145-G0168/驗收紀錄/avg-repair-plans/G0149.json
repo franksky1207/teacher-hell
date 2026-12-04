@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0149",
+  "sourceSha256": "46b3ab11ed710b882f3ba06f1d4845f7773199ddab293ffb32e0cc8aee69e522",
+  "evidenceSha256": "e2559de07174e8378c099bae8424d09ebad126e0a1a35bb964d966fd9ca25ace",
+  "reviewedBy": "Dot（B07 橫向語意補修設計）",
+  "reason": "區分教室值勤和教師獨自回辦公室休息的時空；健康中心只有紙面管道。值勤老師在R4才現身，原文沒有值勤者逐字回話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 71,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        4,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 12,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 88,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 49,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_duty"
+          ]
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 119,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_duty": {
+      "kind": "staff",
+      "label": "值勤老師",
+      "source": {
+        "section": "R4",
+        "text": "你把時間和方式一起向值勤老師問清楚。"
+      }
+    }
+  }
+}

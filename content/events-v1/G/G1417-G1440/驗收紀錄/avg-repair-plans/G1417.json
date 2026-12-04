@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1417",
+  "sourceSha256": "61792b7738a31d541bd99a5f641bdb292d63b1d09009992c85c475e8f803403d",
+  "evidenceSha256": "186f3f230c6fe2f20493fcb6d44fbf4bd688db5784331631d60dc7654b589854",
+  "reviewedBy": "Dot（B60 橫向語意補修設計）",
+  "reason": "早自習前持續來電；截圖不是校內查證，家長 R4 核准到場才進。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 62,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 122,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 131,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 222,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 305,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 99,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 160,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 215,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 248,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 304,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 150,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 222,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 241,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 306,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 116,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 252,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 270,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 271,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 278,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 321,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R2",
+        "text": "孩子背著沉甸甸的水壺"
+      }
+    }
+  }
+}

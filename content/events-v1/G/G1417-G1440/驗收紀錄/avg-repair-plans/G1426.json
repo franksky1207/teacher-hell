@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1426",
+  "sourceSha256": "8412ee2432aad28f974c0c8c788dcca3e708ffff850c8bef2c24b088f75d8489",
+  "evidenceSha256": "8e43155fe9ed421ffc17677eb7face06bcbbc6a28b806370953e05c45012208e",
+  "reviewedBy": "Dot（B60 橫向語意補修設計）",
+  "reason": "傷腳同學、小老師與熱心提議者不合併；便條只讀，安靜領講義按真動線。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a",
+            "context_injured"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_injured"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_injured"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 116,
+          "presentation": "dialogue",
+          "speaker": "context_injured"
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_injured"
+          ]
+        },
+        {
+          "end": 236,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_injured"
+          ]
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 213,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_injured"
+          ]
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_helper"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_helper",
+            "context_injured"
+          ]
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_injured": {
+      "kind": "student",
+      "label": "受傷同學",
+      "source": {
+        "section": "R1",
+        "text": "正在抄筆記的受傷同學"
+      }
+    },
+    "context_helper": {
+      "kind": "student",
+      "label": "小老師",
+      "source": {
+        "section": "R4",
+        "text": "核對小老師手上的筆記清單"
+      }
+    }
+  }
+}

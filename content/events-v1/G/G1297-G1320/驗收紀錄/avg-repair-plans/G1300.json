@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1300",
+  "sourceSha256": "c878bc7b72e89766c1efc140b21221096c5dbd57ae8717b638019a88a72f12d2",
+  "evidenceSha256": "63c8fc3acc393b53617c01c18f1687ead70f8128ad416536de4273cc72ad612b",
+  "reviewedBy": "Dot（B55 橫向語意補修設計）",
+  "reason": "遠端提案、放學家長來校、子女自願與晚間電話分開；國文老師不替家長站位。 R4 引語後的逗號併回前頁，後段回到教師自己。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 8,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 58,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 79,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 102,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "parent_a"
+          ],
+          "exit": []
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 180,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_chinese"
+          ],
+          "exit": []
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_chinese"
+          ]
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R3",
+        "text": "孩子下課悄悄跟我說"
+      }
+    },
+    "context_chinese": {
+      "kind": "staff",
+      "label": "國文老師",
+      "source": {
+        "section": "R4",
+        "text": "我找了本班國文老師一起在辦公室商量"
+      }
+    }
+  }
+}

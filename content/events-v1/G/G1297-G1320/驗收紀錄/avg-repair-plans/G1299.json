@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1299",
+  "sourceSha256": "8d555a4a336f132d50d0b2e9c88bbd57440340564126e2acb8b8aee5787335da",
+  "evidenceSha256": "1c0d69d1592aa18a27278d11e5e93c910dc2bff84f213cf3ef5871f015ea2627",
+  "reviewedBy": "Dot（B55 橫向語意補修設計）",
+  "reason": "孩子照護、二樓透氣、班上體感與書面規範會議各自處理；不自診。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 117,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:stairwell",
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "parent_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room",
+          "enter": [
+            "context_admin"
+          ],
+          "exit": []
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_admin"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "parent_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R1",
+        "text": "我和孩子一起去二樓樓梯轉角"
+      }
+    },
+    "context_admin": {
+      "kind": "staff",
+      "label": "總務承辦",
+      "source": {
+        "section": "R3",
+        "text": "我約好總務承辦和家長"
+      }
+    }
+  }
+}

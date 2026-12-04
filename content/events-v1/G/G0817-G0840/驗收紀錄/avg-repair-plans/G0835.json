@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0835",
+  "sourceSha256": "8b33f285cdd8613b05577126cc6be8b1c0e9770a15514cda5f7013cfb055d0f0",
+  "evidenceSha256": "4c15f2bba828228d6d855c8b4c180499e1580507313a80812fa260d10f877062",
+  "reviewedBy": "Dot（B35 橫向語意補修設計）",
+  "reason": "科任當日五點離開；晚到學生不代替全班，隔日補問不讓科任留下。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 31,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_question"
+          ],
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "晚到的學生",
+      "source": {
+        "section": "R2",
+        "text": "一名晚到的學生進門問"
+      }
+    },
+    "context_question": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R3",
+        "text": "學生先指著留下的那題問"
+      }
+    }
+  }
+}

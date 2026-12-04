@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0827",
+  "sourceSha256": "203800f5ed0487524878771dd4bfa1a319c6e9f9b62cafba8dd4b05f5c9295e4",
+  "evidenceSha256": "3211b3a4e5b4f43e3c7fe419350812f60b599d9c657ec7bd85aac31c52ac51eb",
+  "reviewedBy": "Dot（B35 橫向語意補修設計）",
+  "reason": "翻箱走廊、支持談話、白板分工與個人練習切開，原組施壓者與其他成員不混同。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 111,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:counseling",
+          "enter": [
+            "context_counsel"
+          ],
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_recorder"
+          ],
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_recorder"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "原組員",
+      "source": {
+        "section": "opening",
+        "text": "他望著原組員"
+      }
+    },
+    "context_counsel": {
+      "kind": "staff",
+      "label": "輔導人員",
+      "source": {
+        "section": "R1",
+        "text": "輔導人員先詢問學生是否願意談"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "同事",
+      "source": {
+        "section": "R2",
+        "text": "同事沒有立刻替你辯護"
+      }
+    },
+    "context_recorder": {
+      "kind": "student",
+      "label": "另一人",
+      "source": {
+        "section": "R3",
+        "text": "另一人記錄"
+      }
+    }
+  }
+}

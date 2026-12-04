@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0826",
+  "sourceSha256": "5724852f1ee7226b716b4379d8b0ac85e9623d3f9a3afa3ae66dd175d91fbd29",
+  "evidenceSha256": "489d3db165e2e35f961cc2e3fc9bd4b7b7adb49b20978a994a24d14732d96ccd",
+  "reviewedBy": "Dot（B35 橫向語意補修設計）",
+  "reason": "午餐時同桌多位科任只能分焦，附和者不等同授權代表；R3回辦公室才離開餐桌。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 2,
+      "discardCues": [
+        1,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer1",
+            "context_peer2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_data"
+          ],
+          "exit": [
+            "context_peer1",
+            "context_peer2"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_window"
+          ]
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_data"
+          ]
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_window"
+          ]
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer2"
+          ]
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_request"
+          ],
+          "exit": [
+            "context_peer1",
+            "context_peer2"
+          ]
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_request"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_blank"
+          ],
+          "exit": [
+            "context_peer1",
+            "context_peer2"
+          ]
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer1": {
+      "kind": "staff",
+      "label": "一個",
+      "source": {
+        "section": "opening",
+        "text": "旁邊一個接一個附和"
+      }
+    },
+    "context_peer2": {
+      "kind": "staff",
+      "label": "接一個",
+      "source": {
+        "section": "opening",
+        "text": "旁邊一個接一個附和"
+      }
+    },
+    "context_data": {
+      "kind": "staff",
+      "label": "提供工作量資料",
+      "source": {
+        "section": "R1",
+        "text": "有人願意提供工作量資料"
+      }
+    },
+    "context_window": {
+      "kind": "staff",
+      "label": "正式會談",
+      "source": {
+        "section": "R1",
+        "text": "有人只想先問正式會談怎麼申請"
+      }
+    },
+    "context_request": {
+      "kind": "staff",
+      "label": "一位同事",
+      "source": {
+        "section": "R3",
+        "text": "一位同事要你把全桌都排滿"
+      }
+    },
+    "context_blank": {
+      "kind": "staff",
+      "label": "有人",
+      "source": {
+        "section": "R4",
+        "text": "有人把空白紙推來"
+      }
+    }
+  }
+}

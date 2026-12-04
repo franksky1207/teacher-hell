@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0175",
+  "sourceSha256": "d529c363b026b6c5d3006268df0fb83c972679bac8d1174bd792a0d5954cf508",
+  "evidenceSha256": "a2ebd8404e9bb45fd6afe91cf8ec30ce3fd318e06b2ecce949c057cc7c4ac74c",
+  "reviewedBy": "Dot（B08 橫向語意補修設計）",
+  "reason": "開場歸被打斷者與搶先者各自原話；R4另一位只按原文試讀要求錨定，交換尚未同意。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a",
+            "context_opener"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 38,
+          "presentation": "dialogue",
+          "speaker": "context_opener"
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 39,
+          "presentation": "dialogue",
+          "speaker": "context_opener"
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "dialogue",
+          "speaker": "context_opener"
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_opener"
+          ]
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 58,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_opener"
+          ],
+          "enter": [
+            "context_reader"
+          ]
+        },
+        {
+          "end": 55,
+          "presentation": "dialogue",
+          "speaker": "context_reader"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "dialogue",
+          "speaker": "context_reader"
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_opener": {
+      "kind": "student",
+      "label": "原本被搶開場的同學",
+      "source": {
+        "section": "R1",
+        "text": "原本被搶開場的同學說：「我不是討厭笑話，是我練那段很久。」"
+      }
+    },
+    "context_reader": {
+      "kind": "student",
+      "label": "另一人",
+      "source": {
+        "section": "R4",
+        "text": "另一人回：「先讓我聽你讀過再決定要不要換。」"
+      }
+    }
+  }
+}

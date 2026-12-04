@@ -50,12 +50,13 @@ export function stableAdultArt(id,profile={},ageStage='adult'){
  // Family role is explicit. Unspecified adult cast selection uses a stable
  // visual variant only; it does not assert a character's gender or age.
  let type;
- if(profile.gender==='female'||profile.familyRole==='mother')type='female';
- else if(profile.gender==='male'||profile.familyRole==='father')type='male';
+ if(profile.gender==='female'||['mother','grandmother'].includes(profile.familyRole))type='female';
+ else if(profile.gender==='male'||['father','grandfather'].includes(profile.familyRole))type='male';
  else if(profile.familyRole==='guardian')type=n%2?'female':'male';
  else type=n%2?'female':'male';
  const index=(Math.floor(n/2)%3)+1;
- const name='adult-'+(ageStage==='young'?'young-':'')+type+'-0'+index;
+ const senior=ageStage==='senior'||['grandmother','grandfather'].includes(profile.familyRole);
+ const name='adult-'+(senior?'senior-':ageStage==='young'?'young-':'')+type+'-0'+index;
  return NPC_SILHOUETTE_IDS.some(entry=>entry.id===name)?name:null;
 }
 export const ADULT_POSES=STORY_ADULT_POSES;

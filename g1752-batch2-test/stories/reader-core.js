@@ -1,4 +1,4 @@
-import {renderStoryText,SCHOOL_SUBJECTS} from './shared/4434f7407b5fcb2debe7bfb3d106015d6ce2c410/runtime/story-text.js';
+import {renderStoryText,SCHOOL_SUBJECTS} from './shared/4d271739dce5b9d0ff81eda82b404998fee3e54c/runtime/story-text.js';
 
 export {renderStoryText,SCHOOL_SUBJECTS};
 

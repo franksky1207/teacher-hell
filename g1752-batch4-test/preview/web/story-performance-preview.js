@@ -1,12 +1,12 @@
 import {contextMusic,eventMusic,slotActivityKinds} from './music-context.js';
 import {AVG_DEMO_DETAIL,AVG_DEMO_ID} from './story-performance-demo.js';
 export {AVG_DEMO_ID};
-import {compileStoryPreview} from '../src/runtime/story-preview-content.js';
+import {compileStoryPreview,storySlotRows,storyPreviewYouthRoles} from '../src/runtime/story-preview-content.js';
 import {calendarDay,CALENDAR_VERSION,gradeAt} from '../src/calendar/calendar.js';
 import {selectScene} from './scene-context.js';
 import {projectStoryScene} from './story-scene.js';
 import {renderStoryView} from './story-view.js';
-import {previewCastWorld,overridePreviewAdultArt} from './story-preview-cast.js';
+import {previewCastWorld,overridePreviewAdultArt,applyPreviewYouthArt} from './story-preview-cast.js';
 
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const officialGId=/^G(?:000[1-9]|00[1-9]\d|0[1-9]\d{2}|1[0-6]\d{2}|17[0-4]\d|175[0-2])$/;
@@ -71,7 +71,7 @@ export async function loadStoryPreview(base,summary,trigger=null){
 export function loadAvgDemo(){return preparePreview(AVG_DEMO_DETAIL);}
 
 export function preparePreview(detail,trigger=null){
- const preview={detail,...compileStoryPreview(detail),...(trigger?.label?{costumeContext:trigger}:{})};
+ const preview={detail,...compileStoryPreview(detail),youthSilhouetteRoles:storyPreviewYouthRoles(detail.sourceMarkdown??''),...(trigger?.label?{costumeContext:trigger}:{})};
  return {...preview,sample:sampleWorld(preview,trigger)};
 }
 
@@ -141,13 +141,24 @@ export function sampleWorld(preview,trigger=null){
  const profiles={},people={};
  const names={student:'學生',guardian:'家長',staff:'教職員'};
  const counts={student:0,guardian:0,staff:0};
+ let rosterStudentCount=0;
+ const qualificationSection=detail.sourceMarkdown?.match(/^## 3｜[^\n]*\n([\s\S]*?)(?=^## 4｜)/m)?.[1]??'';
+ const guardianQualifications=new Map(isGStory(detail)?storySlotRows(qualificationSection).map(([role,...cells])=>[role,cells]):[]);
  let start=0;
  for(const char of detail.storyId)start=(Math.imul(start,31)+char.charCodeAt(0))>>>0;
  for(const [role,kind] of slots){
   const number=counts[kind]++;
-  const id=kind==='student'&&number<40?initial[(start+number)%40]:'avg-preview-'+detail.storyId+'-'+role;
+  const rosterIndex=kind==='student'&&!preview.youthSilhouetteRoles?.has(role)?rosterStudentCount++:null;
+  const id=rosterIndex!==null&&rosterIndex<40?initial[(start+rosterIndex)%40]:'avg-preview-'+detail.storyId+'-'+role;
   actors.set(role,id);
-  profiles[id]={displayName:'試演'+names[kind]+String.fromCharCode(65+number)};
+  profiles[id]={displayName:preview.visualActors?.[role]?.label??('試演'+names[kind]+String.fromCharCode(65+number))};
+  // Isolated sample art must respect an explicit grandparent qualification.
+  // Do not infer age from mentions elsewhere, or alter saved/world identities.
+  if(kind==='guardian'){
+   const cells=guardianQualifications.get(role)??[];
+   if(cells.some(cell=>/^(?:祖母|外祖母|阿嬤)(?:須|為|是|[，；])/.test(cell)))profiles[id].familyRole='grandmother';
+   else if(cells.some(cell=>/^(?:祖父|外祖父|阿公)(?:須|為|是|[，；])/.test(cell)))profiles[id].familyRole='grandfather';
+  }
   people[id]={kind};
  }
  const world={identity:{playerId:actors.get('teacher')},position:date&&slot?{date,slotId:slot.id}:null,
@@ -174,6 +185,7 @@ export function storyPreviewProjection(preview,state){
  const boundPage={...page,text:display(page.text),speaker:actors.get(page.speaker)??null,
   cast:page.cast.map(actor=>({...actor,actorId:actors.get(actor.role)}))};
  const sceneView=overridePreviewAdultArt(projectStoryScene(world,{page:boundPage}),actors,preview.slots,state.castSelection);
+ applyPreviewYouthArt(sceneView,preview,actors,state.castSelection);
  if(!page.speaker&&page.label&&!result)sceneView.speaker=display(page.label);
  const entry=selectScene({...context,sceneTag:page.scene});
  let chatMessages;

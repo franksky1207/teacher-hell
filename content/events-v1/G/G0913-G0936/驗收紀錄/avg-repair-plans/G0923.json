@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0923",
+  "sourceSha256": "91db9307b46f484363ffcc8ecf7a29ba6d8a934b43339680fcef73a8251b5f5e",
+  "evidenceSha256": "796c2603be484070986246508dd4c5f89c5e45075b6888ef22a1de4bda2b2d22",
+  "reviewedBy": "Dot（B39 橫向語意補修設計）",
+  "reason": "拒交、收稿與中途撤件三種意願不混；只展示真實已准、最後留下的一項，店外不用虛構展區。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:auditorium",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:auditorium",
+          "enter": [
+            "context_student",
+            "context_decline"
+          ],
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_decline"
+          ]
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:auditorium"
+        },
+        {
+          "end": 66,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:auditorium"
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_withdraw"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_withdraw"
+          ]
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_stays"
+          ]
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 190,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:auditorium"
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "圈兩行的學生",
+      "source": {
+        "section": "R1",
+        "text": "圈兩行的學生問刪掉旁邊那句"
+      }
+    },
+    "context_decline": {
+      "kind": "student",
+      "label": "拒交的人",
+      "source": {
+        "section": "R1",
+        "text": "拒交的人把稿子收回"
+      }
+    },
+    "context_withdraw": {
+      "kind": "student",
+      "label": "其中一人",
+      "source": {
+        "section": "R3",
+        "text": "其中一人放到一半把作品收回"
+      }
+    },
+    "context_stays": {
+      "kind": "student",
+      "label": "留下的人",
+      "source": {
+        "section": "R3",
+        "text": "留下的人把自己的作品移近桌角"
+      }
+    }
+  }
+}

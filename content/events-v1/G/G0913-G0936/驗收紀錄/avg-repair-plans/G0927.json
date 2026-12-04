@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0927",
+  "sourceSha256": "cce26d03cb8c061d28b79faffc026a02c302d88dfb521e9c5127b5b0339a179b",
+  "evidenceSha256": "5176f588843bd708b4cb3a32936251727de670925a040c7becc2af0db5060fd2",
+  "reviewedBy": "Dot（B39 橫向語意補修設計）",
+  "reason": "校內門外隔離不讓人進去；外賓轉站、舊圖標原日期、遠端群組與隔桌詢問分開。 下一站簡報未指明是禮堂，不建立特定外賓會場；延用原校內走廊背景，主任對外說明留旁白。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_director",
+            "context_guest"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_director",
+            "context_guest"
+          ]
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_next"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_guest"
+          ]
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_director"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_staff"
+          ],
+          "exit": [
+            "context_director",
+            "context_guest"
+          ]
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_director",
+            "context_guest"
+          ]
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_desk"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_director": {
+      "kind": "staff",
+      "label": "主任",
+      "source": {
+        "section": "opening",
+        "text": "主任帶外賓到門口"
+      }
+    },
+    "context_guest": {
+      "kind": "guardian",
+      "label": "外賓",
+      "source": {
+        "section": "R1",
+        "text": "有位外賓回頭問"
+      }
+    },
+    "context_next": {
+      "kind": "guardian",
+      "label": "下一組",
+      "source": {
+        "section": "R1",
+        "text": "下一組到轉角時看到牌子"
+      }
+    },
+    "context_desk": {
+      "kind": "staff",
+      "label": "隔桌同事",
+      "source": {
+        "section": "R4",
+        "text": "隔桌同事說他以為"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "R3",
+        "text": "承辦看過你給的原授權範圍"
+      }
+    }
+  }
+}

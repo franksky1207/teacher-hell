@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0933",
+  "sourceSha256": "a72cb2ab1e84ed88ea18e8ab56aea5bac877fdf12fed6a62c10147cfa5bca605",
+  "evidenceSha256": "806c58d78637752d77827ba6472a1ddd99fdcc50720e74ec7a425334702ae19f",
+  "reviewedBy": "Dot（B39 橫向語意補修設計）",
+  "reason": "主辦與外班及本班原幹部各有發話，不讓領取、廚餘安全或過敏成分被同一角色代決。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          },
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_cup"
+          ]
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_outside"
+          ],
+          "exit": [
+            "context_cup"
+          ]
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_outside"
+          ]
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_twowait"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 85,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_family"
+          ]
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_family",
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 7,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_outside"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_outside"
+          ]
+        },
+        {
+          "end": 123,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 55,
+          "presentation": "dialogue",
+          "speaker": "context_student"
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ],
+          "exit": [
+            "student_a",
+            "context_student"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_cup": {
+      "kind": "student",
+      "label": "還沒拿到的同學",
+      "source": {
+        "section": "R1",
+        "text": "最後還沒拿到的同學看了你那杯"
+      }
+    },
+    "context_outside": {
+      "kind": "student",
+      "label": "外班同學",
+      "source": {
+        "section": "R3",
+        "text": "兩個等他的外班同學說"
+      }
+    },
+    "context_twowait": {
+      "kind": "student",
+      "label": "兩位同學",
+      "source": {
+        "section": "R1",
+        "text": "還沒喝到的兩位同學叫過來"
+      }
+    },
+    "context_family": {
+      "kind": "guardian",
+      "label": "家人",
+      "source": {
+        "section": "R2",
+        "text": "家人到門口接時"
+      }
+    },
+    "context_student": {
+      "kind": "student",
+      "label": "原幹部",
+      "source": {
+        "section": "R4",
+        "text": "原幹部同意核對本班份量"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "同事",
+      "source": {
+        "section": "R4",
+        "text": "向協助維持動線的同事主動道聲謝"
+      }
+    }
+  }
+}

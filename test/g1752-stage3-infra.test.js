@@ -525,7 +525,26 @@ test('Isolated Batch 1/2/3 preview exports keep batches separate without alterin
     assert.equal(idx3.previewMajorBatch, 3);
     assert.deepEqual(idx3.stories.map(story => story.storyId), ['G0721']);
     assert.equal(idx3.stories[0].previewOnly, true);
-    await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 4 }));
+    const b4Dir = join(storyRoot, 'G', 'G1081-G1104');
+    const b4Ev = join(b4Dir, '驗收紀錄', 'evidence');
+    await mkdir(b4Ev, { recursive: true });
+    const g1081Md = makeValidStage3GMd({ storyId: 'G1081' });
+    const g1081Ev = makeEvidenceForMd(g1081Md, { storyId: 'G1081', stage3Approved: false });
+    g1081Ev.stages.stage3.avgValidated = true;
+    g1081Ev.stages.stage3.sourceVersion = sha256(g1081Md);
+    await writeFile(join(b4Dir, 'G1081.md'), g1081Md, 'utf8');
+    await writeFile(join(b4Ev, 'G1081.json'), JSON.stringify(g1081Ev), 'utf8');
+    const batch4Res = await exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 4 });
+    assert.equal(batch4Res.count, 1);
+    assert.equal(batch4Res.previewMode, 'unofficial-g1752-batch4-test');
+    const idx4 = JSON.parse(await readFile(join(previewOut, 'index.json'), 'utf8'));
+    assert.equal(idx4.previewMajorBatch, 4);
+    assert.deepEqual(idx4.stories.map(story => story.storyId), ['G1081']);
+    assert.equal(idx4.stories[0].previewOnly, true);
+    for (const invalid of [0, 5, 6, '4x', '', 'NaN']) {
+      await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: invalid }));
+    }
+    await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 5 }));
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

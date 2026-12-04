@@ -91,7 +91,7 @@ async function isStage3PreviewEligible(entry,previewIdSet){
 export async function exportReaderData({storyRoot=join(ROOT,'content/events-v1'),output=DEFAULT_OUTPUT,sourceCommit,sourceBranch,previewGMajorBatch=null}={}){
  let previewIdSet=null;
  if(previewGMajorBatch!==null&&previewGMajorBatch!==undefined){
-  if(!['1','2','3'].includes(String(previewGMajorBatch)))throw Error('隔離預覽匯出僅限已承接的第一、二、三大批（--preview-g-major-batch 1|2|3）');
+  if(!['1','2','3','4'].includes(String(previewGMajorBatch)))throw Error('隔離預覽匯出僅限已承接的第一、二、三、四大批（--preview-g-major-batch 1|2|3|4）');
   previewGMajorBatch=Number(previewGMajorBatch);
   previewIdSet=new Set(resolveGStoryRange(`major:${previewGMajorBatch}`).storyIds);
  }
@@ -148,7 +148,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   else{badArgs=true;break;}
  }
  if(badArgs){
-  console.error('用法：node scripts/export-story-reader.mjs [--output work/story-reader-data] [--preview-g-major-batch 1|2|3]');
+  console.error('用法：node scripts/export-story-reader.mjs [--output work/story-reader-data] [--preview-g-major-batch 1|2|3|4]');
   process.exitCode=2;
  }else{
   exportReaderData({output,sourceCommit:process.env.STORY_SOURCE_COMMIT,sourceBranch:process.env.STORY_SOURCE_BRANCH,previewGMajorBatch}).then(result=>console.log(JSON.stringify(result)))

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1477",
+  "sourceSha256": "9f244c03e3e9c9088b9b5e7d63f69acac32d0c6683219066314b1874c0469434",
+  "evidenceSha256": "4524c62cba18a488cbe59bcfcd27ba57a1b97a13b965b8a219d630a5441c2972",
+  "reviewedBy": "Dot（B62 橫向語意補修設計）",
+  "reason": "實際合作核對與有權主管同場；茶水間、釐清會議與兩次清運分開。；獨立覆核：實地搬運學生與同事、主管是不同人，交班紀錄自願者只在班務，後續茶水間不跟著。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 8,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_lead"
+          ]
+        },
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 90,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 104,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "context_lead",
+            "staff_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 171,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": [
+            "context_lead"
+          ]
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_lead",
+            "staff_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room",
+          "enter": [
+            "staff_a",
+            "context_lead"
+          ]
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_lead",
+            "staff_a"
+          ],
+          "enter": [
+            "context_duty"
+          ]
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_lead": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "opening",
+        "text": "主管點了頭"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "願意交出",
+      "source": {
+        "section": "R1",
+        "text": "最後只有兩位同學願意交出幾行簡短紀錄"
+      }
+    },
+    "context_duty": {
+      "kind": "student",
+      "label": "值日學生",
+      "source": {
+        "section": "R4",
+        "text": "改由自己帶著值日學生依正常規範分批搬運與歸位"
+      }
+    }
+  }
+}

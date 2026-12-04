@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1488",
+  "sourceSha256": "14d7b2e7675358aa593e9bf13338de7454ba7d54675e9c4652bde0c0b1512a9b",
+  "evidenceSha256": "402ab3e9ee44082cb8a9254a74555b8b47a22833b5dddb508670b95c69ae1fa3",
+  "reviewedBy": "Dot（B62 橫向語意補修設計）",
+  "reason": "協商代表、實務股長與怕冷同學分開；班會試行未核、校規不可投票取消。；獨立覆核：代表回教室後不跟在走廊旁白中；未試行自治的事實不改。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 12,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 32,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_steward"
+          ]
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 122,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": [
+            "context_steward"
+          ]
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 256,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_cold"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": [
+            "context_steward"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 242,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": [
+            "context_steward"
+          ]
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 207,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 247,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": [
+            "context_steward"
+          ]
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 220,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_cold"
+          ]
+        },
+        {
+          "end": 262,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_steward": {
+      "kind": "student",
+      "label": "總務股長",
+      "source": {
+        "section": "opening",
+        "text": "總務股長還握著原本統一管理的遙控器"
+      }
+    },
+    "context_cold": {
+      "kind": "student",
+      "label": "後排",
+      "source": {
+        "section": "R1",
+        "text": "後排幾個原本就穿著外套的同學"
+      }
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1474",
+  "sourceSha256": "c0b2cb75b199ffaf90d3ebad847f95742798139648d37f17c2b57d005973df53",
+  "evidenceSha256": "6becf076c70a376f432a8cca9ece2858f17373f943f32033d192fc681c045541",
+  "reviewedBy": "Dot（B62 橫向語意補修設計）",
+  "reason": "轉接未明實體不得現身；退貨訊息後才回電，臨時降溫並非啟用家用設備。；獨立覆核：R1 訪談確有在旁接待與承辦說明、家長追問，兩方分別在場；開場由訊息切入的電話持續到握聽筒段落。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "chat",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 101,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 112,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 139,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 92,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 111,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 169,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 87,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 102,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 159,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 131,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "R1",
+        "text": "直到承辦把教室迴路安全與財產登錄規範一條條攤開說明"
+      }
+    }
+  }
+}

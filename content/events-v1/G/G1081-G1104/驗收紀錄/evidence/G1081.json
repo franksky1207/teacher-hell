@@ -166,8 +166,8 @@
     },
     "stage2": {
       "status": "passed",
-      "sourceVersion": "b3d5cda00e3f0e2055d2d1180a713dc13da0979c5fcaca54037cf228a3ca8d81",
-      "checkedAt": "2026-12-02T09:27:37.073Z",
+      "sourceVersion": "a4a268e0337ecb011b55bf34ec15a55e940586204ef4d1c6d97fd17e46318bd5",
+      "checkedAt": "2026-12-04T23:42:22.260Z",
       "resultCausality": {
         "R1": "診所提供約二十分鐘的非保證估計，教師提出本人候診告知意見並留候再觀察；未取得其他病患資訊或叫號優先權。",
         "R2": "當次洗牙如期完成；教師拒絕在原診所安排下次例行洗牙，另查兩間診所資訊但尚未取得新預約。",
@@ -218,12 +218,12 @@
         "R4:teacher:11-2": "實際將原本可自由安排的晚間時間用於等待診療。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex／B46獨立Reviewer；完整核讀24篇96R與24份Evidence，來源0e75df2c0aa00faa094f191da6c8053896957341；定向修正15faff5872195d6bc9879851edabe9d153b9a49b後複核受影響R；非Chat作者自審"
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
     },
     "stage3": {
       "status": "validated",
-      "sourceVersion": "d6cfa3096e9207e37e33e2ad89cccd2b71515b9a20bc4aab801c619aa96c6497",
-      "checkedAt": "2026-12-04T16:20:03.806Z",
+      "sourceVersion": "a4a268e0337ecb011b55bf34ec15a55e940586204ef4d1c6d97fd17e46318bd5",
+      "checkedAt": "2026-12-04T23:42:22.265Z",
       "avgValidated": true,
       "semanticApproved": false,
       "reviewer": null,
@@ -234,11 +234,23 @@
         "beforeEvidenceSha256": "ff51695a02f2de9f3c68758c173105f18ed2529c6356bfc79a3d5c3c00bedae8",
         "afterSha256": "d6cfa3096e9207e37e33e2ad89cccd2b71515b9a20bc4aab801c619aa96c6497",
         "evidenceStateSha256": "e3b950ec3c70c49e43d363a22755dba7daeb9e1e2ff9d0a5dd6f3ff9358ec9fc"
+      },
+      "lastDialoguePolish": {
+        "plan": "ea13c649399d6c62df9f463090960a3c3d79a6cf99e47065aab43f355f458bc2",
+        "beforeSource": "d6cfa3096e9207e37e33e2ad89cccd2b71515b9a20bc4aab801c619aa96c6497",
+        "beforeEvidence": "b76e82fc4676fc76e980d1bdc21e5f41780850e0d9bfd07bef2c41f4ba876d6b",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "保留就醫者的隱私，以問答區分估計時間與準點承諾。"
+          }
+        ]
       }
     }
   },
   "sourceVersion": {
-    "draftSha256": "b3d5cda00e3f0e2055d2d1180a713dc13da0979c5fcaca54037cf228a3ca8d81",
+    "draftSha256": "a4a268e0337ecb011b55bf34ec15a55e940586204ef4d1c6d97fd17e46318bd5",
     "seedAssignmentVersion": 1
   }
 }

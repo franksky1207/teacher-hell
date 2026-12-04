@@ -93,8 +93,8 @@
     },
     "stage2": {
       "status": "passed",
-      "sourceVersion": "04f5f034635dc790753ea36d8621e31a1c8e57ffcc29f7d2d1546c2d4a72d5a6",
-      "checkedAt": "2026-11-30T15:52:40.467Z",
+      "sourceVersion": "2bf8e87967d10f85da5faa1c7fc617d02b3d89e3addf408e75f2f424d71fc84b",
+      "checkedAt": "2026-12-04T23:42:22.441Z",
       "resultCausality": {
         "R1": "導師自行固定短時間研究棋譜，未要求同事補局；原未完成棋局不計勝負。",
         "R2": "同事自願同意非即時私人線上新局，雙方自行設定回覆時段；舊局仍未完成。",
@@ -158,12 +158,12 @@
         "R3:teacher_a:6-3": "同事在取消棋約後仍主動詢問導師看了什麼戲，實際發起非棋局的私人交流，社交主動性增加；不將沒新增棋約當本人作息已改善"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex Agent／B24依正式SOP及暫行V3獨立完整核讀24篇96R一次、逐人本人因果與58庫審查，集中定向修正且只複核受影響R；原CLI、Stage2測試與工程檢查已通過"
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
     },
     "stage3": {
       "status": "validated",
-      "sourceVersion": "6d42ec7b2eda6c5d9bc9b2e4e443a7a5fad72912bfe22e550d78e3050feb7f54",
-      "checkedAt": "2026-12-04T16:19:42.757Z",
+      "sourceVersion": "2bf8e87967d10f85da5faa1c7fc617d02b3d89e3addf408e75f2f424d71fc84b",
+      "checkedAt": "2026-12-04T23:42:22.443Z",
       "avgValidated": true,
       "semanticApproved": false,
       "reviewer": null,
@@ -174,11 +174,23 @@
         "beforeEvidenceSha256": "1abf116a24240fb74c7ae349fa3494acd2511def5772d5a7ebd8d0bf61950126",
         "afterSha256": "6d42ec7b2eda6c5d9bc9b2e4e443a7a5fad72912bfe22e550d78e3050feb7f54",
         "evidenceStateSha256": "67f30ac0b78dd9202afdacc54c180e46b4f2046768e5926e19d4deae51706f9a"
+      },
+      "lastDialoguePolish": {
+        "plan": "fb703fe74459e70b8c805d0ac88750b3d052ed15d4f9b84ba98763800d378169",
+        "beforeSource": "6d42ec7b2eda6c5d9bc9b2e4e443a7a5fad72912bfe22e550d78e3050feb7f54",
+        "beforeEvidence": "591a297392a83d91cee1d16e1ba0950a589fc3638d8e2ad563f28a140e58a072",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "取消固定棋約不是因對方計較輸贏，也不等於斷交，同事之後的普通聊天照留。"
+          }
+        ]
       }
     }
   },
   "sourceVersion": {
-    "draftSha256": "04f5f034635dc790753ea36d8621e31a1c8e57ffcc29f7d2d1546c2d4a72d5a6",
+    "draftSha256": "2bf8e87967d10f85da5faa1c7fc617d02b3d89e3addf408e75f2f424d71fc84b",
     "seedAssignmentVersion": 1
   }
 }

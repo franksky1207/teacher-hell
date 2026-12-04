@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1573",
+  "sourceSha256": "4550e3506837aab650c91bbbf5a0ce8045fb55660cb80986df764b3417cf7286",
+  "evidenceSha256": "f1d1aeb212ecd8296cbf11b0fbdfdd7fafc563a075ec853b566fdc874d1b49e0",
+  "reviewedBy": "Dot（B66 橫向語意補修設計）",
+  "reason": "一開始真來電，轉接後的私訊及事後回憶不冒充持續通話；親自補簽才出現。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 109,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 134,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 212,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 249,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 9,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 86,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 108,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 158,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 246,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 97,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 121,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "context_relative"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 246,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_relative"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 188,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 247,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R1",
+        "text": "第一節下課就請孩子"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "生輔組長",
+      "source": {
+        "section": "R2",
+        "text": "請生輔組長直接接線"
+      }
+    },
+    "context_relative": {
+      "kind": "guardian",
+      "label": "長輩",
+      "source": {
+        "section": "R3",
+        "text": "家裡長輩冒雨走來警衛室"
+      }
+    }
+  }
+}

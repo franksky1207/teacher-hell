@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1579",
+  "sourceSha256": "0d0d05f33ba2e8f3118467f01a56ea6748559ea4a359c7067d78bf1e9dacad78",
+  "evidenceSha256": "8df46a53d4337dfc05450da97c069a2b593294d12c98b46b38bec2ac505bbc28",
+  "reviewedBy": "Dot（B66 橫向語意補修設計）",
+  "reason": "代班男生、住遠原值日生與主動排班的幹部分開；不能把提案當成已核准或比照。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a",
+            "context_peer"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 87,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 259,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child",
+            "student_a"
+          ],
+          "scene": "school:classroom"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 215,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 266,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 89,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 221,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 255,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 270,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child",
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_peer",
+            "student_a"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 191,
+          "presentation": "dialogue",
+          "speaker": "context_other"
+        },
+        {
+          "end": 255,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "另一個男生",
+      "source": {
+        "section": "opening",
+        "text": "卻是另一個男生"
+      }
+    },
+    "context_child": {
+      "kind": "student",
+      "label": "原本的值日生",
+      "source": {
+        "section": "R1",
+        "text": "去找原本的值日生"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "另一組",
+      "source": {
+        "section": "R4",
+        "text": "另一組掃外掃區的同學"
+      }
+    }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1067",
+  "sourceSha256": "b8237c63a935534b7ebc791833d0175e25112d4d5212a67d71b7b6f71ef88436",
+  "evidenceSha256": "499dc1fd36c915fa65f5fdd522abac5a8bdf7882ffe7ee5df010507874cff16a",
+  "reviewedBy": "Dot（B45 橫向語意補修設計）",
+  "reason": "跨班承諾與實際撤回訊息分開；探頭學生／遊戲參與者不替作主，遊戲不當換出勤。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 70,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_visitor"
+          ]
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_visitor"
+          ]
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_visitor"
+          ]
+        },
+        {
+          "end": 62,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "chat",
+          "speaker": "student_a"
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_visitor"
+          ]
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_visitor"
+          ]
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_game"
+          ]
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_game"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_visitor": {
+      "kind": "student",
+      "label": "有人探頭",
+      "source": {
+        "section": "opening",
+        "text": "教室剛好有人探頭問"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "來問的同學",
+      "source": {
+        "section": "R3",
+        "text": "轉身對來問的同學說照舊"
+      }
+    },
+    "context_game": {
+      "kind": "student",
+      "label": "兩位同學",
+      "source": {
+        "section": "R4",
+        "text": "兩位同學卻蹲下來看卡牌"
+      }
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1074",
+  "sourceSha256": "27b9837973e31faf7e70da0a52271a09563b5f97a6dae34612ee93dae3770cb9",
+  "evidenceSha256": "ac925d3cdcaad36908065f718505b015bad1f303ac220d062225568d1607f636",
+  "reviewedBy": "Dot（B45 橫向語意補修設計）",
+  "reason": "校護實際評估入場；同事本人是否談及陪伴各自確認，家屬來後才讓交接完成。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 88,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room"
+        },
+        {
+          "end": 47,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_nurse"
+          ]
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_nurse"
+          ]
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room"
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_nurse"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room"
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room"
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_family"
+          ]
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "teacher_a",
+            "context_family"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_nurse": {
+      "kind": "staff",
+      "label": "校護",
+      "source": {
+        "section": "R1",
+        "text": "校護接續評估時"
+      }
+    },
+    "context_family": {
+      "kind": "guardian",
+      "label": "家人",
+      "source": {
+        "section": "R4",
+        "text": "家人到場由適當人員接續時"
+      }
+    }
+  }
+}

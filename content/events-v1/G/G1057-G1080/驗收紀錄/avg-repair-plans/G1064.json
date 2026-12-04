@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1064",
+  "sourceSha256": "b3fa0fa7c69645aefb1b0235952ffa85028b4ee7ff793cade2036ceae12bae1c",
+  "evidenceSha256": "e82d05451215de8ef75305b1a5f876a6b1bf61a9140e86c123e4c340c063e2d3",
+  "reviewedBy": "Dot（B45 橫向語意補修設計）",
+  "reason": "班級截圖與實際樣衣非同一資訊；總務股長與提出價差者分開，私人談話不讓其他學生留場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 76,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_treasurer"
+          ]
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "student_a",
+            "context_treasurer"
+          ]
+        },
+        {
+          "end": 58,
+          "presentation": "chat",
+          "speaker": "student_a"
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_treasurer"
+          ]
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_treasurer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_paid"
+          ],
+          "exit": [
+            "context_treasurer"
+          ]
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_paid"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_treasurer"
+          ]
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_treasurer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_treasurer"
+          ]
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 212,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_treasurer": {
+      "kind": "student",
+      "label": "總務股長",
+      "source": {
+        "section": "opening",
+        "text": "總務股長在旁邊捏著"
+      }
+    },
+    "context_paid": {
+      "kind": "student",
+      "label": "已交訂金的同學",
+      "source": {
+        "section": "R2",
+        "text": "幾位已交訂金的同學不想改"
+      }
+    }
+  }
+}

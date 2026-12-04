@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1065",
+  "sourceSha256": "cf6513489454c554fa9e16ccf918bfbcd7f9f6af68e14719e57a7434d3b78a55",
+  "evidenceSha256": "0caee1110952fcee92fe86c286f2b5ac860e1bf1b5ddeaa7e789f776ce6b90db",
+  "reviewedBy": "Dot（B45 橫向語意補修設計）",
+  "reason": "熱飲反應與影片真偽未判定；同事傾聽後入班重新出現學生，真正反對者各自發言。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 80,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_rear"
+          ]
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_rear"
+          ]
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_rear"
+          ]
+        },
+        {
+          "end": 90,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_colleague"
+          ],
+          "exit": [
+            "student_a",
+            "context_rear"
+          ]
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_colleague"
+          ]
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_rear"
+          ]
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_story"
+          ]
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_story"
+          ]
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_rear": {
+      "kind": "student",
+      "label": "後排",
+      "source": {
+        "section": "opening",
+        "text": "有人在後排問這樣是不是驚喜失敗"
+      }
+    },
+    "context_colleague": {
+      "kind": "staff",
+      "label": "同事",
+      "source": {
+        "section": "R3",
+        "text": "私下問同事能否聽你講兩句"
+      }
+    },
+    "context_story": {
+      "kind": "student",
+      "label": "旁邊同學",
+      "source": {
+        "section": "R4",
+        "text": "旁邊同學卻說老師也可能真的喜歡"
+      }
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1068",
+  "sourceSha256": "0a4554394c75b8d2eb4849df155510aada8258801da87bb2a4e9e7eb0ff1a1e3",
+  "evidenceSha256": "d0906a71f08419905dd195fb4027b0d7251d66b4bf1299862d5576cb28cea8e2",
+  "reviewedBy": "Dot（B45 橫向語意補修設計）",
+  "reason": "原職員在電話端不進辦公室；實際諮詢學生、一個尚未選定與已選定者分焦，不誤作已勾完成。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "pose": {}
+        },
+        {
+          "end": 60,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 101,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_decided"
+          ]
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_pending"
+          ],
+          "exit": [
+            "context_decided"
+          ]
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_pending"
+          ]
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_operation"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_second"
+          ],
+          "exit": [
+            "context_operation"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_second"
+          ]
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 213,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_decided": {
+      "kind": "student",
+      "label": "一名學生",
+      "source": {
+        "section": "R1",
+        "text": "午後一名學生終於選定"
+      }
+    },
+    "context_pending": {
+      "kind": "student",
+      "label": "另一名",
+      "source": {
+        "section": "R1",
+        "text": "另一名仍要看清說明"
+      }
+    },
+    "context_operation": {
+      "kind": "student",
+      "label": "一人",
+      "source": {
+        "section": "R2",
+        "text": "一人會操作"
+      }
+    },
+    "context_second": {
+      "kind": "student",
+      "label": "另一人",
+      "source": {
+        "section": "R2",
+        "text": "另一人看完說要再想"
+      }
+    }
+  }
+}

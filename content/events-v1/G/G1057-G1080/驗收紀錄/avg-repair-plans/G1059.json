@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1059",
+  "sourceSha256": "074b6ac61ecdff22f1a8ef15124344194f6e02348f2a0f1a5a3b035dfa62a556",
+  "evidenceSha256": "ad3593ccc46f750200f4c57a442937aa901158467f7189bf5617f29bf967239f",
+  "reviewedBy": "Dot（B45 橫向語意補修設計）",
+  "reason": "家長遠端問點心，實際發放及個別回饋在課內；不把不同學生的疑問掛在同一人。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 57,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_motive"
+          ]
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_alternative"
+          ],
+          "exit": [
+            "context_motive"
+          ]
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_alternative"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_feedback"
+          ]
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_feedback"
+          ]
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_revision"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_challenge"
+          ]
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 215,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_challenge"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 222,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_motive": {
+      "kind": "student",
+      "label": "有學生",
+      "source": {
+        "section": "R1",
+        "text": "有學生笑說那以後沒動力了"
+      }
+    },
+    "context_alternative": {
+      "kind": "student",
+      "label": "另一人",
+      "source": {
+        "section": "R1",
+        "text": "另一人卻問原本不吃點心"
+      }
+    },
+    "context_feedback": {
+      "kind": "student",
+      "label": "一名學生",
+      "source": {
+        "section": "R2",
+        "text": "一名學生拿著回饋"
+      }
+    },
+    "context_revision": {
+      "kind": "student",
+      "label": "圈起自己的訂正",
+      "source": {
+        "section": "R2",
+        "text": "看見一名學生圈起自己的訂正"
+      }
+    },
+    "context_challenge": {
+      "kind": "student",
+      "label": "出題者",
+      "source": {
+        "section": "R3",
+        "text": "請出題者指出是哪一句限制"
+      }
+    }
+  }
+}

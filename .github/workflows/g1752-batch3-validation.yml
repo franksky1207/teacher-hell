@@ -1,0 +1,41 @@
+name: G1752 batch 3 read-only validation
+on:
+  push:
+    branches: [work/g1752-preproduction-setup-20261126]
+    paths: [.github/workflows/g1752-batch3-validation.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  batch3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/g1752-verify-stage3.mjs --major-batch 3 > stage3-validation.json
+      - run: node scripts/g1752-audit-stage3-source.mjs --baseline 631dd75834c18f8dc213afca59621c6eebf6c7b4 --major-batch 3 > stage3-source-audit.json
+      - run: npm run check
+      - run: node --test test/g1752-stage3-infra.test.js test/story-reader-export.test.js test/story-preview-catalog-playback.test.js test/story-preview-picker.test.js test/story-reader-ui.test.js test/g1752-costume-time-linkage.test.js
+      - run: npm run build
+      - run: node scripts/export-story-reader.mjs --preview-g-major-batch 3 --output work/batch3-ci-export
+      - name: Assert complete isolated index
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('work/batch3-ci-export/index.json'));
+          const ids=d.stories.map(s=>s.storyId);
+          if(d.count!==1008||ids.filter(s=>s.startsWith('T')).length!==648||ids.filter(s=>s.startsWith('G')).sort().join()!==Array.from({length:360},(_,i)=>'G'+String(i+721).padStart(4,'0')).join())throw Error('Batch 3 isolation mismatch');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: batch3-readonly-validation
+          path: |
+            stage3-validation.json
+            stage3-source-audit.json

@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1377",
+  "sourceSha256": "46883be29aaae70691aee2d8e283154b900d37c1dcbb4a83e35d7f17db9ba043",
+  "evidenceSha256": "4c596ad767a37279516ac53bd4c2a4b9bbc5aa382b10f1d67027469855d90875",
+  "reviewedBy": "Dot（B58 橫向語意補修設計）",
+  "reason": "當晚是私人友誼賽，隊友和對方隊長分開；接受或拒絕額外一球不回寫爭議判定。；獨立覆核：對面隊長與我方隊友分開，回程與回家已不在球場；自己詢問櫃檯時隊友退場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 16,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 53,
+          "presentation": "dialogue",
+          "speaker": "context_teammate",
+          "enter": [
+            "context_teammate"
+          ]
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 93,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 17,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 33,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_captain"
+          ]
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_teammate",
+            "context_captain"
+          ],
+          "scene": "outside:street"
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_captain"
+          ]
+        },
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 78,
+          "presentation": "dialogue",
+          "speaker": "context_captain"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 11,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 53,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_teammate"
+          ]
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_captain"
+          ]
+        },
+        {
+          "end": 83,
+          "presentation": "dialogue",
+          "speaker": "context_captain"
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_teammate": {
+      "kind": "guardian",
+      "label": "隊友",
+      "source": {
+        "section": "opening",
+        "text": "隊友望過來"
+      }
+    },
+    "context_captain": {
+      "kind": "guardian",
+      "label": "隊長",
+      "source": {
+        "section": "R1",
+        "text": "對面隊長立刻鬆了口氣"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "櫃檯",
+      "source": {
+        "section": "R3",
+        "text": "反而繞去櫃檯問這週還有沒有個人能自費加練的空場時段"
+      }
+    }
+  }
+}

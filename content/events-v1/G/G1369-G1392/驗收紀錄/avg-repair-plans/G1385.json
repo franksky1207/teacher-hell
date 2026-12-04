@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1385",
+  "sourceSha256": "2ad4e736fc280d59e5db6d80dd203f0ac230deb4c7d1a110cfac600cb6a109b3",
+  "evidenceSha256": "e7ec989a723e06e36884f48b7ccf183a0f84eee3f70445838a0e3821b568f15c",
+  "reviewedBy": "Dot（B58 橫向語意補修設計）",
+  "reason": "社區住戶與主持不同；會中鄰居發言和散會後私談照原時點，未逕行補貼。；獨立覆核：敲桌主持與審查機制的物業人員不同；鄰居進電梯離場或主持散會後不留鏡。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_neighbor"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "context_neighbor"
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "dialogue",
+          "speaker": "context_neighbor"
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "dialogue",
+          "speaker": "context_neighbor"
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_neighbor",
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "dialogue",
+          "speaker": "context_neighbor"
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_neighbor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 98,
+          "presentation": "dialogue",
+          "speaker": "context_neighbor"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ],
+          "enter": [
+            "context_property"
+          ]
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_neighbor",
+            "context_property"
+          ],
+          "scene": "home:living-room"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_neighbor": {
+      "kind": "guardian",
+      "label": "鄰居",
+      "source": {
+        "section": "opening",
+        "text": "鄰居提到每戶省一百"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "主持人",
+      "source": {
+        "section": "opening",
+        "text": "主持人看過來，指了指剩下的發言時間"
+      }
+    },
+    "context_property": {
+      "kind": "staff",
+      "label": "物業人員",
+      "source": {
+        "section": "R4",
+        "text": "物業人員隨後翻了規章"
+      }
+    }
+  }
+}

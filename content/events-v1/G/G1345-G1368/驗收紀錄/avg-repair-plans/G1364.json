@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1364",
+  "sourceSha256": "28e3801bf8a77337f6199180879ffafd94183078078418dea82851bd8a7d18cd",
+  "evidenceSha256": "ad007f1baeacb28f8a9537461563f39152fa344cda3f7d7656fe668ccb3f01db",
+  "reviewedBy": "Dot（B57 橫向語意補修設計）",
+  "reason": "學生不為假想角色替代；台下兩句未能定位為同一位旁聽學生，保留逐字旁白，下課才再獨自接近。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 40,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 107,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "台下",
+      "source": {
+        "section": "R3",
+        "text": "台下很快有人小聲議論"
+      }
+    }
+  }
+}

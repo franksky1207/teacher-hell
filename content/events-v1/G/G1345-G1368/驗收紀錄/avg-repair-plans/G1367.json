@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1367",
+  "sourceSha256": "343202c46ec63cdf02b04787338fb9fd24383bd34155747a997862ace3b350f9",
+  "evidenceSha256": "674c2355ff080d688fbd4625d8a86f9d5455fd4947238be632b01fb98e493281",
+  "reviewedBy": "Dot（B57 橫向語意補修設計）",
+  "reason": "原稿開場確為來電，移除原家長立繪；孩子確實短談及晚間轉述區分，不假定導師目睹家中作息。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office",
+          "enter": [],
+          "pose": {}
+        },
+        {
+          "end": 74,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 100,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 113,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 132,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 99,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 126,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 212,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 118,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 119,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 114,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 174,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R3",
+        "text": "下課後導師找了個空檔問孩子"
+      }
+    }
+  }
+}

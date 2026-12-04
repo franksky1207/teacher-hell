@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1359",
+  "sourceSha256": "64d8eb21d6c51020e99f3b0ccab44a891bb67e236dc29c176035ec2522001bec",
+  "evidenceSha256": "65b48cab66f8f7e086e78f6719eb445d3521f9ac0e5fb4f975f491799f2a959a",
+  "reviewedBy": "Dot（B57 橫向語意補修設計）",
+  "reason": "疲乏學生與兩位實際被問的科任不同；承辦不跟入班聽轉述，平板拍攝仍未獲准。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 47,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 63,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_teacher",
+            "context_other"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_teacher",
+            "context_other"
+          ]
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_staff"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_staff"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_teacher": {
+      "kind": "staff",
+      "label": "其中一位",
+      "source": {
+        "section": "R1",
+        "text": "其中一位答應試著提早收尾"
+      }
+    },
+    "context_other": {
+      "kind": "staff",
+      "label": "另一位",
+      "source": {
+        "section": "R1",
+        "text": "另一位則搖頭說進度本來就趕"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "資訊組承辦",
+      "source": {
+        "section": "R3",
+        "text": "你帶著他的疑問去找資訊組承辦"
+      }
+    }
+  }
+}

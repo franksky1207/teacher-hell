@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1361",
+  "sourceSha256": "a8241cf97d4931ccbdb654da04c82a7c075b10b9c6d89708d157096e193255c7",
+  "evidenceSha256": "1f6c67f934d7c486e8af560e0d61699ab04511ebc0f87b35d8221583edd21c98",
+  "reviewedBy": "Dot（B57 橫向語意補修設計）",
+  "reason": "門外兩名學生各自保留，家長不跟出問意願或參加私下短談；沒有成真的成人飯局不換景。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "dialogue",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "parent_a"
+          ],
+          "pose": {
+            "parent_a": "neutral"
+          }
+        },
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 93,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 107,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 12,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer",
+            "context_child"
+          ]
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "parent_a"
+          ],
+          "exit": [
+            "context_peer",
+            "context_child"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_peer",
+            "context_child"
+          ],
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "parent_a"
+          ],
+          "exit": [
+            "context_peer",
+            "context_child"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "一個低頭搓鞋帶",
+      "source": {
+        "section": "R1",
+        "text": "一個低頭搓鞋帶"
+      }
+    },
+    "context_child": {
+      "kind": "student",
+      "label": "一個盯著牆角",
+      "source": {
+        "section": "R1",
+        "text": "一個盯著牆角"
+      }
+    }
+  }
+}

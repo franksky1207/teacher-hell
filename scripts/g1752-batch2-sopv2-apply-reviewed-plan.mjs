@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/** HISTORICAL AUTHORING ONLY. Existing G AVG repairs use g1752-apply-stage3-avg.mjs --repair; never regenerate from heuristics. */
 /**
  * G1752 Stage3 SOP V2: source-reviewed AVG presentation authoring for Batch 2.
  * Requires all 348 unfinished stories to have source-specific scene / agency

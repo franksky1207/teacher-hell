@@ -4,7 +4,8 @@
  * (avgValidated: true, semanticApproved: false — never fakes formal approval).
  *
  * Usage:
- *   node scripts/g1752-apply-stage3-avg.mjs <input.json>
+ *   node scripts/g1752-apply-stage3-avg.mjs --repair <plan.json> [--write]
+ * Legacy <input.json> accepts creation only, never replacement of existing AVG.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -81,8 +82,22 @@ function updateMarkdown(mdText, music, avg) {
 
 async function main() {
   const inputPath = process.argv[2];
+  if (inputPath === '--repair' || inputPath === '--recover') {
+    const args = process.argv.slice(3);
+    if (!args[0] || args.slice(1).some(arg => arg !== '--write')) throw Error('用法：--repair plan.json [--write] 或 --recover Gxxxx --write');
+    const { applyStage3Repair, recoverStage3Repair } = await import('./g1752-repair-stage3.js');
+    if (inputPath === '--recover') {
+      if (!args.includes('--write')) throw Error('復原會寫入檔案，需要 --write；先確認先前程序已停止');
+      console.log(JSON.stringify(await recoverStage3Repair({root:ROOT,storyId:args[0]}),null,2));
+    } else {
+      const plan = JSON.parse(await readFile(resolve(args[0]),'utf8'));
+      const result = await applyStage3Repair({root:ROOT,plan,write:args.includes('--write')});
+      console.log(JSON.stringify({storyId:plan.storyId,changed:result.changed,written:result.written,sourceSha256:result.sourceSha256,planSha256:result.planSha256},null,2));
+    }
+    return;
+  }
   if (!inputPath) {
-    console.error('用法：node scripts/g1752-apply-stage3-avg.mjs <input.json>');
+    console.error('用法：node scripts/g1752-apply-stage3-avg.mjs --repair plan.json [--write]；舊input.json僅供歷史首次建立');
     process.exitCode = 2;
     return;
   }
@@ -106,6 +121,7 @@ async function main() {
     const evPath = join(G_ROOT, info.folder, '驗收紀錄', 'evidence', `${storyId}.json`);
     try {
       const mdText = await readFile(mdPath, 'utf8');
+      if (/^[ \t]*```avg[ \t]*$/m.test(mdText)) throw Error('既有G AVG只能使用統一 --repair 計畫局部補修，禁止舊整篇payload覆寫');
       const evidence = JSON.parse(await readFile(evPath, 'utf8'));
       const prepared = resultPlans ? prepareReviewedAvg(mdText, storyId, avg, resultPlans) : avg;
       const newMd = updateMarkdown(mdText, music, prepared);

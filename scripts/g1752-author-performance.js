@@ -1,3 +1,4 @@
+/** HISTORICAL AUTHORING ONLY. Existing G AVG repairs use g1752-apply-stage3-avg.mjs --repair; never regenerate from heuristics. */
 /** Shared conservative source staging used by batches 3–5. Semantic uncertainty stays narrated. */
 const voiceWords='說|問|道|答|喊|提醒|補充|反問|笑說|低聲說|坦白|抱怨|回答';
 export function initialScene(condition,opening,kind){

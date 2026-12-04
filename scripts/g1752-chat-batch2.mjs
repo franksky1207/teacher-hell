@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/** HISTORICAL AUTHORING ONLY. Existing G AVG repairs use g1752-apply-stage3-avg.mjs --repair; never regenerate from heuristics. */
 /**
  * Chat-authored Batch 2 G1752 AVG baseline (production authoring pass). Exact approved text is preserved
  * within the result pages. The official stage3 apply/validate script is the

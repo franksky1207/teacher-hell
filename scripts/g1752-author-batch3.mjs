@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/** HISTORICAL AUTHORING ONLY. Existing G AVG repairs use g1752-apply-stage3-avg.mjs --repair; never regenerate from heuristics. */
 /** Batch 3 only: source-preserving event/voice staging; never replaces existing AVG.
  * Automatic decisions are audit candidates, not a claim of manual semantic review.
  */
@@ -23,7 +24,7 @@ for(let number=721;number<=1080;number++){
   const condition=md.match(/^\| `required_conditions`[^\n]*\| ([^|]+) \|$/m)?.[1]??'';
   const roles=storyPreviewSlots(md),[actor,kind]=roles.entries().next().value??[null,null];
   // Never silently discard a second legal actor. Use reviewed resultPlans in the shared apply tool.
-  if(roles.size>1)throw Error('多角色需要已核讀編排：請使用 g1752-apply-stage3-avg resultPlans，不可只取第一槽位');
+  if(roles.size>1)throw Error('多角色需要已核讀編排：請使用 g1752-apply-stage3-avg.mjs --repair，不可只取第一槽位');
   const flags=[];
   const sceneOverrides={G0783:'school:field',G0787:'school:field',G0793:'school:classroom',G0804:'outside:cafe',G0818:'outside:neutral',G0826:'school:teachers-office',G0832:'home:living-room',G0842:'outside:hospital',G0846:'home:living-room',G0851:'outside:neutral',G0892:'home:living-room',G0917:'school:classroom',G0920:'outside:neutral',G0937:'outside:neutral',G0941:'home:living-room',G0985:'school:corridor',G0989:'school:classroom',G0995:'home:living-room',G1002:'school:counseling',G1005:'school:health-room',G1013:'outside:neutral',G1022:'home:living-room',G1044:'outside:neutral',G1066:'home:living-room',G1079:'school:classroom'};
   const scene=sceneOverrides[id]??initialScene(condition,opening,kind),track=music(md.split('\n')[0]+condition.split('所有分支')[0]+opening,scene);

@@ -1,6 +1,7 @@
 /** Quality signals over the authoritative compiler snapshots; never semantic approval. */
-import {compileStoryPreview} from '../src/runtime/story-preview-content.js';
+import {compileStoryPreview,storyOpeningPages} from '../src/runtime/story-preview-content.js';
 export function auditStoryPerformance(detail, compiled=compileStoryPreview(detail)) {
+ const openingIds=storyOpeningPages(detail.opening).map(p=>p.id);
  const findings=[],groups=[['opening',compiled.pages],...compiled.resultPages.map((p,i)=>['R'+(i+1),p])];
  let maxCast=0,maxVisibleCast=0,singleNpcPages=0,twoNpcPages=0,communication=0,background=0,pages=0;
  for(const [group,sequence] of groups)for(const [index,page] of sequence.entries()){
@@ -22,7 +23,7 @@ export function auditStoryPerformance(detail, compiled=compileStoryPreview(detai
   }
   if(index&&(/^(?:隔天|翌日|第二天|隔週|一週後)/.test(page.text)||sequence[index-1].scene!==page.scene)&&page.cast.some(a=>sequence[index-1].cast.some(b=>a.role===b.role))&&!(page.performance?.exit?.length))reasons.push(['review','time-or-scene-cast-continuity']);
   if(page.presentation==='narration'&&/[「『]/.test(sequence[index-1]?.text??'')&&!/[」』]/.test(sequence[index-1]?.text??'')&&/[」』]/.test(page.text))reasons.push(['review','quote-across-pages']);
-  if(reasons.length)findings.push({group,page:index+1,location:group==='opening'?`avg.opening.P${String(index+1).padStart(2,'0')}`:`avg.results.${group}.pages[${index}]`,reasons,cast:visible.map(a=>a.role),presentation:page.presentation,excerpt:page.text.slice(0,100)});
+  if(reasons.length)findings.push({group,page:index+1,location:group==='opening'?`avg.opening.${openingIds[index]}`:`avg.results.${group}.pages[${index}]`,reasons,cast:visible.map(a=>a.role),presentation:page.presentation,excerpt:page.text.slice(0,100)});
  }
  return {numericSlotCount:compiled.numericSlots.size,pages,maxCast,maxVisibleCast,singleNpcPages,twoNpcPages,communication,background,findings};
 }

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/** HISTORICAL AUTHORING ONLY. Existing G AVG repairs use g1752-apply-stage3-avg.mjs --repair; never regenerate from heuristics. */
 /** Batch 5 only: source-preserving event/voice staging; never replaces existing AVG.
  * Automatic decisions are audit candidates, not a claim of manual semantic review.
  */
@@ -23,7 +24,7 @@ for(let number=1441;number<=1752;number++){
   const condition=md.match(/^\| `required_conditions`[^\n]*\| ([^|]+) \|$/m)?.[1]??'';
   const roles=storyPreviewSlots(md),[actor,kind]=roles.entries().next().value??[null,null];
   // Never silently discard a second legal actor. Use reviewed resultPlans in the shared apply tool.
-  if(roles.size>1)throw Error('多角色需要已核讀編排：請使用 g1752-apply-stage3-avg resultPlans，不可只取第一槽位');
+  if(roles.size>1)throw Error('多角色需要已核讀編排：請使用 g1752-apply-stage3-avg.mjs --repair，不可只取第一槽位');
   const flags=[];
   const sceneOverrides={};
   const scene=sceneOverrides[id]??initialScene(condition,opening,kind),track=music(md.split('\n')[0]+condition.split('所有分支')[0]+opening,scene);

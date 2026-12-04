@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0126",
+  "sourceSha256": "8877265532719e99baf1d7c3d3b0181278141869a4292a1b3c980f02a9965bd1",
+  "evidenceSha256": "fb18d19491fa5a7e68817351938cdf416902cee47eeeeb6115b2ea3b31bcf0ed",
+  "reviewedBy": "Dot（B06 橫向語意補修設計）",
+  "reason": "窗邊擁擠只有疏導、不重演，區分表演學生明確拒絕和職員兩段原話。表演者離開後不召回，職員走或巡查時退場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "staff_a",
+            "context_performer"
+          ],
+          "pose": {
+            "staff_a": "hand-on-hip"
+          }
+        },
+        {
+          "end": 85,
+          "presentation": "dialogue",
+          "speaker": "context_performer",
+          "expression": {
+            "context_performer": "angry"
+          }
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "staff_a": "gesture"
+          }
+        },
+        {
+          "end": 164,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        4,
+        null
+      ],
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_performer"
+          ]
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "side"
+          }
+        },
+        {
+          "end": 109,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_performer"
+          ]
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "staff_a": "gesture"
+          }
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        null
+      ],
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_performer"
+          ]
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "pose": {
+            "staff_a": "gesture"
+          }
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        null
+      ],
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 74,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "pose": {
+            "staff_a": "hand-on-hip"
+          }
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_performer"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ],
+      "from": 1
+    }
+  ],
+  "visualActors": {
+    "context_performer": {
+      "kind": "student",
+      "label": "表演者",
+      "source": {
+        "section": "opening",
+        "text": "表演者這才放下手：「我不想再做了。」"
+      }
+    }
+  }
+}

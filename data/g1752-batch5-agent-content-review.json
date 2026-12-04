@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "baselineCommit": "56e97245090fdfb7a37cc5e6e249a2e2a11d1d61",
   "scope": "G1441-G1752",
-  "status": "content-validated-browser-and-delivery-pending",
+  "status": "isolated-preview-delivered-awaiting-user-review",
   "method": "existing batch4 author adapted to batch5; automatic source-label repair; all-batch mechanical and source audit; directed anomaly context reading",
   "completeManualPageByPageReviews": 0,
   "directedReviewedStories": 124,
@@ -179,20 +179,20 @@
   "statistics": {
     "music": {
       "school": 172,
-      "serious": 98,
+      "serious": 99,
       "conflict": 19,
       "home": 6,
-      "playful": 8,
+      "playful": 7,
       "touching": 9
     },
     "scenes": {
       "school:teachers-office": 757,
-      "school:classroom": 514,
-      "school:corridor": 135,
+      "school:classroom": 523,
+      "school:corridor": 138,
       "outside:cafe": 21,
       "home:living-room": 50,
       "school:health-room": 5,
-      "school:stairwell": 15,
+      "school:stairwell": 16,
       "school:field": 30,
       "school:gate": 16,
       "outside:neutral": 35
@@ -245,7 +245,8 @@
       "G1700",
       "G1708",
       "G1750"
-    ]
+    ],
+    "maxPageCharacters": 148
   },
   "entries": [
     {
@@ -777,7 +778,7 @@
     {
       "id": "G1466",
       "baselineSha256": "f5f04d4658f4f2e32a44c03f6595d01db4eee25a63da5b700ec63334170832bc",
-      "sourceSha256": "0b8f6fb9297bbc73e9f2d9c9977b44b874170d33f7ceb085197e06f59d6962b2",
+      "sourceSha256": "11dc6dc0c5454ca81b3d839b0e949c9fcea0ff52d8a34cee1412b6038b6c56d5",
       "slots": [
         [
           "student_a",
@@ -6876,7 +6877,11 @@
   "engineering": {
     "check": "passed",
     "tests": 717,
-    "testsFailed": 0
+    "testsFailed": 0,
+    "build": "passed locally and in final-source Actions",
+    "buildFiles": 514,
+    "finalSourceActionsTests": 687,
+    "browserTool": "scripts/g1752-batch5-browser.mjs"
   },
   "failuresAndCorrections": [
     "G1607 initial absent parent exit blocked before write; remote opening corrected",
@@ -7145,5 +7150,3967 @@
     "G1741",
     "G1748",
     "G1752"
+  ],
+  "browser": {
+    "local": {
+      "desktop": {
+        "base": "http://127.0.0.1:3000/teacher-hell/g1752-batch5-test/preview/",
+        "versions": {
+          "sourceCommit": "d59a021d7b9b487d5a080a70557fdd3c28666fff",
+          "sourceBranch": "work/g1752-preproduction-setup-20261126",
+          "scripts": [
+            "http://127.0.0.1:3000/teacher-hell/g1752-batch5-test/preview/assets/d59a021d7b9b/web/game.js"
+          ]
+        },
+        "results": [
+          {
+            "id": "G1441",
+            "opening": 8,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 14
+          },
+          {
+            "id": "G1442",
+            "opening": 7,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 12
+          },
+          {
+            "id": "G1453",
+            "opening": 5,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 20
+          },
+          {
+            "id": "G1466",
+            "opening": 7,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 16
+          },
+          {
+            "id": "G1596",
+            "opening": 4,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 15
+          },
+          {
+            "id": "G1607",
+            "opening": 3,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 13
+          },
+          {
+            "id": "G1647",
+            "opening": 3,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 24
+          },
+          {
+            "id": "G1708",
+            "opening": 3,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          },
+          {
+            "id": "G1725",
+            "opening": 5,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          },
+          {
+            "id": "G1750",
+            "opening": 5,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 19
+          },
+          {
+            "id": "G1752",
+            "opening": 4,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          }
+        ],
+        "audit": {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "optionRoutes": [
+            {
+              "id": "G1442",
+              "option": "A",
+              "result": "R1",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "B",
+              "result": "R2",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "C",
+              "result": "R3",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "D",
+              "result": "R4",
+              "pages": 3
+            },
+            {
+              "id": "G1708",
+              "option": "A",
+              "result": "R1",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "B",
+              "result": "R2",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "D",
+              "result": "R4",
+              "pages": 4
+            },
+            {
+              "id": "G1750",
+              "option": "A",
+              "result": "R1",
+              "pages": 5
+            },
+            {
+              "id": "G1750",
+              "option": "B",
+              "result": "R2",
+              "pages": 5
+            },
+            {
+              "id": "G1750",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1750",
+              "option": "D",
+              "result": "R4",
+              "pages": 3
+            },
+            {
+              "id": "G1752",
+              "option": "A",
+              "result": "R1",
+              "pages": 5
+            },
+            {
+              "id": "G1752",
+              "option": "B",
+              "result": "R2",
+              "pages": 5
+            },
+            {
+              "id": "G1752",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1752",
+              "option": "D",
+              "result": "R4",
+              "pages": 6
+            }
+          ],
+          "costumes": [
+            {
+              "art": "student-015",
+              "wear": "uniform-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "sports-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "uniform-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "sports-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "uniform-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "sports-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "uniform-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "sports-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            }
+          ],
+          "reader": [
+            {
+              "id": "G1441",
+              "options": "A\n經他意願，我核對正式減免資訊，只讓家庭自己選，不替孩子勸報。\n已完成行動：最小知情查核合法支持條件，未核定不保證費用減少。\n取捨：查詢時間與可能傷自尊。\nB\n我被那句口氣又刺到，想一次講清楚；我願親自出席正式限時面談，不躲在訊息後面，也不拿孩子報不報名換和氣。\n已完成行動：承認不服與怕再被誤會，額外提出面對面成人釐清，需雙方合法時段與意願，不代家長決定、不保證消除舊怨。\n取捨：付接待時間並承受直接不滿。\n情緒選項：是\nC\n我另外約他談上次那句話，費用問題不拿來抵掉私人疙瘩。\n已完成行動：提出有限成人關係對話，不要求放棄正當疑問或當場和解。\n取捨：花時間並得聽不舒服的話。\nD\n若他願意，我邀承辦一起回覆實際流程，避免由我一人包答。\n已完成行動：提出合法有限成人共同回覆需求，未取得同意不算已會談。\n取捨：多排程，可能被認為把事情推走。",
+              "results": 4,
+              "title": "肯定我教學卻因家庭吃緊而對自費加強單據直接問責的家長"
+            },
+            {
+              "id": "G1596",
+              "options": "A\n我翻出那張被壓在底下的確認單瞬間臉都熱了，趕緊拿起來搖一搖說「天啊我居然把它壓在最下面！難怪你問得這麼客氣，走走走，現在就去撕封條」。\n已完成行動：誠實自嘲漏看單據並立即邀請職員一同前往教室移除舊封條與更新復用說明。\n取捨：直接拆穿他這兩天的客氣繞彎，該名職員反而不好意思地一直笑著點頭。\n情緒選項：是\nB\n我約那位職員在不影響課務的空檔一起走進教室，當著學生面把完成交接與正確開窗方式講清楚。\n已完成行動：安排課間與職員共同向學生說明設備已復用及安全辨識方式，學生不代驗。\n取捨：兩人須另外對齊一個共同空檔，流程稍微拉長。\nC\n我請總務權責人員再補發一張制式「已檢修可正常使用」貼紙讓我貼在窗框旁，雙重確認。\n已完成行動：向權責窗口申請制式復用標示張貼，完成前暫維持不讓學生自行拉動。\n取捨：等新貼紙跑一趟總務處，氣窗又多封了半天。\nD\n我不當面揭穿他這兩天繞彎提醒，自己立刻去教室撕封條換好告示，再傳一份正式交接確認回給總務處。\n已完成行動：導師自行完成更新告示與移除封條，並正式書面回報總務窗口結案，免除怕衝突職員之現場尷尬。\n取捨：公事公辦回報總務處，職員少了一次親手把事講開的機會。",
+              "results": 4,
+              "title": "窗扣明明修好了，還每天來問班上敢不敢開窗的職員"
+            },
+            {
+              "id": "G1708",
+              "options": "A\n看著手裡這疊黑白卻連編號都排得整整齊齊的紙票，想到自己昨晚信轉貼白忙一場，又好氣又有點捨不得丟，乾脆先抽一張在背面寫上「笨蛋紀念券 01」遞給最愛笑我的朋友：「拿去！進場用手機，這張留著以後笑我沒查證！」\n已完成行動：因自嘲懊惱又捨不得整疊心血，導師親手於紙票背面題字「笨蛋紀念券」分送朋友自嘲留念，入場仍使用電子票。\n取捨：幽默化解了烏龍尷尬氣氛，但也成了朋友群裡接下來好一陣子笑不完的梗。\n情緒選項：是\nB\n「大家各自挑一張喜歡的編號帶回去，背面寫上今天看這部片的心情當書籤，別在廳口拿出來晃。」\n已完成行動：將無條碼紙票轉為私人書籤各自收好，不在驗票區拿出來拍攝。\n取捨：讓辛苦印出來的紙票有了實用去處，但少了大家舉著同一套票合影的畫面。\nC\n「進場時大家都乖乖掃手機電子票，等看完電影去喝飲料聊天時我再發出來給大家拍照紀念。」\n已完成行動：嚴格區分入場與紀念時段，要求全體先以手機電子票入場，散場後於廳外再取出紙票分送拍照。\n取捨：徹底避開驗票口混淆風險又保住紀念品，但拍照時少了進場前那股期待感。\nD\n「這疊紙票我先拿去回收或收進背包，我們在海報牆前空手合照就好，手機電子票截圖有條碼千萬別拍進照片裡。」\n已完成行動：導師已提醒避免於海報牆前舉出含可用條碼與票號之電子票截圖合照，改為空手合照以防止入場憑證外洩。\n取捨：照片裡沒有票根當道具，但徹底防止電子票條碼被拍清楚遭盜掃。",
+              "results": 4,
+              "title": "票印成黑白以後更像真的"
+            },
+            {
+              "id": "G1750",
+              "options": "A\n看著眼前那碗替我「貼心」換掉的熟悉口味，我心裡那股被當成小孩管束的拗勁整個上來，一根筷子也沒動就招手請老闆拿外帶盒：「這碗熟口味我打包當明天中午便當！老闆，再幫我單點一碗原本我要的苦味麵，今晚我就想自己點、自己吃完！」\n已完成行動：因不甘被當作無法為自己負責的人，導師一口未動友人擅改之熟口味餐點並直接請店家打包為明日午餐，當場單點一碗原選苦味料理獨自食用。\n取捨：徹底表明「不吃別人替我決定的妥協品」之立場，但當場打包的動作讓餐桌氣氛瞬間有些僵硬且多花一碗餐費。\n情緒選項：是\nB\n「你的好意我懂，但我今天就是想試！這碗熟口味我分一半給你或看誰吃，我自己再多付錢點一小份苦味版。」\n已完成行動：自費另點一小份原選苦味料理並將合規可分享之原餐讓願意者分食，保留自我選味自由。\n取捨：餐費支出變多且桌上多了半碗麵，但今晚終於能吃到自己選的味道。\nC\n我深吸一口氣笑笑：「下次讓我自己挑錯、自己踩雷啦！今天先吃這碗，咱們好好聊點別的。」\n已完成行動：向友人溫和重申尊重個人試錯自由之界線後，放下點餐爭議專注於晚餐交流。\n取捨：最成熟不為一碗麵僵掉整頓飯，但心裡對沒試到那口苦味還是有點遺憾。\nD\n「那這碗我吃，不過下次換我帶你去上次那家店，我點最怪那道當面吃光給你看，把面子討回來！」\n已完成行動：接受本次熟口味餐點，另與友人約定下次前往他店正式挑戰並證明自己能獨立負責點餐選擇。\n取捨：把小摩擦變成下次聚餐的玩笑約定，但今天想吃的苦味還是沒吃到。",
+              "results": 4,
+              "title": "不是那碗麵，是我自己點的"
+            },
+            {
+              "id": "G1752",
+              "options": "A\n課前先正式回覆那位家長「尊重您對公開錯法的關心，班內示範會依教師專業與孩子意願安排，會後再提供學習進步摘要」，課堂上全照學生本人意願決定是否口頭講改法。\n已完成行動：先向家長明確說明課堂安排權責與回饋邊界，隨後完全依學生本人當堂意願執行無原稿口頭說明或跳過。\n取捨：清楚劃出親師會談與班內教學的權責界線，但該名家長可能覺得老師沒有照他要求換人。\nB\n聽他清楚說了願意在同學前親口講、卻不願給家裡逐字稿，我本來佩服他的勇氣，偏又想到家長那句『別讓他出糗』而心軟過頭，沒再問他就搶先說：「你別上台了，老師自己編一題講就好！」說完才發現他握著紙條的手僵住了。\n已完成行動：因怕學生承受家長與同儕目光而護短過頭，導師未再次確認本人意願便擅自取消原已表達願意的班內口頭分享機會，改由教師自編範例示範；仍不得投影原稿或向家長轉交逐字內容，並須承認此舉逾越學生自主決定。\n取捨：導師自己得臨時準備示範、暫時避開家長顧慮，但學生明明想在同學面前證明自己卻被教師替他決定，可能失望、反問或拒絕接受；這是教師護短過度的代價，不是尊重自主的成果。\n情緒選項：是\nC\n徵得學生同意後，課堂上由老師用他口述授權的一句「關鍵轉折想法」當全班討論起點（不提是誰的錯法），由他自由決定要不要舉手補充，會後僅給家長一般回饋。\n已完成行動：經學生同意以去識別口述轉折點作為全班討論引子，保留學生自由補充權並對家長僅提供一般回饋。\n取捨：把主動權與安全網同時給到學生手上，但若他最後沒舉手補充就會顯得有點低調。\nD\n在下次課前再次跟學生確認清楚後，由他自願面對本班同學口頭說解題改法、不出示原錯稿，家長只給適切的學習回饋而不轉交逐字稿。\n已完成行動：再次確認學生同意範圍後，於班內僅採本人自願口頭說明改法（不投影原稿），對家長僅提供一般學習回饋。\n取捨：保留了學生在同儕面前親身說清楚的機會，但也可能遇到同學即時追問。",
+              "results": 4,
+              "title": "用來學會的方法不一定給我看"
+            }
+          ],
+          "art": [
+            {
+              "expression": "calm",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "happy",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "angry",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "sad",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "surprised",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "embarrassed",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "neutral",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "side",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "hand-on-hip",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "arms-open",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "gesture",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "weight-shift",
+              "ready": true,
+              "width": 1152
+            }
+          ],
+          "specialCast": [
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 6,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 11,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 17,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 20,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 21,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 22,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 7,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 13,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 19,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 1
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 1
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 7,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 13,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 19,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 20,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 21,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 22,
+              "students": 0,
+              "adults": 0
+            }
+          ],
+          "avgSearch": {
+            "total": 312,
+            "missing": []
+          },
+          "media": {
+            "audio": [
+              {
+                "src": "http://127.0.0.1:3000/teacher-hell/preview/web/assets/music/serious.ogg",
+                "readyState": 4,
+                "currentTime": 0.997577,
+                "error": null
+              }
+            ],
+            "background": "背景已成功載入（橫式）。",
+            "backgroundImages": []
+          },
+          "readerSearch": {
+            "total": 312,
+            "missing": [],
+            "count": "960 篇"
+          }
+        },
+        "diagnostic": [
+          {
+            "kind": "http",
+            "details": "404 http://127.0.0.1:3000/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 (File not found)"
+          },
+          {
+            "kind": "http",
+            "details": "404 http://127.0.0.1:3000/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 (File not found)"
+          }
+        ]
+      },
+      "mobileEmulation": {
+        "base": "http://127.0.0.1:3000/teacher-hell/g1752-batch5-test/preview/",
+        "versions": {
+          "sourceCommit": "d59a021d7b9b487d5a080a70557fdd3c28666fff",
+          "sourceBranch": "work/g1752-preproduction-setup-20261126",
+          "scripts": [
+            "http://127.0.0.1:3000/teacher-hell/g1752-batch5-test/preview/assets/d59a021d7b9b/web/game.js"
+          ]
+        },
+        "results": [
+          {
+            "id": "G1441",
+            "opening": 8,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 14
+          },
+          {
+            "id": "G1442",
+            "opening": 7,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 12
+          },
+          {
+            "id": "G1466",
+            "opening": 7,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 16
+          },
+          {
+            "id": "G1596",
+            "opening": 4,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 15
+          },
+          {
+            "id": "G1607",
+            "opening": 3,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 13
+          },
+          {
+            "id": "G1708",
+            "opening": 3,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          },
+          {
+            "id": "G1725",
+            "opening": 5,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          },
+          {
+            "id": "G1750",
+            "opening": 5,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 19
+          },
+          {
+            "id": "G1752",
+            "opening": 4,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          }
+        ],
+        "audit": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "optionRoutes": [
+            {
+              "id": "G1442",
+              "option": "A",
+              "result": "R1",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "B",
+              "result": "R2",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "C",
+              "result": "R3",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "D",
+              "result": "R4",
+              "pages": 3
+            },
+            {
+              "id": "G1708",
+              "option": "A",
+              "result": "R1",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "B",
+              "result": "R2",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "D",
+              "result": "R4",
+              "pages": 4
+            },
+            {
+              "id": "G1750",
+              "option": "A",
+              "result": "R1",
+              "pages": 5
+            },
+            {
+              "id": "G1750",
+              "option": "B",
+              "result": "R2",
+              "pages": 5
+            },
+            {
+              "id": "G1750",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1750",
+              "option": "D",
+              "result": "R4",
+              "pages": 3
+            },
+            {
+              "id": "G1752",
+              "option": "A",
+              "result": "R1",
+              "pages": 5
+            },
+            {
+              "id": "G1752",
+              "option": "B",
+              "result": "R2",
+              "pages": 5
+            },
+            {
+              "id": "G1752",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1752",
+              "option": "D",
+              "result": "R4",
+              "pages": 6
+            }
+          ],
+          "costumes": [
+            {
+              "art": "student-015",
+              "wear": "uniform-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "sports-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "uniform-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "sports-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "uniform-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "sports-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "uniform-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "sports-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            }
+          ],
+          "reader": [
+            {
+              "id": "G1441",
+              "options": "A\n經他意願，我核對正式減免資訊，只讓家庭自己選，不替孩子勸報。\n已完成行動：最小知情查核合法支持條件，未核定不保證費用減少。\n取捨：查詢時間與可能傷自尊。\nB\n我被那句口氣又刺到，想一次講清楚；我願親自出席正式限時面談，不躲在訊息後面，也不拿孩子報不報名換和氣。\n已完成行動：承認不服與怕再被誤會，額外提出面對面成人釐清，需雙方合法時段與意願，不代家長決定、不保證消除舊怨。\n取捨：付接待時間並承受直接不滿。\n情緒選項：是\nC\n我另外約他談上次那句話，費用問題不拿來抵掉私人疙瘩。\n已完成行動：提出有限成人關係對話，不要求放棄正當疑問或當場和解。\n取捨：花時間並得聽不舒服的話。\nD\n若他願意，我邀承辦一起回覆實際流程，避免由我一人包答。\n已完成行動：提出合法有限成人共同回覆需求，未取得同意不算已會談。\n取捨：多排程，可能被認為把事情推走。",
+              "results": 4,
+              "title": "肯定我教學卻因家庭吃緊而對自費加強單據直接問責的家長"
+            },
+            {
+              "id": "G1596",
+              "options": "A\n我翻出那張被壓在底下的確認單瞬間臉都熱了，趕緊拿起來搖一搖說「天啊我居然把它壓在最下面！難怪你問得這麼客氣，走走走，現在就去撕封條」。\n已完成行動：誠實自嘲漏看單據並立即邀請職員一同前往教室移除舊封條與更新復用說明。\n取捨：直接拆穿他這兩天的客氣繞彎，該名職員反而不好意思地一直笑著點頭。\n情緒選項：是\nB\n我約那位職員在不影響課務的空檔一起走進教室，當著學生面把完成交接與正確開窗方式講清楚。\n已完成行動：安排課間與職員共同向學生說明設備已復用及安全辨識方式，學生不代驗。\n取捨：兩人須另外對齊一個共同空檔，流程稍微拉長。\nC\n我請總務權責人員再補發一張制式「已檢修可正常使用」貼紙讓我貼在窗框旁，雙重確認。\n已完成行動：向權責窗口申請制式復用標示張貼，完成前暫維持不讓學生自行拉動。\n取捨：等新貼紙跑一趟總務處，氣窗又多封了半天。\nD\n我不當面揭穿他這兩天繞彎提醒，自己立刻去教室撕封條換好告示，再傳一份正式交接確認回給總務處。\n已完成行動：導師自行完成更新告示與移除封條，並正式書面回報總務窗口結案，免除怕衝突職員之現場尷尬。\n取捨：公事公辦回報總務處，職員少了一次親手把事講開的機會。",
+              "results": 4,
+              "title": "窗扣明明修好了，還每天來問班上敢不敢開窗的職員"
+            },
+            {
+              "id": "G1708",
+              "options": "A\n看著手裡這疊黑白卻連編號都排得整整齊齊的紙票，想到自己昨晚信轉貼白忙一場，又好氣又有點捨不得丟，乾脆先抽一張在背面寫上「笨蛋紀念券 01」遞給最愛笑我的朋友：「拿去！進場用手機，這張留著以後笑我沒查證！」\n已完成行動：因自嘲懊惱又捨不得整疊心血，導師親手於紙票背面題字「笨蛋紀念券」分送朋友自嘲留念，入場仍使用電子票。\n取捨：幽默化解了烏龍尷尬氣氛，但也成了朋友群裡接下來好一陣子笑不完的梗。\n情緒選項：是\nB\n「大家各自挑一張喜歡的編號帶回去，背面寫上今天看這部片的心情當書籤，別在廳口拿出來晃。」\n已完成行動：將無條碼紙票轉為私人書籤各自收好，不在驗票區拿出來拍攝。\n取捨：讓辛苦印出來的紙票有了實用去處，但少了大家舉著同一套票合影的畫面。\nC\n「進場時大家都乖乖掃手機電子票，等看完電影去喝飲料聊天時我再發出來給大家拍照紀念。」\n已完成行動：嚴格區分入場與紀念時段，要求全體先以手機電子票入場，散場後於廳外再取出紙票分送拍照。\n取捨：徹底避開驗票口混淆風險又保住紀念品，但拍照時少了進場前那股期待感。\nD\n「這疊紙票我先拿去回收或收進背包，我們在海報牆前空手合照就好，手機電子票截圖有條碼千萬別拍進照片裡。」\n已完成行動：導師已提醒避免於海報牆前舉出含可用條碼與票號之電子票截圖合照，改為空手合照以防止入場憑證外洩。\n取捨：照片裡沒有票根當道具，但徹底防止電子票條碼被拍清楚遭盜掃。",
+              "results": 4,
+              "title": "票印成黑白以後更像真的"
+            },
+            {
+              "id": "G1750",
+              "options": "A\n看著眼前那碗替我「貼心」換掉的熟悉口味，我心裡那股被當成小孩管束的拗勁整個上來，一根筷子也沒動就招手請老闆拿外帶盒：「這碗熟口味我打包當明天中午便當！老闆，再幫我單點一碗原本我要的苦味麵，今晚我就想自己點、自己吃完！」\n已完成行動：因不甘被當作無法為自己負責的人，導師一口未動友人擅改之熟口味餐點並直接請店家打包為明日午餐，當場單點一碗原選苦味料理獨自食用。\n取捨：徹底表明「不吃別人替我決定的妥協品」之立場，但當場打包的動作讓餐桌氣氛瞬間有些僵硬且多花一碗餐費。\n情緒選項：是\nB\n「你的好意我懂，但我今天就是想試！這碗熟口味我分一半給你或看誰吃，我自己再多付錢點一小份苦味版。」\n已完成行動：自費另點一小份原選苦味料理並將合規可分享之原餐讓願意者分食，保留自我選味自由。\n取捨：餐費支出變多且桌上多了半碗麵，但今晚終於能吃到自己選的味道。\nC\n我深吸一口氣笑笑：「下次讓我自己挑錯、自己踩雷啦！今天先吃這碗，咱們好好聊點別的。」\n已完成行動：向友人溫和重申尊重個人試錯自由之界線後，放下點餐爭議專注於晚餐交流。\n取捨：最成熟不為一碗麵僵掉整頓飯，但心裡對沒試到那口苦味還是有點遺憾。\nD\n「那這碗我吃，不過下次換我帶你去上次那家店，我點最怪那道當面吃光給你看，把面子討回來！」\n已完成行動：接受本次熟口味餐點，另與友人約定下次前往他店正式挑戰並證明自己能獨立負責點餐選擇。\n取捨：把小摩擦變成下次聚餐的玩笑約定，但今天想吃的苦味還是沒吃到。",
+              "results": 4,
+              "title": "不是那碗麵，是我自己點的"
+            },
+            {
+              "id": "G1752",
+              "options": "A\n課前先正式回覆那位家長「尊重您對公開錯法的關心，班內示範會依教師專業與孩子意願安排，會後再提供學習進步摘要」，課堂上全照學生本人意願決定是否口頭講改法。\n已完成行動：先向家長明確說明課堂安排權責與回饋邊界，隨後完全依學生本人當堂意願執行無原稿口頭說明或跳過。\n取捨：清楚劃出親師會談與班內教學的權責界線，但該名家長可能覺得老師沒有照他要求換人。\nB\n聽他清楚說了願意在同學前親口講、卻不願給家裡逐字稿，我本來佩服他的勇氣，偏又想到家長那句『別讓他出糗』而心軟過頭，沒再問他就搶先說：「你別上台了，老師自己編一題講就好！」說完才發現他握著紙條的手僵住了。\n已完成行動：因怕學生承受家長與同儕目光而護短過頭，導師未再次確認本人意願便擅自取消原已表達願意的班內口頭分享機會，改由教師自編範例示範；仍不得投影原稿或向家長轉交逐字內容，並須承認此舉逾越學生自主決定。\n取捨：導師自己得臨時準備示範、暫時避開家長顧慮，但學生明明想在同學面前證明自己卻被教師替他決定，可能失望、反問或拒絕接受；這是教師護短過度的代價，不是尊重自主的成果。\n情緒選項：是\nC\n徵得學生同意後，課堂上由老師用他口述授權的一句「關鍵轉折想法」當全班討論起點（不提是誰的錯法），由他自由決定要不要舉手補充，會後僅給家長一般回饋。\n已完成行動：經學生同意以去識別口述轉折點作為全班討論引子，保留學生自由補充權並對家長僅提供一般回饋。\n取捨：把主動權與安全網同時給到學生手上，但若他最後沒舉手補充就會顯得有點低調。\nD\n在下次課前再次跟學生確認清楚後，由他自願面對本班同學口頭說解題改法、不出示原錯稿，家長只給適切的學習回饋而不轉交逐字稿。\n已完成行動：再次確認學生同意範圍後，於班內僅採本人自願口頭說明改法（不投影原稿），對家長僅提供一般學習回饋。\n取捨：保留了學生在同儕面前親身說清楚的機會，但也可能遇到同學即時追問。",
+              "results": 4,
+              "title": "用來學會的方法不一定給我看"
+            }
+          ],
+          "art": [
+            {
+              "expression": "calm",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "happy",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "angry",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "sad",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "surprised",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "embarrassed",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "neutral",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "side",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "hand-on-hip",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "arms-open",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "gesture",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "weight-shift",
+              "ready": true,
+              "width": 1152
+            }
+          ],
+          "specialCast": [
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 6,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 11,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 17,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 20,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 21,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 22,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 7,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 13,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 19,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 1
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 1
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 7,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 13,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 19,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 20,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 21,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 22,
+              "students": 0,
+              "adults": 0
+            }
+          ],
+          "avgSearch": {
+            "total": 312,
+            "missing": []
+          },
+          "media": {
+            "audio": [
+              {
+                "src": "http://127.0.0.1:3000/teacher-hell/preview/web/assets/music/serious.ogg",
+                "readyState": 4,
+                "currentTime": 0.933527,
+                "error": null
+              }
+            ],
+            "background": "背景已成功載入（直式）。",
+            "backgroundImages": []
+          },
+          "readerSearch": {
+            "total": 312,
+            "missing": [],
+            "count": "960 篇"
+          }
+        },
+        "diagnostic": [
+          {
+            "kind": "http",
+            "details": "404 http://127.0.0.1:3000/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 (File not found)"
+          },
+          {
+            "kind": "http",
+            "details": "404 http://127.0.0.1:3000/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 (File not found)"
+          }
+        ]
+      }
+    },
+    "online": {
+      "desktop": {
+        "base": "https://franksky1207.github.io/teacher-hell/g1752-batch5-test/preview/",
+        "versions": {
+          "sourceCommit": "d59a021d7b9b487d5a080a70557fdd3c28666fff",
+          "sourceBranch": "work/g1752-preproduction-setup-20261126",
+          "scripts": [
+            "https://franksky1207.github.io/teacher-hell/g1752-batch5-test/preview/assets/d59a021d7b9b/web/game.js"
+          ]
+        },
+        "results": [
+          {
+            "id": "G1441",
+            "opening": 8,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 14
+          },
+          {
+            "id": "G1442",
+            "opening": 7,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 12
+          },
+          {
+            "id": "G1453",
+            "opening": 5,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 20
+          },
+          {
+            "id": "G1466",
+            "opening": 7,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 16
+          },
+          {
+            "id": "G1596",
+            "opening": 4,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 15
+          },
+          {
+            "id": "G1607",
+            "opening": 3,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 13
+          },
+          {
+            "id": "G1647",
+            "opening": 3,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 24
+          },
+          {
+            "id": "G1708",
+            "opening": 3,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          },
+          {
+            "id": "G1725",
+            "opening": 5,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          },
+          {
+            "id": "G1750",
+            "opening": 5,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 19
+          },
+          {
+            "id": "G1752",
+            "opening": 4,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          }
+        ],
+        "audit": {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "optionRoutes": [
+            {
+              "id": "G1442",
+              "option": "A",
+              "result": "R1",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "B",
+              "result": "R2",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "C",
+              "result": "R3",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "D",
+              "result": "R4",
+              "pages": 3
+            },
+            {
+              "id": "G1708",
+              "option": "A",
+              "result": "R1",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "B",
+              "result": "R2",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "D",
+              "result": "R4",
+              "pages": 4
+            },
+            {
+              "id": "G1750",
+              "option": "A",
+              "result": "R1",
+              "pages": 5
+            },
+            {
+              "id": "G1750",
+              "option": "B",
+              "result": "R2",
+              "pages": 5
+            },
+            {
+              "id": "G1750",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1750",
+              "option": "D",
+              "result": "R4",
+              "pages": 3
+            },
+            {
+              "id": "G1752",
+              "option": "A",
+              "result": "R1",
+              "pages": 5
+            },
+            {
+              "id": "G1752",
+              "option": "B",
+              "result": "R2",
+              "pages": 5
+            },
+            {
+              "id": "G1752",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1752",
+              "option": "D",
+              "result": "R4",
+              "pages": 6
+            }
+          ],
+          "costumes": [
+            {
+              "art": "student-015",
+              "wear": "uniform-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "sports-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "uniform-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "sports-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "uniform-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "sports-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "uniform-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "sports-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            }
+          ],
+          "reader": [
+            {
+              "id": "G1441",
+              "options": "A\n經他意願，我核對正式減免資訊，只讓家庭自己選，不替孩子勸報。\n已完成行動：最小知情查核合法支持條件，未核定不保證費用減少。\n取捨：查詢時間與可能傷自尊。\nB\n我被那句口氣又刺到，想一次講清楚；我願親自出席正式限時面談，不躲在訊息後面，也不拿孩子報不報名換和氣。\n已完成行動：承認不服與怕再被誤會，額外提出面對面成人釐清，需雙方合法時段與意願，不代家長決定、不保證消除舊怨。\n取捨：付接待時間並承受直接不滿。\n情緒選項：是\nC\n我另外約他談上次那句話，費用問題不拿來抵掉私人疙瘩。\n已完成行動：提出有限成人關係對話，不要求放棄正當疑問或當場和解。\n取捨：花時間並得聽不舒服的話。\nD\n若他願意，我邀承辦一起回覆實際流程，避免由我一人包答。\n已完成行動：提出合法有限成人共同回覆需求，未取得同意不算已會談。\n取捨：多排程，可能被認為把事情推走。",
+              "results": 4,
+              "title": "肯定我教學卻因家庭吃緊而對自費加強單據直接問責的家長"
+            },
+            {
+              "id": "G1596",
+              "options": "A\n我翻出那張被壓在底下的確認單瞬間臉都熱了，趕緊拿起來搖一搖說「天啊我居然把它壓在最下面！難怪你問得這麼客氣，走走走，現在就去撕封條」。\n已完成行動：誠實自嘲漏看單據並立即邀請職員一同前往教室移除舊封條與更新復用說明。\n取捨：直接拆穿他這兩天的客氣繞彎，該名職員反而不好意思地一直笑著點頭。\n情緒選項：是\nB\n我約那位職員在不影響課務的空檔一起走進教室，當著學生面把完成交接與正確開窗方式講清楚。\n已完成行動：安排課間與職員共同向學生說明設備已復用及安全辨識方式，學生不代驗。\n取捨：兩人須另外對齊一個共同空檔，流程稍微拉長。\nC\n我請總務權責人員再補發一張制式「已檢修可正常使用」貼紙讓我貼在窗框旁，雙重確認。\n已完成行動：向權責窗口申請制式復用標示張貼，完成前暫維持不讓學生自行拉動。\n取捨：等新貼紙跑一趟總務處，氣窗又多封了半天。\nD\n我不當面揭穿他這兩天繞彎提醒，自己立刻去教室撕封條換好告示，再傳一份正式交接確認回給總務處。\n已完成行動：導師自行完成更新告示與移除封條，並正式書面回報總務窗口結案，免除怕衝突職員之現場尷尬。\n取捨：公事公辦回報總務處，職員少了一次親手把事講開的機會。",
+              "results": 4,
+              "title": "窗扣明明修好了，還每天來問班上敢不敢開窗的職員"
+            },
+            {
+              "id": "G1708",
+              "options": "A\n看著手裡這疊黑白卻連編號都排得整整齊齊的紙票，想到自己昨晚信轉貼白忙一場，又好氣又有點捨不得丟，乾脆先抽一張在背面寫上「笨蛋紀念券 01」遞給最愛笑我的朋友：「拿去！進場用手機，這張留著以後笑我沒查證！」\n已完成行動：因自嘲懊惱又捨不得整疊心血，導師親手於紙票背面題字「笨蛋紀念券」分送朋友自嘲留念，入場仍使用電子票。\n取捨：幽默化解了烏龍尷尬氣氛，但也成了朋友群裡接下來好一陣子笑不完的梗。\n情緒選項：是\nB\n「大家各自挑一張喜歡的編號帶回去，背面寫上今天看這部片的心情當書籤，別在廳口拿出來晃。」\n已完成行動：將無條碼紙票轉為私人書籤各自收好，不在驗票區拿出來拍攝。\n取捨：讓辛苦印出來的紙票有了實用去處，但少了大家舉著同一套票合影的畫面。\nC\n「進場時大家都乖乖掃手機電子票，等看完電影去喝飲料聊天時我再發出來給大家拍照紀念。」\n已完成行動：嚴格區分入場與紀念時段，要求全體先以手機電子票入場，散場後於廳外再取出紙票分送拍照。\n取捨：徹底避開驗票口混淆風險又保住紀念品，但拍照時少了進場前那股期待感。\nD\n「這疊紙票我先拿去回收或收進背包，我們在海報牆前空手合照就好，手機電子票截圖有條碼千萬別拍進照片裡。」\n已完成行動：導師已提醒避免於海報牆前舉出含可用條碼與票號之電子票截圖合照，改為空手合照以防止入場憑證外洩。\n取捨：照片裡沒有票根當道具，但徹底防止電子票條碼被拍清楚遭盜掃。",
+              "results": 4,
+              "title": "票印成黑白以後更像真的"
+            },
+            {
+              "id": "G1750",
+              "options": "A\n看著眼前那碗替我「貼心」換掉的熟悉口味，我心裡那股被當成小孩管束的拗勁整個上來，一根筷子也沒動就招手請老闆拿外帶盒：「這碗熟口味我打包當明天中午便當！老闆，再幫我單點一碗原本我要的苦味麵，今晚我就想自己點、自己吃完！」\n已完成行動：因不甘被當作無法為自己負責的人，導師一口未動友人擅改之熟口味餐點並直接請店家打包為明日午餐，當場單點一碗原選苦味料理獨自食用。\n取捨：徹底表明「不吃別人替我決定的妥協品」之立場，但當場打包的動作讓餐桌氣氛瞬間有些僵硬且多花一碗餐費。\n情緒選項：是\nB\n「你的好意我懂，但我今天就是想試！這碗熟口味我分一半給你或看誰吃，我自己再多付錢點一小份苦味版。」\n已完成行動：自費另點一小份原選苦味料理並將合規可分享之原餐讓願意者分食，保留自我選味自由。\n取捨：餐費支出變多且桌上多了半碗麵，但今晚終於能吃到自己選的味道。\nC\n我深吸一口氣笑笑：「下次讓我自己挑錯、自己踩雷啦！今天先吃這碗，咱們好好聊點別的。」\n已完成行動：向友人溫和重申尊重個人試錯自由之界線後，放下點餐爭議專注於晚餐交流。\n取捨：最成熟不為一碗麵僵掉整頓飯，但心裡對沒試到那口苦味還是有點遺憾。\nD\n「那這碗我吃，不過下次換我帶你去上次那家店，我點最怪那道當面吃光給你看，把面子討回來！」\n已完成行動：接受本次熟口味餐點，另與友人約定下次前往他店正式挑戰並證明自己能獨立負責點餐選擇。\n取捨：把小摩擦變成下次聚餐的玩笑約定，但今天想吃的苦味還是沒吃到。",
+              "results": 4,
+              "title": "不是那碗麵，是我自己點的"
+            },
+            {
+              "id": "G1752",
+              "options": "A\n課前先正式回覆那位家長「尊重您對公開錯法的關心，班內示範會依教師專業與孩子意願安排，會後再提供學習進步摘要」，課堂上全照學生本人意願決定是否口頭講改法。\n已完成行動：先向家長明確說明課堂安排權責與回饋邊界，隨後完全依學生本人當堂意願執行無原稿口頭說明或跳過。\n取捨：清楚劃出親師會談與班內教學的權責界線，但該名家長可能覺得老師沒有照他要求換人。\nB\n聽他清楚說了願意在同學前親口講、卻不願給家裡逐字稿，我本來佩服他的勇氣，偏又想到家長那句『別讓他出糗』而心軟過頭，沒再問他就搶先說：「你別上台了，老師自己編一題講就好！」說完才發現他握著紙條的手僵住了。\n已完成行動：因怕學生承受家長與同儕目光而護短過頭，導師未再次確認本人意願便擅自取消原已表達願意的班內口頭分享機會，改由教師自編範例示範；仍不得投影原稿或向家長轉交逐字內容，並須承認此舉逾越學生自主決定。\n取捨：導師自己得臨時準備示範、暫時避開家長顧慮，但學生明明想在同學面前證明自己卻被教師替他決定，可能失望、反問或拒絕接受；這是教師護短過度的代價，不是尊重自主的成果。\n情緒選項：是\nC\n徵得學生同意後，課堂上由老師用他口述授權的一句「關鍵轉折想法」當全班討論起點（不提是誰的錯法），由他自由決定要不要舉手補充，會後僅給家長一般回饋。\n已完成行動：經學生同意以去識別口述轉折點作為全班討論引子，保留學生自由補充權並對家長僅提供一般回饋。\n取捨：把主動權與安全網同時給到學生手上，但若他最後沒舉手補充就會顯得有點低調。\nD\n在下次課前再次跟學生確認清楚後，由他自願面對本班同學口頭說解題改法、不出示原錯稿，家長只給適切的學習回饋而不轉交逐字稿。\n已完成行動：再次確認學生同意範圍後，於班內僅採本人自願口頭說明改法（不投影原稿），對家長僅提供一般學習回饋。\n取捨：保留了學生在同儕面前親身說清楚的機會，但也可能遇到同學即時追問。",
+              "results": 4,
+              "title": "用來學會的方法不一定給我看"
+            }
+          ],
+          "art": [
+            {
+              "expression": "calm",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "happy",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "angry",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "sad",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "surprised",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "embarrassed",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "neutral",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "side",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "hand-on-hip",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "arms-open",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "gesture",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "weight-shift",
+              "ready": true,
+              "width": 1152
+            }
+          ],
+          "specialCast": [
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 6,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 11,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 17,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 20,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 21,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 22,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 7,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 13,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 19,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 1
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 1
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 7,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 13,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 19,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 20,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 21,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 22,
+              "students": 0,
+              "adults": 0
+            }
+          ],
+          "avgSearch": {
+            "total": 312,
+            "missing": []
+          },
+          "media": {
+            "audio": [
+              {
+                "src": "https://franksky1207.github.io/teacher-hell/preview/web/assets/music/serious.ogg",
+                "readyState": 4,
+                "currentTime": 0.830059,
+                "error": null
+              }
+            ],
+            "background": "背景已成功載入（橫式）。",
+            "backgroundImages": []
+          },
+          "readerSearch": {
+            "total": 312,
+            "missing": [],
+            "count": "960 篇"
+          }
+        },
+        "diagnostic": [
+          {
+            "kind": "http",
+            "details": "404 https://franksky1207.github.io/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 ()"
+          },
+          {
+            "kind": "request-failed",
+            "details": "net::ERR_ABORTED "
+          },
+          {
+            "kind": "request-failed",
+            "details": "net::ERR_ABORTED "
+          },
+          {
+            "kind": "http",
+            "details": "404 https://franksky1207.github.io/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 ()"
+          }
+        ]
+      },
+      "mobileEmulation": {
+        "base": "https://franksky1207.github.io/teacher-hell/g1752-batch5-test/preview/",
+        "versions": {
+          "sourceCommit": "d59a021d7b9b487d5a080a70557fdd3c28666fff",
+          "sourceBranch": "work/g1752-preproduction-setup-20261126",
+          "scripts": [
+            "https://franksky1207.github.io/teacher-hell/g1752-batch5-test/preview/assets/d59a021d7b9b/web/game.js"
+          ]
+        },
+        "results": [
+          {
+            "id": "G1441",
+            "opening": 8,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 14
+          },
+          {
+            "id": "G1442",
+            "opening": 7,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 12
+          },
+          {
+            "id": "G1466",
+            "opening": 7,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 16
+          },
+          {
+            "id": "G1596",
+            "opening": 4,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 15
+          },
+          {
+            "id": "G1607",
+            "opening": 3,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 13
+          },
+          {
+            "id": "G1708",
+            "opening": 3,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          },
+          {
+            "id": "G1725",
+            "opening": 5,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          },
+          {
+            "id": "G1750",
+            "opening": 5,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 19
+          },
+          {
+            "id": "G1752",
+            "opening": 4,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 22
+          }
+        ],
+        "audit": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "optionRoutes": [
+            {
+              "id": "G1442",
+              "option": "A",
+              "result": "R1",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "B",
+              "result": "R2",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "C",
+              "result": "R3",
+              "pages": 3
+            },
+            {
+              "id": "G1442",
+              "option": "D",
+              "result": "R4",
+              "pages": 3
+            },
+            {
+              "id": "G1708",
+              "option": "A",
+              "result": "R1",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "B",
+              "result": "R2",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1708",
+              "option": "D",
+              "result": "R4",
+              "pages": 4
+            },
+            {
+              "id": "G1750",
+              "option": "A",
+              "result": "R1",
+              "pages": 5
+            },
+            {
+              "id": "G1750",
+              "option": "B",
+              "result": "R2",
+              "pages": 5
+            },
+            {
+              "id": "G1750",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1750",
+              "option": "D",
+              "result": "R4",
+              "pages": 3
+            },
+            {
+              "id": "G1752",
+              "option": "A",
+              "result": "R1",
+              "pages": 5
+            },
+            {
+              "id": "G1752",
+              "option": "B",
+              "result": "R2",
+              "pages": 5
+            },
+            {
+              "id": "G1752",
+              "option": "C",
+              "result": "R3",
+              "pages": 6
+            },
+            {
+              "id": "G1752",
+              "option": "D",
+              "result": "R4",
+              "pages": 6
+            }
+          ],
+          "costumes": [
+            {
+              "art": "student-015",
+              "wear": "uniform-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "sports-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "uniform-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-015",
+              "wear": "sports-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "uniform-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "sports-summer",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "uniform-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            },
+            {
+              "art": "student-021",
+              "wear": "sports-winter",
+              "expression": "calm",
+              "width": 1152,
+              "ready": true
+            }
+          ],
+          "reader": [
+            {
+              "id": "G1441",
+              "options": "A\n經他意願，我核對正式減免資訊，只讓家庭自己選，不替孩子勸報。\n已完成行動：最小知情查核合法支持條件，未核定不保證費用減少。\n取捨：查詢時間與可能傷自尊。\nB\n我被那句口氣又刺到，想一次講清楚；我願親自出席正式限時面談，不躲在訊息後面，也不拿孩子報不報名換和氣。\n已完成行動：承認不服與怕再被誤會，額外提出面對面成人釐清，需雙方合法時段與意願，不代家長決定、不保證消除舊怨。\n取捨：付接待時間並承受直接不滿。\n情緒選項：是\nC\n我另外約他談上次那句話，費用問題不拿來抵掉私人疙瘩。\n已完成行動：提出有限成人關係對話，不要求放棄正當疑問或當場和解。\n取捨：花時間並得聽不舒服的話。\nD\n若他願意，我邀承辦一起回覆實際流程，避免由我一人包答。\n已完成行動：提出合法有限成人共同回覆需求，未取得同意不算已會談。\n取捨：多排程，可能被認為把事情推走。",
+              "results": 4,
+              "title": "肯定我教學卻因家庭吃緊而對自費加強單據直接問責的家長"
+            },
+            {
+              "id": "G1596",
+              "options": "A\n我翻出那張被壓在底下的確認單瞬間臉都熱了，趕緊拿起來搖一搖說「天啊我居然把它壓在最下面！難怪你問得這麼客氣，走走走，現在就去撕封條」。\n已完成行動：誠實自嘲漏看單據並立即邀請職員一同前往教室移除舊封條與更新復用說明。\n取捨：直接拆穿他這兩天的客氣繞彎，該名職員反而不好意思地一直笑著點頭。\n情緒選項：是\nB\n我約那位職員在不影響課務的空檔一起走進教室，當著學生面把完成交接與正確開窗方式講清楚。\n已完成行動：安排課間與職員共同向學生說明設備已復用及安全辨識方式，學生不代驗。\n取捨：兩人須另外對齊一個共同空檔，流程稍微拉長。\nC\n我請總務權責人員再補發一張制式「已檢修可正常使用」貼紙讓我貼在窗框旁，雙重確認。\n已完成行動：向權責窗口申請制式復用標示張貼，完成前暫維持不讓學生自行拉動。\n取捨：等新貼紙跑一趟總務處，氣窗又多封了半天。\nD\n我不當面揭穿他這兩天繞彎提醒，自己立刻去教室撕封條換好告示，再傳一份正式交接確認回給總務處。\n已完成行動：導師自行完成更新告示與移除封條，並正式書面回報總務窗口結案，免除怕衝突職員之現場尷尬。\n取捨：公事公辦回報總務處，職員少了一次親手把事講開的機會。",
+              "results": 4,
+              "title": "窗扣明明修好了，還每天來問班上敢不敢開窗的職員"
+            },
+            {
+              "id": "G1708",
+              "options": "A\n看著手裡這疊黑白卻連編號都排得整整齊齊的紙票，想到自己昨晚信轉貼白忙一場，又好氣又有點捨不得丟，乾脆先抽一張在背面寫上「笨蛋紀念券 01」遞給最愛笑我的朋友：「拿去！進場用手機，這張留著以後笑我沒查證！」\n已完成行動：因自嘲懊惱又捨不得整疊心血，導師親手於紙票背面題字「笨蛋紀念券」分送朋友自嘲留念，入場仍使用電子票。\n取捨：幽默化解了烏龍尷尬氣氛，但也成了朋友群裡接下來好一陣子笑不完的梗。\n情緒選項：是\nB\n「大家各自挑一張喜歡的編號帶回去，背面寫上今天看這部片的心情當書籤，別在廳口拿出來晃。」\n已完成行動：將無條碼紙票轉為私人書籤各自收好，不在驗票區拿出來拍攝。\n取捨：讓辛苦印出來的紙票有了實用去處，但少了大家舉著同一套票合影的畫面。\nC\n「進場時大家都乖乖掃手機電子票，等看完電影去喝飲料聊天時我再發出來給大家拍照紀念。」\n已完成行動：嚴格區分入場與紀念時段，要求全體先以手機電子票入場，散場後於廳外再取出紙票分送拍照。\n取捨：徹底避開驗票口混淆風險又保住紀念品，但拍照時少了進場前那股期待感。\nD\n「這疊紙票我先拿去回收或收進背包，我們在海報牆前空手合照就好，手機電子票截圖有條碼千萬別拍進照片裡。」\n已完成行動：導師已提醒避免於海報牆前舉出含可用條碼與票號之電子票截圖合照，改為空手合照以防止入場憑證外洩。\n取捨：照片裡沒有票根當道具，但徹底防止電子票條碼被拍清楚遭盜掃。",
+              "results": 4,
+              "title": "票印成黑白以後更像真的"
+            },
+            {
+              "id": "G1750",
+              "options": "A\n看著眼前那碗替我「貼心」換掉的熟悉口味，我心裡那股被當成小孩管束的拗勁整個上來，一根筷子也沒動就招手請老闆拿外帶盒：「這碗熟口味我打包當明天中午便當！老闆，再幫我單點一碗原本我要的苦味麵，今晚我就想自己點、自己吃完！」\n已完成行動：因不甘被當作無法為自己負責的人，導師一口未動友人擅改之熟口味餐點並直接請店家打包為明日午餐，當場單點一碗原選苦味料理獨自食用。\n取捨：徹底表明「不吃別人替我決定的妥協品」之立場，但當場打包的動作讓餐桌氣氛瞬間有些僵硬且多花一碗餐費。\n情緒選項：是\nB\n「你的好意我懂，但我今天就是想試！這碗熟口味我分一半給你或看誰吃，我自己再多付錢點一小份苦味版。」\n已完成行動：自費另點一小份原選苦味料理並將合規可分享之原餐讓願意者分食，保留自我選味自由。\n取捨：餐費支出變多且桌上多了半碗麵，但今晚終於能吃到自己選的味道。\nC\n我深吸一口氣笑笑：「下次讓我自己挑錯、自己踩雷啦！今天先吃這碗，咱們好好聊點別的。」\n已完成行動：向友人溫和重申尊重個人試錯自由之界線後，放下點餐爭議專注於晚餐交流。\n取捨：最成熟不為一碗麵僵掉整頓飯，但心裡對沒試到那口苦味還是有點遺憾。\nD\n「那這碗我吃，不過下次換我帶你去上次那家店，我點最怪那道當面吃光給你看，把面子討回來！」\n已完成行動：接受本次熟口味餐點，另與友人約定下次前往他店正式挑戰並證明自己能獨立負責點餐選擇。\n取捨：把小摩擦變成下次聚餐的玩笑約定，但今天想吃的苦味還是沒吃到。",
+              "results": 4,
+              "title": "不是那碗麵，是我自己點的"
+            },
+            {
+              "id": "G1752",
+              "options": "A\n課前先正式回覆那位家長「尊重您對公開錯法的關心，班內示範會依教師專業與孩子意願安排，會後再提供學習進步摘要」，課堂上全照學生本人意願決定是否口頭講改法。\n已完成行動：先向家長明確說明課堂安排權責與回饋邊界，隨後完全依學生本人當堂意願執行無原稿口頭說明或跳過。\n取捨：清楚劃出親師會談與班內教學的權責界線，但該名家長可能覺得老師沒有照他要求換人。\nB\n聽他清楚說了願意在同學前親口講、卻不願給家裡逐字稿，我本來佩服他的勇氣，偏又想到家長那句『別讓他出糗』而心軟過頭，沒再問他就搶先說：「你別上台了，老師自己編一題講就好！」說完才發現他握著紙條的手僵住了。\n已完成行動：因怕學生承受家長與同儕目光而護短過頭，導師未再次確認本人意願便擅自取消原已表達願意的班內口頭分享機會，改由教師自編範例示範；仍不得投影原稿或向家長轉交逐字內容，並須承認此舉逾越學生自主決定。\n取捨：導師自己得臨時準備示範、暫時避開家長顧慮，但學生明明想在同學面前證明自己卻被教師替他決定，可能失望、反問或拒絕接受；這是教師護短過度的代價，不是尊重自主的成果。\n情緒選項：是\nC\n徵得學生同意後，課堂上由老師用他口述授權的一句「關鍵轉折想法」當全班討論起點（不提是誰的錯法），由他自由決定要不要舉手補充，會後僅給家長一般回饋。\n已完成行動：經學生同意以去識別口述轉折點作為全班討論引子，保留學生自由補充權並對家長僅提供一般回饋。\n取捨：把主動權與安全網同時給到學生手上，但若他最後沒舉手補充就會顯得有點低調。\nD\n在下次課前再次跟學生確認清楚後，由他自願面對本班同學口頭說解題改法、不出示原錯稿，家長只給適切的學習回饋而不轉交逐字稿。\n已完成行動：再次確認學生同意範圍後，於班內僅採本人自願口頭說明改法（不投影原稿），對家長僅提供一般學習回饋。\n取捨：保留了學生在同儕面前親身說清楚的機會，但也可能遇到同學即時追問。",
+              "results": 4,
+              "title": "用來學會的方法不一定給我看"
+            }
+          ],
+          "art": [
+            {
+              "expression": "calm",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "happy",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "angry",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "sad",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "surprised",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "expression": "embarrassed",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "neutral",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "side",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "hand-on-hip",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "arms-open",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "gesture",
+              "ready": true,
+              "width": 1152
+            },
+            {
+              "pose": "weight-shift",
+              "ready": true,
+              "width": 1152
+            }
+          ],
+          "specialCast": [
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 6,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 11,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 17,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 20,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 21,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1708",
+              "phase": "result",
+              "page": 22,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "opening",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 7,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 13,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1750",
+              "phase": "result",
+              "page": 19,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 1,
+              "students": 0,
+              "adults": 1
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 2,
+              "students": 0,
+              "adults": 1
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "opening",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 1,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 5,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 2,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 7,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 8,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 9,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 10,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 3,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 12,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 13,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 14,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 15,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 16,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 4,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 18,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 19,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 20,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 21,
+              "students": 0,
+              "adults": 0
+            },
+            {
+              "id": "G1752",
+              "phase": "result",
+              "page": 22,
+              "students": 0,
+              "adults": 0
+            }
+          ],
+          "avgSearch": {
+            "total": 312,
+            "missing": []
+          },
+          "media": {
+            "audio": [
+              {
+                "src": "https://franksky1207.github.io/teacher-hell/preview/web/assets/music/serious.ogg",
+                "readyState": 4,
+                "currentTime": 0.815558,
+                "error": null
+              }
+            ],
+            "background": "背景已成功載入（直式）。",
+            "backgroundImages": []
+          },
+          "readerSearch": {
+            "total": 312,
+            "missing": [],
+            "count": "960 篇"
+          }
+        },
+        "diagnostic": [
+          {
+            "kind": "http",
+            "details": "404 https://franksky1207.github.io/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 ()"
+          },
+          {
+            "kind": "request-failed",
+            "details": "net::ERR_ABORTED "
+          },
+          {
+            "kind": "http",
+            "details": "404 https://franksky1207.github.io/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 ()"
+          },
+          {
+            "kind": "request-failed",
+            "details": "net::ERR_ABORTED "
+          }
+        ]
+      }
+    },
+    "physicalDevicesTested": false,
+    "protectedSites": {
+      "formal": {
+        "base": "https://franksky1207.github.io/teacher-hell/preview/",
+        "versions": {
+          "sourceCommit": "574b9010a18e016402dbf80483a7fb7a243f68b8",
+          "sourceBranch": "content/events-production-v1",
+          "scripts": [
+            "https://franksky1207.github.io/teacher-hell/preview/assets/9b62f700940a/web/game.js"
+          ]
+        },
+        "results": [
+          {
+            "id": "T1-001",
+            "opening": 4,
+            "options": 4,
+            "resultCount": 8,
+            "resultPages": 31
+          }
+        ],
+        "diagnostic": [
+          {
+            "kind": "http",
+            "details": "404 https://franksky1207.github.io/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 ()"
+          }
+        ]
+      },
+      "batch1": {
+        "base": "https://franksky1207.github.io/teacher-hell/g1752-batch1-test/preview/",
+        "versions": {
+          "sourceCommit": "43b4051cd95f42cbe90d7fa32f17e43d5d9b870d",
+          "sourceBranch": "work/g1752-preproduction-setup-20261126",
+          "scripts": [
+            "https://franksky1207.github.io/teacher-hell/g1752-batch1-test/preview/assets/4e3923798bbf/web/game.js"
+          ]
+        },
+        "results": [
+          {
+            "id": "G0001",
+            "opening": 1,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 14
+          }
+        ],
+        "diagnostic": [
+          {
+            "kind": "http",
+            "details": "404 https://franksky1207.github.io/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 ()"
+          }
+        ]
+      },
+      "batch2": {
+        "base": "https://franksky1207.github.io/teacher-hell/g1752-batch2-test/preview/",
+        "versions": {
+          "sourceCommit": "4434f7407b5fcb2debe7bfb3d106015d6ce2c410",
+          "sourceBranch": "work/g1752-preproduction-setup-20261126",
+          "scripts": [
+            "https://franksky1207.github.io/teacher-hell/g1752-batch2-test/preview/assets/4434f7407b5f/web/game.js"
+          ]
+        },
+        "results": [
+          {
+            "id": "G0361",
+            "opening": 1,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 17
+          }
+        ],
+        "diagnostic": [
+          {
+            "kind": "http",
+            "details": "404 https://franksky1207.github.io/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 ()"
+          }
+        ]
+      },
+      "batch3": {
+        "base": "https://franksky1207.github.io/teacher-hell/g1752-batch3-test/preview/",
+        "versions": {
+          "sourceCommit": "3b479c80c0fa8a82c94916a7aae77452b75372f2",
+          "sourceBranch": "work/g1752-preproduction-setup-20261126",
+          "scripts": [
+            "https://franksky1207.github.io/teacher-hell/g1752-batch3-test/preview/assets/3b479c80c0fa/web/game.js"
+          ]
+        },
+        "results": [
+          {
+            "id": "G0721",
+            "opening": 6,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 19
+          }
+        ],
+        "diagnostic": [
+          {
+            "kind": "http",
+            "details": "404 https://franksky1207.github.io/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 ()"
+          }
+        ]
+      },
+      "batch4": {
+        "base": "https://franksky1207.github.io/teacher-hell/g1752-batch4-test/preview/",
+        "versions": {
+          "sourceCommit": "b41a5a41689e2bff01ed44e070d17fc93f7124a9",
+          "sourceBranch": "work/g1752-preproduction-setup-20261126",
+          "scripts": [
+            "https://franksky1207.github.io/teacher-hell/g1752-batch4-test/preview/assets/b41a5a41689e/web/game.js"
+          ]
+        },
+        "results": [
+          {
+            "id": "G1081",
+            "opening": 6,
+            "options": 4,
+            "resultCount": 4,
+            "resultPages": 19
+          }
+        ],
+        "diagnostic": [
+          {
+            "kind": "http",
+            "details": "404 https://franksky1207.github.io/favicon.ico"
+          },
+          {
+            "kind": "log",
+            "details": "Failed to load resource: the server responded with a status of 404 ()"
+          }
+        ]
+      }
+    }
+  },
+  "inventory": {
+    "total": 1752,
+    "unique": 1752,
+    "continuous": true,
+    "authored": 1752,
+    "semanticApproved": 0,
+    "stage3Statuses": {
+      "validated": 1752
+    },
+    "batches": [
+      {
+        "batch": 1,
+        "count": 360,
+        "indexCount": 1008,
+        "first": "G0001",
+        "last": "G0360",
+        "sourceCommit": "43b4051cd95f42cbe90d7fa32f17e43d5d9b870d",
+        "previewBuildCommit": "4e3923798bbf2ecdd0733696f3f4298a11189dba",
+        "sourceMetadataEqual": false,
+        "readerUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch1-test/stories/",
+        "avgUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch1-test/preview/"
+      },
+      {
+        "batch": 2,
+        "count": 360,
+        "indexCount": 1008,
+        "first": "G0361",
+        "last": "G0720",
+        "sourceCommit": "4434f7407b5fcb2debe7bfb3d106015d6ce2c410",
+        "previewBuildCommit": "4434f7407b5fcb2debe7bfb3d106015d6ce2c410",
+        "sourceMetadataEqual": true,
+        "readerUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch2-test/stories/",
+        "avgUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch2-test/preview/"
+      },
+      {
+        "batch": 3,
+        "count": 360,
+        "indexCount": 1008,
+        "first": "G0721",
+        "last": "G1080",
+        "sourceCommit": "3b479c80c0fa8a82c94916a7aae77452b75372f2",
+        "previewBuildCommit": "3b479c80c0fa8a82c94916a7aae77452b75372f2",
+        "sourceMetadataEqual": true,
+        "readerUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch3-test/stories/",
+        "avgUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch3-test/preview/"
+      },
+      {
+        "batch": 4,
+        "count": 360,
+        "indexCount": 1008,
+        "first": "G1081",
+        "last": "G1440",
+        "sourceCommit": "b41a5a41689e2bff01ed44e070d17fc93f7124a9",
+        "previewBuildCommit": "b41a5a41689e2bff01ed44e070d17fc93f7124a9",
+        "sourceMetadataEqual": true,
+        "readerUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch4-test/stories/",
+        "avgUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch4-test/preview/"
+      },
+      {
+        "batch": 5,
+        "count": 312,
+        "indexCount": 960,
+        "first": "G1441",
+        "last": "G1752",
+        "sourceCommit": "d59a021d7b9b487d5a080a70557fdd3c28666fff",
+        "previewBuildCommit": "d59a021d7b9b487d5a080a70557fdd3c28666fff",
+        "sourceMetadataEqual": true,
+        "readerUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch5-test/stories/",
+        "avgUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch5-test/preview/"
+      }
+    ],
+    "formal": {
+      "count": 648,
+      "sourceCommit": "574b9010a18e016402dbf80483a7fb7a243f68b8",
+      "sourceBranch": "content/events-production-v1"
+    },
+    "t648SourceDifferences": 0,
+    "batch1BuildMetadataNote": "First batch content is 43b4051; preview build is 4e3923798b (shared art/music/calibration fix). Git comparison confirms no G manuscript differences; preserved read-only, not republished."
+  },
+  "protectedTrees": {
+    "base": "4eb7cf31eef3e138778193788a20b59e59c2370d",
+    "head": "8544e70634e3fa1c0c6efec18c73b900110ab8c2",
+    "proof": [
+      {
+        "path": "preview",
+        "before": "fd62e088d40b76cce1d0211640d4cdbd4b3d3d00",
+        "after": "fd62e088d40b76cce1d0211640d4cdbd4b3d3d00",
+        "unchanged": true
+      },
+      {
+        "path": "stories",
+        "before": "916fd996b51c828fe0b91daacb4100faa7c2386c",
+        "after": "916fd996b51c828fe0b91daacb4100faa7c2386c",
+        "unchanged": true
+      },
+      {
+        "path": "g1752-batch1-test",
+        "before": "23ef686709f10e2ef56892ac3b582223d56c214f",
+        "after": "23ef686709f10e2ef56892ac3b582223d56c214f",
+        "unchanged": true
+      },
+      {
+        "path": "g1752-batch2-test",
+        "before": "6475a0699e24f989ddc2748e9a318a7958612ce6",
+        "after": "6475a0699e24f989ddc2748e9a318a7958612ce6",
+        "unchanged": true
+      },
+      {
+        "path": "g1752-batch3-test",
+        "before": "bc732f8441ddffe7c70284167e654ea8ccfdd406",
+        "after": "bc732f8441ddffe7c70284167e654ea8ccfdd406",
+        "unchanged": true
+      },
+      {
+        "path": "g1752-batch4-test",
+        "before": "ef7339e1af481b1797281b87221064338f8f6d87",
+        "after": "ef7339e1af481b1797281b87221064338f8f6d87",
+        "unchanged": true
+      }
+    ]
+  },
+  "delivery": {
+    "before": "3755c540cea905bd5140382972a09f8dde00158b",
+    "commit": "8544e70634e3fa1c0c6efec18c73b900110ab8c2",
+    "sourceCommit": "d59a021d7b9b487d5a080a70557fdd3c28666fff",
+    "totalBytes": 790986620,
+    "targetBytes": 29294578,
+    "limitBytes": 900000000,
+    "changedFiles": 1102,
+    "unchangedOutsideBatch5": true,
+    "newPngOrOgg": 0,
+    "engineeringActions": {
+      "runId": 47270339444,
+      "conclusion": "success"
+    },
+    "pagesActions": {
+      "runId": 47270473083,
+      "conclusion": "success"
+    },
+    "storyCount": 960,
+    "tCount": 648,
+    "gCount": 312,
+    "storyReaderUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch5-test/stories/",
+    "avgUrl": "https://franksky1207.github.io/teacher-hell/g1752-batch5-test/preview/",
+    "confirmedUnresolvedStoryIds": [],
+    "t648SourceMarkdownDifferences": 0
+  },
+  "deliveryHistory": [
+    {
+      "pagesCommit": "794a2f7ba6fe92ae397f5e29c65c2851cada763b",
+      "sourceCommit": "c9acaa84ff2aa491419387f0c309b819182a159b",
+      "pagesRunId": 47269748865,
+      "superseded": true
+    },
+    {
+      "pagesCommit": "3755c540cea905bd5140382972a09f8dde00158b",
+      "sourceCommit": "cf47af56e6c062ea9b06980a5f097f56c6ad0e32",
+      "pagesRunId": 47270236921,
+      "superseded": true
+    }
+  ],
+  "visualInspection": {
+    "screenshots": [
+      "screenshots-local/G1442-costume.png",
+      "screenshots-local-mobile/G1442-costume.png",
+      "screenshots-online/G1442-costume.png",
+      "screenshots-online-mobile/G1442-costume.png"
+    ],
+    "notes": "Desktop and mobile-emulation screenshots inspected; art, text, controls and background visible. Initial pre-load screenshots may show the existing fallback silhouette; acceptance waits for art-ready."
+  },
+  "limitations": [
+    "Complete manual page-by-page story reviews: 0. Directed source/staging reviews: 124. No claim of 312 manual semantic approvals.",
+    "Mobile checks use Chromium viewport emulation, not physical iPhone or Android.",
+    "Known nonblocking favicon.ico 404 retained in raw browser diagnostics.",
+    "Formal semantic approval, integration, tag accounting and production release remain unauthorized."
   ]
 }

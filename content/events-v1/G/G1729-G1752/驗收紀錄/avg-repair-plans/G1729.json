@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1729",
+  "sourceSha256": "392bf9cc8b2952b7f3b90943dd2a718bf82af49677f049fa679843f7f394732e",
+  "evidenceSha256": "5c5667a81a78fb8c40a5952847e60ba9c13b4182af521954dfe3117f19095f24",
+  "reviewedBy": "Dot（B73 橫向語意補修設計）",
+  "reason": "桌遊出借者與先玩、等候是三方；縮時收尾不等於完整結果。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 79,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 217,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 217,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 226,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 226,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 79,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "排隊等下一桌的幾位同學",
+      "source": {
+        "section": "opening",
+        "text": "旁邊排隊等下一桌的幾位同學"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "最激動的玩家",
+      "source": {
+        "section": "R2",
+        "text": "桌邊最激動的玩家抱怨"
+      }
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1738",
+  "sourceSha256": "3641d015049733f50461fc3bd0bf3f6104a09bffa2f41834afe356d1aaff2aeb",
+  "evidenceSha256": "cf26c6b4c1f2f8cea4c0bb33d14b88b77b0650b04bf3ea67c6095f9d2d87d046",
+  "reviewedBy": "Dot（B73 橫向語意補修設計）",
+  "reason": "成人監護與學生帶頭各有分工；返教室的事件不授權公開家庭。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 185,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 223,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 243,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 102,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 240,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 252,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 240,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "在場成人",
+      "source": {
+        "section": "opening",
+        "text": "在場成人的指示"
+      }
+    },
+    "context_child": {
+      "kind": "student",
+      "label": "想看整齊隊形的幾個學生",
+      "source": {
+        "section": "R1",
+        "text": "原本想看整齊隊形的幾個學生"
+      }
+    }
+  }
+}

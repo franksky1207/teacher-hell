@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0889",
+  "sourceSha256": "6537a3fc9cee6d7c3fad30a70d3f9a59ab5775463c59a0bf47135e9a043bd52e",
+  "evidenceSha256": "5051ad792b8cdd0473e9cec5ca43099f2811d810be097337b42ff229756fdf80",
+  "reviewedBy": "Dot（B38 橫向語意補修設計）",
+  "reason": "科任、主管和同事的責任分開；R1先走，R3回家未發完成，R4群組只呈現已發行為。；獨立覆核：R1臨時請求的隔壁同事加入，R2刪貼文與翻進度簿的同事分焦，沒有借原科任代演其他人的動作。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 14,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "weight-shift"
+          }
+        },
+        {
+          "end": 137,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 58,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_neighbor"
+          ]
+        },
+        {
+          "end": 152,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a",
+            "context_neighbor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ],
+          "enter": [
+            "context_supervisor"
+          ]
+        },
+        {
+          "end": 89,
+          "presentation": "dialogue",
+          "speaker": "context_supervisor"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_supervisor"
+          ]
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 180,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_colleague1"
+          ]
+        },
+        {
+          "end": 207,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_colleague2"
+          ],
+          "exit": [
+            "context_colleague1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 42,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_supervisor": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R2",
+        "text": "主管看了一眼"
+      }
+    },
+    "context_neighbor": {
+      "kind": "staff",
+      "label": "隔壁的人",
+      "source": {
+        "section": "R1",
+        "text": "隔壁的人問能不能順手也幫他"
+      }
+    },
+    "context_colleague1": {
+      "kind": "staff",
+      "label": "一個同事",
+      "source": {
+        "section": "R2",
+        "text": "一個同事把已貼上的句子刪了"
+      }
+    },
+    "context_colleague2": {
+      "kind": "staff",
+      "label": "另一個",
+      "source": {
+        "section": "R2",
+        "text": "另一個回去翻自己的進度簿"
+      }
+    }
+  }
+}

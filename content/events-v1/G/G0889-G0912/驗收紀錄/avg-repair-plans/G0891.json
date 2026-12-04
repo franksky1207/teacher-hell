@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0891",
+  "sourceSha256": "3f7b4514cf1e4c807a16545af5c5b0601918ec36e8298ee7648bdcccf7677027",
+  "evidenceSha256": "6dd49fb9a0cc5d121c07a847660360c0f9d457b9c750f9fff5e23b7ca6020372",
+  "reviewedBy": "Dot（B38 橫向語意補修設計）",
+  "reason": "設備由成人接手而非股長；R1報告者與後排股長分開，離開裝水不留場；R4圖示流程不是實操。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 116,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_presenter"
+          ]
+        },
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_presenter"
+          ]
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 94,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 2,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 8,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 41,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 43,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        5,
+        4,
+        5,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 9,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 19,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 42,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_presenter": {
+      "kind": "student",
+      "label": "報告的學生",
+      "source": {
+        "section": "R1",
+        "text": "報告的學生拿著印成兩頁的圖"
+      }
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0909",
+  "sourceSha256": "8db213a8aaccbf88fd961632205e70109d2f67b9981c6dd0bf63aa8e1a5549d4",
+  "evidenceSha256": "71db103271adc0482d3b039e0ba69e50ac5dfa31a020386bd0d7fb6caa145236",
+  "reviewedBy": "Dot（B38 橫向語意補修設計）",
+  "reason": "店員與確實改吃素的朋友分開；R2旁人一句未說完，R4限朋友授權的已送訊息，刪掉的預告保持旁白。；獨立覆核：R2沒說完的話與R3勸先吃都是其他同桌的當場原話，分開標出，不當成服務員或飲食需求者的發言。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 68,
+          "presentation": "dialogue",
+          "speaker": "context_diner1",
+          "enter": [
+            "context_diner1"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_diner1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ],
+          "enter": [
+            "context_diner2"
+          ]
+        },
+        {
+          "end": 136,
+          "presentation": "dialogue",
+          "speaker": "context_diner2"
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_diner2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 42,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "guardian",
+      "label": "朋友",
+      "source": {
+        "section": "R2",
+        "text": "朋友自己從店方確認能吃的選項"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "服務員",
+      "source": {
+        "section": "opening",
+        "text": "服務員看著你等下一句"
+      }
+    },
+    "context_diner1": {
+      "kind": "guardian",
+      "label": "有人",
+      "source": {
+        "section": "R2",
+        "text": "有人起了個頭"
+      }
+    },
+    "context_diner2": {
+      "kind": "guardian",
+      "label": "有人笑",
+      "source": {
+        "section": "R3",
+        "text": "說到一半有人笑"
+      }
+    }
+  }
+}

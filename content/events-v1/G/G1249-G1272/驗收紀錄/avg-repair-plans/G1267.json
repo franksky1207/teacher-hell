@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1267",
+  "sourceSha256": "94f1ea7a2965d89d932512e482a2d1642c333b59ed697a5f74b106c18cf77a25",
+  "evidenceSha256": "37563e835a2abf7ec01dba7a2224e2378a15557d399a9ea59e958c3f86619789",
+  "reviewedBy": "Dot（B53 橫向語意補修設計）",
+  "reason": "家長邀約非已到校；孩子隔日親自提查詢，放學依安排交接，不轉場到未去的店。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 43,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child",
+            "parent_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 213,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R1",
+        "text": "隔天孩子在交作業時問"
+      }
+    }
+  }
+}

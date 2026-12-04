@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1614",
+  "sourceSha256": "70e9f36fccc69100737f2db6c539daff72577e38c8e73a6a0737e4322b95ca40",
+  "evidenceSha256": "3a6623fde8d088a8113da4a7f389b29dd28be5b67af74cb70bef9bf13054c87f",
+  "reviewedBy": "Dot（B68 橫向語意補修設計）",
+  "reason": "門邊職員、表演組及合法搬離分開；演出採平地。；獨立覆核：梯子靠著講台，後門巡堂詢問發生於該班教室。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 96,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 120,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_group"
+          ],
+          "exit": []
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 110,
+          "presentation": "dialogue",
+          "speaker": "context_group"
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_group"
+          ],
+          "exit": []
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_group"
+          ],
+          "exit": []
+        },
+        {
+          "end": 57,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 221,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_group"
+          ],
+          "exit": []
+        },
+        {
+          "end": 127,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_group": {
+      "kind": "student",
+      "label": "表演組",
+      "source": {
+        "section": "R1",
+        "text": "我轉頭問表演組"
+      }
+    }
+  }
+}

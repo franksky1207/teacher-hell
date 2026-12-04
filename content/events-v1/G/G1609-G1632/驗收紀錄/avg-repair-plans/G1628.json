@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1628",
+  "sourceSha256": "78b2a14beb5a583cc5cdcb2179dcca0fed2d13c7192da0282cccef5673c9419d",
+  "evidenceSha256": "5eb184bfeb5daa69b73edcaaa249f90a4d4c698dab794d236d068b9656ab61c4",
+  "reviewedBy": "Dot（B68 橫向語意補修設計）",
+  "reason": "本班同樂持續在教室，未進鄰班或另購外食。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 101,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 242,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_class"
+          ]
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_budget"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_budget"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_class"
+          ]
+        },
+        {
+          "end": 212,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_class": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R2",
+        "text": "後排幾個同學跟著大聲喊號碼"
+      }
+    },
+    "context_budget": {
+      "kind": "student",
+      "label": "總務股長",
+      "source": {
+        "section": "R3",
+        "text": "讓總務股長把班費簿拿上講台"
+      }
+    }
+  }
+}

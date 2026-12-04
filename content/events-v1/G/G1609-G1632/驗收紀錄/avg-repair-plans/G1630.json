@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1630",
+  "sourceSha256": "721df434326497bd900b385e7d01e07aeeb20361f5f8a6a314354f46d1c4007d",
+  "evidenceSha256": "3b478de55a4feccc2af6f281c7d1d0d6bd1b490bae15433f543f1fd8c75ddb0d",
+  "reviewedBy": "Dot（B68 橫向語意補修設計）",
+  "reason": "午餐承辦、科任與值日生階段分離，不演逾時違規搬運。；獨立覆核：開場直接追問值日生，不讓科任代演誤會；進入四結果再按原分工配置。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 97,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ],
+          "enter": [
+            "context_duty"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_clerk"
+          ],
+          "exit": [
+            "context_duty"
+          ]
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "exit": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_duty"
+          ]
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_clerk"
+          ],
+          "exit": [
+            "context_duty"
+          ]
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_duty"
+          ],
+          "exit": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 217,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_clerk"
+          ],
+          "exit": [
+            "context_duty"
+          ]
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "exit": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 256,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_clerk"
+          ],
+          "exit": [
+            "context_duty"
+          ]
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_duty"
+          ],
+          "exit": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 223,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_clerk": {
+      "kind": "staff",
+      "label": "午餐承辦",
+      "source": {
+        "section": "R1",
+        "text": "先向校內午餐承辦核對"
+      }
+    },
+    "context_duty": {
+      "kind": "student",
+      "label": "值日生",
+      "source": {
+        "section": "R2",
+        "text": "兩名值日生果然邊扒飯"
+      }
+    }
+  }
+}

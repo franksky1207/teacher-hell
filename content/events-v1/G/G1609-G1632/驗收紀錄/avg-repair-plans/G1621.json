@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1621",
+  "sourceSha256": "74bc8eaf0d5f4d0bfb22ccf8aa282f96df09fbb406b604a98a9b4c3d5a5711bc",
+  "evidenceSha256": "1f734a53aa069d2c78a5fbedd57e1900de9fcad0755b468f686ff1083244bfcb",
+  "reviewedBy": "Dot（B68 橫向語意補修設計）",
+  "reason": "家長電話與學生私下自願分開；拒絕替學務處先行核准。；獨立覆核：接線、家長說完提案到教師尚未回答，始終是同一通來電。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 104,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 166,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 112,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 205,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 249,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 275,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        1,
+        2,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 165,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 215,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 251,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_child"
+          ],
+          "exit": []
+        },
+        {
+          "end": 190,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 256,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 96,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 132,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 190,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 248,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "那名學生",
+      "source": {
+        "section": "R2",
+        "text": "放學前我在教室外遇到那名學生"
+      }
+    }
+  }
+}

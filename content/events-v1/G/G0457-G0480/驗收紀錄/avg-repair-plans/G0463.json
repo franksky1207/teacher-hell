@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0463",
+  "sourceSha256": "175b7b79fd7fb3dc80696ce8d10935d75440a288f3a0f33d71e33870bfcb8a17",
+  "evidenceSha256": "9bd56cd710888b65434e40065b2313ffae0bc10134f88595b1dc12b4c89208f7",
+  "reviewedBy": "Dot（B20 橫向語意補修設計）",
+  "reason": "家長求肯定、孩子自主保留感謝圖；開場自填追問依「他才…還沒放下筆」由劃掉署名項的孩子說；R3家長問與孩子私交互答，公開說明分場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "dialogue",
+          "speaker": "guardian_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "guardian_a"
+          ],
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 100,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a",
+            "context_child"
+          ],
+          "scene": "school:classroom"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "guardian_a",
+            "context_child"
+          ]
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a"
+          ],
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "opening",
+        "text": "孩子則已在旁邊畫了一個小小的感謝圖"
+      }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0472",
+  "sourceSha256": "84c577a474e36ac553f3534748ce0a37c8c2e2766d5245a17715612f577bea30",
+  "evidenceSha256": "429fa5ba6cffcce2e2aedc89464026a8b6b9a275e2e32ff6516eaa177f58b370",
+  "reviewedBy": "Dot（B20 橫向語意補修設計）",
+  "reason": "三句當面原話且只限親眼所見；R1同事不接手調查、學生後來不在私談場；R3依約而非再取證，R4聯繫不硬指定遠端媒介。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 93,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 151,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ],
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 184,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "同事",
+      "source": {
+        "section": "R1",
+        "text": "適當同事說自己差點叫學生替成人問話"
+      }
+    }
+  }
+}

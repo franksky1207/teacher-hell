@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0479",
+  "sourceSha256": "be85ecd1085ca2259c9bae88435e33393f6e67ac1f8daf17655efd9ea872dce4",
+  "evidenceSha256": "74b5e8911b817fb35d05a951882a7c5852b7b0fb7ef5cb955370c2a9d5bab39e",
+  "reviewedBy": "Dot（B20 橫向語意補修設計）",
+  "reason": "家長手機來訊與稍後當面提案分流；另一位家長不在場，不透露私人對話；R1夜間追問不誤當現場，R2兩日後核實仍以工作時段，R3承辦和下班獨留切開，R4離場才等可能申訴。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "context_spouse"
+          ]
+        },
+        {
+          "end": 62,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_staff"
+          ],
+          "exit": [
+            "context_spouse"
+          ]
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ],
+          "enter": [
+            "guardian_a"
+          ],
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 176,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ],
+          "scene": "home:living-room"
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_spouse"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ],
+          "scene": "home:living-room",
+          "enter": [
+            "context_spouse"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ],
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ],
+          "enter": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 76,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "guardian_a"
+          ],
+          "enter": [
+            "context_spouse"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "opening",
+        "text": "和承辦核對過哪些內容能給誰"
+      }
+    },
+    "context_spouse": {
+      "kind": "guardian",
+      "label": "配偶",
+      "source": {
+        "section": "opening",
+        "text": "你和配偶輪班顧著退燒藥時間"
+      }
+    }
+  }
+}

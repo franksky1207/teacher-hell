@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0076",
+  "sourceSha256": "7352dc8d145ae4c5f40a6da49bde638d7ed6f9441cde71766f4def7d3d987a79",
+  "evidenceSha256": "01da5e76e2d60a2eabf9d21ef522b8da2771ebc8ee23238ce367e0bbe1db7a5b",
+  "reviewedBy": "Dot（B04 橫向語意補修設計）",
+  "reason": "讀原開場及四結果分清想上台與拒絕上台的學生，匿名小組發話不指定給已知角色；R2、R3只將原文明確原話分頁。引在黑板上的字不是發言。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "scene": "school:classroom",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "arms-open"
+          },
+          "presentation": "narration",
+          "end": 29,
+          "speaker": null
+        },
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_volunteer"
+          ]
+        },
+        {
+          "end": 73,
+          "presentation": "dialogue",
+          "speaker": "context_volunteer"
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    }
+  ],
+  "visualActors": {
+    "context_volunteer": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R3",
+        "text": "那位原本想上台的學生停在半起身的位置"
+      }
+    }
+  }
+}

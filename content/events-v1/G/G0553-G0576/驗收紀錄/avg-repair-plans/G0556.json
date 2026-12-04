@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0556",
+  "sourceSha256": "2c6685df82d0d0fcb72161830f642d46e93937a2244aaea085f6ecd03498689b",
+  "evidenceSha256": "d4fbb2e2b45624730b2be2572f2da85ad9d20f7a27eb532099e58983c8c83896",
+  "reviewedBy": "Dot（B24 橫向語意補修設計）",
+  "reason": "不使用私事暖場。原稿明示的台下回應不借主持學生說，R3和R4分開實際舉手與主持接話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 31,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        null,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_joker"
+          ]
+        },
+        {
+          "end": 53,
+          "presentation": "dialogue",
+          "speaker": "context_joker"
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_joker"
+          ]
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        5,
+        1,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_answerer"
+          ]
+        },
+        {
+          "end": 103,
+          "presentation": "dialogue",
+          "speaker": "context_answerer"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        4,
+        2,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_volunteer"
+          ]
+        },
+        {
+          "end": 142,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_joker": {
+      "kind": "student",
+      "label": "後面才有人",
+      "source": {
+        "section": "R2",
+        "text": "後面才有人笑出聲"
+      }
+    },
+    "context_answerer": {
+      "kind": "student",
+      "label": "另一人",
+      "source": {
+        "section": "R3",
+        "text": "另一人卻答"
+      }
+    },
+    "context_volunteer": {
+      "kind": "student",
+      "label": "一位學生",
+      "source": {
+        "section": "R4",
+        "text": "一位學生自願談公車搭錯方向"
+      }
+    }
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0842",
+  "sourceSha256": "bd90893a1e9fccb27fc1797bdb06246a9a506ad41f30c585f2d0e22d6907bfc5",
+  "evidenceSha256": "f4c61f732762105d4443ac10de1b5cb6d7664ce3cae27c063098cb073cd2dfb4",
+  "reviewedBy": "Dot（B36 橫向語意補修設計）",
+  "reason": "候診隊列、護理師與陪診長輩各有角色；R1/R3回座與R2向其他家屬說明區分，未實際提交申訴。；獨立覆核：候診家屬的實際出聲與陪診長輩分焦；保留護理師核查與座位回返，不提前叫號。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital",
+          "enter": [
+            "context_elder"
+          ]
+        },
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 51,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_nurse"
+          ]
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "dialogue",
+          "speaker": "context_elder"
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital"
+        },
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_nurse"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital",
+          "exit": [
+            "context_nurse"
+          ],
+          "enter": [
+            "context_waiter"
+          ]
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_nurse"
+          ],
+          "exit": [
+            "context_waiter"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_nurse"
+          ]
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital"
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_nurse"
+          ]
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        null,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital"
+        },
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_nurse"
+          ],
+          "enter": [
+            "context_nearby"
+          ]
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_nearby"
+          ]
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_elder": {
+      "kind": "guardian",
+      "label": "長輩",
+      "source": {
+        "section": "opening",
+        "text": "長輩扯一下你的袖子"
+      }
+    },
+    "context_nurse": {
+      "kind": "staff",
+      "label": "護理師",
+      "source": {
+        "section": "opening",
+        "text": "護理師還在等你"
+      }
+    },
+    "context_waiter": {
+      "kind": "guardian",
+      "label": "家屬",
+      "source": {
+        "section": "R2",
+        "text": "你轉身對還想跟著抱怨的家屬說"
+      }
+    },
+    "context_nearby": {
+      "kind": "guardian",
+      "label": "身旁有人",
+      "source": {
+        "section": "R4",
+        "text": "身旁有人又問要不要一起去說"
+      }
+    }
+  }
+}

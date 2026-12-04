@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1016",
+  "sourceSha256": "7d1e92b34f82e38eca3490ad06bc8fd0031760150f8bdaff23647b969d7fc7c3",
+  "evidenceSha256": "116ec9240f42aacba9097bc572be2b9d30c58a709bcdf322d142f1c33968ffbc",
+  "reviewedBy": "Dot（B43 橫向語意補修設計）",
+  "reason": "班級意見、教務窗口及友校主任回訊不混；同事轉傳的原話保留已收到的文字，未核不送公文。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 29,
+          "presentation": "chat",
+          "speaker": "context_director"
+        },
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_clerk"
+          ],
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_director": {
+      "kind": "staff",
+      "label": "友校主任",
+      "source": {
+        "section": "opening",
+        "text": "同事把友校主任的訊息轉給你"
+      }
+    },
+    "context_clerk": {
+      "kind": "staff",
+      "label": "承辦組長",
+      "source": {
+        "section": "R2",
+        "text": "承辦組長翻了學期行事曆"
+      }
+    }
+  }
+}

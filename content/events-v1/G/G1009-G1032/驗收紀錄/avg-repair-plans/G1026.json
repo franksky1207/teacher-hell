@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1026",
+  "sourceSha256": "7474fb80abd177b4b120a8f698eab00cfdc7e429f988ebb6cfc1e164560e2666",
+  "evidenceSha256": "730f9edb635ec224a1b87fb8a8b04589d00fef38c26942f875d8d3fe47b9707b",
+  "reviewedBy": "Dot（B43 橫向語意補修設計）",
+  "reason": "最初電話、正式會議以及R4明說當面分場；轉述與事實分欄，沒有以家長會換師。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 62,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 117,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 90,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room",
+          "enter": [
+            "parent_a",
+            "context_supervisor"
+          ]
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_supervisor"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 106,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_supervisor": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R2",
+        "text": "主管則冷靜記錄"
+      }
+    }
+  }
+}

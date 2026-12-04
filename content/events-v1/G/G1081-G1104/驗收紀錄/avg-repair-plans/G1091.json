@@ -4,7 +4,7 @@
   "sourceSha256": "0883d4d2fbc626a86ff6cb3940fb16781c566b988ef1be4ca73a80762550f491",
   "evidenceSha256": "8e6be3c2391fb06ee53b9df957371abf718bb620dff4d5b81f07d216d4a24dbd",
   "reviewedBy": "Dot（B46 橫向語意補修設計）",
-  "reason": "拿遙控器的科任與封插座技工不是同人；課後訊息只轉述，搬工具與合法借用不等於拆封。",
+  "reason": "拿遙控器的科任與封插座技工不是同人；課後訊息只轉述，搬工具與合法借用不等於拆封。 §3 總務技工是 staff_a；預演未辨識該槽，保留原文旁白且不以情境替身代替。",
   "operations": [
     {
       "type": "repage",
@@ -45,19 +45,16 @@
         },
         {
           "end": 66,
-          "presentation": "dialogue",
-          "speaker": "context_tech",
-          "enter": [
-            "context_tech"
-          ],
+          "presentation": "narration",
+          "speaker": null,
           "exit": [
             "context_peer"
           ]
         },
         {
           "end": 77,
-          "presentation": "dialogue",
-          "speaker": "context_tech"
+          "presentation": "narration",
+          "speaker": null
         },
         {
           "end": 100,
@@ -71,8 +68,8 @@
         },
         {
           "end": 136,
-          "presentation": "dialogue",
-          "speaker": "context_tech"
+          "presentation": "narration",
+          "speaker": null
         },
         {
           "end": 150,
@@ -119,10 +116,7 @@
         {
           "end": 156,
           "presentation": "narration",
-          "speaker": null,
-          "exit": [
-            "context_tech"
-          ]
+          "speaker": null
         },
         {
           "end": 184,
@@ -203,9 +197,6 @@
           "presentation": "narration",
           "speaker": null,
           "scene": "school:classroom",
-          "exit": [
-            "context_tech"
-          ],
           "enter": [
             "context_peer"
           ]
@@ -231,9 +222,6 @@
           "speaker": null,
           "exit": [
             "context_peer"
-          ],
-          "enter": [
-            "context_tech"
           ]
         },
         {
@@ -261,9 +249,6 @@
           "presentation": "narration",
           "speaker": null,
           "scene": "school:administration",
-          "exit": [
-            "context_tech"
-          ],
           "enter": [
             "context_staff"
           ]
@@ -279,19 +264,13 @@
           "speaker": null,
           "exit": [
             "context_staff"
-          ],
-          "enter": [
-            "context_tech"
           ]
         },
         {
           "end": 148,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:teachers-office",
-          "exit": [
-            "context_tech"
-          ]
+          "scene": "school:teachers-office"
         },
         {
           "end": 176,
@@ -313,14 +292,6 @@
       "source": {
         "section": "opening",
         "text": "科任把投影遙控器按了三次"
-      }
-    },
-    "context_tech": {
-      "kind": "staff",
-      "label": "技工",
-      "source": {
-        "section": "R1",
-        "text": "你告訴技工這幾節"
       }
     },
     "context_staff": {

@@ -98,3 +98,29 @@ test('notebook: source alpha crop preserves portrait bounds and draws within hig
  assert.ok(crop.dx+crop.dw<=640&&crop.dy+crop.dh<=900);
  assert.equal(notebookPortraitCrop(entry,3,1536,2304),null);
 });
+
+test('explicit grandparent art uses existing senior sheets and remains stable',()=>{
+ for(const [familyRole,gender]of [['grandmother','female'],['grandfather','male']]){
+  const art=stableAdultArt('known-grandparent',{familyRole});
+  assert.match(art,new RegExp('^adult-senior-'+gender+'-0[1-3]$'));
+  assert.equal(art,stableAdultArt('known-grandparent',{familyRole}));
+ }
+});
+
+test('G0032 isolated preview respects section 3 grandmother qualification, not incidental prose mentions',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {parseReaderStory}=await import('../scripts/export-story-reader.mjs');
+ const {readStoryMetadata}=await import('../scripts/story-catalog.js');
+ const {preparePreview,storyPreviewProjection}=await import('../web/story-performance-preview.js');
+ const path='content/events-v1/G/G0025-G0048/G0032.md',md=await readFile(path,'utf8');
+ const parse=text=>parseReaderStory(text,readStoryMetadata(text,'G0032',path));
+ const preview=preparePreview(parse(md));
+ const view=storyPreviewProjection(preview,{page:0}).view.sceneView;
+ const grandmother=view.cast.find(a=>a.id.endsWith('guardian_a'));
+ assert.match(grandmother.artId,/^adult-senior-female-0[1-3]$/);
+ assert.equal(view.cast.find(a=>a.kind==='student').kind,'student');
+ const generic=preparePreview(parse(md.replace('祖母須為','本班家長須為')));
+ assert.match(storyPreviewProjection(generic,{page:0}).view.sceneView.cast.find(a=>a.id.endsWith('guardian_a')).artId,/^adult-(male|female)-0[1-3]$/);
+ const explicit=storyPreviewProjection(preview,{page:0,castSelection:{guardian_a:'adult-senior-female-01'}}).view.sceneView.cast.find(a=>a.id.endsWith('guardian_a'));
+ assert.equal(explicit.artId,'adult-senior-female-01');assert.equal(explicit.id,grandmother.id);
+});

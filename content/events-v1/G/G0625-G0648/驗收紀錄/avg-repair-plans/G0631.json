@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0631",
+  "sourceSha256": "f81a6b2223f8bc55a981d15d7f7650f5118478ec56b9a8b5c91a667936cee227",
+  "evidenceSha256": "4b245eaafb874dc711e5acd5468e245ab29cce8ff94347b239c23ebea6d31d80",
+  "reviewedBy": "Dot（B27 橫向語意補修設計）",
+  "reason": "各人自主選題；確實同場的同桌與後排發言者依焦點替換，未明身份的 R1 原故事選擇者另作情境角色。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 9,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 36,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        4,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_storyteller"
+          ]
+        },
+        {
+          "end": 39,
+          "presentation": "dialogue",
+          "speaker": "context_storyteller"
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_storyteller"
+          ],
+          "enter": [
+            "context_deskmate"
+          ]
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_deskmate"
+          ]
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        1,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_deskmate"
+          ]
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_backrow"
+          ]
+        },
+        {
+          "end": 46,
+          "presentation": "dialogue",
+          "speaker": "context_backrow"
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_backrow"
+          ]
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_deskmate"
+          ]
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_deskmate": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "R2",
+        "text": "同桌保留原故事的轉折"
+      }
+    },
+    "context_backrow": {
+      "kind": "student",
+      "label": "後排有人",
+      "source": {
+        "section": "R4",
+        "text": "後排有人笑說"
+      }
+    },
+    "context_storyteller": {
+      "kind": "student",
+      "label": "願意講家庭故事的同學",
+      "source": {
+        "section": "R1",
+        "text": "原本願意講家庭故事的同學有點不高興"
+      }
+    }
+  }
+}

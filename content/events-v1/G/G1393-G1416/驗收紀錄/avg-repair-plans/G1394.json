@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1394",
+  "sourceSha256": "b7f4b20301cf96b388799ce002d60537b2005834f92c0084911aa976e231b8f4",
+  "evidenceSha256": "3d63c8c67728e69eb9e9318a8bea2c50d91b527db295f646f218a421c124bc1b",
+  "reviewedBy": "Dot（B59 橫向語意補修設計）",
+  "reason": "常駐場地調度職員 staff_a 開場及 R1–R4 未辨型，保留原句不套角；原核准、黑板口頭練習與實際展示分開。；獨立覆核：R3 在班上練習，組員拿隨身碟指出問題；正式場地職員仍不冒用別名。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        },
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:auditorium"
+        },
+        {
+          "end": 221,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 231,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ],
+          "scene": "school:classroom"
+        },
+        {
+          "end": 227,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_lead"
+          ],
+          "exit": []
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_lead"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:auditorium"
+        },
+        {
+          "end": 223,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_lead": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R4",
+        "text": "我到主管面前攤開核准紀錄"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "組員",
+      "source": {
+        "section": "R3",
+        "text": "有組員抱著隨身碟站著不動"
+      }
+    }
+  }
+}

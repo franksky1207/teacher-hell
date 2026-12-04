@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1414",
+  "sourceSha256": "22602b0cf8693a0a354e53f7ec3c2d92207d0c001a14022ad2fd076547130ee4",
+  "evidenceSha256": "d048d82a0281ac536ce0cdca03a4f279236976a832a922982d8dd841eabb3377",
+  "reviewedBy": "Dot（B59 橫向語意補修設計）",
+  "reason": "合規午休與班會分開；撤回遊戲不歸罪疲憊學生。；獨立覆核：班會不同意見和小活動參與者是實際發話者，不交由疲累代表學生一人演。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 17,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 81,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 99,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "student_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 220,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_player"
+          ]
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_player"
+          ]
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 215,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "同學當面",
+      "source": {
+        "section": "R1",
+        "text": "聽見同學當面說只代表你們幾個"
+      }
+    },
+    "context_player": {
+      "kind": "student",
+      "label": "有人失望",
+      "source": {
+        "section": "R3",
+        "text": "有人失望地問是不是只要他說吵就不能玩"
+      }
+    }
+  }
+}

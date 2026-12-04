@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1395",
+  "sourceSha256": "80b0717229b2500a7380944de5937519462f20b452d13985fafa1680eaea48ad",
+  "evidenceSha256": "a65453dd677d3ffd3683318803e65316e30bdc5c0cc3efe764550e8d2fa06a28",
+  "reviewedBy": "Dot（B59 橫向語意補修設計）",
+  "reason": "陪走者仍是學生，未成立認證；班級徵詢與成人勤務送件分開。；獨立覆核：具體拒絕每天被等的同學是另一名發聲者，待送窗口時離開班級畫面。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 87,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 106,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        null,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 231,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "student_a",
+            "context_peer"
+          ]
+        },
+        {
+          "end": 238,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 7,
+      "cueMap": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "student_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 235,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "student_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 230,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "有同學",
+      "source": {
+        "section": "R2",
+        "text": "有同學立即說不想每天被等"
+      }
+    }
+  }
+}

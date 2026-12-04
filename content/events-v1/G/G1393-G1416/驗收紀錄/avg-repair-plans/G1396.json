@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1396",
+  "sourceSha256": "ade6f70f9470fc1225e9da6a81ae2a28d5c581750ee73fb55e5d426aa370d6a8",
+  "evidenceSha256": "6d36ca9beebaede119022752c549cf9d1b5db33bb803c81740d728c2a50f5366",
+  "reviewedBy": "Dot（B59 橫向語意補修設計）",
+  "reason": "電話、確定的書面回傳、孩子同意轉述分開，原話不冒成現場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 56,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 101,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 124,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 7,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 171,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 236,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 31,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 44,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 142,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 239,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 8,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_child"
+          ],
+          "exit": []
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 238,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 248,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R3",
+        "text": "我邀孩子自願說說營隊"
+      }
+    }
+  }
+}

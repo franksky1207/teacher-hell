@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1397",
+  "sourceSha256": "e37fba724c04abbf9c30c6ad28a1dbcd74a58d509bcdb7caea8e17d50b9753cf",
+  "evidenceSha256": "2a40ac557cab067f1a22745a6514ddd7ef40086f8f2de07cb02e313738fe6870",
+  "reviewedBy": "Dot（B59 橫向語意補修設計）",
+  "reason": "護理師在場及學生自願見面各有節點，保持安全評估和保密。；獨立覆核：老師沒有走到隔簾旁等待，必要交接回到老師留守處；不替隔簾內學生加立繪。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 9,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 66,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 81,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 120,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 230,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 241,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:counseling",
+          "enter": [
+            "context_counselor"
+          ],
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 238,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_counselor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 8,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 242,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_counselor": {
+      "kind": "staff",
+      "label": "輔導專業者",
+      "source": {
+        "section": "R3",
+        "text": "我向有必要知情資格的輔導專業者請教"
+      }
+    },
+    "context_child": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R4",
+        "text": "先問學生願不願意見我"
+      }
+    }
+  }
+}

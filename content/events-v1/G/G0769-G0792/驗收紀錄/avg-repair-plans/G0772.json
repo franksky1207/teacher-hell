@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0772",
+  "sourceSha256": "d37e154c2153d0d2aa892a0aa81af482db584e7334a9251164f4662bf393953c",
+  "evidenceSha256": "5b7eb58c6f6b8b0dc37158799d319b15e168bdca92fee802abe2c25e6b51f720",
+  "reviewedBy": "Dot（B33 橫向語意補修設計）",
+  "reason": "舞蹈場地教練帶隊；R1/R2回程換景，R3門外到家，R4沒獲准領拍。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 16,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_rear"
+          ]
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "context_rear"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_rear"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 17,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_coach"
+          ],
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_coach"
+          ],
+          "scene": "outside:street"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_coach"
+          ],
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_classmate"
+          ]
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_coach",
+            "context_classmate"
+          ],
+          "scene": "outside:street"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_coach"
+          ],
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_coach"
+          ],
+          "scene": "outside:street"
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_coach"
+          ],
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "dialogue",
+          "speaker": "context_coach"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_rear": {
+      "kind": "staff",
+      "label": "後面那位",
+      "source": {
+        "section": "opening",
+        "text": "後面那位笑了一下"
+      }
+    },
+    "context_coach": {
+      "kind": "staff",
+      "label": "教練",
+      "source": {
+        "section": "R1",
+        "text": "依教練安排"
+      }
+    },
+    "context_classmate": {
+      "kind": "staff",
+      "label": "同學",
+      "source": {
+        "section": "R2",
+        "text": "同學問你怎麼不跳"
+      }
+    }
+  }
+}

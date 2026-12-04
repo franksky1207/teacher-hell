@@ -4,7 +4,7 @@
   "sourceSha256": "f577826e8b7b2ffb47b754fd9f8201eeed89043dc734a05e2916c8bef12f4e20",
   "evidenceSha256": "31a2a5ffead84b58e0deeaee4f85972d41d689ad3e70f5c8b3a02a5e24c9edfc",
   "reviewedBy": "Dot（B27 橫向語意補修設計）",
-  "reason": "照片及顯示差異不能證明通行。個人原話和正式通知分開；R2視聽老師回應另成段、不虛構媒介，R4尚未授權。",
+  "reason": "照片及顯示差異不能證明通行。個人原話和正式通知分開；R2視聽老師回覆的媒介及與學生同場均未明示，回覆以無人物旁白呈現，到學生實際在紙上回應才入場並保留原表情；R4尚未授權。",
   "operations": [
     {
       "type": "repage",
@@ -92,7 +92,7 @@
       "group": "R2",
       "to": 2,
       "cueMap": [
-        1,
+        3,
         5
       ],
       "from": 1,
@@ -101,8 +101,8 @@
           "end": 29,
           "presentation": "narration",
           "speaker": null,
-          "enter": [
-            "context_av_teacher"
+          "exit": [
+            "student_a"
           ]
         },
         {
@@ -114,8 +114,8 @@
           "end": 107,
           "presentation": "narration",
           "speaker": null,
-          "exit": [
-            "context_av_teacher"
+          "enter": [
+            "student_a"
           ]
         },
         {
@@ -206,15 +206,5 @@
         }
       ]
     }
-  ],
-  "visualActors": {
-    "context_av_teacher": {
-      "kind": "staff",
-      "label": "視聽老師",
-      "source": {
-        "section": "R2",
-        "text": "視聽老師聽完你提出的邀請"
-      }
-    }
-  }
+  ]
 }

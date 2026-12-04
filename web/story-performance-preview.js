@@ -147,7 +147,7 @@ export function sampleWorld(preview,trigger=null){
   const number=counts[kind]++;
   const id=kind==='student'&&number<40?initial[(start+number)%40]:'avg-preview-'+detail.storyId+'-'+role;
   actors.set(role,id);
-  profiles[id]={displayName:'試演'+names[kind]+String.fromCharCode(65+number)};
+  profiles[id]={displayName:preview.visualActors?.[role]?.label??('試演'+names[kind]+String.fromCharCode(65+number))};
   people[id]={kind};
  }
  const world={identity:{playerId:actors.get('teacher')},position:date&&slot?{date,slotId:slot.id}:null,

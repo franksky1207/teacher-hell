@@ -73,7 +73,7 @@ export function previewCastWorld(preview,selection={}){
  studentRoles.forEach((role,index)=>{
   const personId=assigned.get(role),number=identities.indexOf(personId)+1;
   if(!personId||number<1)return;
-  const displayName='試演學生'+String.fromCharCode(65+index)+'（外貌 '+String(number).padStart(3,'0')+'）';
+  const displayName=(preview.visualActors?.[role]?.label??('試演學生'+String.fromCharCode(65+index)))+'（外貌 '+String(number).padStart(3,'0')+'）';
   const profile={...profiles[actors.get(role)],displayName};
   registry.profiles[personId]=profile;mappedProfiles[personId]=profile;people[personId]={kind:'student'};
   if(number>40){

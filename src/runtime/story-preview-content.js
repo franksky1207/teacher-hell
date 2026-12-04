@@ -113,7 +113,22 @@ export function compileStoryPreview(detail,slots=storyPreviewSlots(detail.source
  if(blocks.length){
   try{cues=JSON.parse(blocks[0][1]);}
   catch{reject('avg 區塊的 JSON 格式錯誤');}
-  if(!object(cues)||Object.keys(cues).some(key=>!['opening','results'].includes(key)))reject('未知頁面群組');
+  if(!object(cues)||Object.keys(cues).some(key=>!['opening','results','visualActors'].includes(key)))reject('未知頁面群組');
+ }
+ // Display-only, source-anchored context actors. Never change numeric role parsing.
+ const numericSlots=slots;
+ const visualActors=cues.visualActors??{};
+ if(!object(visualActors))reject('無效的情境人物');
+ const contextLine=(sectionThree.exec(source)?.[1]??'').match(/^[-*+] \*\*無數值情境角色\*\*：([^\r\n]*)/m)?.[1]??'';
+ slots=new Map(slots);
+ const visualLabels=new Set();
+ for(const [role,actor] of Object.entries(visualActors)){
+  if(!/^context_[a-z][a-z0-9_]*$/.test(role)||slots.has(role)||!object(actor)||
+   Object.keys(actor).length!==2||!['student','guardian','staff'].includes(actor.kind)||
+   typeof actor.label!=='string'||!actor.label.trim()||actor.label!==actor.label.trim()||
+   !contextLine.includes(actor.label)||actor.label.length<2||visualLabels.has(actor.label))reject('情境人物須引用第3區既有人物且不得持碼 '+role);
+  visualLabels.add(actor.label);
+  slots.set(role,actor.kind);
  }
  const opening=storyOpeningPages(detail.opening);
  const roles=new Set(['teacher',...slots.keys()]);
@@ -152,5 +167,5 @@ export function compileStoryPreview(detail,slots=storyPreviewSlots(detail.source
   });
  });
  const results=resultPages.map(group=>group[0]); // Backward-compatible first-page projection.
- return {pages,results,resultPages,slots,music,hasAnnotations:blocks.length>0};
+ return {pages,results,resultPages,slots,numericSlots,visualActors,music,hasAnnotations:blocks.length>0};
 }

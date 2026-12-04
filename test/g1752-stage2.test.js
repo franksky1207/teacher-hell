@@ -855,12 +855,19 @@ test('formerly zero-exception stories (G0240, G0415, G0479, G0546, G0686, G0734,
     const mdText = await readFile(mdPath, 'utf8');
     const evidence = JSON.parse(await readFile(evPath, 'utf8'));
     const assignment = { storyId, seedId, folder, codes };
-    const validate = (md = mdText, ev = evidence, path = mdPath, expected = assignment) =>
-      validateG1752Stage2Story({ mdText: md, evidence: ev, filePath: path, expectedAssignment: expected });
+    // Real corpus fixtures have progressed to Stage3. Preserve the Stage2 guard,
+    // then inspect Stage2 rules through the same in-memory view used by Stage3.
+    assert.ok(validateG1752Stage2Story({ mdText, evidence, filePath: mdPath, expectedAssignment: assignment })
+      .errors.some(e => e.location === 'evidence.stage3'));
+    const stage2View = structuredClone(evidence);
+    stage2View.stages.stage3 = { status: 'not_started', sourceVersion: null, avgValidated: false, semanticApproved: false, reviewer: null, approvedAt: null };
+    const validate = (md = mdText, ev = stage2View, path = mdPath, expected = assignment) =>
+      validateG1752Stage2Story({ mdText: md, evidence: { ...ev, stages: { ...ev.stages, stage3: stage2View.stages.stage3 } }, filePath: path, expectedAssignment: expected });
 
     assert.equal(evidence.stages.stage2.playerZeroException, undefined, `${storyId} should not carry playerZeroException`);
     const good = validate();
-    assert.equal(good.state, 'stage2-passed', `${storyId} errors: ${JSON.stringify(good.errors)}`);
+    assert.equal(good.state, evidence.stages.stage2.sourceVersion === sha256(mdText) ? 'stage2-passed' : 'stage2-ready-for-review', `${storyId} errors: ${JSON.stringify(good.errors)}`);
+    assert.deepEqual(good.errors, [], storyId+' Stage2 rules remain valid; changed AVG does not renew historical approval');
 
     const withException = structuredClone(evidence);
     withException.stages.stage2.playerZeroException = {

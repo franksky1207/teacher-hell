@@ -10,6 +10,8 @@ import { readStoryMetadata, officialGStoryIdPattern } from './story-catalog.js';
 import { parseReaderStory } from './export-story-reader.mjs';
 import { compileStoryPreview, storyOpeningPages } from '../src/runtime/story-preview-content.js';
 
+import { auditStoryPerformance } from './g1752-performance-audit.js';
+
 const RESULT_IDS = ['R1', 'R2', 'R3', 'R4'];
 const SLOT_LEAK_RE = /\b(?:student_[a-z0-9_]+|parent_[a-z0-9_]+|guardian_[a-z0-9_]+|staff_[a-z0-9_]+|teacher_[a-z0-9_]+|subject_teacher|player_teacher|teacher_self)\b/;
 
@@ -187,5 +189,6 @@ export function validateG1752Stage3Story({
     staleApproval,
     errors,
     summary,
+    performanceAudit: compiled ? auditStoryPerformance(detail, compiled) : null,
   };
 }

@@ -9,12 +9,53 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compileStoryPreview } from '../src/runtime/story-preview-content.js';
+import { parseReaderStory } from './export-story-reader.mjs';
+import { readStoryMetadata } from './story-catalog.js';
 import { gBatchInfo } from './story-catalog.js';
 import { validateG1752Stage3Story } from './g1752-stage3.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const G_ROOT = join(ROOT, 'content', 'events-v1', 'G');
 const SEEDS_PATH = join(ROOT, 'data', 'g1752-fixed-seed-assignments.json');
+
+/** Reviewed, exact source ranges. No inferred identities, invented lines or fixed template.
+ * Each part ends at a UTF-16 source offset; cue is the existing AVG page contract.
+ * An empty part is rejected. The authoritative compiler checks local cast / capacity.
+ */
+export function reviewedSourcePages(text, parts) {
+  if (!Array.isArray(parts) || !parts.length) throw Error('需要已核讀的來源分頁');
+  let start = 0;
+  const pages = parts.map(({end, ...cue}) => {
+    if (!Number.isInteger(end) || end <= start || end > text.length) throw Error('來源範圍錯誤');
+    // Do not split surrogate pairs or an open quotation across pages.
+    const fragment = text.slice(start, end);
+    if (/[\uD800-\uDBFF]$/.test(fragment)) throw Error('不可拆開 Unicode 字元');
+    let depth = 0;
+    for (const c of fragment) { if ('「『'.includes(c)) depth++; if ('」』'.includes(c)) depth--; }
+    if (depth !== 0) throw Error('不可拆開原文引語');
+    start = end;
+    return {...cue, text: fragment};
+  });
+  if (start !== text.length || pages.map(p => p.text).join('') !== text) throw Error('來源未完整保留');
+  return pages;
+}
+
+// In-memory preparation for the existing apply path, also usable by regression fixtures.
+export function prepareReviewedAvg(mdText, storyId, avg, resultPlans = {}) {
+  if (!/^[ \t]*```avg[ \t]*$/m.test(mdText)) throw Error('已核讀補修需要既有AVG來源');
+  const detail = parseReaderStory(mdText, readStoryMetadata(mdText, storyId, storyId+'.md'));
+  const prepared = structuredClone(avg);
+  for (const [id, parts] of Object.entries(resultPlans)) {
+    const result = detail.results.find(r => r.id === id);
+    if (!result) throw Error('未知結果 '+id);
+    prepared.results[id] = {pages: reviewedSourcePages(result.text, parts)};
+  }
+  const sourceMarkdown = mdText.replace(/^[ \t]*```avg[ \t]*\r?\n[\s\S]*?^[ \t]*```[ \t]*$/m,
+    () => '```avg\n'+JSON.stringify(prepared)+'\n```');
+  compileStoryPreview({...detail, sourceMarkdown});
+  return prepared;
+}
 
 function updateMarkdown(mdText, music, avg) {
   let out = mdText;
@@ -55,7 +96,7 @@ async function main() {
   const failures = [];
 
   for (const storyId of ids) {
-    const { music, avg } = payload[storyId] ?? {};
+    const { music, avg, resultPlans } = payload[storyId] ?? {};
     const info = gBatchInfo(storyId);
     if (!info) {
       failures.push({ storyId, errors: [{ storyId, location: 'id', detail: '無效的 G ID' }] });
@@ -66,7 +107,8 @@ async function main() {
     try {
       const mdText = await readFile(mdPath, 'utf8');
       const evidence = JSON.parse(await readFile(evPath, 'utf8'));
-      const newMd = updateMarkdown(mdText, music, avg);
+      const prepared = resultPlans ? prepareReviewedAvg(mdText, storyId, avg, resultPlans) : avg;
+      const newMd = updateMarkdown(mdText, music, prepared);
       const checkEv = {
         ...evidence,
         stages: {
@@ -114,7 +156,7 @@ async function main() {
   if (failures.length > 0) process.exitCode = 1;
 }
 
-main().catch(err => {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(err => {
   console.error(err);
   process.exitCode = 2;
 });

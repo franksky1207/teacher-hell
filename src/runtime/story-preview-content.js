@@ -75,7 +75,9 @@ function authoredPage(cue,text,speaker,roles){
  if(explicitSpeaker&&speaker&&speaker!==namedSpeaker)reject('演出說話者與正文不一致');
  if(namedSpeaker!==null&&!roles.has(namedSpeaker))reject('未知說話者 '+namedSpeaker);
  if(presentation!==undefined&&!formats.has(presentation))reject('未知呈現形式 '+presentation);
- if(['dialogue','phone','chat'].includes(presentation)&&namedSpeaker===null)reject('對話、電話或通訊頁需要說話者');
+ // A real call may be narrated without verbatim dialogue. Keep the call frame
+ // and the existing "旁白" label instead of attributing prose to an NPC.
+ if(['dialogue','chat'].includes(presentation)&&namedSpeaker===null)reject('對話或通訊頁需要說話者');
  const page={text,speaker:namedSpeaker,presentation:presentation??(namedSpeaker?'dialogue':'narration'),performance};
  if(Object.hasOwn(cue,'scene'))page.scene=scene;
  return page;
@@ -123,10 +125,16 @@ export function compileStoryPreview(detail,slots=storyPreviewSlots(detail.source
  slots=new Map(slots);
  const visualLabels=new Set();
  for(const [role,actor] of Object.entries(visualActors)){
+  const anchor=actor?.source;
+  const anchorText=anchor?.section==='opening'?storyOpeningPages(detail.opening).map(p=>p.text).join(''):
+   detail.results.find(r=>r.id===anchor?.section)?.text;
+  const anchored=object(anchor)&&Object.keys(anchor).length===2&&
+   typeof anchor.text==='string'&&anchor.text.length>=actor.label?.length&&
+   typeof anchorText==='string'&&anchorText.includes(anchor.text)&&anchor.text.includes(actor.label);
   if(!/^context_[a-z][a-z0-9_]*$/.test(role)||slots.has(role)||!object(actor)||
-   Object.keys(actor).length!==2||!['student','guardian','staff'].includes(actor.kind)||
+   Object.keys(actor).some(k=>!['kind','label','source'].includes(k))||!['student','guardian','staff'].includes(actor.kind)||
    typeof actor.label!=='string'||!actor.label.trim()||actor.label!==actor.label.trim()||
-   !contextLine.includes(actor.label)||actor.label.length<2||visualLabels.has(actor.label))reject('情境人物須引用第3區既有人物且不得持碼 '+role);
+   !contextLine||!(anchor===undefined?contextLine.includes(actor.label):anchored)||actor.label.length<2||visualLabels.has(actor.label))reject('情境人物須引用第3區既有人物或核讀原稿人物來源且不得持碼 '+role);
   visualLabels.add(actor.label);
   slots.set(role,actor.kind);
  }

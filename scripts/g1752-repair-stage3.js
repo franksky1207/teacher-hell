@@ -85,11 +85,16 @@ export function prepareStage3Repair({mdText,evidenceText,plan,expectedAssignment
  }
  const occupied=new Map();
  for(const op of operations){
-  keys(op,['type','group','from','to','set','unset','parts','pageIds','discardCues']);
-  need(['cue','repage'].includes(op.type)&&(op.group==='opening'||/^R[1-4]$/.test(op.group)),'未知操作或頁面群組');
+  keys(op,['type','group','from','to','set','unset','parts','pageIds','discardCues','cueMap']);
+  need(['cue','repage','restoreResult'].includes(op.type)&&(op.group==='opening'||/^R[1-4]$/.test(op.group)),'未知操作或頁面群組');
   need(op.type==='cue'?op.parts===undefined&&op.pageIds===undefined&&op.discardCues===undefined:op.set===undefined&&op.unset===undefined,'演出欄位調整與重新分頁不可混用');
   const pages=op.group==='opening'?opening:avg.results?.[op.group]?.pages;
   need(Array.isArray(pages),'需要既有多頁AVG');bounds(op,pages.length);
+  if(op.type==='restoreResult'){
+   need(op.group!=='opening'&&op.from===1&&op.to===pages.length,'恢復原稿須明確指定單一完整結果');
+   need(op.pageIds===undefined&&op.discardCues===undefined,'恢復原稿使用cueMap逐頁交代既有演出');
+   need(Array.isArray(op.cueMap)&&op.cueMap.length===pages.length,'恢復原稿須逐頁保留或明確取代舊演出');
+  }else need(op.cueMap===undefined,'cueMap僅供恢復原稿');
   const used=occupied.get(op.group)??new Set();
   for(let p=op.from;p<=op.to;p++){need(!used.has(p),'同一計畫不可重疊施工範圍');used.add(p);}
   occupied.set(op.group,used);
@@ -102,6 +107,24 @@ export function prepareStage3Repair({mdText,evidenceText,plan,expectedAssignment
   if(op.type==='cue'){
    if(op.group==='opening')for(const p of selected)next.opening[p.id]=mergeCue(next.opening[p.id],op);
    else for(let i=op.from-1;i<op.to;i++)next.results[op.group].pages[i]=mergeCue(next.results[op.group].pages[i],op);
+   continue;
+  }
+  if(op.type==='restoreResult'){
+   const text=detail.results.find(r=>r.id===op.group).text;
+   need(Array.isArray(op.parts),'需要核讀原稿分頁');
+   for(const part of op.parts)keys(part,['end',...cueKeys]);
+   const parts=reviewedSourcePages(text,op.parts);
+   // Every previous page is explicitly mapped to a reviewed new page, or null
+   // when the reviewer has rebuilt its cues. No inferred text/cue matching.
+   for(const [index,target]of op.cueMap.entries()){
+    need(target===null||(Number.isInteger(target)&&target>=1&&target<=parts.length),'無效舊演出對應');
+    if(target!==null){
+     const {text:_old,...cue}=selected[index],{text:fragment,...acting}=parts[target-1];
+     parts[target-1]={...mergeCue(cue,{set:acting}),text:fragment};
+    }
+   }
+   need(parts.length>1||selected.length===1&&selected[0].text===text,'恢復不一致結果不可退化為單頁');
+   next.results[op.group].pages=parts;
    continue;
   }
   const text=selected.map(p=>p.text).join('');
@@ -147,7 +170,11 @@ export function prepareStage3Repair({mdText,evidenceText,plan,expectedAssignment
  nextMd=nextMd.replace(avgBlock,block=>block.replace(mdText.match(avgBlock)[1],()=>JSON.stringify(next,null,2).replace(/\n/g,eol)+eol));
  const after=compileStoryPreview(detailOf(nextMd,id));
  need(before.pages.map(p=>p.text).join('')===after.pages.map(p=>p.text).join(''),'開場文字遺失或改寫');
- for(let i=0;i<4;i++)need(before.resultPages[i].map(p=>p.text).join('')===after.resultPages[i].map(p=>p.text).join(''),'結果文字遺失或改寫');
+ for(let i=0;i<4;i++){
+  const restored=operations.some(op=>op.type==='restoreResult'&&op.group===detail.results[i].id);
+  const expected=restored?detail.results[i].text:before.resultPages[i].map(p=>p.text).join('');
+  need(expected===after.resultPages[i].map(p=>p.text).join(''),'結果文字遺失或未逐字恢復原稿');
+ }
  const updated=structuredClone(evidence),afterSha=hash(nextMd);
  updated.status='stage3-validated';
  Object.assign(updated.stages.stage3,{status:'validated',sourceVersion:afterSha,checkedAt:now,avgValidated:true,semanticApproved:false});

@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1279",
+  "sourceSha256": "7b4c56d5b62d760d31d6fdd5ddc1d342d29026bbfcc3a1f156115d13e27a9669",
+  "evidenceSha256": "8eec5ae71a1662cbaf154f2d83864e3dc357de00254d534077e5d0fe17f9c2e7",
+  "reviewedBy": "Dot（B54 橫向語意補修設計）",
+  "reason": "房內同伴、對講機和休息區朋友有別；零提示紀錄與離場時間不互換。；獨立覆核：陪玩的朋友與休息區朋友非同一人；各出口在原文時點交換，不把廣播當來電。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 9,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 118,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 134,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 248,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_friend"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_peer"
+          ],
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 231,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 276,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 233,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 265,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_friend"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_peer"
+          ],
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 271,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "staff",
+      "label": "頭暈的朋友",
+      "source": {
+        "section": "R1",
+        "text": "到了休息區，頭暈的朋友喝完半杯溫水"
+      }
+    },
+    "context_peer": {
+      "kind": "staff",
+      "label": "兩個朋友",
+      "source": {
+        "section": "opening",
+        "text": "另外兩個朋友問要不要乾脆拿提示，出去一起坐"
+      }
+    }
+  }
+}

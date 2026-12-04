@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1290",
+  "sourceSha256": "98b5068c66a08326dc2d7d0740732aa14df3eee8683237bf9b0c903280e88a13",
+  "evidenceSha256": "5e24a11845674cc9a4f1378dc71583fb912142ef911e10376d15c1a91b7f9ce8",
+  "reviewedBy": "Dot（B54 橫向語意補修設計）",
+  "reason": "家中查缺件、店門街道及餐廳依實際動線；朋友貼圖不變成店裡人說話。；獨立覆核：老友訊息不入鏡；赴約、餐後陪到店外、獨自回家與先去五金行有不同在場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 68,
+          "presentation": "chat",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 83,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 213,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 245,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_friend"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        },
+        {
+          "end": 255,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "context_friend"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 247,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        null,
+        null,
+        3,
+        4,
+        null,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_vendor"
+          ]
+        },
+        {
+          "end": 132,
+          "presentation": "dialogue",
+          "speaker": "context_vendor"
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street",
+          "exit": [
+            "context_vendor"
+          ]
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 237,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_vendor": {
+      "kind": "staff",
+      "label": "老闆",
+      "source": {
+        "section": "R4",
+        "text": "老闆翻了兩個塑膠盒"
+      }
+    },
+    "context_friend": {
+      "kind": "staff",
+      "label": "老友",
+      "source": {
+        "section": "R4",
+        "text": "只好小跑趕到餐廳向老友賠不是"
+      }
+    }
+  }
+}

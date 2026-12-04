@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0593",
+  "sourceSha256": "46ea0b68c9af88a602f796c733679beadf88e6476bcd02a46da80630cea9f160",
+  "evidenceSha256": "c2089a677edfb8e7004bbeb311ebe27eb5c6d2b8adf50691ee5ab146c7e533ad",
+  "reviewedBy": "Dot（B25 橫向語意補修設計）",
+  "reason": "單例成功不代替全班資源；開場兩段原話，R3同儕邀約和學生問話分開，R4先本人試錯才同學生談。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 212,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ]
+}

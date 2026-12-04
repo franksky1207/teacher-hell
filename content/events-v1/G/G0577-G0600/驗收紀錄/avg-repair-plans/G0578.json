@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0578",
+  "sourceSha256": "1335e27d0842d611d69e5260f79e477bfe49979800b5f5090ae8f15abd9118dd",
+  "evidenceSha256": "e81e5e57067e3fc1554ee0e6a347e792fd5719c178a4d01bc5b635e865e0ebaf",
+  "reviewedBy": "Dot（B25 橫向語意補修設計）",
+  "reason": "兩句現場原話；R1、R2學生到門邊仍發言，交接才退出；R3生氣不必替全組代管，R4邀約未核成。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 144,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ]
+}

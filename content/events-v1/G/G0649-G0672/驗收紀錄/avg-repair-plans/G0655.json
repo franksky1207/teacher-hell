@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0655",
+  "sourceSha256": "d8a45a5a8f94c620c6680669d08ed9b6aae23f6b006425369f5e239370c5d528",
+  "evidenceSha256": "e010b5608825d177382301a9581609179e0ae3241844046de5c6138a8c15b973",
+  "reviewedBy": "Dot（B28 橫向語意補修設計）",
+  "reason": "旁人與帶頭學生不同話者，演出一直是紙上案例；R2後排提問、R3同桌及R4喊話者依來源分焦，不認定同一人。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "dialogue",
+          "speaker": "context_student",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a",
+            "context_student"
+          ],
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 54,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ],
+          "enter": [
+            "context_back"
+          ]
+        },
+        {
+          "end": 43,
+          "presentation": "dialogue",
+          "speaker": "context_back"
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ],
+          "enter": [
+            "context_desk"
+          ]
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ],
+          "enter": [
+            "context_loud"
+          ]
+        },
+        {
+          "end": 48,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "opening",
+        "text": "有人一說，帶頭的學生"
+      }
+    },
+    "context_back": {
+      "kind": "student",
+      "label": "後排有人",
+      "source": {
+        "section": "R2",
+        "text": "又見後排有人問"
+      }
+    },
+    "context_desk": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "R3",
+        "text": "同桌想照旁邊有勾的那張填"
+      }
+    },
+    "context_loud": {
+      "kind": "student",
+      "label": "剛才喊得最大聲的人",
+      "source": {
+        "section": "R4",
+        "text": "剛才喊得最大聲的人問空白是不是全圈就好"
+      }
+    }
+  }
+}

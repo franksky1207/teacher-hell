@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0670",
+  "sourceSha256": "1a43c473b46c5270d28fb20317ea71a3ed8ff5533a3267620e501467017e5922",
+  "evidenceSha256": "c3cba6ce1d3d2b87c28c8ad0710b9031e020017e509abe6d7fcfe84daf90af9d",
+  "reviewedBy": "Dot（B28 橫向語意補修設計）",
+  "reason": "開場持碼者制止他人攀高，後者有當下操作但未繼續；R1/R3同桌不合併為攀高者，R4另一同學轉向紙圖。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 102,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_desk"
+          ]
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_desk"
+          ]
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_angle"
+          ]
+        },
+        {
+          "end": 133,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "opening",
+        "text": "有人想踮腳去拉高櫃上的箱"
+      }
+    },
+    "context_desk": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "R1",
+        "text": "同桌仍以為得把人墊高才能看底部"
+      }
+    },
+    "context_angle": {
+      "kind": "student",
+      "label": "旁邊同學",
+      "source": {
+        "section": "R4",
+        "text": "請旁邊同學指出還欠哪個角度"
+      }
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1218",
+  "sourceSha256": "e2569199edcba734e598099ec8c6dad6e22e5f7e69654a289c457b6202060870",
+  "evidenceSha256": "3464b9ebe097f14fff6844cce42c60dbf6f18732b279b5b4b90094eb99666202",
+  "reviewedBy": "Dot（B51 橫向語意補修設計）",
+  "reason": "搬運支援不換免掃；校門放學、電話及隔日街上碰面分開。 家長連續兩晚打電話不等於登門，與次日校內的安排分段。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "parent_a"
+          ],
+          "pose": {
+            "parent_a": "gesture"
+          }
+        },
+        {
+          "end": 77,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 101,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 131,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 23,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 85,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 8,
+      "cueMap": [
+        1,
+        1,
+        1,
+        2,
+        null,
+        2,
+        3,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ]
+}

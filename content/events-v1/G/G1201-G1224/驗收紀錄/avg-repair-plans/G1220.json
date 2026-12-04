@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1220",
+  "sourceSha256": "eea2fd8df5e90a955672614dbc5e4596018aa8489adae6d4a4a7add567395e02",
+  "evidenceSha256": "2d01a5d93086ec7c514fe05e8276a346572c7488cd6adb6c0b55d39f98886e3d",
+  "reviewedBy": "Dot（B51 橫向語意補修設計）",
+  "reason": "接待門禁與子女場所分開；保管、合法收件和美術評量不預判。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 9,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ],
+          "pose": {
+            "parent_a": "neutral"
+          }
+        },
+        {
+          "end": 72,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 89,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 93,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 139,
+          "presentation": "dialogue",
+          "speaker": "teacher",
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 170,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 32,
+          "presentation": "dialogue",
+          "speaker": "context_child",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "parent_a",
+            "context_child"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 53,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "parent_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "opening",
+        "text": "教室裡的孩子一直低著頭"
+      }
+    }
+  }
+}

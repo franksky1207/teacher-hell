@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1222",
+  "sourceSha256": "075f6b82b4b71687efc2e98e4c8d2f9ccbd488f1dc143fcecb73b60e29049374",
+  "evidenceSha256": "8a108c13b17d834d3fd8ff2322dfa7dfd5af46d166c1ec87868ae314d9faa142",
+  "reviewedBy": "Dot（B51 橫向語意補修設計）",
+  "reason": "邀請者和轉學生不是一人，先取得意願再同桌；拒絕自願輪流不續排。 邀請者表情在坐下等對方決定時收斂，不把頓住的笑延續成整頓午飯。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_transfer"
+          ]
+        },
+        {
+          "end": 97,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 127,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 7,
+      "cueMap": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_transfer"
+          ]
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_transfer"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_transfer"
+          ]
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_transfer"
+          ]
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_transfer"
+          ]
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_transfer"
+          ]
+        },
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_transfer"
+          ]
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_transfer"
+          ]
+        },
+        {
+          "end": 151,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_transfer": {
+      "kind": "student",
+      "label": "轉學生",
+      "source": {
+        "section": "opening",
+        "text": "角落的轉學生正在拆便當筷"
+      }
+    }
+  }
+}

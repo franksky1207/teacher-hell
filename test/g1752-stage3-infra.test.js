@@ -454,7 +454,7 @@ test('Real G0001 is stage3-validated (unapproved) and G0361 (Batch 2) remains un
   assert.deepEqual(res361.errors, []);
 });
 
-test('Isolated Batch 1 preview export includes validated Batch 1 G stories without altering formal export', async () => {
+test('Isolated Batch 1/2/3 preview exports keep batches separate without altering formal export', async () => {
   const temp = await mkdtemp('work/g1752-preview-test-');
   try {
     const storyRoot = join(temp, 'events');
@@ -509,7 +509,23 @@ test('Isolated Batch 1 preview export includes validated Batch 1 G stories witho
     assert.equal(idx2.previewMajorBatch, 2);
     assert.deepEqual(idx2.stories.map(story => story.storyId), ['G0361']);
     assert.equal(idx2.stories[0].previewOnly, true);
-    await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 3 }));
+    const b3Dir = join(storyRoot, 'G', 'G0721-G0744');
+    const b3Ev = join(b3Dir, '驗收紀錄', 'evidence');
+    await mkdir(b3Ev, { recursive: true });
+    const g721Md = makeValidStage3GMd({ storyId: 'G0721' });
+    const g721Ev = makeEvidenceForMd(g721Md, { storyId: 'G0721', stage3Approved: false });
+    g721Ev.stages.stage3.avgValidated = true;
+    g721Ev.stages.stage3.sourceVersion = sha256(g721Md);
+    await writeFile(join(b3Dir, 'G0721.md'), g721Md, 'utf8');
+    await writeFile(join(b3Ev, 'G0721.json'), JSON.stringify(g721Ev), 'utf8');
+    const batch3Res = await exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 3 });
+    assert.equal(batch3Res.count, 1);
+    assert.equal(batch3Res.previewMode, 'unofficial-g1752-batch3-test');
+    const idx3 = JSON.parse(await readFile(join(previewOut, 'index.json'), 'utf8'));
+    assert.equal(idx3.previewMajorBatch, 3);
+    assert.deepEqual(idx3.stories.map(story => story.storyId), ['G0721']);
+    assert.equal(idx3.stories[0].previewOnly, true);
+    await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 4 }));
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

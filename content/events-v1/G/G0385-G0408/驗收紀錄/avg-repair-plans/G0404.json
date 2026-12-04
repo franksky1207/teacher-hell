@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0404",
+  "sourceSha256": "ce74d5c3c9397dfb0428b8e90db65960deb68598acc7b30396115db73e454eae",
+  "evidenceSha256": "8d9d22ac5eb2b1711d561c0275cc3afa20c8a633703368f3052cc471b8f986a3",
+  "reviewedBy": "Dot（B17 橫向語意補修設計）",
+  "reason": "兩段午休問題分頁；R3隔天才回班，R4另一名同學取獨立身份。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 31,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "另一名同學",
+      "source": {
+        "section": "R4",
+        "text": "另一名同學也舉手問"
+      }
+    }
+  }
+}

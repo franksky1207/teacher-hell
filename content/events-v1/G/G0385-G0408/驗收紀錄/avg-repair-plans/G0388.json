@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0388",
+  "sourceSha256": "854d0c24c0ea77aeb873fda4fc877de0034392aec9f6b122f3087626d4cd08da",
+  "evidenceSha256": "786c4b4869c5000c9ec4c7c12565bf2c248abd5782ab77f7afb84c326f646f4d",
+  "reviewedBy": "Dot（B17 橫向語意補修設計）",
+  "reason": "兩句教務原話拆開；區分自願成人示範及交流承辦，學生取消加演不在教務室充當觀眾。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 14,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_volunteer"
+          ]
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_volunteer"
+          ]
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 49,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_coordinator"
+          ]
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_volunteer": {
+      "kind": "staff",
+      "label": "成人",
+      "source": {
+        "section": "R1",
+        "text": "適任且自願的成人短段重演"
+      }
+    },
+    "context_coordinator": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "R4",
+        "text": "你已請交流承辦重新核對"
+      }
+    }
+  }
+}

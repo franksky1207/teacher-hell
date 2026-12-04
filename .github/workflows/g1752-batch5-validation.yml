@@ -1,0 +1,42 @@
+name: G1752 batch 5 read-only validation
+on:
+  push:
+    branches: [work/g1752-preproduction-setup-20261126]
+    paths: [.github/workflows/g1752-batch5-validation.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  batch5:
+    name: Final batch 5 source and engineering checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/g1752-verify-stage3.mjs --major-batch 5 > stage3-validation.json
+      - run: node scripts/g1752-audit-stage3-source.mjs --baseline 56e97245090fdfb7a37cc5e6e249a2e2a11d1d61 --major-batch 5 > stage3-source-audit.json
+      - run: npm run check
+      - run: node --test test/g1752-stage3-infra.test.js test/story-reader-export.test.js test/story-preview-catalog-playback.test.js test/story-preview-picker.test.js test/story-reader-ui.test.js test/g1752-costume-time-linkage.test.js
+      - run: npm run build
+      - run: node scripts/export-story-reader.mjs --preview-g-major-batch 5 --output work/batch5-ci-export
+      - name: Assert complete isolated index
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('work/batch5-ci-export/index.json'));
+          const ids=d.stories.map(s=>s.storyId);
+          if(d.count!==960||ids.filter(s=>s.startsWith('T')).length!==648||ids.filter(s=>s.startsWith('G')).sort().join()!==Array.from({length:312},(_,i)=>'G'+String(i+1441).padStart(4,'0')).join())throw Error('Batch 5 isolation mismatch');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: batch5-readonly-validation
+          path: |
+            stage3-validation.json
+            stage3-source-audit.json

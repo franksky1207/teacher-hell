@@ -541,10 +541,26 @@ test('Isolated Batch 1/2/3 preview exports keep batches separate without alterin
     assert.equal(idx4.previewMajorBatch, 4);
     assert.deepEqual(idx4.stories.map(story => story.storyId), ['G1081']);
     assert.equal(idx4.stories[0].previewOnly, true);
-    for (const invalid of [0, 5, 6, '4x', '', 'NaN']) {
+    const b5Dir = join(storyRoot, 'G', 'G1441-G1464');
+    const b5Ev = join(b5Dir, '驗收紀錄', 'evidence');
+    await mkdir(b5Ev, { recursive: true });
+    const g1441Md = makeValidStage3GMd({ storyId: 'G1441' });
+    const g1441Ev = makeEvidenceForMd(g1441Md, { storyId: 'G1441', stage3Approved: false });
+    g1441Ev.stages.stage3.avgValidated = true;
+    g1441Ev.stages.stage3.sourceVersion = sha256(g1441Md);
+    await writeFile(join(b5Dir, 'G1441.md'), g1441Md, 'utf8');
+    await writeFile(join(b5Ev, 'G1441.json'), JSON.stringify(g1441Ev), 'utf8');
+    const batch5Res = await exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 5 });
+    assert.equal(batch5Res.count, 1);
+    assert.equal(batch5Res.previewMode, 'unofficial-g1752-batch5-test');
+    const idx5 = JSON.parse(await readFile(join(previewOut, 'index.json'), 'utf8'));
+    assert.equal(idx5.previewMajorBatch, 5);
+    assert.deepEqual(idx5.stories.map(story => story.storyId), ['G1441']);
+    assert.equal(idx5.stories[0].previewOnly, true);
+    for (const invalid of [0, 6, '4x', '', 'NaN']) {
       await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: invalid }));
     }
-    await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 5 }));
+    await assert.rejects(() => exportReaderData({ storyRoot, output: previewOut, previewGMajorBatch: 6 }));
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

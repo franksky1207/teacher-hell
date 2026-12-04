@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1492",
+  "sourceSha256": "70b6ef12aa7cf21939ce644adca45cdcebbbbcf732eaadc8139265bddf800aa6",
+  "evidenceSha256": "a8c752b45480119197d96dc3892f903a94d4feef5ef76cc94663e0e27a0447b5",
+  "reviewedBy": "Dot（B63 橫向語意補修設計）",
+  "reason": "半成品原作者不是搶貼者；下午修補時保留作者，不冒認原貌已復。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 83,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 95,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer",
+            "context_other"
+          ],
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer",
+            "context_other"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "拿顏料回來的同學",
+      "source": {
+        "section": "opening",
+        "text": "拿顏料回來的同學"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "原作者",
+      "source": {
+        "section": "R2",
+        "text": "兩位原作者有些意外"
+      }
+    }
+  }
+}

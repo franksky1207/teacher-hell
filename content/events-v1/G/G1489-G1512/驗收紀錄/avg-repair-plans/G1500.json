@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1500",
+  "sourceSha256": "1afe4ad389e69130c8b52420a69b076d61484e78074a8afa1452f92abdeba213",
+  "evidenceSha256": "2d23ed39ccf633b7a6e078e2ef3501e85390346e9cbacbf0426fc4c5d94ab116",
+  "reviewedBy": "Dot（B63 橫向語意補修設計）",
+  "reason": "目擊者、腳不舒服的同學及別班導師是不同人；不再現同學驚嚇經過。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 99,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_staff"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_teacher"
+          ]
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_staff",
+            "context_teacher"
+          ]
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a",
+            "context_peer"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "腳踝不舒服的同學",
+      "source": {
+        "section": "R3",
+        "text": "那位腳踝不舒服的同學"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "生輔",
+      "source": {
+        "section": "R2",
+        "text": "去找生輔與對方導師"
+      }
+    },
+    "context_teacher": {
+      "kind": "staff",
+      "label": "對方導師",
+      "source": {
+        "section": "R2",
+        "text": "對方導師只簡短回應"
+      }
+    }
+  }
+}

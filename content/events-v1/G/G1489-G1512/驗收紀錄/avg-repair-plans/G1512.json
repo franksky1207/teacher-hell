@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1512",
+  "sourceSha256": "081ee06f9c80e33c4f46e718a428ac7508e0cda6999e3c50148f68598bf1a599",
+  "evidenceSha256": "cc7c8c1b83eb19a9e1aae39a5d5508a71d3f74b6f4493c9ce9f62f79f5dda874",
+  "reviewedBy": "Dot（B63 橫向語意補修設計）",
+  "reason": "原稿證實家長在通話而非辦公室現身；另外兩人分開徵詢，未演成已和解。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office",
+          "enter": [],
+          "expression": {}
+        },
+        {
+          "end": 106,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 146,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 66,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 128,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 114,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_other"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 96,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        },
+        {
+          "end": 208,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "其中一人",
+      "source": {
+        "section": "R2",
+        "text": "其中一人點頭願意"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "另一人",
+      "source": {
+        "section": "R2",
+        "text": "另一人則說還要再想想"
+      }
+    }
+  }
+}

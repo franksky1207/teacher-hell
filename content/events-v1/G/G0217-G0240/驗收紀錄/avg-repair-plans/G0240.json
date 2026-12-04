@@ -4,7 +4,7 @@
   "sourceSha256": "f98525241c0029909a1b5f9e3951051e417e473afa64d7eb114d07a67597dd92",
   "evidenceSha256": "74e04f5563147fea1dac30e2b16d75d41ae234b1855e16eee020d0bdf302a4cd",
   "reviewedBy": "Dot（B10 橫向語意補修設計）",
-  "reason": "伴侶早上衝突屬回憶，祖孫分開試寫後可回座，四支在到家畫面前清除校內角色；家內回話不憑空加數值人物。",
+  "reason": "伴侶早上衝突屬回憶，祖孫分開試寫後可回座，四支在到家畫面前清除校內角色；家內回話不憑空加數值人物。；覆核：四R家中伴侶依原稿登場且R3轉身離場；保留祖孫退出，開場回述不新增現身。",
   "operations": [
     {
       "type": "repage",
@@ -97,7 +97,13 @@
           "exit": [
             "guardian_a",
             "context_grandchild"
-          ]
+          ],
+          "enter": [
+            "context_partner"
+          ],
+          "pose": {
+            "context_partner": "neutral"
+          }
         }
       ]
     },
@@ -128,7 +134,13 @@
           "exit": [
             "guardian_a",
             "context_grandchild"
-          ]
+          ],
+          "enter": [
+            "context_partner"
+          ],
+          "pose": {
+            "context_partner": "neutral"
+          }
         }
       ]
     },
@@ -172,12 +184,26 @@
           "speaker": null
         },
         {
-          "end": 178,
+          "end": 166,
           "presentation": "narration",
           "speaker": null,
           "exit": [
             "guardian_a",
             "context_grandchild"
+          ],
+          "enter": [
+            "context_partner"
+          ],
+          "pose": {
+            "context_partner": "side"
+          }
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_partner"
           ]
         }
       ]
@@ -211,13 +237,24 @@
           "speaker": null
         },
         {
-          "end": 195,
+          "end": 152,
           "presentation": "narration",
           "speaker": null,
           "exit": [
             "guardian_a",
             "context_grandchild"
           ]
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_partner"
+          ],
+          "pose": {
+            "context_partner": "side"
+          }
         }
       ]
     }
@@ -229,6 +266,14 @@
       "source": {
         "section": "opening",
         "text": "孩子卻一直盯著自己的第一版。"
+      }
+    },
+    "context_partner": {
+      "kind": "staff",
+      "label": "同住伴侶",
+      "source": {
+        "section": "opening",
+        "text": "早上出門前你才跟同住伴侶吵過一架"
       }
     }
   }

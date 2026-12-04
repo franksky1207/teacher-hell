@@ -4,7 +4,7 @@
   "sourceSha256": "0b608d1675cd29d36e062b45030633d6ee0422d9fbd083ff17eb3dd3adaaddbc",
   "evidenceSha256": "e364be657cee85730b7c19f6d1a7a0c379270551bdfda369152618d67af480e5",
   "reviewedBy": "Dot（B08 橫向語意補修設計）",
-  "reason": "學生自己核對筆記，紙上題目非已說話；R4保留既有辦公室核對、最後回座換回教室。",
+  "reason": "學生自己核對筆記，紙上題目非已說話；R4保留既有辦公室核對、最後回座換回教室。；覆核：實際指導的任課老師與學生同場，回座時任課老師退出，不帶進教室。",
   "operations": [
     {
       "type": "repage",
@@ -199,7 +199,10 @@
         {
           "end": 31,
           "presentation": "narration",
-          "speaker": null
+          "speaker": null,
+          "enter": [
+            "context_subject_teacher"
+          ]
         },
         {
           "end": 41,
@@ -230,9 +233,22 @@
           "end": 201,
           "presentation": "narration",
           "speaker": null,
-          "scene": "school:classroom"
+          "scene": "school:classroom",
+          "exit": [
+            "context_subject_teacher"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "visualActors": {
+    "context_subject_teacher": {
+      "kind": "staff",
+      "label": "任課老師",
+      "source": {
+        "section": "R4",
+        "text": "任課老師聽完先問他怎麼想到那一步"
+      }
+    }
+  }
 }

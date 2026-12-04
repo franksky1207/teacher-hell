@@ -4,7 +4,7 @@
   "sourceSha256": "e566e926a58c0fe464fc877b04ee0a4b64db0091d4a1ef4ad13b1b4532e1d635",
   "evidenceSha256": "d4f12ca6c52befd4bbff05c9a38583a4ec77ab7716c2f12e75881b51a60ed0e2",
   "reviewedBy": "Dot（B13 橫向語意補修設計）",
-  "reason": "同事原話與洗衣條件分開；實際向店員問時可雙人，另一家收訊息不讓遠端同事重入；同事走開後才把焦點還給價目表。",
+  "reason": "同事原話與洗衣條件分開；實際向店員問時可雙人，另一家收訊息不讓遠端同事重入；同事走開後才把焦點還給價目表。；覆核：原店、街道、另一家店依序，遠端訊息不重入同事。",
   "operations": [
     {
       "type": "repage",
@@ -88,13 +88,18 @@
       "group": "R2",
       "to": 4,
       "cueMap": [
-        null,
+        2,
         4,
         5,
         7
       ],
       "from": 1,
       "parts": [
+        {
+          "end": 11,
+          "presentation": "narration",
+          "speaker": null
+        },
         {
           "end": 35,
           "presentation": "narration",
@@ -104,15 +109,6 @@
           "end": 61,
           "presentation": "narration",
           "speaker": null
-        },
-        {
-          "end": 80,
-          "presentation": "narration",
-          "speaker": null,
-          "scene": "outside:neutral",
-          "exit": [
-            "teacher_a"
-          ]
         },
         {
           "end": 107,

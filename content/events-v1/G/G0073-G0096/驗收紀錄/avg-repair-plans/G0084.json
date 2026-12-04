@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0084",
+  "sourceSha256": "1267bec7c089c5b06b7d60b52359857503c1438950b23e2f5cac0bf513ad87ba",
+  "evidenceSha256": "2ad7e2e43feadd12413dae61e0db49382e3ee0d94ee07e6081f54f4e47956484",
+  "reviewedBy": "Dot（B04 橫向語意補修設計）",
+  "reason": "教室入口兩位學生分開；R2描述分別核對，按各自敘述與中立旁白切頁、不把兩人合成同場。R3確認同學留下拿畚箕才顯雙人，R4未批准採購。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "angry"
+          },
+          "presentation": "narration",
+          "end": 22,
+          "speaker": null
+        },
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_homework"
+          ]
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_homework"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_homework"
+          ]
+        },
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_homework"
+          ]
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_homework"
+          ]
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_homework"
+          ]
+        },
+        {
+          "end": 79,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_homework"
+          ]
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_homework"
+          ]
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 78,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_homework"
+          ]
+        }
+      ],
+      "from": 1
+    }
+  ],
+  "visualActors": {
+    "context_homework": {
+      "kind": "student",
+      "label": "趕交作業的同學",
+      "source": {
+        "section": "opening",
+        "text": "趕交作業的同學直接跨過"
+      }
+    }
+  }
+}

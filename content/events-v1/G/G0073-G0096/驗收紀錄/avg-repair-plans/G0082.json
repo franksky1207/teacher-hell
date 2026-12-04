@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0082",
+  "sourceSha256": "64f4c838ebe4483d9d2c911b46c1251c5914332d4bf1c3ee8adbcf70cd91e1bb",
+  "evidenceSha256": "ea1fa557b160ea0d91b85b53a5bd10181b94c36aab814df0660bad01e28eed1e",
+  "reviewedBy": "Dot（B04 橫向語意補修設計）",
+  "reason": "群組報集合是轉述，不假造聊天；新鄰座和發起者分開。R2走廊私談、R3下一次下課、R4私下詢問再傳達及隔節，按原文切換。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "surprised"
+          },
+          "presentation": "narration",
+          "end": 31,
+          "speaker": null
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_neighbor"
+          ]
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 60,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_neighbor"
+          ]
+        },
+        {
+          "end": 45,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_neighbor"
+          ],
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 101,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_neighbor"
+          ]
+        }
+      ],
+      "from": 1
+    }
+  ],
+  "visualActors": {
+    "context_neighbor": {
+      "kind": "student",
+      "label": "新鄰座",
+      "source": {
+        "section": "opening",
+        "text": "新鄰座卻說自己被拿來笑"
+      }
+    }
+  }
+}

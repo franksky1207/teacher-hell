@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1172",
+  "sourceSha256": "22dfbecb49d5aaac3a0aafa468eb247bf394246b89dd9ea02986a607c4526172",
+  "evidenceSha256": "af21ea9f97467b181d0e9a1abf7464621e65cb16cc83114bb359dbcced01b7bc",
+  "reviewedBy": "Dot（B49 橫向語意補修設計）",
+  "reason": "立即制止與處分權區別；兩名成人與門邊衛生股長輪流焦點，不能代傳或重說隱私。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other_teacher"
+          ]
+        },
+        {
+          "end": 96,
+          "presentation": "dialogue",
+          "speaker": "context_other_teacher"
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_env"
+          ],
+          "exit": [
+            "context_other_teacher"
+          ]
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_env"
+          ]
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other_teacher"
+          ]
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 63,
+          "presentation": "dialogue",
+          "speaker": "context_env"
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a",
+            "context_other_teacher"
+          ],
+          "exit": [
+            "context_env"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a",
+            "context_other_teacher"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_env"
+          ]
+        },
+        {
+          "end": 38,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 7,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_env"
+          ]
+        },
+        {
+          "end": 19,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_other_teacher": {
+      "kind": "staff",
+      "label": "外班導師",
+      "source": {
+        "section": "opening",
+        "text": "現在外班導師來抗議訓斥方式"
+      }
+    },
+    "context_env": {
+      "kind": "student",
+      "label": "衛生股長",
+      "source": {
+        "section": "R2",
+        "text": "衛生股長站在門口說不想再講"
+      }
+    }
+  }
+}

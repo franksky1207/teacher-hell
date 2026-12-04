@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1165",
+  "sourceSha256": "366555bf72933ecf8faefa0d092bffa1fcb0a6d896e1634ea7d5ccbb575756f5",
+  "evidenceSha256": "460a5b82d50e10f5105b6f2894fcb3024755a8f93123df03db860673b0ac4c48",
+  "reviewedBy": "Dot（B49 橫向語意補修設計）",
+  "reason": "第3區校安職員的 staff_a 暫未能辨識，原本人開場及R1–R4發言保守旁白無替身；家庭電話與主管會議照實。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 102,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 95,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_head"
+          ]
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_head"
+          ]
+        },
+        {
+          "end": 235,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_head"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_head"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_head": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R3",
+        "text": "主管收到你的支援評估建議"
+      }
+    }
+  }
+}

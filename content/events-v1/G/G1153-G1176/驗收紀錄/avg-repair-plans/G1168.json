@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1168",
+  "sourceSha256": "0f99ad81a34e102f85701e2871107ecb5f0db36b5895c044ac28863c71c00ec2",
+  "evidenceSha256": "30bed0dcf68053c58eaa91c8c40dded84f9e9ad0046e81dbd7a267021d4c3ce9",
+  "reviewedBy": "Dot（B49 橫向語意補修設計）",
+  "reason": "家長門邊與孩子進班分焦，家庭補交不等到門口；使用資源是學生自行選擇。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "dialogue",
+          "speaker": "parent_a",
+          "scene": "school:corridor",
+          "enter": [
+            "parent_a"
+          ],
+          "pose": {
+            "parent_a": "neutral"
+          }
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 100,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 111,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 29,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a",
+            "context_child"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 36,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "opening",
+        "text": "孩子蹲在矮牆旁"
+      }
+    }
+  }
+}

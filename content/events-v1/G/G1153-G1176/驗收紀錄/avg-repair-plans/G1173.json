@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1173",
+  "sourceSha256": "ea99f14fc99954743220d88305c5236ef940affb75e1f002848246467712bf71",
+  "evidenceSha256": "60fc239dce4d638e96c5916b1e044211b15b8825410ff020dee6e4e7f647b426",
+  "reviewedBy": "Dot（B49 橫向語意補修設計）",
+  "reason": "遠端接收者發現誤傳不可作現場；同事只看虛構案例，正式資料處理及未寄鼓勵分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "chat",
+          "speaker": "context_recipient",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_review"
+          ]
+        },
+        {
+          "end": 76,
+          "presentation": "dialogue",
+          "speaker": "context_review"
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_review"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_recipient": {
+      "kind": "guardian",
+      "label": "家長",
+      "source": {
+        "section": "R1",
+        "text": "家長的新訊息跳出來"
+      }
+    },
+    "context_review": {
+      "kind": "staff",
+      "label": "合適成人",
+      "source": {
+        "section": "R3",
+        "text": "受邀的合適成人說今天只能看十分鐘"
+      }
+    }
+  }
+}

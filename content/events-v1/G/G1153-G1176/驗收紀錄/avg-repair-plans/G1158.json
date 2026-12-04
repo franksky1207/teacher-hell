@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1158",
+  "sourceSha256": "f9a643e69a20415efaf2c7d3fdd43dcddbd5920be4aea1112dcef99a4365df16",
+  "evidenceSha256": "a9051806a42438c0e41fc5abcda65e4e0107c5cf44dd786e956c349a62c44571",
+  "reviewedBy": "Dot（B49 橫向語意補修設計）",
+  "reason": "第3區常駐總務修繕職員暫未被角色解析識別，保留其原話旁白不換替身；主管會議及學生風險分場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 7,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_pupil"
+          ]
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_pupil"
+          ]
+        },
+        {
+          "end": 86,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_chief"
+          ]
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_chief"
+          ]
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room",
+          "enter": [
+            "context_meeting"
+          ]
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_chief"
+          ],
+          "exit": [
+            "context_meeting"
+          ]
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_chief"
+          ]
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_pupil": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "opening",
+        "text": "學生及時扶住門框"
+      }
+    },
+    "context_chief": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R2",
+        "text": "主管聽完一般緊急代班建議"
+      }
+    },
+    "context_meeting": {
+      "kind": "staff",
+      "label": "有人",
+      "source": {
+        "section": "R3",
+        "text": "成人會議上有人說"
+      }
+    }
+  }
+}

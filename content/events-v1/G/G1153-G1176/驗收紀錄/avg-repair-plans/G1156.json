@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1156",
+  "sourceSha256": "8d819daa0f5a1d1ce08abf4b7d67669999aeb6239774b1bd374ec96aeb0b3157",
+  "evidenceSha256": "b50fc655d76429f34dd9563f750888550c8a82d7a138e816431f1ed0c1f7f3c3",
+  "reviewedBy": "Dot（B49 橫向語意補修設計）",
+  "reason": "風紀股長身份已知、但角色解析未讀取第3區本班風紀股長，開場與R1–R4的本人話保旁白且不造替身；熟友與另名同學為情境。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_read"
+          ]
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_asks"
+          ]
+        },
+        {
+          "end": 48,
+          "presentation": "dialogue",
+          "speaker": "context_asks"
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_asks"
+          ]
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "student",
+      "label": "熟友",
+      "source": {
+        "section": "R1",
+        "text": "在熟友旁邊停了停"
+      }
+    },
+    "context_read": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R2",
+        "text": "聽到有人把書裡角色名字說錯"
+      }
+    },
+    "context_asks": {
+      "kind": "student",
+      "label": "有人問",
+      "source": {
+        "section": "R3",
+        "text": "立刻有人問"
+      }
+    }
+  }
+}

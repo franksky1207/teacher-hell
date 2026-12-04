@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1176",
+  "sourceSha256": "85336c42ec9578b7aa2b96f1247d1082cb65e9b1be910a5f7bba30d19577fd47",
+  "evidenceSha256": "997e899d1f7cb0d7ec0919c27122d1e4ef40006c0dd414f18e3608e1a9fc0052",
+  "reviewedBy": "Dot（B49 橫向語意補修設計）",
+  "reason": "第3區本班學藝股長的 student_a 身分已確定但解析暫未辨識，開場及R1–R4用原話旁白保留不造替身；其他同學不替股長答。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 84,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_mylabel"
+          ]
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_mylabel"
+          ]
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_rear"
+          ]
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_rear"
+          ]
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_mylabel": {
+      "kind": "student",
+      "label": "有人說",
+      "source": {
+        "section": "R1",
+        "text": "其他同學有人說願意顧自己的"
+      }
+    },
+    "context_rear": {
+      "kind": "student",
+      "label": "後排有人",
+      "source": {
+        "section": "R4",
+        "text": "後排有人問自己的封面"
+      }
+    }
+  }
+}

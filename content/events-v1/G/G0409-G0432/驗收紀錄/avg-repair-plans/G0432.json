@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0432",
+  "sourceSha256": "2f3c6dcad0ffa284109f3a2464a81b1bb24f9e3d7aa0e709ff228a82f3f3cb50",
+  "evidenceSha256": "eba50f85bf75ded8d39a4556fd236a2e501573bf069909a8e19f91f7963a81f2",
+  "reviewedBy": "Dot（B18 橫向語意補修設計）",
+  "reason": "開場澄清者與誤聽者不同；R1實際群訊只把原文逐字更正作chat；R2晚間私人時段不指定住所，隔日回教室；R3、R4讓已核實的當事者自行表意，不公開網路身分。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_member"
+          ]
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_member"
+          ]
+        },
+        {
+          "end": 116,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 148,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 79,
+          "presentation": "chat",
+          "speaker": "student_a"
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_member"
+          ]
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_member"
+          ]
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_member": {
+      "kind": "student",
+      "label": "那名同學",
+      "source": {
+        "section": "opening",
+        "text": "那名同學已回來澄清只是暫離"
+      }
+    }
+  }
+}

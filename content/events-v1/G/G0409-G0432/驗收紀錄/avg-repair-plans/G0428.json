@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0428",
+  "sourceSha256": "3c58445af5cf423aed93dc72e0bad5dab36633648762e797240337452a691b74",
+  "evidenceSha256": "0964b0109837cfe4b07c52fd44b4d30e38da1e1e88728e1d8fbb3389c753059a",
+  "reviewedBy": "Dot（B18 橫向語意補修設計）",
+  "reason": "訪客開場前已離桌，不把學生私下外號再演給訪客；R3保留自己買苗與學生日後知悉的分場，R4再提訪客是已聽見的原因，非重新指認。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 41,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          }
+        }
+      ]
+    }
+  ]
+}

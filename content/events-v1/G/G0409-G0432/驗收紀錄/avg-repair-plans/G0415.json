@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0415",
+  "sourceSha256": "02b6f2e6cddd1e1de4a34000f04eed7e367db717ec225bb02d0d147db0ad5e9f",
+  "evidenceSha256": "68e7c1f1e1f0828f57cb637cffec81e520d662ba8e5d5c75e0fb3361f9b50621",
+  "reviewedBy": "Dot（B18 橫向語意補修設計）",
+  "reason": "姊姊先前訊息、學生當下現身分開；承辦對話及保管流程分清楚。R1逾時姊姊不在；R2、R4只在實際返家見面時呈現姊姊；R3臨時拜託阿姨未明媒介，不擅自畫通話或阿姨到場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 103,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_coordinator"
+          ]
+        },
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_coordinator"
+          ],
+          "scene": "school:corridor"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_sister"
+          ],
+          "scene": "home:living-room"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        1,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_coordinator"
+          ]
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_coordinator",
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        3,
+        4,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_coordinator"
+          ]
+        },
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_coordinator"
+          ],
+          "enter": [
+            "context_sister"
+          ],
+          "scene": "home:living-room"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_coordinator": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "opening",
+        "text": "你先聯繫承辦暫停使用爭議介紹"
+      }
+    },
+    "context_sister": {
+      "kind": "guardian",
+      "label": "姊姊",
+      "source": {
+        "section": "R2",
+        "text": "姊姊鬆了口氣"
+      }
+    }
+  }
+}

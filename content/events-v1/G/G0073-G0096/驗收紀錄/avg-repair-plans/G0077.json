@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0077",
+  "sourceSha256": "402579a186c9e55b08a731f724c5568d92436a593fcd9da04b90b2bf856a99a3",
+  "evidenceSha256": "291f9100c6495cd890334c5dfe0fe69ee0ff299f45f665285e697b6a321d9b25",
+  "reviewedBy": "Dot（B04 橫向語意補修設計）",
+  "reason": "校門開場只呈現學生；R1分練習與既定交接，R2/R3於學生離場收束，R4只在親見家長提問後呈現其本人，學生仍在場而不代他發話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "scene": "school:gate",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          },
+          "presentation": "narration",
+          "end": 24,
+          "speaker": null
+        },
+        {
+          "end": 34,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 154,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 54,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 60,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 63,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_parent"
+          ]
+        },
+        {
+          "end": 64,
+          "presentation": "dialogue",
+          "speaker": "context_parent"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    }
+  ],
+  "visualActors": {
+    "context_parent": {
+      "kind": "guardian",
+      "label": "家長",
+      "source": {
+        "section": "R4",
+        "text": "家長先問："
+      }
+    }
+  }
+}

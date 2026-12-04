@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0688",
+  "sourceSha256": "16775bce25ac7a7dc950a186dcf36bff223cb0484b4523822db53923319305fb",
+  "evidenceSha256": "bb766f8337d5d65eb052ee60ec393c33267e3d3bccfa23da3c1bf1919a217efa",
+  "reviewedBy": "Dot（B29 橫向語意補修設計）",
+  "reason": "同桌反應不是主角的原話；題目條件及原有效步驟分開，R4同桌安靜不必幫忙。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 30,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "opening",
+        "text": "同桌一皺眉"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R2",
+        "text": "旁邊同學有人也提出反例"
+      }
+    }
+  }
+}

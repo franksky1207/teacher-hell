@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0684",
+  "sourceSha256": "9f75bf7d40edf2f88c16e99f541b8e9f8061434bf2a5cc034fff281ef77878c0",
+  "evidenceSha256": "165edf814d5a5b73455b69fc849d316af091f5f0030f5d02fcd11ed245ce82a9",
+  "reviewedBy": "Dot（B29 橫向語意補修設計）",
+  "reason": "組員質疑與主角改方案不同聲；自願試站才有限入鏡，未核准的燈具不再演。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 11,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 94,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 16,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 32,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 222,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "組員",
+      "source": {
+        "section": "opening",
+        "text": "組員看著他"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "同伴",
+      "source": {
+        "section": "R3",
+        "text": "請同伴自願站好"
+      }
+    }
+  }
+}

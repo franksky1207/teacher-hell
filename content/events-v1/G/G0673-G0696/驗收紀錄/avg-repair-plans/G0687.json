@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0687",
+  "sourceSha256": "9e679e9efbf9aa765eacc7012438894db84c2fcf4a0e7dcfe381faf5ef804403",
+  "evidenceSha256": "195ee9fc024678adcc6e5ae6133602b1e78b7b1f01a93fd0c70f3e39eaab5a97",
+  "reviewedBy": "Dot（B29 橫向語意補修設計）",
+  "reason": "父親和先前比分只有回述，隊友當下反應另角；答一題不是失敗或自動延期。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 47,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 9,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "隊友",
+      "source": {
+        "section": "R1",
+        "text": "隊友有人嘟囔太無聊"
+      }
+    }
+  }
+}

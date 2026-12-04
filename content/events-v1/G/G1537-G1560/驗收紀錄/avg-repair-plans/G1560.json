@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1560",
+  "sourceSha256": "d9ce6f76d9198d32651359d92d52c6af23147d70173756be98f32ad1cbf37a63",
+  "evidenceSha256": "97a18d2f1ce0cc07d264edd668abb5ca5a6fd6eef24c604a9f9035a7161fbb08",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "總務與加碼學生不同；高檔甜點不作班費或全員取用。；獨立覆核：品嘗者在合法核過後才短入；原購買總務與另帶甜點者分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 9,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 22,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "dialogue",
+          "speaker": "context_steward",
+          "enter": [
+            "context_steward"
+          ]
+        },
+        {
+          "end": 85,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_steward"
+          ]
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 166,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 149,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_steward": {
+      "kind": "student",
+      "label": "總務股長",
+      "source": {
+        "section": "R4",
+        "text": "邀這名學生與總務股長自願坐下來"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "幾個同學",
+      "source": {
+        "section": "R1",
+        "text": "幾個同學開心夾走千層蛋糕"
+      }
+    }
+  }
+}

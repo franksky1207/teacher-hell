@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1543",
+  "sourceSha256": "58878088dce74ce14526698a6ca46be1487c10ac62a7ba5c7e213893c9db2997",
+  "evidenceSha256": "dabce71407a924b47483efc718ddbacec8aee20f611725e3aae8dde15e6b7b65",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "資深導師諮詢、茶水間與放學主管會議分開；不否認逾期或散播學生細節。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 28,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 81,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 83,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 95,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_senior"
+          ],
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_senior"
+          ]
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 174,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 221,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room"
+        },
+        {
+          "end": 120,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 212,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_senior": {
+      "kind": "staff",
+      "label": "資深導師",
+      "source": {
+        "section": "R1",
+        "text": "只找資深導師私下請教"
+      }
+    }
+  }
+}

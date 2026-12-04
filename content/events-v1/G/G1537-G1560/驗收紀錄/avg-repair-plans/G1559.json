@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1559",
+  "sourceSha256": "5553aaca3b837e47a8a1fa9309bbd7f73ac2a7baf6e698666e6a0a56dfdf47bb",
+  "evidenceSha256": "6c67530bbe9d9c00612438cab37e83181e7f4bf36325fa2e42cd7831ad4c9a8b",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "停止危險單搬；場邊、科任排班、輔導意願和教室班務區隔。；獨立覆核：班上確實出聲的學生是旁人，受到壓力的同學低頭不作示例，也不替同學說話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:field",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 71,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 87,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field",
+          "exit": [
+            "student_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_subject"
+          ]
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field",
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_subject"
+          ]
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:counseling",
+          "enter": [
+            "context_counselor"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_counselor"
+          ]
+        },
+        {
+          "end": 153,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 98,
+          "presentation": "dialogue",
+          "speaker": "context_peer",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 151,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_subject": {
+      "kind": "staff",
+      "label": "該堂科任",
+      "source": {
+        "section": "R1",
+        "text": "先去和該堂科任商量"
+      }
+    },
+    "context_counselor": {
+      "kind": "staff",
+      "label": "輔導同事",
+      "source": {
+        "section": "R2",
+        "text": "我私下找了合適的輔導同事"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "有同學",
+      "source": {
+        "section": "R3",
+        "text": "有同學順口接話「對啊，每次都是乖的人在收」"
+      }
+    }
+  }
+}

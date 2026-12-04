@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0703",
+  "sourceSha256": "d25f295e6027565a109730288ca6ca239ec4d911ea2628a0937cd7ecfad170d5",
+  "evidenceSha256": "9888827c5421baddb18467e59b121d1c0850a0711a58e41779d61721ac95173b",
+  "reviewedBy": "Dot（B30 橫向語意補修設計）",
+  "reason": "兩位同聲爭領不能把共說的一句歸給任一人；成人管認領。雙人上限保留兩位爭議者，轉到幹部對答再換焦點。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_claimant_one",
+            "context_claimant_two"
+          ]
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_claimant_one",
+            "context_claimant_two"
+          ],
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_claimant_one"
+          ]
+        },
+        {
+          "end": 84,
+          "presentation": "dialogue",
+          "speaker": "context_claimant_one"
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_claimant_two"
+          ]
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 5,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 14,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 70,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_claimant_one",
+            "context_claimant_two"
+          ]
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_claimant_one",
+            "context_claimant_two"
+          ],
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 89,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 220,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_claimant_one": {
+      "kind": "student",
+      "label": "一位認領者",
+      "source": {
+        "section": "R1",
+        "text": "一位認領者追問"
+      }
+    },
+    "context_claimant_two": {
+      "kind": "student",
+      "label": "另一人",
+      "source": {
+        "section": "R3",
+        "text": "另一人急著插話"
+      }
+    }
+  }
+}

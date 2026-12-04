@@ -100,8 +100,8 @@
     },
     "stage2": {
       "status": "passed",
-      "sourceVersion": "e3ee6cfc4584013f04c7dbd59bfffcc78be060582ef019c60810a4db82549da4",
-      "checkedAt": "2026-11-29T11:04:55.322Z",
+      "sourceVersion": "78c8ecda9c84fa772a237be9a9fb60061a57b4a277ccf9014253a39cc5c2cb33",
+      "checkedAt": "2026-12-04T23:26:08.061Z",
       "resultCausality": {
         "R1": "學生自主陪伴並準時回班，未承擔教師忘帶教材的補救工作。",
         "R2": "學生選擇回班喝水休息，放下陪站任務，教師自行處理教材。",
@@ -165,12 +165,12 @@
         "R4:student_a:2-3": "在獲私下感謝與確認不用陪站後自願返回教室休息，放下勉強撐著陪站的負擔。"
       },
       "semanticReviewed": true,
-      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
     },
     "stage3": {
       "status": "validated",
-      "sourceVersion": "d186be38b12c270d4c76a4fbfd733003696dccec158548cb6e93984f4ed5b871",
-      "checkedAt": "2026-12-04T16:19:26.240Z",
+      "sourceVersion": "78c8ecda9c84fa772a237be9a9fb60061a57b4a277ccf9014253a39cc5c2cb33",
+      "checkedAt": "2026-12-04T23:26:08.063Z",
       "avgValidated": true,
       "semanticApproved": false,
       "reviewer": null,
@@ -181,11 +181,33 @@
         "beforeEvidenceSha256": "33a39ce39934e73378ff9fb3cce7814ee705d246c5c45d93baeffd7439010a53",
         "afterSha256": "d186be38b12c270d4c76a4fbfd733003696dccec158548cb6e93984f4ed5b871",
         "evidenceStateSha256": "02a13f66e8b1d0115d4a50e74fc9c0d246ade23b3de14cbd01f1a3bcac99a47a"
+      },
+      "lastDialoguePolish": {
+        "plan": "11f82f4fdec432eabbb26df604e82426e200ca4f6ce00525825510395df78b1b",
+        "beforeSource": "d186be38b12c270d4c76a4fbfd733003696dccec158548cb6e93984f4ed5b871",
+        "beforeEvidence": "a9aed1c8a258aaa11a70d24e3885084a6b572d346a7c425dc3868ca2c31654d2",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "把學生想休息又怕老師更難過、拒絕讓其幫教材，以及進門前關心化成實際來回；最後喝水及班會仍由導師處理不變。"
+          },
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "學生仍關心老師而不是故意干擾；私下謝他、讓他休息且不讓學生替大人處理仍不變。"
+          },
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "保留學生不替老師處理教材；沒幫到也不意味沒價值；事情由大人各做分內事，未替學生增加新的代辦。"
+          }
+        ]
       }
     }
   },
   "sourceVersion": {
-    "draftSha256": "e3ee6cfc4584013f04c7dbd59bfffcc78be060582ef019c60810a4db82549da4",
+    "draftSha256": "78c8ecda9c84fa772a237be9a9fb60061a57b4a277ccf9014253a39cc5c2cb33",
     "seedAssignmentVersion": 1
   }
 }

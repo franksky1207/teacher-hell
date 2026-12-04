@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1608",
+  "sourceSha256": "a12887be7e743bc82a74e0484cf519c60007d12a51b7dd1062947f5e1f300567",
+  "evidenceSha256": "070a727462ab15794f91a997c2e76148c80a3a54b3b5f9eb49f85e3ac1994cb2",
+  "reviewedBy": "Dot（B67 橫向語意補修設計）",
+  "reason": "施工照片是群組訊息，實際來電和放學交接另分；後門未開、R3 遠處同一位拍照者不提前到場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 44,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 104,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 165,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "chat",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 101,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 125,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 138,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 172,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "context_guard"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 96,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 107,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 191,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 94,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 154,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "context_guard"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "guardian",
+      "label": "家長",
+      "source": {
+        "section": "R1",
+        "text": "班群不斷有家長追問"
+      }
+    },
+    "context_guard": {
+      "kind": "staff",
+      "label": "義交",
+      "source": {
+        "section": "R2",
+        "text": "交給導護與義交"
+      }
+    }
+  }
+}

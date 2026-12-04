@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1599",
+  "sourceSha256": "db96f56ff3e176369c1c8b5bed49b84d19f9c08c94b54fe81f2b4a533e4321de",
+  "evidenceSha256": "44b8e5ab9da4e7cca0ce9cec5cba32155d52d3460c5a8a0425cacc7e9dd4d319",
+  "reviewedBy": "Dot（B67 橫向語意補修設計）",
+  "reason": "家長來電無立繪；學生總務和行政核帳皆真實出場，群組感謝另作文字。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 7,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 26,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 142,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 106,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 134,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 213,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 262,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 109,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 143,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 191,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 238,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 234,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 123,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 181,
+          "presentation": "phone",
+          "speaker": null,
+          "enter": [
+            "context_accounts"
+          ]
+        },
+        {
+          "end": 223,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "學生總務",
+      "source": {
+        "section": "R3",
+        "text": "一打下課鐘就找來學生總務"
+      }
+    },
+    "context_accounts": {
+      "kind": "staff",
+      "label": "處室同仁",
+      "source": {
+        "section": "R4",
+        "text": "掛掉電話後處室同仁"
+      }
+    }
+  }
+}

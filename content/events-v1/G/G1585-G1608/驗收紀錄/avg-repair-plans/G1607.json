@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1607",
+  "sourceSha256": "d2f2bfa1e75304cf303540034fd03e38591c55b8e428efab4e637234f53aeb9c",
+  "evidenceSha256": "31f79134d126d141c9264c51a95cf51b95d2f5386ccfbd30071847e65ff7e987",
+  "reviewedBy": "Dot（B67 橫向語意補修設計）",
+  "reason": "原家長電話、另一位家長私訊和實際教室學生回應不共用位。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 110,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 154,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 86,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "chat",
+          "speaker": "context_staff"
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 122,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 79,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 100,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 183,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 212,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 85,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 86,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 158,
+          "presentation": "chat",
+          "speaker": "context_teacher"
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_teacher": {
+      "kind": "guardian",
+      "label": "幾位昨晚熬夜",
+      "source": {
+        "section": "R4",
+        "text": "群組裡幾位昨晚熬夜拍好照"
+      }
+    },
+    "context_staff": {
+      "kind": "guardian",
+      "label": "另一位同樣輪班的家長",
+      "source": {
+        "section": "R1",
+        "text": "竟有另一位同樣輪班的家長私訊來問"
+      }
+    },
+    "context_child": {
+      "kind": "student",
+      "label": "這名學生",
+      "source": {
+        "section": "R2",
+        "text": "掛完電話我趕緊找這名學生"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "幾位昨晚已經熬夜",
+      "source": {
+        "section": "R3",
+        "text": "幾位昨晚已經熬夜洗好照片貼上去的同學"
+      }
+    }
+  }
+}

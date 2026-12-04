@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1595",
+  "sourceSha256": "bee63bba0514712c5d27c7034b42ede9e4d2da47d8486f800f7be031896f0fab",
+  "evidenceSha256": "8ffef112715164445220049d5f0e26cff7e2855df13c14a6de3a01cf617fb96a",
+  "reviewedBy": "Dot（B67 橫向語意補修設計）",
+  "reason": "家長來電與學生組長當面分開；R4 確實去圖書館並獲兩天桌位，但尚無組員在圖書館使用的現場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 6,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 43,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 121,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 165,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 83,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 130,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 189,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 234,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 119,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 228,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 121,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 189,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 239,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 104,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_library"
+          ]
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_library"
+          ]
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 190,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 237,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "組長",
+      "source": {
+        "section": "R3",
+        "text": "午休我把那一組的組長叫來問"
+      }
+    },
+    "context_child": {
+      "kind": "student",
+      "label": "另外兩組",
+      "source": {
+        "section": "R4",
+        "text": "另外兩組也跑來講桌前敲碗問"
+      }
+    },
+    "context_library": {
+      "kind": "staff",
+      "label": "館員",
+      "source": {
+        "section": "R4",
+        "text": "館員確實勉強撥出一張小圓桌"
+      }
+    }
+  }
+}

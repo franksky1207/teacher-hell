@@ -38,24 +38,18 @@
       "G1393-G1416",
       "G1417-G1440"
     ],
-    "ok": false,
+    "ok": true,
     "counts": {
       "total": 360,
       "not_started": 0,
       "stage3-in-progress": 0,
-      "stage3-validated": 359,
+      "stage3-validated": 360,
       "stage3-passed": 0,
       "staleApproval": 0,
-      "invalid": 1
+      "invalid": 0
     },
     "staleIds": [],
-    "errors": [
-      {
-        "storyId": "G1162",
-        "location": "avg.compile",
-        "detail": "AVG 演出：不可重複登場或同框超過兩位 NPC"
-      }
-    ]
+    "errors": []
   },
   "directedReview": [
     {
@@ -916,7 +910,8 @@
       "id": "G1162",
       "scope": [
         "R3 guardian explicitly selects message channel",
-        "opening in-person guardian stays while teacher sees other parents messages"
+        "opening in-person guardian stays while teacher sees other parents messages",
+        "Final CI detected redundant result reentry after opening presence fix; removed duplicate enter and verified again"
       ],
       "semanticApproved": false
     },
@@ -2776,7 +2771,7 @@
     {
       "id": "G1162",
       "baselineSha256": "5f1bad96e29e91bb48c8f9e077c610e7bcca30ac75f06a3d0d2cb52ee0e854d2",
-      "sourceSha256": "f0d6d78b6abcd8bd0ada7616ade404d66653d5a834b16a8e93644d89d6bec927",
+      "sourceSha256": "cfd823d3eca0507cd6b3696cb9b44ce087361d0e298458cd67771cd985247dda",
       "method": "automated-event-voice-staging-not-manual-semantic-review",
       "actor": "parent_a",
       "kind": "guardian",

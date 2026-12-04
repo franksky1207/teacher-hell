@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0488",
+  "sourceSha256": "2911619c2805fca0b2d1d0b37d4d74c495e17b911e1a6d0c6a3384ea4190538e",
+  "evidenceSha256": "a3eb56221aed6a52d929f6f3f592f109e3a9f293fac12c6386c8f10d267d052a",
+  "reviewedBy": "Dot（B21 橫向語意補修設計）",
+  "reason": "R2同事安慰原句不掛在學生身上；回班才換回學生。R3私談及回教室分場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 41,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 82,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        4,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "dialogue",
+          "speaker": "context_staff"
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_staff"
+          ],
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "sad"
+          },
+          "scene": "school:corridor"
+        },
+        {
+          "end": 74,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "同事",
+      "source": {
+        "section": "R2",
+        "text": "向同事說自己被整排沉默弄得難受"
+      }
+    }
+  }
+}

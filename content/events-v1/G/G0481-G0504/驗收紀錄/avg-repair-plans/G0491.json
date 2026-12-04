@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0491",
+  "sourceSha256": "9536c636c7e7986cdcfadb3cd4ba824e4e8bd4c5e62c03b8937a3f0a771fee68",
+  "evidenceSha256": "68a07f491d491129b1453c99aa7481a5cf000c2145dd13abaeffcf064890cf7b",
+  "reviewedBy": "Dot（B21 橫向語意補修設計）",
+  "reason": "同桌確實當面等教及提問的頁保留弱焦點；讀書不是永久教學任務。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 35,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 114,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 64,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 110,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 228,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "R1",
+        "text": "同桌還站著等他教"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "另一位同學",
+      "source": {
+        "section": "R2",
+        "text": "另一位同學主動選他今天做過的區域"
+      }
+    }
+  }
+}

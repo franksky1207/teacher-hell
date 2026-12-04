@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0481",
+  "sourceSha256": "6d7cd571cb432e620b91a5174a8fb3832fc8c941c0b27b6c5ca8629e01be0efe",
+  "evidenceSha256": "23946bc93f38d81c7d3ef2002773f4cae426b239cb2541096727d309a5435438",
+  "reviewedBy": "Dot（B21 橫向語意補修設計）",
+  "reason": "巡查、值勤調整與交接按實際對象換焦；備註是文字不是通訊，回班後門口點頭重新入鏡。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 16,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 31,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 143,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_manager"
+          ],
+          "exit": [
+            "staff_a"
+          ],
+          "scene": "school:administration"
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_manager"
+          ],
+          "scene": "school:corridor"
+        },
+        {
+          "end": 124,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_manager"
+          ],
+          "exit": [
+            "staff_a"
+          ],
+          "scene": "school:administration"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 70,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ],
+          "scene": "school:classroom"
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_manager": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R2",
+        "text": "你把值勤老師早班巡查與額外支援工作的時段列給主管"
+      }
+    }
+  }
+}

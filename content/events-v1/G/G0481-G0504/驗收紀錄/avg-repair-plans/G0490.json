@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0490",
+  "sourceSha256": "40d1d7fba12a0c547661ba916dd37b4cfb1316fb043d7b55d18d0592b158226e",
+  "evidenceSha256": "1df269904a94da7a91f9af4405ef5ff2c73acad41b8a35df095e3f5c06b38ee2",
+  "reviewedBy": "Dot（B21 橫向語意補修設計）",
+  "reason": "主管與承辦絕不共用話者；R2向上說明後回到承辦；收到檔案的引號不是通訊泡。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 35,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 39,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 50,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_manager"
+          ],
+          "exit": [
+            "staff_a"
+          ],
+          "scene": "school:administration"
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_manager"
+          ],
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "staff_a": "neutral"
+          },
+          "enter": [
+            "context_manager"
+          ]
+        },
+        {
+          "end": 55,
+          "presentation": "dialogue",
+          "speaker": "context_manager"
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_manager": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R4",
+        "text": "你已向主管說清楚"
+      }
+    }
+  }
+}

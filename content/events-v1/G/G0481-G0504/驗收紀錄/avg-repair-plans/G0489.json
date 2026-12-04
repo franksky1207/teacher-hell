@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0489",
+  "sourceSha256": "e59b7646b91a7095653848ccf7f22ae11ecb2014e2a9da18bb0328ac0c0d8192",
+  "evidenceSha256": "7949de8c5e66c6328c451d3638b8ba2d9f49cde5a829f1b9fa8b18180d826de3",
+  "reviewedBy": "Dot（B21 橫向語意補修設計）",
+  "reason": "兩組作者有不同意願；R2路過同學的話不能給主少年，桌牌仍是辦公桌旁。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 43,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 55,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ],
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "angry"
+          },
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 57,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_deskmate"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_other": {
+      "kind": "student",
+      "label": "另一組的人",
+      "source": {
+        "section": "opening",
+        "text": "另一組的人把畫筆放下"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R2",
+        "text": "同學經過看見"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "R3",
+        "text": "把自己準備的尺寸資料交給承辦參考"
+      }
+    },
+    "context_deskmate": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "R4",
+        "text": "他沉默片刻，轉向同桌說今天沒辦法掛"
+      }
+    }
+  }
+}

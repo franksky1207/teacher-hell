@@ -10,7 +10,8 @@ if(!rootArg||!/^[0-9a-f]{40}$/.test(mainSha??'')||(artSha!=='none'&&!/^[0-9a-f]{
 const root=resolve(rootArg),catalogPath=join(root,'web/background-scenes.js');
 const {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,BACKGROUND_PREVIEW_STATES}=await import(pathToFileURL(catalogPath).href);
 const index=JSON.parse(await readFile(join(root,'p-preview-background-index.json'),'utf8'));
-if(BACKGROUND_GROUPS.length!==8||BACKGROUND_ENTRIES.length<73||index.mainCommit!==mainSha||index.artCommit!==artSha)throw Error('P background catalog/index mismatch');
+const sceneCount=BACKGROUND_GROUPS.reduce((n,g)=>n+g.scenes.length,0);
+if(BACKGROUND_GROUPS.length!==8||sceneCount!==59||BACKGROUND_ENTRIES.length!==73||index.mainCommit!==mainSha||index.artCommit!==artSha)throw Error('P background catalog/index mismatch');
 const manifestPath=join(root,'manifest.json'),manifest=JSON.parse(await readFile(manifestPath,'utf8'));
 for(const key of Object.keys(manifest))if(key.startsWith('web/assets/backgrounds/'))delete manifest[key];
 const sha256=data=>createHash('sha256').update(data).digest('hex');
@@ -36,7 +37,8 @@ for(const entry of BACKGROUND_ENTRIES){
 }
 if(pending+candidatePairs+index.officialPCount!==32||candidatePairs!==index.availableCandidatePairs)throw Error('Candidate count mismatch');
 manifest['web/background-scenes.js']=sha256(await readFile(catalogPath));
-const report={pPreview:true,pCommit:process.env.P_PREVIEW_COMMIT??null,mainCommit:mainSha,artCommit:artSha,sceneVersions:BACKGROUND_ENTRIES.length,availableScenePairs:available,pendingScenePairs:pending,candidateScenePairs:candidatePairs};
+for(const f of ['index.html','web/p-background-preview.css','web/background-preview.js'])manifest[f]=sha256(await readFile(join(root,f)));
+const report={pPreview:true,scope:'background-art-qa-only',groups:BACKGROUND_GROUPS.length,scenes:sceneCount,pCommit:process.env.P_PREVIEW_COMMIT??null,mainCommit:mainSha,artCommit:artSha,sceneVersions:BACKGROUND_ENTRIES.length,availableScenePairs:available,pendingScenePairs:pending,candidateScenePairs:candidatePairs};
 const reportText=JSON.stringify(report,null,2)+'\n';
 await writeFile(join(root,'p-preview-background-source.json'),reportText);
 manifest['p-preview-background-source.json']=sha256(reportText);

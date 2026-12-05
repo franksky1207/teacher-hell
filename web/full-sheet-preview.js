@@ -30,10 +30,7 @@ export function fullSheetCrop(expression,width=1536,height=2304){
 const option=(value,label)=>`<option value="${value}">${label}</option>`;
 // Always load the current published PNG directory, not a snapshot under a versioned JS module.
 export function fullSheetAssetUrl(id,wear,baseUrl,nonce){
- const pinned=globalThis.document?.querySelector('meta[name=preview-p-student-art]')?.content;
- const relative=`${id}/${id}-full-sheet-${wear}.png`;
- if(pinned&&/^https:\/\/raw\.githubusercontent\.com\/franksky1207\/teacher-hell\/[0-9a-f]{40}\/web\/assets\/characters\/students\/$/.test(pinned))return new URL(relative,pinned).href;
- const url=new URL('./web/assets/characters/students/'+relative,baseUrl);
+ const url=new URL(`./web/assets/characters/students/${id}/${id}-full-sheet-${wear}.png`,baseUrl);
  url.searchParams.set('refresh',String(nonce));
  return url.href;
 }
@@ -134,9 +131,7 @@ export function mountFullSheetPreview(root){
    error.textContent=`${id.replace('student-','學生 ')}・${label()} 尚無完整六格測試素材`;
    status.textContent='此組合尚未製作完整六格';
   };
-  const url=fullSheetAssetUrl(id,wear,document.baseURI,`${Date.now()}-${token}`);
-  if(new URL(url).origin!==document.location.origin)img.crossOrigin='anonymous';
-  img.src=url;
+  img.src=fullSheetAssetUrl(id,wear,document.baseURI,`${Date.now()}-${token}`);
  }
  student.value='student-001';outfit.value='uniform-summer';
  student.addEventListener('change',update);

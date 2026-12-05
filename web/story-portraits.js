@@ -15,7 +15,6 @@ function cachedImage(key,url){
   const cached=images.get(key);images.delete(key);images.set(key,cached);return cached;
  }
  const image=new Image();
- if(new URL(url,document.baseURI).origin!==document.location.origin)image.crossOrigin='anonymous';
  const task=new Promise((resolve,reject)=>{
   image.onload=()=>resolve(image);
   image.onerror=()=>{images.delete(key);reject(new Error('Art unavailable'));};

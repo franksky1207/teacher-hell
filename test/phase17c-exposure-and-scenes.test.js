@@ -71,3 +71,16 @@ test('17-C: all six actor expressions remain author-controlled and restored by p
   assert.equal(expressionsThroughPage([{...page,speaker:'participant'}],0).get('participant'),expression);
  }
 });
+
+test('AVG: formal evening study slots resolve authored locations to night artwork',()=>{
+ const nightScenes=['school:classroom','school:teachers-office','school:corridor','school:gate','school:courtyard','school:stairwell','school:counselling-corner','home:living-room','home:bedroom','outside:street','graduation:hotel-lounge','graduation:evening-party'];
+ for(const slotId of ['study1','study2','study3']){
+  for(const sceneTag of nightScenes)assert.equal(selectScene({slotId,sceneTag}).variant,'night',slotId+' '+sceneTag);
+  assert.equal(selectScene({slotId,sceneTag:'school:counseling'}).variant,'shared');
+  assert.equal(selectScene({slotId,sceneTag:'school:field'}).variant,'day');
+  assert.equal(selectScene({slotId,dayKind:'school'}).filename,'school-classroom-night.webp');
+ }
+ for(const [slotId,variant] of [['p2','day'],['p7','dusk'],['p8','dusk'],['p9','night'],['p10','night'],['p11','night'],['dinner','night'],['private','night'],['evening','night']]){
+  assert.equal(selectScene({slotId,sceneTag:'school:classroom'}).variant,variant);
+ }
+});

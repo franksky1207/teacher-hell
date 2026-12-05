@@ -171,7 +171,7 @@ function showMusicPreview(){screen='music-preview';set(`<main class="screen musi
 function showDeveloperCenter(){
  screen='dev-center';forgetCurrentView();
  const cards=[
-  ['◈','美術素材','學生立繪、成人剪影與校園背景。','art-preview'],
+  ['◈','美術素材','學生立繪、成人剪影與背景圖。','art-preview'],
   ['▣','AVG 劇情演出','正式故事演出、故事閱讀、自由演出與場景測試。','avg-preview'],
   ['▤','特殊畫面','通訊、公告、回顧與結局。','ui4-preview'],
   ['♫','背景音樂','七種情境試聽、切換、音量與靜音。','music-preview']

@@ -23,21 +23,53 @@ export const AVG_TOPIC_NAMES={
  "T6-4": "最後一次園遊會",
  "T6-5": "畢業典禮前的特殊師生請求"
 };
-export const storyKind=s=>s.type??(/^P[1-6]-/.test(s.storyId)?'P':/^G-/.test(s.storyId)?'G':'T');
+export const AVG_G_MAJOR_BATCHES=Object.freeze([
+ ['1','第1大批（B01～B15｜G0001～G0360）'],
+ ['2','第2大批（B16～B30｜G0361～G0720）'],
+ ['3','第3大批（B31～B45｜G0721～G1080）'],
+ ['4','第4大批（B46～B60｜G1081～G1440）'],
+ ['5','第5大批（B61～B73｜G1441～G1752）']
+]);
+export const storyKind=s=>s.type??(/^P[1-6]-/.test(s.storyId)?'P':/^G\d{4}$/.test(s.storyId)?'G':'T');
 export const storyNumber=s=>Number(s.storyId.match(/(\d+)$/)?.[1])||0;
 export const storyPClass=s=>s.storyId.match(/^(P[1-6])-/)?.[1]??'P';
 export const storyPEvent=s=>String(s.eventId??s.eventTypeId??s.eventKey??s.poolId??s.topicId??'其他事件');
 export const storyGroup=s=>Math.floor(Math.max(0,storyNumber(s)-1)/AVG_PICKER_LIMIT)+1;
+export const storyGBatchIndex=s=>{
+ const n=storyNumber(s);
+ return n>=1&&n<=1752?Math.floor((n-1)/24)+1:null;
+};
+export const storyGBatch=s=>{
+ const idx=storyGBatchIndex(s);
+ return idx?'B'+String(idx).padStart(2,'0'):null;
+};
+export const storyGMajorBatch=s=>{
+ const idx=storyGBatchIndex(s);
+ if(!idx)return null;
+ if(idx<=15)return '1';
+ if(idx<=30)return '2';
+ if(idx<=45)return '3';
+ if(idx<=60)return '4';
+ return '5';
+};
+export const gBatchLabel=code=>{
+ const idx=Number(String(code).replace(/^B/i,''));
+ if(!Number.isInteger(idx)||idx<1||idx>73)return String(code);
+ const start=(idx-1)*24+1,end=Math.min(1752,idx*24);
+ return 'B'+String(idx).padStart(2,'0')+'（G'+String(start).padStart(4,'0')+'～G'+String(end).padStart(4,'0')+'）';
+};
 const sortIds=(a,b)=>a.storyId.localeCompare(b.storyId,'en',{numeric:true});
 const unique=items=>[...new Set(items)];
 export function pickAvgStories(index,filter={}){
- const {kind='T',term='all',topic='all',group='all',pClass='all',event='all',query=''}=filter;
+ const {kind='T',term='all',topic='all',group='all',majorBatch='all',batch='all',pClass='all',event='all',query=''}=filter;
  const q=query.trim().toLocaleLowerCase();
  let base=index.filter(s=>storyKind(s)===kind).sort(sortIds);
  if(kind==='T'){
   if(term!=='all')base=base.filter(s=>s.topicId?.startsWith(term+'-'));
   if(topic!=='all')base=base.filter(s=>s.topicId===topic);
  }else if(kind==='G'){
+  if(majorBatch!=='all')base=base.filter(s=>storyGMajorBatch(s)===String(majorBatch));
+  if(batch!=='all')base=base.filter(s=>storyGBatch(s)===batch);
   if(group!=='all')base=base.filter(s=>storyGroup(s)===Number(group));
  }else{
   if(pClass!=='all')base=base.filter(s=>storyPClass(s)===pClass);
@@ -57,11 +89,14 @@ export function storyPickerGroup(s,index){
 }
 const groups=(stories,index)=>unique(stories.map(s=>storyPickerGroup(s,index))).sort((a,b)=>a-b).map(n=>[String(n),'第 '+String(n).padStart(2,'0')+' 組（最多50篇）']);
 export function renderAvgStoryPicker(index,filter={},selectedId=''){
- const state={kind:'T',term:'all',topic:'all',group:'all',pClass:'all',event:'all',query:'',...filter};
+ const state={kind:'T',term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'all',event:'all',query:'',...filter};
  const base=index.filter(s=>storyKind(s)===state.kind).sort(sortIds);
  const terms=unique(base.map(s=>s.topicId?.match(/^T[1-6]/)?.[0]).filter(Boolean)).sort();
  const matchingTerm=state.term==='all'?base:base.filter(s=>s.topicId?.startsWith(state.term+'-'));
  const topics=unique(matchingTerm.map(s=>s.topicId).filter(Boolean)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+ const majorBatches=AVG_G_MAJOR_BATCHES.filter(([m])=>base.some(s=>storyGMajorBatch(s)===m));
+ const matchingMajor=state.majorBatch==='all'?base:base.filter(s=>storyGMajorBatch(s)===String(state.majorBatch));
+ const gBatches=unique(matchingMajor.map(storyGBatch).filter(Boolean)).sort();
  const categories=unique(base.map(storyPClass)).sort();
  const matchingCategory=state.pClass==='all'?base:base.filter(s=>storyPClass(s)===state.pClass);
  const events=unique(matchingCategory.map(storyPEvent)).sort();
@@ -72,7 +107,8 @@ export function renderAvgStoryPicker(index,filter={},selectedId=''){
   fields+=field('term','學期',[['all','全部學期'],...terms.map(t=>[t,({T1:'高一上',T2:'高一下',T3:'高二上',T4:'高二下',T5:'高三上',T6:'高三下'}[t]??t)+'（'+t+'）'])],state.term);
   fields+=field('topic','主題',[['all','全部主題'],...topics.map(t=>[t,t+'｜'+(AVG_TOPIC_NAMES[t]??t)])],state.topic);
  }else if(state.kind==='G'){
-  fields+=field('group','50 篇分組',[['all','全部組別'],...groupList],state.group);
+  fields+=field('majorBatch','第三階段大批',[['all','全部大批（G0001～G1752）'],...majorBatches],String(state.majorBatch));
+  fields+=field('batch','24 篇原批次',[['all','全部批次'],...gBatches.map(b=>[b,gBatchLabel(b)])],state.batch);
  }else{
   fields+=field('pClass','被動事件類別',[['all','全部類別'],...categories.map(c=>[c,c])],state.pClass);
   if(!['P1','P2'].includes(state.pClass)){

@@ -1,7 +1,7 @@
 import {
  filterStories, selectOptions, neighboringIds, sanitizeReaderPreferences, topicDisplayName, poolDisplayName,
  safeDetailPath, validateReaderIndex, validateReaderDetail, readerTechnicalTables, READER_STATES, projectReaderText, renderStoryText, SCHOOL_SUBJECTS
-} from './reader-core.js?v=574b9010a18e016402dbf80483a7fb7a243f68b8';
+} from './reader-core.js?v=a4fa996979b79721188b754283136453372f6e30';
 
 const $=id=>document.getElementById(id);
 const state={previewSubject:'數學',all:[],filtered:[],selected:null,detail:null,request:0,cache:new Map(),
@@ -118,20 +118,26 @@ function addTechnical(detail){
   ['正式故事池',detail.poolId||'無'],['配額日期',detail.quotaDate||'無'],
   ['四碼種子',detail.seedId||'無'],['G分類標籤',tags]
  ])appendLabelValue(info,label,value);
- root.append(info,make('h4','','4×8 因果權重矩陣'));
- const matrixRows=['A','B','C','D'].map(id=>({label:id,values:detail.matrix?.[id]??[]}));
- // Display 4/2/1/0 as relative weights, never as percentages.
- root.append(technicalTable(['R1','R2','R3','R4','R5','R6','R7','R8'],matrixRows,{firstHeader:'選項'}));
- root.append(make('p','technical-hint','權重說明：4＝高、2＝中、1＝低、0＝不可達；每個選項各自換算機率，不是百分比。'));
+ const isG=detail.type==='G'||detail.results?.length===4;
+ if(isG){
+  root.append(info,make('h4','','固定四選四對應'));
+  root.append(make('p','technical-hint','G 故事採固定一對一對應：A→R1、B→R2、C→R3、D→R4，不使用 4×8 權重矩陣。'));
+ }else{
+  root.append(info,make('h4','','4×8 因果權重矩陣'));
+  const matrixRows=['A','B','C','D'].map(id=>({label:id,values:detail.matrix?.[id]??[]}));
+  // Display 4/2/1/0 as relative weights, never as percentages.
+  root.append(technicalTable(['R1','R2','R3','R4','R5','R6','R7','R8'],matrixRows,{firstHeader:'選項'}));
+  root.append(make('p','technical-hint','權重說明：4＝高、2＝中、1＝低、0＝不可達；每個選項各自換算機率，不是百分比。'));
+ }
 
  const parsed=readerTechnicalTables(detail.results,detail.fourCodes);
- root.append(make('h4','','教師四狀態｜八結果對照'));
+ root.append(make('h4','','教師四狀態｜'+(isG?'四':'八')+'結果對照'));
  root.append(technicalTable(READER_STATES,parsed.rows.map(x=>({
   label:x.id,values:x.stateValues??READER_STATES.map(()=>null)
  }))));
  root.append(make('p','technical-hint','＋表示增加，−表示減少，0表示不變；此表列的是原稿結算值，不是故事抽中機率。'));
 
- root.append(make('h4','','玩家底層四碼｜八結果增減'));
+ root.append(make('h4','','玩家底層四碼｜'+(isG?'四':'八')+'結果增減'));
  const fourCodes=parsed.fourCodes.length?parsed.fourCodes:parsed.codes;
  if(!fourCodes.length){
   root.append(make('p','technical-hint','本篇尚無固定四碼資料。'));
@@ -190,6 +196,7 @@ function presentStory(source,record,{reset=true}={}){
  addSummary(detail);
  setText('opening-content',detail.opening??'');
  addOptions(detail);
+ setText('results-heading',detail.type==='G'||detail.results?.length===4?'固定結果 R1～R4':'共用結果 R1～R8');
  addResults(detail);
  addTechnical(detail);
  if(reset)resetSections();
@@ -268,6 +275,8 @@ async function selectStory(id,{keepScroll=false}={}){
    const response=await fetch(url,{cache:'no-store'});
    if(!response.ok)throw Error('HTTP '+response.status);
    detail=validateReaderDetail(await response.json(),record);
+   if(state.sourceCommit&&(detail.sourceCommit!==state.sourceCommit||detail.sourceBranch!==state.sourceBranch))
+    throw Error('故事索引與單篇版本不一致，請重新整理');
    // Simple bounded cache; navigation among many thousands cannot accumulate 2,400 full texts.
    if(state.cache.size>=8)state.cache.delete(state.cache.keys().next().value);
    state.cache.set(id,detail);
@@ -300,6 +309,7 @@ async function bootstrap(){
  const index=await response.json();
  state.all=validateReaderIndex(index);
  state.sourceCommit=index.sourceCommit;
+ state.sourceBranch=index.sourceBranch;
  setText('catalog-warnings',(index.warnings??[]).join('；'));
  syncFilters();
  const fromHash=decodeURIComponent(location.hash.slice(1));

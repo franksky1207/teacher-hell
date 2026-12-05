@@ -45,6 +45,14 @@ export function storySlotKind(identity){
  return null;
 }
 
+// Existing art buckets only: scoped by the declared slot, not inferred from a
+// mention in the prose. Keep recognized roles and player-POV slots unchanged.
+function storyKnownSchoolRoleKind(role,identity){
+ if(/^student_[a-z0-9_]+$/.test(role)&&/本班(?:現任|在籍)?(?:[\p{Script=Han}]{0,5}(?:股長|班長|幹部|組長)|自願編輯)$/u.test(identity))return 'student';
+ if(/^staff_[a-z0-9_]+$/.test(role)&&/(?:(?:校安|安全管理|資訊|圖書館|場地調度|生輔|總務(?:設備維護|設備|巡檢|修繕|場地管理))職員|總務技工|常駐(?:設備組員|(?:總務修繕)?工友))$/.test(identity))return 'staff';
+ return null;
+}
+
 export function storyPreviewSlots(markdown){
  const section=sectionThree.exec(markdown)?.[1]??'';
  const slots=new Map(),seen=new Set();
@@ -52,10 +60,20 @@ export function storyPreviewSlots(markdown){
   if(!slotKey.test(role)||role==='teacher'||constraints.length!==2)reject('非法角色槽位 '+role);
   if(seen.has(role))reject('重複角色槽位 '+role);
   seen.add(role);
-  const kind=storySlotKind(storySlotIdentity(description));
+  const identity=storySlotIdentity(description);
+  const kind=storySlotKind(identity)??storyKnownSchoolRoleKind(role,identity);
   if(kind)slots.set(role,kind);
  }
  return slots;
+}
+
+// These newly recognized school positions do not identify a roster student.
+export function storyPreviewYouthRoles(markdown){
+ const section=sectionThree.exec(markdown)?.[1]??'';
+ return new Set(storySlotRows(section).flatMap(([role,description])=>{
+  const identity=storySlotIdentity(description);
+  return !storySlotKind(identity)&&storyKnownSchoolRoleKind(role,identity)==='student'?[role]:[];
+ }));
 }
 
 function legacySpeaker(label,roles,marked){
@@ -75,7 +93,9 @@ function authoredPage(cue,text,speaker,roles){
  if(explicitSpeaker&&speaker&&speaker!==namedSpeaker)reject('演出說話者與正文不一致');
  if(namedSpeaker!==null&&!roles.has(namedSpeaker))reject('未知說話者 '+namedSpeaker);
  if(presentation!==undefined&&!formats.has(presentation))reject('未知呈現形式 '+presentation);
- if(['dialogue','phone','chat'].includes(presentation)&&namedSpeaker===null)reject('對話、電話或通訊頁需要說話者');
+ // A real call may be narrated without verbatim dialogue. Keep the call frame
+ // and the existing "旁白" label instead of attributing prose to an NPC.
+ if(['dialogue','chat'].includes(presentation)&&namedSpeaker===null)reject('對話或通訊頁需要說話者');
  const page={text,speaker:namedSpeaker,presentation:presentation??(namedSpeaker?'dialogue':'narration'),performance};
  if(Object.hasOwn(cue,'scene'))page.scene=scene;
  return page;
@@ -113,7 +133,28 @@ export function compileStoryPreview(detail,slots=storyPreviewSlots(detail.source
  if(blocks.length){
   try{cues=JSON.parse(blocks[0][1]);}
   catch{reject('avg 區塊的 JSON 格式錯誤');}
-  if(!object(cues)||Object.keys(cues).some(key=>!['opening','results'].includes(key)))reject('未知頁面群組');
+  if(!object(cues)||Object.keys(cues).some(key=>!['opening','results','visualActors'].includes(key)))reject('未知頁面群組');
+ }
+ // Display-only, source-anchored context actors. Never change numeric role parsing.
+ const numericSlots=slots;
+ const visualActors=cues.visualActors??{};
+ if(!object(visualActors))reject('無效的情境人物');
+ const contextLine=(sectionThree.exec(source)?.[1]??'').match(/^[-*+] \*\*無數值情境角色\*\*：([^\r\n]*)/m)?.[1]??'';
+ slots=new Map(slots);
+ const visualLabels=new Set();
+ for(const [role,actor] of Object.entries(visualActors)){
+  const anchor=actor?.source;
+  const anchorText=anchor?.section==='opening'?storyOpeningPages(detail.opening).map(p=>p.text).join(''):
+   detail.results.find(r=>r.id===anchor?.section)?.text;
+  const anchored=object(anchor)&&Object.keys(anchor).length===2&&
+   typeof anchor.text==='string'&&anchor.text.length>=actor.label?.length&&
+   typeof anchorText==='string'&&anchorText.includes(anchor.text)&&anchor.text.includes(actor.label);
+  if(!/^context_[a-z][a-z0-9_]*$/.test(role)||slots.has(role)||!object(actor)||
+   Object.keys(actor).some(k=>!['kind','label','source'].includes(k))||!['student','guardian','staff'].includes(actor.kind)||
+   typeof actor.label!=='string'||!actor.label.trim()||actor.label!==actor.label.trim()||
+   !contextLine||!(anchor===undefined?contextLine.includes(actor.label):anchored)||actor.label.length<2||visualLabels.has(actor.label))reject('情境人物須引用第3區既有人物或核讀原稿人物來源且不得持碼 '+role);
+  visualLabels.add(actor.label);
+  slots.set(role,actor.kind);
  }
  const opening=storyOpeningPages(detail.opening);
  const roles=new Set(['teacher',...slots.keys()]);
@@ -152,5 +193,5 @@ export function compileStoryPreview(detail,slots=storyPreviewSlots(detail.source
   });
  });
  const results=resultPages.map(group=>group[0]); // Backward-compatible first-page projection.
- return {pages,results,resultPages,slots,music,hasAnnotations:blocks.length>0};
+ return {pages,results,resultPages,slots,numericSlots,visualActors,music,hasAnnotations:blocks.length>0};
 }

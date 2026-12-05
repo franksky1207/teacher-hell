@@ -1,4 +1,4 @@
-import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,BACKGROUND_VARIANT_LABELS,backgroundUrl} from './background-scenes.js';
+import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,BACKGROUND_VARIANT_LABELS,BACKGROUND_PREVIEW_STATES,backgroundUrl} from './background-scenes.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderBackgroundPreview(){
  return `<section class="background-preview" aria-label="背景圖預覽">
@@ -59,7 +59,7 @@ export function mountBackgroundPreview(root){
   prev.disabled=index===0;next.disabled=index===BACKGROUND_ENTRIES.length-1;
   indexLabel.textContent=(index+1)+'／'+BACKGROUND_ENTRIES.length;
   image.hidden=true;image.removeAttribute('src');missing.hidden=false;missing.textContent='正在檢查背景…';
-  status.textContent=e.groupLabel+'／'+e.sceneLabel+'／'+BACKGROUND_VARIANT_LABELS[e.variant]+'｜'+(direction==='desktop'?'橫式':'直式');
+  status.textContent=e.groupLabel+'／'+e.sceneLabel+'／'+BACKGROUND_VARIANT_LABELS[e.variant]+'｜'+(direction==='desktop'?'橫式':'直式')+'｜'+(BACKGROUND_PREVIEW_STATES[e.filename]??'正式素材');
   const url=backgroundUrl(e,direction,document.baseURI),candidate=new Image();
   candidate.onload=()=>{
    if(token!==request||!root.isConnected)return;

@@ -25,7 +25,7 @@ jobs:
           python -m pip install --quiet Pillow numpy
           python scripts/portrait-calibration.py
       - run: npm run check
-      - name: Publish P preview only (backgrounds pinned to main)
+      - name: Publish P preview (main official art + optional art branch candidates)
         run: bash scripts/deploy-p-preview.sh
       - name: Confirm both previews remain available in Pages tree
         run: |

@@ -1,33 +1,36 @@
-# P 專用預覽｜main 背景快照與版本同步
+# P 專用預覽｜三來源背景快照與獨立發布
 
-> 僅供 `work/p-events-pilot-20261205` 的 P 測試預覽使用；本流程在授權執行之前不會建立公開頁面、上傳素材或修改 main。P 預覽與既有 V1 `/preview/` 分開，目標 `/preview-p/`。
+> 2026-12-05 更新：P 預覽使用 **P 工作分支程式 + main 正式背景 + art/p-backgrounds 候選圖**，不將候選圖複製提交到 P 分支，也不逐組推送 main。P 預覽仍是獨立的 `/preview-p/`，不觸碰 V1 的 `/preview/`。本次只修改 P 分支工具與文件，**不部署**。
 
-## 一、來源及版本規則
+## 一、三個來源與固定版本
 
-- **P 程式／故事**：來自 P 工作分支當次發布 commit；不拿 main 取代 P 程式。
-- **已核准正式背景圖與美術清單**：同一次建置時從**同一個固定 main commit** 取得 `web/background-scenes.js` 及 `web/assets/backgrounds/` 的橫直 WebP。預覽建置時讀取最新 main，再鎖定該 commit，不能使用 main 不同時刻的清單與圖片。
-- **兩種時間戳**：`/preview-p/p-preview-background-source.json` 記錄 main 的 40 碼 SHA 和版本／圖片數；versioned JS 目錄採 P commit 前 12 碼加 main commit 前 12 碼，避免舊 JS 混入新圖。
-- **不要把背景提交到 P 工作分支**；從 main 取得圖只是在獨立部署產物中暫時放置。正式美術保存於 main，P 事件最後才整體合併 main。
-- `art/p-backgrounds` 為 Dot 候選製作及集中審核的分支，**未核准圖片不進 main，也不自動進 P 正式預覽**；需要審核候選時仍可在美術暫存分支或另行授權的候選審核流程處理。
+| 來源 | 用途 | 狀態 |
+|---|---|---|
+| `work/p-events-pilot-20261205` | P 程式、AVG 與 32 場所正式規格名冊 | 當次 P commit |
+| `main` | 既有正式背景與 `web/background-scenes.js` | 固定 main commit |
+| `art/p-backgrounds` | 已提交的候選 WebP（橫直完整一組） | 若分支存在，固定 art commit；尚不存在時為 `none` |
 
-## 二、目前已準備的工具（尚未部署）
+發布時依 [正式技術名冊](./P背景素材-候選名冊.md) 讀出 32 個新場所及版本，從固定 main commit 取得原有正式背景與清單，再只從 art commit 取得**名冊中允許且橫直成對**的候選 WebP；不取用 art 分支其他素材、原圖、ZIP 或進度文件。預覽產物中的 `web/background-scenes.js` 在**建置時生成**八大分類、73 個時段版本，對 32 個新場所標示候選或尚未製作。P Git 歷史不保存候選二進位圖或生成清單。
 
-1. `scripts/deploy-p-preview.sh`：僅在 P 工作分支上執行；從單一 main commit 取得場景清單與背景圖，建置獨立 `preview-p/`，保留原 `preview/`。
-2. `scripts/verify-p-preview-backgrounds.mjs`：檢查每個場景版本都有 desktop/mobile 的非空 WebP 檔、檔名唯一，更新 manifest，記下 main commit；缺圖則直接停止，避免發布半套清單。
-3. `.github/workflows/p-preview-publish.yml`：預留手動發布工作流程，與既有 V1 預覽發布共用 concurrency group，避免 Pages 同時寫入。
+## 二、狀態與影像處理
 
-**限制：** GitHub Actions 的 `workflow_dispatch` 在部分操作入口需要工作流程檔已存在於預設分支；目前新工作流程只存 P 分支，**不能宣稱它已可從 Actions 畫面直接啟動**。未來若決定實際上線 `/preview-p/`，須先確認可用的手動發布入口或另行核准對 main 增加最小啟動器。**本次不部署**。
+- 原有 main 圖：`正式素材`。新圖在候選分支成對存在：`候選測試（未核准）`；尚未上傳或只有單一方向：`尚未製作`。**預覽狀態不是正式核准紀錄**；核准以使用者審核與 Dot 進度表為準。
+- 若之後 main 已有同檔名的正式圖，應**以 main 優先**，不可讓 art 候選覆蓋正式圖。新的正式場所若已進 main，完整分類與狀態應在後續正式接入工作中與 main 清單對齊。
+- 建置時驗證 8 分類、73 場景版本及 32 新候選的狀態；已顯示圖片橫直檔案須非空且是 WebP；缺少候選可以正常發布，缺少 main 正式圖則停止。檔案格式與完整解碼驗收仍由 Dot 原始圖檢查負責，預覽檢查不是正式素材驗收。
+- `p-preview-background-source.json` 記錄 P/main/art 的實際 commit、可顯示與待製作數量；`p-preview-background-index.json` 記錄候選完整組清單。模組目錄用三者版本組合，避免快取混搭。
+- 一組新圖上傳 art 分支**不會自動觸發 Pages 部署**。需使用者明確要求，才集中更新 P 預覽。不影響 main 的現有 Actions。
 
-## 三、每一組圖片的接入時機
+## 三、實際檔案與發布限制
 
-1. Dot 在 `art/p-backgrounds` 產圖、完成技術驗證，供使用者集中審核。
-2. 使用者美術核准後，經授權把核准 WebP 與合法背景清單一起加入 main，不能先加入圖片卻漏掉清單；既有 V1 美術預覽依 main 發布流程更新。
-3. 需要刷新 P 預覽時，從新的 main commit 再執行上述建置／獨立發布；**不必修改 P 故事分支或把圖片複製提交進去**。P 故事場景代碼是否可合法播放仍受 `src/runtime/story-scenes.js` 的映射約束，與圖片清單同步是不同的測試。
-4. P 事件／AVG 最終驗收後，P 程式與故事再統一合併 main；之前已進 main 的美術不重複合併。
+- `scripts/deploy-p-preview.sh`：P 分支手動發布腳本；下載固定 main 版本的背景，選取固定 art 版本的成對候選，建立 P 預覽再寫到 gh-pages 的**單獨 `preview-p/` 路徑**，保留原 `preview/`。
+- `scripts/assemble-p-preview-backgrounds.mjs`：將 main 背景清單與 P 名冊合成**只存在於建置輸出**的預覽清單，產生候選狀態。
+- `scripts/verify-p-preview-backgrounds.mjs`：比對預覽清單、橫直圖與來源版本，更新建置 manifest、記錄快照。
+- `web/background-preview.js`：在 P 開發預覽顯示背景狀態，原本橫直切換、時段及 AVG 遮擋測試不變。
+- `.github/workflows/p-preview-publish.yml`：保留**手動**工作流程，與 V1 發布使用同一 concurrency 群組；不因 art 或 main push 自動觸發。工作流程只在 P 分支，GitHub Actions 手動啟動可能仍受預設分支註冊限制；此限制尚未實測或解除。
 
-## 四、相容及驗收
+## 四、整合與驗收界線
 
-- `main` 既有背景 27 場所／41 版本／82 張為基礎；後續每次以 main 實際核准清單為準，不假定 32 張新場所已存在。
-- 每組應用新背景後，檢查八大分類（隨核准進度逐步擴充）、橫式／直式切換、縮放、單雙人＋對話框遮擋與 AVG 場景映射；未知／未核准圖不能以另一場景冒充。
-- P 預覽僅是一個測試部署；**不改 V1 現有 `/preview/` 內容、不寫玩家正式存檔、不發布遊戲正式版本**。
-- 工作流程、GitHub Pages 實際發布和瀏覽器載入目前**尚未實測**；部署前必須驗證 GitHub Pages 的保護、容量、權限與相容性。
+1. Dot 在 `art/p-backgrounds` 每完成一組即提交；P 預覽只在需要時整批刷新，供使用者看候選效果。
+2. 用戶集中核准後，**不必立刻放 main**；待核准背景批次整合 main，再依當時策略更新 V1 美術預覽。P 故事／AVG 完整測試後另行整合 main。
+3. **素材清單與 AVG 合法場景代碼是兩回事**。八大分類的預覽並不表示 `src/runtime/story-scenes.js` 已能播放這 32 個新場所；AVG 接線仍待後續獨立完成。
+4. 目前沒有建立美術分支、沒有新增圖片、沒有建站、沒有部署，也沒有修改 main、T/G、故事內容。GitHub Actions、Pages 檔案容量及瀏覽器載入仍待真正部署時實測。

@@ -1,35 +1,60 @@
 #!/usr/bin/env bash
-# Publish P engineering preview at /preview-p/ without changing the existing /preview/.
-# The P program comes from the current checkout; all official background art and
-# the background catalog are taken from exactly one pinned origin/main commit.
+# Isolated P preview at /preview-p/. Pull official art from one main commit and
+# candidate *pairs* from a single art/p-backgrounds commit. Never alter /preview/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ "$(git branch --show-current)" != "work/p-events-pilot-20261205" ]]; then
-  echo "ERROR: P preview publication requires work/p-events-pilot-20261205 checkout" >&2
-  exit 1
+ echo "ERROR: P preview requires work/p-events-pilot-20261205 checkout" >&2; exit 1
 fi
 git fetch origin main gh-pages
 main_sha="$(git rev-parse 'refs/remotes/origin/main^{commit}')"
 p_sha="$(git rev-parse HEAD)"
+art_sha=none
+if git ls-remote --exit-code --heads origin art/p-backgrounds >/dev/null 2>&1; then
+ git fetch origin refs/heads/art/p-backgrounds:refs/remotes/origin/art/p-backgrounds
+ art_sha="$(git rev-parse 'refs/remotes/origin/art/p-backgrounds^{commit}')"
+fi
 npm run build
 rm -rf dist/web/assets/backgrounds
 mkdir -p dist/web/assets/backgrounds
+# Keep the main catalog and its images pinned to the *same* exact SHA.
 git archive "$main_sha" web/assets/backgrounds | tar -x -C dist
 git show "$main_sha:web/background-scenes.js" > dist/web/background-scenes.js
-node scripts/verify-p-preview-backgrounds.mjs dist "$main_sha"
+# Candidate names come from the user-approved P catalog; never copy unknown
+# or unapproved scene filenames from the art branch.
+if [[ "$art_sha" != none ]]; then
+ while IFS='|' read -r serial group name scene_id avg variant filename applicable; do
+  serial="$(echo "$serial" | xargs)"
+  [[ "$serial" =~ ^[0-9][0-9]$ ]] || continue
+  filename="$(echo "$filename" | xargs | tr -d '\x60')"
+  [[ "$filename" =~ ^[a-z0-9-]+\.webp$ ]] || { echo "Invalid catalog filename: $filename" >&2; exit 1; }
+  desktop="web/assets/backgrounds/desktop/$filename"
+  mobile="web/assets/backgrounds/mobile/$filename"
+  if git cat-file -e "$art_sha:$desktop" 2>/dev/null && git cat-file -e "$art_sha:$mobile" 2>/dev/null; then
+   # Candidate pair is complete; existing official files have priority.
+   if ! git cat-file -e "$main_sha:$desktop" 2>/dev/null && ! git cat-file -e "$main_sha:$mobile" 2>/dev/null; then
+    git show "$art_sha:$desktop" > "dist/$desktop"
+    git show "$art_sha:$mobile" > "dist/$mobile"
+   fi
+  elif git cat-file -e "$art_sha:$desktop" 2>/dev/null || git cat-file -e "$art_sha:$mobile" 2>/dev/null; then
+   echo "WARN: incomplete candidate pair (not published): $filename" >&2
+  fi
+ done < docs/story-production-v1/P背景素材-候選名冊.md
+fi
+node scripts/assemble-p-preview-backgrounds.mjs dist "$main_sha" "$art_sha"
+P_PREVIEW_COMMIT="$p_sha" node scripts/verify-p-preview-backgrounds.mjs dist "$main_sha" "$art_sha"
 
 site_tmp="$(mktemp -d)"
 cleanup(){ git worktree remove --force "$site_tmp/site" >/dev/null 2>&1 || true; rm -rf "$site_tmp"; }
 trap cleanup EXIT
 git worktree add --detach "$site_tmp/site" origin/gh-pages
-# Preserve the Pages root, V1 /preview/, and any other independently deployed paths.
 rm -rf "$site_tmp/site/preview-p"
 mkdir -p "$site_tmp/site/preview-p"
 cp -R dist/. "$site_tmp/site/preview-p/"
-version="${p_sha:0:12}-${main_sha:0:12}"
+version="${p_sha:0:12}-${main_sha:0:12}-${art_sha:0:12}"
 mkdir -p "$site_tmp/site/preview-p/assets/$version"
 cp -R dist/src dist/web "$site_tmp/site/preview-p/assets/$version/"
-# Keep only one copy of large original images in the stable P preview asset tree.
+# Shared art must exist only once in the stable /preview-p/web/assets/ tree.
 rm -rf "$site_tmp/site/preview-p/assets/$version/web/assets/backgrounds"
 rm -rf "$site_tmp/site/preview-p/assets/$version/web/assets/characters/students"
 rm -rf "$site_tmp/site/preview-p/assets/$version/web/assets/music"
@@ -41,7 +66,7 @@ test -e "$site_tmp/site/preview/index.html"
 touch "$site_tmp/site/.nojekyll"
 git -C "$site_tmp/site" add -A -- preview-p .nojekyll
 if ! git -C "$site_tmp/site" diff --cached --quiet; then
- git -C "$site_tmp/site" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish isolated P preview ${p_sha:0:12} with main art ${main_sha:0:12}"
+ git -C "$site_tmp/site" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish isolated P preview ${p_sha:0:12} main ${main_sha:0:12} art ${art_sha:0:12}"
  git -C "$site_tmp/site" push origin HEAD:refs/heads/gh-pages
 else
  echo "P preview already up to date"

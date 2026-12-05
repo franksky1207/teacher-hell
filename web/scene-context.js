@@ -34,7 +34,7 @@ export function sceneEntry(scene,variant='day'){
  const candidate=catalog.get(scene+'/'+variant);
  return candidate??catalog.get(scene+'/shared')??catalog.get(scene+'/day')??null;
 }
-const nightSlot=slot=>slot==='private'||slot==='evening'||slot==='dinner'||/^p(?:9|10|11)$/.test(slot??'');
+const nightSlot=slot=>slot==='private'||slot==='evening'||slot==='dinner'||/^study[1-3]$/.test(slot??'')||/^p(?:9|10|11)$/.test(slot??'');
 const light=slot=>nightSlot(slot)?'night':/^p[78]$/.test(slot??'')?'dusk':'day';
 /** Never discard the physical scene during normal gameplay. A missing art file
  * alone uses the technical neutral gradient handled by scene-background.js.

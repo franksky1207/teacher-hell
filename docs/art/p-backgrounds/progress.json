@@ -14,8 +14,8 @@
     "avg": "leisure:bookstore",
     "variant": "shared"
   },
-  "status": "uploaded_verified_pending_user_review",
-  "userApproval": "pending",
+  "status": "user_approved",
+  "userApproval": "approved",
   "mainIntegration": "not_integrated",
   "deployment": "not_requested_not_performed",
   "sources": {
@@ -84,8 +84,8 @@
       ],
       "generationAttempts": 1,
       "automaticRevisions": 0,
-      "status": "uploaded_verified_pending_user_review",
-      "userApproval": "pending",
+      "status": "user_approved",
+      "userApproval": "approved",
       "mainIntegration": "not_integrated",
       "opaque": true,
       "riffLengthVerified": true
@@ -118,8 +118,8 @@
       ],
       "generationAttempts": 1,
       "automaticRevisions": 0,
-      "status": "uploaded_verified_pending_user_review",
-      "userApproval": "pending",
+      "status": "user_approved",
+      "userApproval": "approved",
       "mainIntegration": "not_integrated",
       "opaque": true,
       "riffLengthVerified": true
@@ -157,7 +157,7 @@
     ]
   },
   "recovery": {
-    "method": "Pin art tip, retrieve this JSON and review Markdown together, read asset bytes from assetCommit, independently compare both SHA256 values and decode. Any disagreement stops. If all agree keep pending review and do not regenerate.",
+    "method": "固定 art 尖端，讀取 JSON 及摘要，依 assetCommit 回讀兩圖並核對 SHA256、尺寸及完整解碼。一致時保留已核准狀態，不重製；如有出入則停止。",
     "partialLandscapeSourceCheckpoint": "新版橫式母圖另保留於私有 Library；公開分支未保存 PNG。",
     "scope": "清空本機資料依賴的遠端復原演練，不是實際強制重置整台雲端電腦。"
   },
@@ -176,5 +176,11 @@
         "sha256": "a32ef235e8f22cffa79bdca9b2d4bacac64ce8b93b57e879caae9da15626555f"
       }
     }
+  },
+  "approval": {
+    "date": "2026-12-05",
+    "scope": "phase_1_bookstore_pair_only",
+    "assetCommit": "de92545f54549b9b5b868fddab474bed04b1810e",
+    "notes": "使用者確認重製版的書店辨識度、空間層次、細節密度、光影與材質達到可接受水準。保留此組，不再重製；第二階段等待使用者另行指定三個場所。"
   }
 }

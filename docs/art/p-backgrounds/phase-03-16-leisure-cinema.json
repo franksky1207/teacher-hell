@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "phase": 3,
+  "number": 16,
+  "name": "電影院",
+  "id": "leisure-cinema",
+  "avg": "leisure:cinema",
+  "variant": "shared",
+  "assetCommit": "389826acce768edc1bc1785c5f0b58d70df94636",
+  "branch": "art/p-backgrounds",
+  "status": "uploaded_verified_pending_user_review",
+  "userApproval": "pending",
+  "mainIntegration": "not_integrated",
+  "deployment": "not_performed",
+  "sources": {
+    "planningCommit": "f6aa291bb29b00d5cddcc9856cbb7bd409d026ed",
+    "mainCommit": "f741657e80c8ad083fe32865432fb29fed306fd1",
+    "references": [
+      {
+        "commit": "f741657e80c8ad083fe32865432fb29fed306fd1",
+        "path": "web/assets/backgrounds/desktop/graduation-hotel-lounge-night.webp",
+        "sha256": "e1535c87d590cfe7dde7ee534d12944edbaa5524c565432b196dba9c1cff389c"
+      },
+      {
+        "commit": "f741657e80c8ad083fe32865432fb29fed306fd1",
+        "path": "web/assets/backgrounds/desktop/fieldtrip-grade1-fall-day.webp",
+        "sha256": "b20ca6fca1c1da18f2a81b6612c01ca89f97b2aca21d45d5f3f64ea856e2229c"
+      },
+      {
+        "commit": "f741657e80c8ad083fe32865432fb29fed306fd1",
+        "path": "web/assets/backgrounds/mobile/graduation-hotel-lounge-night.webp",
+        "sha256": "0157a5345fd61ba21fe8dd8cc3676b7a0b0d82895808c67d777dbfc1fe9b5197"
+      },
+      {
+        "commit": "f741657e80c8ad083fe32865432fb29fed306fd1",
+        "path": "web/assets/backgrounds/mobile/fieldtrip-grade1-fall-day.webp",
+        "sha256": "f803e988b465b989ec4416a8647cfcca05779a6351b60f56699785e8ebdc2431"
+      }
+    ],
+    "visualQualityBenchmark": "de92545f54549b9b5b868fddab474bed04b1810e",
+    "imageSource": "Dot ImageGen",
+    "portraitSource": "Independent reframing of landscape master"
+  },
+  "visualQA": {
+    "細節密度": "售票螢幕、爆米花保溫箱、紙杯、抽象海報框及座位齊備。",
+    "空間層次": "近景候位沙發、左側票亭與爆米花、中後景影廳入口串成可走動線。",
+    "光影氣氛": "保溫箱及室內暖燈偏亮，影廳門檻帶冷光，無窗外日夜。",
+    "材質差異": "布椅、木面、玻璃保溫箱、霧金屬及石磚光澤有別。",
+    "場所辨識度": "明確是現代多廳影院的售票與等候區；海報只用自製抽象畫，沒有真片名。",
+    "AVG 構圖": "直式首稿天花板留白過多，重取靠近票亭及候位區的角度，保留相同家具及影廳門的位置；以 CSS 測單雙人與對話。"
+  },
+  "files": {
+    "desktop": {
+      "path": "web/assets/backgrounds/desktop/leisure-cinema-shared.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "sourceSHA256": "641adc383d59e2c74f5e3d9d8359ec5e2e87310be85b6dad4397f44566a157a8",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "format": "WebP",
+      "encoderQuality": 94,
+      "bytes": 443802,
+      "sha256": "5ec0d476b11d4ab50e7a279f285624cb01bcc139fb83ef53ef2750c82b927d4b",
+      "decoded": true,
+      "remoteSHA256": "5ec0d476b11d4ab50e7a279f285624cb01bcc139fb83ef53ef2750c82b927d4b",
+      "assetCommit": "389826acce768edc1bc1785c5f0b58d70df94636",
+      "remoteReadback": "byte_sha256_and_decode_match",
+      "userApproval": "pending",
+      "status": "uploaded_verified_pending_user_review",
+      "generationAttempts": 1
+    },
+    "mobile": {
+      "path": "web/assets/backgrounds/mobile/leisure-cinema-shared.webp",
+      "sourcePixels": [
+        941,
+        1672
+      ],
+      "sourceSHA256": "a2e5fcd4a8f1ad0094cc862dca0035a70951e9a4c87345b6fdcaacee9d8381a7",
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WebP",
+      "encoderQuality": 94,
+      "bytes": 445126,
+      "sha256": "54fe82adae95103754b2ae24f9bc2c36b2cea97a552140909e838a8fb09f4ccf",
+      "decoded": true,
+      "remoteSHA256": "54fe82adae95103754b2ae24f9bc2c36b2cea97a552140909e838a8fb09f4ccf",
+      "assetCommit": "389826acce768edc1bc1785c5f0b58d70df94636",
+      "remoteReadback": "byte_sha256_and_decode_match",
+      "userApproval": "pending",
+      "status": "uploaded_verified_pending_user_review",
+      "generationAttempts": 2
+    }
+  },
+  "approvedMasterCheckpoint": "private_library",
+  "recovery": "Take both candidate records at the art branch tip, redownload the pair from assetCommit; match SHA256, dimensions and decoding before resuming."
+}

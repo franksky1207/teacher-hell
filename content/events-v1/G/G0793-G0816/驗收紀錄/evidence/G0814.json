@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0814",
+  "seedId": "S1251",
+  "codes": [
+    "1-2",
+    "2-1",
+    "5-1",
+    "9-1"
+  ],
+  "batch": "G0793-G0816",
+  "sourcePath": "content/events-v1/G/G0793-G0816/G0814.md",
+  "planningSourcePath": "content/events-v1/G/G0793-G0816/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "c1ce32c47295d023ad33c54f2f23fdf00298e9ec9aaba6f92b51916a19909368",
+      "checkedAt": "2026-11-27T14:16:49.438Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提供本題正確評分依據，不再討論代改者身份。",
+            "action": "導師已提供原評量權限內的有限本題判準說明，不揭助理學生身份。",
+            "tradeoff": "家長可能認為護短"
+          },
+          {
+            "id": 2,
+            "text": "就孩子本人卷的其他疑點，依原申覆程序受理一次具體核對。",
+            "action": "導師已提供限本人卷與原程序的有限具體申覆途徑，不承諾改分。",
+            "tradeoff": "自己多工作，也可能查無更多"
+          },
+          {
+            "id": 3,
+            "text": "提供原正常成績更正紀錄方式，讓他自行確認。",
+            "action": "導師已提供孩子本人可查的有限更正紀錄資訊，不外洩第三人資料。",
+            "tradeoff": "仍可能想追人"
+          },
+          {
+            "id": 4,
+            "text": "詢問他是否願改在原可用面談時段，只談後續如何反映疑點。",
+            "action": "導師已提出可拒絕的有限後續面談邀請，未取得答應或設定新關卡。",
+            "tradeoff": "需再等也需安排"
+          },
+          {
+            "id": 5,
+            "text": "向原主管提出本人的批閱覆核流程改善建議。",
+            "action": "導師已提交本人評量權限相關的有限覆核改善建議，未核准新制度或保證零錯。",
+            "tradeoff": "要增加自己後續工作"
+          },
+          {
+            "id": 6,
+            "text": "必要問題答完後，明確結束這通非急電話，正常窗口仍開放。",
+            "action": "導師已在必要事項完整回覆後結束非急通話，保留原正常申覆及急迫聯繫。",
+            "tradeoff": "家長可能更生氣"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被那句亂改刺到，這次自己把孩子這張卷逐題重新核讀，不再找任何學生幫忙，讓家長只對我問判準。",
+          "action": "導師已在本人合法評量權限完成該個卷額外逐題覆核，不加分討好或免其他受影響卷必要處理。",
+          "tradeoff": "占自己時間，可能讓家長誤認只有生氣才有服務"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 467170552
+        },
+        "selectedIds": [
+          4,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 4,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "aa67ab372f8a11f2d196e20ea4e9174e1b7716478e943777e618e7145e693715"
+      },
+      "consequenceDirections": {
+        "A": "可以改制度，不假稱工具已能杜絕錯誤。",
+        "B": "可減電話互吼，不讓必要回覆拖延。",
+        "C": "可保查錯權，不因怒氣給全面加分。",
+        "D": "教師承擔額外完整個卷再核，不透露代改者；必要同類錯誤查核原已共同行，不給特殊分數。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "41d6f4def9f86efe03d3fcd6bf580453bed4020dc7b14ac45a4527b02b5e7a2f",
+      "checkedAt": "2026-12-02T00:04:21.106Z",
+      "resultCausality": {
+        "R1": "已提出覆核改善建議，尚未核准新制度；家長停止追究個別學生姓名。 教師以具體覆核流程取代與家長互相指責，當下怒氣下降。",
+        "R2": "家長同意停止即時電話爭辯，後續面談僅待安排；本次已更正分數不變。 家長仍追學生姓名、教師回到已更正事實並等待後才暫停爭執的過程，不把面談邀請當已完成面談。",
+        "R3": "提供本人卷既有申覆途徑，未承諾改分；家長不再要求揭露學生批閱者。 教師面對家長再度概括指責而生氣，仍按合法申覆範圍回應。",
+        "R4": "教師完成單張卷額外合法覆核，不額外討好加分；家長停止個別指責學生批閱者。 教師完成逐題核讀後以判準說明取代怒氣回應，當下怒氣降低。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-1": "家長取得可循的正式疑點反映程序後，怒氣緩和。",
+        "R1:guardian_a:1-2": "家長停止要求立即找出學生批閱者的衝動追究。",
+        "R2:teacher:2-1": "教師停止在電話中反覆受責難，怒氣稍退。",
+        "R2:guardian_a:2-1": "家長暫停電話爭執，當下憤怒緩和。",
+        "R2:guardian_a:1-2": "家長由立刻追究個別學生轉為依約再談，衝動程度減少。",
+        "R3:guardian_a:1-2": "家長不再衝動追究學生批閱者，改走正式疑義程序。",
+        "R3:guardian_a:2-1": "家長知道可核對具體題目後，怒氣稍降。",
+        "R4:guardian_a:2-1": "家長見教師依規完整覆核，怒氣減少。",
+        "R4:guardian_a:1-2": "家長停止要求立刻追究學生批閱者的衝動行為。",
+        "R1:teacher:2-1": "教師把原本針對家長指控的怒氣轉為可操作建議，自己的憤怒程度降低。",
+        "R3:teacher:2-1": "家長將其他疑點說成所有批閱都亂改，教師本人怒氣上升，但未越權處置。",
+        "R4:teacher:2-1": "教師親自查明卷面判準而不再陷於被罵的怒火，憤怒下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字第四段續作：實讀目標R修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9d1199dbc6fb8e1ebf11ed979f7c8cce3ec7308e42699b43dd41cf52678b05dd",
+      "checkedAt": "2026-12-04T16:19:52.639Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "8c2accb74c2309b54bf29468418e65830519325823332c3e285582649b1a434d",
+        "beforeSha256": "436ad4e2b41482d5adee7ef5cb535989cb8c2d8858cc10f336826da73c308a58",
+        "beforeEvidenceSha256": "80349d0da2d35d5b66ae30365c04161d0eb58d5e43055592b547e28a6e3c7b49",
+        "afterSha256": "9d1199dbc6fb8e1ebf11ed979f7c8cce3ec7308e42699b43dd41cf52678b05dd",
+        "evidenceStateSha256": "a5494b03f84b3f210364b799591ba0a5e4060e0e667fe130be29ea9aa12c175e"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9d1199dbc6fb8e1ebf11ed979f7c8cce3ec7308e42699b43dd41cf52678b05dd",
+    "seedAssignmentVersion": 1
+  }
+}

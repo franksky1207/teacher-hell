@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0041",
+  "seedId": "S0069",
+  "codes": [
+    "2-3",
+    "3-4",
+    "6-4",
+    "12-1"
+  ],
+  "batch": "G0025-G0048",
+  "sourcePath": "content/events-v1/G/G0025-G0048/G0041.md",
+  "planningSourcePath": "content/events-v1/G/G0025-G0048/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "1c6b862cb25df4970a93cd8b569c4600ddd537aa2f10436d37a963cb5aed260a",
+      "checkedAt": "2026-11-27T03:23:32.019Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "本班學生的個別行為，由你接著問清楚。",
+            "action": "導師已由你接手本班個別行為釐清。",
+            "tradeoff": "責任較準但工作增加。"
+          },
+          {
+            "id": 2,
+            "text": "和職員核對每次提醒時，實際看到誰做了什麼。",
+            "action": "導師已與職員核對每次提醒時真正看見的行為。",
+            "tradeoff": "修正判斷但費時。"
+          },
+          {
+            "id": 3,
+            "text": "商量下次先由你進班提醒，哪些時候做得到。",
+            "action": "導師已協商導師先進班一次的可行提醒。",
+            "tradeoff": "符合需求但受課務限制。"
+          },
+          {
+            "id": 4,
+            "text": "試著走近小聲提醒，仍沒改善就找事先說好的負責人。",
+            "action": "導師已試行低聲近距提醒，保留明確升級窗口。",
+            "tradeoff": "減少對立但需巡視。"
+          },
+          {
+            "id": 5,
+            "text": "告訴被一起叫出去的學生，不會因此認定他有責任。",
+            "action": "導師已向被牽連者說明原處置不據以認定責任。",
+            "tradeoff": "修復紀錄但不一定平息。"
+          },
+          {
+            "id": 6,
+            "text": "向負責主管說明值勤太滿，請他評估怎麼分工。",
+            "action": "導師已向權責主管反映值勤負荷，請評估分工。",
+            "tradeoff": "有正式出口但調整較慢。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "先倒水讓他坐下，今天由你接下後面的聯繫。",
+          "action": "導師已先倒杯水請他坐下，今天不讓沙啞的嗓子繼續替制度撐場。",
+          "tradeoff": "接住疲勞但需自己承接聯繫。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1872752669
+        },
+        "selectedIds": [
+          5,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 5,
+          "D": 1
+        },
+        "optionsDigest": "169713ae6efce0acf78f5364aacfb5f3003687bc6dabc8e6353b57aa7dfb5e56"
+      },
+      "consequenceDirections": {
+        "A": "學生可能較易接收；值勤負擔仍在。",
+        "B": "職員可能願說困難；個別學生處理仍要完成。",
+        "C": "學生可能安心；需讓職員知悉更正。",
+        "D": "學生可各述所見；職員需提供事實。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:23:32.018Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5238035cfa141c6da8910c4b702962010942dfbb5c4eac0c66edf8a950d722ec",
+      "checkedAt": "2026-11-29T10:56:30.067Z",
+      "resultCausality": {
+        "R1": "低聲近距試行辨認出不同個別反應，未改善者交明確窗口、不整排處理；巡視步行負擔仍在，照看未中斷。",
+        "R2": "教師接手今日聯繫、讓沙啞職員停止繼續說明，職員主動標出不確定指認並坦承壓力；個別責任仍由教師續查，不向學生轉嫁情緒。",
+        "R3": "向牽連者釐清不據原處置認定責任，職員知悉紀錄更正並承認未分清；學生要求低曝光、不立即原諒，公開難堪仍留影響。",
+        "R4": "教師接手並分開比對親見行為，職員撤回不確定圈記、不補造事實，未確知者保留待查；職員重提提前進班程序需求。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:3-4": "近距提醒試行中辨認個別反應，未改善者按窗口升級而不整排處理。",
+        "R2:staff_a:6-4": "停止硬撐後直接指出不確定名單，坦承怕被當無用的壓力而非繼續迴避。",
+        "R3:staff_a:3-4": "聽到被牽連者影響與更正後承認未分清，接受名單不作責任認定。",
+        "R4:staff_a:12-1": "個別核對後再次明確要求提前有人進班，不再等喊到第三次。",
+        "R1:teacher:3-4": "接到職員聯繫後依新試行分工接續處理未改善項目，調整並適應低聲近距處理流程。",
+        "R1:staff_a:2-3": "職員改採走近個別提醒並反映得多走幾趟、腳比原來多走一段，步行疲勞負擔增加。",
+        "R2:teacher:2-3": "接手今日後續聯繫，桌上新增幾個要另行確認的名字，增加查證與溝通疲勞。",
+        "R2:staff_a:2-3": "教師接手後續聯繫並讓沙啞職員停止繼續說明、按原時間離開，減輕其喉嚨與工作疲勞。",
+        "R3:teacher:3-4": "依被牽連學生低曝光要求調整更正說明方式，將說明限縮於必要知情者。",
+        "R3:staff_a:6-4": "職員看過名單後不迴避疏失，直接承認自己沒分清就叫了人。",
+        "R4:teacher:3-4": "個別詢問後將學生說法與職員觀察分開比對，建立區分已確定與待確認的紀錄方式。",
+        "R4:staff_a:3-4": "職員配合教師要求調整做法，將原先圈一半的線停住，不肯再憑印象補滿。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9a5348fc163c3db8cff97d6dd89466561794da513b29b868e2b1b197a746f4bf",
+      "checkedAt": "2026-12-04T11:37:23.357Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d35872d7c16465667445feccfc32ed4d9ada265b5e638e0d5f5f6df53ce5dab6",
+        "beforeSha256": "17b4fbd20fc57b9ca0171e6761bc9e5775e1a0f2ee34995c532fa37fef52add2",
+        "beforeEvidenceSha256": "ebecd35b4ec88f8759ccc657d716bddb24d5a8fa105d5a2a71fe2e8c5abe1b4c",
+        "afterSha256": "9a5348fc163c3db8cff97d6dd89466561794da513b29b868e2b1b197a746f4bf",
+        "evidenceStateSha256": "70480c3ffa656cdd9aac0b3d6c445c9eb15a86e9c56fee1073997bae486f9110"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9a5348fc163c3db8cff97d6dd89466561794da513b29b868e2b1b197a746f4bf",
+    "seedAssignmentVersion": 1
+  }
+}

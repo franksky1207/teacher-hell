@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0902",
+  "seedId": "S1386",
+  "codes": [
+    "2-3",
+    "4-1",
+    "8-1",
+    "11-1"
+  ],
+  "batch": "G0889-G0912",
+  "sourcePath": "content/events-v1/G/G0889-G0912/G0902.md",
+  "planningSourcePath": "content/events-v1/G/G0889-G0912/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "97fea81c17a1c10ecb3e98b17c395ac52e2fff1c67a89eb45bf643f028bb5477",
+      "checkedAt": "2026-11-27T15:12:48.833Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只圈一處最影響理解的問題，不直接改句。",
+            "action": "導師已在原允許指導範圍提供有限問題標記，不代寫或保證評審結果。",
+            "tradeoff": "其他亂處還在"
+          },
+          {
+            "id": 2,
+            "text": "用原可用空檔請他口頭講目的，我只追問一個缺口。",
+            "action": "導師已提出限原允許範圍的有限指導問答邀請，未取得參與或完成改稿。",
+            "tradeoff": "可能得重講"
+          },
+          {
+            "id": 3,
+            "text": "幫他把原段落標成結構圖，不補新內容。",
+            "action": "導師已在合法權限作有限原文結構標記，不新增企劃內容。",
+            "tradeoff": "要時間"
+          },
+          {
+            "id": 4,
+            "text": "這次婉拒額外看稿，原正式支持資訊照常提供。",
+            "action": "導師已婉拒本人非必要額外審稿邀請，不撤必要職務協作。",
+            "tradeoff": "同事可能失望"
+          },
+          {
+            "id": 5,
+            "text": "向原競賽承辦詢問既有指導支援，不替人承諾。",
+            "action": "導師已提出現有合法競賽支援查詢，未取得人力或授權。",
+            "tradeoff": "可能沒有"
+          },
+          {
+            "id": 6,
+            "text": "請同事依原程序申請工作重排，我不替他填評分或進度。",
+            "action": "導師已提供既有工作調整管道資訊，不代申請或核准。",
+            "tradeoff": "要承認負荷"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想看看自己是不是真有他說的專業，拿自己一段無關本案的短文作結構示範；他的學生稿不由我接寫。",
+          "action": "導師已製作本人有權使用的有限虛構結構示例，不代寫學生企劃或取得採用。",
+          "tradeoff": "自己要多做，示範也可能不好懂"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3845336651
+        },
+        "selectedIds": [
+          2,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 4,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "5007fe983a0e98a6d7e07bc4adf481b8cd288ebf6a352d19976045f98dbe1a7d"
+      },
+      "consequenceDirections": {
+        "A": "可有限回饋，不把一圈當全稿已合格。",
+        "B": "可守負荷，不把拒絕當學生不值得。",
+        "C": "教師提供新自有例子，不取代競賽作者工作或保證同事照做有效。",
+        "D": "可找邏輯，不要求學生替教師說服。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f3139a88a81838e8c3817cf2ef414d11d3208a704057cf5a3681305855ae1cff",
+      "checkedAt": "2026-12-02T02:52:10.805Z",
+      "resultCausality": {
+        "R1": "僅標示一處理解障礙，同事縮減本輪修稿要求，學生作品無代寫。",
+        "R2": "教師未接額外審稿並提供既有支持資訊；同事取消本輪非必要加碼圖表。",
+        "R3": "同事用虛構示例練指導問法並撤掉本輪逐句對稿，學生原稿未代改；教師重寫一段示範。",
+        "R4": "同事願意口述，發現目標對象待原作者釐清，排回原指導時段，未改寫學生作品。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "回饋占去原本休息用餐的時間。",
+        "R1:teacher:4-1": "見只標一處就能使修訂聚焦，主動打算把此法用於本人教學。",
+        "R1:teacher_a:8-1": "看到一處標記就辨出問題核心，更肯定導師的文字判斷。",
+        "R1:teacher_a:11-1": "實際刪除本輪其他修稿要求，縮減本人要追的項目。",
+        "R2:teacher:2-3": "留住當次午休與用餐，減輕短時疲勞。",
+        "R2:teacher:4-1": "拒絕後難以面對同事，當次對以額外文字協助成就工作的投入意願下降。",
+        "R2:teacher_a:11-1": "當場撤掉非必要圖表，降低本人原排的指導任務。",
+        "R2:teacher_a:4-1": "原本想加碼競逐亮點，親自收起自訂項目，當次爭取獎項的投入下修。",
+        "R3:teacher:2-3": "送走同事後又重寫容易替學生預設答案的提問，午休都用在修改與示範。",
+        "R3:teacher:4-1": "演示方法能轉成同事實際練習，使教師更願精進本人結構示範。",
+        "R3:teacher_a:8-1": "見示例能拆成一個問題讓自己使用，提升對導師結構教學的肯定。",
+        "R3:teacher_a:11-1": "改用學生自答一個問題取代本人逐句比對，當場縮小這輪指導工項。",
+        "R4:teacher:2-3": "聽完整段並等同事核對三頁筆記，用掉可休息的午間時間。",
+        "R4:teacher:4-1": "一問未能形成可直接使用的清楚結構，只確認要重談，降低當次成就動機。",
+        "R4:teacher_a:8-1": "追問切中三次記錄不一致的關鍵，提升同事對教師抓邏輯的認可。",
+        "R4:teacher_a:11-1": "原稿無法照原預定完成，實際重排並增加一段由本人主持的澄清。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0d7f33100657c72a86e0077336db684892546e56551d6b0e41d3003bfb1de24a",
+      "checkedAt": "2026-12-04T16:19:55.735Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f1db8dc236edafb6b2b5820a4b35d2130eca0026f50ae0d044b697bad6596e77",
+        "beforeSha256": "bde5481836344e4357d9f35514c9716cb4ff9efb33d1d287689bd367727a1ba3",
+        "beforeEvidenceSha256": "902f257aa2a4c06362ab86375b7cecfdc26c811ad052bb675c15d8fc908ea1c3",
+        "afterSha256": "0d7f33100657c72a86e0077336db684892546e56551d6b0e41d3003bfb1de24a",
+        "evidenceStateSha256": "9201f21e8a234fdfba571b55d51a4860238b76d5ed29d058049f934a89456158"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0d7f33100657c72a86e0077336db684892546e56551d6b0e41d3003bfb1de24a",
+    "seedAssignmentVersion": 1
+  }
+}

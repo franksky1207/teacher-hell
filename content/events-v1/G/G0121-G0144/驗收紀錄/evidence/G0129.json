@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0129",
+  "seedId": "S0204",
+  "codes": [
+    "3-1",
+    "5-1",
+    "6-4",
+    "7-2"
+  ],
+  "batch": "G0121-G0144",
+  "sourcePath": "content/events-v1/G/G0121-G0144/G0129.md",
+  "planningSourcePath": "content/events-v1/G/G0121-G0144/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G04",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4828897d539f836bc1ded2878c8af2eb8e0fa09a1556ca0bd0257aaf76dcb7c1",
+      "checkedAt": "2026-11-27T03:57:12.279Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "照活動規定申請一次可回頭的暫停。",
+            "action": "導師已照活動規定申請一次可回頭的暫停。",
+            "tradeoff": "有緩衝，但不等於已退出。"
+          },
+          {
+            "id": 2,
+            "text": "協助他照正式規定退出，不由你替他向家人宣布。",
+            "action": "導師已協助他照正式規定退出，不由你替他向家人宣布。",
+            "tradeoff": "決定明確，但要面對家庭反應。"
+          },
+          {
+            "id": 3,
+            "text": "先陪他列出仍珍惜哪些家人的投入，和哪些檢討想停。",
+            "action": "導師已先陪他列出仍珍惜哪些家人的投入，和哪些檢討想停。",
+            "tradeoff": "能表達感謝與界線，但要費心整理。"
+          },
+          {
+            "id": 4,
+            "text": "問他願不願意先和任課談練習本身，不談家中細節。",
+            "action": "導師已問他願不願意先和任課談練習本身，不談家中細節。",
+            "tradeoff": "可分清運動需要，但需多一次聯繫。"
+          },
+          {
+            "id": 5,
+            "text": "提供校內自願談話的老師，讓他選是否另找人。",
+            "action": "導師已提供校內自願談話的老師，讓他選是否另找人。",
+            "tradeoff": "支持較多，但多一位知情者。"
+          },
+          {
+            "id": 6,
+            "text": "讓他先留一段自己的不公開練球感想，今天不急著送任何申請。",
+            "action": "導師已讓他先留一段自己的不公開練球感想，今天不急著送任何申請。",
+            "tradeoff": "避免倉促，但負荷暫仍在。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也聽煩了那種逐球檢討，先陪他把這週的飯桌回話練成一句就停。",
+          "action": "導師已陪學生練習一段由本人選用的簡短回應，明確停止逐球向導師報告，不聯繫家人或代做退出決定。",
+          "tradeoff": "同理裡有自己的不耐，但不替家長下判斷。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 541568143
+        },
+        "selectedIds": [
+          4,
+          6,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 6,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "6749a3280f0d4396791a55d5d72a0e34430e392ddfd8d2518405665d238d6ebd"
+      },
+      "consequenceDirections": {
+        "A": "他有自己的說法，家人不一定接受；不是用清單換退出資格。",
+        "B": "他可能分清想停什麼；必要休息照活動規範安排，不以寫感想拖延其退出。",
+        "C": "任課可調校內部分，學生仍控制揭露；飯桌上的壓力不會因此自動解決。",
+        "D": "學生有簡短說法可選用，家人可能仍追問；不因此預設必須退出運動。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "13bd802094b6ad1248f3f59459f6599f5ebb406ef72503ed8c2b30263ea8667f",
+      "checkedAt": "2026-11-29T11:07:40.496Z",
+      "resultCausality": {
+        "R1": "學生區分對家人投入的感謝與停止飯桌檢討的需求，暫不做退出決定。",
+        "R2": "學生完成私人感想，保留原練習安排與退出決定，教師未聯繫家庭。",
+        "R3": "學生同意向任課詢問練習彈性，已界定可分享資訊；訓練調整未獲准。",
+        "R4": "學生親自練成一段可自選使用的飯桌回應，未向家人傳達，練習去留未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-1": "導師遵守先不聯繫家人的約定並陪本人整理意願，學生再次確認後願意繼續坦言。",
+        "R1:student_a:6-4": "學生不再只避開衝突，直接說出自己真正想停止的飯桌檢討。",
+        "R2:student_a:5-1": "導師未要求公開個人感想並守住不代聯繫的約定，學生進一步託付自己尚未想清楚的問題。",
+        "R3:student_a:6-4": "學生願直接向有關任課教師詢問練習安排，而非持續逃避。",
+        "R3:student_a:5-1": "學生願意向導師明確交代可向任課分享的範圍，展現信任。",
+        "R4:student_a:6-4": "學生當面練習清楚表達不願逐球檢討的界線，當次減少逃避直接溝通的傾向。",
+        "R1:teacher:3-1": "導師以兩欄拆解引導學生區分對家人的感謝與檢討壓力，展現有效溝通引導。",
+        "R2:student_a:3-1": "學生透過不公開書寫整理並說出自己喜歡練球但抗拒每餐檢討的真實想法。",
+        "R2:teacher:3-1": "導師以不公開書寫與明確界線回應學生，協助其釐清訴求並保留自主決定。",
+        "R3:teacher:3-1": "導師與學生協商並明確界定可向任課老師分享的資訊範圍，落實有效溝通。",
+        "R4:student_a:3-1": "學生親自調整語句並練成「今天不想逐球講」的實際回應，提升溝通表達能力。",
+        "R4:teacher:3-1": "導師陪練具體回應語句，協助學生建立與家人溝通邊界的表達方式。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "570538802a15efa966116baff33a584f3ccab9e64424ac195431284fdfe9bd2a",
+      "checkedAt": "2026-12-04T23:05:12.968Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "619b24ce4a6ecf8393a511f65844e3b84b74170728a9bc3c89c2d109ad6ef729",
+        "beforeSha256": "5667dd7bdc8e7c20f8f032a3a493ed044affbe25d65873871c835c16cdc181d6",
+        "beforeEvidenceSha256": "686f13ced610767621d9c96d09ceb96f20f877b7e7f25c0aa18893a838449b6d",
+        "afterSha256": "570538802a15efa966116baff33a584f3ccab9e64424ac195431284fdfe9bd2a",
+        "evidenceStateSha256": "ba65c1e2499d00ec308657e3d7d51e8231998e71fbcdd3cce27def8b454621e6"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "570538802a15efa966116baff33a584f3ccab9e64424ac195431284fdfe9bd2a",
+    "seedAssignmentVersion": 1
+  }
+}

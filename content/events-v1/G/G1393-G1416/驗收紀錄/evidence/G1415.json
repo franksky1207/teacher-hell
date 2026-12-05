@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1415",
+  "seedId": "S2049",
+  "codes": [
+    "4-4",
+    "8-2",
+    "10-4",
+    "11-1"
+  ],
+  "batch": "G1393-G1416",
+  "sourcePath": "content/events-v1/G/G1393-G1416/G1415.md",
+  "planningSourcePath": "content/events-v1/G/G1393-G1416/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0c348f6565f8a41cdf463875e55cfc22a78b8acc2991ef8181c5c6f9d82434f4",
+      "checkedAt": "2026-11-28T01:09:58.138Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我提出依法借整段，但先確認學生必要自習支持與後續安排，不拿講義當交換價。",
+            "action": "在有權範圍評估並送必要程序協調，未同意核定不宣布借課。",
+            "tradeoff": "學生自主時間減少，教師需協調替代支持。"
+          },
+          {
+            "id": 2,
+            "text": "我只提議借一小段針對最必要重點，其餘保留自習，由他評估是否值得。",
+            "action": "提出有限合法時段折衷，科任可拒絕，不強迫壓縮成不可行教學。",
+            "tradeoff": "兩邊都未必滿意。"
+          },
+          {
+            "id": 3,
+            "text": "不借這段，我願額外坐下對齊下週日常測驗，避免再擠。",
+            "action": "保留現有自習，額外邀有權科任協調未來可調教學節奏，不保證所有老師同意。",
+            "tradeoff": "同事當下進度仍吃緊，導師花協調時間。"
+          },
+          {
+            "id": 4,
+            "text": "我額外詢問有權教務窗口是否有合規補充時段，不自行把學生留下來。",
+            "action": "提出正式課務需求，未核准不加課、不預設學生自願或有空。",
+            "tradeoff": "行政溝通增加，可能沒有時段。"
+          },
+          {
+            "id": 5,
+            "text": "講義若適合且獲授權，我只協助安排公平自願取用，不換補講時間。",
+            "action": "經科任意願核對合法補充資料並適當提供，必要教學不改成強迫自主苦讀。",
+            "tradeoff": "需審內容與印務，科任可能不願無互惠提供。"
+          },
+          {
+            "id": 6,
+            "text": "這次不加借課或代辦，我讓他走正式課務協調，不再自己接。",
+            "action": "婉拒非必要額外承擔，必要說明及學習支持仍辦，不阻申請。",
+            "tradeoff": "同事可能覺得只有禮貌沒有合作。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我有點心虛，也不想只講辛苦；我願額外接下經允許可由成人協助的這份講義印裝，讓他少跑一次，借課仍另照事實談。",
+          "action": "因看見負荷與自身排程影響，提出本人有限印裝勞力，須權限及對方接受，不代批本科卷或拿勞力買其撤回專業質疑。",
+          "tradeoff": "教師增加零碎勞動且未解當下授課時數。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 882096608
+        },
+        "selectedIds": [
+          6,
+          5,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 6,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "1000f475fd330febf13c4ff3ee0230d7b5d3e1822150894cd22283c368a0b8a2"
+      },
+      "consequenceDirections": {
+        "A": "可承接高負荷與求肯定者對半步協作的感受。",
+        "B": "可承接導師工作界線與對方認可需求未被滿足。",
+        "C": "可發展合作意願與被看見的需要是否能在不讓課時也得到回應。",
+        "D": "可發展資源交換期待遭拆開後的職場情緒。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "e7d1b56b473cd299aa5f7c23a6263c4d016dada974c7bf9d1c221aa9a496c793",
+      "checkedAt": "2026-12-02T23:34:59.416Z",
+      "resultCausality": {
+        "R1": "有限時段經確認後只講一個必要觀念，其餘自習保留；專業質疑未撤。",
+        "R2": "必要資料已提供，同事自行走課務程序未獲結果；未加借課或代辦。",
+        "R3": "科任同意且授權後教師完成有限印裝；不代批卷、不換撤回質疑，借課未定。",
+        "R4": "授權適合部分後自願提供，不替代必要教學、不借補講時段；科任降低後續協作意願。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2",
+          "stateProfileId": "G023"
+        },
+        "R3": {
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1",
+          "stateProfileId": "G014"
+        },
+        "R4": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1",
+          "stateProfileId": "G009"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "協調有限教學與學生自習需求增加本人的工作任務。",
+        "R1:teacher_a:10-4": "實際共同切分重點並按協調時段銜接。",
+        "R1:teacher_a:11-1": "已完成一題必要補講，少一項待處理教學任務。",
+        "R2:teacher:4-4": "承受對方不認同仍維持工作界線，不靠認可改決定。",
+        "R2:teacher_a:8-2": "認為導師未處理自己造成的進度困難，專業疑慮加深。",
+        "R2:teacher_a:10-4": "明言暫停講義互助，協作意願降低。",
+        "R3:teacher:11-1": "額外完成印裝使本人新增工作負荷。",
+        "R3:teacher_a:11-1": "合法印裝任務已由導師完成，實際負荷減少。",
+        "R3:teacher_a:10-4": "接受有限分工並主動銜接核對頁次份數。",
+        "R4:teacher:11-1": "核對內容用途及印務分發增加本人工作。",
+        "R4:teacher_a:10-4": "明示不願反覆整理協作，耐性降低。",
+        "R4:teacher_a:11-1": "本次另花工夫刪選可獨立參考頁面，增加任務負荷。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer /root/b59_independent_reviewer",
+      "authorStateReview": {
+        "R1": "多方確認耗精神熱忱，時段清楚較可控。",
+        "R2": "同事疏遠使情緒受損，工作範圍可掌控。",
+        "R3": "額外工作耗精神，實際幫忙維持投入感，借課未定仍不可控。",
+        "R4": "審閱分發耗精神、僵局惹煩，資料範圍較可控。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "1199c49762b03a091787836f16064ce4e148091f9ecd19b2080c8fc48fa56404",
+      "checkedAt": "2026-12-04T16:20:14.261Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "bb20b55abd978ac0d2c381dc426bc57e436fb877d09582de85535566901ab719",
+        "beforeSha256": "2abedd3ae32b34eddc997743d4535557788648227ccb85515c58b9b84b912721",
+        "beforeEvidenceSha256": "db8fda146786689a4172e93edc9ebe9559b2a0a354797886f03151e3981f2fbd",
+        "afterSha256": "1199c49762b03a091787836f16064ce4e148091f9ecd19b2080c8fc48fa56404",
+        "evidenceStateSha256": "9951ad0fb5221ecf109841af19f58d0e511e8438005d210dd61e82916616a4cb"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "1199c49762b03a091787836f16064ce4e148091f9ecd19b2080c8fc48fa56404",
+    "seedAssignmentVersion": 1
+  }
+}

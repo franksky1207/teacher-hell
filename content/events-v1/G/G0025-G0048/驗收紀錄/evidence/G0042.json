@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0042",
+  "seedId": "S0070",
+  "codes": [
+    "1-2",
+    "2-2",
+    "9-1",
+    "10-2"
+  ],
+  "batch": "G0025-G0048",
+  "sourcePath": "content/events-v1/G/G0025-G0048/G0042.md",
+  "planningSourcePath": "content/events-v1/G/G0025-G0048/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5f4be574da67feb1c6c938f6bc226923daea1776a47ea5788cc57be42bf3c028",
+      "checkedAt": "2026-11-27T03:23:32.021Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "私下說好何時能修，記下這次需要怎麼通融。",
+            "action": "導師已私下確認修補可行時間並記必要例外。",
+            "tradeoff": "可追蹤但本人需回報。"
+          },
+          {
+            "id": 2,
+            "text": "找可借又合身的外套，讓他決定要不要穿。",
+            "action": "導師已提供可借合用外套供本人選擇。",
+            "tradeoff": "減少識別但可能不合身。"
+          },
+          {
+            "id": 3,
+            "text": "只帶必要資訊去問值勤老師，暫時可以怎麼辦。",
+            "action": "導師已向值勤窗口確認合法暫行方式，只傳必要資訊。",
+            "tradeoff": "依據一致但需等覆。"
+          },
+          {
+            "id": 4,
+            "text": "請他取下容易被認出的紙條，改由老師私下說明。",
+            "action": "導師已請本人取下高識別紙條，改由成人私下交接。",
+            "tradeoff": "保護隱私但教師多聯絡。"
+          },
+          {
+            "id": 5,
+            "text": "告訴全班個別故障要另問，不公開他的細節。",
+            "action": "導師已向全班說明個別故障另循程序，不公布本人細節。",
+            "tradeoff": "停止傳聞但可能引好奇。"
+          },
+          {
+            "id": 6,
+            "text": "幫忙聯絡家長，確認能怎麼修補。",
+            "action": "導師已協助聯繫家長確認可行修補資源。",
+            "tradeoff": "有具體支持但多一方知情。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "把「不就一顆扣子」吞回去，陪他走一趟值勤老師那裡。",
+          "action": "導師已把自己想說的「一顆扣子而已」吞回去，陪他走一趟窗口。",
+          "tradeoff": "承接焦慮但占用課間。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3838313650
+        },
+        "selectedIds": [
+          5,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 4,
+          "C": 6,
+          "D": "emotional"
+        },
+        "optionsDigest": "b0de61bbebc3300e5e05eb4959f90c413dbe81a2d188618a8657f2e46dd7db6f"
+      },
+      "consequenceDirections": {
+        "A": "學生可免當例子；仍需防追問。",
+        "B": "旁人少類推；不能自行抹掉校規。",
+        "C": "家庭可提方案；不推定故意不修。",
+        "D": "學生可能信任程序；結果未必立即。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:23:32.020Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5b8ef5f5cace95e66c2c0bdffef72d32c3f2e41e3d19d5f20c603ca0023c5739",
+      "checkedAt": "2026-12-04T23:26:08.144Z",
+      "resultCausality": {
+        "R1": "全班類推被明確制止，個人故障細節未公開；學生仍焦慮並要求私下回報，正式暫行確認未完成。",
+        "R2": "學生取下高識別紙條，必要訊息改由成人私下交接，未擅改校規或保證全員收到；導師增加聯繫、學生仍追確認。",
+        "R3": "家長獲知必要故障並提出查修資源，但未保證完工時間；導師不推定故意不修，暫行規範仍待值勤處理。",
+        "R4": "教師陪同讓學生親自向值勤窗口說明，取得回報方式但未立即獲全部暫行結論；仍依已確認範圍、不廣泛宣布，課間時間耗去。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-2": "制止全班類推後仍追問每堂如何說明，要求確認時直接私下找本人。",
+        "R2:student_a:1-2": "已撕高識別紙條，等待成人聯繫時沒有再急貼第二張。",
+        "R4:student_a:10-2": "陪同取得明確回報人時後停止反覆追問，回程不再追第三遍。",
+        "R3:student_a:2-2": "被家長先追問是否故意弄壞而緊繃，掛線後仍想把紙條字換小留著防被誤會，焦慮略升。",
+        "R1:teacher:1-2": "明確制止全班類推並把話停在不需要看別人的衣服，不替校方急著做決定，展現克制。",
+        "R1:student_a:2-2": "因未獲正式暫行確認且被同學追問，下課後小聲詢問每堂課是否還要再講，仍感焦慮。",
+        "R2:teacher:1-2": "只私下交接親見的故障與待確認事項，核對已聯繫範圍而不草率保證全員收到。",
+        "R2:student_a:10-2": "等了一會仍跑來追問是否每位任課都知道，持續督促確認進度。",
+        "R3:teacher:1-2": "面對家長質疑是否故意弄壞時，僅陳述親見故障與安全情況，不急著替學生猜測動機。",
+        "R3:student_a:1-2": "克制住不再搶著貼上「老師保證」字條的衝動，配合私下交接規範。",
+        "R4:teacher:1-2": "未草率說「一顆扣子而已」或對同學宣布新規定，冷靜問清回報時間與窗口。",
+        "R4:student_a:1-2": "把手從胸前放下親自說明並將紙條收進口袋，克制住不再邊走邊追問第三遍。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5b8ef5f5cace95e66c2c0bdffef72d32c3f2e41e3d19d5f20c603ca0023c5739",
+      "checkedAt": "2026-12-04T23:26:08.145Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "2ffece3f1316d587a5ab84491dfcf40fe96abb040182ef9e0107d0933630c801",
+        "beforeSha256": "c3e6b31038deb7479cc956ac1626304d227d24cb07e26104d83e765e956240df",
+        "beforeEvidenceSha256": "d87c398e43a6767d2f6832fbe12ef18ed888c9090e2fc47cd233f56cb423c384",
+        "afterSha256": "9bd6f7043feb71601352a9ca66fe62d30cefc75032d20b4fb3af6b19faa29eb2",
+        "evidenceStateSha256": "a9888e22f60bd438d352e5d201797f2c7655b84084fba97a43feb7f34263c1cd"
+      },
+      "lastDialoguePolish": {
+        "plan": "3ab29490efc927aea9cac8a29d7d406ffce809f1b88e27ef54af76bbab68e421",
+        "beforeSource": "9bd6f7043feb71601352a9ca66fe62d30cefc75032d20b4fb3af6b19faa29eb2",
+        "beforeEvidence": "c6aed3092045c6d6c5848621d5230261f57aa3aa33eacc74665847cf689aa4d9",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "保留各自故障要走程序、不要圍看學生衣服、仍待值勤確認、通知本人且不能先代學校決定。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5b8ef5f5cace95e66c2c0bdffef72d32c3f2e41e3d19d5f20c603ca0023c5739",
+    "seedAssignmentVersion": 1
+  }
+}

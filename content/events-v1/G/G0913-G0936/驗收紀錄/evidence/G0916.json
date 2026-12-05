@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0916",
+  "seedId": "S1408",
+  "codes": [
+    "6-2",
+    "7-1",
+    "9-2",
+    "12-1"
+  ],
+  "batch": "G0913-G0936",
+  "sourcePath": "content/events-v1/G/G0913-G0936/G0916.md",
+  "planningSourcePath": "content/events-v1/G/G0913-G0936/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4d5d3610c76093d050013179dc87033da221823078392d7725484e9b77b4ec25",
+      "checkedAt": "2026-11-27T15:22:49.794Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "本人班務不加額外收心任務，讓原合法實作按計畫。",
+            "action": "導師已停止本人非必要加碼班務，維持原合法課務接續。",
+            "tradeoff": "少了原想控制的節奏"
+          },
+          {
+            "id": 2,
+            "text": "向教務提出可調非急工作的錯峰建議，不改本科標準。",
+            "action": "導師已提出限原權限的非急時程協調需求，未取得核准。",
+            "tradeoff": "可能不准"
+          },
+          {
+            "id": 3,
+            "text": "只協助原允許的材料清點，不代授課或收評量。",
+            "action": "導師已提出需原授課者同意的有限非敏感材料清點協助，未取得承接或完成。",
+            "tradeoff": "自己的事務量多"
+          },
+          {
+            "id": 4,
+            "text": "提供既有合法校用材料資訊，別臨時要求家庭添購。",
+            "action": "導師已提供原可用材料資訊，不取得物資或採購核准。",
+            "tradeoff": "可選材料少"
+          },
+          {
+            "id": 5,
+            "text": "讓學生自願反映一項實際時程困難，交原教師按職權回。",
+            "action": "導師已提出有限自願負荷回饋，不取得全班立場或改評量。",
+            "tradeoff": "要再看回覆"
+          },
+          {
+            "id": 6,
+            "text": "原有爭議交正式教學協調，今天不再說服他配合私下慣例。",
+            "action": "導師已停止本人非必要私下停課遊說，提出原正式工作溝通途徑。",
+            "tradeoff": "交情有距離"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想知道成品到底長什麼樣，申請在原可行課務短段當一次普通觀察者，不先以導師身份挑錯；他願意才進。",
+          "action": "導師已提出需原授課及課務安排允許的有限自願觀課邀請，未取得同意或學生資料。",
+          "tradeoff": "自己的空檔少，也可能看不懂他的教法"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1816922110
+        },
+        "selectedIds": [
+          6,
+          5,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 4,
+          "D": 6
+        },
+        "optionsDigest": "86d0a8daaddb69d336975a1b6b48f3c219f172baa2129d370dfc423cd05ee87d"
+      },
+      "consequenceDirections": {
+        "A": "教師提出有限在場學習而非監督，不侵授課權或學生作品權，不冒已獲准。",
+        "B": "可有本人聲音，不用喜好票決定是否教實作。",
+        "C": "可查現有資源，不把資訊當已領到。",
+        "D": "可回職權，不阻合理協調。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "db4cb12d6ff263ca841eba1d80c38d0fb7d6b82a19a337eef09453e37ecbe366",
+      "checkedAt": "2026-12-02T02:57:59.880Z",
+      "resultCausality": {
+        "R1": "經同意完成一次短段觀課，科任主動配合原班務的收件時段，本科評量維持。",
+        "R2": "一組學生自願提出困難，由科任使用原課末時段處理，沒換組或改評量標準。",
+        "R3": "科任依既有權限領用薄板並換示範材料，學生不須另購，未新增採購。",
+        "R4": "送出個案協調說明，科任保留自行表達，當週本科課照原計畫，未改班級慣例。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-2": "教師親自看見學生調整成品，少了一點順著其他班只刷題的依賴。",
+        "R1:teacher_a:9-2": "見導師遵守約定只觀察，主動協調既有收件時段。",
+        "R1:teacher_a:12-1": "眼前的教學不再受私下停作要求干擾，當次暫不再催導師立刻改全班慣例。",
+        "R2:teacher:6-2": "先看實際趕車困難並回絕照隔壁班切回刷題的暗示，較不隨同事慣例。",
+        "R2:teacher_a:9-2": "採用導師轉來的實際時程困難並配合溝通。",
+        "R2:teacher_a:6-2": "直接調整原課內收尾，不跟其他科用全部停作處理時間衝突。",
+        "R3:teacher:6-2": "教師重寫提醒，也放棄照別班以家庭添購補庫存的捷徑。",
+        "R3:teacher_a:6-2": "材料不足仍自行試出合法替代法，沒有隨慣例停做或讓家庭補缺。",
+        "R3:teacher_a:9-2": "照導師提供的校用資訊取得材料，主動回報數量以便班級說明一致。",
+        "R4:teacher:6-2": "停止口頭私下遊說並撤掉自己未送出的統一提醒，降低跟著同事做法的傾向。",
+        "R4:teacher_a:12-1": "透過既有協調管道明確追加更改班級備忘的要求。",
+        "R4:teacher_a:9-2": "拒絕再由導師代轉立場，縮小他願意配合導師協調的範圍。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f36ef023ec11ffd3342745dedc21c242d475d8333deb38801b024ed1fd8aca7d",
+      "checkedAt": "2026-12-04T16:19:56.359Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "642cd992980f5f188026f8fafb407a0f7c0250196b259d77f70474203b21a266",
+        "beforeSha256": "a0e8595a2c7adce59a33948b2681694a79e3fe0aba5302772501da2550a193d2",
+        "beforeEvidenceSha256": "95d849eb92b01128806834406ff0c497cc6db05ba1ad71450d7be6881432f0a6",
+        "afterSha256": "f36ef023ec11ffd3342745dedc21c242d475d8333deb38801b024ed1fd8aca7d",
+        "evidenceStateSha256": "9df5fbe8b48975ec9edf8f4fede3dbeda09b2edd551332df5fd1bf2cf1a65662"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f36ef023ec11ffd3342745dedc21c242d475d8333deb38801b024ed1fd8aca7d",
+    "seedAssignmentVersion": 1
+  }
+}

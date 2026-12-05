@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0866",
+  "seedId": "S1323",
+  "codes": [
+    "3-1",
+    "7-3",
+    "10-1",
+    "12-2"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0866.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e95e20a8b19798bd245f88999b7203527cdf0ded53e440e59a026a32fccca842",
+      "checkedAt": "2026-11-27T15:03:31.111Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只回覆孩子本人已核實部分，不推論全班。",
+            "action": "導師已提供限必要知情的本人個案回覆，不披第三人或代判全班。",
+            "tradeoff": "他可能覺得答得太窄"
+          },
+          {
+            "id": 2,
+            "text": "提供本班現行作業與飲食規範，不臨時加禁令。",
+            "action": "導師已提供原合法可公開規範，不新增價格或家庭門檻。",
+            "tradeoff": "看起來不像新作為"
+          },
+          {
+            "id": 3,
+            "text": "邀家長和孩子在原可用時段自願談這次交換想解決什麼。",
+            "action": "導師已提出有限自願親師生交流邀請，未取得參與或結論。",
+            "tradeoff": "可能互怪"
+          },
+          {
+            "id": 4,
+            "text": "向原任課者提出本次一般練習是否需補教的問題。",
+            "action": "導師已提出限原授課職權的有限補教需求，未取得安排或改分。",
+            "tradeoff": "要協調"
+          },
+          {
+            "id": 5,
+            "text": "本次不再延伸非急班群討論，必要個案走原管道。",
+            "action": "導師已停止本人非必要公開延伸討論，維持必要個別回覆。",
+            "tradeoff": "家長可能仍盯動態"
+          },
+          {
+            "id": 6,
+            "text": "用自編情境在原課內談交易與學習，不出示本案茶罐。",
+            "action": "導師已安排有限無識別虛構學習活動，不公開原個案或要求新供料。",
+            "tradeoff": "占可調時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再被一罐好茶問到急著證明班上很好，坦白說我不替全班打這個包票，請他把下一次問題對準自己孩子，我也照樣只說核實的。",
+          "action": "導師已明確拒作本人非必要全班無問題保證，提出往後有限個案聯繫界線，不限制正當求助。",
+          "tradeoff": "親近的客氣可能變冷，家長未必滿意"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1279049262
+        },
+        "selectedIds": [
+          5,
+          1,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 5,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "c990437eff38f6345c15726b2a46be1513ee1d0de291f105d527099f7af9e6c8"
+      },
+      "consequenceDirections": {
+        "A": "可保真實與隱私，不用別人的錯安撫家長。",
+        "B": "可停擴散，不要求他不能正常關心。",
+        "C": "教師拒絕非必要整班保證與監視式互動，不減必要查核或阻合法申訴。",
+        "D": "可有依據，不以支持交換更嚴規則。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d93271519c08c46bdce24d71ad0b06f66f6f58b99753f9fdc6b80061d646863b",
+      "checkedAt": "2026-12-01T15:42:28.758Z",
+      "resultCausality": {
+        "R1": "導師完成個案範圍內的回覆；家長決定先向自己孩子釐清交換經過，並未取得其他學生資訊或形成全班作業風氣結論。",
+        "R2": "未在班群公開個案或新增全班禁令；家長改循正式個別窗口詢問本人孩子，仍保有班務疑慮。",
+        "R3": "教師拒絕非必要全班無問題保證並保留個案聯繫；家長決定先詢問自己的孩子，未要求全班學生提供飲食資訊。",
+        "R4": "教師提供現行公開規範而未新增禁令；家長理解交換行為與飲品價格的區別，表示將自行討論家庭攜帶量。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "教師這次清楚界定可回覆範圍並完成個案溝通",
+        "R1:guardian_a:3-1": "家長將追問改成明確詢問本人孩子的作業期限，溝通更具體",
+        "R1:guardian_a:12-2": "家長明言先處理孩子的事，暫時收回從班群推論全班的追問",
+        "R2:teacher:3-1": "教師在被要求公開說明時仍維持個別回覆並釐清程序",
+        "R2:guardian_a:3-1": "家長改以正式窗口提出具體問題，避免群組公開爭辯",
+        "R2:guardian_a:12-2": "家長在未得公開公告後明說要比原先更頻繁監看班群，對教師班務動態關注增加；不是持續掛心就自動再加。",
+        "R3:teacher:3-1": "教師把難以承諾的全班保證改成有限個案溝通，完成清楚對話",
+        "R3:guardian_a:10-1": "家長明確表示仍支持既有作業與交換規範，不要求為孩子開例外",
+        "R4:teacher:3-1": "教師以現行規範清楚回答價格與交換行為的差別",
+        "R4:guardian_a:12-2": "家長聽懂規範與飲品價格無關後，不再追問其他同學是否帶高價飲料，對班級動態的過度關注略減",
+        "R4:guardian_a:10-1": "家長明確接受規範針對交換行為而非品牌價格，對既有規則的支持更具體",
+        "R3:guardian_a:3-1": "家長從要求全班保證，轉為清楚說明支持規範不等於要導師全扛，並把下一步限定為詢問自己的孩子，當次表達更聚焦；尷尬或少客套不等於溝通能力退步。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "6b9891814a8401960d9d9c65228dabe7c72d8ad8a2cc43197c6a9d458c899e87",
+      "checkedAt": "2026-12-04T16:19:54.606Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "65f4db6ff831efa586cee2d93ba5c8592554a1750e33d75fbf6807fedcc5c3de",
+        "beforeSha256": "5f16c41b8e9a874a0a847ee8d7379c61f3eee3d643d055eddd8e2548cf781df0",
+        "beforeEvidenceSha256": "921cc5c308bafdf0eae4958402682976e26dbc929a82e9dd6cb20b186a38a58d",
+        "afterSha256": "6b9891814a8401960d9d9c65228dabe7c72d8ad8a2cc43197c6a9d458c899e87",
+        "evidenceStateSha256": "60da5ccac3b5539ca1767be1d548cbfdc21d4134f51eb0aa2fe6d246a9418a69"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "6b9891814a8401960d9d9c65228dabe7c72d8ad8a2cc43197c6a9d458c899e87",
+    "seedAssignmentVersion": 1
+  }
+}

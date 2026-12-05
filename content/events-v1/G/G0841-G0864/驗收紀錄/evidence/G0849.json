@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0849",
+  "seedId": "S1295",
+  "codes": [
+    "2-4",
+    "3-2",
+    "9-1",
+    "10-2"
+  ],
+  "batch": "G0841-G0864",
+  "sourcePath": "content/events-v1/G/G0841-G0864/G0849.md",
+  "planningSourcePath": "content/events-v1/G/G0841-G0864/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "531422ae7cc33e60bc0432b430073bf7cbc9b461267c0effa7347f83a6378e6d",
+      "checkedAt": "2026-11-27T14:55:21.591Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向總務提出正式更換需求，附原已確認狀況。",
+            "action": "導師已提出限原職權的有限更換需求，未取得核准或物品。",
+            "tradeoff": "仍要等"
+          },
+          {
+            "id": 2,
+            "text": "查詢現有校用備品能否調用，不另向家長索物。",
+            "action": "導師已提出既有校用備品查詢，未取得調撥或借用。",
+            "tradeoff": "可能沒有"
+          },
+          {
+            "id": 3,
+            "text": "只用原已安全可用的清潔方式，本次不新增採購提案。",
+            "action": "導師已選定現有安全清潔接續，不新增本人非必要採購建議。",
+            "tradeoff": "整理較慢"
+          },
+          {
+            "id": 4,
+            "text": "邀他自願記下原窗口回覆的進度，不再逐節來問。",
+            "action": "導師已提出限可公開進度的自願班務記錄邀請，未取得參與或採購權。",
+            "tradeoff": "少了立即對話"
+          },
+          {
+            "id": 5,
+            "text": "把原可公開的提案受理流程畫清，讓他知道連署後還有哪些步驟。",
+            "action": "導師已提供有限正式流程說明，不核准預算或交付物件。",
+            "tradeoff": "不能立刻拿到拖把"
+          },
+          {
+            "id": 6,
+            "text": "請原班務在現有安全工作內重分清潔區，不增加總量。",
+            "action": "導師已提出本人權限內等值安全分工調整，未擅借工具或增加勞務。",
+            "tradeoff": "大家要重新配合"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被他每天亮著眼睛問到心軟，自己接下這次有限追件，約定原工作時段回一次消息，不再讓他替我跑窗口。",
+          "action": "導師已提出本人本次有限採購進度聯繫安排並承諾按既定時段回覆，不宣稱取得物資。",
+          "tradeoff": "自己的空檔變少，也可能只回得出尚未核定"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 596840828
+        },
+        "selectedIds": [
+          6,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 2,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "de1089906fd03bd764ffc8c55d52e782d8bbe806d48440660eed0eb34c40133c"
+      },
+      "consequenceDirections": {
+        "A": "可過渡，不把缺工具變全班加班。",
+        "B": "可用既有資源，查詢不是已借到。",
+        "C": "教師承擔本人可行追蹤角色，不承諾新貨到期或讓其成為必要進度回覆的唯一保障。",
+        "D": "可進原採購程序，不把送件當發貨。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "682909eedd0513e14870e541685bd05f87e01f04d0c3da6ac8de7993d24f90d3",
+      "checkedAt": "2026-12-02T00:07:12.433Z",
+      "resultCausality": {
+        "R1": "提出等值安全清潔分工，尚待班務確認，採購沒有核准。 學生看表時想先填新工具、轉而核對現有備援，讓安全分工與採購的理解有過程且仍未成案。",
+        "R2": "已詢問既有庫存與合法調撥方式，未獲備品或採購核准。 學生因備品可能性興奮而反覆追問、教師指回查詢狀態的互動，保留進度催促增加而不是一律寫成釋懷。",
+        "R3": "教師承接有限進度聯繫及定時回覆，尚未取得物品；學生不再每日跑窗口。",
+        "R4": "正式更換需求已提出，尚未核准、訂購或交付；安全備援照常。 學生核對送件內容、記錄流程階段而仍期待到貨的過程，保留正式提出不等於採購核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "教師把安全分工與採購決策分開處理，判斷提高。",
+        "R1:student_a:9-1": "學生接受先按安全工作進行的原規範，規範接受提高。",
+        "R1:student_a:3-2": "學生理解連署受理不代表採購核准，判斷提高。",
+        "R2:teacher:3-2": "教師區分庫存資訊與可用物品，判斷提高。",
+        "R2:student_a:10-2": "學生仍反覆詢問能否明天領用，進度督促增加。",
+        "R2:student_a:9-1": "學生接受必須由總務核准，規範接受提高。",
+        "R2:student_a:2-4": "學生對可能取得備品感到開心，愉悅增加。",
+        "R3:student_a:10-2": "學生同意改由導師定時回覆，督促下降。",
+        "R3:student_a:9-1": "學生仍按連署提案程序追蹤，規範接受提高。",
+        "R3:student_a:2-4": "學生不必每日催件，情緒較愉快。",
+        "R4:teacher:3-2": "教師將損壞事實送入正確權責流程，判斷提高。",
+        "R4:student_a:9-1": "學生理解並配合連署受理與正式採購分開，規範接受提高。",
+        "R4:student_a:2-4": "學生見需求正式提出而感到欣慰，愉悅提高。",
+        "R3:teacher:2-4": "學生接受未核定就照實回覆、收起每日催件紙條後，教師對這份坦白回應被接受感到高興；承諾追件不直接代表判斷能力提高。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字第四段續作：實讀目標R修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5d1a732bfa3d058c8865eb95c5a0514b065ad83ee12b563f3bb7d262617c6cff",
+      "checkedAt": "2026-12-04T22:54:37.506Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1259278ed7abc530dfcb48b5787660387b6394295e6a1b6066216bd0e220e6d9",
+        "beforeSha256": "de552c57d619d5ce04d88f4c2be81ae56bb20846194d3545e6ff9f82efbeb500",
+        "beforeEvidenceSha256": "0dfde6370698e9625a5c7b36e087d8a2abc8668fc0e3c8975047a95cce64e5fb",
+        "afterSha256": "5d1a732bfa3d058c8865eb95c5a0514b065ad83ee12b563f3bb7d262617c6cff",
+        "evidenceStateSha256": "e77c49817bf6ef9844cbe1baa956ac146e130133505c161cdae9559a0b3b22f0"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5d1a732bfa3d058c8865eb95c5a0514b065ad83ee12b563f3bb7d262617c6cff",
+    "seedAssignmentVersion": 1
+  }
+}

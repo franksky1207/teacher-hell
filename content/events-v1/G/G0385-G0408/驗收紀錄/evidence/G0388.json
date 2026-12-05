@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0388",
+  "seedId": "S0551",
+  "codes": [
+    "2-2",
+    "8-1",
+    "10-4",
+    "12-4"
+  ],
+  "batch": "G0385-G0408",
+  "sourcePath": "content/events-v1/G/G0385-G0408/G0388.md",
+  "planningSourcePath": "content/events-v1/G/G0385-G0408/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "63df5f41b3feac118486bd2eb4d86784d36000e440f309a41e75675f29ffba02",
+      "checkedAt": "2026-11-27T06:15:38.941Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "由適任且自願成人重演短段，不再借原組學生",
+            "action": "導師已由適任且自願成人重演短段，不再借原組學生",
+            "tradeoff": "成人要備課與排時間，也不能強派同仁"
+          },
+          {
+            "id": 2,
+            "text": "取消本次非必要觀摩，正常課程照上",
+            "action": "導師已取消本次非必要觀摩，正常課程照上",
+            "tradeoff": "少了交流機會，也要向受邀者解釋"
+          },
+          {
+            "id": 3,
+            "text": "只接受另有自願與核准條件的一次分享，容許完全不參加",
+            "action": "導師已只接受另有自願與核准條件的一次分享，容許完全不參加",
+            "tradeoff": "要重新徵詢，不能把原組當理所當然候選"
+          },
+          {
+            "id": 4,
+            "text": "使用已獲准的既有教材說明，不錄新學生片段",
+            "action": "導師已使用已獲准的既有教材說明，不錄新學生片段",
+            "tradeoff": "內容較靜態，也需核對授權與隱私"
+          },
+          {
+            "id": 5,
+            "text": "如實向同事說明你當時的決定，聽他指出超出部分",
+            "action": "導師已如實向同事說明你當時的決定，聽他指出超出部分",
+            "tradeoff": "要接受批評，也不能只說學生會喜歡"
+          },
+          {
+            "id": 6,
+            "text": "請交流承辦重新核對時段、參與與工作量，不用你一句可以就排滿",
+            "action": "導師已請交流承辦重新核對時段、參與與工作量，不用你一句可以就排滿",
+            "tradeoff": "會慢下來，也未必辦得成"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也捨不得這招只剩取消，拿自己的備課原稿給同事拆看，不再讓孩子演給大人評",
+          "action": "導師已自願提供本人可合法分享且不含學生個資的備課原稿作有限教師交流，不作新學生演出、不強派同事或宣稱完整實境觀摩",
+          "tradeoff": "要攤開自己的不成熟設計，也花一段正常工作空檔"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2602397469
+        },
+        "selectedIds": [
+          6,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 2,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "e3b1505d4dd3e42dc3438e4a29c157c4f95335e502fb6d2fae95dffe19185c95"
+      },
+      "consequenceDirections": {
+        "A": "教法仍可示範，效果卻不會和學生真實反應完全一樣。",
+        "B": "學生不用反覆交付同一場表現，教師仍須面對原先為何先承諾。",
+        "C": "同事可看見教法如何形成，卻可能指出你原稿也有盲點；這不能再變成要學生補拍的理由。",
+        "D": "安排有正式範圍，學生和同仁都不被當預設人力。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "6439f6564b0e387c3666ce7645e74f99a0b17689ee2287c0badb230107b980ec",
+      "checkedAt": "2026-12-04T23:42:22.282Z",
+      "resultCausality": {
+        "R1": "適任成人自願完成限定重演，原學生未加演；未成立常態觀摩。",
+        "R2": "已取消額外觀摩，原課程照常；先前通知須由權責者按範圍更正。",
+        "R3": "已完成限範圍成人原稿交流且未代學生演出，後續修改由本人處理。",
+        "R4": "承辦已受理重新確認，尚未核准觀摩；原未授權學生示範已撤下。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:2-2": "教務同事見學生沒有被無限加演，對工作安排焦慮稍緩",
+        "R1:staff_a:10-4": "同事實際參與有限重演協調與回饋，合作意願增加",
+        "R1:teacher:2-2": "導師確認示範範圍與成人意願後，對臨時額外承諾的焦慮降低",
+        "R2:staff_a:2-2": "學生額外演出已確定取消，教務同事對繼續追加工作負擔的焦慮略緩",
+        "R2:staff_a:12-4": "同事仍要求解釋原先擅自安排的程序責任，問責提高",
+        "R2:teacher:2-2": "導師發現須處理已送出的觀摩通知，面對行政追問的焦慮增加",
+        "R3:staff_a:8-1": "同事看到導師清楚區分備課提問與真實學生反應，教學專業肯定增加",
+        "R3:staff_a:10-4": "同事自願給予一處實際修改回饋，協作提高",
+        "R4:staff_a:2-2": "重新界定同事與學生可負擔範圍，教務同事焦慮緩和",
+        "R4:staff_a:12-4": "教務同事仍要求追究原授權與排程錯誤的說明，問責增加",
+        "R4:teacher:2-2": "導師把未確認安排標示清楚，對模糊行政責任的焦慮降低",
+        "R3:teacher:2-2": "同事指出備課稿可能暗中預設答案，導師發現原本要拿來示範的問句仍有缺陷，對修正前是否誤導學生產生短暫焦慮"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "6439f6564b0e387c3666ce7645e74f99a0b17689ee2287c0badb230107b980ec",
+      "checkedAt": "2026-12-04T23:42:22.285Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "783af4aeca0b33050afbfd76a699a18d5c02c4b9062b5641c60999ae5aea65d7",
+        "beforeSha256": "854d0c24c0ea77aeb873fda4fc877de0034392aec9f6b122f3087626d4cd08da",
+        "beforeEvidenceSha256": "786c4b4869c5000c9ec4c7c12565bf2c248abd5782ab77f7afb84c326f646f4d",
+        "afterSha256": "7daf98ccea947d1da8bd04281ce50e80545a7993d286b78ee96ceabaab6d8c51",
+        "evidenceStateSha256": "885746f51354e5f580a8d892bf13aad30ccdab2170f16a65736bef42b11c8e34"
+      },
+      "lastDialoguePolish": {
+        "plan": "88021c1ac996d2e7185ef828f0aa2521704f7ae55025acb2fc3e87db3d5ff54e",
+        "beforeSource": "7daf98ccea947d1da8bd04281ce50e80545a7993d286b78ee96ceabaab6d8c51",
+        "beforeEvidence": "cf505e2388de47f101520ae19d67d0e82baae02537e0afc979795cf08e3b38ee",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "保留教務同事收觀摩表、原先未先問過學生和未排除今後交流。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "6439f6564b0e387c3666ce7645e74f99a0b17689ee2287c0badb230107b980ec",
+    "seedAssignmentVersion": 1
+  }
+}

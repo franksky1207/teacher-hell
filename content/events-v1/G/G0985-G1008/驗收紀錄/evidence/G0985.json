@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0985",
+  "seedId": "S1516",
+  "codes": [
+    "1-2",
+    "5-3",
+    "6-3",
+    "9-4"
+  ],
+  "batch": "G0985-G1008",
+  "sourcePath": "content/events-v1/G/G0985-G1008/G0985.md",
+  "planningSourcePath": "content/events-v1/G/G0985-G1008/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "113725b997ec4f7f74cfaa1f863b0f05287a478569e23351c718cfe87ac0ee41",
+      "checkedAt": "2026-11-27T16:20:58.362Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀工友跟師傅另談一次，彼此怎麼確認要移梯。",
+            "action": "提出成人施工交接短談邀請，不代定施工安全規程。",
+            "tradeoff": "可釐清默契，需雙方時間。"
+          },
+          {
+            "id": 2,
+            "text": "把搬紙箱延到施工結束後，今天不趕這件班務。",
+            "action": "延期本人可調的非必要紙箱搬運。",
+            "tradeoff": "少一次繞路，整理進度延後。"
+          },
+          {
+            "id": 3,
+            "text": "向總務詢問是否有可借推車，改從別條安全通道運。",
+            "action": "詢問推車借用與安全替代通道，未取得器材。",
+            "tradeoff": "或可省力，須聯絡且未必有車。"
+          },
+          {
+            "id": 4,
+            "text": "我重新把這批用品分小箱，別讓學生一次搬太大。",
+            "action": "於安全位置重新分裝本人負責的用品，減少單次搬運量。",
+            "tradeoff": "較好拿，增加包裝與教師時間。"
+          },
+          {
+            "id": 5,
+            "text": "提出以後搬物與維修時段分開公告的建議。",
+            "action": "向總務提出非緊急搬運與維修排程資訊整合建議。",
+            "tradeoff": "減少偶遇，增加行政協調。"
+          },
+          {
+            "id": 6,
+            "text": "今天不追加討論，照既有分工讓兩邊各自工作。",
+            "action": "婉拒額外協調會談，維持已確認的安全分工。",
+            "tradeoff": "省去時間，尷尬可能留下。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我忍不住想笑，問他願不願意用『梯子不能下班』自嘲一句。",
+          "action": "私下邀工友以自願玩笑化解尷尬，不公開影片或學生個資。",
+          "tradeoff": "可能鬆動氣氛，也可能被覺得取笑。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3633558604
+        },
+        "selectedIds": [
+          5,
+          6,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 1,
+          "D": 6
+        },
+        "optionsDigest": "5bb0f287a2d60d20ee702de0fbe0348d08c3c3d098bc9924bc6930dbcc7d9456"
+      },
+      "consequenceDirections": {
+        "A": "總務可能採納或認為不易預排，工友可能感到問題不只怪他；不影響必要通報。",
+        "B": "工友可能接梗或冷下臉，導師承擔玩笑失敗的人際代價；不淡化移梯風險。",
+        "C": "師傅可能願談或只想離開，工友可能尷尬；必要現場管制照常。",
+        "D": "工友可能鬆口氣或持續找人解釋，師傅也可能不滿；安全責任不因少談減少。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "0294519be40a89cd236db8c1f9c0ea70c3eeff2e9ed1625dcda88637a45bf3f5",
+      "checkedAt": "2026-12-02T04:53:10.198Z",
+      "resultCausality": {
+        "R1": "提出排程資訊建議並區分搶修，未核定新制度；工友改先確認施工配置。",
+        "R2": "工友拒絕玩笑，導師收回邀請；必要安全安排不變，兩人額外交談中止。",
+        "R3": "成人短談完成但未另訂施工規程；未聽見回應不得自行判定可移梯，細節待權責者確認。",
+        "R4": "未追加會談，既有安全分工維持；工友先確認再工作，與導師額外寒暄減少。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:1-2": "畫記路線前先詢問師傅而非逕自動手，降低當次衝動。",
+        "R1:staff_a:9-4": "主動再確認上方施工人員，增加對梯具連帶風險的注意。",
+        "R1:teacher:9-4": "在實際協商中辨識臨時搶修例外，不將公告視為安全保證。",
+        "R2:staff_a:5-3": "認為導師將師傅受困的害怕說輕，對其行事分寸減少敬重。",
+        "R2:staff_a:6-3": "拒絕後結束額外交談，經過導師時不再主動停下寒暄。",
+        "R2:teacher:1-2": "被提醒後停止用玩笑補救的衝動，收住第二次緩和話語。",
+        "R3:staff_a:1-2": "伸手後停下並重新詢問確認方式，不再逕自移動梯具。",
+        "R3:staff_a:9-4": "理解喊聲可能未被聽見，注意未獲回應不能視為可收梯。",
+        "R3:teacher:6-3": "主動邀集成人並在有限時間中促成對話，增加本人社交主動。",
+        "R4:staff_a:1-2": "未獲額外會談仍先詢問負責人再搬器材，減少逕自行動。",
+        "R4:staff_a:6-3": "對是否還該幫忙有顧慮，結束原本想延續的寒暄。",
+        "R4:teacher:9-4": "實際說清協助與事先確認的界線，不因免會談省去安全要求。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b42_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c7bc68248766e409480ac74ec4cecaffa4a86ea72a4b45874e7431d23a9a5c97",
+      "checkedAt": "2026-12-04T16:19:58.629Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f6d7dd1332a3c56dbaefaa84847e79a822b53ec8e81375dc6fe302209155f932",
+        "beforeSha256": "365977a6536ae423ca74aae003f1fbeb0f114fa843177bf81559df5201a41fec",
+        "beforeEvidenceSha256": "bebfd60b6abfff8d443d746e324873cff20dfb9f60e1466c16764d857ced555d",
+        "afterSha256": "c7bc68248766e409480ac74ec4cecaffa4a86ea72a4b45874e7431d23a9a5c97",
+        "evidenceStateSha256": "9bb9e65791d7ce2b3701ab3bc1734fc0160ea94185f8bb13dc6658679997fdf5"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c7bc68248766e409480ac74ec4cecaffa4a86ea72a4b45874e7431d23a9a5c97",
+    "seedAssignmentVersion": 1
+  }
+}

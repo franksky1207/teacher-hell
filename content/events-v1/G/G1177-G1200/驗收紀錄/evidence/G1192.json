@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1192",
+  "seedId": "S1817",
+  "codes": [
+    "1-3",
+    "2-1",
+    "7-1",
+    "11-4"
+  ],
+  "batch": "G1177-G1200",
+  "sourcePath": "content/events-v1/G/G1177-G1200/G1192.md",
+  "planningSourcePath": "content/events-v1/G/G1177-G1200/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "302360efcdb4e5deb2a6807fccc3df96eda9f7224a060b46fac770c737c84b6e",
+      "checkedAt": "2026-11-27T17:53:20.642Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀他自願談怎麼先問對方要不要幫。",
+            "action": "提出一般支持方式交流，不逼受助者現身。",
+            "tradeoff": "花課間。"
+          },
+          {
+            "id": 2,
+            "text": "提議用虛構情境談食物分享的界線。",
+            "action": "提出去識別自願活動，不演受助情境或對人貼標。",
+            "tradeoff": "占班務。"
+          },
+          {
+            "id": 3,
+            "text": "提供現有低曝光午餐求助資訊給全班。",
+            "action": "額外整理公開一般入口，不指名誰使用。",
+            "tradeoff": "花準備。"
+          },
+          {
+            "id": 4,
+            "text": "邀分享者自選是否先將未送出私人物品收回。",
+            "action": "提出物主合法合意保留未移交食品的選擇，不撤他人已接受的物品或必要餐食。",
+            "tradeoff": "心意暫落空。"
+          },
+          {
+            "id": 5,
+            "text": "我願做一張不涉及食物的原創友善說話小卡。",
+            "action": "教師製作一般自願素材，不影射個案或強迫誦讀。",
+            "tradeoff": "占備課。"
+          },
+          {
+            "id": 6,
+            "text": "今天不追加班級分享活動，先維持正常用餐。",
+            "action": "停止非必要延伸安排，安全與必要支持共同維持。",
+            "tradeoff": "可能仍有委屈。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他問以後別幫我也火，卻不想再讓食物扛一份義氣；願把自己的課間拿來陪他畫一張不指人的漫畫，讓他有地方把氣講完。",
+          "action": "提出教師本人參與的自願原創情緒漫畫交流，不畫可辨識同學、不買原諒或代必要支持。",
+          "tradeoff": "花休息，可能畫得難看。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3195247149
+        },
+        "selectedIds": [
+          6,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 4,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "bfa417888e40d93de5dfad984a088212b558f970a583530fbdddb042882fea5f"
+      },
+      "consequenceDirections": {
+        "A": "不將正常吃飯當事件已解決。",
+        "B": "不以收回讓受助者餓著或公開其拒絕。",
+        "C": "學生可拒，不以畫完當已控制情緒或免責。",
+        "D": "不能當全班已不嘲笑的證據。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b59498c00abcf5ef5a3e9d8c1e6f531124675c48e78b485b801d0a4b873f3a01",
+      "checkedAt": "2026-12-04T23:42:22.437Z",
+      "resultCausality": {
+        "R1": "不辦非必要分享活動；分享者詢問並尊重只留一份的意願，正常用餐恢復，安全及雙方真實責任仍各別接續。",
+        "R2": "僅收回未移交的多餘食品，已接受份量由對方保有；必要午餐不撤，不強迫分享或免除踢椅責任。",
+        "R3": "學生自願完成不識別同學的原創漫畫交流；可表達怒氣及反思接受意願，不以畫完當情緒全解或免責。",
+        "R4": "提出自願去識別活動並依學生意見修改素材，尚未舉辦；未公開受助者或宣稱全班態度改善。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -2,
+          -1,
+          2
+        ],
+        "R2": [
+          -1,
+          -1,
+          -2,
+          2
+        ],
+        "R3": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "教師聽出學生擔心善意被否定，實際陪伴而不逼和解，顧及本人處境。",
+        "R1:student_a:1-3": "學生改為先詢問受助者要多少並接受一份，新增對他人意願的顧及。",
+        "R1:student_a:2-1": "由持續對抗轉為能開午餐，憤怒略降但未和解。",
+        "R2:teacher:1-3": "教師分別顧及分享者的羞窘與受助者自主，沒有逼對方替善意背書。",
+        "R2:student_a:1-3": "學生聽見不需那麼多後收回多餘食品，詢問後續口味且允許拒絕。",
+        "R2:student_a:2-1": "學生不再藉整袋點心維持對抗，轉回自己用餐，憤怒稍退。",
+        "R3:teacher:1-3": "教師願意讓學生保留怒氣且理解其表達，不只要求冷靜。",
+        "R3:student_a:1-3": "學生從對話承認受助者不必以接受或感謝回報食物。",
+        "R3:student_a:2-1": "學生將怒氣轉為虛構作畫並能談拒絕，當下對抗明顯緩和。",
+        "R4:teacher:1-3": "教師接受學生不參與與不在午餐舉辦的界線，調整自身提案。",
+        "R4:student_a:1-3": "學生主動提出受助者可延後接受的說法，增加顧及對方感受。",
+        "R4:student_a:2-1": "由立即戒備轉為願交一句素材，當下憤怒略減但仍未和解。"
+      },
+      "state58Reasons": {
+        "R1": "陪伴耗精神，未解的衝突削弱熱忱及情緒；把用餐與責任分開提高本人掌控。",
+        "R2": "釐清與等待耗精神、熱忱，當場尷尬使情緒下降；物品及意願界線清楚提高本人掌控。",
+        "R3": "課間實作耗精神，互動畫作帶來本人熱忱；情緒無明顯淨變，畫作發展及後續尚未可控使掌控略降。",
+        "R4": "改寫素材與再確認耗精神，拒絕帶來情緒消耗；取得去識別及時段限制使本人掌控略升，熱忱無明顯變。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b59498c00abcf5ef5a3e9d8c1e6f531124675c48e78b485b801d0a4b873f3a01",
+      "checkedAt": "2026-12-04T23:42:22.439Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4d7ba4de021a46a8a66303f66a3a8e2e4749011310def7398482f400fb59b6a8",
+        "beforeSha256": "0cb33fd4bfad721b200150700ace4bf5215aca5a29e64d640e22c80db33739e7",
+        "beforeEvidenceSha256": "a3735306a1769639d3683424ee510adc4c065ccfc712b39221415fdf2df9364a",
+        "afterSha256": "436d2be0e10127114f7e092b7a94fb4860de31156af2874d8b42312dd4a04cfd",
+        "evidenceStateSha256": "24ab2d1377085a0bcbac23c321bd7e925fa91e33d1b1ec3456793c74417bf932"
+      },
+      "lastDialoguePolish": {
+        "plan": "f8e327733761a3f5b806506f16c8231b795e29081138116f216c39e859f6676e",
+        "beforeSource": "436d2be0e10127114f7e092b7a94fb4860de31156af2874d8b42312dd4a04cfd",
+        "beforeEvidence": "a9f108e702749f957890203791de05d0c02c804302adb82aa60529457a4a4d7f",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "不把嘲笑、踢椅與分享混成一件事；鄰座不明確的回答仍留敘事。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b59498c00abcf5ef5a3e9d8c1e6f531124675c48e78b485b801d0a4b873f3a01",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0910",
+  "seedId": "S1402",
+  "codes": [
+    "1-3",
+    "7-1",
+    "8-4",
+    "11-3"
+  ],
+  "batch": "G0889-G0912",
+  "sourcePath": "content/events-v1/G/G0889-G0912/G0910.md",
+  "planningSourcePath": "content/events-v1/G/G0889-G0912/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "686e11fbca05e878386061bffce8d3d596c63925a5897249ec463fcdec4446b2",
+      "checkedAt": "2026-11-27T15:12:48.840Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "由原正式安全電子管道提供正確資訊，不另送紙。",
+            "action": "導師已透過原合法管道提供有限修正學習資訊，不新增送件或取得閱讀結果。",
+            "tradeoff": "讀紙習慣不符"
+          },
+          {
+            "id": 2,
+            "text": "依原校方允許方式補正紙件，再由正式接續交付。",
+            "action": "導師已提出限原權限的正確紙件製作及交接需求，未完成送達。",
+            "tradeoff": "要等重製"
+          },
+          {
+            "id": 3,
+            "text": "若雙方及必要家長同意且安全可行，受理他的有限自願帶件。",
+            "action": "導師已提出需原規範及相關同意的有限帶件方案，未取得同意、地址或交付。",
+            "tradeoff": "可能被拒，也用他的時間"
+          },
+          {
+            "id": 4,
+            "text": "同學健康可行再按原課內方式補回必要部分，不追加當日任務。",
+            "action": "導師已提供原健康條件下有限學習接續方案，不要求當日病中完成。",
+            "tradeoff": "進度較慢"
+          },
+          {
+            "id": 5,
+            "text": "只請熱心學生自願核對自己已傳筆記是否含舊題，必要更正由成人接。",
+            "action": "導師已提出有限自願本人傳送內容核對邀請，未取得資料或完成全範圍修正。",
+            "tradeoff": "要再看一遍"
+          },
+          {
+            "id": 6,
+            "text": "這次不再請學生搬送，原成人依法安排可行交接。",
+            "action": "導師已停止本人非必要學生帶件需求，提出原成人交接接續，不宣稱已送達。",
+            "tradeoff": "成人要多做"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也有點不好意思讓他空袋等，自己在原工作允許時間先把修正頁整理好，再問他願不願只在校內幫我裝訂正確版本；不讓他替我跑病人家。",
+          "action": "導師已在原教學權限製作有限正確修正頁並提出自願校內裝訂邀請，未取得參與或完成交付。",
+          "tradeoff": "自己少空檔，也可能被拒"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3281511210
+        },
+        "selectedIds": [
+          6,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 4,
+          "C": 5,
+          "D": "emotional"
+        },
+        "optionsDigest": "1f4be95f8cab246b7c95b3bf9fff2cff1e451503e54e08c2b9bf818b4dfcb57f"
+      },
+      "consequenceDirections": {
+        "A": "可保角色，不把停止送件當罰熱心。",
+        "B": "可顧健康，不能因此無限拖必要支持。",
+        "C": "可補線索，不讓他替教師全權更正。",
+        "D": "教師親自製作新可用材料、提出有限安全校內協作，不以裝訂當送達或健康改善。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ca4e5784444cbd2d355932b2a948fa9babc4e7f1a4899ff1cbe51eebdca9e6ac",
+      "checkedAt": "2026-12-02T02:52:10.822Z",
+      "resultCausality": {
+        "R1": "成人接起原合法交接，校內領取方案已確認，講義尚未交到病假生，學生不送件。",
+        "R2": "家庭確認當日休息，必要補學留待健康可行；學生停止加傳筆記，無送件。",
+        "R3": "學生自願指出自己傳送的舊內容，成人完成補充更正，未要求學生接管。",
+        "R4": "正確修正頁已整理；學生自願在校裝訂兩份後離校，成人接續核對並通知家庭版本，尚未交付。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "察覺不應讓學生和病家承擔未約定的送件責任，親自接回核對。",
+        "R1:teacher:8-4": "把修正版接續資訊主動交給有權成人，確認正式管道。",
+        "R1:student_a:11-3": "接受不繞路送件，把空袋改裝本人外套，撤下原額外人力。",
+        "R1:student_a:1-3": "不再問地址，也沒有以無法送件要求對方回應，只留不帶作業壓力的問候。",
+        "R2:teacher:1-3": "依家方當日休息需求調回可負擔的學習時點。",
+        "R2:teacher:8-4": "教師主動用正式通道說清當日不用做與下一次接續。",
+        "R2:student_a:8-4": "本人撤下原擬再傳的三張課堂筆記，減少當日額外資訊傳達。",
+        "R2:student_a:1-3": "在得知教師今天並未要求交作業後，想到不必讓病中的同學再應付追問，主動取消要問的題目並讓對方不用回訊。",
+        "R3:teacher:8-4": "辨清舊筆記後親自向原範圍補傳更正，增加具體資訊工作。",
+        "R3:teacher:1-3": "保留熱心同學可拒的範圍並接回剩餘更正，避免把差錯及壓力交給孩子。",
+        "R3:student_a:11-3": "自願在校內花時間找出本人筆記的原題，提供實際線索。",
+        "R3:student_a:8-4": "本人及時把錯格位置清楚提供導師，補足原更正所需資訊。",
+        "R4:teacher:8-4": "將修正頁逐本核對後，教師主動透過原通道告知家庭交付的正確版本。",
+        "R4:teacher:1-3": "照顧學生離校時間，同時接回同學真正需要收到的資料。",
+        "R4:student_a:11-3": "本人裝訂兩份並指出一張反頁，確實投入限定校內協助。",
+        "R4:student_a:1-3": "學生替缺課同學辨出容易翻反的頁角，把可能妨礙閱讀的部分指出後才交回教師。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "1c78cc3d33f314ffb04a4b14f7fff60135c69c04b0737fd727b428ff7ff98af7",
+      "checkedAt": "2026-12-04T16:19:55.859Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e358bb0caab3978c064d4c3792f4a1124a38abd9d800c68dc53e66d035b9f1f8",
+        "beforeSha256": "c67c245fedbf80b272621e42196a5d0d4afcb105f0dd5c8501bd3bc05c4aa394",
+        "beforeEvidenceSha256": "f2ccf7f335f7300481d67ceb813bb8387f5dad2b20bbdbd8d50794675ceaf3f3",
+        "afterSha256": "1c78cc3d33f314ffb04a4b14f7fff60135c69c04b0737fd727b428ff7ff98af7",
+        "evidenceStateSha256": "e6ec0218d7de29e11f80179cd7d38776a06e3fc31cd798a4d3c0fcfaed2ac363"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "1c78cc3d33f314ffb04a4b14f7fff60135c69c04b0737fd727b428ff7ff98af7",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0847",
+  "seedId": "S1293",
+  "codes": [
+    "4-3",
+    "7-4",
+    "9-2",
+    "11-3"
+  ],
+  "batch": "G0841-G0864",
+  "sourcePath": "content/events-v1/G/G0841-G0864/G0847.md",
+  "planningSourcePath": "content/events-v1/G/G0841-G0864/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0eddc9a12d649fed92fb72c5781d2f9288b3ce224c6d0296d84ece5dc9e8c41f",
+      "checkedAt": "2026-11-27T14:55:21.590Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "恢復原科目分類，只保留同類內的顏色次序。",
+            "action": "導師已在班用圖書管理權限提出有限重排方案，不移用他人私書或強迫學生加班。",
+            "tradeoff": "漂亮漸層斷開"
+          },
+          {
+            "id": 2,
+            "text": "保留顏色排法，由我補一張可查的科目位置表。",
+            "action": "導師已製作限班用非敏感書目位置的有限索引，不公開借閱人資料。",
+            "tradeoff": "自己得更新索引"
+          },
+          {
+            "id": 3,
+            "text": "只把常用書移回原區，其餘暫留漸層。",
+            "action": "導師已在合法管理範圍調整有限常用書區，明示其餘區別。",
+            "tradeoff": "兩套找法要說清"
+          },
+          {
+            "id": 4,
+            "text": "讓同學自願試找三本中性書，再回報卡在哪。",
+            "action": "導師已發出原可調時段的有限自願查找測試邀請，未取得參與或測試結論。",
+            "tradeoff": "要花短段時間"
+          },
+          {
+            "id": 5,
+            "text": "請他自願畫出自己的排法供我看，今天不再搬。",
+            "action": "導師已提出有限自願配置圖邀請，未取得作品或重排完成。",
+            "tradeoff": "眼前借書較麻煩"
+          },
+          {
+            "id": 6,
+            "text": "改成書背標籤區分科目、架上維持原顏色，先徵管理與物主同意。",
+            "action": "導師已提出需原管理及物權允許的有限標籤方案，未取得同意或貼標。",
+            "tradeoff": "貼標要時間，也可能不准"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我還真想留住這條彩虹，這週多接下班用書歸位的那一小段，不再叫他一個人替漂亮負責。",
+          "action": "導師已在本人班務權限承諾本週有限班用書歸位工作，不更改借閱權益或保證查找便利。",
+          "tradeoff": "自己多做，也可能仍有人嫌難找"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1426072748
+        },
+        "selectedIds": [
+          6,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 2,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "dc3e1c7c2150cee2ed83ba0c1620f5f84694ddddc0d6d5980cd556f00097511a"
+      },
+      "consequenceDirections": {
+        "A": "可看使用問題，不以速度評他整理能力。",
+        "B": "能找得到，不保證新借還仍不亂。",
+        "C": "教師承擔有限實際維護而非只稱讚，學生正常輪值不被永久免除，必要查找支持仍共同行。",
+        "D": "可有雙重線索，不擅貼私物。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c34c9d72e5582f76a835e27b9b9f82fbb660a98233bd853c32a02b510a9d5593",
+      "checkedAt": "2026-12-02T01:39:01.535Z",
+      "resultCausality": {
+        "R1": "自願查找測試有人回應，未決定重排或更動物權。",
+        "R2": "已完成班用書非敏感索引，不改私書。 查表者先憑顏色找錯、按架位找到及整理者協助並承認限制，讓索引效用以動作呈現。",
+        "R3": "教師承接本週有限歸位，原物權與借閱權益不變。 學生擔心本週後仍被默認包辦、教師限定承諾後才放箱的過程，保留學生縮回額外人力與教師自主需求。",
+        "R4": "已提出標籤方案，未核准或貼標。 原想直接貼與教師確認物主、學生改用可移紙片展示的互動，不把方案誤作已獲准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-2": "學生願配合測試，配合提高。",
+        "R1:student_a:11-3": "學生自願指引查書，投入人力增加。",
+        "R2:student_a:9-2": "學生接受共同索引，配合提高。",
+        "R2:student_a:11-3": "學生實際協助查書，投入增加。",
+        "R3:teacher:4-3": "接下有限歸位後，教師實際更想保有安排剩餘課間的自主空間；新增任務可帶來需求提高，不能把可掌握班務直接當自主能力。",
+        "R3:student_a:11-3": "學生本人明說本週不再額外包辦歸位、只做原分工，對教師提供額外人力的意願降低；不以教師單方承諾自動代算學生投入。",
+        "R3:student_a:9-2": "學生接受共同分工，配合提高。",
+        "R4:student_a:9-2": "學生願先等許可，配合提高。",
+        "R4:student_a:11-3": "學生自願做示意，人力投入提高。",
+        "R1:teacher:4-3": "教師從想親自決定排法，轉為願等使用者意見再定，本人對單方自主決定的需求略降；不以測試是否成功當成自主能力增減。",
+        "R2:teacher:4-3": "索引完成後教師面對持續更新會占用課間，明確更想自行安排自己的休息時間；不是因已有可用索引而自主需求下降。",
+        "R4:teacher:4-3": "教師原想自己選一套標籤便定案，看到不同使用意見後願把決定交給共同討論，本人對單方決定的需求降低；尚未取得核准不等於需求必然增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字精簡續作：目標R及相依行動因果語意複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "5a663bbd837a04921ad3537312911fdd992938eb",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "1b1ba9e910b99217dfc32b6f5005237930fc5d0aac130f1e7fc19a9e47269eeb",
+            "checkedAt": "2026-12-02T00:07:12.423Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／≤120字第四段續作：實讀目標R修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
+          },
+          "scope": "第二輪＜140字精簡續作；只改目標R正文，原後果／數值／理由／58庫及例外不變。",
+          "resultIds": [
+            "R1"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "85ca86da5ed1093f89b322373bdbe04315a43c88662585fb5a335612ca960335",
+      "checkedAt": "2026-12-04T16:19:53.900Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c44896f9f98ecd99ce313fd375ae76aa1d90ed80d3bcd0b5bcd3c4f47c83e590",
+        "beforeSha256": "f81a37d27ef0a783e317284085f5bdae3dcf612cf871a5fb01d88ddc785af66a",
+        "beforeEvidenceSha256": "b40d47f5a6d9f275234516a1eed92d138f5a3b99fd3a51f0895071aa58d60549",
+        "afterSha256": "85ca86da5ed1093f89b322373bdbe04315a43c88662585fb5a335612ca960335",
+        "evidenceStateSha256": "a60c893b95d8a6b16c3fa4fb507d123a3b4c79716e5e422d8b8e2e6f0158590c"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "85ca86da5ed1093f89b322373bdbe04315a43c88662585fb5a335612ca960335",
+    "seedAssignmentVersion": 1
+  }
+}

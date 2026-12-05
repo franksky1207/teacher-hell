@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0815",
+  "seedId": "S1252",
+  "codes": [
+    "1-2",
+    "2-3",
+    "4-4",
+    "12-4"
+  ],
+  "batch": "G0793-G0816",
+  "sourcePath": "content/events-v1/G/G0793-G0816/G0815.md",
+  "planningSourcePath": "content/events-v1/G/G0793-G0816/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "2742b3ea3599da8514a7884f156f64158d6cc0817b5065d67ba1ccc6fd4afad3",
+      "checkedAt": "2026-11-27T14:16:49.439Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只以本人已知的宣導及後續事實回覆，不加全班檢討。",
+            "action": "導師已提供限本人可核實職務事實的有限回覆，不承諾全班連坐。",
+            "tradeoff": "場面可能仍不好看"
+          },
+          {
+            "id": 2,
+            "text": "請移到原可用私下工作處談，避免擴散學生資訊。",
+            "action": "導師已提出有限工作轉場邀請，未取得同意或移轉必要處理。",
+            "tradeoff": "對方可能以為你怕丟臉"
+          },
+          {
+            "id": 3,
+            "text": "以正式文字補本人可核實紀錄，交原主管核閱。",
+            "action": "導師已提交限必要知情的有限工作紀錄，不判定他人失職。",
+            "tradeoff": "留下自己需被檢視的紀錄"
+          },
+          {
+            "id": 4,
+            "text": "針對當事學生在原核可時段作個別路線提醒，不擴成全班訓話。",
+            "action": "導師已在本人原職權提供有限個別安全回饋，不取代必要校方接續。",
+            "tradeoff": "其他同學未必同時聽到"
+          },
+          {
+            "id": 5,
+            "text": "請原交通承辦確認可公開的現行接送動線，再用於日常提醒。",
+            "action": "導師已提出限原交通職權的動線資料確認，不取得新路權或核准。",
+            "tradeoff": "等待整理，未必有新方案"
+          },
+          {
+            "id": 6,
+            "text": "本次只完成原必要工作接續，不再辯論彼此用詞。",
+            "action": "導師已停止本人非必要用詞爭辯，維持原事實回覆與安全工作。",
+            "tradeoff": "悶氣會留下"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再被當眾吼，必要事答完就直說「下一次請先叫我出去談」，把這個要求也寫給原主管，不裝沒事。",
+          "action": "導師已在必要回覆後提出限正式主管知情的本人工作互動改善請求，未取得裁定或免除安全責任。",
+          "tradeoff": "往後合作可能變僵，自己也得接受同樣界線"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 572756426
+        },
+        "selectedIds": [
+          6,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 4,
+          "C": 5,
+          "D": "emotional"
+        },
+        "optionsDigest": "3de77c155c8e0f49ec82e211c019e5afb61f0a53ed1220f08852792944751e3f"
+      },
+      "consequenceDirections": {
+        "A": "可把事情做完，不默認所有當眾指責屬實。",
+        "B": "必要一般宣導仍照常，個別提醒不是唯一安全處理。",
+        "C": "可免各說各話，不自行變更校外交通。",
+        "D": "教師提出具體工作互動申訴與未來方式，不拒安全問責、不用火氣反羞辱對方。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "fae7921ea5845b13c74889de519b08254acfd221e2589f304c17e437ac6b3d08",
+      "checkedAt": "2026-12-01T12:38:17.462Z",
+      "resultCausality": {
+        "R1": "完成必要事實與安全接續，停止額外用詞爭辯；生輔人員停止當眾追問。 教師在完成必要回覆後停止額外當眾爭辯，當下疲累程度緩和。",
+        "R2": "完成個別安全回饋，學生表示日後依安全動線上車；不追加集體處罰。 教師實際完成個別提醒並補寫紀錄，當節負荷與疲勞增加。",
+        "R3": "提出正式動線資料確認，尚待承辦回覆；原安全處置與權責不變。 教師追加核實現行交通提醒資料，工作時間與疲勞增加；尚無新核准動線。",
+        "R4": "教師提出正式互動改善請求，尚未裁定；生輔人員表示願意改為適當場合溝通。 教師克制當眾回嗆的衝動，改以正式且具體的工作互動要求表達。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:1-2": "生輔人員停止衝動當眾發難。",
+        "R1:staff_a:12-4": "生輔人員不再追加公開問責要求，原正式查核仍在。",
+        "R2:staff_a:1-2": "生輔人員停止當場衝動擴大問責。",
+        "R2:staff_a:12-4": "生輔人員接受必要個別處理資訊，不再要求全班檢討。",
+        "R3:staff_a:1-2": "生輔人員由衝動催告改為等待權責確認。",
+        "R3:staff_a:12-4": "生輔人員停止要求導師立即張貼未核實動線圖。",
+        "R4:staff_a:1-2": "生輔人員承認當時衝動問話不妥。",
+        "R4:staff_a:12-4": "生輔人員表示往後不再用當眾質問作為主要問責方式。",
+        "R1:teacher:2-3": "教師停止額外口角，不再耗費力氣反覆辯解，當下疲勞減輕。",
+        "R2:teacher:2-3": "教師在繁忙時段親自完成個別安全回饋及後續紀錄，疲勞增加。",
+        "R3:teacher:2-3": "教師額外整理可公開交通資料與原安全提醒，疲勞增加。",
+        "R4:teacher:1-2": "教師忍住當眾反嗆的衝動，改採明確但不衝動的正式溝通，衝動傾向減少。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B34 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3266dadf3f08693eb78a0085cad3f94423d375206a56a9b861a27f8c25a2d96a",
+      "checkedAt": "2026-12-04T16:19:52.655Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c3b91d342129d27472055d45e7875af1a1369e11900319a18d770b51f867b8a6",
+        "beforeSha256": "39ca3ebaafea22af380e61c43a62102b6ceb32d85869eed0ef08b1cd84e28c01",
+        "beforeEvidenceSha256": "19696f173cc09f5c65d27d53e8f381dcb1bfef74285826b4e8554fdc7644cd5e",
+        "afterSha256": "3266dadf3f08693eb78a0085cad3f94423d375206a56a9b861a27f8c25a2d96a",
+        "evidenceStateSha256": "3282896e4b7007d6a278b0a93126280783b60381ee9545b183a6c417feb4036d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3266dadf3f08693eb78a0085cad3f94423d375206a56a9b861a27f8c25a2d96a",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1042",
+  "seedId": "S1605",
+  "codes": [
+    "1-3",
+    "6-3",
+    "7-2",
+    "12-3"
+  ],
+  "batch": "G1033-G1056",
+  "sourcePath": "content/events-v1/G/G1033-G1056/G1042.md",
+  "planningSourcePath": "content/events-v1/G/G1033-G1056/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "20184926a61dbdeae9314982aba1178107cc73d37b0942e1036b3575767f9cd5",
+      "checkedAt": "2026-11-27T16:42:35.261Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "把本人課內重複練習改成訂正時間。",
+            "action": "於授課權限內以原練習時段完成重點訂正，不增課外時數。",
+            "tradeoff": "少新練習，需重排。"
+          },
+          {
+            "id": 2,
+            "text": "提供自願的短時段線上提問入口。",
+            "action": "在可負擔工作時段提出自願有限提問安排，不全天待命。",
+            "tradeoff": "教師增加回覆工作。"
+          },
+          {
+            "id": 3,
+            "text": "將本人可調訂正分成兩次，不要求當日全完。",
+            "action": "調整本人非必要當日完成期限，保留學習目標。",
+            "tradeoff": "回饋較慢，需追蹤。"
+          },
+          {
+            "id": 4,
+            "text": "邀學生選一題先說卡點，不加長全班時間。",
+            "action": "提出課內自願錯題說明，不公開個人成績。",
+            "tradeoff": "占原課時，可能沉默。"
+          },
+          {
+            "id": 5,
+            "text": "我不加額外課後方案，先做好課內支持。",
+            "action": "婉拒追加課後補救活動，維持必要教學與正常放學。",
+            "tradeoff": "少可選時段。"
+          },
+          {
+            "id": 6,
+            "text": "向年級提議不同科訂正要求先協調一次。",
+            "action": "提出跨科訂正負荷協調邀請，未改他科要求。",
+            "tradeoff": "需開會，可能無共識。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想準時走，額外具名提出不要把補救成效寫成留校時數的建議。",
+          "action": "向主管提出成效紀錄方式建議，不免除必要教學或紀錄。",
+          "tradeoff": "表達不滿，需提案。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 794464610
+        },
+        "selectedIds": [
+          2,
+          5,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 3,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "88587f51530c7d242f016a7ad50f5264788ee3b9ab07315a152ec62b1a542dd1"
+      },
+      "consequenceDirections": {
+        "A": "家庭可能安心或擔心進度，教師須回應而非讓其選擇有無權益。",
+        "B": "學生可能更從容或拖延，教師承擔後續工作。",
+        "C": "學生可不用，家庭也可能無方便設備；必要支持仍另維持。",
+        "D": "主管可不採用，同事可能覺得被影射；建議不等於校規已改。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "093dd77ece6665a76c287253c4540864850ba03fd299cbdcf03a12c7007a871a",
+      "checkedAt": "2026-12-02T06:56:48.859Z",
+      "resultCausality": {
+        "R1": "維持正常準時放學且不加開課後補救，將錯題拉回課內消化；家長對接送時間安心但仍微憂進度，教師須重整明日課內講解順序。",
+        "R2": "將非必要當日訂正拆成兩次期限；家長與鄰居安心離校，但隔日部分學生僅完成一半，教師增加分批催收與追蹤工作。",
+        "R3": "在限定時段提供自願線上提問窗口且準時關閉；家長認可彈性但部分家庭設備與作息難配合，僅少數學生使用，多數錯題仍留待隔日課內處理。",
+        "R4": "教師具名向主管建議調整補救成效紀錄方式，主管僅列為評估尚未採納，同事略有戒心；教師準時放學並保留待批考卷。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          1,
+          -1,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:7-2": "確認五點準時放學不留校，趕赴幼兒園接送的時間壓力獲得緩解。",
+        "R1:parent_a:12-3": "取得正常放學承諾後，不再繼續要求介入課後留置時間決定。",
+        "R1:teacher:1-3": "體諒雙邊接送家庭的傍晚時間死線，不把訂正拉長到課後。",
+        "R2:parent_a:6-3": "一出門就主動在走廊向另一位等著的鄰居媽媽低聲轉達新安排。",
+        "R2:parent_a:7-2": "訂正拆成兩天加上準時放學，大幅舒緩當晚接送與趕作業的家務負擔。",
+        "R2:parent_a:12-3": "認可分兩次訂正方案後，暫時退回不再介入班級訂正安排。",
+        "R2:teacher:1-3": "顧及多孩家庭接送困境，主動將非必要當日訂正拆成兩天。",
+        "R3:parent_a:1-3": "聽完線上時段後主動替同路鄰居考量晚飯時間與共用手機的不便。",
+        "R3:parent_a:7-2": "免除五點半留校接送衝突，家庭傍晚時間調度負擔減輕。",
+        "R3:parent_a:12-3": "接受有限線上提問安排後，不再施壓要求改變放學時間。",
+        "R3:teacher:1-3": "顧及學生與家長需求，在晚間撥出有限時段提供訂正提問支援。",
+        "R3:teacher:6-3": "主動在可負擔時段開啟班級線上窗口與學生互動答疑。",
+        "R4:parent_a:1-3": "聽到導師坦言自己也想準時下班，對導師同樣承受的工時壓力產生同理。",
+        "R4:parent_a:7-2": "確認當日準時放學，趕接幼童的時間壓力獲得舒緩。",
+        "R4:parent_a:12-3": "見導師已具名向主管提案，暫時不再向導師施壓介入。",
+        "R4:teacher:1-3": "從自身與家庭雙邊負擔出發，提出不以留校時數計成效的減負建議。",
+        "R4:teacher:6-3": "主動具名在行政會議紀錄旁發聲溝通，爭取調整紀錄方式。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b44_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "33e17f23796ec570a08d288b9c60bcb85d32707cce32f2967d3dc62132c493b5",
+      "checkedAt": "2026-12-04T16:20:00.307Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "8b08630e43fcaa66f6ea6e3ba8bf4c9a38e6bc0d012599fd433ece2b824d2ceb",
+        "beforeSha256": "69b216dd4a7261b532387eb9eebcd7e130859505b8da3a8693f9f3b79899339d",
+        "beforeEvidenceSha256": "e8a911ca3824313b6ebc9f29af29dad8769ccf69ba8e3ecd67481f966df83546",
+        "afterSha256": "33e17f23796ec570a08d288b9c60bcb85d32707cce32f2967d3dc62132c493b5",
+        "evidenceStateSha256": "81656ecf93fd81efb0f44f2f007eaf1d5aa6081a77a56e139b278cd243a33851"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "33e17f23796ec570a08d288b9c60bcb85d32707cce32f2967d3dc62132c493b5",
+    "seedAssignmentVersion": 1
+  }
+}

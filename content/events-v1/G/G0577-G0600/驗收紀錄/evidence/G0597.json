@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0597",
+  "seedId": "S0911",
+  "codes": [
+    "2-4",
+    "3-4",
+    "5-1",
+    "11-4"
+  ],
+  "batch": "G0577-G0600",
+  "sourcePath": "content/events-v1/G/G0577-G0600/G0597.md",
+  "planningSourcePath": "content/events-v1/G/G0577-G0600/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5461b6e947c32a2aa524cae80ba26c59adc6971452fd6adeaa243fcb46f4d401",
+      "checkedAt": "2026-11-27T08:46:53.305Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "按他新做法收下，保持無框放自己的私人畫夾。",
+            "action": "導師已在作者明確同意下私人受贈並以無框畫夾保管，不轉贈或列入校產。",
+            "tradeoff": "得自行保管，也少了掛牆效果"
+          },
+          {
+            "id": 2,
+            "text": "婉拒收畫，讓他自己帶回。",
+            "action": "導師已婉拒本次受贈，未要求另送或交公共收藏。",
+            "tradeoff": "朋友可能失落"
+          },
+          {
+            "id": 3,
+            "text": "不收，若他願意，只聊一次怎麼從鬆框改成無框。",
+            "action": "導師已婉拒轉移物權並提出自願技術交流邀請，尚未取得參與同意。",
+            "tradeoff": "心意可能變得像被問技術"
+          },
+          {
+            "id": 4,
+            "text": "問能否只短借，先約好歸還，不當收下禮物。",
+            "action": "導師已提出依校規可行的有限短借邀請，尚未交付或取得同意。",
+            "tradeoff": "有保管與返還責任"
+          },
+          {
+            "id": 5,
+            "text": "如果他願意，另授一張限私人欣賞的照片，原畫仍帶回。",
+            "action": "導師已徵詢限定影像使用權，尚未拍攝或接受素材。",
+            "tradeoff": "少了實物質感，也要確認新用途"
+          },
+          {
+            "id": 6,
+            "text": "提議各拿一件有權交換的私人小作，雙方願意才換。",
+            "action": "導師已提出合規、無職務交換的自有作品交流邀請，尚未成交或要求回禮。",
+            "tradeoff": "要放下自己的作品，也可能被拒"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我就是想掛，先自費買個穩當空框，再問他願不願意按這方式給我。",
+          "action": "導師已自費購買安全適用空框並提出經作者同意才成立的受贈方式，尚未收畫、更動原作或轉移給第三人。",
+          "tradeoff": "可能買了框卻沒收成，錢自己花"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1835349323
+        },
+        "selectedIds": [
+          3,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 4,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "eff55cb0661ba60c1d4c547cb68935f7227b4a5a2c45aa5390c6e244757f9fd6"
+      },
+      "consequenceDirections": {
+        "A": "交換不成不影響原友情，不能成為收禮門檻。",
+        "B": "作者可拒絕新條件，不能以借延成私藏。",
+        "C": "作者可不送，教師不能拿已花錢催同意。",
+        "D": "可看見他的試作，作者也可不想多講。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "7ca07a7808ea1e1984925e17fdc9f45919ec292059f0b24a3eadf4fa003d2258",
+      "checkedAt": "2026-11-30T21:52:07.173Z",
+      "resultCausality": {
+        "R1": "教師提出自有小作合規交換邀請尚未成交；同事仍持有原畫，未形成贈送或交換。",
+        "R2": "教師提出短借，作者本人拒絕本次送借並收畫自留；未交付、未發生借還責任，教師收藏期待未成。",
+        "R3": "教師已自費取得空框、提出受贈方式但未取得同意或原畫。",
+        "R4": "教師婉拒收畫；作者本人撤下本次送畫意願並有限說明鬆框問題，導師據此在自有筆記調整展示構想，未碰原作或約成額外講座。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-1": "同事見教師尊重作品所有權而更相信其會守約",
+        "R1:teacher:3-4": "教師調整由單向收畫為雙方自願交換的方案",
+        "R2:teacher_a:5-1": "同事見教師沒有擅自取得作品而信任增強",
+        "R3:teacher_a:5-1": "同事確認教師尊重作者同意而對其信任提高",
+        "R3:teacher:2-4": "教師因完成自己的收藏準備而產生小幅愉悅",
+        "R4:teacher_a:5-1": "同事因教師尊重作品物權而更信其承諾",
+        "R4:teacher:3-4": "導師本人依作者指出的鬆框滑動問題，將自己原先的展示構想改畫成底板承托，實際依回饋調整方法；未取得或改裝作者原畫",
+        "R1:teacher_a:2-4": "同事因教師提出真正自有作品交換、尊重雙方意願而當場笑得更開心",
+        "R3:teacher_a:2-4": "同事見教師願自費備框珍惜原畫、又不要求立刻送出，當場笑說之後再談",
+        "R2:teacher_a:11-4": "同事本人明確撤下本次送或借的提供意願，實際收畫自留，資源提供度下降；不把拒借的物權決定冒稱已學到新製作方法",
+        "R2:teacher:2-4": "導師原想掛畫而本次連短借也未成，牆面仍空的期待落差使本人愉悅稍減；接受拒絕不自動算學習適應上升",
+        "R4:teacher_a:11-4": "同事本人決定將畫收回自留、不再提出本次送出，提供資源意願下降；講述先前改裝經驗不是當次又學到新方法"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0d3b5567beba8fe5b15dda6deb9a19d458ad0b748106abf49af7ce2156ca5cff",
+      "checkedAt": "2026-12-04T16:19:43.706Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "db31d2c80d1fd19b6942c7fdb457278bc906b47af4acae64a22a18e40ec9c2e9",
+        "beforeSha256": "ce0e0672c1a8b1ff72072373149e54cf725efbd44229280b5d7c78a6acab9a6c",
+        "beforeEvidenceSha256": "40b279b55c92cd6b8c9a97f5eaacf28505ed15320d2637305a8c13081a81c0b0",
+        "afterSha256": "0d3b5567beba8fe5b15dda6deb9a19d458ad0b748106abf49af7ce2156ca5cff",
+        "evidenceStateSha256": "764f6f16edd257fb28db260ff9be70d8fafd81104afede078395423f1fcad9d8"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0d3b5567beba8fe5b15dda6deb9a19d458ad0b748106abf49af7ce2156ca5cff",
+    "seedAssignmentVersion": 1
+  }
+}

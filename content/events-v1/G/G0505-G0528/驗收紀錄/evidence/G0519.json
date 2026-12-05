@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0519",
+  "seedId": "S0756",
+  "codes": [
+    "1-4",
+    "2-1",
+    "4-1",
+    "8-3"
+  ],
+  "batch": "G0505-G0528",
+  "sourcePath": "content/events-v1/G/G0505-G0528/G0519.md",
+  "planningSourcePath": "content/events-v1/G/G0505-G0528/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d4b8633cd666edacfdeeadaadb1b9f55220f2d35b5ada9fc1017695c1bf3276a",
+      "checkedAt": "2026-11-27T07:36:54.786Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請他用自己的話解釋那一題，回饋限於實際理解。",
+            "action": "導師已在原規則內安排限定單題說明，不把說明等同全份獨立成果。",
+            "tradeoff": "不能憑一題補成全份通過"
+          },
+          {
+            "id": 2,
+            "text": "另給一小段差異較大的題目，於正常課內獨立完成。",
+            "action": "導師已在本人可調整範圍提供同目標短題重試，不延長私人留校。",
+            "tradeoff": "多一次作答時間"
+          },
+          {
+            "id": 3,
+            "text": "保留原稿作過程資料，教他標明引用來源。",
+            "action": "導師已依原規定保留必要過程稿並示範來源標示，不將補署名當自動合格。",
+            "tradeoff": "沒有立刻恢復原成果認定"
+          },
+          {
+            "id": 4,
+            "text": "原結果維持，只回覆申疑管道與後續完成方式。",
+            "action": "導師已依核實規則說明本次結果與正常救濟、接續方式，不杜撰處分。",
+            "tradeoff": "學生可能仍生氣"
+          },
+          {
+            "id": 5,
+            "text": "讓他逐項圈出哪些能自己推，哪些只能照抄，再談需要的協助。",
+            "action": "導師已安排可負荷的原稿自辨，不要求公開自白或追加整份反省。",
+            "tradeoff": "要花心力自辨，也可能不願承認"
+          },
+          {
+            "id": 6,
+            "text": "用我自己的短例子示範如何參考後另作，不用他當反面教材。",
+            "action": "導師已使用自有可用示例說明參考與自作差異，不公開該生稿件。",
+            "tradeoff": "教師多備一份"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想總拿標準答案壓人，自己把同題寫成一份帶刪改的草稿。",
+          "action": "導師已獨立完成本人題目草稿並保留自身刪改，僅在可授權教學範圍提供，不追加學生評改責任。",
+          "tradeoff": "花我的時間，也露出卡住處"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2560142552
+        },
+        "selectedIds": [
+          3,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 1,
+          "D": 2
+        },
+        "optionsDigest": "e8eb4e71d8e2154bbf2c5c307380a6ef3e0119b9f5acbe07dc6af31681da6a74"
+      },
+      "consequenceDirections": {
+        "A": "他可學會區分看過與自己完成，仍須另滿足原要求。",
+        "B": "教師可提供真實過程，不等於學生能抄草稿交件。",
+        "C": "他可證明懂的部分，也可能發現還漏條件。",
+        "D": "新表現能提供理解依據，不能倒抹原抄用事實。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b4c2e7446d142f3ad2c777ef61d6a86597e9ab2a869d14d830a831601bafbc41",
+      "checkedAt": "2026-11-30T14:28:59.758Z",
+      "resultCausality": {
+        "R1": "學生自行重做一題並列出原引用部分；教師依原規定保留過程稿、示範來源標示，整份未自動合格。",
+        "R2": "導師自寫帶刪改草稿供合法教學；學生自主圈出不理解處並重寫，原網路補件仍未合格。",
+        "R3": "學生口頭說明一題並指出仍不理解的步驟；導師依實際理解記錄回饋，全份作業未合格。",
+        "R4": "學生於正常課內獨立完成新短題並修正一處條件錯誤；舊作業仍依原規則處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生不再以網路公開作為可直接交件的可靠理由，接受來源須標示的區別",
+        "R1:student_a:4-1": "學生親自挑一題重做並對照來源，對完成真正獨立練習更有動力",
+        "R1:teacher:1-4": "導師守住原獨立作業原則，沒有因補註來源就將全份算通過",
+        "R1:teacher:8-3": "導師示範如何辨識網路答案與學生自主成果，未採信公開即無需核實的說法",
+        "R2:student_a:8-3": "學生看見教師以獨立推理修正答案，不再將網路現成解法當成無須檢驗",
+        "R2:student_a:4-1": "學生主動重寫原本不理解的步驟，完成自主學習嘗試",
+        "R2:teacher:4-1": "導師自願獨立示範保留刪改的推理過程，提升自身教學改進動機",
+        "R2:teacher:8-3": "導師透過自寫草稿檢查同題不同解法，不盲信單一標準答案呈現",
+        "R3:student_a:8-3": "學生親口發現網路步驟無法解釋，不再直接信任複製答案",
+        "R3:student_a:4-1": "學生主動要求將來再嘗試其他題，獨立解題動機增加",
+        "R3:teacher:1-4": "導師堅守不能以單題理解抵整份獨立作業的原則",
+        "R3:teacher:4-1": "導師安排並實際檢查學生單題理由，投入教學改進回饋",
+        "R4:student_a:8-3": "學生停止搜尋網路現成答案，改用自己推理完成新題",
+        "R4:student_a:4-1": "學生在新題主動逐行檢查並修正一處條件，學習成就動機增加",
+        "R4:teacher:1-4": "導師維持新題與舊作業分開處理，不以一次補做洗去原規定",
+        "R4:teacher:4-1": "導師實際安排及核對新的獨立解題練習，投入教學修復"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B22 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f34e62aeb26d787c3baa7f7ea0fb38eb24459ff75fa92e0045905e464a61d383",
+      "checkedAt": "2026-12-04T16:19:41.418Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "18cb713eb0988e54228a7f5322d663a5e156ff36dcc856c0a3da6ad7cdeb7808",
+        "beforeSha256": "d3cbac70a01b9f1057cd4b78bfc74e2abb486f30bef5db8015842452d495362e",
+        "beforeEvidenceSha256": "ad24a17818432065c2b75c95abc3925e5a07b0dc829c2a934015f8f6b562c17e",
+        "afterSha256": "f34e62aeb26d787c3baa7f7ea0fb38eb24459ff75fa92e0045905e464a61d383",
+        "evidenceStateSha256": "be735115b9ea9cc637e0cad70da5bd4c704a3cb5be038997b54fb27f79e9ca90"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f34e62aeb26d787c3baa7f7ea0fb38eb24459ff75fa92e0045905e464a61d383",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1118",
+  "seedId": "S1719",
+  "codes": [
+    "1-3",
+    "3-2",
+    "7-4",
+    "11-1"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1118.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "da7cd81e2556c259d99adf64702639be0dcc386fd153af4e1673527ff92019de",
+      "checkedAt": "2026-11-27T17:26:48.398Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "限定再陪十分鐘，只走官方頁面，完成不了就停。",
+            "action": "提出有限私人操作協助，不保證掛號成功或接管帳戶。",
+            "tradeoff": "繼續壓縮休息。"
+          },
+          {
+            "id": 2,
+            "text": "提供官方電話與臨櫃資訊，今晚不再操作。",
+            "action": "給可核實正式醫院掛號入口，結束本人額外線上協助。",
+            "tradeoff": "鄰居可能失望。"
+          },
+          {
+            "id": 3,
+            "text": "問他是否有願意聯絡的熟人，可自行請對方幫忙。",
+            "action": "提出成人自願另找協助的選擇，不假定有親屬或代傳帳密。",
+            "tradeoff": "可能沒有人。"
+          },
+          {
+            "id": 4,
+            "text": "在他同意下寫一張不含帳密的操作步驟。",
+            "action": "製作私人原創操作提示，敏感資料不記錄。",
+            "tradeoff": "花時間，頁面可能變。"
+          },
+          {
+            "id": 5,
+            "text": "我願從醫院公開資料整理一張大字交通與服務位置圖，明天由他自己決定怎麼去。",
+            "action": "自願依可核實官方資料製作位置資訊，不安排交通、不預約服務或保證掛號，無資料則明說。",
+            "tradeoff": "花私人時間，可能用不上。"
+          },
+          {
+            "id": 6,
+            "text": "我先上樓吃飯，若今晚還有餘力再由他決定要不要問一次。",
+            "action": "結束當下非必要協助，不承諾晚間一定回來。",
+            "tradeoff": "可能內疚，也可能被等候。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他一直道歉我反而不想再教，願意問他要不要先坐著陪我把便當吃完，手機放下，今天別再比誰比較能撐。",
+          "action": "提出成人自願短暫相伴邀請，暫停操作但不宣稱掛號完成，不耽誤急迫求醫。",
+          "tradeoff": "便當冷了，自己又晚些休息。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 200706911
+        },
+        "selectedIds": [
+          3,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 6,
+          "C": 3,
+          "D": 5
+        },
+        "optionsDigest": "1f13a9f19dc8c1116fba7ed46fe4628e5c390d79251dc0d37a5e1d6eb4a41a3f"
+      },
+      "consequenceDirections": {
+        "A": "鄰居可拒絕，陪伴不能替代掛號與醫療服務。",
+        "B": "須明說不保證續幫，不能讓他以為事情已辦妥。",
+        "C": "無人可幫不等可讓教師無限接手。",
+        "D": "路線資訊可變動，不能用圖替代必要查詢或急迫醫療。"
+      },
+      "semanticReviewed": true,
+      "selectionRevisionHistory": [
+        {
+          "reason": "原普通5建議臨櫃近普通2提供電話臨櫃資訊，改為教師另做具體位置圖。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "限定再陪十分鐘，只走官方頁面，完成不了就停。",
+                "action": "提出有限私人操作協助，不保證掛號成功或接管帳戶。",
+                "tradeoff": "繼續壓縮休息。"
+              },
+              {
+                "id": 2,
+                "text": "提供官方電話與臨櫃資訊，今晚不再操作。",
+                "action": "給可核實正式醫院掛號入口，結束本人額外線上協助。",
+                "tradeoff": "鄰居可能失望。"
+              },
+              {
+                "id": 3,
+                "text": "問他是否有願意聯絡的熟人，可自行請對方幫忙。",
+                "action": "提出成人自願另找協助的選擇，不假定有親屬或代傳帳密。",
+                "tradeoff": "可能沒有人。"
+              },
+              {
+                "id": 4,
+                "text": "在他同意下寫一張不含帳密的操作步驟。",
+                "action": "製作私人原創操作提示，敏感資料不記錄。",
+                "tradeoff": "花時間，頁面可能變。"
+              },
+              {
+                "id": 5,
+                "text": "邀他明日另到醫院正式服務台詢問。",
+                "action": "建議循官方協助，自主決定，未預約櫃台或安排交通。",
+                "tradeoff": "可能多跑一趟。"
+              },
+              {
+                "id": 6,
+                "text": "我先上樓吃飯，若今晚還有餘力再由他決定要不要問一次。",
+                "action": "結束當下非必要協助，不承諾晚間一定回來。",
+                "tradeoff": "可能內疚，也可能被等候。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "他一直道歉我反而不想再教，願意問他要不要先坐著陪我把便當吃完，手機放下，今天別再比誰比較能撐。",
+              "action": "提出成人自願短暫相伴邀請，暫停操作但不宣稱掛號完成，不耽誤急迫求醫。",
+              "tradeoff": "便當冷了，自己又晚些休息。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3343629153
+            },
+            "selectedIds": [
+              2,
+              5,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 1,
+              "C": 5,
+              "D": 2
+            },
+            "optionsDigest": "fc2ac61008ebfbf5f3d9d4e62a821444ecc23299b8936147a9e19f8a283188f7"
+          },
+          "previousConsequenceDirections": {
+            "A": "鄰居可拒絕，陪伴不能替代掛號與醫療服務。",
+            "B": "可能仍失敗，到時須依約停下而非冒稱已掛好。",
+            "C": "不能保證明天一定掛得上，急迫症狀另求醫。",
+            "D": "電話可已下班，資訊不代表掛號完成。"
+          }
+        }
+      ],
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d4d6f6e5c4a61c7c3185fbe2966d4c931ac6f2759caf62c7ba125468b03b94ed",
+      "checkedAt": "2026-12-02T11:01:51.490Z",
+      "resultCausality": {
+        "R1": "完成自願短暫陪伴與明確掛號狀態說明；未完成掛號，鄰居自行決定向醫療窗口確認。",
+        "R2": "教師結束當下非必要協助並提供公開聯繫資訊；未承諾回訪或代辦掛號。",
+        "R3": "教師提出自願求助選項並確認公開服務資訊；未替鄰居聯絡親友、傳帳密或完成掛號。",
+        "R4": "教師完成依公開資料核實的大字位置圖；未掛號、安排交通或保證看診。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師在原先已耗四十分鐘之外又花額外時間陪伴，私人任務負荷小幅增加。",
+        "R1:teacher:1-3": "教師改從鄰居真正擔心跑錯診間的感受出發，當次同理行動增進。",
+        "R2:teacher:3-2": "教師判斷自身已疲累且帳號操作超出合宜協助範圍，決定先恢復休息，判斷更清楚。",
+        "R3:teacher:3-2": "教師區分可公開求助入口與不得代持個人帳密的界線，增進本人判斷。",
+        "R3:teacher:1-3": "教師顧及鄰居怕打擾親友的心情而提供不強迫的選擇，當次同理增加。",
+        "R4:teacher:11-1": "教師在已疲勞的夜晚額外核對院區資料並製圖，本人任務負荷增加。",
+        "R4:teacher:3-2": "教師發現舊院區資訊後改以正式更新公告核實，增進本人資料判斷。",
+        "R2:teacher:1-3": "教師在合理結束私人協助前仍確認鄰居可自行使用的正式醫院聯繫入口，增進本人具界線的同理行動。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c8f08cdf5e9a495c5719a7be75060bc41e0f8830432e186c68fe546600233c39",
+      "checkedAt": "2026-12-04T16:20:04.902Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d40d549c2b0bfc974dbbd8aa0d93ab0c25759c821e24c422966bc31581de8eb9",
+        "beforeSha256": "d4b9f297285b877ba4df7de54f401b6b065d3b7fcef1e429e7a7c479973360f2",
+        "beforeEvidenceSha256": "d069f027baa35086cbb28e7ffefa4cc858d424413413274cb484a200b62645e7",
+        "afterSha256": "c8f08cdf5e9a495c5719a7be75060bc41e0f8830432e186c68fe546600233c39",
+        "evidenceStateSha256": "6b47b402ebffd383f0666b3623753d4761b35f1ea0d0f361089583a89d4ae0e4"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c8f08cdf5e9a495c5719a7be75060bc41e0f8830432e186c68fe546600233c39",
+    "seedAssignmentVersion": 1
+  }
+}

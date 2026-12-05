@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0134",
+  "seedId": "S0213",
+  "codes": [
+    "2-3",
+    "3-3",
+    "6-3",
+    "10-1"
+  ],
+  "batch": "G0121-G0144",
+  "sourcePath": "content/events-v1/G/G0121-G0144/G0134.md",
+  "planningSourcePath": "content/events-v1/G/G0121-G0144/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "7d0def30c5ce85f894e9757786111bd14929fd79a9f5d1d6a362c0f9bab00f2b",
+      "checkedAt": "2026-11-27T03:57:12.284Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只合併能共同討論的部分，另留必要獨談。",
+            "action": "導師已只合併能共同討論的部分，另留必要獨談。",
+            "tradeoff": "省重複；要重通知順序。"
+          },
+          {
+            "id": 2,
+            "text": "兩場都留，各刪掉同樣的介紹時間。",
+            "action": "導師已兩場都留，各刪掉同樣的介紹時間。",
+            "tradeoff": "動得較少；仍要兩次出席。"
+          },
+          {
+            "id": 3,
+            "text": "徵得主責同意，取消其中重複的一場公開交流。",
+            "action": "導師已徵得主責同意，取消其中重複的一場公開交流。",
+            "tradeoff": "省一場；部分內容得另供。"
+          },
+          {
+            "id": 4,
+            "text": "依知情範圍分段出席，非相關人不用全程等。",
+            "action": "導師已依知情範圍分段出席，非相關人不用全程等。",
+            "tradeoff": "減少空等；進出管理費工。"
+          },
+          {
+            "id": 5,
+            "text": "把非敏感重複材料先寄，現場只問問題。",
+            "action": "導師已把非敏感重複材料先寄，現場只問問題。",
+            "tradeoff": "可壓短；事前閱讀增負擔。"
+          },
+          {
+            "id": 6,
+            "text": "請同事重新確認每場非得當面談的事項，再定長度。",
+            "action": "導師已請同事重新確認每場非得當面談的事項，再定長度。",
+            "tradeoff": "目的較清楚；決定較晚。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "累得不想再坐兩場，先申請退出自己不必參加的公開段落。",
+          "action": "導師已向主責提出免參加本人非必要公開段落的申請，未缺席必要獨談或自行取消會議。",
+          "tradeoff": "保住本人時間；同事可能覺得沒一起扛。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3691149213
+        },
+        "selectedIds": [
+          3,
+          2,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 6,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "c2fd3bb9d146ab9fc711c6468a6a88a439806b05926e02a987cd205bfaa2d574"
+      },
+      "consequenceDirections": {
+        "A": "參與者少一次往返，可能擔心漏訊；教師需補書面資訊。",
+        "B": "可刪不必要報告，主責可能仍堅持；今天需臨時通知。",
+        "C": "大家知道只談新增重點，同事可能嫌省不多；必要獨談保住。",
+        "D": "主責可同意或拒絕，必要出席仍得履行；不是替其他教師一併請假。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "af3f127a953e01e372177c0848263099331a7d9cacc7580c23dc7893afc05718",
+      "checkedAt": "2026-11-29T11:07:40.513Z",
+      "resultCausality": {
+        "R1": "經主責核准取消重複公開場次，資料另行提供，必要獨談保留。",
+        "R2": "同事完成會議必要性初步分類，尚未獲主責核定縮短或合併。",
+        "R3": "兩場各刪重複介紹但均照常舉行，保密獨談未變，兩次出席仍需。",
+        "R4": "免出席申請已送主責待查，原會議與必要獨談未取消，同事知道安排。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:3-3": "同事實際重排通知與資料分送流程，完成具體安排。",
+        "R1:staff_a:10-1": "同事配合並支持保留獨談、刪除重複公開場次的決定。",
+        "R2:staff_a:3-3": "同事親自檢視議程、辨識可先讀及必須獨談項目，具體改善規劃。",
+        "R3:staff_a:3-3": "教務同事實際協調主持人、調整議程並完成兩場通知銜接；正文散場仍揉肩、希望少跑，未顯示疲勞已緩解，不另扣2-3。",
+        "R4:staff_a:10-1": "同事聽過職責區分後收下申請，並說自己也想申請，對導師申請免出席非必要段落的立場表達支持；先問誰回答問題不等於反對。",
+        "R1:teacher:3-3": "導師協調主責取消重複公開場次並協助核對共用資料，避免外洩必要獨談內容。",
+        "R2:staff_a:2-3": "同事佔用原本休息時間核對議程並向等候教師解釋，疲勞感增加。",
+        "R2:teacher:2-3": "導師利用原本可休息的時段協助整理會議分類，疲勞度上升。",
+        "R3:staff_a:2-3": "同事奔波核對兩場議程與人員，散場時揉肩喊累，疲勞度增加。",
+        "R3:teacher:3-3": "導師推動刪減重複介紹環節，確保兩場會議準時進行並維持保密安排。",
+        "R4:staff_a:3-3": "同事照程序將免出席申請附於議程旁並核對分工，落實行政執行。",
+        "R4:teacher:3-3": "導師循正式程序申請免出席非必要公開段落並釐清職責歸屬，處事有條理。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b9803f9a6c792c3eeb00a34a156007a74319a7f7f2402c24f16af66eb975fe45",
+      "checkedAt": "2026-12-04T16:19:27.457Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e98e5cf134e99a0fbaf6c800326b5a4215fece54503f72c3ea42e273b5a7faae",
+        "beforeSha256": "ed7916681ff417d7fa6174951316a45dbf2be577e7edd63fb2ca003146830ec9",
+        "beforeEvidenceSha256": "323330c551f2389e43a8c115e132ca3e7b86137aaef60778438c2e8e3523d8dd",
+        "afterSha256": "b9803f9a6c792c3eeb00a34a156007a74319a7f7f2402c24f16af66eb975fe45",
+        "evidenceStateSha256": "19878ed7a7827769aef19eaac43430367f0cc6acf0c9c1ec9e23e3bfdc3294f5"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b9803f9a6c792c3eeb00a34a156007a74319a7f7f2402c24f16af66eb975fe45",
+    "seedAssignmentVersion": 1
+  }
+}

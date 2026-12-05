@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0069",
+  "seedId": "S0111",
+  "codes": [
+    "1-1",
+    "2-2",
+    "5-1",
+    "8-1"
+  ],
+  "batch": "G0049-G0072",
+  "sourcePath": "content/events-v1/G/G0049-G0072/G0069.md",
+  "planningSourcePath": "content/events-v1/G/G0049-G0072/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "90feeb86d6570b6e664ccd454766bbc28d11dca48d725ada8020efc41d0cb868",
+      "checkedAt": "2026-11-27T03:26:38.689Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "接受撤回，改記不用公開內容也能確認完成的方式。",
+            "action": "導師已接受撤回，記錄不需公開內容的完成方式。",
+            "tradeoff": "尊重決定但展示少一份。"
+          },
+          {
+            "id": 2,
+            "text": "告訴他可以私下遞送，由他決定要不要送。",
+            "action": "導師已提供私人遞送選項，由本人決定是否使用。",
+            "tradeoff": "保留感謝但仍可能有期待。"
+          },
+          {
+            "id": 3,
+            "text": "改成願意的人再加上展示，不保留空格點名。",
+            "action": "導師已將展示改為自願追加，不再標空格。",
+            "tradeoff": "降低辨識但版面需改。"
+          },
+          {
+            "id": 4,
+            "text": "私下向任課老師說明未交不代表沒參加，不講作者細節。",
+            "action": "導師已私下向任課說明未交不等於沒參與，不提作者細節。",
+            "tradeoff": "修正誤認但資訊有限。"
+          },
+          {
+            "id": 5,
+            "text": "原信讓他留著，只分享他自己願意公開的一句。",
+            "action": "導師已允許本人留存，只分享一段願意公開的句子。",
+            "tradeoff": "保留部分聲音但需範圍確認。"
+          },
+          {
+            "id": 6,
+            "text": "不再集中展示，改讓大家各自選表達感謝的方法。",
+            "action": "導師已停止集中展示，改開個別可選感謝方式。",
+            "tradeoff": "自主較多但共同呈現落空。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "忍住偷看的好奇，把完整的信封親手還給他。",
+          "action": "導師已把想偷看內容的好奇收起，親手把信封完整還回去。",
+          "tradeoff": "放棄被感謝的滿足但守承諾。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3871559306
+        },
+        "selectedIds": [
+          2,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 6,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "49232e3c0b61793e119f40ab6e6b83eed7449ef2af6072e90fe3917f9050d119"
+      },
+      "consequenceDirections": {
+        "A": "學生可能安心；整理者需更新認知。",
+        "B": "學生可各選；熱心整理者可能失望。",
+        "C": "學生可能更信任；導師不保證因此不失落。",
+        "D": "學生可不送；不追問內容。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "targetedRevisionNotes": "跨批輕量觀察發現角色列誤把次要提及人物當作持碼主體；依原核准人物與四碼因果定向更正槽位，開場、候選客觀行動及抽選不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:26:38.688Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "61aab34daf506052fee3f62289e95a9f0acae8c2be0e523b94a991f59fe8bb0b",
+      "checkedAt": "2026-12-04T23:26:08.163Z",
+      "resultCausality": {
+        "R1": "學生撤回交信且以不揭露內容的方式確認活動參與，展示少一份；任課教師更新記錄。",
+        "R2": "集中展示取消，改由學生選擇個別表達或不參與；感謝牆未完成，無強制交件。",
+        "R3": "未拆信封完整返還本人，學生保留是否寄出或公開的決定；導師未取得信件內容。",
+        "R4": "提供私人遞送選擇，學生決定暫不寄送並自行保存信件；導師與任課未取得內容。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-1": "學生親見導師遵守不公開作品的約定，對其保護界線的信任增加。",
+        "R2:student_a:2-2": "學生不再因公開展示與導師期待承受交信壓力，對是否參與的焦慮減少。",
+        "R3:student_a:5-1": "學生實際驗證導師沒有藉職權偷看內容，對其尊重保密意願增加信任。",
+        "R4:student_a:5-1": "學生見導師不催寄送、不查內容且保留私人遞送選擇，對其尊重個人界線增加信任。",
+        "R1:student_a:2-2": "學生確認不交信不會被當成沒做或被情緒要求，將信放回書包並私下確認已記錄，焦慮減輕。",
+        "R1:teacher:1-1": "導師主動協調任課老師改以不公開內容方式記錄參與，負起保護學生隱私與自願權的責任。",
+        "R2:student_a:5-1": "學生看到導師明確維護自願原則、不為展示好看而強迫交件，雖未交信仍幫忙收拾空白卡片，信任感提升。",
+        "R2:teacher:1-1": "導師停止集中展示並堅持不能把自願變成必交，承擔起守護活動原則的責任。",
+        "R3:student_a:2-2": "學生確認信封未被拆閱且導師不追問何時給看，放下戒心與擔憂，焦慮下降。",
+        "R3:teacher:1-1": "導師忍住不拆信並完整返還，且依自願規則回覆任課老師而不將「也許」變成承諾，盡到專業責任。",
+        "R4:student_a:2-2": "學生不必再因怕被誤會而急著交出信，安心將信收進日記夾自行保存，焦慮緩解。",
+        "R4:teacher:1-1": "導師誠實回應學生對期待與界線的擔憂並妥善保密，只向任課老師確認已完成自願活動。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "61aab34daf506052fee3f62289e95a9f0acae8c2be0e523b94a991f59fe8bb0b",
+      "checkedAt": "2026-12-04T23:26:08.165Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e0743cdf40303c8047184f5da2a7d3d0a5042dad0ab7f6c1d60f04d8ec8fcc5b",
+        "beforeSha256": "820691a4050a694f8c32934e98f206f078251d8e47f12afa845e79f14a3aa290",
+        "beforeEvidenceSha256": "501cc67cd902fc4927a7e71fb9e1079a46a0fc698ce08e71f9789dea81ef3613",
+        "afterSha256": "9db3391b1f016dfed6cfbbe3673c1dacb52f8053fdcbfbda2c1dd1e6cfe007f7",
+        "evidenceStateSha256": "43aa2ed571a1729fc26efc5ea1e77cadc82415d0b50d6f7954e10845495d3435"
+      },
+      "lastDialoguePolish": {
+        "plan": "5372a92211ec09590ee5853f0efbe25aa3b17ddae241b4122186590e03f36749",
+        "beforeSource": "9db3391b1f016dfed6cfbbe3673c1dacb52f8053fdcbfbda2c1dd1e6cfe007f7",
+        "beforeEvidence": "20cbaf6266f04aa350b0c51c10466125407304ee68a101e58f6d8f05f7950793",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "信可私下送並可晚點決定，不把學生問課本當成已決定送信；不虛構課本名稱。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "61aab34daf506052fee3f62289e95a9f0acae8c2be0e523b94a991f59fe8bb0b",
+    "seedAssignmentVersion": 1
+  }
+}

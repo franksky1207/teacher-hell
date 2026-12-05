@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0083",
+  "seedId": "S0138",
+  "codes": [
+    "1-2",
+    "2-3",
+    "5-2",
+    "8-4"
+  ],
+  "batch": "G0073-G0096",
+  "sourcePath": "content/events-v1/G/G0073-G0096/G0083.md",
+  "planningSourcePath": "content/events-v1/G/G0073-G0096/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "55d699d9a84d92fa97919d5acf28dd27418c8c906631404e2c23e6430608de8f",
+      "checkedAt": "2026-11-28T13:10:06.087Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "陪他等下一班，先說好你能待多久。",
+            "action": "導師已陪等下一班，明說可停留多久。",
+            "tradeoff": "有陪伴但自己延遲。"
+          },
+          {
+            "id": 2,
+            "text": "查好各自適合的路線後分開走。",
+            "action": "導師已協助查兩人各自合適路線後分開。",
+            "tradeoff": "回程明確但陪伴短。"
+          },
+          {
+            "id": 3,
+            "text": "他同意的話，提供校內能詢問工作負擔的聯絡資訊。",
+            "action": "導師已徵得同意提供校內負荷支持資訊。",
+            "tradeoff": "有出口但不即時解家庭事。"
+          },
+          {
+            "id": 4,
+            "text": "問他現在想有人聽，還是先幫忙查車。",
+            "action": "導師已詢問他現在最需要聽話還是查車。",
+            "tradeoff": "支持合用但需他表達。"
+          },
+          {
+            "id": 5,
+            "text": "簡短回應，照原來的私人約定先離開。",
+            "action": "導師已簡短回應後按私人約定離開。",
+            "tradeoff": "守承諾但可能內疚。"
+          },
+          {
+            "id": 6,
+            "text": "問他改天午餐方便的話再約聊一下，今天先各自回去。",
+            "action": "導師已向同事提出改天午間短聊的邀約，待確認空檔後再約，今天先各自返程。",
+            "tradeoff": "保留聯繫但須等確認時段且今日先分開。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "陪他把下錯站的笑話笑完，今天先不忙著替他想改善計畫。",
+          "action": "導師已陪他笑完這次下錯站，今天暫不把每段聊天都變成改善計畫。",
+          "tradeoff": "保留輕鬆但實際負荷未解。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1941144179
+        },
+        "selectedIds": [
+          5,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 3,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "24a7d5ad5ec192ac4fc8ffdfd34f9758fd061859dd8a2b07d6ad23bcde68e330"
+      },
+      "consequenceDirections": {
+        "A": "簡短回應後按私人約定離開，守承諾但可能內疚。",
+        "B": "同事可自選；不擅自轉介。",
+        "C": "同事可能自在；必要健康風險仍須回應。",
+        "D": "同事可選返程；可能仍失落。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:29:59.124Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord6將尚未取得時段同意的日後午餐邀請寫成「已另約」，改為提出邀約待確認空檔，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "陪他等下一班，先說好你能待多久。",
+                "action": "導師已陪等下一班，明說可停留多久。",
+                "tradeoff": "有陪伴但自己延遲。"
+              },
+              {
+                "id": 2,
+                "text": "查好各自適合的路線後分開走。",
+                "action": "導師已協助查兩人各自合適路線後分開。",
+                "tradeoff": "回程明確但陪伴短。"
+              },
+              {
+                "id": 3,
+                "text": "他同意的話，提供校內能詢問工作負擔的聯絡資訊。",
+                "action": "導師已徵得同意提供校內負荷支持資訊。",
+                "tradeoff": "有出口但不即時解家庭事。"
+              },
+              {
+                "id": 4,
+                "text": "問他現在想有人聽，還是先幫忙查車。",
+                "action": "導師已詢問他現在最需要聽話還是查車。",
+                "tradeoff": "支持合用但需他表達。"
+              },
+              {
+                "id": 5,
+                "text": "簡短回應，照原來的私人約定先離開。",
+                "action": "導師已簡短回應後按私人約定離開。",
+                "tradeoff": "守承諾但可能內疚。"
+              },
+              {
+                "id": 6,
+                "text": "另約午餐聊一下，今天先各自回去。",
+                "action": "導師已另約非急的午餐短談，今天先各自返程。",
+                "tradeoff": "保留聯繫但得再排。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "陪他把下錯站的笑話笑完，今天先不忙著替他想改善計畫。",
+              "action": "導師已陪他笑完這次下錯站，今天暫不把每段聊天都變成改善計畫。",
+              "tradeoff": "保留輕鬆但實際負荷未解。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 4282717899
+            },
+            "selectedIds": [
+              2,
+              4,
+              3
+            ],
+            "finalChoiceMap": {
+              "A": 3,
+              "B": 2,
+              "C": "emotional",
+              "D": 4
+            },
+            "optionsDigest": "a9e016e0550635b9606f6243fe64f0004c41bbc1f2aef1ce481cd7fc461f3d08"
+          },
+          "previousConsequenceDirections": {
+            "A": "同事可自選；不擅自轉介。",
+            "B": "同事可選返程；可能仍失落。",
+            "C": "同事可能自在；必要健康風險仍須回應。",
+            "D": "同事可只想聊笑話；不逼求助。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "46c3ec1587ee0ec240be171390e5267f58447e033a999b90b3d0852364672e0d",
+      "checkedAt": "2026-11-29T11:01:52.420Z",
+      "resultCausality": {
+        "R1": "導師按私人約定分開搭車，同事自行續程，雙方日常負荷未因此改變。",
+        "R2": "經同事同意提供校內負荷支持管道，是否提出申請仍由本人決定。",
+        "R3": "兩位教師以互相玩笑度過等車時間，家庭與工作負荷沒有直接解決。",
+        "R4": "分別確認合適回程路線與轉乘方式，當次避免再次誤搭。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-2": "雖未一起等車，仍於各自搭車後互傳訊息確認安全並開玩笑互虧，同事間的日常親近感略增。",
+        "R2:teacher_a:8-4": "同意接收校內負荷支持管道資訊，並於到站後主動回傳收到貼圖保持溝通聯繫。",
+        "R3:teacher_a:5-2": "兩人一起笑完下錯站並自然傾聽家中狀況、未把聊天變輔導紀錄，情感親近明顯提升。",
+        "R4:teacher_a:1-2": "分開確認各自路線與下車站並互相提醒別再看到人跑就跟著衝，衝動行事傾向略降。",
+        "R1:teacher_a:8-4": "同事主動傳訊回覆已順利搭上車，向導師報平安。",
+        "R1:teacher:8-4": "導師於搭車後主動傳訊關心同事是否順利搭上車。",
+        "R2:teacher_a:5-2": "導師先徵詢同意且不私下代報或通報主管，同事存下訊息並傳貼圖致意，互動友善。",
+        "R2:teacher:8-4": "經同事點頭同意後，導師主動寫下並提供校內工作負荷支持窗口與方式。",
+        "R3:teacher_a:8-4": "同事在等車時向導師分享笑話與家人的近況。",
+        "R3:teacher:1-2": "導師克制未立即拿出說教話術，改以輕鬆玩笑陪伴度過等車時間。",
+        "R4:teacher_a:8-4": "同事主動回訊告知這回沒有再坐過站。",
+        "R4:teacher:1-2": "導師先拿手機核對車次轉乘，並表示下次不會再看到人跑就跟著衝。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2384f88e5ca0d0da85c6d36ce3f23bd93c2b4de8a867691da3e121ba6faa2154",
+      "checkedAt": "2026-12-04T16:19:25.482Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "dc7947ae95b124440140ef3c1b5922b13fd9b877d6131142789e4636b1c18ae1",
+        "beforeSha256": "dbc9cd9ee7c1218b2fc32bc86bf1f49807553d64db81083fc957e4372f5cbfd2",
+        "beforeEvidenceSha256": "5707d30d40d4e9118788c4b94591b01906a3695bb9540df9dacda48f072ad600",
+        "afterSha256": "2384f88e5ca0d0da85c6d36ce3f23bd93c2b4de8a867691da3e121ba6faa2154",
+        "evidenceStateSha256": "dd04e8c451a908e02772975e866d0152b7dcc2c85f47b45634ac9f4611baa806"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2384f88e5ca0d0da85c6d36ce3f23bd93c2b4de8a867691da3e121ba6faa2154",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0912",
+  "seedId": "S1404",
+  "codes": [
+    "1-3",
+    "7-4",
+    "11-3",
+    "12-3"
+  ],
+  "batch": "G0889-G0912",
+  "sourcePath": "content/events-v1/G/G0889-G0912/G0912.md",
+  "planningSourcePath": "content/events-v1/G/G0889-G0912/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ee82a5b7ebb14d10e80f1cce1808fd87750841d0d0809c99449bffb228e28c41",
+      "checkedAt": "2026-11-27T15:12:48.842Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "維持原合規自習，提供科任可公開的補教資訊供自願申請。",
+            "action": "導師已維持原合法留校接續並提供既有申請資訊，不改名單或取得輔導。",
+            "tradeoff": "他熱情被擋"
+          },
+          {
+            "id": 2,
+            "text": "向原課務提出有限替代自習申請，待本人與相關方同意。",
+            "action": "導師已提出需原核可及自願的有限留校替代方案，未取得安排或移轉學生。",
+            "tradeoff": "可能不准"
+          },
+          {
+            "id": 3,
+            "text": "請他在原本科可調短段處理一題，不加留校。",
+            "action": "導師已提出限原任課職權的有限課內補教建議，未取得同意或改課。",
+            "tradeoff": "能補的少"
+          },
+          {
+            "id": 4,
+            "text": "查原校內正式補教時段是否有適任資源，不只靠他一人。",
+            "action": "導師已查詢既有合法補教資訊，未取得人力、時段或服務。",
+            "tradeoff": "可能沒有空位"
+          },
+          {
+            "id": 5,
+            "text": "只請科任提供本人有權分享的一題思路文字，不收學生新作業。",
+            "action": "導師已提出有限自願合法解題說明需求，未取得稿件或學習效果。",
+            "tradeoff": "沒即時互動"
+          },
+          {
+            "id": 6,
+            "text": "本次不再額外動員學生，自願選擇仍依原程序開放。",
+            "action": "導師已停止本人非必要留校動員，維持原合法申請與健康安排。",
+            "tradeoff": "同事可能覺得白準備"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被他那句陪著弄懂說動，申請原允許短段自己一起看一題，三個人若不願就不加；不是把孩子送走我就完成了。",
+          "action": "導師已提出需原課務及雙方自願的有限協同觀察支持，未取得核准、參與或教學結果。",
+          "tradeoff": "自己要重排可調時間，也可能幫不上本科細節"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2111734141
+        },
+        "selectedIds": [
+          3,
+          6,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 6,
+          "D": 3
+        },
+        "optionsDigest": "9d2b33fe7d626d0883ff3873f39ab48b666b24464a32e57cfc891ccd7ffe1121"
+      },
+      "consequenceDirections": {
+        "A": "教師提出有限協同在場支持，不越授課資格代教、不用同行取代原必要同意。",
+        "B": "可查支援，不把詢問當名額已到。",
+        "C": "可保不參加權，不停正常支持。",
+        "D": "可回原授課，不把額外陪讀當必要門檻。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a70f6baf7573d2f1eb5cef1f7c55d4f15b0f3d986baf2399ed9134074e443924",
+      "checkedAt": "2026-12-01T22:46:17.467Z",
+      "resultCausality": {
+        "R1": "按校方核准與必要意願完成一次協同短段，科任授課，第三名沿原安排。",
+        "R2": "查得既有合資格資源但尚無名額；科任恢復原留校作息，學生原安排與支持維持。",
+        "R3": "不追加留校動員，一名學生主動循本科途徑取一題，無私改名單；科任維持原生活時間。",
+        "R4": "科任同意並在本科課內補一題，無新增留校、無更改原自習；正常提問管道維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "由實際閱讀停頓理解學生困難，提供觀察而不取代科任或強求未參與者。",
+        "R1:teacher_a:11-3": "核准後本人實際到場完成本科短段教學。",
+        "R1:teacher_a:12-3": "接受第三名原安排並停下預先圈定下次人選的做法。",
+        "R2:teacher:7-4": "辦理實際接續及回覆，錯過導師回家共餐的固定通勤時點。",
+        "R2:teacher_a:7-4": "從擬為三人延長週五晚間回到原有留校及返家用餐的節奏。",
+        "R2:teacher_a:12-3": "接受等待校方合法資源與本人選擇，停止打算先把三人帶離原自習。",
+        "R3:teacher:1-3": "保留可用支持及自主接近機會，實際停止對尚未同意者逐一施壓。",
+        "R3:teacher_a:12-3": "不再堵人或圈定三人，改回應一個人自行提出的練習需求。",
+        "R4:teacher:1-3": "將原想另作的說明放回正常班務時段，讓有需要的學生照樣取得資訊而不用晚留。",
+        "R4:teacher_a:11-3": "本人確實改備並在本科課內完成一題補充，提供直接教學人力。",
+        "R3:teacher_a:11-3": "未另招人留校後，同事仍實際按自願來問的學生需要挑題並提供練習，投入本科支持。",
+        "R4:teacher_a:12-3": "同意把補題放回自己的本科課內，有人想多問時仍未要求讓學生退出原自習或改留本人教室。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex / B38–B40 Stage2 結局篇幅與敘事專項複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "4ccd67fd4a62b0ded3014353f0d3e30eebf7fa563cc78ece2e4d3c9b1ed32358",
+      "checkedAt": "2026-12-04T16:19:55.891Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "2656bbf00d8fd4cb64494a8b026a2bc30cc93cbac02c912e667f94dcf1d33d5e",
+        "beforeSha256": "a246bcffc84ffdc9e0080e42fdfe83a16c4eeadcf992cef5304d3fb656aa1d05",
+        "beforeEvidenceSha256": "43334513690bb8d88b22b249d264591677b1f91081c218a36a7b882996ebbc26",
+        "afterSha256": "4ccd67fd4a62b0ded3014353f0d3e30eebf7fa563cc78ece2e4d3c9b1ed32358",
+        "evidenceStateSha256": "f0b4da5d1ed6dcce485062df8b8b991d8f58f22ef38f013808ac2a25f7092cb2"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "4ccd67fd4a62b0ded3014353f0d3e30eebf7fa563cc78ece2e4d3c9b1ed32358",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0068",
+  "seedId": "S0110",
+  "codes": [
+    "1-4",
+    "6-1",
+    "8-2",
+    "9-4"
+  ],
+  "batch": "G0049-G0072",
+  "sourcePath": "content/events-v1/G/G0049-G0072/G0068.md",
+  "planningSourcePath": "content/events-v1/G/G0049-G0072/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6b7c5075c5f30f7bddb5abeaedc0f0e4bd50d8faa5c3f11d75ee93c792ce0f25",
+      "checkedAt": "2026-11-27T03:26:38.687Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請他明確收回剛才讓人跟著做的示範。",
+            "action": "導師已請本人明確收回剛才可跟做的示範。",
+            "tradeoff": "影響可被修正但本人難堪。"
+          },
+          {
+            "id": 2,
+            "text": "私下談剛才踩空，以及後面跟做的人會怎麼跌。",
+            "action": "導師已私下談踩空與後方跟隨的實際風險。",
+            "tradeoff": "少公開對立但需另約。"
+          },
+          {
+            "id": 3,
+            "text": "請另一位自願同學照你的指示協助重排。",
+            "action": "導師已由另一位自願同學協助依指示重排。",
+            "tradeoff": "分散帶頭壓力但要交接。"
+          },
+          {
+            "id": 4,
+            "text": "由你帶著隊伍走完安全的路段。",
+            "action": "導師已由你帶隊走完安全路段。",
+            "tradeoff": "直接可行但需放下其他工作。"
+          },
+          {
+            "id": 5,
+            "text": "把查清的事實報給原安全窗口，不加猜測的評語。",
+            "action": "導師已將事實回報既有安全窗口，不加未查證評語。",
+            "tradeoff": "留下風險資訊但可能引不滿。"
+          },
+          {
+            "id": 6,
+            "text": "在班內用路線圖說明距離，不點人重演。",
+            "action": "導師已在班內用路線圖說明距離，不點名重演。",
+            "tradeoff": "可教通則但較費時。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "說自己剛才也嚇到了，帶他在安全平台站穩再走。",
+          "action": "導師已直說剛才你也嚇到了，先帶他在安全平台站穩再走。",
+          "tradeoff": "不逞冷靜但耽擱片刻。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2583825261
+        },
+        "selectedIds": [
+          2,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 6,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "1f6f821ed5be23ec4f8535b8f5c25e2b803b790c254dee79e6be9bf8ae2c71ae"
+      },
+      "consequenceDirections": {
+        "A": "同學有示範；不能靠威嚇維持。",
+        "B": "同學理解風險；個人責任仍另談。",
+        "C": "本人可能承認害怕；隊伍仍先安全移動。",
+        "D": "本人可能放下面子；仍須完成安全交接。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:26:38.687Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "e0c3f33d9bf22246900af9d2ba0c45b61aa7a731f9cfe1bc605077ae6df3a026",
+      "checkedAt": "2026-11-29T10:59:12.160Z",
+      "resultCausality": {
+        "R1": "導師實際帶隊完成安全通行，學生停止跨階領跑；導師其他工作須協調接續。",
+        "R2": "全班用路線圖理解距離風險並維持禁止重演，學生個別責任另談；占用部分班務時間。",
+        "R3": "學生在安全完成通行後私下說明險況與自身恐懼，導師提醒跟做風險；未要求公開重演。",
+        "R4": "導師陪學生於安全處穩定後繼續通行，學生私下承認踩空恐懼；隊伍安全責任仍完成交接。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-1": "學生停止用跨階領隊示範帶動同儕，降低他人模仿其危險走法的影響。",
+        "R2:student_a:9-4": "學生結合現場跟隊經驗辨識視線死角與安全距離，提出重新核對路線。",
+        "R3:student_a:8-2": "學生在私談中認出自己踩空與後人跟做的風險，不再堅持導師停隊判斷多餘。",
+        "R4:student_a:6-1": "學生在安全平台穩定後停止領頭跨階，其他人不再繼續跟著他的冒險動作。",
+        "R1:student_a:9-4": "學生聽從提醒把注意力放回階梯、不再逞強跨階，走到安全位置後也主動確認下一段安全速度。",
+        "R1:teacher:9-4": "導師親自接手帶隊沿安全路段通行並即時提醒學生注意階梯安全。",
+        "R2:student_a:8-2": "學生聽完導師對路線風險與安全規範的說明後，散會主動留下表示願意再看一次那段路，接受導師專業處理。",
+        "R2:teacher:9-4": "導師用路線圖向全班講解距離與轉角視線風險，並禁止重演危險動作。",
+        "R3:student_a:9-4": "學生承認踩空瞬間的恐懼並理解後方同學看不到風險，回班時照正常速度行走不再領跑。",
+        "R3:teacher:1-4": "導師不在全班前公開羞辱認錯，私下釐清風險並明確要求不可用危險領跑證明能力，展現原則性。",
+        "R4:student_a:9-4": "學生將手移到扶手上、私下坦承差點踩空，且回班後不再帶頭跨階，提升安全意識。",
+        "R4:teacher:9-4": "導師先陪學生在安全平台平復、確認隊伍有人照應再移動，並指出害怕不能用危險動作掩飾。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "4f6777783817d3ea79629cc337918737388e0140472e2cd91747fdef8ba916e1",
+      "checkedAt": "2026-12-04T16:19:24.713Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1869c5961fbec857c4ad09f91a5f5486b8f72db53484c55e2941b0b493fc71cc",
+        "beforeSha256": "d2f857629988b66c380620e3755f17f9a7d8e32de5bbca36333f03ffecd233f0",
+        "beforeEvidenceSha256": "8d233c672810a7600b1662e75284ab7d17645befd2f5c19b5de1782a324f587f",
+        "afterSha256": "4f6777783817d3ea79629cc337918737388e0140472e2cd91747fdef8ba916e1",
+        "evidenceStateSha256": "34d4b52cd009a6caed6e419e5af1ceb46fd523d4c56b79e067db3745fd10fa8e"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "4f6777783817d3ea79629cc337918737388e0140472e2cd91747fdef8ba916e1",
+    "seedAssignmentVersion": 1
+  }
+}

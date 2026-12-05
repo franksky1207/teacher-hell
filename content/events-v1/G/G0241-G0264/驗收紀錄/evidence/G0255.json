@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0255",
+  "seedId": "S0374",
+  "codes": [
+    "6-2",
+    "8-1",
+    "9-2",
+    "11-2"
+  ],
+  "batch": "G0241-G0264",
+  "sourcePath": "content/events-v1/G/G0241-G0264/G0255.md",
+  "planningSourcePath": "content/events-v1/G/G0241-G0264/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "c0248f7750a5f45ef158b9264c1004dce79d333059187fdc7f38563c2959527b",
+      "checkedAt": "2026-11-27T04:57:56.082Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "亮出印錯的地方，這題作廢，不另補勝負",
+            "action": "導師已亮出印錯的地方，這題作廢，不另補勝負",
+            "tradeoff": "大家白忙一輪，同事可能很不甘心"
+          },
+          {
+            "id": 2,
+            "text": "換一張難度相近的正確卡，只給原約的一個提示",
+            "action": "導師已換一張難度相近的正確卡，只給原約的一個提示",
+            "tradeoff": "仍要確認新卡，短空檔可能不夠猜完"
+          },
+          {
+            "id": 3,
+            "text": "把剩餘時間用來查清分類，不再進行搶答",
+            "action": "導師已把剩餘時間用來查清分類，不再進行搶答",
+            "tradeoff": "失去遊戲刺激，還可能查到時間結束"
+          },
+          {
+            "id": 4,
+            "text": "請參加者各自選是否繼續無勝負討論，不把午休全留住",
+            "action": "導師已請參加者各自選是否繼續無勝負討論，不把午休全留住",
+            "tradeoff": "人可能立刻散掉，教師要接受沒有熱鬧收尾"
+          },
+          {
+            "id": 5,
+            "text": "保留錯卡作待核對資料，改天有共同空檔再談，不占現在剩餘休息",
+            "action": "導師已保留錯卡作待核對資料，改天有共同空檔再談，不占現在剩餘休息",
+            "tradeoff": "要記得後續回覆，不能只藏起來"
+          },
+          {
+            "id": 6,
+            "text": "請同事指出提示在哪一步把人帶錯，供你修正自己的出題方式",
+            "action": "導師已請同事指出提示在哪一步把人帶錯，供你修正自己的出題方式",
+            "tradeoff": "要面對方法也有限制，不能把卡錯全算玩家錯"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你很不服一張印錯卡毀了出題人的面子，請他反過來口頭考你一題，換你只聽一個提示",
+          "action": "導師已邀同事自願在剩餘私人空檔口頭出題，由本人依單提示猜答，不賭金錢、不延誤勤務，原錯題另作廢",
+          "tradeoff": "你可能立刻猜錯，也得在休息結束前停"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 525210506
+        },
+        "selectedIds": [
+          3,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 4,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "90079b2462d7b1e3b5be03f3f8f303b3f291926e4fe7219109a8ef1f6283d9b8"
+      },
+      "consequenceDirections": {
+        "A": "同事能知道自己卡住並非全因不會猜，但查證也可能暫時沒有結論。",
+        "B": "有人保住休息，有人仍能談題目，但共同一局就此結束。",
+        "C": "同事從被帶著猜改成出題，你得承擔在熟人面前丟臉的風險，不再偷偷補勝負。",
+        "D": "今天能準時停下，同事卻可能覺得最接近解開的一刻被切斷。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "7dc868946cc2bb5937bc1ed60706ce604eb8fe1cf875cc34edb5acbfe5430cba",
+      "checkedAt": "2026-11-30T02:08:31.740Z",
+      "resultCausality": {
+        "R1": "錯卡已標示待核，午休競猜停止，原局未判勝負。",
+        "R2": "無勝負討論由自願者續談，離開者保留休息，原局停止。",
+        "R3": "兩人完成私人無賭注口頭猜題，原錯卡及勝負未追認。",
+        "R4": "錯卡留待核實且本次停止，不占用其餘午休或工作時段。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "導師用剩餘午休時間實際核查題卡",
+        "R1:teacher_a:8-1": "同事認可導師依資料核對而不硬判輸贏的專業處理",
+        "R1:teacher_a:9-2": "同事配合停止競猜並標示錯卡",
+        "R2:teacher:11-2": "導師停止集體搶答而保留自己部分午休",
+        "R2:teacher_a:9-2": "同事接受自行選擇退出的安排",
+        "R2:teacher_a:6-2": "同事不再因其他老師仍在猜而勉強跟從",
+        "R3:teacher:11-2": "導師為私人試猜花掉一小段原定休息",
+        "R3:teacher_a:9-2": "同事配合一次限定提示且準時收局",
+        "R4:teacher:11-2": "導師主動保留本次剩餘休息時間",
+        "R4:teacher_a:9-2": "同事配合先停下並另日核查安排",
+        "R3:teacher_a:11-2": "同事實際用剩餘午休出題、聽導師試猜並收局，時間餘裕略減；私人猜錯後的笑聲不是教學專業新肯定。",
+        "R4:teacher_a:11-2": "同事原不肯翻卡、想繼續解，這次收回續猜安排並收盒離開，保全原可能繼續耗掉的剩餘休息，餘裕小幅增加；不把公平收局當教學專業肯定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B11獨立完整核讀一次、集中定向修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fe29ae0ad38d079fa3a92edaafaa25e1ff0841ce8c643de08d781149cd46c34a",
+      "checkedAt": "2026-12-04T16:19:31.222Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "773d77f7bd4472f8d2317624ac6e1b2e1ac7056236c219dd7418a6809c8908d2",
+        "beforeSha256": "d476633b1e5766d73dc139661440d442c9aace272e297525fbc47e17fa7b132d",
+        "beforeEvidenceSha256": "3ce4d1f65b6437f9fae02b004e41dc7b48d16ed9d481f799ab37e21d47a8fa63",
+        "afterSha256": "fe29ae0ad38d079fa3a92edaafaa25e1ff0841ce8c643de08d781149cd46c34a",
+        "evidenceStateSha256": "b1e38d3c6542fa386446c9ec8b3348eacb31b9c5199e1f2bc4023ba4db96ab11"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fe29ae0ad38d079fa3a92edaafaa25e1ff0841ce8c643de08d781149cd46c34a",
+    "seedAssignmentVersion": 1
+  }
+}

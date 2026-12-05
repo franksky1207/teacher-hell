@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0051",
+  "seedId": "S0081",
+  "codes": [
+    "4-3",
+    "7-4",
+    "8-3",
+    "12-2"
+  ],
+  "batch": "G0049-G0072",
+  "sourcePath": "content/events-v1/G/G0049-G0072/G0051.md",
+  "planningSourcePath": "content/events-v1/G/G0049-G0072/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "097d4e415d70c5c7d51b6171db700f77b7616a8e25e31466ef4d1a26f4c65cfe",
+      "checkedAt": "2026-11-27T03:26:38.659Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "幫學生向平台問清署名從哪來。",
+            "action": "導師已協助本人向平台詢問署名來源。",
+            "tradeoff": "能查證但需等待。"
+          },
+          {
+            "id": 2,
+            "text": "只向確定收到信的人發訊息更正。",
+            "action": "導師已僅向已確認收件者發短訊更正。",
+            "tradeoff": "範圍小但仍需確認接收。"
+          },
+          {
+            "id": 3,
+            "text": "只看本人願意讓你看的部分，教他查寄件和轉寄欄。",
+            "action": "導師已教學生核對寄件與轉寄欄，僅看本人同意部分。",
+            "tradeoff": "增加能力但占用時間。"
+          },
+          {
+            "id": 4,
+            "text": "請平台撤掉誤用的名義，不中止學生自己的提問。",
+            "action": "導師已請平台撤除錯用名義，保留本人課外提問。",
+            "tradeoff": "權威界線清楚但處理較慢。"
+          },
+          {
+            "id": 5,
+            "text": "讓學生自己列出還想繼續問什麼、哪些往來想停。",
+            "action": "導師已讓學生自行列出想保留與停止的往來內容。",
+            "tradeoff": "自主較高但需思考。"
+          },
+          {
+            "id": 6,
+            "text": "用學校原本的聯絡方式提醒，課外信件不等於班級作業。",
+            "action": "導師已透過既有校內管道提醒課外信件不等於班務。",
+            "tradeoff": "通則可用但可能引好奇。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "先不對學生發冒名的火，寫一封明確說明這不是作業的回信。",
+          "action": "導師已把「又冒我的名字」的火氣留給平台，先回學生一封明確的非作業確認。",
+          "tradeoff": "讓本人安心但教師需寫信。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2856538605
+        },
+        "selectedIds": [
+          3,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 5,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "e81f39d8e3ea2bb211af15c4723a7fe261371101e522f8b732d8934113d60af1"
+      },
+      "consequenceDirections": {
+        "A": "學生可能辨識來源；不要求交密碼。",
+        "B": "學生可調整探索；教師不代選讀物。",
+        "C": "學生可自由決定；名義誤用另依程序處理。",
+        "D": "往來可繼續；平台未必即應。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:26:38.658Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d6a1e67125723edddad487b29ca414afbfb443725b8d72ee22d434ef4707f043",
+      "checkedAt": "2026-11-29T10:59:12.071Z",
+      "resultCausality": {
+        "R1": "學生學會在自願展示範圍內區分寄件資料與文字署名，確認該信非校內作業；課外閱讀自主延續。",
+        "R2": "學生自行整理保留與停止的課外往來範圍，暫不決定回信；導師未代替選書或強迫停用平台。",
+        "R3": "導師已寄出非作業確認，學生不再將該往來視為平時成績要求；平台署名錯誤尚待另外處理。",
+        "R4": "平台已收到名義更正請求但尚未撤除署名；學生課外提問未被中止，後續待平台查核。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "實際核對寄件欄後不再單憑不明轉寄署名認定導師發信。",
+        "R2:student_a:4-3": "學生實際列出自己願意與不願意的往來界線並保留決定權。",
+        "R3:student_a:12-2": "正式澄清後學生不再反覆觀察導師課堂是否暗示相同讀物任務。",
+        "R4:student_a:8-3": "在實際遭遇署名混用後開始自行核對新訊息來源。",
+        "R1:teacher:8-3": "導師陪學生逐欄區分寄件者、轉寄欄與署名，不輕信表面署名文字。",
+        "R1:student_a:4-3": "學生未被要求交出帳號密碼或被代回問題，得以自主決定繼續閱讀那本書。",
+        "R2:teacher:4-3": "導師尊重學生自主界線，不催促表態也不代為選書，守住彼此的自主空間。",
+        "R2:student_a:7-4": "學生不再每節課提心吊膽偷看導師表情，先收起回信並規劃停止通知，日常校園生活穩定度回升。",
+        "R3:teacher:8-3": "導師明確發出非作業確認並拒絕替平台錯誤署名背書，維持資訊查證界線。",
+        "R3:student_a:4-3": "學生確認該往來不算平時表現後，得以依自己興趣自主決定是否繼續。",
+        "R4:teacher:8-3": "導師向平台窗口反映錯用名義並強調不能在未經核對下被署名下指令。",
+        "R4:student_a:4-3": "導師僅要求更正署名而不封鎖提問，讓學生保留課外閱讀提問的自主空間。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0ee42eda6c983351ab6a9ef69ff498fcab2e5d9b466d60b810eba2f13ca221ee",
+      "checkedAt": "2026-12-04T16:19:24.409Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "9ba3904d70393e78198be8b80e396f07e88490f04e04a0151ef5865ca5602374",
+        "beforeSha256": "1e583066d8936e6a35a1a6ed09474527fae41acb08ba63d5cf5e15f449e2081f",
+        "beforeEvidenceSha256": "22dc00243c51a21b7d2f59377cbd0542ac13f40a802d4043cf936c47839ff341",
+        "afterSha256": "0ee42eda6c983351ab6a9ef69ff498fcab2e5d9b466d60b810eba2f13ca221ee",
+        "evidenceStateSha256": "e2ec6f3b25d8b416507d27d22820ea1ae934ac661ec51aed43acf48ec9508f08"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0ee42eda6c983351ab6a9ef69ff498fcab2e5d9b466d60b810eba2f13ca221ee",
+    "seedAssignmentVersion": 1
+  }
+}

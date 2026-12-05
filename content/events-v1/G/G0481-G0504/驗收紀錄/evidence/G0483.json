@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0483",
+  "seedId": "S0700",
+  "codes": [
+    "6-1",
+    "7-1",
+    "11-4",
+    "12-3"
+  ],
+  "batch": "G0481-G0504",
+  "sourcePath": "content/events-v1/G/G0481-G0504/G0483.md",
+  "planningSourcePath": "content/events-v1/G/G0481-G0504/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a624022c4cefbe17292b9c31e79cf1472833f06b750b109ce8a9028b6cab4abe",
+      "checkedAt": "2026-11-27T07:24:36.292Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "班會照任務需要重新分組，遊戲隊伍不拿來套。",
+            "action": "導師已依本次班會任務另行編組，未採用私人遊戲隊表，必要個別調整照常。",
+            "tradeoff": "得重新協調，熟朋友可能不高興"
+          },
+          {
+            "id": 2,
+            "text": "這次班會採個別完成，不借用他的主機。",
+            "action": "導師已將自身可調整的本次班會任務改為個人版本，不作正式學業評量變更。",
+            "tradeoff": "少了小組互動，也少一項新鮮材料"
+          },
+          {
+            "id": 3,
+            "text": "只在原准許的休閒時間保留自願試玩，不帶進班會。",
+            "action": "導師已明示本次設備使用限於原核准休閒安排，班會不使用該設備或隊表。",
+            "tradeoff": "想玩的人未必玩得到，時間仍有限"
+          },
+          {
+            "id": 4,
+            "text": "讓各人自己寫這次班會想負責的工作，再排組。",
+            "action": "導師已收集學生本次班會工作意願，尚未保證組別或要求提供遊戲帳號。",
+            "tradeoff": "要多整理一次，也不保證跟朋友同組"
+          },
+          {
+            "id": 5,
+            "text": "請他把主機收好，今天不再徵求他提供資源。",
+            "action": "導師已結束自身可決定的當次借用徵詢，請物主依校規保管，未沒收私人設備。",
+            "tradeoff": "收回原本便利，也可能讓熱心者失落"
+          },
+          {
+            "id": 6,
+            "text": "問班上要不要在合法空檔另開不靠主機的遊戲。",
+            "action": "導師已向全班提出不涉及私人設備的自願休閒建議，未承諾一定安排或占用課務。",
+            "tradeoff": "多一種休閒，但可能沒人有興趣"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想玩，問他能不能在允許時段讓我排一次隊，不插隊當特別來賓。",
+          "action": "導師已在原核准時段向物主提出一次自願試玩請求，接受既有順序，尚未取得同意或操作設備。",
+          "tradeoff": "用掉自己的空檔，也可能排不到"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4292479459
+        },
+        "selectedIds": [
+          3,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 2,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "b4f86382033e0fce284da00a30fb8a1afe6991ccebc65a1b3d4f7038811785ee"
+      },
+      "consequenceDirections": {
+        "A": "學生能決定是否參與，不能藉此決定正式分組。",
+        "B": "學生可保留私人遊戲，班會由各人獨立參與。",
+        "C": "教師的好奇不取得優先權，學生可拒絕借玩。",
+        "D": "休閒與課內合作被分開，設備不再像交換籌碼。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f2fde44a4b978b79762b8182d8db083285ec81c615195f377c8918b177340e5e",
+      "checkedAt": "2026-11-30T13:46:02.986Z",
+      "resultCausality": {
+        "R1": "遊戲限合法自願休閒，班會未套用私人遊戲隊伍；持有人實際提供合法試玩並調整帶隊方式。",
+        "R2": "班會已採個別任務且未使用私人主機；學生仍於合法時段自主提供設備，未支配班會分組。",
+        "R3": "持有人自願同意導師依既有順序短暫試玩；班會分組未改，學生實際維持公平輪用。",
+        "R4": "導師已完成任務所需的班會重新分組；學生遵守分組並將私人主機試玩與班務分開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-4": "學生在原准許的休閒時段實際把主機借給願意者輪用，資源供給微增，與班會分組分開",
+        "R1:student_a:6-1": "該常駐角色本人在結果中確有此事：「班會仍按原任務另外安排；他在休閒時間把主機借給願意的人，開始主動詢問要不要輪流，而非只叫大家跟自己的隊伍走。」；據此判斷群體影響力當次減少1，未代算其他人物的數值。",
+        "R1:teacher:6-1": "導師明示遊戲與班會分開後，數名原圍隊表的同學各自選擇試玩或離開、未再以遊戲隊表決定班會位置，對群體取捨產生當次影響",
+        "R2:student_a:6-1": "該常駐角色本人在結果中確有此事：「學生拿著隊表，起初還想問誰願意一起，他旁邊的同學卻已各自找座位。」；據此判斷群體影響力當次減少1，未代算其他人物的數值。",
+        "R2:student_a:11-4": "學生在原核准休閒空檔向願意者提供主機試玩，並接受有人拒絕，不是以同學另找座位計資源供給",
+        "R3:student_a:11-4": "物主本人自願同意並實際提供導師短暫試玩，不把導師詢問本身當已供給",
+        "R3:student_a:6-1": "學生本人提醒大家時間有限並維持輪次，多名參與者實際依其安排換手，對休閒小群體有當次影響",
+        "R3:teacher:6-1": "兩位原圍在前方想久玩的同學見導師排隊並及時讓位後，也實際退回隊尾並按短段換手，教師以本人行為影響他人；不是自己排隊就加影響",
+        "R4:student_a:12-3": "該常駐角色本人在結果中確有此事：「休閒時段有人問能不能繼續玩，他說可以，但那跟今天誰坐哪桌沒有關係。」；據此判斷12-3當次減少1，未代算其他人物的數值。",
+        "R4:student_a:11-4": "學生實際在合法時段提供願意者輪用，資源供給微增，不只口頭答應未來借用",
+        "R4:teacher:6-1": "多名原遊戲隊友實際分赴不同任務桌並展開工作，不再由私人遊戲隊伍決定位置，教師對群體分工的影響微增",
+        "R2:teacher:6-1": "導師改個別班會任務後，多名原等組隊的同學實際各自就座並完成本人工作，未再沿用私人隊表，群體行動採行教師安排，影響微增而非減少"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B21 independent 24-story / 96R semantic review under provisional V2 section 7; targeted corrections and affected-R review completed"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9c5210bc898e1baaf7c26f6a7e36809b3c398b727d77afda25ed8f930be83fd3",
+      "checkedAt": "2026-12-04T16:19:40.496Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "9e6f855f2964b6122ca9ed36f59afeef6ed03865d70d4177aa62a638c4248889",
+        "beforeSha256": "7b113c967a8473814361eed013308c4631dcc332b5cd0da33462438fba82537c",
+        "beforeEvidenceSha256": "43f2946751a33a0690f743f02758e55c8b5cac7deddf57dffeed3d1683093906",
+        "afterSha256": "9c5210bc898e1baaf7c26f6a7e36809b3c398b727d77afda25ed8f930be83fd3",
+        "evidenceStateSha256": "dc9205e286fa12faaf800765709b852ad3fd50f9195605e8afe570875cca270e"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9c5210bc898e1baaf7c26f6a7e36809b3c398b727d77afda25ed8f930be83fd3",
+    "seedAssignmentVersion": 1
+  }
+}

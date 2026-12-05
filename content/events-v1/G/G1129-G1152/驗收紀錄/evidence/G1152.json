@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1152",
+  "seedId": "S1768",
+  "codes": [
+    "5-1",
+    "6-3",
+    "7-2",
+    "9-4"
+  ],
+  "batch": "G1129-G1152",
+  "sourcePath": "content/events-v1/G/G1129-G1152/G1152.md",
+  "planningSourcePath": "content/events-v1/G/G1129-G1152/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ac3f543a4cd6c5bd62e2c31854eb56f0f5054ab6d9fea18ee108e86e89d42b3b",
+      "checkedAt": "2026-11-27T17:35:17.215Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "詢問總務未來是否有固定雨天備援聯繫表。",
+            "action": "查詢一般備援資訊，不代主管排人或視為已有班表。",
+            "tradeoff": "可能沒有，要再議。"
+          },
+          {
+            "id": 2,
+            "text": "我願整理一般安全通道的小圖供班級參考。",
+            "action": "額外製作依權責確認的通行資訊，不移動安全標示或宣稱地面已乾。",
+            "tradeoff": "花備課，資訊會變。"
+          },
+          {
+            "id": 3,
+            "text": "邀他日後自願談工作有哪些最怕臨時沒人接。",
+            "action": "提出未來成人一般任務交流，不問家中病情。",
+            "tradeoff": "要另約，他可不想談。"
+          },
+          {
+            "id": 4,
+            "text": "提供校內既有照顧支持資訊，讓他自選。",
+            "action": "額外提供合法成人支持入口，不代請假或取得照護人力。",
+            "tradeoff": "資訊未必有用。"
+          },
+          {
+            "id": 5,
+            "text": "不額外留守做清潔，回到本人課務準備。",
+            "action": "在必要現場已由合適成人接管後結束非必要協助，不自行棄守未交接風險。",
+            "tradeoff": "可能內疚，少同事情面。"
+          },
+          {
+            "id": 6,
+            "text": "詢問校方能否改善一般雨傘收納設施。",
+            "action": "提出額外資源改善建議，不取得新設施或以此延後清理。",
+            "tradeoff": "可能無預算。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他走前還回頭我看得難受，願意問他需不需要我合規代送一份已同意的普通物品到校門，不碰病歷或私密包。",
+          "action": "提出本人可行時段的一次成人自願小物運送協助，不擅取物或代醫療運送，未取得同意。",
+          "tradeoff": "多跑一趟，可能耽誤備課。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1277286979
+        },
+        "selectedIds": [
+          1,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 5,
+          "D": 1
+        },
+        "optionsDigest": "45a23101f8d47390de11e6d40f61715eae0ee6a9621df2f8b10de6edf1b3dbbb"
+      },
+      "consequenceDirections": {
+        "A": "對方可拒，不拿協助換感謝，必要安全已共同接續。",
+        "B": "交流不代正式人力配置。",
+        "C": "接管未實際成立就先完成必要安全，不以選項才交接。",
+        "D": "當日必要接管不等表建立。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "bf7806c55d46d5085cc2dcbaf9c0d682157a5214f136ae9a75210a42e245ef5e",
+      "checkedAt": "2026-12-02T11:34:25.206Z",
+      "resultCausality": {
+        "R1": "經工友明確同意，教師於可行空檔完成普通雨傘短程送交；無醫療物品運送。",
+        "R2": "工友表示未來一般任務交流意願，未約定時間或完成交流；無病情詢問。",
+        "R3": "教師確認地墊固定與周邊乾燥的重新通行條件後，結束額外協助並完成部分課務準備；工友自行核對正式窗口。",
+        "R4": "查明現有窗口與尚無固定備援表；工友自願提供器材位置，無新班表或人力核派。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "教師主動詢問並完成一次成人自願小物協助，社交發起增加。",
+        "R1:staff_a:5-1": "工友見導師只依同意送傘而未越界，對其可靠履約信任增加。",
+        "R1:staff_a:6-3": "工友主動提出具體送傘請求並傳訊致謝，交流主動性略增。",
+        "R2:teacher:6-3": "教師主動邀請日後同事交流，社交主動增加。",
+        "R2:staff_a:5-1": "工友確認導師不追問家事，對其妥善處理的信任略升。",
+        "R2:staff_a:6-3": "工友主動補充日後想談的庫房問題，交流意願增加。",
+        "R3:staff_a:5-1": "工友確認導師如實提供已接手窗口，對其可靠交接信任增加。",
+        "R3:staff_a:9-4": "工友自行向窗口核對安全交接，不再只依賴私人託付。",
+        "R4:teacher:9-4": "教師查明備援資訊實際缺口，對安全接續條件辨識增加。",
+        "R4:staff_a:9-4": "工友補充器材位置供日後核對，對正式安全接續重視增加。",
+        "R4:staff_a:6-3": "工友主動傳送器材資訊並表達可再詢問，社交發起增加。",
+        "R3:teacher:9-4": "教師在本R從接手成人新得知固定地墊仍須核對周邊乾燥才可復開，增加本人對解除隔離條件的安全辨識；不將結束清潔誤算為社交發起減少，也不重算開場已完成交接。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer Agent /root/independent_reviewer（B48，分離上下文與工作樹，未參與作者製作）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "50bce9270cfd5af5b2efe96d97a8d2e373ba5cff3b8684e561b9dffdf384290f",
+      "checkedAt": "2026-12-04T16:20:05.805Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "86a823f09c92b2c26f52b013909d968d4e8ae62a4a2b9015b43cbca19ff144e2",
+        "beforeSha256": "8ea8e0910cad5737d225b75cf05462dba6dec2a40e1b9c664de8877acb30ed75",
+        "beforeEvidenceSha256": "1b61c566cc5ad6561a5aa95ba0657317f1472c4b0fdd5b8c1eba003b9dbdd841",
+        "afterSha256": "50bce9270cfd5af5b2efe96d97a8d2e373ba5cff3b8684e561b9dffdf384290f",
+        "evidenceStateSha256": "042804119ab378fe16fc11d6a2d704099c6b4c20d56a475eb080eaefd8ab0780"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "50bce9270cfd5af5b2efe96d97a8d2e373ba5cff3b8684e561b9dffdf384290f",
+    "seedAssignmentVersion": 1
+  }
+}

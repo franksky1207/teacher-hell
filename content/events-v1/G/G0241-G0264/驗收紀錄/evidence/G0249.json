@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0249",
+  "seedId": "S0368",
+  "codes": [
+    "1-2",
+    "10-3",
+    "11-4",
+    "12-2"
+  ],
+  "batch": "G0241-G0264",
+  "sourcePath": "content/events-v1/G/G0241-G0264/G0249.md",
+  "planningSourcePath": "content/events-v1/G/G0241-G0264/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "43acbe0d00facd0a3ba2b6ae6b020008b0e2360d42914fb3c061942e0055b82f",
+      "checkedAt": "2026-11-27T04:57:56.077Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "借傘但各走各的，先約好歸還方式",
+            "action": "導師已借傘但各走各的，先約好歸還方式",
+            "tradeoff": "要負責保管，也少了同行聊天"
+          },
+          {
+            "id": 2,
+            "text": "婉拒傘，邀他自願走一小段有遮蔽的安全步道",
+            "action": "導師已婉拒傘，邀他自願走一小段有遮蔽的安全步道",
+            "tradeoff": "他可能不想繞路，不能拿同行當退禮交換"
+          },
+          {
+            "id": 3,
+            "text": "說明不習慣受贈，請他把備傘留著，自己用原有安全返程方式",
+            "action": "導師已說明不習慣受贈，請他把備傘留著，自己用原有安全返程方式",
+            "tradeoff": "可能顯得生分，你也得自行處理雨勢改變"
+          },
+          {
+            "id": 4,
+            "text": "接受一次短借，只走到約好的遮蔽處便還他",
+            "action": "導師已接受一次短借，只走到約好的遮蔽處便還他",
+            "tradeoff": "自己的路線會受限制，也要讓他真有時間接回"
+          },
+          {
+            "id": 5,
+            "text": "先問他是真的擔心天候，還是想找人一起走，再說明自己的想法",
+            "action": "導師已先問他是真的擔心天候，還是想找人一起走，再說明自己的想法",
+            "tradeoff": "要面對可能不同的期待，未必談得很順"
+          },
+          {
+            "id": 6,
+            "text": "若雨勢或身體狀況不再合適，停止散步，改用安全交通",
+            "action": "導師已若雨勢或身體狀況不再合適，停止散步，改用安全交通",
+            "tradeoff": "會失去想慢走的空檔，也可能增加費用"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你突然很想把這場小雨畫下來，請他把傘收回，自己去獲准停留的遮蔽處速寫幾分鐘",
+          "action": "導師已拒絕未成立的贈傘，告知同事後自行於安全遮蔽處短暫作畫，依天候與返程條件隨時停止",
+          "tradeoff": "花自己的空檔，畫完未必像樣，也不延留同事"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1947559136
+        },
+        "selectedIds": [
+          2,
+          6,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 6,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "9ab9554203a0bf1567f6a5f698662a14f8526755521e91e80ded9b431ab83b10"
+      },
+      "consequenceDirections": {
+        "A": "你能保住自己的散步節奏，同事卻可能發現原本其實期待一起走。",
+        "B": "返家不用為了證明自己喜歡雨而硬撐，但同事也不能把安全改道當作你接受贈物。",
+        "C": "你的消遣可以被分享，但兩人得在時間與天候容許處各自結束。",
+        "D": "你留下看雨的私人時間，同事可能笑你怪，但不必靠受贈或同行才能表達感謝。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "701b8da144aeead32086cfeb2fa81fddec00051e5eac53969dbbd624e77d3322",
+      "checkedAt": "2026-12-04T23:26:08.096Z",
+      "resultCausality": {
+        "R1": "雙方完成可追溯的單次借傘安排，沒有成立同行或贈與。",
+        "R2": "導師自行改用安全交通返家，未受贈傘也未接受額外接送。",
+        "R3": "兩人自願走完安全短路段後分開，未成立持續陪同或借傘。",
+        "R4": "導師拒絕未成立贈傘並完成安全短時速寫，沒有增加同事義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:11-4": "同事本次實際提供一把合法可借用的備用傘",
+        "R1:teacher_a:10-3": "同事接受各自走而非強求同行",
+        "R2:teacher_a:10-3": "同事接受這次不借傘的決定",
+        "R3:teacher_a:10-3": "同事接受只同行一小段而非全程護送",
+        "R4:teacher:1-2": "導師突然興起想畫雨而改去遮蔽處速寫，即時改變自己的私人活動，衝動小幅增加；安全限制仍維持，不把本碼當原則。",
+        "R4:teacher_a:10-3": "同事原要送傘，這次接受不借且導師自己作畫，沒有再硬塞，對不同相處安排的協商彈性略增；未宣稱同事答應延留或當場陪畫。",
+        "R1:teacher:1-2": "導師沒有順著塞傘或顧面子的瞬間反應直接收下，而是先講明借還、天候或自願同行條件，衝動略減；自主決定不等於衝動增加。",
+        "R2:teacher:1-2": "導師沒有順著塞傘或顧面子的瞬間反應直接收下，而是先講明借還、天候或自願同行條件，衝動略減；自主決定不等於衝動增加。",
+        "R3:teacher:1-2": "導師沒有順著塞傘或顧面子的瞬間反應直接收下，而是先講明借還、天候或自願同行條件，衝動略減；自主決定不等於衝動增加。",
+        "R2:teacher_a:11-4": "原已塞入導師手裡的備傘因導師明確不借而收回，本次可實際提供的傘資源撤回、提供度小幅減少；同事仍可關心行程，不假稱關注教師已減少，也不說傘從其財產消失。",
+        "R3:teacher_a:11-4": "原已塞入導師手裡的備傘因導師明確不借而收回，本次可實際提供的傘資源撤回、提供度小幅減少；同事仍可關心行程，不假稱關注教師已減少，也不說傘從其財產消失。",
+        "R4:teacher_a:11-4": "原已塞入導師手裡的備傘因導師明確不借而收回，本次可實際提供的傘資源撤回、提供度小幅減少；同事仍可關心行程，不假稱關注教師已減少，也不說傘從其財產消失。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "701b8da144aeead32086cfeb2fa81fddec00051e5eac53969dbbd624e77d3322",
+      "checkedAt": "2026-12-04T23:26:08.097Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "292ce5bd1c05bba2a321ab241c67b35b5d44621b029ecf7d4f6ea4e13c6939e9",
+        "beforeSha256": "e4ef6d1aa428fa31ab6c75a0e36b959de1f049f999c15874644b3c1292d14a4d",
+        "beforeEvidenceSha256": "60ae0c59b3190bfe63b3720ac839cef9981c13996ce67b9cde2ae53ff7429973",
+        "afterSha256": "f4c3ec1ea9f2a4f3047312380ff77a1826ce6d7f2ac0db7eb5a6a4ada68bbd23",
+        "evidenceStateSha256": "b04eb652ee957b2df7faa0895adebb4450c2ff7eada1dd1c7043d5a27ab5a83e"
+      },
+      "lastDialoguePolish": {
+        "plan": "efd6b8f3150169153bb51350abdcbcc3a65a55f0cf6508c2134392ceda48a441",
+        "beforeSource": "f4c3ec1ea9f2a4f3047312380ff77a1826ce6d7f2ac0db7eb5a6a4ada68bbd23",
+        "beforeEvidence": "79e94500af5171684592ca3b8c6626e1b4a36b63a9751a44b3d474441ecef9a4",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "保留同事拿回備用傘、導師自付交通費、這次因雨選較安全的路，不把對方關心一概拒絕。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "701b8da144aeead32086cfeb2fa81fddec00051e5eac53969dbbd624e77d3322",
+    "seedAssignmentVersion": 1
+  }
+}

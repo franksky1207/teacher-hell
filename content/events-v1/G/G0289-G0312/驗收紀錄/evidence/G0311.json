@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0311",
+  "seedId": "S0453",
+  "codes": [
+    "2-2",
+    "3-4",
+    "5-2",
+    "7-3"
+  ],
+  "batch": "G0289-G0312",
+  "sourcePath": "content/events-v1/G/G0289-G0312/G0311.md",
+  "planningSourcePath": "content/events-v1/G/G0289-G0312/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "70c11941a719f1001cc28b32081e7ebc304a8b034c44cc51d7f3764d8a591055",
+      "checkedAt": "2026-11-27T05:13:30.075Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "到這裡結束共同試機，各自按原安全安排離開",
+            "action": "導師已到這裡結束共同試機，各自按原安全安排離開",
+            "tradeoff": "少了繼續聊天，也不能把短試延成私下同行"
+          },
+          {
+            "id": 2,
+            "text": "清楚說明你不是在推薦學生買這款，不替店家背書",
+            "action": "導師已清楚說明你不是在推薦學生買這款，不替店家背書",
+            "tradeoff": "店員或學生可能覺得突然，你仍須尊重正常交易"
+          },
+          {
+            "id": 3,
+            "text": "鼓勵他先用已有設備做自己想做的作品，不另加作業",
+            "action": "導師已鼓勵他先用已有設備做自己想做的作品，不另加作業",
+            "tradeoff": "他可能仍羨慕新機，也不能把省錢變成必須證明作品更好"
+          },
+          {
+            "id": 4,
+            "text": "請店家說明正常退換與保固條件，讓學生只聽一般資訊",
+            "action": "導師已請店家說明正常退換與保固條件，讓學生只聽一般資訊",
+            "tradeoff": "會用掉短時間，也不代表建議購買"
+          },
+          {
+            "id": 5,
+            "text": "私下簡短肯定他依試拍改變計畫，不公開預算",
+            "action": "導師已私下簡短肯定他依試拍改變計畫，不公開預算",
+            "tradeoff": "沒有新器材的熱鬧，也不需要當眾表揚節儉"
+          },
+          {
+            "id": 6,
+            "text": "若他願意，只比較兩張試拍看見的差異，不談誰的設備比較有面子",
+            "action": "導師已若他願意，只比較兩張試拍看見的差異，不談誰的設備比較有面子",
+            "tradeoff": "需確認照片無他人隱私，不能無限延長"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你忽然也怕自己只是被價牌勾住，今天把自己的購買先停下，不讓他陪你繼續比價",
+          "action": "導師已暫停本人未成立的私人購買並結束學生共同試看，維持已確認返程，不要求學生繼續同行或替本人做消費決定",
+          "tradeoff": "可能錯過現貨，你得自己承擔反悔的代價"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2698898094
+        },
+        "selectedIds": [
+          4,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 4,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "7501a27d59ee2a3b78dcd63662d08c9086a99dc23a77e875f9d1fbed0653efef"
+      },
+      "consequenceDirections": {
+        "A": "學生保住不消費的選擇，你則自行處理自己的購買。",
+        "B": "他能知道二手價格之外的成本，卻不能拿教師聽過就說已核准。",
+        "C": "興趣可先開始，家庭無須為陪老師逛過就付款。",
+        "D": "學生可以按原安排離開，教師也把想買和該買分開，但不能宣稱兩人因此都不用再買。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5d3b7fe48956400c87cca97ac10f4dac2b1c44bcdacd989ed302809979d5cd6e",
+      "checkedAt": "2026-12-04T23:26:08.361Z",
+      "resultCausality": {
+        "R1": "已結束合法短時共同試機，雙方按原安全返程分開。",
+        "R2": "店家已提供一般退換與保固資訊，沒有發生私人交易或購買承諾。",
+        "R3": "已建議學生使用現有設備自由創作，未增派作業或進行購買。",
+        "R4": "導師已暫停本人私人購買並結束共同試看，學生無購買義務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "學生確認現有設備仍可使用，對低預算被嫌棄的焦慮下降",
+        "R1:student_a:3-4": "學生依試拍結果重新調整購買念頭，面對新資訊的適應能力提高",
+        "R1:teacher:3-4": "導師由短時共同試機轉為各自按不同需要處理購買與返程，適應彼此決定不同的當次互動，應變微增；不虛構導師原有陪學生比價的習慣。",
+        "R2:student_a:2-2": "學生理解交易條件不等於一定得買，對判斷被否定的擔憂減少",
+        "R2:student_a:3-4": "學生吸收退換資訊後調整原先衝動購買想法，適應能力提升",
+        "R2:teacher:3-4": "導師聽店家一般退換保固條件，取得本次二手機評估的新資訊，學習適應微增；未宣稱已購買、退款或改好家庭預算。",
+        "R3:student_a:2-2": "學生不再擔憂沒有新機就不能開始做作品，焦慮下降",
+        "R3:student_a:3-4": "學生願依現有設備條件調整拍攝方法，學習適應能力提升",
+        "R3:teacher:3-4": "導師將原先比價話題轉向現有設備的可行使用，對情境變化適應微增",
+        "R4:student_a:2-2": "學生得知老師消費不由自己負責，對低預算及責任的焦慮減少",
+        "R4:student_a:3-4": "學生願意以現有設備再試而不急著買，適應能力增加",
+        "R4:teacher:3-4": "導師重新評估私人需求而暫停購買，因應新情況的能力微增"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5d3b7fe48956400c87cca97ac10f4dac2b1c44bcdacd989ed302809979d5cd6e",
+      "checkedAt": "2026-12-04T23:26:08.363Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "de5c074f9efc412a324bf6990b98d0fa6ffc4da0d766346ba992615c41998213",
+        "beforeSha256": "744522e0cde9db4e9eaf2cb4e71222cbbb1116d5c48dc695c92e9c5108eb023a",
+        "beforeEvidenceSha256": "b07947c6bfdf6c97ca41399de5082dea9bf46a0e58ab2736479c58f456110673",
+        "afterSha256": "565bdd0ea6e94c212f326adceb68144e0291fa17b40f88b5b5b9fe1c315367a0",
+        "evidenceStateSha256": "2911d30ed37b8c14f3b39454aa8d26d46f6386b5705faaa79974be9ebf8d6cfe"
+      },
+      "lastDialoguePolish": {
+        "plan": "8caa8147a6f2d4a9301aeba4f42de7a3f1d12e1fb28a142f65280827ecece1d6",
+        "beforeSource": "565bdd0ea6e94c212f326adceb68144e0291fa17b40f88b5b5b9fe1c315367a0",
+        "beforeEvidence": "432be4aa6c5c6ff3b0c3c07978da13cef352efe9140e68705b4b7ed79668b708",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "試機到此為止，既有安全返程安排不變，不叫學生陪比價；建議依家庭安排慢慢決定，學生只說擔心稍微降低。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5d3b7fe48956400c87cca97ac10f4dac2b1c44bcdacd989ed302809979d5cd6e",
+    "seedAssignmentVersion": 1
+  }
+}

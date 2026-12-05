@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0818",
+  "seedId": "S1256",
+  "codes": [
+    "1-3",
+    "3-3",
+    "7-4",
+    "11-2"
+  ],
+  "batch": "G0817-G0840",
+  "sourcePath": "content/events-v1/G/G0817-G0840/G0818.md",
+  "planningSourcePath": "content/events-v1/G/G0817-G0840/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5d2ef54c3dd2f5ddee68cccf8b52f9e48f572c4a6c352f04a3c8b62532c1cad2",
+      "checkedAt": "2026-11-27T14:29:11.810Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "婉拒金錢心意，衣服自己帶回再處理。",
+            "action": "玩家已婉拒非必要金錢收受並收妥本人衣物，不索賠或判定設備責任。",
+            "tradeoff": "只能自己承擔損失"
+          },
+          {
+            "id": 2,
+            "text": "他若真想送，我也願意，就收一點心意；先說清這不是他欠的賠償。",
+            "action": "玩家已提出限雙方自願、非債務的有限收受條件，未取得交付或強索。",
+            "tradeoff": "他可能還會一路道歉"
+          },
+          {
+            "id": 3,
+            "text": "依洗標向洗衣專業店詢問可否處理，不自行亂拉。",
+            "action": "玩家已提出本人衣物的有限專業處理詢問，未取得修復或承諾效果。",
+            "tradeoff": "可能花錢又救不回"
+          },
+          {
+            "id": 4,
+            "text": "先回家挑現有可穿的衣服，今晚不再消費。",
+            "action": "玩家已停止本人當晚非必要添購安排，選用既有可穿衣物，不保證原襯衫恢復。",
+            "tradeoff": "明天不是原本那套"
+          },
+          {
+            "id": 5,
+            "text": "詢問鄰居是否願下次只各顧各的機台，有問題一起找店家。",
+            "action": "玩家已提出可拒絕的有限未來互助界線，不取得約定或免必要安全協助。",
+            "tradeoff": "會顯得少了熱心"
+          },
+          {
+            "id": 6,
+            "text": "把本次本人使用的模式記下，只向店家詢問設定，不替鄰居背維修費。",
+            "action": "玩家已記錄本人使用資訊並提出有限操作詢問，不判定店家賠償或故障原因。",
+            "tradeoff": "要再花一點時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我看那短袖口也氣笑了，乾脆問他願不願拿手上的心意換一杯熱飲，兩個人坐店外允許的位置把今天講完；襯衫不算他的債。",
+          "action": "玩家已提出需雙方自願、各自可負擔的有限共同飲品邀約，未取得答應、飲品或座位。",
+          "tradeoff": "自己也要付自己的部分，還可能聽更多道歉"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3380407987
+        },
+        "selectedIds": [
+          4,
+          1,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 1,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "a53cf57d79b63297b9a8df8cc2aa5ac8a9394ab0e3a7f2fa269b59197dee2fba"
+      },
+      "consequenceDirections": {
+        "A": "可照原生活資源，不把節省當不氣。",
+        "B": "可保持界線，不把拒收當對方做錯更多。",
+        "C": "當下共同消費直接處理互相過意不去，不保證邀約成立、不拿人情抵賠償。",
+        "D": "可有人情往來，不以自願金額換其承擔過失。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批已定位措辭與主詞定向語意複核，非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "42835bdb18e08d6919a0f2f1f135ce76bb2d5cd80361022417acaaadc33ce76a",
+      "checkedAt": "2026-12-02T02:49:52.451Z",
+      "resultCausality": {
+        "R1": "教師改穿既有替代襯衫，未添購新衣、未向鄰居索賠；原襯衫仍縮水，整理衣物占用部分晚間時間。",
+        "R2": "教師依洗標完成專業處理詢問，確認襯衫無可靠復原方式；未索賠或收取鄰居款項。",
+        "R3": "鄰居自願接受共同飲品邀約，雙方各自付款並完成短談；襯衫損失仍由教師自行承擔，未形成賠償。",
+        "R4": "教師釐清小額心意的非賠償性質，花費額外私人時間；鄰居自願交付小額心意，教師在明確非賠償條件下收下；襯衫損失未獲全額補償，未認定鄰居負責。雙方確認收受自願且不再反覆道歉，未形成賠償責任。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "教師完成替代衣物挑選與隔日安排，將眼前問題落實處理。",
+        "R1:teacher:11-2": "翻找、熨整及重排明日衣著實際占去原有晚間餘裕。",
+        "R2:teacher:3-3": "教師實際完成專業詢問並取得可用判斷，沒有停在口頭打算。",
+        "R2:teacher:1-3": "教師理解鄰居持續道歉的窘迫，清楚區分同理與要求對方負責。",
+        "R2:teacher:11-2": "隔日另跑專業店詢問，實際占用原可運用的時間。",
+        "R3:teacher:1-3": "教師願意聽鄰居說明歉意，也表達自己的損失感受，理解雙方處境。",
+        "R3:teacher:3-3": "教師將邀約落實為雙方各自付費的有限交流，清楚完成原先提出的安排。",
+        "R3:teacher:11-2": "共同飲品與談話延長了私人時間，壓縮當晚原有餘裕。",
+        "R4:teacher:11-2": "教師為釐清收受心意不是賠償而完成雙方溝通，額外占去私人時間。",
+        "R4:teacher:3-3": "教師實際確認自願且非賠償的收受條件，並按雙方同意完成小額心意收受，執行力增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "77cc2f7e6c82f19850c8c901bdabba6d6014a8c002131aeae30a6a977946c56c",
+      "checkedAt": "2026-12-04T16:19:53.068Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "795e423b2dc68d16d4850b50db549698b2fc611223acd362e0a76960dc52e236",
+        "beforeSha256": "6e9914675a82edba8b6e18df0325b07b8890e11d31d51a1bab75c84c7179361f",
+        "beforeEvidenceSha256": "801d6da5ce73e6b293746a9448789fd78b465a7cd6c29679a505fdec902cf063",
+        "afterSha256": "77cc2f7e6c82f19850c8c901bdabba6d6014a8c002131aeae30a6a977946c56c",
+        "evidenceStateSha256": "d2137de0a00569083d7a0b336c81ca87c65db32cf9724bfa87c27096e40c2b33"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "77cc2f7e6c82f19850c8c901bdabba6d6014a8c002131aeae30a6a977946c56c",
+    "seedAssignmentVersion": 1
+  }
+}

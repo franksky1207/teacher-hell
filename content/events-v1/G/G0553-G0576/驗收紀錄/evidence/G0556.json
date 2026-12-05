@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0556",
+  "seedId": "S0854",
+  "codes": [
+    "1-3",
+    "3-1",
+    "4-3",
+    "9-3"
+  ],
+  "batch": "G0553-G0576",
+  "sourcePath": "content/events-v1/G/G0553-G0576/G0556.md",
+  "planningSourcePath": "content/events-v1/G/G0553-G0576/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8856ba099f83fa25e06679ddd1deacfa132b345ff81765fc0002cc40a80f166d",
+      "checkedAt": "2026-11-27T08:11:20.180Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "讓主持自選一個不指人的新題，先確認可用。",
+            "action": "導師已提供主持自選中性題目的機會，必要素材與同意仍確認。",
+            "tradeoff": "臨場可能冷掉"
+          },
+          {
+            "id": 2,
+            "text": "取消本次暖場，直接進正常班會議程。",
+            "action": "導師已刪除自身可調整的非必要暖場，不省略原事件必要處理。",
+            "tradeoff": "少了熱鬧氣氛"
+          },
+          {
+            "id": 3,
+            "text": "由我以自有中性內容接短開場，主持只做原其他工作。",
+            "action": "導師已在正常班會以自有無他人私事文本接回短開場，不改學生其他合理分工。",
+            "tradeoff": "教師多一段準備"
+          },
+          {
+            "id": 4,
+            "text": "先用一分鐘個別準備，再邀自願者分享一般小事。",
+            "action": "導師已安排短暫自願準備，未假定有人須分享私人生活。",
+            "tradeoff": "時間被切短，也可能無人說"
+          },
+          {
+            "id": 5,
+            "text": "把提綱交還作者，另約正常工作時間回看如何改稿。",
+            "action": "導師已交還自有提綱並發出限定改稿邀約，尚未約成。",
+            "tradeoff": "今天沒有完整稿可用"
+          },
+          {
+            "id": 6,
+            "text": "保留原已獲同意、不涉個人的其他段落，順序由主持重排。",
+            "action": "導師已與主持核對可用片段並允許原範圍內重排，不將一人同意代替他人。",
+            "tradeoff": "節奏可能不順"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想試那種很爛的諧音笑話，拿自己名字開一個，不叫誰陪笑。",
+          "action": "導師已在可用班會短段以本人自願公開資訊作一次自嘲，不影射學生或要求笑聲。",
+          "tradeoff": "可能全場安靜，自己承擔尷尬"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 724752326
+        },
+        "selectedIds": [
+          4,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 1,
+          "D": 4
+        },
+        "optionsDigest": "da4bd8589f3964717de0b2b885234d32926a591ef1e282c74082cee25f5adb5d"
+      },
+      "consequenceDirections": {
+        "A": "學生不必為同學反應獨撐現場。",
+        "B": "教師可露出不好笑的一面，學生不需交出故事救場。",
+        "C": "他能掌握自己的開場，不需補揭原人物。",
+        "D": "沒有自願者就接回議程，不點名最安靜者補位。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "cacc1f578edd76cbb5cc995e6feab78e2d12d52f052339fb4cd394931dea0baf",
+      "checkedAt": "2026-12-04T23:42:22.433Z",
+      "resultCausality": {
+        "R1": "教師以中性內容完成開場；主持保有後續工作，未公開被影射學生私事。",
+        "R2": "導師自嘲一次且未要求陪笑；主持自行刪除不當段落並完成中性主持。",
+        "R3": "主持自主提出中性公共話題並整理意見；設備變更未核准，原班會議程部分延後。",
+        "R4": "完成短時間自願準備與有限分享；主持未強迫發言，原必要班務照常。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-1": "主持回到後續流程並自行清楚宣布不使用原段落，表達能力當次得以實踐",
+        "R1:student_a:4-3": "主持自己決定不公開他人私事，能以其他分工保有自主主持方向",
+        "R1:teacher:3-1": "導師臨場完成自有中性開場並妥善交棒，實際運用清楚表達能力",
+        "R2:student_a:4-3": "主持自行刪去原段落並選擇中性新題，主持上的自主性增加",
+        "R2:student_a:9-3": "主持在不利用他人私事的前提下完成班會工作，班務參與得到維持且改善",
+        "R2:teacher:3-1": "導師實際以自己的資料作臨場自嘲並回應冷場，清楚表達能力得到當次運用",
+        "R3:student_a:4-3": "主持自行選擇符合限制的公共議題並進行引導，主持自主性增加",
+        "R3:student_a:9-3": "主持實際整理班內公共意見而非以同學私事暖場，班務參與提升",
+        "R3:teacher:9-3": "導師實際協助確認可討論範圍並接續班會公共議題，自己投入班務管理增加",
+        "R4:student_a:1-3": "主持允許沒人舉手的沉默，並在他人願分享時只作有限回應，更體察發言者意願",
+        "R4:student_a:4-3": "主持自願選擇何時拿回麥克風，沒有被迫用他人私事救場，自主性提升",
+        "R4:teacher:9-3": "導師實際安排並收束自願分享流程，投入班會管理而不以強制點名推進",
+        "R1:teacher:9-3": "導師親自接下班會短開場並將主持工作交回原學生，確實增加自己本次班務參與",
+        "R2:teacher:4-3": "導師自行選擇以本人名字自嘲並承擔冷場，沒有讓學生替自己救場，個人自主性得到實踐",
+        "R3:teacher:1-3": "導師先確認新公共議題不影射任何人，並留意主持與其他發言者界線，對學生感受的體察增加",
+        "R4:teacher:1-3": "導師容許無人舉手的沉默，不拿學生個人生活強迫分享，實際更照顧學生是否願意發言"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "cacc1f578edd76cbb5cc995e6feab78e2d12d52f052339fb4cd394931dea0baf",
+      "checkedAt": "2026-12-04T23:42:22.435Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "283a5cf3486d0de4d4f3dc4040f84de8c1e0b5d851355f924ea9c0e3623620aa",
+        "beforeSha256": "900864f10ad38acbcef519e2a9bbb47b38ca9a845118768d5cf5b9aee4fb0392",
+        "beforeEvidenceSha256": "23251b8dcf1ac45f49fde26970e1185d69e3b80045b0425c89ea976e86f1fefe",
+        "afterSha256": "859618175b56fc37f47f364b0f5cd77ad147dcd19c9f541e83945b999a846684",
+        "evidenceStateSha256": "cb204e97a9732691ab614ac1724018e1afdfaf83834fb95a23bc3e5b0ae6e5d0"
+      },
+      "lastDialoguePolish": {
+        "plan": "aa167c7c79fa5a57acec3173ea323471ecb0266c2e616df65b572af2e7370016",
+        "beforeSource": "859618175b56fc37f47f364b0f5cd77ad147dcd19c9f541e83945b999a846684",
+        "beforeEvidence": "dde4d6f95eb7342016cddef809a84923717a57a8cf0e59dae2c3d55a5e5e3ada",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "原來笑聲和原引語不動。保留主持學生劃掉傷人段、只談未指向個人公共活動、主持仍有些卡。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "cacc1f578edd76cbb5cc995e6feab78e2d12d52f052339fb4cd394931dea0baf",
+    "seedAssignmentVersion": 1
+  }
+}

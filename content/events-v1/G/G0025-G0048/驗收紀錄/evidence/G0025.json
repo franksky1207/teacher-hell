@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0025",
+  "seedId": "S0047",
+  "codes": [
+    "1-4",
+    "2-1",
+    "8-1",
+    "11-4"
+  ],
+  "batch": "G0025-G0048",
+  "sourcePath": "content/events-v1/G/G0025-G0048/G0025.md",
+  "planningSourcePath": "content/events-v1/G/G0025-G0048/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "fa087d97ffa3d9f78179399815362629c13d18c3ea890f50ac522dcdcbd0a393",
+      "checkedAt": "2026-11-28T12:57:35.355Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先保留模型，幫忙找校內別的教具。",
+            "action": "導師已保留原件，協助找校內替代教具。",
+            "tradeoff": "護住作品但需另找。"
+          },
+          {
+            "id": 2,
+            "text": "先問作者哪部分能拆、能裝回，再照規定登記借用。",
+            "action": "導師已徵詢作者可逆拆借範圍，再依保管流程登記。",
+            "tradeoff": "可共享但需測試復原。"
+          },
+          {
+            "id": 3,
+            "text": "先問作者同不同意，只借作品照片讓老師拿去講原理。",
+            "action": "導師已向作者徵詢影像使用同意，獲准後只借作品照片作原理說明。",
+            "tradeoff": "不損原件但失去操作，且仍須作者點頭。"
+          },
+          {
+            "id": 4,
+            "text": "幫同事用他自有的零件，另組一份示範。",
+            "action": "導師已協助用同事自有零件組替代示範。",
+            "tradeoff": "保留操作但要加工時。"
+          },
+          {
+            "id": 5,
+            "text": "先不動原件，問過作者和校方都同意後，再另約兩班一起看拆裝。",
+            "action": "導師已保留今日原件，改提議在取得作者與校方同意後再另約兩班拆裝交流。",
+            "tradeoff": "拓展學習但須先過同意關卡且排程複雜。"
+          },
+          {
+            "id": 6,
+            "text": "把製作步驟給同事，讓他自己做一份。",
+            "action": "導師已提供模型製作步驟供同事自行重製。",
+            "tradeoff": "能長期使用但準備較久。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "「我也捨不得拆。」直接擋下這一節的借用。",
+          "action": "導師已坦白自己也捨不得拆，直接替作者擋下當節借用。",
+          "tradeoff": "保留心血但承受同事火氣。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1925449830
+        },
+        "selectedIds": [
+          4,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 1,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "26a657ed47eff2bb49170ff3c836dd65552810287489e50f7e8c14d93d3c17a1"
+      },
+      "consequenceDirections": {
+        "A": "同事以自有零件重組示範，保留操作但耗工時。",
+        "B": "同事可能失望；另找教具增加備課時間。",
+        "C": "作者可能安心；導師仍需提供後續協調。",
+        "D": "若作者與校方均同意可安排交流，否則僅停於構想。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:23:31.984Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord5將未取得兩班與校方同意寫成已授權、並於ord3補上先確認作者影像使用權，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先保留模型，幫忙找校內別的教具。",
+                "action": "導師已保留原件，協助找校內替代教具。",
+                "tradeoff": "護住作品但需另找。"
+              },
+              {
+                "id": 2,
+                "text": "先問作者哪部分能拆、能裝回，再照規定登記借用。",
+                "action": "導師已徵詢作者可逆拆借範圍，再依保管流程登記。",
+                "tradeoff": "可共享但需測試復原。"
+              },
+              {
+                "id": 3,
+                "text": "只借作品照片，讓老師拿去講原理。",
+                "action": "導師已只借作品照片作原理說明。",
+                "tradeoff": "不損原件但失去操作。"
+              },
+              {
+                "id": 4,
+                "text": "幫同事用他自有的零件，另組一份示範。",
+                "action": "導師已協助用同事自有零件組替代示範。",
+                "tradeoff": "保留操作但要加工時。"
+              },
+              {
+                "id": 5,
+                "text": "先不動原件，問過校方後另約兩班一起看拆裝。",
+                "action": "導師已經授權另約兩班拆裝交流，不動今天原件。",
+                "tradeoff": "拓展學習但排程複雜。"
+              },
+              {
+                "id": 6,
+                "text": "把製作步驟給同事，讓他自己做一份。",
+                "action": "導師已提供模型製作步驟供同事自行重製。",
+                "tradeoff": "能長期使用但準備較久。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "「我也捨不得拆。」直接擋下這一節的借用。",
+              "action": "導師已坦白自己也捨不得拆，直接替作者擋下當節借用。",
+              "tradeoff": "保留心血但承受同事火氣。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 196389019
+            },
+            "selectedIds": [
+              3,
+              6,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 6,
+              "C": 3,
+              "D": 1
+            },
+            "optionsDigest": "ce0f44ad73bfd3dad5e63abc80e32a6dc76ebae7cdd40902dcd5632154f87d02"
+          },
+          "previousConsequenceDirections": {
+            "A": "作者可能安心；導師仍需提供後續協調。",
+            "B": "同事可能肯定成果；短缺暫仍存在。",
+            "C": "同事可能改教法；學習效果需另判。",
+            "D": "同事可能失望；備課時間增加。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "eeb7477df7b11debf9132f81acf4a809ec2b824e971596a19067e5dbb1bcaf99",
+      "checkedAt": "2026-11-29T10:56:29.997Z",
+      "resultCausality": {
+        "R1": "以同事自有零件組成可用但需手托的替代示範，原作未拆；兩人付出加工時間，同事仍需臨場調整教法。",
+        "R2": "原作保留，找到合法替代教具但無法呈現內部，任課調整本節教學範圍並承擔重新備課與借還責任。",
+        "R3": "當節借用明確被擋下，作者保住原件但未拒絕未來協商；同事惱火離開，公共櫃借用認知落差仍需釐清。",
+        "R4": "另約交流仍待作者具體授權與校方同意，形成不可先拆關鍵接點的限制；今日原作保留，交流尚未排定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:11-4": "實際拿出自有零件組成可用替代示範，不再要求拆原作品。",
+        "R3:teacher_a:2-1": "當節借用被直接擋下，同事拉扯拉鍊、抱怨並不待談完就離開，怒氣加重。",
+        "R4:teacher_a:1-4": "將作者限制記進清單，接受先詢問核准且今日原件不動。",
+        "R2:teacher_a:1-4": "雖對替代教具看不到內部感到遺憾，仍依借用程序行事、調整當節講解範圍並提醒準時歸還。",
+        "R1:teacher:1-4": "導師守住原作未拆的原則，未因同事急用而動用學生作品，僅協助固定替代件鬆處。",
+        "R1:teacher_a:1-4": "同事接受不拆原作的界線，改以自有零件組成替代示範。",
+        "R2:teacher:1-4": "導師依程序借用合法替代教具、保留原作並誠實核對限制，同時記錄歸還時間。",
+        "R2:teacher_a:8-1": "同事與導師核好借用方式、坦承教具無法呈現內部並互相提醒歸還時間。",
+        "R3:teacher:1-4": "導師明確擋下當節未獲授權的借用，堅持先釐清共用櫃借用範圍。",
+        "R3:teacher_a:8-1": "同事未等導師把話講完便離開，雙方對共用櫃借用認知存在落差。",
+        "R4:teacher:1-4": "未獲校方同意與作者具體授權前不在班上宣布交流，並鎖好櫃門保留原作。",
+        "R4:teacher_a:8-1": "同事將作者顧慮記進材料清單，請導師向校方詢問可用時段以對齊後續安排。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2910ffd5267006606715234f7112861a06ece42c3ed54256d98916eb0fd68221",
+      "checkedAt": "2026-12-04T11:32:33.407Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "710399cd7cbdb57f7642fae7d327b3042356f71eb40962a56f16175e3cec5918",
+        "beforeSha256": "f58514cfc988e83dd84213c22d4639b886e1f7318a411fa4eaef3cc1ae32f484",
+        "beforeEvidenceSha256": "ac2fb5ddf71fc3141288a58a7d5e19d984dd006a56f052783654f5e82046af62",
+        "afterSha256": "2910ffd5267006606715234f7112861a06ece42c3ed54256d98916eb0fd68221",
+        "evidenceStateSha256": "18d8f7f6c991d88aa72b9da267a4f7223c2e42532a4a28b877b480b308959050"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2910ffd5267006606715234f7112861a06ece42c3ed54256d98916eb0fd68221",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0758",
+  "seedId": "S1173",
+  "codes": [
+    "4-4",
+    "7-2",
+    "8-2",
+    "11-4"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0758.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "9d5d13817b0f1580f01d7e6ab5559935aa33a43827c76701c90ffd7a06cf0636",
+      "checkedAt": "2026-11-27T13:59:04.237Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "不採這批私紙，用學校原有紙完成原課。",
+            "action": "導師已選用既有可支用校材，婉拒本次私紙用途，不處分家長財物。",
+            "tradeoff": "家長可能失落"
+          },
+          {
+            "id": 2,
+            "text": "問他是否願只供無簽名的一張，限定本次試印。",
+            "action": "導師已提出限單張與用途的可拒絕借供詢問，未取得紙或授權。",
+            "tradeoff": "量變少，也可被拒"
+          },
+          {
+            "id": 3,
+            "text": "讓孩子自選原學校材料或已確認可用的私紙，不以接受當孝順。",
+            "action": "導師已提供本課有限材料選擇，需各權利條件成立，不代孩子決定。",
+            "tradeoff": "教師要處理不同材質"
+          },
+          {
+            "id": 4,
+            "text": "只看紙的表面差異，不實際印父親那張。",
+            "action": "導師已在物主同意範圍作有限材質觀察，不下墨、裁切或複製。",
+            "tradeoff": "沒有可帶走的試作"
+          },
+          {
+            "id": 5,
+            "text": "我用自有不同紙作一張技法例，不借他名字當趣味。",
+            "action": "導師已以自有可用材料製作有限技法例件，不複製私字。",
+            "tradeoff": "自己多作一份"
+          },
+          {
+            "id": 6,
+            "text": "原紙先還本人決定，不在孩子面前再談要捐多少。",
+            "action": "導師已停止本人額外收料詢問並返還原紙，不免除正常教學回應。",
+            "tradeoff": "問題未立刻有答案"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想他只等孩子一句好看，問爸爸願不願自己試印一張；名字要不要留他自己選，孩子不必跟著用。",
+          "action": "導師已提出限原核可安全短段的家長自願試印邀請，未取得答應、印製或新署名用途同意。",
+          "tradeoff": "可能讓父親更想表現，也搶走孩子時間"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 368216371
+        },
+        "selectedIds": [
+          5,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 3,
+          "D": 6
+        },
+        "optionsDigest": "37c2f4f70dfae98dd998cf8d738c8f025fabd349a18dda6cb51baaf296da6eaf"
+      },
+      "consequenceDirections": {
+        "A": "可說明教法，不把示範當家長已被說服。",
+        "B": "成人可以展示能力，不能把受邀當必須供料或同意公開。",
+        "C": "自主可保留，未授權面不印、不公開。",
+        "D": "物主可保留過去，不讓還紙變拒絕其人。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "11f7253f20ce75ce27312055cb18d8823562b3ff0ef1d5ce8d917d61db342e6e",
+      "checkedAt": "2026-12-04T23:42:22.491Z",
+      "resultCausality": {
+        "R1": "教師完成自有紙張技法例件，未使用或複製家長私人簽名。 父親核問技法不靠署名、教師用自有例件示範而攔住孩子替大人評比的過程。",
+        "R2": "父親自願了解試印條件，未印製、署名或要求孩子跟用。 父親由等孩子認可轉為核問自己可先了解條件的互動，仍未動手印製或取得署名用途同意。",
+        "R3": "孩子自選原學校材料，父親自行保留私人紙張，沒有新增材料使用授權。",
+        "R4": "私人原紙返還父親；未取得捐贈或複製同意，正常教學繼續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-4": "教師停止以成品換家長認可的衝動，降低對他人肯定的依賴。",
+        "R1:guardian_a:8-2": "父親見教師示例保留材料界線，對教法的專業質疑減少。",
+        "R1:guardian_a:4-4": "父親沒有再要求孩子立即稱讚其手藝，對認同的依賴下降。",
+        "R2:teacher:4-4": "教師不再以家長是否讚許決定教學安排，認同依賴下降。",
+        "R2:guardian_a:4-4": "父親聽見孩子尊重其自願選擇，較少需要孩子立即認可。",
+        "R2:guardian_a:8-2": "父親確認教師沒有強迫孩子使用署名紙，對其教法質疑降低。",
+        "R3:teacher:4-4": "教師尊重孩子的材料選擇而不追求家長稱讚，認同依賴下降。",
+        "R3:guardian_a:4-4": "父親接受孩子不使用私紙，對被肯定的依賴降低。",
+        "R3:guardian_a:11-4": "父親不再要求將這份私紙交班上用，當次資源提供意願下降。",
+        "R4:teacher:4-4": "教師不為取得家長好感而虛假接受材料，認同依賴下降。",
+        "R4:guardian_a:11-4": "父親收回原紙並暫停提供給學校的意願。",
+        "R4:guardian_a:4-4": "父親不再要求孩子當場肯定自己供料決定，認同依賴下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "11f7253f20ce75ce27312055cb18d8823562b3ff0ef1d5ce8d917d61db342e6e",
+      "checkedAt": "2026-12-04T23:42:22.494Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "de0c89b0d2e6c432a6436aeb8a0d976a5cee4a37c4421aa3dea6da58a307ba62",
+        "beforeSha256": "decfee46bc000738e8708ce4baaadca85a1052e02de2dd4b678e29302229ab21",
+        "beforeEvidenceSha256": "4ca90fe9ef1d7d7db5b0cc5232cfdef99593783d9411197d221a894070906c76",
+        "afterSha256": "e85bec990b9039cf6a79063f52178d55775b4ddde4bbf979ab096a8940ee2e24",
+        "evidenceStateSha256": "23acc076f6075c1e0cb7dd632da9e3a58be6cdfc7b7bedc5af424195112e986f"
+      },
+      "lastDialoguePolish": {
+        "plan": "fa2d57159e60d326310f085f3205fdcabfb4913fbac62f3036535820d48358b2",
+        "beforeSource": "e85bec990b9039cf6a79063f52178d55775b4ddde4bbf979ab096a8940ee2e24",
+        "beforeEvidence": "1144063016ed6e06d5eea11cf738996bee380888e158a700532b42b43f88bbaf",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "家長主動詢問先看、不以孩子一定會用為前提。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "11f7253f20ce75ce27312055cb18d8823562b3ff0ef1d5ce8d917d61db342e6e",
+    "seedAssignmentVersion": 1
+  }
+}

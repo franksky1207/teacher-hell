@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0406",
+  "seedId": "S0578",
+  "codes": [
+    "1-3",
+    "2-2",
+    "7-1",
+    "8-4"
+  ],
+  "batch": "G0385-G0408",
+  "sourcePath": "content/events-v1/G/G0385-G0408/G0406.md",
+  "planningSourcePath": "content/events-v1/G/G0385-G0408/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e214dfe6361e9c983d63dc8a9a08b0b33126497e01b8b81532a7c8f41ac7e029",
+      "checkedAt": "2026-11-27T06:41:18.508Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先向承辦問清楚申請必填哪些資料，再請家長提供。",
+            "action": "導師已先向承辦問清楚申請必填哪些資料，再請家長提供。",
+            "tradeoff": "不多收無關資訊，但答覆會多一道往返"
+          },
+          {
+            "id": 2,
+            "text": "請家長遮去住處等無關地點，只留下確實需要討論的路段。",
+            "action": "導師已請家長遮去住處等無關地點，只留下確實需要討論的路段。",
+            "tradeoff": "保留圖面便利，刪減後仍可能不足以判斷"
+          },
+          {
+            "id": 3,
+            "text": "不收圖，請家長直接向負責接送安排的人說明需求。",
+            "action": "導師已不收圖，請家長直接向負責接送安排的人說明需求。",
+            "tradeoff": "少一道轉交，也少了我能代為協助的部分"
+          },
+          {
+            "id": 4,
+            "text": "和家長另畫一張只有校門周邊的簡圖，原圖帶回。",
+            "action": "導師已和家長另畫一張只有校門周邊的簡圖，原圖帶回。",
+            "tradeoff": "不留全程資訊，但要再花時間確認局部位置"
+          },
+          {
+            "id": 5,
+            "text": "先維持原本已准許的離校方式，等新方案確認後再更動。",
+            "action": "導師已先維持原本已准許的離校方式，等新方案確認後再更動。",
+            "tradeoff": "避免先試再補手續，家庭眼前的不便仍在"
+          },
+          {
+            "id": 6,
+            "text": "經家長同意，只把一項確定的接送需求轉給必要承辦。",
+            "action": "導師已經家長同意，只把一項確定的接送需求轉給必要承辦。",
+            "tradeoff": "減少揭露，但細節不夠時仍須再問本人"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想知道放學那邊到底塞成怎樣，找有空的一天自己到校門旁看。",
+          "action": "導師已在校內允許且不影響值勤的工作時段，於可停留的校門周邊觀察一般動線，不追查住址、不帶學生試走，僅作後續詢問參考。",
+          "tradeoff": "占自己的工作空檔，觀察也不能代替正式核准"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2215132501
+        },
+        "selectedIds": [
+          1,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 5,
+          "D": 2
+        },
+        "optionsDigest": "e429ca64432faa93251140b2f12712a3fd7ef2c2ec4978b77c568416420fb487"
+      },
+      "consequenceDirections": {
+        "A": "實際車流可能推翻對圖面的猜測，仍須由承辦決定安排",
+        "B": "家長可按實際需求補件，不必整張圖交出去。",
+        "C": "若新方案無法通過，家長還需另想接送辦法。",
+        "D": "承辦若需補充，得明說原因再徵求提供。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ad51a2796092fd093fa181072f0d8538c214a2525d6d43b84455eeee73b53c81",
+      "checkedAt": "2026-11-30T09:39:58.677Z",
+      "resultCausality": {
+        "R1": "教師已觀察一般校門動線並限縮詢問範圍，接送方案仍待正式確認。",
+        "R2": "已核對正式申請欄位並向家長說明，原住處資訊不外傳，申請未核准。",
+        "R3": "原離校方式維持，親屬僅確認本日原接送，後續變更仍待核准。",
+        "R4": "家長已去除無關家庭位置並向正式窗口詢問，原完整通勤圖未外傳。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:8-4": "家長主動向導師區分親戚估計與確定的接送資訊，傳達增加",
+        "R1:guardian_a:2-2": "明確知道可只提供必要路段後，家長對全家行程暴露的焦慮稍緩",
+        "R1:teacher:1-3": "導師體諒家庭不願公開全部住址時間的需求，同理提升",
+        "R2:guardian_a:8-4": "家長依正式欄位主動補充必要資料並保留私密資訊，傳達增加",
+        "R2:guardian_a:2-2": "不必提交整條住家路線後，家長對資料外洩的焦慮稍緩",
+        "R2:teacher:8-4": "導師主動向家長傳達承辦真正需要的範圍，資訊傳達增加",
+        "R3:guardian_a:7-1": "親屬明確回覆並協助本日原接送，家長實際得到家庭支持",
+        "R3:guardian_a:8-4": "家長主動向親屬確認當日可用安排，資訊傳達提升",
+        "R3:teacher:1-3": "導師體諒家庭照顧變動並不強迫試新路線，同理增加",
+        "R4:guardian_a:8-4": "家長自願整理必要資料並主動向承辦詢問，資訊傳達提高",
+        "R4:guardian_a:2-2": "住址和私人班表沒有外露，家長對資料暴露的焦慮下降",
+        "R4:teacher:8-4": "導師主動說明只需合法路段資訊並防止不必要轉傳，傳達能力提升",
+        "R1:teacher:8-4": "導師親自向家長及權責承辦傳達只限校門一般動線的觀察與疑問，不散發原住址圖，資訊主動傳達增加",
+        "R2:teacher:1-3": "導師理解家長不願洩漏私人班表及住所的顧慮，主動限縮實際需交的資料，同理心增加",
+        "R3:teacher:8-4": "導師主動向家長說清新方案未核定、今天維持原離校方式，並提醒核對親屬實際班表，資訊傳達主動性增加；不假稱另已向未出場窗口通報",
+        "R4:teacher:1-3": "導師體諒家長不願讓其他人看見家庭通勤圖的難處，願只看必要部分，同理增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B17一次完整獨立語意驗收及30R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c60de4499eff3b9c7e0c7b67a26dd53fbff40b9d0c932416dc6296e41a339b97",
+      "checkedAt": "2026-12-04T16:19:37.830Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "216ee8cfe9ba153ea56b7e3e2bf4de81b1cbf35af5b5f2c725399a432fe872f1",
+        "beforeSha256": "a85d0353a8694d15c9b97e7e4e819a75d6bf36bafc52da7e509658130c318cf6",
+        "beforeEvidenceSha256": "4b336da3975899c6c0e020031092c7a51f9b84206f8daabef0999eb2477f367e",
+        "afterSha256": "c60de4499eff3b9c7e0c7b67a26dd53fbff40b9d0c932416dc6296e41a339b97",
+        "evidenceStateSha256": "322fa13a1952f767f94d64f93fcf12efb4dc57500b766aabe46477f59b25813d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c60de4499eff3b9c7e0c7b67a26dd53fbff40b9d0c932416dc6296e41a339b97",
+    "seedAssignmentVersion": 1
+  }
+}

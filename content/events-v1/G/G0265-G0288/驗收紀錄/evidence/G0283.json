@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0283",
+  "seedId": "S0407",
+  "codes": [
+    "4-4",
+    "7-3",
+    "10-2",
+    "12-2"
+  ],
+  "batch": "G0265-G0288",
+  "sourcePath": "content/events-v1/G/G0265-G0288/G0283.md",
+  "planningSourcePath": "content/events-v1/G/G0265-G0288/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "7660f4966085aa7da9d9e24ad1ef34808a00a55da7c41c7a27dfc17cfdf91b60",
+      "checkedAt": "2026-11-27T05:05:35.322Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "按約試一張，直接說實際喜歡與不喜歡的地方",
+            "action": "導師已按約試一張，直接說實際喜歡與不喜歡的地方",
+            "tradeoff": "要花私人時間，也不能為體諒而假稱滿意"
+          },
+          {
+            "id": 2,
+            "text": "和他商量撤回未完成的試拍約定，按原狀還零件",
+            "action": "導師已和他商量撤回未完成的試拍約定，按原狀還零件",
+            "tradeoff": "你得承認答應太快，他也可能失落"
+          },
+          {
+            "id": 3,
+            "text": "坦白說自己主要喜歡看展，不想投入這種拍法",
+            "action": "導師已坦白說自己主要喜歡看展，不想投入這種拍法",
+            "tradeoff": "可能傷他的興頭，也讓共同興趣顯得沒那麼多"
+          },
+          {
+            "id": 4,
+            "text": "請他自己示範一張，你只看，不假裝已學會",
+            "action": "導師已請他自己示範一張，你只看，不假裝已學會",
+            "tradeoff": "需要本人願意與可用時間，也不能要求免費教到底"
+          },
+          {
+            "id": 5,
+            "text": "另約你確實能空出的短時試拍，不再只說有空",
+            "action": "導師已另約你確實能空出的短時試拍，不再只說有空",
+            "tradeoff": "要履約，也可能仍不喜歡結果"
+          },
+          {
+            "id": 6,
+            "text": "請店家按一般服務確認使用方法，避免兩人靠猜操作",
+            "action": "導師已請店家按一般服務確認使用方法，避免兩人靠猜操作",
+            "tradeoff": "可能有費用與等待，也不保證效果合意"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你被問得有點想逃，今天先把自己的相機收回袋裡，邀他改看一場雙方自願的展覽，不帶器材",
+          "action": "導師已明說今天不試拍並提出另行自願觀展邀請，原借物與承諾另按雙方同意處理，不代購門票或強留零件",
+          "tradeoff": "可能有私人費用，也不能靠新邀約抵掉原承諾而不說明"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 308702850
+        },
+        "selectedIds": [
+          2,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 2,
+          "D": 1
+        },
+        "optionsDigest": "8eea2bfbe1edb2d174eb2573a85b1b36d0292d2232b192d2b8455a4043dd4192"
+      },
+      "consequenceDirections": {
+        "A": "他或許發現你真正喜歡的部分，也可能拒絕被轉移話題；原試拍須明確重談。",
+        "B": "成像可以被具體討論，但他仍可能更想知道你會不會親自拍。",
+        "C": "催問能結束，但不能把沒試說成零件不好。",
+        "D": "同事得到真實回應，卻可能發現你欣賞的只是展覽，不是這種成像。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "88dfacc964c61a0f37b0cd7167cd6a6f2ea427873d9e2960419dadaae83ca68d",
+      "checkedAt": "2026-11-30T03:34:55.520Z",
+      "resultCausality": {
+        "R1": "導師未試拍而另提自願觀展邀約，原約定須由雙方重新確認。",
+        "R2": "同事自願完成一次安全示範，導師尚未履行本人試拍約定。",
+        "R3": "試拍約定經協商撤回，零件按原狀歸還，未作無據產品評價。",
+        "R4": "導師完成一次安全試拍並提供實際回饋，未購買或代替他人決定器材價值。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-4": "導師直接說明今日不試拍而不再為迎合同事期待勉強答應",
+        "R1:teacher_a:10-2": "同事因得知今天不試拍的確定狀態而減少催問",
+        "R2:teacher:4-4": "導師承認尚未學會而不假裝獲得同事認同",
+        "R2:teacher_a:10-2": "同事獲得具體展示交流而稍減催問",
+        "R2:teacher_a:4-4": "同事因能討論實際成像而不再只等待讚賞",
+        "R3:teacher:4-4": "導師坦白撤回本人未完成的承諾而不靠同事稱讚行事",
+        "R3:teacher_a:10-2": "同事因約定獲明確結果而停止持續催問",
+        "R3:teacher_a:4-4": "同事因期待導師肯定落空而略增認同依賴",
+        "R4:teacher:4-4": "導師照實表達喜好而不為取得同事認同誇大成像效果",
+        "R4:teacher_a:10-2": "同事因原約試拍完成而減少進度追問",
+        "R4:teacher_a:4-4": "同事轉向具體技術回饋而減少單求他人稱讚",
+        "R1:teacher_a:4-4": "同事聽到不試拍仍先問是否自己選的零件不好，並要求別再讓他等，對導師如何評價其眼光的在意暫更明顯；不是一句可考慮觀展就已不求肯定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8260ac9b3308d9b03968f1d6eabfe1c85466dcafef1f3d4ba93f8092999c6edd",
+      "checkedAt": "2026-12-04T16:19:32.004Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "cab812064add93d32c4994191d366fc5b9abfbf239722731334be23fff7ca8ad",
+        "beforeSha256": "ab65616d33e71f27e92f29d386fbcf6b02035d5e7b4263f66677c5d22b00afdd",
+        "beforeEvidenceSha256": "eaf27892b1488e7a5887627e2895162f2919b1df173900cb9a3d644dfc4f2cee",
+        "afterSha256": "8260ac9b3308d9b03968f1d6eabfe1c85466dcafef1f3d4ba93f8092999c6edd",
+        "evidenceStateSha256": "2ab89400e5f781143b5f69bd7c656a0e84464a0b8f3094ea3a92f9ddea19db36"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8260ac9b3308d9b03968f1d6eabfe1c85466dcafef1f3d4ba93f8092999c6edd",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0761",
+  "seedId": "S1176",
+  "codes": [
+    "2-4",
+    "5-3",
+    "11-2",
+    "12-2"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0761.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5e86f978ecafb2d4844422f5f05c58dedaa51bb21b2fa0179b151d92bea86b48",
+      "checkedAt": "2026-11-27T13:59:04.238Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "照原規則到時停止，不替他拿回棄牌。",
+            "action": "導師已依原私人時限停止本人參與，保留真實未完及棄牌事實。",
+            "tradeoff": "局面可能未完"
+          },
+          {
+            "id": 2,
+            "text": "提議這局雙方同意才作無勝負收尾，不硬算輸贏。",
+            "action": "導師已提出可拒絕的本局收尾協商，未改定結果。",
+            "tradeoff": "少了一個結果"
+          },
+          {
+            "id": 3,
+            "text": "若雙方都願意，明說改一次可回取規則，老師也同樣適用。",
+            "action": "導師已提出對等的私人改約邀請，未拿回棄牌或宣稱同意。",
+            "tradeoff": "原玩法被改，可能失去守約感"
+          },
+          {
+            "id": 4,
+            "text": "另提一個原出發前能結束的獨立單輪小局，不抹本局。",
+            "action": "導師已發出限原時限的自願新小局邀請，未開局或替對方答應。",
+            "tradeoff": "時間很短，也可被拒"
+          },
+          {
+            "id": 5,
+            "text": "只談公開那張牌本可怎麼用，不再改走步。",
+            "action": "導師已提供限公開牌面的私人策略意見，不偷看手牌或更改出牌。",
+            "tradeoff": "少了翻盤機會"
+          },
+          {
+            "id": 6,
+            "text": "不再玩，問他要不要聊到我原本出發時點。",
+            "action": "導師已提出限本人出發前的私人聊天邀請，未取得答應或延後交通。",
+            "tradeoff": "局沒有結完"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想知道他到底敢不敢贏，問能不能這最後小段只把我的牌翻明，讓我自己承擔吃虧，不逼他亮牌。",
+          "action": "導師已提出限時、對方可拒絕的本人明牌玩法建議，未公開手牌、取得同意或定案結果。",
+          "tradeoff": "可能輸得很難看，也可能被嫌看穿他還演"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2515885856
+        },
+        "selectedIds": [
+          6,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 1,
+          "D": 4
+        },
+        "optionsDigest": "d2279926adfa2712346de6edafefb67c085a14d8585814b0e34eedebf792b129"
+      },
+      "consequenceDirections": {
+        "A": "相處可以不靠拖牌，對方可拒聊，車次照原確認。",
+        "B": "教師用自己的資訊改局，需對方同意，不改過去棄牌或拖末班車。",
+        "C": "可守原約，不將未完寫成誰輸或保證下次續。",
+        "D": "能有新樂趣，不因玩不完錯過車或改原紀錄。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "91bbf526b0cb3b8247062742e12529c31e1dc342d07e8f6a19e072160e026c07",
+      "checkedAt": "2026-12-02T02:25:42.530Z",
+      "resultCausality": {
+        "R1": "牌局未完成，雙方自願短聊；教師仍按原出發時點離開。",
+        "R2": "雙方自願進行限時教師明牌試局，原棄牌不復原，正式牌局勝負仍未結。 同事確認明牌是否也倒回棄牌、教師守原事實而接受自己不利條件的試局互動，未硬結勝負。",
+        "R3": "原局停止且未完，棄牌不復原；教師按原出發時間離開。",
+        "R4": "雙方自願完成一輪獨立短局，未更動前局未完事實，教師按時離開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師從臨別前的短聊得到真實愉悅。",
+        "R1:teacher_a:2-4": "同事放下對未完牌局的遺憾，因聊天重新享受相處。",
+        "R1:teacher_a:12-2": "同事得到明確原出發資訊後，不再反覆關注教師何時走。",
+        "R2:teacher:2-4": "教師實際享受自願明牌玩法，愉悅增加。",
+        "R2:teacher:11-2": "教師用掉部分可自用的出發前時間，時間餘裕下降。",
+        "R2:teacher_a:2-4": "同事在有限玩法裡重新感到有趣，愉悅增加。",
+        "R2:teacher_a:5-3": "同事見教師自願承擔不利條件且不反悔，對其守約更敬重。",
+        "R3:teacher:2-4": "教師失去完成有趣牌局的機會，當次愉悅略降。",
+        "R3:teacher_a:2-4": "同事沒能玩完期待的局面，愉悅下降。",
+        "R4:teacher:2-4": "教師親身享受新短局，愉悅增加。",
+        "R4:teacher:11-2": "教師投入剩餘私人時間完成小局，時間餘裕下降。",
+        "R4:teacher_a:2-4": "同事從新的短局獲得實際樂趣。",
+        "R4:teacher_a:11-2": "同事自願用掉原可休閒時間完成新小局。",
+        "R3:teacher_a:5-3": "同事明確敬重導師看出棄牌錯誤仍不擅改規則，對守約原則的尊重增加；按原時限離席本身不算新增時間資源。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "eb9aca267a3289ca66ea3443c83a2c19919775dc",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "c28772134f513a60e522b0912474c179ca4bdc9e12ed434fb44bd5c100686158",
+            "checkedAt": "2026-12-01T23:57:43.459Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／≤120字第三段續作：實讀目標R、必要開場固定選項、同篇差異及原Stage2證據；修後核對本人合法增減、非零理由與四直接狀態，保留原核准歷史與單篇例外。"
+          },
+          "scope": "第二輪＜140字精簡續作；只改目標R正文，原後果／數值／理由／58庫及例外不變。",
+          "resultIds": [
+            "R3"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "261bafa00cd8d10f57ecbfe47b2539843401d944dcbc1932c7eba53a179dff67",
+      "checkedAt": "2026-12-04T02:02:42.346Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z"
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "261bafa00cd8d10f57ecbfe47b2539843401d944dcbc1932c7eba53a179dff67",
+    "seedAssignmentVersion": 1
+  }
+}

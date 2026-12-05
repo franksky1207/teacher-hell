@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0239",
+  "seedId": "S0358",
+  "codes": [
+    "3-1",
+    "5-1",
+    "6-1",
+    "12-2"
+  ],
+  "batch": "G0217-G0240",
+  "sourcePath": "content/events-v1/G/G0217-G0240/G0239.md",
+  "planningSourcePath": "content/events-v1/G/G0217-G0240/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "334ef7000e67dae3954d7eefc079fadb853e5381783a434d665df0df28329c1f",
+      "checkedAt": "2026-11-27T04:34:20.608Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "把固定的球賽聊天移出正式上課開場，不因此避開那名同學",
+            "action": "導師已把固定的球賽聊天移出正式上課開場，不因此避開那名同學",
+            "tradeoff": "少了熟悉的開場熱度，也須留意下課不再變成另一種固定占位"
+          },
+          {
+            "id": 2,
+            "text": "安排不靠共同興趣的日常短問候，讓不同學生有自然說話機會",
+            "action": "導師已安排不靠共同興趣的日常短問候，讓不同學生有自然說話機會",
+            "tradeoff": "你要多花注意力，也不能機械式一天一人點名"
+          },
+          {
+            "id": 3,
+            "text": "私下承認自己確實常先找熟悉話題，聽他想加入到什麼程度",
+            "action": "導師已私下承認自己確實常先找熟悉話題，聽他想加入到什麼程度",
+            "tradeoff": "要接受偏心的感受，不能用坦白要求他不再在意"
+          },
+          {
+            "id": 4,
+            "text": "問他是否願意自行加入合法的球賽閒聊，不把他私下的話告訴其他人",
+            "action": "導師已問他是否願意自行加入合法的球賽閒聊，不把他私下的話告訴其他人",
+            "tradeoff": "他可能仍怕插不上話，也可以改變主意"
+          },
+          {
+            "id": 5,
+            "text": "在原有課內發言安排中保留多種主題，不只讓擅長聊天的人帶方向",
+            "action": "導師已在原有課內發言安排中保留多種主題，不只讓擅長聊天的人帶方向",
+            "tradeoff": "準備與主持較費心，也可能有人嫌話題不有趣"
+          },
+          {
+            "id": 6,
+            "text": "觀察自己接下來幾次入班實際先回應誰，必要時自行調整，不對學生公布名單",
+            "action": "導師已觀察自己接下來幾次入班實際先回應誰，必要時自行調整，不對學生公布名單",
+            "tradeoff": "要持續注意，改變也未必立刻被看見"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想把每次招呼都算成排名，提議今天先和他私下聊一件你完全不懂、由他自己選的興趣，不急著加入球賽圈",
+          "action": "導師已邀學生在合法空檔自願選擇本人興趣作私人短談，不公開原談話、不承諾專屬或優先待遇",
+          "tradeoff": "你要花空檔從頭聽，也可能真的接不上話"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1839801595
+        },
+        "selectedIds": [
+          3,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 3,
+          "D": 2
+        },
+        "optionsDigest": "ac9d59f3f0d141d3e6aaed09a57c42dc0c824d9ddafafcdc0c3d12294a994c49"
+      },
+      "consequenceDirections": {
+        "A": "他有主動參與的方式，但教師不能把適應責任全丟回給他。",
+        "B": "他能有一次不靠共同品味的相處，卻不能因此成為下一個被全班看著的固定對象。",
+        "C": "他知道不是自己想太多，但不會因此得到每天都先被打招呼的保證。",
+        "D": "不懂球的人能有自己的入口，卻不代表每個人都想公開分享。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a329db366d9df05e3e74cb8bb46b930a49397bf0ae744d98fbd2d38f04ef425e",
+      "checkedAt": "2026-12-04T23:26:08.088Z",
+      "resultCausality": {
+        "R1": "學生自願嘗試加入話題，教師未揭露私人談話或強制其他人接納。",
+        "R2": "導師完成自願私人短談，未建立專屬優先或對外揭露內容。",
+        "R3": "導師承認習慣並聽取學生需求，未公開其私人反應。",
+        "R4": "日常問候方式擴及多位學生，保密及正常班務界線維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "導師用具體詢問讓學生自己表達需求",
+        "R1:student_a:5-1": "學生見私人抱怨未被公開而更信任導師",
+        "R2:teacher:3-1": "導師實際聆聽並請學生介紹本人興趣",
+        "R2:student_a:5-1": "學生感到私人想法被妥善保留",
+        "R2:student_a:12-2": "學生不再只靠觀察教師先向誰打招呼判斷重視程度",
+        "R3:teacher:3-1": "導師正面說明自身問候習慣",
+        "R3:student_a:5-1": "學生因教師承認事實且保密而增添信任",
+        "R4:teacher:3-1": "導師實際調整日常溝通對象與方式",
+        "R4:student_a:5-1": "學生見導師履行保密及調整問候而增添信任",
+        "R4:student_a:12-2": "導師實際擴及不同學生、且未揭露私談，原先只能靠入班先後猜重視的必要性可預期小幅下降；本幕他仍觀察了一會，不宣稱已不在意或完全停止比較。",
+        "R1:student_a:3-1": "學生由猜測轉為自行在走廊問一個具體球賽問題，實際練習表達加入需求，溝通略增；沒有跟他人帶頭不等於本人群體影響力下降。",
+        "R3:student_a:3-1": "學生能說清不是要禁止老師聊天，而是不要每次只找同一人，也能繼續問不同人能否有不同話題，當次溝通略增；仍問老師動態，不假稱已減少關注。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a329db366d9df05e3e74cb8bb46b930a49397bf0ae744d98fbd2d38f04ef425e",
+      "checkedAt": "2026-12-04T23:26:08.091Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "aa8f0b6c3ab1d1facdce2c4da2f9ee8e81eea421b36fc9d5281463ea356b7a12",
+        "beforeSha256": "39219c1770b0d83c64a12787c460075df57c27f50702c4bf5824656e90f3f465",
+        "beforeEvidenceSha256": "2d9a5b8821ade401729da56a2c64b14e059f1b31b158ec211c7a31f2b79abff3",
+        "afterSha256": "7b1d1512e896366d2b2baaf6a46d9de5240d902718017b40c253a0e233477502",
+        "evidenceStateSha256": "f4725bb6012fad9b33c12fa5bf05a972bf4342a511030253384d26046eba3c61"
+      },
+      "lastDialoguePolish": {
+        "plan": "444d241688e3f111293a15fbd3f31eb17ec0cf7326193ab3b29ee6e966807dae",
+        "beforeSource": "7b1d1512e896366d2b2baaf6a46d9de5240d902718017b40c253a0e233477502",
+        "beforeEvidence": "843168b60dd7eb6bb90dc0127c9232819a02e502efdb9561473994e07bb4c6eb",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "保留導師偏話題的承認，學生不是要求老師不跟別人說話，原本不設任何人優先排名、不替全班訂規也不變。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a329db366d9df05e3e74cb8bb46b930a49397bf0ae744d98fbd2d38f04ef425e",
+    "seedAssignmentVersion": 1
+  }
+}

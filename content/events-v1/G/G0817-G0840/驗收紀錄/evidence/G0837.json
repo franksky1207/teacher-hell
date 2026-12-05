@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0837",
+  "seedId": "S1282",
+  "codes": [
+    "3-2",
+    "6-4",
+    "7-4",
+    "9-1"
+  ],
+  "batch": "G0817-G0840",
+  "sourcePath": "content/events-v1/G/G0817-G0840/G0837.md",
+  "planningSourcePath": "content/events-v1/G/G0817-G0840/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f927dd7bf4281f414d9b4541c7084814526563777d662a68ba9504ae9a982625",
+      "checkedAt": "2026-11-27T14:27:47.346Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "以後本科收件由原任課教師按實際紀錄，不替他對外背書。",
+            "action": "導師已確認原任課權責及真實紀錄要求，不代作失實說明。",
+            "tradeoff": "同事可能覺得沒有被幫"
+          },
+          {
+            "id": 2,
+            "text": "商量能不能共用一份收件記錄，照資料規定辦，不再各抄一次。",
+            "action": "導師已提出原資料權限內的有限收件協作需求，未獲准或合併成績。",
+            "tradeoff": "要再整理，也可能不准"
+          },
+          {
+            "id": 3,
+            "text": "平常的家長通知走學校管道和時段，不再打他的私人晚間電話；急事照常處理。",
+            "action": "導師已提出原允許範圍的必要例行通知方式確認，不延誤急迫聯繫。",
+            "tradeoff": "家長可能嫌不即時"
+          },
+          {
+            "id": 4,
+            "text": "私下只確認他真正在意哪個工作環節，暫不新增協作。",
+            "action": "導師已提出可拒絕的有限工作負擔詢問，不取得家庭隱私或免責同意。",
+            "tradeoff": "沒有立即減量"
+          },
+          {
+            "id": 5,
+            "text": "申請原主管提供正式記錄支援，不再靠老師互相口頭代記。",
+            "action": "導師已提出限原制度的有限紀錄支援申請，未取得人力或轉移責任。",
+            "tradeoff": "可能不准，也多一層流程"
+          },
+          {
+            "id": 6,
+            "text": "把原可公開的遲交處理步驟提供學生，不用每次靠老師臨時勸。",
+            "action": "導師已提供原合法紀錄流程的有限說明，不授予同儕執法權。",
+            "tradeoff": "看起來比較冷"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想替他保住晚飯，這次自願接一件原本可由我處理的非急家長說明，但只講本班共同原則，不替他保證本科紀錄。",
+          "action": "導師已提出在本人原職權及時段內承接一次有限共同原則說明的意願，未取得家長聯繫完成或接管本科責任。",
+          "tradeoff": "自己的私人空檔少，也可能被當固定窗口"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 951147776
+        },
+        "selectedIds": [
+          1,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 1,
+          "D": 2
+        },
+        "optionsDigest": "c282b9423db0747aa5ffb3bf32ce4e01f0c72c33f047748ec98c4a255c90723f"
+      },
+      "consequenceDirections": {
+        "A": "教師承擔一次有限合法聯繫，不掩護漏記、不使此後全部外包給導師。",
+        "B": "可保可行界線，急迫必要資訊仍須即時處理。",
+        "C": "可保原責任，不用個人壓力當假紀錄理由。",
+        "D": "可減工作，不把共用資料變無權跨科改分。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "05b2d706449b28a780509e12be331c68a9a570f7829e94e9840b63e80fdfdf65",
+      "checkedAt": "2026-12-04T23:42:22.573Z",
+      "resultCausality": {
+        "R1": "教師提出一次有限共同原則說明意願；任課教師仍負責本科真實紀錄，未接管後續通知或保證家長聯繫完成。",
+        "R2": "教師提出例行通知依學校原管道及時段處理，急迫聯繫不延誤；本科任課教師仍負責真實登記。",
+        "R3": "任課教師在後續一次收件依事實登記、不再因學生撒嬌放水，並自行負責說明；導師未代簽、未代改或替其背書。",
+        "R4": "教師提出有限收件協作格式；同事願試整本科日期資料，評量與遲交判定仍由原任課教師負責。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "教師願意直接承接一次必要說明而非迴避同事衝突，衝突迴避傾向下降。",
+        "R1:teacher_a:9-1": "同事仍認同遲交規範，也願意讓共同原則被清楚說明。",
+        "R2:teacher:3-2": "教師把例行與急迫聯繫分清，判斷及流程更明確。",
+        "R2:teacher_a:6-4": "同事接受正式通知方式並願意面對原規範，不再以迴避衝突為由放水。",
+        "R2:teacher_a:9-1": "同事再次確認並接受原遲交登記規範，規範接受度提高。",
+        "R3:teacher:6-4": "教師直接面對同事並說清責任界線，衝突迴避傾向下降。",
+        "R3:teacher:3-2": "教師區分本科權責與班級共同規範，判斷更清楚。",
+        "R3:teacher_a:9-1": "同事在之後一次收件實踐原規範，接受即使難做人也應如實登記，對規範認同加深；不以原本口頭認同或開場已更正作收益。",
+        "R4:teacher:3-2": "教師先確認資料權限及欄位，避免不當合併，判斷更周全。",
+        "R4:teacher_a:9-1": "同事明確表示即使共用格式也不能省略本人照實登記的責任，對原規範的接受加深；未把尚待確認的共用當成已實施。",
+        "R3:teacher_a:6-4": "同事在新一次收件中實際面對學生撒嬌仍照實登記，不再請教師代說明，衝突迴避下降；不重算開場已完成的漏記更正。",
+        "R4:teacher_a:3-2": "同事主動分清可共用日期與不可交由他人決定的遲交判定，對資料與權責判斷更明確；整理表格本身不等於面對人際衝突。",
+        "R1:teacher_a:6-4": "同事明確接受本次由導師先開口說明共同原則，暫避第一線衝突，迴避傾向略增；仍需本人接本科細節，未聲稱家長聯繫已完成。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "05b2d706449b28a780509e12be331c68a9a570f7829e94e9840b63e80fdfdf65",
+      "checkedAt": "2026-12-04T23:42:22.575Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c7991ff953eee120680613cfa8fb7cf01f872f7e34cdd9982c7b3f371ee6367e",
+        "beforeSha256": "72bd3cebc5909c37a6c4e8b3181273e830009e13487bb0fb3fc0b8b0f44103b0",
+        "beforeEvidenceSha256": "cb5ef3dd05c1525816a56aa65b2ce72270e7a72d880a4ea6b0a01c228587994a",
+        "afterSha256": "94796cef3beba400198a705b716f1f8d9aecfa9b47e48b605a96f4b1f3ae7945",
+        "evidenceStateSha256": "2270f697f485bcceae4ed5f6c3bfb8ef3278485b114f98b3ac0978f2e69424b8"
+      },
+      "lastDialoguePolish": {
+        "plan": "7cb4a2ff1a49daf7120bc3d72f811d2a4b318bd3ec77980e801f7b636b4431c9",
+        "beforeSource": "94796cef3beba400198a705b716f1f8d9aecfa9b47e48b605a96f4b1f3ae7945",
+        "beforeEvidence": "a9ab761e411cda02d5430514cadbfb6f21e13ceeef5ec5226b1379f5592f3e84",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "既有時段內一次共同通知，未代科任保證遲交紀錄，未全接家長問題。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "05b2d706449b28a780509e12be331c68a9a570f7829e94e9840b63e80fdfdf65",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1102",
+  "seedId": "S1695",
+  "codes": [
+    "3-4",
+    "7-2",
+    "10-3",
+    "11-1"
+  ],
+  "batch": "G1081-G1104",
+  "sourcePath": "content/events-v1/G/G1081-G1104/G1102.md",
+  "planningSourcePath": "content/events-v1/G/G1081-G1104/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f9fa78f20ea561cc2e62f104b6e81e48527c761480ce9bb4e042d249c84b6b3b",
+      "checkedAt": "2026-11-27T17:18:02.275Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "用虛構紀錄和他試簡化欄位，留下必要脈絡。",
+            "action": "提出假資料表單設計試用，不使用真實學生資訊或免去必要紀錄。",
+            "tradeoff": "花工作時間，今天未必採用。"
+          },
+          {
+            "id": 2,
+            "text": "詢問主管是否可調整非急迫彙整期限。",
+            "action": "提出非必要重複彙整排程請求，不延誤風險交接。",
+            "tradeoff": "可能被拒，要說明。"
+          },
+          {
+            "id": 3,
+            "text": "我願將自己已有的合法文字按正式欄位另做索引。",
+            "action": "額外整理本人已具權限紀錄的定位索引，不複製到私人表單。",
+            "tradeoff": "少備課時間。"
+          },
+          {
+            "id": 4,
+            "text": "請資訊端評估現有系統能否減少重複輸入。",
+            "action": "提出系統功能查詢，不移出資料或自行串接。",
+            "tradeoff": "需等待，可能無功能。"
+          },
+          {
+            "id": 5,
+            "text": "不共同做新表，維持正式送件方式。",
+            "action": "拒絕非必要私人表單協作，依法完成本人紀錄與交接。",
+            "tradeoff": "他可能覺得不體諒。"
+          },
+          {
+            "id": 6,
+            "text": "提供既有員工照顧支持資訊，由他自選。",
+            "action": "給成人公開照顧支持入口，不代請假或假定長輩能換人接。",
+            "tradeoff": "資訊未必實用。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "看便當沒開我也餓了，想把自己的可調休息挪過來，問他要不要先一起吃十分鐘，再各自完成該交的。",
+          "action": "提出成人自願短暫用餐邀請，限不影響必要交接與其接送時間，不代他同意。",
+          "tradeoff": "本人要改休息，可能被拒。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3412202734
+        },
+        "selectedIds": [
+          5,
+          3,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 2,
+          "D": 3
+        },
+        "optionsDigest": "f9a58a38c6af6b41d6340c226b3acf96ec3163d2a02bcf8b1339fd5c5b8642f2"
+      },
+      "consequenceDirections": {
+        "A": "他可趕著走，不拿共餐作支持條件，也不保證壓力因此消失。",
+        "B": "不把拒協作等於要求疲勞職員獨自超時，必要人力由主管安排。",
+        "C": "未准不自改期限，不能假稱主管已接替。",
+        "D": "可減少查找或仍不合格式，不等職員全部工作完成。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "08c6883905ed67338053b90b96b608bd81747a7ba6027b7931e1e3a787dfac5d",
+      "checkedAt": "2026-12-02T09:27:37.110Z",
+      "resultCausality": {
+        "R1": "雙方在不延誤正式交接下完成有限自願用餐，私人表單仍停用；長輩接送與必要紀錄維持。",
+        "R2": "教師按正式系統完成必要紀錄並拒絕私人新表，職員仍需向主管反映重複彙整負擔。",
+        "R3": "教師提出非急迫重複彙整期限的正式詢問，主管僅同意盤點未核准延後；必要紀錄與隱私保全。",
+        "R4": "教師製作限合法權限使用的正式紀錄定位索引，未轉存個資到私人表單；必要交接完整維持。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          -1,
+          2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:10-3": "原急於先填新表，仍接受在不改正式程序下短暫用餐、各自完成必要工作，當次願調整立即使用新表的要求。",
+        "R1:staff_a:7-2": "仍須趕回醫院接送長輩，實際休息時間進一步被壓縮。",
+        "R1:teacher:7-2": "挪出原本可自己休息的時間陪同短暫用餐，工作時間更緊。",
+        "R2:staff_a:10-3": "雖失望仍答應循正式回執與主管釐清處理，不再堅持先填私人新表，調整自己的作法。",
+        "R2:staff_a:7-2": "後續仍得排出時間處理正式資料，個人時間更緊。",
+        "R2:teacher:7-2": "實際向職員說明紀錄與資料界線、確認既有回執，當次可安排時間更緊；不將未維護新表當成省下既有工作。",
+        "R3:staff_a:10-3": "由要求先填私人簡表，改願提供一般欄位比較供主管盤點，調整自己期待的處理順序。",
+        "R3:staff_a:11-1": "在原有必要交接之外，職員另須協助盤點重複欄位，當前工作任務負荷實際增加。",
+        "R3:staff_a:7-2": "職員已開始提供一般欄位比較，仍須完成原有交接及長輩接送，額外工作使私人時間更緊。",
+        "R4:staff_a:3-4": "實際運用合法系統定位索引，改善資料查找方式。",
+        "R4:staff_a:10-3": "與導師協作確認可存取的欄位名稱，維持協調。",
+        "R4:staff_a:11-1": "查找步驟有所簡化，後續重複操作負荷略減。",
+        "R4:teacher:3-4": "親自整理正式系統索引並核對合法權限，增加數位處理能力。",
+        "R3:teacher:7-2": "另寫正式詢問並澄清必要交接與非急迫彙整的範圍，占去本人工作空檔，時間不足略增。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B46獨立Reviewer；完整核讀24篇96R與24份Evidence，來源0e75df2c0aa00faa094f191da6c8053896957341；定向修正15faff5872195d6bc9879851edabe9d153b9a49b後複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "e2a5cc0f821ffe30ddd963a598036fed76e86583f5fa3f529a5aadb4d822ccb7",
+      "checkedAt": "2026-12-04T16:20:04.154Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "89db6bce8dc1c032e8f694b82edc66dcb05ffef7e31057e00436457522d85145",
+        "beforeSha256": "d236f78b237a1d5b758c86d15926abdf9d77156ce2b5e7fd9e34eeda067d7090",
+        "beforeEvidenceSha256": "c9beb633ae20a5c74a34aefca60516ed1569eae3821ebc107e7ab2152d690390",
+        "afterSha256": "e2a5cc0f821ffe30ddd963a598036fed76e86583f5fa3f529a5aadb4d822ccb7",
+        "evidenceStateSha256": "e9e5fc7d6924cfff949f55624dc364dff7c119e23aaa085e8ecf55b14cfd9e33"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "e2a5cc0f821ffe30ddd963a598036fed76e86583f5fa3f529a5aadb4d822ccb7",
+    "seedAssignmentVersion": 1
+  }
+}

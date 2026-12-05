@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0353",
+  "seedId": "S0511",
+  "codes": [
+    "1-4",
+    "4-4",
+    "7-3",
+    "12-3"
+  ],
+  "batch": "G0337-G0360",
+  "sourcePath": "content/events-v1/G/G0337-G0360/G0353.md",
+  "planningSourcePath": "content/events-v1/G/G0337-G0360/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "b332e9e615b69a8abb4cabb814a16355e2b164de0ea568d3d83bf2472d0792c2",
+      "checkedAt": "2026-11-27T05:31:26.502Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "拒絕為證明鞋子得體而指定站位，讓孩子照原安排",
+            "action": "導師已拒絕為證明鞋子得體而指定站位，讓孩子照原安排",
+            "tradeoff": "家長可能失望，也要接受自己的焦慮沒被公開安撫"
+          },
+          {
+            "id": 2,
+            "text": "只私下說明鞋款符合哪些服儀要求，不評家庭眼光",
+            "action": "導師已只私下說明鞋款符合哪些服儀要求，不評家庭眼光",
+            "tradeoff": "可能顯得不夠熱情，卻不能用稱讚保證別人反應"
+          },
+          {
+            "id": 3,
+            "text": "聽孩子自己希望怎麼處理，不讓家長代答",
+            "action": "導師已聽孩子自己希望怎麼處理，不讓家長代答",
+            "tradeoff": "要另留適當時間，也可能只想什麼都不變"
+          },
+          {
+            "id": 4,
+            "text": "向班上說明不以價格嘲弄人，不展示這雙鞋",
+            "action": "導師已向班上說明不以價格嘲弄人，不展示這雙鞋",
+            "tradeoff": "可能有人猜背景，須控制說明範圍"
+          },
+          {
+            "id": 5,
+            "text": "讓家長保留私人判斷，不再以教師喜不喜歡作結論",
+            "action": "導師已讓家長保留私人判斷，不再以教師喜不喜歡作結論",
+            "tradeoff": "可能少了一句想聽的保證，仍須真誠回應"
+          },
+          {
+            "id": 6,
+            "text": "在必要同意與規則下，由學校窗口回應服儀疑問，不私下新增穿著標準",
+            "action": "導師已在必要同意與規則下，由學校窗口回應服儀疑問，不私下新增穿著標準",
+            "tradeoff": "要等正式說明，也可能與家長期待不同"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想只在孩子身上補場，向原聚會承辦反映那些話，請成人回應自己場面的管理",
+          "action": "導師已依必要知情向原聚會承辦反映已核實的價格嘲弄情形，請其依職責回應，不公開家況或替未查事項定責",
+          "tradeoff": "要依核實情形與必要範圍聯繫，也可能碰上推託"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2151862218
+        },
+        "selectedIds": [
+          5,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 2,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "d26bea4a63356128e286df4c52fc5680b56056ae7272a92aff9f272fa2097b32"
+      },
+      "consequenceDirections": {
+        "A": "育兒選擇不靠教師一票驗收，但家長可能需要時間放下在意。",
+        "B": "家長有可核對依據，孩子的穿著不成全班話題。",
+        "C": "家長知道不必把孩子推上台證明，教師卻不能把承辦接到反映當成事情已解決。",
+        "D": "當事人有自己的選擇，教師不能因想幫家長就跳過。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "fa5e97746e8cceb03e4c2352325a80752f4480fb0db3b93d5cb03a7b684c8919",
+      "checkedAt": "2026-11-30T07:29:03.014Z",
+      "resultCausality": {
+        "R1": "家長未以教師喜好決定孩子位置，鞋子符合既有規範，嘲弄另依程序處理。",
+        "R2": "已釐清鞋款符合規範，家長改詢問正常嘲弄處理，不公開評價家庭品味。",
+        "R3": "已向原聚會承辦提出必要查明與回應，尚無承辦結論，孩子免受公開展示。",
+        "R4": "孩子已明確拒絕公開展示，家長聽取本人意願，嘲弄依既有程序查明。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:4-4": "家長開始減少要求教師公開肯定鞋款以證明自己選得對的依賴",
+        "R1:guardian_a:12-3": "家長停止要求導師直接指定孩子第一排，對教師決策介入下降",
+        "R1:teacher:1-4": "導師不以私人評價代替服儀規範，面對情緒訴求仍維持公正原則",
+        "R2:guardian_a:4-4": "家長得到實際規範確認後不再急於索求公開讚賞，認同需求下降",
+        "R2:guardian_a:12-3": "家長由指定孩子位置改為詢問正當申訴窗口，對決策介入降低",
+        "R2:teacher:1-4": "導師在家長要求公開肯定時仍遵守客觀服儀規定，原則性提高",
+        "R3:guardian_a:12-3": "家長不再要求導師用第一排指定解決嘲弄，決策介入減少",
+        "R3:guardian_a:4-4": "家長看到責任回到原聚會承辦，求教師認同的急迫下降",
+        "R3:teacher:1-4": "導師不以表面稱讚代替成人管理責任，維持原則性",
+        "R4:guardian_a:12-3": "家長停止堅持要求導師指定第一排，對教師決策介入下降",
+        "R4:guardian_a:4-4": "家長從追求公開肯定轉而接受孩子自身選擇，認同依賴降低",
+        "R4:teacher:1-4": "導師保護學生本人選擇及服儀一致性，維持原則性"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B15 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "d649d585223e73b88c535eb7f07e2092193089774ce5034cca6d41c8b7d28a15",
+      "checkedAt": "2026-12-04T16:19:34.233Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ea46c87e5b7f2b62f6a2c2d91158df890b74d8447f1180a8cf539350ad4485ff",
+        "beforeSha256": "da6053bd3326bb79ac5bec61c4ba87dd986b1b26901a2252b0e9aaa303ae62e3",
+        "beforeEvidenceSha256": "1d60d3cff62470ed87312bad57c4d95ffd424ac10cb1938e5d9c1450e301fe83",
+        "afterSha256": "d649d585223e73b88c535eb7f07e2092193089774ce5034cca6d41c8b7d28a15",
+        "evidenceStateSha256": "a4aaca4f667736c71185055f1e49a221d97843526f08de6419b1c32adf14e539"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "d649d585223e73b88c535eb7f07e2092193089774ce5034cca6d41c8b7d28a15",
+    "seedAssignmentVersion": 1
+  }
+}

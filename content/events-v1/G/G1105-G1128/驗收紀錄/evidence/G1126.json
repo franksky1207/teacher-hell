@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1126",
+  "seedId": "S1730",
+  "codes": [
+    "1-3",
+    "7-4",
+    "8-2",
+    "12-4"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1126.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G04",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f7a4de88bf52bb642804d0946056d47970ac62cf7f47f46f9df0e7dc36bfeab0",
+      "checkedAt": "2026-11-27T17:26:48.411Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "減去本人可調的一次額外小考，換成不計分練習。",
+            "action": "調整本人有權且不影響必要評量的額外測驗安排，非改他科。",
+            "tradeoff": "少一次檢核，需另設回饋。"
+          },
+          {
+            "id": 2,
+            "text": "向科任提出跨科額外小考排程協調。",
+            "action": "提出合法共同排程邀請，未取得同意或改動校定考試。",
+            "tradeoff": "需時間，可能談不攏。"
+          },
+          {
+            "id": 3,
+            "text": "徵詢全班自願的一般學習負荷感受。",
+            "action": "蒐集去識別一般負擔意見，不要求健康證明。",
+            "tradeoff": "整理耗時。"
+          },
+          {
+            "id": 4,
+            "text": "提供校方既有課程意見管道，讓家長自選提出。",
+            "action": "提供合法入口，不代陳情或保證改課。",
+            "tradeoff": "可能被認為推事。"
+          },
+          {
+            "id": 5,
+            "text": "我願做一份可公開的評量目的對照說明。",
+            "action": "額外整理本人可核實的一般測驗用途，不揭他科未公開試題。",
+            "tradeoff": "花備課，未必說服。"
+          },
+          {
+            "id": 6,
+            "text": "邀家長分享非個資的接送觀察，另交權責端參考。",
+            "action": "提出成人自願一般觀察彙整邀請，不要求跟拍或辨識學生。",
+            "tradeoff": "要再約，可能無新增資訊。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他問得我有點刺痛，想把自己那份寫滿的補考訂正單重做成一張能選題的練習，不再用厚度讓我安心。",
+          "action": "自願重編本人可調的額外練習，以合法內容提供選擇，不取消必要補救或評量。",
+          "tradeoff": "自己重做費時，少了全做的控制感。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4250179738
+        },
+        "selectedIds": [
+          3,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 5,
+          "D": 1
+        },
+        "optionsDigest": "06fb8ac76f785bfd2aee04ea0ae6298e55f0c149a9c3f68de888af2de1744010"
+      },
+      "consequenceDirections": {
+        "A": "學生可仍選不到適合內容，不能保證自主選題有效。",
+        "B": "感受不等因果研究，不能診斷他人。",
+        "C": "說明不證明現有密度必然合理。",
+        "D": "學生可仍疲倦，不能保證少考即提升學習。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "90c755f10976954e3c3c119802a94aeb38a68909c2ad5644a4b7f04e6c0ad420",
+      "checkedAt": "2026-12-02T11:01:51.500Z",
+      "resultCausality": {
+        "R1": "教師實際重編本人額外選題練習並保留必要補救，未擅改他科或校定評量。",
+        "R2": "完成去識別的自願負荷感受整理，未公布他生資料或調整他科考試。",
+        "R3": "教師完成本人合法可公開的評量目的對照說明，未改校定考試或揭露其他科資訊。",
+        "R4": "教師實際調整本人一次可調額外小考為不計分練習，必要評量及回饋仍維持。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "教師依學生負荷差異實際重編練習，增進本人對不同學習需求的同理。",
+        "R1:parent_a:8-2": "家長看見導師在合法範圍具體調整練習，對其專業作法的質疑稍緩。",
+        "R1:parent_a:12-4": "家長得到可核實的調整說明，對導師未處理負荷的問責要求下降。",
+        "R2:teacher:1-3": "教師聽取不同學生學習負擔且保護隱私，當次同理實踐增加。",
+        "R2:parent_a:8-2": "家長聽到負荷與測驗作用存在不同意見，對導師全面失當的專業質疑稍減。",
+        "R3:teacher:1-3": "教師認真回應不同學生的評量負荷與支持需求，同理行動略增。",
+        "R3:parent_a:8-2": "家長得知教師能清楚區分可調與必要評量，對其專業疑慮稍降。",
+        "R3:parent_a:12-4": "家長取得目的對照後逐項追問必要性及成效，要求導師說明其已採評量安排的強度略增；專業疑慮可同時因資訊清楚而稍緩。",
+        "R4:teacher:1-3": "教師依學生可能承受的負荷實際改動額外測驗，同理實踐增加。",
+        "R4:parent_a:8-2": "家長看到導師在自身權限內具體改善安排，對其專業質疑稍減。",
+        "R4:parent_a:12-4": "家長見到實際調整，對導師未回應負荷的問責要求降低。",
+        "R2:parent_a:1-3": "家長聽見不同學生的交件壓力與測驗用途，承認不能只憑黑眼圈判斷，對他生不同處境的理解與同理略增。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "be4f4d0e89d3bb04606d29a1d3968d37528e23f6386fb00eb231cd97bfb46d5a",
+      "checkedAt": "2026-12-04T16:20:05.012Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d1eca80d2129e715f9848a9ab3ea791b594e239e0dff43bd96700b138c74f7a5",
+        "beforeSha256": "1ad287882232d5d02bbd2bcb9d4d02582f04ffc837f824139f462a497259a1b8",
+        "beforeEvidenceSha256": "bfa2a245825c433c47afbb1d53dc6f3f97f38eba144e5ad87997394f3ca84bb2",
+        "afterSha256": "be4f4d0e89d3bb04606d29a1d3968d37528e23f6386fb00eb231cd97bfb46d5a",
+        "evidenceStateSha256": "e91dbcdb797d8b2bcef37a8458b8d2d688c07d0b95ff10e6bd45fa3705f98636"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "be4f4d0e89d3bb04606d29a1d3968d37528e23f6386fb00eb231cd97bfb46d5a",
+    "seedAssignmentVersion": 1
+  }
+}

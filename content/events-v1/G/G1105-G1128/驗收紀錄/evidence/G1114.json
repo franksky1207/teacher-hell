@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1114",
+  "seedId": "S1713",
+  "codes": [
+    "2-4",
+    "4-2",
+    "5-1",
+    "8-3"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1114.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G04",
+    "G09",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "824e1a1538279aada0167e6c77050745c985b43ed5c0b7d5c5368619fb2abb23",
+      "checkedAt": "2026-11-27T17:26:48.393Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀他挑一個影片承諾，查正式健康資料的說法。",
+            "action": "提出不涉個資的自願媒體辨識查詢，不代醫療診斷。",
+            "tradeoff": "花時間，可能查不到同題資料。"
+          },
+          {
+            "id": 2,
+            "text": "提供校內合資格運動與健康諮詢入口。",
+            "action": "提供既有正式資訊，未預約或取得建議。",
+            "tradeoff": "可能要等。"
+          },
+          {
+            "id": 3,
+            "text": "提議把他的運動目標寫成給專業者的提問單。",
+            "action": "協助自願整理本人問題，不訂減重目標或判療效。",
+            "tradeoff": "需要整理，可能不想談。"
+          },
+          {
+            "id": 4,
+            "text": "另提全班用虛構標題辨識『保證快速』宣稱。",
+            "action": "提出不影射個案的一般媒體活動，不播放極端訓練作示範。",
+            "tradeoff": "占班務，可能無趣。"
+          },
+          {
+            "id": 5,
+            "text": "等必要安排接妥，今天不加勸說，讓他先休息。",
+            "action": "拒絕追加非必要即時教學，保留求助與必要支持。",
+            "tradeoff": "擔心他仍相信影片。"
+          },
+          {
+            "id": 6,
+            "text": "邀朋友自願改分享不用動作的健康資訊來源。",
+            "action": "提出合宜同儕資訊交流，不讓朋友當照護者或監督者。",
+            "tradeoff": "要協調，可能無人想做。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也會被『一週見效』勾住，想跟他約一個不比體重的挑戰：各找一則自己差點信的廣告，看看誰先找到漏洞。",
+          "action": "提出教師與學生自願媒體查證互動，不實作運動或公開身體資料。",
+          "tradeoff": "自己要找素材，也可能找錯。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2250439238
+        },
+        "selectedIds": [
+          6,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 6,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "4f249a037b513467de7d3e7283f8f0a74b8c4e71a6621b897466b5db2eee74ad"
+      },
+      "consequenceDirections": {
+        "A": "活動不能證明誰會受傷或替個案下結論。",
+        "B": "不得以分享造成傷生再次曝光或羞辱。",
+        "C": "不能以單篇資料替其開運動處方。",
+        "D": "他可拒絕，不能用遊戲勝負判定醫療事實或要求原諒網紅。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "cdcbb297bd32feca4f9ff23bcfa1af5d66ceee7451fca14ca305abd5932b0732",
+      "checkedAt": "2026-12-02T11:01:51.482Z",
+      "resultCausality": {
+        "R1": "教師提出並完成不影射個案的虛構健康廣告辨識；未操作危險運動，學生開始質疑原片宣稱。",
+        "R2": "教師核對並發現自己漏查適用條件；學生撤回準備分享的高強度挑戰邀請，朋友自願討論資訊；未要求同儕監督或安排新運動。",
+        "R3": "師生完成一項公開健康宣稱的初步查證，未診斷腳踝或新增運動處方。",
+        "R4": "完成師生自願媒體查證互動；沒有分享個人體重或進行受傷動作，必要照護維持。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "教師以廣告證據缺漏為切入，主動區分口號與可查證事實，降低本人的輕信。",
+        "R1:student_a:8-3": "學生辨認到原網紅影片也將個人宣稱當成通則，對錯誤資訊的輕信下降。",
+        "R1:student_a:4-2": "學生由追求速效轉而主動尋找可信衛教、注意不適須停與專業評估，當次對可靠安全保障的需求略增。",
+        "R2:student_a:8-3": "朋友指出原影片缺少適用條件，學生不再直接轉傳極端挑戰，輕信降低。",
+        "R2:student_a:5-1": "學生接受導師不以體重評斷自己的安全提醒，對其處理的信任略增。",
+        "R3:teacher:8-3": "教師對照可信衛教與原片絕對化說法，增進本人辨識不可靠資訊的警覺。",
+        "R3:student_a:8-3": "學生直接核對越痠越有效說法的限制，明顯減少對該偏方的輕信。",
+        "R3:student_a:4-2": "學生由追求速效轉而主動尋找可信衛教、注意不適須停與專業評估，當次對可靠安全保障的需求略增。",
+        "R4:teacher:8-3": "教師被學生指出自己漏查檢測條件後修正判讀，降低輕信傾向。",
+        "R4:student_a:8-3": "學生自行指出健康廣告缺少檢測條件，不再只看速效口號。",
+        "R4:student_a:2-4": "學生在無動作壓力的互相出題中恢復部分愉快情緒。",
+        "R2:teacher:8-3": "教師回頭核對說明，發現自己只注意運動次數卻漏問適用對象，修正未充分查條件的判讀，輕信傾向略減。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fb7be846502fbc2260f4d30922c1d821eae4e98814b87f1203cf59d269587f99",
+      "checkedAt": "2026-12-04T16:20:04.835Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "210f6a1439715f37efd6b1fce903a1932b154bd80b3fdda840e52c73ae7c872f",
+        "beforeSha256": "48717d5c6bb77ed9a6186207d2fb6e4185849c9d11371a563566605e64146447",
+        "beforeEvidenceSha256": "c82489b5c374077a7ac7de1a3a90ea4733ca755c49f72de8a84e7d4db8e84b56",
+        "afterSha256": "fb7be846502fbc2260f4d30922c1d821eae4e98814b87f1203cf59d269587f99",
+        "evidenceStateSha256": "e4ced3ea9f2741dde568d0652ef99171ac9ad210d0da4110d6edd1f97e03f82e"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fb7be846502fbc2260f4d30922c1d821eae4e98814b87f1203cf59d269587f99",
+    "seedAssignmentVersion": 1
+  }
+}

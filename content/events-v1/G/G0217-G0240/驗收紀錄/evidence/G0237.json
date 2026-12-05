@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0237",
+  "seedId": "S0355",
+  "codes": [
+    "1-1",
+    "2-4",
+    "4-2",
+    "8-1"
+  ],
+  "batch": "G0217-G0240",
+  "sourcePath": "content/events-v1/G/G0217-G0240/G0237.md",
+  "planningSourcePath": "content/events-v1/G/G0217-G0240/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "603ebb62ee13b0af446125018a0564e3ebac9c548b7d1d8315d967ddc26f3542",
+      "checkedAt": "2026-11-27T04:36:25.795Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先向已接收者送出核實後的共同更正與版本說明",
+            "action": "導師已先向已接收者送出核實後的共同更正與版本說明",
+            "tradeoff": "要追蹤原接收範圍，也可能暴露題庫先前不夠清楚"
+          },
+          {
+            "id": 2,
+            "text": "由有權任課教師確認後，把暫不適用的題目留待改寫，不急著放回題庫",
+            "action": "導師已由有權任課教師確認後，把暫不適用的題目留待改寫，不急著放回題庫",
+            "tradeoff": "可用題數減少，原準備可能暫時白做"
+          },
+          {
+            "id": 3,
+            "text": "請同事把自己被誤導的步驟寫下，經核對後提供教師作教學參考",
+            "action": "導師已請同事把自己被誤導的步驟寫下，經核對後提供教師作教學參考",
+            "tradeoff": "會公開成人曾答錯，也要避免把趣事當成更正內容"
+          },
+          {
+            "id": 4,
+            "text": "邀合適且自願的任課同仁先試解修訂版，再決定恢復使用",
+            "action": "導師已邀合適且自願的任課同仁先試解修訂版，再決定恢復使用",
+            "tradeoff": "需要他人時間，也可能又找出新問題"
+          },
+          {
+            "id": 5,
+            "text": "把原反例改成已獲准去識別的課堂討論材料，由任課教師決定使用",
+            "action": "導師已把原反例改成已獲准去識別的課堂討論材料，由任課教師決定使用",
+            "tradeoff": "要核對授權與正確性，不能讓人猜出學生"
+          },
+          {
+            "id": 6,
+            "text": "和承辦確認往後版本變更由誰通知、誰撤下舊檔，不只靠私下傳訊",
+            "action": "導師已和承辦確認往後版本變更由誰通知、誰撤下舊檔，不只靠私下傳訊",
+            "tradeoff": "要談清楚責任，也可能發現原流程沒有人負責"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也想知道自己是不是只靠剛好看過反例，請同事另出一個同條件的小變化，讓你先做、再一起查",
+          "action": "導師已邀同事自願提供同概念的合法變式供本人試解並共同核對，不以私人試題替代正式修訂或學生評量",
+          "tradeoff": "你可能一樣掉進陷阱，也會占掉一段空檔"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3259497733
+        },
+        "selectedIds": [
+          6,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 6,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "8b6ba7337852e485f7015ae1797ac231360035ff638a7ad32ceceda5e8afb7fc"
+      },
+      "consequenceDirections": {
+        "A": "改版多一次實際核對，卻不能為了等滿所有人就延誤必要告知。",
+        "B": "下次改版較不容易兩套並存，今天仍須完成實際更正。",
+        "C": "各班不會各自猜新版，但仍要確認已教過的學生是否收到必要補充。",
+        "D": "兩人能確認理解是否真的改變，但這次私人試解不能延誤已啟動的勘誤與通知。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "86b1e66b9305149c362df4451b5d049c24baa5c6fa2b3dfa790c13f28cd2645b",
+      "checkedAt": "2026-12-02T00:40:33.614Z",
+      "resultCausality": {
+        "R1": "修訂題交適任同仁試解，仍需釐清疑義後才能恢復共享。",
+        "R2": "已確定版本通知及撤回的職責分工，原題維持暫停。",
+        "R3": "共同更正已發送給已知接收者，仍需確認全數收到及完成替換。",
+        "R4": "雙方完成私人變式試解，正式題庫的修訂程序維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "導師依公開可查的原則避免不成熟試題擴散",
+        "R1:staff_a:8-1": "同事因導師追加核實程序而增添專業肯定",
+        "R2:teacher:1-1": "導師建立依事實可追溯的更正程序",
+        "R2:staff_a:8-1": "同事認可導師補足教材風險管理",
+        "R3:teacher:1-1": "導師正式向接收者說明核實錯誤",
+        "R3:staff_a:8-1": "同事因導師不推卸責任的更正方式增添肯定",
+        "R4:teacher:2-4": "導師在自願解題互動中增加興趣",
+        "R4:staff_a:2-4": "同事因共同解題而重新享受教學討論",
+        "R4:staff_a:8-1": "同事看見導師願核實自身解法而更肯定其專業態度",
+        "R1:staff_a:1-1": "教務同事面對試解仍有歧義，主動請承辦註明尚待確認並維持暫停，實際承擔自己負責的試用追蹤，責任感略增；不把開場已發生的看懂而笑重算愉悅。",
+        "R2:staff_a:1-1": "教務同事翻出原通知紀錄、補上正式發送與撤回欄位，落實自己版本管理的責任，責任感略增；主動改善流程不自動等於新愉悅。",
+        "R3:staff_a:1-1": "教務同事見更正不推責後，親自確認有無漏掉收件者，承擔後續追蹤，責任感略增；較不怕被笑不等於對安全與可預期性的需求下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "4408e45acd056c6b8873dc0563abfbeb1ee5e41f",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "388c1f4c9528eecc39c3fbf44fadae3357bbc1f4d79a67b6cdb5512fdcd14600",
+            "checkedAt": "2026-11-29T23:53:55.895Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R3"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "ed1e54d29e92abdabc8e6dc2ae9553d28fd22a54961edd367b7357b335242b72",
+      "checkedAt": "2026-12-04T16:19:30.620Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c58389b2ae270eb79272c38a8fa473021cdcbffd7e53d21add97239844f98757",
+        "beforeSha256": "694ab2c2ab00b6f3ba8b16e4f4bb8ce2aed6e42cfc676fd2cfda289e9890db46",
+        "beforeEvidenceSha256": "a5f1d1ba19db26482cb089055f9ce1a909545dd03ce6c53f340c19bce770c9f3",
+        "afterSha256": "ed1e54d29e92abdabc8e6dc2ae9553d28fd22a54961edd367b7357b335242b72",
+        "evidenceStateSha256": "9a616763c9623dec7991a470a37deadb817ab9c55c099728e3914b65199f7912"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "ed1e54d29e92abdabc8e6dc2ae9553d28fd22a54961edd367b7357b335242b72",
+    "seedAssignmentVersion": 1
+  }
+}

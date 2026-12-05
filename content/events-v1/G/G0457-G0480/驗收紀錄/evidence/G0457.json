@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0457",
+  "seedId": "S0651",
+  "codes": [
+    "1-1",
+    "2-4",
+    "3-2",
+    "6-2"
+  ],
+  "batch": "G0457-G0480",
+  "sourcePath": "content/events-v1/G/G0457-G0480/G0457.md",
+  "planningSourcePath": "content/events-v1/G/G0457-G0480/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "eda4ef6742d2cfd247523467d5f1cdfd949054500f310420902e538a39ed6129",
+      "checkedAt": "2026-11-27T06:41:18.659Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "取消這輪名次，保留各組已完成的推理供回看。",
+            "action": "導師已取消這輪名次，保留各組已完成的推理供回看。",
+            "tradeoff": "公平條件較清楚，也讓原本贏的人失去名次"
+          },
+          {
+            "id": 2,
+            "text": "換一題重新練，不以新結果倒推原先有沒有違約。",
+            "action": "導師已換一題重新練，不以新結果倒推原先有沒有違約。",
+            "tradeoff": "有新的獨立機會，也多占課內時間"
+          },
+          {
+            "id": 3,
+            "text": "請各人自行標出用過哪些提示，不由一人代全組回答。",
+            "action": "導師已請各人自行標出用過哪些提示，不由一人代全組回答。",
+            "tradeoff": "責任分開，也可能聽見不同版本"
+          },
+          {
+            "id": 4,
+            "text": "讓他先說明那兩個步驟怎麼分，再核對其他組員的實際參與。",
+            "action": "導師已讓他先說明那兩個步驟怎麼分，再核對其他組員的實際參與。",
+            "tradeoff": "保留具體學習內容，不能只問最願意說的人"
+          },
+          {
+            "id": 5,
+            "text": "由我向原先聽見表揚的人更正依據，不讓他自己收回所有評價。",
+            "action": "導師已由我向原先聽見表揚的人更正依據，不讓他自己收回所有評價。",
+            "tradeoff": "承認教師表揚過早，也要避免公開個人私下說法"
+          },
+          {
+            "id": 6,
+            "text": "後續改採不排名的合作解題，先講清楚何種資料可共享。",
+            "action": "導師已後續改採不排名的合作解題，先講清楚何種資料可共享。",
+            "tradeoff": "少了競賽刺激，也可能增加交流"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被第一名哄得太開心，這次自己把錯誇的經過記進備課本。",
+          "action": "導師已自行記錄本次表揚依據不足與可改善步驟，僅保存必要工作資訊、不公開學生自述或拿筆記代替公平處理。",
+          "tradeoff": "留下自己的判斷失誤，也多一道回看工作"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 132513235
+        },
+        "selectedIds": [
+          1,
+          6,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 6,
+          "D": 1
+        },
+        "optionsDigest": "fba59209a44b9c5c9e7faa858fa3b9291d1b844439a7ab191e02e7c654578ea3"
+      },
+      "consequenceDirections": {
+        "A": "之後表揚能對照實際依據，不把反省工作再丟回學生",
+        "B": "理解與使用外組資料可分開看，不抹掉其中一邊。",
+        "C": "學生能共同推理，但原承諾的違反不因改玩法消失。",
+        "D": "學生可承認做對的步驟，不再拿整體勝利證明沒用提示。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "45afffd3aaa024b6655750da2a29b4b9cdc239da59f854181b0b467604306add",
+      "checkedAt": "2026-12-02T01:11:17.536Z",
+      "resultCausality": {
+        "R1": "導師自行記錄並更正表揚依據；本輪不作獨立成績，學生仍保有實際推理成果。",
+        "R2": "已逐位核對組員參與，保留獨立可證的推理；被提示污染的本輪排名不恢復。",
+        "R3": "後續已改採明示共享條件的不排名合作題；原輪違約紀錄與獨立計分判定未被取消。",
+        "R4": "本輪名次已取消，各組真實推理留存供學習回看；學生未再以勝利掩蓋使用提示。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-1": "學生願意把使用外組提示的事實留在紀錄中，承擔本人承諾",
+        "R1:student_a:6-2": "學生不再跟著同組要求保住未核實的第一名",
+        "R1:teacher:1-1": "導師承認自己過早表揚並親自記錄更正責任",
+        "R1:teacher:3-2": "導師把提示來源納入未來判斷表揚的實際檢查步驟",
+        "R2:student_a:3-2": "學生實際分辨提示與自行推理步驟",
+        "R2:student_a:6-2": "學生停止以全組一致說法掩蓋個別參與差異",
+        "R2:teacher:3-2": "導師逐人核對證據而非憑單一自述下結論",
+        "R2:teacher:1-1": "導師維持原先停止獨立計分的責任並公開說明",
+        "R3:student_a:3-2": "學生重新辨識可分享資訊與不可冒認的獨立解答",
+        "R3:student_a:6-2": "學生不再因同組都取用資料就不問權限直接跟用",
+        "R3:teacher:3-2": "導師按可共享條件重新設計後續練習",
+        "R3:teacher:1-1": "導師明確保存舊輪違約責任而非用新玩法掩蓋",
+        "R4:student_a:2-4": "原先享受第一名的愉悅因取消排名而下降",
+        "R4:student_a:1-1": "學生留下可追溯的原推理而非抹去使用提示的責任",
+        "R4:teacher:3-2": "導師區分可保留學習成果與應撤銷的排名",
+        "R4:teacher:1-1": "導師實際撤銷不合公平前提的口頭排名"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "8db4893872ddecf2df23464471a5e96ca18bd0ea",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "262815c1eab329439975a36118ec63695f7155ce6b3e35c8524ae41d9476453b",
+            "checkedAt": "2026-11-30T12:25:31.455Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent B20 independent semantic review (24 stories / 96 R; G0479 withheld)"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R2"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "25e6c1ce5a1f9b5913b37f2a848cd063d382c48ee4812c6c063dd94d5cdcf9ec",
+      "checkedAt": "2026-12-04T16:19:39.649Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "9a9c0ccb3453f82a1d2d83355969c6aaf0da639cf3cfb4228b90c6a71479805f",
+        "beforeSha256": "5aebd82f33f2d2233f9cbcbc416b140cb468f9420d8cd520e5c62945318da162",
+        "beforeEvidenceSha256": "403f213f098a6d978c3911550942f90d6fb918b9e91d43cf992671433a64d6f3",
+        "afterSha256": "25e6c1ce5a1f9b5913b37f2a848cd063d382c48ee4812c6c063dd94d5cdcf9ec",
+        "evidenceStateSha256": "c3147ae97e3de24ca92cc2ad80911b3de69fff45d9735f36bf1907bf64b393b6"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "25e6c1ce5a1f9b5913b37f2a848cd063d382c48ee4812c6c063dd94d5cdcf9ec",
+    "seedAssignmentVersion": 1
+  }
+}

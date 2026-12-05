@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1119",
+  "seedId": "S1720",
+  "codes": [
+    "1-3",
+    "7-2",
+    "10-3",
+    "12-3"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1119.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f7968f05be65557254647def64ac453741459c7946754cfc47f2356ccbc0b01a",
+      "checkedAt": "2026-11-27T17:26:48.400Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提議這次不辦統一紀念品加購，保留原創圖作紀念。",
+            "action": "提出尚未成立採購的停止方案，原創圖使用仍需作者同意。",
+            "tradeoff": "少實體物件，設計者可能失落。"
+          },
+          {
+            "id": 2,
+            "text": "保留自願加購，但改成不公開名單的個別登記。",
+            "action": "提出減少比較壓力的隱私友善調查方式，不保證完全無同儕壓力。",
+            "tradeoff": "需重新聯繫整理。"
+          },
+          {
+            "id": 3,
+            "text": "徵詢不含收入資料的費用上限感受。",
+            "action": "提出自願一般成本需求調查，不逼家庭證明貧窮。",
+            "tradeoff": "耗時，未必一致。"
+          },
+          {
+            "id": 4,
+            "text": "詢問承辦有沒有合規的較低成本餐盒選項。",
+            "action": "查詢額外餐食方案，不取得報價或降低必要安全標準。",
+            "tradeoff": "可能沒合適供應。"
+          },
+          {
+            "id": 5,
+            "text": "提出讓孩子自做原創紙徽章的自願方案。",
+            "action": "提出不強制出資或交作業的低物資創作，未獲參與同意。",
+            "tradeoff": "要準備，耐用度低。"
+          },
+          {
+            "id": 6,
+            "text": "不另主持家長協商會，讓意見走原調查回覆。",
+            "action": "婉拒額外會談，但依法接收實際費用疑慮及必要支持需求。",
+            "tradeoff": "家長可能覺得不被聽。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想留漂亮徽章，聽他這樣講又不想裝大方；決定自己的那份也不加購，改花時間幫作者做一張可自存的數位紀念圖。",
+          "action": "選擇本人不加入未成立加購，另邀作者合意做原創數位圖供自願保存，不要求家庭跟隨。",
+          "tradeoff": "放掉實物，增加編輯時間。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3756574384
+        },
+        "selectedIds": [
+          1,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 2,
+          "D": 1
+        },
+        "optionsDigest": "62e059d2f0f226dcc082b8e1f289fad6cb99e79d19f16dbb82fb30593ac09945"
+      },
+      "consequenceDirections": {
+        "A": "可不參加，不能用作品換參訪資格。",
+        "B": "作者可拒，教師不買不使其他合法自願加購被羞辱。",
+        "C": "基本參與不受加購影響，不以匿名掩蓋費用。",
+        "D": "不能處分已屬私人的作品或已成立他人交易。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a73220ce866e1aaffbc4d0453b9d04b58c41fa19c5f5754e448d69e3a654df44",
+      "checkedAt": "2026-12-02T11:01:51.491Z",
+      "resultCausality": {
+        "R1": "提出自願原創紙徽章方向並取得部分學生興趣回應；未強制製作或確定採購。",
+        "R2": "教師本人退出未成立的實物加購，與自願作者討論原創數位圖草稿；未變更全班購買意願。",
+        "R3": "教師完成隱私友善的個別自願加購調查設計；未下單或收費，家長接受保留選擇。",
+        "R4": "提出停止統一加購的方案並釐清原創圖授權需求；未核定取消或進行退款。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "教師將經濟壓力與學生不願額外製作的需求一併考量，增進本人同理行動。",
+        "R1:parent_a:10-3": "家長從要求全部取消轉而詢問不增加負擔的替代方式，協商彈性提高。",
+        "R1:parent_a:12-3": "家長不再堅持直接替全班決定所有加購取消，介入決策的強度稍降。",
+        "R2:teacher:1-3": "教師顧及預算負擔並尊重作者著作選擇，展現對不同參與者的同理。",
+        "R2:parent_a:10-3": "家長願意接受不強迫全班一致的數位紀念替代方向，協商彈性增加。",
+        "R2:parent_a:12-3": "家長由要求直接砍掉全部選項轉為尊重個別參與，減少代全班決策的企圖。",
+        "R3:teacher:1-3": "教師特別避開公開家庭負擔及個別購買選擇，增進本人對學生處境的同理。",
+        "R3:parent_a:10-3": "家長明確接受在保護隱私下保留他戶加購選擇，協商彈性提高。",
+        "R3:parent_a:12-3": "家長不再要求教師替全班一律取消，減少對單一採購決策的介入。",
+        "R4:teacher:1-3": "教師同時顧及家庭消費壓力與學生作者權利，對各方處境的同理增加。",
+        "R4:parent_a:10-3": "家長接受先釐清作者同意及程序，而非立即強制取消，協商彈性增加。",
+        "R4:parent_a:12-3": "家長願等權責端與作者意願確認，降低直接主導全班決策的傾向。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "bb947f9bb9556beed7f6a5f28304fb59b3f37d501ce9fc95b67ca925350c914c",
+      "checkedAt": "2026-12-04T16:20:04.917Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "5635da1325ca1c053db4c269a2e2e283374c23d98cfffc95b7f1e2327c5fd7d4",
+        "beforeSha256": "633d053ee950a07b33f9016b8f8de7474bc3d8a7926fefdf1820925167484571",
+        "beforeEvidenceSha256": "57b923f42f7fb929d844812545a55313cd05e796be3b688765df8eb6099c51ae",
+        "afterSha256": "bb947f9bb9556beed7f6a5f28304fb59b3f37d501ce9fc95b67ca925350c914c",
+        "evidenceStateSha256": "293ddd0116f30bdb856697d4fee0ea2eb19206d1c0cbccb6367be124b7634604"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "bb947f9bb9556beed7f6a5f28304fb59b3f37d501ce9fc95b67ca925350c914c",
+    "seedAssignmentVersion": 1
+  }
+}

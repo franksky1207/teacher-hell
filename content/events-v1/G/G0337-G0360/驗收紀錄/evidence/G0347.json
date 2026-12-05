@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0347",
+  "seedId": "S0504",
+  "codes": [
+    "3-3",
+    "4-1",
+    "7-3",
+    "12-1"
+  ],
+  "batch": "G0337-G0360",
+  "sourcePath": "content/events-v1/G/G0337-G0360/G0347.md",
+  "planningSourcePath": "content/events-v1/G/G0337-G0360/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "aa6a3be0f1c0e8348a2b955cf9972a30c9de0f6b352925b25a9eccd0dd1f53d5",
+      "checkedAt": "2026-11-27T05:31:26.499Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "用同樣安全條件先測功能，再談外觀",
+            "action": "導師已用同樣安全條件先測功能，再談外觀",
+            "tradeoff": "展示順序要改，測試也不能只比單一數字"
+          },
+          {
+            "id": 2,
+            "text": "分開看設計過程與實際作用，不把兩者湊成誰最省最好",
+            "action": "導師已分開看設計過程與實際作用，不把兩者湊成誰最省最好",
+            "tradeoff": "要多整理依據，也須符合原課程要求"
+          },
+          {
+            "id": 3,
+            "text": "請他自願示範一個低成本工法，不要求全班改用",
+            "action": "導師已請他自願示範一個低成本工法，不要求全班改用",
+            "tradeoff": "會占課內時間，也不必替每組修好"
+          },
+          {
+            "id": 4,
+            "text": "讓各組先說原設計想解決什麼，再按目標核對",
+            "action": "導師已讓各組先說原設計想解決什麼，再按目標核對",
+            "tradeoff": "討論較長，教師要避免只聽口才"
+          },
+          {
+            "id": 5,
+            "text": "提供全班可及的合規材料再練一小段，不把家庭採買當必需",
+            "action": "導師已提供全班可及的合規材料再練一小段，不把家庭採買當必需",
+            "tradeoff": "學校需備材與時間，也不保證做得更好"
+          },
+          {
+            "id": 6,
+            "text": "維持原展示順序，但明列功能與材料限制的具體回饋",
+            "action": "導師已維持原展示順序，但明列功能與材料限制的具體回饋",
+            "tradeoff": "學生可能失望未先測，教師仍須公平看實際作用"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不服自己示範老靠漂亮材料，拿同樣可用紙尺做一座自己的試橋，接受照同條件看",
+          "action": "導師已以本人合法可用的低成本材料製作非評量試橋，僅依任課核可安全條件比較，不加載危險重量或要求學生跟做",
+          "tradeoff": "花你的備課時間，也可能根本撐不住"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1202529758
+        },
+        "selectedIds": [
+          6,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 3,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "0e1d81631fb06ababcc2c73138810c5a3ba2a7bc38e418a06c69d12508a2f704"
+      },
+      "consequenceDirections": {
+        "A": "作用有被看見的機會，漂亮作品仍可能在其他目標上有價值。",
+        "B": "同學能學到具體方法，作者卻不會因此成免費製作助手。",
+        "C": "學生看見成人也須面對材料限制，教師卻不能用自己的失敗否定學生成功或臨時抬高負重。",
+        "D": "外觀不再悄悄等同成績，但原順序的暗示可能仍存在。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "fe632ec1345fe063c9c1228daec445d0b183d0487bb3fea5a68fa401befa51e6",
+      "checkedAt": "2026-11-30T07:29:03.011Z",
+      "resultCausality": {
+        "R1": "各組在相同安全條件下完成功能測試，評量仍依既有規則與實際成果。",
+        "R2": "學生已自願示範單一低成本工法並確認適用限制，無強制全班改材。",
+        "R3": "導師已自行完成非評量試橋並在安全條件下測試，學生保留原作品評量權。",
+        "R4": "原展示順序保留，功能及限制已有具體回饋，未依價格預先定名次。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-3": "學生依同條件完成測試與整理紀錄，實際執行能力提高",
+        "R1:student_a:4-1": "學生在未拿第一仍追求可驗證功能，成就動機增加",
+        "R1:teacher:3-3": "導師實際組織相同條件測試與結果記錄，執行能力提升",
+        "R2:student_a:3-3": "學生完成清楚可重現的折線操作示範，執行能力增加",
+        "R2:student_a:4-1": "學生因作品實際受提問而更願嘗試改善，成就動機提升",
+        "R2:teacher:3-3": "導師完成限定示範流程與安全回饋的協調，執行能力增加",
+        "R3:student_a:3-3": "學生實際協助指出可操作的折線並重新測試，執行能力提高",
+        "R3:student_a:4-1": "學生看到作品原理能幫教師修正，追求功能成果的動機增加",
+        "R3:teacher:3-3": "導師親自完成安全試橋與修正工法，執行能力提升",
+        "R4:student_a:3-3": "學生依回饋實際再核對橋腳與受力位置，執行能力提升",
+        "R4:student_a:4-1": "學生將注意力放到可改善的成果而非材料價格，成就動機增加",
+        "R4:teacher:3-3": "導師完成具體功能紀錄並維持公正展示程序，執行能力提升"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B15 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "4c93e431a6a2af447ad8107a228e2c04c6aac9548a72479898b1a2b1fef1eea6",
+      "checkedAt": "2026-12-04T16:19:34.140Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d51944f822edd0520a55fd450b2350cf6093f51a866a053acc4d86151c48187e",
+        "beforeSha256": "1cfe71afb199fc65c5f7227ac8cd7bd8a111b7a35dbf94ccf8f2f93bdec9afc6",
+        "beforeEvidenceSha256": "deefd0a8129fcce185256904886fe358e6d0f3b8da1b9c61ddb5def721054b9d",
+        "afterSha256": "4c93e431a6a2af447ad8107a228e2c04c6aac9548a72479898b1a2b1fef1eea6",
+        "evidenceStateSha256": "798f728ab8fa8ce087bf2d07fb75cf31a095615c9c3433ca6370c95c8219fde9"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "4c93e431a6a2af447ad8107a228e2c04c6aac9548a72479898b1a2b1fef1eea6",
+    "seedAssignmentVersion": 1
+  }
+}

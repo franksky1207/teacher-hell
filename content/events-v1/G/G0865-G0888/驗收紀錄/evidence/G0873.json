@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0873",
+  "seedId": "S1333",
+  "codes": [
+    "2-1",
+    "3-3",
+    "9-4",
+    "10-2"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0873.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "024de476e8f6588cd36fbdf00cd3b3651c3c804ea63175d264cd4a40d8add778",
+      "checkedAt": "2026-11-27T15:03:31.122Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "申請原核可掃具位置，按管理者指示配置。",
+            "action": "導師已提出原校內合法存放配置需求，未取得新位置核准。",
+            "tradeoff": "可能不夠放"
+          },
+          {
+            "id": 2,
+            "text": "保留原已安全暫置，請主管評估永久位置。",
+            "action": "導師已提出限既有安全暫置的接續方案，不宣稱永久配置已核。",
+            "tradeoff": "需持續管理"
+          },
+          {
+            "id": 3,
+            "text": "在本人班務權限減少非必要重複掃具，不增新採購。",
+            "action": "導師已提出有限重複用品整理需求，不擅丟校產或減必要清潔。",
+            "tradeoff": "用具選擇少"
+          },
+          {
+            "id": 4,
+            "text": "向總務查是否可用既有共用櫃，未准不放。",
+            "action": "導師已查詢既有核可共用存放資源，未取得調用或放置許可。",
+            "tradeoff": "要走較遠"
+          },
+          {
+            "id": 5,
+            "text": "原課內只讓學生畫出取放路線，由成人核，不走危險處。",
+            "action": "導師已提供有限自願安全取放路線圖記方式，不新增實際搬運。",
+            "tradeoff": "沒有立刻搬好"
+          },
+          {
+            "id": 6,
+            "text": "請原權責說明複查要核對的實際項目，不多做展示。",
+            "action": "導師已提出有限正式複查條件確認，不免原安全責任。",
+            "tradeoff": "像仍在被檢查"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想再讓掃把往哪靠都靠到別人身上，這週本人接一次課末原安全存放核對，記完才走，不再只叫幹部提醒。",
+          "action": "導師已在本人可支配工作內承諾本週一次有限課末存放核對，不移轉專業複查或保證永不再犯。",
+          "tradeoff": "自己的放學空檔少，也可能被嫌太緊張"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1397695138
+        },
+        "selectedIds": [
+          1,
+          6,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 1,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "008eb206c0c10e2f96a93901467a16daa2427e251487c0208f9cffeda989243a"
+      },
+      "consequenceDirections": {
+        "A": "可有清楚標準，不以問規格拖必需改善。",
+        "B": "可有正式去向，不先定新櫃位。",
+        "C": "可減存放量，原物須按物權與財產程序處理。",
+        "D": "教師承擔一週有限額外核對，必要成人安全責任並非僅此分支存在，學生不代檢消防。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a205106aa97a27b17aaa2478deb8504597024637bac70a9ba6fd495f3b17678d",
+      "checkedAt": "2026-12-01T15:42:28.773Z",
+      "resultCausality": {
+        "R1": "職員明確列出消防栓與暫置動線的複查重點，正式存放仍需原程序核定；沒有新增當場許可。",
+        "R2": "正式存放位置需求已受理但未核准；消防栓前維持清空，後門安全暫置不被冒充永久合規位置。",
+        "R3": "班級完成重複與必要用品盤點，職員補入共用品歸屬移交紀錄，待原管理者確認移轉；沒有丟棄校產、減掉必要清潔或取得新位置。",
+        "R4": "教師實際完成一次本人課末存放核對與可處理範圍內的調整；職員完成原複查，永久位置仍待核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "導師將複查口頭要求轉為可逐項確認的實際清單，提升當次執行",
+        "R1:staff_a:2-1": "職員見導師逐項確認而非敷衍，原當場怒氣稍緩",
+        "R1:staff_a:10-2": "職員把催促具體寫為本日複查項目，督促更明確",
+        "R2:teacher:3-3": "導師實際彙整數量並送出位置申請，完成新行政執行",
+        "R2:staff_a:9-4": "職員在複查時額外確認新位置須考量走廊逃生寬度，安全注意更具體",
+        "R2:staff_a:10-2": "職員把待核事項正式列入複查註記，持續追蹤要求",
+        "R3:teacher:3-3": "導師實際整理班級掃具分類與歸屬清單，提高後續執行效率",
+        "R3:staff_a:2-1": "看到用品有清楚分類且未私丟校產，職員怒氣略降",
+        "R4:teacher:3-3": "教師親自依承諾完成一次課末核對與現場微調，增加執行行動",
+        "R4:staff_a:2-1": "職員看見現場調整後停止當場怒斥，怒氣緩和",
+        "R4:staff_a:10-2": "完成本次複查後職員不再追加當日催辦，督促強度暫降",
+        "R3:staff_a:3-3": "職員本人核對共用長柄刷具的歸屬，實際把待移交項目補入管理紀錄交原窗口，新增具體執行；指出不要堵消防栓是既有安全要求，不重算意識提高。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "596b1a89cc13a1ace43e11ca95eef71cce454fb61e3667f72f3a58e18d625621",
+      "checkedAt": "2026-12-04T16:19:54.783Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4bf731a6115dea113988a160192e6844d692a0bd65ffbfb3309c35ba427e1f8e",
+        "beforeSha256": "60cc99e7c16b246f7379801d2d0f9b5703445960941c813d49d1267acac85016",
+        "beforeEvidenceSha256": "8df02056ee780940db8e3e76748e499daf39bcd32b0642c3e2ee3b792a7acc75",
+        "afterSha256": "596b1a89cc13a1ace43e11ca95eef71cce454fb61e3667f72f3a58e18d625621",
+        "evidenceStateSha256": "942d936e2a593f05946c88bb5f5e556042a9f1e306e8da4154261d9871019ef4"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "596b1a89cc13a1ace43e11ca95eef71cce454fb61e3667f72f3a58e18d625621",
+    "seedAssignmentVersion": 1
+  }
+}

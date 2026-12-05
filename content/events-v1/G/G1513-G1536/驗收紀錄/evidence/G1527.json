@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1527",
+  "seedId": "S2166",
+  "codes": [
+    "2-3",
+    "3-3",
+    "5-4",
+    "10-2"
+  ],
+  "batch": "G1513-G1536",
+  "sourcePath": "content/events-v1/G/G1513-G1536/G1527.md",
+  "planningSourcePath": "content/events-v1/G/G1513-G1536/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "db30662cc8382ba68ed738bbd31b98395a6cfa2bd64da924852511433d94bc08",
+      "checkedAt": "2026-11-28T02:43:52.839Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我用本人可用午間空檔趕核，必要照看另依既有合法分工不漏。",
+            "action": "實際投入可行本人時間核對，不跳過專業檢查。",
+            "tradeoff": "少休息、更疲累。"
+          },
+          {
+            "id": 2,
+            "text": "我提出明早可行期限，請有權承辦核定，不擅自拖到大家等。",
+            "action": "真實協商延期，未准不稱已免責。",
+            "tradeoff": "同事更不滿、可能需其他接續。"
+          },
+          {
+            "id": 3,
+            "text": "我先交確實核完的部分，請承辦決定能否分段接續。",
+            "action": "提出真實部分交付，不空簽其餘完成。",
+            "tradeoff": "多往返、同事仍被卡一段。"
+          },
+          {
+            "id": 4,
+            "text": "我詢問合格同事可否支援部分核對，責任不假裝已移走。",
+            "action": "提出合法保密協作需求，未同意不宣稱有人代做。",
+            "tradeoff": "欠協作人情、仍可能無援。"
+          },
+          {
+            "id": 5,
+            "text": "若學生真願且無急迫需要，我協商改一場非急晤談，騰出核題時間。",
+            "action": "提出合理改期，未接好不取消學生約定。",
+            "tradeoff": "教師食言感、學生可能拒絕。"
+          },
+          {
+            "id": 6,
+            "text": "我請有權主管釐清當日工作優先順序，不私自犧牲正課。",
+            "action": "提出正式真實排程求援，不以主管名義壓同事。",
+            "tradeoff": "正式化、曝露自己延誤。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也很想回他一句你以為只有你累；我願把今晚本人可調私人空檔留給核對，不再讓他的熬夜替我緩衝，但不保證疲累時能硬交未確認的題。",
+          "action": "承認想反擊，提出真實可行本人加班交付安排，依法保密與核定期限接續，過疲則依權責求援不草率簽。",
+          "tradeoff": "少私人休息、未必修復舊怨。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2721829088
+        },
+        "selectedIds": [
+          1,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 5,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "f73d6322dfb8e1c2978734d460df8db47ace4b6a01782f5aa9324d67033d5442"
+      },
+      "consequenceDirections": {
+        "A": "可承接疲勞互催背後的工作安排。",
+        "B": "可發展成人工作卡關不能悄悄由學生付帳。",
+        "C": "可發展負起延誤成本與把熬夜正常化之間的風險。",
+        "D": "可發展先補交件是否足以補信任。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "192c153fde1e509764355eccf0e33d29b6386c3e90bdbcd188c836297a5490ba",
+      "checkedAt": "2026-12-03T02:00:03.921Z",
+      "semanticReviewed": true,
+      "reviewer": "Google Agent Independent Reviewer (B64)",
+      "resultCausality": {
+        "R1": "教師執行A請主管釐清當日排程獲准明早交件且守住正課與晤談；同事停止連催但對鬧到主管重排仍心存不滿。",
+        "R2": "教師執行B取得一名非急晤談學生同意改期並與同事對完共題送件；同事解除卡關且不滿緩和，教師疲勞增加並對學生略感食言。",
+        "R3": "教師執行C忍住反擊並押上今晚私人空檔核對且不保證疲勞時硬簽；同事暫停催促但對今晚未拿到件仍不滿，教師休息報銷。",
+        "R4": "教師執行D在合法分工下放棄午休趕核共題；同事短暫協助指點後如期送件，雙方疲勞均進一步累積。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "reason": "奔走協調且遲交攤在主管前耗神洩氣、同事臉色僵冷，但守住正課與晤談並取得明確排程。"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "連軸核題耗盡精神且對改期學生有食言悶感，但順利送出共題解除年級卡關。"
+        },
+        "R3": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "reason": "預支今晚私人休息又被連催委屈煩躁，但忍住反擊並守住不草率簽核的專業底線。"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "放棄午休直連下午正課精力嚴重透支且緊繃，但扛下進度守住分工使熱忱微升。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-4": "雖由主管重新排開時程，但對導師遲交到須主管出面調整仍心有不滿。",
+        "R1:teacher_a:10-2": "主管已訂出明早第一節交件順序並分擔封面彙整，暫時停止當面催促。",
+        "R1:teacher:2-3": "向主管釐清排程與承擔遲交檢討額外消耗精神，疲勞度上升。",
+        "R1:teacher:3-3": "因未準時完成共題而須主管介入重排，對自身執行節奏的把握略降。",
+        "R2:teacher_a:2-3": "當日順利對完共題結案，不必再撐著等件或熬夜補核，疲勞略緩。",
+        "R2:teacher_a:5-4": "見導師實際騰出時段坐下來核對送件，先前積累的不滿緩和下來。",
+        "R2:teacher_a:10-2": "共題確認表已對完送出，不再需要催促。",
+        "R2:teacher:2-3": "把原本騰出的課間全投入高強度核題，疲勞感增加。",
+        "R2:teacher:3-3": "妥善協商非急晤談改期並實際完成積壓的共題核對。",
+        "R3:teacher_a:5-4": "聽到不保證疲勞時硬交，覺得今晚仍沒拿到確切交件而心存不滿。",
+        "R3:teacher_a:10-2": "得到導師明確的今晚處理承諾，暫時停止當面連催改等明早結果。",
+        "R3:teacher:2-3": "把今晚原本可休息的私人空檔全押給核題，疲勞度明顯上升。",
+        "R4:teacher_a:2-3": "午休沒休息又多坐十分鐘指點題目，疲勞進一步累積。",
+        "R4:teacher_a:5-4": "見導師立刻放棄午休趕核且沒有推託，不滿情緒消退不少。",
+        "R4:teacher_a:10-2": "共題已於午間對完送出，停止催促。",
+        "R4:teacher:2-3": "放棄午休趕工核對並緊接下午正課，疲勞度大幅上升。",
+        "R4:teacher:3-3": "在合法分工不漏下高效率完成共題核對。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8a62805408b65a68dcb9fa0cbdd8657511badb01cb7a3f403b84b079de430887",
+      "checkedAt": "2026-12-04T16:20:19.976Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "5d3ad71d29c502571c500fb18de6ea409f376a3f41f6305940076811d553858b",
+        "beforeSha256": "9481acb20324fe5674666348320765f5c90587647575b21fc2f2a8693abeac63",
+        "beforeEvidenceSha256": "434f1778739636b3a85c0ec3ef56092fa40fcf2089e0ab4cf70fd2ce47524fd5",
+        "afterSha256": "8a62805408b65a68dcb9fa0cbdd8657511badb01cb7a3f403b84b079de430887",
+        "evidenceStateSha256": "0221c85d1f2dcac214f5c82e755f682324c4e28f6b1b3955c2fe5327070d075b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8a62805408b65a68dcb9fa0cbdd8657511badb01cb7a3f403b84b079de430887",
+    "seedAssignmentVersion": 1
+  }
+}

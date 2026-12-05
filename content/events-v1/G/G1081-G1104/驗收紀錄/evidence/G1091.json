@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1091",
+  "seedId": "S1682",
+  "codes": [
+    "2-3",
+    "5-3",
+    "9-4",
+    "10-1"
+  ],
+  "batch": "G1081-G1104",
+  "sourcePath": "content/events-v1/G/G1081-G1104/G1091.md",
+  "planningSourcePath": "content/events-v1/G/G1081-G1104/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "97c60f1b16892fad8b84d6cfede104ff3c1aba258c5a1caf0402bbb6703dc6cc",
+      "checkedAt": "2026-11-27T17:18:02.257Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "這幾節改用紙本和板書，我來重整教材。",
+            "action": "自願重編本人有權處理的非插電教學材料，不把必要授課丟給技工。",
+            "tradeoff": "增加備課，呈現受限。"
+          },
+          {
+            "id": 2,
+            "text": "向教務詢問合規換教室的可能。",
+            "action": "提出場地調度請求，未取得新室或恢復用電。",
+            "tradeoff": "可能沒空間，要搬教材。"
+          },
+          {
+            "id": 3,
+            "text": "請總務安排另一位合格人員評估，讓他先休息。",
+            "action": "提出合法人力調度建議，不代主管排班或自行解除封蓋。",
+            "tradeoff": "可能沒人，需等待。"
+          },
+          {
+            "id": 4,
+            "text": "邀科任把非急迫的數位展示移到別天。",
+            "action": "提出不影響必要學習權益的教學次序協調，未代科任同意。",
+            "tradeoff": "進度需重排，未必方便。"
+          },
+          {
+            "id": 5,
+            "text": "我願做一張教學設備清單，供下次巡檢參照。",
+            "action": "額外整理合法設備用途與許可資訊，不替檢修簽證或貼安全認證。",
+            "tradeoff": "耗整理時間，未必降低誤認。"
+          },
+          {
+            "id": 6,
+            "text": "詢問校方既有離線教具的借用條件。",
+            "action": "查詢非插電教具資源，未取得物品，不假設有替代設備。",
+            "tradeoff": "可能沒適用教具。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他手抖還要背工具，我看得煩躁又心疼，想替他把今天這幾間的工具搬回指定工具間，別再催他快修。",
+          "action": "在本人可行工作時間及合意下提供安全可搬小工具的非必要運送協助，不碰帶電或專業器材、不代檢修。",
+          "tradeoff": "占空堂，可能被婉拒。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2056267620
+        },
+        "selectedIds": [
+          6,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 4,
+          "D": 6
+        },
+        "optionsDigest": "9a4ba4211379fdc828a87c94e6925a1e12ee0d5102fe7922da1e8fd60335dac8"
+      },
+      "consequenceDirections": {
+        "A": "可完成部分目標或須再調整，不擅改他科內容。",
+        "B": "他可能不想別人碰工具，須接受拒絕；搬工具不代表必要安全檢查完成。",
+        "C": "對方可拒絕，仍須維持基本課務。",
+        "D": "若無資源需另安排，不偷偷接私人電源。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "213c57ad3327003941c3dcd94ac83112d909429c38c1216607feb5a0b5248296",
+      "checkedAt": "2026-12-02T09:27:37.094Z",
+      "resultCausality": {
+        "R1": "教師重編本人授課的非插電教材並完成課堂接續；技工暫停冒險施工，封蓋待專業確認。",
+        "R2": "教師在技工同意下協助搬運安全小工具，未碰帶電器材、未介入專業檢修；封蓋照原程序維持。",
+        "R3": "科任自行同意調整部分非急迫展示順序，設備仍待檢查；導師未越權排課或催技工冒險。",
+        "R4": "教師取得既有非插電教具候選資訊，但尚無借用核准或實物；專業封蓋及必要教學接續照常。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:2-3": "導師不催立即開封蓋，技工有機會暫停過勞作業，疲勞略緩。",
+        "R1:staff_a:9-4": "保留封蓋及專業複查程序，落實安全意識。",
+        "R1:staff_a:10-1": "願意配合導師的非插電課堂接續，繼續提供職務支援。",
+        "R1:teacher:2-3": "重編紙本教材及板書安排耗去空堂，增加實際疲勞。",
+        "R2:staff_a:2-3": "減少一次工具搬運與上下樓的體力負擔，實際疲勞略緩。",
+        "R2:staff_a:5-3": "感受到導師尊重其專業界線並幫忙安全搬運，敬重略增。",
+        "R2:staff_a:10-1": "在合意範圍與導師協作，維持支援關係。",
+        "R2:teacher:2-3": "利用原可休息空堂搬運工具，實際增加疲勞。",
+        "R3:staff_a:2-3": "減少當天立刻恢復供電的催促，獲得依法排檢的休息空間。",
+        "R3:staff_a:9-4": "繼續堅持封蓋與專業檢查，不因教學時間壓力冒險。",
+        "R3:staff_a:10-1": "在完成安全隔離下仍願協助後續教室需求。",
+        "R3:teacher:2-3": "協調課務與追蹤安排占去可自由使用的工作空檔，增加疲勞。",
+        "R4:staff_a:9-4": "提醒替代展示也要注意擺放安全，持續執行安全評估。",
+        "R4:staff_a:10-1": "仍願協助校內設備需求與後續正式檢查。",
+        "R4:staff_a:2-3": "導師改查教具、減少立即修復壓力，技工得以按程序休息。",
+        "R4:teacher:2-3": "查詢資源後仍須另備紙本教學，增加本人準備負擔。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B46獨立Reviewer；完整核讀24篇96R與24份Evidence，來源0e75df2c0aa00faa094f191da6c8053896957341；定向修正15faff5872195d6bc9879851edabe9d153b9a49b後複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "1f3b9e311d55a9f3b8dd4124af0f4bbb88982dac1cf8312232ee07d3485b4e6b",
+      "checkedAt": "2026-12-04T16:20:03.994Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ab850bf8a9bea288e45c3f47df01da60a065d23001e08d4fac8f78e0f9309f1c",
+        "beforeSha256": "0883d4d2fbc626a86ff6cb3940fb16781c566b988ef1be4ca73a80762550f491",
+        "beforeEvidenceSha256": "8e6be3c2391fb06ee53b9df957371abf718bb620dff4d5b81f07d216d4a24dbd",
+        "afterSha256": "1f3b9e311d55a9f3b8dd4124af0f4bbb88982dac1cf8312232ee07d3485b4e6b",
+        "evidenceStateSha256": "fdc53c68d21adbeeee4410376722bd864e2ff147e413e261d62306b5c7797309"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "1f3b9e311d55a9f3b8dd4124af0f4bbb88982dac1cf8312232ee07d3485b4e6b",
+    "seedAssignmentVersion": 1
+  }
+}

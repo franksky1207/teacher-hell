@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0303",
+  "seedId": "S0439",
+  "codes": [
+    "1-2",
+    "2-3",
+    "3-1",
+    "7-2"
+  ],
+  "batch": "G0289-G0312",
+  "sourcePath": "content/events-v1/G/G0289-G0312/G0303.md",
+  "planningSourcePath": "content/events-v1/G/G0289-G0312/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "1f6e44b34ecd677085bae92c4b37c8a5f23a05538d488be420d906f005830153",
+      "checkedAt": "2026-11-27T05:13:30.069Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先只收下一句最需要的調整，不追問全部家事",
+            "action": "導師已先只收下一句最需要的調整，不追問全部家事",
+            "tradeoff": "資訊有限，必要安排仍須再確認"
+          },
+          {
+            "id": 2,
+            "text": "今天暫停非急迫談話，約他真正可用的時間再說",
+            "action": "導師已今天暫停非急迫談話，約他真正可用的時間再說",
+            "tradeoff": "問題暫時懸著，教師也得守約"
+          },
+          {
+            "id": 3,
+            "text": "讓他把話完整說完，你先不給建議",
+            "action": "導師已讓他把話完整說完，你先不給建議",
+            "tradeoff": "占用短空檔，也可能聽完仍不知道怎麼做"
+          },
+          {
+            "id": 4,
+            "text": "提供可用的文字回覆方式，讓他不用一次當面說全",
+            "action": "導師已提供可用的文字回覆方式，讓他不用一次當面說全",
+            "tradeoff": "他要自己寫，也可能不想留下家庭細節"
+          },
+          {
+            "id": 5,
+            "text": "若他同意，向適當窗口協調眼前課業，不要求他逐位老師重講",
+            "action": "導師已若他同意，向適當窗口協調眼前課業，不要求他逐位老師重講",
+            "tradeoff": "需控制知情與授權，不能保證各科同樣調整"
+          },
+          {
+            "id": 6,
+            "text": "私下問他願不願意使用校內支持，照自己的步調決定",
+            "action": "導師已私下問他願不願意使用校內支持，照自己的步調決定",
+            "tradeoff": "多一位必要成人知情，也不能以轉介取代當下回應"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你被不要再問刺了一下，決定先不當顧問，拿張紙只照他願意說的寫，寫完請他刪掉不想留的",
+          "action": "導師已徵詢本人後記錄最低必要需求並供其核對非必要內容，依規定保護資料，不以刪改阻擋必要安全程序",
+          "tradeoff": "要放下解題習慣，也須依法保留必要資訊"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 606913592
+        },
+        "selectedIds": [
+          2,
+          6,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "d33fcd7c3338e67f12ae255830da7980e977d2cee6f195d5ffd1cb585b62e174"
+      },
+      "consequenceDirections": {
+        "A": "他多一個可選出口，卻不必為求助先把全家故事交出來。",
+        "B": "學生可看見自己的話沒被改成老師的版本，但仍能不同意留下非必要私事，教師也不能把筆記當同意書。",
+        "C": "他能休息，不會因生硬口氣就失去說明機會，但後續仍須有人接起。",
+        "D": "學生少一次次解釋，原有課程必要要求仍由任課者決定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "8153dec4b0a823ed9466bb5b4753a13045039a3ba2bf010940ae579c903eb133",
+      "checkedAt": "2026-12-04T23:26:07.968Z",
+      "resultCausality": {
+        "R1": "已提供私下支持選擇並確認當下需求，學生尚未同意轉介。",
+        "R2": "已與學生核對最低必要紀錄，尚未啟動跨科調整。",
+        "R3": "已約定合法後續談話時段，未改動既有課業要求。",
+        "R4": "在學生同意範圍內啟動必要課業協調詢問，正式調整尚待核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生由衝口打斷改為先說明需求，急促反應傾向稍降",
+        "R1:student_a:3-1": "學生具體說明作業困難與知情界線，溝通熟練度提升",
+        "R1:teacher:3-1": "導師釐清必要知情與自願轉介界線，理解表達能力提升",
+        "R1:teacher:2-3": "導師額外安排關懷與後續回覆，近期疲勞小增",
+        "R2:student_a:1-2": "學生從急著打斷改為核對文字，衝動反應減少",
+        "R2:student_a:3-1": "學生能刪去無關內容並補明期限，表達能力提高",
+        "R2:teacher:3-1": "導師依學生表達整理資訊並確認理解，溝通熟練度增加",
+        "R2:teacher:2-3": "導師補記必要資料並安排後續聯繫，近期疲勞小增",
+        "R3:student_a:1-2": "學生不再被逼急促回應，衝動性小幅下降",
+        "R3:student_a:3-1": "學生能說出真正可用時間，溝通能力微增",
+        "R3:teacher:3-1": "導師依學生意願安排對話，溝通判斷更熟練",
+        "R4:student_a:1-2": "學生不必反覆急著回應每位教師，當下衝動微降",
+        "R4:student_a:3-1": "學生整理出要提供窗口的必要需求，表達能力增加",
+        "R4:teacher:3-1": "導師練習在知情限制下轉述需求，溝通能力提高",
+        "R4:teacher:2-3": "導師新增跨窗口協調工作，近期疲勞增加",
+        "R3:teacher:1-2": "導師沒有順著被刺到就繼續追問或急著給解法，實際暫停非急迫談話、約學生可用時段，當次追問衝動微降；只預留未來時段不是已新增疲勞。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8153dec4b0a823ed9466bb5b4753a13045039a3ba2bf010940ae579c903eb133",
+      "checkedAt": "2026-12-04T23:26:07.971Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a05933d8cf7753107d2449bcd739ebfcaf1723938a295804f478780c117c2cef",
+        "beforeSha256": "a59d545dfd3bd8803471e3865a2f0f6618da625b99b8a9a335ba3e29d0e1fded",
+        "beforeEvidenceSha256": "77d3b4bc5e20c2796cc5b20fcd315424c7d3e1cb016de8392202038371c32d40",
+        "afterSha256": "8bf116e80b9c1c55a7a118d0ac710e50ee590d8e6020ca040996510aa22f9da4",
+        "evidenceStateSha256": "0525a76fabca3856180fde7d8540507ec275232654bf54e840e41efb1ecc0b3e"
+      },
+      "lastDialoguePolish": {
+        "plan": "f1437d43604f8fe8046bd68b4eaf106676720786aff3f6dff2fd237a5796eaf0",
+        "beforeSource": "8bf116e80b9c1c55a7a118d0ac710e50ee590d8e6020ca040996510aa22f9da4",
+        "beforeEvidence": "51538a741be16fe391842a29d18db59586cbfd480f955f6fb2cbcb838362264b",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "把約時間、課業界線和學生道歉演成現場來回；仍是放學可能先回家、午休後可談、未承諾延交、協助不以道歉為條件；鐘響與後續原樣。"
+          },
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "此結果仍只私下形成支援選項；沒有擴大知情、擅自轉介或答應延交。學生現在只談今日作業並想晚點決定。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8153dec4b0a823ed9466bb5b4753a13045039a3ba2bf010940ae579c903eb133",
+    "seedAssignmentVersion": 1
+  }
+}

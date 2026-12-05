@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0157",
+  "seedId": "S0249",
+  "codes": [
+    "7-4",
+    "9-3",
+    "10-4",
+    "12-4"
+  ],
+  "batch": "G0145-G0168",
+  "sourcePath": "content/events-v1/G/G0145-G0168/G0157.md",
+  "planningSourcePath": "content/events-v1/G/G0145-G0168/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "350ced8d1537d84355ac9672da02727ec7d58aea861d1626d3485823bb2af73f",
+      "checkedAt": "2026-11-27T04:09:32.295Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "由你收回整體分工，讓他只處理自己的物品",
+            "action": "導師已由你收回整體分工，讓他只處理自己的物品",
+            "tradeoff": "你得分神統籌，搬運速度可能變慢"
+          },
+          {
+            "id": 2,
+            "text": "請他自己選願意協助的一件小事，其餘工作另分給自願且適任的人",
+            "action": "導師已請他自己選願意協助的一件小事，其餘工作另分給自願且適任的人",
+            "tradeoff": "分工要重排，他也可能完全不願幫忙"
+          },
+          {
+            "id": 3,
+            "text": "向負責借用教室的單位請求成人協助安排搬運",
+            "action": "導師已向負責借用教室的單位請求成人協助安排搬運",
+            "tradeoff": "支援未必立刻到，等待時仍要維持上課與動線"
+          },
+          {
+            "id": 4,
+            "text": "依安全動線把全班分成幾小組，按順序搬各自的輕物",
+            "action": "導師已依安全動線把全班分成幾小組，按順序搬各自的輕物",
+            "tradeoff": "需要多跑幾趟，先完成的人也得依安排等待"
+          },
+          {
+            "id": 5,
+            "text": "先移動本節必用的物品，其餘封箱留在獲准的位置另約搬運",
+            "action": "導師已先移動本節必用的物品，其餘封箱留在獲准的位置另約搬運",
+            "tradeoff": "新教室暫時缺少部分用品，也要記清保管與交接"
+          },
+          {
+            "id": 6,
+            "text": "先向全班說明你把會打包誤當成願意帶隊，讓他說清楚不想接哪些事",
+            "action": "導師已先向全班說明你把會打包誤當成願意帶隊，讓他說清楚不想接哪些事",
+            "tradeoff": "要花掉搬運時間，也可能聽見其他分工的不滿"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你被一連串「放哪裡」問得頭痛，請到場成人接手隊伍安排，自己先搬那幾箱最想整理好的輕教材",
+          "action": "導師已在合格成人接手現場後，親自搬運安全輕教材，未讓學生代管班級或搬重物",
+          "tradeoff": "得先確實交接，暫時也聽不到學生即時提出的意見"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3305395301
+        },
+        "selectedIds": [
+          6,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 6,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "508a68b6f31b90913286e32cbdf7cb8cddee9df8d6652fb51a7a11707a4ddc26"
+      },
+      "consequenceDirections": {
+        "A": "有經驗的成人可能解開混亂，但不能把學校人力當成隨叫隨到。",
+        "B": "學生不用自己逐一拒絕同學，班上也可能要求重新談其他習慣性分工。",
+        "C": "學生不用再承擔全班詢問，但你安排不熟練的地方可能使隊伍反覆等待。",
+        "D": "學生不再被推上帶隊位置，你能完成一小塊看得見的工作，其他區域卻只能接受別人的安排。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "1f1e2f96958f067eda4e3f127e3f023ffafe4235b02138d6261a335e58f39ed5",
+      "checkedAt": "2026-11-29T22:05:11.701Z",
+      "resultCausality": {
+        "R1": "已正式請求成人搬運協助，支援尚未到場；學生不被要求負責整體調度。",
+        "R2": "導師公開收回擅自指定的帶隊責任，學生明確限定協助範圍；部分搬運延後。",
+        "R3": "導師親自恢復整體分工，學生僅處理個人物品，重物仍待成人；未預約下一次協助。",
+        "R4": "合格成人實際接手搬運調度，導師搬動安全輕教材；尚有未搬完部分與學生意見待處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "導師持續統整學生安全搬動與上課動線",
+        "R1:student_a:10-4": "學生願意向未來支援成人說明輕物分類限制",
+        "R1:student_a:12-4": "學生繼續指出由誰決定搬運分工的責任問題",
+        "R2:teacher:9-3": "導師承擔班級搬運分工責任",
+        "R2:student_a:10-4": "學生願意在本人同意範圍內協助維持動線",
+        "R2:student_a:12-4": "導師承認誤派責任後，學生當場不再追問分工責任",
+        "R3:teacher:9-3": "導師重新承擔安全搬運的班級統籌",
+        "R3:student_a:12-4": "導師收回安排權責後，學生當次降低追問責任的要求",
+        "R4:teacher:9-3": "導師完成安全交接與本人輕教材搬運",
+        "R4:student_a:10-4": "學生配合導師與成人接手的交接，後來再向導師補充分類建議及自己願意的範圍；這是與導師的協調銜接，不把單純向其他成人問路當NPC對NPC關係。",
+        "R4:student_a:12-4": "學生再次要求導師往後先詢問本人是否願意被指派",
+        "R3:student_a:10-4": "學生依導師收回統籌後的新分工處理個人物品、留下膠帶，並說明下次先詢問再協助，完成有界線的協作銜接；不承擔全班統籌不等於不願合作。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "433ba5fc8d94b76991f48c0b5b433344c67548bc594747681be40e1603f91d7f",
+      "checkedAt": "2026-12-04T16:19:28.203Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "7072992e057bcaf4bdce73331ba67cf237a3b3274b8022786f61931674c3db31",
+        "beforeSha256": "72a2afe83d9017017f3091993b6e9879d70c92474a6af6aa14d4242bf54e20fb",
+        "beforeEvidenceSha256": "3cf735e115288cedc51ae6cd947748f20784f7a97c01ae96bcfba73647f4d839",
+        "afterSha256": "433ba5fc8d94b76991f48c0b5b433344c67548bc594747681be40e1603f91d7f",
+        "evidenceStateSha256": "8e5cc9a888440d681036b42cee7ad41c019a2ebe2eb11464f175c51a036a6f1e"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "433ba5fc8d94b76991f48c0b5b433344c67548bc594747681be40e1603f91d7f",
+    "seedAssignmentVersion": 1
+  }
+}

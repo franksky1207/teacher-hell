@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1072",
+  "seedId": "S1654",
+  "codes": [
+    "2-1",
+    "7-4",
+    "8-1",
+    "11-4"
+  ],
+  "batch": "G1057-G1080",
+  "sourcePath": "content/events-v1/G/G1057-G1080/G1072.md",
+  "planningSourcePath": "content/events-v1/G/G1057-G1080/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "650f9d853168ecf45627c2cc1b0f94ceb15f1d39fe97d265d0f3088816c81d0f",
+      "checkedAt": "2026-11-27T16:56:08.348Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我額外留一小段，陪他和願意的借用者核對。",
+            "action": "提出本人額外陪同核對的邀請，不代搜索或認定賠償。",
+            "tradeoff": "少休息，對方未必需要。"
+          },
+          {
+            "id": 2,
+            "text": "下次改用本人課內可行的不需實體圓規的概念說明。",
+            "action": "在本人授課權限內另設合適概念教學，不取代必要實作評量。",
+            "tradeoff": "增加備課，學習有限制。"
+          },
+          {
+            "id": 3,
+            "text": "向學校提出公用適用工具的資源申請。",
+            "action": "提出合法公用工具支援詢問，未取得或核准。",
+            "tradeoff": "需程序，可能無庫存。"
+          },
+          {
+            "id": 4,
+            "text": "支持他下次不再自願出借，讓權責者先準備。",
+            "action": "不承諾依賴下一次私人出借，尊重物主拒借並提出事前協作。",
+            "tradeoff": "少便利，須另安排。"
+          },
+          {
+            "id": 5,
+            "text": "我不額外代追，維持各人原必要借還責任。",
+            "action": "婉拒超出本人職責的保管擔保，維持必要協作與權益。",
+            "tradeoff": "可能被說不幫忙。"
+          },
+          {
+            "id": 6,
+            "text": "邀借用者自願想一個下次較不易混淆的標示方法。",
+            "action": "徵詢一般非敏感標示建議，不叫學生購置賠償。",
+            "tradeoff": "花時間，可能無共識。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也煩每次都臨時借，願意自費買一套只供本人示範的工具，不再借他的那套示範。",
+          "action": "以本人預算購買合格自用示範工具，不代學生買份額或抵原歸還。",
+          "tradeoff": "花錢，仍要自己保管。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1719995139
+        },
+        "selectedIds": [
+          4,
+          6,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 3,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "77857c39b9933eda0c554146dd9db990ed104782cdfa48f536be80cb339d07f3"
+      },
+      "consequenceDirections": {
+        "A": "科任可仍想借，教師不能以不借否定其善意。",
+        "B": "若無仍須合適替代教學，不能繼續壓私人供應。",
+        "C": "科任可能理解或覺得幫有限，學生必要實作工具不因教師自購就被視為全有。",
+        "D": "學生可不提，方法仍須物主同意，不取得任意貼改權。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ff1ee7b0cc11faa086af1d7b26b7ba4e20d4827722074d86b33d56134d20c4f3",
+      "checkedAt": "2026-12-02T07:27:44.244Z",
+      "resultCausality": {
+        "R1": "尊重科任下次拒借並啟動事前需求協作，尚未取得替代工具；原借還責任照辦。",
+        "R2": "提出公用支援申請且得知無庫存，科任協助修規格但暫不補借；未取得採購或替代工具承諾。",
+        "R3": "已自購並在本人合法數學課使用示範工具，未取代學生必要實作、原物歸還或科任課程。",
+        "R4": "徵得自願標示建議並依物主反對改草圖，未擅貼工具或取得實物修改同意。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R3": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:11-4": "明確決定下次先保留私人整盒自用，降低資源提供。",
+        "R1:teacher_a:8-1": "見導師承認物權並接下事前協調，對工作處理專業略增肯定。",
+        "R1:teacher:2-1": "臨時追討要求轉成額外找來源工作，仍有具體不快。",
+        "R2:teacher_a:8-1": "認可導師以正式規格及申請處理，而非繼續默認私人供應。",
+        "R2:teacher_a:11-4": "因公用資源尚未到位，仍明確收回額外補借意願。",
+        "R2:teacher:2-1": "無庫存且須重填申請引起當次煩躁，未把怒氣轉嫁學生。",
+        "R3:teacher_a:8-1": "看到導師實際調整示範圖與承認限制，肯定其教學準備。",
+        "R3:teacher_a:11-4": "導師不再借其套件示範，本次私人資源供應範圍減少。",
+        "R3:teacher:2-1": "已實際備妥本人示範工具，對反覆臨借的煩躁略降。",
+        "R4:teacher_a:2-1": "看見可能卡軸的標示提案，對額外損壞風險動怒。",
+        "R4:teacher_a:8-1": "導師立即尊重專業反對並修圖，使其對協調品質略增肯定。",
+        "R4:teacher:2-1": "自願徵詢延伸成第二輪整理，產生明確氣悶。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b45_independent_review（實際 /root/b45_independent_review）",
+      "playerStateReasons": {
+        "R2": "無庫存又重填申請帶來精神、熱忱和明確煩躁的情緒消耗；把申請狀態和不續壓私人出借的範圍掌握清楚，提高的是本人協作界線，而非取得採購權。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c034e944755c800e1019e28a4fae5b2373344130a66bdda2b6ce7f4a078b6125",
+      "checkedAt": "2026-12-04T16:20:01.159Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "85ab35b9a406c13aa6fd75cd024c0bd71ebbdc0b337d7df74dd86a9ea809c612",
+        "beforeSha256": "766d1ccdd29887194f1da34726c0dec806effac7aa485c99acd29426dbacffa5",
+        "beforeEvidenceSha256": "5844a7640b2c42ae0407b567f62362005729ea9e6314ee42536dd49a7ccf324a",
+        "afterSha256": "c034e944755c800e1019e28a4fae5b2373344130a66bdda2b6ce7f4a078b6125",
+        "evidenceStateSha256": "8fe4baeb9c174cab0663e1fc0cba87bb140ae9e751e9456e7b5f5e100aaff320"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c034e944755c800e1019e28a4fae5b2373344130a66bdda2b6ce7f4a078b6125",
+    "seedAssignmentVersion": 1
+  }
+}

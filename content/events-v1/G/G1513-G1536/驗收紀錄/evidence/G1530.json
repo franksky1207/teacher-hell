@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1530",
+  "seedId": "S2169",
+  "codes": [
+    "2-2",
+    "3-3",
+    "8-3",
+    "11-1"
+  ],
+  "batch": "G1513-G1536",
+  "sourcePath": "content/events-v1/G/G1513-G1536/G1530.md",
+  "planningSourcePath": "content/events-v1/G/G1513-G1536/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G10",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "02e4883aec3314adc0f95248716c1e121abae5369ffd77f05eff678a4da8edf8",
+      "checkedAt": "2026-11-28T02:43:52.846Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我用剩餘空檔送出官方書面取消請求，留真實時間紀錄後準時進班。",
+            "action": "提出合法有限取消需求，不當已攔截出貨。",
+            "tradeoff": "未必及時被讀到。"
+          },
+          {
+            "id": 2,
+            "text": "我先打客服，但到進班時點就停止等待，之後按合法空檔續處理。",
+            "action": "有限私人通話，不漏必要照看或自稱已退。",
+            "tradeoff": "可能排到前面又得掛。"
+          },
+          {
+            "id": 3,
+            "text": "我依法詢問是否可取得合格核定的短時接替，真接好才排隊通話。",
+            "action": "提出合法工作支援需求，未同意仍本人準時在場。",
+            "tradeoff": "欠協作人情、可能沒人。"
+          },
+          {
+            "id": 4,
+            "text": "我先進班，等第一個合法空檔依真實退訂退貨條件處理。",
+            "action": "暫緩非急迫私人協商，不撤真實消費權。",
+            "tradeoff": "可能錯過攔出貨、損失自己承擔。"
+          },
+          {
+            "id": 5,
+            "text": "我利用短空檔先詢問發卡或付款官方窗口可行權益，不亂報盜刷。",
+            "action": "提出真實付款權益諮詢，不假稱止付或爭議款已准。",
+            "tradeoff": "聯絡時間、可能仍須找店家。"
+          },
+          {
+            "id": 6,
+            "text": "我整理真實訂單、條款與優惠畫面，留到可用時間依法申訴。",
+            "action": "有限保存本人合法消費資料，不上班偷拍或洩卡號。",
+            "tradeoff": "沒有立刻止損的痛快。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我很想把昨晚的自己罵一頓；我先按真實官方條件取消下一期自動續約，準時進班，這期怎麼止損留到可用時間，不再把怕損失變第二次亂按。",
+          "action": "優先處理實存的未來續約設定或正式提出取消，不假稱本期已退款，不放掉真實期限及必要課務。",
+          "tradeoff": "本期仍可能受損、承認一時無法全救。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 883373199
+        },
+        "selectedIds": [
+          5,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 5,
+          "D": 4
+        },
+        "optionsDigest": "a00738bd91f3b06d7a00b532b6ca6f67d8f87779afaf07272ec32b0b9583f91f"
+      },
+      "consequenceDirections": {
+        "A": "可發展成人先停止重複付錢，還得承受已做錯的那一筆。",
+        "B": "可承接金錢焦慮與工作時間的切割。",
+        "C": "可發展焦慮時還能否分清後悔與詐欺證據。",
+        "D": "可承接付出錢能否換回此刻準時。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "89f3533fc6217f1ba190001bc65e7300a6e332206f28752286e2caa1ce9fca89",
+      "checkedAt": "2026-12-03T02:00:03.928Z",
+      "semanticReviewed": true,
+      "reviewer": "Google Agent Independent Reviewer (B64)",
+      "resultCausality": {
+        "R1": "教師執行A依官方條件取消次期自動續約並準時進班；本期訂單是否來得及止損仍待後續空檔處理。",
+        "R2": "教師執行B打客服排到第二號時因預備鐘響準時掛斷進班；訂單尚未取消且待大下課重排，焦慮升高。",
+        "R3": "教師執行C向發卡行官方窗口確認權益且未謊報盜刷；確認無法單方止付本人授權交易，仍須找賣方交涉。",
+        "R4": "教師執行D準時帶完早自習與第一節課，大下課查看時訂單已出貨，須改走後續收件退貨流程且退款未定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "一早緊盯條款耗神且懊惱衝動刷卡、本期損失未定，但先切斷次期續約並準時進班。"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "盯鐘聽等待音樂極耗神且差兩號掛斷焦躁，但守住進班底線未耽誤學生。"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "急電銀行耗神且得知無法止付挫敗煩悶，但釐清真實規則且沒亂報盜刷維持掌控。"
+        },
+        "R4": {
+          "stateProfileId": "G008",
+          "values": [
+            -2,
+            0,
+            -2,
+            2
+          ],
+          "reason": "強壓焦慮帶完早自習與正課耗神、看到已出貨沮喪心痛，但完全守住職場責任。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "先切斷下一期自動續約的無底洞並穩住不亂按，焦慮感略降。",
+        "R1:teacher:3-3": "在十分鐘內冷靜依官方條件完成次期解約並準時進班。",
+        "R1:teacher:8-3": "記取教訓逐字核對條款而非再輕信頁面倒數提示，未查證輕信傾向大幅下降。",
+        "R2:teacher:2-2": "排到第二位卻被迫掛斷、眼看出貨時間逼近，焦慮感明顯升高。",
+        "R2:teacher:8-3": "經歷這次吃虧後對網購限時話術更警惕，輕信傾向下降。",
+        "R2:teacher:11-1": "今天接下來的課間又多出一通得重排隊的客服任務，負荷微增。",
+        "R3:teacher:2-2": "確認發卡行無法直接止付自願刷卡交易，荷包失血的擔憂仍在。",
+        "R3:teacher:3-3": "在短空檔迅速向官方窗口查清真實權益且不亂報盜刷，執行俐落。",
+        "R3:teacher:8-3": "親自向官方查證後更明白不能憑臆測行事，輕信傾向下降。",
+        "R4:teacher:2-2": "眼看訂單已轉為出貨、得走較麻煩的退貨流程，焦慮感增加。",
+        "R4:teacher:8-3": "這次實質代價讓他對限時網文更加戒慎，輕信傾向下降。",
+        "R4:teacher:11-1": "錯過攔截出貨後，後續多出收件與申請退貨的工作負荷。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "7087f397cb2184f2cdb81a36e555e5297e534b0f75fea8a50b2a1d06b2c15910",
+      "checkedAt": "2026-12-04T16:20:20.019Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d7a4d799c7ce46d00099c2e65d4be877760c59c71f4d76a4874c73b69720da60",
+        "beforeSha256": "b568cc7edc7e0587ccb52d015d48be3c48ee87924df9983e8b0fdb4cd115330b",
+        "beforeEvidenceSha256": "917b25d7694b351d894ee7dc4cf4f427003e64618d62cab970fc01f334e21b0d",
+        "afterSha256": "7087f397cb2184f2cdb81a36e555e5297e534b0f75fea8a50b2a1d06b2c15910",
+        "evidenceStateSha256": "ade058f944b9453b6a5bf4abd15e3d9dbbf470b9f1ce51a197bc113bf8868c82"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "7087f397cb2184f2cdb81a36e555e5297e534b0f75fea8a50b2a1d06b2c15910",
+    "seedAssignmentVersion": 1
+  }
+}

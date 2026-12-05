@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0835",
+  "seedId": "S1280",
+  "codes": [
+    "3-1",
+    "7-4",
+    "10-2",
+    "11-3"
+  ],
+  "batch": "G0817-G0840",
+  "sourcePath": "content/events-v1/G/G0817-G0840/G0835.md",
+  "planningSourcePath": "content/events-v1/G/G0817-G0840/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "33a0a4dbc69f219f1304b3693b3000f6cf421ea6f5dc0fda385f398a363ee09c",
+      "checkedAt": "2026-11-27T14:27:47.344Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "依原時點正常放行已完成必要班務且自願參加者，不追求全到。",
+            "action": "導師已維持原合規分流安排，不承諾全員準時出席或延長解題。",
+            "tradeoff": "有人少聽一段"
+          },
+          {
+            "id": 2,
+            "text": "申請把能調的非急班務提前，不挪正式課。",
+            "action": "導師已提出原權限內有限非急班務重排需求，未核准或縮必要內容。",
+            "tradeoff": "自己前段較忙，也未必准"
+          },
+          {
+            "id": 3,
+            "text": "問科任是否可在原總時限縮成一題完整解說，不等整班到齊。",
+            "action": "導師已提出需原授課者同意的有限單題方案，未取得同意或更動結束時間。",
+            "tradeoff": "內容量少"
+          },
+          {
+            "id": 4,
+            "text": "未及到場者提供原已可用文字解題，不另約科任加班。",
+            "action": "導師已提供原合法可用解題材料的有限替代途徑，不新增教師工時。",
+            "tradeoff": "沒有即問即答"
+          },
+          {
+            "id": 5,
+            "text": "回條這次由我點收，學生照原分工把該做的班務做完。",
+            "action": "導師已承接本人權限內有限非急點收工作，不省必要班務或取得外部人力。",
+            "tradeoff": "自己的空檔更少"
+          },
+          {
+            "id": 6,
+            "text": "這次不再額外催學生參加，保留原自願解題安排。",
+            "action": "導師已停止本人非必要解題動員，維持原核可自願參與及安全接續。",
+            "tradeoff": "科任可能覺得準備白費"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想準時吃飯，不把班務趕成一團。準備好的人先去，來不及問的題目留到我的課再接，不叫他多留。",
+          "action": "導師已維持原正常分流並承諾在本人原合法授課時間承接有限未及提問，不更動科任結束時間或正式課程。",
+          "tradeoff": "自己後面要多答題，也得放棄全班都到的好看進度"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1224419127
+        },
+        "selectedIds": [
+          2,
+          5,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 3,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "ca86dab00c48f5c188bdcd748b9a701071caed91cd4d80a2039ccccd56a10106"
+      },
+      "consequenceDirections": {
+        "A": "可重排不草率略過，申請不是已改。",
+        "B": "可保完整段落，未答應不替他刪教學。",
+        "C": "教師具體承擔本人授課範圍的有限後續問答，不保證每題答完或替科任延長勞務。",
+        "D": "可減班務等待，不讓學生代成人核安全。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d1515c38b8e97a588ff0ebb977ac02bbdfe721faa864177574208eafdce152f6",
+      "checkedAt": "2026-12-02T02:49:52.542Z",
+      "resultCausality": {
+        "R1": "教師提出並完成本人權限內的非急班務提前安排；正式課及必要班務未縮減，科任按核准時段開課。",
+        "R2": "科任同意在原核准總時限內先講一題，不延長放學或留人；教師保留必要班務並接續未及提問。",
+        "R3": "準備完成的學生依原安排先參加，未及提問者由教師在正常課堂接續；科任未延長工時。",
+        "R4": "教師完成本人權限內的有限回條點收；學生依原分工完成必要班務，科任未被要求延長時段。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "教師事前把班務時間和科任需求說清楚，溝通更有效。",
+        "R1:teacher_a:10-2": "教師完成必要班務後不再需要反覆催問進度，督促程度下降。",
+        "R1:teacher_a:11-3": "科任依核准時段實際開設免費解題課，投入人力維持。",
+        "R2:teacher:3-1": "教師與科任就題目範圍和時間達成清楚協議，溝通更有效。",
+        "R2:teacher_a:10-2": "科任不再反覆催班務時間，接受先開始一題的安排。",
+        "R2:teacher_a:11-3": "科任仍在核准時段內提供免費解題教學，人力投入持續。",
+        "R3:teacher:3-1": "教師清楚說明分流和後續接續方式，溝通更有效。",
+        "R3:teacher_a:10-2": "科任看到分流安排後不再催全班同步到齊，進度督促下降。",
+        "R3:teacher_a:11-3": "科任仍依原時段提供免費解題課，實際投入維持。",
+        "R4:teacher:3-1": "教師把點收與班務責任說明清楚，溝通更直接。",
+        "R4:teacher_a:11-3": "科任擔心等候影響自己的家庭安排，未來投入額外解題人力的意願下降。",
+        "R4:teacher_a:10-2": "科任看見教師實際點收後不再催快，當次督促下降；對未來能否準時的提醒不當作當場催問增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "506668e87e7ee1f696e5e56736c2abf261d1a64a7198744cdfcec8c532152012",
+      "checkedAt": "2026-12-04T16:19:53.362Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "bf2f79aa7f0dafac48f67669beb9a31b2e0444dd9fbf709330d193cbf9267975",
+        "beforeSha256": "8b33f285cdd8613b05577126cc6be8b1c0e9770a15514cda5f7013cfb055d0f0",
+        "beforeEvidenceSha256": "4c15f2bba828228d6d855c8b4c180499e1580507313a80812fa260d10f877062",
+        "afterSha256": "506668e87e7ee1f696e5e56736c2abf261d1a64a7198744cdfcec8c532152012",
+        "evidenceStateSha256": "8cf379d192a227ba20aba4f72f9b731737b1da55b9d0253480f5fc96f044a765"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "506668e87e7ee1f696e5e56736c2abf261d1a64a7198744cdfcec8c532152012",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1106",
+  "seedId": "S1699",
+  "codes": [
+    "1-3",
+    "2-4",
+    "5-2",
+    "9-3"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1106.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "17e23fd7e40d568cf7be3f00cb82bc817c3d949aa04005e0d6e8a5e40b5cacfc",
+      "checkedAt": "2026-11-27T17:26:48.374Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀股長先私下問一句對方想不想被祝福。",
+            "action": "提出低壓自願祝福意願詢問方式，不要求對方解釋。",
+            "tradeoff": "可能得到拒絕，驚喜沒了。"
+          },
+          {
+            "id": 2,
+            "text": "建議寫一張不公開的卡片，收不收由本人。",
+            "action": "提出合宜私人卡片邀請，不代壽星接受或公布生日。",
+            "tradeoff": "要重做，可能退回。"
+          },
+          {
+            "id": 3,
+            "text": "問股長願不願意把點心留給自己，今天先正常過。",
+            "action": "提出停止本次非必要突襲、由物主自行保留點心的方案。",
+            "tradeoff": "股長可能失落。"
+          },
+          {
+            "id": 4,
+            "text": "另提不指定誰的自願一般桌遊交流。",
+            "action": "提出全新不以壽星為中心的自願互動方案，需合法時段與同意。",
+            "tradeoff": "要協調，未必有人想玩。"
+          },
+          {
+            "id": 5,
+            "text": "讓股長先和我談想讓別人開心的方式。",
+            "action": "提出有限自願幹部交流，不要求他道歉或揣測壽星病因。",
+            "tradeoff": "占課間，他可能覺得被說教。"
+          },
+          {
+            "id": 6,
+            "text": "提供幾個不指名的祝福形式，讓股長自己選要不要提。",
+            "action": "額外製作一般自願關懷點子，不宣稱各形式已獲壽星接受。",
+            "tradeoff": "增加準備，可能不用。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我差點也想拍手，現在有點掃興；願意把這份熱鬧留在我身上，問股長要不要跟我猜一題，不去圍壽星。",
+          "action": "提出教師本人參與的自願趣味問答，限不影響必要課務，不將教師當代替壽星收禮者。",
+          "tradeoff": "花休息，自己可能答錯。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4287180243
+        },
+        "selectedIds": [
+          2,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "optionsDigest": "a5f052bbb318b593ce3b057aa0d25d528a8e1a8a5f4847cf680c7a4b8bc13d49"
+      },
+      "consequenceDirections": {
+        "A": "股長可不想玩，不能靠轉移熱鬧保證壽星自在。",
+        "B": "拒絕須被接受，不以願意受祝福換正常相處。",
+        "C": "對方可不收，卡片不代表友情已成立。",
+        "D": "不得逼壽星因物資已買而接受活動。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "306e6b36d26da76926564bc4f35239f38d00660d0de3727e52212575b91ceb6d",
+      "checkedAt": "2026-12-02T11:01:51.467Z",
+      "resultCausality": {
+        "R1": "教師與股長完成非公開趣味互動；股長通知參與策劃者停止突襲，未向壽星公開生日或送禮。",
+        "R2": "股長依意願低聲祝福，同學拒絕公開驚喜；未關燈、唱歌或強送點心。",
+        "R3": "股長完成私人卡片並獲本人同意收下；沒有拍照、公開姓名生日或擴大活動。",
+        "R4": "股長自行通知停止突襲並保留點心；未曝光壽星意願細節或增加任何活動。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師實際參與輕鬆問答，當次愉快感增加。",
+        "R1:student_a:1-3": "股長親口向策劃同學撤回突襲，開始顧及壽星不願被注視的感受。",
+        "R1:student_a:2-4": "原本期待的熱鬧驚喜落空，股長當次開朗情緒稍受挫。",
+        "R2:teacher:1-3": "教師主動設計低壓詢問並尊重壽星意願，當次同理行動加深。",
+        "R2:student_a:1-3": "股長親自確認壽星不想被公開圍觀，改用符合其意願的祝福方式。",
+        "R2:student_a:9-3": "股長親自詢問祝福意願並按回答完成低聲祝福，實際調整自己負責的班級關懷方式。",
+        "R3:teacher:1-3": "教師配合不公開的卡片設計，具體照顧壽星的個人界線。",
+        "R3:student_a:1-3": "股長因壽星拒絕拍照而停止招呼他人，實際尊重對方感受。",
+        "R3:student_a:9-3": "股長自行重整班級關懷活動形式並完成個別詢問，班務參與有所提升。",
+        "R4:teacher:1-3": "教師把不願受公開祝福者的感受納入處置，當次同理行動更明確。",
+        "R4:student_a:1-3": "股長向策劃者說明避免讓壽星不舒服，顧及對方界線。",
+        "R4:student_a:2-4": "原本愉快期待落空且遭同學抱怨，股長的愉悅感下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "06f1c17b1a1e383ca80b9c00d3b04a5f95dd410822f938c40a5db239135f1fd7",
+      "checkedAt": "2026-12-04T16:20:04.623Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f0865fdd6c383658b33ab0d95660bcecc07905071fa7e77d444f3863f69d3f66",
+        "beforeSha256": "c0c28846cc696e011205027b63d3a7c0d23989390ca1e747103751d256af5a5b",
+        "beforeEvidenceSha256": "c929bf04142360aab78ca6c0032c421559a73836f284eed4aabca58ad5fb2953",
+        "afterSha256": "06f1c17b1a1e383ca80b9c00d3b04a5f95dd410822f938c40a5db239135f1fd7",
+        "evidenceStateSha256": "97a4f9de8f85fe991a3382d7693c75eff77569bde751457b7acbf8234d4e7bed"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "06f1c17b1a1e383ca80b9c00d3b04a5f95dd410822f938c40a5db239135f1fd7",
+    "seedAssignmentVersion": 1
+  }
+}

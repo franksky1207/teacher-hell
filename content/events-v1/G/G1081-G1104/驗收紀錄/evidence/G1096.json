@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1096",
+  "seedId": "S1688",
+  "codes": [
+    "4-3",
+    "6-1",
+    "9-3",
+    "11-4"
+  ],
+  "batch": "G1081-G1104",
+  "sourcePath": "content/events-v1/G/G1081-G1104/G1096.md",
+  "planningSourcePath": "content/events-v1/G/G1081-G1104/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d40a8b89b1cf3253e37a5a7093e43d2ea719e93ede9030f47e2c3d48b9ab7549",
+      "checkedAt": "2026-11-27T17:18:02.265Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀他改畫無香、無燈的紙上布置草案。",
+            "action": "提出原創平面視覺方案邀請，未核准施工。",
+            "tradeoff": "要重畫，少了原效果。"
+          },
+          {
+            "id": 2,
+            "text": "問總務哪些布置材料與位置可以使用。",
+            "action": "詢問既有合規布置條件，不代核准燈串。",
+            "tradeoff": "要等回覆。"
+          },
+          {
+            "id": 3,
+            "text": "提議剩下私人物品先帶回，班上維持基本公告。",
+            "action": "提出合意收回未獲准私有裝飾的非必要用途安排，不以物品收回代替照護。",
+            "tradeoff": "心血落空，牆面較單調。"
+          },
+          {
+            "id": 4,
+            "text": "邀同學匿名提一個視覺上想保留的元素。",
+            "action": "徵詢自願一般美感意見，不蒐健康資料或票決過敏需求。",
+            "tradeoff": "需整理，意見可能散。"
+          },
+          {
+            "id": 5,
+            "text": "提議把設計留成可自願看的數位圖，不放教室實物。",
+            "action": "提出經作者與必要權限同意的原創數位展示方案，未發布。",
+            "tradeoff": "少實體氛圍，需整理。"
+          },
+          {
+            "id": 6,
+            "text": "讓他自選是否繼續做幹部布置，另談可負擔範圍。",
+            "action": "提出自願職務調整討論，不因失誤直接撤職或要求賠全部費用。",
+            "tradeoff": "要重新協調班務。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想教室好看，願意把自己桌上的雜物先收進櫃子，空出一塊給他提案，別只叫他拆。",
+          "action": "教師先整理本人可處置物品，提供合規空間的提案可能，不承諾採用或恢復香燈。",
+          "tradeoff": "自己失去隨手拿物的方便。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2416305159
+        },
+        "selectedIds": [
+          2,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 2,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "b82141df1a32cd3d42df21882db93f90dc46028a928b0b262e6c6377c8e735ff"
+      },
+      "consequenceDirections": {
+        "A": "他可不願改，無香不代表所有材料都安全。",
+        "B": "可限制材料，未准不得裝回。",
+        "C": "他可覺得空間太小，提案仍需安全與權限確認。",
+        "D": "他可想繼續，調整不抵銷必要事件處理。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a10df68d076bcfedda084b6f88a1aaa3634f11b463aff384914ab6e540ca5538",
+      "checkedAt": "2026-12-02T09:27:37.102Z",
+      "resultCausality": {
+        "R1": "提出無香無燈的原創紙上布置草案，幹部完成初稿但未核准施作；必要健康照護維持。",
+        "R2": "取得總務一般布置材料與位置限制資訊，未核准原燈串或新施工，必要通風與照護照常。",
+        "R3": "教師整理本人桌面並留出合法提案空間，未恢復香氛與串燈、未承諾採用新布置。",
+        "R4": "幹部自願暫停非必要布置一週並提出改做紙材工作，職務調整依校規確認；必要照護仍維持。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R4": [
+          -2,
+          -1,
+          -1,
+          2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-3": "仍想保留自己決定美感的空間，選擇以紙上方案或較小區域繼續表達，當次自主需求略升。",
+        "R1:student_a:9-3": "完成新布置草案並送交討論，延續幹部實際職務。",
+        "R1:student_a:6-1": "原本跟隨佈置的同學因香燈停用而分散，帶動力短期減弱。",
+        "R1:teacher:9-3": "協調幹部以安全且未施作的方式規劃班級空間。",
+        "R2:student_a:4-3": "原設計受規範限制後，更在意保留本人選擇空間，透過質疑材料限制或自選暫停職務表達自主需求。",
+        "R2:student_a:6-1": "部分同學因無法立即恢復布置而不再跟隨，號召暫弱。",
+        "R2:teacher:9-3": "主動取得並交代合規布置條件，維持教室管理及照護。",
+        "R3:student_a:4-3": "仍想保留自己決定美感的空間，選擇以紙上方案或較小區域繼續表達，當次自主需求略升。",
+        "R3:student_a:9-3": "實際測量並規劃較小區域的紙上方案，持續執行幹部工作。",
+        "R3:student_a:6-1": "有同學自願再提供新位置意見，恢復部分參與。",
+        "R3:teacher:9-3": "清理本人可處置物件並協調班級合法空間，具體處理班務。",
+        "R4:student_a:4-3": "原設計受規範限制後，更在意保留本人選擇空間，透過質疑材料限制或自選暫停職務表達自主需求。",
+        "R4:student_a:9-3": "暫停額外布置工作，短期實際職務投入下降。",
+        "R4:student_a:6-1": "跟隨其布置的同學暫散，班級號召力下降。",
+        "R4:teacher:9-3": "依法處理幹部自願調整而不以失誤直接撤職，維持班務安排。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B46獨立Reviewer；完整核讀24篇96R與24份Evidence，來源0e75df2c0aa00faa094f191da6c8053896957341；定向修正15faff5872195d6bc9879851edabe9d153b9a49b後複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "015aaa361a8b9cac7abfc38c58dbb96570e2834a520fa7313464bf01a396d4f9",
+      "checkedAt": "2026-12-04T16:20:04.067Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "436cbd869317aaa529b721ad76ddd24ee762db4ffd4c31975f2e696fe752f1c4",
+        "beforeSha256": "7beba46d817657588110403ed7a296743b867cce612ddb9bcc0af84c528c452d",
+        "beforeEvidenceSha256": "55778644e61996efc123c41db3a0931164a8ceb4c4f3122fcac84fbe35760ce1",
+        "afterSha256": "015aaa361a8b9cac7abfc38c58dbb96570e2834a520fa7313464bf01a396d4f9",
+        "evidenceStateSha256": "44fc0534db2f985552799441fd607d4e5fd75cb4aa7c9e478c316117bd28a111"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "015aaa361a8b9cac7abfc38c58dbb96570e2834a520fa7313464bf01a396d4f9",
+    "seedAssignmentVersion": 1
+  }
+}

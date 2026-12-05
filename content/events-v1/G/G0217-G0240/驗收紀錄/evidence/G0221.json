@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0221",
+  "seedId": "S0337",
+  "codes": [
+    "7-1",
+    "8-4",
+    "10-2",
+    "11-1"
+  ],
+  "batch": "G0217-G0240",
+  "sourcePath": "content/events-v1/G/G0217-G0240/G0221.md",
+  "planningSourcePath": "content/events-v1/G/G0217-G0240/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f39c3cb546138c77a69d4d79d95e35ad612b80fde0c023b9f579fb9a5030f59b",
+      "checkedAt": "2026-11-27T04:36:25.792Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "一次回覆目前可確認的安排、尚待確認部分與正式聯絡點",
+            "action": "導師已一次回覆目前可確認的安排、尚待確認部分與正式聯絡點",
+            "tradeoff": "要整理多段問題，也不能提前承諾結果"
+          },
+          {
+            "id": 2,
+            "text": "約定一段雙方都能接的電話時間，把非急件集中討論",
+            "action": "導師已約定一段雙方都能接的電話時間，把非急件集中討論",
+            "tradeoff": "得配合工作空檔，急迫新事實仍須即時反映"
+          },
+          {
+            "id": 3,
+            "text": "由正式案件窗口直接提供權責內的會談安排資訊",
+            "action": "導師已由正式案件窗口直接提供權責內的會談安排資訊",
+            "tradeoff": "需要完成必要交接，不能拿轉窗口當不再回應"
+          },
+          {
+            "id": 4,
+            "text": "確認家人中誰有適當身分且經同意可協助聯繫，避免每個人重問一次",
+            "action": "導師已確認家人中誰有適當身分且經同意可協助聯繫，避免每個人重問一次",
+            "tradeoff": "要核對授權與資訊範圍，不能隨便把案件告訴親屬"
+          },
+          {
+            "id": 5,
+            "text": "請家長把新發生的具體事實和單純問時間分開傳，讓必要資訊不被淹沒",
+            "action": "導師已請家長把新發生的具體事實和單純問時間分開傳，讓必要資訊不被淹沒",
+            "tradeoff": "她得改變傳訊習慣，也可能覺得多一道麻煩"
+          },
+          {
+            "id": 6,
+            "text": "透過核可管道送出可選時段，請家長確認實際能出席者",
+            "action": "導師已透過核可管道送出可選時段，請家長確認實際能出席者",
+            "tradeoff": "可能來回幾次，也不能因未回覆就停下必要處理"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你聽到第三段已經有點喘不過氣，明說今晚不即時聽非急件語音，留下正式急迫聯繫路徑與你下一次回覆時間",
+          "action": "導師已設定本人非急件語音回覆時段並提供有效正式急迫聯絡管道，確保案件持續依法處理",
+          "tradeoff": "家長可能覺得變難找，你也必須如期回覆"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1864372396
+        },
+        "selectedIds": [
+          2,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 4,
+          "D": 2
+        },
+        "optionsDigest": "53369dda23ce0912c6dfcdd2cd0baded310a5451a22e94591deabaef414570ae"
+      },
+      "consequenceDirections": {
+        "A": "權責人能較快辨認新風險，日程追問則按約定回覆。",
+        "B": "工作與私人時間有了可見界線，案件卻不能因你離線而失去正式承接。",
+        "C": "接送支持有機會轉成合規聯繫協助，家長也可選擇不另授權。",
+        "D": "聯繫不再切成多段語音，卻可能因臨時工作需要再調整。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "24361a0ff091844a33eb7cba1783ec058c2b39507a4b2a2d78fe1de228b40979",
+      "checkedAt": "2026-11-29T23:53:55.882Z",
+      "resultCausality": {
+        "R1": "家長已分開傳送新事實與排程問題，疑似霸凌案件依原程序持續處理。",
+        "R2": "已建立非急件回覆時段及有效急迫通報路徑，案件保護查處仍持續。",
+        "R3": "已核實合法協助聯絡者與資訊範圍，未對所有親屬開放案件紀錄。",
+        "R4": "已約定非急件電話時段，案件事實及保護措施仍由權責單位接續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G046",
+          "values": [
+            1,
+            -2,
+            1,
+            -2
+          ],
+          "key": "1,-2,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "導師取得並整理新事實的正式資訊傳達",
+        "R1:guardian_a:8-4": "家長實際按類型發送新查得的必要資訊",
+        "R1:guardian_a:10-2": "家長把原混合催問改為等待明確的會談時段回覆",
+        "R2:teacher:11-1": "導師減少當晚非急件訊息即時處理負荷",
+        "R2:guardian_a:8-4": "家長主動將急迫事項與日常排程送往不同合法管道",
+        "R2:guardian_a:10-2": "家長接受下次正式回覆時點，不再以連續語音反覆追問",
+        "R3:teacher:8-4": "導師促成必要聯繫資訊走向正確對象",
+        "R3:guardian_a:7-1": "原有接送支持在本次另轉為經同意的單一聯絡協助，家長新得到可分擔聯繫的家庭支援，故小幅增加；不是把開場已有的接送再算一次。",
+        "R3:guardian_a:10-2": "家長因有單一合法窗口而減少重複詢問",
+        "R4:teacher:11-1": "導師新增一次明確的非急件聯繫工作",
+        "R4:guardian_a:8-4": "家長重新整理並集中傳達可合法詢問的事項",
+        "R4:guardian_a:10-2": "家長願等約定時段再詢問未核定事項"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "ae0841f99bb883cd8c9ba9234bdce6471bb1ec78466656e8d0b931053701b802",
+      "checkedAt": "2026-12-04T16:19:30.377Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "9609adc357bfe56024541e1441d6cc049eea57c2c35bca797252d1549fa207e1",
+        "beforeSha256": "0479be3a4eebf76bd957c52812e188d5e95dc5a15f8f265628d94697030d3cee",
+        "beforeEvidenceSha256": "337a328f12e51a9d47fd1c5436b250d95a230f9032c8a4e9afb1bb6cf7f9fde3",
+        "afterSha256": "ae0841f99bb883cd8c9ba9234bdce6471bb1ec78466656e8d0b931053701b802",
+        "evidenceStateSha256": "63bcadb67ffa1bb2e2814946fc269d703a4b3e5753f26a513a8b15732be44da7"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "ae0841f99bb883cd8c9ba9234bdce6471bb1ec78466656e8d0b931053701b802",
+    "seedAssignmentVersion": 1
+  }
+}

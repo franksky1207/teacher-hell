@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0948",
+  "seedId": "S1459",
+  "codes": [
+    "1-1",
+    "6-2",
+    "9-4",
+    "10-1"
+  ],
+  "batch": "G0937-G0960",
+  "sourcePath": "content/events-v1/G/G0937-G0960/G0948.md",
+  "planningSourcePath": "content/events-v1/G/G0937-G0960/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a05207d88177ea487ca46224c97a30a74d0b3868e566910b26dc0c0ebef0fab1",
+      "checkedAt": "2026-11-27T15:37:19.078Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只提供本人原見聞與反映內容，不代核領料。",
+            "action": "導師已提交本人有限原事實資訊，不核准料帳或施工。",
+            "tradeoff": "他可能覺得你切割"
+          },
+          {
+            "id": 2,
+            "text": "請原總務按原程序確認本案補正方式。",
+            "action": "導師已提出原權責的有限校產補正需求，未取得核准或結案。",
+            "tradeoff": "可能記缺失"
+          },
+          {
+            "id": 3,
+            "text": "向原設施權責申請後續照明維護評估，別再靠他私下領。",
+            "action": "導師已提出有限正式維護評估需求，未取得採購或新增施工。",
+            "tradeoff": "要等"
+          },
+          {
+            "id": 4,
+            "text": "提供本人可觀察的使用情況，不拿手機亮度當照度檢測。",
+            "action": "導師已提出有限非敏感使用回饋，不作未測工程結論。",
+            "tradeoff": "資訊有限"
+          },
+          {
+            "id": 5,
+            "text": "請主管說明安全急需與領料的現行合法接續，不自創免簽權。",
+            "action": "導師已提出有限正式程序說明需求，未核定新制度。",
+            "tradeoff": "可能不改"
+          },
+          {
+            "id": 6,
+            "text": "原必要工作接續後，不再在辦公室爭誰比較顧學生。",
+            "action": "導師已停止本人非必要價值標籤爭辯，維持原工作事實與安全接續。",
+            "tradeoff": "彼此仍有氣"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想只留下他領料那一頁，自己具名申請把我原反映照明不足的事實一併放進審查；我支持改善，不替沒簽假裝簽過。",
+          "action": "導師已提出本人具名原照明需求資料的有限入案請求，不取得受理、驗收或責任裁定。",
+          "tradeoff": "自己得被問當時怎麼反映，也可能被認為袒護"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3206212649
+        },
+        "selectedIds": [
+          5,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 5,
+          "D": 6
+        },
+        "optionsDigest": "d55e0d392e09962335dad14c8050608c943305c987c42991d83caba10c8fd32d"
+      },
+      "consequenceDirections": {
+        "A": "教師主動提出完整必要脈絡入案，不代核安全、不虛免流程或把支持當工程結論。",
+        "B": "可走正路，不把提案當新預算。",
+        "C": "可釐清流程，不用安全口號跳帳。",
+        "D": "可減人格比較，不阻正式異議。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "6e559c59e85834dee8cc6d933a86f5207e2e368ac1376b0ac20ab26a471eb475",
+      "checkedAt": "2026-12-02T03:03:05.391Z",
+      "resultCausality": {
+        "R1": "具名需求與技工親見資料各自送入審查，尚未裁定。",
+        "R2": "提交後續評估資料並辨識未解照明區域，沒有追加施工。",
+        "R3": "釐清原急件通報與登記方式，技工補註實況，無新增免簽條款。",
+        "R4": "終止價值標籤爭辯並維持安全交接，技工接續既有巡檢。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "具名補實際日期並承擔之後說明。",
+        "R1:staff_a:1-1": "自行補承辦需要的領料實況。",
+        "R1:staff_a:10-1": "明確支持導師照實提出照明需求。",
+        "R2:teacher:9-4": "實際走到階底查漏失的陰影後納入安全資料。",
+        "R2:staff_a:9-4": "另確認現場仍有光線死角。",
+        "R2:staff_a:1-1": "主動補足點位紀錄，未另自行領料。",
+        "R3:teacher:1-1": "查清實際承接電話並交代夜間可找何人。",
+        "R3:staff_a:1-1": "承接自己原漏登的資料並核對日後聯絡。",
+        "R3:staff_a:9-4": "確認夜間有值班接手，將能及時處理照明的號碼更新到手機。",
+        "R4:teacher:1-1": "不加入爭執仍把應轉達的實況留下。",
+        "R4:staff_a:1-1": "停止辦公室辯論並履行原巡檢。",
+        "R4:staff_a:10-1": "明見導師不加入辯護，對導師表態的支持意願稍降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c86b40c87bb70e594e60d45675e144464bed97e1f7b7302fb6e20783572dc202",
+      "checkedAt": "2026-12-04T16:19:57.290Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e41ade8abd705cf3b5f2bc5df98c1d67169363248b75febc40b7a365f76f0742",
+        "beforeSha256": "f7d1320e27f48a23c1c1c28844647976b34d199407f4b5a0246c5ae8d1169623",
+        "beforeEvidenceSha256": "72489d3dee66a5a1f3ba692f289561d23b21362947117e8c5d3e4c5fa5e853db",
+        "afterSha256": "c86b40c87bb70e594e60d45675e144464bed97e1f7b7302fb6e20783572dc202",
+        "evidenceStateSha256": "3fe73a3309d89ad359c039fc07ccf3c595d9fccacc9fa324ef6ed9b1d5390ffc"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c86b40c87bb70e594e60d45675e144464bed97e1f7b7302fb6e20783572dc202",
+    "seedAssignmentVersion": 1
+  }
+}

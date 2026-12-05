@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0551",
+  "seedId": "S0846",
+  "codes": [
+    "1-2",
+    "3-2",
+    "8-1",
+    "9-4"
+  ],
+  "batch": "G0529-G0552",
+  "sourcePath": "content/events-v1/G/G0529-G0552/G0551.md",
+  "planningSourcePath": "content/events-v1/G/G0529-G0552/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "68417d8fcacdbd8ff70de1bcb954feaed29296b1510c4931485b05e54213ca87",
+      "checkedAt": "2026-11-27T07:50:12.966Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只用圖講搭法，不進工作區。",
+            "action": "導師已在本人授權範圍使用自有可用圖示說明，不啟動工具或安排進區。",
+            "tradeoff": "少了手感"
+          },
+          {
+            "id": 2,
+            "text": "向承辦申請另個核准安全區作簡單試作。",
+            "action": "導師已提出安全試作場地申請，尚未獲准或帶學生移動。",
+            "tradeoff": "可能沒有空間"
+          },
+          {
+            "id": 3,
+            "text": "邀具資格成人在原工作許可範圍示範，學生只在安全觀看處。",
+            "action": "導師已發出有限示範邀請，尚未取得同意或設置觀看位置。",
+            "tradeoff": "需配合對方工作"
+          },
+          {
+            "id": 4,
+            "text": "改用不需工具的安全紙材作桌面模擬。",
+            "action": "導師已在合宜桌面以安全紙材安排原目標模擬，不宣稱可代替正式材料驗證。",
+            "tradeoff": "精度與真材不同"
+          },
+          {
+            "id": 5,
+            "text": "今天不加動手試作，留到後續正常授權課程再談。",
+            "action": "導師已取消自身當次非必要追加試作，不預約學生私人留校。",
+            "tradeoff": "興致可能冷掉"
+          },
+          {
+            "id": 6,
+            "text": "使用已確認可用、無個資的操作影片，適當處暫停問。",
+            "action": "導師已在授權課程使用合法可用影片作說明，不錄現場工作者或學生。",
+            "tradeoff": "少了即時觸摸"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也手癢，私人空檔折一個自己的小模型，不借工作區過癮。",
+          "action": "導師已於私人可用時間以自有安全紙材完成自用小模型，不使用工作區工具或要求學生陪做。",
+          "tradeoff": "花自己的材料，可能歪得很有趣"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3023319626
+        },
+        "selectedIds": [
+          3,
+          2,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 6,
+          "C": 3,
+          "D": 2
+        },
+        "optionsDigest": "f3fb55610edf00bd829b28d9de3d75ea9df8a6943dfe256fa1f2bb167e8d143d"
+      },
+      "consequenceDirections": {
+        "A": "教師可為好玩試作，不拿它當學生必達樣板。",
+        "B": "學生可比較步驟，不能靠影片取得操作許可。",
+        "C": "成人可拒絕，不能讓旁觀者妨礙原操作。",
+        "D": "獲准後仍需合宜材料與照看，未准就不做。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "009fcc87cc51af7fa68dbf7c922290ba017a53afac596a729e5b03e3664c3bc1",
+      "checkedAt": "2026-11-30T15:02:01.191Z",
+      "resultCausality": {
+        "R1": "教師完成私人自用紙模型，不使用工作區；學生向同學指出不得跨線的安全限制。",
+        "R2": "授權影片已用於課內說明；學生確認安全距離並提醒同儕，實體操作仍由有權成人管制。",
+        "R3": "合格成人示範邀請尚未獲接受、觀看位置未核定；學生繪出兩個擬觀察重點並遵守安全線。",
+        "R4": "安全試作區申請已提出但未核准；學生改以紙面模型構想並指出工具搬動風險，未操作設備。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生不再看懂就急著進操作區，收住冒進衝動",
+        "R1:student_a:3-2": "學生明確區分紙面理解與實際操作授權，判斷改善",
+        "R1:student_a:9-4": "學生主動提醒同儕遵守工具作業安全界線",
+        "R1:teacher:3-2": "導師親自試做模型後認清紙上示範與工作區操作不同",
+        "R1:teacher:9-4": "導師限定私人安全材料與位置，維持不擅用危險作業區的做法",
+        "R2:student_a:1-2": "學生停止因影片看來容易就急著進區試做",
+        "R2:student_a:3-2": "學生透過停格辨識工具安全距離，實際判斷更清楚",
+        "R2:student_a:9-4": "學生向旁人指出原作業區界線與不可模仿的行動",
+        "R2:teacher:3-2": "導師用影片停格核對安全關鍵步驟而非只講結果",
+        "R2:teacher:9-4": "導師維持未經授權不得進工作區的安全限制",
+        "R3:student_a:1-2": "學生不再立刻衝向工作區要求試做，等候正式答覆",
+        "R3:student_a:3-2": "學生區分邀請與授權並整理兩項觀察條件，判斷更成熟",
+        "R3:student_a:9-4": "學生提醒旁人機具仍運轉而不得靠近",
+        "R3:teacher:3-2": "導師按成人實際回覆判定示範尚未成立，不將邀請當完成",
+        "R3:teacher:9-4": "導師沒有在觀看位置未核准前帶學生靠近工作區",
+        "R4:student_a:1-2": "學生停止直接跨線試作的衝動，改以紙面方案等待",
+        "R4:student_a:3-2": "學生能區分場地核准、工具資格及原作業區權限",
+        "R4:student_a:9-4": "學生主動指出入口搬動工具仍有安全風險",
+        "R4:teacher:3-2": "導師按正式申請區分場地與工具使用的不同授權",
+        "R4:teacher:9-4": "導師完成安全條件說明且未在核准前帶人進場"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B23 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed; G0546 excluded pending lawful resolution"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "49472e179b82e50a2a31a6c2a02dacb3bc13f402e5429d561d0d740a7c1d37a6",
+      "checkedAt": "2026-12-04T16:19:42.257Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "8d3e3ae3b0726c3def58ed90693d1bb4c507384412f178de7cdeec45323048e9",
+        "beforeSha256": "b0efec51c4844af0bd2409725206f1670593d59f15fe5304027c65041225e555",
+        "beforeEvidenceSha256": "57144fc8435d5e7141926f65730548749f2581e45fef0d6868b9890aec59de31",
+        "afterSha256": "49472e179b82e50a2a31a6c2a02dacb3bc13f402e5429d561d0d740a7c1d37a6",
+        "evidenceStateSha256": "074d9b545a35f364fc30aa9dba83829422f5b03c23c711f267449253bdf9d8f5"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "49472e179b82e50a2a31a6c2a02dacb3bc13f402e5429d561d0d740a7c1d37a6",
+    "seedAssignmentVersion": 1
+  }
+}

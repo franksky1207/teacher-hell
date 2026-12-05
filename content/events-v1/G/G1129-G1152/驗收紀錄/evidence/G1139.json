@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1139",
+  "seedId": "S1751",
+  "codes": [
+    "2-3",
+    "4-3",
+    "5-1",
+    "7-3"
+  ],
+  "batch": "G1129-G1152",
+  "sourcePath": "content/events-v1/G/G1129-G1152/G1139.md",
+  "planningSourcePath": "content/events-v1/G/G1129-G1152/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0fa3d72b818a0889717bb62acb96e8a305d9dcf5d7a6dee1df70c244da565214",
+      "checkedAt": "2026-11-27T17:35:17.196Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "另邀孩子自願談原課和想換課各卡在哪裡。",
+            "action": "提出一般學習經驗交流，不以談話取代本人必要選課意願。",
+            "tradeoff": "占課間，可能與家長不同。"
+          },
+          {
+            "id": 2,
+            "text": "提供正式課程介紹的合法公開入口。",
+            "action": "額外整理可知課程資訊，不承諾可換或有名額。",
+            "tradeoff": "可能仍看不懂。"
+          },
+          {
+            "id": 3,
+            "text": "我願做一張不含個資的下次選課提醒清單。",
+            "action": "自製未來流程工具，不假定這次可重開系統。",
+            "tradeoff": "花備課，可能不用。"
+          },
+          {
+            "id": 4,
+            "text": "邀家長將自己的可行聯絡時段先列出，再選正式窗口。",
+            "action": "提出成人自願行程整理建議，不預約主任或占校方時段。",
+            "tradeoff": "可能找不到可行時間。"
+          },
+          {
+            "id": 5,
+            "text": "不額外陪同到教務處，提供既有正式申請方式。",
+            "action": "婉拒教師非必要私人陪辦，不拒必要送辦與說明。",
+            "tradeoff": "家長可能覺得信任落空。"
+          },
+          {
+            "id": 6,
+            "text": "詢問有沒有一般選課說明會資料可參考。",
+            "action": "查詢既有公共資源，未取得專人諮詢。",
+            "tradeoff": "可能沒資料。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他一直說相信我，我有點想躲，決定工作後不再幫他私排下週一行程，今天只把我能回覆的時間說清楚。",
+          "action": "設定本人非必要私人行程協助界線，告知實際工作回覆時段，不關閉緊急必要聯絡。",
+          "tradeoff": "可能得罪家長，須忍住再補一句包辦。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2801264713
+        },
+        "selectedIds": [
+          1,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 4,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "393c6b2a44e79b6672026abf2b3e40b4c235e7239537ecc4544ac3492eea7044"
+      },
+      "consequenceDirections": {
+        "A": "不能拖必要文件作為拒陪代價。",
+        "B": "未排定不讓家長誤認可逕來辦理。",
+        "C": "可拒交流，基本意願與權利仍須尊重。",
+        "D": "家長可不滿，教師仍須履行必要補救資訊與支持。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c66acb28c775c178f58608618b87c276482b38c89798034187349b36a0c1e41e",
+      "checkedAt": "2026-12-02T11:34:25.189Z",
+      "resultCausality": {
+        "R1": "已提供正式入口並拒絕額外陪辦；家長自行查看、答應先詢問孩子，補辦資格未定，教師保留本人原有私人安排，無取消既定陪辦。",
+        "R2": "家長自列時段後發現不符窗口，改選正式書面詢問；無私人預約或補辦核准，教師改按本人時段回覆。",
+        "R3": "完成自願學習經驗談話，學生保有選課意願表達；家長收回直接安排孩子換課的主張，資格仍未確認。",
+        "R4": "教師實際依告知時段回覆並停止私人排程；家長暫停直接到場但信任受挫，未獲補辦保證。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          1,
+          -1,
+          -2,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "教師面對包辦期待，明確選擇保留自己的私人安排，當次自主決定的需求增強；未虛構已有陪辦約定。",
+        "R1:parent_a:5-1": "家長明說對教師的信任不能換來期待的協助，當次可靠感受受挫。",
+        "R1:parent_a:4-3": "家長從自行指定週一轉為先確認孩子意願及入口條件，單方面依自訂時間行事的需求收斂。",
+        "R2:teacher:4-3": "教師實際拒絕隨家長空檔待命、堅持自己可回覆的時段，當次自主需求增強。",
+        "R2:parent_a:4-3": "家長放下自己指定到場時段，接受先依窗口條件選書面管道。",
+        "R2:parent_a:5-1": "家長依教師提供的條件自行找出可用詢問方式，增加對其可靠引導的信任。",
+        "R3:teacher:2-3": "教師新增談話與授權範圍內聯絡後肩頸疲倦，當次疲勞增加。",
+        "R3:parent_a:4-3": "家長從直接安排換課轉為先聽孩子意願，單方自主安排需求收斂。",
+        "R3:parent_a:5-1": "家長明確繼續託付教師提醒正式流程，對其可靠處理的信任增加。",
+        "R4:teacher:4-3": "教師依告知時段回覆並離開桌邊，實際保有私人安排自主。",
+        "R4:teacher:2-3": "教師實際閉眼休息十分鐘後肩膀鬆緩，本人疲勞略減；不以未接額外工作當成恢復。",
+        "R4:parent_a:5-1": "家長以「那算了」回應界線，原先期待教師包辦的可靠感受下降。",
+        "R4:parent_a:4-3": "家長暫停指定到場行程，改先閱讀正式條件，單方安排需求收斂。"
+      },
+      "playerStateReasons": {
+        "R1": "精神−1：額外溝通耗心；熱忱−1、情緒−1：家長冷淡回覆使投入受挫；掌控+1：明確決定不另加私人陪辦，未取消不存在的既約。",
+        "R2": "精神−2：反覆對時段與回覆令眼睛疲倦；熱忱0：只有找到詢問入口，未形成明顯振奮；情緒−1：沒有可對上的時段令人挫折；掌控+1：工作回覆時段與正式入口確定。",
+        "R3": "精神−2：談話與新增聯絡耗力；熱忱+1：聽見學生具體想法帶來動力；情緒−1：被懷疑勸退而不快；掌控0：補辦資格與家庭討論仍不由教師決定。",
+        "R4": "精神+1：本人實際閉眼休息十分鐘稍恢復；熱忱−1：額外介入意願降低；情緒−2：仍耿耿於懷；掌控0：只確定回覆範圍，補辦資格仍未定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer Agent /root/independent_reviewer（B48，分離上下文與工作樹，未參與作者製作）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "46b1877a6f068ebcdcf5a7e9d3115d72ce26e07ec8a82efb7fceedf6a6ff8e4b",
+      "checkedAt": "2026-12-04T16:20:05.590Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "8cc63f9a183bbe644512ac425dfcb2fb9aeaa08f77228bf40b3f3a92349f4dd0",
+        "beforeSha256": "e6fde951d67a65590d0eb3165a1c286039c22159041d3dacc0a3e3baf2cdeced",
+        "beforeEvidenceSha256": "810e18479d9350fabcadfb9e5d9fad175265ad9ef954331e330f9d9a2d901ab7",
+        "afterSha256": "46b1877a6f068ebcdcf5a7e9d3115d72ce26e07ec8a82efb7fceedf6a6ff8e4b",
+        "evidenceStateSha256": "d72a337a146d762e42dc2308268c854aa61d94db1247263e2c2efe57c705bcc9"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "46b1877a6f068ebcdcf5a7e9d3115d72ce26e07ec8a82efb7fceedf6a6ff8e4b",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0389",
+  "seedId": "S0553",
+  "codes": [
+    "5-3",
+    "6-2",
+    "7-2",
+    "10-3"
+  ],
+  "batch": "G0385-G0408",
+  "sourcePath": "content/events-v1/G/G0385-G0408/G0389.md",
+  "planningSourcePath": "content/events-v1/G/G0385-G0408/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8bddf8a012dfe26515ba20b1ad2c0369259fc2d67e4a989dfd297fd44d350d06",
+      "checkedAt": "2026-11-27T06:15:38.942Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "依實際交易規則處理他尚可撤回的份額，不替全團取消",
+            "action": "導師已依實際交易規則處理他尚可撤回的份額，不替全團取消",
+            "tradeoff": "退換未必全成立，也須本人與家長確認"
+          },
+          {
+            "id": 2,
+            "text": "讓仍願購買者自行接受新價格，不逼退出者補折扣",
+            "action": "導師已讓仍願購買者自行接受新價格，不逼退出者補折扣",
+            "tradeoff": "可能少更多人，不能由教師代店家定價"
+          },
+          {
+            "id": 3,
+            "text": "請家長與賣方核對已付與未成立的部分，教師不代收",
+            "action": "導師已請家長與賣方核對已付與未成立的部分，教師不代收",
+            "tradeoff": "需要時間，也不先判誰欠誰"
+          },
+          {
+            "id": 4,
+            "text": "停止本班未核准的集體訂單安排，各家庭自行處理既有交易",
+            "action": "導師已停止本班未核准的集體訂單安排，各家庭自行處理既有交易",
+            "tradeoff": "少了集體方便，也不能一停就不管已付款"
+          },
+          {
+            "id": 5,
+            "text": "支持他用不揭露家計的方式說明退出，不要求公開證明",
+            "action": "導師已支持他用不揭露家計的方式說明退出，不要求公開證明",
+            "tradeoff": "同學仍可能不高興，也要處理實際施壓"
+          },
+          {
+            "id": 6,
+            "text": "若大家都同意，向賣方詢問較小規模方案，不保證保持原折扣",
+            "action": "導師已若大家都同意，向賣方詢問較小規模方案，不保證保持原折扣",
+            "tradeoff": "賣方可拒絕，也不能為湊數再拉不願的人"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你自己也想穿，照正常價格買自己的，不拿學生折扣湊數",
+          "action": "導師已自行向正常來源購買本人私人份額，不加入未核准班內交易、不補貼折扣差額或要求學生參加，既有爭議正常承接",
+          "tradeoff": "花你的私人預算，也可能被誤當成替團單補洞"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 143878875
+        },
+        "selectedIds": [
+          4,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 4,
+          "D": 6
+        },
+        "optionsDigest": "e4432f95e97776fb1de068c644875b9977f662be398d9d9d5972d6f5652f03c2"
+      },
+      "consequenceDirections": {
+        "A": "學生不必為教師喜歡的球衣留下，你得自己承擔消費，不拿買一件換全班繼續。",
+        "B": "費用有真實依據，不能一律說尚未拿到衣服就都可退。",
+        "C": "班級不再當收款平台，當事人仍有正常協助管道。",
+        "D": "留下者有另一種選擇，退出者不再是唯一被怪的原因。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "caf9497df4341c2161f25c1e8b92a6bb7eeed76e87debf378e01a4141e515b9a",
+      "checkedAt": "2026-11-30T09:39:58.646Z",
+      "resultCausality": {
+        "R1": "導師已自費合法購買私人球衣且不參與學生團購；原交易仍待當事人核實。",
+        "R2": "已核對部分付款紀錄，退訂退款仍依交易條件；學生停止要求整班跟著取消。",
+        "R3": "本班未核准團購已停止，已成立私人交易不冒稱取消，學生依法處理退款。",
+        "R4": "賣方尚無正式小額方案報價，無新收款；學生與同學自主協商。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "學生不再因同學都買就強迫自己跟團，從眾傾向下降",
+        "R1:student_a:10-3": "學生接受導師所說各人交易分開處理的界線，不再堅持導師須讓全班一起取消，對教師處理方式的協商彈性增加",
+        "R2:student_a:6-2": "學生不因仍想續買的同學而繼續跟單，改依自身家庭留款需求核對自己的退訂，從眾傾向下降",
+        "R2:student_a:10-3": "學生接受導師提出按各家庭真實付款核對的處理，不再要求教師統一撤單，對教師的協商彈性提高",
+        "R3:student_a:6-2": "學生改依自己家庭能負擔的情況處理原訂金，沒有為了全班一起穿球衣而追加參與，從眾傾向下降",
+        "R3:student_a:10-3": "學生接受導師停止校內揪單、私人契約另由家庭處理的範圍，不再要求教師讓全班重選，協商彈性提高",
+        "R3:teacher:6-2": "導師不再隨集體催促而容許未核准團購延續，從眾傾向下降",
+        "R4:student_a:10-3": "學生接受導師僅詢問小規模方案而不保證原折扣，不再要求教師使所有人統一取消，對其處理的協商彈性增加",
+        "R4:student_a:6-2": "學生即使看到朋友仍想買，也按自己的家庭預算保留退出選擇，不再因大家都訂就跟進，從眾傾向微降",
+        "R4:teacher:6-2": "導師未因團購人多就替他人承諾交易，從眾壓力下降",
+        "R1:teacher:6-2": "導師自行決定買本人私人球衣、沒有因學生團購同儕壓力而加入折扣門檻，從眾傾向下降",
+        "R2:teacher:6-2": "導師沒有隨學生要求全班一同撤單的呼聲代替家庭交易核對，堅持只看確有付款的證據，從眾傾向下降"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B17一次完整獨立語意驗收及30R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "6d9b442f379a76b3406b5a3e5902f6337f793b9f8ef90735c4dcbbb67b0afba4",
+      "checkedAt": "2026-12-04T16:19:37.578Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "502ffae859599808ab69b924a66f03e0d5eb42fbb60a79f205708e9dab17d4c8",
+        "beforeSha256": "f992c3fa5982599700d83cfd30bfbb3ebeb0fb6907f8b31fc82bea1e576f6d0d",
+        "beforeEvidenceSha256": "f54002016bc63705c372ffec7c12fcecf2c4e2fca01986582e2d671504575a5b",
+        "afterSha256": "6d9b442f379a76b3406b5a3e5902f6337f793b9f8ef90735c4dcbbb67b0afba4",
+        "evidenceStateSha256": "5a0e2ec38632d7ff804dec77fb4b5db47fc2420ee63ccb82789f5ed9d67d6c3f"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "6d9b442f379a76b3406b5a3e5902f6337f793b9f8ef90735c4dcbbb67b0afba4",
+    "seedAssignmentVersion": 1
+  }
+}

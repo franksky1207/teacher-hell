@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0236",
+  "seedId": "S0354",
+  "codes": [
+    "1-1",
+    "8-3",
+    "10-4",
+    "11-4"
+  ],
+  "batch": "G0217-G0240",
+  "sourcePath": "content/events-v1/G/G0217-G0240/G0236.md",
+  "planningSourcePath": "content/events-v1/G/G0217-G0240/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "edcb043b73df874f7679efa94280add29394100a92569bd9a6e2907727671f55",
+      "checkedAt": "2026-11-27T04:36:25.790Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "和任課教師依現行課程核對哪些章節仍適用，不以年份直接判定全好或全壞",
+            "action": "導師已和任課教師依現行課程核對哪些章節仍適用，不以年份直接判定全好或全壞",
+            "tradeoff": "需要查閱時間，也可能只剩很少內容可用"
+          },
+          {
+            "id": 2,
+            "text": "提供校內合法可用的替代教材或借閱資訊，不要求立刻補買整套",
+            "action": "導師已提供校內合法可用的替代教材或借閱資訊，不要求立刻補買整套",
+            "tradeoff": "資源有數量與期限，也未必完全相同"
+          },
+          {
+            "id": 3,
+            "text": "請家長先親自向孩子更正整套的說法，讓孩子參與選擇",
+            "action": "導師已請家長先親自向孩子更正整套的說法，讓孩子參與選擇",
+            "tradeoff": "要承認自己查證不足，孩子可能很失望"
+          },
+          {
+            "id": 4,
+            "text": "在本人與權責單位同意下，只接收確有用途且合法多出的書，不把不適用的全留校",
+            "action": "導師已在本人與權責單位同意下，只接收確有用途且合法多出的書，不把不適用的全留校",
+            "tradeoff": "要逐本確認，家長可能少了把整箱送出的方便"
+          },
+          {
+            "id": 5,
+            "text": "請家長向原借出者核對有無遺漏與歸還條件，不由教師追討整套",
+            "action": "導師已請家長向原借出者核對有無遺漏與歸還條件，不由教師追討整套",
+            "tradeoff": "可能找不回缺冊，還要維持原借用關係"
+          },
+          {
+            "id": 6,
+            "text": "把眼前必要教材與只是想多練的書分開，協助家庭按實際預算決定",
+            "action": "導師已把眼前必要教材與只是想多練的書分開，協助家庭按實際預算決定",
+            "tradeoff": "部分期待要放下，教師不能替家庭指定消費"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想再看一箱書被當成終於解決一切，請家長和你各拿一題實際找答案，先試出能不能讓孩子看懂",
+          "action": "導師已邀家長自願從合法可用書中各試一個現行課程問題，作為使用比較，不安排正式測驗或替商品背書",
+          "tradeoff": "會花時間，也可能讓兩個大人都發現找不到"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3568976841
+        },
+        "selectedIds": [
+          2,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 6,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "8aef80dfd4ceba525a05701c96420a9f35db10b5ab99158f7782e6757a0ea97e"
+      },
+      "consequenceDirections": {
+        "A": "資訊有機會更完整，但不能把口頭期待變成對方必須免費補齊的責任。",
+        "B": "孩子先有必要資源，額外練習則不再用整套兩字一口氣要求。",
+        "C": "挑書從數冊數變成一次實際使用，卻不能拿成人看得懂就保證孩子也合適。",
+        "D": "孩子有可繼續學的材料，家庭則要安排不同來源的使用。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d3e42129fea3902ae0e625462247883f2a4cdb825a13630d68b7ee31433bf74f",
+      "checkedAt": "2026-11-29T23:53:55.894Z",
+      "resultCausality": {
+        "R1": "家長已核對借閱與歸還範圍，教材適用性仍須逐本判斷。",
+        "R2": "已區分必要與選讀教材，家長依實際需求規劃而未被要求立即購買。",
+        "R3": "家長與導師完成教材適用比較，未替商品或學生能力下定論。",
+        "R4": "已提供合法替代與借閱資訊，家庭尚待依規定確認可用館藏。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "導師要求核實借閱說法而非沿用轉述",
+        "R1:guardian_a:8-3": "家長以原訊息取代未查證的整套印象",
+        "R1:guardian_a:10-4": "家長依導師提出的查核分工親自聯繫借出者、將借還範圍回報並供孩子核對，對導師的協同程度略增；不是只因他與第三人說話就增加關係碼。",
+        "R2:teacher:1-1": "導師依實際課程用途而非外觀數量判斷教材",
+        "R2:guardian_a:8-3": "家長改以查過的版本需求判斷",
+        "R2:guardian_a:10-4": "家長與導師共同整理合法適用教材",
+        "R3:teacher:8-3": "導師以實際試查排除未核實的教材判斷",
+        "R3:guardian_a:8-3": "家長親自核對並修正對教材版本的誤認",
+        "R3:guardian_a:10-4": "家長願與導師共同查找課程問題",
+        "R4:teacher:1-1": "導師提供符合教學實際的合法資源指引",
+        "R4:guardian_a:8-3": "家長不再把書的可取得性當成未查已定",
+        "R4:guardian_a:10-4": "家長願依正式館藏資訊共同規劃"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "67a3cd1fac30ff2ee6a620a4b606552beac4bb2b396b79fccbcf5731bfe61a9b",
+      "checkedAt": "2026-12-04T16:19:30.606Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "fb3dbf933f2a62d84c6d8e0e5b8df857d48cebe4820aabebe0e13befc569a7f7",
+        "beforeSha256": "fcf57df19c8064017b2d8cd7475cf025a981259222f84a322d6ed2dc418dc5f6",
+        "beforeEvidenceSha256": "162d84f1a493c5404fba9af76324676c2a0bbfacc8cbf71c4f18b18a3b9b458c",
+        "afterSha256": "67a3cd1fac30ff2ee6a620a4b606552beac4bb2b396b79fccbcf5731bfe61a9b",
+        "evidenceStateSha256": "3a028d7c330a67a5a50622af10aa04ed718e672e61108cc02ea1838fc2765ab5"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "67a3cd1fac30ff2ee6a620a4b606552beac4bb2b396b79fccbcf5731bfe61a9b",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0575",
+  "seedId": "S0882",
+  "codes": [
+    "2-4",
+    "4-3",
+    "6-4",
+    "9-3"
+  ],
+  "batch": "G0553-G0576",
+  "sourcePath": "content/events-v1/G/G0553-G0576/G0575.md",
+  "planningSourcePath": "content/events-v1/G/G0553-G0576/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "2e8fb143e3c15111acc0259f8f30ba8cc4f8d3c0d32685f6b0ecaef8d97d0bd0",
+      "checkedAt": "2026-11-27T08:11:20.198Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "非必要空格開放自願認領，沒人選就維持未做。",
+            "action": "導師已明示該額外整理格的自願性與未分配狀態，不將空白當有人承諾。",
+            "tradeoff": "看起來不完整"
+          },
+          {
+            "id": 2,
+            "text": "取消這一格額外美化，不再徵人。",
+            "action": "導師已撤回本人可決定的非必要架面美化要求。",
+            "tradeoff": "少一塊漂亮區域"
+          },
+          {
+            "id": 3,
+            "text": "我自己整理這一格，不從學生那裡補工。",
+            "action": "導師已在自身可用工作時間完成安全公用空格整理，不擅處分他人財物。",
+            "tradeoff": "用掉教師空檔"
+          },
+          {
+            "id": 4,
+            "text": "下次原輪值前讓各人先提可換區需求，再公平協調。",
+            "action": "導師已提出原輪值範圍內的公平需求徵詢安排，未給個別優先特權。",
+            "tradeoff": "多一道討論"
+          },
+          {
+            "id": 5,
+            "text": "只邀大家說這個空間未來想放什麼，不立刻動手。",
+            "action": "導師已發出可拒絕的用途建議邀請，不將建議者視為承辦者。",
+            "tradeoff": "當天沒有新成品"
+          },
+          {
+            "id": 6,
+            "text": "我畫一份不記人名的架面配置圖，讓之後借放不靠猜。",
+            "action": "導師已自行製作安全公用架配置示意，不列學生責任排名或私人資料。",
+            "tradeoff": "教師多花整理時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我看了也想買收納盒，自己買一個放私人桌面，不搶他們那格。",
+          "action": "導師已自費購用安全自有收納盒於本人可用私人桌面，不占班級公用格或要求學生代整。",
+          "tradeoff": "花自己的錢，桌上可能反而更擠"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3191765718
+        },
+        "selectedIds": [
+          6,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 2,
+          "D": 3
+        },
+        "optionsDigest": "6552f4c3a6c2f79d3562407952228971420a0e88086bb66f12b65c9473bce5e6"
+      },
+      "consequenceDirections": {
+        "A": "能看到可用位置，但圖須隨真實狀態更新。",
+        "B": "教師可享受整理，不把私人喜好變全班任務。",
+        "C": "學生可停止爭位置，成品不必每格填滿。",
+        "D": "孩子不用因喜歡整理就全接，教師也不取得學生其他私人物。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ab0bad4026896b15667cd07a56884c417104ae873d8ff5f44d71291cc07f3b5b",
+      "checkedAt": "2026-11-30T15:52:40.489Z",
+      "resultCausality": {
+        "R1": "導師完成匿名配置圖，學生自行補記保留空格的用途；原必要值日分工不變。",
+        "R2": "導師自費購用私人收納盒並自行整理；學生自願保留公用空格，不新增值日義務。",
+        "R3": "額外美化取消、必要值日保留；學生撤掉裝飾牌，導師完成班內說明。",
+        "R4": "導師完成公用空格整理及分工說明；學生維持原值日，未轉移長期責任。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-3": "學生親自決定空格用途並補上說明，維持自己的安排自主性",
+        "R1:student_a:9-3": "學生參與公用架面的實際說明，班務參與提高",
+        "R1:teacher:9-3": "導師親自完成公用架配置與規範告知，班務參與增加",
+        "R1:teacher:4-3": "導師自行決定不將空格分配給特定學生，實際行使合規安排自主權",
+        "R2:student_a:4-3": "學生自行決定保留公用空格，沒有將決定權交給他人，個人自主性提高",
+        "R2:student_a:2-4": "學生因保留彈性且不被誤當漏做而明確露出笑容，當次心情提升",
+        "R2:teacher:4-3": "導師自行選購並安排自己的私人收納盒，落實本人自主決定",
+        "R2:teacher:2-4": "導師看到自己挑選的盒子很合意而真心高興，愉悅感增加",
+        "R3:student_a:6-4": "學生主動向導師確認必要分工，撤下裝飾牌並停止等同桌先表態，較願直接表明處理方式，迴避傾向下降；未聲稱他代教師回覆了同桌或全班質疑",
+        "R3:student_a:9-3": "學生主動確認原值日工作確已完成，班務參與提升",
+        "R3:teacher:9-3": "導師實際向全班區分必要值日與自願裝飾，投入班務管理",
+        "R3:teacher:6-4": "導師面對偷懶質疑直接說明分工，不再迴避可能引發爭議的話題",
+        "R4:student_a:4-3": "學生自行選擇以值日牌補充公用格借放方式，不把空格變自己的專屬格，自主決定參與方式微增",
+        "R4:student_a:9-3": "學生本R自行補寫公用格借放方式、公開放回值日牌，確實新增一段班務資訊整理；不是將開場已完成值日再重算",
+        "R4:teacher:9-3": "導師親自整理班級公用架與交代分工，班務參與增加",
+        "R4:teacher:4-3": "導師自主界定本次整理是一次性處理，不受他人暗示轉成永久私人義務"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B24依正式SOP及暫行V3獨立完整核讀24篇96R一次、逐人本人因果與58庫審查，集中定向修正且只複核受影響R；原CLI、Stage2測試與工程檢查已通過"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "569a70a2db9647571f9a3dbf8339c7410d18df9a669309053a36e03b895863b3",
+      "checkedAt": "2026-12-04T16:19:42.983Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1ff37cb894374948955180ffb7003fc34de968f2005736d2b32276c5d9766198",
+        "beforeSha256": "0c739e3cc9cf26f49b01ac123c2215343db8b549ab69fb68303d3ff98f62c474",
+        "beforeEvidenceSha256": "60bd1cd042eb1a2e3b76c1c6251250db475e91bee7559a62d76d622a5b73ae1a",
+        "afterSha256": "569a70a2db9647571f9a3dbf8339c7410d18df9a669309053a36e03b895863b3",
+        "evidenceStateSha256": "e0243ed48bd4a9f4af626afcd8d9ef89ce6cb560fed2e8275b8c01c1fe403f2a"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "569a70a2db9647571f9a3dbf8339c7410d18df9a669309053a36e03b895863b3",
+    "seedAssignmentVersion": 1
+  }
+}

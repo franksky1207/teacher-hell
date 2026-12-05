@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0133",
+  "seedId": "S0212",
+  "codes": [
+    "2-4",
+    "4-3",
+    "7-2",
+    "9-4"
+  ],
+  "batch": "G0121-G0144",
+  "sourcePath": "content/events-v1/G/G0121-G0144/G0133.md",
+  "planningSourcePath": "content/events-v1/G/G0121-G0144/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G05",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "1e99dce663a6310b3010cd5e4510de7e09a78aa2f80cfc2c1499e33ea4997908",
+      "checkedAt": "2026-11-27T03:57:12.284Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "和任課老師商量換到確認安全的乾地，再做原練習。",
+            "action": "導師已和任課老師商量換到確認安全的乾地，再做原練習。",
+            "tradeoff": "能保留參與；找場地費時。"
+          },
+          {
+            "id": 2,
+            "text": "請任課提供較短、安全的一段讓他選。",
+            "action": "導師已請任課提供較短、安全的一段讓他選。",
+            "tradeoff": "尊重體力；隊伍分工要改。"
+          },
+          {
+            "id": 3,
+            "text": "詢問雙方要不要改成同伴配速，不由同學代跑。",
+            "action": "導師已詢問雙方要不要改成同伴配速，不由同學代跑。",
+            "tradeoff": "保有自主；同伴速度受限。"
+          },
+          {
+            "id": 4,
+            "text": "依任課判斷先讓他選觀察任務，不必今天上跑道。",
+            "action": "導師已依任課判斷先讓他選觀察任務，不必今天上跑道。",
+            "tradeoff": "可暫緩負荷；可能覺得錯過。"
+          },
+          {
+            "id": 5,
+            "text": "請任課改用走路交接的合作練習，不比快。",
+            "action": "導師已請任課改用走路交接的合作練習，不比快。",
+            "tradeoff": "全組可參加；原速度練習延後。"
+          },
+          {
+            "id": 6,
+            "text": "請他先說自己今天能負擔多少，再交任課決定強度。",
+            "action": "導師已請他先說自己今天能負擔多少，再交任課決定強度。",
+            "tradeoff": "不替本人估算；需花時間。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也想讓他痛快玩一次，提議今天改做他挑的安全小活動。",
+          "action": "導師已向任課提出更換當節部分活動的建議，先讓學生自選安全提案；最終課程與強度仍由任課核定。",
+          "tradeoff": "熱心帶私心；會擠掉原計畫。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2160131725
+        },
+        "selectedIds": [
+          1,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 1,
+          "D": 6
+        },
+        "optionsDigest": "75b8b51b7ab9066191c6fd56c52be9eef32ada7d78a781019493b22656df7d66"
+      },
+      "consequenceDirections": {
+        "A": "他仍參與記錄或觀察，但跑步願望未實現；不以退出扣態度。",
+        "B": "任課可接受或拒絕調整，他能提喜歡的活動；其他同學也有不參加的權利。",
+        "C": "原練習可續，他可能高興，同學得搬移重排；須由任課確認場地。",
+        "D": "他能表達照顧以外的力氣限制，任課仍可不同意；隊伍需等安排。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a04939c5a81f5c5780958cbdd30e62e48b08f3137102a9b107ee8afa537e9306",
+      "checkedAt": "2026-11-29T15:01:23.530Z",
+      "resultCausality": {
+        "R1": "學生在任課安全判斷下自選計時任務並完成，未跑原接力，濕地維持停用。",
+        "R2": "任課老師核定短時原地傳接活動，學生實際參與兩輪，原接力未恢復。",
+        "R3": "任課確認新場地安全後完成縮短距離接力，學生實際交棒；原濕區未復用。",
+        "R4": "學生主動說明體力限制，任課核定並完成短距離練習，家庭照顧責任未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G002",
+          "values": [
+            -2,
+            -2,
+            1,
+            1
+          ],
+          "key": "-2,-2,1,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-3": "學生親自選擇計時而非被迫上場，並表達下次參與意願，當次自主決定明確。",
+        "R2:student_a:2-4": "學生實際參與短時安全活動並明確表現開心。",
+        "R2:student_a:9-4": "學生主動肯定避開濕滑場地的安全做法。",
+        "R3:student_a:9-4": "學生自行提出再確認鞋底狀況，實際注意安全風險。",
+        "R3:student_a:2-4": "學生完成期待的接力後表現高興。",
+        "R4:student_a:4-3": "學生自行主張適合自己的參與強度，不由同儕代決。",
+        "R4:student_a:9-4": "學生在任課安全判斷下主動確認可負荷強度，避免不當逞強。",
+        "R1:student_a:9-4": "學生表示下次想先看場地再報名，對場地安全的意識提升。",
+        "R1:teacher:9-4": "導師依任課安全判斷不勉強學生上濕滑跑道，落實校園安全把關。",
+        "R2:teacher:9-4": "導師提議改為安全小活動並協助排開人群維護場地安全。",
+        "R3:teacher:9-4": "導師不把看起來乾的地方直接當安全，並將原場地清理交回權責人員。",
+        "R4:teacher:9-4": "導師配合任課依學生體力負荷與安全場地調整練習強度，落實安全照護。",
+        "R1:teacher:4-3": "導師在任課教師已確認的安全限制內，主動讓學生自行選場邊觀察或計時，不以「想參與」為由強迫跑濕滑區，對處理導師可負責部分的自主判斷略增。",
+        "R2:teacher:4-3": "導師主動向有授課權責的教師提出安全小活動並協助排開人群，保留任課核准而不是自行改課，對合規協調自身工作方式的自主性略增。",
+        "R3:teacher:4-3": "導師主動與任課教師協商安全乾地、短距離替代方案，且將原場地清理交還權責人員，能在職權界線內自主處理現場銜接。",
+        "R4:teacher:4-3": "導師主動要求學生表達自身可負荷程度，再交由任課教師核定強度，而非代替學生與任課做主，提升在既定職責內自主採取合適協調方式的程度。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "ChatGPT（2026-11-29 B01～B06 數值調整後定向語意核讀；保留原階段二審查證據）",
+      "numericReconciliation": {
+        "originalReviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。",
+        "previousSourceVersion": "92f2d5e3f19b807791b98d5965c69f9036df61b586b0610c4a9b65dec3d6eb13",
+        "scope": "Only result-specific numeric causality notes; G0124 removes obsolete objective consequence asserting no bottom-layer deltas",
+        "reviewedKeys": [
+          "R1:teacher:4-3",
+          "R2:teacher:4-3",
+          "R3:teacher:4-3",
+          "R4:teacher:4-3"
+        ],
+        "newReviewer": "ChatGPT",
+        "reason": "Recheck after 2026-11-29 numeric pass. Prior stage2 story/choice reviews remain historically preserved."
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "06e50f36cde544df14488995b00aee282058ee318675a050cd5bb9587e47001d",
+      "checkedAt": "2026-12-04T23:05:12.992Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "80f715018fd5cda5a7a5c962600ea5b0b1abde0b0f77fb8f757e40767bce68ba",
+        "beforeSha256": "705928a3d6c347a0c7550ed79bdc07bd470d6d619a3c2c788f28506f163a46b9",
+        "beforeEvidenceSha256": "acaee0c78879c47c8ee9329d91cf91905f08dcf33a3a366ca79905db79db9dd6",
+        "afterSha256": "06e50f36cde544df14488995b00aee282058ee318675a050cd5bb9587e47001d",
+        "evidenceStateSha256": "aa94462377b35075168aa84168a6d1926261d41c8939f1ae7d067bcb79221280"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "06e50f36cde544df14488995b00aee282058ee318675a050cd5bb9587e47001d",
+    "seedAssignmentVersion": 1
+  }
+}

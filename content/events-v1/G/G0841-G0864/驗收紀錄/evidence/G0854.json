@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0854",
+  "seedId": "S1303",
+  "codes": [
+    "2-3",
+    "7-4",
+    "9-1",
+    "12-4"
+  ],
+  "batch": "G0841-G0864",
+  "sourcePath": "content/events-v1/G/G0841-G0864/G0854.md",
+  "planningSourcePath": "content/events-v1/G/G0841-G0864/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "224c4566773f9c0757a4d4469a942f1e6abd985ac1a964846b81601fbaf3c245",
+      "checkedAt": "2026-11-27T14:55:21.595Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "之後本人逐件核實再簽，不再預留空白單。",
+            "action": "導師已停止本人預簽空白單做法並依原職權確認逐件辦理，不擴張權限。",
+            "tradeoff": "自己多一道工作"
+          },
+          {
+            "id": 2,
+            "text": "向原有權單位申請使用既有電子確認流程。",
+            "action": "導師已提出限既有制度的流程使用申請，未獲准或變更學生離班。",
+            "tradeoff": "可能不准，也不一定省時"
+          },
+          {
+            "id": 3,
+            "text": "本次把實際經過與原件交原主管，不另請同事代為說情。",
+            "action": "導師已提交本人可核實的有限經過與原件，不代判學生動機。",
+            "tradeoff": "留下自己失誤紀錄"
+          },
+          {
+            "id": 4,
+            "text": "請同事在原工作範圍確認哪個資訊最需要及時收到。",
+            "action": "導師已提出限原工作角色的有限交接資訊確認，不取得新代看同意。",
+            "tradeoff": "他可能覺得早該知道"
+          },
+          {
+            "id": 5,
+            "text": "只在原班務時間說清申請步驟，不重演兩名學生。",
+            "action": "導師已提供原現行程序的有限一般說明，不揭學生身份。",
+            "tradeoff": "學生可能覺得又一項說明"
+          },
+          {
+            "id": 6,
+            "text": "申請把本人非急事務後移，留出原合法請假核對時間。",
+            "action": "導師已提出本人有限非急工作調整申請，未獲准或擅停原職責。",
+            "tradeoff": "其他工作晚做"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也怕他以後連我的簽名都不信，這週自己在原核可交接點接每一件本人應辦的離班申請，不再讓他追著找單子。",
+          "action": "導師已在本人原職權及可用時段承諾本週固定交接點受理，不宣稱學生申請已准或免原正式流程。",
+          "tradeoff": "自己少了機動空檔，還可能被覺得作秀"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1379921855
+        },
+        "selectedIds": [
+          6,
+          5,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 6,
+          "D": 2
+        },
+        "optionsDigest": "928b74442d4fd5b2d04a0c0cab9dd4acde29bff4c245a5dc85e82a5996b201af"
+      },
+      "consequenceDirections": {
+        "A": "教師承擔一週具體有限的在場核對，不變更學生正當申請權或強留其他教師。",
+        "B": "可給可行做法，不公開個案或增加門檻。",
+        "C": "可正式重排，不假稱已免工作。",
+        "D": "可減空白流通，申請不是已能電子放人。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d5747eb1a34052366142eb079326a1375e902c7aafcf75cb07e76f6fd34e27ae",
+      "checkedAt": "2026-12-02T00:07:12.442Z",
+      "resultCausality": {
+        "R1": "教師已核對原課表並寫清有限受理時段，未核准任何新請假。",
+        "R2": "已完成一般請假程序說明，未揭露學生身分或代核。 學生對簽名、幹部代收的具體誤解與教師分步說明，讓額外疲勞來自實際一般教學而非純尾句。",
+        "R3": "已申請調整本人非急工作，未獲准或減免責任。 核對可後移工作與科任新增追問防預簽的過程，直接支撐疲勞及問責增加，維持未獲准。",
+        "R4": "已提出電子程序使用申請並交付現有步驟與待查權限清單，尚未獲准或變更請假。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "導師新增申請接續工作，疲勞增加。",
+        "R1:teacher_a:9-1": "科任看到規範被遵守，規範接受提高。",
+        "R1:teacher_a:12-4": "科任暫不再催導師另交說明，問責下降。",
+        "R2:teacher:2-3": "教師另需準備說明，疲勞增加。",
+        "R2:teacher_a:9-1": "科任認同原請假規範，規範接受提高。",
+        "R2:teacher_a:12-4": "科任暫停重複問責，要求下降。",
+        "R3:teacher:2-3": "教師增加申請追蹤，疲勞增加。",
+        "R3:teacher_a:9-1": "科任維持原規範，規範接受提高。",
+        "R3:teacher_a:12-4": "科任仍要求後續避免預簽說明，問責提高。",
+        "R4:teacher:2-3": "教師需追蹤權限，疲勞增加。",
+        "R4:teacher_a:9-1": "科任堅持請假應有核准權責，規範接受提高。",
+        "R4:teacher_a:12-4": "科任暫緩對紙本方式的反覆追問，問責下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字第四段續作：實讀目標R修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "88c903141d0b8e60a8fc1776ddd53adea313bce1b8ec854b21e0be458dacd58d",
+      "checkedAt": "2026-12-04T16:19:54.013Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "74dab2913a09fa75068c9cdc7376572d4fd39a9960ad1b5103114bd736e69b0c",
+        "beforeSha256": "19000185a94747e3f06dafdb6a5a1616384187f758b0c0beb0bf316aa01c3897",
+        "beforeEvidenceSha256": "5259db32158e6861d9ef7b8c25912ed3b8e398de4e974c0ab03094a1d85e21b9",
+        "afterSha256": "88c903141d0b8e60a8fc1776ddd53adea313bce1b8ec854b21e0be458dacd58d",
+        "evidenceStateSha256": "034c04b497eac8091a83d22099f547d5d592f49ed6df6354c8cf2d1f6ea02192"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "88c903141d0b8e60a8fc1776ddd53adea313bce1b8ec854b21e0be458dacd58d",
+    "seedAssignmentVersion": 1
+  }
+}

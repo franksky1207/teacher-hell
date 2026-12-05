@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0805",
+  "seedId": "S1239",
+  "codes": [
+    "3-2",
+    "6-3",
+    "7-1",
+    "8-4"
+  ],
+  "batch": "G0793-G0816",
+  "sourcePath": "content/events-v1/G/G0793-G0816/G0805.md",
+  "planningSourcePath": "content/events-v1/G/G0793-G0816/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G10",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "074e1c6e8015fa07a6026d1a4802223fa90738d0a183cff02dae1ae18dc5b5cc",
+      "checkedAt": "2026-11-27T14:16:49.430Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "按原點餐吃完結帳，不再替店家發新消息。",
+            "action": "玩家已停止本人非必要店務消息轉述，按原消費義務處理餐點。",
+            "tradeoff": "熱心的習慣得收住"
+          },
+          {
+            "id": 2,
+            "text": "詢問老闆是否願由他提供一則可公開資訊，我只轉原文。",
+            "action": "玩家已提出可拒絕的有限授權資訊轉發邀請，未取得內容或發布許可。",
+            "tradeoff": "他可能懶得再給"
+          },
+          {
+            "id": 3,
+            "text": "今後店務消息只提供店家原官方來源，不加自己的判斷。",
+            "action": "玩家已對本人未來非必要店務轉述設定限原授權來源的界線，不宣稱群體已改觀。",
+            "tradeoff": "少了聊天時的存在感"
+          },
+          {
+            "id": 4,
+            "text": "這次改外帶，結清原帳後離開忙碌櫃台。",
+            "action": "玩家已提出依店規的本人外帶需求並處理應付帳款，未保證店方已改單。",
+            "tradeoff": "原本想放鬆的晚餐沒坐成"
+          },
+          {
+            "id": 5,
+            "text": "向老闆詢問後續若仍有誤問，希望我怎麼有限協助。",
+            "action": "玩家已提出有限自願補救協助詢問，未取得委託或完成全部澄清效果。",
+            "tradeoff": "可能接到麻煩回覆"
+          },
+          {
+            "id": 6,
+            "text": "自己把推論錯在哪記下，不再找熟客討論老闆生意。",
+            "action": "玩家已記錄本人錯誤判斷並停止新增非必要店務討論，不蒐集商業私情。",
+            "tradeoff": "沒有人陪你消化尷尬"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我實在不想再當消息靈通那個人，自己退出群裡自封的店家近況彙整，明說往後不要經我問店務，免得嘴又比腦快。",
+          "action": "玩家已明確停止本人自發非必要店務彙整與中介詢問，不阻斷店家或群組正式聯繫。",
+          "tradeoff": "少了常被找的存在感，還會被笑"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 759495701
+        },
+        "selectedIds": [
+          3,
+          1,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "optionsDigest": "63265f7b6f09f07ddadbe5ecff9a8f9bf2d1a76b672102da6f6f4306ba3a29ba"
+      },
+      "consequenceDirections": {
+        "A": "玩家撤回本人自發且無正式責任的店務彙整角色，不退必要更正、不替老闆決定公開內容。",
+        "B": "可減新增干擾，不用安靜逃掉必要更正。",
+        "C": "可讓本人掌訊息，未同意不補猜冰箱或營收。",
+        "D": "可保持聯繫，不能保證每個讀者都不再誤解。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "8819c7784e367dcc68298f5356f958ee48949fb89b16c0fd67671096b505d669",
+      "checkedAt": "2026-12-02T00:04:21.099Z",
+      "resultCausality": {
+        "R1": "玩家停止非必要店務彙整，原錯誤訊息已更正，日常消費不受影響。 教師面對揶揄想辯解、刪掉同套猜測並拒續任情報角色的過程，不變成退出群組。",
+        "R2": "玩家完成正常消費且停止新增店務轉述，未代替老闆發表其他聲明。 教師想自辯、看見店家仍忙而完成吃麵結帳的具體自制，維持停止新增店務消息。",
+        "R3": "店家婉拒提供可轉發文字，玩家未轉發或擴大發布；仍維持既有更正。 店家拒絕後教師仍想補救、關螢幕不再索取文字的過程，讓分享權交回本人有可見代價。",
+        "R4": "玩家限縮未來店務轉述來源，停止以臆測補充，原錯誤公告維持更正。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "玩家停止原本主動經營的店家消息互動。",
+        "R1:teacher:8-4": "玩家不再自發傳播未查實店務訊息。",
+        "R2:teacher:6-3": "玩家克制主動與熟客延伸店務討論的互動。",
+        "R2:teacher:8-4": "玩家沒有再次傳出未授權的店務判斷。",
+        "R3:teacher:6-3": "玩家停止以店務分享延伸熟客互動的主動邀約。",
+        "R3:teacher:8-4": "玩家接受無轉發授權而不發布新店務消息。",
+        "R4:teacher:8-4": "玩家明確停止對未核實消息的主動傳遞。",
+        "R4:teacher:3-2": "教師區分原正式來源與未經證實的猜測，對換老闆提問明確不推論，分析判斷增加；停止代猜不是分析能力下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字第四段續作：實讀目標R修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b0ce4f98762a061fde2a9e7a8f9e85c2d25b6ab187b4f3d8808c68fdb91cb166",
+      "checkedAt": "2026-12-04T16:19:52.494Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4b0055b1bdfd260b797995b1db8596d488470359576b1fb26192c593e372e91e",
+        "beforeSha256": "32a5005ef8a79d178f82adfc14499fc36a8ae6c9755280b3212bcd8f008fb683",
+        "beforeEvidenceSha256": "d8a10bd79932884a3b2a14a3405199ae5f74ed13ba443c507531ffe3e95f6f10",
+        "afterSha256": "b0ce4f98762a061fde2a9e7a8f9e85c2d25b6ab187b4f3d8808c68fdb91cb166",
+        "evidenceStateSha256": "140836ef7d93e867bccb697545194694e6d00866cbf8977caa3b75cce3b06202"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b0ce4f98762a061fde2a9e7a8f9e85c2d25b6ab187b4f3d8808c68fdb91cb166",
+    "seedAssignmentVersion": 1
+  }
+}

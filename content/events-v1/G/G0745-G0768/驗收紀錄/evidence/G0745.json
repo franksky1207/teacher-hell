@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0745",
+  "seedId": "S1156",
+  "codes": [
+    "1-3",
+    "3-1",
+    "6-4",
+    "9-3"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0745.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "b907479c0128b7179d4fd67c27c22b276eb3929ce5c435c5244ca707b9628041",
+      "checkedAt": "2026-11-27T13:59:04.224Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "收回古字測讀，照正常菜名把餐分完。",
+            "action": "導師已結束本人可決定的非必要測讀，必要分餐依原程序接續。",
+            "tradeoff": "少了趣味"
+          },
+          {
+            "id": 2,
+            "text": "古字只留願意的人自己猜，不逐個點名。",
+            "action": "導師已提供有限自願古字猜讀與不參與方式，不影響用餐。",
+            "tradeoff": "看不到整班同樂"
+          },
+          {
+            "id": 3,
+            "text": "請股長自願只講一個字怎麼選，不講針對誰。",
+            "action": "導師已發出限文字設計的自願短說明邀請，未取得答應或公開個案。",
+            "tradeoff": "仍可能被聯想"
+          },
+          {
+            "id": 4,
+            "text": "用我自有的菜圖解釋文字差異，不再找誰讀錯。",
+            "action": "導師已以自有中性圖例作有限文字說明，食安資訊仍依真實來源。",
+            "tradeoff": "多一點說明時間"
+          },
+          {
+            "id": 5,
+            "text": "這張原稿依作者意願留存或帶回，不在班上巡迴傳看。",
+            "action": "導師已提出限本人意願的原稿保存詢問，未扣留或複製。",
+            "tradeoff": "其他人看不到完整設計"
+          },
+          {
+            "id": 6,
+            "text": "若大家願意，每桌一起查一個字，不用單人站起來念。",
+            "action": "導師已提出有限自願查字活動，未替全桌答應或延長午餐工作。",
+            "tradeoff": "可能要等正常班務時段"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我看得也火大，乾脆自己先把整張的讀法念出來，卡住就讓人笑我，這次不再拿誰不會讀當懸念。",
+          "action": "導師已用經核對的古字讀法提供本人有限公開解說，不點學生測讀或取代正確餐食資訊。",
+          "tradeoff": "毀掉股長的設計，也可能變老師搶戲"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3374403328
+        },
+        "selectedIds": [
+          6,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 6,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "abf1723aecbd2ca156223c62d7bd270c4cb966e46ada9538051ded751f347318"
+      },
+      "consequenceDirections": {
+        "A": "吃飯不必先會念，不能把恢復正常當罰股長。",
+        "B": "可以合作解字，不能占必要用餐或強迫當事人同桌。",
+        "C": "教師承擔揭謎與丟臉，不讓自己的笑點再指向學生。",
+        "D": "可以看字義，不把圖像當食材實際標示。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5d263cc05bf9a62de7286f1e7834e4a98cc94e19a9f40158781e6a12af5ebf32",
+      "checkedAt": "2026-12-01T23:51:42.578Z",
+      "resultCausality": {
+        "R1": "股長照原程序完成分餐並保留古字原稿；測讀停止且無額外處罰。",
+        "R2": "兩桌自願在用餐後查字；股長提供一個字的查找線索，其他學生不必參加。 同桌怕又被測音、股長親自說明查字方式與教師銜接分餐時間的過程，未增加全桌義務。",
+        "R3": "教師完成有限公開解說並承擔失誤；股長指正停頓並要求停止傳閱原稿。 股長擔心又點人測讀、教師自己承接卡處後股長轉為指正的過程，沒有揭露其原先被笑的私事。",
+        "R4": "教師以自有菜圖完成有限文字說明，食安依正式菜單；股長分開兩份紙並接續發餐。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-4": "教師當面制止發音取笑並說清界線，減少迴避衝突。",
+        "R1:teacher:9-3": "教師實際重新確認並銜接必要分餐秩序。",
+        "R1:student_a:6-4": "股長不再只用古字間接解圍，而是當面向抱怨者說明自己改菜單並收回測讀，衝突迴避下降；保留原稿的請求本身不是衝突。",
+        "R1:student_a:9-3": "股長確實完成剩餘兩桌分餐。",
+        "R2:teacher:3-1": "教師實際清楚說明自願查字及正常用餐的界線。",
+        "R2:teacher:9-3": "教師新增協調自願活動與分餐順序的班務工作。",
+        "R2:student_a:3-1": "股長寫出查字線索並向同桌清楚解釋。",
+        "R2:student_a:6-4": "股長主動面對同桌說明用意，減少迴避交流。",
+        "R3:teacher:1-3": "教師以本人失誤承接被笑的處境，對受嘲弄者更能體會。",
+        "R3:teacher:6-4": "教師親自面對笑聲並說清不得嘲笑他人口音的界線。",
+        "R3:student_a:3-1": "股長實際指出教師古字停頓位置。",
+        "R3:student_a:6-4": "股長明確向教師提出不傳閱原稿的要求。",
+        "R4:teacher:3-1": "教師實際解釋圖示與真實菜名的不同用途。",
+        "R4:teacher:9-3": "教師重新核對分餐順序及必要菜名資訊。",
+        "R4:student_a:3-1": "股長親口補充圖文用途的界線，表達更精確。",
+        "R4:student_a:9-3": "股長將趣味紙與正式菜單區分並繼續執行分餐。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字第三段續作：實讀目標R、必要開場固定選項、同篇差異及原Stage2證據；修後核對本人合法增減、非零理由與四直接狀態，保留原核准歷史與單篇例外。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "6320c9cfffc7a6401582688eb2b3c2e244df50a2e04593f2ff59f302201cd978",
+      "checkedAt": "2026-12-04T16:19:50.863Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e015f9bccb64276a34e8040d3879bc7e96d7148fc09d29863a2cb9d4ac773528",
+        "beforeSha256": "9dd97485454e58d822394403b9dc54c17e697e181412ff4053940de1f439c0fe",
+        "beforeEvidenceSha256": "116952cb3fa7fd6ced2bad659a135a9cfb1d98d47bb294897d06b40b0fc1cc80",
+        "afterSha256": "6320c9cfffc7a6401582688eb2b3c2e244df50a2e04593f2ff59f302201cd978",
+        "evidenceStateSha256": "296955bdf3b26d3781a91a495a5cfcb2ca71a8a4ec08bcdd7ec51a15acaae5f9"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "6320c9cfffc7a6401582688eb2b3c2e244df50a2e04593f2ff59f302201cd978",
+    "seedAssignmentVersion": 1
+  }
+}

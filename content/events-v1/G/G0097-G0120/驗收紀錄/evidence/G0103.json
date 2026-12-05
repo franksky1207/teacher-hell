@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0103",
+  "seedId": "S0167",
+  "codes": [
+    "3-1",
+    "4-2",
+    "9-4",
+    "12-3"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0103.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4b7bb14db2bc5871a8a156f28d5e1c14e85e5c436e13813c4bfd77d94d277f94",
+      "checkedAt": "2026-11-27T03:34:18.784Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "值勤人員確認安全後，本班改到另一側集合。",
+            "action": "導師已經值勤方確認採本班另一側安全集結點。",
+            "tradeoff": "可減交會但家長需適應。"
+          },
+          {
+            "id": 2,
+            "text": "請負責校門調度的人統一安排兩側動線。",
+            "action": "導師已請校門調度權責者統整兩側動線。",
+            "tradeoff": "全局較一致但需等指示。"
+          },
+          {
+            "id": 3,
+            "text": "請家長到學校規定的安全等候區。",
+            "action": "導師已請家長退到既定合法等候區。",
+            "tradeoff": "當場清楚但可能抱怨。"
+          },
+          {
+            "id": 4,
+            "text": "照原本安全放行方式，分批離校。",
+            "action": "導師已分批依既有安全放行程序離校。",
+            "tradeoff": "人流較小但等待延長。"
+          },
+          {
+            "id": 5,
+            "text": "只向家長說明集合怎麼改，不答應插隊。",
+            "action": "導師已向家長只說明集合更動，不給插隊承諾。",
+            "tradeoff": "避免誤用但溝通費時。"
+          },
+          {
+            "id": 6,
+            "text": "記下兩次人車交會的時間，交負責窗口評估。",
+            "action": "導師已記下兩次交會時點交權責窗口評估。",
+            "tradeoff": "提供依據但不是即時解法。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "忍住想回嗆喇叭的火氣，親自到安全等候處說明一次。",
+          "action": "導師已把想回嗆喇叭的火氣壓下，走到合法等候處親自說明一次。",
+          "tradeoff": "承受抱怨但降低隔空衝突。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3068769157
+        },
+        "selectedIds": [
+          4,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 1,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "67742109cb13e63dd968df24ee9d3b1945c51c3d2b6b33cb14b5467ad649b9f7"
+      },
+      "consequenceDirections": {
+        "A": "學生可安全走；成人需清點。",
+        "B": "隊伍可能較順；須明確通知。",
+        "C": "家長可能聽進；不靠讓步換安靜。",
+        "D": "家長可配合；不滿可能持續。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.782Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "e6377ae57ae0d57c132b057bb29bd2593adc8ce8f97c89bca8899ccc5ab829d0",
+      "checkedAt": "2026-11-29T11:04:55.307Z",
+      "resultCausality": {
+        "R1": "值勤同事實際核對分批出校人數，延長等候但未違反車流安全程序。",
+        "R2": "本班在確認後移往另一合法集結點，值勤同事核對出入人流並協助家長辨識位置。",
+        "R3": "導師現場溝通後家長仍有不滿，值勤職員改用清楚手勢持續安全引導。",
+        "R4": "家長獲告知無插隊承諾，值勤同事維持原程序並提出公告補強需求。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:9-4": "值勤職員在家長催促下仍按安全程序分流，實際遵守安全原則。",
+        "R2:staff_a:9-4": "同事以現場動線檢視決定合法集合點，實際落實校園安全判斷。",
+        "R4:staff_a:9-4": "值勤人員面對催促仍按安全程序執行，並就動線標示提出具體改進需求。",
+        "R3:staff_a:3-1": "值勤同事由差點隔空喊罵轉為依導師說明配合清楚手勢，引導隊伍照次序移動，當次傳達方式更清楚。",
+        "R1:staff_a:3-1": "值勤同事見導師未點頭後，立刻改用手勢清楚引導大家留在等待區，現場溝通明確。",
+        "R1:teacher:9-4": "導師堅持既有安全程序分批離校，不因家長喊話就點頭放行插隊。",
+        "R2:staff_a:3-1": "同事指著公告區向家長耐心說明新集結點，並主動與導師互相確認原集合點狀況，溝通清晰。",
+        "R2:teacher:9-4": "導師依值勤方確認將本班帶往合法等待區，避開人車交錯風險。",
+        "R2:teacher:4-2": "隊伍不再和車流於原處交錯，現場安全條件獲得實質保障。",
+        "R3:staff_a:9-4": "同事面對家長不耐煩時沒有反擊，優先確認學生都站在正確區域並依序引導離校。",
+        "R3:teacher:3-1": "導師吞下想回嗆的話，向家長清楚說明必須等車流分開，避免現場隔空叫罵。",
+        "R3:teacher:9-4": "導師守住合法等候處與車流分開原則，維護放學安全。",
+        "R4:staff_a:3-1": "同事承認現場需更清楚說明、記下易誤解標示並請有權窗口補充公告，展現改善溝通的能力。",
+        "R4:teacher:3-1": "導師向家長說清集合位置更動不等於先接走孩子，並替同事分擔回答家長疑問。",
+        "R4:teacher:9-4": "導師與同事共同守住不破例讓學生穿過車流的底線。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "ce23d4b37b1548fcfcc92240c570b0c457cfc4185e11e0a6454a8a04ac8359f3",
+      "checkedAt": "2026-12-04T16:19:26.188Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c9a857f59420c73ec5c92b1b38ea61a47d0e53b1167aad89be22306c72ef0fba",
+        "beforeSha256": "0d5476be88be139e99f4c5305bc1cbedb33b0ff3be3be6c4af736ddcc27f8ede",
+        "beforeEvidenceSha256": "1c21fd26318759866d7f48ad82b0d0fba0f3b99e34ff7d11aaeebd4afd82bf8c",
+        "afterSha256": "ce23d4b37b1548fcfcc92240c570b0c457cfc4185e11e0a6454a8a04ac8359f3",
+        "evidenceStateSha256": "89684569e35d245336d47fedaf59c6e7505753aae04a066f2b5d459557b44e94"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "ce23d4b37b1548fcfcc92240c570b0c457cfc4185e11e0a6454a8a04ac8359f3",
+    "seedAssignmentVersion": 1
+  }
+}

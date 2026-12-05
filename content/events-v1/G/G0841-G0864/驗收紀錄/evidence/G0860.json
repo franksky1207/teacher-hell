@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0860",
+  "seedId": "S1313",
+  "codes": [
+    "1-2",
+    "2-2",
+    "5-3",
+    "12-1"
+  ],
+  "batch": "G0841-G0864",
+  "sourcePath": "content/events-v1/G/G0841-G0864/G0860.md",
+  "planningSourcePath": "content/events-v1/G/G0841-G0864/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "133c919d7ce90092f129e9dcc2793b77008688a4eb0c02342167f8bff1fde73e",
+      "checkedAt": "2026-11-27T14:55:21.600Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "維持原抽背，不為這次要求增加全班量。",
+            "action": "導師已維持原合法早自習一般練習，不新增全班默寫負擔。",
+            "tradeoff": "家長可能繼續焦慮"
+          },
+          {
+            "id": 2,
+            "text": "將建議交原授課者評估，不自己答應加考。",
+            "action": "導師已提出限原職權的有限教學建議，未取得新測驗核准。",
+            "tradeoff": "要等"
+          },
+          {
+            "id": 3,
+            "text": "提供既有自願練習的查找資訊，不直接派新作業。",
+            "action": "導師已提供原可用的有限自願練習資訊，不交付新必做題目。",
+            "tradeoff": "不是全班衝刺"
+          },
+          {
+            "id": 4,
+            "text": "在原可用親師時段約一次聚焦孩子一項卡點的面談。",
+            "action": "導師已提出有限自願個案面談邀請，未取得答應或評量定論。",
+            "tradeoff": "要安排，也可能約不成"
+          },
+          {
+            "id": 5,
+            "text": "本課原可調練習改成一次關鍵字自我檢查，不增總量。",
+            "action": "導師已在本人授課權限內安排有限等值自查方式，不新增測驗總量。",
+            "tradeoff": "少了完整默寫樣子"
+          },
+          {
+            "id": 6,
+            "text": "必要問題答完後按原工作返回，正常聯繫另約。",
+            "action": "導師已在必要接續完成後結束非急門口面談，維持原聯繫管道。",
+            "tradeoff": "家長可能覺得不夠重視"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被那句至少多一次逼得心煩，乾脆把我自己擬加的那段講評改成讓孩子自願問一題，今天先聽他真的卡哪，不替網路標題加碼。",
+          "action": "導師已在本人授課範圍調整有限講評為自願單題提問，不取得學生參與或更動正式標準。",
+          "tradeoff": "自己的講評少一段，也可能現場沒人問"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 149433517
+        },
+        "selectedIds": [
+          6,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 6,
+          "D": 4
+        },
+        "optionsDigest": "772f80a44f073b17d4386de496d222b27bd1d2767b01a57e28b86666ef2ec921"
+      },
+      "consequenceDirections": {
+        "A": "可守原安排，不能以維持免必要個別支持。",
+        "B": "教師改本人原可調教學為有限學生提問，不增加強迫量、不許諾分數。",
+        "C": "可保師生工作，不阻急迫求助。",
+        "D": "可看本人需求，不拿全班當焦慮處方。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "6e3a767097880115202811a2cec7276e4ea35002cbab17e2ac11677d28de132c",
+      "checkedAt": "2026-12-01T14:42:43.058Z",
+      "resultCausality": {
+        "R1": "本班原抽背與必要支持維持，未新增全班默寫負擔。",
+        "R2": "教師完成有限自願單題問答安排，原正式學習與抽背標準不變。",
+        "R3": "教師結束非急門口面談，原學習與合法聯繫維持。",
+        "R4": "教師提出有限個案面談邀請，尚未約定或改變抽背。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-2": "家長在未取得加碼承諾後明確更擔心成績繼續下滑，焦慮提高；不是只以原有擔心判新增。",
+        "R1:guardian_a:5-3": "家長看到教師守住班級公平安排，敬重增加。",
+        "R1:guardian_a:12-1": "家長本次拒絕後再次加強提出要改原抽背的要求，改變要求提高，未取得教師同意。",
+        "R2:guardian_a:5-3": "家長本人肯定教師沒有因施壓而任意加重全班負擔，對其行事操守敬重略增；不是以配合家長要求換評價。",
+        "R2:guardian_a:12-1": "家長暫時不再要求加碼全班兩遍，改變要求下降。",
+        "R3:guardian_a:2-2": "家長本人表達因非急討論暫停、事情未談完而更不安，焦慮增加；仍可同時敬重教師照看全班的責任。",
+        "R4:guardian_a:5-3": "教師願按孩子實際問題討論，家長敬重增加。",
+        "R4:guardian_a:12-1": "家長暫停要求立刻改成天天默寫，改變要求下降。",
+        "R1:teacher:2-2": "家長進一步追問成績退步責任，教師本人開始擔心後續每次成績都被要求保證，當次焦慮提高。",
+        "R2:teacher:2-2": "實際單題問答後，教師掌握可處理的具體卡點，自己對空泛加碼壓力的焦慮稍緩；不宣稱學習成效已提升。",
+        "R3:teacher:2-2": "必要回覆完成後教師回到本人原工作，自己擔心無限延長爭辯的緊繃稍緩；不等於家長問題已解決。",
+        "R4:teacher:2-2": "面談尚未排定，教師本人擔心工作班表能否對上、後續溝通是否又延後，焦慮提高；未把家長的焦慮直接轉給教師。",
+        "R3:guardian_a:5-3": "家長雖失望，仍親口肯定教師沒有為自己丟下班上學生，對其責任操守的敬重略增；一時失望不等於敬重下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B36 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "ca6cd05fab507ca3efc762a2cb5496d32b1076184abca4ac98469865cc58277a",
+      "checkedAt": "2026-12-04T16:19:54.107Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "975f0cf49b97b26801561b3bde1e089af4ccded71fe3f8406870394e79ee3be0",
+        "beforeSha256": "c5b4e274f0f0f034a33c85e54e44a56026c3a381361b064706738b096cfeb6a0",
+        "beforeEvidenceSha256": "d88e9420d7f86eb939b921b21d4611464fcc8456121972fa6035d9489b3e2dd7",
+        "afterSha256": "ca6cd05fab507ca3efc762a2cb5496d32b1076184abca4ac98469865cc58277a",
+        "evidenceStateSha256": "ac570d022d7aa41605fd7f735b5b601966104ced663fda586f2eec2662674ca5"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "ca6cd05fab507ca3efc762a2cb5496d32b1076184abca4ac98469865cc58277a",
+    "seedAssignmentVersion": 1
+  }
+}

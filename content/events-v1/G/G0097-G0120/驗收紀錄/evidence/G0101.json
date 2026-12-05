@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0101",
+  "seedId": "S0161",
+  "codes": [
+    "2-1",
+    "3-1",
+    "5-2",
+    "10-1"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0101.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "22c3a52aedb94abdcad5a7504bf7f6cf50c8726cd7ab4c3267e824269177eb74",
+      "checkedAt": "2026-11-27T03:34:18.780Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "分開處理打斷課堂的行為，和他抗議的內容。",
+            "action": "導師已分開處理干擾行為與抗議內容。",
+            "tradeoff": "責任準確但需時間。"
+          },
+          {
+            "id": 2,
+            "text": "讓全班安靜寫下對規則的疑問。",
+            "action": "導師已先讓全班安靜寫下對規則的疑問。",
+            "tradeoff": "多聲音可見但進度延後。"
+          },
+          {
+            "id": 3,
+            "text": "另約雙方情緒平穩時，和他短談。",
+            "action": "導師已與本人另約情緒穩定後的短談。",
+            "tradeoff": "降低對撞但修復較晚。"
+          },
+          {
+            "id": 4,
+            "text": "說清以後只處理實際看見的具體行為。",
+            "action": "導師已重述今後只處理親見具體行為。",
+            "tradeoff": "規範明確但需持續實踐。"
+          },
+          {
+            "id": 5,
+            "text": "問他願不願意提一個大家能回到課堂的方法。",
+            "action": "導師已請本人自願提出回課堂的可行方式。",
+            "tradeoff": "保留主導但不能替全班決定。"
+          },
+          {
+            "id": 6,
+            "text": "由你示範，怎麼反對一件事又不針對人。",
+            "action": "導師已由教師先示範不針對人的反對句式。",
+            "tradeoff": "提供工具但占課時。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "「我現在真的很沒面子。」先坐下喝水一分鐘，再繼續。",
+          "action": "導師已明說自己現在很沒面子，先坐下喝水一分鐘再繼續。",
+          "tradeoff": "不逞冷靜但課程短停。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1409519002
+        },
+        "selectedIds": [
+          2,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 2,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "e1fcd498c15a923a2ee97a50e4602bf5210fb5e8794f237df4485762faa3d121"
+      },
+      "consequenceDirections": {
+        "A": "學生可被聽見；仍須談語氣。",
+        "B": "不只敢頂嘴者能說；教師需回應。",
+        "C": "學生可看到成人調節；不把不快算在他頭上。",
+        "D": "學生可支持安排；其他人仍有聲音。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.779Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c14b30ba22365bfca9a89e85d281310eb778e8ecb4e426ac70179442751229f6",
+      "checkedAt": "2026-11-29T11:04:55.295Z",
+      "resultCausality": {
+        "R1": "導師分開處理干擾及抗議，學生坐回上課，語氣衝突另談。",
+        "R2": "全班各自提交疑問，學生只代表自己，教師尚待回應其餘意見。",
+        "R3": "導師當眾承認不快並短暫調整，未撤銷已收回的連帶責罵，學生保留抗議。",
+        "R4": "學生自願提出先完成題目、干擾個別處理的方式，導師採納且不授予其管理權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-1": "學生看到導師採納其區分責任的要求，對這次處理立場的支持提高。",
+        "R2:student_a:3-1": "學生把原本替全班發聲的抗議改成清楚書寫自己的具體規則疑問，表達對象與內容更明確。",
+        "R3:student_a:5-2": "學生看到導師不以情緒報復其抗議，當場仍願意正常向導師確認處置。",
+        "R4:student_a:10-1": "學生提出的課堂安排獲導師在合法範圍採用，對導師當次決策支持增加。",
+        "R1:student_a:2-1": "學生發現導師沒把抗議算違規且修正了不公平，不再需要站著抗議，怒氣緩和並慢慢坐下。",
+        "R1:teacher:3-1": "導師分開處理實際干擾者與合理抗議，並說明語氣問題可私下再談，溝通清晰有效。",
+        "R2:student_a:2-1": "學生透過書面只提交自己的意見，不必再扛全班的憤怒，情緒明顯降溫。",
+        "R2:teacher:3-1": "導師改以全班書面寫下規則疑問收攏意見，並坦誠說明回應範圍，有效疏通課堂溝通。",
+        "R3:student_a:2-1": "學生原本還準備頂嘴，看見導師不要求全班替自己恢復面子反倒低頭笑了，對立怒氣消退。",
+        "R3:teacher:2-1": "導師坐下喝水一分鐘並承認需處理自己的脾氣，成功平復當下怒氣。",
+        "R3:teacher:3-1": "導師明確確認連帶責罵已撤回、不要求學生收回抗議，使課堂順利接回教學。",
+        "R4:student_a:3-1": "學生思考後提出具體可行的回班方案，並在下課主動確認自身說話方式是否沒禮貌，提升溝通能力。",
+        "R4:teacher:3-1": "導師採納學生合理提議而不授予管理權，並於課後區分指出不公平與說話方式，維持良性溝通。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "7579af1a7d2be5c00fd6b335ae45e119d5cb48ff54a3d58db2ec61bc12133d73",
+      "checkedAt": "2026-12-04T23:05:12.822Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c921498754839ea8ca0b692a66520c96a369d9a357d2f1bcf1ac193a6bb20b02",
+        "beforeSha256": "8da7cfe1ef0cf3ffe75bfe60e81f49fa612fa14067c4ebe4f213b9dca889b63e",
+        "beforeEvidenceSha256": "c28fbb8ec2ed280ea76f141c524ae237765c56f7295a3d0da46e26632d168efa",
+        "afterSha256": "7579af1a7d2be5c00fd6b335ae45e119d5cb48ff54a3d58db2ec61bc12133d73",
+        "evidenceStateSha256": "a8752bbd6304cd84e729afc6a0c5b5c59132afb479f11bc691dd31f59b649629"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "7579af1a7d2be5c00fd6b335ae45e119d5cb48ff54a3d58db2ec61bc12133d73",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0802",
+  "seedId": "S1236",
+  "codes": [
+    "1-1",
+    "7-4",
+    "10-3",
+    "11-4"
+  ],
+  "batch": "G0793-G0816",
+  "sourcePath": "content/events-v1/G/G0793-G0816/G0802.md",
+  "planningSourcePath": "content/events-v1/G/G0793-G0816/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3c2dc13e39846f3221e871677fd5750937c1d65bd605e946f4c04cf53470a79b",
+      "checkedAt": "2026-11-27T14:29:11.759Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向校方提出限期私借申請，按同意條件取還。",
+            "action": "導師已提出需物主及校方允許的限期借用申請，未取得物件或核准。",
+            "tradeoff": "多一筆保管責任"
+          },
+          {
+            "id": 2,
+            "text": "這節不投影，改用備好的紙本。",
+            "action": "導師已採用本人可用的原紙本教學方案，未借私物或更改公物處理。",
+            "tradeoff": "原備課版面要重整"
+          },
+          {
+            "id": 3,
+            "text": "請管理員依職權評估現有校用相容線，不新增購買。",
+            "action": "導師已提出既有校用相容備品查詢，未取用、核准或完成設備接續。",
+            "tradeoff": "可能沒有合適的"
+          },
+          {
+            "id": 4,
+            "text": "向原課務申請可用的替代教室，原課先照現有安排。",
+            "action": "導師已提出有限替代教室申請，未取得場地或變更當下動線。",
+            "tradeoff": "可能換不成，也有移動成本"
+          },
+          {
+            "id": 5,
+            "text": "只使用現有核可小螢幕作個別指看，不全班投影。",
+            "action": "導師已在原授課及安全照看範圍採有限個別看圖方式，不新增借物。",
+            "tradeoff": "大家要輪流看"
+          },
+          {
+            "id": 6,
+            "text": "請承辦說明正式補件的規格及程序，先不買相容品。",
+            "action": "導師已向原權責提出有限補件程序確認，不承諾採購或結案。",
+            "tradeoff": "恢復速度慢"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我怕又把人家家裡變備品倉，這次明確謝絕這條私人線，自己把原簡報的關鍵圖重畫在黑板上。",
+          "action": "導師已婉拒本人本次私借並在原課內製作有限板繪替代，不宣稱私線不可用或公物已補。",
+          "tradeoff": "自己多做，圖也可能沒投影清楚"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 771758099
+        },
+        "selectedIds": [
+          1,
+          6,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 2,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "f777b6662bf3fba1633ff2d351d6fe9dfd0db62058e2d64816daa572ac9371ff"
+      },
+      "consequenceDirections": {
+        "A": "可避免私購亂替，查詢不等於補件已完成。",
+        "B": "可不依私人支援，不免原遺失責任。",
+        "C": "教師拒用特定私人支援並承擔現場改畫，與普通紙本不同在新教學產物，必要原件追查照常。",
+        "D": "能救急，但申請不等於已借到。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批已定位措辭與主詞定向語意複核，非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a172f5e3c8c5e7bf3978a3738083171e5bcd647173f9ab81073faafdb6bc262f",
+      "checkedAt": "2026-12-01T12:38:17.445Z",
+      "resultCausality": {
+        "R1": "正式補件規格與申請窗口已確認，原遺失調查持續，未採購或私借。 教師實際承接本班借物追蹤責任，設備申請尚未核准。",
+        "R2": "教師以既有紙本完成課程；管理員暫停本次私借提議，公物查核未結案。 教師完成替代教學後仍列管本班遺失借用物責任，未免除原查核。",
+        "R3": "教師婉拒私借並完成有限板繪授課；管理員不提供本次私人線材，正式補件仍待辦。 教師在婉拒私人設備後主動記錄班級公物善後責任，不以私借代替。",
+        "R4": "教師提出私借可行性查詢；物主提出可供審核期限，尚未借出、核准或補足公物。 教師已整理本人可能承擔的私借保管及返還義務，但申請尚未核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:1-1": "管理員重新核對登記簿並持續追查原件，公物保管責任感增加。",
+        "R2:staff_a:11-4": "管理員收回本次無償提供家用備品的具體安排。",
+        "R3:staff_a:11-4": "管理員本次私有線材無償提供計畫被婉拒。",
+        "R3:staff_a:1-1": "管理員確認原遺失責任沒有以私借帶過，持續追查公物。",
+        "R4:staff_a:10-3": "管理員實際協商可行借期與使用條件。",
+        "R4:staff_a:11-4": "管理員明確確認本次願在合法核准後提供私人備品。",
+        "R1:teacher:1-1": "教師主動把原公物借用後續列入本人追蹤責任，責任感增加。",
+        "R2:teacher:1-1": "教師沒有因已用紙本上課而放掉本班借物善後，對應負責任感增加。",
+        "R3:teacher:1-1": "教師主動保存本班公物遺失的責任追蹤，對本人善後義務的責任感提高。",
+        "R4:teacher:1-1": "教師主動盤點自己在合法私借情況下須履行的保管責任，責任感提高。",
+        "R1:staff_a:10-3": "管理員同意教師先確認正式補件規格，暫不催其接受私有備品，對教師另案的協商彈性增加；非對學生或其他行政人員的關係。",
+        "R2:staff_a:10-3": "管理員接受教師這節用紙本、不借私線的處理，撤回要求歸還日期而持續查原件，對教師調整方案的彈性增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B34 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2b21dfb7e4a19abef3ee854637765c2de2895d40a6f39482b96178df9093d5eb",
+      "checkedAt": "2026-12-04T22:54:37.385Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c7818f0a5cd22ea6296ebed13f46df42644b5c3e38b88c9a71b0b513f24f16c6",
+        "beforeSha256": "94dd09a30d0bd47f20c4144e7ebeb6589c86184f117cb1c1dc254f6f00420786",
+        "beforeEvidenceSha256": "6adea2cff924fcf38db87be5826a6dbeafc32a45f796ac7ba667856de3296167",
+        "afterSha256": "2b21dfb7e4a19abef3ee854637765c2de2895d40a6f39482b96178df9093d5eb",
+        "evidenceStateSha256": "8701cc74544d06a0895a4fc0ca5873d331647209a700dd3f80723039692687eb"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2b21dfb7e4a19abef3ee854637765c2de2895d40a6f39482b96178df9093d5eb",
+    "seedAssignmentVersion": 1
+  }
+}

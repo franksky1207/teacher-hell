@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1380",
+  "seedId": "S2014",
+  "codes": [
+    "1-3",
+    "3-1",
+    "7-3",
+    "11-2"
+  ],
+  "batch": "G1369-G1392",
+  "sourcePath": "content/events-v1/G/G1369-G1392/G1380.md",
+  "planningSourcePath": "content/events-v1/G/G1369-G1392/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "b5d4ba590e8a62b1c8a1078fc85ce5126b167f275cae0d09f575bec0e89f0d60",
+      "checkedAt": "2026-11-28T00:57:41.604Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "現在安全可走就折返，核對後當面補款。",
+            "action": "在路況安全下返回原攤核對並補付本人差額，不要求對方感謝。",
+            "tradeoff": "多走路提重物、可能淋濕。"
+          },
+          {
+            "id": 2,
+            "text": "先循收據聯絡，問有沒有本人可核實的合法轉帳方式。",
+            "action": "聯絡原攤確認差額及收款身分後再依同意方式補付，不先付不明帳號。",
+            "tradeoff": "花核對時間且未必回覆。"
+          },
+          {
+            "id": 3,
+            "text": "我請主辦協助聯絡攤商，不把錢直接丟給不明代收。",
+            "action": "查詢正式主辦窗口協助聯繫，須核實授權才付款，無法成立另循合法方式。",
+            "tradeoff": "增加聯絡與等待。"
+          },
+          {
+            "id": 4,
+            "text": "我先把需冷藏的帶回，再在安全可行時折返補付。",
+            "action": "依食品保存需要先回家安置，再確認攤位仍營業與安全往返，補款不放棄。",
+            "tradeoff": "多一趟行程，也可能趕不上收攤。"
+          },
+          {
+            "id": 5,
+            "text": "先聯絡說明，約他同意的下次合法交付款，不自說明天就有攤。",
+            "action": "向原攤提出延期補付請求，待對方同意時地，不假定隔日營業。",
+            "tradeoff": "延後掛念且需再安排時間。"
+          },
+          {
+            "id": 6,
+            "text": "如果正式代收點確認可用，我詢問能否走有憑證的代付。",
+            "action": "透過核實的主辦或攤商授權管道詢問有憑據代付，未獲准不交錢給第三人。",
+            "tradeoff": "需確認規範與可能費用，未必有服務。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我懶得提著繞，願意花自己的交通費，先叫合法車載我回攤位。",
+          "action": "因想減輕手重仍立刻補款，提出自費合法交通到原攤，確認安全上下車與可停靠才搭，差額照實核對付清。",
+          "tradeoff": "交通費可能比想像高，也可能叫不到車。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 438494296
+        },
+        "selectedIds": [
+          6,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 2,
+          "D": 1
+        },
+        "optionsDigest": "d3288461869367a43c771c929a6fc0b775f4570792ca5148669ac4452ccb4321"
+      },
+      "consequenceDirections": {
+        "A": "可發展便利代付不等於把錢放下就完成的責任。",
+        "B": "可發展手頭寬裕用花錢解決自己的懶，與單純步行折返不同的私人取捨。",
+        "C": "可承接省折返與收款安全的取捨。",
+        "D": "可發展即時結清的安心與體力代價。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "1271bf79ad9077092989b40f7e4e1dd20806ecfe17b797c3c7b12d012a582a09",
+      "checkedAt": "2026-12-02T23:07:06.976Z",
+      "resultCausality": {
+        "R1": "導師致電核實市集主辦是否有有憑證代付管道，主辦回覆無此服務；導師未將款項交給任何未授權第三人，差額兩百元尚未補付，須另行處理。",
+        "R2": "導師自費搭乘合法計程車返回原攤，與攤商核對收據後當面補清兩百元差額；導師額外支出交通費用，減輕體力負擔並完成補款。",
+        "R3": "導師致電原攤商說明少收兩百元並詢問本人可核實之轉帳方式；攤商表示需等家人協助確認帳號後再回覆，款項尚未補付。",
+        "R4": "導師在安全路況下步行折返原攤，核對收據後當面補付兩百元並婉拒回禮；差額當場結清，導師承擔提重物步行與淋濕之體力消耗。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "導師清楚向主辦詢問代收規範與憑證可行性，確認邊界後果斷作罷，溝通核對能力提升。",
+        "R1:teacher:11-2": "站騎樓撥打電話詢問與思考後續處理方式，消耗部分下班晚間時間餘裕。",
+        "R2:teacher:7-3": "除了補付原差額外，為省去提重物步行而額外自費搭計程車，生活資源支出增加。",
+        "R2:teacher:1-3": "體諒年邁攤商收攤對帳若少兩百元會懊惱，願意自費搭車即時補還。",
+        "R2:teacher:11-2": "搭車折返攤位核對再回家，仍占用部分晚間時間餘裕。",
+        "R3:teacher:3-1": "導師在電話中清楚說明品項、差額與核實身分需求，有效與長輩溝通。",
+        "R3:teacher:1-3": "主動致電告知少收並體諒長輩收攤忙碌、願意等其家人協助確認帳號。",
+        "R3:teacher:11-2": "通話等待與後續仍須留意對方回電補匯，佔用晚間時間餘裕。",
+        "R4:teacher:1-3": "不辭提重物淋細雨步行兩條街折返，並婉拒攤商額外贈菜，展現體諒長輩辛勞的同理心。",
+        "R4:teacher:11-2": "來回多走兩條街耗費較多下班晚間時間與體力餘裕。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "b55-58-depth-independent-reviewer"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "327a702a2c3e390528aa2d9871504e5307341c3ab9a2b08d7cdb02046db439bc",
+      "checkedAt": "2026-12-04T16:20:13.213Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f8ef47834554ed2192408e71d10184f6d5c62919fbb7151450450225d8b1f7ae",
+        "beforeSha256": "c30505d4ef09648844c5b2b2f92fed36e5bab2808ac993f7cf9aefa7806b25f2",
+        "beforeEvidenceSha256": "3bc97c7861c60080d7a65d33d87289f4d32a58762f1c89f770e27b405ebf8ecb",
+        "afterSha256": "327a702a2c3e390528aa2d9871504e5307341c3ab9a2b08d7cdb02046db439bc",
+        "evidenceStateSha256": "fb4cb7141a802c64cd89b58b340422e78dfac286fb2e3f52f359bbf035bf0d15"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "327a702a2c3e390528aa2d9871504e5307341c3ab9a2b08d7cdb02046db439bc",
+    "seedAssignmentVersion": 1
+  }
+}

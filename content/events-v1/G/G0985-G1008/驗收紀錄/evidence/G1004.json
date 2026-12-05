@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1004",
+  "seedId": "S1550",
+  "codes": [
+    "1-1",
+    "6-2",
+    "7-1",
+    "10-4"
+  ],
+  "batch": "G0985-G1008",
+  "sourcePath": "content/events-v1/G/G0985-G1008/G1004.md",
+  "planningSourcePath": "content/events-v1/G/G0985-G1008/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "dd83a0894940e96f033f0f7e70bc9cb8ebac5aa55424e04e69d261275cf406f3",
+      "checkedAt": "2026-11-27T16:20:58.421Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "另聽孩子說想看什麼，再決定要不要提供教學意見。",
+            "action": "邀學生自願談見習目的，不把談話當送件條件。",
+            "tradeoff": "有本人聲音，需另排時間。"
+          },
+          {
+            "id": 2,
+            "text": "只就已核實的學習目標提供有限意見。",
+            "action": "依可核實資料提供教學意見，不保證場所安全或核准。",
+            "tradeoff": "幫助說明，可能被誤當全面背書。"
+          },
+          {
+            "id": 3,
+            "text": "不加寫個別推薦，讓權責者直接審申請。",
+            "action": "婉拒非必要推薦，維持合法資訊及送辦協助。",
+            "tradeoff": "保住時間，家長可能失望。"
+          },
+          {
+            "id": 4,
+            "text": "邀家長把兩千字換成孩子自選的觀察問題。",
+            "action": "建議家庭自願簡化非必要心得要求，不替校方免除正式要求。",
+            "tradeoff": "減少加碼，家長可能認為不夠認真。"
+          },
+          {
+            "id": 5,
+            "text": "問學校是否有既有職場探索資源可比較。",
+            "action": "查詢現有生涯探索資訊，未替學生報名或取得參訪。",
+            "tradeoff": "多一個參照，可能不合興趣。"
+          },
+          {
+            "id": 6,
+            "text": "提出把私人邀請轉成未來自願課堂職涯分享。",
+            "action": "向權責者提出邀業者分享的建議，未取得業者、校方或學生同意。",
+            "tradeoff": "擴大接觸，需程序且未必成。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我對那個設計桌也好奇，自己先找公開資訊弄懂，再跟孩子聊。",
+          "action": "以本人私人時間閱讀工作室合法公開資訊，另提出成人可提供的職涯討論邀請，不冒充現勘。",
+          "tradeoff": "滿足好奇，耗私人時間且可能看不懂。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4274639457
+        },
+        "selectedIds": [
+          4,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 4,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "74cbbfe88f8707dfcd94ae92307eb00a6de1fce20a2ff7b0cbebb8a42f20b5ca"
+      },
+      "consequenceDirections": {
+        "A": "業者可拒絕，家長可能不願牽線；不能據此替這次個案核准。",
+        "B": "孩子可提出自己問題或不想寫，是否核准仍依原程序。",
+        "C": "孩子可拒談，教師也可能發現資訊不足；公開資料不當安全認證。",
+        "D": "家庭可能採用或仍選原案，導師須接受不被採納。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "34d47671172441d8e6a7bf9b59177ea30e69097ced1644a99057a293d30b3403",
+      "checkedAt": "2026-12-04T23:42:22.623Z",
+      "resultCausality": {
+        "R1": "已向權責者提出分享建議並提供公開介紹，無業者同意或活動核准；個案請假另送審。",
+        "R2": "家庭自願暫撤自加字數、保留孩子三格觀察問題，未代免校方要求或核准請假。",
+        "R3": "教師閱讀公開資訊並完成自願職涯短談，清楚拒絕現勘背書；家長自行查問現場限制。",
+        "R4": "查詢並提供既有探索資訊，家庭比較後不採用；未取得名額、代報名或保證個案核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "將未確認事項逐項註明並承接可行性追問，對本人提案負責而未冒稱核准。",
+        "R1:parent_a:10-4": "限定自身可提供的公開介紹並完成資料交接，形成有限分工。",
+        "R1:parent_a:1-1": "明確分開分享邀約與此次請假，帶回申請資料繼續依法送辦。",
+        "R2:teacher:6-2": "沒有跟著成人以長篇心得證明認真的預設，提出並支持孩子自選問題。",
+        "R2:parent_a:1-1": "實際聽取孩子目的並修正自加要求，將學習規劃責任落到本人興趣。",
+        "R2:parent_a:10-4": "接受先聽一題的有限討論方式，與導師協調家庭自加要求。",
+        "R3:teacher:1-1": "承認術語與現場資訊不足，拒絕把網頁閱讀寫成安全背書。",
+        "R3:parent_a:1-1": "刪除不實的老師看過說法並承接向業者查問限制的責任。",
+        "R3:parent_a:10-4": "接受導師有限資訊範圍，重新分清各自查問與提供意見的工作。",
+        "R4:teacher:6-2": "面對現成資源仍允許家庭依實際差異不採用，未因校內方案存在便要求跟隨。",
+        "R4:parent_a:6-2": "閱讀比較後按想看設計流程的目的拒絕不合需求的方案，未因學校提供就跟從。",
+        "R4:parent_a:10-4": "明確告知差異、取回自行查問責任並讓教師免代報名，完成有限協調。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "34d47671172441d8e6a7bf9b59177ea30e69097ced1644a99057a293d30b3403",
+      "checkedAt": "2026-12-04T23:42:22.625Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "54b81846e2e276fb889c8c1694bc5e299dc90e61cdfb2120e22f33fbdee49f3c",
+        "beforeSha256": "631923c4f7924b70262641dab74934e89cf7bfc80016f98d6c67cdb81e103090",
+        "beforeEvidenceSha256": "9008d446f5b7f3d89cd4b37e23a845652c0130a0866f726e77f76cf46c3516ff",
+        "afterSha256": "3bd7ae416f33137ff0434eaa0903a4bc6f182a3c62eabdded5d82b8267696a39",
+        "evidenceStateSha256": "dc0cc7efd9ebfa27cae6fb0802f6a1c1728cc7e19e53dc01b1c0051412333eba"
+      },
+      "lastDialoguePolish": {
+        "plan": "3a489251c86e7dbb467bc11fd10c31a40f9d8690a990941895b1aa056f632744",
+        "beforeSource": "3bd7ae416f33137ff0434eaa0903a4bc6f182a3c62eabdded5d82b8267696a39",
+        "beforeEvidence": "591684462db695aa317d26a3ab00d668429428004007571010d1d04224576fa5",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "家長對無字數如何確認認真的疑問不等同反對孩子選題。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "34d47671172441d8e6a7bf9b59177ea30e69097ced1644a99057a293d30b3403",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1359",
+  "seedId": "S1991",
+  "codes": [
+    "1-3",
+    "2-3",
+    "3-4",
+    "12-1"
+  ],
+  "batch": "G1345-G1368",
+  "sourcePath": "content/events-v1/G/G1345-G1368/G1359.md",
+  "planningSourcePath": "content/events-v1/G/G1345-G1368/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G02",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e55f4bd9623ab40cd319fc22046254f80373544d96c1ca042300acaaf432c25d",
+      "checkedAt": "2026-11-28T00:48:25.672Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我申請一次限定純板書的合法試行，不先承諾全科都拍。",
+            "action": "向有權者與相關科任提出核可試行，範圍及可及性確認才執行。",
+            "tradeoff": "增加管理與授權協調。"
+          },
+          {
+            "id": 2,
+            "text": "先不拍，我和科任協調課內留出實際抄寫空間。",
+            "action": "額外協商合法課內板書收尾節奏，不占休息或減必要內容。",
+            "tradeoff": "增加跨科工作，科任未必同意固定安排。"
+          },
+          {
+            "id": 3,
+            "text": "我請願意的同學自願分享本人筆記，教師不把支援全壓學生。",
+            "action": "徵詢合法授權的有限自願筆記交流，必要支持另由成人維持。",
+            "tradeoff": "內容不一定完整，需管理與尊重拒絕。"
+          },
+          {
+            "id": 4,
+            "text": "先讓科任評估能否提供已授權的重點檔，不由學生拍。",
+            "action": "詢問科任可合法提供既有內容的可能，不假定已有檔案或同意。",
+            "tradeoff": "多聯絡且可能無檔可供。"
+          },
+          {
+            "id": 5,
+            "text": "我幫你詢問學校安全儲存規範，先不改班規。",
+            "action": "額外向資訊窗口查核既有平台權限與保存方式，不上傳真資料測試。",
+            "tradeoff": "花查詢時間，短期仍無固定拍攝。"
+          },
+          {
+            "id": 6,
+            "text": "我先聽全班是哪些地方抄不完，再決定要申請哪種調整。",
+            "action": "於合法班務蒐集自願一般學習困難，不要求揭病況或比較抄寫快慢。",
+            "tradeoff": "增加整理，學生可能覺得一直在問。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想讓你累到還自願包全班；若試行核准，我願自己接一週拍攝整理。",
+          "action": "因心疼而提出在核准、授權與本人能力範圍內，導師額外承接一週有限合法板書存檔，未核可不拍，不取代其他必要支持。",
+          "tradeoff": "增加碎片工作，可能反悔覺得很累；全科不一定能覆蓋。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1119782362
+        },
+        "selectedIds": [
+          4,
+          5,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 4,
+          "C": 5,
+          "D": "emotional"
+        },
+        "optionsDigest": "d259b938efe8dcaa219bd5c2688ee10e140085a424cca0c34b43de4cc9b6db0f"
+      },
+      "consequenceDirections": {
+        "A": "可承接技術解法未被採用的失望。",
+        "B": "可承接拍照便利改為成人教材提供的資源限制。",
+        "C": "可發展熟手對資安實際限制與等待的理解。",
+        "D": "可發展學生對教師保護其時間的感受，及便利由誰實際負擔的取捨。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c0f3ed300ca5ea02a2dff2cde656e75d11adf5e515067b87323c8872ade0fea6",
+      "checkedAt": "2026-12-02T14:59:08.714Z",
+      "resultCausality": {
+        "R1": "一位科任同意預留課內抄寫時間、另一位因進度限制未固定承諾；班規維持禁拍，學生對技術方案未獲採用感失望。",
+        "R2": "僅部分科目取得科任既有授權重點檔，手寫推導科目仍無電子檔；不由學生拍攝板書。",
+        "R3": "資訊組說明公用平板權限與雲端存儲審核規範，短期內無法開通；班規未改，學生理解資安限制後暫候程序。",
+        "R4": "導師提出核准後代接一週板書整理之申請，尚未核可前不拍攝；學生卸下代辦壓力但對教師額外負擔感到過意不去。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "導師體諒學生抄寫與熬夜疲勞處境，主動跨科商量課內預留抄寫空間。",
+        "R1:teacher:2-3": "導師趁課間逐一協調科任調整收尾節奏，增加自身奔走與心力疲勞。",
+        "R1:student_a:2-3": "拍攝方案未獲採用且部分科目仍照原進度進行，學生繼續手抄筆記的疲勞感上升。",
+        "R1:student_a:12-1": "學生見導師已實際出面協調課堂節奏，暫時按捺不再繼續要求修改禁拍班規。",
+        "R2:teacher:1-3": "導師顧及學生來不及抄完的焦急，逐科詢問既有授權重點檔的可用性。",
+        "R2:teacher:2-3": "導師多方聯繫科任詢問電子講義檔，消耗課間休息而使疲勞略增。",
+        "R2:student_a:3-4": "學生調整作法改以部分科目既有電子重點檔輔助學習，適應非拍攝替代方案。",
+        "R2:student_a:12-1": "學生接受改由科任評估提供檔案的方向，暫緩推動單人拍黑板班規變更。",
+        "R3:teacher:2-3": "導師帶著學生疑問前往資訊組查核權限與資安規範，消耗課間精神使疲勞增加。",
+        "R3:teacher:3-4": "導師透過向資訊承辦確認細節，更掌握校內公用平板與雲端權限的實務運作規則。",
+        "R3:student_a:3-4": "熟練數位的學生理解權限與版權圖表審核限制後，學會把資安條件納入工具評估。",
+        "R3:student_a:12-1": "學生得知雲端資料夾短期內無法開通後，暫停要求立即修改班規。",
+        "R4:teacher:1-3": "導師心疼學生過勞還想包辦全班整理，提出申請核准後自行代接一週板書拍攝。",
+        "R4:teacher:2-3": "導師承擔申請與未來一週碎片整理的預期負荷，心力投入使疲勞感上升。",
+        "R4:student_a:1-3": "學生感受到導師保護自己休息時間的心意，反過來替導師下班還要分類照片感到過意不去。",
+        "R4:student_a:2-3": "學生卸下替全班代辦拍照整理的壓力並被要求好好休息，過勞負擔略微緩解。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "b57-independent-reviewer"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8e0e9c627fe9d7a8a7a7ecba8d8ad1158075e6b44e7d6f569eb44e481265dce8",
+      "checkedAt": "2026-12-04T22:35:01.989Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3cfca02e03962be57e2eb6a892002148a2b88a486514246b73da824cf472e517",
+        "beforeSha256": "14eb392db4da1b168267437e9b22b6e4f6bf4e2c4b0ec612c24f9689564316d2",
+        "beforeEvidenceSha256": "786b477c0701e20eb3d88818bc143e89a93716484ff0feacee0eb7e06a97a9e3",
+        "afterSha256": "8e0e9c627fe9d7a8a7a7ecba8d8ad1158075e6b44e7d6f569eb44e481265dce8",
+        "evidenceStateSha256": "fe8f210453b92462c5da0129643641bfd4cdc60dc4305d3f75ddea0d82d09e33"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8e0e9c627fe9d7a8a7a7ecba8d8ad1158075e6b44e7d6f569eb44e481265dce8",
+    "seedAssignmentVersion": 1
+  }
+}

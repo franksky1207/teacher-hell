@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0111",
+  "seedId": "S0178",
+  "codes": [
+    "2-4",
+    "4-2",
+    "5-4",
+    "8-2"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0111.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "b177f2e5c38373d0f6587193ed9279340c5489efad87016d8996310ac3df218f",
+      "checkedAt": "2026-11-28T13:11:52.242Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "下次在自己的課內，訂好什麼時候收束。",
+            "action": "導師已在下次本科課內設清楚收束點。",
+            "tradeoff": "守時但內容要刪。"
+          },
+          {
+            "id": 2,
+            "text": "保留最有效的練習，縮短自由討論。",
+            "action": "導師已保留最有效的一段練習，縮短開放討論。",
+            "tradeoff": "較聚焦但趣味可能減少。"
+          },
+          {
+            "id": 3,
+            "text": "問學生願不願意，分出哪段學到了、哪段只是好玩。",
+            "action": "導師已請學生自願辨認學到與純好玩的片段。",
+            "tradeoff": "聲音真實但需要課內時間。"
+          },
+          {
+            "id": 4,
+            "text": "用一小題新情境的練習，看看辯題裡學的能不能用。",
+            "action": "導師已用一題短遷移練習檢查辯題是否有用。",
+            "tradeoff": "有證據但增加作答。"
+          },
+          {
+            "id": 5,
+            "text": "沒談完的改自願書面延伸，不占下課。",
+            "action": "導師已把未完討論移至自願書面延伸，不占下課。",
+            "tradeoff": "留熱情但教師多讀。"
+          },
+          {
+            "id": 6,
+            "text": "問學生願不願意課內提醒時間，該停仍由你負責。",
+            "action": "導師已請學生自願擔任課內時間提醒，責任仍在教師。",
+            "tradeoff": "有共同提示但不能轉嫁。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "忍住受傷後想全砍活動的衝動，先刪你自己的長收尾。",
+          "action": "導師已收起受傷後想把活動全砍掉的衝動，先刪自己的長收尾。",
+          "tradeoff": "保留趣味但放下面子。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1353693065
+        },
+        "selectedIds": [
+          6,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 3,
+          "D": 6
+        },
+        "optionsDigest": "4f6031f5b908a0c11603cea29c893aa9a65a06f2298caf58d936d43292c22754"
+      },
+      "consequenceDirections": {
+        "A": "學生可預期休息；教師須取捨。",
+        "B": "學生可能感到被回應且守住準時下課；仍要看教學效果。",
+        "C": "可修教法；不能逼批評者代表全班。",
+        "D": "他可拒絕；鐘響仍由成人停。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.794Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "4dc69327505abebef357049088e45f5891712a5d1e26a8a404af60c9208bdb99",
+      "checkedAt": "2026-11-29T11:04:55.344Z",
+      "resultCausality": {
+        "R1": "下一次本科按新收束點準時結束，學生按時休息，部分內容未講。",
+        "R2": "導師保留辯題、刪除原拖堂的長收尾，學生按時離開並提出具體感受。",
+        "R3": "自願學生分別提供教學回饋，導師記錄不同觀點並準時收束，後續調整待定。",
+        "R4": "學生自願一次性提醒，導師依提醒準時收束並保留教師守時責任。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-4": "學生實際看見導師修正拖堂習慣，對導師的當次不滿稍降。",
+        "R2:student_a:5-4": "學生對導師占用下課時間的反感因實際調整而下降。",
+        "R3:student_a:8-2": "學生看見教師實際聽取並區分具體教學批評，對導師專業回應的疑慮稍降。",
+        "R4:student_a:5-4": "學生親見導師按自願提醒停止拖堂，對教師不滿下降。",
+        "R1:teacher:2-4": "為了照既定計畫準時收束，忍痛少講了一段自己喜歡的內容，教學興致略受割愛。",
+        "R1:student_a:8-2": "看見老師真的準時停下且承諾課內有空可補例，不再回頭要求解釋為何拖堂，對教學安排的質疑下降。",
+        "R2:teacher:4-2": "未因受傷衝動砍掉活動，而是建立明確流程表與課內收束時間，讓學生安心如廁與準時下課，提升課堂可預期性。",
+        "R2:student_a:4-2": "看見流程表保留辯題且取消拖堂長收尾，不再有想上廁所卻不好意思走的壓力，安心追上同學。",
+        "R3:teacher:4-2": "開放學生安全表達正反教學意見且不強迫選邊，並準時下課，維持安全的課堂回饋空間。",
+        "R3:student_a:5-4": "自己的想法被寫上黑板保留且準時收束，走時表示「終於能講我自己的想法」，對老師的不滿下降。",
+        "R4:teacher:4-2": "明確說明守時責任仍在老師、不把盯鐘變成學生義務，並依約準時收束，建立可信賴的課堂界線。",
+        "R4:student_a:8-2": "看到老師願意配合時間手勢提醒並照時下課，降低對老師能否守時的質疑。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "cff1ae895b354246eb219952c0108809b1872e85bef4fbc68847345e6113447e",
+      "checkedAt": "2026-12-04T16:19:26.329Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a7b111fcb2748e6403694c3949064c0135c29b5042d37136e5e90f56e7cce1d1",
+        "beforeSha256": "60e47c8ec08d5f3e6ded458bb87cbc946f2a169929b2dfd3ebbd416692190e05",
+        "beforeEvidenceSha256": "94358331fd871697c08f31eacd49690277617a7f50d7988b6f85b2748d6c5a4b",
+        "afterSha256": "cff1ae895b354246eb219952c0108809b1872e85bef4fbc68847345e6113447e",
+        "evidenceStateSha256": "ee00a6811453e8c7fbbabfa80849dcf27fa48f3830fb64815e87311ee1b25c35"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "cff1ae895b354246eb219952c0108809b1872e85bef4fbc68847345e6113447e",
+    "seedAssignmentVersion": 1
+  }
+}

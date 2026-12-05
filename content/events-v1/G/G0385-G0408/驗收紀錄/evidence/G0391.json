@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0391",
+  "seedId": "S0557",
+  "codes": [
+    "1-2",
+    "7-3",
+    "10-4",
+    "12-1"
+  ],
+  "batch": "G0385-G0408",
+  "sourcePath": "content/events-v1/G/G0385-G0408/G0391.md",
+  "planningSourcePath": "content/events-v1/G/G0385-G0408/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0d1e0e8891cdeaece7d59f3b62e04367fe61a6b338813f3e131b0f3aa30c0814",
+      "checkedAt": "2026-11-28T13:27:35.435Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先把整盒還給家長，今天用教室原有的筆。",
+            "action": "導師已先把整盒還給家長，今天用教室原有的筆。",
+            "tradeoff": "先完成課程，學生想試的效果暫時做不到"
+          },
+          {
+            "id": 2,
+            "text": "請家長挑一支適合的筆，示範用途後再讓有需要的學生輪用。",
+            "action": "導師已請家長挑一支適合的筆，示範用途後再讓有需要的學生輪用。",
+            "tradeoff": "借用範圍清楚，能試的人次較少"
+          },
+          {
+            "id": 3,
+            "text": "先問各組要畫哪一段，再請家長決定願意借哪幾支。",
+            "action": "導師已先問各組要畫哪一段，再請家長決定願意借哪幾支。",
+            "tradeoff": "讓需求決定借用，但要花時間逐組說明"
+          },
+          {
+            "id": 4,
+            "text": "把想試的效果記下來，改問學校有沒有可借的同類工具。",
+            "action": "導師已把想試的效果記下來，改問學校有沒有可借的同類工具。",
+            "tradeoff": "不再動用私人收藏，但未必能立刻借到"
+          },
+          {
+            "id": 5,
+            "text": "詢問家長是否願意留下經他確認的兩支筆，若同意再由我保管、課內借還。",
+            "action": "導師已向家長徵詢是否願意留下經確認的兩支畫筆供課內保管借還，待家長明確同意數量與使用範圍後再行辦理。",
+            "tradeoff": "減少遺失機會，借還工作落在我身上"
+          },
+          {
+            "id": 6,
+            "text": "請各組先畫一小塊試色，再決定要不要申請借筆。",
+            "action": "導師已請各組先畫一小塊試色，再決定要不要申請借筆。",
+            "tradeoff": "先辨認問題是否真在筆，會多耗一點材料"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也很想知道差在哪，另外買一支自己用的筆來試。",
+          "action": "導師已以私人預算購買一支自用畫筆，向家長問一般選購建議，不借走收藏、不列為學生必備用品。",
+          "tradeoff": "自己付錢，也可能發現不是換筆就能畫好"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3874909332
+        },
+        "selectedIds": [
+          6,
+          4,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 2,
+          "D": 6
+        },
+        "optionsDigest": "b51d8b70b55c56c78237aaf87440ed717e1063c010132df9788e50ce890d66fc"
+      },
+      "consequenceDirections": {
+        "A": "教師的私人試畫成為後續請教家長的話題，不增加家長借物義務。",
+        "B": "改問學校有沒有同類工具可避免動用私人收藏，但未必立刻借到。",
+        "C": "輪用時看得出哪些步驟真的需要這支筆，也會出現等待。",
+        "D": "試色可能發現顏料或手法才是原因，借筆需求因此改變。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:27:35.430Z",
+          "reason": "B4定向修正：修正ord5在開場僅家長先抽回兩支、尚未確認願留兩支時寫成「已留下家長同意的兩支」，改為先徵詢家長意願與數量範圍，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先把整盒還給家長，今天用教室原有的筆。",
+                "action": "導師已先把整盒還給家長，今天用教室原有的筆。",
+                "tradeoff": "先完成課程，學生想試的效果暫時做不到"
+              },
+              {
+                "id": 2,
+                "text": "請家長挑一支適合的筆，示範用途後再讓有需要的學生輪用。",
+                "action": "導師已請家長挑一支適合的筆，示範用途後再讓有需要的學生輪用。",
+                "tradeoff": "借用範圍清楚，能試的人次較少"
+              },
+              {
+                "id": 3,
+                "text": "先問各組要畫哪一段，再請家長決定願意借哪幾支。",
+                "action": "導師已先問各組要畫哪一段，再請家長決定願意借哪幾支。",
+                "tradeoff": "讓需求決定借用，但要花時間逐組說明"
+              },
+              {
+                "id": 4,
+                "text": "把想試的效果記下來，改問學校有沒有可借的同類工具。",
+                "action": "導師已把想試的效果記下來，改問學校有沒有可借的同類工具。",
+                "tradeoff": "不再動用私人收藏，但未必能立刻借到"
+              },
+              {
+                "id": 5,
+                "text": "只留下家長同意的兩支，由我保管、課內借還。",
+                "action": "導師已只留下家長同意的兩支，由我保管、課內借還。",
+                "tradeoff": "減少遺失機會，借還工作落在我身上"
+              },
+              {
+                "id": 6,
+                "text": "請各組先畫一小塊試色，再決定要不要申請借筆。",
+                "action": "導師已請各組先畫一小塊試色，再決定要不要申請借筆。",
+                "tradeoff": "先辨認問題是否真在筆，會多耗一點材料"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我也很想知道差在哪，另外買一支自己用的筆來試。",
+              "action": "導師已以私人預算購買一支自用畫筆，向家長問一般選購建議，不借走收藏、不列為學生必備用品。",
+              "tradeoff": "自己付錢，也可能發現不是換筆就能畫好"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 280246123
+            },
+            "selectedIds": [
+              2,
+              6,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": 2,
+              "B": 5,
+              "C": "emotional",
+              "D": 6
+            },
+            "optionsDigest": "46fad7fd6d644608809c2b587a541f30f16e2262d8e50215ed1c98c883a30078"
+          },
+          "previousConsequenceDirections": {
+            "A": "輪用時看得出哪些步驟真的需要這支筆，也會出現等待。",
+            "B": "使用紀錄會顯出熱門工具與保管負擔，無法每組一直留著。",
+            "C": "教師的私人試畫成為後續請教家長的話題，不增加家長借物義務",
+            "D": "試色可能發現顏料或手法才是原因，借筆需求因此改變。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "9ec4f661f9bd4679bed42a62deebb223ac5100743b45df48ad902edb7d443d11",
+      "checkedAt": "2026-11-30T09:39:58.650Z",
+      "resultCausality": {
+        "R1": "導師自費購置私人畫筆，家長私筆不被擅自借用且學生無額外購物義務。",
+        "R2": "校內借用尚待核實，家長保留不宜混用的私有畫筆，課程使用既有材料。",
+        "R3": "家長自願示範並限借一支畫筆，原借用範圍與清洗歸還程序得到遵守。",
+        "R4": "各組完成合規試色，家長保留私筆，後續借用尚未成立。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-1": "家長明確說明畫筆清洗與借用須依材質規則，程序要求增加",
+        "R1:guardian_a:10-4": "家長實際協助教師核對合適顏料與清洗方法，協作提升",
+        "R1:teacher:7-3": "導師以自己的費用購買工具，私人資源確實減少",
+        "R2:guardian_a:12-1": "家長主動要求使用前核對材質與清洗程序",
+        "R2:teacher:1-2": "導師克制立即分發全部私筆的衝動，先核對授權",
+        "R3:guardian_a:10-4": "家長實際與導師合作完成限定示範，協作提升",
+        "R3:guardian_a:12-1": "家長清楚要求限量、清洗與歸還的具體程序",
+        "R3:teacher:1-2": "導師按承諾而非立即把全盒發下，衝動反應減少",
+        "R4:guardian_a:12-1": "家長提出依用途與借還條件先確認的程序要求",
+        "R4:teacher:1-2": "導師停止直接分配整盒畫筆的衝動，改依實際用途詢問",
+        "R2:guardian_a:10-4": "家長在試問校內借材時與教師一起辨識適用限制、說明筆材使用條件，協調合作度增加",
+        "R4:guardian_a:10-4": "家長實際與導師依各組試色結果協調未來可能有限借筆條件，合作意願提高"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B17一次完整獨立語意驗收及30R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0646eacbc2092bcf4ed53f1d2cf4e225efeeffb89c55bd348d53ec425ea2479d",
+      "checkedAt": "2026-12-04T16:19:37.612Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a6bb77733d266e8e90f2b2457572c64918622f897729068f5702a3f2ddaa8cbc",
+        "beforeSha256": "08d87b5e2250a8e9629f630a38628d83222eaaa79fe83b7112c35d178a2a5514",
+        "beforeEvidenceSha256": "ee6be20a597e8e38a51a4a84b9de88598bfcd30eb9ad7e608fd791012dc8cf2b",
+        "afterSha256": "0646eacbc2092bcf4ed53f1d2cf4e225efeeffb89c55bd348d53ec425ea2479d",
+        "evidenceStateSha256": "ec6db1e900fdf9da49cc6e559ac7048ed2095a729779f2d6bf15c8c5d2154eda"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0646eacbc2092bcf4ed53f1d2cf4e225efeeffb89c55bd348d53ec425ea2479d",
+    "seedAssignmentVersion": 1
+  }
+}

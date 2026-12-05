@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1132",
+  "seedId": "S1739",
+  "codes": [
+    "5-4",
+    "6-2",
+    "7-2",
+    "10-2"
+  ],
+  "batch": "G1129-G1152",
+  "sourcePath": "content/events-v1/G/G1129-G1152/G1132.md",
+  "planningSourcePath": "content/events-v1/G/G1129-G1152/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5d8d1f48eca763662dd759d5f20b8243ea1397b5492f43ab3140639a3d3e300b",
+      "checkedAt": "2026-11-27T17:35:17.184Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "詢問出納能否提供本戶可知的下一次更新時間。",
+            "action": "額外協調有界限進度回覆時點，不承諾退款或越權調序。",
+            "tradeoff": "要追蹤，可能無日期。"
+          },
+          {
+            "id": 2,
+            "text": "提供正式退費詢問窗口讓家長自選聯繫。",
+            "action": "給已知合法入口，不代申訴或外傳他戶資訊。",
+            "tradeoff": "可能被認為推卸。"
+          },
+          {
+            "id": 3,
+            "text": "協助整理一份只含本戶問題的書面詢問草稿。",
+            "action": "額外起草真實詢問內容，是否送出由家長自決。",
+            "tradeoff": "花備課，可能不用。"
+          },
+          {
+            "id": 4,
+            "text": "詢問現有急難支持資訊，供家長私下選看。",
+            "action": "查詢並提供既有合法支持入口，不以收入證明換退費或取得補助。",
+            "tradeoff": "可能不適用且冒犯。"
+          },
+          {
+            "id": 5,
+            "text": "不接額外每日私人催款，維持正式必要進度回覆。",
+            "action": "拒絕非必要無限頻率追催，說明實際工作回覆安排，不延誤必要通知。",
+            "tradeoff": "家長可能更不滿。"
+          },
+          {
+            "id": 6,
+            "text": "邀家長另談舊留校爭議，與退款分開。",
+            "action": "提出成人自願舊事交流，不拿退費換和解。",
+            "tradeoff": "占空堂，可能被拒。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他把兩件事串起來我很想辯，卻想直接陪他打一通正式窗口電話，讓我也聽一次回答，不再替制度說一堆漂亮話。",
+          "action": "提出經家長同意的有限共同正式電話詢問邀請，僅處理本戶可知資訊，未接通或取得結果。",
+          "tradeoff": "占工作時間，可能等線很久。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1383743594
+        },
+        "selectedIds": [
+          2,
+          6,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 2,
+          "D": 6
+        },
+        "optionsDigest": "c2d3bbedaa17f237d0929b484e41f971e7b84f4783177cdfee9faa0c4dc049d6"
+      },
+      "consequenceDirections": {
+        "A": "對方可拒或窗口無人，不能把共同詢問當保證加速。",
+        "B": "不以界線阻止合法申訴，必要送辦不慢下來。",
+        "C": "窗口資訊不等家長已得到答覆。",
+        "D": "未談成不影響本戶金錢權益。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ec0594c85b193f3d4b35b6d0d5fd0bca1261c163520db9b22ea57c1046b6fb45",
+      "checkedAt": "2026-12-02T11:34:25.176Z",
+      "resultCausality": {
+        "R1": "家長同意後已共同完成正式詢問，未獲入帳日；教師提供個別事實摘要。 教師四態：等線與摘要耗精神，共同釐清仍支撐熱忱；無日期的挫折壓情緒，退款時程仍無法掌握。",
+        "R2": "額外每日私催已婉拒，必要回覆未延誤；家長仍有追問與合法詢問自由。 教師四態：反覆讀訊息耗精神，敵意降低熱忱與情緒；教師實際守住可執行回覆邊界而掌控增加。",
+        "R3": "已提供並再核對合法窗口；家長自主嘗試聯繫但未接通，退款狀態未變。 教師四態：重查入口耗精神，遭疑推卸降低熱忱；清楚聯繫責任提高掌控，情緒未再波動。",
+        "R4": "完成有限舊事交流，未改退費順序或原規範；家長減少額外每日私催要求。 教師四態：空堂耗盡且聽見舊怨壓精神、情緒；願意再理解支持熱忱，分開議題使掌控增加。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -1,
+          -2,
+          -1,
+          2
+        ],
+        "R3": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -2,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-2": "教師拒絕照抄同事建議的通用安撫，按本人查得內容回覆，從眾傾向降低。",
+        "R1:parent_a:5-4": "家長因教師親自聽取回答並照實摘要而略減反感。",
+        "R1:parent_a:10-2": "家長轉而詢問正式通知項目，不再要求教師額外私催。",
+        "R2:teacher:6-2": "教師不跟隨同事虛應每日催件的做法，維持本人判斷。",
+        "R2:parent_a:5-4": "家長把有界限回覆感受為拒絕，反感加深。",
+        "R2:parent_a:10-2": "家長當日追加兩次進度追問，督促增加。",
+        "R3:teacher:6-2": "教師不照群體慣例用已轉辦搪塞，選擇核對本戶實際入口。",
+        "R3:parent_a:5-4": "家長仍認為教師推卸而增加反感。",
+        "R3:parent_a:10-2": "家長改為自行再次聯繫窗口，對教師的額外追催稍減。",
+        "R4:teacher:6-2": "教師不依同事避談舊事的群體做法，選擇本人直接聽取困難。",
+        "R4:parent_a:5-4": "家長因能完整說明而略減對教師反感，未完全和解。",
+        "R4:parent_a:10-2": "家長明說保留必要通知即可，不再要求每天額外催。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer Agent /root/independent_reviewer（B48，分離上下文與工作樹，未參與作者製作）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "12aa2bbd87fe96bd82df4981516c81c12b6a7d5e245e0503c91b8611bbb559a6",
+      "checkedAt": "2026-12-04T16:20:05.458Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f8cd16a08891434d00d7c6d987f4ccaf89a71cdc9f630bba4d03f394a57c5d5c",
+        "beforeSha256": "9839fa439f3a8882f4a05d11a2d30997b11d75fe10275711794f4e7c6d4e1825",
+        "beforeEvidenceSha256": "07f85da9b3ac39671912a0fc9ba270796475ce1b6f49931c2bc78563b9e641f2",
+        "afterSha256": "12aa2bbd87fe96bd82df4981516c81c12b6a7d5e245e0503c91b8611bbb559a6",
+        "evidenceStateSha256": "8d0912cdbbd228aaf02a0ffb5daa433cf3ba374b64d63b23b5fe40830bb99dd5"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "12aa2bbd87fe96bd82df4981516c81c12b6a7d5e245e0503c91b8611bbb559a6",
+    "seedAssignmentVersion": 1
+  }
+}

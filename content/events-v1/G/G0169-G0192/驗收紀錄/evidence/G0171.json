@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0171",
+  "seedId": "S0271",
+  "codes": [
+    "1-2",
+    "8-3",
+    "9-3",
+    "10-3"
+  ],
+  "batch": "G0169-G0192",
+  "sourcePath": "content/events-v1/G/G0169-G0192/G0171.md",
+  "planningSourcePath": "content/events-v1/G/G0169-G0192/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "1da10ff359240482485f3dec248889a86b3cba397547745c4ffd734c897f55f6",
+      "checkedAt": "2026-11-27T04:18:14.692Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "陪他向受影響的教師說明經過並致歉，不把道歉當成取得繼續唱的交換",
+            "action": "導師已陪他向受影響的教師說明經過並致歉，不把道歉當成取得繼續唱的交換",
+            "tradeoff": "會用掉練習時間，也可能聽到對方直接表達不滿"
+          },
+          {
+            "id": 2,
+            "text": "回班改成不出聲的節拍與手勢練習",
+            "action": "導師已回班改成不出聲的節拍與手勢練習",
+            "tradeoff": "少了實際發聲，原先的口語配合練不到"
+          },
+          {
+            "id": 3,
+            "text": "向場地承辦詢問可供發聲的地點，獲准再移動",
+            "action": "導師已向場地承辦詢問可供發聲的地點，獲准再移動",
+            "tradeoff": "可能沒有可用空間，搬動也會壓縮練習時間"
+          },
+          {
+            "id": 4,
+            "text": "在確認不影響他班的條件下，只由自願小組試一段，其餘留班做既定工作",
+            "action": "導師已在確認不影響他班的條件下，只由自願小組試一段，其餘留班做既定工作",
+            "tradeoff": "不是每個人都能練到，也要有合規成人照看"
+          },
+          {
+            "id": 5,
+            "text": "先請他與班務同學核對下次練習要問的窗口、時地與音量，不再靠轉述",
+            "action": "導師已先請他與班務同學核對下次練習要問的窗口、時地與音量，不再靠轉述",
+            "tradeoff": "今天的成果較少，也須查到實際可用資訊"
+          },
+          {
+            "id": 6,
+            "text": "今天結束這段發聲練習，將必要內容排回可使用的課內時段",
+            "action": "導師已今天結束這段發聲練習，將必要內容排回可使用的課內時段",
+            "tradeoff": "其他課程內容得騰出空間，進度可能延後"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也被那段節奏逗得很想試，請他在不出聲的版本裡當你的教練，讓你一個人先把手腳打對",
+          "action": "導師已在不影響他班與既定照看的範圍內邀領練學生自願指導本人短暫無聲節奏，未重新占用走廊發聲",
+          "tradeoff": "只練到你，學生可能覺得老師把班務時間拿去玩"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2545994357
+        },
+        "selectedIds": [
+          1,
+          6,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 6,
+          "D": 1
+        },
+        "optionsDigest": "7248076685c3c077a966a43c203f02402824a96f54ff84cd64134b4dbade3b15"
+      },
+      "consequenceDirections": {
+        "A": "班務能繼續一部分，之後仍要找合法時段確認聲音與節奏是否合得上。",
+        "B": "他能用熟悉的節奏教一個不熟練的大人，卻得接受全班的發聲成果今天沒有補回來。",
+        "C": "不再臨時尋找走廊空檔，領練學生卻可能對今天白忙一場很失落。",
+        "D": "他得面對錯信消息造成的影響，但是否另有場地仍須重新確認。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d75a9ca801800c2e430f9c804bb31291f4ce050c10fe061e5452e03e9b6ff912",
+      "checkedAt": "2026-12-02T00:24:03.129Z",
+      "resultCausality": {
+        "R1": "全班改為無聲節奏練習，發聲部分仍需合法時段另排。 補出領練學生回應發聲疑問、以手勢重新帶齊起拍；未恢復走廊發聲。",
+        "R2": "學生自願短暫指導導師無聲節奏，班級正式發聲練習未恢復。",
+        "R3": "本次發聲停止，必要內容已重排但尚未實施。",
+        "R4": "學生已向受影響教師說明並致歉，未因此取得走廊練習許可。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "導師實際調整並帶領當次班級練習",
+        "R1:student_a:9-3": "領練學生在新方式下繼續承擔班務",
+        "R1:student_a:10-3": "學生接受原練習方式需調整而配合縮小範圍",
+        "R2:teacher:9-3": "導師把有限班務時間轉作本人試節拍，班級整體練習參與稍減；口述的試節拍不是拍攝或新增錄影。",
+        "R2:student_a:9-3": "學生實際帶領一段無聲指導",
+        "R2:student_a:10-3": "學生願意暫以安全方式替代原先練習",
+        "R3:teacher:9-3": "導師負責重排班級練習時段",
+        "R3:student_a:9-3": "領練學生仍協助收整班級資料",
+        "R3:student_a:10-3": "學生接受練習方式與時段的變更",
+        "R4:teacher:9-3": "導師陪同說明並安排班務後續處理",
+        "R4:student_a:10-3": "學生願接受不能繼續原地練習的界線",
+        "R4:student_a:8-3": "學生承認只聽同學轉述便行動的錯誤，並實際寫下下次先核實場地的提醒，未查證就採信的傾向略減；8-3不是查證能力。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "e2354cfeacf73f4f74862a719817b6f2bb1863b3f86334bfca89e3905d6cd314",
+            "checkedAt": "2026-12-01T23:22:53.993Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／≤120字定向整修：實讀目標R、必要開場固定選項、同篇R差異及Stage2相依因果；修後核讀目標文字、合法增減理由與四直接狀態；保留原核准歷史與單篇例外。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R2"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "53e78bf9fc2bc434bbce35d3ce1c9721724878caa1d8c40d4a667cde1dd33e31",
+      "checkedAt": "2026-12-04T23:26:08.380Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "8a3b52f170d4298241088e774554a2db3525f3cc212fb401af3447bfc49939e8",
+        "beforeSha256": "ecfa33c01adada054afa0c999173984e9148dd3f70c83bcb94c429f652045c48",
+        "beforeEvidenceSha256": "01aaf08477317b92fd0467f294aafa15baf52315c76b6b56fbc222f810c97a01",
+        "afterSha256": "438ead51a598bb9526b2b5dc907dc551475967ab304973d612dcdc31818eceb7",
+        "evidenceStateSha256": "7bfbdbf77555f9f5e0188a11b69e7ad0bc81d60b11ae12a0fbbbb8ffc773adb6"
+      },
+      "lastDialoguePolish": {
+        "plan": "b4dc3b055b0922be5bfc0873623b622a4e375bffc21b07509bc2f02bbf25886e",
+        "beforeSource": "438ead51a598bb9526b2b5dc907dc551475967ab304973d612dcdc31818eceb7",
+        "beforeEvidence": "1ab163d0630a4d1b355361d916f72b3c3cd19e97ab93ba18fd92304461be9b1c",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "staging",
+            "why": "原稿明說同學實際發問且已有主角在場，補無數值同學出聲，原有主角回覆及每字不改。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "53e78bf9fc2bc434bbce35d3ce1c9721724878caa1d8c40d4a667cde1dd33e31",
+    "seedAssignmentVersion": 1
+  }
+}

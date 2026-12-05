@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0187",
+  "seedId": "S0297",
+  "codes": [
+    "1-2",
+    "2-2",
+    "3-3",
+    "9-4"
+  ],
+  "batch": "G0169-G0192",
+  "sourcePath": "content/events-v1/G/G0169-G0192/G0187.md",
+  "planningSourcePath": "content/events-v1/G/G0169-G0192/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G09",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "623ffa8ae5d438446450f0cc32e29f9860af5276f68c634f3e0bdb3bf28faba9",
+      "checkedAt": "2026-11-27T04:36:25.779Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "今天依校規收妥主機，讓本人確認物品與合法領回方式",
+            "action": "導師已今天依校規收妥主機，讓本人確認物品與合法領回方式",
+            "tradeoff": "這次遊戲不能繼續，學生可能覺得邀請落空"
+          },
+          {
+            "id": 2,
+            "text": "問新同學願意參加哪一種不接線且符合規定的小活動，再邀其他人加入",
+            "action": "導師已問新同學願意參加哪一種不接線且符合規定的小活動，再邀其他人加入",
+            "tradeoff": "未必有人喜歡同一種，教師不能替新生答應"
+          },
+          {
+            "id": 3,
+            "text": "若校規允許，協助學生提出另時另地的設備使用申請",
+            "action": "導師已若校規允許，協助學生提出另時另地的設備使用申請",
+            "tradeoff": "可能不獲准，也須有合適成人與場地安排"
+          },
+          {
+            "id": 4,
+            "text": "請他只說明剛才如何叫停與哪裡有危險，不要求再接一次示範",
+            "action": "導師已請他只說明剛才如何叫停與哪裡有危險，不要求再接一次示範",
+            "tradeoff": "可能覺得自己又被檢討，也會用掉一段空檔"
+          },
+          {
+            "id": 5,
+            "text": "安排兩三位自願同學帶新同學熟悉可用的校內休息空間",
+            "action": "導師已安排兩三位自願同學帶新同學熟悉可用的校內休息空間",
+            "tradeoff": "要符合當時出入規範，也得取得新生同意"
+          },
+          {
+            "id": 6,
+            "text": "讓學生先把主機用途、線路需求和保管方式畫給負責成人確認，不急著排下一場",
+            "action": "導師已讓學生先把主機用途、線路需求和保管方式畫給負責成人確認，不急著排下一場",
+            "tradeoff": "要自己整理條件，也不能把畫圖當成安全核准"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你其實也對那款遊戲好奇，請他在設備已收妥後只用嘴巴教你怎麼玩，你當場用紙筆試排一個回合",
+          "action": "導師已邀學生自願以口述和紙筆介紹遊戲規則，未重接設備、要求展示帳號或繞過校規",
+          "tradeoff": "玩法可能被你理解得很荒唐，也不等於全班獲准玩主機"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2237426866
+        },
+        "selectedIds": [
+          5,
+          3,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 3,
+          "D": 5
+        },
+        "optionsDigest": "59218d246e20b2884a8aea56f7fe62e802d08794a37f7189fbd9230ca9d1a24b"
+      },
+      "consequenceDirections": {
+        "A": "他能保留分享興趣的機會，新同學可以自由加入或不加入，卻少了實際操作的刺激。",
+        "B": "邀請不再只剩主機一條路，但氣氛可能沒有原先熱鬧。",
+        "C": "學生能學到活動成立的條件，但今天不會因送出申請就直接開機。",
+        "D": "新同學可能找到自己的去處，原想用遊戲交朋友的人則得接受不一定同行。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f45b5998be0fc1e87b51de9eaec506a7c68ca1a05b6867f522d0d2924bcb6f8b",
+      "checkedAt": "2026-12-02T00:28:57.259Z",
+      "resultCausality": {
+        "R1": "設備未重新接線，學生自願以紙筆說明遊戲規則。",
+        "R2": "新同學自行選擇合規無線材活動，主機維持收妥。",
+        "R3": "設備使用僅提出申請，未取得許可或再次接線。",
+        "R4": "自願同學陪新同學熟悉合法休息空間，設備未重新啟用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "key": "-2,1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師在安全條件下改以無設備方式互動",
+        "R1:student_a:3-3": "學生把遊戲規則實際整理成可理解的紙筆流程",
+        "R1:student_a:9-4": "學生在未核准前遵守不再接線的安全界線",
+        "R2:teacher:9-4": "導師維持設備安全並提供不接線的合法替代",
+        "R2:student_a:1-2": "學生抑制立即重啟設備的衝動",
+        "R2:student_a:9-4": "學生接受通道與設備使用的安全規則",
+        "R3:teacher:9-4": "導師核對校規與場地安全條件",
+        "R3:student_a:3-3": "學生自行規劃降低通道風險的配置",
+        "R3:student_a:9-4": "學生願依規定等待核准後再使用設備",
+        "R4:teacher:9-4": "導師先確認休息場所合規且安全",
+        "R4:student_a:1-2": "學生不再急著接線帶大家玩",
+        "R4:student_a:9-4": "學生配合安全收納設備並遵守使用規範",
+        "R1:teacher:1-2": "導師因自己對遊戲好奇而當場邀學生教本人紙筆回合，私人興趣帶動臨時嘗試，衝動略增；設備已收妥，不將好奇虛構為危險重接。",
+        "R2:teacher:3-3": "導師問新同學意願後真的安排合規紙牌活動，將替代邀請落實而非只勸學生交朋友，執行略增。",
+        "R3:teacher:3-3": "導師完成校規允許前提下的另時另地申請，落實一項必要程序，執行略增；不把已申請說成已獲准。",
+        "R4:teacher:3-3": "導師安排自願同學並依新生意願完成休息區認識，實際落實可行邀請，執行略增；不因主機未開就假稱已無後續設備問題。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "a9f076aacf57b10f58c6a1db5bfaca757d9175e204211001b279b2e2afa83aad",
+            "checkedAt": "2026-11-29T22:41:32.693Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R1",
+            "R3"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "4c0f27618455d33c007f94ebb432aab41189d3ab062f30369cfbbdbf81223728",
+      "checkedAt": "2026-12-04T16:19:29.081Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "22ff6a5f3dc60f0771172083e7b5427a7cf7725a9203b46e9ce23f9598b7270b",
+        "beforeSha256": "59e9c4a9fcbd05a89867b2beba86a7a8e6c067575abbe8caab17080a2e673215",
+        "beforeEvidenceSha256": "fccce81569197d6e708e5840dbc4b454a786165d46ccae81b5674d2bf4181052",
+        "afterSha256": "4c0f27618455d33c007f94ebb432aab41189d3ab062f30369cfbbdbf81223728",
+        "evidenceStateSha256": "7e8546dc5c762309cf4181f746ad80f11f901887f3138b103ce4bb3635ebe831"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "4c0f27618455d33c007f94ebb432aab41189d3ab062f30369cfbbdbf81223728",
+    "seedAssignmentVersion": 1
+  }
+}

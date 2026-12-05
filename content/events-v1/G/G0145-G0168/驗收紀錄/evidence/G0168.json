@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0168",
+  "seedId": "S0268",
+  "codes": [
+    "2-1",
+    "3-1",
+    "6-4",
+    "11-2"
+  ],
+  "batch": "G0145-G0168",
+  "sourcePath": "content/events-v1/G/G0145-G0168/G0168.md",
+  "planningSourcePath": "content/events-v1/G/G0145-G0168/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "83f9dca86ad46cb03d1ce8e9c3f6e47fe22bfcc59ba32b5a64141104c44d2ddf",
+      "checkedAt": "2026-11-27T04:09:32.305Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "刪掉自己的老歌，把最後一首留給他，自己好好聽完",
+            "action": "導師已刪掉自己的老歌，把最後一首留給他，自己好好聽完",
+            "tradeoff": "今天沒有你最想唱的結尾，也可能聽見一首還不熟的新歌"
+          },
+          {
+            "id": 2,
+            "text": "問他願不願意合唱他的新歌，由他決定你可以跟哪些段落",
+            "action": "導師已問他願不願意合唱他的新歌，由他決定你可以跟哪些段落",
+            "tradeoff": "你可能唱不熟，他也可能不想共享最後一次機會"
+          },
+          {
+            "id": 3,
+            "text": "先問雙方與店家是否都能接受合法加時，費用談妥才續用",
+            "action": "導師已先問雙方與店家是否都能接受合法加時，費用談妥才續用",
+            "tradeoff": "要多花私人時間與費用，店家也可能沒有空檔"
+          },
+          {
+            "id": 4,
+            "text": "問他想不想用最後這段時間試錄自己的新歌，只存在他自己的手機，不替他錄或傳出去",
+            "action": "導師已問他想不想用最後這段時間試錄自己的新歌，只存在他自己的手機，不替他錄或傳出去",
+            "tradeoff": "錄音可能不理想，也會用掉現場完整表演的機會"
+          },
+          {
+            "id": 5,
+            "text": "若他同意，把剩餘時間分成兩段，各唱最想唱的部分",
+            "action": "導師已若他同意，把剩餘時間分成兩段，各唱最想唱的部分",
+            "tradeoff": "兩首都不完整，也不能逼他接受各半就算公平"
+          },
+          {
+            "id": 6,
+            "text": "提議今天不再搶最後一首，剩下時間把排歌的不滿說完，是否停止由兩人共同決定",
+            "action": "導師已提議今天不再搶最後一首，剩下時間把排歌的不滿說完，是否停止由兩人共同決定",
+            "tradeoff": "可能浪費已付費的唱歌時間，也得面對不舒服的談話"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你就是很想唱那首，直接開口請他這次讓給你，也明說他可以拒絕，不再偷偷重排",
+          "action": "導師已明確提出希望取得最後一首的私人請求，保留對方拒絕及原排歌權，未擅自播放或加費",
+          "tradeoff": "顯得很自私，對方拒絕時你得真的停手"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2918678527
+        },
+        "selectedIds": [
+          2,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 4,
+          "C": 6,
+          "D": "emotional"
+        },
+        "optionsDigest": "73f58c19bf4479d1a7687191426c00aaab5c947b8a445e19e694920263ab6d10"
+      },
+      "consequenceDirections": {
+        "A": "若他答應，兩人能一起試歌；若拒絕，就不能把合唱當成理所當然的折衷。",
+        "B": "他可自己回放練習，但若原本只想唱給朋友聽，這個提議可能更令他失望。",
+        "C": "若他願意，兩人能談出以後怎麼排；若不願意，仍要處理最後一首的原有順序。",
+        "D": "同事終於能明白答應或不答應，而不是被笑著帶過；即使答應，也可能更介意你總想拿最後一首。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a7333e945e226b0df60bd3a327b3e6a228272df1324207d1fda47dae4fd2798d",
+      "checkedAt": "2026-12-04T23:26:08.202Z",
+      "resultCausality": {
+        "R1": "同事拒絕合唱並獨唱最後一首，導師尊重拒絕；對重播的不滿尚未化解。",
+        "R2": "同事拒絕錄音提議並自行唱完新歌，沒有錄影、存檔、外傳或加時。",
+        "R3": "雙方利用剩餘時間談排歌不滿，最後一首未演唱且未加時；同事表達下次輪流需求。",
+        "R4": "同事明確拒絕讓出最後一首並自行演唱，導師遵守拒絕權；雙方沒有加費或重新排定未來歌單。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G016",
+          "values": [
+            -2,
+            2,
+            -2,
+            0
+          ],
+          "key": "-2,2,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G032",
+          "values": [
+            -1,
+            2,
+            -2,
+            -1
+          ],
+          "key": "-1,2,-2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "導師有清楚提出合唱邀請並接受對方拒絕",
+        "R1:teacher:6-4": "導師正面承認重播造成的不滿而不以玩笑帶過",
+        "R1:teacher_a:2-1": "同事如願唱到最後一首後怒氣稍降",
+        "R1:teacher_a:3-1": "同事明確說出不想合唱與對重播的不滿",
+        "R2:teacher:3-1": "導師先詢問錄音意願並接受拒絕，維持清楚溝通",
+        "R2:teacher:6-4": "導師面對自己重排歌單的問題而未迴避",
+        "R2:teacher_a:2-1": "同事獲得完整唱歌時間，當次怒氣稍緩",
+        "R2:teacher_a:3-1": "同事明確表達只想現場唱而非留錄音",
+        "R3:teacher:3-1": "導師聽取並回應對方不滿，具體談清楚輪流問題",
+        "R3:teacher:6-4": "導師沒有以唱歌或玩笑迴避原有衝突",
+        "R3:teacher_a:2-1": "同事因最後一首未唱成而仍感憤怒",
+        "R3:teacher_a:3-1": "同事明確說出長期不願掃興的感受與下次要求",
+        "R4:teacher:3-1": "導師直接提出私人請求並接受同事明確拒絕",
+        "R4:teacher:6-4": "導師沒有用玩笑掩蓋不滿或再度擅自重排",
+        "R4:teacher_a:2-1": "同事獲得原本期待的演唱機會，怒氣稍降",
+        "R4:teacher_a:3-1": "同事清楚表達拒絕與長期不滿"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a7333e945e226b0df60bd3a327b3e6a228272df1324207d1fda47dae4fd2798d",
+      "checkedAt": "2026-12-04T23:26:08.204Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4bea8b7414f9b0521d7a5b3c62be22aa8d5f2d6c8ae6a88bbb5f88c4a8ad6856",
+        "beforeSha256": "dc217d8c760370a50ccff3a6b0ede0b39dfa692a75a842e79a030892adb4815d",
+        "beforeEvidenceSha256": "77bf68da03916e62177c133b2dd2d06bf5cb59700019bb3c7886774436a3e5dc",
+        "afterSha256": "006d2e32ba729d27cd4207e9c8e77b8d8dba4f2699dc64d7f8e74ff7444b960a",
+        "evidenceStateSha256": "be086e92625338c3737615db86072c83c7c9a0281fcc37c359005f8448a05f3f"
+      },
+      "lastDialoguePolish": {
+        "plan": "f15d7d1841275ed14787d4c2187e66845554a4806765be0f97ab1c52abd54f81",
+        "beforeSource": "006d2e32ba729d27cd4207e9c8e77b8d8dba4f2699dc64d7f8e74ff7444b960a",
+        "beforeEvidence": "1ac4811fb5f5bcb12571bab73ec25bae87a63dddcc6cb7b92e7a8cfe88df8be8",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "保留同事可決定合唱哪一段、並不願為導師改整首；維持後文實際歌唱與笑的反應。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a7333e945e226b0df60bd3a327b3e6a228272df1324207d1fda47dae4fd2798d",
+    "seedAssignmentVersion": 1
+  }
+}

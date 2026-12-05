@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0252",
+  "seedId": "S0371",
+  "codes": [
+    "1-4",
+    "6-2",
+    "7-3",
+    "10-2"
+  ],
+  "batch": "G0241-G0264",
+  "sourcePath": "content/events-v1/G/G0241-G0264/G0252.md",
+  "planningSourcePath": "content/events-v1/G/G0241-G0264/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "743f10d6521f22454db7a4a844dbf528b85f1ffaf77600b451df4af9bdb489e0",
+      "checkedAt": "2026-11-27T04:57:56.080Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向場地承辦追問進度，約定一次明確回覆時間",
+            "action": "導師已向場地承辦追問進度，約定一次明確回覆時間",
+            "tradeoff": "要持續追蹤，也不能保證有空間"
+          },
+          {
+            "id": 2,
+            "text": "在獲准的課內空檔安排一小段自願共讀，不收費",
+            "action": "導師已在獲准的課內空檔安排一小段自願共讀，不收費",
+            "tradeoff": "壓縮你可調整的內容，不能取代所有課外相聚"
+          },
+          {
+            "id": 3,
+            "text": "提供已確認開放的公共閱讀資源，由學生與家庭自行評估",
+            "action": "導師已提供已確認開放的公共閱讀資源，由學生與家庭自行評估",
+            "tradeoff": "地點、交通與使用規則仍有成本"
+          },
+          {
+            "id": 4,
+            "text": "讓各人自行決定是否赴約與點餐，不把缺席當不合群",
+            "action": "導師已讓各人自行決定是否赴約與點餐，不把缺席當不合群",
+            "tradeoff": "小群可能湊不齊，也要處理若有的具體施壓"
+          },
+          {
+            "id": 5,
+            "text": "請發起者重問大家真正能負擔的條件，不公開誰預算不足",
+            "action": "導師已請發起者重問大家真正能負擔的條件，不公開誰預算不足",
+            "tradeoff": "要重談原約，可能有人不願改"
+          },
+          {
+            "id": 6,
+            "text": "若場地申請確定不成，直接告知結果並撤回未成立的留校期待",
+            "action": "導師已若場地申請確定不成，直接告知結果並撤回未成立的留校期待",
+            "tradeoff": "學生可能失望，教師也不能硬找一間未准的空教室"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想再替一張消費菜單找答案，提議由你拿自己的書到已獲准的開放閱讀區待一小段，想共讀的人自願來",
+          "action": "導師已於現行開放規則容許的合法空檔提出本人短時閱讀邀請，不預占座位、不代家庭核准延留或承諾常態看管",
+          "tradeoff": "花你的休息時間，座位不能保留給特定人，也不保證每人都有位"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1535718909
+        },
+        "selectedIds": [
+          6,
+          3,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 6,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "822cbee538a68b1b18524c48e1fa38ce6b61a0cef1a85792d50594bbc8ee0466"
+      },
+      "consequenceDirections": {
+        "A": "學生保有不消費的選擇，仍可能遺憾錯過朋友共同話題。",
+        "B": "等待能告一段落，學生仍須自行決定課外去處。",
+        "C": "學生可有不需付款的短暫共讀，卻不能把教師到場當成整段課外帶隊或固定陪讀承諾。",
+        "D": "學生不必只在付費店家見面，但不能由導師保證每人都方便。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ddd69c3c5dbb3e7ee81503e8cb74cfd1e50514cc70ad9b626fcc82ffd8bccd23",
+      "checkedAt": "2026-12-04T23:26:08.288Z",
+      "resultCausality": {
+        "R1": "學生自行決定不受強制消費，校外行程仍由各人及家庭負責。",
+        "R2": "場地申請結果已如實告知，無未經核准留校或使用空間。",
+        "R3": "導師完成一次自願短時共讀邀請，未增加帶隊、留校或占位承諾。",
+        "R4": "學生取得合法公共閱讀選項，交通與實際前往由家庭自行判斷。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "導師維持校務不強迫學生私人消費的界線",
+        "R1:student_a:6-2": "學生不再因其他人都要去而跟從付費邀約",
+        "R2:teacher:1-4": "導師不以未核准的場地承諾學生利益",
+        "R2:student_a:10-2": "學生收到確定答覆後不再反覆追問進度",
+        "R2:student_a:6-2": "學生不再因同儕既定赴約而勉強追隨",
+        "R3:teacher:1-4": "導師維持短時共讀與正式看管權責界線",
+        "R3:student_a:6-2": "學生改依本人需要選擇是否參與免費閱讀",
+        "R4:teacher:1-4": "導師明確提供不逾越權限的替代資源",
+        "R4:student_a:10-2": "學生因獲得可查詢資訊而減少反覆追問校內座位",
+        "R4:student_a:6-2": "學生轉向按個人條件選擇去處而非跟從同儕",
+        "R1:student_a:1-4": "學生向同伴親口說不花這筆錢，將參與不應以欠人情或勉強消費交換的原則落實於當次拒絕，原則略增；沒有花錢不是生活資源減少。",
+        "R3:student_a:10-2": "學生親自在可用閱讀區找到當次空位、按自己需要翻書，對導師尚待查的付費替代座位之催問可預期暫緩；不是免費閱讀就增減既有生活資源，也不宣稱原教室已核准。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "ddd69c3c5dbb3e7ee81503e8cb74cfd1e50514cc70ad9b626fcc82ffd8bccd23",
+      "checkedAt": "2026-12-04T23:26:08.289Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b7f8ff7dc6cee2f546a6ac99d85ad9874f0075452ec6619305c74fa04730150e",
+        "beforeSha256": "71581508bd6fb578c1098bbd3b75ed8ff56e6db1525b7ff86ea87b103381fc64",
+        "beforeEvidenceSha256": "77aec73a2390993850e64686a0c46d122f05ff86a89d4a6beaa3dbce09e1f1a9",
+        "afterSha256": "9ed9a36d8660f608eb9073641479efa38d0229c6e5a366784df975d8597bdd22",
+        "evidenceStateSha256": "37ff2a0683fd760f3497f0bc47c8053798779ead5e9cc1fca5e5162ae18d32bb"
+      },
+      "lastDialoguePolish": {
+        "plan": "1524cc28dc755679a422f7d4e7d21cc7c3f741220db2c913565fb69a57e210cd",
+        "beforeSource": "9ed9a36d8660f608eb9073641479efa38d0229c6e5a366784df975d8597bdd22",
+        "beforeEvidence": "bff662b539311f54dd5ec4a50c2f872f059b33715d2f015195c82d495ae557de",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "場地確定未准，沒有假稱仍有機會；把原因說清是現行開放條件，不是學生不值得。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "ddd69c3c5dbb3e7ee81503e8cb74cfd1e50514cc70ad9b626fcc82ffd8bccd23",
+    "seedAssignmentVersion": 1
+  }
+}

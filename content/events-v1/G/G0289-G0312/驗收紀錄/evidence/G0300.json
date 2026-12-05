@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0300",
+  "seedId": "S0436",
+  "codes": [
+    "4-1",
+    "7-4",
+    "10-1",
+    "12-2"
+  ],
+  "batch": "G0289-G0312",
+  "sourcePath": "content/events-v1/G/G0289-G0312/G0300.md",
+  "planningSourcePath": "content/events-v1/G/G0289-G0312/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "fffe91dc285634d34467a72be754cf91c2ef6e7f2a5d263a0b7bcc1be41df26f",
+      "checkedAt": "2026-11-27T05:13:30.067Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "今天不補短練，把剩餘內容排回正常課內",
+            "action": "導師已今天不補短練，把剩餘內容排回正常課內",
+            "tradeoff": "當日練習少一次，課內進度要調整"
+          },
+          {
+            "id": 2,
+            "text": "下次只在原可用時段讓自願者練，不碰他人休息",
+            "action": "導師已下次只在原可用時段讓自願者練，不碰他人休息",
+            "tradeoff": "參與人數可能少，也須確保不形成隱性強迫"
+          },
+          {
+            "id": 3,
+            "text": "保留明確短練，但時間到就停，不用沙漏再翻一輪",
+            "action": "導師已保留明確短練，但時間到就停，不用沙漏再翻一輪",
+            "tradeoff": "教師要克制加碼，可能每次都留未完成處"
+          },
+          {
+            "id": 4,
+            "text": "先看哪些錯誤最需回課內處理，不把全部當成要多做",
+            "action": "導師已先看哪些錯誤最需回課內處理，不把全部當成要多做",
+            "tradeoff": "需要判讀，未必有立即漂亮的成果"
+          },
+          {
+            "id": 5,
+            "text": "請同事提供一個課內可行的練習版本，不要求他額外帶班",
+            "action": "導師已請同事提供一個課內可行的練習版本，不要求他額外帶班",
+            "tradeoff": "對方可拒絕，也要花原本工作時間協議"
+          },
+          {
+            "id": 6,
+            "text": "問學生這段短練實際幫到哪裡，匿名自願回應",
+            "action": "導師已問學生這段短練實際幫到哪裡，匿名自願回應",
+            "tradeoff": "會占原可調整的課內時間，也可能聽到沒效"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也餓到不想再管沙漏，趁本人非當值的空檔去吃完整一餐，不再回門邊加問一題",
+          "action": "導師已在本人非當值且原照看持續的合法休息時間離開用餐，不擅離必要職務、不把飢餓當成拒絕急迫協助理由",
+          "tradeoff": "少了即時觀察，必要照看須確定仍在"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 956417334
+        },
+        "selectedIds": [
+          2,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 4,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "3a86929dbe517e19fd3b0c279cb62c5bfea7b561725fb798af7b15227befe6b5"
+      },
+      "consequenceDirections": {
+        "A": "旁觀的專業可變成合適建議，但不能再把建議轉成無限新工作。",
+        "B": "必要教學能聚焦，教師也可能發現少練不是唯一問題。",
+        "C": "學生可以真正休息，同事也不用陪你看班；你則須接受今天就是看不到後面那一步。",
+        "D": "想練的人有合法選擇，不參加者不能被當成不努力。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d6e57d31d848e43e0e2ba8eb26bd1bfd9cce6f5037ecded500ff4a96c8d019aa",
+      "checkedAt": "2026-11-30T04:34:33.553Z",
+      "resultCausality": {
+        "R1": "已向同事徵詢課內可行版本，原休息時段沒有追加練習。",
+        "R2": "已挑出課內優先處理的錯誤類型，額外練習仍停止。",
+        "R3": "導師在合法非當值時段完成用餐，原班照看與休息安排未變。",
+        "R4": "下一次練習限定原可用時段與自願參與，未新增午休練習或額外值班。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-1": "同事重新聚焦在課內完成練習的明確成果追求",
+        "R1:teacher:4-1": "導師開始追求不壓縮休息也能改善練習的教學成果",
+        "R2:teacher_a:4-1": "同事將教學動機轉向解決具體共通錯誤",
+        "R2:teacher:4-1": "導師有明確的課內改善目標，成果追求增加",
+        "R3:teacher:7-4": "導師按時完成必要用餐，個人生活節奏穩定度稍升",
+        "R4:teacher_a:4-1": "同事仍想讓有需要的學生達成小型練習目標",
+        "R4:teacher:4-1": "導師想找到兼顧自願與學習效果的可行課內方案，成果動機增加",
+        "R1:teacher_a:12-2": "同事已不只旁觀習慣，提出可替換的課內例題並想親眼確認下次效果，對導師後續安排的關注微增；不將原定午休未變當生活穩定新增。",
+        "R2:teacher_a:12-2": "同事親自抄下兩題並要在下次觀察重複錯誤，對導師接續處理的關注更具體、微增；不是本人休息已被額外改動又恢復。",
+        "R4:teacher_a:12-2": "同事主動問是否備一份短題並記下版本，對導師下次自願安排的關注微增；不把未追加值班當生活節奏已改善。",
+        "R3:teacher_a:12-2": "同事在導師實際離開後不再守著等三分鐘後續、把題留課內，對當次門邊教學動態的持續關注可微緩；未說他已回去用餐或作息改變。",
+        "R3:teacher_a:10-1": "同事本已口頭支持停練，本次見導師真的離開用餐後，也決定把題留到課內，對不侵占休息這項具體處理的支持可微強化；不是維持原成果目標就再次加動機。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b23a3696f137473c198dbecc74703fae5eeed9bd244389739a047d345b4ce53c",
+      "checkedAt": "2026-12-04T16:19:32.648Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "35f412e342ea453c3f8fe97a990294cb23c59df0f5269c4138aa71c2785a8ffc",
+        "beforeSha256": "6ddc2521ab5549a2837ed2a3e6d0a76ccaf5b853afbb78f0c7d7a8dc3ff910b5",
+        "beforeEvidenceSha256": "4e1178cfe329c99c9b5074131ad29542498746aef2abbb23c4509442b20722fc",
+        "afterSha256": "b23a3696f137473c198dbecc74703fae5eeed9bd244389739a047d345b4ce53c",
+        "evidenceStateSha256": "3c107fa0de6288187aa3ca5f86b36384d001549c4adffa476f3efc28bd68b188"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b23a3696f137473c198dbecc74703fae5eeed9bd244389739a047d345b4ce53c",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0160",
+  "seedId": "S0253",
+  "codes": [
+    "1-4",
+    "5-2",
+    "6-3",
+    "7-4"
+  ],
+  "batch": "G0145-G0168",
+  "sourcePath": "content/events-v1/G/G0145-G0168/G0160.md",
+  "planningSourcePath": "content/events-v1/G/G0145-G0168/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ca7328884d48f3dca595ff4513bc8fad98c1b25f5cedbb782b38d02db1e7fbb2",
+      "checkedAt": "2026-11-27T04:09:32.297Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先吃已做好的餐點，明確約好下次各自開口點餐",
+            "action": "導師已先吃已做好的餐點，明確約好下次各自開口點餐",
+            "tradeoff": "今天仍沒吃到想試的新菜，下次也得真的出聲"
+          },
+          {
+            "id": 2,
+            "text": "另買一份想吃的新菜，已點好的那份照原約定付費並妥善帶走",
+            "action": "導師已另買一份想吃的新菜，已點好的那份照原約定付費並妥善帶走",
+            "tradeoff": "今天多花錢，也得安排剩下食物的保存"
+          },
+          {
+            "id": 3,
+            "text": "詢問同事是否真願意接下多點的餐點與費用，確認後再自行點餐",
+            "action": "導師已詢問同事是否真願意接下多點的餐點與費用，確認後再自行點餐",
+            "tradeoff": "同事可能不願意，你不能替他決定多吃一份"
+          },
+          {
+            "id": 4,
+            "text": "徵得同事同意，把兩份舊餐點分著吃，再合點一樣新菜各付約好的費用",
+            "action": "導師已徵得同事同意，把兩份舊餐點分著吃，再合點一樣新菜各付約好的費用",
+            "tradeoff": "每人能吃到的新菜有限，也得協調份量與付費"
+          },
+          {
+            "id": 5,
+            "text": "請店家確認哪些配菜尚未製作，可以在不造成損失下調整",
+            "action": "導師已請店家確認哪些配菜尚未製作，可以在不造成損失下調整",
+            "tradeoff": "能改的可能很少，也須接受店家拒絕"
+          },
+          {
+            "id": 6,
+            "text": "以後改成到店後各自點餐、各付各的，今天已點的費用先按雙方同意處理",
+            "action": "導師已以後改成到店後各自點餐、各付各的，今天已點的費用先按雙方同意處理",
+            "tradeoff": "少了彼此代點的方便，聚餐也可能變得沒那麼熟稔"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你突然很想把星期三拿回來，付清今天自己該負擔的餐費，告訴他往後不再固定赴約，有空再另約",
+          "action": "導師已處理自己應付的餐費並取消未來固定私人飯約，未要求同事承擔未同意的支出",
+          "tradeoff": "失去一頓不用想的熟悉午晚餐，同事也可能覺得被疏遠"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3075640777
+        },
+        "selectedIds": [
+          5,
+          4,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "065f4ab56a47d8f39f6db55a0124645439c6b7ea80c879b6812448841b1c763c"
+      },
+      "consequenceDirections": {
+        "A": "日後你能自由安排這段私人時間，但兩人原本靠固定飯局維持的閒聊可能跟著減少。",
+        "B": "兩人不用各吃完整舊套餐，但你仍不能完全按自己的口味點一桌。",
+        "C": "你能試新口味，卻可能發現為了不打斷氣氛付出了不必要的花費。",
+        "D": "今天或許能有一點變化，但不會把兩人的溝通失誤轉嫁給廚房。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d03c11d0a7fee045103b962cd0be9b5963e3de70f399ff6928a708c153c73907",
+      "checkedAt": "2026-11-29T22:05:11.703Z",
+      "resultCausality": {
+        "R1": "導師付清自身消費並取消未來固定私人飯約，雙方尚未另約日期。",
+        "R2": "雙方同意分食舊餐並合點新菜，費用已依約分擔；未約定往後固定點餐方式。",
+        "R3": "導師自行負擔新增餐點與原單費用，餐食已妥善分配保存，往後約餐未定。",
+        "R4": "店家僅同意調整未製作的配菜，已做餐點照單付款，導師自行承擔差額。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G018",
+          "values": [
+            -2,
+            2,
+            0,
+            -2
+          ],
+          "key": "-2,2,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G022",
+          "values": [
+            -1,
+            -2,
+            2,
+            -1
+          ],
+          "key": "-1,-2,2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "導師清楚維持私人安排須取得本人同意的界線",
+        "R1:teacher_a:5-2": "固定相聚取消且未另約，當次互動出現疏離",
+        "R2:teacher:6-3": "導師主動協商共食方式並實際維持私人互動",
+        "R2:teacher_a:5-2": "兩人共同嘗鮮及開玩笑，當次相處親近略增",
+        "R3:teacher:1-4": "導師堅持自行選餐也承擔已點餐費的原則",
+        "R3:teacher_a:5-2": "同事接受對方口味並維持輕鬆交流",
+        "R3:teacher_a:6-3": "同事主動提出下一次聚餐邀約的可能",
+        "R4:teacher:1-4": "導師遵守已製作餐點應負責任的界線",
+        "R4:teacher_a:5-2": "同事尊重對方口味且主動維持良好交流",
+        "R4:teacher_a:6-3": "同事主動提出往後先詢問而非代點",
+        "R2:teacher_a:1-4": "同事堅持不把一次同意分食當成以後固定安排，保有先詢問的原則",
+        "R1:teacher_a:7-4": "每週三固定飯局實際取消且未另約，原有固定私人生活節奏打斷；僅接受有空再約並不表示社交主動性已增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5686d5c90de41407bb671ab569ec3b2b2e245b2067785a0762dfaa55d5bd7c3f",
+      "checkedAt": "2026-12-04T16:19:28.247Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a297939301878c9692f21b3603de0d205190f65392cace60cb8cf6f1e9ec3255",
+        "beforeSha256": "22ac3ad5f27775015b531e5565704cc9bbd1f59c040799dde5216fe225970cc4",
+        "beforeEvidenceSha256": "7bb9967106bb28520e952ef4403ce36eec7492d2b99059e5524f3719314a8f7b",
+        "afterSha256": "5686d5c90de41407bb671ab569ec3b2b2e245b2067785a0762dfaa55d5bd7c3f",
+        "evidenceStateSha256": "1173bd53fd883d95269561c679e10a78e7ec4b9685fc681fd967910b9e061e65"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5686d5c90de41407bb671ab569ec3b2b2e245b2067785a0762dfaa55d5bd7c3f",
+    "seedAssignmentVersion": 1
+  }
+}

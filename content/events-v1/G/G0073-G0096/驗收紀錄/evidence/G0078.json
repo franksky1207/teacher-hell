@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0078",
+  "seedId": "S0129",
+  "codes": [
+    "1-4",
+    "4-1",
+    "7-4",
+    "11-2"
+  ],
+  "batch": "G0073-G0096",
+  "sourcePath": "content/events-v1/G/G0073-G0096/G0078.md",
+  "planningSourcePath": "content/events-v1/G/G0073-G0096/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4340969152bb9a4b02558447e73e6542d4cb78e4d4e7deb3eb0dc478b93dd5f0",
+      "checkedAt": "2026-11-27T03:29:59.114Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "預算內願意接受瑕疵，就問清交易條件後買下。",
+            "action": "導師已在預算內接受已知瑕疵，確認交易條件後購買。",
+            "tradeoff": "得到喜歡物但承擔修繕。"
+          },
+          {
+            "id": 2,
+            "text": "這次不買，謝謝同事幫試琴。",
+            "action": "導師已放棄當次交易，謝過同事試音。",
+            "tradeoff": "避免不確定但失去琴。"
+          },
+          {
+            "id": 3,
+            "text": "告訴同事只再聽一次，之後由你自己決定。",
+            "action": "導師已告知同事只再聽一次，之後由你自行決定。",
+            "tradeoff": "守自主但資訊有限。"
+          },
+          {
+            "id": 4,
+            "text": "問賣家能不能另約檢查，不要求替你留琴。",
+            "action": "導師已詢問賣家是否願另約檢查，不要求保留。",
+            "tradeoff": "可再判斷但可能售出。"
+          },
+          {
+            "id": 5,
+            "text": "取得賣家同意後錄下雜音，另問維修師傅大概需修什麼。",
+            "action": "導師已取得賣家同意錄下雜音，另請合格維修者估範圍。",
+            "tradeoff": "資訊較多但需等待。"
+          },
+          {
+            "id": 6,
+            "text": "請同事先去上課，你自己和賣家核對能看出的狀況。",
+            "action": "導師已讓同事先去上課，你自行向賣家核對可見狀況。",
+            "tradeoff": "不占對方時間但少專業陪看。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "笑說今天很想任性一次，先寫下最多願花多少修理費再決定。",
+          "action": "導師已笑說今天很想任性一次，仍把自己的最高可接受修理費寫下再決定。",
+          "tradeoff": "承認慾望但給自己設限。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 347258239
+        },
+        "selectedIds": [
+          2,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 1,
+          "D": 2
+        },
+        "optionsDigest": "add5f179fe73f28dd127158c02c143b6171f2f1fab4f906190db1eea9f44a058"
+      },
+      "consequenceDirections": {
+        "A": "交易可能錯過；不偷錄。",
+        "B": "同事可看見界線；琴仍可能超預算。",
+        "C": "同事可能不贊同；不能保證好修。",
+        "D": "同事可去上課；你可能惋惜。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:29:59.113Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3bd262afec6a9c6551bd74189e936e8d21cc4c5b90d8cdf33ab4ee9eb5acfd82",
+      "checkedAt": "2026-11-29T11:01:52.396Z",
+      "resultCausality": {
+        "R1": "取得同意錄音並初步詢問修理範圍，當次未成交且賣家不保留琴。",
+        "R2": "導師明訂可承擔維修上限並未在資訊不足時付款，當次交易未成立。",
+        "R3": "在已知瑕疵及確認條件下完成購買，修繕風險由導師自己承擔。",
+        "R4": "導師明確放棄當次交易並感謝同事，琴未保留，個人失落仍在。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-1": "同事試琴時指出反覆出現的低音弦雜音，錄音讓他確定自己的聽覺判斷有根據；雜音成因仍未查明，僅以確認異常聲響支持追查動機小幅增加。",
+        "R2:teacher_a:1-4": "同事受邀試琴後堅持說清已知瑕疵，導師雖說想任性仍設修繕預算上限，資訊不足便不付款；同事沒有隱瞞問題或催促成交，自己的如實告知原則在這次協助中得到落實。",
+        "R3:teacher_a:11-2": "在離自己的課只剩十分鐘下仍陪著試完最後一下才趕去上課，可用時間餘裕進一步壓縮。",
+        "R4:teacher_a:1-4": "確認導師是因不在十分鐘內押未知修理費才放棄購買，堅持把瑕疵講清楚的原則獲得落實。",
+        "R1:teacher:1-4": "導師徵得賣家同意才錄音，且依約不要求留琴、不在未知修繕範圍下倉促成交。",
+        "R1:teacher:4-1": "導師晚餐前仍主動聯繫師傅約看實物，展現對買琴與彈奏的持續動機。",
+        "R1:teacher_a:11-2": "任課教師陪聽後隨即趕去上課，時間餘裕緊縮。",
+        "R2:teacher:1-4": "導師明確寫下修繕費上限並在資訊不足時不付款，還提醒自己勿因沉沒成本硬買。",
+        "R2:teacher:7-4": "導師守住預算上限避免承擔不明維修支出，維護財務與生活穩定。",
+        "R2:teacher_a:11-2": "時間一到，任課教師在路口揮手趕去上課，時間餘裕減少。",
+        "R3:teacher:4-1": "導師確認條件後買下二手吉他，當晚即開始練簡單曲子並查維修資訊。",
+        "R3:teacher:7-4": "導師承擔未知修繕風險與額外支出，生活財務餘裕略微下降。",
+        "R3:teacher_a:1-4": "任課教師坦誠提醒怕導師後悔而非阻止開心，堅持誠實原則。",
+        "R4:teacher:1-4": "導師清楚取消交易，睡前雖再看頁面仍守住決定沒有傳訊留琴。",
+        "R4:teacher:7-4": "導師拒絕在十分鐘內押下未知修理費，維持財務穩定。",
+        "R4:teacher_a:11-2": "任課教師幫聽完琴後趕去上音樂課，時間餘裕減少。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "d39be10493b050cedcacec836ee3e8cd3439700510c19a7a34456c57a0d9c0b8",
+      "checkedAt": "2026-12-04T16:19:25.375Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1a5927e69a2dc95310a5c21e9d9396d0d2d5e049fc686b60a39fd1800ab95358",
+        "beforeSha256": "123e165a751fb56082db1e6f0a076eb8f4c743be9f82a13b0eb6ba86f87ca48e",
+        "beforeEvidenceSha256": "71bcec4a81bdc8bea6d61e1375e43ec0d3868761b644223965315e0e894fec43",
+        "afterSha256": "d39be10493b050cedcacec836ee3e8cd3439700510c19a7a34456c57a0d9c0b8",
+        "evidenceStateSha256": "faabd08e43046d560fccc52b458b7dbb33000ef9f88290e26c47dc461d999b79"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "d39be10493b050cedcacec836ee3e8cd3439700510c19a7a34456c57a0d9c0b8",
+    "seedAssignmentVersion": 1
+  }
+}

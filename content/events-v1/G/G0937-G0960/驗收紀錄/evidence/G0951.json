@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0951",
+  "seedId": "S1462",
+  "codes": [
+    "1-1",
+    "7-2",
+    "9-4",
+    "11-1"
+  ],
+  "batch": "G0937-G0960",
+  "sourcePath": "content/events-v1/G/G0937-G0960/G0951.md",
+  "planningSourcePath": "content/events-v1/G/G0937-G0960/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6c211cb4e7592ecd6b914a10a1fe0a9cec934af40bfaf9d8cab90855e55a8e58",
+      "checkedAt": "2026-11-27T15:37:19.081Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向原主管回報真實延誤原因，不拿安全當全部免責。",
+            "action": "玩家已提交本人有限工作延誤說明，不虛免責任或重開已交安全事件。",
+            "tradeoff": "自己要被問"
+          },
+          {
+            "id": 2,
+            "text": "申請本人非急工作重排，附可核實負荷。",
+            "action": "玩家已提出本人有限工作配置需求，未獲准或取得支援。",
+            "tradeoff": "可能不准"
+          },
+          {
+            "id": 3,
+            "text": "與家人自願確認下一次接送備援，不推必須隨叫到。",
+            "action": "玩家已提出有限家庭自願接送協作邀請，未取得承諾或服務。",
+            "tradeoff": "要再談一次"
+          },
+          {
+            "id": 4,
+            "text": "請原校安窗口確認這類事件的正式交接聯繫方式。",
+            "action": "玩家已提出原合法安全工作接續資訊確認，不更改職權或免必要現場處理。",
+            "tradeoff": "不一定更快"
+          },
+          {
+            "id": 5,
+            "text": "把本人已確認的下一次通知時間排進原工作行程，不再口頭記。",
+            "action": "玩家已記錄本人有限必要通知工作時點，不取得他人同意或新增外部任務。",
+            "tradeoff": "自己的彈性少"
+          },
+          {
+            "id": 6,
+            "text": "本次不再額外回報修繕漂亮成果，已必要資料留原正式紀錄。",
+            "action": "玩家已不追加本人非必要成果宣傳，維持原必要紀錄與回覆。",
+            "tradeoff": "少一個被看見的機會"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想每次靠家人救完再說謝謝，主動把下次一段原可調私人休息讓給家人，由我依約接送，能否成仍一起確認。",
+          "action": "玩家已提出本人可行範圍的一次有限接送承接邀請，未取得同意或完成接送。",
+          "tradeoff": "自己得挪休息，也可能沒法全補回"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2167442780
+        },
+        "selectedIds": [
+          1,
+          6,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 6,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "1cf07fcb635ed0143754ad23a6ec7b7859cb63b7d7f79cba0369ea76fb00cf43"
+      },
+      "consequenceDirections": {
+        "A": "可有可行接續，不把邀請當已答應。",
+        "B": "可停包裝，不取消必要結案。",
+        "C": "玩家提出具體自願家庭勞務回應，不拿補償假裝已還清，必要照顧持續可靠接續。",
+        "D": "可保事實，不牽家人私事。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f40b3cf9dcdcd2169efa01ddc7a7fb1a0df9abbbaf0f828d6cc3a9f74c30ff61",
+      "checkedAt": "2026-12-02T03:03:05.412Z",
+      "resultCausality": {
+        "R1": "確認一次由家人接回的安排，另外日期未移轉。",
+        "R2": "留存必要紀錄及回覆，未追加成果發布，整理既有班務。",
+        "R3": "完成一次自願協調的接送，未改長期分工。",
+        "R4": "完成具名延誤說明及本人交接備忘，既有安全處理不重開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:7-2": "家人實際同意分擔下次一段接送。",
+        "R1:teacher:1-1": "逐一核對接送分工及未有人答應的日期。",
+        "R2:teacher:11-1": "取消多跑一趟採圖及額外成果說明。",
+        "R2:teacher:1-1": "把空出的時間用於真實補正年級聯絡。",
+        "R3:teacher:7-2": "實際用私人空檔多承接一次家庭照護。",
+        "R3:teacher:1-1": "確認並親自履行約定的接送。",
+        "R4:teacher:1-1": "照實承認漏發通知並按主管要求補記下次可接手的對象。",
+        "R4:teacher:9-4": "區分應守安全點與可由權責者承接，留下具體交接備忘。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "89b6ab569e6cbf7e167d991e2e215db125ad4f0e3cef4e4b253388214bc4d39b",
+      "checkedAt": "2026-12-04T16:19:57.336Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "cab9a3455884eb65f75441b1a48c427b5e59fa0870af7c7088b8f3392f7edf93",
+        "beforeSha256": "c3ff545a9105ccf3657b27121d167f009f713d72310be067c97b0a4953981950",
+        "beforeEvidenceSha256": "6150d7e8f3de992a651dc8b26783d527a24b0adadb347500c6f5e4b1e142cb08",
+        "afterSha256": "0a766111c7c013259740559693ffe0420bc92702e093d8f427a081d1c0bb9f39",
+        "evidenceStateSha256": "e8586e0e688d33e6968f173d645e19858758b0d128bc633dc8378662c67e3d41"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "89b6ab569e6cbf7e167d991e2e215db125ad4f0e3cef4e4b253388214bc4d39b",
+    "seedAssignmentVersion": 1
+  }
+}

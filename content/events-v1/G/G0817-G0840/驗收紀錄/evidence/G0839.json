@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0839",
+  "seedId": "S1284",
+  "codes": [
+    "2-4",
+    "5-1",
+    "6-4",
+    "10-3"
+  ],
+  "batch": "G0817-G0840",
+  "sourcePath": "content/events-v1/G/G0817-G0840/G0839.md",
+  "planningSourcePath": "content/events-v1/G/G0817-G0840/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d309829e7785a8713d7e0d6814f0f9526f15dfbc2c8839e1ffcd60c69753be24",
+      "checkedAt": "2026-11-27T14:27:47.349Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "把家長和平台該怎麼處理的資訊給他，學校不另加處罰。",
+            "action": "導師已提供既有可公開家庭消費處理資訊，婉拒新增越權處分。",
+            "tradeoff": "家長可能覺得沒幫忙"
+          },
+          {
+            "id": 2,
+            "text": "邀孩子自願在原可用時段談消費判斷，不代家長追債。",
+            "action": "導師已提出有限自願非敏感消費談話邀請，未取得參與或家庭資料。",
+            "tradeoff": "可能不願說"
+          },
+          {
+            "id": 3,
+            "text": "提供學校輔導管道，依實際需要由適任人員協助。",
+            "action": "導師已提供既有合法輔導資訊並提出有限需求，不取得服務或診斷。",
+            "tradeoff": "需要等也可能不參加"
+          },
+          {
+            "id": 4,
+            "text": "家長若願，協助整理他自己要向孩子說的界線，不替他講。",
+            "action": "導師已提出有限自願家長溝通整理協助，未代管款項或取得家庭同意。",
+            "tradeoff": "他仍得面對家裡衝突"
+          },
+          {
+            "id": 5,
+            "text": "本次不再加面談，原必要訊息回完即結束非急聯繫。",
+            "action": "導師已在必要事項回覆後結束本人非急追加諮詢，不阻正式求助。",
+            "tradeoff": "看起來不如他期待熱心"
+          },
+          {
+            "id": 6,
+            "text": "用教師自編虛構例子作原課內一般消費教育，不提個案。",
+            "action": "導師已提出限無識別虛構材料的有限一般教學，不公開家庭帳務或原委託。",
+            "tradeoff": "占原可調短段，也不能只為一人設題"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我有點不想再當他那句全權拜託的收件人，直接退回所有罰則選單，只答應下一次先聽他本人怎麼和孩子談，不幫他選罰。",
+          "action": "導師已拒絕本人非必要家庭懲罰決策角色，提出可拒絕的日後家長自述交流，不代罰或保證談話已發生。",
+          "tradeoff": "他可能不再覺得老師好說話，還未必願回來"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2644561674
+        },
+        "selectedIds": [
+          4,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 1,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "4b934ab76f42e818a285fff42eec9a8551336a71d89fc712f9a150e9f12d990e"
+      },
+      "consequenceDirections": {
+        "A": "可有支持，不以轉介判成癮或保證改變。",
+        "B": "可保角色，不以不代罰等於不關心孩子。",
+        "C": "可支援而不外包，不替家庭定金錢契約。",
+        "D": "教師明確將下一步留給家長實際溝通，不要求回報私密細節或以家長做完才提供必要支持。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "903ccdb85e22ff6b192cf1c716cd9204cc3cbfff83d7d3f94eede3a475f6cb13",
+      "checkedAt": "2026-12-02T02:49:52.570Z",
+      "resultCausality": {
+        "R1": "家長收到既有輔導資訊並表示先行了解；未取得服務、診斷或新增校內處罰，家庭金流仍由家長處理。",
+        "R2": "家長取得銀行平台及家庭處理資訊；未交付卡片或密碼，教師未代管款項、代罰或承諾退款。",
+        "R3": "家長自願整理本人要向孩子說明的兩項家庭界線；尚未完成家庭談話或金錢處理，教師未代管或代罰。",
+        "R4": "教師拒絕家庭懲罰決策角色並提出可拒絕的後續交流；家長未回報家庭談話，必要支持與金流資訊仍可使用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師提供適當資訊後，家長不再要求越權代罰，對話氣氛稍緩。",
+        "R1:guardian_a:5-1": "家長感受到教師沒有把孩子貼標籤，對其妥善處理的信任增加。",
+        "R1:guardian_a:10-3": "家長願意先了解輔導方式而非堅持由教師決定罰則，協商彈性提高。",
+        "R2:teacher:6-4": "教師直接說清校方與家庭的責任界線，沒有迴避可能不舒服的對話。",
+        "R2:teacher:2-4": "家長沉默且話題不再輕鬆，教師當下愉悅感下降。",
+        "R2:guardian_a:5-1": "家長仍相信教師會把資訊和責任說明清楚，信任維持並略增。",
+        "R2:guardian_a:10-3": "家長接受由自己處理家庭金流與管教，願意調整原本外包要求。",
+        "R3:teacher:2-4": "家長願意自行承擔溝通，對話有進展，教師感到較踏實愉快。",
+        "R3:guardian_a:5-1": "家長信任教師協助整理而未越權決定罰則，信任增加。",
+        "R3:guardian_a:6-4": "家長願意準備親自與孩子談，面對家庭衝突的意願提高。",
+        "R3:guardian_a:10-3": "家長接受由自己承擔談話與後續處理，協商彈性提高。",
+        "R4:teacher:6-4": "教師明確拒絕越權角色，沒有為維持好感而迴避界線。",
+        "R4:teacher:2-4": "家長未再回訊，原本輕鬆的互動暫停，教師愉悅下降。",
+        "R4:guardian_a:5-1": "家長本人明說不太放心再把本事件交給教師，對教師處理此事的可靠性信任下降；不從隔天未傳訊推定其心情或家庭談話結果。",
+        "R4:guardian_a:10-3": "家長接受懲罰決定必須留在家庭，願意調整原本要求教師全權處理的立場。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3dfc7d7e52e0ec8b14ee247da8a7c72a4e3b8534b90a6ba950b0038a2dfe979d",
+      "checkedAt": "2026-12-04T16:19:53.417Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "68a762732f646dbbfb16af0ea1a387c49ff805245a02aa3d915419652bfdc05b",
+        "beforeSha256": "0c076bab6589fc5de26754970764007a66c827fdcfa19ad6e02f4e767f167cf6",
+        "beforeEvidenceSha256": "85aa22d8e37666546515c5fc07ca4f0b24797f71d3c2167409a7b54c827d008f",
+        "afterSha256": "3dfc7d7e52e0ec8b14ee247da8a7c72a4e3b8534b90a6ba950b0038a2dfe979d",
+        "evidenceStateSha256": "e701cdf1aad734b04d866b4bc5494be591d183dac5dc6a40d2bbd97179eda8e6"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3dfc7d7e52e0ec8b14ee247da8a7c72a4e3b8534b90a6ba950b0038a2dfe979d",
+    "seedAssignmentVersion": 1
+  }
+}

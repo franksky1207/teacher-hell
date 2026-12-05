@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0350",
+  "seedId": "S0508",
+  "codes": [
+    "2-2",
+    "5-4",
+    "9-2",
+    "10-2"
+  ],
+  "batch": "G0337-G0360",
+  "sourcePath": "content/events-v1/G/G0337-G0360/G0350.md",
+  "planningSourcePath": "content/events-v1/G/G0337-G0360/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0c27ad4238ddbfdf3e38f39d99b652233e38dcfd6be2c3b439ee644554073676",
+      "checkedAt": "2026-11-27T05:31:26.501Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "立刻依原約看一小段，給能採取的具體回饋",
+            "action": "導師已立刻依原約看一小段，給能採取的具體回饋",
+            "tradeoff": "其他工作要挪開，也不能為趕快回而亂判"
+          },
+          {
+            "id": 2,
+            "text": "明確結束非必要追加，只處理原已交內容",
+            "action": "導師已明確結束非必要追加，只處理原已交內容",
+            "tradeoff": "沒有更多新版可挑，也要守住必要課程要求"
+          },
+          {
+            "id": 3,
+            "text": "約一個確實能完成的判讀時間，說清目前做到哪裡",
+            "action": "導師已約一個確實能完成的判讀時間，說清目前做到哪裡",
+            "tradeoff": "你得履約，等待仍讓人不安"
+          },
+          {
+            "id": 4,
+            "text": "請適任任課同仁依規則共同核對，不把延誤留給學生猜",
+            "action": "導師已請適任任課同仁依規則共同核對，不把延誤留給學生猜",
+            "tradeoff": "要取得正常協作與必要知情，也不保證更快"
+          },
+          {
+            "id": 5,
+            "text": "讓本人指出最需要回饋的一處，先聚焦處理",
+            "action": "導師已讓本人指出最需要回饋的一處，先聚焦處理",
+            "tradeoff": "其他部分暫時沒答案，也要遵守原公平規則"
+          },
+          {
+            "id": 6,
+            "text": "把本次補交的目的、已完成與仍缺項寫清楚給本人",
+            "action": "導師已把本次補交的目的、已完成與仍缺項寫清楚給本人",
+            "tradeoff": "要整理準確資訊，不能追溯新增標準"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想再靠他願意重做掩蓋自己沒回，主動把這次延誤記入工作紀錄並向主管說明",
+          "action": "導師已如實記錄本人回覆延誤與當前進度，向主管提出必要說明，不公開學生私事、不因此更動正式評量結果",
+          "tradeoff": "留下可查疏漏，也可能被要求檢視處理量"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3455312863
+        },
+        "selectedIds": [
+          2,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 6,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "d43bc30c0e0065d1e42fb83375e809172644e538188d37c38db6e8f429b46629"
+      },
+      "consequenceDirections": {
+        "A": "學生知道原作不是丟進黑洞，仍可能對先前等待不滿。",
+        "B": "學生知道不是無止境加考，但也可能發現仍有必要部分要補。",
+        "C": "學生不用再證明自己催過，你則要真的改善回覆，不是寫一筆就當補償完成。",
+        "D": "學生不用靠一直重作換教師看一眼，原缺口卻仍需據實回應。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "851d23e135654730994547f44c4d2c9970530ae77294e9552d76318ce0a9433c",
+      "checkedAt": "2026-12-04T23:26:08.019Z",
+      "resultCausality": {
+        "R1": "已實際看過原補交短段並給具體回饋，正式其餘判讀仍待處理。",
+        "R2": "已以書面釐清原補交範圍，不增加新標準；學生依此確認後續。",
+        "R3": "導師已如實記錄自身回覆延誤並向主管說明，原補交判讀仍待完成。",
+        "R4": "已終止非必要追加、保留既有補交及正式判讀義務，學生可安排其他作業。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-4": "導師履行部分回覆，學生對其延誤的不滿下降",
+        "R1:student_a:10-2": "學生已看到實際回饋，不需對同一段反覆追問進度，督促度下降",
+        "R1:teacher:2-2": "導師實際完成一段欠缺回覆的工作，對未知待辦的焦慮稍緩",
+        "R2:student_a:5-4": "教師說清非必要追加後，學生對其不滿微降",
+        "R2:student_a:10-2": "補交目的和缺項已有書面依據，學生不再需要密集追問",
+        "R2:teacher:2-2": "導師辨清原需判讀範圍，減少對待辦無法界定的焦慮",
+        "R3:student_a:5-4": "導師承認自己未及時回覆，學生累積不滿稍緩",
+        "R3:teacher:2-2": "導師面對主管可能要求改善或追蹤，自身焦慮短暫增加",
+        "R4:student_a:5-4": "學生不再被要求無限重作，對教師不滿下降",
+        "R4:student_a:10-2": "確定不需新增稿件後，對無限拖延的督促緊迫度降低",
+        "R4:teacher:2-2": "導師收斂新增待辦並明確原工作範圍，焦慮稍緩",
+        "R3:student_a:10-2": "學生得知內部追蹤後，進一步要求下次明列已看與未看部分，對教師具體進度的督促微增；紀錄並未給他判讀結果，不冒稱無須再催。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "851d23e135654730994547f44c4d2c9970530ae77294e9552d76318ce0a9433c",
+      "checkedAt": "2026-12-04T23:26:08.021Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e61358995a3f79607707ec1db1124170f64774e5cdc62cda8d9c6e460d395704",
+        "beforeSha256": "865b86a84e92d693d0c7d2f0a4ebc41e233186e2a59feaeb51ee226aab5e1ce3",
+        "beforeEvidenceSha256": "2aacd985f473655c6d47b427f83d6d4cc369c51835b45c93d16929a0dfeaf7b1",
+        "afterSha256": "da844e867ccad40879967ebf587ff2a13aa4550b475461e859ac1429dddf10e1",
+        "evidenceStateSha256": "dd136a0f284c7e915715e66ba54b5e8c67a097892b9a47fe3f0a2f1a5f3243b4"
+      },
+      "lastDialoguePolish": {
+        "plan": "8e05012da89653eec013d74737973452f2a4c85bd800d2e7b66c659c0c58c620",
+        "beforeSource": "da844e867ccad40879967ebf587ff2a13aa4550b475461e859ac1429dddf10e1",
+        "beforeEvidence": "d03ad7e839333c5e65ea940e0243b633078886a31ca3f0f0f6d025ea4b663811",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "把確認哪題與其餘待判讀化為問答，不指定原文未說的題號，不立即宣布通過，保留後續工作與學生仍不滿。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "851d23e135654730994547f44c4d2c9970530ae77294e9552d76318ce0a9433c",
+    "seedAssignmentVersion": 1
+  }
+}

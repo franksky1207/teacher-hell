@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1107",
+  "seedId": "S1700",
+  "codes": [
+    "1-4",
+    "6-4",
+    "7-1",
+    "12-1"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1107.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "59db42e4d69073b3f2178f1f84cbd7051d32bce8a7ec3335b4582d44ccd5ead8",
+      "checkedAt": "2026-11-27T17:26:48.377Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "徵詢全班對輪換頻率的一般感受，不提這封信。",
+            "action": "提出去識別自願需求徵詢，不以多數排除必要調整。",
+            "tradeoff": "占班務，可能分歧。"
+          },
+          {
+            "id": 2,
+            "text": "提議延長到一個月試行，先走合規協調。",
+            "action": "提出有限期座位頻率調整建議，未正式實施。",
+            "tradeoff": "需追蹤，可能不准。"
+          },
+          {
+            "id": 3,
+            "text": "邀孩子自願說自己適應座位的經驗。",
+            "action": "提出非必要一般適應交流，不逼其替家長站隊。",
+            "tradeoff": "花課間，可能與家長不同。"
+          },
+          {
+            "id": 4,
+            "text": "我願做一張換位前可自用的整理卡。",
+            "action": "自製原創收納與學習準備工具，不蒐同儕喜惡或保證適應。",
+            "tradeoff": "占備課，可能被嫌多餘。"
+          },
+          {
+            "id": 5,
+            "text": "先維持目前頻率，約定下次循既有班務程序再議。",
+            "action": "拒絕立即單方改頻率，接受未來合規提案，不虛構新門檻。",
+            "tradeoff": "家長可能覺得被拖。"
+          },
+          {
+            "id": 6,
+            "text": "向學務詢問其他合規座位安排的公開案例。",
+            "action": "查詢一般程序資訊，不調他班學生個資。",
+            "tradeoff": "可能不適用。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我有點受不了被叫去當匿名擋箭牌，願意多開一次自己的班務說明，具名講我的考量，不替誰背書。",
+          "action": "提出教師本人主持額外一般座位程序說明的邀請，不揭家長身分、未取得出席同意。",
+          "tradeoff": "多花時間，也可能當場被質疑。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1198045501
+        },
+        "selectedIds": [
+          3,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 3,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "50454b40f4b6b276ce3c8933fe0d71e8c568751563ed3a64040925388a0cdcb0"
+      },
+      "consequenceDirections": {
+        "A": "可出現不同理由，未徵詢不當已共識。",
+        "B": "孩子可拒談，必要支持不受影響。",
+        "C": "家長可不出席，教師不能以說明取代學生合理調整。",
+        "D": "必要個別調整仍即時辦，不能拿兩週慣例擋合理需求。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "619927b8ca22c26db4d579a2bc841a5432345b42cef04ada8878a98d6b2b986b",
+      "checkedAt": "2026-12-02T11:01:51.470Z",
+      "resultCausality": {
+        "R1": "完成去識別自願感受徵詢，家長補充適應情況；未改兩週輪換制度或揭露來信者。",
+        "R2": "完成孩子自願座位適應交流，未使其替家長站隊；家長要求尚存、班級程序未變。",
+        "R3": "教師提出額外班務說明邀請並收到家長問題，未實際召開或取得其他家長出席同意。",
+        "R4": "維持本輪既有座位程序，接收並區分個別需求與制度意見；未立即改制，家長保留原要求。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:6-4": "由只要求教師悄悄改制，改接受徵詢全班不同看法並補具體資料，較願讓自己的主張面對分歧；身分仍受保護。",
+        "R1:parent_a:12-1": "家長聽到學生不同感受後，不再要求立即改成整學期固定，程序修改要求略緩和。",
+        "R2:parent_a:6-4": "家長同意孩子可以拒談或表達不同看法，較願意面對分歧。",
+        "R2:parent_a:12-1": "家長在聽聞不同需求後暫緩強調立即改制，程序變更要求稍降。",
+        "R3:parent_a:12-1": "家長願先以問題參與說明而非堅持直接改制，程序變更要求略緩。",
+        "R3:parent_a:6-4": "家長仍反覆要求隱匿來信，顯示面對公開分歧的迴避傾向略強。",
+        "R4:teacher:1-4": "教師明確守住必要個別調整與一般程序變更須分開處理的原則。",
+        "R4:parent_a:12-1": "家長對未立即改制仍表達不滿並保留要求，程序修改意願持續提高。",
+        "R4:parent_a:6-4": "家長直接表達自己認為未被聆聽的意見，而非完全迴避衝突，迴避傾向略降。",
+        "R1:teacher:1-4": "教師以不揭露個別家長的方式徵詢意見，具體維持尊重隱私與公平程序的原則。",
+        "R3:teacher:1-4": "教師堅持不替匿名家長背書、不向孩子施壓且保留必要個別調整，堅持本人原則。",
+        "R2:teacher:1-4": "教師堅守不讓孩子被迫替家長站隊的原則，當次原則性略強。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "bfb02a12e07c4213232397bc6f534d1e37a284203d705d5da84275d8c31fd131",
+      "checkedAt": "2026-12-04T16:20:04.653Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "51afb4d72b7bcada6db2d0071104c6375fc20921ab507b024039760251706c8f",
+        "beforeSha256": "463d5e10890520e6d5fe6d8791148f614c902e11d6db59d15e8fcad293f62940",
+        "beforeEvidenceSha256": "ba59afc55f8ee710ef2176a0b8779e3b20ac597d9fc956c1000b53023730c328",
+        "afterSha256": "bfb02a12e07c4213232397bc6f534d1e37a284203d705d5da84275d8c31fd131",
+        "evidenceStateSha256": "41da6fd8ad26e19ec6fbe4f1ed29391576bde1a293c24d2a7883d9884ab15337"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "bfb02a12e07c4213232397bc6f534d1e37a284203d705d5da84275d8c31fd131",
+    "seedAssignmentVersion": 1
+  }
+}

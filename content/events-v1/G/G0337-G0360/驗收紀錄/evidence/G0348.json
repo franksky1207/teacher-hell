@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0348",
+  "seedId": "S0506",
+  "codes": [
+    "2-2",
+    "3-4",
+    "10-4",
+    "11-4"
+  ],
+  "batch": "G0337-G0360",
+  "sourcePath": "content/events-v1/G/G0337-G0360/G0348.md",
+  "planningSourcePath": "content/events-v1/G/G0337-G0360/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "13e18a4d34a55e787495f2a553c537804c020c0b7f1e2cbd3a796a9c1cd5c43a",
+      "checkedAt": "2026-11-27T05:31:44.009Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只開本節必要的小份，明說其餘不列作業",
+            "action": "導師已只開本節必要的小份，明說其餘不列作業",
+            "tradeoff": "部分材料用不上，也要依授權保管"
+          },
+          {
+            "id": 2,
+            "text": "把未成立借用的剩餘材料退回，不把它算班級庫存",
+            "action": "導師已把未成立借用的剩餘材料退回，不把它算班級庫存",
+            "tradeoff": "未來要另借，也可能少了臨時方便"
+          },
+          {
+            "id": 3,
+            "text": "先讓少量自願試作者操作，其他人按原課程進行",
+            "action": "導師已先讓少量自願試作者操作，其他人按原課程進行",
+            "tradeoff": "參與不齊，也須合格照看"
+          },
+          {
+            "id": 4,
+            "text": "由兩位教師共同重排一個可停下的小步驟，做到就先結束",
+            "action": "導師已由兩位教師共同重排一個可停下的小步驟，做到就先結束",
+            "tradeoff": "整體成品不完整，也要依任課目標調整"
+          },
+          {
+            "id": 5,
+            "text": "請學生先選與目標有關的一種媒材，不規定整盒通吃",
+            "action": "導師已請學生先選與目標有關的一種媒材，不規定整盒通吃",
+            "tradeoff": "作品會不同，也要確認各選擇都安全可行"
+          },
+          {
+            "id": 6,
+            "text": "記下本次實際用量與時間，再決定後續是否借用",
+            "action": "導師已記下本次實際用量與時間，再決定後續是否借用",
+            "tradeoff": "要多整理，不保證試過就持續採用"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也想玩那盒，向他借一小份，自己備課時試，不叫學生全做完",
+          "action": "導師已向物主提出僅供本人在合法備課空檔自願小份試材的借用請求，依授權與安全執行，不擴大學生任務或占用未同意資源",
+          "tradeoff": "要取得物主同意並自負時間，失敗也不能再添學生作業"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2915654546
+        },
+        "selectedIds": [
+          2,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 3,
+          "D": 6
+        },
+        "optionsDigest": "431e82cbda9b36e8a3cd6f1f4a41f01a3c698b88468665c7bb063d3a9e2723c2"
+      },
+      "consequenceDirections": {
+        "A": "資源有明確界線，但原課程仍需在現有量內完成。",
+        "B": "教師能滿足自己的試材欲，學生保有原範圍；同事仍可拒借，不能被你的熱情推著送整盒。",
+        "C": "能看見真實耗時，卻不能把先試者變成要替全班示範到底的人。",
+        "D": "同事能依實際條件提供資源，不必靠一箱多帶證明支持。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／當批選項顯示文字定向潤飾複核，原行動、代價及映射不變"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a2aa31748e258f8c552a7fdcf23fb87aee0f11a25c353e468959e3657826949a",
+      "checkedAt": "2026-11-30T07:29:03.012Z",
+      "resultCausality": {
+        "R1": "未成立借用的剩餘材料已退回，原課程只使用核准部分，借用不算贈與。",
+        "R2": "同事同意有限借用，導師已親自試材並發現適用限制；學生工作未擴大。",
+        "R3": "少量自願試作在合規照看下進行，未使用全盒或擴大必做任務。",
+        "R4": "已核對實際使用量與時數，未形成後續借用承諾或班級所有權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-2": "同事看到未借出的部分確實歸還，對資源被耗盡的焦慮下降",
+        "R1:teacher_a:10-4": "同事實際協助核對已用份量與歸還方式，對導師協調合作提高",
+        "R1:teacher:3-4": "導師看到退回整盒後有學生鬆一口氣，辨識材料的呈現會被誤讀成作業量，對往後先呈本輪用量的規劃有當次適應經驗微增；非公私界線常識自動成長。",
+        "R2:teacher_a:2-2": "有限試材前已確認借用條件，同事對失控耗材的焦慮降低",
+        "R2:teacher_a:10-4": "同事實際提供有限試材與導師共同確認收返方式，協作提高",
+        "R2:teacher:3-4": "導師親自試材後修正新媒材適用情境，學習適應提高",
+        "R3:teacher_a:2-2": "同事確認有實際用量上限，對拖堂與耗材的擔憂緩解",
+        "R3:teacher_a:10-4": "同事自願協助限定試作材料核對，與導師協作增進",
+        "R3:teacher:3-4": "導師從小規模試作發現不同媒材的操作限制，適應能力提高",
+        "R4:teacher_a:2-2": "用量與借用期限被明確區分，同事對無限擴用的焦慮下降",
+        "R4:teacher_a:10-4": "同事實際共同核對材料紀錄並願另約需求，協作度提高",
+        "R4:teacher:3-4": "導師辨識展示與實用差異，調整未來教材設計的適應能力微增"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B15 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "301059b1a945ff41870d30261d66076e1446bdc298df333b35aae3989a15f96c",
+      "checkedAt": "2026-12-04T16:19:34.156Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e79fb1a3401c3436acb1042dc0407903ec83f702b52b6547cc87764b652d5621",
+        "beforeSha256": "2df6427759c19b20f9997c9979747a48324801a0702bd026bef1bd4567681697",
+        "beforeEvidenceSha256": "f205447840fb0ccff7df7ae4a3fb4fb068ecd7768194437dc741ba3cfffe3f64",
+        "afterSha256": "301059b1a945ff41870d30261d66076e1446bdc298df333b35aae3989a15f96c",
+        "evidenceStateSha256": "5613428dccf158de5f27ee82d659a47d78bf9d1e34148196772303fa3baff382"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "301059b1a945ff41870d30261d66076e1446bdc298df333b35aae3989a15f96c",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0917",
+  "seedId": "S1411",
+  "codes": [
+    "2-2",
+    "3-4",
+    "9-4",
+    "12-3"
+  ],
+  "batch": "G0913-G0936",
+  "sourcePath": "content/events-v1/G/G0913-G0936/G0917.md",
+  "planningSourcePath": "content/events-v1/G/G0913-G0936/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "481cefb030f13802d1bc7e31b3de44a9eb43e702af971ef61effbe16a621605e",
+      "checkedAt": "2026-11-27T15:22:49.795Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向原設施權責申請通風評估，不自開鎖扣。",
+            "action": "導師已提出有限正式通風評估需求，未取得結果或改設施。",
+            "tradeoff": "要等"
+          },
+          {
+            "id": 2,
+            "text": "在原可核可條件下申請本段替代教室，未准不移班。",
+            "action": "導師已提出原程序內有限替代教室申請，未取得場地或移動核准。",
+            "tradeoff": "移動有成本，也可能無空間"
+          },
+          {
+            "id": 3,
+            "text": "請原權責依現行辦法評估冷氣合理例外，不擅開。",
+            "action": "導師已提出現行制度內有限冷氣條件評估需求，未獲准或啟用。",
+            "tradeoff": "可能不准"
+          },
+          {
+            "id": 4,
+            "text": "這段減少本人非必要口頭連講，依原課內安排作有限個別練習。",
+            "action": "導師已在授課範圍限縮非必要講述，維持必要環境與健康接續。",
+            "tradeoff": "少一段講評"
+          },
+          {
+            "id": 5,
+            "text": "請職員提供可公開的限開與通風使用資訊，不讓學生猜開法。",
+            "action": "導師已提出既有合法設施資訊需求，未取得資料或新操作許可。",
+            "tradeoff": "不像立即解決"
+          },
+          {
+            "id": 6,
+            "text": "將本人可觀察的時間位置回原窗口，不與他爭誰更怕出事。",
+            "action": "導師已提交有限環境現況資訊，不作未測的健康或工程結論。",
+            "tradeoff": "要整理"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想自己講到像在對抗安全，這一小段和願意的學生一起在原安全公共區短休，先申請原課務允許，不逼大家硬坐證明沒事。",
+          "action": "導師已提出需原權責允許的有限自願安全轉場休息方案，未獲准、移班或改鎖。",
+          "tradeoff": "原進度少一段，還可能不被允許"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2704567023
+        },
+        "selectedIds": [
+          3,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 3,
+          "D": 1
+        },
+        "optionsDigest": "9f283be218d52e066e834dafb1b0a1d00283c4f0d1459698b2d1b7e623cbe052"
+      },
+      "consequenceDirections": {
+        "A": "可有共同理解，不教危險拆扣。",
+        "B": "教師申請本人共同有限活動轉場，不將休息當必要健康流程的替代或私自離室。",
+        "C": "可查合法彈性，不以專注低落冒醫療判定。",
+        "D": "可兼看風險，不把申請當空氣已改善。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "727b31ecfcec9cd2b3058aa0609a7b5afd4666e50b47a68eed2059e9b9554c36",
+      "checkedAt": "2026-12-02T02:57:59.890Z",
+      "resultCausality": {
+        "R1": "校安提供並更正公開使用圖，導師阻止學生伸手調整鎖扣，原通風措施照常。",
+        "R2": "獲當次同意並完成自願短休，留班者有成人照看，少講一題，設施未變。",
+        "R3": "獲當節冷氣例外並由值班人啟用，原防墜及通風措施維持，無往後授權。",
+        "R4": "通風評估已申請並補上原紀錄與教室觀察，未完成現勘，當堂改口答。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "親自確認圖示與現場差異後，用教室圖說明安全界線。",
+        "R1:staff_a:3-4": "實地比對舊圖和後台編號，更新對新設備的操作辨識。",
+        "R1:staff_a:9-4": "發現舊圖可能誘使學生嘗試調扣，主動抽換圖示。",
+        "R2:teacher:9-4": "實際執行分流前先核對留班照看與往返路線，更重視分流安全。",
+        "R2:staff_a:9-4": "主動查看樓梯動線，改道推器材以免和學生交叉。",
+        "R2:staff_a:12-3": "核實安全條件後保留教務與導師的休息安排，減少直接插手取消的傾向。",
+        "R3:teacher:9-4": "實際向班上交代當節例外的限制，避免同學自行操作。",
+        "R3:staff_a:9-4": "確認開冷氣後安全限開與必要通風仍被遵守。",
+        "R3:staff_a:12-3": "改以提供窗況協助有權者作決定，減少由自己主導教室操作。",
+        "R4:teacher:3-4": "發現設備紀錄的資訊限制後，改用座位觀察補足對教室的理解。",
+        "R4:staff_a:3-4": "比對申請需求後，辨明後台只顯示限開狀態，重標紀錄的用途。",
+        "R4:staff_a:12-3": "收回把限開資料當通風結論的做法，交由專業人員進一步評估。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3a41da6baf30465188d613875a1e93d7a9ffa818bb32a609d688215b6456215b",
+      "checkedAt": "2026-12-04T16:19:56.388Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4b01d36c978c5b27a430fd141a3475132d8f9907b63ee6b35ba7d82ae4beeaf7",
+        "beforeSha256": "2992abec9c356bb9e165895e9cdd9046bd4ad8bda76a4d6ec3f86eaff350b902",
+        "beforeEvidenceSha256": "cbd879d2287aea1a34542d4bf166a63b733aceba357ef00c4e6748f40d46ff89",
+        "afterSha256": "3a41da6baf30465188d613875a1e93d7a9ffa818bb32a609d688215b6456215b",
+        "evidenceStateSha256": "9de3e40835468c1d05bba7d34d2a33a74215dc39d0753d22851d7aefa47cb1b3"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3a41da6baf30465188d613875a1e93d7a9ffa818bb32a609d688215b6456215b",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0132",
+  "seedId": "S0210",
+  "codes": [
+    "2-1",
+    "4-1",
+    "5-2",
+    "9-1"
+  ],
+  "batch": "G0121-G0144",
+  "sourcePath": "content/events-v1/G/G0121-G0144/G0132.md",
+  "planningSourcePath": "content/events-v1/G/G0121-G0144/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e593dc9b45ccc3f424db4f4444fed790989aa8a1ed47cb55dd1d860cd926b480",
+      "checkedAt": "2026-11-27T03:57:12.283Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "把順序補回去，先問他現在還願不願意說。",
+            "action": "導師已把順序補回去，先問他現在還願不願意說。",
+            "tradeoff": "修正輪次，但下一位需等。"
+          },
+          {
+            "id": 2,
+            "text": "請他選課後私下說，不強拉回當眾發言。",
+            "action": "導師已請他選課後私下說，不強拉回當眾發言。",
+            "tradeoff": "降低曝光，但全班聽不到原想法。"
+          },
+          {
+            "id": 3,
+            "text": "向全班重新列清尚未輪到的人，照名單接下去。",
+            "action": "導師已向全班重新列清尚未輪到的人，照名單接下去。",
+            "tradeoff": "秩序可見，但比較費時。"
+          },
+          {
+            "id": 4,
+            "text": "讓所有尚未說到的人交短句，選共通想法再談。",
+            "action": "導師已讓所有尚未說到的人交短句，選共通想法再談。",
+            "tradeoff": "更多人有入口，但口頭交流縮短。"
+          },
+          {
+            "id": 5,
+            "text": "留一段課內自由補充，由他決定是否加入。",
+            "action": "導師已留一段課內自由補充，由他決定是否加入。",
+            "tradeoff": "保留機會，但原先順序感較弱。"
+          },
+          {
+            "id": 6,
+            "text": "請他指出剛才被跳過的時點，只先核對不逼他重講內容。",
+            "action": "導師已請他指出剛才被跳過的時點，只先核對不逼他重講內容。",
+            "tradeoff": "回應具體申訴，但討論題目暫停。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "被當眾抓包很不爽，先把接話權交給原排下一位，自己安靜記完順序。",
+          "action": "導師已停止即興接話，讓原排下一位先完成，自己記錄完整待發言順序並標回被漏者的可選補說位置，不取消其權利。",
+          "tradeoff": "不和學生頂回去，但受傷者需再等清楚說明。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2792264259
+        },
+        "selectedIds": [
+          3,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 3,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "02688349b5025fedd1bb46a7d7144c4fb1d01fa924885e9254c34fc1f98b6cf6"
+      },
+      "consequenceDirections": {
+        "A": "他可能願說清，教師可找漏接原因；不保證立即恢復發言熱情。",
+        "B": "遺漏可能被補齊，他也能看自己的位置；對教師的失望不必立刻消失。",
+        "C": "他的主張可被保留，可能嫌沒真正聽到自己；教師增加整理。",
+        "D": "課堂不再由教師隨口插隊，學生可能覺得仍被跳過；導師必須依記下順序給其可拒絕的補說位置。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "71aeaff609824388a97eac44576281dc439f727a9de4f1b719047310dbf355ad",
+      "checkedAt": "2026-12-02T00:19:47.676Z",
+      "resultCausality": {
+        "R1": "導師核對漏叫時點並保留學生發言機會，討論暫停，學生仍未重講內容。",
+        "R2": "學生依重新公布的順序完成短發言，全班輪次恢復可查，討論時間延長。",
+        "R3": "所有未發言者留下短句，共通問題被討論；學生個人完整發言仍未完成。",
+        "R4": "導師完整記錄順序、原排下一位已發言，被漏學生選擇延後補說。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-1": "學生因親自遵守舉手順序仍被漏掉，對該規則在當場的公平執行認同降低。",
+        "R3:student_a:5-2": "學生親自表達因完整發言被縮短而對導師感到疏遠，當次親近減少。",
+        "R2:student_a:5-2": "學生補說後仍收起平常與導師玩笑的親近互動，當次疏遠；按名單發言本身不充分證明9-1規範認同上升。",
+        "R4:student_a:5-2": "原本親近的學生仍保持距離，選擇不當場向導師補說；沒有直接表達對規範認同回升，不另記9-1。",
+        "R1:student_a:2-1": "學生明確表示今天很不爽，因被漏叫而心懷憤怒不平情緒。",
+        "R1:teacher:2-1": "導師面對學生當場質疑未動怒反駁，坦承疏失並冷靜記錄發言順序。",
+        "R2:student_a:4-1": "學生把原本準備的一大段縮減成兩句講完即坐下，表達與表現意願明顯降低。",
+        "R2:teacher:4-1": "課堂討論比預定慢且漏叫疙瘩仍在，導師引導討論的成就感略受挫折。",
+        "R3:student_a:2-1": "學生皺眉寫下質問句並表明不放棄追究被跳過一事，憤怒不平情緒上升。",
+        "R3:teacher:4-1": "導師改以短句收集未發言者想法並整理共通問題討論，積極促成全班參與。",
+        "R4:student_a:9-1": "學生不願在本節當場補說而選擇延後至下節，本節課堂發言配合度下降。",
+        "R4:teacher:4-1": "名單仍留待補位置且當眾被糾正的尷尬未消，導師教學推進成就感略挫。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "d4c4a08dc569cd13bbab86c2ff898d507f17d04414458bb3bebe4c018593c179",
+            "checkedAt": "2026-11-29T11:07:40.507Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R3"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b6637b913602c8a7a245bcbd7d946c9a2e7bb7d98974a9767b5ca1ba96474d5c",
+      "checkedAt": "2026-12-04T16:19:27.426Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4574ce9e58d56bb380135a8f23f729000740f971f097e0483c01863c395ab961",
+        "beforeSha256": "e73884df1ad9b7f44046dbc07a3c2e21cb1ab623645388b1743e10ce15b707b3",
+        "beforeEvidenceSha256": "93068e532710748558a5a95340b3aa7a12f58f05b0aa6bcc978c8e2c9c563cfd",
+        "afterSha256": "b6637b913602c8a7a245bcbd7d946c9a2e7bb7d98974a9767b5ca1ba96474d5c",
+        "evidenceStateSha256": "1df672ccc2370044f717afcf8d0a3e4a3ee3348caa8ddaa3dd3efab81e6f02eb"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b6637b913602c8a7a245bcbd7d946c9a2e7bb7d98974a9767b5ca1ba96474d5c",
+    "seedAssignmentVersion": 1
+  }
+}

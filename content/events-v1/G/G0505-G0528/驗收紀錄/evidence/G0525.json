@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0525",
+  "seedId": "S0764",
+  "codes": [
+    "1-1",
+    "7-2",
+    "10-1",
+    "12-3"
+  ],
+  "batch": "G0505-G0528",
+  "sourcePath": "content/events-v1/G/G0505-G0528/G0525.md",
+  "planningSourcePath": "content/events-v1/G/G0505-G0528/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "214301ea2b303c54f47265e68a9bf19763138517eb03cfdcd02f2d215daa7bc0",
+      "checkedAt": "2026-11-28T13:33:41.897Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請承辦書面說明原費用與新增項目的差別，再讓家庭決定。",
+            "action": "導師已向承辦提出分列費用說明需求，尚未取得核准或承諾金額。",
+            "tradeoff": "需等回覆"
+          },
+          {
+            "id": 2,
+            "text": "詢問只參加無額外費用部分是否可行，不先保證資格。",
+            "action": "導師已提出限範圍參與詢問，未替學生保留名額。",
+            "tradeoff": "內容可能縮小"
+          },
+          {
+            "id": 3,
+            "text": "提供原有支持方案的申請資訊，讓家庭私下決定。",
+            "action": "導師已提供經確認可用的支持管道，不索取無關醫療資料或保證補助。",
+            "tradeoff": "需要程序，也不保證通過"
+          },
+          {
+            "id": 4,
+            "text": "把目前還沒確定金額的那幾欄先留白，請家長等承辦正式說明出來後再決定要不要勾選。",
+            "action": "導師已請家長暫時保留未明金額欄位之勾選、待承辦正式說明費用後再行回覆，不放棄必要可及協助。",
+            "tradeoff": "不會在金額不明下草率簽名；可能錯過早鳥或先期統計。"
+          },
+          {
+            "id": 5,
+            "text": "向承辦申請延後尚未到期、可調整的意願確認，不延誤既定權益。",
+            "action": "導師已提出一般性期限調整建議，未擅自展延或只為單一家保留。",
+            "tradeoff": "可能不獲准"
+          },
+          {
+            "id": 6,
+            "text": "向承辦反映先把尚未核定的新增付費項目從這份現場說明暫緩移開，先照原費用與名額規則談。",
+            "action": "導師已向承辦反映將未核定新增費用暫緩列入當面說明、先以原有費用與名額規則為準，未擅自解除契約或保證名額。",
+            "tradeoff": "減少家長當場恐慌；承辦仍須正式公告最終費用方案。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再靠「我幫你想辦法」當好人，這次請承辦來聽，我不私下允諾。",
+          "action": "導師已提出經家長知悉的承辦同談邀請，尚未促成會談或轉嫁全部親師責任。",
+          "tradeoff": "得放下萬能形象，也要配合承辦時間"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 726480741
+        },
+        "selectedIds": [
+          3,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 5,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "cef5dabafde9e62557a471ac92ec70dd572194f9b2dee01a42c6cfd649a75682"
+      },
+      "consequenceDirections": {
+        "A": "請承辦書面分列原費用與新增項目能讓家庭清楚決定，但需等回覆。",
+        "B": "多出的考慮時間不等於專屬保位。",
+        "C": "家長可聽到真正有權者的回覆，教師仍須接回自己的部分。",
+        "D": "提供原有支持方案申請資訊不索取無關醫療資料，也不保證通過。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:33:41.893Z",
+          "reason": "B4定向修正：移除ord4未建立的「代填服務」與ord6未建立的「外包展示提案」，改為ord4請家長暫保留未明金額欄位勾選待正式說明後回覆、ord6向承辦反映將未核定新增費用暫緩列入當面說明，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "請承辦書面說明原費用與新增項目的差別，再讓家庭決定。",
+                "action": "導師已向承辦提出分列費用說明需求，尚未取得核准或承諾金額。",
+                "tradeoff": "需等回覆"
+              },
+              {
+                "id": 2,
+                "text": "詢問只參加無額外費用部分是否可行，不先保證資格。",
+                "action": "導師已提出限範圍參與詢問，未替學生保留名額。",
+                "tradeoff": "內容可能縮小"
+              },
+              {
+                "id": 3,
+                "text": "提供原有支持方案的申請資訊，讓家庭私下決定。",
+                "action": "導師已提供經確認可用的支持管道，不索取無關醫療資料或保證補助。",
+                "tradeoff": "需要程序，也不保證通過"
+              },
+              {
+                "id": 4,
+                "text": "這次不替家長代填意願，請本人看正式條件後回覆。",
+                "action": "導師已停止非必要代填服務並提供正式回覆方式，不放棄必要可及協助。",
+                "tradeoff": "少了熟人代辦方便"
+              },
+              {
+                "id": 5,
+                "text": "向承辦申請延後尚未到期、可調整的意願確認，不延誤既定權益。",
+                "action": "導師已提出一般性期限調整建議，未擅自展延或只為單一家保留。",
+                "tradeoff": "可能不獲准"
+              },
+              {
+                "id": 6,
+                "text": "取消我自己加的非必要外包展示提案，不拿家長支持當核准。",
+                "action": "導師已撤回自身非必要外包構想，未替學校解除既有契約或處理已成立費用。",
+                "tradeoff": "少了原想呈現的效果"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我不想再靠「我幫你想辦法」當好人，這次請承辦來聽，我不私下允諾。",
+              "action": "導師已提出經家長知悉的承辦同談邀請，尚未促成會談或轉嫁全部親師責任。",
+              "tradeoff": "得放下萬能形象，也要配合承辦時間"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 2786074056
+            },
+            "selectedIds": [
+              5,
+              2,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 2,
+              "B": 6,
+              "C": 5,
+              "D": "emotional"
+            },
+            "optionsDigest": "198614ccc340e50e74002305100fc0b09237c414add18c9544d327e101596de2"
+          },
+          "previousConsequenceDirections": {
+            "A": "若獲准可保留部分參與，仍依公平名額規則。",
+            "B": "基本活動仍按承辦安排，不能把取消歸咎這個家庭。",
+            "C": "多出的考慮時間不等於專屬保位。",
+            "D": "家長可聽到真正有權者的回覆，教師仍須接回自己的部分。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "86bd5933314b68acc4e6ff33172730c9fa66872ca0ed84de6b8adc08f06b3889",
+      "checkedAt": "2026-11-30T14:28:59.765Z",
+      "resultCausality": {
+        "R1": "承辦書面費用分項尚待回覆；家長暫停對未核准新增項目作決定，不再要求導師保證名額。",
+        "R2": "期限調整建議尚未核准，家長記下原截止日期並接受依正式回覆決定；導師須追蹤轉達。",
+        "R3": "承辦會談尚未成立；家長列出正式問題並停止要求導師保證費用或名額，導師已轉交提問。",
+        "R4": "家長已取得正式支持申請資訊並保留自行決定；未提出申請或取得補助，名額未被保證。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:10-1": "家長明確表示願意依承辦正式費用說明處理，支持導師先查明的立場",
+        "R1:guardian_a:12-3": "家長停止要求導師現場保留名額，降低對具體決策的介入",
+        "R1:teacher:1-1": "導師留下正式分項說明申請並釐清權限，履行向家庭提供正確資訊的責任",
+        "R2:guardian_a:10-1": "家長表明願依正式期限與回覆作決定，支持依法處理的方向",
+        "R2:guardian_a:12-3": "家長不再要求導師私下先保名額，對具體名額決策的介入降低",
+        "R2:teacher:1-1": "導師保留原截止期限資訊並承擔正式回覆追蹤與轉達責任",
+        "R3:guardian_a:10-1": "家長同意讓有權的承辦說明費用與名額，支持導師不私下保證的處置",
+        "R3:guardian_a:12-3": "家長不再要求導師直接決定或保留名額，將問題交權責程序",
+        "R3:teacher:1-1": "導師實際轉交家長問題並維持必要親師聯繫，不推卸責任",
+        "R4:guardian_a:10-1": "家長接受導師透過正式管道提供的資訊，支持先查資格而非口頭保證",
+        "R4:guardian_a:12-3": "家長把想直接交給導師的帳單收回，接受先看正式申請辦法、保留本人申請決定，未再以當場交帳單要求導師保證名額，對原個別保留決策的介入微降；未說家長原先要求教師直接核補助",
+        "R4:teacher:1-1": "導師提供已確認可用的正式窗口與必要文件說明，履行資訊責任且保護家長隱私"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B22 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8784e7746acdd2d70bd332ad3c9921eddf1a76543a12c0e778e352b94e98e01e",
+      "checkedAt": "2026-12-04T16:19:41.499Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ce5aed4ff9749385e125577c7238983227df5118dcbc6c23014c06794d72445e",
+        "beforeSha256": "6bedb3f3e414e113fdcaaddb3e84041ec89a6797cb236656d0fdf6a426a15e5b",
+        "beforeEvidenceSha256": "d4adeae0a6541fbb4a257ca65fd210ef61d5b8f301d6078ecaffef6b45a482b0",
+        "afterSha256": "8784e7746acdd2d70bd332ad3c9921eddf1a76543a12c0e778e352b94e98e01e",
+        "evidenceStateSha256": "6362ab56b71e7e3082fd3255d571d7d2e8d43ad3eaaccf820eae3c97af78a5ad"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8784e7746acdd2d70bd332ad3c9921eddf1a76543a12c0e778e352b94e98e01e",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0876",
+  "seedId": "S1340",
+  "codes": [
+    "1-4",
+    "2-4",
+    "8-1",
+    "10-3"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0876.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "9d95f814176f6de15e2d4d6ef1f816bcd29c8aceec5845eebca110f7f7eeb306",
+      "checkedAt": "2026-11-27T15:03:31.125Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "自己依原規定完成本人應簽部分，等原核准。",
+            "action": "導師已完成本人合法可簽欄位並提出原調動申請，未取得他人簽名或核准。",
+            "tradeoff": "可能趕不上想換的班"
+          },
+          {
+            "id": 2,
+            "text": "詢問原制度是否接受有效電子簽署，不先拍照當簽好。",
+            "action": "導師已查詢既有合法簽署方式，未取得同意或更改排班。",
+            "tradeoff": "可能不行"
+          },
+          {
+            "id": 3,
+            "text": "這次不換，按原有效安排走。",
+            "action": "導師已撤回本人未核定的非必要調換需求，維持原有效值勤。",
+            "tradeoff": "自己要重排私人事"
+          },
+          {
+            "id": 4,
+            "text": "申請在原可行期限內補文件，說清目前缺哪部分。",
+            "action": "導師已提出有限補件時程需求，未獲准或調派他人。",
+            "tradeoff": "要等也可能被拒"
+          },
+          {
+            "id": 5,
+            "text": "請原已談同事自行依正常管道確認本人欄，我不替他簽。",
+            "action": "導師已提出限原程序的本人簽署確認需求，未取得簽名或授權。",
+            "tradeoff": "他可能又忙"
+          },
+          {
+            "id": 6,
+            "text": "先請課務說明哪些尚未具備的條件最影響安排，不催他破例。",
+            "action": "導師已提出有限正式缺件條件確認，不取得調動許可。",
+            "tradeoff": "未必減少文件"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我自己也煩每次先說好再追紙，這次不求他通融，向主管申請一段原工作空檔把這件辦完；少一點自己偷偷趕的方便。",
+          "action": "導師已提出本人有限非急工作調整申請以處理原文件，未獲准或解除原值勤。",
+          "tradeoff": "得承認時間排不好，也可能不准"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4236265421
+        },
+        "selectedIds": [
+          2,
+          6,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 6,
+          "C": 1,
+          "D": 2
+        },
+        "optionsDigest": "f85abd4f24d38d36254c6e7ea135e859c4eb9a4ec147b2a53f64602c466cccd5"
+      },
+      "consequenceDirections": {
+        "A": "教師申請本人實際時間重排而非放寬簽署，不逼課務或學生替自己填。",
+        "B": "可排必要順序，不將詢問變口頭核准。",
+        "C": "可守程序，不代他人同意。",
+        "D": "可查替代，詢問不是核准。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b6ea943f440e54326cd6d5ead10f8b721c4e2a560622961b473740250493b28e",
+      "checkedAt": "2026-12-01T15:42:28.779Z",
+      "resultCausality": {
+        "R1": "教師提出有限工作時間調整但尚未核准，原值勤與監考安排維持；缺件清單已整理。",
+        "R2": "組員說明三項原缺件及核准順序；調動仍未成立，教師須依原職權補齊確認。",
+        "R3": "教師已完成本人合法簽署並送出申請，其他權責者尚未同意，原監考表與值勤未變。",
+        "R4": "正式查詢電子簽署適用性但尚未核准，本案仍依原監考與簽核安排進行，未用照片冒充簽名。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師不因時間急迫便要求代簽或私換監考，維持合法原則",
+        "R1:staff_a:1-4": "組員仍要求原簽核不跳步，並把缺件具體列明",
+        "R1:staff_a:10-3": "組員原要求教師先備齊才能再談，本次願先把不同送件路徑與可接續時段攤開協商，對教師的協商彈性提高；不等於免簽、准調或僅將流程解釋清楚。",
+        "R2:teacher:1-4": "教師不催促同事破例簽署，按合法條件逐項核對原則更明確",
+        "R2:staff_a:8-1": "組員看見教師不要求破例而主動釐清，對其配合專業的肯定提高",
+        "R2:staff_a:10-3": "組員原要求教師先備齊才能再談，本次願先把不同送件路徑與可接續時段攤開協商，對教師的協商彈性提高；不等於免簽、准調或僅將流程解釋清楚。",
+        "R3:teacher:1-4": "教師只簽本人合法欄位、不替他人代簽，堅守原授權界線",
+        "R3:staff_a:1-4": "組員維持不能代他人簽署的原則，核對更明確",
+        "R3:staff_a:10-3": "組員原要求教師先備齊才能再談，本次願先把不同送件路徑與可接續時段攤開協商，對教師的協商彈性提高；不等於免簽、准調或僅將流程解釋清楚。",
+        "R4:teacher:1-4": "教師明確拒以照片代替合法電子簽章，保持真實簽署原則",
+        "R4:staff_a:1-4": "組員核對身份與正式平台適用性後仍堅守合法簽核",
+        "R4:staff_a:10-3": "組員原要求教師先備齊才能再談，本次願先把不同送件路徑與可接續時段攤開協商，對教師的協商彈性提高；不等於免簽、准調或僅將流程解釋清楚。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "bcc9cbe52f495a3230c08ad4fb2d1cdb0d7e6f2237511f48cd96acd5d2d1b33d",
+      "checkedAt": "2026-12-04T16:19:54.837Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "0716289ddd458af9fb31426239b7f02cb4aeba661f06d10f70d4ea5d03c5752b",
+        "beforeSha256": "8b882ba70876f80724f914859360bfec15274b93538a23861e23eda2012901ed",
+        "beforeEvidenceSha256": "bccd0304785068ebccd7cbc7bbcdaaa889679ea9443c74c0e04bbf1092c79020",
+        "afterSha256": "bcc9cbe52f495a3230c08ad4fb2d1cdb0d7e6f2237511f48cd96acd5d2d1b33d",
+        "evidenceStateSha256": "e99345ce6f9ef5f6ca5459a8760a5f84adb26aafc378ac80565e2eab07d5073d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "bcc9cbe52f495a3230c08ad4fb2d1cdb0d7e6f2237511f48cd96acd5d2d1b33d",
+    "seedAssignmentVersion": 1
+  }
+}

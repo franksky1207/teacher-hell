@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1122",
+  "seedId": "S1725",
+  "codes": [
+    "3-4",
+    "7-4",
+    "8-2",
+    "9-4"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1122.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ed1a7364a1287c43fdcf55ee9eb93104a9016aa8c3a90a6739005e7c96b20ef3",
+      "checkedAt": "2026-11-27T17:26:48.405Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "申請把本人備用卡改採正式借還登記方式。",
+            "action": "提出未來本人卡片合規管理變更請求，未核准或建立登記。",
+            "tradeoff": "要多手續，可能不便。"
+          },
+          {
+            "id": 2,
+            "text": "詢問能否取消本人非必要備用卡資格。",
+            "action": "提出卡片權限縮減申請，不自行銷毀或宣稱權限已撤。",
+            "tradeoff": "日後借用較麻煩。"
+          },
+          {
+            "id": 3,
+            "text": "邀設備端提供成人門禁使用的正式簡介。",
+            "action": "提出額外一般說明資源請求，不代其承諾製作。",
+            "tradeoff": "需協調，可能制式。"
+          },
+          {
+            "id": 4,
+            "text": "我願做本人鑰匙與卡片的非敏感保管清單。",
+            "action": "額外整理本人可核實持有物，不公開卡號與安全細節。",
+            "tradeoff": "花時間，可能仍遺忘。"
+          },
+          {
+            "id": 5,
+            "text": "另詢問校方可否設置合規集中借用窗口。",
+            "action": "查詢新增集中管理可行性，不取得新窗口或人力。",
+            "tradeoff": "可能無預算。"
+          },
+          {
+            "id": 6,
+            "text": "不另提新制，往後嚴格按現有合法借卡方式。",
+            "action": "拒絕新增非必要制度協作，不拒本案依法查明與補正。",
+            "tradeoff": "原手續不便仍在。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "被直接說借學生我很不爽，想要求他在下一次額外成人說明會，用不指人的例子講卡號不等於人，別讓猜測一路傳。",
+          "action": "提出一般門禁資料解讀說明建議，不揭本案身分、不聲稱對方已接受。",
+          "tradeoff": "多一次溝通，可能被說轉移焦點。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4280934045
+        },
+        "selectedIds": [
+          2,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 4,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "fcd1959225b3311aad5667df83d936ce681379de44899f9694afbcdf5d58d28d"
+      },
+      "consequenceDirections": {
+        "A": "不以提案代必要當下查明與停卡控管。",
+        "B": "清單不是門禁安全鑑定，也不免必要交接。",
+        "C": "權責端可不同意，安全交接仍須完成。",
+        "D": "可被拒，必要個案澄清仍依法辦，不以提案免保管責任。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "66f67ebfa751f674fc287c135f3f00ded8fbd484153ef53eaa054f14a331cb09",
+      "checkedAt": "2026-12-02T11:01:51.495Z",
+      "resultCausality": {
+        "R1": "提出並被收件的備用卡借還管理申請，未正式核准登記；原異常刷卡仍待查明。",
+        "R2": "完成本人非敏感卡片盤點並依收回紀錄修正；異常刷卡使用人仍未知、門禁權限未變。",
+        "R3": "提出備用卡權限縮減請求並列明理由；未正式撤權、銷卡或認定異常使用人。",
+        "R4": "教師提出不揭個案的門禁資料解讀說明建議，設備組員尚未同意；原紀錄與必要調查維持。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師實際檢視本人備用卡可能造成的權限追溯風險，提高校園門禁安全意識。",
+        "R1:staff_a:8-2": "設備組員看到導師按制度處理卡片，而非私下要求掩蓋紀錄，對其專業作法的質疑稍緩。",
+        "R1:staff_a:9-4": "設備組員進一步分辨不同卡別的合法管理方式，增進門禁安全警覺。",
+        "R2:teacher:3-4": "教師學會核對舊卡繳回紀錄而非只憑記憶盤點，增進本人管理資訊的適應能力。",
+        "R2:staff_a:8-2": "設備組員見到導師願按證據修正清單，對其管理專業的疑慮稍緩。",
+        "R2:staff_a:3-4": "設備組員透過比對盤點與收回紀錄，增進本人系統資料核對的操作經驗。",
+        "R3:teacher:9-4": "教師辨識持有不必要卡片的風險並提出合規縮權要求，提高安全意識。",
+        "R3:staff_a:9-4": "設備組員核對卡片必要職務後才討論縮權，對門禁權限風險更審慎。",
+        "R3:staff_a:8-2": "設備組員看到導師主動處理可能多餘的權限，對其卡片管理專業質疑稍緩。",
+        "R4:teacher:9-4": "教師明確區分門禁卡號與實際操作者，增進本人對校園安全紀錄的判讀警覺。",
+        "R4:staff_a:8-2": "設備組員承認卡號不能單獨認定操作者，對導師的專業質疑稍緩。",
+        "R4:staff_a:3-4": "設備組員由單憑卡號推人，改接受資料只能顯示某張卡被使用的限制，對門禁資料意義有新的學習適應；不宣稱新學會後台操作。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "4722474da6f0c51de14917ceda6ea8c61f5309e737adb45825c7ddfd43dd0a5b",
+      "checkedAt": "2026-12-04T16:20:04.960Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "04dc366587d1592a81988001fffad23159a464437672e57d9af69698d3d2fe33",
+        "beforeSha256": "c031e3c23ba3036658112f5abf9a5f8611b4d4497b40737434ca6dc53660c7b0",
+        "beforeEvidenceSha256": "1277ad4229be6c8f39b75574e50be35e902ec1a93e58df0df3493d00a914a475",
+        "afterSha256": "4722474da6f0c51de14917ceda6ea8c61f5309e737adb45825c7ddfd43dd0a5b",
+        "evidenceStateSha256": "4fe8fe963f2eccbc15981a88f620a2c51fffd227015857c6c2a8fc3bf72c6147"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "4722474da6f0c51de14917ceda6ea8c61f5309e737adb45825c7ddfd43dd0a5b",
+    "seedAssignmentVersion": 1
+  }
+}

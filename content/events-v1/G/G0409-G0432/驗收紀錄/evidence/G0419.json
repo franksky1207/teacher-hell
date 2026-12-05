@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0419",
+  "seedId": "S0592",
+  "codes": [
+    "2-3",
+    "6-3",
+    "7-4",
+    "10-4"
+  ],
+  "batch": "G0409-G0432",
+  "sourcePath": "content/events-v1/G/G0409-G0432/G0419.md",
+  "planningSourcePath": "content/events-v1/G/G0409-G0432/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3e9f17c2afb4b84702f844df4da6563a7be91215240770962e034d05475e2ead",
+      "checkedAt": "2026-11-27T06:41:18.522Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "等他自己決定是否署名，確認後再接受代寄。",
+            "action": "導師已等他自己決定是否署名，確認後再接受代寄。",
+            "tradeoff": "心意由本人決定，但我要多留一點時間"
+          },
+          {
+            "id": 2,
+            "text": "陪他走到正常投遞處，讓他自己投。",
+            "action": "導師已陪他走到正常投遞處，讓他自己投。",
+            "tradeoff": "能一起完成，會占用我的私人行程"
+          },
+          {
+            "id": 3,
+            "text": "把明信片還給他，說明今天不方便代寄。",
+            "action": "導師已把明信片還給他，說明今天不方便代寄。",
+            "tradeoff": "守住自己的安排，也可能讓他失望"
+          },
+          {
+            "id": 4,
+            "text": "問他要不要先改那句最不好意思的話，不替他署名。",
+            "action": "導師已問他要不要先改那句最不好意思的話，不替他署名。",
+            "tradeoff": "可能比較敢寄，也多一次斟酌"
+          },
+          {
+            "id": 5,
+            "text": "請他先確認地址與郵資，我只負責照確認好的方式投遞。",
+            "action": "導師已請他先確認地址與郵資，我只負責照確認好的方式投遞。",
+            "tradeoff": "分清實際代辦範圍，也少了陪著猶豫的時間"
+          },
+          {
+            "id": 6,
+            "text": "建議他今天先帶回去，睡過一晚再決定。",
+            "action": "導師已建議他今天先帶回去，睡過一晚再決定。",
+            "tradeoff": "不在疲倦時趕著投，也可能一直擱著"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我忽然也想寫一張，自己買張卡和他各寫各的。",
+          "action": "導師已於私人可安排時間自行購買明信片、寫自己的收件人與內容，不索取同事鄰居地址、不代替其認領署名。",
+          "tradeoff": "花自己的錢和時間，原本的路程會延後"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3600390485
+        },
+        "selectedIds": [
+          4,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 6,
+          "D": 1
+        },
+        "optionsDigest": "2deedb01dcde17ca8140fd26d07ee5e83a7b5bc574b174c863b66640e2f5ce7c"
+      },
+      "consequenceDirections": {
+        "A": "文字更像本人願意說的版本，仍不保證署名。",
+        "B": "兩張不同的信可一起投，也可能有人寫完又留下",
+        "C": "他有時間重新讀過，後續可能改寄別種訊息。",
+        "D": "他可能補名，也可能收回明信片重新想。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "18c0415331f9777b3e1cc3e0629a5d78bb77009450316147e1108152d2c3f1ca",
+      "checkedAt": "2026-12-01T23:22:54.004Z",
+      "resultCausality": {
+        "R1": "同事實際修改明信片內容，但未確認署名與寄送，導師沒有代做決定。 補出同事說明想念而非追討的寫卡意圖與重讀改稿，署名寄送仍未決定。",
+        "R2": "導師自行購買並寫好一張私人明信片；同事原卡仍未完成寄送決定。 補出同事主動問導師開頭、兩人分享久未聯絡的措辭困難；沒有以寫卡解除搬家壓力。",
+        "R3": "原明信片仍由同事保管且未寄出；隔天同事主動私訊告知仍想修改，是否署名及寄送由本人決定。",
+        "R4": "同事自行決定署名與地址，導師按同意範圍完成投郵；是否送達及回覆仍未知。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G040",
+          "values": [
+            0,
+            1,
+            -2,
+            -1
+          ],
+          "key": "0,1,-2,-1"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:6-3": "同事願意向導師主動說出最難改的字句",
+        "R1:teacher_a:10-4": "同事與導師共同檢看文字而仍自行決定寄法",
+        "R1:teacher:6-3": "導師主動與同事討論文字而非代替署名",
+        "R2:teacher_a:6-3": "同事願意與導師一起坐下討論各自寫卡的事情",
+        "R2:teacher_a:10-4": "同事願與導師坐下一起斟酌各自卡片的措辭、分享改寫感受，有限私人交流的配合度微增；原卡仍未決定寄出",
+        "R2:teacher:6-3": "導師自願買卡並主動參與私人寫作交流",
+        "R3:teacher_a:10-4": "同事接受導師建議並共同確認暫緩寄卡界線",
+        "R3:teacher:6-3": "導師主動建議保留本人明天再決定的空間",
+        "R4:teacher_a:6-3": "同事自行確認署名後主動請導師代寄",
+        "R4:teacher_a:10-4": "同事與導師實際協調並完成合法投郵分工",
+        "R4:teacher:6-3": "導師投郵後主動發起私人完成通知，告知同事已投郵的實況；不把單純代辦或被動回答當作社交主動",
+        "R3:teacher_a:6-3": "隔天同事自行發起私訊告知重看卡片後仍想修改，實際增加私人聯繫主動性；未以暫緩寄送冒算已獲休息"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字定向整修：實讀目標R、必要開場固定選項、同篇R差異及Stage2相依因果；修後核讀目標文字、合法增減理由與四直接狀態；保留原核准歷史與單篇例外。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c297c8975492611e3ed703ef7507aa461c6cacea53c7421f31789f2059c17eaf",
+      "checkedAt": "2026-12-04T16:19:38.383Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "25692a4e5fa9dada5a8ac0e9a5dba7979a4c23771d6b70b8b765be435f2b3e16",
+        "beforeSha256": "ee59584a47be27bb2c9541dff7128bf039cb003a0b6b0daed872f7933019815a",
+        "beforeEvidenceSha256": "b75edd64a9143bfc9f9c7f2493cce53fdf5c5c0ad273f5950d800634f4da8b34",
+        "afterSha256": "c297c8975492611e3ed703ef7507aa461c6cacea53c7421f31789f2059c17eaf",
+        "evidenceStateSha256": "e0040fbe80a257fd0116432fdb15ca282829c1012f1aab15417f0a242080c1d7"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c297c8975492611e3ed703ef7507aa461c6cacea53c7421f31789f2059c17eaf",
+    "seedAssignmentVersion": 1
+  }
+}

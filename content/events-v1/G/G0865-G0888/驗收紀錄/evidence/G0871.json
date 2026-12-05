@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0871",
+  "seedId": "S1331",
+  "codes": [
+    "6-3",
+    "7-3",
+    "8-1",
+    "12-4"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0871.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "dd0a59d9f2f9656866fce884295e0b493c74c27b4d02264d3177bb6b71a426a1",
+      "checkedAt": "2026-11-27T15:03:31.119Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只提供原正式明細與來源，不加自己的價值判斷。",
+            "action": "導師已提供限可公開的正式費用資訊，不核准價格或推薦購買。",
+            "tradeoff": "他可能仍不覺得值得"
+          },
+          {
+            "id": 2,
+            "text": "向原承辦提出去年與今年項目差異的具體問題。",
+            "action": "導師已提出有限正式差異釐清需求，未取得結論或退費。",
+            "tradeoff": "要等回覆"
+          },
+          {
+            "id": 3,
+            "text": "讓家長依原期限決定是否參加，不額外勸報。",
+            "action": "導師已停止本人非必要報名勸說，維持原選擇及必要課務權益。",
+            "tradeoff": "班上人數可能少"
+          },
+          {
+            "id": 4,
+            "text": "詢問是否有原已核可的較低負擔方案，不先說能轉。",
+            "action": "導師已查詢既有合法替代方案資訊，未取得資源或核定減價。",
+            "tradeoff": "可能沒有"
+          },
+          {
+            "id": 5,
+            "text": "請原窗口在現有時段受理個別費用諮詢，我不代答審價。",
+            "action": "導師已提出既有費用諮詢需求，未取得時段或正式答覆。",
+            "tradeoff": "家長要再約"
+          },
+          {
+            "id": 6,
+            "text": "本次不再比去年誰報過，只確認孩子本人參與需要。",
+            "action": "導師已提出有限自願本人需求確認，不取得參與同意或價格認可。",
+            "tradeoff": "可能與家長想談不同"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也有點怕那句肯定變成必須保證值得，直接承認這筆我不替學校推銷；自己把原可用的免費學習途徑整理給他，報不報都一樣。",
+          "action": "導師已整理本人可合法提供的有限免費學習資訊，不新增正式替代資格或取得資源。",
+          "tradeoff": "自己得多整理，也可能被承辦覺得拆台"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 95491016
+        },
+        "selectedIds": [
+          1,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 4,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "716ed1df8a8323975c29558c8cb6f02ae91db0afe9a0d01203e27c938edc697b"
+      },
+      "consequenceDirections": {
+        "A": "可釐清差額，不以去年價當今年必須同價。",
+        "B": "可查選擇，詢問不是取得名額或折扣。",
+        "C": "可查事實，不用專業聲望背書價格。",
+        "D": "教師提供具體非付費資訊，不保證與營隊等值或藉此阻自願參加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "927c0fdadf9664e54549e82b36b9d50e6d2f021e9bb883f5085b9d3c9fdf2ec1",
+      "checkedAt": "2026-12-01T15:42:28.770Z",
+      "resultCausality": {
+        "R1": "教師已向承辦提出三項差異查詢，收到受理訊息但未取得成本結論；家長未報名或得到減免。",
+        "R2": "已查到既有公開替代活動資訊，但沒有任何轉換資格或減價核定；家長自行保留報名決定。",
+        "R3": "導師提供可公開正式明細並釐清非定價者身分；家長自行向承辦詢問費用名稱差異，無價格核定或退費。",
+        "R4": "教師提供原本可用的免費學習資訊而未創設報名替代資格；家長保留正式問責及報名自主決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "教師主動把兩張單的問題整理後聯繫原承辦，發起跨窗口查詢及與家長核對，當次主動互動增加；不是溝通精準度。",
+        "R1:guardian_a:6-3": "家長自願補出單據細項並主動邀教師一併查詢，當次主動交流增加；不是把問題寫得精準便加溝通能力。",
+        "R1:guardian_a:12-4": "家長將價格疑問正式轉成三項要求釐清的問題，問責更具體",
+        "R2:teacher:6-3": "教師主動另向承辦詢問可公開的其他方案，再與家長接續釐清，新增主動聯絡行動；不將6-3誤寫成3-1能力。",
+        "R2:guardian_a:12-4": "家長停止要求導師當場說明替代折扣，改向正式窗口查詢",
+        "R2:guardian_a:6-3": "家長隔天自主再聯繫教師、請轉正式詢問窗口，從原當面抱怨轉為主動開啟下一段方案資格交流；不以提問清楚當成6-3能力。",
+        "R3:teacher:6-3": "教師交出明細後仍主動邀家長指出要問的項目，發起有限對話，社交主動性略增；不以資料內容清晰本身計能力。",
+        "R3:guardian_a:12-4": "家長親自整理明細差異並提出正式費用問責",
+        "R3:guardian_a:8-1": "家長本人在本次明細互動後明說更肯定教師辨識專業責任的能力，教學問題仍願找教師，不只是原有肯定仍在。",
+        "R4:teacher:6-3": "教師不只被動轉單，主動拿自己整理的免費途徑向家長開啟另一段有限交流，主動性提高；不是替活動推銷。",
+        "R4:guardian_a:12-4": "家長撤回要求導師替活動保證價值的問責部分，改留正式定價問題",
+        "R4:guardian_a:8-1": "家長本人肯定教師新整理的免費學習路徑對學生的教學支持，對教師專業肯定增加；沒有以低價或拒推銷本身代替專業評價。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "45084d54cd9b5a1cc43434528d44546c9ad66ace43ea042de7fead2f4239fa80",
+      "checkedAt": "2026-12-04T16:19:54.749Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a144a745fdd5b01ad286fcf7ce916e1cc82835d6d115d66411168c5d64bf0a36",
+        "beforeSha256": "8eb1c9bb72486f0f196a701306fc2a50d1518a513667047b9b2136968804e881",
+        "beforeEvidenceSha256": "c87c20918fb479dfe31636dc80426f7b0264cd8e8cee4e834bab7b3b5b0da94e",
+        "afterSha256": "45084d54cd9b5a1cc43434528d44546c9ad66ace43ea042de7fead2f4239fa80",
+        "evidenceStateSha256": "2a7046a46b568c4d0dcfe6f26e1833f22c89c6b46eb9abcb42100c70a7dacb34"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "45084d54cd9b5a1cc43434528d44546c9ad66ace43ea042de7fead2f4239fa80",
+    "seedAssignmentVersion": 1
+  }
+}

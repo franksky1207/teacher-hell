@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0410",
+  "seedId": "S0583",
+  "codes": [
+    "6-3",
+    "7-4",
+    "8-3",
+    "9-4"
+  ],
+  "batch": "G0409-G0432",
+  "sourcePath": "content/events-v1/G/G0409-G0432/G0410.md",
+  "planningSourcePath": "content/events-v1/G/G0409-G0432/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f6714f67607460185205cedeacc3f8a797c031a9044308aa47fe32e361574541",
+      "checkedAt": "2026-11-27T06:23:07.074Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請他向兩位同學收回未確認的說法，不再帶人走側門。",
+            "action": "導師已請他向兩位同學收回未確認的說法，不再帶人走側門。",
+            "tradeoff": "把話講清楚，會有點丟臉"
+          },
+          {
+            "id": 2,
+            "text": "替他們問正常開門時間，依確認後的入口取餐。",
+            "action": "導師已替他們問正常開門時間，依確認後的入口取餐。",
+            "tradeoff": "不再猜近路，但可能趕不上這次下課"
+          },
+          {
+            "id": 3,
+            "text": "向負責人反映補貨時間變動造成的購食困難。",
+            "action": "導師已向負責人反映補貨時間變動造成的購食困難。",
+            "tradeoff": "有機會改善，但不能保證立刻改配送"
+          },
+          {
+            "id": 4,
+            "text": "確認校內今天還有哪些准許的購食方式，讓三人自行選。",
+            "action": "導師已確認校內今天還有哪些准許的購食方式，讓三人自行選。",
+            "tradeoff": "多一個選擇，價格與品項未必合意"
+          },
+          {
+            "id": 5,
+            "text": "問他願不願意改在前一天自行準備，不再把這扇門當固定辦法。",
+            "action": "導師已問他願不願意改在前一天自行準備，不再把這扇門當固定辦法。",
+            "tradeoff": "減少等待，但增加家庭或個人準備負擔"
+          },
+          {
+            "id": 6,
+            "text": "請值勤窗口處理目前確實未能購食的需要，我不私自帶他們離校。",
+            "action": "導師已請值勤窗口處理目前確實未能購食的需要，我不私自帶他們離校。",
+            "tradeoff": "按現有資源接續，選擇可能有限"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我自己的早餐也還沒吃，陪他們在正常入口等一次，時間到就一起換辦法。",
+          "action": "導師已在自身可用時間與正常安全等候處陪等，明確不耽誤學生上課；購食與費用各自處理，不把挨餓當測試。",
+          "tradeoff": "占掉我的空檔，也可能什麼都沒買到"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3675559455
+        },
+        "selectedIds": [
+          1,
+          6,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 3,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "4d39d27a92469eac3395fd492ba65ba9ce01ed9e89ba5ef3e94ab70fe4540cea"
+      },
+      "consequenceDirections": {
+        "A": "窗口能依當日狀況安排，學生不必再靠帶路者猜。",
+        "B": "承辦可能調整資訊或提供其他方式，也可能只能說明限制。",
+        "C": "同行者知道不能照舊走，仍須另想今天怎麼取得食物。",
+        "D": "教師親自遇到等待的不便，之後反映能說出實際情況"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "280a4ec8d511249a8b907f8c3829847ac538f115faebc6896f22fc86bfb34004",
+      "checkedAt": "2026-11-30T10:41:30.984Z",
+      "resultCausality": {
+        "R1": "已將購食困難交由正式值勤窗口處理，學生離開運貨動線，未形成擅自離校或開放側門的承諾。",
+        "R2": "負責單位確實收到開放時間的反映，但班表尚未變動；學生不再把個人經驗當成已核准的入口規則。",
+        "R3": "學生已向原兩位同行者及原群組收回未核實入口說法，三人撤出運貨路線；購食問題未被假裝解決。",
+        "R4": "在安全入口有限等待後改採既有合法替代方式；老師實際投入陪同時間，未進入側門或承諾店家會開門。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生承認先前未詢問入口規定並撤回判斷",
+        "R1:student_a:9-4": "學生撤離運貨動線並遵守安全入口",
+        "R1:teacher:9-4": "導師先把學生帶離貨車倒退路線",
+        "R2:student_a:8-3": "學生承認不能以單次經驗當每日開放規則",
+        "R2:student_a:9-4": "學生不再引導同學進入送貨通道",
+        "R2:teacher:9-4": "導師未為趕開門而破壞側門安全安排",
+        "R3:student_a:8-3": "學生當面收回沒有查證的側門消息",
+        "R3:student_a:9-4": "學生撤回同行者並離開卸貨危險區",
+        "R3:teacher:9-4": "導師落實引導學生改走正常通道",
+        "R3:teacher:6-3": "導師主動召集原同行者讓誤傳在原範圍得到澄清",
+        "R4:student_a:8-3": "學生從實際等候結果修正把猜測當規則的傾向",
+        "R4:student_a:9-4": "學生忍住繞走側門並依時間撤離",
+        "R4:teacher:9-4": "導師在正常入口陪同並於時限到達後安全改道",
+        "R4:teacher:6-3": "導師實際主動陪同學生在合規入口有限等候",
+        "R1:teacher:6-3": "導師主動向負責窗口發起聯繫，具體提出購食困難及開放時間問題，社交主動性微增；未把他人的查證進展算成自己信謠減少",
+        "R2:teacher:6-3": "導師主動向負責窗口發起聯繫，具體提出購食困難及開放時間問題，社交主動性微增；未把他人的查證進展算成自己信謠減少"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B18 96R獨立語意核讀與受影響R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "43bbd309dad0e63b404697072424d440fa01c36f1381f1c6a8e46221efdae9a8",
+      "checkedAt": "2026-12-04T16:19:38.234Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "eaabe2f917e37a826526298a678afb54b065a4d9c03e641cf52033e176d8cbb6",
+        "beforeSha256": "1027919e678ba80392d86716dccc63b14adede2d36f6440312208b32cc95e822",
+        "beforeEvidenceSha256": "06b02e9704f50574104a4a68210553c68409437f3fc2418ce882ddba93103446",
+        "afterSha256": "43bbd309dad0e63b404697072424d440fa01c36f1381f1c6a8e46221efdae9a8",
+        "evidenceStateSha256": "23fe7c200f29e78a03bbcae7b4d5e1e9e938e88160402a3d303e4881121ac266"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "43bbd309dad0e63b404697072424d440fa01c36f1381f1c6a8e46221efdae9a8",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0905",
+  "seedId": "S1390",
+  "codes": [
+    "5-2",
+    "7-1",
+    "10-3",
+    "12-3"
+  ],
+  "batch": "G0889-G0912",
+  "sourcePath": "content/events-v1/G/G0889-G0912/G0905.md",
+  "planningSourcePath": "content/events-v1/G/G0889-G0912/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "9f28a87332dec92018445b08e09499990d6bc1232e2c10cb025c4d5a5bebd3ad",
+      "checkedAt": "2026-11-27T15:12:48.835Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "按原已說明的公平方式抽順序，不先給任何組名次。",
+            "action": "導師已提出原班務允許的公平順序抽籤方式，未執行或指定結果。",
+            "tradeoff": "他失去熟人方便"
+          },
+          {
+            "id": 2,
+            "text": "依原可行時段讓各組自願交一個偏好，由我整合。",
+            "action": "導師已受理有限組別偏好提案，不取得定案或代各組同意。",
+            "tradeoff": "要等大家"
+          },
+          {
+            "id": 3,
+            "text": "保留原既有輪替次序，今天不另協商。",
+            "action": "導師已維持原合法可用輪替方式，不更改必要條件。",
+            "tradeoff": "彈性少"
+          },
+          {
+            "id": 4,
+            "text": "雙方若都願意，可依原規範提出互換，由成人核。",
+            "action": "導師已提供原規則內的自願換序途徑，未取得同意或核准。",
+            "tradeoff": "未必換成"
+          },
+          {
+            "id": 5,
+            "text": "把未定順序留到原班會公開討論，不在桌邊先排。",
+            "action": "導師已停止本人非必要桌邊定序，提出原班會有限討論安排，未定案。",
+            "tradeoff": "他要再等"
+          },
+          {
+            "id": 6,
+            "text": "只先確認節目需要哪些實際條件，不先填組名位置。",
+            "action": "導師已提出有限節目需求核對，不取得個別時段或優先。",
+            "tradeoff": "看不到立即結果"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想少盯一次鐘，問他願不願當這段自願計時員，順序我照原程序排，熟歸熟，第二個不送。",
+          "action": "導師已提出可拒絕的有限安全計時協作邀請，不取得承接或移轉核准權。",
+          "tradeoff": "他可能以為親近只換來多做事，我也得接受拒絕"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1631301597
+        },
+        "selectedIds": [
+          1,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 4,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "960c5c3a9a696eab0a98d6f9b0b36454955bcdee925e1658aaef7c819aac5fea"
+      },
+      "consequenceDirections": {
+        "A": "可減私下差異，不提前公開私人求助。",
+        "B": "可有自主，不讓學生代別組答應。",
+        "C": "可有明確機會分配，不手挑或改必要合理調整。",
+        "D": "教師以真實私人省力提出新有限分工，不以勞務換優先或嘉獎，必要成人主持仍在。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "70c397a8473a0cb279705e7ac5871a3a77a59c69b55cff1d1f30b455121bfdfe",
+      "checkedAt": "2026-12-03T13:04:27.463Z",
+      "resultCausality": {
+        "R1": "班會公開聽取順序需求，原安全條件維持，未定正式順序；導師因留下核對器材延後赴約，家人主動調整聚餐時間配合等候。",
+        "R2": "雙方未達換序同意，未完成互換或取得核准；原排序維持。導師因留校釐清換序規則錯過原定家庭聚餐。",
+        "R3": "公平抽籤已執行並保留合理調整，他組抽到末位，無先給名次；導師向家人傾訴處境並獲得情緒支持。",
+        "R4": "學生拒絕計時，導師自行用公開計時器處理，順序照原程序。導師準時赴約並與家人實測出計時器防反光擺法，待下次教室使用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-3": "他原本口頭就說第三也可，這次聽完另一組實際需求，願在同一公開程序按空檔改排，讓原先口頭彈性落到具體協商。",
+        "R1:student_a:12-3": "放下桌邊預排的做法，改在相同發言程序提自己需求。",
+        "R2:student_a:10-3": "接受對方只願談一個局部要求，並提出本人可延後的彈性。",
+        "R2:student_a:12-3": "擦掉擬填同意並不再要求導師先排自己的順序。",
+        "R3:student_a:5-2": "熟識未換得順序後，短暫拉開互動，首次未依慣例到桌旁收筆。",
+        "R3:student_a:12-3": "接受抽籤結果回座，改問本人順序下的取材安排，未要求導師改名次。",
+        "R4:student_a:5-2": "直接拒絕計時仍被尊重，學生自在回組互動。",
+        "R4:student_a:12-3": "知道計時與排序無關，實際未再桌邊要求前移。",
+        "R1:teacher:7-1": "導師因班會後留下核對器材而延後赴約，家人主動延後聚餐時間等候，實際體諒並支持導師工作。",
+        "R2:teacher:7-1": "導師留校釐清未成立的互換規則，完全錯過原定家庭聚餐，當次未能獲得原約的家庭陪伴與支持。",
+        "R3:teacher:7-1": "公平抽籤使原本親近的學生轉冷，導師聚餐時向姊姊傾訴為難並獲得理解與開導，增加情緒支持。",
+        "R4:teacher:7-1": "導師準時赴約歸還借來的計時器，家人實際在餐桌協助測試防反光擺法，提供實質協助與支持。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Independent Reviewer (九篇全零專項重構獨立驗收)"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "96007a9bdfb951eae3ec1da317c8932b3b48570a8287398241583b755e3d7a85",
+      "checkedAt": "2026-12-04T16:19:55.783Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "03a7139f1a63c912675de8bec4e8fea1b794cee4dcfe365adfe702d89b55443e",
+        "beforeSha256": "436e8065be7735dee09fdedf4fc2bb67fc0628bf79710e8a021e16f22d10410f",
+        "beforeEvidenceSha256": "aebd5b8cda1fefba3bc7af11ee06e25131791fd0bfc4f7821cb6c052d44b53d5",
+        "afterSha256": "03725859ed4cf38fed676e74844dfcaf16048fd453d02e9ec1f937aac1091645",
+        "evidenceStateSha256": "970b374e23c180653295c1913cc594e19d8e41d234381322f909d3760ae9292a"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "96007a9bdfb951eae3ec1da317c8932b3b48570a8287398241583b755e3d7a85",
+    "seedAssignmentVersion": 1
+  }
+}

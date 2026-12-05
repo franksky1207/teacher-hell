@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1472",
+  "seedId": "S2107",
+  "codes": [
+    "5-1",
+    "6-2",
+    "10-4",
+    "11-2"
+  ],
+  "batch": "G1465-G1488",
+  "sourcePath": "content/events-v1/G/G1465-G1488/G1472.md",
+  "planningSourcePath": "content/events-v1/G/G1465-G1488/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0fc61c4d7ee39881a5dcc282d36a43bf03dd5374e587b5f56ddefd47e3388e1f",
+      "checkedAt": "2026-11-28T02:23:56.204Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我請他現在回文字區做自己的部分，不加額外處罰。",
+            "action": "接回真實分工，安全收好工具後在合法可用時間處理，不強迫無限加時。",
+            "tradeoff": "打斷熱鬧、學生可能掃興。"
+          },
+          {
+            "id": 2,
+            "text": "我約定先完成手上安全可停的一小片，再按明確有限時段轉回。",
+            "action": "提出當次工作切換節點，未完成不假稱已補齊，不延誤必要課程。",
+            "tradeoff": "教師多追蹤，可能被讀成有空就可拖。"
+          },
+          {
+            "id": 3,
+            "text": "若各人同意，我協調真實互換分工，不讓文字區無人承擔。",
+            "action": "提出公平自願交換，不把有餘裕當他人必須接手。",
+            "tradeoff": "多人協調，可能無人願換。"
+          },
+          {
+            "id": 4,
+            "text": "我邀全組短暫核對各區進度，再由大家提出合理調整。",
+            "action": "額外有限工作協商，教師維持責任與安全，不公開羞辱。",
+            "tradeoff": "占製作時間。"
+          },
+          {
+            "id": 5,
+            "text": "我陪他把文字區先定一個可完成小段，之後讓他自己做。",
+            "action": "額外有限引導，不代寫內容或把陪同變所有人的義務。",
+            "tradeoff": "教師花時間，學生可能還想回去剪。"
+          },
+          {
+            "id": 6,
+            "text": "我保留分工，邀他自己提可行完成時點，不替他安排每一步。",
+            "action": "提出學生自主限時規劃，教師核對合法時段，不把口頭承諾當完成。",
+            "tradeoff": "教師需等待追蹤、可能仍落空。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想坐進那桌聊，偏偏冷門區空著；我願拿自己的課間陪他在文字區各做各的，讓這邊不再只有他一人，但字還是他來寫。",
+          "action": "承認也被熱鬧吸引，額外提出教師有限同場工作陪伴，不代作、不強迫學生陪老師，不侵正常休息權。",
+          "tradeoff": "教師放棄私人課間，學生可能仍嫌無聊。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 596847053
+        },
+        "selectedIds": [
+          4,
+          6,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 6,
+          "D": 2
+        },
+        "optionsDigest": "84c386650ccac9c1f9577ed063607fd350bc88f90f17649bc1afdd298c5245c8"
+      },
+      "consequenceDirections": {
+        "A": "可發展合作不一定是擠在一桌，教師也承受不去熱鬧處的選擇。",
+        "B": "可承接熱鬧區人多與冷區缺人的整體代價。",
+        "C": "可承接信任和協作需要真實可驗證的接續。",
+        "D": "可承接從眾的人能否真的從熱鬧退開。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "08374c5d897ddb3a6635a13c64a14fa23efc114ccd872ee736c3eef398189c5d",
+      "checkedAt": "2026-12-03T00:49:30.062Z",
+      "semanticReviewed": true,
+      "reviewer": "Google Agent Independent Reviewer (B62)",
+      "resultCausality": {
+        "R1": "執行A教師犧牲個人課間在文字區陪場；學生不好意思再擠回剪紙桌並開始動筆，進度推展一半。",
+        "R2": "執行B邀全組暫停核對各區進度；學生退出主圖桌並重新對齊分工，全組付出協調時間且略有抱怨。",
+        "R3": "執行C保留原分工由學生自提完成時點；學生口頭保證明天午休前補齊但尚未動筆，教師仍須追蹤。",
+        "R4": "執行D約定剪完手邊一小片安全收好工具後轉回；學生雖一度想續聊但在提醒下依約切換回文字區。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "reason": "犧牲課間精神-2，陪學生把冷門區做起來熱忱+2，沒能休息且聽他嘀咕情緒-1，靠陪坐才動掌控-1。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "打斷製作盯全組精神-2，組員願意討論調整熱忱+1，部分組員抱怨佔時間情緒-1，尚待執行掌控0。"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "要記著明天核對精神-1，對空頭保證無奈熱忱-1，看他笑嘻嘻敷衍情緒-1，訂出檢核時點掌控+1。"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "在旁盯著切換節點精神-1，一般常規引導熱忱0，看他差點又黏回去情緒-2，如期轉回掌控+1。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-2": "沒有跟著湊向熱鬧桌，選擇坐在冷門區陪場。",
+        "R1:teacher:11-2": "犧牲自己的課間休息時間陪學生工作，時間餘裕明顯減少。",
+        "R1:student_a:5-1": "看見導師願意犧牲休息陪自己做冷門工作，信任感大增。",
+        "R1:student_a:6-2": "離開大家圍坐的熱鬧桌，回到獨立的文字區位置。",
+        "R1:student_a:10-4": "體會合作也包含守住沒人搶的冷門分工。",
+        "R1:student_a:11-2": "原本晃來晃去的時間餘裕實際投入文字資料整理。",
+        "R2:teacher:11-2": "花課間介入整組進度盤點與協調，消耗部分時間餘裕。",
+        "R2:student_a:6-2": "當眾看見各區失衡後，意識到盲目從眾擠在一起的問題。",
+        "R2:student_a:10-4": "參與全組實際溝通協調，重新對齊各自負責的分工。",
+        "R2:student_a:11-2": "空閒時間被拉回處理原定文字區分工。",
+        "R3:teacher:11-2": "必須留下明天午休前追蹤檢核成品的時間成本。",
+        "R3:student_a:5-1": "導師未當場拆穿或強硬管束，維持對導師的信任。",
+        "R3:student_a:10-4": "只給出口頭承諾而未接上現場進度，實質合作表現打折。",
+        "R3:student_a:11-2": "當下尚未開始動筆，仍保有餘裕充足的錯覺。",
+        "R4:teacher:11-2": "課間須在旁盯著十分鐘後的切換節點，耗去部分餘裕。",
+        "R4:student_a:6-2": "剪完彩紙後仍差點順口留下聊天，從眾慣性依舊明顯。",
+        "R4:student_a:10-4": "最終在提醒下依約切換回文字區，守住基本協作約定。",
+        "R4:student_a:11-2": "依約轉回文字區後，餘裕開始用於實際動筆。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3149eeb40c9e21e5e16aae79cd9b1e90150b5b7bf5ce816841ed55fcf959995d",
+      "checkedAt": "2026-12-04T22:46:06.370Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1970f63eaed9aba62fc6fb0e5e619eae87fae63c6b6e6a06020fd7bfbf151448",
+        "beforeSha256": "20514b1fd4a43fdb22880dec28152220b1d577f3f0e94320c42615ea9a6e88c8",
+        "beforeEvidenceSha256": "fe4bda02ffcda7226e70e45d6e656be3adb00b0bf742dd1538e330c920fadf3a",
+        "afterSha256": "3149eeb40c9e21e5e16aae79cd9b1e90150b5b7bf5ce816841ed55fcf959995d",
+        "evidenceStateSha256": "18dd20d006518296bb7143c4f5730a7921f01ffc396afb11a9c448c5789d3f46"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3149eeb40c9e21e5e16aae79cd9b1e90150b5b7bf5ce816841ed55fcf959995d",
+    "seedAssignmentVersion": 1
+  }
+}

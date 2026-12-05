@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1030",
+  "seedId": "S1589",
+  "codes": [
+    "2-4",
+    "6-4",
+    "11-3",
+    "12-2"
+  ],
+  "batch": "G1009-G1032",
+  "sourcePath": "content/events-v1/G/G1009-G1032/G1030.md",
+  "planningSourcePath": "content/events-v1/G/G1009-G1032/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0959d2759786cf28f962eb88d96af7c15a18b02041abfe28b7ebd79c168f7abe",
+      "checkedAt": "2026-11-27T16:30:48.653Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "在自己桌上加三個外標清楚的資料盤。",
+            "action": "教師另設本人可用的外部分類盤，不讓標示露出學生敏感資訊。",
+            "tradeoff": "需整理採買，可能占空間。"
+          },
+          {
+            "id": 2,
+            "text": "另邀他只協助一項不涉個資的公開工作。",
+            "action": "提出有限安全工作協作邀請，不強派任務或擅加其工時。",
+            "tradeoff": "能實際合作，需另確認分工。"
+          },
+          {
+            "id": 3,
+            "text": "這次不再接額外幫忙，我自己照原方式做。",
+            "action": "婉拒本人非必要桌面協助，維持正常工作互動。",
+            "tradeoff": "省溝通，可能讓新人退縮。"
+          },
+          {
+            "id": 4,
+            "text": "邀他在休息時說說，新人最怕被問什麼。",
+            "action": "提出成人自願經驗交流，不查私人家庭資訊。",
+            "tradeoff": "占休息，可能更尷尬。"
+          },
+          {
+            "id": 5,
+            "text": "提供校內既有新人支援資訊。",
+            "action": "提供合法內部支援入口，不替其安排人介入。",
+            "tradeoff": "可能被視為推開。"
+          },
+          {
+            "id": 6,
+            "text": "我改用自己的工作清單，不再只靠便利貼記進度。",
+            "action": "建立本人額外工作清單，不複製多餘個資或改職員權限。",
+            "tradeoff": "增加維護，可能仍漏寫。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我差點想發火，乾脆先請他陪我喝口水，這次不邊忙邊講。",
+          "action": "提出成人自願短暫休息邀請，暫停非必要說教，必要工作已接續。",
+          "tradeoff": "花自己的休息，可能被當敷衍。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2051613358
+        },
+        "selectedIds": [
+          4,
+          6,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 5,
+          "D": 6
+        },
+        "optionsDigest": "8ab1e4860c90227f302fcfd4e2641d968d03c29060c78a3a9989cbac2e0c19da"
+      },
+      "consequenceDirections": {
+        "A": "他可拒談或說出怕不被接納，教師不承諾能解決職場焦慮。",
+        "B": "職員可拒絕或放鬆，教師仍須自行調節怒氣，不要求對方安慰。",
+        "C": "職員可不用，教師不能宣稱資訊一給就已完成訓練。",
+        "D": "教師可能較能接續或覺得麻煩，職員也不因此取得查閱權。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "61ed063df7ad9c028d12c95aa159bc83a0fdc7c08cd1c3c2b359814fb39b2141",
+      "checkedAt": "2026-12-02T05:38:46.438Z",
+      "resultCausality": {
+        "R1": "完成成人自願經驗交流，職員說出怕顯得無用的職場焦慮；桌面工作已由導師接續。",
+        "R2": "暫停說教並短暫休息，職員承諾不再擅動桌面；午後待辦進度略微延後。",
+        "R3": "提供校內既有新人支援資訊，未代為安排介入；職員收斂主動幫忙並保持距離。",
+        "R4": "建立導師額外工作清單，未複製多餘個資或更動職員權限；增加日常維護步驟。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "R3": [
+          -1,
+          -2,
+          0,
+          1
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:6-4": "因未被追究便利貼而稍微放下對前輩的戒心，說出怕被當作無用的焦慮。",
+        "R1:staff_a:11-3": "理解不必靠搶著整理他人桌面來證明有用，減少盲目投入。",
+        "R1:staff_a:12-2": "不再緊盯導師忙碌動向找空檔出手，轉而專注自身適應。",
+        "R1:teacher:6-4": "主動邀新人茶水間對話，不因怕尷尬而只冷處理桌面問題。",
+        "R2:staff_a:2-4": "被請去喝水時一度緊張以為要被念，原本亢奮開朗的幹勁收斂下來。",
+        "R2:staff_a:11-3": "喝水緩和後主動承諾以後送公文不再碰導師桌上的夾頁。",
+        "R2:teacher:2-4": "暫停說教與對方喝口水喘氣，成功壓下火氣並維持平緩心境。",
+        "R3:staff_a:2-4": "收到新人支援聯絡表單後露出客套笑容，原本熱絡開朗的互動降溫。",
+        "R3:staff_a:6-4": "感到被畫出距離後更加小心翼翼，僅放公文就安靜離開以免出錯。",
+        "R3:staff_a:12-2": "經過導師座位時不再主動觀察與搭話，停止盯梢式幫忙。",
+        "R3:teacher:2-4": "拉開距離雖保住桌面，但自己帶新人的輕鬆感與愉悅也跟著減少。",
+        "R4:staff_a:11-3": "提議幫忙打表格被婉拒後退回走道，未再動手協助。",
+        "R4:staff_a:12-2": "確認桌面資料有權限限制後，不再盯著導師進度找機會插手。",
+        "R4:teacher:6-4": "當面婉拒其協助打表並重申桌面權限，不為人情而模糊工作界線。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b43_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "4605cd1486ac1e6aefbe89311246f65ed94855e2bc86220f2b953923a0dab751",
+      "checkedAt": "2026-12-04T16:19:59.707Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e04e4509458693b6f6de26ab9972e0e709ff37dc3cb3713071e770e63c83a4ff",
+        "beforeSha256": "f05f63dc8b5238aa8507ac067d9dd43b43df71e96bed9b57b8ed07b289605740",
+        "beforeEvidenceSha256": "88791e4ec7884796f42332aa37c87f849b1a47bb262e041bba76f7cd9b5dc424",
+        "afterSha256": "4605cd1486ac1e6aefbe89311246f65ed94855e2bc86220f2b953923a0dab751",
+        "evidenceStateSha256": "8e96916dd849df7a855f3fe0198c87ccbe7c77943b1c56878518170f03adeefb"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "4605cd1486ac1e6aefbe89311246f65ed94855e2bc86220f2b953923a0dab751",
+    "seedAssignmentVersion": 1
+  }
+}

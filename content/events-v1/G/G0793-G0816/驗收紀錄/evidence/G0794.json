@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0794",
+  "seedId": "S1228",
+  "codes": [
+    "1-2",
+    "2-1",
+    "5-2",
+    "11-1"
+  ],
+  "batch": "G0793-G0816",
+  "sourcePath": "content/events-v1/G/G0793-G0816/G0794.md",
+  "planningSourcePath": "content/events-v1/G/G0793-G0816/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6e424353d6ea45eb4757a3c66dee8e9470f8901476a8b064ccdafd6ce38f5f8a",
+      "checkedAt": "2026-11-27T14:16:49.416Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "協助他向主管提出實際工作重排申請。",
+            "action": "導師已提出本人可協助的工作負荷整理與申請，未獲核准或改正式評分。",
+            "tradeoff": "要列明負荷，可能被檢視"
+          },
+          {
+            "id": 2,
+            "text": "在他願意且規範允許下，只幫整理無作答內容的收件清單。",
+            "action": "導師已提出限授權及非敏感清單的事務協助，未取得資料或代批登分。",
+            "tradeoff": "只減掉小部分工作"
+          },
+          {
+            "id": 3,
+            "text": "陪他核對已明定的一題評分準則，由他依權責判。",
+            "action": "導師已提出限合法授課協作的準則核對，未接管評量或更動分數。",
+            "tradeoff": "會占彼此時間"
+          },
+          {
+            "id": 4,
+            "text": "他若願意，先休息原可用的幾分鐘，再回原正式安排。",
+            "action": "導師已提出原允許時間內的有限休息選擇，維持必要評量接續。",
+            "tradeoff": "批卷時間更緊"
+          },
+          {
+            "id": 5,
+            "text": "這次不額外代工，只幫他找到原有正式支援窗口。",
+            "action": "導師已提供既有工作支援聯繫資訊，不取得協助或撤本人原責任。",
+            "tradeoff": "同事可能覺得不夠義氣"
+          },
+          {
+            "id": 6,
+            "text": "請他自願把被酸的原話與時間記給自己，若要反映再走原程序。",
+            "action": "導師已提出限本人自願的工作事件記錄建議，未代提申訴或判定責任。",
+            "tradeoff": "要重想不舒服的話"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也聽煩那句沒經驗，陪他留在辦公室各做各的，不催他表現振作；我的原空檔就坐這裡。",
+          "action": "導師已將本人可支配短段用作在場合規陪伴及自有工作，不承接他人評分或強求情緒改善。",
+          "tradeoff": "自己的事會慢，也可能一路都沒話"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2066596544
+        },
+        "selectedIds": [
+          3,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 6,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "e90ea48b443bb8cd3fb9d8e4d6194a76d3d79bf54490810ad9d0c7fad8acc31c"
+      },
+      "consequenceDirections": {
+        "A": "可保角色界線，聯繫不是支援已到。",
+        "B": "可保事實，不能用紀錄換成績處置。",
+        "C": "可以釐清卡點，不把交情當額外分數。",
+        "D": "教師提供有限共同工作陪伴，不代改卷、不以陪伴保證對方復工或完成。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "60c2da9fe1d3b52f87285ce5e21aa3f097a15a0275ebed3e7c2126d806dc7eb0",
+      "checkedAt": "2026-12-01T12:38:17.430Z",
+      "resultCausality": {
+        "R1": "教師提供原正式支援聯絡資訊，同事自行收回試卷；未代改、未申請成功或更動評分。 導師實際花額外空檔整理可用支援資訊，未越權代工。",
+        "R2": "同事自願完成私人事件記錄，尚未申訴；原評量標準與處理權責維持。",
+        "R3": "在原授課協作範圍核對一題既定評分準則，科任自行判分；其餘評量與行政負荷未轉交導師。",
+        "R4": "教師於本人可支配時間完成有限陪伴及部分自有工作；科任收回試卷，仍自行負責合法評分。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-1": "同事已不再當場喊著送分發洩，怒氣稍退。",
+        "R1:teacher_a:5-2": "同事明說導師也無法直接幫忙，對兩人可互相依靠的親近感降低。",
+        "R2:teacher:2-1": "教師聽見同事所受的嘲諷而想起自己的遭遇，當下怒氣增加。",
+        "R2:teacher_a:1-2": "同事由氣頭上的送分念頭轉為留存事實、暫不衝動行事。",
+        "R2:teacher_a:2-1": "同事將話寫成可檢視記錄後，不再以喊送分宣洩怒氣。",
+        "R3:teacher:11-1": "教師花掉原定處理班務的空檔，自己的待辦工作負荷累積。",
+        "R3:teacher_a:2-1": "同事確認一題合法判分依據後，當下被酸而起的怒氣減少。",
+        "R3:teacher_a:5-2": "同事見導師在不越權前提下實際陪同核對，感到兩人更能互相支持。",
+        "R4:teacher:11-1": "教師因選擇留下陪伴而只完成部分班務，待辦工作增加。",
+        "R4:teacher_a:2-1": "同事說出真正壓力後停止怒喊送分，當下怒氣緩和。",
+        "R4:teacher_a:5-2": "同事能不被催促地向導師說出壓力，對彼此的親近與信任增加。",
+        "R1:teacher:11-1": "教師親自整理支援窗口與程序，額外佔用備課時間，工作負荷增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B34 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "926bed974239ffec65175076baa5df8eda3d01bbd6524e45787c6cd5af6fe393",
+      "checkedAt": "2026-12-04T16:19:52.306Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "06bfded4faf4e2d3521622723a5a848f5394d5e24a88b59a200d4924b6c015e2",
+        "beforeSha256": "ec355c01ef2bc092c3bd8eb3c5f799480e08b3aeec5a75a154fe5df46f8f66d7",
+        "beforeEvidenceSha256": "338b8f751dbe54d16e613ba7317f8e4ace5ccd28d1671f12ec355809de7dbcec",
+        "afterSha256": "926bed974239ffec65175076baa5df8eda3d01bbd6524e45787c6cd5af6fe393",
+        "evidenceStateSha256": "e600e4144d6cc5513b97957c314644a450e8d4d4499849f23557f847c0d80cfb"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "926bed974239ffec65175076baa5df8eda3d01bbd6524e45787c6cd5af6fe393",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0435",
+  "seedId": "S0611",
+  "codes": [
+    "2-3",
+    "3-1",
+    "5-3",
+    "12-2"
+  ],
+  "batch": "G0433-G0456",
+  "sourcePath": "content/events-v1/G/G0433-G0456/G0435.md",
+  "planningSourcePath": "content/events-v1/G/G0433-G0456/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "329353b55860fef3e253cb6fd3ad3f884464474492a5c5994c718ec88caac043",
+      "checkedAt": "2026-11-27T06:31:02.105Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀他坐一分鐘，吃完這一口再各自回去。",
+            "action": "導師已邀他坐一分鐘，吃完這一口再各自回去。",
+            "tradeoff": "接住談話，也把原本獨處切短了一點"
+          },
+          {
+            "id": 2,
+            "text": "謝謝他特地來說，今天仍想一個人吃飯。",
+            "action": "導師已謝謝他特地來說，今天仍想一個人吃飯。",
+            "tradeoff": "保留休息，也可能讓剛開始的親近有些尷尬"
+          },
+          {
+            "id": 3,
+            "text": "問他願不願意換到陰影處一起吃，各自吃各自的。",
+            "action": "導師已問他願不願意換到陰影處一起吃，各自吃各自的。",
+            "tradeoff": "共享空間，但不能保證對方想久留"
+          },
+          {
+            "id": 4,
+            "text": "約另一個彼此有空的工作日再聊，今天先各自休息。",
+            "action": "導師已約另一個彼此有空的工作日再聊，今天先各自休息。",
+            "tradeoff": "不在疲倦時硬撐，也可能之後一直約不上"
+          },
+          {
+            "id": 5,
+            "text": "告訴他我昨天其實猶豫很久，只說自己願意說的那一段。",
+            "action": "導師已告訴他我昨天其實猶豫很久，只說自己願意說的那一段。",
+            "tradeoff": "交流較真實，也暴露自己的不安"
+          },
+          {
+            "id": 6,
+            "text": "問他現在想有人陪，還是只是想把那句話送到。",
+            "action": "導師已問他現在想有人陪，還是只是想把那句話送到。",
+            "tradeoff": "避免直接猜，但可能讓場面忽然認真"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我想換個口味，問他要不要陪我去正常開放的地方買杯飲料，各付各的。",
+          "action": "導師已確認雙方有合法可用休息時間，邀請在不違反離校與值勤規定的可達地點自行購飲，對方可拒絕，不耽誤課務。",
+          "tradeoff": "多花私人零用與午間空檔，也得準時回來"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 685176059
+        },
+        "selectedIds": [
+          5,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 6,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "2be2ecf6e247af31baa1062df25abd56cb769b3ff873d6b7219396f8c1cfb2f0"
+      },
+      "consequenceDirections": {
+        "A": "後續能否赴約會決定這次邀請有沒有被接續。",
+        "B": "他可選說完就走，或表明希望坐一下。",
+        "C": "短路程可讓談話自然轉開，不必一直誇同一件事",
+        "D": "同事可能接著說自己的經驗，不能因此追問學生私事。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "20ca8d250d417ce5f81301047ff7f7fb30645c728e084bc9795aab9db342c17e",
+      "checkedAt": "2026-11-30T11:43:12.629Z",
+      "resultCausality": {
+        "R1": "兩人已確認下一次可談的合法時段，當日各自休息；同事對導師公開更正的尊重確實表達。",
+        "R2": "同事已明確表達此行只是傳達肯定、無意長談；雙方釐清需要後保留各自休息時間。",
+        "R3": "雙方於合法休息時間各自購飲並準時返回，未影響值勤與課務；同事自願接受一次短暫同行。",
+        "R4": "導師已向同事說明自己公開更正前的猶豫，未洩漏學生隱私；同事也表達自身相似顧慮。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-3": "同事親口肯定導師願意公開更正錯話的原則，尊重增加",
+        "R1:teacher_a:3-1": "同事與導師實際協調並確認可再談的工作日時間",
+        "R1:teacher:3-1": "導師清楚提出另約時段並與同事完成溝通",
+        "R2:teacher_a:3-1": "同事清楚說出只想送達肯定而非久談的意圖",
+        "R2:teacher_a:12-2": "同事注意導師便當快涼與休息情況並主動詢問",
+        "R2:teacher:3-1": "導師用直接詢問釐清同事是否希望陪伴，避免猜測",
+        "R3:teacher_a:3-1": "同事實際回應邀請並與導師同行、交流休息安排",
+        "R3:teacher_a:5-3": "同事明確肯定導師不將稱讚強行變成工作檢討的作法",
+        "R3:teacher:3-1": "導師在合法休息時間主動邀請同事並完成短暫交流",
+        "R4:teacher_a:3-1": "同事主動回應並分享自己公開表達前也會猶豫的經驗",
+        "R4:teacher_a:5-3": "同事更了解導師當時即使猶豫仍選擇更正的原則",
+        "R4:teacher:3-1": "導師實際表達自己曾猶豫的心情並守住學生隱私"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B19 24篇96R獨立語意核讀及29R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "e3def5ff3fd49b47e57527f6e518074055cdb0ee6d8479d84b704222f1ac1bcd",
+      "checkedAt": "2026-12-04T16:19:38.958Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "13c6722adb162c9b89e36024afac505dcbd7a54a302dcf1cf7e8fa15af8dcc08",
+        "beforeSha256": "16b4aa9eecc53412d8875818039acaca7a4d7c232c5b6fe4e53510188b9d7780",
+        "beforeEvidenceSha256": "b107b04ad403e50a67ca11194d9119329751f99580836bd2f25002317e68c592",
+        "afterSha256": "e3def5ff3fd49b47e57527f6e518074055cdb0ee6d8479d84b704222f1ac1bcd",
+        "evidenceStateSha256": "0877e17a4be3d64b754fc3637d60db9a5350cd6fd39c1f31e95fabfcda521e26"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "e3def5ff3fd49b47e57527f6e518074055cdb0ee6d8479d84b704222f1ac1bcd",
+    "seedAssignmentVersion": 1
+  }
+}

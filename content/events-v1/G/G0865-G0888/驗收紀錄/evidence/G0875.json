@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0875",
+  "seedId": "S1336",
+  "codes": [
+    "1-1",
+    "2-1",
+    "8-2",
+    "10-4"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0875.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6cbd8d385d30a450cf844c193edae801a376e8570e0be2cb0d68905b5d20c387",
+      "checkedAt": "2026-11-27T15:03:31.125Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "不私借兩節，維持原核定安排。",
+            "action": "導師已婉拒本人越權私換課，維持原必要教學接續。",
+            "tradeoff": "他可能覺得沒被支持"
+          },
+          {
+            "id": 2,
+            "text": "把兩節補教方案送原教務評估。",
+            "action": "導師已提出需原課務權責的有限補教排課申請，未獲准或換課。",
+            "tradeoff": "可能只准部分"
+          },
+          {
+            "id": 3,
+            "text": "請他在本科原可調短段處理一個共通卡點，不借他科。",
+            "action": "導師已提出限原任課職權的有限補教建議，未取得協作或減其他課。",
+            "tradeoff": "能補的少"
+          },
+          {
+            "id": 4,
+            "text": "原班務只精簡本人能改的重複說明，不動必要事項。",
+            "action": "導師已在本人班務權限精簡非必要重複說明，不核定全班改課。",
+            "tradeoff": "自己要整理"
+          },
+          {
+            "id": 5,
+            "text": "用原已合法可用的練習資訊提供自願查找，不另派必做。",
+            "action": "導師已提供既有有限自願練習資訊，不增加作業總量。",
+            "tradeoff": "學生未必使用"
+          },
+          {
+            "id": 6,
+            "text": "邀兩人只核一個代表題，先找退步發生哪裡。",
+            "action": "導師已提出限合法匿名題的有限共同檢視邀請，未取得定論。",
+            "tradeoff": "會慢一點"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不服一張平均就把早自習判掉，自己做一份真實時間使用說明送原主管，願意被看，但不讓他先替我刪兩節。",
+          "action": "導師已提交本人有限非敏感班務時間事實供正式評估，不取得改課核准或拒必要教學改善。",
+          "tradeoff": "要多整理，還可能看出自己安排確實有問題"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3099702193
+        },
+        "selectedIds": [
+          1,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 3,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "1c08ac8fdabd8194ce75a5122cab33de87f95a99a760ee459abe902995705f89"
+      },
+      "consequenceDirections": {
+        "A": "可有正式安排，不先對學生宣布。",
+        "B": "可回授課自主，邀請不等同事已答應。",
+        "C": "可守程序，不否定真學習需要。",
+        "D": "教師提交本人可核實工作資料接受檢視，不以競爭保留已知錯誤或冒其他人立場。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "44a95a215600c3e40f7dfd5361f49653cbbdd3986a36b32462f1e3fcfe91ee16",
+      "checkedAt": "2026-12-01T15:42:28.777Z",
+      "resultCausality": {
+        "R1": "兩節補教安排送交原教務評估但未獲核准；科任補充具體教學目的，原課表保持。",
+        "R2": "科任自主準備一題原本科可用的短段補教例題，尚未實施或證明成效；沒有挪借其他課時。",
+        "R3": "教師維持原核定課務而未私借兩節；科任保留正式提出時段疑慮的權利，另提供本科弱點清單。",
+        "R4": "導師完成可公開的班務時間事實說明並送原主管；尚無改課核准，雙方需進一步核對學習及時段資料。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "導師負責將影響課務的需求按正式權責辦理，不私換課",
+        "R1:teacher_a:10-4": "科任配合正式協調補上每節課的具體教學內容",
+        "R1:teacher_a:2-1": "科任由當面責怪轉為準備資料，怒氣稍降",
+        "R2:teacher:1-1": "導師以不影響其他課程的方式具體協助找出可先處理的錯誤",
+        "R2:teacher_a:1-1": "科任親自完成針對共通錯誤的補救例題規劃，責任投入增加",
+        "R3:teacher:1-1": "導師在承受質疑下仍維持班務課務責任界線並回應學習需求",
+        "R3:teacher_a:8-2": "科任在本次拒借之後明說更懷疑導師是否願意檢查原安排，並加重書面質疑，專業質疑增加；不是只因原本仍不認同就再加一次。",
+        "R3:teacher_a:10-4": "科任改以弱點清單及正式會議途徑尋求教學協調",
+        "R4:teacher:1-1": "導師主動負責提供實際時段證據供正式改善評估",
+        "R4:teacher_a:8-2": "科任發現部分固定活動非導師任意安排，對早自習的籠統質疑稍降",
+        "R4:teacher_a:10-4": "科任同意繼續依資料進行正式課務協調",
+        "R2:teacher_a:10-4": "科任接受導師提出的本科可調短段方向，主動完成分解例題供接續，與教師的當次協作增加；不因未借滿兩節就算協作下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "dfb7e58278fab72910f92041a6d6a000913af7c3eddef2c7a1cb2ee1b055152a",
+      "checkedAt": "2026-12-04T16:19:54.818Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1abb85f3c55d581619da2026f4ad4ca889fcd751eeac37bd56b665b752b6cc46",
+        "beforeSha256": "74fb1ac3c5142455f5b063744775371844452d40aed824b275dcd41ab359c029",
+        "beforeEvidenceSha256": "fddcdee527292a7d55870dd51b8f8d80d34ff02cf1fd4f37fbc208a02075a250",
+        "afterSha256": "dfb7e58278fab72910f92041a6d6a000913af7c3eddef2c7a1cb2ee1b055152a",
+        "evidenceStateSha256": "deb7bfb7c3c18f57aa938c5aac38384ca606e8c63f78b5f348531153637bf9de"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "dfb7e58278fab72910f92041a6d6a000913af7c3eddef2c7a1cb2ee1b055152a",
+    "seedAssignmentVersion": 1
+  }
+}

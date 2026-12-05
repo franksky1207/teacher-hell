@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0284",
+  "seedId": "S0409",
+  "codes": [
+    "4-3",
+    "5-3",
+    "6-3",
+    "9-4"
+  ],
+  "batch": "G0265-G0288",
+  "sourcePath": "content/events-v1/G/G0265-G0288/G0284.md",
+  "planningSourcePath": "content/events-v1/G/G0265-G0288/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "10be9dd8e3d7ed82c7f3f24f309625c07274355d6ce4d28630fcffcaf9c67b9c",
+      "checkedAt": "2026-11-27T05:05:35.323Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "獲准使用安全平地後再練，不回到樓梯邊",
+            "action": "導師已獲准使用安全平地後再練，不回到樓梯邊",
+            "tradeoff": "要重排動線，未必有合適場地"
+          },
+          {
+            "id": 2,
+            "text": "取消這次圍觀，讓同學回各自課間安排",
+            "action": "導師已取消這次圍觀，讓同學回各自課間安排",
+            "tradeoff": "少了觀眾，他可能失望"
+          },
+          {
+            "id": 3,
+            "text": "今天不拍，只在確認安全且允許的範圍練基本步",
+            "action": "導師已今天不拍，只在確認安全且允許的範圍練基本步",
+            "tradeoff": "沒有可帶走的影片，也得接受時間有限"
+          },
+          {
+            "id": 4,
+            "text": "請他自己選擇是否結束，不把停止等同不會跳",
+            "action": "導師已請他自己選擇是否結束，不把停止等同不會跳",
+            "tradeoff": "同學可能起鬨，教師須處理具體施壓"
+          },
+          {
+            "id": 5,
+            "text": "和他談清楚想不想收同學回饋，不因邀看就默認可評",
+            "action": "導師已和他談清楚想不想收同學回饋，不因邀看就默認可評",
+            "tradeoff": "可能有人覺得不能評論就沒意思"
+          },
+          {
+            "id": 6,
+            "text": "向場地管理者詢問日後可用的拍攝空檔，不先替他保留",
+            "action": "導師已向場地管理者詢問日後可用的拍攝空檔，不先替他保留",
+            "tradeoff": "可能沒有場地，也須重新確認拍攝同意"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你忽然想安靜看一次不被鏡頭追著走的舞，問他願不願意在獲准平地只跳給你看一小段",
+          "action": "導師已邀學生在安全獲准時空自願作短段非拍攝分享，不私下延留、不評分或要求專屬表演",
+          "tradeoff": "他可拒絕，你也得放下講評習慣，不延誤勤務"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 540661196
+        },
+        "selectedIds": [
+          1,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 6,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "c3d949404671be3b93e018954c5b5c9c9f3666d6c6eb08f180b6e6a0dd07f921"
+      },
+      "consequenceDirections": {
+        "A": "學生能保住退出權，卻未必立刻放下今天想拍好的心情。",
+        "B": "他有合適申請管道，今天的期待卻仍可能落空。",
+        "C": "學生可能享受一次不必做成影片的表現，也可能覺得少了同伴就沒意思；是否繼續由本人決定。",
+        "D": "他能保留自己的跳法，卻不能為原構圖讓場地條件退讓。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "eae352a3d4b45160038495ddae618cb7352d8222323bd30b3f25f891bc169077",
+      "checkedAt": "2026-11-30T03:34:55.520Z",
+      "resultCausality": {
+        "R1": "學生自願停止本次表演，原危險樓梯口不再使用。",
+        "R2": "已向場地管理者詢問合法拍攝條件，尚未核准時段。",
+        "R3": "學生自願在安全場地完成非拍攝短段分享，無評量或公開傳播。",
+        "R4": "學生於獲准安全平地練習，危險構圖停止，課程時間維持。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師落實危險地點停止拍攝的安全原則",
+        "R1:student_a:5-3": "學生因教師尊重停止權而增加敬重",
+        "R2:teacher:9-4": "導師確認拍攝需在安全合法場地進行",
+        "R2:student_a:6-3": "學生主動提出待確認後再邀同伴的方式",
+        "R2:student_a:5-3": "學生因導師願按規詢問而增加敬重",
+        "R3:teacher:9-4": "導師落實安全平地與不拍攝的演出條件",
+        "R3:student_a:6-3": "學生主動與教師分享本人舞步",
+        "R3:student_a:5-3": "學生因教師尊重自主表演而增加敬重",
+        "R4:teacher:9-4": "導師完成合規場地確認並監督安全練習",
+        "R4:student_a:5-3": "學生認可教師在不嘲笑下維持安全規範",
+        "R1:student_a:9-4": "學生自行收起危險構圖或重排不靠階梯的動作，把已知風險轉成可辨認的動線取捨，安全意識微增；停止表演或調整姿勢本身不是社交主動性。",
+        "R4:student_a:9-4": "學生自行收起危險構圖或重排不靠階梯的動作，把已知風險轉成可辨認的動線取捨，安全意識微增；停止表演或調整姿勢本身不是社交主動性。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3ea29fd32b2c661e1215e0e457f6e7287241b20d1fa3ccef644e8a29d3196783",
+      "checkedAt": "2026-12-04T16:19:32.021Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c224280b6277beeef915967afaa175d91347cf5e3871266eef2757f1e6974468",
+        "beforeSha256": "dce2eacf9b4103e8ee7b4551f242af2e925f2da5afa7d5ffc0e8df362a7ec51f",
+        "beforeEvidenceSha256": "aa72a7bc4f28f63469755f02c64fb9e2b046a2aac7ad0656f7618968d9f99135",
+        "afterSha256": "3ea29fd32b2c661e1215e0e457f6e7287241b20d1fa3ccef644e8a29d3196783",
+        "evidenceStateSha256": "56af98773a03b49fae892a919956ae0415adc76e4b9957766fed3f12443e4bc1"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3ea29fd32b2c661e1215e0e457f6e7287241b20d1fa3ccef644e8a29d3196783",
+    "seedAssignmentVersion": 1
+  }
+}

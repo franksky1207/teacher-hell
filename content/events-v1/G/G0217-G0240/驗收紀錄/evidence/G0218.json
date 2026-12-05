@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0218",
+  "seedId": "S0334",
+  "codes": [
+    "1-4",
+    "2-2",
+    "7-2",
+    "11-2"
+  ],
+  "batch": "G0217-G0240",
+  "sourcePath": "content/events-v1/G/G0217-G0240/G0218.md",
+  "planningSourcePath": "content/events-v1/G/G0217-G0240/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8e888005db2ae4eeae943587140cb1e791e1601a03ac57849629a98ddc7fd790",
+      "checkedAt": "2026-11-27T04:34:20.582Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請親子在都方便時試談一次吃飯與錄製的先後安排，不由你替雙方答應",
+            "action": "導師已請親子在都方便時試談一次吃飯與錄製的先後安排，不由你替雙方答應",
+            "tradeoff": "可能仍談不攏，也不能占掉家長上班時間"
+          },
+          {
+            "id": 2,
+            "text": "把校內作業要求與私人作品分開說清楚，不以完成自製影片作學校義務",
+            "action": "導師已把校內作業要求與私人作品分開說清楚，不以完成自製影片作學校義務",
+            "tradeoff": "家長可能少了一個勸停理由，孩子也不能再拿作業當藉口"
+          },
+          {
+            "id": 3,
+            "text": "請家長只提出想保留的共同用餐時間，不先全面禁止孩子創作",
+            "action": "導師已請家長只提出想保留的共同用餐時間，不先全面禁止孩子創作",
+            "tradeoff": "她可能覺得要求太少，孩子也未必接受"
+          },
+          {
+            "id": 4,
+            "text": "另約孩子合適時段聽他怎麼安排錄製，不在家長面前代猜動機",
+            "action": "導師已另約孩子合適時段聽他怎麼安排錄製，不在家長面前代猜動機",
+            "tradeoff": "要多一次聯繫，今晚的安排仍由家庭決定"
+          },
+          {
+            "id": 5,
+            "text": "提供可自願使用的親師或家庭溝通支持資訊，不強制轉介",
+            "action": "導師已提供可自願使用的親師或家庭溝通支持資訊，不強制轉介",
+            "tradeoff": "家長得另外找時間，也可能不需要"
+          },
+          {
+            "id": 6,
+            "text": "明確拒絕替停錄背書，只把已知家規與可協商項目整理回給家長",
+            "action": "導師已明確拒絕替停錄背書，只把已知家規與可協商項目整理回給家長",
+            "tradeoff": "她可能覺得你不肯幫忙，也得自己開口談"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想讓每通電話都變成代管孩子晚餐，說清今天只能談到哪一分鐘，餘下另約，不再陪著線上盯他出房門",
+          "action": "導師已說明非急迫電話結束時間並提出可行後續聯繫，未代下家庭禁令或放棄必要安全協助",
+          "tradeoff": "家長可能失望，今晚也未必談成；急迫安全問題仍須即時處理"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2016109901
+        },
+        "selectedIds": [
+          6,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 2,
+          "D": 6
+        },
+        "optionsDigest": "ef8cb53f3dc28358001153c7a5c4ee52930ed2b6a991fe9b378a93bd423f5e91"
+      },
+      "consequenceDirections": {
+        "A": "她知道教師不能補上夜班前全部陪伴，你則要守住另約時間，不能掛掉便忘。",
+        "B": "爭執較能集中在十幾分鐘的相處，錄製興趣不會直接被說成不務正業。",
+        "C": "家規爭議回到家庭，教師仍負責真正的課業要求。",
+        "D": "教師不會被借作家庭命令來源，親子仍須面對原先互相答應的事。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "80b0fcd2272117f13f2581a7e6974d064da18803dd1339d3932547b83606927b",
+      "checkedAt": "2026-11-29T23:53:55.879Z",
+      "resultCausality": {
+        "R1": "非急件電話按約結束，家長保留夜班前的時間；家庭晚餐仍需親子自行商量。",
+        "R2": "家長提出明確的共餐需求，孩子尚未同意當晚時段，未形成教師禁錄命令。",
+        "R3": "校方作業與私人錄影已釐清，家長將自行向孩子確認安排，教師未授權停錄。",
+        "R4": "家長取得家庭規則與協商項目的區分，未以教師身分要求孩子停錄。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "導師按約結束非急迫通話而保留私人時間",
+        "R1:teacher:2-2": "導師不再承擔即時代管家庭衝突的壓力",
+        "R1:guardian_a:11-2": "家長原想追加三件事，這次按約結束通話，取消追加佔用而保全一小段餐前空檔；不是單憑趕上原班交通便再增加時間。",
+        "R1:guardian_a:2-2": "家長已取得可用的急迫聯繫路徑而略減不確定焦慮",
+        "R2:teacher:1-4": "導師堅持不代替家庭做全面禁止的決定",
+        "R2:teacher:11-2": "導師協助釐清共餐時段占用聯繫時間",
+        "R2:guardian_a:2-2": "家長因孩子未確定回應而增加對當晚共餐的焦慮",
+        "R2:guardian_a:11-2": "家長需在有限上班前空檔額外協調用餐",
+        "R3:teacher:1-4": "導師維持校務與家庭決定的正當界線",
+        "R3:teacher:11-2": "導師花時間核對課業與私人創作資訊",
+        "R3:guardian_a:2-2": "家長對學校是否要求錄影的不確定感下降",
+        "R4:teacher:1-4": "導師拒絕冒用學校權限處理家庭規則",
+        "R4:guardian_a:2-2": "家長知道如何先提出具體要求而略減慌亂",
+        "R3:guardian_a:11-2": "家長在夜班前參與核對校務與私人錄影的差別，這段通話消耗原可自用的短空檔；親自與孩子談共餐本屬既有家庭責任，不再算新增負擔。",
+        "R4:teacher:11-2": "導師仍花時間聽取並整理家中既有規則和可商量要求，當次餘裕略減；拒絕代為下令不代表已多出原本不存在的時間。",
+        "R4:guardian_a:11-2": "家長在餐前花短暫時間整理原先要求並寫訊息，餘裕略減；不把原有親子溝通責任重算為新增家庭負擔。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b6588ef6a9023301fd7e7ef8a3fd3350d37749cea6b9c2d4d5be9ad1f3d47e47",
+      "checkedAt": "2026-12-04T16:19:30.316Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c97047fa549f19e2a3afcd328d111f673559c71292089a37b00043956fe78491",
+        "beforeSha256": "09b2aaa859614bdf66f3fca9725da4d73e38efc54efd73f2bb5b1b7e9746d21d",
+        "beforeEvidenceSha256": "8bddf7db0aa0f32592b6998d65dc17db620b5186691f305dd8ff9b722314d557",
+        "afterSha256": "b6588ef6a9023301fd7e7ef8a3fd3350d37749cea6b9c2d4d5be9ad1f3d47e47",
+        "evidenceStateSha256": "3d6f0d212dbb5a2ebe063474b3c4c09f28ad0e5d780a2a339bcb6d7f1cda6cd3"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b6588ef6a9023301fd7e7ef8a3fd3350d37749cea6b9c2d4d5be9ad1f3d47e47",
+    "seedAssignmentVersion": 1
+  }
+}

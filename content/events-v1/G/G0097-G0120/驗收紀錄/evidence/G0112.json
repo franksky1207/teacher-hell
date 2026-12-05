@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0112",
+  "seedId": "S0180",
+  "codes": [
+    "1-2",
+    "6-4",
+    "7-4",
+    "11-3"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0112.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ea1bab065e71097a4e8a5f18e74eb1ee6419afba2cec9e18543ca839600bb6f7",
+      "checkedAt": "2026-11-27T03:34:18.796Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先回去重訂這次接到幾點，晚一點再走。",
+            "action": "導師已回去重訂當次交接終點，暫緩自己離開。",
+            "tradeoff": "責任清楚但自己晚走。"
+          },
+          {
+            "id": 2,
+            "text": "照程序找能接班的老師銜接。",
+            "action": "導師已請合法可用接班者依程序銜接。",
+            "tradeoff": "分工可續但需聯絡。"
+          },
+          {
+            "id": 3,
+            "text": "請同事說實際還能留幾分鐘，再安排。",
+            "action": "導師已請同事說實際可留分鐘，據此重排。",
+            "tradeoff": "承諾真實但範圍有限。"
+          },
+          {
+            "id": 4,
+            "text": "向原交辦的人說明缺口，請他安排有權接手的人。",
+            "action": "導師已向原交辦窗口反映缺口，請其安排授權支援。",
+            "tradeoff": "責任回位但等待較久。"
+          },
+          {
+            "id": 5,
+            "text": "說好下次先看行程，再答應幫忙。",
+            "action": "導師已與同事訂明往後先看行程再答應。",
+            "tradeoff": "避免重演但當次仍要處理。"
+          },
+          {
+            "id": 6,
+            "text": "核對陪班還有哪些必要工作，減去不必延留的部分。",
+            "action": "導師已先核對陪班還需哪些必要工作，縮去非必要延留。",
+            "tradeoff": "可能減時但需權責同意。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "明說今天也很想準時走，接班確實妥了就離開，不再客氣多留。",
+          "action": "導師已說明你今天也很想準時走，只在合法接班者確實接妥後立刻離開，不再客氣多留。",
+          "tradeoff": "守私人時間但可能內疚。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1767245382
+        },
+        "selectedIds": [
+          2,
+          4,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 3,
+          "D": 4
+        },
+        "optionsDigest": "09e3329be1ce84da8d270261788a90bbf17605f4427bbafed6eee83b4b334e87"
+      },
+      "consequenceDirections": {
+        "A": "兩人可各走；未接妥前有人看。",
+        "B": "同事知道界線；交接成本需共同承擔。",
+        "C": "同事可改口；自己可能需回接。",
+        "D": "陪班可續；不能先走留空班。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.795Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3106f3110e2c1b9c30b3e9aa614a197a726a8ae356f4e0102979951940eb9e90",
+      "checkedAt": "2026-11-29T11:04:55.349Z",
+      "resultCausality": {
+        "R1": "新合法接班者實際銜接，原任課同事完成交接後自行離校，班級無照看空窗。",
+        "R2": "合法支援者確實接手後兩位教師才離校，原同事主動協助聯絡。",
+        "R3": "同事明示並履行實際可留分鐘數，合規接班者到場後完成交接。",
+        "R4": "缺口正式交權責窗口調整，原同事說明實際可留範圍並協助完成安全交接。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:11-3": "原同事仍完成必要交接並配合合法支援銜接，對有限時間內的協助投入具體增加。",
+        "R2:teacher_a:11-3": "同事自願協助確認合法接班人員並完成短時交接，投入具體支援。",
+        "R3:teacher_a:11-3": "同事自願給出並履行明確的十分鐘支援，實際投入班級照看。",
+        "R4:teacher_a:11-3": "同事主動向權責窗口提供可履行的協助範圍，保持實際班務支援意願。",
+        "R1:teacher:1-2": "在同事趕時間的壓力下仍按規定聯絡合法接班人並確認到場交接後才離校，克制不草率放手。",
+        "R1:teacher_a:7-4": "順利完成交接後及時趕上車班，保住原訂下班後的交通與生活安排。",
+        "R2:teacher:6-4": "直接向同事說清自己也想準時離開但只會等到合法接班者到位，未因不好意思而迴避溝通或獨自扛下。",
+        "R2:teacher_a:6-4": "聽清立場後鬆口氣，直言不用為了怕對方不好意思再客氣多留，並主動打電話確認支援者，減少無謂客套與迴避。",
+        "R3:teacher:6-4": "直接請同事把自己真正能留的分鐘數說清，不迴避時間限制的尷尬對話並據此重排接手。",
+        "R3:teacher_a:6-4": "坦率說出再留十分鐘後得去趕固定車班，未含糊敷衍，將尷尬改口化為可履行的承諾。",
+        "R4:teacher:6-4": "直接向原交辦窗口反映人力缺口並請對方按權責安排支援，未私下硬撐或迴避權責協調。",
+        "R4:teacher_a:6-4": "坦承原本怕被當成不願幫忙而答應太快，改為主動說明實際可協助範圍，不再用「都可以」掩蓋時間問題。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a507fa08a910d95e29cc6aa07b804e7918c8de9a6272270e31d339d8b6e5b61c",
+      "checkedAt": "2026-12-04T16:19:26.349Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "8d80686a0dd4a5e91c472f0445f51b04760ee686ba34aa59c4040c23081d43e9",
+        "beforeSha256": "959bb29949e690af45e00ad6e5a89b58b84009c18d46607d69986c1e029afb9e",
+        "beforeEvidenceSha256": "6263a3144c3024fdac1ec51fb9c140030d46b50e5b775d10b23d83f9215b8910",
+        "afterSha256": "a507fa08a910d95e29cc6aa07b804e7918c8de9a6272270e31d339d8b6e5b61c",
+        "evidenceStateSha256": "ba7771384d23f08dba832aacd95585e6f4d599aa2f68e399a4b113b53d9bc99e"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a507fa08a910d95e29cc6aa07b804e7918c8de9a6272270e31d339d8b6e5b61c",
+    "seedAssignmentVersion": 1
+  }
+}

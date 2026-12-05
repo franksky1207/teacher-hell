@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0777",
+  "seedId": "S1203",
+  "codes": [
+    "1-1",
+    "3-1",
+    "7-1",
+    "12-4"
+  ],
+  "batch": "G0769-G0792",
+  "sourcePath": "content/events-v1/G/G0769-G0792/G0777.md",
+  "planningSourcePath": "content/events-v1/G/G0769-G0792/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a85e2c77089924da003cae1ec7ac47a9683406e297c1c7706fc34a3e652a5bf9",
+      "checkedAt": "2026-11-27T14:07:59.136Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "卡片分別交還原作者，由他們自行決定私下收送。",
+            "action": "導師已按原權屬返還未公開卡片，不拆閱或代承諾收受。",
+            "tradeoff": "公開心意暫時沒去處"
+          },
+          {
+            "id": 2,
+            "text": "徵得雙方同意，僅協助這張私下轉交。",
+            "action": "導師已提出有限私下轉交協助，未取得雙方同意或完成交付。",
+            "tradeoff": "家長可能覺得沒有被看見"
+          },
+          {
+            "id": 3,
+            "text": "孩子若願意，請他自選一段送原承辦確認是否可展。",
+            "action": "導師已提出限本人自願及原核稿的摘段方案，未獲准或公開。",
+            "tradeoff": "仍可能感到要替大人表態"
+          },
+          {
+            "id": 4,
+            "text": "保留學生原作品，不為卡片新增展區。",
+            "action": "導師已維持原展示內容，不增設私人致謝用途或扣卡。",
+            "tradeoff": "家長這次準備沒進展示"
+          },
+          {
+            "id": 5,
+            "text": "家長若只想道謝，提供私下向原協助者口頭表達的機會。",
+            "action": "導師已發出可拒絕的有限私人致謝交流邀請，未取得收聽或公開同意。",
+            "tradeoff": "話不會留在牆上"
+          },
+          {
+            "id": 6,
+            "text": "詢問是否願保留卡片到家中再選，不在現場拆。",
+            "action": "導師已提出由原持有人帶回再決定的建議，未代管或承諾新用途。",
+            "tradeoff": "事情今天不會解決"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我有點羨慕孩子有這麼一張不給別人看的卡，乾脆把自己的好奇收掉，請家長也別向我解釋這張寫了什麼。",
+          "action": "導師已拒絕本人對該私卡非必要內容的進一步收聽及閱覽，不限制原權利者自行溝通。",
+          "tradeoff": "家長可能以為我沒興趣聽他的心意"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1270229600
+        },
+        "selectedIds": [
+          1,
+          5,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 1,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "454322e631eacbe61a884ff2c28cffde816441d464bcd978fe86ee846a31a821"
+      },
+      "consequenceDirections": {
+        "A": "可以把致謝與展示分開，不能強求對方留下聽。",
+        "B": "可保權利，不由教師替孩子答應。",
+        "C": "教師明確退出這張卡的內容見證，不替孩子拒收或阻斷家人正常溝通。",
+        "D": "作者、孩子及展示核可都不能省略。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3a71e6bb5358652e4e26766c2933389011e32177f30c930c0d96253e38098da7",
+      "checkedAt": "2026-12-02T02:29:50.018Z",
+      "resultCausality": {
+        "R1": "家長決定私下詢問受謝者意願，未完成交付、公開或閱覽孩子私卡。",
+        "R2": "私卡依權屬歸還，不開封、不公開，既有學生作品展示照常。",
+        "R3": "教師拒絕非必要閱覽私卡，家長轉述自己的致謝對象而停止代孩子解釋。",
+        "R4": "孩子拒絕摘段，未送核稿；家長停止代選並保有各卡作者權利。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G008",
+          "values": [
+            -2,
+            0,
+            -2,
+            2
+          ],
+          "key": "-2,0,-2,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "教師履行不擅閱學生私卡及保障展示範圍的責任。",
+        "R1:guardian_a:1-1": "家長決定親自負責私下致謝。",
+        "R1:guardian_a:3-1": "家長清楚重述姐姐具體協助孩子的事。",
+        "R1:guardian_a:12-4": "家長知道撤卡原因後減少追問。",
+        "R2:teacher:1-1": "教師依原權屬返還並完成合法展示核對。",
+        "R2:guardian_a:1-1": "家長自行承擔日後聯絡與送卡責任。",
+        "R2:guardian_a:3-1": "家長清楚說明原本對展示的誤解。",
+        "R2:guardian_a:12-4": "家長得到撤卡解釋後停止追問。",
+        "R3:teacher:1-1": "教師守住不探問學生私信的成人責任。",
+        "R3:guardian_a:1-1": "家長改為自行負責處理自己寫的卡。",
+        "R3:guardian_a:3-1": "家長具體說明自身希望感謝的協助者。",
+        "R3:guardian_a:12-4": "家長接受私卡不公開的原因而停止追問。",
+        "R4:teacher:1-1": "教師沒有把孩子拒絕公開當成放棄必要權利。",
+        "R4:guardian_a:1-1": "家長承擔自行保管與日後詢問的責任。",
+        "R4:guardian_a:3-1": "家長清楚說明孩子與自己的不同意願。",
+        "R4:guardian_a:12-4": "家長理解未獲孩子同意就不能展，追問減少。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f6b6eeadada54273166a3c4149b7abe8b8e0a893e821c092e7ffe3f405030f1d",
+      "checkedAt": "2026-12-04T16:19:51.664Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "609f0d2236a714309c741f69f74a41770a81f4981f4f6b3b3ff72540fcfb5569",
+        "beforeSha256": "90aea3fb5268b4cb43274554e9ef14774c42edf6ac7e708d212beb02a48089d6",
+        "beforeEvidenceSha256": "c1fc3938ab6d178fdfdae9c96467359130cd4a51d92980c479469b1f0465e567",
+        "afterSha256": "f6b6eeadada54273166a3c4149b7abe8b8e0a893e821c092e7ffe3f405030f1d",
+        "evidenceStateSha256": "a7fa2612ef9e9ab5d6abbf1af1567e29db787df4ff4d25db6d363b6da66473fc"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f6b6eeadada54273166a3c4149b7abe8b8e0a893e821c092e7ffe3f405030f1d",
+    "seedAssignmentVersion": 1
+  }
+}

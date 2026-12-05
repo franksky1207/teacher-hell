@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1100",
+  "seedId": "S1693",
+  "codes": [
+    "1-3",
+    "2-2",
+    "6-2",
+    "10-3"
+  ],
+  "batch": "G1081-G1104",
+  "sourcePath": "content/events-v1/G/G1081-G1104/G1100.md",
+  "planningSourcePath": "content/events-v1/G/G1081-G1104/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "aa98d130c50f91b9634831272b3bf0f92e4f56a4a51372ea1eb6a2443ac64bf3",
+      "checkedAt": "2026-11-27T17:18:02.272Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請他先說這張卷最想確認哪兩項能力。",
+            "action": "提出成人教學目標交流，不代命題教師核定卷面。",
+            "tradeoff": "花空堂，可能仍分歧。"
+          },
+          {
+            "id": 2,
+            "text": "提供班上自願回報的一般困難，讓他自行調題。",
+            "action": "額外整理去識別的一般學習需求，未代學生保證表現。",
+            "tradeoff": "需徵詢整理，可能不足。"
+          },
+          {
+            "id": 3,
+            "text": "提議把基礎題和延伸題分開說明用途。",
+            "action": "向科任提出評量呈現建議，不改既定公平標準。",
+            "tradeoff": "可能增加說明工作。"
+          },
+          {
+            "id": 4,
+            "text": "詢問同科是否有可合法使用的對照題資源。",
+            "action": "查詢既有合法題目資訊，未取得授權或代科任選題。",
+            "tradeoff": "可能沒合用題。"
+          },
+          {
+            "id": 5,
+            "text": "我不介入命題，但願意協調合規課內支持時間。",
+            "action": "提出有權範圍內的教學支援協調，不代准額外留校。",
+            "tradeoff": "占班務，可能無時段。"
+          },
+          {
+            "id": 6,
+            "text": "建議他自願將命題疑問交同科共同討論。",
+            "action": "提出專業同儕研討建議，未取得他人審題或主管核准。",
+            "tradeoff": "可能傷自尊，需再約。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也怕家長拿兩張分數問我，想自己寫一段給家長看的評量用途草稿，請他狠狠挑錯。",
+          "action": "額外起草一般評量用途說明供科任檢視，未發布或替其承諾考分。",
+          "tradeoff": "增加準備，可能被嫌外行。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 948608354
+        },
+        "selectedIds": [
+          3,
+          1,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 3,
+          "D": 1
+        },
+        "optionsDigest": "41fa92570511fc5e1c28c7f3110b0a80cc48cad9f40085388734dfd4b8d9474c"
+      },
+      "consequenceDirections": {
+        "A": "科任可不採用，不拿個別成績當公開例子。",
+        "B": "科任可拒改，發布仍須正確與權責確認，不拿草稿洗白失真評量。",
+        "C": "他可拒，不能用延伸題私設未告知扣分。",
+        "D": "可釐清或談不攏，目標討論不證明卷子有效。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "582fe5bd1e4c3ed518c7666f48259044bb7bfb23576c851b228f3a95eab2215a",
+      "checkedAt": "2026-12-02T09:27:37.106Z",
+      "resultCausality": {
+        "R1": "教師彙整去識別的一般學習困難交科任參考；科任尚未改卷或承諾提高及格率。",
+        "R2": "完成未發布的一般評量用途草稿，科任提出具體修訂；正式評量與家長告知仍待原權責確認。",
+        "R3": "教師提出題型用途區分建議，科任僅在教案註記待考量；未變更正式試卷或承諾成績。",
+        "R4": "教師與科任釐清兩項欲測能力並討論一般題型用途，未替科任改卷、修改既定評量或保證及格率。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-2": "取得具體學習困難資訊後，不再只能對及格率焦慮，壓力稍減。",
+        "R1:teacher_a:1-3": "進一步思考學生遇到的題意與觀念問題，增加同理。",
+        "R1:teacher_a:10-3": "接受與導師協作分析學習需求，而非只要求共同背書降難度。",
+        "R1:teacher:2-2": "有了可具體討論的學生需求後，對家長詢問的預期焦慮略緩。",
+        "R2:teacher_a:1-3": "願把學生與家長理解題目用途的需要放進說明，增加同理。",
+        "R2:teacher_a:2-2": "有可實際修訂的用途文字後，對及格率爭議的焦慮略緩。",
+        "R2:teacher_a:10-3": "與導師共同修改說明，維持主動協作。",
+        "R2:teacher:2-2": "草稿尚未核可且可能被家長誤解，教師對後續說明壓力略升。",
+        "R3:teacher_a:2-2": "將模糊的及格率焦慮轉成題型用途問題，焦慮略降。",
+        "R3:teacher_a:1-3": "考量基礎能力弱的學生看到混合題型時的挫折，提升同理。",
+        "R3:teacher_a:10-3": "接受以本科教學目標為基礎的協商建議，持續主動調整。",
+        "R3:teacher:2-2": "釐清科任各題用途後，面對家長對難度的預期焦慮略緩。",
+        "R4:teacher_a:2-2": "改從具體能力目標思考測驗，對單一及格率數字的焦慮稍減。",
+        "R4:teacher_a:1-3": "思考不同能力學生需要何種回饋，增加同理。",
+        "R4:teacher_a:10-3": "與導師共同討論兩項目標而不要求直接背書調分，維持協作。",
+        "R4:teacher:2-2": "對題目目的有更清楚認識，減輕自己面對成績疑問的焦慮。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B46獨立Reviewer；完整核讀24篇96R與24份Evidence，來源0e75df2c0aa00faa094f191da6c8053896957341；定向修正15faff5872195d6bc9879851edabe9d153b9a49b後複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "cedab4c6864fca305576ab25f66df5346e774508ce1b8f91e3bd427494be2db9",
+      "checkedAt": "2026-12-04T16:20:04.124Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "fecea4c065a66533d6dc73c2d7eccd4be64c159a4c7537ce777a90c1b692b1aa",
+        "beforeSha256": "a7344a1712e4e94ace54bd5a2117bc4a94e8bc6da645ebd081d20764da97487d",
+        "beforeEvidenceSha256": "1ca845b4d4a9d8a30219020fec36556e1116c8f1576018af111db2276180c25f",
+        "afterSha256": "cedab4c6864fca305576ab25f66df5346e774508ce1b8f91e3bd427494be2db9",
+        "evidenceStateSha256": "18e7d94be7a7599c69921bcb45bbb2d9e44913c0b1d0268b78ef497922bb3145"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "cedab4c6864fca305576ab25f66df5346e774508ce1b8f91e3bd427494be2db9",
+    "seedAssignmentVersion": 1
+  }
+}

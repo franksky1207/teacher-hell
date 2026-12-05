@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1163",
+  "seedId": "S1787",
+  "codes": [
+    "2-4",
+    "8-3",
+    "10-3",
+    "11-3"
+  ],
+  "batch": "G1153-G1176",
+  "sourcePath": "content/events-v1/G/G1153-G1176/G1163.md",
+  "planningSourcePath": "content/events-v1/G/G1153-G1176/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4515a723c62d7f040897b1f4c65f8501318b465310e9ec91d3fe4e1ec7c7777f",
+      "checkedAt": "2026-11-27T17:44:26.117Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "詢問物主是否願依合規回收方式交還回收流程。",
+            "action": "提出合意安全回收方案，不私丟或假稱已回收。",
+            "tradeoff": "心血難留下。"
+          },
+          {
+            "id": 2,
+            "text": "向美術端詢問是否有合規原創材料用途。",
+            "action": "查詢既有合法需求，不取得人力或宣稱瓶蓋安全適用。",
+            "tradeoff": "可能沒人需要。"
+          },
+          {
+            "id": 3,
+            "text": "邀他只選少量合適材料，提出一張平面構圖。",
+            "action": "提出自願紙上設計，不施工黏貼、不假定可大量存放。",
+            "tradeoff": "規模小，要再想。"
+          },
+          {
+            "id": 4,
+            "text": "我願做一張辨識活動日期的原創小卡。",
+            "action": "額外製作一般資訊工具，不重貼未授權商標或保證識別能力。",
+            "tradeoff": "占備課。"
+          },
+          {
+            "id": 5,
+            "text": "邀他自願分享清洗工序花了哪些力氣，不談贈衣。",
+            "action": "提出一般投入經驗交流，不把危險翻找作示範。",
+            "tradeoff": "可能覺得尷尬。"
+          },
+          {
+            "id": 6,
+            "text": "不另找班服替代品，維持班級目前衣物安排。",
+            "action": "拒絕額外贈衣追尋，不擅改已成立他人採購或權益。",
+            "tradeoff": "期待落空。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我看他那袋有點不甘，願自己出錢買一塊合規底板，邀他用少量安全材料試做原創圖，這次不等品牌送禮。",
+          "action": "提出本人預算的低量原創材料創作協作，須校規、安全與作者合意，未買或完成。",
+          "tradeoff": "花錢和休息，可能被拒。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2063885182
+        },
+        "selectedIds": [
+          3,
+          6,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 3,
+          "D": 4
+        },
+        "optionsDigest": "cb268ee82f606dba1bf43b574378374055e277ea53b0a07b9af5a54f70e4f991"
+      },
+      "consequenceDirections": {
+        "A": "不以教師拒找宣稱學生不能合法自行查資訊。",
+        "B": "不能因買底板逼學生創作或宣稱所有瓶蓋可安全使用。",
+        "C": "可不想做，材料仍依權益處理。",
+        "D": "卡片不把過期活動變有效。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a63dd9d88986afdbbeaa87aa7b745ef6982e27b25797d93876a35334627158bd",
+      "checkedAt": "2026-12-02T12:03:20.706Z",
+      "resultCausality": {
+        "R1": "停止額外贈衣追尋，學生自主處理材料並暫停另一則未核實轉傳；無新班服或創作。",
+        "R2": "已合意購小底板，學生自主中止拼貼改紙上圖樣；無班服採購或被迫完成作品。",
+        "R3": "完成自願紙上構圖並縮小圖面規模；未施工、未展示或承諾存放全部材料。",
+        "R4": "完成小卡試用與修訂，學生以另一訊息練習；未強制分享或保證辨識能力。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "教師對新截圖克服只看標題的採信，親自查正式來源後才判斷。",
+        "R1:student_a:2-4": "學生失去替全班換衣的期待且笑聲減少，愉悅降低。",
+        "R1:student_a:8-3": "新截圖先保留草稿並核來源，未查證採信下降。",
+        "R2:teacher:8-3": "教師發現自己材料建議無來源而重新核對，降低未查證採信。",
+        "R2:student_a:2-4": "改畫本人想畫的圖後恢復笑意，愉悅略增。",
+        "R2:student_a:10-3": "學生提出改紙稿並協商剩餘材料去向，對導師的協商彈性增加。",
+        "R3:teacher:8-3": "教師核對教材來源並刪除帶過期連結的收藏，未查證採信降低。",
+        "R3:student_a:10-3": "學生自行擦去多數位置接受小量構圖，對導師協商彈性增加。",
+        "R3:student_a:2-4": "全袋材料的期待縮成小草稿，學生今天不想再揪人，原先興奮愉悅降低。",
+        "R4:teacher:8-3": "教師辨認重貼日期不等活動日期並查原公告，降低未核實採信。",
+        "R4:student_a:8-3": "學生實際用三格核對另一則訊息後才決定不號召，降低未查證採信。",
+        "R4:student_a:11-3": "學生實際試卡並圈出難讀處，增加對導師工具製作的有限人力協助。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer Agent /root/b49_independent_reviewer（B49，分離上下文與工作樹，未參與作者製作）",
+      "playerStateReasons": {
+        "R1": "精神−2：新增貼文核對；熱忱−1：暫無替心血找到新用途；情緒+1：見學生自主停下錯誤轉傳略安心；掌控0：失落與材料去向仍各自處理。",
+        "R2": "精神−2：確認材料與陪同改稿；熱忱+1：學生能說出自己的創作方向；情緒−1：底板暫無用處有些失落；掌控0：創作轉向且完成未定。",
+        "R3": "精神−1：陪同調比例與查來源；熱忱−1：原期待的創作縮為草稿；情緒−1：學生仍不捨令教師悶；掌控+1：紙上設計與不施工範圍清楚。",
+        "R4": "精神−2：重排字級與欄位；熱忱−1：初稿有盲點且不易使用；情緒0：接受試用揭露問題；掌控+1：日期核對步驟具體化。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "6633d38d9fc55f29c337f334f9dfb79b4feb423119fb308e1ca1fee3b0a80d92",
+      "checkedAt": "2026-12-04T16:20:06.329Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1d129dae6034b9879f41996cf8dbb5c9515e8ffe89adee03289d1059a7611f15",
+        "beforeSha256": "dca7f05d30f4eabfdb8639f10cae59bde5286c2b868ef2412839a835d7750b02",
+        "beforeEvidenceSha256": "b057d0ae0deba525a048c0f0acb2bbba88d519c9010fc9a5b8cb47e61450ff1f",
+        "afterSha256": "6633d38d9fc55f29c337f334f9dfb79b4feb423119fb308e1ca1fee3b0a80d92",
+        "evidenceStateSha256": "c0fa8fa282ddee846c940ce340e983962827ba495fdcd18b202d2143344ff0e7"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "6633d38d9fc55f29c337f334f9dfb79b4feb423119fb308e1ca1fee3b0a80d92",
+    "seedAssignmentVersion": 1
+  }
+}

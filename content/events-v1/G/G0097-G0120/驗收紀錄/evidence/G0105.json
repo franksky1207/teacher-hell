@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0105",
+  "seedId": "S0169",
+  "codes": [
+    "2-4",
+    "4-3",
+    "5-3",
+    "11-1"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0105.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a78d0a033a15ba4d06c295b194bfb682cf16bc93ad62310bf36a313272e919e6",
+      "checkedAt": "2026-11-27T03:34:18.786Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "期限還來得及，也告知等候者後，跳完一小段就停。",
+            "action": "導師已在期限允許且告知等候者後，跳完短短一段就停。",
+            "tradeoff": "保留休息但需守時。"
+          },
+          {
+            "id": 2,
+            "text": "另約下班後雙方都願意的學舞時間。",
+            "action": "導師已另約收班後雙方自願的學舞時間。",
+            "tradeoff": "工作不誤但私人安排要挪。"
+          },
+          {
+            "id": 3,
+            "text": "先把必要交接做完，再看午休剩多久。",
+            "action": "導師已先完成必要交接，再看午休剩餘時間。",
+            "tradeoff": "不讓人等但休息縮短。"
+          },
+          {
+            "id": 4,
+            "text": "只練沒音樂的兩個動作，說好到哪裡停。",
+            "action": "導師已只練無音樂的兩個動作，設定清楚終點。",
+            "tradeoff": "較短但仍需期限允許。"
+          },
+          {
+            "id": 5,
+            "text": "說明兩人也需要休息，請負責人協調交接時間。",
+            "action": "導師已承認彼此需要休息，請權責方協調合宜交接時點。",
+            "tradeoff": "改善持續性但需協商。"
+          },
+          {
+            "id": 6,
+            "text": "讓同事自己選今天要不要練，不替他答應交件。",
+            "action": "導師已由同事自行選今天退出或保留練習，不替他答交件。",
+            "tradeoff": "自主清楚但無共同活動。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "關掉音樂，邀他在不耽誤交接的前提下，坐兩分鐘什麼都不練。",
+          "action": "導師已把音樂關掉，邀同事在不延誤已確認交接的前提下，安靜坐兩分鐘不再練舞。",
+          "tradeoff": "只想什麼都不做地休息，卻放棄剛起的興致。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3022596782
+        },
+        "selectedIds": [
+          3,
+          5,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 5,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "17afb33bdcbedbe76b9510762c1c0e38483d547e24dba8ef57270ccba1ef6f04"
+      },
+      "consequenceDirections": {
+        "A": "必要批改交接先完成，等候者不再乾等；同事可能感到休息被截斷，剩餘午休不足以再跳完整段。",
+        "B": "同事可保時段；不能保證核准。",
+        "C": "同事可拒絕；當下熱度中斷。",
+        "D": "同事可選擇坐下或直接交接；休息形式由本人同意，愉快活動未完成但工作不讓別人乾等。"
+      },
+      "semanticReviewed": true,
+      "selectionRevisionHistory": [
+        {
+          "reason": "語意審查發現情緒候選客觀行動過於含糊或與普通候選重疊，僅定向修改此候選並依SOP真實重新抽選一次；舊結果保留。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "在期限允許且告知等候者後，跳完短短一段就停。",
+                "action": "導師已在期限允許且告知等候者後，跳完短短一段就停。",
+                "tradeoff": "保留休息但需守時。"
+              },
+              {
+                "id": 2,
+                "text": "另約收班後雙方自願的學舞時間。",
+                "action": "導師已另約收班後雙方自願的學舞時間。",
+                "tradeoff": "工作不誤但私人安排要挪。"
+              },
+              {
+                "id": 3,
+                "text": "先完成必要交接，再看午休剩餘時間。",
+                "action": "導師已先完成必要交接，再看午休剩餘時間。",
+                "tradeoff": "不讓人等但休息縮短。"
+              },
+              {
+                "id": 4,
+                "text": "只練無音樂的兩個動作，設定清楚終點。",
+                "action": "導師已只練無音樂的兩個動作，設定清楚終點。",
+                "tradeoff": "較短但仍需期限允許。"
+              },
+              {
+                "id": 5,
+                "text": "承認彼此需要休息，請權責方協調合宜交接時點。",
+                "action": "導師已承認彼此需要休息，請權責方協調合宜交接時點。",
+                "tradeoff": "改善持續性但需協商。"
+              },
+              {
+                "id": 6,
+                "text": "由同事自行選今天退出或保留練習，不替他答交件。",
+                "action": "導師已由同事自行選今天退出或保留練習，不替他答交件。",
+                "tradeoff": "自主清楚但無共同活動。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "把最笨的一步留著不練，約好下次再互笑，今天不硬把愉快一次用完。",
+              "action": "導師已把最笨的一步留著不練，約好下次再互笑，今天不硬把愉快一次用完。",
+              "tradeoff": "容許意猶未盡但要等待。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 629929017
+            },
+            "selectedIds": [
+              1,
+              5,
+              2
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 1,
+              "C": 5,
+              "D": 2
+            },
+            "optionsDigest": "64b50b34d49d54e5a1d7971fcb2cd6c9067fd7b22a8f62f77982903de6ede1c6"
+          },
+          "previousConsequenceDirections": {
+            "A": "同事可帶期待離開；不以空約拖延交接。",
+            "B": "同事可滿足片刻；不能無聲延交。",
+            "C": "同事可保時段；不能保證核准。",
+            "D": "同事可拒絕；當下熱度中斷。"
+          }
+        }
+      ],
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.785Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "9d19c2f7e52cf5258b16d170c1a6b097da885613852a4ced82322868a5ceec5e",
+      "checkedAt": "2026-11-29T11:04:55.317Z",
+      "resultCausality": {
+        "R1": "當次必要交接已完成，同事自行記下舞步，未使他人繼續等候。",
+        "R2": "本次照原時點交接，任課同事提出後續提早整理與協商交件的方案。",
+        "R3": "同事自行完成原批改交接並留存音樂資料；雙方已約妥自願的放學後練舞時段，尚未實際練習。",
+        "R4": "同事自願短暫安靜坐下後按時完成交接，當次練舞中止。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G036",
+          "values": [
+            0,
+            -2,
+            1,
+            -1
+          ],
+          "key": "0,-2,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R4:teacher_a:2-4": "同事自願安靜坐兩分鐘後笑著說比硬練舒服，在沒有延誤交接的短休息中獲得具體愉快感受。",
+        "R1:teacher_a:11-1": "同事已完成當次必要的批改資料交接，手上原待完成的工作量因此實際減少。",
+        "R3:teacher_a:11-1": "同事主動完成當次待交批改資料，確實減少未完成的工作任務。",
+        "R2:teacher_a:4-3": "同事明說不想每次休息被臨時交件打斷，自行提出可提早整理及適合交件的時段，當次更明確主張安排自己的休息與工作。",
+        "R1:teacher:2-4": "同事將易忘舞步畫成螃蟹便條紙並抱怨，兩人一起笑出聲，帶來些許愉悅。",
+        "R1:teacher_a:4-3": "同事自行把容易忘的動作畫在便條紙上留存，自主處理未完的練習，不再要求他人繼續等候。",
+        "R2:teacher:4-3": "主動請權責方討論可行的交接時點，在規定框架內爭取後續休息與安排的自主空間。",
+        "R2:teacher_a:2-4": "關掉音樂後仍會哼著那段節拍，保留了輕鬆愉悅的餘韻。",
+        "R3:teacher:4-3": "與同事約妥雙方自願的放學後練舞時段，自主決定休息與練習時間安排。",
+        "R3:teacher_a:4-3": "明確界定放學後只留半小時、之後照自己安排走，並決定今天剩下的午休自己歇著，展現自主規劃。",
+        "R4:teacher:4-3": "在確認交接者不會多等後，自主選擇關掉音樂並邀請同事安靜坐兩分鐘以守住喘息空間。",
+        "R4:teacher_a:4-3": "自願接受邀請安靜坐下，自己選擇把剛開始的快樂停在能負擔的位置後起身完成交接。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "d168f40a2d916c5b03cce36ac30d92dd2cdaeecf94bb097e155e105657709172",
+      "checkedAt": "2026-12-04T16:19:26.225Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ac949d11ce429f92ab872b7bc1e0716b03c38ace0a9403590f788f5d427b875f",
+        "beforeSha256": "4da4a26bbad4ddb8c32420096a222b38d7cbc1d52cbb185d3a5a252d95430d1f",
+        "beforeEvidenceSha256": "4defa2341fa0c4a99b801b211033fdebaac6b234b850d2b22028368802e83fcf",
+        "afterSha256": "d168f40a2d916c5b03cce36ac30d92dd2cdaeecf94bb097e155e105657709172",
+        "evidenceStateSha256": "e73801c468204f608060223f13ed042b6714bf23806fa2c4746935a9e2f3f050"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "d168f40a2d916c5b03cce36ac30d92dd2cdaeecf94bb097e155e105657709172",
+    "seedAssignmentVersion": 1
+  }
+}

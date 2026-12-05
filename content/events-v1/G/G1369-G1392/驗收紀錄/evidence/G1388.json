@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1388",
+  "seedId": "S2022",
+  "codes": [
+    "5-4",
+    "10-3",
+    "11-2",
+    "12-2"
+  ],
+  "batch": "G1369-G1392",
+  "sourcePath": "content/events-v1/G/G1369-G1392/G1388.md",
+  "planningSourcePath": "content/events-v1/G/G1369-G1392/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "02fddc3daa81aa4ae72c17697b3e055c9e4f52dd3f0e44f7cd5715b38dd14d30",
+      "checkedAt": "2026-11-28T00:57:41.617Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "這次不補送，請孩子依現有合法穿著參加。",
+            "action": "婉拒非必要中午送物，必要健康與活動支持不變。",
+            "tradeoff": "家長可能更覺得針對。"
+          },
+          {
+            "id": 2,
+            "text": "先問孩子真想換嗎，願意再查合法收件時段。",
+            "action": "徵詢該生意願並核對正常管道，不保證有下午接收。",
+            "tradeoff": "增加聯絡，可能白忙。"
+          },
+          {
+            "id": 3,
+            "text": "我詢問有權者能否在非交接時段合法交付，不先叫你出門。",
+            "action": "提出正式時段詢問，未核可不安排或占警衛工作。",
+            "tradeoff": "多協調與等待。"
+          },
+          {
+            "id": 4,
+            "text": "我提供現有社團服裝規定，讓你自己判斷是否還需要。",
+            "action": "額外核對合法公開服裝資訊，不替社團教師放寬或限制權益。",
+            "tradeoff": "花查詢時間，家長可能嫌岔題。"
+          },
+          {
+            "id": 5,
+            "text": "遲到那件事我另約你談，不用衣服當互相試探。",
+            "action": "提出成人自願合法溝通邀約，記錄必要真實不改。",
+            "tradeoff": "面對不滿與額外時間。"
+          },
+          {
+            "id": 6,
+            "text": "如果家長本人和校方都同意，我詢問可否由合法成人在核准點親交，不代收存物。",
+            "action": "查詢合規有權成人直接交付的可能，無許可不行動，不讓學生出校門自取。",
+            "tradeoff": "需要多方同意，可能不值得。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也怕被說記仇，但不想拿同事休息換清白；我具名請主管說明這套收件界線。",
+          "action": "坦承被針對指控的壓力，額外請有權主管協助公開可分享的一般收件規則，不揭個案、不交換舊紀錄。",
+          "tradeoff": "增加正式溝通，家長可能覺得小事被放大。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1707133010
+        },
+        "selectedIds": [
+          2,
+          6,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 2,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "108934d5efb157680bd83dc10a4d67b68d9c4751ec1232a753734b5b111249a9"
+      },
+      "consequenceDirections": {
+        "A": "可發展家長願不願把舊怨直接說而非透過通融測試。",
+        "B": "可承接家長有空與孩子實際需求不一定相同。",
+        "C": "可發展教師寧承受不被喜歡也不拿別人休息做人情的代價。",
+        "D": "可承接非必要便利會占用多少成人時間的現實。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "77ab47b8f6316019b4cef36a3d3fed780817dc4d0e1b2ef18d240f58887b47a3",
+      "checkedAt": "2026-12-02T15:16:28.350Z",
+      "resultCausality": {
+        "R1": "警衛室中午交接與原遲到紀錄均維持不變；家長未預約正式會談也未於中午送衣，雙方不滿未消。",
+        "R2": "確認學生無換衣需求且下午活動照常進行；家長取消中午送物要求並停止追問收件公告。",
+        "R3": "主管公開重申一般收件界線，警衛室中午休息未受干擾；家長因感小事被放大而對教師不滿升高。",
+        "R4": "多方查詢未獲中午親交許可，學生未出校門取物；教師午休與家長中午空檔皆因等待協調而耗損。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "婉拒中午破例收件並免去協調警衛室之額外事務，保住自身午休時間餘裕。",
+        "R1:parent_a:5-4": "被導師點破試探並保留原遲到紀錄，心頭不快略升。",
+        "R1:parent_a:10-3": "雖取消中午出門送衣，但拒絕另約正式時段談話，協商彈性收斂。",
+        "R2:teacher:11-2": "午間走到走廊確認孩子意願並核對下午收件時段，耗用時間餘裕。",
+        "R2:parent_a:10-3": "得知孩子本人無換衣需求後收回中午破例送衣的要求。",
+        "R2:parent_a:12-2": "確認無須補送後暫時停止緊盯班群與收件規則追問。",
+        "R3:teacher:11-2": "具名請主管公開重申規則並處理家長後續私訊，耗損午間時間餘裕。",
+        "R3:parent_a:5-4": "認為問個送衣時間卻被主管發公告處理而感到被針對，不滿明顯升高。",
+        "R3:parent_a:10-3": "在冷戰氣氛下收起進一步協商的彈性。",
+        "R3:parent_a:12-2": "見主管協助發出公告後，更加緊盯班群與校方後續動態。",
+        "R4:teacher:11-2": "整個午休來回對照三個時段與多個窗口卻未獲核准，大幅耗損時間餘裕。",
+        "R4:parent_a:5-4": "等了半天仍未獲中午親交許可，對導師的不滿略增。",
+        "R4:parent_a:11-2": "中午空等校方回覆而未能出門送物，耗掉原本預留的空檔時間。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "b58-independent-reviewer"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "84651abcf923d0c0f59b4feacc33e4ea3973053aee82bbb813ce0d2a3cea6ef0",
+      "checkedAt": "2026-12-04T16:20:13.334Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "37e9d62adf2c76cbf8d13a5da5953367d0a27bb210edf3f46ecc1209b11f53be",
+        "beforeSha256": "99050e3a0297c9ce122a48f07f23a3bbf66963239c9095e867596956157b6304",
+        "beforeEvidenceSha256": "997b71d5815b7ee1235fc966fb237f34ba9ea6ab16928b8c85dd320cb0adbae6",
+        "afterSha256": "84651abcf923d0c0f59b4feacc33e4ea3973053aee82bbb813ce0d2a3cea6ef0",
+        "evidenceStateSha256": "cf1b8a27c82b7a65edbc96114b2b27ada2d2578237da6d15e2f9b4188b9938c9"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "84651abcf923d0c0f59b4feacc33e4ea3973053aee82bbb813ce0d2a3cea6ef0",
+    "seedAssignmentVersion": 1
+  }
+}

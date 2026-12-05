@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1050",
+  "seedId": "S1615",
+  "codes": [
+    "1-2",
+    "2-4",
+    "8-2",
+    "11-4"
+  ],
+  "batch": "G1033-G1056",
+  "sourcePath": "content/events-v1/G/G1033-G1056/G1050.md",
+  "planningSourcePath": "content/events-v1/G/G1033-G1056/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8761a10568b4d1ffb75fa3cba959b2136792bb2023fc0e80612aea963a89b3fe",
+      "checkedAt": "2026-11-27T16:42:35.276Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "把本人可調的一段下次課務改成重點訂正。",
+            "action": "重排本人權限內非必要段落，保留觀察課已發生事實。",
+            "tradeoff": "少其他內容，需改教案。"
+          },
+          {
+            "id": 2,
+            "text": "邀他正式提下一次合作，不再臨場抱器材進來。",
+            "action": "提出成人合作備課邀請，未排定新課。",
+            "tradeoff": "需多準備，他可能冷掉。"
+          },
+          {
+            "id": 3,
+            "text": "今天不再加延伸，讓學生回到原安排。",
+            "action": "結束非必要觀察延伸，維持安全收具與正常課務。",
+            "tradeoff": "好奇可能中斷。"
+          },
+          {
+            "id": 4,
+            "text": "請他提供可合法分享的標本介紹，讓有興趣者自己看。",
+            "action": "提出合法自願延伸資訊請求，未取得素材或變成新作業。",
+            "tradeoff": "要整理，可能沒時間。"
+          },
+          {
+            "id": 5,
+            "text": "讓學生自願寫一個真想追問的觀察問題。",
+            "action": "徵詢不計分的自願觀察提問，不要求都交。",
+            "tradeoff": "佔班務，問題可能難答。"
+          },
+          {
+            "id": 6,
+            "text": "我保留原訂正方式，不再替突發觀察加做版面。",
+            "action": "婉拒額外製作延伸學習單，使用既有合法訂正材料。",
+            "tradeoff": "省製作，少整合感。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也真想看那個生物，邀他下課只教我一次，不再把全班留下。",
+          "action": "提出成人私人興趣的短觀察邀請，器材與標本依合法權限使用，未取得同意。",
+          "tradeoff": "花休息，可能看不到。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1062223423
+        },
+        "selectedIds": [
+          6,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 3,
+          "D": 6
+        },
+        "optionsDigest": "16c442b786c30ca14c3a1193be48a77ef2df2abf92c50dcf8ca4a9a03b7354a5"
+      },
+      "consequenceDirections": {
+        "A": "學生可不寫，科任不必無限回答；教師須接受不知道。",
+        "B": "科任可拒絕或欣然講解，教師須接受自己也好奇但不能私占學生課務。",
+        "C": "科任可能失望、學生可能抱怨，導師須承擔掃興。",
+        "D": "科任可能覺得興趣沒被承接，學生仍有必要支持；不否認已上過的內容。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "49abdb94cf9a2369fda575eab19df31af9950e09e7841e4f3a531ef39629165c",
+      "checkedAt": "2026-12-02T06:56:48.875Z",
+      "resultCausality": {
+        "R1": "導師收齊少數學生自願提問並轉交科任，未強迫全班作答且維持考卷訂正；科任未承諾逐題回覆，導師坦承部分問題超出自身專業而無法即答。",
+        "R2": "導師提出私人短觀察邀請但因科任趕課及器材安全收納考量未獲同意，未留置學生亦未私占課務；導師未看到標本便進入下節準備。",
+        "R3": "非必要觀察延伸當場結束，教具安全收妥並完成考卷訂正進度；科任老師與部分學生明顯失望，導師承受掃興與同事冷淡的現場壓力。",
+        "R4": "導師承認已發生的觀察收穫但婉拒額外製作延伸學習單，維持既有合法訂正材料與學生支持；科任感到興趣未被承接而略顯失落。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "克制住想立刻接手收尾或硬答的衝動，把專業問題交回給科任處理並安頓好訂正進度。",
+        "R1:teacher:2-4": "考卷只講了一半又被問倒幾題，原本彈性課節奏被打亂後心情略顯無奈。",
+        "R1:teacher_a:2-4": "看到學生真的對自己的標本提出細緻問題，做實驗的成就與愉悅感延續。",
+        "R1:teacher_a:8-2": "見導師沒有一味封殺學生好奇心，還幫忙收斂提問，對導師只會檢討考卷的成見略減。",
+        "R2:teacher:1-2": "因自己一時好奇而臨時開口要求下課單獨看標本，雖守住不留學生仍顯露一點想立即滿足好奇的衝動。",
+        "R2:teacher:2-4": "遭到委婉拒絕且完全沒看到標本，還要立刻趕下一堂課，心情略微失落。",
+        "R2:teacher_a:1-2": "面對導師想下課立刻看的請求，這次沒有順著興奮答應，而是依課程與器材安全規則收手。",
+        "R2:teacher_a:11-4": "因時程緊迫與安全收納限制，當下未能向導師提供標本觀察資源。",
+        "R3:teacher:1-2": "沒有跟著興奮氛圍延後課務，冷靜按原定安全與訂正程序收束課堂。",
+        "R3:teacher:2-4": "當面潑了同事與學生冷水、在低氣壓下硬講完考卷，當下愉悅感明顯下降。",
+        "R3:teacher_a:2-4": "實驗成功的亢奮被當場叫停，愉悅心情大受打擊。",
+        "R3:teacher_a:8-2": "更加認定導師把考卷檢討擺在學習好奇心之上，對其教學安排的質疑加深。",
+        "R4:teacher:1-2": "沒有一時熱血答應追加額外教材，冷靜守住自身工作量與原訂正支持。",
+        "R4:teacher:2-4": "拒絕同事的跨科熱忱邀約讓氣氛有些乾，心情略降。",
+        "R4:teacher_a:2-4": "想趁熱推動跨科整合卻被婉拒，興奮感退燒。",
+        "R4:teacher_a:11-4": "因導師不配合製作延伸版面，後續願意再主動分享這批自製標本的資源投入度略降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b44_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0a903c63a5e9d28cdc5f1b9162d35c4d6bf3729e255a4025f063d7f3d13c82ef",
+      "checkedAt": "2026-12-04T16:20:00.433Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "2108c180cdff47c000adcb3c88aebc9a7cd1247cce870f04780cf62d2d4f6bda",
+        "beforeSha256": "457c3fc0bf33b12c63a06d5f653f6d68bb41b4348f00a154ca3a9986a75f6413",
+        "beforeEvidenceSha256": "599168aa923032a003a46a56a032637e0731874254b79d0b1d92165b33637321",
+        "afterSha256": "0a903c63a5e9d28cdc5f1b9162d35c4d6bf3729e255a4025f063d7f3d13c82ef",
+        "evidenceStateSha256": "9daf59c2bce2550320a612c497b66b3071b52d5c34cacf8d9bf1a52563ee8ad6"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0a903c63a5e9d28cdc5f1b9162d35c4d6bf3729e255a4025f063d7f3d13c82ef",
+    "seedAssignmentVersion": 1
+  }
+}

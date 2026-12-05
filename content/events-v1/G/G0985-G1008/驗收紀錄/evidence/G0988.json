@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0988",
+  "seedId": "S1520",
+  "codes": [
+    "2-1",
+    "5-4",
+    "6-4",
+    "9-2"
+  ],
+  "batch": "G0985-G1008",
+  "sourcePath": "content/events-v1/G/G0985-G1008/G0988.md",
+  "planningSourcePath": "content/events-v1/G/G0985-G1008/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "47a3f4a0b26ad0b25cd8d893fe22163845d183dc7a2a3922c5933cef1e04fa31",
+      "checkedAt": "2026-11-27T16:20:58.374Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "下週我能調的動態活動，先避開他課前。",
+            "action": "調整本人權限內下一次動態活動時段，不占他科授課。",
+            "tradeoff": "減少銜接摩擦，自己的安排較受限。"
+          },
+          {
+            "id": 2,
+            "text": "安排活動結束前的收心時間，不換掉活動本身。",
+            "action": "在本人活動內縮短動態段落，增加整理與安靜銜接。",
+            "tradeoff": "保留活動，實作時間減少。"
+          },
+          {
+            "id": 3,
+            "text": "邀他和我談一次排程，不讓學生夾著傳話。",
+            "action": "提出成人排程協商邀請，不要求學生調停。",
+            "tradeoff": "可正面溝通，他可能拒談。"
+          },
+          {
+            "id": 4,
+            "text": "請課務主管協助長期時段配置，不只兩人私下換。",
+            "action": "提出長期課務配置協調需求，未獲變更核准。",
+            "tradeoff": "有第三方，增加正式協調成本。"
+          },
+          {
+            "id": 5,
+            "text": "這次不追加排程承諾，保留原定下週活動。",
+            "action": "在符合校規及學生支持下維持原活動安排，不承諾特定避課。",
+            "tradeoff": "保住既有規劃，衝突可能持續。"
+          },
+          {
+            "id": 6,
+            "text": "提出讓學生自願回饋活動後最難接哪一段課。",
+            "action": "邀學生就課程銜接自願提供不具名回饋，不評教師人格。",
+            "tradeoff": "有現場線索，需整理且可能意見分散。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想吞著氣，私下跟他直說我不能接受用不講課回應我。",
+          "action": "於必要程序外向同事清楚表達本人受傷與合作界線，不公開羞辱。",
+          "tradeoff": "不再裝和氣，可能引發正面爭執。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 358134682
+        },
+        "selectedIds": [
+          4,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 5,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "786f5a89e2cc07b95edacac6e4ac94df87b4928593a405145215978ff7a2310a"
+      },
+      "consequenceDirections": {
+        "A": "回饋可能顯示疲勞或無一致問題，導師不能以票數裁定教師對錯。",
+        "B": "同事可能更不滿，學生可能喜歡活動或嫌累；導師須持續正常教學銜接。",
+        "C": "同事可能終於說開或更封閉，教師須承擔關係代價；不以私人衝突阻擋學生補救。",
+        "D": "主管可能安排或維持現狀，同事可能覺得被告狀；必要回報原已完成。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "0d747758ba28041426e11697efb1ff2219fc509f45df251c9a60b6961ba92ce3",
+      "checkedAt": "2026-12-04T23:42:22.802Z",
+      "resultCausality": {
+        "R1": "蒐集並整理自願不具名銜接回饋；同事提出具體觀察，未以票數裁決責任或改排程。 四直接狀態：整理不同回饋與壓住責問耗精神，對先前不能直說的合作挫折使熱忱略降；怒氣與具體澄清相抵，情緒不加分。教師將下一步問題收斂為可追問的進班需求，對本人後續談話的掌控小升，不以同事願寫觀察推算本人熱忱。",
+        "R2": "維持原定合規活動且未承諾特定避課；必要銜接持續，同事對額外交談更保留。",
+        "R3": "完成私下界線表達並發生爭執；同事直述不滿，未因此阻擋學生必要補救。",
+        "R4": "已提出長期協調並須補時段資料，尚未核准換課；同事願向主管表達實際限制。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:6-4": "由避談轉為直接說出走動與銜接困難，減少衝突迴避。",
+        "R1:teacher_a:2-1": "透過具體回饋從籠統動怒轉為書寫觀察，當下怒氣稍降。",
+        "R1:teacher:2-1": "聽到對方現在才說具體困難，實際出現想責問的怒氣。",
+        "R2:teacher_a:5-4": "認為導師已決定且未回應其排程期待，對導師不滿增加。",
+        "R2:teacher_a:6-4": "關上課本離開且只答必要交接，增加避免正面討論的傾向。",
+        "R2:teacher:2-1": "遭冷淡回覆後想追問對方還要氣多久，當下怒氣增加。",
+        "R3:teacher_a:6-4": "不再沉默迴避而直接反問與說出歷次不願配合，減少衝突迴避。",
+        "R3:teacher_a:2-1": "被指出沉默後提高音量反駁，當下怒氣增加。",
+        "R3:teacher:2-1": "私人受傷被反駁而提高音量，離開時仍明確生氣。",
+        "R3:teacher:6-4": "直接提出受傷與合作界線並承受正面爭執，降低本人迴避。",
+        "R4:teacher_a:6-4": "同意明列不能動時段交主管，從隨便你轉為表達自身限制。",
+        "R4:teacher_a:5-4": "認為導師找主管像告狀，對導師不滿仍增加。",
+        "R4:teacher:2-1": "遭同事指為告狀而須忍住怒氣解釋，當次憤怒增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0d747758ba28041426e11697efb1ff2219fc509f45df251c9a60b6961ba92ce3",
+      "checkedAt": "2026-12-04T23:42:22.804Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b468c784c97ca2186dd5488fc5d3d0401a95fb67339e85d596366d03cb49df49",
+        "beforeSha256": "18ae769841c58378ec1b468823ca2fb3d580f04c43253c98772076d3dc945b0b",
+        "beforeEvidenceSha256": "6fa6be97d4813c21cd0a8cc8e020c0a83e2c1fab4579899145b95fd20767d4bc",
+        "afterSha256": "b4b26cf9f251c1cea207e6d6c32ec2af1bcbccfc428bf9bc9bd0c236e9ff04e2",
+        "evidenceStateSha256": "5be819a28757b94243176cc91b267d7be575b5a2940ae3939db3a5a3ae190b4e"
+      },
+      "lastDialoguePolish": {
+        "plan": "63cfb51054ba267aa6be010745700dc41475ac2121cf5b13f7616507e520a557",
+        "beforeSource": "b4b26cf9f251c1cea207e6d6c32ec2af1bcbccfc428bf9bc9bd0c236e9ff04e2",
+        "beforeEvidence": "3d791fc6712fd67493398bdabf2f8e44ee6200f5e1765af23b9e6cf41caf4125",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "同事親自區分最不滿的是學生仍在走動，並非滿身汗；保留翻找講義欄。"
+          },
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "下週照原定，必要課程銜接仍辦；同事把課本合上及到門口、不叫學生說情均保留。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0d747758ba28041426e11697efb1ff2219fc509f45df251c9a60b6961ba92ce3",
+    "seedAssignmentVersion": 1
+  }
+}

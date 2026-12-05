@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0318",
+  "seedId": "S0463",
+  "codes": [
+    "1-3",
+    "4-2",
+    "6-2",
+    "7-4"
+  ],
+  "batch": "G0313-G0336",
+  "sourcePath": "content/events-v1/G/G0313-G0336/G0318.md",
+  "planningSourcePath": "content/events-v1/G/G0313-G0336/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d05621d2ca33593fbdf10167e3bcd906abfeadebd71249cd75a75325a4b68de0",
+      "checkedAt": "2026-11-27T05:20:42.386Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "簡單承認就喜歡這味，不再提供私人理由",
+            "action": "導師已簡單承認就喜歡這味，不再提供私人理由",
+            "tradeoff": "話題可能冷掉，也有人仍想接梗"
+          },
+          {
+            "id": 2,
+            "text": "自嘲一小句後結束話題，不把學生的習慣拿來反笑",
+            "action": "導師已自嘲一小句後結束話題，不把學生的習慣拿來反笑",
+            "tradeoff": "你得接受被笑一下，也要守住不針對人的界線"
+          },
+          {
+            "id": 3,
+            "text": "直接說今天不想被討論點餐，自己吃完",
+            "action": "導師已直接說今天不想被討論點餐，自己吃完",
+            "tradeoff": "可能讓學生尷尬，也不等於處罰"
+          },
+          {
+            "id": 4,
+            "text": "只回應這名學生願意說的共同口味，不問搬家細節",
+            "action": "導師已只回應這名學生願意說的共同口味，不問搬家細節",
+            "tradeoff": "你要控制談話範圍，也可能有人想插進來"
+          },
+          {
+            "id": 5,
+            "text": "問老闆菜色怎麼做，把話題移回公開的料理內容",
+            "action": "導師已問老闆菜色怎麼做，把話題移回公開的料理內容",
+            "tradeoff": "要尊重店家忙碌，不能拿他當替你解圍的服務"
+          },
+          {
+            "id": 6,
+            "text": "依你原本安排拿外帶餐離開，不因起鬨改買別款",
+            "action": "導師已依你原本安排拿外帶餐離開，不因起鬨改買別款",
+            "tradeoff": "少了現場相處，也須照正常交易辦理"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你突然很不服大家以為你只會這一道，另自費加一份從沒點過的小菜，自己承擔踩雷",
+          "action": "導師已自行付費加點本人新菜，不取消已製作餐點、不借學生付費或要求他人分享，遵守正常餐食與店規",
+          "tradeoff": "多花私人費用，可能根本不好吃"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 621276134
+        },
+        "selectedIds": [
+          6,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 1,
+          "C": 6,
+          "D": "emotional"
+        },
+        "optionsDigest": "d00ef350b6e9a24fac9bd71765968695c2cbeb1732de51e5be4a8eb0b15967fa"
+      },
+      "consequenceDirections": {
+        "A": "他能感到被理解，但不能因親近就形成固定校外私聚。",
+        "B": "學生知道習慣不必向全桌交代，你仍能正常吃自己的餐。",
+        "C": "你能保住自己的晚餐節奏，學生卻可能把離開誤認為你生氣，需要簡短說清。",
+        "D": "學生看到你也會衝動試新，卻不能因此逼你表演吃完或請全桌分享。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "e5f1a54e03f7d0f79ce3a1413f6b37e13dcbcc7de630faebfd957b806fff869a",
+      "checkedAt": "2026-12-04T23:26:08.374Z",
+      "resultCausality": {
+        "R1": "師生僅分享共同口味，學生制止同伴繼續嘲笑；無家庭隱私被追問。",
+        "R2": "導師僅承認自身口味，學生停止附和取笑，未公開家庭細節。",
+        "R3": "導師按原安排外帶離開；學生阻止對教師晚餐的繼續議論，私人行程未改。",
+        "R4": "教師自費試新菜並保留原餐；學生未被要求同行或分食，能自行選擇固定口味。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-3": "學生從導師被圍笑的處境想到自己，也實際替對方阻止起鬨，同理心提高",
+        "R1:student_a:6-2": "學生主動拒絕繼續跟笑，不再只依同伴行為反應",
+        "R1:teacher:1-3": "導師辨識學生不願公開搬家細節而主動限縮話題，顧及其處境的能力提高",
+        "R2:student_a:6-2": "學生未再隨同伴附和取笑，跟隨群體反應的傾向降低",
+        "R2:student_a:1-3": "學生把自身固定習慣與導師處境並看，理解旁人也不需解釋私事",
+        "R2:teacher:1-3": "導師保留學生說話與不說話的自主空間，實際體諒其處境",
+        "R3:student_a:1-3": "學生考慮導師不願被查問私生活，主動制止同伴評論，同理提升",
+        "R3:student_a:6-2": "學生不再隨眾繼續猜測教師飲食，從眾下降",
+        "R3:teacher:1-3": "導師聽見學生自己也靠固定口味過搬家日子，收住回敬玩笑，對其處境有當次新體會，同理微增。",
+        "R4:student_a:1-3": "學生看見教師嘗新菜也有窘境，不再只笑其固定口味，同理稍增",
+        "R4:student_a:6-2": "學生面對同桌催著跟教師一起嘗新，明確搖頭維持本人今日選擇，從原先跟笑轉為不跟著同儕換菜，從眾微減；不是保留口味就自動加自主。",
+        "R4:teacher:1-3": "導師親自嘗試後理解學生因搬家需要熟悉飲食的心情，同理心提升",
+        "R1:teacher:6-2": "導師不跟著同學起鬨猜私事，改按學生願意談的範圍回應，自己受群體玩笑牽動的傾向下降",
+        "R2:teacher:6-2": "導師不因同桌持續追問就提供私人理由，面對群體壓力仍維持原說法，從眾傾向下降",
+        "R3:teacher:6-2": "導師未受同學起鬨影響而更換原本外帶安排，行動跟隨群體壓力的傾向下降",
+        "R4:teacher:6-2": "導師因同學取笑自己只點同一道而臨時加點陌生小菜，受群體評價牽動個人選擇的從眾傾向微增"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "e5f1a54e03f7d0f79ce3a1413f6b37e13dcbcc7de630faebfd957b806fff869a",
+      "checkedAt": "2026-12-04T23:26:08.376Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "6c1fdea72674ed6ecafdfd9a05bcfe415f96478928625671eda443a078152d44",
+        "beforeSha256": "99c58a3f6225fe048132fdeb2a72c884fb76798f4051c9fb0cf9a0e95ed82fcd",
+        "beforeEvidenceSha256": "a78e603d314d28e86fddb2262c9a50814c02c2adca724fa90df467f19b36becd",
+        "afterSha256": "b9848b198639a5ac07c8d73fc4397270d858e5bca9e8a9892e32fdd8cdbd6294",
+        "evidenceStateSha256": "149a0a3fca2304d082a27d3ffb85c2e4528fe96cfec984265cccafde8c92a769"
+      },
+      "lastDialoguePolish": {
+        "plan": "37d079a38b2de3f9cf5a76270fe1704fbec0694847cc2e3208a630912bbf6479",
+        "beforeSource": "b9848b198639a5ac07c8d73fc4397270d858e5bca9e8a9892e32fdd8cdbd6294",
+        "beforeEvidence": "10e6f9ec6b697172ac8403e853e22d602907abaf40ff2f897e09b2df6947175e",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "吃麵玩笑仍由學生本人說，在場同桌的追問保持未指名；家裡搬家情況不新增，放學私人空檔仍被占掉。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "e5f1a54e03f7d0f79ce3a1413f6b37e13dcbcc7de630faebfd957b806fff869a",
+    "seedAssignmentVersion": 1
+  }
+}

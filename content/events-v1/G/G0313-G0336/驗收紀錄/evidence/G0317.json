@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0317",
+  "seedId": "S0460",
+  "codes": [
+    "4-2",
+    "5-1",
+    "7-4",
+    "11-2"
+  ],
+  "batch": "G0313-G0336",
+  "sourcePath": "content/events-v1/G/G0313-G0336/G0317.md",
+  "planningSourcePath": "content/events-v1/G/G0313-G0336/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "aa83f574b88030b3cf6899e8920368e014a71c24d0e7a1ff40115896673aeea9",
+      "checkedAt": "2026-11-27T05:20:42.386Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "守住只陪到門口的原約，讓他向院方說自己的需要",
+            "action": "導師已守住只陪到門口的原約，讓他向院方說自己的需要",
+            "tradeoff": "他可能失望，你也要承受朋友覺得孤單"
+          },
+          {
+            "id": 2,
+            "text": "陪他先問院方能否緩一分鐘，不替醫師決定",
+            "action": "導師已陪他先問院方能否緩一分鐘，不替醫師決定",
+            "tradeoff": "可能不被允許，也不能影響其他病人的安排"
+          },
+          {
+            "id": 3,
+            "text": "在本人與院方同意下，只等到你原可用的截止時間",
+            "action": "導師已在本人與院方同意下，只等到你原可用的截止時間",
+            "tradeoff": "要準時離開，即使診療還沒結束"
+          },
+          {
+            "id": 4,
+            "text": "協助他詢問合適的院內支持，不把你當必須入診間的人",
+            "action": "導師已協助他詢問合適的院內支持，不把你當必須入診間的人",
+            "tradeoff": "院方服務未必有，也需本人同意"
+          },
+          {
+            "id": 5,
+            "text": "請他自己確認若今天改約的實際代價，不靠猜測放掉診次",
+            "action": "導師已請他自己確認若今天改約的實際代價，不靠猜測放掉診次",
+            "tradeoff": "要聽可能不樂觀的時段，也不代替本人取消"
+          },
+          {
+            "id": 6,
+            "text": "若你真願意且院方允許，限定只陪最初說明、不介入診療",
+            "action": "導師已若你真願意且院方允許，限定只陪最初說明、不介入診療",
+            "tradeoff": "牽涉私人醫療資訊，須有本人明確同意與時間條件"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你其實很怕看牙的聲音，坦白今天不能進去，留一段自己錄的普通加油訊息給他自選要不要聽",
+          "action": "導師已說明本人不入診間，徵詢後提供僅供對方私人收聽的非醫療鼓勵錄音，不錄院內他人或影響醫療流程",
+          "tradeoff": "可能顯得滑稽，也不能代替必要醫療支持"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4160287313
+        },
+        "selectedIds": [
+          2,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 1,
+          "D": 2
+        },
+        "optionsDigest": "d95f9400e487e167418755963f47a343ddbb9c0e7b2375e3e326d174c217e4c1"
+      },
+      "consequenceDirections": {
+        "A": "選擇有真實資訊，但焦慮不會因知道下次何時就完全消失。",
+        "B": "同事可以在候診時聽或不聽，你不再硬扮鎮定，但仍須依原約清楚說再見而非突然消失。",
+        "C": "陪伴沒有無限延長，診療選擇仍由本人與醫療人員決定。",
+        "D": "他有機會先穩住，卻不能把緩一下當成一定保留名額。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c1f5642b04c6b82df02c8a9a7e3a4295aa2e9450847c7de73e6574910bd99633",
+      "checkedAt": "2026-11-30T05:39:38.056Z",
+      "resultCausality": {
+        "R1": "同事已確認改約並非立即有替代時段，尚未取消當次；教師陪同占用午間時間。",
+        "R2": "導師提供私人非醫療錄音，同事自行向院方表達需要；診療結果未預設。",
+        "R3": "教師已履行陪到門口的原約，同事自行進診間；其失望及信任同時存在。",
+        "R4": "院方允許不影響流程的短暫準備，同事自行列出需求並決定後續，導師午間餘裕下降。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-2": "確認取消代價後，同事更重視有保障的診療安排",
+        "R1:teacher:11-2": "導師陪同核實時段壓縮自己可自由安排的午間空檔",
+        "R2:teacher_a:5-1": "導師守住不陪診界線但仍提供合意鼓勵，同事對其可靠承諾的信任提升",
+        "R2:teacher_a:4-2": "同事收好鼓勵錄音後轉向自行向院方表述，未再拉導師陪診，對旁人立即陪伴保障的急迫小幅緩和；不是會說需求就安全需求一律下降。",
+        "R2:teacher:11-2": "導師製作私人錄音並完成陪同，午間自用時間小幅減少",
+        "R3:teacher_a:5-1": "導師確實履行先前約定的陪行範圍，使同事對其履約信任增強",
+        "R3:teacher_a:4-2": "進診間前仍需自行處理緊張，同事對安全保障的需求短暫更明確",
+        "R3:teacher:11-2": "導師實際陪行耗用短暫午間私人安排時間",
+        "R4:teacher_a:4-2": "同事透過可控準備與院方明確回覆，當下需要外部保障的強度稍緩",
+        "R4:teacher_a:5-1": "導師依約協助詢問但不越權，對其守信預期增加",
+        "R4:teacher:11-2": "導師陪同與等待占用實際午間可用時間",
+        "R1:teacher_a:11-2": "同事用有限午間空檔向院方詢問改約成本、核對聯繫，實際時間餘裕微減；原診次未取消、也未成立新診次，不能把資訊較清楚算生活節奏已穩定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "1cd4588a083c13d9f3724ab7c3d4b8096fdca4bdc8761b7c706a0c1da6a7dfb6",
+      "checkedAt": "2026-12-04T16:19:33.273Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "cc08e92486b527104cfee94add7a699f454c101d83332677750a7b805558b326",
+        "beforeSha256": "9643c26e03d8f7d8547fa03769ea0a51d5e3874bfd4951a5b67dbb08816b1e09",
+        "beforeEvidenceSha256": "b861dcdbd5500f246343e05a4c337408833c8ddb9a119dad7c4ecc385531fbce",
+        "afterSha256": "1cd4588a083c13d9f3724ab7c3d4b8096fdca4bdc8761b7c706a0c1da6a7dfb6",
+        "evidenceStateSha256": "7779eb8b2980dd51c9196163839741d8bf5a94efea3c318761fe6de7cc91df14"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "1cd4588a083c13d9f3724ab7c3d4b8096fdca4bdc8761b7c706a0c1da6a7dfb6",
+    "seedAssignmentVersion": 1
+  }
+}

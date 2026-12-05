@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0478",
+  "seedId": "S0692",
+  "codes": [
+    "2-4",
+    "4-2",
+    "7-4",
+    "8-4"
+  ],
+  "batch": "G0457-G0480",
+  "sourcePath": "content/events-v1/G/G0457-G0480/G0478.md",
+  "planningSourcePath": "content/events-v1/G/G0457-G0480/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d17b5c4471d227545f38c56383342e0587501a63c9839381eea66b4614f851b3",
+      "checkedAt": "2026-11-27T06:41:18.683Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "把突然切換造成的困擾反映給廣播負責人，詢問可否先預告變更。",
+            "action": "導師已把突然切換造成的困擾反映給廣播負責人，詢問可否先預告變更。",
+            "tradeoff": "有可預期的可能，也不保證校方照辦"
+          },
+          {
+            "id": 2,
+            "text": "問他是否願意在班內採一段安靜開始，不依賴特定音樂。",
+            "action": "導師已問他是否願意在班內採一段安靜開始，不依賴特定音樂。",
+            "tradeoff": "多一種安定方式，也可能沒有熟歌那麼舒服"
+          },
+          {
+            "id": 3,
+            "text": "請負責人說明現有播放與更換規則，再向有需要者交代。",
+            "action": "導師已請負責人說明現有播放與更換規則，再向有需要者交代。",
+            "tradeoff": "先用既有資訊，也可能發現規則本來就不固定"
+          },
+          {
+            "id": 4,
+            "text": "在校規允許下詢問全班是否願意提出輪用建議，不保證採用。",
+            "action": "導師已在校規允許下詢問全班是否願意提出輪用建議，不保證採用。",
+            "tradeoff": "有參與管道，也可能意見很多難統整"
+          },
+          {
+            "id": 5,
+            "text": "讓他自行選一個不需設備、也不干擾人的早到小習慣作備用。",
+            "action": "導師已讓他自行選一個不需設備、也不干擾人的早到小習慣作備用。",
+            "tradeoff": "保留個人控制，也需要試到合適方式"
+          },
+          {
+            "id": 6,
+            "text": "邀他在可用時間把想要的轉場寫成短建議，由本人決定是否送出。",
+            "action": "導師已邀他在可用時間把想要的轉場寫成短建議，由本人決定是否送出。",
+            "tradeoff": "能清楚表意，也多一道整理"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也很喜歡新那首，自己記下歌名，回家用正常來源聽完。",
+          "action": "導師已自行記下公開歌名，在私人時間以有權使用的來源聆聽，不下載侵權音檔、不要求學生提供或改動校方廣播。",
+          "tradeoff": "占自己的私人時間，不保證班級廣播再播"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2322636843
+        },
+        "selectedIds": [
+          6,
+          5,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 5,
+          "D": 6
+        },
+        "optionsDigest": "3164c680c92c9da0c758812204c49fa4a0f64ffd953e5089a1a922d7af5ee6ae"
+      },
+      "consequenceDirections": {
+        "A": "教師保留個人喜好，不把它升成全班往後必聽曲目",
+        "B": "班內安排仍須全班可接受，不讓安靜變成替他特設標籤。",
+        "C": "音樂變動時可多一條路，不以成功適應作強制評量。",
+        "D": "負責人可讀懂具體要求，學生仍可選擇不提出。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "391742a1bd2a5e7ef257113fadfe5d09f636f13216abe660c3bbbbc9f74b2e80",
+      "checkedAt": "2026-12-02T01:11:17.562Z",
+      "resultCausality": {
+        "R1": "導師已於私人時間合法聆聽新歌；廣播轉場尚未由權責者核准變更。",
+        "R2": "班內已自願試行短暫安靜準備，校方廣播仍依權責運作；學生保留喜歡音樂的習慣。",
+        "R3": "學生已自行試行兩種不依賴設備的早到習慣並選定一種；廣播播放規則仍未改變。",
+        "R4": "學生自行送出合法轉場建議並收到收件確認；廣播規則未因此視為已核准修改。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-4": "學生聽見導師願了解自己喜歡的歌，心情愉快",
+        "R1:student_a:8-4": "學生主動出示轉場順序並清楚說明希望",
+        "R2:student_a:4-2": "學生試過不依靠固定歌曲仍能準備，對特定音樂的安全依賴略降",
+        "R2:student_a:8-4": "學生清楚表達安靜準備可試但不代表反對音樂",
+        "R3:student_a:4-2": "學生發現不靠固定歌曲仍有可掌握的晨間準備方式，安全需求依賴略降",
+        "R3:student_a:8-4": "學生主動告知導師自己試過與選定的方法",
+        "R4:student_a:8-4": "學生親自整理並送出明確轉場建議",
+        "R4:student_a:2-4": "學生收到建議已被接收的回覆而感到愉快",
+        "R1:teacher:8-4": "導師主動與學生說明私人聽歌不等於校方已准改播的區別",
+        "R1:teacher:2-4": "導師聽完自己喜歡的新歌產生當次愉快情緒",
+        "R2:teacher:8-4": "導師主動向學生說明可自願試行班內安靜準備而非校方廣播變更",
+        "R2:teacher:2-4": "導師看到學生願意安心嘗試新的早到方式，真實感到欣喜",
+        "R3:teacher:8-4": "導師主動確認學生試過的自選早到習慣，不混同為全校廣播修正",
+        "R3:teacher:2-4": "導師看到學生自行找到合適的早到準備方法而感到愉快",
+        "R4:teacher:8-4": "導師明確告知學生可自行決定送出意見及正式收件不等於核准",
+        "R4:teacher:2-4": "導師看到學生自主提出意見並得到收件確認，因其主動性而開心"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "8db4893872ddecf2df23464471a5e96ca18bd0ea",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "b57d27f2849357a101470d990330465b29e464c6e07f4e4e0aa2bacb84ad61e3",
+            "checkedAt": "2026-11-30T12:25:31.507Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent B20 independent semantic review (24 stories / 96 R; G0479 withheld)"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R1"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "1afaefa702abee0d40e62f7d723ee07317c333054a825ac7ba5a3016d5955dd5",
+      "checkedAt": "2026-12-04T23:05:14.972Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ca1466dd85578b7dc91b341d51599eeca8cf108c18b425009cae1b5d1dd9ea16",
+        "beforeSha256": "c706335a9e7ee20825f3786ad4adf4a1e2ec75539057da98040d8d80f82b2d43",
+        "beforeEvidenceSha256": "e51c46692c6066ae7b611a7f59f487df80fdb11ddb30175113f5826dd6a16571",
+        "afterSha256": "1afaefa702abee0d40e62f7d723ee07317c333054a825ac7ba5a3016d5955dd5",
+        "evidenceStateSha256": "2e3f69fceac37ff98588bc11fc3f7cb57424a8d0e4262b245a84f3ebb2a965b9"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "1afaefa702abee0d40e62f7d723ee07317c333054a825ac7ba5a3016d5955dd5",
+    "seedAssignmentVersion": 1
+  }
+}

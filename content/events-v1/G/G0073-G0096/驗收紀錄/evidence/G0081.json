@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0081",
+  "seedId": "S0135",
+  "codes": [
+    "2-2",
+    "7-3",
+    "11-2",
+    "12-1"
+  ],
+  "batch": "G0073-G0096",
+  "sourcePath": "content/events-v1/G/G0073-G0096/G0081.md",
+  "planningSourcePath": "content/events-v1/G/G0073-G0096/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "fd2a8a8d24534dcbdeb5a7b503a516648bff4860a4e5dfec5611dd145cd2a3fb",
+      "checkedAt": "2026-11-28T13:10:06.069Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先帶學生講兩題，再按印好的進度領紙。",
+            "action": "導師已先帶學生講兩題，再依進度領紙。",
+            "tradeoff": "善用等待但領件較晚。"
+          },
+          {
+            "id": 2,
+            "text": "說好分時來領，不讓學生都擠在窗口。",
+            "action": "導師已協調分時領用，不要求學生擠在窗口。",
+            "tradeoff": "疏散隊伍但需通知。"
+          },
+          {
+            "id": 3,
+            "text": "向負責人申請，先只印大家都要的重點。",
+            "action": "導師已向承辦權責方申請只先印共同重點。",
+            "tradeoff": "省印量但未必同意。"
+          },
+          {
+            "id": 4,
+            "text": "先用現有、能分享的紙本一起讀，不全部改網路。",
+            "action": "導師已用既有合法紙本共讀，不以網路替代全部。",
+            "tradeoff": "保留可近性但份數有限。"
+          },
+          {
+            "id": 5,
+            "text": "不急的問題另約時間，先把必要紙本交出去。",
+            "action": "導師已把非急諮詢另約可用時段，先完成必要交付。",
+            "tradeoff": "交付清楚但學習回應晚。"
+          },
+          {
+            "id": 6,
+            "text": "由你協助分裝、發放自己能經手的部分，讓同事專心印。",
+            "action": "導師已由你在授權範圍完成分裝與領件，讓承辦專心印。",
+            "tradeoff": "分擔工作但教師加勞。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "「別等整包了！」先把沒印完的那幾題口頭念重點叫大家抄進筆記，今天不印完也沒關係。",
+          "action": "導師已放棄等整包印完，當場口頭念出未印頁重點讓學生抄寫、先行疏散排隊。",
+          "tradeoff": "立即解決影印塞車與同事焦慮，但沒抄完整或需紙本複習者受影響。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3408097261
+        },
+        "selectedIds": [
+          1,
+          6,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 3,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "c259a903a57f23a1f9fc05ddced07f5cd64045326e3f71fa88361b0f33c62853"
+      },
+      "consequenceDirections": {
+        "A": "導師在授權範圍協助分裝領件，分擔工作但教師加勞。",
+        "B": "向權責方申請只印共同重點，省印量但未必同意。",
+        "C": "學生可先問；需安排合法等候領件。",
+        "D": "隊伍當場解散、承辦鬆口氣，但回家缺網路或抄漏的學生仍需補領重點。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:29:59.119Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：將emotional改為捨棄印完剩餘頁數、當場口頭念重點讓大家抄進筆記並疏散隊伍，與ord1先講兩題再依進度領紙拉開差異，依SOP重抽。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先帶學生講兩題，再按印好的進度領紙。",
+                "action": "導師已先帶學生講兩題，再依進度領紙。",
+                "tradeoff": "善用等待但領件較晚。"
+              },
+              {
+                "id": 2,
+                "text": "說好分時來領，不讓學生都擠在窗口。",
+                "action": "導師已協調分時領用，不要求學生擠在窗口。",
+                "tradeoff": "疏散隊伍但需通知。"
+              },
+              {
+                "id": 3,
+                "text": "向負責人申請，先只印大家都要的重點。",
+                "action": "導師已向承辦權責方申請只先印共同重點。",
+                "tradeoff": "省印量但未必同意。"
+              },
+              {
+                "id": 4,
+                "text": "先用現有、能分享的紙本一起讀，不全部改網路。",
+                "action": "導師已用既有合法紙本共讀，不以網路替代全部。",
+                "tradeoff": "保留可近性但份數有限。"
+              },
+              {
+                "id": 5,
+                "text": "不急的問題另約時間，先把必要紙本交出去。",
+                "action": "導師已把非急諮詢另約可用時段，先完成必要交付。",
+                "tradeoff": "交付清楚但學習回應晚。"
+              },
+              {
+                "id": 6,
+                "text": "由你協助分裝、發放自己能經手的部分，讓同事專心印。",
+                "action": "導師已由你在授權範圍完成分裝與領件，讓承辦專心印。",
+                "tradeoff": "分擔工作但教師加勞。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "不再堅持整包漂亮交齊，先拿手上兩頁去講。",
+              "action": "導師已放下今天一定要交出漂亮整包的執著，先拿手上兩頁去講。",
+              "tradeoff": "少形式滿足但內容不全。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 110270214
+            },
+            "selectedIds": [
+              5,
+              2,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 2,
+              "C": 1,
+              "D": 5
+            },
+            "optionsDigest": "d9df2f6ee59739cfaa533e8040a3b352fd072736ad23fb86446da5855691a2d3"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生可即時學；完整紙本仍要安排。",
+            "B": "承辦較能排程；學生多一次往返。",
+            "C": "學生可先問；需安排合法等候。",
+            "D": "學生可能失望；需履約。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "36aea371383ac0d767429cb774c7a97f9f8d87a49e1e4503778a8b0ff3c3aa37",
+      "checkedAt": "2026-12-01T23:09:04.300Z",
+      "resultCausality": {
+        "R1": "在授權內完成分裝與領件，優先批次取得紙本，教師工作量增加。",
+        "R2": "經權責方確認後優先印共同重點，部分個別紙本資料延後。",
+        "R3": "導師在安全等待區完成兩題講評，領件延後但未取消必要紙本。",
+        "R4": "學生依口述抄部分重點後疏散，未抄齊者須另補必要紙本。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:2-2": "承辦看見導師已接手分裝領件，桌前不再擠著等候者，當次對無法按時交付的焦慮稍降。",
+        "R2:staff_a:11-2": "承辦在既有有限空檔中取得可執行的分批印製安排，時間使用更有餘裕。",
+        "R3:staff_a:12-1": "承辦原先提出先講再領的程序變更已實際採用，當次不必再向導師要求調整領取順序。",
+        "R4:staff_a:2-2": "承辦當下不再負責壅塞隊伍的領件疏導，但後續印製需求尚在。",
+        "R1:staff_a:11-2": "導師接手分裝與領件引導，讓承辦有餘裕拿出卡住的一頁重印。",
+        "R1:teacher:11-2": "導師自己的午休時間被領件與分裝工作吃掉，時間餘裕減少。",
+        "R2:staff_a:2-2": "經調整改先印共同重點後，影印機停止大量吞紙且隊伍縮短，承辦當下焦慮降低。",
+        "R2:teacher:2-2": "改以先印共同重點緩解排隊擁擠與急迫衝突，導師當下焦慮略減。",
+        "R3:staff_a:2-2": "學生被帶離影印機旁後耳邊不再吵雜，承辦作業壓力與焦慮下降。",
+        "R3:teacher:11-2": "導師在等待期間多花了時間為學生講解兩題觀念，時間餘裕減少。",
+        "R4:staff_a:11-2": "口述抄寫後隊伍很快散開，承辦終於有時間餘裕把卡紙清掉。",
+        "R4:teacher:11-2": "導師留在旁邊等學生抄完重點，導致午休已經過了大半。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B04封箱後篇幅與敘事複查",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "7092488fbbcaf9396a664fec14b88ce775ddc93b",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "8dfa67e45e373fe9235e831baa35ddae84f4ebd19cc32acb014ce044582e2917",
+            "checkedAt": "2026-11-29T11:01:52.411Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／B04 Agent驗收：逐篇核讀24篇原1～4區、stage1後果方向及全部96個R，逐R審查人物知情自主、自然語言、行動與客觀後果、58庫因果及合法四碼理由；定向修正後複核與CLI通過，非直接採信Chat自查，非另有第三方複核"
+          },
+          "resultIds": [
+            "R2"
+          ],
+          "scope": "B04封箱後敘事定向潤飾，原因果與數值成立"
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "09d5fc12afd43c80b84f1b2302e16500830d03f30304411d68c67f68847d4a81",
+      "checkedAt": "2026-12-04T16:19:25.448Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ef4d6300dae0d24b715b43b41624f31c1917de1cf72f817b484a83e01604549f",
+        "beforeSha256": "751205dc9fab891ba48220bec4d66759ae15e7e9882b5da39000c4bd763b4eb9",
+        "beforeEvidenceSha256": "72e2ebbfad90dce66c5e697f1ef5746913561c708a29467be080f617a9f331fe",
+        "afterSha256": "09d5fc12afd43c80b84f1b2302e16500830d03f30304411d68c67f68847d4a81",
+        "evidenceStateSha256": "1cf68bb0640a055070bcfb792c8439f2fadf76f0104af883654e258860d9d9ad"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "09d5fc12afd43c80b84f1b2302e16500830d03f30304411d68c67f68847d4a81",
+    "seedAssignmentVersion": 1
+  }
+}

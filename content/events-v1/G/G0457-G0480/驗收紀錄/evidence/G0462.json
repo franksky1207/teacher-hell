@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0462",
+  "seedId": "S0658",
+  "codes": [
+    "2-2",
+    "5-4",
+    "6-2",
+    "11-3"
+  ],
+  "batch": "G0457-G0480",
+  "sourcePath": "content/events-v1/G/G0457-G0480/G0462.md",
+  "planningSourcePath": "content/events-v1/G/G0457-G0480/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "b7cb58ecf2dc617e84adaf6704fea1d6bac4270b1315d2be4bbff01efb9e7e4b",
+      "checkedAt": "2026-11-27T06:41:18.666Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "接受他明確願意的一段，時間與工作到此為止。",
+            "action": "導師已接受他明確願意的一段，時間與工作到此為止。",
+            "tradeoff": "保留投入，也得接受只能完成局部"
+          },
+          {
+            "id": 2,
+            "text": "重新私下詢問每個人的意願，不以同排一起來算同意。",
+            "action": "導師已重新私下詢問每個人的意願，不以同排一起來算同意。",
+            "tradeoff": "資訊較真實，也多花確認時間"
+          },
+          {
+            "id": 3,
+            "text": "讓他今天先退出這次整理，保留日後自願再加入的可能。",
+            "action": "導師已讓他今天先退出這次整理，保留日後自願再加入的可能。",
+            "tradeoff": "降低必須證明真心的壓力，也失去當下參與"
+          },
+          {
+            "id": 4,
+            "text": "把各段拆成明確小工作，讓願意者自行選，不安排整排包辦。",
+            "action": "導師已把各段拆成明確小工作，讓願意者自行選，不安排整排包辦。",
+            "tradeoff": "分工較可選，原先構想可能做不滿"
+          },
+          {
+            "id": 5,
+            "text": "取消非必要試演，只留下正常課內必做的部分。",
+            "action": "導師已取消非必要試演，只留下正常課內必做的部分。",
+            "tradeoff": "解除額外期待，也讓投入者失望"
+          },
+          {
+            "id": 6,
+            "text": "請他先把這段說明交給我，由我自己完成帶領。",
+            "action": "導師已請他先把這段說明交給我，由我自己完成帶領。",
+            "tradeoff": "學生不需上場，但教師多做一次準備"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想再只站著挑別人，自己認領一段沒人選的非必要整理。",
+          "action": "導師已在自身可用工作時間認領明確且有限的一段整理，不動用學生未同意作品、不影響必要職務，不以成人付出換取學生自願。",
+          "tradeoff": "增加自己的工作，仍得接受最後不一定用上"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1153699151
+        },
+        "selectedIds": [
+          5,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 5,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "981ca58596a639cc349d791958c8e42ac0f2dc27b88d887ba7070c54c1cbe57c"
+      },
+      "consequenceDirections": {
+        "A": "實際意願會決定規模，空缺不由最積極者補齊。",
+        "B": "準備好的片段可由本人保留，不能強收來補成果。",
+        "C": "教師承擔自己的選擇，不以親自做逼學生回來幫忙",
+        "D": "學生能做自己選的工作，不自動成為全組代表。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "9e8d968d39bcadf1a4782fabfd7b0791ed9bac833933bb8fbb4076b1f1780adf",
+      "checkedAt": "2026-11-30T12:25:31.472Z",
+      "resultCausality": {
+        "R1": "自願工作已拆分並由各人確認範圍；該生只承擔本人段落，未替同伴答應。",
+        "R2": "非必要試演已取消，既有學生作品由本人保留；課內必要工作照常，未強制改派任務。",
+        "R3": "導師實際完成限定範圍的自願整理；學生只提供已同意段落，其餘未認領事項仍存在。",
+        "R4": "學生完成原承諾的有限段落，其他人未認領的工作保持未完成且不歸責該生。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "學生由最初跟著同伴參與轉為按本人意願認領",
+        "R1:student_a:11-3": "學生確實投入既有準備的試演段落",
+        "R2:student_a:5-4": "學生因已投入段落被取消而對導師產生不滿",
+        "R2:student_a:11-3": "試演取消後學生不再投入該段額外協助",
+        "R2:teacher:2-2": "導師看到學生收回已投入的稿件、擔心自己的取消被解讀成否定其付出，當下不安微增；不是把學生的不滿當教師情緒",
+        "R3:student_a:11-3": "學生實際完成並交出本人願意承擔的段落",
+        "R3:student_a:6-2": "學生沒有因導師親自投入而盲目多接工作",
+        "R4:student_a:11-3": "學生確實交付已答應的段落",
+        "R4:student_a:2-2": "確認不需代表其他人承擔後，學生焦慮稍緩",
+        "R3:teacher:2-2": "導師實際整理至下班前仍見未補缺口、擔心有限時間無法收尾而著急，本人焦慮微增",
+        "R4:teacher:2-2": "導師本人原擔心交付物混入他人未同意工作，實際逐項確認範圍後疑慮稍緩；不借用學生獲免責的心情",
+        "R1:teacher:2-2": "導師見實際認領後仍有數格空白，擔心原訂試演無法成立並核對剩餘時間，本人焦慮微增；學生不替同伴報名不等於教師從眾下降"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B20 independent semantic review (24 stories / 96 R; G0479 withheld)"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "cc62331477e988b1c07beee7e62a6652e5c6a2aeb5e6e18b1a5e2c9130e372a8",
+      "checkedAt": "2026-12-04T16:19:39.748Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ebdc6e8ebda022ee24e31330a4af7aafcece593fb01e916542f2b722e0377bea",
+        "beforeSha256": "0c326dd764cac64dc1e06f741492366a763630e4eb9f0d984ef42cffa8691806",
+        "beforeEvidenceSha256": "725752f8f0d9d0ad9fe9f0e49a7dede365e3eabe58bbea771e13621698169260",
+        "afterSha256": "cc62331477e988b1c07beee7e62a6652e5c6a2aeb5e6e18b1a5e2c9130e372a8",
+        "evidenceStateSha256": "5a3f14ceec71051baa841a04f067238732c7f259713d5544b809af2e54456d56"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "cc62331477e988b1c07beee7e62a6652e5c6a2aeb5e6e18b1a5e2c9130e372a8",
+    "seedAssignmentVersion": 1
+  }
+}

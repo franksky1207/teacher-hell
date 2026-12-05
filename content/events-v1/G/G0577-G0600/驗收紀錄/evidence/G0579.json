@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0579",
+  "seedId": "S0888",
+  "codes": [
+    "4-3",
+    "5-1",
+    "7-4",
+    "12-4"
+  ],
+  "batch": "G0577-G0600",
+  "sourcePath": "content/events-v1/G/G0577-G0600/G0579.md",
+  "planningSourcePath": "content/events-v1/G/G0577-G0600/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "caabeae6aac11606c21a17796553b46288c56a92d7d95bf638a0035797542894",
+      "checkedAt": "2026-11-27T08:46:53.289Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "原一次已足夠，不再追加家庭訪談作業。",
+            "action": "導師已取消自身非必要追加家訪要求，核收原已完成部分，不以拒訪扣分。",
+            "tradeoff": "少了第二回素材"
+          },
+          {
+            "id": 2,
+            "text": "向校內有意願成人徵詢一次限定主題短訪。",
+            "action": "導師已發出正常工作時段的有限受訪邀請，尚未約成。",
+            "tradeoff": "需配合時間，也可能沒人願意"
+          },
+          {
+            "id": 3,
+            "text": "使用已有授權的口述資料，不另請誰錄新檔。",
+            "action": "導師已在授課範圍改用既有可用口述素材，不錄家庭或新增製作。",
+            "tradeoff": "少了即時追問"
+          },
+          {
+            "id": 4,
+            "text": "若作者願意，從原已交稿自選一處試寫新的追問，不必真的問家人。",
+            "action": "導師已提出非強制的原稿追問練習，拒絕不影響原完成認定。",
+            "tradeoff": "多一小段自願嘗試，也可不做"
+          },
+          {
+            "id": 5,
+            "text": "改在課內扮虛構角色練問，不以真家人作教材。",
+            "action": "導師已在授課權限內安排無指認角色練習，未要求分享私事。",
+            "tradeoff": "真實生活感較少"
+          },
+          {
+            "id": 6,
+            "text": "另約家長工作時段說明以後怎樣聯繫才不打進居家工作。",
+            "action": "導師已發出限定未來聯繫安排的自願邀約，尚未約成，不取代本次必要補正。",
+            "tradeoff": "要再配時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我想少跑一趟，自己的訪談示範另錄，不再借人家客廳。",
+          "action": "導師已以本人聲音與自有無他人私事的內容製作短訪談示例，不錄住家或冒稱真實他人訪談。",
+          "tradeoff": "花我的準備時間，也不能用別人家故事省事"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3697970995
+        },
+        "selectedIds": [
+          6,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 6,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "ad7b61fc7bfad334aa21c8b7d466b0f39947d7e58335c72c3f1dac98e122a064"
+      },
+      "consequenceDirections": {
+        "A": "可延伸技巧，不把老師越界變學生補件義務。",
+        "B": "可有明確界線，不保證所有非急訊息即時回。",
+        "C": "可練提問，不能把家長不接待轉成同事義務。",
+        "D": "教師能提供自製例子，學生不需替導師補素材。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "54eb85ff803804b7861b08c2c1fe06c1f212f86077611bf78692b34c76631cab",
+      "checkedAt": "2026-12-02T01:54:40.914Z",
+      "resultCausality": {
+        "R1": "原短訪成果保留；教師只提出自願原稿追問，家長未同意再訪，私人空間不被占用。",
+        "R2": "已提出有限聯繫短談邀約但未約成；家長未提供住家再次訪問同意，原續訪取消。",
+        "R3": "已向校內成人發出有限邀約、尚未約成；家長無須提供第二次住家訪談。",
+        "R4": "導師完成本人聲音示例而未使用家長住家；家長再次確認續訪不同意。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:4-3": "家長親自維持住家使用界線，決定權提高",
+        "R1:guardian_a:12-4": "家長本R從口頭問原公告，進一步要求導師提供原宣布與更正範圍的書面對照，對已做決策的解釋要求具體增加",
+        "R1:teacher:4-3": "教師實際修正自身教學選擇，採自願原稿延伸而非再借家訪",
+        "R2:guardian_a:4-3": "家長明確決定聯繫方式是否可接受",
+        "R2:guardian_a:12-4": "家長另要求導師回傳對孩子補正原宣布的具體內容，追究的是已發生公告如何更正，不是把一般聯繫時段詢問當問責",
+        "R2:teacher:4-3": "教師主動改變自身聯繫方案並保留對方拒絕權",
+        "R3:guardian_a:4-3": "家長保留拒絕新增使用私人場所的決定權",
+        "R3:guardian_a:12-4": "家長要求導師交代新的徵詢程序以防重演",
+        "R3:teacher:4-3": "教師實際變更訪問對象與徵詢途徑",
+        "R4:guardian_a:4-3": "家長對住家能否再使用的決定權獲實際尊重",
+        "R4:guardian_a:12-4": "家長看到自錄替代後仍進一步要求交代先填續訪安排的依據，問責具體增加；自製教具不替代對原決策的說明",
+        "R4:teacher:4-3": "教師自己實際選擇並完成不借私人住家的教學示例"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2e89164bbad6e0c109d765260979dc5b84e7cb9ff68a50c4902684a6ed22c877",
+      "checkedAt": "2026-12-04T16:19:43.409Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "16cef2ab5f090afeef864922566632511592d04c7ed140a671bf81cc9d5bdcf5",
+        "beforeSha256": "b2fd6cd14c77f88d25b7e1c7888c242a3eaf49af0c62100f6866292821cac095",
+        "beforeEvidenceSha256": "df0c8d4e1c14664e101f22162232122f24cb16ed6b9d31ccf433742a4924de37",
+        "afterSha256": "2e89164bbad6e0c109d765260979dc5b84e7cb9ff68a50c4902684a6ed22c877",
+        "evidenceStateSha256": "178ba97c4dfbff7086ba75c22fbbf562c6e4017f791a3b4bfbbdd934cab19fc5"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2e89164bbad6e0c109d765260979dc5b84e7cb9ff68a50c4902684a6ed22c877",
+    "seedAssignmentVersion": 1
+  }
+}

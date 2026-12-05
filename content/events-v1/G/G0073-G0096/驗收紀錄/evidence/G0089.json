@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0089",
+  "seedId": "S0144",
+  "codes": [
+    "6-2",
+    "7-2",
+    "8-2",
+    "12-4"
+  ],
+  "batch": "G0073-G0096",
+  "sourcePath": "content/events-v1/G/G0073-G0096/G0089.md",
+  "planningSourcePath": "content/events-v1/G/G0073-G0096/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "b4d946b5ef3ff8c08d0c9e8140ef13b0e0483d390540d24a2bd37c29f9094210",
+      "checkedAt": "2026-11-27T03:29:59.133Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "私下向孩子收回推斷，不要求他原諒。",
+            "action": "導師已私下向本人說明收回推斷，不要求諒解。",
+            "tradeoff": "修復個人影響但公開誤認仍在。"
+          },
+          {
+            "id": 2,
+            "text": "孩子同意後，向原本聽見的人更正那句沒根據的評語。",
+            "action": "導師已經本人同意向原聽見者更正無依據評語。",
+            "tradeoff": "回應公開影響但再引注意。"
+          },
+          {
+            "id": 3,
+            "text": "幫忙確認哪些課本能照規定留在學校。",
+            "action": "導師已協助確認可合法在校留存的課本。",
+            "tradeoff": "實際減重但需保管空間。"
+          },
+          {
+            "id": 4,
+            "text": "不提個案，和班上談通勤背重物、整理書包的方法。",
+            "action": "導師已在不指涉個案下談通勤負重與整理。",
+            "tradeoff": "可普遍受益但占班務。"
+          },
+          {
+            "id": 5,
+            "text": "向家長說清楚原先哪裡判斷錯，讓他繼續問。",
+            "action": "導師已向家長說清原推斷錯在哪，接受追問。",
+            "tradeoff": "回應問責但關係可能緊。"
+          },
+          {
+            "id": 6,
+            "text": "讓孩子列自己願意請學校幫忙的就學需要。",
+            "action": "導師已邀本人列出願尋支援的就學需求。",
+            "tradeoff": "自主較高但需思考。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "把收回外表評語的話寫給家長，不再辯解只是提醒。",
+          "action": "導師已把收回外表評語的更正寫給家長，不再用只是提醒替自己擋。",
+          "tradeoff": "承擔書面責任，但家長可能繼續追問。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3566124027
+        },
+        "selectedIds": [
+          5,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 4,
+          "D": 1
+        },
+        "optionsDigest": "4ad64d70202c4fc45f209a9b6a670ebba88b62a8838f3afab402f1668067bceb"
+      },
+      "consequenceDirections": {
+        "A": "家長得到可核對的更正；學生家務不公開，實際減重仍須另談。",
+        "B": "照顧者有解釋；不一定原諒。",
+        "C": "學生可提通則；不公開稱量書包。",
+        "D": "學生可在不公開家務下聽見導師收回對外表的推斷，可能安心也可能仍不滿；私下修復不足以自動消除同學先前聽見的評語。"
+      },
+      "semanticReviewed": true,
+      "selectionRevisionHistory": [
+        {
+          "reason": "語意審查發現情緒候選客觀行動過於含糊或與普通候選重疊，僅定向修改此候選並依SOP真實重新抽選一次；舊結果保留。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "私下向本人說明收回推斷，不要求諒解。",
+                "action": "導師已私下向本人說明收回推斷，不要求諒解。",
+                "tradeoff": "修復個人影響但公開誤認仍在。"
+              },
+              {
+                "id": 2,
+                "text": "經本人同意向原聽見者更正無依據評語。",
+                "action": "導師已經本人同意向原聽見者更正無依據評語。",
+                "tradeoff": "回應公開影響但再引注意。"
+              },
+              {
+                "id": 3,
+                "text": "協助確認可合法在校留存的課本。",
+                "action": "導師已協助確認可合法在校留存的課本。",
+                "tradeoff": "實際減重但需保管空間。"
+              },
+              {
+                "id": 4,
+                "text": "在不指涉個案下談通勤負重與整理。",
+                "action": "導師已在不指涉個案下談通勤負重與整理。",
+                "tradeoff": "可普遍受益但占班務。"
+              },
+              {
+                "id": 5,
+                "text": "向家長說清原推斷錯在哪，接受追問。",
+                "action": "導師已向家長說清原推斷錯在哪，接受追問。",
+                "tradeoff": "回應問責但關係可能緊。"
+              },
+              {
+                "id": 6,
+                "text": "邀本人列出願尋支援的就學需求。",
+                "action": "導師已邀本人列出願尋支援的就學需求。",
+                "tradeoff": "自主較高但需思考。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "把想說「我只是提醒」的辯解吞下，先替自己的評語負責。",
+              "action": "導師已把想說「我只是提醒」的辯解吞下，先替自己的評語負責。",
+              "tradeoff": "面子受損但不再推責。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 618177677
+            },
+            "selectedIds": [
+              5,
+              6,
+              4
+            ],
+            "finalChoiceMap": {
+              "A": 5,
+              "B": "emotional",
+              "C": 6,
+              "D": 4
+            },
+            "optionsDigest": "f3c9bbe79fd49f56e25d9d716bf57aa27a2062e075526a65f45f3b9f5b13823e"
+          },
+          "previousConsequenceDirections": {
+            "A": "照顧者有解釋；不一定原諒。",
+            "B": "家長可能願談補救；實際減重仍另處理。",
+            "C": "可接校內資源；不替家庭分工。",
+            "D": "學生可提通則；不公開稱量書包。"
+          }
+        }
+      ],
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:29:59.131Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5c99964a37ea0eb14f3698d7a96465b1af1c7c7a21d0f062060c5f57a68e0b2b",
+      "checkedAt": "2026-12-04T23:26:08.054Z",
+      "resultCausality": {
+        "R1": "導師向照顧者提供不含家事細節的書面更正，公開誤認的後續處理仍待評估。",
+        "R2": "導師具體說明錯誤推斷並接受家長質詢，保護家庭資訊。",
+        "R3": "班級完成不指涉個案的通勤負重討論，個別不當評語仍需另處理。",
+        "R4": "導師私下撤回錯誤推斷並保護學生家務隱私，學生未被要求諒解。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-4": "家長對導師原先以外觀推定態度的正式追究，因書面承擔而稍獲回應。",
+        "R2:guardian_a:8-2": "家長繼續追問若未看見袋子導師是否仍會照講，對導師以外觀判斷學習態度的疑慮因具體說明而加深。",
+        "R3:guardian_a:12-4": "不接受以全班通則代替具體更正，持續追問先前針對孩子的評語如何處理，問責要求度提升。",
+        "R1:guardian_a:8-2": "家長看到『不能憑背帶判斷意願』的書面更正後，表示至少不是一句『我只是提醒』，對導師專業的質疑度略微下降。",
+        "R2:guardian_a:12-4": "家長提醒不准拿家事當故事，並要求導師把答應的更正想清楚、別等孩子下次被開玩笑才處理，問責要求度上升。",
+        "R3:guardian_a:8-2": "導師回報全班僅談通則後，家長反問針對其孩子的評語如何處理，對導師處理方式的不信任與質疑上升。",
+        "R1:teacher:6-2": "導師主動將先前以書包外觀推定學習意願的錯誤寫成書面更正，並交家長確認而非以「只是提醒」卸責，對自我辯護的依賴傾向略降。",
+        "R2:teacher:6-2": "面對家長質問若未發現袋內物品是否還會照樣批評，導師承認自己也不知道，沒有辯稱原判斷無害，自我防衛傾向略降。",
+        "R3:teacher:6-2": "導師向家長回報只談一般負重原則後，仍承認通則不能代替當初針對孩子的不當評語更正，沒有以宣導活動遮掩原失言。",
+        "R4:teacher:6-2": "導師私下明確向學生收回缺乏根據的書包評語，不要求孩子立即原諒，也未以背帶整理問題替自己辯解，防衛反應略降。",
+        "R4:guardian_a:8-2": "導師已向孩子親自撤回缺乏根據的外觀判斷並承諾保護家務隱私；此已發生的更正對照顧者後續評價教師專業有小幅可預期的緩和效果，不宣稱家長當下已聽見私談。",
+        "R4:guardian_a:12-4": "導師已實際向孩子收回原指責且承認選擇整理背帶不代表原評語正確；當此處置後續被照顧者確認時，對本次錯誤評語的追問要求可略降，並非家長當場接受道歉。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）",
+      "numericReconciliation": {
+        "originalReviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）",
+        "previousSourceVersion": "3aa264e62b1049d939771cc1e89b9248e2aa23e74135f17e0358426e14beeb97",
+        "scope": "Only result-specific numeric causality notes; G0124 removes obsolete objective consequence asserting no bottom-layer deltas",
+        "reviewedKeys": [
+          "R1:teacher:6-2",
+          "R2:teacher:6-2",
+          "R3:teacher:6-2",
+          "R4:teacher:6-2",
+          "R4:guardian_a:8-2",
+          "R4:guardian_a:12-4"
+        ],
+        "newReviewer": "ChatGPT",
+        "reason": "Recheck after 2026-11-29 numeric pass. Prior stage2 story/choice reviews remain historically preserved."
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5c99964a37ea0eb14f3698d7a96465b1af1c7c7a21d0f062060c5f57a68e0b2b",
+      "checkedAt": "2026-12-04T23:26:08.056Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "62c02814aedd9ee4fbcad37556abdc8ad89ff5b547f510f8f44d2006d84ef210",
+        "beforeSha256": "e750493bb4c0f19f5956236757c1b5eee7a7a77dfbdd5f46f1d73e8bcbbe8fd2",
+        "beforeEvidenceSha256": "5ac997c3aabc5eecc86bf287fd375fc40d681c824e0bce941aebdc265238acd3",
+        "afterSha256": "81459a4e00a279a6ab1f2c885bfe008dacec9dcc0b21c4e694c875f3929f82d6",
+        "evidenceStateSha256": "f79ce37db4615dd2497f4cdbd5019bf37a7839669a0b0fcb25081744d6592c49"
+      },
+      "lastDialoguePolish": {
+        "plan": "7871ae392bb292b67026d1eba524b53aa3adfde3be77b99d2f85d18636c5fb6a",
+        "beforeSource": "81459a4e00a279a6ab1f2c885bfe008dacec9dcc0b21c4e694c875f3929f82d6",
+        "beforeEvidence": "3e25f537b1f988c04a79a2f064773c99e15d8a462e54a2d06f4cc938e30c7989",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "保留撤回不認真評語、明確不會向全班說家事、書包由本人決定；不增加接納道歉或交代家庭的結果。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5c99964a37ea0eb14f3698d7a96465b1af1c7c7a21d0f062060c5f57a68e0b2b",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0401",
+  "seedId": "S0572",
+  "codes": [
+    "3-1",
+    "4-3",
+    "6-3",
+    "9-3"
+  ],
+  "batch": "G0385-G0408",
+  "sourcePath": "content/events-v1/G/G0385-G0408/G0401.md",
+  "planningSourcePath": "content/events-v1/G/G0385-G0408/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "87d594316c2b4a9d10278aad338c4e5a3a4ffc15aec305de1e0d5053b259acce",
+      "checkedAt": "2026-11-27T06:15:38.952Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "讓他照自己的稿子開場，不預先安排觀眾反應。",
+            "action": "導師已讓他照自己的稿子開場，不預先安排觀眾反應。",
+            "tradeoff": "保留原意，也可能真的出現一段安靜"
+          },
+          {
+            "id": 2,
+            "text": "先請他向同學簡單介紹這段想做什麼，再正式開始。",
+            "action": "導師已先請他向同學簡單介紹這段想做什麼，再正式開始。",
+            "tradeoff": "降低誤會，但原本的突然效果會少一些"
+          },
+          {
+            "id": 3,
+            "text": "給他一次只對我試講的機會，再由他決定要不要上。",
+            "action": "導師已給他一次只對我試講的機會，再由他決定要不要上。",
+            "tradeoff": "多占一點時間，也可能讓臨場興致消退"
+          },
+          {
+            "id": 4,
+            "text": "讓全班各自自願試一句開場，最後再決定這次用哪種方式。",
+            "action": "導師已讓全班各自自願試一句開場，最後再決定這次用哪種方式。",
+            "tradeoff": "多了參與機會，原講者須接受不一定採用自己的版本"
+          },
+          {
+            "id": 5,
+            "text": "把這次介紹改成直接說明，不一定要有笑話。",
+            "action": "導師已把這次介紹改成直接說明，不一定要有笑話。",
+            "tradeoff": "少了表演壓力，也犧牲他原本期待的效果"
+          },
+          {
+            "id": 6,
+            "text": "請他選一位願意的同學搭話，兩人先把接話處談好。",
+            "action": "導師已請他選一位願意的同學搭話，兩人先把接話處談好。",
+            "tradeoff": "現場比較有支點，但得尊重對方願不願意加入"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我想知道那句到底多冷，問他可不可以讓我用自己的版本試一次。",
+          "action": "導師已徵詢原講者及班級活動安排，在不取代學生正式開場下，自願以自己寫的一句短開場試講；不要求學生笑或配合救場。",
+          "tradeoff": "得承受全班沒反應的尷尬，也不能搶走他的正式開場"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2924255435
+        },
+        "selectedIds": [
+          6,
+          4,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 4,
+          "D": 3
+        },
+        "optionsDigest": "4a97d9d2f0358b879851b57ae94e0d1e4f1073eb189e7f6b4b0dc697baf614ea"
+      },
+      "consequenceDirections": {
+        "A": "雙人互動可能自然，也可能因接話方式而需要重練。",
+        "B": "教師先試的結果可能讓學生更敢講，也可能證明大人比較不會講",
+        "C": "不同開場會暴露班上的喜好，也可能引出新的分工。",
+        "D": "他能先感受句子出口的效果，最後仍可選擇不講。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d5a7b2479441c3baad7ce783ff54935e327e68319b2fca7c86153072f39997b3",
+      "checkedAt": "2026-11-30T09:39:58.669Z",
+      "resultCausality": {
+        "R1": "兩位學生已自願談定短接話範圍，原講者保留正式上場選擇權。",
+        "R2": "導師自願試講一短句而未取代學生主持，學生仍保留自主開場。",
+        "R3": "全班自願試講已完成，未強迫學生表演或用笑聲排名，正式方案待決。",
+        "R4": "學生已完成私下試講並保留自主決定是否上台，導師未代答。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-3": "學生實際說清自己希望如何接話，自主需求更明確",
+        "R1:student_a:9-3": "學生主動參與設計必要班級開場，班務參與提升",
+        "R1:teacher:3-1": "導師透過確認接話時機練習清楚溝通與分工，溝通能力提高",
+        "R2:student_a:4-3": "學生聽完教師示範後更敢表達自己仍想用原句，自主需求提升",
+        "R2:student_a:9-3": "學生主動調整本人的開場稿並參與班務準備",
+        "R2:teacher:3-1": "導師實際以示範與學生交換對節奏的意見，表達經驗增加",
+        "R3:student_a:4-3": "學生從多種開頭中實際選擇適合自己的方式，自主需求增加",
+        "R3:student_a:9-3": "原講者實際參與開場方式討論、比較其他自願試講並提出自己選擇的需求，班務參與增加；不把詢問可否記錄誤寫成已完成整理",
+        "R3:teacher:3-1": "導師與全班釐清試講目的及不排名規則，溝通更精確",
+        "R4:student_a:4-3": "學生能提出先私下練習的條件並保留正式選擇，自主需求增強",
+        "R4:student_a:9-3": "學生實際自願完成必要開場試講，班務參與提升",
+        "R4:teacher:3-1": "導師向學生清楚說明理解程度而不替他下必上台的結論，溝通能力提高",
+        "R1:teacher:9-3": "導師實際協助兩位學生確認接話與開場的班級活動分工，本人班務參與增加",
+        "R2:teacher:9-3": "導師在本人可用時間參與一次原創開場試講，班級活動投入增加",
+        "R3:teacher:9-3": "導師親自統整全班自願試講後可使用的活動方案，班務參與增加",
+        "R4:teacher:9-3": "導師親自陪同學生完成有限試講及後續可行的活動確認，班務參與增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B17一次完整獨立語意驗收及30R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2adf06d448578ccf2e69e4c15bfc8bedef715290b4558154e6c143e078938614",
+      "checkedAt": "2026-12-04T23:05:14.301Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "15e9a31755ce93d617067ddb85d3740842ff91a5c11cc52977e56e3898c05632",
+        "beforeSha256": "85bbc7ac448b80a887408a59fac0eccb5edad0bae30f739b239a69a1bdc183ce",
+        "beforeEvidenceSha256": "dc1de9c352d98dd988894139927a52e320d15a18d6997b4395f1e3c3ac4f870c",
+        "afterSha256": "2adf06d448578ccf2e69e4c15bfc8bedef715290b4558154e6c143e078938614",
+        "evidenceStateSha256": "3453b0ff66921e48ab3729b3d2897695374a704a06c39232169554bd73c659fd"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2adf06d448578ccf2e69e4c15bfc8bedef715290b4558154e6c143e078938614",
+    "seedAssignmentVersion": 1
+  }
+}

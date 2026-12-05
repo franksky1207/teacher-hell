@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0337",
+  "seedId": "S0489",
+  "codes": [
+    "2-3",
+    "3-4",
+    "4-2",
+    "5-1"
+  ],
+  "batch": "G0337-G0360",
+  "sourcePath": "content/events-v1/G/G0337-G0360/G0337.md",
+  "planningSourcePath": "content/events-v1/G/G0337-G0360/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e13d97c73a4dbfc0b3f60ad37ec87e2c2084e3f81c2cd8401cb777d0448ba1b1",
+      "checkedAt": "2026-11-27T05:32:54.009Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "換上核對好的頁面直接繼續，不再重演錯名",
+            "action": "導師已換上核對好的頁面直接繼續，不再重演錯名",
+            "tradeoff": "有些人可能沒注意到更正，需要確實送達原接收者"
+          },
+          {
+            "id": 2,
+            "text": "讓本人只念正確署名，先確認真的願意",
+            "action": "導師已讓本人只念正確署名，先確認真的願意",
+            "tradeoff": "可能再次緊張，也不能把不念當不負責"
+          },
+          {
+            "id": 3,
+            "text": "由你說明自己也漏看，不把失誤全壓在他身上",
+            "action": "導師已由你說明自己也漏看，不把失誤全壓在他身上",
+            "tradeoff": "你要承認疏漏，也不能替未核對部分作保"
+          },
+          {
+            "id": 4,
+            "text": "使用核對過的書面更正卡，不要求本人再朗讀",
+            "action": "導師已使用核對過的書面更正卡，不要求本人再朗讀",
+            "tradeoff": "畫面可能打斷節奏，仍要按原分享範圍處理"
+          },
+          {
+            "id": 5,
+            "text": "先讓他短暫休息，由合適者依本人同意接續必要報告",
+            "action": "導師已先讓他短暫休息，由合適者依本人同意接續必要報告",
+            "tradeoff": "要協調且不擅改評量，疲勞需求仍要適當確認"
+          },
+          {
+            "id": 6,
+            "text": "讓他自己選改頁後從哪一段重入，保留必要課程要求",
+            "action": "導師已讓他自己選改頁後從哪一段重入，保留必要課程要求",
+            "tradeoff": "需要挪動流程，也可能不完全流暢"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你想到自己的念錯史也覺得糗，請他先在私下教你把正確名字念準，再由你對原接收者說",
+          "action": "導師已邀學生自願私下核對已查證姓名讀音，由本人承擔必要正確轉述，不要求學生公開測試或忍受起鬨",
+          "tradeoff": "占用短空檔，也可能輪到你卡住"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 174444239
+        },
+        "selectedIds": [
+          2,
+          6,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 2,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "1042717b0cd1a2d781089d93fe94cb3d90334b41ccd583eb93d703673ab7f664"
+      },
+      "consequenceDirections": {
+        "A": "學生有可預期的重新開始，卻不能藉選段把作者更正略掉。",
+        "B": "他有一次清楚說對的機會，卻保有不想公開再試的選擇。",
+        "C": "學生可以當一次知道答案的人，卻不用為教師發音負全責；更正仍由你確認送達。",
+        "D": "接收者能看見正確署名，學生不必再承受口頭失誤的壓力。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批定向核讀G0337，將兩難分析句改回螢幕上的實際動作；事實與抽選不變"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "345400fc8e5573597d526ee15f7dad38833be656ec12d3b917d681efd8e2f247",
+      "checkedAt": "2026-12-04T23:26:08.305Z",
+      "resultCausality": {
+        "R1": "學生自行選擇接續頁面並完成一小段，錯版停用；疲勞仍待休息。",
+        "R2": "學生自願一次唸正確署名，未被強迫重演，原簡報依程序接續。",
+        "R3": "教師已私下核對正確讀音並向原接收者更正，學生未被迫公開再念。",
+        "R4": "書面更正卡已正確使用、錯版停發，學生未被要求再次口頭測試。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-4": "學生經由改頁經驗實際學會先核署名再接續報告，適應能力提升",
+        "R1:student_a:5-1": "導師依約使用已核對的正確版本、不再要求學生當眾測讀，對可靠履約的信任微增；沒有另行虛構保密約定。",
+        "R1:teacher:3-4": "導師嘗試交還簡報節奏控制後學會在更正與表達間給予調整空間",
+        "R2:student_a:4-2": "學生公開讀名仍保留緊張，對避免再被取笑的安全保障需求短暫提升",
+        "R2:student_a:5-1": "導師依約不反覆測試並確認本人同意，使履約信任增加",
+        "R2:teacher:3-4": "導師辨識一度同意不等於永久同意，調整後續讀名引導方式",
+        "R3:student_a:5-1": "導師讓本人選擇協助方式且承擔更正，學生認為其守信",
+        "R3:student_a:3-4": "學生由教老師標讀音的經驗學會處理署名與發音錯誤的另一種辦法",
+        "R3:teacher:3-4": "導師親身學會正確發音並調整更正流程，學習適應略增",
+        "R4:student_a:4-2": "不用公開重讀後學生對再出糗所需的即時保障稍緩",
+        "R4:student_a:5-1": "導師依約使用正確字卡而非錯版，學生對履約信任增加",
+        "R4:teacher:3-4": "導師由錯版事件建立發表前核名步驟，應對經驗增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "345400fc8e5573597d526ee15f7dad38833be656ec12d3b917d681efd8e2f247",
+      "checkedAt": "2026-12-04T23:26:08.306Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "23ef6ea6d25a2ff35c531866d655a7d4c743b320d8a6c85e9156b0fd44bdc1ea",
+        "beforeSha256": "a53418c40cfe6d5ed3cb7d325dd36e520d6d97b6daa21177148a69b9ecb68144",
+        "beforeEvidenceSha256": "40c77722d7a9746a27941f62f64da47f7a25bde078115356a65613bd60ee200e",
+        "afterSha256": "5a65687d750a16942c4583082ecdcc84746a7b178ef9e22c10dbf239b520285b",
+        "evidenceStateSha256": "7b9e2f774a7badf8c951041ec5fc1f12a34a5031d567508c1ed71eb476674c5b"
+      },
+      "lastDialoguePolish": {
+        "plan": "d6aa77429e8881c7459de75318d862dc6f690ad654fe76efd657fbade157159a",
+        "beforeSource": "5a65687d750a16942c4583082ecdcc84746a7b178ef9e22c10dbf239b520285b",
+        "beforeEvidence": "9d195385ed5a8fb6de9bdb68c38fa2f34cbc4b3ff7a27b0a14b5276d9b936266",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "匿名同學嫌無趣不改指定，維持主角不同意把名字當笑話，日後雙人核對署名不被删。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "345400fc8e5573597d526ee15f7dad38833be656ec12d3b917d681efd8e2f247",
+    "seedAssignmentVersion": 1
+  }
+}

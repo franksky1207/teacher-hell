@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0434",
+  "seedId": "S0610",
+  "codes": [
+    "1-4",
+    "4-1",
+    "7-2",
+    "9-2"
+  ],
+  "batch": "G0433-G0456",
+  "sourcePath": "content/events-v1/G/G0433-G0456/G0434.md",
+  "planningSourcePath": "content/events-v1/G/G0433-G0456/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "40fb42503db548a92be8be96fa5e799590c0673cfcb990d3d8147dd93c2ce89a",
+      "checkedAt": "2026-11-27T06:41:18.540Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "改用全班都可選的共同材料，練原本的提問方式。",
+            "action": "導師已改用全班都可選的共同材料，練原本的提問方式。",
+            "tradeoff": "不必找家人，但材料較少個人生活感"
+          },
+          {
+            "id": 2,
+            "text": "保留孩子已完成且願意交的部分，其餘改用校內材料。",
+            "action": "導師已保留孩子已完成且願意交的部分，其餘改用校內材料。",
+            "tradeoff": "減少重做，也須核對兩段是否能銜接"
+          },
+          {
+            "id": 3,
+            "text": "取消本次家庭訪談，改在課內兩人自願互問中性題。",
+            "action": "導師已取消本次家庭訪談，改在課內兩人自願互問中性題。",
+            "tradeoff": "不用家庭配合，但會占課程時間"
+          },
+          {
+            "id": 4,
+            "text": "讓孩子先選一份口述資料，再自行列出想問的後續問題。",
+            "action": "導師已讓孩子先選一份口述資料，再自行列出想問的後續問題。",
+            "tradeoff": "保留自主，也可能需要更多起步協助"
+          },
+          {
+            "id": 5,
+            "text": "問有意願的校內成人是否能接受一次限定主題訪談，不替對方答應。",
+            "action": "導師已問有意願的校內成人是否能接受一次限定主題訪談，不替對方答應。",
+            "tradeoff": "可練真實互動，但得配合時間與同意"
+          },
+          {
+            "id": 6,
+            "text": "由有權決定作業的教師確認新的完成時間，讓孩子不用急著補整份。",
+            "action": "導師已由有權決定作業的教師確認新的完成時間，讓孩子不用急著補整份。",
+            "tradeoff": "降低眼前壓力，回饋會延後"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想再收一疊像家長代寫的稿，自己錄一段生活小事給全班練問。",
+          "action": "導師已以自身可使用、無他人私事的經驗製作短口述材料供課內選用，不要求孩子揭露離婚經過或家庭立場。",
+          "tradeoff": "花自己的準備時間，也只公開願意公開的部分"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2668293374
+        },
+        "selectedIds": [
+          3,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 3,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "42392db8154f968f50f7ada8e21bbabd632af684c1c02a4848ef52128feb34f6"
+      },
+      "consequenceDirections": {
+        "A": "作品可能形式不一，教師得按實際完成內容回饋。",
+        "B": "學生仍能練追問，也要尊重同伴不答私人題。",
+        "C": "成品能呈現學生自己的疑問，而非家長替他排好的路。",
+        "D": "學生可對同一段提出不同問題，教師得接受意料外的追問"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "edc298392339d9ccc54e837611565fa64927984a13f95247a4e7260004d2d7a8",
+      "checkedAt": "2026-11-30T11:43:12.626Z",
+      "resultCausality": {
+        "R1": "孩子已完成的合格部分保留，其餘改以校內材料銜接；未要求家人揭露婚姻情況。",
+        "R2": "家庭訪談已改為全班課內自願的中性訪談練習；家長不需協助揭露家庭私事。",
+        "R3": "孩子自行選用校內口述材料並提出兩個問題，尚有部分未完成；家長停止代補，仍不以家庭爭議作訪談內容。",
+        "R4": "導師已製作不涉及他人私事的短口述材料供全班選用；學生自行練習提問，未強制家庭錄音。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:7-2": "不再需為家庭訪談回家反覆回應家事，實際減少照顧者當次家庭應對負擔",
+        "R1:guardian_a:9-2": "家長將替代口述資料攤開並配合孩子保留既有合格部分",
+        "R1:teacher:1-4": "導師依一致評量要求保留已完成部分，讓不便透露家事的學生同樣可完成作業",
+        "R2:guardian_a:7-2": "整班取消家庭訪談後，家長不再負擔與孩子演練家事回答",
+        "R2:guardian_a:9-2": "家長接受改用課內中性互問的新作業安排並收回舊題目",
+        "R2:teacher:1-4": "導師為全班提供同一個不需揭露家庭隱私的完成方式",
+        "R3:guardian_a:7-2": "家庭爭議不再是完成訪談所需素材，家長當次需處理的家庭題目壓力減輕",
+        "R3:guardian_a:9-2": "家長在導師說明後收回代筆意圖並配合由孩子自選材料",
+        "R3:teacher:1-4": "導師讓學生依相同作業規範自行選擇校內材料，不以家庭狀態造成評量差異",
+        "R4:guardian_a:7-2": "不須再為孩子練訪談而在家討論敏感家事，家庭作業負擔小幅減輕",
+        "R4:guardian_a:9-2": "家長聽取一次性替代安排並接受孩子自行練問的方式",
+        "R4:teacher:1-4": "導師將本人素材開放全班按同樣條件選用，維持替代材料公平性"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B19 24篇96R獨立語意核讀及29R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "57ba429eb259f91290edf5000d92f1ae0e35fb4d1f9232be6ffcad1622992c57",
+      "checkedAt": "2026-12-04T16:19:38.941Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ca0cb56465c206e577d1a7e588b2183780c7941e9aa16929212262457130716a",
+        "beforeSha256": "da20c4514ac32f2a5a0978200a9f291b5c3be8abf9c033be396c50efb7482f3b",
+        "beforeEvidenceSha256": "70aa6d3715c9ef6c7ed2c9305cad11fb90975dbdc3608e1a5eac6fbbc2557395",
+        "afterSha256": "57ba429eb259f91290edf5000d92f1ae0e35fb4d1f9232be6ffcad1622992c57",
+        "evidenceStateSha256": "84aca0d7bb613d8c6c1854a298e4304b96930a23a2e73fcccdc9a9707dea8c12"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "57ba429eb259f91290edf5000d92f1ae0e35fb4d1f9232be6ffcad1622992c57",
+    "seedAssignmentVersion": 1
+  }
+}

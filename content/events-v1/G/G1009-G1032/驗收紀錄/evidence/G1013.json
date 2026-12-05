@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1013",
+  "seedId": "S1562",
+  "codes": [
+    "2-1",
+    "4-2",
+    "6-3",
+    "8-4"
+  ],
+  "batch": "G1009-G1032",
+  "sourcePath": "content/events-v1/G/G1009-G1032/G1013.md",
+  "planningSourcePath": "content/events-v1/G/G1009-G1032/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "68c76731b2931cc852df85b9cdaed6c9ac75c056506b6fe307777775423bb5e7",
+      "checkedAt": "2026-11-27T16:30:48.626Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我自己吃帶來的，不攔別人買。",
+            "action": "選擇本人原有食物，停止替成人朋友決定購食。",
+            "tradeoff": "安心些，可能顯得疏離。"
+          },
+          {
+            "id": 2,
+            "text": "問店家能不能說明保存與現做方式，再自己決定。",
+            "action": "提出消費者食物處理詢問，未將口頭答覆當檢驗證明。",
+            "tradeoff": "多問可能尷尬。"
+          },
+          {
+            "id": 3,
+            "text": "另邀朋友聊聊這攤的故事，不要求我先吃。",
+            "action": "提出私人聽經營故事的邀請，不以購食換交情。",
+            "tradeoff": "花聊天時間，可能被拒。"
+          },
+          {
+            "id": 4,
+            "text": "我離開去買自己能接受的食物，再回來敘舊。",
+            "action": "自行另購合適食物，不要求朋友跟隨或代付。",
+            "tradeoff": "多花路程與錢。"
+          },
+          {
+            "id": 5,
+            "text": "提議這次各買各的，不再集體訂餐。",
+            "action": "提出成人各自採買的建議，不代全體同意。",
+            "tradeoff": "少集體壓力，野餐較零散。"
+          },
+          {
+            "id": 6,
+            "text": "不再延伸攤位話題，邀大家接著聊近況。",
+            "action": "主動轉回私人近況交流，不刪除必要事實澄清。",
+            "tradeoff": "能續聚，尷尬可能未解。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我有點嘴硬，想先承認自己餓了，請朋友幫我挑一份不必碰那攤的點心。",
+          "action": "邀朋友自願從其他可選食物提供建議，未索取或要求代買。",
+          "tradeoff": "放下姿態，可能被虧。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3602626412
+        },
+        "selectedIds": [
+          3,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 6,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "b4ec6b290552864d6f07d1289e03d04845bd27d44ddce9531ffe524841818fbf"
+      },
+      "consequenceDirections": {
+        "A": "朋友可能取笑或不悅，教師需承受顯眼的不同選擇。",
+        "B": "朋友可能接話或覺得被迴避，教師不能保證氣氛回來。",
+        "C": "朋友可願講或不想談，教師不得藉故事當安全背書。",
+        "D": "朋友可拒絕或笑出來，教師仍自行付款與判斷；不能假定和好。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "75df6554fed4911079a0c55e931b49a9cb99a3dfcec7c50bb95d63f2902a3a47",
+      "checkedAt": "2026-12-02T05:38:46.398Z",
+      "resultCausality": {
+        "R1": "自行另購食物並返回聚會，未要求他人跟隨；朋友雖未阻攔但仍存尷尬距離。",
+        "R2": "轉回近況交流但未能化解尷尬，朋友感到被敷衍；聚會提早散場，心結未解。",
+        "R3": "提出聽經營故事邀請但遭朋友拒絕；未以購食換取交情，雙方疏離感未除。",
+        "R4": "朋友提供其他點心建議並稍微緩和氣氛，教師仍自行把關與負擔；攤位心結尚未完全化解。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "R4": [
+          -2,
+          1,
+          1,
+          -2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "離開草地走了一趟超商後，原本看到衛生問題的火氣已經消退。",
+        "R1:teacher:4-2": "實際選擇自己能接受的食物來源，守住個人飲食安全需求。",
+        "R1:teacher:6-3": "單獨離席自購並退回邊角進食，在熟人聚會中的主動照應感下降。",
+        "R2:teacher:4-2": "忍著餓仍未碰疑慮食物，維持對飲食安全的基本把關。",
+        "R2:teacher:6-3": "嘗試用聊天帶過卻讓朋友覺得敷衍，聚會互動明顯受挫。",
+        "R2:teacher:8-4": "停止繼續延伸或解釋攤位疑慮，收住直接傳達評價的衝動。",
+        "R3:teacher:2-1": "主動私下關心朋友親戚背景，放下原本看攤位不順眼的火氣。",
+        "R3:teacher:4-2": "即使遭到拒絕仍堅持不以試吃換交情，守住飲食安全底線。",
+        "R3:teacher:6-3": "主動伸出對話邀請試圖照應朋友感受。",
+        "R4:teacher:2-1": "願意自嘲承認嘴硬，消解了剛才對衛生問題的火氣。",
+        "R4:teacher:4-2": "仍堅持避開有疑慮的攤位，只接受可安全食用的替代點心。",
+        "R4:teacher:6-3": "藉著請朋友幫忙挑點心，重新接回熟人間的互動與照應。",
+        "R4:teacher:8-4": "收斂起直接下斷言的說話方式，改以幽默自嘲溝通。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b43_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2f509944ab282fb6fde22c346e0dd8b08e9a8f80b29297c45875e509854d2804",
+      "checkedAt": "2026-12-04T16:19:59.425Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a46ebe698c593b1a0c182d08f9889a142162eb034b12e2c1bb708d86b24acff1",
+        "beforeSha256": "5305804e33281855ee6bb45b460c978e28b4ca0096eaa875fca88eeb04fb2c8a",
+        "beforeEvidenceSha256": "ee66e9be91cc6f96421e42867dbf59e787eadf081db21a67616a1a798cf72a3f",
+        "afterSha256": "2f509944ab282fb6fde22c346e0dd8b08e9a8f80b29297c45875e509854d2804",
+        "evidenceStateSha256": "b1e077b81432367b9c2a4d1fdd20897ad5ac3466f40f28745273b5b04735a2a7"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2f509944ab282fb6fde22c346e0dd8b08e9a8f80b29297c45875e509854d2804",
+    "seedAssignmentVersion": 1
+  }
+}

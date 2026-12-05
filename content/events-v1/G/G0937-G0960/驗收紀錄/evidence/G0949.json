@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0949",
+  "seedId": "S1460",
+  "codes": [
+    "2-2",
+    "9-2",
+    "10-1",
+    "12-4"
+  ],
+  "batch": "G0937-G0960",
+  "sourcePath": "content/events-v1/G/G0937-G0960/G0949.md",
+  "planningSourcePath": "content/events-v1/G/G0937-G0960/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e24d8560d4a2a99f9641bdbff956951ce3e37ffe8c31d4967943f595195e17c3",
+      "checkedAt": "2026-11-27T15:37:19.079Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提供本人可公開的正式計算說明，不臨時加一次考。",
+            "action": "導師已提供限原職權的有限合法成績計算資訊，不新增正式評量。",
+            "tradeoff": "他可能還想有分可看"
+          },
+          {
+            "id": 2,
+            "text": "原規則允許時，提出等值一般學習回饋，不讓病中補量。",
+            "action": "導師已在一般教學權限提供有限等值學習支持，不改正式計算或加健康門檻。",
+            "tradeoff": "不一定是數字"
+          },
+          {
+            "id": 3,
+            "text": "請原主管就原文字未清楚部分提供正式釐清。",
+            "action": "導師已提出有限正式規則說明需求，未取得新標準或裁定。",
+            "tradeoff": "要等"
+          },
+          {
+            "id": 4,
+            "text": "家長若願，依原申覆管道就一項實際疑點申請核對。",
+            "action": "導師已提供原合法有限申覆途徑，不代核結果。",
+            "tradeoff": "要整理材料"
+          },
+          {
+            "id": 5,
+            "text": "孩子健康可行後在原課內私下問一處仍卡住的概念。",
+            "action": "導師已提出健康可行下的有限自願學習問答，未取得參與或分數。",
+            "tradeoff": "沒有立即補兩筆成績"
+          },
+          {
+            "id": 6,
+            "text": "必要事情說清，停止本人額外非急每日試算解讀。",
+            "action": "導師已明示本人非必要即時試算諮詢界線，不取消原申覆與必要回覆。",
+            "tradeoff": "家長可能更焦慮"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想再用一句大家都一樣當擋箭牌，自己具名把這次病假說明不清的實務問題送原教學協調，讓下次有能直接查的文字。",
+          "action": "導師已提交本人有限評量說明改善建議，未核准新規或取代本次合法處理。",
+          "tradeoff": "要承認原溝通不周，也可能被要求重做說明"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1654293379
+        },
+        "selectedIds": [
+          2,
+          6,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 2,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "b75b24a4c86a861d89eabcef4e711216ad346ebb7df56c501045805e56d6495d"
+      },
+      "consequenceDirections": {
+        "A": "可保權利，不保證加分。",
+        "B": "可看需要，不以補作換病假權。",
+        "C": "教師提出本人工作文字改進，不擅改成績或虛認舊規合法性，必要當次更正原已共同行。",
+        "D": "可保時間，急迫必要資訊仍照常。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c544d434eb0d30fbba4f7223aa6b455fc8c5090c7b351a1a9fbdf42c88dbc91d",
+      "checkedAt": "2026-12-02T03:03:05.397Z",
+      "resultCausality": {
+        "R1": "家長就本人兩筆空格提出一項核對，承辦已收件，未出結論。",
+        "R2": "完成等值學習回饋，家長同意減量修正，正式成績不變。",
+        "R3": "具名建議已進協調，家長維持個案疑問，未核准新說明。",
+        "R4": "停止每日額外試算解讀，保留必要通知及申覆，家長合併問題。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "爭點收斂到可查的兩格，導師不再猜家長所用的平均值。",
+        "R1:guardian_a:12-4": "將口頭質疑改為一項具體正式核對要求。",
+        "R1:guardian_a:2-2": "取得收件回覆且知道待查範圍，當次焦慮略緩。",
+        "R2:teacher:2-2": "看見學生能以一項回饋接續課內學習，減少自己怕他因缺考漏學的憂慮。",
+        "R2:guardian_a:9-2": "接受導師安排的非計分回饋並願按一項修正走。",
+        "R2:guardian_a:2-2": "由實際練習確認孩子可跟上部分內容，不再只看缺考筆數。",
+        "R3:teacher:2-2": "具名後被問到自己原先的說明，對須親自解釋的焦慮上升。",
+        "R3:guardian_a:12-4": "明確要求一般建議之外仍需回答當次實際缺考問題。",
+        "R3:guardian_a:10-1": "看見導師承認文字不清，支持另作通用說明。",
+        "R4:teacher:2-2": "不用守著最新試算猜對方要問哪一筆，個人焦慮稍減。",
+        "R4:guardian_a:2-2": "暫時沒有每日數字可確認，仍明說不安。",
+        "R4:guardian_a:9-2": "實際把分散問題留到約定查詢時點。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fbf8b52cd1bec2c3bbeedac8093d5d7229c1b5529536f4df33008115ac8802cb",
+      "checkedAt": "2026-12-04T16:19:57.305Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a6c71e82e87576d324b125e7d3df80df31810730894b42105693b0a92ad016ab",
+        "beforeSha256": "05831bde83e497b97df0ededc39814b33f750931b05032d133577c1477792421",
+        "beforeEvidenceSha256": "f77aabdd8510465a7ff35e5a84d25401f33e587243b0906dea1a2cb9f9d174ac",
+        "afterSha256": "fbf8b52cd1bec2c3bbeedac8093d5d7229c1b5529536f4df33008115ac8802cb",
+        "evidenceStateSha256": "452d4ee43d57cdd0f3a6f5c28320e01e805a5b832966c223436c8cf84b4df294"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fbf8b52cd1bec2c3bbeedac8093d5d7229c1b5529536f4df33008115ac8802cb",
+    "seedAssignmentVersion": 1
+  }
+}

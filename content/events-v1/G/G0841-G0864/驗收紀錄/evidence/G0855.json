@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0855",
+  "seedId": "S1305",
+  "codes": [
+    "1-2",
+    "2-3",
+    "7-2",
+    "10-4"
+  ],
+  "batch": "G0841-G0864",
+  "sourcePath": "content/events-v1/G/G0841-G0864/G0855.md",
+  "planningSourcePath": "content/events-v1/G/G0841-G0864/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "65951da586bb710330c20958aa4b79638167d637fd117d6b3e6ac5b078af7ab7",
+      "checkedAt": "2026-11-27T14:55:21.596Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向原承辦查可否依法先收照片、紙本後補，不先留名額。",
+            "action": "導師已提出限原規則的電子先核可行性詢問，未取得受理或保留名額。",
+            "tradeoff": "可能不准"
+          },
+          {
+            "id": 2,
+            "text": "家長若願，請其自行安排符合原截止與規定的合法送件。",
+            "action": "導師已提供原正式送件條件，不代安排家庭人力或視為已交。",
+            "tradeoff": "家庭要多協調"
+          },
+          {
+            "id": 3,
+            "text": "申請本件延限，清楚寫原矛盾與擬補時間。",
+            "action": "導師已提交有限個案展延需求，未核准或確認參加。",
+            "tradeoff": "可能被拒也可能失去本次資格"
+          },
+          {
+            "id": 4,
+            "text": "若家長決定不參加，依原程序確認並接既有校內安排。",
+            "action": "導師已提出原合法不參加確認途徑及必要接續，不代家長作決定。",
+            "tradeoff": "孩子可能失望"
+          },
+          {
+            "id": 5,
+            "text": "請承辦提供原允許的簽署替代方式，我不另造表格。",
+            "action": "導師已提出既有合法替代簽署方式查詢，未取得同意或有效文件。",
+            "tradeoff": "還要等回覆"
+          },
+          {
+            "id": 6,
+            "text": "這次不再新增非急電話，原必要資訊以正式文字留清。",
+            "action": "導師已提供原必要條件的有限正式文字確認，結束非急延伸通話，不更改截止。",
+            "tradeoff": "少了即時商量的溫度"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想他再分三個人奔波，先問原窗口可否由我在校內接這件的合法電子核對；只多接我能做的一段，絕不替他勾格或保位。",
+          "action": "導師已提出需原權責允許的本人有限電子核對協助意願，未取得授權、文件或名額。",
+          "tradeoff": "自己多跑窗口，還可能不被允許"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2723251844
+        },
+        "selectedIds": [
+          5,
+          2,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 2,
+          "C": 6,
+          "D": "emotional"
+        },
+        "optionsDigest": "979a47e84dd27cf0a5923f90edeb7db221e0f6b78b97bdae9c1dc00246f810d4"
+      },
+      "consequenceDirections": {
+        "A": "可找真規則，不能把家長口述當已簽。",
+        "B": "可保本人意願，不強迫奔波或保證送到。",
+        "C": "可減誤聽，不拖延必要回覆。",
+        "D": "教師申請本人有限接續角色，與查照片受理條件不同在額外實務承接，未准仍走原辦法。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "544af32010ad15390f7aecca906fc7cf497aab073389bbb138dabd17cc496719",
+      "checkedAt": "2026-12-02T02:51:21.558Z",
+      "resultCausality": {
+        "R1": "已查詢替代簽法，沒有有效同意或預留名額。",
+        "R2": "家長收到合法送件條件，尚未送達有效文件。",
+        "R3": "已正式書面回覆必要條件，未取得有效同意。",
+        "R4": "已提出電子核對協助意願，未取得授權或文件。 家長仍試問保位、教師釐清協助範圍後家長接受等待與配合的對話，保留未授權結果。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:1-2": "家長願先等合法確認，衝動下降。",
+        "R1:guardian_a:10-4": "家長願配合窗口，合作提高。",
+        "R2:guardian_a:1-2": "家長接受先確認，衝動下降。",
+        "R2:guardian_a:10-4": "家長自行分工處理，合作提高。",
+        "R3:guardian_a:1-2": "家長不再要求立即保位，衝動下降。",
+        "R4:guardian_a:1-2": "家長接受等待，衝動下降。",
+        "R4:guardian_a:10-4": "家長願與正式程序合作，合作提高。",
+        "R1:teacher:2-3": "教師本人為本次送件條件與權限增加核對、書面回覆或窗口往返，實際感到疲累；沒有把家長輪班育兒的疲勞算給教師，也不假設原本有代簽衝動。",
+        "R2:teacher:2-3": "教師本人為本次送件條件與權限增加核對、書面回覆或窗口往返，實際感到疲累；沒有把家長輪班育兒的疲勞算給教師，也不假設原本有代簽衝動。",
+        "R3:teacher:2-3": "教師本人為本次送件條件與權限增加核對、書面回覆或窗口往返，實際感到疲累；沒有把家長輪班育兒的疲勞算給教師，也不假設原本有代簽衝動。",
+        "R4:teacher:2-3": "教師本人為本次送件條件與權限增加核對、書面回覆或窗口往返，實際感到疲累；沒有把家長輪班育兒的疲勞算給教師，也不假設原本有代簽衝動。",
+        "R3:guardian_a:10-4": "家長雖不喜歡少了即時商談，仍實際閱讀條件並回覆願按原條件安排、有缺再聯絡，與教師的有限協作意願增加；結束通話不等於合作下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "19f17f3d2a6b19f4b50921bce4e6b70ed9e45c78c3e69b62c6a63890c8cfb566",
+      "checkedAt": "2026-12-04T16:19:54.030Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b077f1a2f023c340b8e3494027cc13d200f6038cdda5017651a41f08a276c331",
+        "beforeSha256": "c1a2ac260ee4655fad79cfaef2135ec92b738cca9f345c93c9c83630a1e4d2fa",
+        "beforeEvidenceSha256": "cb2e8e54a47757d5a1ba6faa3c65ff1a6b2aa14f3ab863c5e88d27c9db974aed",
+        "afterSha256": "19f17f3d2a6b19f4b50921bce4e6b70ed9e45c78c3e69b62c6a63890c8cfb566",
+        "evidenceStateSha256": "0ff309b9ddd4c1bc1b948f94866caed7ed16af7324c2c36739d59bd18ed9d637"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "19f17f3d2a6b19f4b50921bce4e6b70ed9e45c78c3e69b62c6a63890c8cfb566",
+    "seedAssignmentVersion": 1
+  }
+}

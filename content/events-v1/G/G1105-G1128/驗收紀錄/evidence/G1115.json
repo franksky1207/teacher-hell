@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1115",
+  "seedId": "S1714",
+  "codes": [
+    "1-1",
+    "5-4",
+    "9-4",
+    "12-4"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1115.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "c8bd4d063ba26db1bdaf45a9229c62153b6da702ed308e3a01dd07bd2e152894",
+      "checkedAt": "2026-11-27T17:26:48.394Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "詢問總務可否增加合規置物空間。",
+            "action": "提出額外收納資源詢問，未取得櫃體或批准施工。",
+            "tradeoff": "可能無預算。"
+          },
+          {
+            "id": 2,
+            "text": "邀學生提出不擋通道的自願收納配置草圖。",
+            "action": "提出紙上空間規畫，不讓學生搬消防設備或做危險測試。",
+            "tradeoff": "占班務，可能放不下。"
+          },
+          {
+            "id": 3,
+            "text": "我願整理一次不用拿器材的消防位置辨識活動。",
+            "action": "額外準備一般消防識讀素材，不實作取放或假稱已會操作。",
+            "tradeoff": "花備課，可能重複。"
+          },
+          {
+            "id": 4,
+            "text": "請他與我另約工作溝通，別把兩次事混成一個指控。",
+            "action": "提出成人自願分案交流邀約，不阻擋合法問責。",
+            "tradeoff": "可能更僵，要花時間。"
+          },
+          {
+            "id": 5,
+            "text": "詢問校方既有巡檢紀錄的正常查閱方式。",
+            "action": "查詢本人合法可閱資料程序，不要求刪除真實紀錄。",
+            "tradeoff": "需要等待。"
+          },
+          {
+            "id": 6,
+            "text": "暫不增加班級收納工具，讓同學依現有合規位置收好。",
+            "action": "選擇不新增物資的現場安排，必要清除障礙已共同完成。",
+            "tradeoff": "便利受限，需維持秩序。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他在大家面前翻舊帳，我很想頂回去；這次想把非必要討論改成書面，讓我先寫清楚再回，不在辦公室互吼。",
+          "action": "提出後續非急迫工作意見採書面交換，不延誤當下必要真實回報或法定處理。",
+          "tradeoff": "寫作耗時，對方可能覺得疏遠。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3852810871
+        },
+        "selectedIds": [
+          3,
+          6,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 5,
+          "D": 3
+        },
+        "optionsDigest": "4daf5bd5ae7d31428e372885af52a7b3e4cf0d32cb2ea87c99cc3496ca343254"
+      },
+      "consequenceDirections": {
+        "A": "不能把額外工具缺乏當安全不落實理由。",
+        "B": "校安可不接受私下形式要求，正式必要程序仍照辦。",
+        "C": "查詢不等取閱或更正成功。",
+        "D": "活動不代依法必要教育與檢查。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a276adaa8fea57e49cace40fe07498cbfd09b673d461bd4eba443807c44d29de",
+      "checkedAt": "2026-12-02T11:01:51.484Z",
+      "resultCausality": {
+        "R1": "使用現有合規收納位置，校安紀錄真實改善及待維持動線；未購置工具或刪除巡檢紀錄。",
+        "R2": "教師提出非急迫意見書面交換並完成本次真實紀錄；校安未承諾全面採行，必要通報不變。",
+        "R3": "教師完成合法查閱程序詢問並整理本人改善紀錄；尚未取得完整巡檢資料或變更原登記。",
+        "R4": "教師完成並修正一般消防位置圖卡；未操作器材、未取得專業認證，原缺失紀錄仍在。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師重新辨認滅火器取用動線與容易再堆放的位置，增進本人安全警覺。",
+        "R1:staff_a:9-4": "校安再確認易堵路線並提出維持要求，對消防動線風險更仔細。",
+        "R1:staff_a:5-4": "教師不再辯解缺失並實際維持動線，使校安對其個人的不滿稍緩。",
+        "R2:teacher:1-1": "教師親自補齊本次消防缺失和改正紀錄，對本人職責的落實提升。",
+        "R2:staff_a:12-4": "已取得完整本次處理紀錄後，校安對此次決策追問的急迫程度稍降。",
+        "R2:staff_a:5-4": "校安把書面溝通提議解讀為疏遠，對導師的不滿略增。",
+        "R3:teacher:1-1": "教師記錄可核實的改善時間線並依正規程序查閱，當次責任落實提高。",
+        "R3:staff_a:12-4": "校安因導師提出查閱而更想要求說明動機，問責要求略增。",
+        "R3:staff_a:5-4": "校安將查閱意圖聯想到舊事，對導師的不滿暫時加深。",
+        "R4:teacher:9-4": "教師依專業指引修正器材取用圖示，增進本人消防安全意識。",
+        "R4:staff_a:9-4": "校安具體核對圖卡中的取用空間問題，進一步強化對安全細節的注意。",
+        "R4:staff_a:5-4": "導師願修改不精確圖示，讓校安對其敷衍安全工作的疑慮與個人不滿稍緩。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b12d6feb66e889aca2b30db63b6b3b52fc9350ab58575d84c267a63947ebe966",
+      "checkedAt": "2026-12-04T16:20:04.858Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d616f0c2cad49e2519ab6f4121fa8407ec2b032223a501aaa7f667c0972676d9",
+        "beforeSha256": "a83317dac2a8da029389402bf9727de919744b15f7a1da1376a0a0d379df0525",
+        "beforeEvidenceSha256": "ed54dce5077139edf963e338e9b7d37275dfb678ca62b39434b2ec513e9781c6",
+        "afterSha256": "b12d6feb66e889aca2b30db63b6b3b52fc9350ab58575d84c267a63947ebe966",
+        "evidenceStateSha256": "2442419ff485a8ca7bc0664c7a8e4634e7e94ca5cfd7820a7b498df603b4f84f"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b12d6feb66e889aca2b30db63b6b3b52fc9350ab58575d84c267a63947ebe966",
+    "seedAssignmentVersion": 1
+  }
+}

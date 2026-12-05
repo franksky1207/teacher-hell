@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0590",
+  "seedId": "S0903",
+  "codes": [
+    "2-3",
+    "10-1",
+    "11-1",
+    "12-3"
+  ],
+  "batch": "G0577-G0600",
+  "sourcePath": "content/events-v1/G/G0577-G0600/G0590.md",
+  "planningSourcePath": "content/events-v1/G/G0577-G0600/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "fbcd8bf19fb872feae9cdc1e57f27de4d8f0b44c58ad26b9d64938065049deb5",
+      "checkedAt": "2026-11-28T13:39:17.929Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只接受本次已授權的有限支援，不替未來答應。",
+            "action": "導師已確認並接受同事本次有限合法支援，未作續排承諾。",
+            "tradeoff": "後續仍要另排"
+          },
+          {
+            "id": 2,
+            "text": "向主管明確回報本次只支援單次代課，請對方把擅自排入的常態班表撤下。",
+            "action": "導師已向主管正式回報僅能承接本次單次授權支援，要求撤除未經同意擴編之常態班表。",
+            "tradeoff": "主管可能當場臉色不好看，但界線先劃清楚了。"
+          },
+          {
+            "id": 3,
+            "text": "請主管檢視整體負荷與優先次序，不只換一科給他。",
+            "action": "導師已提出非必要重複負荷的檢視需求，尚未取得調課核准。",
+            "tradeoff": "需工作資料，也未必減得成"
+          },
+          {
+            "id": 4,
+            "text": "我提出自己有資格的一個短段支援，先由課務確認。",
+            "action": "導師已提出符合本人授課資格的有限自願支援，尚未獲排班核准。",
+            "tradeoff": "自己的準備時間減少"
+          },
+          {
+            "id": 5,
+            "text": "只分享我已有權使用的教材，不另承諾人到場。",
+            "action": "導師已提供無學生個資的自製可用教材，明示非額外出席承諾。",
+            "tradeoff": "材料未必完全符合需要"
+          },
+          {
+            "id": 6,
+            "text": "請教務處在正式排課紀錄註明本次屬一次性支援，避免後續被當成固定補救課。",
+            "action": "導師已請教務處於正式排課紀錄註記本次為一次性支援，防止單次熱心被制度化為常態負擔。",
+            "tradeoff": "多跑一趟行政確認，卻能擋掉後面好幾週的模糊空間。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "被排得太滿心裡很煩，我把桌上那疊原本多寫的補充進度表直接收進抽屜，今天只照正式課表進度上。",
+          "action": "導師已收起自行多寫之補充進度表、僅依正式課表進度授課，維持教學品質同時拒絕無限額外加碼。",
+          "tradeoff": "少了自己加碼的豐富度，但總算不用再拿私人時間替排班擦屁股。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3047540181
+        },
+        "selectedIds": [
+          5,
+          6,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 6,
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "a08ed10b1325d186edb2b262d1017d9164424f3259e734c1ac206ba62398c339"
+      },
+      "consequenceDirections": {
+        "A": "教師只依正式課表進度授課不再自行加碼，教材正確與可用仍須確保。",
+        "B": "教務處正式註記一次性支援，避免單次協助被當成固定補救課。",
+        "C": "明確要求主管撤下擅自擴編之常態班表，守住單次支援界線。",
+        "D": "只分享已有權使用教材，不另承諾人到場支援。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:39:17.924Z",
+          "reason": "B4定向修正：移除ord2/6與E未在開場建立的「教師自設加碼/補救系列/漂亮講義美編」三項相似減量模板，改為ord2向主管回報撤下擅排常態班表、ord6請教務處註明一次性支援、E收起自己多寫的補充進度表只照正式課表上，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "只接受本次已授權的有限支援，不替未來答應。",
+                "action": "導師已確認並接受同事本次有限合法支援，未作續排承諾。",
+                "tradeoff": "後續仍要另排"
+              },
+              {
+                "id": 2,
+                "text": "不再提出本次以外的新加碼，正式需求由課務另評。",
+                "action": "導師已撤回自身未成立額外加量建議，未拒絕合法正式課務。",
+                "tradeoff": "少了想擴大的成果"
+              },
+              {
+                "id": 3,
+                "text": "請主管檢視整體負荷與優先次序，不只換一科給他。",
+                "action": "導師已提出非必要重複負荷的檢視需求，尚未取得調課核准。",
+                "tradeoff": "需工作資料，也未必減得成"
+              },
+              {
+                "id": 4,
+                "text": "我提出自己有資格的一個短段支援，先由課務確認。",
+                "action": "導師已提出符合本人授課資格的有限自願支援，尚未獲排班核准。",
+                "tradeoff": "自己的準備時間減少"
+              },
+              {
+                "id": 5,
+                "text": "只分享我已有權使用的教材，不另承諾人到場。",
+                "action": "導師已提供無學生個資的自製可用教材，明示非額外出席承諾。",
+                "tradeoff": "材料未必完全符合需要"
+              },
+              {
+                "id": 6,
+                "text": "取消我原想發起的非必要常態補救系列，正常支持另依制度。",
+                "action": "導師已撤回自身未成正式課務的非必要系列提案，不中止既有學生權益。",
+                "tradeoff": "少一項長期計畫"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "漂亮版我今天不做了，自己那份講義用已能教的版本，不拼熬夜。",
+              "action": "導師已停止自身非必要美編，保留已確認正確可用的教材，不以此省略必要備課。",
+              "tradeoff": "少了得意版面，也得接受不夠精美"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 4111797169
+            },
+            "selectedIds": [
+              3,
+              1,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 1,
+              "B": 3,
+              "C": 6,
+              "D": "emotional"
+            },
+            "optionsDigest": "2f84adedbd5e22ab033cb7356749ef8bca6696f5f26e573ea2c5b676fad33083"
+          },
+          "previousConsequenceDirections": {
+            "A": "當日可接上，不把一次熱心變常態。",
+            "B": "可看到真正取捨，不能以看似喜歡那科掩量。",
+            "C": "不再拿固定系列壓私人生活，必要校務仍須接續。",
+            "D": "同事不用再幫教師補漂亮成品，教材正確與可用仍須確保。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "13384320f530e43fd60c208970602678750612cc34b73356f9c3ef28f270996f",
+      "checkedAt": "2026-12-02T01:54:40.969Z",
+      "resultCausality": {
+        "R1": "教師撤回自行加碼的補充進度安排，只按正式課表授課；同事支持一次性補救但反對常態擴編。",
+        "R2": "已向教務處提出一次性註記請求；常態排班尚未確認撤除，原本課務照正式規範。",
+        "R3": "教師正式要求撤除未經同意常態班表，未宣稱已獲核准；同事支持有限支援界線。",
+        "R4": "教師提供合法自製教材、未承諾到場；同事實際寫出具體科目分配要求請轉主管，未取得優先權或常態撤課確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:10-1": "同事仍明確支持本次有限補救安排",
+        "R1:teacher_a:12-3": "同事繼續嘗試影響未來排課決策的界線",
+        "R1:teacher:11-1": "教師實際停止原先自行安排的額外補充進度工作",
+        "R2:teacher_a:10-1": "同事支持教師正式釐清一次性支援界線",
+        "R2:teacher_a:12-3": "同事明確要求未來排課不可擅自擴編",
+        "R2:teacher:11-1": "教師實際負擔追加的教務確認與紀錄作業",
+        "R3:teacher_a:10-1": "同事支持向主管釐清一次性協助的處理",
+        "R3:teacher_a:12-3": "同事積極要求重新決定未經同意的常態排課",
+        "R3:teacher:11-1": "教師確實新增正式溝通與後續紀錄工作",
+        "R4:teacher_a:10-1": "同事支持教師以合法教材支援而非額外人力的立場",
+        "R4:teacher_a:12-3": "同事本R把自己只接受最有把握一科的具體排課要求寫入意見欄、請導師轉交主管，進一步嘗試影響分配決策；未稱已改排或有權指定",
+        "R4:teacher:11-1": "教師實際準備、交付及說明教材，當次工作負荷增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "170bd0e4eafc5cf9c71dcf6db803ffbce3194bffba269fbb283d3344f1aa193f",
+      "checkedAt": "2026-12-04T16:19:43.606Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f76e4b0ee8b4d8253d21cbf310d0d037c0a747417c69714b6262a0b190a03ba8",
+        "beforeSha256": "d93e59f3555cba52f4e6066df1954dc2933df1c7caad89bd694c2fc43e6febd5",
+        "beforeEvidenceSha256": "8000216c57095c17cb125520b4914fc6ff5b9c1776e9044790f66972a9f16c06",
+        "afterSha256": "170bd0e4eafc5cf9c71dcf6db803ffbce3194bffba269fbb283d3344f1aa193f",
+        "evidenceStateSha256": "154d795d35e6057743ce6bdb6b8ecc1f4c00d201b3c5cb3fe34fde57aea22b5f"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "170bd0e4eafc5cf9c71dcf6db803ffbce3194bffba269fbb283d3344f1aa193f",
+    "seedAssignmentVersion": 1
+  }
+}

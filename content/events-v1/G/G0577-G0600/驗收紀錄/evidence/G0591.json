@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0591",
+  "seedId": "S0904",
+  "codes": [
+    "3-1",
+    "6-3",
+    "9-3",
+    "11-3"
+  ],
+  "batch": "G0577-G0600",
+  "sourcePath": "content/events-v1/G/G0577-G0600/G0591.md",
+  "planningSourcePath": "content/events-v1/G/G0577-G0600/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "80e9c0dbfe7a8ddc2fb79835a6523b2f990ba3994344b00ee12ef831ac2bbdf9",
+      "checkedAt": "2026-11-27T08:46:53.300Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只留原規定允許的一小桌自願練習，由他帶一次，我提供有限協助。",
+            "action": "導師已在原合法空檔徵詢並限定本次自願小桌練習，不強迫出席或發言。",
+            "tradeoff": "午間空檔會少一點"
+          },
+          {
+            "id": 2,
+            "text": "口語回正常課內，午餐各自安排。",
+            "action": "導師已取消自身額外午間口語徵詢，於授課權限內安排正常接續。",
+            "tradeoff": "失去放鬆開口的場景"
+          },
+          {
+            "id": 3,
+            "text": "若大家願意，只共同吃飯，不設任何口語任務。",
+            "action": "導師已提出不含教學任務的自願合餐建議，未代訂餐、收費或記參與名單。",
+            "tradeoff": "看不到練習成果"
+          },
+          {
+            "id": 4,
+            "text": "不以班級班務名義擴大飯局，私人合法邀請仍由各人選。",
+            "action": "導師已婉拒未成立的額外班級餐敘提案，不禁止依規自願小聚。",
+            "tradeoff": "少了整班熱鬧"
+          },
+          {
+            "id": 5,
+            "text": "若本人願意，只協助桌位聯絡，有限引導我自己做。",
+            "action": "導師已提出有限自願分工邀請，未取得學生協助或全桌參與同意。",
+            "tradeoff": "教師用掉空檔，學生少一次帶領機會"
+          },
+          {
+            "id": 6,
+            "text": "提供不涉私事的通用話題卡，不設固定引導人。",
+            "action": "導師已提供自製可用短話題卡供自願者使用，不取個資或增加必交工作。",
+            "tradeoff": "可能沒人接話"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我先去買惦記的那個點心，不把每個午間空檔都拿來指導。",
+          "action": "導師已在自身可休息且必要職務妥善接續時自費購食，不擅離照看或要學生代買。",
+          "tradeoff": "花自己的錢，也會錯過這次聊天"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4279013708
+        },
+        "selectedIds": [
+          1,
+          6,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 6,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "02ae6212958e34593bbf36041cd670a44eb43405aef8165526482103a1ede166"
+      },
+      "consequenceDirections": {
+        "A": "工作能分清，不讓引導變替同儕表意。",
+        "B": "材料可用也可不用，教師不要求報成果。",
+        "C": "教師可保留私人喜好，學生不需等教師一句稱讚才開始合法活動。",
+        "D": "參與者可隨時停，不能變成每天固定責任。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "8d98390a4947332265c9ecdb76729bc2359cd297419f708bb8874886554a8c09",
+      "checkedAt": "2026-12-02T01:54:40.975Z",
+      "resultCausality": {
+        "R1": "教師的新桌位聯絡邀請尚未獲學生接受；學生已自行更正原擴大班務邀約為一桌自願，全班無參與義務。",
+        "R2": "教師實際提供自願話題卡；學生有限協助開場，未設全班強制主持。",
+        "R3": "導師說清本人自費購食與不用替自己留桌後離開；學生收回全班邀約、只與願意者交談，未強制出席。",
+        "R4": "合法空檔進行一桌自願短談；學生實際帶領一次有限交流，未要求全班到場。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-3": "學生主動修正自己對同伴的邀約方式",
+        "R1:student_a:9-3": "學生本人實際更正並送回原班務通知，完成一段必要聯絡整理；未把願意簡化的意圖當新角色已接受",
+        "R1:teacher:6-3": "教師主動改採可拒絕的有限邀約方式",
+        "R2:student_a:6-3": "學生實際主動開出一次不強迫的話題",
+        "R2:student_a:11-3": "學生投入少量合法引導協助而非全班指揮",
+        "R2:teacher:9-3": "教師實際提供並安排有限午間班務素材",
+        "R3:student_a:6-3": "學生在沒有教師主持時仍主動邀願意者聊天",
+        "R3:student_a:9-3": "學生本人將原先擴大的全班午間聯絡收回為幾名願意者的短聊，不再主導那份原班務邀請範圍，參與範圍縮小；不是少了未承諾的教師指導就減量",
+        "R4:student_a:6-3": "學生主動主持一次小桌交流",
+        "R4:student_a:11-3": "學生實際投入有限協助而未指揮全班",
+        "R4:teacher:9-3": "教師實際協助安排合法午間小桌班務",
+        "R3:teacher:3-1": "導師離開前明白說清自己的購食選擇、學生可自願交談且不須替教師留桌，實際將雙方安排表達清楚；選擇私人用餐不表示社交主動性下降"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fcbaa39c54a460d66c5431229ba81bfb3ef054db8f8557cc39e37e2cf5a99362",
+      "checkedAt": "2026-12-04T16:19:43.620Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e8a93223bd1692a71c70752ed0ef6c9d3d78bb7c2383e96bacef63e79a87aa96",
+        "beforeSha256": "8ad0179117deed3dae4e403c112871caa2d33ccebcfe420edc5529447984c892",
+        "beforeEvidenceSha256": "1689b71af4c9a6ce516bf3812831e6039c07817c515ab6737fe61e374b685af2",
+        "afterSha256": "fcbaa39c54a460d66c5431229ba81bfb3ef054db8f8557cc39e37e2cf5a99362",
+        "evidenceStateSha256": "03882304e7dc75f4dd9b8dbbc3bdff421d2c4356b62af60da51407e70bec83ac"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fcbaa39c54a460d66c5431229ba81bfb3ef054db8f8557cc39e37e2cf5a99362",
+    "seedAssignmentVersion": 1
+  }
+}

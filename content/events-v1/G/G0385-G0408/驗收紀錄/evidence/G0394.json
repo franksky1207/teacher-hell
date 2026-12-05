@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0394",
+  "seedId": "S0561",
+  "codes": [
+    "3-4",
+    "7-2",
+    "8-4",
+    "11-4"
+  ],
+  "batch": "G0385-G0408",
+  "sourcePath": "content/events-v1/G/G0385-G0408/G0394.md",
+  "planningSourcePath": "content/events-v1/G/G0385-G0408/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "c8d4eb8fcae40b2d901420c7433b19cb80aba42bcddebbd18e9d00bca38166ae",
+      "checkedAt": "2026-11-27T06:41:18.495Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只收課堂確實用得到、學校也同意收下的那幾本。",
+            "action": "導師已只收課堂確實用得到、學校也同意收下的那幾本。",
+            "tradeoff": "用途明確，但大部分書仍要由家長帶走"
+          },
+          {
+            "id": 2,
+            "text": "這次先不收書，把能詢問的捐書單位資料給家長。",
+            "action": "導師已這次先不收書，把能詢問的捐書單位資料給家長。",
+            "tradeoff": "不把整理壓力轉給學校，家長得另外聯繫"
+          },
+          {
+            "id": 3,
+            "text": "請家長先帶回去，等我問清楚學校收書方式再回覆。",
+            "action": "導師已請家長先帶回去，等我問清楚學校收書方式再回覆。",
+            "tradeoff": "避免先收後退，但家長得多搬一次"
+          },
+          {
+            "id": 4,
+            "text": "先列出課堂需要的書種，請他只帶符合的幾本再來。",
+            "action": "導師已先列出課堂需要的書種，請他只帶符合的幾本再來。",
+            "tradeoff": "先說清楚需求，家長要再整理一次"
+          },
+          {
+            "id": 5,
+            "text": "問家長是否願意借其中幾本用一次，約好歸還時間。",
+            "action": "導師已問家長是否願意借其中幾本用一次，約好歸還時間。",
+            "tradeoff": "不急著變成永久捐贈，借還要有人負責"
+          },
+          {
+            "id": 6,
+            "text": "請學校負責收書的人直接和家長談，我不先代收。",
+            "action": "導師已請學校負責收書的人直接和家長談，我不先代收。",
+            "tradeoff": "減少轉述，但家長可能要另約時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也受不了自己桌上那疊了，約個時間整理自己的書，沒人要的就自己帶走。",
+          "action": "導師已在私人可安排時間清理自有書籍，依學校空間規定帶離或另循適當去處，不接收家長不適用的書。",
+          "tradeoff": "花自己的時間，不能順便把家長的書混進去"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2757055495
+        },
+        "selectedIds": [
+          3,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 1,
+          "D": 5
+        },
+        "optionsDigest": "9d390161ce983f485274eeaf1ed0e4c253d03079bb46951fa6286c032dc9b9d8"
+      },
+      "consequenceDirections": {
+        "A": "正式管道的答覆會決定能留下哪些，不能保證全收。",
+        "B": "教師動手處理自己的堆積物，可能發現捨不得的反而最多",
+        "C": "留下的書能進入課堂，其餘如何處理仍回到家庭決定。",
+        "D": "試用能看出是否真的合適，家長仍保有書的去向決定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "0eb32267e2848dfe34b7fd9220bbdb7468aebe97584b2c85c5251a39e9f778dd",
+      "checkedAt": "2026-11-30T09:39:58.654Z",
+      "resultCausality": {
+        "R1": "家長已帶回未核准的書籍，並開始分類；學校收書資格尚待確認。",
+        "R2": "教師已清理本人自有書並保留必要紀錄，家長未經同意的書不入校。",
+        "R3": "校方只收已核准且適用的部分書籍，其餘由家長保管並向家人正確說明。",
+        "R4": "家長僅同意限定借出一冊並約定歸還，其餘私書帶回。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:3-4": "家長依收書限制調整原本整箱送出的做法，適應能力提升",
+        "R1:guardian_a:8-4": "家長確實向家人說明書仍在家中並非已捐，資訊主動傳達增加",
+        "R1:teacher:3-4": "導師由收書不等於接收全部私物的限制調整收件方式，學習適應提升",
+        "R2:guardian_a:3-4": "家長看到教師區分可留與可帶走後，也調整自家分類方式",
+        "R2:guardian_a:11-4": "家長不再打算把整箱視為無條件提供給學校，提供資源意願收斂",
+        "R2:teacher:3-4": "導師經自己清書辨識記錄保存與一般物品不同的處理方式，適應提升",
+        "R3:guardian_a:3-4": "家長依實際閱讀適合度重新分類，適應能力提升",
+        "R3:guardian_a:8-4": "家長主動傳達真正已捐與未捐數量，資訊傳達增加",
+        "R3:teacher:3-4": "導師以試讀需求調整收書範圍，學習適應提高",
+        "R4:guardian_a:11-4": "家長確實自願提供一冊可合法借用的實體資源，提供程度增加",
+        "R4:guardian_a:8-4": "家長主動向導師確認保管與封面損傷疑慮，說明僅願借出哪一冊及歸還條件，資訊傳達增加；不假稱另已向家人通報",
+        "R4:teacher:3-4": "導師改用有限借還而非整箱收受，適應能力提升"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B17一次完整獨立語意驗收及30R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9a27b64258b2892594d66bd1f2772491a06029f6a97ece38b9f9cd7774631ee6",
+      "checkedAt": "2026-12-04T16:19:37.664Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4cd347f0af28c92b664730a0912810f7b35949b0410b7927bfbe8ea2c8d3778b",
+        "beforeSha256": "c21319f04c2eae3ca6b63badc85bcaee271258673a115e3aad44406f905b386f",
+        "beforeEvidenceSha256": "83e0d27195eef3aeb4cc71fa0f6a3ea6fb092c129bff4689ae8f62b09e2aeabd",
+        "afterSha256": "9a27b64258b2892594d66bd1f2772491a06029f6a97ece38b9f9cd7774631ee6",
+        "evidenceStateSha256": "5367fb4893ceb613fb1a494df875cc74744a624c266dd317ab1fead8f5091594"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9a27b64258b2892594d66bd1f2772491a06029f6a97ece38b9f9cd7774631ee6",
+    "seedAssignmentVersion": 1
+  }
+}

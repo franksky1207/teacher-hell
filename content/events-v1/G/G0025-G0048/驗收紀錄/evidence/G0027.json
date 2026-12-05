@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0027",
+  "seedId": "S0051",
+  "codes": [
+    "1-2",
+    "7-3",
+    "8-2",
+    "9-3"
+  ],
+  "batch": "G0025-G0048",
+  "sourcePath": "content/events-v1/G/G0025-G0048/G0027.md",
+  "planningSourcePath": "content/events-v1/G/G0025-G0048/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "62376f14104ffcc072b09c38ebb5b09598569841d2842f25a39feaa409261642",
+      "checkedAt": "2026-11-27T03:23:31.994Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "這次不算分，只用來看大家哪裡不會。",
+            "action": "導師已將本次改為不計分診斷。",
+            "tradeoff": "能留學習資訊但原評量撤回。"
+          },
+          {
+            "id": 2,
+            "text": "另給同樣份量的題目，讓願意的人補一次作答。",
+            "action": "導師已提供等量替代練習供自願補證據。",
+            "tradeoff": "有新機會但多花時間。"
+          },
+          {
+            "id": 3,
+            "text": "收好原稿，分別問各人親眼看到什麼。",
+            "action": "導師已收存原稿並分別問親見事實。",
+            "tradeoff": "保留證據但需個別時間。"
+          },
+          {
+            "id": 4,
+            "text": "請值日生收回指控，再讓大家照常交原稿。",
+            "action": "導師已請值日生收回指控，再開放原件正常交回。",
+            "tradeoff": "修復交件但信任未必恢復。"
+          },
+          {
+            "id": 5,
+            "text": "請學生自己挑一個步驟，說明為什麼這樣做。",
+            "action": "導師已改由學生自評一個能解釋的步驟。",
+            "tradeoff": "看理解但少完整作答比較。"
+          },
+          {
+            "id": 6,
+            "text": "問過本科老師後，延後這次練習的評量。",
+            "action": "導師已徵得本科同意，延後當次練習評量。",
+            "tradeoff": "程序較穩但回饋晚。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "「我也差點叫你們重寫，省得麻煩。」把揉掉的紙攤平，放回本人桌上。",
+          "action": "導師已坦白自己也差點用重做省事，先把紙團攤平放回本人桌上。",
+          "tradeoff": "接住挫折但不能立刻結案。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1981117617
+        },
+        "selectedIds": [
+          5,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 1,
+          "C": 5,
+          "D": "emotional"
+        },
+        "optionsDigest": "23c294ec2b94ac52f14b63ed8c9f72c2d40e2ad89f957e16c8280b9dc3bea49c"
+      },
+      "consequenceDirections": {
+        "A": "推測與所見分開；未必釐清所有情況。",
+        "B": "學生可能願交；已認真作答者或失落。",
+        "C": "答案資訊影響較小；教師需聽說明。",
+        "D": "本人可選是否交；值日生仍需收回推測。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:23:31.993Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "e5870abf051236e74055f1f3d18337bb41051815fbec64f93adac429e5822d70",
+      "checkedAt": "2026-11-29T10:56:30.009Z",
+      "resultCausality": {
+        "R1": "原稿收存且親見範圍分清，值日生承認未見偷看；當事人拒共同對談，指控仍需撤回，未以紙上答案判定作弊。",
+        "R2": "本次撤除計分、保留理解診斷，當事人自願交回原紙；認真作答者有失落，值日生的無據指控仍另行處理。",
+        "R3": "改為個別可解釋步驟，取得局部理解資料；值日生聽過差異後收回未親見的指控，但不以局部自評證明整份或宣稱和解。",
+        "R4": "原紙攤平並交還本人，當事人暫不交、不被迫重做自證；值日生明確承認未見，個別交件與學習回饋未即結案。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "在個別釐清後不再拿板擦指人，承認未親見偷看。",
+        "R3:student_a:1-2": "聽過不同走法後停止喊重做，自行向被指者收回無據指控。",
+        "R4:student_a:1-2": "受提醒後明確承認未見，不再以全班等待為由催壓當事人。",
+        "R2:student_a:8-2": "對不計分做法仍感不服，在旁嘟囔這樣看不出誰本來就會，對導師的辨識與處理能力持續質疑。",
+        "R1:teacher:1-2": "導師克制不依推測判定作弊，收好原稿並分開詢問所見，將感受與指控分開記錄。",
+        "R1:student_a:8-2": "值日生看著紙堆問「是不是這樣就算了」，對導師不直接依答案紙處置表達質疑。",
+        "R2:teacher:1-2": "導師撤除計分只看理解、保護學生隱私，並冷靜要求值日生收回無據推測。",
+        "R2:student_a:1-2": "值日生在旁嘟囔且尚未收回沒看見卻指控人偷看的衝動推測。",
+        "R3:teacher:1-2": "導師改採個別步驟說明，不憑局部表現就衝動宣判整張來源。",
+        "R3:student_a:9-3": "值日生依序挑出自己確定的步驟參與說明，不再喊全部重做並主動向同學撤回推測。",
+        "R4:teacher:1-2": "導師克制不強迫學生重寫自證，冷靜要求值日生收回推測並繼續課堂。",
+        "R4:student_a:8-2": "值日生看得不耐，抱怨大家都在等，對導師放慢核實的處理方式顯露質疑。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "cc7177f9778672e0657e94830a24874d902a2293a9cb8a5e191e2f2d070965b0",
+      "checkedAt": "2026-12-04T11:32:33.607Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a94bebc5b52f9bcd58d8db84d2c22a7fad0e6ebf9b06881af3be4e1e81d83973",
+        "beforeSha256": "50db3eb470192fa82579a7d22081688430d97406d06c94c03f781939c1764535",
+        "beforeEvidenceSha256": "17b4985ee07d7489b823e6d8288762d15ae80659c4368117fd58d1f30dbcf7d8",
+        "afterSha256": "cc7177f9778672e0657e94830a24874d902a2293a9cb8a5e191e2f2d070965b0",
+        "evidenceStateSha256": "79b14af13f711715949bdebedc6d27be451fe433f044720bcc450de0219093b0"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "cc7177f9778672e0657e94830a24874d902a2293a9cb8a5e191e2f2d070965b0",
+    "seedAssignmentVersion": 1
+  }
+}

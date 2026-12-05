@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0357",
+  "seedId": "S0515",
+  "codes": [
+    "1-2",
+    "2-2",
+    "6-1",
+    "12-2"
+  ],
+  "batch": "G0337-G0360",
+  "sourcePath": "content/events-v1/G/G0337-G0360/G0357.md",
+  "planningSourcePath": "content/events-v1/G/G0337-G0360/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0b573aff4f64a7dddd0219366ea9756640ebeef4abea404cb616237daf2e93c8",
+      "checkedAt": "2026-11-27T05:31:26.505Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "直接說明彼此沒有約定，不讓目光變成教師背書",
+            "action": "導師已直接說明彼此沒有約定，不讓目光變成教師背書",
+            "tradeoff": "他可能很尷尬，你須避免用嘲諷拆台"
+          },
+          {
+            "id": 2,
+            "text": "請他自己收回大家必須等的期待，讓各人自由離開",
+            "action": "導師已請他自己收回大家必須等的期待，讓各人自由離開",
+            "tradeoff": "可能立刻散場，也不能把離開者說成不挺"
+          },
+          {
+            "id": 3,
+            "text": "若場地與雙方意願都合適，另約短暫自願觀看，不評分",
+            "action": "導師已若場地與雙方意願都合適，另約短暫自願觀看，不評分",
+            "tradeoff": "要真正有可用時間，也不保證其他人都在"
+          },
+          {
+            "id": 4,
+            "text": "讓他決定今天是否不演，不用補償同學的等待",
+            "action": "導師已讓他決定今天是否不演，不用補償同學的等待",
+            "tradeoff": "有人可能失望，教師須處理具體施壓"
+          },
+          {
+            "id": 5,
+            "text": "只談他想練的具體部分，不追全場表演",
+            "action": "導師已只談他想練的具體部分，不追全場表演",
+            "tradeoff": "分享範圍縮小，也要維持安全與自願"
+          },
+          {
+            "id": 6,
+            "text": "請圍觀者回到原課間安排，由本人選是否私下談",
+            "action": "導師已請圍觀者回到原課間安排，由本人選是否私下談",
+            "tradeoff": "現場氣氛中斷，也不能用解散當懲罰"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你其實也不想每次路過都被算觀眾，改走自己原可用的另一條路，今天不再留下看熱鬧",
+          "action": "導師已明確說明無觀看約定，在正常勤務與安全容許下調整本人非必要通行路線，不以離開放任危險或拒絕正式求助",
+          "tradeoff": "少了原熟悉互動，也得明說不是處罰或躲孩子"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3313622693
+        },
+        "selectedIds": [
+          1,
+          6,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 6,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "ecda5cd9389c6d7ac164a429126c9b37ebd90e9383f066fdab30accedd2f1e1d"
+      },
+      "consequenceDirections": {
+        "A": "同學知道不是老師保證，學生仍需自己面對說過頭的話。",
+        "B": "他不用繼續站中央撐場，教師仍需正常回應若有的需求。",
+        "C": "退出不等於被揭穿就該丟臉，原自誇仍可自己說清楚。",
+        "D": "學生不能靠攔住你的習慣路線取得見證，你則須接受這次沒有漂亮救場，必要照護仍正常。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "27213226296ee86d17f008de952d1cbeb6c3f01b7e7cc2acafca436bf8b5c1a3",
+      "checkedAt": "2026-12-04T23:26:08.129Z",
+      "resultCausality": {
+        "R1": "已澄清教師未曾同意觀看或評分，學生未被迫演出，安全安排不變。",
+        "R2": "圍觀已解散，學生保留不演與私下談的權利，未形成教師觀看承諾。",
+        "R3": "學生自行取消當次非必要表演，安全檢查及正式分享窗口維持。",
+        "R4": "導師已澄清無背書並合法改變非必要通行路線，必要照看持續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生從衝動說已約好改成承認只是路過，衝動性下降",
+        "R1:student_a:2-2": "表演壓力解除，學生對必須立刻重演的焦慮下降",
+        "R1:teacher:1-2": "導師遇到學生誤當背書，未即刻斥責而先核對約定，衝動反應減少",
+        "R2:student_a:1-2": "學生受群體催促仍止住立即重演的衝動",
+        "R2:student_a:2-2": "不必當場表演使其急迫焦慮稍降，仍有同儕評價壓力",
+        "R3:student_a:1-2": "學生沒有因同儕期待而立即上場，衝動性降低",
+        "R3:student_a:2-2": "不必在未熟練時公開表演，當下焦慮下降",
+        "R3:teacher:1-2": "面對圍觀者想讓教師立刻代約下次，導師沒有順口保證解圍，而讓本人先決定是否另提，當次急於替人許諾的衝動微減；不是從未背書就自動減碼。",
+        "R4:student_a:1-2": "學生不再衝動宣稱教師路過即約好觀看，衝動下降",
+        "R4:student_a:2-2": "教師改道讓學生短暫擔心被刻意迴避，焦慮增加",
+        "R2:teacher:6-1": "兩名原圍觀者在導師解散後，自發向後到同學說別再圍、尊重本人今天做不做，教師的處理方式實際影響小群體互動，6-1微增；不把單純未斥責算衝動下降。",
+        "R4:teacher:2-2": "學生把私人改道誤讀成被討厭，導師面臨需澄清仍受理求助、避免後續再被誤解的壓力，對此本人焦慮可預期微增；不借學生焦慮，也不以未躲職務就推衝動下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "27213226296ee86d17f008de952d1cbeb6c3f01b7e7cc2acafca436bf8b5c1a3",
+      "checkedAt": "2026-12-04T23:26:08.131Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ee8b1866b1b46dd632719e9b06d5b32c0ecfe67ed2fee8a8714f953b51e493fd",
+        "beforeSha256": "8cbf135dfeea65c01512b852824bca4086b8220d4f3adc98b37aae7f08aa5cd5",
+        "beforeEvidenceSha256": "853a5e0d2adeca66b424d99bbc44afa4584ceea59656c7840a057a3e2c90075a",
+        "afterSha256": "d35ec666482f54fac4a6fea1d542e14b2bd38d91de2a77e802ec960cfb12106a",
+        "evidenceStateSha256": "fe4983d1f5476042786b454d09330baf8c6b9015a75e4a29e417e6b016dd833a"
+      },
+      "lastDialoguePolish": {
+        "plan": "4837661236b40000bb6c586dbbde2cf7a6ae7ceaa4ff5ae70d4bf34624b5ac88",
+        "beforeSource": "d35ec666482f54fac4a6fea1d542e14b2bd38d91de2a77e802ec960cfb12106a",
+        "beforeEvidence": "a3c0e0472e50d5f3ff15a59f9c120cd64ab7796c30c8d8aeb7b8f8316684da5e",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "未看、評、背書須精準為未答應，不否認原本經過；不讓想說出口的反駁冒作實際話語，沒有新增已核准分享。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "27213226296ee86d17f008de952d1cbeb6c3f01b7e7cc2acafca436bf8b5c1a3",
+    "seedAssignmentVersion": 1
+  }
+}

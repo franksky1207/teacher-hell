@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1116",
+  "seedId": "S1717",
+  "codes": [
+    "1-4",
+    "4-3",
+    "6-1",
+    "7-3"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1116.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "00047c49b130949e0c03aeb288f63e01ae86869257cc50a182d4e22c081ce68d",
+      "checkedAt": "2026-11-27T17:26:48.396Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提出我負擔自己額外主導那兩道，請大家確認。",
+            "action": "提出自願個人多負擔方案，不代他人同意，也不抹去原必要付款責任。",
+            "tradeoff": "私人支出增加。"
+          },
+          {
+            "id": 2,
+            "text": "按各自實際點用情況重新討論分帳。",
+            "action": "提出透明且合意的分攤方案，不強迫他人支付未同意消費。",
+            "tradeoff": "計算麻煩，可能尷尬。"
+          },
+          {
+            "id": 3,
+            "text": "詢問店家合適的打包方式，願意者各自帶。",
+            "action": "提出安全合宜剩菜保存與自願帶回方案，不強迫吃完。",
+            "tradeoff": "要搬、保存未必方便。"
+          },
+          {
+            "id": 4,
+            "text": "問店家能否讓我自費訂一份同款招牌的做法介紹，下次自己學著做，不再起鬨大家點。",
+            "action": "詢問店家是否有合法公開食譜或付費教學資訊，未取得配方、報名或擅錄後廚，不影響本次公平結帳。",
+            "tradeoff": "可能被拒，若報名另花私人錢與時間。"
+          },
+          {
+            "id": 5,
+            "text": "提議下次大家先訂每人上限，再各自決定來不來。",
+            "action": "提出未來自願聚餐預算原則，未成立下次邀約。",
+            "tradeoff": "少即興點菜自由。"
+          },
+          {
+            "id": 6,
+            "text": "願意記下這次真實點菜份量，自己下次拿捏。",
+            "action": "自製私人消費備忘，不記朋友財務狀況或代全體定規則。",
+            "tradeoff": "得面對失控，花整理。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我有點想逞強全請，卻更怕大家以後不敢約我；願意坦白我剛才就是想吃，另邀那位朋友下次只散步，不拿請客壓過他的難堪。",
+          "action": "提出不附消費交換的成人自願散步邀約，承認本人慾望，不免本次公平付款。",
+          "tradeoff": "要暴露失禮，可能約不到。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1950806411
+        },
+        "selectedIds": [
+          4,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 3,
+          "D": 4
+        },
+        "optionsDigest": "b4bf73c762227da12edf84cf6c8b041f4640783d1b57791ec6e93be21c8cfdef"
+      },
+      "consequenceDirections": {
+        "A": "朋友可拒絕，邀約不代表關係已修復或願意接受賠禮。",
+        "B": "朋友可不願被請，需另合意分攤。",
+        "C": "店家可提醒不宜久放，打包不抵銷付款責任。",
+        "D": "店家可無此服務，不能以詢問當自己已學會；朋友不被拉去付費。"
+      },
+      "semanticReviewed": true,
+      "selectionRevisionHistory": [
+        {
+          "reason": "原普通4拒絕未存在續攤邀約且結清為共同責任，改為承接自己想吃的合法學習資訊詢問。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "提出我負擔自己額外主導那兩道，請大家確認。",
+                "action": "提出自願個人多負擔方案，不代他人同意，也不抹去原必要付款責任。",
+                "tradeoff": "私人支出增加。"
+              },
+              {
+                "id": 2,
+                "text": "按各自實際點用情況重新討論分帳。",
+                "action": "提出透明且合意的分攤方案，不強迫他人支付未同意消費。",
+                "tradeoff": "計算麻煩，可能尷尬。"
+              },
+              {
+                "id": 3,
+                "text": "詢問店家合適的打包方式，願意者各自帶。",
+                "action": "提出安全合宜剩菜保存與自願帶回方案，不強迫吃完。",
+                "tradeoff": "要搬、保存未必方便。"
+              },
+              {
+                "id": 4,
+                "text": "先各自結清合意部分，今天不另續攤。",
+                "action": "拒絕本人額外續攤邀約，維持已成立合理付款責任。",
+                "tradeoff": "聚會提早散，朋友可能失落。"
+              },
+              {
+                "id": 5,
+                "text": "提議下次大家先訂每人上限，再各自決定來不來。",
+                "action": "提出未來自願聚餐預算原則，未成立下次邀約。",
+                "tradeoff": "少即興點菜自由。"
+              },
+              {
+                "id": 6,
+                "text": "願意記下這次真實點菜份量，自己下次拿捏。",
+                "action": "自製私人消費備忘，不記朋友財務狀況或代全體定規則。",
+                "tradeoff": "得面對失控，花整理。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我有點想逞強全請，卻更怕大家以後不敢約我；願意坦白我剛才就是想吃，另邀那位朋友下次只散步，不拿請客壓過他的難堪。",
+              "action": "提出不附消費交換的成人自願散步邀約，承認本人慾望，不免本次公平付款。",
+              "tradeoff": "要暴露失禮，可能約不到。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 1250410579
+            },
+            "selectedIds": [
+              5,
+              4,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 4,
+              "C": 1,
+              "D": 5
+            },
+            "optionsDigest": "b2ee11cb2a8a6895c2b4334b60c8ab43c9fd7f1f1ad1a0105f78c1a1d9032b67"
+          },
+          "previousConsequenceDirections": {
+            "A": "朋友可拒絕，邀約不代表關係已修復或願意接受賠禮。",
+            "B": "不把不續攤當朋友小氣，帳務須真實協商。",
+            "C": "朋友可不願被請，需另合意分攤。",
+            "D": "朋友可不參加，不改本次已發生的消費。"
+          }
+        }
+      ],
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3d7818d562957a213f1c3b9ee090b8e1152c7da9b2911bd6e8c455c5a73c6e83",
+      "checkedAt": "2026-12-02T11:01:51.486Z",
+      "resultCausality": {
+        "R1": "教師完成本次合意付款並提出無消費交換的散步邀請；朋友未確認下次行程，未追加請客。",
+        "R2": "經全桌確認後教師實際多支付兩道加點菜的差額；其餘人依同意方式結帳，無強迫請客。",
+        "R3": "店家依條件提供部分打包，只有願意者帶走；不安全的食物未強留，已合意帳款不變。",
+        "R4": "教師完成公開教學資訊詢問，未取得私有配方、未付費或報名；本次帳款維持合意結果。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "導師承認自身帶頭加點而不將成本轉給較拮据朋友，落實原先公平原則。",
+        "R1:teacher:4-3": "導師改提出不依賴聚餐消費的自主相處方式，對自行安排私人聚會的需求提高。",
+        "R2:teacher:7-3": "教師在原本應付帳款之外確實多支付兩道菜差額，可用私人經濟資源下降。",
+        "R2:teacher:1-4": "教師承擔自己未先徵詢而帶頭加點的成本，落實公平不強迫分攤的原則。",
+        "R3:teacher:1-4": "教師依自願與食品安全條件處理剩菜，不把節省或打包義務強加他人，實踐不浪費原則。",
+        "R3:teacher:4-3": "教師自行選擇如何處理可打包的份量而不靠起鬨決策，個人安排自主需求略增。",
+        "R4:teacher:4-3": "導師主動探索自己學做料理的方式，不再僅以帶動他人加點達到私人用餐願望，自主需求提高。",
+        "R4:teacher:1-4": "導師將不勉強朋友消費轉化為自行學習的打算，對公平用餐的原則實踐略增。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "d1fd968b722a757a8d0fb8a0097c2dc69a64311a099c12e21f5c38c0326bfb94",
+      "checkedAt": "2026-12-04T16:20:04.873Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "20a79618c9f2c0feb3822751acf14a35183dd3996f99e255001bfbf964adb3f7",
+        "beforeSha256": "f9f9908a3e4d82fa48983a5a113d2574d70a391c646039ca65fec64466ac1baa",
+        "beforeEvidenceSha256": "c1262cc8c337f28854e4b56c0ba9eabbea602d7f80390bdd86de816fd540519d",
+        "afterSha256": "d1fd968b722a757a8d0fb8a0097c2dc69a64311a099c12e21f5c38c0326bfb94",
+        "evidenceStateSha256": "59ffed13dcf5e37d8fc3db26ddeb91fd093f5f31db69e1c82f9eeed382cebec0"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "d1fd968b722a757a8d0fb8a0097c2dc69a64311a099c12e21f5c38c0326bfb94",
+    "seedAssignmentVersion": 1
+  }
+}

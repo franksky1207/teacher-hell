@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0308",
+  "seedId": "S0448",
+  "codes": [
+    "1-1",
+    "9-4",
+    "10-3",
+    "12-4"
+  ],
+  "batch": "G0289-G0312",
+  "sourcePath": "content/events-v1/G/G0289-G0312/G0308.md",
+  "planningSourcePath": "content/events-v1/G/G0289-G0312/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4e2c2a936a53ae4c32000804055aa4bd5efbceec13829a64b40695fd8f0e5a5b",
+      "checkedAt": "2026-11-27T05:13:30.072Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "全班依安全正常路線走，不再追回已不能用的捷徑",
+            "action": "導師已全班依安全正常路線走，不再追回已不能用的捷徑",
+            "tradeoff": "用餐時間會縮短，也要依實際需要協助"
+          },
+          {
+            "id": 2,
+            "text": "向供餐承辦協調合規的延後取餐或保溫安排",
+            "action": "導師已向供餐承辦協調合規的延後取餐或保溫安排",
+            "tradeoff": "未必能延長，也不可破壞食安"
+          },
+          {
+            "id": 3,
+            "text": "在合格成人足夠時分前後組，各有明確照看",
+            "action": "導師已在合格成人足夠時分前後組，各有明確照看",
+            "tradeoff": "調度較複雜，不能讓後組自己留原地"
+          },
+          {
+            "id": 4,
+            "text": "由你說明自己未確認就先答應，不讓職員獨自收抱怨",
+            "action": "導師已由你說明自己未確認就先答應，不讓職員獨自收抱怨",
+            "tradeoff": "要面對學生不滿，也不能只道歉不安排供餐"
+          },
+          {
+            "id": 5,
+            "text": "請管理單位評估濕滑區的後續處理，今天仍依已確認路線",
+            "action": "導師已請管理單位評估濕滑區的後續處理，今天仍依已確認路線",
+            "tradeoff": "維修未必立刻完成，也不以送出需求就重開"
+          },
+          {
+            "id": 6,
+            "text": "抵達後和學生核對實際缺多少用餐時間，必要部分交正式窗口",
+            "action": "導師已抵達後和學生核對實際缺多少用餐時間，必要部分交正式窗口",
+            "tradeoff": "要多花跟進時間，不能只憑印象說沒差"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你被問得掛不住，主動請主管把你先行許諾的經過列入這次正式勤務檢視，不只記職員改路",
+          "action": "導師已如實向主管提供本人先行承諾及現場安全處理資訊，供正常勤務檢視，不公開學生個資或私下判責",
+          "tradeoff": "會留下自己的疏漏，也可能被要求改善"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3308736997
+        },
+        "selectedIds": [
+          3,
+          6,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 6,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "32f5ecb37472bbda00ce266a75ca9fd4956f4e9eac1b1911e48e4aefc2a05e6b"
+      },
+      "consequenceDirections": {
+        "A": "先到者可正常取餐，後組也有陪同，但全班不再一起走。",
+        "B": "真正受影響者有資訊可處理，教師也可能發現原估比實際輕或重。",
+        "C": "安全叫停不被當成某人反悔，繞路的實際代價仍存在。",
+        "D": "承諾不是只追究最後喊停的人，你則要接受安全決定不能靠面子拿回來。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "04b03401425e0ce170d70f05767cbb218d22c63afbb3ba6cd108a6fc622b3791",
+      "checkedAt": "2026-11-30T04:34:33.558Z",
+      "resultCausality": {
+        "R1": "已按成人照看條件分組繞行，危險台階維持封閉，供餐時間待核對。",
+        "R2": "已依實際抵達情況記錄用餐時間差異，必要安排待正式窗口處理。",
+        "R3": "導師已對先行許諾負責並向學生說明，危險區域持續封閉。",
+        "R4": "已向主管提供完整許諾與現場安全資訊，尚未核定勤務檢視結果。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:1-1": "職員依照看條件完成分組安排，對本職責任重視增加",
+        "R1:staff_a:9-4": "本次新分前後組時，職員明確指出後組不能無人陪同，將原濕階風險辨識進一步落實到分組照看條件，安全意識微增；不是看到封閉就受保護感提升。",
+        "R1:teacher:1-1": "導師實際核對兩組人數與安全路線，對照看責任更重視",
+        "R2:staff_a:1-1": "職員協助提供可核實的到達紀錄，履職責任感增強",
+        "R2:teacher:1-1": "導師不以印象取代核實，對承諾學生正常供餐的責任更重視",
+        "R3:staff_a:1-1": "職員維持封閉並協助說明，對安全勤務責任重視提升",
+        "R3:teacher:1-1": "導師明確承擔未確認路線就許諾的責任",
+        "R4:staff_a:1-1": "職員確認安全判斷獲如實記錄，更重視保留完整履職證據",
+        "R4:teacher:1-1": "導師將個人失準納入正式檢視，承擔改善責任的傾向增加",
+        "R2:staff_a:12-4": "導師實際記錄抵達時間差、不再只憑承諾說沒影響，對原先未確認就許諾一事已有可追溯跟進，職員再要求本人解釋的迫切可預期微緩；不是安全感或正式免責。",
+        "R3:staff_a:12-4": "導師親自向學生承認未確認就答應，回應職員原先的質問，職員語氣轉平緩，對這項已做決策的追問要求微減；不等於安全意識增加。",
+        "R4:staff_a:12-4": "完整檢視資料包含導師先行承諾，不只寫職員臨時改路，回應其責任被漏記的疑慮，要求導師額外解釋原決策的急迫可微緩；主管未判責，不說已結案。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "60c002b40f16694f63e0aeeb94db32096195bfae2e09f1e865ec10a05525c7c9",
+      "checkedAt": "2026-12-04T16:19:32.783Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "bf7e9947153d1cd77e08c3246362473ea861f2b1cc71334f2474060853152a18",
+        "beforeSha256": "a9cf60628e58c107ba327e3a170968faf769d88f7bb71b6c2db76e1854ecbbff",
+        "beforeEvidenceSha256": "f3e7b0f9354617825104cb8f68cb2d085029ef289890d9cd4a7054a57ea376e9",
+        "afterSha256": "60c002b40f16694f63e0aeeb94db32096195bfae2e09f1e865ec10a05525c7c9",
+        "evidenceStateSha256": "6a3ccafbce1310cf3210e0f025fe133ab0737586bb4449333835853428e272b0"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "60c002b40f16694f63e0aeeb94db32096195bfae2e09f1e865ec10a05525c7c9",
+    "seedAssignmentVersion": 1
+  }
+}

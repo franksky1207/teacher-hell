@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0526",
+  "seedId": "S0765",
+  "codes": [
+    "1-2",
+    "5-2",
+    "7-4",
+    "8-4"
+  ],
+  "batch": "G0505-G0528",
+  "sourcePath": "content/events-v1/G/G0505-G0528/G0526.md",
+  "planningSourcePath": "content/events-v1/G/G0505-G0528/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "902f77dc2be271b1c462905ccaa92f2e0ceab920e67a61d99c803a09712487f1",
+      "checkedAt": "2026-11-27T07:36:54.790Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "今天繼續讀，明說不聊天。",
+            "action": "導師已結束當次非必要聊天邀請，維持私人閱讀，不以冷處理阻斷正式工作。",
+            "tradeoff": "朋友會有點尷尬"
+          },
+          {
+            "id": 2,
+            "text": "只聊他願意說的一件小事，到點就回各自安排。",
+            "action": "導師已向同事提出短時限日常聊天邀請，尚未假定同意或要求交代。",
+            "tradeoff": "閱讀少了幾分鐘"
+          },
+          {
+            "id": 3,
+            "text": "另約彼此方便的私人時間，不把每天收班當固定碰面。",
+            "action": "導師已發出可拒絕的日後私人邀約，未承諾固定每日出席。",
+            "tradeoff": "可能很久才約得成"
+          },
+          {
+            "id": 4,
+            "text": "請他往後找我時直接問，不再替我的空位寫故事。",
+            "action": "導師已向同事明示私人推測不宜代發，未要求公開自身行程或作永久保證。",
+            "tradeoff": "話比較直，也可能掃興"
+          },
+          {
+            "id": 5,
+            "text": "問他有沒有想推薦的書，各自讀完再談。",
+            "action": "導師已發出私人書籍推薦詢問，未借走物品或要求對方準備報告。",
+            "tradeoff": "新話題可能不合口味"
+          },
+          {
+            "id": 6,
+            "text": "下次換位置也不另外公告，工作仍照原管道找我。",
+            "action": "導師已說明不以私人座位作常態到場承諾，維持既有工作聯繫與必要出勤。",
+            "tradeoff": "他可能又撲空"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我今天就想躲一下，拿自己的書去另一個准許的安靜位置讀。",
+          "action": "導師已在私人可用時間移至原准許且有空位的閱讀位置，不擅離必要職務、不占他人座位。",
+          "tradeoff": "可能錯過聊天，也得自己找有空位的地方"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1657916574
+        },
+        "selectedIds": [
+          1,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 1,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "6360429b6836f4ae4cd5087fb949b3637cd928fe10ef383d6342f8d16c1597ae"
+      },
+      "consequenceDirections": {
+        "A": "可預期的是正式聯繫方式，不是私人座位。",
+        "B": "固定座位不再被當預約，仍可另約相處。",
+        "C": "教師能保留獨處，不用編一段外出理由。",
+        "D": "友情可換方式延續，無須天天守座位。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "89ef6e2ee4a501305e87113d14a05f9f7e6ce7aab85f7f18fb9a884af91a310a",
+      "checkedAt": "2026-11-30T14:28:59.767Z",
+      "resultCausality": {
+        "R1": "導師明確區分私人座位與正式聯繫；同事主動更正原推測、停止代報私下行蹤，工作管道維持。",
+        "R2": "導師完成原私人閱讀且保留正式工作聯繫；同事停止當次聊天與私人行蹤推測。",
+        "R3": "導師在合法私人時間換位並完成半章閱讀；同事直接確認工作聯繫，未再公開推測私人行蹤。",
+        "R4": "雙方表示日後可自願另約私人聊天，但尚未約定日期；導師維持正常閱讀與工作聯繫。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:1-2": "同事停止未查證就替導師公告私人行蹤的衝動",
+        "R1:teacher_a:8-4": "同事親自向原群組說明推測已撤回並告知正確工作聯繫方式",
+        "R1:teacher:8-4": "導師主動向同事清楚傳達私人座位不代表出勤的界線",
+        "R2:teacher_a:5-2": "同事因導師直接拒絕今天聊天而感到當次親近感稍降",
+        "R2:teacher_a:1-2": "同事收住原想追問的私人話題，停止衝動聊天與猜測",
+        "R2:teacher:7-4": "導師實際讀完本來預定的一頁，私人休息安排未再被打斷",
+        "R3:teacher_a:1-2": "同事沒有立即替導師公告位置，先停下原來的衝動推測",
+        "R3:teacher_a:8-4": "同事主動直接確認正確工作聯繫方式，沒有代人發不實訊息",
+        "R3:teacher:7-4": "導師合法換位後持續完成私人閱讀，生活節奏恢復穩定",
+        "R3:teacher:8-4": "導師實際以訊息清楚回覆正式工作管道與私人行蹤的區別",
+        "R4:teacher_a:5-2": "同事接受雙方有空再約而感到友誼仍受重視，親近增加",
+        "R4:teacher_a:1-2": "同事停止每天未先問就靠近聊天的習慣，衝動打擾減少",
+        "R4:teacher:7-4": "導師維持自己的私人閱讀時間，不再被每日固定聊天打亂",
+        "R4:teacher:8-4": "導師向同事明確傳達私人聊天需要彼此方便而非每日到場的安排，資訊傳達主動性增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B22 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "af294112d6a608911934070e01cca122c5cde3750fead9f67d09135b5ae3c207",
+      "checkedAt": "2026-12-04T16:19:41.513Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "47a637d757b29a6680c3bb09037ba848ad3dc2d967ab6f5de41709d8a3c11397",
+        "beforeSha256": "7acfdd2cc27714dcbd55a20dfd21494d41c9c6dbf2ab56fe42b5e9fbddd4601b",
+        "beforeEvidenceSha256": "b9b732a3265fd7f4d4a18566d3cd7f5cd9d1696eeae0acb83d661d62a36c4ba7",
+        "afterSha256": "af294112d6a608911934070e01cca122c5cde3750fead9f67d09135b5ae3c207",
+        "evidenceStateSha256": "807ab72548c9d5971e4770364a1e8abea1980ccc4764d5edf129d5670af44a7b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "af294112d6a608911934070e01cca122c5cde3750fead9f67d09135b5ae3c207",
+    "seedAssignmentVersion": 1
+  }
+}

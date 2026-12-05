@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0793",
+  "seedId": "S1227",
+  "codes": [
+    "1-2",
+    "4-1",
+    "7-3",
+    "11-4"
+  ],
+  "batch": "G0793-G0816",
+  "sourcePath": "content/events-v1/G/G0793-G0816/G0793.md",
+  "planningSourcePath": "content/events-v1/G/G0793-G0816/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f631b03cfa892275d9c28177001266135e5e5a725008b1ca686b027171a9d32d",
+      "checkedAt": "2026-11-27T14:29:11.699Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "這次設備撤回，由家長依校方安排找合適搬運者。",
+            "action": "導師已提出依校方安全指示撤回私設備的安排，未自行搬重物或宣稱已撤完。",
+            "tradeoff": "展示氣勢沒了，也要搬回去"
+          },
+          {
+            "id": 2,
+            "text": "向承辦申請另處可行供電方案，未准前只用原不插電稿。",
+            "action": "導師已提出需總務及承辦核可的供電場地申請，未取得場地或供電許可。",
+            "tradeoff": "要等專業評估，也可能不准"
+          },
+          {
+            "id": 3,
+            "text": "只展示家長已同意的設備外觀圖，不讓實機進場。",
+            "action": "導師已提出限既有合法圖像的不通電展示方案，未取得新授權或操作設備。",
+            "tradeoff": "看不到真正運作"
+          },
+          {
+            "id": 4,
+            "text": "保留孩子的海報，問家長願不願只用口頭介紹設備，不開機。",
+            "action": "導師已提出有限自願設備用途分享邀請，未取得參與或新增通電展示。",
+            "tradeoff": "少了體驗感"
+          },
+          {
+            "id": 5,
+            "text": "將本次內容改成安全已備妥的成品說明，不現做飲品。",
+            "action": "導師已提出限原已核可安全成品的說明方案，不新增製作或販售權。",
+            "tradeoff": "少了現場香氣"
+          },
+          {
+            "id": 6,
+            "text": "請各組維持原各自核准內容，這組按現有可完成部分呈現。",
+            "action": "導師已在本人授課範圍限縮該組非必要展示範圍，不改必要共同條件。",
+            "tradeoff": "成果可能比較簡單"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不甘心這組只留下跳電笑話，拿自己的紙材一起布置個不插電的小店面：只談菜單，不賣、不沖，問孩子要不要當店主。",
+          "action": "導師已提出原核可範圍的自願不營業店面模擬方案並提供本人紙材，未取得參與或完成展示。",
+          "tradeoff": "教師得陪演，家長可能嫌太陽春"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1364213591
+        },
+        "selectedIds": [
+          1,
+          4,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 1,
+          "D": 3
+        },
+        "optionsDigest": "9b7309c61ac0faa0cd664f90066d246f9c4fd0d59110d7329d59b74c898e4326"
+      },
+      "consequenceDirections": {
+        "A": "教師投入原材料及有限課內角色，學生可拒，不虛稱原設備已安全。",
+        "B": "本人可拒絕，不把家庭資源變必須講課。",
+        "C": "撤物不等於免除原事件處理，學生可重排不插電內容。",
+        "D": "可談原理，不把圖像當核准使用。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批已定位措辭與主詞定向語意複核，非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "512348c62c92952dd630da0bace75723e238c37702f4895a36e005e248acc869",
+      "checkedAt": "2026-12-01T12:38:17.425Z",
+      "resultCausality": {
+        "R1": "孩子自願完成紙面店面模擬，無販售及通電；家長放下設備競勝方案並表示以後先查規格；既有總務處置照常。",
+        "R2": "家長自願完成一次不通電的口頭用途說明，停止以設備取勝的要求；孩子未被強迫參與，既有安全處置不變。",
+        "R3": "家長依校方安排完成私設備撤回交接，未讓學生搬運或重接電；孩子自主改寫海報；原總務查核照常。",
+        "R4": "使用既有授權圖片完成不通電外觀說明；家長停止要求實機參展，未新增圖片授權或設備操作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "教師見孩子把紙面展示做成可用成果，繼續完成教學展示的成就動機提高。",
+        "R1:guardian_a:1-2": "家長明確改口往後先核對規格，不再憑一時衝動搬設備。",
+        "R1:guardian_a:4-1": "家長放棄以昂貴設備壓過別組的勝負目標。",
+        "R2:teacher:4-1": "教師對原本熱鬧展示能實現的期待降低。",
+        "R2:guardian_a:1-2": "家長這次先確認說明界線，沒有再衝動要求試機。",
+        "R2:guardian_a:4-1": "家長不再堅持用昂貴實機勝過其他組。",
+        "R3:teacher:4-1": "教師原想營造的較完整攤位展示無法實現，成果期待下降。",
+        "R3:guardian_a:1-2": "家長改依校方程序處理撤物，停止衝動試機行為。",
+        "R3:guardian_a:11-4": "家長明確撤回這次無償提供高規格實機參與展示的提議。",
+        "R4:teacher:4-1": "教師見有限圖片說明仍能完成教學目的，對完成展示的成就動機提高。",
+        "R4:guardian_a:1-2": "家長抑制當場再要求試機的衝動，接受只用現有圖片。",
+        "R4:guardian_a:11-4": "家長不再主張免費提供實機作本次展示必要資源。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B34 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "96e3ee657379b81003bd3cd45fe85ed4b8feb7dcd105acf25c6549d90ce90837",
+      "checkedAt": "2026-12-04T16:19:52.276Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3c30ccda3adb5f20b8bdb8cfc145aed19c9d7a2c132f2e1db54ecb53e8d2c1c5",
+        "beforeSha256": "5cce72f30b95452d280d3bb4e3b119fc7882024100821ad205ec9cd8c3236078",
+        "beforeEvidenceSha256": "04ae02a7f9bc894a02524316aba480eb340658ff63958ebf3c22ccd078f228e3",
+        "afterSha256": "96e3ee657379b81003bd3cd45fe85ed4b8feb7dcd105acf25c6549d90ce90837",
+        "evidenceStateSha256": "c1fb6ade5200455372f6b119351aab3a326de754a21a97177c9197ff27bcceba"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "96e3ee657379b81003bd3cd45fe85ed4b8feb7dcd105acf25c6549d90ce90837",
+    "seedAssignmentVersion": 1
+  }
+}

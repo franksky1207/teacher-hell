@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0886",
+  "seedId": "S1358",
+  "codes": [
+    "4-4",
+    "7-1",
+    "8-3",
+    "12-2"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0886.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ad10a4db1bf270953f35b8b81789d0c4643f702227c116974fc388e1f342ced6",
+      "checkedAt": "2026-11-27T15:03:31.132Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只說明本人願公開的整理用途，不談人事。",
+            "action": "導師已提供本人同意公開的有限整理說明，不揭私人或未定人事。",
+            "tradeoff": "他可能覺得沒內幕"
+          },
+          {
+            "id": 2,
+            "text": "原班務照常，今天不再加個人近況問答。",
+            "action": "導師已停止本人本次非必要私人問答，維持原師生聯繫。",
+            "tradeoff": "親近感少"
+          },
+          {
+            "id": 3,
+            "text": "用教師自編假消息練分辨看到與推測，不秀原匿名帖。",
+            "action": "導師已安排有限無識別虛構資訊練習，不公開原帳號。",
+            "tradeoff": "用課內彈性"
+          },
+          {
+            "id": 4,
+            "text": "請他自願把今後想轉述的消息先核來源，不替全班跑新聞。",
+            "action": "導師已提出有限自願資訊查核建議，不任命學生蒐集人事消息。",
+            "tradeoff": "少了搶先說的快感"
+          },
+          {
+            "id": 5,
+            "text": "只提供校方已有可公開的人事公告查閱位置。",
+            "action": "導師已提供既有公開資訊查閱方式，不推論未公告結果。",
+            "tradeoff": "沒有新答案"
+          },
+          {
+            "id": 6,
+            "text": "這次不請他再幫忙任何私文件整理，由我自己收。",
+            "action": "導師已停止本人非必要私物整理求助，接回自身資料保管，不聲稱原先已委派。",
+            "tradeoff": "自己多工"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我看他盯箱子也有點想笑，讓他若願意猜一個我同意公開的普通物件，答案由我自己揭；人事消息這箱不裝。",
+          "action": "導師已提出限本人可公開物件的有限自願猜物邀請，未取得參與、開箱或新私事權。",
+          "tradeoff": "可能又變傳話素材，自己得守住揭到哪"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1584188340
+        },
+        "selectedIds": [
+          3,
+          6,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 3,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "88236e9b9e6d6a720792ea789fe81e73642af657d619d37ed32fb01af041188d"
+      },
+      "consequenceDirections": {
+        "A": "可減誤見，不以不派事懲罰好奇。",
+        "B": "可學判斷，不將學生當笑點。",
+        "C": "可停追問，不阻正常工作或求助。",
+        "D": "教師提供一次本人可控的新猜物互動，不讓他翻箱或以玩笑代必要更正。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "83be111067b0b428ced5bd3d40dfba2f3a14b04051e2bb5b207ff45d864e5d59",
+      "checkedAt": "2026-12-01T15:42:28.796Z",
+      "resultCausality": {
+        "R1": "教師自行保管私文件，學生刪除未傳出的猜測訊息；未公開私人檔案或新增人事公告。",
+        "R2": "完成無識別虛構資訊辨認活動；學生自行更正箱子與離職的錯誤連結，未公開匿名帳號。",
+        "R3": "教師維持正常班務而未公開私人近況；學生發現匿名貼文缺乏具體來源，不再以紙箱當證據。",
+        "R4": "學生自願猜教師可公開物件，教師僅展示紙膠帶；學生更正紙箱並非人事證據，私文件未公開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-4": "教師不再急著靠公開私物證明自己並未離職，對形象認可的需求下降",
+        "R1:student_a:8-3": "學生明白箱子不足以支持匿名離職消息，對該謠言的相信下降",
+        "R1:student_a:12-2": "學生停止繼續盯教師私文件找人事蛛絲馬跡",
+        "R2:teacher:4-4": "教師選擇以通用辨認練習而非反覆證明個人去向回應，對形象認可需求減少",
+        "R2:student_a:8-3": "學生實際區分觀察與推測，對離職假消息的相信下降",
+        "R2:student_a:12-2": "學生不再把一般桌面整理當成需繼續監看的重大人事動態",
+        "R3:teacher:4-4": "教師面對學生仍質疑而想再解釋自己的專業形象，認可需求增加",
+        "R3:student_a:8-3": "學生自己發現匿名貼文無可查來源，對消息的信任下降",
+        "R3:student_a:12-2": "學生停止把一般收納動作當作持續監測教師去向的線索",
+        "R4:teacher:4-4": "教師以有限公開物件互動取代形象自證，對被認可的急迫下降",
+        "R4:student_a:8-3": "學生明言看見普通物件並非重大人事線索，對傳言的相信下降",
+        "R4:student_a:12-2": "學生停止以私物箱做後續人事猜測，關注程度減少"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8226b3bb98d87c78779d53467da5d52caaf9a81b9fa20f11a63cc8ab45adf7cf",
+      "checkedAt": "2026-12-04T16:19:55.053Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "151620dc83e3b9df97df55e50715a1b6873197979e1cd93012708309133b3831",
+        "beforeSha256": "932b7152681c9553a4aa632acb132ee95e80e26949bb730fc77ba72faa9096f1",
+        "beforeEvidenceSha256": "89d7f6dc95473b68cf6b4980d6a1576111f38285be20ed1f13f492cc9c631a0b",
+        "afterSha256": "8226b3bb98d87c78779d53467da5d52caaf9a81b9fa20f11a63cc8ab45adf7cf",
+        "evidenceStateSha256": "5f85176d08249581f3dbaabffdda02cea8240d58fc7b1fb7e14c17d5b0447772"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8226b3bb98d87c78779d53467da5d52caaf9a81b9fa20f11a63cc8ab45adf7cf",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0440",
+  "seedId": "S0620",
+  "codes": [
+    "2-2",
+    "3-3",
+    "7-1",
+    "8-1"
+  ],
+  "batch": "G0433-G0456",
+  "sourcePath": "content/events-v1/G/G0433-G0456/G0440.md",
+  "planningSourcePath": "content/events-v1/G/G0433-G0456/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "c4c1bc2aa1fe6821319eb9caadea025826e1da4eff81988ae4236c277510d5c4",
+      "checkedAt": "2026-11-27T06:31:02.111Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先讓孩子自己挑一篇，家長的表暫作備用。",
+            "action": "導師已先讓孩子自己挑一篇，家長的表暫作備用。",
+            "tradeoff": "保留起步意願，也可能打亂家庭已排的進度"
+          },
+          {
+            "id": 2,
+            "text": "只試其中一小段，試完再由孩子說是否能繼續。",
+            "action": "導師已只試其中一小段，試完再由孩子說是否能繼續。",
+            "tradeoff": "降低全套試錯成本，但無法立刻看出長期效果"
+          },
+          {
+            "id": 3,
+            "text": "說明學校不採整套家庭安排，仍依原課程教學。",
+            "action": "導師已說明學校不採整套家庭安排，仍依原課程教學。",
+            "tradeoff": "界線清楚，家長的準備不會全部用上"
+          },
+          {
+            "id": 4,
+            "text": "請家長先聽孩子不喜歡哪裡，不急著解釋文章很好。",
+            "action": "導師已請家長先聽孩子不喜歡哪裡，不急著解釋文章很好。",
+            "tradeoff": "可能找到可調處，也可能聽到只是不想讀"
+          },
+          {
+            "id": 5,
+            "text": "把陪讀改成孩子需要時再求助，先不逐格催填。",
+            "action": "導師已把陪讀改成孩子需要時再求助，先不逐格催填。",
+            "tradeoff": "減少盯進度，也可能讓家長更焦慮"
+          },
+          {
+            "id": 6,
+            "text": "提供學校現有的幾篇不同題材，讓家庭自行比較是否採用。",
+            "action": "導師已提供學校現有的幾篇不同題材，讓家庭自行比較是否採用。",
+            "tradeoff": "多一些選擇，也增加挑選時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想天天替人抓錯，這次只陪讀一段喜歡的，不做逐字訂正。",
+          "action": "導師已在可用工作時段提出一次自願、限定範圍的共讀，以內容交流而非額外逐字校訂為目的，不取代正式課內必要回饋。",
+          "tradeoff": "少了立即可見的糾錯成績，也得說明這不是整週承諾"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3040156424
+        },
+        "selectedIds": [
+          4,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 1,
+          "D": 3
+        },
+        "optionsDigest": "7ffb1f5f5a1ad5f61a21b2a5e697613d41dbbdcae8d4fc8719fd2cd61ca8f794"
+      },
+      "consequenceDirections": {
+        "A": "對話能分辨難度與題材，不能保證立即開始。",
+        "B": "學生可能開始談內容，家長則要接受沒有滿頁紅字的回饋",
+        "C": "孩子選的內容可能較短，家長須決定能否接受。",
+        "D": "家庭可自行協商閱讀，不把教師變成監工。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "9f7562aa7f0a52d1cc69269b93e01f3a6fabcb8ec321b5bcf7d11299c9e7f5f6",
+      "checkedAt": "2026-11-30T11:43:12.643Z",
+      "resultCausality": {
+        "R1": "家長已聽完孩子拒讀的原因並縮減原自行安排的逐字訂正；家庭閱讀計畫仍需自行協調。",
+        "R2": "已在合法時段完成一次自願限定範圍共讀；家長暫停該次逐字訂正，導師未承諾長期陪讀。",
+        "R3": "孩子已自行選讀校內可用短篇；家長調整自訂閱讀表前兩天安排，學校未採整套家庭排程。",
+        "R4": "導師已明確拒絕以家庭自訂整週表取代正式課程並說明既有要求；家庭內部閱讀安排仍待協商。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-2": "家長對縮減原排滿進度仍表達實際擔憂，焦慮略增",
+        "R1:guardian_a:3-3": "家長當場修改原表並降低逐字訂正安排，展現具體執行調整",
+        "R1:teacher:3-3": "導師實際引導家長先聽孩子說明並協助落實可調整的部分",
+        "R2:guardian_a:2-2": "家長親見孩子願意投入一段共讀，對眼前閱讀表現的焦慮稍緩",
+        "R2:guardian_a:8-1": "家長肯定導師用內容交流促成孩子願意參與的專業方式",
+        "R2:teacher:3-3": "導師在合法工作時段實際執行一次限定範圍的共讀安排",
+        "R3:guardian_a:3-3": "家長實際改動家庭閱讀表並讓孩子自選前兩天內容",
+        "R3:guardian_a:2-2": "家長認為不再每天強推第一篇稍能減少眼前衝突，焦慮略緩",
+        "R3:teacher:3-3": "導師促成孩子選材並釐清學校作業與家庭自訂表的執行界線",
+        "R4:guardian_a:2-2": "學校不採自訂進度使家長當場擔憂原家庭安排落空，焦慮略增",
+        "R4:guardian_a:3-3": "家長收起自訂表並決定另行與家人協商，實際停止將其交給學校逐日執行",
+        "R4:teacher:3-3": "導師完整說明並執行正式教學與家庭自訂進度的界線"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B19 24篇96R獨立語意核讀及29R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a3b18de32b9b1e7260fec48a434ac30614ec9b9ca5c52d31f2b07ce36224898d",
+      "checkedAt": "2026-12-04T23:05:14.365Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "5b2313c03492f4d60c63c0bc09ec3cc40f9dd2a3202a2d68aca4be0a2d3fbaea",
+        "beforeSha256": "cc827f34ca82ba25dd1f86f80c7401f4dae53ae18f65e8a9cf3af19aef10d490",
+        "beforeEvidenceSha256": "783eb48e48b89b106b5da563134b96470a50c072e3b296877b317966ea5be0b6",
+        "afterSha256": "a3b18de32b9b1e7260fec48a434ac30614ec9b9ca5c52d31f2b07ce36224898d",
+        "evidenceStateSha256": "67ec32561e10fc311adab4a73c203afaabd8a05dd80ffc798403e611e8d75d6d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a3b18de32b9b1e7260fec48a434ac30614ec9b9ca5c52d31f2b07ce36224898d",
+    "seedAssignmentVersion": 1
+  }
+}

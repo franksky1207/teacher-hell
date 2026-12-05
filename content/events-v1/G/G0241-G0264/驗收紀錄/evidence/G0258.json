@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0258",
+  "seedId": "S0379",
+  "codes": [
+    "3-2",
+    "5-1",
+    "6-2",
+    "10-4"
+  ],
+  "batch": "G0241-G0264",
+  "sourcePath": "content/events-v1/G/G0241-G0264/G0258.md",
+  "planningSourcePath": "content/events-v1/G/G0241-G0264/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "62965f339d167208196355ecaa71cb0128cbf64a7f3723b2d3e5ada75dc81b4b",
+      "checkedAt": "2026-11-27T04:57:56.086Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "明確撤掉尚未成立的教師名額，請本人向隊員更正",
+            "action": "導師已明確撤掉尚未成立的教師名額，請本人向隊員更正",
+            "tradeoff": "學生得承認自己先寫，隊伍可能少一人"
+          },
+          {
+            "id": 2,
+            "text": "請隊員自行重組，不由教師找學生補自己的位置",
+            "action": "導師已請隊員自行重組，不由教師找學生補自己的位置",
+            "tradeoff": "可能湊不齊，遊戲也可能取消"
+          },
+          {
+            "id": 3,
+            "text": "若雙方都願意，只在合法空檔聽他們口頭介紹一個環節，不登入遊戲",
+            "action": "導師已若雙方都願意，只在合法空檔聽他們口頭介紹一個環節，不登入遊戲",
+            "tradeoff": "少了實際同玩，也要守住時間"
+          },
+          {
+            "id": 4,
+            "text": "向學生說明笑和答應的差別，再一起擬一段清楚更正",
+            "action": "導師已向學生說明笑和答應的差別，再一起擬一段清楚更正",
+            "tradeoff": "你得多花時間，他也可能覺得很丟臉"
+          },
+          {
+            "id": 5,
+            "text": "問他最怕哪位隊員失望，必要時處理具體施壓，不替他控制朋友反應",
+            "action": "導師已問他最怕哪位隊員失望，必要時處理具體施壓，不替他控制朋友反應",
+            "tradeoff": "他可能不願談，教師也不能保證人人不生氣"
+          },
+          {
+            "id": 6,
+            "text": "讓學生和隊員自行決定是否保留原時段，你只確認與校務無關的界線",
+            "action": "導師已讓學生和隊員自行決定是否保留原時段，你只確認與校務無關的界線",
+            "tradeoff": "你不會掌握所有安排，也不背書遊戲內容"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也想玩，但只想和大人玩；拒絕這隊，另邀同事下班同樂",
+          "action": "導師已拒絕未成立的學生私人組隊，另向成人同事提出自願的下班遊戲邀約，不提供學生帳號或要求同事參加",
+          "tradeoff": "要自己安排私人時間與各自同意的費用，學生也可能覺得被冷落"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2112685406
+        },
+        "selectedIds": [
+          5,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 5,
+          "D": 6
+        },
+        "optionsDigest": "c4e18233645fbc04fc83e5b149afec3a4583fce8b34c98aeec526a454baf02b7"
+      },
+      "consequenceDirections": {
+        "A": "學生可能理解老師也有自己的玩伴，也可能失望；成人邀約未必成團，你不能因此再把原隊伍當候補。",
+        "B": "沒答應的事不會變成違約，但同伴仍可能失望。",
+        "C": "隊伍裡的壓力有機會被看見，卻不能把普通失望一律當成霸凌。",
+        "D": "他能自己處理課外約定，原先依賴教師加入的期待則得放下。"
+      },
+      "semanticReviewed": true,
+      "selectionRevisionHistory": [
+        {
+          "reason": "當批語意核讀發現原情緒候選仍落在普通候選行動範圍內；改成不同的私人邀約、成人試講或承辦自主持說明，重新確認行動與代價後依原工具真實重抽一次，保留原抽選及後果，不指定組合。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "明確撤掉尚未成立的教師名額，請本人向隊員更正",
+                "action": "導師已明確撤掉尚未成立的教師名額，請本人向隊員更正",
+                "tradeoff": "學生得承認自己先寫，隊伍可能少一人"
+              },
+              {
+                "id": 2,
+                "text": "請隊員自行重組，不由教師找學生補自己的位置",
+                "action": "導師已請隊員自行重組，不由教師找學生補自己的位置",
+                "tradeoff": "可能湊不齊，遊戲也可能取消"
+              },
+              {
+                "id": 3,
+                "text": "若雙方都願意，只在合法空檔聽他們口頭介紹一個環節，不登入遊戲",
+                "action": "導師已若雙方都願意，只在合法空檔聽他們口頭介紹一個環節，不登入遊戲",
+                "tradeoff": "少了實際同玩，也要守住時間"
+              },
+              {
+                "id": 4,
+                "text": "向學生說明笑和答應的差別，再一起擬一段清楚更正",
+                "action": "導師已向學生說明笑和答應的差別，再一起擬一段清楚更正",
+                "tradeoff": "你得多花時間，他也可能覺得很丟臉"
+              },
+              {
+                "id": 5,
+                "text": "問他最怕哪位隊員失望，必要時處理具體施壓，不替他控制朋友反應",
+                "action": "導師已問他最怕哪位隊員失望，必要時處理具體施壓，不替他控制朋友反應",
+                "tradeoff": "他可能不願談，教師也不能保證人人不生氣"
+              },
+              {
+                "id": 6,
+                "text": "讓學生和隊員自行決定是否保留原時段，你只確認與校務無關的界線",
+                "action": "導師已讓學生和隊員自行決定是否保留原時段，你只確認與校務無關的界線",
+                "tradeoff": "你不會掌握所有安排，也不背書遊戲內容"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "你其實想玩自己的單人遊戲，直接說今天下班已有私人安排，不把內容拿來和學生交換邀約",
+              "action": "導師已明確拒絕未成立的課外組隊並保留本人私人安排，不提供帳號、不承諾日後補玩，必要校務照常辦理",
+              "tradeoff": "學生可能覺得你寧可自己玩，也得接受你保留細節"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 640353929
+            },
+            "selectedIds": [
+              1,
+              3,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 3,
+              "B": 1,
+              "C": "emotional",
+              "D": 6
+            },
+            "optionsDigest": "3bd56af518be4c3794df279ad290c4a0acb1cc1b331c92a836f9837c42a28c0c"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生能分享興趣，不能再把聽介紹寫成加入下一場。",
+            "B": "沒答應的事不會變成違約，但同伴仍可能失望。",
+            "C": "教師的笑不再等於隨叫隨到，你則要面對學生沒有被陪玩的失望，而不是敷衍說下次。",
+            "D": "他能自己處理課外約定，原先依賴教師加入的期待則得放下。"
+          }
+        }
+      ],
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f3ad6a765270d4e65db95bb0d7d39b221430f7721babdcf46ca1ea6ee5242cba",
+      "checkedAt": "2026-11-30T02:08:31.741Z",
+      "resultCausality": {
+        "R1": "教師退出未成立學生私人隊伍，另提出成人自願邀約而未保證成團。",
+        "R2": "學生更正未經同意的組隊名單，原教師席位撤除且未成立承諾。",
+        "R3": "已釐清實際隊伍壓力並由學生自行更正，教師沒有管理私人遊戲群。",
+        "R4": "學生自行重議課外時段與隊伍人選，教師未加入或管理活動。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "導師依客觀未承諾事實正確處理組隊誤會",
+        "R1:student_a:5-1": "學生見導師拒絕卻清楚履行界線說明而增加信任",
+        "R1:student_a:10-4": "學生主動修正組隊名單並準備與隊員協調",
+        "R2:teacher:3-2": "導師依實際承諾事實釐清錯誤名單",
+        "R2:student_a:10-4": "學生主動向隊員說明並修正參與名冊",
+        "R2:student_a:5-1": "學生了解導師如實說明而不虛稱答應",
+        "R3:teacher:3-2": "導師依具體言行區分失望與威逼",
+        "R3:student_a:5-1": "學生因教師不任意替隊員定罪而增加信任",
+        "R3:student_a:10-4": "學生主動與隊員協調可否更換組隊者",
+        "R4:teacher:3-2": "導師依真實未參與情況維持私人隊伍界線",
+        "R4:student_a:10-4": "學生親自與隊員重新協調時段",
+        "R4:student_a:5-1": "學生因教師清楚告知不參與而減少對失約的疑慮"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B11獨立完整核讀一次、集中定向修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8630f35d642469a911fb6cff23f9abdea92fe8ac8437d8b6872275967a2e157c",
+      "checkedAt": "2026-12-04T23:05:13.268Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3b306b8779fbaaee76ecf76b76577b3e3c163d3d53e68514ac45f97751c9decc",
+        "beforeSha256": "b516f88b8193b5c0a1c2b08086532520ebb806ce03b22a862d766c4f6b8dcd03",
+        "beforeEvidenceSha256": "a0071e18c06dd44c142e5ed45b9f71cd9b6c22274ff8a734b6af6246e9aead3f",
+        "afterSha256": "8630f35d642469a911fb6cff23f9abdea92fe8ac8437d8b6872275967a2e157c",
+        "evidenceStateSha256": "23fb25d25fe00d94c4ec5254f25058dfa7d544b3ce87989564a19fdd6f737988"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8630f35d642469a911fb6cff23f9abdea92fe8ac8437d8b6872275967a2e157c",
+    "seedAssignmentVersion": 1
+  }
+}

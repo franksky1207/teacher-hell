@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0108",
+  "seedId": "S0174",
+  "codes": [
+    "4-2",
+    "6-3",
+    "7-2",
+    "9-2"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0108.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ad601cb5a73688b40c8ffa996f15148402ffc91dfa808e8d1617f16feaf81e54",
+      "checkedAt": "2026-11-27T03:34:18.790Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先問好或申請校內能短暫等候的時間。",
+            "action": "導師已申請或確認校內合規短等候時段。",
+            "tradeoff": "緩衝穩定但需照看資源。"
+          },
+          {
+            "id": 2,
+            "text": "幫兩人各自確認，還願不願意同行。",
+            "action": "導師已協助兩人各自確認同行是否自願。",
+            "tradeoff": "關係界線清楚但可能失落。"
+          },
+          {
+            "id": 3,
+            "text": "本人同意後，向家人轉達他想先安靜一下。",
+            "action": "導師已經本人同意向家人傳達需要短暫安靜。",
+            "tradeoff": "可能改善但有揭露顧慮。"
+          },
+          {
+            "id": 4,
+            "text": "教他不必靠朋友陪，也能在返家前準備一下的方法。",
+            "action": "導師已提供不依賴朋友的返家前準備方法。",
+            "tradeoff": "較自主但要練習。"
+          },
+          {
+            "id": 5,
+            "text": "邀他自願找校內老師個別談。",
+            "action": "導師已邀本人使用自願校內個別關懷。",
+            "tradeoff": "支持可持續但多接觸。"
+          },
+          {
+            "id": 6,
+            "text": "和他說清楚，你今天確實能談到幾點。",
+            "action": "導師已與本人訂明可履行的當次短談終點。",
+            "tradeoff": "可預期但不是全天陪伴。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "坦白自己今天也累，只能陪五分鐘，先一起確認之後能找誰幫忙。",
+          "action": "導師已坦白你今天也很累，只能陪五分鐘，先把下一個可求助窗口一起確認。",
+          "tradeoff": "不裝無限支持但可能讓他失望。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2735349240
+        },
+        "selectedIds": [
+          1,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 6,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "778d5ab1f8eef171df22e6cf22c78f81b9399e867ef6613dfe89364d2cffb921"
+      },
+      "consequenceDirections": {
+        "A": "家庭可協商；不保證接受。",
+        "B": "學生可能安心；到點需有安全去向。",
+        "C": "學生有接續路徑；教師須確實交接必要事項。",
+        "D": "學生可喘氣；不能無限延留。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.789Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "32045e17f131ff5510409aeb736ae0a4bfdd43747672373cda89a2284d6f7683",
+      "checkedAt": "2026-11-29T11:04:55.331Z",
+      "resultCausality": {
+        "R1": "經學生同意向家人傳達短暫安靜需求，學生自行補充並照原核准方式返家。",
+        "R2": "學生自願停止反覆傳訊並按約結束短談，依核准方式返家。",
+        "R3": "導師在承諾的五分鐘內完成陪伴並提供合規求助窗口，學生按規定等車。",
+        "R4": "學生自行利用正式可用的短等候位置並按時離開，未改核准離校方式。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-3": "學生親自向家人補充所需安靜安排，展現實際主動表達。",
+        "R3:student_a:9-2": "學生接受導師具體限時安排並按約改用其他求助方式，對可行安排配合增加。",
+        "R4:student_a:9-2": "學生按校內核准等候安排自主使用並準時離開，對具體時間規則的配合增加。",
+        "R2:student_a:9-2": "學生主動將手機翻面、暫停追加訊息，並依與導師約好的終點結束談話及離校，當次對限時安排的配合增加。",
+        "R1:teacher:4-2": "先取得學生同意並避免不實歸因，在保護學生界線與安全感的前提下協助與家人溝通。",
+        "R1:student_a:4-2": "在老師支持下能安心向家人表達放學後需要短暫安靜的需求，並照原交通安排安全返家。",
+        "R2:teacher:4-2": "在合法等候時間內提供穩定陪伴並依約結束，確認學生照核准方式離校，兼顧心理與離校安全。",
+        "R2:student_a:4-2": "經老師安撫後把手機翻面停止焦慮傳訊，在明確時間界線內獲得安心感並按約返家。",
+        "R3:teacher:4-2": "在承諾陪伴五分鐘的同時與學生確認下一個合法求助窗口與時間，保障學生後續求助與等車安全。",
+        "R3:student_a:4-2": "獲得明確的合規求助窗口，知道老師休息不代表自己被丟下，安全感提升並按規定等車。",
+        "R4:teacher:4-2": "確認校內允許的短等候時段與位置並提醒最晚離校規範，保障學生放學前處境安全。",
+        "R4:student_a:4-2": "得知有校內合法短等候位置可用、不必站在校門口心煩，安心翻書並依原核准流程按時離校。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "244b73b7df351371f675df48bff62fa25479813498dd3b41246dd5658ff32ba5",
+      "checkedAt": "2026-12-04T23:05:12.873Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4acd583c207913099bcf570d7b44d0d8b4bca4510f308078aefad2662ec8a180",
+        "beforeSha256": "9e991cffc08b9e17150deaaa07ac2a884ea0c387cb72f523c5357912baa2ad90",
+        "beforeEvidenceSha256": "6ed700918d0db7d459de9fd6c2064832f2467112ce1f909e090b458d1210691e",
+        "afterSha256": "244b73b7df351371f675df48bff62fa25479813498dd3b41246dd5658ff32ba5",
+        "evidenceStateSha256": "66099e396154cee80afeb241c04ef8bc96aff59713cea9408e8d55e5e7bbe131"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "244b73b7df351371f675df48bff62fa25479813498dd3b41246dd5658ff32ba5",
+    "seedAssignmentVersion": 1
+  }
+}

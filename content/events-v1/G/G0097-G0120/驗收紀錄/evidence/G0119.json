@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0119",
+  "seedId": "S0191",
+  "codes": [
+    "3-2",
+    "4-1",
+    "8-3",
+    "9-3"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0119.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "055f4f7596b2eed560ccd5fd540aea8b325ea929160a5f07a305467c6cef612d",
+      "checkedAt": "2026-11-27T03:34:18.804Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只改確認會卡的位置，不叫整隊重走。",
+            "action": "導師已只調整已確認卡住的位置，不重走全隊。",
+            "tradeoff": "改善聚焦但效果有限。"
+          },
+          {
+            "id": 2,
+            "text": "另找不占用餐的班務時間，讓願意的人試。",
+            "action": "導師已把自願試行放到不占用餐的合法班務時段。",
+            "tradeoff": "保留點子但要另約。"
+          },
+          {
+            "id": 3,
+            "text": "請他畫出哪裡卡住，交給你看。",
+            "action": "導師已讓本人畫出現行瓶頸交你判讀。",
+            "tradeoff": "可看想法但增加紙上工作。"
+          },
+          {
+            "id": 4,
+            "text": "今天先照原流程吃飯，新的試法全停。",
+            "action": "導師已依原流程完成午餐，今天停止所有新試法。",
+            "tradeoff": "秩序穩定但熱情受挫。"
+          },
+          {
+            "id": 5,
+            "text": "請負責供餐、服務的成人評估動線。",
+            "action": "導師已請相關服務成人依權責評估動線。",
+            "tradeoff": "專業較穩但需等待。"
+          },
+          {
+            "id": 6,
+            "text": "餐後讓願意的人回饋最卡的一處。",
+            "action": "導師已讓全班只在餐後自願回饋最卡的一處。",
+            "tradeoff": "資訊真實但回應可能少。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "先把自己的餐盤端回去，陪被叫回的人正常吃完，不急著誇點子。",
+          "action": "導師已把自己的餐盤先端回原位，陪被叫回的人按正常流程吃完，不急著表揚創意。",
+          "tradeoff": "先顧用餐但發起者可能失落。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2030842470
+        },
+        "selectedIds": [
+          3,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 3,
+          "D": 6
+        },
+        "optionsDigest": "6e7127194c5bf059ab941e8e447a408fe42f36d868d03da056d4dd7eda83a7b7"
+      },
+      "consequenceDirections": {
+        "A": "同學可吃飯；學生仍有參與。",
+        "B": "同學看到界線；點子可另找時機談。",
+        "C": "學生可能修案；不再叫同學配合。",
+        "D": "不以整齊表演作成果；教師需整理。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.804Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "7a4fc253834d974dbec04e42b98772d09e23cb320f6fba7c0f6f41d9582d0881",
+      "checkedAt": "2026-12-04T23:26:08.188Z",
+      "resultCausality": {
+        "R1": "已確認的壅塞點獲局部調整，學生主動確認動線，其餘想法待餐後討論。",
+        "R2": "正常用餐獲恢復，學生自主收起圖紙並停止強制重排。",
+        "R3": "學生繪製含缺點的動線草圖並交導師評估，未重新指揮用餐學生。",
+        "R4": "餐後自願回饋顯示不同瓶頸，發起學生記錄意見並提出有限試行方向。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G007",
+          "values": [
+            -2,
+            -1,
+            2,
+            -1
+          ],
+          "key": "-2,-1,2,-1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "午餐班務學生不再強迫全班重排，改為實際協助核對局部動線。",
+        "R2:student_a:9-3": "學生主動停止影響全班用餐的班務試行，將討論延後到適當時段。",
+        "R3:student_a:3-2": "發起者自行發現改排方案的限制並修正圖面，判斷較周全。",
+        "R4:student_a:9-3": "學生主動依全班實際回饋修正班務提案，不再強制所有人跟著重排。",
+        "R1:student_a:3-2": "學生看見大家能坐下吃飯後收起整張圖，學會只對查證過的轉角與最後一桌瓶頸動手。",
+        "R1:teacher:3-2": "導師僅針對經確認會壅塞的轉角局部調整，未要求全隊重走。",
+        "R1:teacher:9-3": "導師妥善管理午餐班務動線，並引導學生記下具體位置待後續討論。",
+        "R2:student_a:3-2": "學生聽見同學抱怨飯快冷了，判斷不宜在用餐時試驗而主動收起擋路圖紙。",
+        "R2:teacher:3-2": "導師先恢復正常用餐並將動線點子延至餐後再看，優先保障學生吃飯時間。",
+        "R2:teacher:9-3": "導師即時介入午餐秩序管理，把餐盤端回正常位置並陪伴被叫回的學生用餐。",
+        "R3:student_a:9-3": "學生依引導註記動線缺點並留下草圖供班務評估，停止於用餐途中指揮同學。",
+        "R3:teacher:3-2": "導師請學生把方案缺點也註記出來，並要求依正式班務與實際條件評估後再試。",
+        "R3:teacher:9-3": "導師在用餐途中制止無授權走位指揮，引導學生透過正式班務管道提出動線草圖。",
+        "R4:student_a:3-2": "學生聽取各桌不同意見並記錄在圖紙背面，提出下次僅試行不妨礙用餐的一小段。",
+        "R4:teacher:3-2": "導師等大家吃完才蒐集具體卡點意見，避免全班為單一構想犧牲用餐時間。",
+        "R4:teacher:9-3": "導師主持餐後自願回饋，促成班務動線問題的多方意見交流。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "7a4fc253834d974dbec04e42b98772d09e23cb320f6fba7c0f6f41d9582d0881",
+      "checkedAt": "2026-12-04T23:26:08.190Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d2cba7ee6627c1707fc3af77029cae79731a36f569674b5f0e1da5275f8296ab",
+        "beforeSha256": "60cb601ef720b10c06bccdd72677aef47463c0ff83a6712ad1f6c672b03267fb",
+        "beforeEvidenceSha256": "4209d459ac8b8ee92da5d2efa180221142fd3d2e187f7bc24ae1f394517acd77",
+        "afterSha256": "93e96172bf46e0c6948bc391820c994fa2d1f78595d85b9f1459adf50e3e9cd2",
+        "evidenceStateSha256": "64aa03fa9b87a77842bde89fa499d4317206e3df70e4579f21ba4154525983a7"
+      },
+      "lastDialoguePolish": {
+        "plan": "a15a352f755b46b74ed9aebb52ec7f963c5617a96680d7bd4225c32af5fce1fa",
+        "beforeSource": "93e96172bf46e0c6948bc391820c994fa2d1f78595d85b9f1459adf50e3e9cd2",
+        "beforeEvidence": "ea4048ee3c23f497c132050735e6891ea124e4d0ea121373b73ed77620cbd78d",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "點子未定、用餐者不作試驗，仍只是餐後可再看；不給實作許可。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "7a4fc253834d974dbec04e42b98772d09e23cb320f6fba7c0f6f41d9582d0881",
+    "seedAssignmentVersion": 1
+  }
+}

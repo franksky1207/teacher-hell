@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0454",
+  "seedId": "S0647",
+  "codes": [
+    "1-2",
+    "2-4",
+    "3-1",
+    "6-3"
+  ],
+  "batch": "G0433-G0456",
+  "sourcePath": "content/events-v1/G/G0433-G0456/G0454.md",
+  "planningSourcePath": "content/events-v1/G/G0433-G0456/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3583182b8cf0803f16c5829920acf0bb78d1419cd091f0ee036d124476d3c364",
+      "checkedAt": "2026-11-27T06:31:02.124Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "今天先停止在走廊模仿通知口吻，回到正常課間。",
+            "action": "導師已今天先停止在走廊模仿通知口吻，回到正常課間。",
+            "tradeoff": "減少混淆，也讓興致當場中斷"
+          },
+          {
+            "id": 2,
+            "text": "讓他在不干擾他人的合適場合，先講明是模仿再試。",
+            "action": "導師已讓他在不干擾他人的合適場合，先講明是模仿再試。",
+            "tradeoff": "可留表演趣味，也得接受場合與音量限制"
+          },
+          {
+            "id": 3,
+            "text": "請他向剛才實際被誤導的人簡短說明，不擴大成全校廣播。",
+            "action": "導師已請他向剛才實際被誤導的人簡短說明，不擴大成全校廣播。",
+            "tradeoff": "本人承擔影響，也會有點丟臉"
+          },
+          {
+            "id": 4,
+            "text": "和他約定只模仿普通招呼，不借用集合與緊急口令。",
+            "action": "導師已和他約定只模仿普通招呼，不借用集合與緊急口令。",
+            "tradeoff": "保留一部分笑點，卻少了最像教師的效果"
+          },
+          {
+            "id": 5,
+            "text": "請他把這次誤會寫成自己的短段子，日後有適合且自願的機會再演。",
+            "action": "導師已請他把這次誤會寫成自己的短段子，日後有適合且自願的機會再演。",
+            "tradeoff": "把即興轉成創作，也增加準備工夫"
+          },
+          {
+            "id": 6,
+            "text": "和受影響的老師確認往後正式通知怎麼辨認，再向班上說明。",
+            "action": "導師已和受影響的老師確認往後正式通知怎麼辨認，再向班上說明。",
+            "tradeoff": "降低再混淆，也多一段成人協調"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想知道到底像在哪，私下請他教我那句，不再叫別人配合。",
+          "action": "導師已在適當不擾人的私人可用時間，自願詢問學生是否願說明模仿特徵，不錄音、不以師生權力要求演出、不再發假指令。",
+          "tradeoff": "可能被指出自己的怪腔，也得接受他不想教"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3932559974
+        },
+        "selectedIds": [
+          1,
+          6,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 3,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "9b393c9581de5e1760a67f5372e9838f1a6b1bc4bd6670ebc1014b934860dd20"
+      },
+      "consequenceDirections": {
+        "A": "正式訊息來源較清楚，但不能全靠辨聲音。",
+        "B": "更正能到達原範圍，不讓模仿又變成宣傳。",
+        "C": "學生可能不服，但不用再有別人跟著假通知移動。",
+        "D": "教師能把尷尬換成自嘲，仍不能再用模仿指揮現場"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "098e543cb3f4771f16a94c8524c71821d093791d9e677a33def9058b36630127",
+      "checkedAt": "2026-11-30T11:43:12.664Z",
+      "resultCausality": {
+        "R1": "已與受影響老師確認正式通知辨識方式並向班上說明；模仿學生向實際被誤導者更正。",
+        "R2": "學生已向實際被誤導者說明並道歉，原安排已恢復；部分同學仍不滿，未擴大廣播。",
+        "R3": "當日走廊模仿正式指令的活動已停止，相關學生回到正常課間；正式安排已確認恢復。",
+        "R4": "導師已私下了解模仿特徵並釐清誤認成指令的原因，未錄音或再次發出假通知；正式通知仍用既有管道。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-1": "學生實際向被誤導同學清楚說明先前是模仿而非通知",
+        "R1:student_a:1-2": "學生停止再次衝動模仿正式指令的想法",
+        "R1:teacher:3-1": "導師核對並清楚說明正式通知的辨識方式",
+        "R1:teacher:6-3": "導師主動找受影響老師協調並向班上聯繫說明",
+        "R2:student_a:3-1": "學生當面向實際受影響者解釋模仿與正式通知的差別",
+        "R2:student_a:1-2": "學生停止當場起鬨模仿，克制衝動轉為道歉",
+        "R2:teacher:3-1": "導師協助學生限定對象並清楚完成更正說明",
+        "R2:teacher:6-3": "導師主動安排並陪同對實際被誤導者的必要聯繫",
+        "R3:student_a:1-2": "學生抑制再次即興喊集合的衝動，實際停止模仿",
+        "R3:student_a:6-3": "學生主動將被自己邀來的同學帶回正常課間活動",
+        "R3:teacher:1-2": "導師沒有以衝動提高聲量壓制，維持原有停止指令的處置",
+        "R3:teacher:3-1": "導師清楚說明走廊不得再冒用正式通知口吻，並確認安排恢復",
+        "R4:student_a:3-1": "學生實際說明聲調如何造成誤會，提供清楚溝通資訊",
+        "R4:student_a:2-4": "學生在不必再次公開表演的私下交流中因模仿技巧被理解而感到愉快",
+        "R4:teacher:3-1": "導師理解模仿特徵並回頭檢視正式通知應如何清楚發出",
+        "R4:teacher:2-4": "導師在不傷害他人的私下交流中對語氣模仿感到真實有趣"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B19 24篇96R獨立語意核讀及29R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a377c1ed7c140daaf6946bc29c940122527f2ba85169003610b87105873a4ff8",
+      "checkedAt": "2026-12-04T16:19:39.266Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "03a09b640a9193acfc87e4be4e279295ec0c04ecfc72c7143bca88d59b470c5d",
+        "beforeSha256": "9a186d6d96e871448aaad02d695c05d8c20e90172ea97db8f9c3c3c2b9ca2a31",
+        "beforeEvidenceSha256": "2ff012b5af3f6f6b68866f5e88d4c160d47f1f539cd19273d597397328e78e2d",
+        "afterSha256": "a377c1ed7c140daaf6946bc29c940122527f2ba85169003610b87105873a4ff8",
+        "evidenceStateSha256": "23e2f272ad2e6b973e8f0546822255b2f251215f11840aa5721284a0783109e2"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a377c1ed7c140daaf6946bc29c940122527f2ba85169003610b87105873a4ff8",
+    "seedAssignmentVersion": 1
+  }
+}

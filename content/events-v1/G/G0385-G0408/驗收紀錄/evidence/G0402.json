@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0402",
+  "seedId": "S0573",
+  "codes": [
+    "1-3",
+    "3-2",
+    "7-2",
+    "11-3"
+  ],
+  "batch": "G0385-G0408",
+  "sourcePath": "content/events-v1/G/G0385-G0408/G0402.md",
+  "planningSourcePath": "content/events-v1/G/G0385-G0408/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "215e62e1c4ebf970fa82cf65c8ac44dfbde1a83cd7a2a875fcd55450586cdad0",
+      "checkedAt": "2026-11-27T06:15:38.953Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先問學生願不願意接受這位家長陪到門口，不分享他的私事。",
+            "action": "導師已先問學生願不願意接受這位家長陪到門口，不分享他的私事。",
+            "tradeoff": "尊重當事人，也可能得到拒絕"
+          },
+          {
+            "id": 2,
+            "text": "請學校可接手的熟悉成人過來，讓這位家長照原定安排離開。",
+            "action": "導師已請學校可接手的熟悉成人過來，讓這位家長照原定安排離開。",
+            "tradeoff": "不占用家庭時間，但得確認有人真的能接上"
+          },
+          {
+            "id": 3,
+            "text": "讓學生先用紙寫想找誰，不急著踏進辦公室。",
+            "action": "導師已讓學生先用紙寫想找誰，不急著踏進辦公室。",
+            "tradeoff": "保留表達方式，事情暫時不會完整說清楚"
+          },
+          {
+            "id": 4,
+            "text": "問學生想在附近安靜處先說第一句，還是約好時間再來。",
+            "action": "導師已問學生想在附近安靜處先說第一句，還是約好時間再來。",
+            "tradeoff": "給他較小的起步，但不能把急事延後"
+          },
+          {
+            "id": 5,
+            "text": "陪學生走到辦公室外，請家長只等自己的孩子辦完原來的事。",
+            "action": "導師已陪學生走到辦公室外，請家長只等自己的孩子辦完原來的事。",
+            "tradeoff": "界線清楚，但我要親自挪出時間"
+          },
+          {
+            "id": 6,
+            "text": "先把學生要找的老師請到門外打招呼，不要求立刻進去談。",
+            "action": "導師已先把學生要找的老師請到門外打招呼，不要求立刻進去談。",
+            "tradeoff": "降低進門壓力，也會打斷對方原有工作"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再讓一件事拖成全家晚歸，把她孩子不急的自習問題改約電話，讓他們先走。",
+          "action": "導師已與家長及其孩子確認原詢問無立即性、同意改約工作時段回電，必要學生安全及校內接手仍依共同前提完成，不以讓家長離開代替處理。",
+          "tradeoff": "我要另排回電時間，也可能讓家長白跑的感受加重"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2861948279
+        },
+        "selectedIds": [
+          5,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 4,
+          "C": 6,
+          "D": "emotional"
+        },
+        "optionsDigest": "5f4b8b7276b02e851c7f068351940bbd639036ed81a729c222ce83aa3657a17d"
+      },
+      "consequenceDirections": {
+        "A": "家長不必承擔陌生學生的後續，學生則直接接上校內協助。",
+        "B": "他可在兩種方式中選擇，教師須按實際需求銜接。",
+        "C": "短暫碰面可能促成後續，也可能只是先認得彼此。",
+        "D": "家長能趕回家庭安排，導師之後須確實補上原本的詢問"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "24adf621c3afdce254cc8c5053031fb1d1ad8ed26452bc184a04fed3fcd3181d",
+      "checkedAt": "2026-11-30T09:39:58.670Z",
+      "resultCausality": {
+        "R1": "導師已完成校內接手與家長分流，家長按時回家照顧家人，另一名學生保留選擇。",
+        "R2": "學生自選下次合適時間，校內成人已接續，家長按原家務安排離開。",
+        "R3": "相關任課成人已與學生打招呼並留下正常聯繫方式，家長照原安排離開。",
+        "R4": "家長與本人孩子已自願改約非急迫事項，校內另一學生由合格成人接手。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:1-3": "家長理解另一名學生需要可選擇的安全距離，同理增加",
+        "R1:teacher:1-3": "導師考慮家長晚間照顧與學生私密需求，同理提升",
+        "R2:guardian_a:1-3": "家長理解他人有保密選擇，不再急於替孩子帶路，同理提升",
+        "R2:teacher:1-3": "導師尊重另一名學生尚未願意開口的心情，同理增加",
+        "R2:teacher:3-2": "導師核對真正需要的是可聯繫接手者，而非讓家長一直等，判斷能力提升",
+        "R3:guardian_a:1-3": "家長接受保留學生自主與私密範圍的方式，同理提高",
+        "R3:teacher:1-3": "導師體諒家長照護時限與學生猶豫，同理提升",
+        "R4:guardian_a:1-3": "家長仍關心另一學生是否有合適成人，體諒增加",
+        "R4:teacher:1-3": "導師同時尊重家長家庭時間與另一學生需要，同理增加",
+        "R1:guardian_a:11-3": "家長已明確停止替非自己孩子額外陪留，向導師提供的臨時人力協助範圍縮回原本自家需求",
+        "R2:guardian_a:11-3": "家長確認不繼續陪另一名學生談話，原先主動提出的臨時人力協助程度下降",
+        "R3:guardian_a:11-3": "已由適任教師正式接手另一名學生，家長不再另外投入陪同其他學生的人力",
+        "R4:guardian_a:11-3": "家長依自己孩子原約離校，未繼續擔任另一名學生的陪伴人力，對導師額外人力投入下降"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B17一次完整獨立語意驗收及30R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a33d632ecaa65f9384e657350a1e4e4f2178321dc6302c8d19244837668e7ab4",
+      "checkedAt": "2026-12-04T16:19:37.776Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "552ff0b2b8b21f553c36b0d9c462dd9ac26d7a02b28715f75bf77153f932280b",
+        "beforeSha256": "4490a2dcb2ba1258eefb503c9589360b65bdea05e5d8919346a55367040e3849",
+        "beforeEvidenceSha256": "9a190dc4885e7c4036aa76e70796bf2c681738555cd6b2a7a94f85da8898593e",
+        "afterSha256": "a33d632ecaa65f9384e657350a1e4e4f2178321dc6302c8d19244837668e7ab4",
+        "evidenceStateSha256": "7ed5cb11f88840cec51da64c4f9aa50a32e078b6318642241b557f1c41b1eb47"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a33d632ecaa65f9384e657350a1e4e4f2178321dc6302c8d19244837668e7ab4",
+    "seedAssignmentVersion": 1
+  }
+}

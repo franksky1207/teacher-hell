@@ -23,7 +23,10 @@ test('every catalog story survives export, picker, versioned loading and every P
    const preview=await loadStoryPreview(base,item);
    assert.equal(preview.detail.sourceCommit,'playback-test');
    assert.equal(preview.detail.options.length,4);
-   assert.equal(preview.resultPages.length,8);
+   const isG=item.type==='G';
+   assert.equal(preview.resultPages.length,isG?4:8);
+   if(isG)assert.equal(preview.detail.matrix,null);
+   else assert.equal(Object.values(preview.detail.matrix).flat().length,32);
    assert.ok(preview.pages.length);
    const state={page:0,selected:null,showingResult:false,resultPage:0};
    for(let page=0;page<preview.pages.length;page++){

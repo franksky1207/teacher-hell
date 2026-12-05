@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1086",
+  "seedId": "S1674",
+  "codes": [
+    "2-2",
+    "5-1",
+    "9-3",
+    "12-1"
+  ],
+  "batch": "G1081-G1104",
+  "sourcePath": "content/events-v1/G/G1081-G1104/G1086.md",
+  "planningSourcePath": "content/events-v1/G/G1081-G1104/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "9279ed649acec80a5c15b8515d24d4cb2b0382be4cd5fc8a7460cc3269a78388",
+      "checkedAt": "2026-11-27T17:18:02.247Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "問他要不要暫停額外追排名，只留點名職務。",
+            "action": "提出減去非必要排名追蹤的職務調整，尊重本人且依班務規則辦理。",
+            "tradeoff": "少了排名提醒，需重新分清工作。"
+          },
+          {
+            "id": 2,
+            "text": "班會另談一次怎麼看排名，不點名遲到的人。",
+            "action": "安排一般自願班級評比感受討論，不公開個別紀錄。",
+            "tradeoff": "占班會，可能沒人想談。"
+          },
+          {
+            "id": 3,
+            "text": "向學務詢問是否有不公開班級名次的評比改進管道。",
+            "action": "查詢既有評比建議入口，未提出結果變更或獲准。",
+            "tradeoff": "花聯絡時間，未必有回應。"
+          },
+          {
+            "id": 4,
+            "text": "邀願意的同學分享早晨容易卡在哪一段。",
+            "action": "徵詢自願一般時間安排經驗，不調查個別家庭或要求證明。",
+            "tradeoff": "可能變成抱怨，需整理。"
+          },
+          {
+            "id": 5,
+            "text": "我自費買一個班級可用的普通時鐘，時間一起看。",
+            "action": "在校規允許下以本人預算添置普通時鐘，不蒐集行蹤或替代正式校時。",
+            "tradeoff": "花錢，未必減少遲到。"
+          },
+          {
+            "id": 6,
+            "text": "和他約一段不談名次的職務檢視，看看還願不願意做。",
+            "action": "提出幹部自願職務感受會談，未擅自撤換。",
+            "tradeoff": "占課間，他可能覺得被懷疑。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也煩那種全班像成績單的感覺，願意在教師會議提一次，別再把名次念成誰有沒有盡責。",
+          "action": "額外提出公開評比呈現方式的教師意見，不揭學生身分、不保證取消排名。",
+          "tradeoff": "準備發言，可能被認為護短。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3674612411
+        },
+        "selectedIds": [
+          4,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 2,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "9272d729919f62f982c095e0acde95002c774debded19f52b0a04bbdf3153b6b"
+      },
+      "consequenceDirections": {
+        "A": "他可仍想追蹤，調整不影響真實出缺勤。",
+        "B": "學生可不同意，不能以討論迫遲到者道歉。",
+        "C": "可能找出可行建議或無共識，不將分享換出缺勤優惠。",
+        "D": "主管可能不採用，教師不能承諾班級扣分消失。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "4ce47fa2a70d8544f76f2624698cefd3346b8723fd4606bc9eee039224af1790",
+      "checkedAt": "2026-12-04T23:42:22.278Z",
+      "resultCausality": {
+        "R1": "股長同意暫停非必要排名追蹤一週，依法照實點名及回報不變；本人仍焦慮，未隱匿個別遲到。",
+        "R2": "班會完成不記名評比感受討論，未公開遲到者或變更正式紀錄與排名；股長仍保留焦慮。",
+        "R3": "自願蒐集不具名的普通早晨安排困難並形成兩個一般分享主題，無新增個別行蹤資料或更改出缺勤送辦。",
+        "R4": "教師在教師會議提出不公開個案的排名播報改善意見，尚無制度變更；股長按原規交出真實點名紀錄。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R4": [
+          -2,
+          -1,
+          -1,
+          2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "減去額外盯排名工作後，對一人承擔全班名次的壓力稍減。",
+        "R1:student_a:9-3": "照實完成點名職務並區分必要與額外責任。",
+        "R1:student_a:12-1": "不再要求草稿緩報程序，願照原規辦理。",
+        "R1:teacher:9-3": "完成幹部額外工作分界的班務協調，仍維持真實出缺勤程序。",
+        "R2:student_a:2-2": "聽到同學也不認為扣分全由幹部承擔，焦慮稍緩。",
+        "R2:student_a:5-1": "導師沒有拿他做班會案例，並維持公平出缺勤，信任略升。",
+        "R2:student_a:12-1": "理解班級名次表達可以另談，不再主張以延報更改正式制度。",
+        "R2:teacher:9-3": "實際主持一般班會討論並守住不公開個資的界線，完成班務管理。",
+        "R3:student_a:2-2": "從只怕扣分轉而理解部分日常困難，對個人責任的焦慮略減。",
+        "R3:student_a:9-3": "依提醒改記一般主題，不將自願談話混入正式點名名單。",
+        "R3:student_a:12-1": "從要求改報送程序，轉為採納不改制度的分享方式。",
+        "R3:teacher:9-3": "主持不蒐隱私的自願意見整理，避免把班級討論變成新的違規紀錄。",
+        "R4:student_a:2-2": "知道導師確實提出播報壓力，稍減無人願意理會的焦慮。",
+        "R4:student_a:5-1": "導師守住必要送辦又主動代班級反映一般問題，增加信任。",
+        "R4:student_a:12-1": "即使制度尚未改，仍照實交件而不再要求草稿消除遲到。",
+        "R4:teacher:9-3": "在合法教師會議提出一般班級管理意見，沒有越權承諾更改評比。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "4ce47fa2a70d8544f76f2624698cefd3346b8723fd4606bc9eee039224af1790",
+      "checkedAt": "2026-12-04T23:42:22.280Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "cf1ba856f83e79ca73cb5d1241bf158c103c67f5fdf408ddf381d68fb8634888",
+        "beforeSha256": "ddf65b8ebfe629ae6035e5f581b6335ef9aefad0482ae0f6d19b942aaa8a8ec0",
+        "beforeEvidenceSha256": "c81764c819af680abfd62d9ae582a8a1684069204e9ac03b2e37d7654db290e6",
+        "afterSha256": "c7c1126c1e1179f3f32f3f766650aa35aaf94a6e00defde5df2b3698def19923",
+        "evidenceStateSha256": "2f5564004a3ab8db7a2fc2dc14a412c88a6d8faa27270e17f3df6173789aa545"
+      },
+      "lastDialoguePolish": {
+        "plan": "8f7bc7f4c475a8dad7ada956db071e6b63dbb31997d8c0f78c4f481201b51207",
+        "beforeSource": "c7c1126c1e1179f3f32f3f766650aa35aaf94a6e00defde5df2b3698def19923",
+        "beforeEvidence": "1b2562300b6454ab45dc2e044e6fe5628e4a9a7c84752cec2d63e8f6d57cb75b",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "回扣股長本來想記名的動作，保留改善方法並不修改規定。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "4ce47fa2a70d8544f76f2624698cefd3346b8723fd4606bc9eee039224af1790",
+    "seedAssignmentVersion": 1
+  }
+}

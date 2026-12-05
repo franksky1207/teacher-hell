@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0894",
+  "seedId": "S1373",
+  "codes": [
+    "3-4",
+    "5-2",
+    "9-3",
+    "12-2"
+  ],
+  "batch": "G0889-G0912",
+  "sourcePath": "content/events-v1/G/G0889-G0912/G0894.md",
+  "planningSourcePath": "content/events-v1/G/G0889-G0912/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "2b6929d34303eb08b152cffa889102aafcec0975e0fb38688768a18d610b7104",
+      "checkedAt": "2026-11-27T15:12:48.825Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "這次不試私人工具，維持原正式記錄。",
+            "action": "導師已婉拒本人非必要私人工具試用，維持原合法紀錄。",
+            "tradeoff": "他的心力沒用上"
+          },
+          {
+            "id": 2,
+            "text": "用教師自編假資料作一次離線測試，不含真名。",
+            "action": "導師已在原允許設備範圍安排有限無識別離線測試，不輸入真資料或核准上線。",
+            "tradeoff": "只知道部分功能"
+          },
+          {
+            "id": 3,
+            "text": "把功能提案送原資訊權責評估，不先安裝使用。",
+            "action": "導師已提出有限正式功能評估需求，未獲准或取得服務。",
+            "tradeoff": "可能等很久"
+          },
+          {
+            "id": 4,
+            "text": "請他自願只畫步驟給我，不交原檔也不負責維護。",
+            "action": "導師已提出有限自願流程說明邀請，未取得檔案或新增班務。",
+            "tradeoff": "看不到自動跑"
+          },
+          {
+            "id": 5,
+            "text": "向校方查現有核准工具是否已有相同功能。",
+            "action": "導師已查詢既有正式工具資訊，不取得新系統或匯入資料。",
+            "tradeoff": "可能沒有"
+          },
+          {
+            "id": 6,
+            "text": "只調整我自己重抄的非必要紙面統計，不改原正式紀錄。",
+            "action": "導師已在本人權限停止非必要重複抄記，維持正式資料原流程。",
+            "tradeoff": "還是手動"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我有點不想再裝成什麼都會，問他願不願只用假表教我看一個公式；學的是我，不讓他以後替我修整套。",
+          "action": "導師已提出限假資料的有限自願公式教學邀請，未取得參與、檔案或正式使用許可。",
+          "tradeoff": "老師可能一直問笨問題，也占他的自願時間"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4040989284
+        },
+        "selectedIds": [
+          4,
+          5,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 4,
+          "D": 5
+        },
+        "optionsDigest": "df6bfc9f8a19965d15c13c3c081ead943c39e8863f1ca5a5939911958f21d554"
+      },
+      "consequenceDirections": {
+        "A": "教師承接本人學習角色與負擔，不與測功能相混，不索真資料或免費維護。",
+        "B": "可看方法，不等正式系統合格。",
+        "C": "可說設計，不將分享變程式代工。",
+        "D": "可找正式資源，查詢不是取得帳號或授權。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "76ee326761b3cf4aaf71fde0fa586cd25450baad2e2d873cf0c2e827923c00ea",
+      "checkedAt": "2026-12-01T22:17:10.280Z",
+      "resultCausality": {
+        "R1": "師生自願完成一次假表公式教學，未交檔或處理真紀錄，學生準時回課。",
+        "R2": "完成離線假資料測試並查出空列誤計，未上線；學生另核自己權限內的紙本初登錄，成人照原方式複核。",
+        "R3": "學生自願交一張無識別流程圖，教師試用個人提醒，未依賴學生追蹤或移轉系統。",
+        "R4": "校方回覆既有教師端功能已查見，未新增權限或匯入；學生按原班務交初登錄。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G012",
+          "values": [
+            -2,
+            1,
+            -2,
+            1
+          ],
+          "key": "-2,1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "經現場示範及自己更正括號，學會獨立算對假表公式。",
+        "R1:student_a:5-2": "導師真心請教且接受他準時離開，他願日後碰面再回應問題。",
+        "R1:student_a:3-4": "他把完整表拆成兩欄、用配對說明括號，當場學會把自己的操作變成可教的步驟。",
+        "R2:teacher:3-4": "教師親手變更假資料驗出誤計條件，當場掌握一種核對方法。",
+        "R2:student_a:3-4": "他提出第二筆反例並用假資料找到可改的條件，增進試算表除錯能力。",
+        "R2:student_a:9-3": "發現空列誤計後自願重核本人原初登錄，不把空列當成未交，增加實際班務核對。",
+        "R3:teacher:3-4": "從手繪步驟立即找出自己易漏時點並改用前置提醒。",
+        "R3:student_a:12-2": "原經常觀察導師抄錄，這次主動止於交圖，明說不再沿桌邊看提醒。",
+        "R3:student_a:5-2": "教師收下圖且接受其拒絕後續監看，學生願以熟悉口氣直說顧慮。",
+        "R4:teacher:3-4": "按正式資訊找出原系統統計入口，修正自己在選單內的既有操作。",
+        "R4:student_a:9-3": "確認分工後親自完成原初登錄，並辨明兩個不能填的欄位。",
+        "R4:student_a:12-2": "得知教師有既有入口後主動留意下次是否真的少抄一張，對此項工作習慣關注增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex / B38+B39 Stage2 自然語言與因果專項複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "dcc39ea59e8bace658624fc7f513f81dc3d0891962a4ea3254b6c6dde3cab879",
+      "checkedAt": "2026-12-04T16:19:55.593Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3f98f0f37dcde367672760e78ade10a3eefc2bb047400c59dbfe1cf33b293647",
+        "beforeSha256": "607f444ec66a2dd3c1637f3b0207e24a1b0c4054aede9c1b88303373d45bd2ac",
+        "beforeEvidenceSha256": "5b591dfef7deb0bf0d302f64fbca02865c27c241c85e010989d05e7dc0d27ffe",
+        "afterSha256": "dcc39ea59e8bace658624fc7f513f81dc3d0891962a4ea3254b6c6dde3cab879",
+        "evidenceStateSha256": "8ebed2a6e416ba6b6561e284c7ac2c4cfa3bd0388bc5e5cce5ea69973e8b9313"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "dcc39ea59e8bace658624fc7f513f81dc3d0891962a4ea3254b6c6dde3cab879",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1124",
+  "seedId": "S1727",
+  "codes": [
+    "1-4",
+    "2-2",
+    "6-2",
+    "9-2"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1124.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6fc59465baf3a5d36b59bb1e247e005f1effc375b0d847f6e45e33900bbea64a",
+      "checkedAt": "2026-11-27T17:26:48.408Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀孩子自願列兩項目前最需要練的能力。",
+            "action": "提出一般需求交流，不將弱項公開或要求買書。",
+            "tradeoff": "花時間，可能不知怎麼列。"
+          },
+          {
+            "id": 2,
+            "text": "做一張看目錄與程度的空白比較表，讓家庭自己選。",
+            "action": "額外提供原創教材評估工具，不代背書產品或取得內容授權。",
+            "tradeoff": "占備課，可能仍選不出。"
+          },
+          {
+            "id": 3,
+            "text": "請科任自願提供已知合法延伸練習資訊。",
+            "action": "提出額外資訊協作邀請，不代同意或送題。",
+            "tradeoff": "可能等不到。"
+          },
+          {
+            "id": 4,
+            "text": "建議先把手邊已合法取得的練習挑一小段完成再評估。",
+            "action": "提出有限自願學習安排建議，不增強制題量或延誤必要支持。",
+            "tradeoff": "可能來不及比較更多資料。"
+          },
+          {
+            "id": 5,
+            "text": "我不評推薦版本，提供正式學習資源入口供自選。",
+            "action": "婉拒額外商業教材背書，給已知正式資訊。",
+            "tradeoff": "家長可能失望。"
+          },
+          {
+            "id": 6,
+            "text": "邀家長另談『夠用』指的是安心還是哪個學習問題。",
+            "action": "提出有界限成人自願價值交流，不心理診斷。",
+            "tradeoff": "花空堂，可能覺得被反問。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他說怕害孩子，我也想到自己囤的沒寫完教材，願意把本人那份不漂亮的使用紀錄拿出來談，不裝成有神書的人。",
+          "action": "自願整理本人合法非敏感的教材使用經驗供成人選聽，不推論所有教材效能。",
+          "tradeoff": "丟面子，花私人時間。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 533808970
+        },
+        "selectedIds": [
+          4,
+          6,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 4,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "52be12e8dff4098ec468415bc2911c6a50da049bb3de244da2f061ab80e52acd"
+      },
+      "consequenceDirections": {
+        "A": "家長可拒談，不以談成換必要資源。",
+        "B": "完成後仍可能不知是否需另購，不保證結果。",
+        "C": "可拒談，必要教學支持不因拒談少給。",
+        "D": "家長可不認同，私人例子不代專業教學建議或考試保證。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3f9527d8e9cb5a1c2e91f17fdce2f7f8f67a326b1533b6d3939adcf3ddd8d198",
+      "checkedAt": "2026-12-02T11:01:51.497Z",
+      "resultCausality": {
+        "R1": "完成成人對教材焦慮來源的自願交流；家長將先確認孩子需求，未購買新題本或承諾分數。",
+        "R2": "家長與孩子實際完成有限合法練習及錯誤辨識；未新增強制題量或保證考試表現。",
+        "R3": "孩子自願列出兩項學習需求，家長聆聽後未立即加購；未公開弱點或作正式評定。",
+        "R4": "教師完成非敏感教材使用紀錄分享；家長打算先盤點現有資料，尚無新增購書。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師堅持不以猜題保證安撫家長，而按合法課程目標說明，原則性增加。",
+        "R1:parent_a:2-2": "家長把含糊的落後焦慮拆成可詢問的具體學習疑問，焦慮略緩。",
+        "R1:parent_a:6-2": "家長不再只看其他家庭買書情況，減少受到同儕購書風氣影響的傾向。",
+        "R2:teacher:1-4": "教師以真實學習需求而非購書潮流決定建議，堅持不作不實成效保證。",
+        "R2:parent_a:2-2": "家長看到孩子能指出具體讀題困難，對未知考試落差的焦慮稍減。",
+        "R2:parent_a:9-2": "家長實際依教師提出的有限練習建議和孩子執行，對具體安排的配合增加。",
+        "R3:teacher:1-4": "教師堅持由孩子自行說明需求，不讓家長焦慮代替學生事實，維持原則性。",
+        "R3:parent_a:2-2": "家長聽到孩子具體學習需求，減少對外部題庫不足的模糊焦慮。",
+        "R3:parent_a:6-2": "家長暫不跟隨其他家庭搶購題本，從眾傾向減少。",
+        "R4:teacher:1-4": "教師如實呈現本人教材使用的不完美，而不以誇大例子作成績保證，原則性增加。",
+        "R4:parent_a:2-2": "家長由購買焦慮轉向可核對的完成量，當次焦慮略減。",
+        "R4:parent_a:6-2": "家長決定不急著跟風下單，減少受其他家庭購物行為帶動的傾向。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "4af51256752244d011b1636effb5684583cb8896ae7e6a8daf30135bf7371697",
+      "checkedAt": "2026-12-04T16:20:04.985Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "8ca59e5ab51ef5f7a23a7d95354b8bfa04f9b48b3124c12ddec2edc9ba8b5fd3",
+        "beforeSha256": "ed814aeda2060c6cbbd6d09fb671499d18556bcb94927640a864c076412b61c2",
+        "beforeEvidenceSha256": "44de07ec69f8915f3ae9e8c81be022be69b3890b444d065f5517cfcd6718915d",
+        "afterSha256": "4af51256752244d011b1636effb5684583cb8896ae7e6a8daf30135bf7371697",
+        "evidenceStateSha256": "3ad1f49aa8d453e9d97472a024148dd26f1f74f31873d57bcc9b0a1a2ad226f6"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "4af51256752244d011b1636effb5684583cb8896ae7e6a8daf30135bf7371697",
+    "seedAssignmentVersion": 1
+  }
+}

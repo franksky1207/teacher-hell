@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0126",
+  "seedId": "S0200",
+  "codes": [
+    "2-4",
+    "8-2",
+    "9-4",
+    "12-1"
+  ],
+  "batch": "G0121-G0144",
+  "sourcePath": "content/events-v1/G/G0121-G0144/G0126.md",
+  "planningSourcePath": "content/events-v1/G/G0121-G0144/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "19ebbe4fe02aa9b2390c6017eb3faf58302b89b7dc5a156df228282a5bd5241d",
+      "checkedAt": "2026-11-27T03:57:12.275Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "取消今天餘下回合，讓大家各自休息。",
+            "action": "導師已取消今天餘下回合，讓大家各自休息。",
+            "tradeoff": "立刻降溫，但期待續玩的同學失望。"
+          },
+          {
+            "id": 2,
+            "text": "問仍願意的人是否要到可用教室，重新自願報名。",
+            "action": "導師已問仍願意的人是否要到可用教室，重新自願報名。",
+            "tradeoff": "換開通道，但需場地及照看。"
+          },
+          {
+            "id": 3,
+            "text": "讓表演者私下選日後還想不想參加，不當眾表態。",
+            "action": "導師已讓表演者私下選日後還想不想參加，不當眾表態。",
+            "tradeoff": "保護拒絕，但他人暫不知道安排。"
+          },
+          {
+            "id": 4,
+            "text": "請觀眾先談自己剛才做了什麼，不要求表演者留下聽。",
+            "action": "導師已請觀眾先談自己剛才做了什麼，不要求表演者留下聽。",
+            "tradeoff": "處理起鬨，但休息時間被用掉。"
+          },
+          {
+            "id": 5,
+            "text": "與職員說好下次只接受本人再次同意，不用掌聲當答覆。",
+            "action": "導師已與職員說好下次只接受本人再次同意，不用掌聲當答覆。",
+            "tradeoff": "程序明確，但少了即興熱鬧。"
+          },
+          {
+            "id": 6,
+            "text": "把自願表演改為先寫想演內容，另約適合的班務時段。",
+            "action": "導師已把自願表演改為先寫想演內容，另約適合的班務時段。",
+            "tradeoff": "能準備，但不再是當下娛樂。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "承認自己也想看熱鬧，這次由你向大家說清楚是你催過頭。",
+          "action": "導師已向現場說明自己不該用掌聲要求續演並承擔催迫責任，沒有要求學生回報表演。",
+          "tradeoff": "承擔成人的失誤，但會丟面子。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1808822346
+        },
+        "selectedIds": [
+          3,
+          4,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 2,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "c26227daed61b3df11b218ad726ff0a827a4eeebea816be692476ea467c3e1a6"
+      },
+      "consequenceDirections": {
+        "A": "本人可想清楚再回；下一次活動不能先算上他。",
+        "B": "願意者可另玩，退出者不被催；導師增加管理時間。",
+        "C": "同學能分辨催迫行為，可能有人辯稱只是鼓勵；教師需聽具體事實。",
+        "D": "學生不必代老師收場，職員可能仍質疑帶領；後續參與規則仍要執行。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "bf8974a4cffdd2ab7b0c888c8f1e147e2dca65e3d0f1e37e1cd81cb0028b54db",
+      "checkedAt": "2026-11-29T11:07:40.485Z",
+      "resultCausality": {
+        "R1": "學生私下拒絕本週續演，走道保持疏通；值勤職員提出未來須先確認意願。",
+        "R2": "重新自願報名方案已提出，場地尚未核准，原表演未恢復，通道已清空。",
+        "R3": "部分觀眾承認跟著擠向窗邊，教師承認催演責任；未決定新表演規則。",
+        "R4": "導師公開承擔催演責任，表演停止，職員要求往後更早制止風險。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:12-1": "職員明確要求調整往後邀演與集合的程序，當次程序變更要求提高。",
+        "R2:staff_a:9-4": "職員實際確認場地使用狀況並阻止未核准聚集，展現安全風險警覺。",
+        "R2:staff_a:12-1": "職員要求日後先核場地及動線才安排活動。",
+        "R3:staff_a:9-4": "職員親聽觀眾承認把人往窗邊擠，持續守在走道口確認人群散開後才離開，對本次起鬨與聚集風險作出具體辨識及看守。",
+        "R4:staff_a:12-1": "職員當面要求導師修改下次催演與安全叫停的先後程序。",
+        "R4:staff_a:8-2": "職員明言導師未及早喊停，對其當時現場處理專業產生具體疑慮。",
+        "R1:staff_a:8-2": "值勤職員提醒導師僅宣布結束但未設前置確認，下次其他人可能又會起鬨喊續演，對處置周全度存疑。",
+        "R1:teacher:9-4": "導師向現場宣布表演結束並記下職員的聚集前確認建議，維持走道疏通安全。",
+        "R2:teacher:9-4": "導師未將詢問當成場地核准，未帶人進入教室並結束本輪表演，配合清空通道。",
+        "R3:staff_a:8-2": "值勤職員在走道口補上一句「有人說不要了，這時候就不是鼓掌而已」，對導師先前一起笑著催演有所質疑。",
+        "R3:teacher:9-4": "導師正視觀眾擠向窗邊的風險並公開承認自己催演有責任，確認人群散開。",
+        "R4:teacher:9-4": "導師公開承擔催演責任、停止表演並答應依安全規範處理。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b9d21e2c701010a2ec6f54e7f3ba133ca97f15994397ad7e51ea5efbadb9fdbc",
+      "checkedAt": "2026-12-04T16:19:27.268Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e33e02dbf67e1f7e0a573a99db0443faf02791a0bd0855791541f256e275d853",
+        "beforeSha256": "8877265532719e99baf1d7c3d3b0181278141869a4292a1b3c980f02a9965bd1",
+        "beforeEvidenceSha256": "fb18d19491fa5a7e68817351938cdf416902cee47eeeeb6115b2ea3b31bcf0ed",
+        "afterSha256": "b9d21e2c701010a2ec6f54e7f3ba133ca97f15994397ad7e51ea5efbadb9fdbc",
+        "evidenceStateSha256": "45ce3e8771f59842f04399a4a9022cacc8b6e23ef9de9c1c80526151b4725aa8"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b9d21e2c701010a2ec6f54e7f3ba133ca97f15994397ad7e51ea5efbadb9fdbc",
+    "seedAssignmentVersion": 1
+  }
+}

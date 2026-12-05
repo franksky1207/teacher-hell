@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0367",
+  "seedId": "S0527",
+  "codes": [
+    "1-2",
+    "2-2",
+    "10-2",
+    "12-3"
+  ],
+  "batch": "G0361-G0384",
+  "sourcePath": "content/events-v1/G/G0361-G0384/G0367.md",
+  "planningSourcePath": "content/events-v1/G/G0361-G0384/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "11915ee5894dadc26d45fd0186a84a8067a0ea911dcdba701e21b370e3231e5e",
+      "checkedAt": "2026-11-27T06:02:48.987Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "拒絕先指定孩子最後講，讓各人都有可說話的時間",
+            "action": "導師已拒絕先指定孩子最後講，讓各人都有可說話的時間",
+            "tradeoff": "家長可能更焦慮，也需要清楚說明流程"
+          },
+          {
+            "id": 2,
+            "text": "先讓孩子自選想說的一點，再由成人接續",
+            "action": "導師已先讓孩子自選想說的一點，再由成人接續",
+            "tradeoff": "要先確認本人意願，不強迫揭露"
+          },
+          {
+            "id": 3,
+            "text": "改成各自短談，再依必要範圍共同核對",
+            "action": "導師已改成各自短談，再依必要範圍共同核對",
+            "tradeoff": "花較多時間，不能保證各方立刻同意"
+          },
+          {
+            "id": 4,
+            "text": "請家長先寫最想問的一個問題，不替他把整場排完",
+            "action": "導師已請家長先寫最想問的一個問題，不替他把整場排完",
+            "tradeoff": "其他焦慮暫未處理，也要真的回應"
+          },
+          {
+            "id": 5,
+            "text": "約明確的確認時間，先回覆已定與未定事項",
+            "action": "導師已約明確的確認時間，先回覆已定與未定事項",
+            "tradeoff": "你要履約，家長仍得等待"
+          },
+          {
+            "id": 6,
+            "text": "徵得必要同意後請適任同仁協同談話，不讓一人負責主持所有衝突",
+            "action": "導師已徵得必要同意後請適任同仁協同談話，不讓一人負責主持所有衝突",
+            "tradeoff": "多一位成人知情，也需要安排時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想每通電話都先演練整場，提議這次採明確限時輪流，各自說完才開下一輪，不再接受臨時加題",
+          "action": "導師已提出並與當事人確認一般約談的限時分輪及後續聯繫方式，不阻擋學生必要陳述、急迫協助或法定知情",
+          "tradeoff": "流程會比較硬，也可能有問題留待另約"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 285688510
+        },
+        "selectedIds": [
+          5,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 5,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "c9c2025ca050a046d8de981fd419c7184ff787bda079922f1a771533a4fa22cb"
+      },
+      "consequenceDirections": {
+        "A": "學生有自己的開場，家長卻可能覺得自己的重點被放後面。",
+        "B": "催問不再只換一句快好了，卻不能先把流程承諾成一定照他的版本。",
+        "C": "你能守住自己的工作時間，各人卻都要放下一口氣談完所有事的期待；必要急件仍即時處理。",
+        "D": "談話有具體起點，但不能把寫問題當成限制孩子發言的理由。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "cac6ccb9e63e8d39c5219011fee5f5f7681a78165943b7939b44299cba51e5a0",
+      "checkedAt": "2026-11-30T08:50:55.998Z",
+      "resultCausality": {
+        "R1": "學生自願先說一件事，家長得知接續發言方式；必要後續未被取消。",
+        "R2": "已在約定時點說明確定與待定事項，家長整合追問，學生發言順序未被指定。",
+        "R3": "雙方確認有限分輪及後續聯繫，家長分類提問、學生保留必要陳述權。",
+        "R4": "家長已寫出一項主要疑問，改由本人自願說學習需要；其餘合法事項仍待回覆。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-2": "家長得知可接續提問後，對被插話打亂順序的焦慮小幅緩解",
+        "R1:guardian_a:12-3": "家長停止要求自己先替孩子排定完整發言順序，對安排的介入降低",
+        "R1:teacher:1-2": "導師面對家長連續催問未立即搶話定案，衝動反應下降",
+        "R2:guardian_a:2-2": "家長得到真實且具時點的回覆，不確定的焦慮稍降",
+        "R2:guardian_a:10-2": "家長不再以多封訊息重複督促相同進度，督促度減少",
+        "R2:teacher:2-2": "導師收到較明確的後續提問，不再猜測對方要求，焦慮微降",
+        "R3:guardian_a:2-2": "家長在可預期回合下減少對談話失控的焦慮",
+        "R3:guardian_a:12-3": "家長不再試圖替孩子安排全部陳述，而允許本人保留不談項目",
+        "R3:teacher:1-2": "導師面對新增問題未立刻打斷，依既定輪次收束，衝動性下降",
+        "R4:guardian_a:2-2": "家長把多項混雜焦慮聚焦成可回答的一問，緊張稍降",
+        "R4:guardian_a:12-3": "家長放棄替孩子指定最後發言，對談話決策的介入下降",
+        "R4:teacher:1-2": "導師讓問題聚焦而不急著替家庭下判斷，衝動性減少"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B16一次完整獨立語意驗收及15R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "cd2e97e6e10216c8077d2dc09644c1b2981a83f20800435fc14f53b0345ab6a8",
+      "checkedAt": "2026-12-04T16:19:36.886Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "6fac6e276d182dbdf9b19662c63c65464f0b00093e12f97ee7c61107bd0a0180",
+        "beforeSha256": "2834121151ae5a7324268d2c84bda5241898241aa3729d6bbac0254928db8127",
+        "beforeEvidenceSha256": "b6f4abfe397c59bc237429285c61534c217c22e7579ade42c3af4e4a3b97584c",
+        "afterSha256": "cd2e97e6e10216c8077d2dc09644c1b2981a83f20800435fc14f53b0345ab6a8",
+        "evidenceStateSha256": "340b5a0797e94925787607dfb93b801a5a8ee0760284135233afa4bd603ff146"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "cd2e97e6e10216c8077d2dc09644c1b2981a83f20800435fc14f53b0345ab6a8",
+    "seedAssignmentVersion": 1
+  }
+}

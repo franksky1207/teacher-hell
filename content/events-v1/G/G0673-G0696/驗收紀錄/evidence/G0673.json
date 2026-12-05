@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0673",
+  "seedId": "S1043",
+  "codes": [
+    "1-4",
+    "7-3",
+    "10-1",
+    "11-3"
+  ],
+  "batch": "G0673-G0696",
+  "sourcePath": "content/events-v1/G/G0673-G0696/G0673.md",
+  "planningSourcePath": "content/events-v1/G/G0673-G0696/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "356af50fe0592a1efba3c34c18554382e5ccbec8e5bef82089dfdfb21e054bd3",
+      "checkedAt": "2026-11-28T13:47:29.195Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "不再用叫號器，請願意的人把剛才答錯的理由講完。",
+            "action": "導師已停止本次器材搶答，提供自願有限理由討論，不延長核可參觀時段。",
+            "tradeoff": "原展示內容會少一些"
+          },
+          {
+            "id": 2,
+            "text": "按原時間結束額外展示，必要內容留正常課內接續。",
+            "action": "導師已結束本人可取消的非必要參觀展示，明示正常教學接續，不宣稱學生已全懂。",
+            "tradeoff": "參觀者可能只記得混亂"
+          },
+          {
+            "id": 3,
+            "text": "改成各自寫一個答案，不當場公布姓名或名次。",
+            "action": "導師已提供有限不公開個人答案的課內短寫方式，不新增正式評分。",
+            "tradeoff": "參觀者看不到熱鬧反應"
+          },
+          {
+            "id": 4,
+            "text": "我用自己準備的錯例說明，不再抽學生。",
+            "action": "導師已以自有中性錯例承接本人教學，不索取學生表演或偽造參觀成果。",
+            "tradeoff": "少了真實學生聲音"
+          },
+          {
+            "id": 5,
+            "text": "詢問同事是否願意只說機器怎麼誤按，不再發給學生操作。",
+            "action": "導師已提出限成人器材操作經驗的自願短說明邀請，未取得其答應或重新啟動全呼。",
+            "tradeoff": "可能又把注意力拉到器材"
+          },
+          {
+            "id": 6,
+            "text": "請同事先把那三十個叫號器統一收進箱子，最後一小段改回一般舉手收尾。",
+            "action": "導師已請同事收回所有叫號器以避免再度誤按，並改以一般舉手方式完成剩餘展示段落。",
+            "tradeoff": "少了叫號器的熱鬧聲響，但現場立刻恢復可控節奏。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "那聲全呼把我也逗笑了，我下班另邀他喝一杯自付的茶，聊這個糗，不找學生陪演。",
+          "action": "導師已發出各自付費的下班私人茶敘邀請，未約成或轉傳學生聲畫。",
+          "tradeoff": "花自己的錢和時間，也可能被拒"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 898154716
+        },
+        "selectedIds": [
+          6,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 6,
+          "D": 1
+        },
+        "optionsDigest": "cbbf8fbbab8b47f82a4d393ddab923660ea5032c714a7af1e8b35343f88605b3"
+      },
+      "consequenceDirections": {
+        "A": "按原時間結束額外展示，必要內容留正常課內接續。",
+        "B": "教師下班另邀同事喝自付茶聊這個糗，不找學生陪演或上傳笑場。",
+        "C": "收回叫號器改回一般舉手完成剩餘展示，安全可控且不為鏡頭重來。",
+        "D": "不再用叫號器，請願意的人把剛才答錯的理由講完，正常回饋照實進行。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:47:29.183Z",
+          "reason": "B4定向修正：移除ord6未在開場建立的「最佳示範班成果照」，改為請同事先把三十個叫號器統一收進箱子、剩餘一小段展示只用一般舉手收尾，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "不再用叫號器，請願意的人把剛才答錯的理由講完。",
+                "action": "導師已停止本次器材搶答，提供自願有限理由討論，不延長核可參觀時段。",
+                "tradeoff": "原展示內容會少一些"
+              },
+              {
+                "id": 2,
+                "text": "按原時間結束額外展示，必要內容留正常課內接續。",
+                "action": "導師已結束本人可取消的非必要參觀展示，明示正常教學接續，不宣稱學生已全懂。",
+                "tradeoff": "參觀者可能只記得混亂"
+              },
+              {
+                "id": 3,
+                "text": "改成各自寫一個答案，不當場公布姓名或名次。",
+                "action": "導師已提供有限不公開個人答案的課內短寫方式，不新增正式評分。",
+                "tradeoff": "參觀者看不到熱鬧反應"
+              },
+              {
+                "id": 4,
+                "text": "我用自己準備的錯例說明，不再抽學生。",
+                "action": "導師已以自有中性錯例承接本人教學，不索取學生表演或偽造參觀成果。",
+                "tradeoff": "少了真實學生聲音"
+              },
+              {
+                "id": 5,
+                "text": "詢問同事是否願意只說機器怎麼誤按，不再發給學生操作。",
+                "action": "導師已提出限成人器材操作經驗的自願短說明邀請，未取得其答應或重新啟動全呼。",
+                "tradeoff": "可能又把注意力拉到器材"
+              },
+              {
+                "id": 6,
+                "text": "取消我加的最佳示範班成果照，不為鏡頭重來。",
+                "action": "導師已撤回本人非必要成果擺拍提案，不刪必要訪視及教學紀錄。",
+                "tradeoff": "少了好看的宣傳畫面"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "那聲全呼把我也逗笑了，我下班另邀他喝一杯自付的茶，聊這個糗，不找學生陪演。",
+              "action": "導師已發出各自付費的下班私人茶敘邀請，未約成或轉傳學生聲畫。",
+              "tradeoff": "花自己的錢和時間，也可能被拒"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 2211304374
+            },
+            "selectedIds": [
+              4,
+              2,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": 5,
+              "B": 4,
+              "C": 2,
+              "D": "emotional"
+            },
+            "optionsDigest": "6dcdfdefc087a546078b7af1e70362843b47a429773ac65d363b33564691071b"
+          },
+          "previousConsequenceDirections": {
+            "A": "成人可承擔自己的糗，不讓說明取代原教學。",
+            "B": "內容可完成，不把教師示範冒充學生表現。",
+            "C": "不為挽回形象拖學生，原學習回饋仍須完成。",
+            "D": "成人可消化尷尬，不拍學生上傳笑場。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d244f890faaad9ca43594b7f33fcdc163323e510edcaff9c3281d67f1e3e2f5c",
+      "checkedAt": "2026-12-02T02:07:55.568Z",
+      "resultCausality": {
+        "R1": "參觀依時結束，同事收好自己借出的叫號器並留下待教疑問，未重啟設備。",
+        "R2": "私人茶敘未約成；同事自己收回器材並明確要求如實交代誤按，不涉及學生影像散布。",
+        "R3": "同事實際完成器材清點與收回，後段以自願舉手展示，沒有再次全呼。",
+        "R4": "有限理由討論得到一項真實漏讀原因；同事額外記下待教條件，沒有延長參觀時段。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:1-4": "同事拒絕將操作失誤包裝成預先安排的展示，對誠實呈現的原則更堅持。",
+        "R1:teacher_a:11-3": "同事額外收整借出器材並記錄一名學生的未解問題，新增實際工作投入。",
+        "R1:teacher:1-4": "導師沒有為了參觀觀感而延長時間或聲稱全員理解，落實本人教學原則。",
+        "R2:teacher_a:1-4": "同事主動提醒教師不能將失誤偽裝成教學安排，對做事原則更堅定。",
+        "R2:teacher:1-4": "導師未公開學生的尷尬反應或虛構展示成果，維持自身資料使用原則。",
+        "R3:teacher_a:11-3": "同事親自逐支清點、收回器材，當次人力投入增加。",
+        "R3:teacher_a:1-4": "同事當面拒絕再次試按並承擔誤按責任，對公平歸責的原則更堅定。",
+        "R3:teacher:1-4": "導師按停止設備的決定完成剩餘展示，堅守不再為熱鬧重啟的處置原則。",
+        "R4:teacher_a:1-4": "同事接受公開呈現學生真實錯因而非刻意修飾成果，誠實展示原則提升。",
+        "R4:teacher_a:11-3": "同事主動整理一項未解條件供教師後續教學，新增支援投入。",
+        "R4:teacher:1-4": "導師尊重不願公開答錯原因的學生，守住自願發言與既定參觀時間。",
+        "R2:teacher_a:11-3": "同事親自收回供本次課堂使用的整套呼叫器，承擔一次實際器材收整協助；自己的器材回到手上不表示生活資源減少。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "74fb8f785eaf8cab5e5409cfb34e10c236edddbb7cb54fd88e9eaee21b56050b",
+      "checkedAt": "2026-12-04T16:19:46.436Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "5a925a63884bf39bdec4700250c3ce7d0247e9f9180cc12d38105dbea3045ba7",
+        "beforeSha256": "3485ca1ce0b2d36cbb35280ccd59e0a611992c4248a7755e90e79da40d8d8919",
+        "beforeEvidenceSha256": "8b701ee30037bddc83821abaaab576988f9dac791a749bbe19d43c966d3d0c63",
+        "afterSha256": "74fb8f785eaf8cab5e5409cfb34e10c236edddbb7cb54fd88e9eaee21b56050b",
+        "evidenceStateSha256": "07fcc79e9c083c874faa76261ced44071c6569bf2b566e3ecd466df8d5eb057b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "74fb8f785eaf8cab5e5409cfb34e10c236edddbb7cb54fd88e9eaee21b56050b",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0978",
+  "seedId": "S1507",
+  "codes": [
+    "1-1",
+    "2-3",
+    "3-4",
+    "12-3"
+  ],
+  "batch": "G0961-G0984",
+  "sourcePath": "content/events-v1/G/G0961-G0984/G0978.md",
+  "planningSourcePath": "content/events-v1/G/G0961-G0984/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "fe679ceb4915f5b34480576e23d0e154d28dcf1cc9f3e45a9cb3e2de43e8643e",
+      "checkedAt": "2026-11-27T16:06:01.109Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我願意提供一次實際操作回饋，但只用假資料。",
+            "action": "同意在可用時段以無個資測試資料提供一次使用回饋。",
+            "tradeoff": "能改善介面，增加時間且意見未必被採用。"
+          },
+          {
+            "id": 2,
+            "text": "請主管安排各端一起談流程，不只找我班試。",
+            "action": "向主管提出跨端流程討論建議，未召集會議或強派人員。",
+            "tradeoff": "減少單班承擔，需協調且可能延後改版。"
+          },
+          {
+            "id": 3,
+            "text": "先不參與改版，我把空堂留給班上。",
+            "action": "婉拒非必要系統改版協助，維持既有必要問題回報。",
+            "tradeoff": "守住班務時間，職員可能覺得心血被拒。"
+          },
+          {
+            "id": 4,
+            "text": "挑三個最常被誤讀的畫面，整理成使用者問題。",
+            "action": "另整理三項介面理解問題供職員參考，不代為編程或核准。",
+            "tradeoff": "回饋明確，需整理且不能涵蓋所有需求。"
+          },
+          {
+            "id": 5,
+            "text": "問能不能安排不影響工時的後台訓練給老師自願參加。",
+            "action": "向權責者詢問自願後台說明的安排可能，未保證開課或他人出席。",
+            "tradeoff": "降低陌生感，需資源且不一定排得出。"
+          },
+          {
+            "id": 6,
+            "text": "提出先只做查詢功能，不急著擴充申請入口。",
+            "action": "提出下個開發階段聚焦唯讀查詢的建議，未變更正式權限。",
+            "tradeoff": "縮小風險面，可能延後原無紙化目標。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再一早被驚醒，請他把非緊急測試通知集中到工作時段。",
+          "action": "要求將非緊急測試訊息集中於上班時段，不關閉正式緊急通報。",
+          "tradeoff": "減少疲勞，職員可能認為被嫌棄。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2890602382
+        },
+        "selectedIds": [
+          3,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 3,
+          "D": 6
+        },
+        "optionsDigest": "5d169ab4d2721c58d233025b67581d1e00fb5f5907c0a92be4659c60a7312182"
+      },
+      "consequenceDirections": {
+        "A": "職員可能調整排程或提出技術限制，導師須另談可行通知方式；緊急缺席仍即時接續。",
+        "B": "職員可能願說明或認為需先修系統；詢問不能當訓練已完成。",
+        "C": "職員可能另找試用者或更失落，導師承擔合作關係影響而非停止法定配合。",
+        "D": "職員可能接受分段或覺得被打回原點，主管仍需自行決策。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇語意核讀：開場、七候選、資格時段、共同責任、候選ID與A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ef4092cadf9f51f42bd855129405d5cf6677555a5bf3e432cbd9b2e08235b821",
+      "checkedAt": "2026-12-02T04:16:41.073Z",
+      "resultCausality": {
+        "R1": "職員調整本人非緊急測試提醒習慣並待向主管說明；正式緊急通報保留，准假規則未變。 四狀態：當次溝通仍耗精神與情緒，對系統熱忱下降；通知界線增加掌控，底層疲勞記合理後續。",
+        "R2": "已詢問自願工時內說明可能，未定開課；職員修正示範文字並說明工作量，正式申請權限未變。 四狀態：溝通檢視耗精神；有教清楚的可能使熱忱升，新增待辦使情緒降，排程不由本人決定。",
+        "R3": "拒絕非必要改版試用，必要問題回報維持；職員改向主管提出測試人力需求，未取得安排。 四狀態：拒絕後關係尷尬使情緒與熱忱降，交談耗精神；保住空堂用途提升掌控。",
+        "R4": "提出唯讀優先建議並以測試帳號比較畫面，主管待核權限；未部署或改正式權限。 四狀態：比較拉鋸耗精神和熱忱；形成可談範圍使掌控升，情緒得失相抵。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -1,
+          -1,
+          -2,
+          2
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "已形成工作時段測試通知界線，降低導師後續被非緊急通知打斷睡眠的可預期疲勞。",
+        "R1:staff_a:3-4": "職員辨識緊急與測試訊息並實際改送出步驟，學習適應略增。",
+        "R1:staff_a:12-3": "職員不再自行決定何時將測試推入導師生活，當次介入程度略降。",
+        "R2:teacher:1-1": "導師把訓練需求與人力限制如實回報，承擔必要溝通責任。",
+        "R2:staff_a:2-3": "職員實際重查示範文字且面臨重做資料，當次疲勞略增。",
+        "R2:staff_a:3-4": "職員發現申請與核准的示範混淆並自行修正，適應能力略增。",
+        "R3:teacher:2-3": "不再承擔臨時改版試用可降低導師後續多工疲勞，非把開場疲勞重算。",
+        "R3:staff_a:1-1": "職員自行記下正式測試人力需求，將錯誤處理責任轉為可交代的工作。",
+        "R3:staff_a:12-3": "職員停止直接拉導師試用並改向主管提出需求，對導師工作決策介入下降。",
+        "R4:teacher:1-1": "導師具體檢視查詢與權限需求，負責提出可供討論的系統使用問題。",
+        "R4:staff_a:3-4": "職員透過測試辨識查詢與申請的差異，形成另一版畫面，適應小升。",
+        "R4:staff_a:12-3": "職員將兩版交主管核權而未逕自部署，對導師請假決策介入略降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b41_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "de7e94836a9f3ebaf547c9e6edf077f50c0efe1cecee182893debcbd38c6fa93",
+      "checkedAt": "2026-12-04T16:19:58.148Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "431622ff84f3ac6df0c320149addaa40af8c57fda3e6140fa763344fc9499c4c",
+        "beforeSha256": "2996c3212b1d6a2c0aed8000178511eff84c21166d658d1ed858fedb4c15792a",
+        "beforeEvidenceSha256": "1f7eb2d44ba14af18754450e200e4a8c42872669af73b68ea27a0ec13fdefe02",
+        "afterSha256": "de7e94836a9f3ebaf547c9e6edf077f50c0efe1cecee182893debcbd38c6fa93",
+        "evidenceStateSha256": "86273d731c3153d25ea52bf97d5e16c80b115064bf2c1a98ba32888b1d5e0aec"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "de7e94836a9f3ebaf547c9e6edf077f50c0efe1cecee182893debcbd38c6fa93",
+    "seedAssignmentVersion": 1
+  }
+}

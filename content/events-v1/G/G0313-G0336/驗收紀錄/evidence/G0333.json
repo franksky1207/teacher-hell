@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0333",
+  "seedId": "S0483",
+  "codes": [
+    "1-2",
+    "7-2",
+    "9-4",
+    "11-4"
+  ],
+  "batch": "G0313-G0336",
+  "sourcePath": "content/events-v1/G/G0313-G0336/G0333.md",
+  "planningSourcePath": "content/events-v1/G/G0313-G0336/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "1a320f0112b015bfdd53bcd62dc6db0e0efbd6d558a0dccea3c5f881e69765a9",
+      "checkedAt": "2026-11-27T05:20:42.397Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "使用學校合規備品，由本人選是否接受",
+            "action": "導師已使用學校合規備品，由本人選是否接受",
+            "tradeoff": "可能尺寸與數量有限，也須確認用途"
+          },
+          {
+            "id": 2,
+            "text": "雙方自願且條件合適才借墊，說清保管與歸還",
+            "action": "導師已雙方自願且條件合適才借墊，說清保管與歸還",
+            "tradeoff": "墊子可能磨損，也不能把借用當必須接受"
+          },
+          {
+            "id": 3,
+            "text": "讓同伴從安全可用位置中自選，不把坐墊綁成條件",
+            "action": "導師已讓同伴從安全可用位置中自選，不把坐墊綁成條件",
+            "tradeoff": "可能和學生原想不同，也需兼顧他人動線"
+          },
+          {
+            "id": 4,
+            "text": "請出手學生自己說明剛才為何急，再回應拉人不妥",
+            "action": "導師已請出手學生自己說明剛才為何急，再回應拉人不妥",
+            "tradeoff": "可能有點難堪，不能拿好意當免說明"
+          },
+          {
+            "id": 5,
+            "text": "改用不需坐地的合規活動方式，由教師調整安排",
+            "action": "導師已改用不需坐地的合規活動方式，由教師調整安排",
+            "tradeoff": "原活動氣氛改變，也要顧到必要目標"
+          },
+          {
+            "id": 6,
+            "text": "先各自確認需要什麼，不讓一人的熱心替另一人作答",
+            "action": "導師已先各自確認需要什麼，不讓一人的熱心替另一人作答",
+            "tradeoff": "要多花短時間，可能得到相反意見"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想再拿熱心學生當備品櫃，正式向學校提出補足合用坐具的需求，這次不先算他的墊子",
+          "action": "導師已向校內設備承辦提出實際坐具缺口，不私購後逼報帳、不強收學生物件，當下安全安排照常",
+          "tradeoff": "申請未必核准，眼前仍須安全安排"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 936740474
+        },
+        "selectedIds": [
+          6,
+          3,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 6,
+          "D": 2
+        },
+        "optionsDigest": "1cfde1748d94a46c218ec869657cde675332e903424c45101fa75e9860f18e73"
+      },
+      "consequenceDirections": {
+        "A": "家庭物品不再被默認公用，教師卻不能把送需求當成今天已經有足夠座位。",
+        "B": "換位不再由拉一下決定，私人資源仍由物主掌握。",
+        "C": "兩人能說清差異，教師仍須在實際可用條件裡協調。",
+        "D": "分享有實際同意，原想幫忙的人卻要接受可能被拒絕。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5e66aa4d3dbde8c90cabeefedabb4fc7792f4a0f34fd56b5c08a4c7b42da6e86",
+      "checkedAt": "2026-11-30T05:39:38.070Z",
+      "resultCausality": {
+        "R1": "已提出正式坐具缺口，尚未核准採購；兩人安全動線已維持，學生不被迫出借墊子。",
+        "R2": "同伴自行選擇安全座位並拒絕非必要借墊，通道維持暢通。",
+        "R3": "兩人分別表達需要，安全位置依實況調整；墊子是否借用仍由當事人自願決定。",
+        "R4": "已依雙方意願建立單次借用與歸還方式，通道維持安全；墊子非正式備品。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生停止急著拉扯同伴換位，衝動反應降低",
+        "R1:student_a:9-4": "學生看到安全位置與資源問題可分開處理，對校園保護的注意提高",
+        "R1:teacher:9-4": "導師確認臨時修補墊不足以替代合法合用坐具，校園安全意識提高",
+        "R2:student_a:1-2": "學生看到同伴自行改位後止住拉扯衝動",
+        "R2:student_a:9-4": "學生實際辨識可安全選擇的位置，校園安全注意提高",
+        "R2:teacher:9-4": "導師在座位選妥後發現書包仍突出走道，重新確認安全不能只看人已移開，對活動動線的安全意識微增。",
+        "R3:student_a:1-2": "學生承認先前急拉人的行為並改先詢問，衝動性下降",
+        "R3:student_a:9-4": "學生學會先分清通行安全與同伴需求，校園安全注意增加",
+        "R3:teacher:9-4": "教師由同伴要安靜的需求，發現看似空著的角落有視線遮蔽，安全判斷新增可照看條件，9-4微增。",
+        "R4:student_a:1-2": "學生從急著硬塞墊子改為先談同意與歸還，衝動性下降",
+        "R4:teacher:9-4": "教師從實際借用看見修補邊翹起，確認平整、不滑再用，深化對臨時坐具不只檢查動線的安全意識。",
+        "R4:student_a:11-4": "學生原只有願借的口頭提議，本R確認單次條件後實際自願出借且建立歸還方式，對導師當次安全休息安排的合法資源提供微增；不是有舊墊子就新增資源。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "d7386548b7896fed817ff9fdfc1def2a19511d32501ba2f38d066a1745ed75c1",
+      "checkedAt": "2026-12-04T16:19:33.519Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "16c18df4f292ea75b8fb4bbaade6dd01cc925104b05a4a1817b4004ce51c92ff",
+        "beforeSha256": "95bf587d1540e1f89e9a15f69ac3658f9ad19e4cf3084395cc1c1cbf73e784cb",
+        "beforeEvidenceSha256": "43d031ff851b36717f0626d92e9a460442c8f2d8fa2b5457a4efe36ac680601d",
+        "afterSha256": "d7386548b7896fed817ff9fdfc1def2a19511d32501ba2f38d066a1745ed75c1",
+        "evidenceStateSha256": "6380476e44f68835fb7852e507483f2f788c4c4e231d29e774bf6f7f0d87e43a"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "d7386548b7896fed817ff9fdfc1def2a19511d32501ba2f38d066a1745ed75c1",
+    "seedAssignmentVersion": 1
+  }
+}

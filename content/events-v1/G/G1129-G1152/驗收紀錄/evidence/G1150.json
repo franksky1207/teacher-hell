@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1150",
+  "seedId": "S1766",
+  "codes": [
+    "4-2",
+    "5-4",
+    "6-1",
+    "9-4"
+  ],
+  "batch": "G1129-G1152",
+  "sourcePath": "content/events-v1/G/G1129-G1152/G1150.md",
+  "planningSourcePath": "content/events-v1/G/G1129-G1152/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f7bb7af64d38237a35ed37904f38908a22cd1cd4df64cf0cc005d65df673eade",
+      "checkedAt": "2026-11-27T17:35:17.213Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "另邀他用正式管道談上次懲處，不混在報修裡。",
+            "action": "提出額外程序說明交流，不以撤疑慮換申訴或減處。",
+            "tradeoff": "花時間，可能更吵。"
+          },
+          {
+            "id": 2,
+            "text": "詢問總務可否提供學生看得懂的修繕進度說明。",
+            "action": "提出額外一般資訊需求，不保證完工日或公開敏感設備細節。",
+            "tradeoff": "可能要等。"
+          },
+          {
+            "id": 3,
+            "text": "申請在可行時段換到合規教室。",
+            "action": "提出額外場地調度請求，未獲准，不否定已確認安全區。",
+            "tradeoff": "要搬教材，可能沒場地。"
+          },
+          {
+            "id": 4,
+            "text": "徵詢學生對一般教室舒適度的自願意見。",
+            "action": "提出不涉個資的一般環境需求交流，不以多數裁安全。",
+            "tradeoff": "整理耗時。"
+          },
+          {
+            "id": 5,
+            "text": "維持已確認的安全課務安排，不另增討論活動。",
+            "action": "拒絕追加非必要活動，保留必要求助與真實進度告知。",
+            "tradeoff": "學生可能覺得被忽略。"
+          },
+          {
+            "id": 6,
+            "text": "我願整理報修流程的公開資訊圖。",
+            "action": "額外製作一般正式流程說明，不代技工檢測或下安全結論。",
+            "tradeoff": "占備課。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他提記過我很不爽，不想再當眾鬥嘴；想請另一位合適成人自願主持一次一般相處對話，讓我也只是參與者。",
+          "action": "提出經權責與必要同意的額外成人協作交流邀請，未安排人力、不要求學生和解。",
+          "tradeoff": "承認自己卡住，也耗時間。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 180985104
+        },
+        "selectedIds": [
+          3,
+          1,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 1,
+          "D": 2
+        },
+        "optionsDigest": "6890ea318ea11107033c56b483e030892290070f0fbeed20c326bb6c2e55a8a3"
+      },
+      "consequenceDirections": {
+        "A": "對方或學生可拒，必要安全與合法申訴不受影響。",
+        "B": "未准不坐走廊或進危險區。",
+        "C": "他可拒交流，合法申訴權所有分支維持。",
+        "D": "說明不等設備已安全復用。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a892f2d887b20392ad7dcdcfd49b9edfffc11492aa1d31055fc53219e7e463c2",
+      "checkedAt": "2026-12-04T23:42:22.401Z",
+      "resultCausality": {
+        "R1": "提出額外成人交流邀請，學生拒絕當日談話；無主持人安排或和解。 教師本人：邀請遭拒與壓火耗精神、熱忱及情緒；實際止住邀請、不當場叫人，明確掌握本人處置界線，掌控+2。",
+        "R2": "場地調度請求待查，未換教室；教師先整理教材，學生停止擴大風險說法。",
+        "R3": "提供獨立申訴資訊，學生自願了解並轉傳安全處置訊息；無減處或申訴結果。",
+        "R4": "取得並說明可公開的報修與停用資訊，無完工承諾；學生刪除無據日期。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "教師因學生質疑邀請是圍攻而更戒備，防衛傾向略升。",
+        "R1:student_a:5-4": "學生把額外成人邀請感受為可能圍攻，對導師不滿增加。",
+        "R1:student_a:6-1": "學生當場仍能使身旁同學轉向聽從其說法，群體影響略增。",
+        "R2:student_a:5-4": "學生見導師實際提出調度詢問，對其反感稍減。",
+        "R2:student_a:9-4": "學生將停用與專業處置分開確認，不再以整排墜落代替具體風險。",
+        "R3:teacher:4-2": "教師不再被迫以當眾辯解自保，當次防衛傾向略降。",
+        "R3:student_a:5-4": "學生確認申訴未被安全議題封住，對導師不滿略降。",
+        "R3:student_a:9-4": "學生將未修復與已停用的事實分開轉告同學，安全辨識增加。",
+        "R4:teacher:9-4": "教師核對停用範圍及可公開安全資訊，深化本人安全辨識。",
+        "R4:student_a:9-4": "學生區分報修登記與完工保證，不再散布無據日期。",
+        "R4:student_a:5-4": "導師照實提供可查資訊而未敷衍保證，學生反感略減。",
+        "R2:teacher:9-4": "教師本人新增核對臨時搬遷的安全動線條件，安全辨識增加；整理教材不能當本人的安全需求增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a892f2d887b20392ad7dcdcfd49b9edfffc11492aa1d31055fc53219e7e463c2",
+      "checkedAt": "2026-12-04T23:42:22.403Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "49c7b82f68e25f008a008d72ad9c9f4c437b223884c8153d3d8a10349bd1de87",
+        "beforeSha256": "cc582a4db3c839b2d14e74e8f595f6f0ddafe901e8a162ba04dcf93055796d96",
+        "beforeEvidenceSha256": "c60190abd97cf550cbb664adf0decd3968f66f53b4c89c7243790e5545840127",
+        "afterSha256": "220e4241112d4e923d42027d2b3ba4b7f4da85d615a9d1185f414b47af0c2f9d",
+        "evidenceStateSha256": "151471f972fe74e5f3f7a42d2d5c377d7f426c0a21f430705a253d5f34856d4e"
+      },
+      "lastDialoguePolish": {
+        "plan": "3d743fa5921faa9c2dba12534713fe311f3ef73e0e5fdaa6fca0a78119f8761f",
+        "beforeSource": "220e4241112d4e923d42027d2b3ba4b7f4da85d615a9d1185f414b47af0c2f9d",
+        "beforeEvidence": "e68854be3e9b163fe495bc12a2534afea0455913872afc3ed7eaf40b854164fd",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "保留申訴不等於撤回安全通報，學生直接說明未接受原處分。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a892f2d887b20392ad7dcdcfd49b9edfffc11492aa1d31055fc53219e7e463c2",
+    "seedAssignmentVersion": 1
+  }
+}

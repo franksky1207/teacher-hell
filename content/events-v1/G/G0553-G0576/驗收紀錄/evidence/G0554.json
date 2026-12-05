@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0554",
+  "seedId": "S0851",
+  "codes": [
+    "2-2",
+    "4-3",
+    "5-3",
+    "12-2"
+  ],
+  "batch": "G0553-G0576",
+  "sourcePath": "content/events-v1/G/G0553-G0576/G0554.md",
+  "planningSourcePath": "content/events-v1/G/G0553-G0576/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "429044ff559069b7a4ddce8f2fcef26b7a8cbf727a6e73558695b5af94a5efa4",
+      "checkedAt": "2026-11-27T08:11:20.177Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只指到入口，座位讓他自己依標示找。",
+            "action": "導師已依公開標示說明入口，不接手同事票券或帶入座。",
+            "tradeoff": "不會一路陪到位"
+          },
+          {
+            "id": 2,
+            "text": "問他要不要一起到驗票前，之後分開。",
+            "action": "導師已發出有限同行邀請，尚未獲同意或查看其完整座位資訊。",
+            "tradeoff": "短陪可能仍讓人不自在"
+          },
+          {
+            "id": 3,
+            "text": "用我自己的票示範怎麼看區排，對方的仍自己拿。",
+            "action": "導師已用自身票券向同事示範一般欄位，不收取或操作其票。",
+            "tradeoff": "花一點時間，也可能沒解決現場方向"
+          },
+          {
+            "id": 4,
+            "text": "請他自行向場內工作人員確認，我先去自己的位置。",
+            "action": "導師已婉拒代帶座並自行入場，指出可詢問的正式服務位置。",
+            "tradeoff": "少了熟人陪問"
+          },
+          {
+            "id": 5,
+            "text": "今天不另約劇後聊天，各自看完依原行程走。",
+            "action": "導師已明示本次不另作私人劇後邀約，未替同事取消其行程。",
+            "tradeoff": "少一段共同分享"
+          },
+          {
+            "id": 6,
+            "text": "問他改天願不願意交換各自最喜歡的一幕，不需今晚回答。",
+            "action": "導師已提出可拒絕的日後私人觀劇交流邀請，未要求寫心得。",
+            "tradeoff": "可能之後就忘了"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我想買那本節目冊，自己排隊付錢，先不當帶路人。",
+          "action": "導師已在不耽誤入場且票務規則允許下自費購買節目冊，未要求同事等候或代排。",
+          "tradeoff": "花自己的錢，也可能錯過進場餘裕"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1684995924
+        },
+        "selectedIds": [
+          3,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 3,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "bd691c26aac00080d97a13be764a63e77278cb73d0df190569f6cce679df7d5e"
+      },
+      "consequenceDirections": {
+        "A": "他可完成獨行，也可能仍要向工作人員詢問。",
+        "B": "可學會讀票，不必交出私人票券。",
+        "C": "教師得自己顧時間，同事仍有正式人員可問。",
+        "D": "獨行不再附帶熟人會合義務，之後可另約。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c14fa59f082a8678e43fd1aae9fc176e0595c7eb7bb13f782f11208e2a99ad6f",
+      "checkedAt": "2026-11-30T15:52:40.456Z",
+      "resultCausality": {
+        "R1": "同事自行詢問正式人員並完成入座，沒有交出私人票券；兩人各自觀劇。",
+        "R2": "導師用本人票券示範一般欄位，同事自行核對並入場；導師減少入場前空檔。",
+        "R3": "導師自費購買節目冊，同事獨立向工作人員求助並入場；雙方未互相等候。",
+        "R4": "導師明示本次不另邀私人散場聊天；同事獨立完成觀劇且自行決定分享內容。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-2": "同事自己詢問並找到座位，對走錯方向的焦慮比開場下降",
+        "R1:teacher_a:4-3": "同事沒有跟熟人走，由自己判斷路線並進場，自主性提高",
+        "R1:teacher:4-3": "導師按自己的票券路線入場，沒有為陪同事改變私人觀劇安排，自主決定得到實踐",
+        "R2:teacher_a:2-2": "同事理解區排座和入口標示的差別，對走錯位子的擔心降低",
+        "R2:teacher_a:4-3": "同事自行依標示核對自己的票並入場，而非依賴導師帶座",
+        "R3:teacher_a:2-2": "同事在獨立求助後成功入場，對迷路的焦慮比開場減輕",
+        "R3:teacher_a:4-3": "同事沒有因導師購物而停在原地，主動詢問正式人員走出自己的路",
+        "R3:teacher:4-3": "導師依自己的喜好自費選購節目冊，不要求同事隨行或協助，落實私人自主選擇",
+        "R4:teacher_a:2-2": "同事自行進出劇場且事後能輕鬆談心得，進場焦慮下降",
+        "R4:teacher_a:4-3": "同事不用依附熟人的散場行程，真正獨立安排整晚活動，自主感增強",
+        "R4:teacher:4-3": "導師不加約私人散場行程，照自身原觀劇與回家安排決定時間",
+        "R2:teacher:2-2": "導師因額外解說而晚進場，看到觀眾席燈暗時確實擔心錯過開頭，當下焦慮增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B24依正式SOP及暫行V3獨立完整核讀24篇96R一次、逐人本人因果與58庫審查，集中定向修正且只複核受影響R；原CLI、Stage2測試與工程檢查已通過"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "d2fbff4b732377c92ef9dc99235358db1b1ff7094d0d3c81b2bc6d142918104e",
+      "checkedAt": "2026-12-04T16:19:42.650Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "14fe009a3a73c4d9a82cb570a0b3e5ad7c21e7d43db73655ae04b33e2ddb4b6c",
+        "beforeSha256": "cc16c3074f1a29d4abb7757dc0fdda53eb5b4c98d99e743d8eaaa76372f4b340",
+        "beforeEvidenceSha256": "e5a0bc3690fde18991f8cd584b60963930974d9758b9c44a3c3a5d6b901ab61b",
+        "afterSha256": "d2fbff4b732377c92ef9dc99235358db1b1ff7094d0d3c81b2bc6d142918104e",
+        "evidenceStateSha256": "b2e39582d74a5eb0ff11828ee83858cea8083fda0d1e795be9ce1c3a2d44a4c9"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "d2fbff4b732377c92ef9dc99235358db1b1ff7094d0d3c81b2bc6d142918104e",
+    "seedAssignmentVersion": 1
+  }
+}

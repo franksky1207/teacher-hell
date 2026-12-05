@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0365",
+  "seedId": "S0523",
+  "codes": [
+    "1-1",
+    "5-2",
+    "7-3",
+    "8-1"
+  ],
+  "batch": "G0361-G0384",
+  "sourcePath": "content/events-v1/G/G0361-G0384/G0365.md",
+  "planningSourcePath": "content/events-v1/G/G0361-G0384/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "77753ca2105e8424c90c49abeab008b336d14e1bf6b5fdca49b5bfe884849ab2",
+      "checkedAt": "2026-11-27T06:02:48.984Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "陪他與家長查清正常退換規則，不保證一定退成",
+            "action": "導師已陪他與家長查清正常退換規則，不保證一定退成",
+            "tradeoff": "要整理交易資料，也可能遇到已使用的限制"
+          },
+          {
+            "id": 2,
+            "text": "先用學校已有的共用工具，不再要求私人添購",
+            "action": "導師已先用學校已有的共用工具，不再要求私人添購",
+            "tradeoff": "要排借與歸還，也未必完全同款"
+          },
+          {
+            "id": 3,
+            "text": "向原聽見推薦的人補充非必購，不讓親近變購買壓力",
+            "action": "導師已向原聽見推薦的人補充非必購，不讓親近變購買壓力",
+            "tradeoff": "你得承認原說明不夠，也可能接到其他詢問"
+          },
+          {
+            "id": 4,
+            "text": "請他先說真正需要練的部分，再看工具是否合用",
+            "action": "導師已請他先說真正需要練的部分，再看工具是否合用",
+            "tradeoff": "花時間，不會立刻回答值不值得"
+          },
+          {
+            "id": 5,
+            "text": "讓家庭自行訂支出範圍，你不替學生說服家人付款",
+            "action": "導師已讓家庭自行訂支出範圍，你不替學生說服家人付款",
+            "tradeoff": "可能買不到原想要的，仍可找其他練法"
+          },
+          {
+            "id": 6,
+            "text": "提供可試用的公開練習，不先買整份",
+            "action": "導師已提供可試用的公開練習，不先買整份",
+            "tradeoff": "選擇有限，也要確認使用權與期限"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你自己其實也想試，決定出自己的錢買一份私用，不靠學生先買來告訴你好不好用",
+          "action": "導師已以本人預算向正常合法來源購買私人試用份，不代購、收款或強制使用，學生交易與正常學習對待不變",
+          "tradeoff": "增加你的私人支出，也可能發現根本不合用"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 598676209
+        },
+        "selectedIds": [
+          3,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 1,
+          "D": 6
+        },
+        "optionsDigest": "54d8a6b950dba4a1caf0d573cabb52780be9ab574609895c0d8fa786343af0f4"
+      },
+      "consequenceDirections": {
+        "A": "學生不用替教師試錯，但仍可能把你的購買誤認新推薦，你得說清他的退換與不購買都不受影響。",
+        "B": "沒有買的人不會以為被落下，已買者仍須各自處理交易。",
+        "C": "學生有實際反悔管道，教師不會靠專業身分替店家或家庭作決定。",
+        "D": "學生能先看適不適合，但試用不代表之後必須付費。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "727b5973f7e7004a6791b39b26b3a52ead42cc94df2c4972c8c3dbc182a6447f",
+      "checkedAt": "2026-12-04T23:42:22.228Z",
+      "resultCausality": {
+        "R1": "教師已自費購買私人試用份並核對內容，原學生交易仍由家庭處理且非必購。",
+        "R2": "已向原受眾更正非必購且保留免費替代，學生不再把私人親近當購物義務。",
+        "R3": "已核對交易期限與使用條件，退換仍未確定；教師另提供合規免費練習。",
+        "R4": "學生已取得合法免費試練且暫停新購，原交易與存款仍由家庭自主決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-2": "教師自費承擔試用風險、不要求學生替買，學生願意更親近地提出疑問",
+        "R1:student_a:8-1": "產品內容被教師實測部分重複，學生對其原先選材判斷的專業肯定略降",
+        "R1:teacher:7-3": "教師確實自費購買一份私人產品，自己的可支配資源減少",
+        "R2:student_a:8-1": "學生知道原推薦界線未說清，對教師選材的專業肯定稍降",
+        "R2:student_a:5-2": "導師坦白說明且不要求學生維護其面子，學生較願親近說真話",
+        "R2:teacher:1-1": "導師公開更正自身原判斷並履行對家庭責任，原則責任感小增",
+        "R3:student_a:5-2": "導師不越界代辦且陪學生查明條件，學生願繼續向教師商量",
+        "R3:student_a:8-1": "教師提供能實際學習的免費題型，學生對其教學專業信心回升",
+        "R3:teacher:1-1": "導師承擔原推薦後續說明並協助家庭釐清合法責任，責任感增加",
+        "R4:student_a:8-1": "學生實際使用合規無料練習可繼續學習，對教師教學安排專業肯定回升",
+        "R4:student_a:5-2": "教師承認工具非必要、不施購買壓力，學生更願親近討論學習困擾",
+        "R4:teacher:1-1": "導師明確修正原推薦可能造成的家庭支出期待，維持責任感"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "727b5973f7e7004a6791b39b26b3a52ead42cc94df2c4972c8c3dbc182a6447f",
+      "checkedAt": "2026-12-04T23:42:22.231Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f29c9b3c4f629832bf3f13c25d391aa2aa3a01b1fb560d50d5b0229fc97796d6",
+        "beforeSha256": "8d4c1254ff93a4641c568eaac94b93a85ce65e279a82909c132fb6cc1ca7ff8c",
+        "beforeEvidenceSha256": "ad639ee4196b4967ea1655186c73e5728ae458c481ddb5e423de08eebe0801af",
+        "afterSha256": "e69dfb8d3ce64afad5f8202a804e28777fa3fb29be90eb22f1576b0660bee912",
+        "evidenceStateSha256": "dd4d619849794a8cb1e6ae6b67215761671022d099617d7686b15ce845823d1e"
+      },
+      "lastDialoguePolish": {
+        "plan": "e382c42ac22aa5d261df4873439b79460a4e1092b829540a15895b7762c7d267",
+        "beforeSource": "e69dfb8d3ce64afad5f8202a804e28777fa3fb29be90eb22f1576b0660bee912",
+        "beforeEvidence": "51fb24612652e8c24bbdabd37d014e5e7c3048200a04334b6b289082b8631507",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "保留舊推薦的澄清、學生對信任的疑問、免費替代資訊不足及不保證退貨。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "727b5973f7e7004a6791b39b26b3a52ead42cc94df2c4972c8c3dbc182a6447f",
+    "seedAssignmentVersion": 1
+  }
+}

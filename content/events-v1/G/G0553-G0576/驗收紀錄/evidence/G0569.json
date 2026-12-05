@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0569",
+  "seedId": "S0875",
+  "codes": [
+    "6-3",
+    "7-4",
+    "9-3",
+    "12-3"
+  ],
+  "batch": "G0553-G0576",
+  "sourcePath": "content/events-v1/G/G0553-G0576/G0569.md",
+  "planningSourcePath": "content/events-v1/G/G0553-G0576/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a7af1a2f915dbb29990c682114d71b9602dcc98d46481fd5284ae0588af54a21",
+      "checkedAt": "2026-11-27T08:11:20.193Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "設原可用的公共領取點，不附學生出勤名單。",
+            "action": "導師已在有權範圍設置不妨礙安全的教材領取點，未交付私人出勤紀錄。",
+            "tradeoff": "需要成人維護存量"
+          },
+          {
+            "id": 2,
+            "text": "維持原座位，教材由各人依正常方式領回。",
+            "action": "導師已拒絕本次以借講義為由的指定換位提案，保留原合法座位與領取方式。",
+            "tradeoff": "他仍需自行整理"
+          },
+          {
+            "id": 3,
+            "text": "由我接回教材統整，不指定他管理其他人的資料。",
+            "action": "導師已接回本次教材收發統整，不將學生私事交同儕管理。",
+            "tradeoff": "教師工作增加"
+          },
+          {
+            "id": 4,
+            "text": "提供可合法存取的既有電子版本，不讓人每天追一本。",
+            "action": "導師已提供可用電子教材並保留必要替代，不要求私帳或購買設備。",
+            "tradeoff": "設備與閱讀方式未必適合每人"
+          },
+          {
+            "id": 5,
+            "text": "邀本人正常工作時段談接駁變動造成哪些學習缺口。",
+            "action": "導師已發出自願短談邀約，不索取無關家庭路線或同儕行蹤。",
+            "tradeoff": "要另留時間"
+          },
+          {
+            "id": 6,
+            "text": "原班務只輪替整理公用存量，不列各人遲到與借用比較。",
+            "action": "導師已限縮可調整班務為安全公用存量整理，未轉派出勤或個別管理。",
+            "tradeoff": "效率可能降低"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想少找那疊紙，先整理自己的備課抽屜，不把收納工作又丟給他。",
+          "action": "導師已於自身可用工作時間整理本人資料，安全保管必要文件，不新增學生勞務。",
+          "tradeoff": "占我的空檔，也得面對自己的亂"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2704132208
+        },
+        "selectedIds": [
+          2,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 3,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "c8ac4111d11019168e1a0160221b3a2b2dad683650eb5fbca23067f5a4b2c36a"
+      },
+      "consequenceDirections": {
+        "A": "可以找到真正需要，不用管理他人來補安全感。",
+        "B": "學生能專心自己的份量，班務分工需說清楚。",
+        "C": "教師可先減少個人找物成本，學生不需替教師維持整齊。",
+        "D": "不把交通不穩直接變成全班換位，必要可及支持仍在。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "eae9c2ae8790f0ab5d9497e3a9a019c03cefe2f17ad8ad691d0cbe54425e5977",
+      "checkedAt": "2026-11-30T15:52:40.480Z",
+      "resultCausality": {
+        "R1": "學生自願談明缺件並向任課者詢問正常補領方式，尚未敘為領回完成；原座位與同儕名單不變。",
+        "R2": "導師親自統整教材，學生撤除同儕領取名單、改記本人缺件。",
+        "R3": "導師完成自己備課資料的固定整理，學生撤除同儕名單；座位維持原狀。",
+        "R4": "原座位與正常領件不變，學生自行停止換位通知並查詢本人資料。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-3": "學生主動向導師及任課者詢問本人缺件，社交主動性提高",
+        "R1:student_a:12-3": "學生撤回控制同儕領取名單的構想，對教師安排的介入降低",
+        "R1:teacher:9-3": "導師實際處理本班教材缺漏並確認補領流程，班務參與提高",
+        "R2:student_a:12-3": "學生停止嘗試主導他人的教材領取紀錄，決策介入降低",
+        "R2:student_a:9-3": "原本負責班務教材的學生，其本次收發統整實際由導師接回，承擔的班務工作範圍縮減；不是將從未核准的私人名單管理權算既有工作",
+        "R2:teacher:9-3": "導師承接原教材統整並保護同學領件資訊，班務參與增加",
+        "R3:student_a:12-3": "學生撤除自己擬定的他人座位名單，不再干預導師座位安排",
+        "R3:student_a:6-3": "學生轉為向任課者詢問本人缺件，社交主動性增加",
+        "R4:student_a:12-3": "學生收回對全班換位的要求，介入他人座位決策降低",
+        "R4:student_a:6-3": "學生自行與原同伴及正式窗口溝通學習需求，社交主動性增加",
+        "R4:teacher:9-3": "導師維持班級領件與座位程序，實際參與班務管理",
+        "R3:teacher:6-3": "導師本人在收納時主動向學生說明可補領窗口與座位界線，實際發起一段針對其需要的互動；不以抽屜整理就推定生活作息改變"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B24依正式SOP及暫行V3獨立完整核讀24篇96R一次、逐人本人因果與58庫審查，集中定向修正且只複核受影響R；原CLI、Stage2測試與工程檢查已通過"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c3248ca7660f620920098496a00d27e7abab736773412c96728e28c1821e0a35",
+      "checkedAt": "2026-12-04T16:19:42.896Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "301fe7b9d80c188fe5f7b9adc58c689bc89dac16ade124374f0a6ba6e2dd613b",
+        "beforeSha256": "0bbdf2e01197df0d240f1a6ed2f521b6aa70f6259d6997a27a654feec6eb76c0",
+        "beforeEvidenceSha256": "b0b7b21b2396eea23785c90ef49209d43a68bccf3d16781d2e3ca0ba56f155d4",
+        "afterSha256": "c3248ca7660f620920098496a00d27e7abab736773412c96728e28c1821e0a35",
+        "evidenceStateSha256": "c95d2c21a1e7b31d6664978273913f2073bef6935105511fcd7593b06cdca102"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c3248ca7660f620920098496a00d27e7abab736773412c96728e28c1821e0a35",
+    "seedAssignmentVersion": 1
+  }
+}

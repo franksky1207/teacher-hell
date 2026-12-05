@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0115",
+  "seedId": "S0185",
+  "codes": [
+    "3-2",
+    "7-3",
+    "8-3",
+    "11-2"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0115.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G05",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "219e44c8abf11f73a21d8e0aca5ba970df1c080f5c874cefdd57fb1d959d8a76",
+      "checkedAt": "2026-11-28T13:11:52.290Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先比對學校已有、能用的資料，今天不多搭車。",
+            "action": "導師已比較校內現有合法資料，今天不多搭車。",
+            "tradeoff": "省成本但版本可能不同。"
+          },
+          {
+            "id": 2,
+            "text": "先算交通費和時間，離校條件允許才由本人決定要不要去。",
+            "action": "導師已依合法離校條件由本人自行決定前往，先列交通與時間成本。",
+            "tradeoff": "尊重選擇但要承擔行程。"
+          },
+          {
+            "id": 3,
+            "text": "問店家有沒有可合法遠端查看的目錄或內容介紹。",
+            "action": "導師已詢問店家是否提供合法遠端索引或內容資訊。",
+            "tradeoff": "少一趟但未必有。"
+          },
+          {
+            "id": 4,
+            "text": "先拿現有版本完成一項練習。",
+            "action": "導師已先用手上版本完成一項實際練習。",
+            "tradeoff": "立刻開始但不一定最合適。"
+          },
+          {
+            "id": 5,
+            "text": "記好店家確認過的條件，另挑時間和車資都能負擔的一天。",
+            "action": "導師已把店家已確認的條件記下，另選可負擔時間。",
+            "tradeoff": "可規劃但供應可能變。"
+          },
+          {
+            "id": 6,
+            "text": "問學校有沒有借閱或代訂的方式。",
+            "action": "導師已詢問校內合法借閱或代訂管道。",
+            "tradeoff": "成本可能低但需等待。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "承認自己也很討厭白忙，陪他把車資和時間算清楚後，去不去完全由他自己決定。",
+          "action": "導師已坦言自己也討厭白跑一趟，陪學生算清車資與剩餘時間後把去留決定權完全交還本人，不再代踩煞車。",
+          "tradeoff": "徹底尊重學生自主且不幫他避險，但學生若仍前往須自負白忙成本。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1800760639
+        },
+        "selectedIds": [
+          4,
+          6,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 3,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "5640f19def4714045ab374b73b1ba2d8e269ba8eaca08bdb679b980ca374b0d1"
+      },
+      "consequenceDirections": {
+        "A": "詢問校內合法借閱或代訂管道，成本可能低但需等待。",
+        "B": "學生可先判斷；不能要求侵權掃本。",
+        "C": "先用手上版本完成一項練習，立刻開始但不一定最合適。",
+        "D": "學生拿回最終決定權，可能選擇賭一趟或自己收手；教師不代做選擇。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.799Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：將emotional改為算清車資與時間後把去留決定權完全交還學生本人，釐清決策權並與ord1（比對校內資料、今天不多搭車）拉開差異，依SOP重抽。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先比對學校已有、能用的資料，今天不多搭車。",
+                "action": "導師已比較校內現有合法資料，今天不多搭車。",
+                "tradeoff": "省成本但版本可能不同。"
+              },
+              {
+                "id": 2,
+                "text": "先算交通費和時間，離校條件允許才由本人決定要不要去。",
+                "action": "導師已依合法離校條件由本人自行決定前往，先列交通與時間成本。",
+                "tradeoff": "尊重選擇但要承擔行程。"
+              },
+              {
+                "id": 3,
+                "text": "問店家有沒有可合法遠端查看的目錄或內容介紹。",
+                "action": "導師已詢問店家是否提供合法遠端索引或內容資訊。",
+                "tradeoff": "少一趟但未必有。"
+              },
+              {
+                "id": 4,
+                "text": "先拿現有版本完成一項練習。",
+                "action": "導師已先用手上版本完成一項實際練習。",
+                "tradeoff": "立刻開始但不一定最合適。"
+              },
+              {
+                "id": 5,
+                "text": "記好店家確認過的條件，另挑時間和車資都能負擔的一天。",
+                "action": "導師已把店家已確認的條件記下，另選可負擔時間。",
+                "tradeoff": "可規劃但供應可能變。"
+              },
+              {
+                "id": 6,
+                "text": "問學校有沒有借閱或代訂的方式。",
+                "action": "導師已詢問校內合法借閱或代訂管道。",
+                "tradeoff": "成本可能低但需等待。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "承認自己也怕白忙，先陪他拿掉今天多跑一趟的安排。",
+              "action": "導師已承認自己也怕白問白忙，今天先陪他刪掉一趟不必證明有用的行程。",
+              "tradeoff": "放下沉沒成本但可能遺憾。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3064226585
+            },
+            "selectedIds": [
+              5,
+              1,
+              3
+            ],
+            "finalChoiceMap": {
+              "A": 1,
+              "B": "emotional",
+              "C": 3,
+              "D": 5
+            },
+            "optionsDigest": "2274c2f7269c1709f01b6e1dfc44c6446242dd09272ed1937de7ecc7270e2b30"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生可先用；不足處仍需處理。",
+            "B": "學生仍可自己選；教師不代決定去不去。",
+            "C": "學生可先判斷；不能要求侵權掃本。",
+            "D": "學生可再核對；不能保證保留。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "aa3f4a044b752e77c2ca00704217cf3f6693f8eeb0c71f990e24948d4afebfa8",
+      "checkedAt": "2026-11-29T11:04:55.362Z",
+      "resultCausality": {
+        "R1": "學生取得校內借閱詢問進度並記下候補時程，實際供應尚待確認。",
+        "R2": "透過合法遠端索引確認版本差異，學生自行撤回當次前往錯誤版本的打算。",
+        "R3": "學生完成手邊練習並訂正限制條件，對額外交通購書需求暫緩決定。",
+        "R4": "學生在核算交通與返家限制後自主選擇當天不去書店，未違反核准交通方式。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G036",
+          "values": [
+            0,
+            -2,
+            1,
+            -1
+          ],
+          "key": "0,-2,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生停止把同學轉述當作可靠依據，開始依正式回覆判斷取得教材的機會。",
+        "R2:student_a:8-3": "學生由未核實傳聞改以店家合法資料核對教材版本，資訊採信傾向趨於審慎。",
+        "R3:student_a:3-2": "學生以自己實際解題成果重新判斷新增教材的急迫性，決策較有根據。",
+        "R4:student_a:3-2": "學生以車資、剩餘時間及已核對的返家條件自行比較去留，決定當天先返家，判斷建立在具體限制上。",
+        "R1:student_a:3-2": "學生停止盲目計算車資，圈出校內候補日期並決定先完成手邊題目再評估。",
+        "R1:teacher:3-2": "導師協助詢問校內合法管道並如實告知待確認狀態，未作空泛保證。",
+        "R1:teacher:8-3": "導師向校內權責窗口查證實際可提供版本，不依傳聞行事。",
+        "R2:student_a:3-2": "學生核對遠端索引後發現版本不符，自行劃掉資料並收回車資取消該趟前往。",
+        "R2:teacher:3-2": "導師協助確認資訊來源與當日交通限制，將最終去留交由學生判斷。",
+        "R2:teacher:8-3": "導師向店家查證合法遠端索引與適用年級，避免依未核實傳聞行動。",
+        "R3:student_a:8-3": "學生透過實作發現漏看限制條件，不再輕信「買新書就有更快解法」的說法。",
+        "R3:teacher:3-2": "導師引導學生先以手邊既有版本完成實作練習，協助看清實際錯因。",
+        "R3:teacher:8-3": "導師以具體練習驗證問題根源，破除對未到手新書的未核實想像。",
+        "R4:student_a:8-3": "學生存下書店電話以便改天先確認有貨再決定，不再盲目搭車前往。",
+        "R4:student_a:11-2": "學生決定不轉車去書店而按時返家，保有原本的返家時間餘裕。",
+        "R4:teacher:3-2": "導師陪學生把車資、可用時間與返家限制逐一算清以利決策。",
+        "R4:teacher:11-2": "導師花費自身時間陪伴學生核算交通與時間限制。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b9de9d9a9bb9884eacbf49e56ea5d8c604a2cfc61e8a1e459f02a6633808a298",
+      "checkedAt": "2026-12-04T16:19:26.408Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3dd7437be8717dc96675747a34f9f5311512b5557bd35a5cbf3b227e781b7f32",
+        "beforeSha256": "e139bbf3cd9147fc0ae0172519189af3d203b04d419c76ce242ec49a5e3c1a05",
+        "beforeEvidenceSha256": "eae0bffae91684b8b22b89923281ed8f4d3c858e41049819fd07c983dd543a0c",
+        "afterSha256": "b9de9d9a9bb9884eacbf49e56ea5d8c604a2cfc61e8a1e459f02a6633808a298",
+        "evidenceStateSha256": "6a4db9a5c638ef3205bc38500e75b53cc9ebf1a37855a1a8100dfeee0e253d83"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b9de9d9a9bb9884eacbf49e56ea5d8c604a2cfc61e8a1e459f02a6633808a298",
+    "seedAssignmentVersion": 1
+  }
+}

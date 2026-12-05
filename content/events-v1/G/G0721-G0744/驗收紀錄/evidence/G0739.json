@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0739",
+  "seedId": "S1149",
+  "codes": [
+    "2-4",
+    "3-3",
+    "5-2",
+    "8-2"
+  ],
+  "batch": "G0721-G0744",
+  "sourcePath": "content/events-v1/G/G0721-G0744/G0739.md",
+  "planningSourcePath": "content/events-v1/G/G0721-G0744/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a1eb336c9d8715f1352955455622c94d2067d4187bf35f61a8a856dc7e8ff9ec",
+      "checkedAt": "2026-11-27T13:36:30.151Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只看他已完成的組裝圖與成品，給一個具體回饋。",
+            "action": "導師已在本人合法回饋範圍檢視自願展示的圖與成品，不要求拆重組。",
+            "tradeoff": "看不到即時操作"
+          },
+          {
+            "id": 2,
+            "text": "改用紙上的轉動序列討論，不再碰實物。",
+            "action": "導師已提供自有可用有限序列練習，不取學生私物或新增計時要求。",
+            "tradeoff": "少了手感"
+          },
+          {
+            "id": 3,
+            "text": "請他自願只對願意的伙伴示範一面，不替全班修道具。",
+            "action": "導師已提出限安全單面的自願同儕示範邀請，未取得雙方同意或指派修理。",
+            "tradeoff": "可能無人想看"
+          },
+          {
+            "id": 4,
+            "text": "今天到這裡，各自回原午休，不再加下一面。",
+            "action": "導師已結束本人非必要追加魔方活動，不影響既有合規休息。",
+            "tradeoff": "兩人興頭被截斷"
+          },
+          {
+            "id": 5,
+            "text": "一起核對原可用說明中的適用步驟，不用我的記憶壓過圖。",
+            "action": "導師已在物主自願範圍查閱可用操作說明，不強拆或保證修復。",
+            "tradeoff": "要花時間，也可能仍不熟"
+          },
+          {
+            "id": 6,
+            "text": "讓他只記今天學到的一個調整，私下留著，不交我打分。",
+            "action": "導師已提供有限自願私人步驟短記方式，不收件或要求重做。",
+            "tradeoff": "少了成績感"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不服被他說中，乾脆拿自己的完整魔方請他教我慢做一面；我做，他願意才指點。",
+          "action": "導師已提出本人實作、學生自願有限指點的邀請，未取得答應或完成一面，不強扭零件。",
+          "tradeoff": "自己可能笨得很明顯，也用掉休息"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4085299242
+        },
+        "selectedIds": [
+          3,
+          4,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 2,
+          "D": 4
+        },
+        "optionsDigest": "7c1c80c9894e0c6303e469c8e1dafb656e3bb210a7e96a56a5aa6f015d974fa8"
+      },
+      "consequenceDirections": {
+        "A": "能分享能力，不把會裝變維修義務。",
+        "B": "教師把專業面子放進現場，不要求學生教到會或修所有道具。",
+        "C": "可談推理，不能把紙上答對當機械操作已會。",
+        "D": "可以停在完成一面，不讓遊戲吞掉休息。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "dab8f1b6e929eee36fe5aa797a393af8d0c6183805655632cf96d98e0cf8464f",
+      "checkedAt": "2026-12-04T23:42:22.729Z",
+      "resultCausality": {
+        "R1": "學生自願向一位同學示範單面，不計時或承擔全班維修。 單面示範時對齊視角、逐格停下核對的互動，伙伴自願參與而非新增全班修理或計時。",
+        "R2": "學生只自願指點一個轉角；教師未完成一面或使用學生私物。",
+        "R3": "教師完成有限序列紙練習；學生新補方向箭頭，未碰私人魔方。 紙張朝向造成誤讀、師生固定視角後逐格指認的過程，私人魔方不作試錯工具。",
+        "R4": "本次追加魔方活動取消，學生按原休息離開且保留私人魔方。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師看見學生慢速示範成功而自嘲原先催快，當下愉悅增加。",
+        "R1:student_a:3-3": "學生實際新增一對一單面說明及核對操作，執行能力提高。",
+        "R1:student_a:8-2": "學生見教師不再要求每步計秒且尊重單面示範，對教師效率教法的質疑略減。",
+        "R2:teacher:2-4": "教師親自嘗試慢做且能自嘲第一次轉錯，當次愉悅增加。",
+        "R2:student_a:5-2": "學生見導師願放下速度比較、改請他有限指點，對導師親近感增加。",
+        "R2:student_a:8-2": "學生確認教師不再硬用自己不熟的計時法，對其教法的質疑降低。",
+        "R3:teacher:3-3": "教師實際依紙上指向核對一組轉動步驟，執行方式提高精確度。",
+        "R3:student_a:3-3": "學生主動補上能避免方向誤判的箭頭，操作執行更清楚。",
+        "R3:student_a:8-2": "學生見教師改採無實物強扭的序列方法，對原效率教法的質疑下降。",
+        "R4:teacher:2-4": "教師失去原本期待的師生慢做較量，當次愉悅略減。",
+        "R4:student_a:2-4": "學生原還想玩下一面，活動停止讓當下愉悅下降。",
+        "R4:student_a:5-2": "學生見教師尊重休息與私人道具而不強留，對導師親近感提高。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "dab8f1b6e929eee36fe5aa797a393af8d0c6183805655632cf96d98e0cf8464f",
+      "checkedAt": "2026-12-04T23:42:22.732Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "87cc641c3a41b053d1093787210fcaed824ed21146051c1d2012a48cf888d797",
+        "beforeSha256": "7f87d221ff816b73eddcc5c4f549cc6bc47d6f6fdf7dc362e15b669b905bc13f",
+        "beforeEvidenceSha256": "c8a360ff8f2fb62c2e3935b1462db6cca9eb1de411e99bf61074beed6789346e",
+        "afterSha256": "6e39262df949f429c8356cc6effd7108f88b6f7a3e8940e6ed5b2164bf5329dc",
+        "evidenceStateSha256": "c6449edfea7422515357bfbf71b86b89d89ada1dfdf5ddcc7c78bfa28cd419ca"
+      },
+      "lastDialoguePolish": {
+        "plan": "2e649aa98296a0b0dba2fadcc0d55cb28637fbb21b09fee30af886cf7e1ed0d8",
+        "beforeSource": "6e39262df949f429c8356cc6effd7108f88b6f7a3e8940e6ed5b2164bf5329dc",
+        "beforeEvidence": "65235aec56ece7e5f316a810c7606d0ac6e03044c1cde0551c8c111fec93df9f",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "依原句留下學生覺得慢才像真的在學，不新增誰較快或新承諾。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "dab8f1b6e929eee36fe5aa797a393af8d0c6183805655632cf96d98e0cf8464f",
+    "seedAssignmentVersion": 1
+  }
+}

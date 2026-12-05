@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0173",
+  "seedId": "S0273",
+  "codes": [
+    "3-2",
+    "6-4",
+    "9-3",
+    "12-2"
+  ],
+  "batch": "G0169-G0192",
+  "sourcePath": "content/events-v1/G/G0169-G0192/G0173.md",
+  "planningSourcePath": "content/events-v1/G/G0169-G0192/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "966b927af6d143b7982a486d95635c95ea913fecf11349495be47706c69e054e",
+      "checkedAt": "2026-11-28T13:17:26.970Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先說明椅子原先的用途，再請他自願協助恢復安全座位",
+            "action": "導師已先說明椅子原先的用途，再請他自願協助恢復安全座位",
+            "tradeoff": "會讓同學知道你沒有先交代，他也可以不再代勞"
+          },
+          {
+            "id": 2,
+            "text": "先預留幾個獲准的可選座位，等訪客到場後再請對方自行選座。",
+            "action": "導師已先預留獲准的彈性座位配置，待訪客到場後再請對方自選位置。",
+            "tradeoff": "開場會多一段安排時間，也可能打亂原先動線"
+          },
+          {
+            "id": 3,
+            "text": "請學生說明平常怎麼判斷哪些椅子要收，和你核對容易誤會的情形",
+            "action": "導師已請學生說明平常怎麼判斷哪些椅子要收，和你核對容易誤會的情形",
+            "tradeoff": "會暫用課前時間，也可能發現不只今天交代不清"
+          },
+          {
+            "id": 4,
+            "text": "由你自己搬回需要的椅子，讓他先準備上課",
+            "action": "導師已由你自己搬回需要的椅子，讓他先準備上課",
+            "tradeoff": "你得處理眼前雜務，原定開場可能晚一點"
+          },
+          {
+            "id": 5,
+            "text": "與班務同學約定臨時移位要留下簡短用途與恢復時間，僅標必要資訊",
+            "action": "導師已與班務同學約定臨時移位要留下簡短用途與恢復時間，僅標必要資訊",
+            "tradeoff": "教師自己也得遵守，教室會多一些簡短標示"
+          },
+          {
+            "id": 6,
+            "text": "私下告訴他，指出是老師移動並不等於頂嘴，讓他選下次方便的提醒方式",
+            "action": "導師已私下告訴他，指出是老師移動並不等於頂嘴，讓他選下次方便的提醒方式",
+            "tradeoff": "學生不一定立即敢說，教師之後也須用反應證明"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "不想再被自己那套座位順序綁住，提議若在場同學與場地管理都同意，把今天的訪談改成小圓圈。",
+          "action": "導師已向現場相關學生提出改為小圓圈座位的提議，待全員同意並確認場地許可及安全動線後才移動，不擅占他班空間或強迫搬重物。",
+          "tradeoff": "要重排安全動線，也可能少了前後整齊的座位"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 620777163
+        },
+        "selectedIds": [
+          6,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 2,
+          "D": 6
+        },
+        "optionsDigest": "6d4453153dc16abb9cb5e32d9d0a9ae56028e35c946ff4bde06dd79d2af590c3"
+      },
+      "consequenceDirections": {
+        "A": "臨時移位留下簡短標示能減少誤會，但教師自己也得遵守。",
+        "B": "若獲同學與場地許可改為小圓圈，訪談氣氛較平等，但原本依賴固定位置的班務得暫時重做。",
+        "C": "訪客到場後不必只坐教師指定位置，學生也看見椅子不是永遠只能回原處。",
+        "D": "學生知道指出老師的疏漏不等於頂嘴，仍需教師後續用反應證明。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:17:26.964Z",
+          "reason": "B4定向修正：修正ord2訪客尚未到場卻寫已等訪客自選，改為先預留獲准彈性座位；修正E調整小圓圈未確認相關學生與場地許可即稱已完成，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先說明椅子原先的用途，再請他自願協助恢復安全座位",
+                "action": "導師已先說明椅子原先的用途，再請他自願協助恢復安全座位",
+                "tradeoff": "會讓同學知道你沒有先交代，他也可以不再代勞"
+              },
+              {
+                "id": 2,
+                "text": "等訪客到場後，請對方從獲准的位置中自行選座",
+                "action": "導師已等訪客到場後，請對方從獲准的位置中自行選座",
+                "tradeoff": "開場會多一段安排時間，也可能打亂原先動線"
+              },
+              {
+                "id": 3,
+                "text": "請學生說明平常怎麼判斷哪些椅子要收，和你核對容易誤會的情形",
+                "action": "導師已請學生說明平常怎麼判斷哪些椅子要收，和你核對容易誤會的情形",
+                "tradeoff": "會暫用課前時間，也可能發現不只今天交代不清"
+              },
+              {
+                "id": 4,
+                "text": "由你自己搬回需要的椅子，讓他先準備上課",
+                "action": "導師已由你自己搬回需要的椅子，讓他先準備上課",
+                "tradeoff": "你得處理眼前雜務，原定開場可能晚一點"
+              },
+              {
+                "id": 5,
+                "text": "與班務同學約定臨時移位要留下簡短用途與恢復時間，僅標必要資訊",
+                "action": "導師已與班務同學約定臨時移位要留下簡短用途與恢復時間，僅標必要資訊",
+                "tradeoff": "教師自己也得遵守，教室會多一些簡短標示"
+              },
+              {
+                "id": 6,
+                "text": "私下告訴他，指出是老師移動並不等於頂嘴，讓他選下次方便的提醒方式",
+                "action": "導師已私下告訴他，指出是老師移動並不等於頂嘴，讓他選下次方便的提醒方式",
+                "tradeoff": "學生不一定立即敢說，教師之後也須用反應證明"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "你不想再被自己那套座位順序綁住，徵得相關同學同意，把今天的訪談改成獲准空間裡一個小圓圈",
+              "action": "導師已在場地許可與安全條件下調整本次活動座位為小圓圈，不擅占他班空間或強迫學生搬動重物",
+              "tradeoff": "要重排安全動線，也可能少了前後整齊的座位"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 249686480
+            },
+            "selectedIds": [
+              2,
+              3,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": 1,
+              "B": 2,
+              "C": "emotional",
+              "D": 3
+            },
+            "optionsDigest": "963b61a13eac16f2bb2c45a53a3683a76e1694828e8d3913de8c9917caf6e8fb"
+          },
+          "previousConsequenceDirections": {
+            "A": "來客有位子可坐，學生卻不必靠猜老師眼神決定下一步。",
+            "B": "訪客不必坐教師指定的位置，學生也看見椅子不是永遠只能回原處。",
+            "C": "訪客與學生可以直接看見彼此，原先依賴固定位置的班務卻得暫時重做。",
+            "D": "復位工作能有較明確的依據，但不能期待一談完就涵蓋所有臨時變動。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "17d316f02afe9b8356bcc947ed5aeaeb23bf8803a358c2f8c96de87217185c95",
+      "checkedAt": "2026-12-02T00:24:03.136Z",
+      "resultCausality": {
+        "R1": "建立必要資訊的移位提示方式，現場座位仍待合法整理。",
+        "R2": "圓圈座位僅提出待同意與場地核可，椅子未擅自搬動。",
+        "R3": "合法彈性座位已預留，訪客尚未到場選位。",
+        "R4": "學生選定較能開口提醒的方式，訪客座位尚未最終確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "導師增訂並確認臨時移位班務規則",
+        "R1:student_a:9-3": "班務學生自願承接提示與復位核對",
+        "R1:student_a:6-4": "學生較願意就座位用途直接詢問而非默默猜測",
+        "R2:teacher:9-3": "導師新增座位協調與安全確認工作",
+        "R2:student_a:6-4": "持碼班務學生直接提醒訪客的位置尚待確認，不再因怕頂撞而默默搬椅子，當次衝突迴避略減；動線疑問是門邊另一位無數值同學提出，不轉記到本人。",
+        "R2:student_a:9-3": "學生主動協助核對班級座位安排",
+        "R3:teacher:9-3": "導師確認彈性座位與班級秩序安排",
+        "R3:student_a:9-3": "班務學生參與預留座位及現場提醒",
+        "R3:student_a:3-2": "學生分辨現在須處理與待訪客選定的步驟",
+        "R4:teacher:9-3": "導師釐清班務提醒流程並協助後續復位",
+        "R4:student_a:6-4": "學生開始練習直接詢問而非因怕冒犯而沉默",
+        "R4:student_a:12-2": "學生從猜導師視線，轉為主動向導師確認空位安排，對導師當次安排的注意更具體；不是把希望導師關注自己記成12-2。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "b1fa1c7b267e60038ed0fabbc16d9113d517d89b59f03659e22e878a48e7e587",
+            "checkedAt": "2026-11-29T22:41:32.683Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R1",
+            "R4"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "869bbf9c4cb99c1ebcaaa3b6f638d864b1c6ba10c700425970567a53624a6203",
+      "checkedAt": "2026-12-04T16:19:28.850Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "6f531ab776b3d85abd4cde740ebc3d82e50ffe9710aca3e80e1760dfbbecd5f7",
+        "beforeSha256": "a27082a875647856a2512a944eef5dea8d2af028e082aa7d24ce3ec90a3ed4f5",
+        "beforeEvidenceSha256": "11891087cff88ed7cef5f17469e402500c8b019e5350b4548da60f30db7dca5c",
+        "afterSha256": "869bbf9c4cb99c1ebcaaa3b6f638d864b1c6ba10c700425970567a53624a6203",
+        "evidenceStateSha256": "160c2074d714dcd053ab0d615f39229039f31818a980a7c32102070a1ac765fd"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "869bbf9c4cb99c1ebcaaa3b6f638d864b1c6ba10c700425970567a53624a6203",
+    "seedAssignmentVersion": 1
+  }
+}

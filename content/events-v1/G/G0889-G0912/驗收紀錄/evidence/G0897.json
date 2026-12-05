@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0897",
+  "seedId": "S1378",
+  "codes": [
+    "1-3",
+    "3-2",
+    "7-3",
+    "12-3"
+  ],
+  "batch": "G0889-G0912",
+  "sourcePath": "content/events-v1/G/G0889-G0912/G0897.md",
+  "planningSourcePath": "content/events-v1/G/G0889-G0912/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "81132612579ebca44adce2edd67b6de13abcf220b71811f3fc52dbae3e925174",
+      "checkedAt": "2026-11-27T15:12:48.829Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只走原校內助學評估，不接受本次私下指定供款。",
+            "action": "導師已婉拒本人非必要指定私援，維持原必要支持與合法助學途徑。",
+            "tradeoff": "善意暫時沒去處"
+          },
+          {
+            "id": 2,
+            "text": "向原助學窗口詢問是否能合法受理不指定受助者的捐助。",
+            "action": "導師已查詢既有合法非指定捐助方式，未取得款項或核准。",
+            "tradeoff": "他無法確保幫這位"
+          },
+          {
+            "id": 3,
+            "text": "先請原適任者依法與本人及監護人確認需求，不提私人出資者。",
+            "action": "導師已提出限必要知情的需求確認接續，未取得意願、資料或配鏡。",
+            "tradeoff": "需等意願"
+          },
+          {
+            "id": 4,
+            "text": "提供原正式助學資訊給出資家長，不讓他追個案。",
+            "action": "導師已提供現有合法捐助資訊，不透露個案或授追蹤權。",
+            "tradeoff": "沒有他想的即時成果"
+          },
+          {
+            "id": 5,
+            "text": "若需求與意願確認，再向原權責申請符合選店自主的支持方案。",
+            "action": "導師已提出以需求意願及合法自主為前提的方案評估需求，未核准或完成援助。",
+            "tradeoff": "不一定准，也要等待"
+          },
+          {
+            "id": 6,
+            "text": "本次不接名片代辦，由原家長自行決定是否正式捐助。",
+            "action": "導師已拒絕本人非必要指定店家代辦角色，不收款或安排離校。",
+            "tradeoff": "他可能失望"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也很想快點幫到，但不想孩子欠我一副眼鏡，自己把原可公開的助學路徑整理成一般資訊給全班，不讓誰被點出來。",
+          "action": "導師已製作並提供本人有權公開的有限一般助學資訊，不揭個案或保證取得補助。",
+          "tradeoff": "得多整理，當事人也未必使用"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1182414551
+        },
+        "selectedIds": [
+          1,
+          5,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "16bb0141fe0a43fd4cef0a42828159a803f077e36914e5a2fa6a571efe029ff1"
+      },
+      "consequenceDirections": {
+        "A": "教師主動提供普遍可得資訊而非個案施恩，不以廣發資料代必要個別關心。",
+        "B": "可保選擇，不讓拒款等於不幫學生。",
+        "C": "可分捐與掌控，查詢不是已收錢。",
+        "D": "可分開多項條件，不用匿名出資遮家庭知情。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c05660b10dd0fb46402a9e365bc3daa55868a1bb7a5b28bbc7321bfabfb40aa9",
+      "checkedAt": "2026-12-01T22:17:10.284Z",
+      "resultCausality": {
+        "R1": "一般助學資訊已公開，指定店家安排撤回。校方仍個別處理視力關心，沒有收款或承諾補助。",
+        "R2": "無指定私援或學生間探問；原校內視力關心與助學評估照常。",
+        "R3": "取得非指定捐助的一般程序資訊，家長自行保留窗口，未收款、未承諾用途或補助。",
+        "R4": "方案評估需求已送，尚待確認需求與本人及監護意願，無預約或援助。家長暫停代排。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "經實際接到三次詢問，辨明公開資訊只能提供入口，須區分個案及正式窗口。",
+        "R1:guardian_a:12-3": "看到一般資訊確可使家庭自行詢問後，明確撤回要求導師帶學生去指定店的做法。",
+        "R1:guardian_a:1-3": "他把重點轉到家庭能否方便、自在地尋求資訊，肯定把選擇留給對方。",
+        "R2:teacher:3-2": "回應當面詢問時確實區分看不清的急迫性與尚未知的支付能力。",
+        "R2:guardian_a:3-2": "從自己的過往聯想回到現有證據，明白可先判安全、尚不能判家境。",
+        "R2:guardian_a:12-3": "本人收回名片，也明說不找孩子另外追查受助者。",
+        "R3:teacher:3-2": "把是否可受理與捐助用途分開確認，辨明眼前程序尚無匯款依據。",
+        "R3:guardian_a:12-3": "從要導師代約指定店家改為本人考慮一般捐助，不再要求在個案上採用自己的店。",
+        "R3:guardian_a:3-2": "原先以熟店可以即刻代辦推斷可行，現在看到尚須分查受理與用途，據此停匯。",
+        "R4:teacher:3-2": "確知受助意願、選店及預約各是獨立條件，實際阻止未經確認的預排。",
+        "R4:guardian_a:12-3": "他劃掉原想代排的資料，接受家庭自行選擇。",
+        "R4:guardian_a:1-3": "從自己熟店的方便轉為承認受助家庭自有習慣，願意顧及不必額外奔波。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex / B38+B39 Stage2 自然語言與因果專項複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "df87690336645d20ebaf242840464406ea810cc9c396cc9b2abfbf37a834cbf5",
+      "checkedAt": "2026-12-04T16:19:55.646Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "6b28fd47c97bf4ca340bee3af654e0f554ec4c08c4ea1fa8c79610dc8d6fd9ae",
+        "beforeSha256": "eaf4a6a7991cd97595faef2223eca766ab4ca35f4566597d58f7cb64a0f1c8cb",
+        "beforeEvidenceSha256": "c55c6c29b5175160b59089304672279b8dea444ace2fc8c5742b9cd7cb2389c9",
+        "afterSha256": "df87690336645d20ebaf242840464406ea810cc9c396cc9b2abfbf37a834cbf5",
+        "evidenceStateSha256": "a8df4543e934afc2d6bc19cc6dc82a26414bee9d28bbfe46ca3c3866a45286d6"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "df87690336645d20ebaf242840464406ea810cc9c396cc9b2abfbf37a834cbf5",
+    "seedAssignmentVersion": 1
+  }
+}

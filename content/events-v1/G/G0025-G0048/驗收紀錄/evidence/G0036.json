@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0036",
+  "seedId": "S0060",
+  "codes": [
+    "2-1",
+    "4-3",
+    "6-2",
+    "11-3"
+  ],
+  "batch": "G0025-G0048",
+  "sourcePath": "content/events-v1/G/G0025-G0048/G0036.md",
+  "planningSourcePath": "content/events-v1/G/G0025-G0048/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ac05a200dedc97db1c424cd880379662d637628201a969781878c1272815852e",
+      "checkedAt": "2026-11-28T12:57:35.405Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "你接著讀，讓他自己決定要不要聽。",
+            "action": "導師已由教師接讀，讓本人自行決定是否旁聽。",
+            "tradeoff": "立即卸壓但少學生示範。"
+          },
+          {
+            "id": 2,
+            "text": "改成全班各自小聲練習。",
+            "action": "導師已改成全班各自低聲練習。",
+            "tradeoff": "不再聚焦但教師難逐一聽。"
+          },
+          {
+            "id": 3,
+            "text": "問他想不想改錄音，這節不公開播放。",
+            "action": "導師已提供本人自願錄音的選擇，當節不公開。",
+            "tradeoff": "保留表達但需設備及意願。"
+          },
+          {
+            "id": 4,
+            "text": "問他願不願意改幫忙提醒時間，不必上台。",
+            "action": "導師已邀本人轉做自願的時間提示協助。",
+            "tradeoff": "保留參與但可能像安撫安排。"
+          },
+          {
+            "id": 5,
+            "text": "先停示範，分別問笑聲對各人造成什麼影響。",
+            "action": "導師已暫停示範，先分別釐清笑聲造成的影響。",
+            "tradeoff": "回應傷害但課程延後。"
+          },
+          {
+            "id": 6,
+            "text": "讓全班自己選默讀，或兩人一起練讀。",
+            "action": "導師已讓全班自選默讀或兩人練讀。",
+            "tradeoff": "自主較多但教室組織複雜。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "把書蓋上不唸了，沉著臉反問剛才笑的人：「不然換你們站起來唸一段？」",
+          "action": "導師已把書蓋上暫停朗讀，當場沉著臉點問發笑的學生願不願意自己上台唸。",
+          "tradeoff": "直接替當事人出氣並震住笑聲，但課堂氣氛瞬間緊繃且可能引來反彈。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2508736706
+        },
+        "selectedIds": [
+          1,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 5,
+          "D": 1
+        },
+        "optionsDigest": "2915d8dbcfc2213e09ce0872d754a3bf18058ea4e4678155caa9fffa5f83eb55"
+      },
+      "consequenceDirections": {
+        "A": "全班低聲練習不再聚焦，但教師難逐一聽。",
+        "B": "笑聲瞬間止住、原示範者感到被護著，但全班氣氛變僵且教師需收拾後續。",
+        "C": "暫停示範釐清笑聲影響，回應傷害但課程延後。",
+        "D": "學生可退下；笑鬧者仍需另處理。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:23:32.009Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：將emotional改為把書蓋上、沉著臉當場反問剛才笑的人，與ord1教師接讀拉開實質行動與代價差異，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "你接著讀，讓他自己決定要不要聽。",
+                "action": "導師已由教師接讀，讓本人自行決定是否旁聽。",
+                "tradeoff": "立即卸壓但少學生示範。"
+              },
+              {
+                "id": 2,
+                "text": "改成全班各自小聲練習。",
+                "action": "導師已改成全班各自低聲練習。",
+                "tradeoff": "不再聚焦但教師難逐一聽。"
+              },
+              {
+                "id": 3,
+                "text": "問他想不想改錄音，這節不公開播放。",
+                "action": "導師已提供本人自願錄音的選擇，當節不公開。",
+                "tradeoff": "保留表達但需設備及意願。"
+              },
+              {
+                "id": 4,
+                "text": "問他願不願意改幫忙提醒時間，不必上台。",
+                "action": "導師已邀本人轉做自願的時間提示協助。",
+                "tradeoff": "保留參與但可能像安撫安排。"
+              },
+              {
+                "id": 5,
+                "text": "先停示範，分別問笑聲對各人造成什麼影響。",
+                "action": "導師已暫停示範，先分別釐清笑聲造成的影響。",
+                "tradeoff": "回應傷害但課程延後。"
+              },
+              {
+                "id": 6,
+                "text": "讓全班自己選默讀，或兩人一起練讀。",
+                "action": "導師已讓全班自選默讀或兩人練讀。",
+                "tradeoff": "自主較多但教室組織複雜。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "把書接回來：「今天換老師來卡詞好了。」",
+              "action": "導師已把書接回自己手上，說今天換老師承擔卡詞的尷尬。",
+              "tradeoff": "願意補位但仍占課時。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 2256666907
+            },
+            "selectedIds": [
+              6,
+              3,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": 3,
+              "B": "emotional",
+              "C": 1,
+              "D": 6
+            },
+            "optionsDigest": "fff065d3faac1fab33dfed989f10d0aecf67ca844a5acfa7ae54438821cf3c14"
+          },
+          "previousConsequenceDirections": {
+            "A": "本人可拒絕；不能以錄音補償退出。",
+            "B": "笑點可能轉回成人；不能用自嘲掩過取笑。",
+            "C": "學生可退下；笑鬧者仍需另處理。",
+            "D": "本人不再被孤立；教師需維持學習。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "cce3b87b5f59df29f00e8bea94551d03ff255cfa30b0b01701290aae2f548b47",
+      "checkedAt": "2026-12-04T23:26:08.135Z",
+      "resultCausality": {
+        "R1": "全班低聲練習解除個人聚焦，當事人自選坐回並少量參與；教師難逐一聽清、發笑者仍須另處理，未要求重登台。",
+        "R2": "情緒點問造成反彈與全班緊繃，發笑者拒絕登台、當事人也反對再用人示眾；導師撤回出氣式挑戰，但不撤銷取笑責任。",
+        "R3": "個別釐清具體受傷點與跟笑情況，當事人自願改做非台前分卡協助；不強迫原諒或復演，課程因處理延後。",
+        "R4": "教師接讀讓學生自由退下旁聽，學生自行重開書並提出未來非朗讀協助意願；未被要求補讀證明恢復，發笑行為仍需另處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-3": "自行選坐回低聲讀兩句，明說現在方式即可，沒有因同儕再上台。",
+        "R2:student_a:4-3": "在教師出氣式挑戰中直接要求別再替自己吵一輪，表明自己不願看他人被逼上台。",
+        "R3:student_a:11-3": "暫停台前後主動提出分頁碼卡，確認意願後實際完成非台前協助。",
+        "R4:student_a:4-3": "自行決定闔書再旁聽，並提出下次不朗讀的參與條件。",
+        "R1:student_a:11-3": "學生坐回座位後跟著小聲讀兩句，在可承受範圍內恢復課堂參與。",
+        "R1:teacher:4-3": "教師未要求學生重登台，尊重其「現在這樣就好」的選擇。",
+        "R2:student_a:2-1": "原示範者經過教師旁時直言「剛剛很生氣」，憤怒情緒明確升高。",
+        "R2:teacher:2-1": "教師當下帶著一股氣拿朗讀反問發笑學生，雖隨即收回但確有動怒。",
+        "R2:teacher:4-3": "教師收回出氣式挑戰並明確表示學生可以拒絕上台。",
+        "R3:student_a:4-3": "學生明確提出別再叫他上台的前提，並自願改做分頁碼卡協助。",
+        "R3:teacher:4-3": "教師先問清學生是否真的願意才交付分卡工作，不強迫復演或原諒。",
+        "R4:student_a:11-3": "學生主動提出下次可協助指頁，並指出教師漏讀的一個字，維持課堂配合意願。",
+        "R4:teacher:4-3": "教師接讀讓學生自由退下旁聽，並告知未來協助也可以不接，支持學生自主。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "cce3b87b5f59df29f00e8bea94551d03ff255cfa30b0b01701290aae2f548b47",
+      "checkedAt": "2026-12-04T23:26:08.137Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f788fea33291016e303d20f95f9bb07bdd1a631756edb59148fcdf100ba40411",
+        "beforeSha256": "472c90993f2fea2e091b1f2c09c6f6c8a75cd2ee6f5d7b51290295e3db438117",
+        "beforeEvidenceSha256": "67ddd77dec144d9d14ea1590d8527b021c2d3cfaaed16c6fc62f8137d9574e39",
+        "afterSha256": "9e603b35905bd9c66260e13d26b6491fbb3cccad2299d681f6d5848a6411ddd4",
+        "evidenceStateSha256": "68762f7f6eb33258d79dd76ee60925abb8b75b10a59db3f2106e5752f87b7d56"
+      },
+      "lastDialoguePolish": {
+        "plan": "67de8323a357004078a1c120e901a85a78d5a660c3b2a1d89c3b0e2d1460cfaa",
+        "beforeSource": "9e603b35905bd9c66260e13d26b6491fbb3cccad2299d681f6d5848a6411ddd4",
+        "beforeEvidence": "4f83f9876dc41c9c90ff6a726e34f0dbf2ef3686f3a4edf0ebadeeb1e129b935",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "把學生說自己受傷的具體原因寫回他嘴裡，保留對第一聲笑與後排跟著拉長聲音的差別；不指認新同學。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "cce3b87b5f59df29f00e8bea94551d03ff255cfa30b0b01701290aae2f548b47",
+    "seedAssignmentVersion": 1
+  }
+}

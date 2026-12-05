@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0520",
+  "seedId": "S0757",
+  "codes": [
+    "2-4",
+    "6-2",
+    "9-3",
+    "12-3"
+  ],
+  "batch": "G0505-G0528",
+  "sourcePath": "content/events-v1/G/G0505-G0528/G0520.md",
+  "planningSourcePath": "content/events-v1/G/G0505-G0528/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "67284d5631e56dfaaf318a29bc37c96e313096cce1c8c3f8452cac7bc3e6e6b9",
+      "checkedAt": "2026-11-28T13:33:41.879Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "按原條件提出借用申請，等結果再說。",
+            "action": "導師已將符合可申請條件的借用需求送交承辦，尚未核准或宣布遊戲成立。",
+            "tradeoff": "可能來不及這次用"
+          },
+          {
+            "id": 2,
+            "text": "這次不安排額外遊戲，班會照原任務。",
+            "action": "導師已取消自身可決定的當次非必要遊戲構想，不省略必要澄清或把取消當懲罰。",
+            "tradeoff": "原本興致會落空"
+          },
+          {
+            "id": 3,
+            "text": "改提不需借器材的小遊戲，先問大家是否真想玩。",
+            "action": "導師已提出可在原許可範圍進行的自願替代玩法，未假定全班同意。",
+            "tradeoff": "玩法不如期待"
+          },
+          {
+            "id": 4,
+            "text": "讓學生在原班務時間各提一種下次想做的事，再按規定選。",
+            "action": "導師已安排正常班務的開放提案，不預先批准內容或指派額外籌備。",
+            "tradeoff": "當下不會立刻玩到"
+          },
+          {
+            "id": 5,
+            "text": "我提供原本可用的自有簡單桌遊，但不保證全班都想參加。",
+            "action": "導師已在原校規允許範圍提出自有安全桌遊借用邀請，尚未同意開玩或取得參與者意願。",
+            "tradeoff": "動用私人用品，有借還成本"
+          },
+          {
+            "id": 6,
+            "text": "把桌上的借用單直接接回我手上，請班長只管回原本確定好的班務，借遊戲的事我自己再看要不要送件。",
+            "action": "導師已收回空白借用單並明確解除班務學生代為追問借用的責任，使其僅處理原定班務，後續是否正式送件由教師自行決定。",
+            "tradeoff": "班長立刻卸下被全班等著帶好消息的壓力；教師得多扛後續解釋。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想玩，但先拿自己的單人小遊戲回去解，不借全班替我過癮。",
+          "action": "導師已在私人可用時間試玩自有可用單人遊戲，不占學生課程或要求協助。",
+          "tradeoff": "用掉私人空檔，也可能解不開"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1396659708
+        },
+        "selectedIds": [
+          5,
+          6,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 5,
+          "D": 6
+        },
+        "optionsDigest": "a50d343f21c757205bcdff7456e794bac01535503e61721c185430139aa8b7b2"
+      },
+      "consequenceDirections": {
+        "A": "按原條件提出借用申請須等承辦核准，可能來不及這次用。",
+        "B": "教師的興趣可獨立存在，班會不因此加時。",
+        "C": "參與仍自願，不能拿教師提供逼全班玩。",
+        "D": "班務學生卸下替全班追借遊戲的壓力回到原班務，是否再送借用由教師承擔說明。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:33:41.873Z",
+          "reason": "B4定向修正：區分ord2取消當次額外遊戲與ord6教師接回空白借用單、解除班務學生追問借用之責任（使其僅管原定班務），依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "按原條件提出借用申請，等結果再說。",
+                "action": "導師已將符合可申請條件的借用需求送交承辦，尚未核准或宣布遊戲成立。",
+                "tradeoff": "可能來不及這次用"
+              },
+              {
+                "id": 2,
+                "text": "這次不安排額外遊戲，班會照原任務。",
+                "action": "導師已取消自身可決定的當次非必要遊戲構想，不省略必要澄清或把取消當懲罰。",
+                "tradeoff": "原本興致會落空"
+              },
+              {
+                "id": 3,
+                "text": "改提不需借器材的小遊戲，先問大家是否真想玩。",
+                "action": "導師已提出可在原許可範圍進行的自願替代玩法，未假定全班同意。",
+                "tradeoff": "玩法不如期待"
+              },
+              {
+                "id": 4,
+                "text": "讓學生在原班務時間各提一種下次想做的事，再按規定選。",
+                "action": "導師已安排正常班務的開放提案，不預先批准內容或指派額外籌備。",
+                "tradeoff": "當下不會立刻玩到"
+              },
+              {
+                "id": 5,
+                "text": "我提供原本可用的自有簡單桌遊，但不保證全班都想參加。",
+                "action": "導師已在原校規允許範圍提出自有安全桌遊借用邀請，尚未同意開玩或取得參與者意願。",
+                "tradeoff": "動用私人用品，有借還成本"
+              },
+              {
+                "id": 6,
+                "text": "把這次活動統籌接回，只請他處理原本確定的那項班務。",
+                "action": "導師已接回本人發起之非必要活動統籌，取消學生追加採借任務，不改原正常班務。",
+                "tradeoff": "教師多做協調"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我也想玩，但先拿自己的單人小遊戲回去解，不借全班替我過癮。",
+              "action": "導師已在私人可用時間試玩自有可用單人遊戲，不占學生課程或要求協助。",
+              "tradeoff": "用掉私人空檔，也可能解不開"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 1837431059
+            },
+            "selectedIds": [
+              5,
+              3,
+              2
+            ],
+            "finalChoiceMap": {
+              "A": 3,
+              "B": 2,
+              "C": "emotional",
+              "D": 5
+            },
+            "optionsDigest": "620a1cb8fe017778b1ce69e5f84b3a553ea12dd2753f9f7b39eb9f91471317d0"
+          },
+          "previousConsequenceDirections": {
+            "A": "能另有選擇，也可能沒人想換。",
+            "B": "學生須面對先說錯的尷尬，正常參與不受報復。",
+            "C": "教師的興趣可獨立存在，班會不因此加時。",
+            "D": "參與仍自願，不能拿教師提供逼全班玩。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5b24e24e63d72cdc7ae7cab57aa9551506dd0b6004f5b9a29fb3d6a0c62cf935",
+      "checkedAt": "2026-12-02T01:51:30.196Z",
+      "resultCausality": {
+        "R1": "正式借用申請已送交承辦但未核准；班長主動更正傳言並回原定班務。",
+        "R2": "導師私人單人遊戲已試玩並過關；班長對同學更正原借用狀態，無正式核准或新借用。",
+        "R3": "部分學生表示興趣、部分拒絕；導師依實際意願整理班務資訊，場地與時間尚未確認、桌遊未借出。",
+        "R4": "導師收回未送出的空白借用單；班長完成原定分工通知，未再替教師追問借用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "班長不再跟著同學歡呼宣稱獲准，親自更正尚未核准的消息",
+        "R1:student_a:12-3": "班長停止以全班期待催導師立即同意借用，對決策介入降低",
+        "R1:teacher:9-3": "導師實際送交申請並追蹤核准欄，履行當次班務程序",
+        "R2:student_a:6-2": "班長再次面對同學追問仍按空白核准欄回答，未從眾附和",
+        "R2:student_a:12-3": "班長停止代同學追促導師作遊戲借用決策",
+        "R2:teacher:2-4": "導師實際在私人時間過關並笑出聲，本人當次愉悅上升",
+        "R3:student_a:6-2": "班長沒有只跟隨多數歡呼，實際記錄不願意參加的聲音",
+        "R3:student_a:9-3": "班長親自完成班級自願參與意見整理",
+        "R3:teacher:9-3": "導師按個別意願整理實際班務安排，而非直接開放遊戲",
+        "R4:student_a:12-3": "班長不再嘗試替全班干預導師是否送件的具體決定",
+        "R4:student_a:9-3": "班長實際補齊兩位同學原本未收到的班務分工說明",
+        "R4:teacher:9-3": "導師收回借用責任、釐清班務分工並管理空白申請單"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "889b3b30e346be520e78e68d1a1859c933a84d3065f51b5dde5e2ef8c87b5920",
+      "checkedAt": "2026-12-04T16:19:41.432Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "575cea3ccd824a742303996304c49b5ce77abec09d8ba2fc3e5d620d902fc641",
+        "beforeSha256": "e562ee0530ec381abdc9eb92e052e056d9bda78c554eb8772214b833dedb882b",
+        "beforeEvidenceSha256": "42d5ed7424812da32800af9d59979f3cd8a1fa2fab8a9347b58c19e688155549",
+        "afterSha256": "889b3b30e346be520e78e68d1a1859c933a84d3065f51b5dde5e2ef8c87b5920",
+        "evidenceStateSha256": "48d2dda550e246ba61bf349c8d99424ac2ca5d85329a484f74c1cf586fc23a96"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "889b3b30e346be520e78e68d1a1859c933a84d3065f51b5dde5e2ef8c87b5920",
+    "seedAssignmentVersion": 1
+  }
+}

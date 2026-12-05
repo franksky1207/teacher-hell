@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0301",
+  "seedId": "S0437",
+  "codes": [
+    "2-4",
+    "3-2",
+    "8-3",
+    "11-4"
+  ],
+  "batch": "G0289-G0312",
+  "sourcePath": "content/events-v1/G/G0289-G0312/G0301.md",
+  "planningSourcePath": "content/events-v1/G/G0289-G0312/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "47f27204055c2dc065a1802ecf18cc5a18ee3d79ce0b6f8cc938d6e118700deb",
+      "checkedAt": "2026-11-27T05:13:30.067Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "不收作課堂設備，說清楚拒收的是用途與來源不確定",
+            "action": "導師已不收作課堂設備，說清楚拒收的是用途與來源不確定",
+            "tradeoff": "學生可能失落，也不能直接認定他故意買仿品"
+          },
+          {
+            "id": 2,
+            "text": "協助他與家長查詢正式消費處理方式，不代保證退換",
+            "action": "導師已協助他與家長查詢正式消費處理方式，不代保證退換",
+            "tradeoff": "要等相關資料，店家未必接受"
+          },
+          {
+            "id": 3,
+            "text": "使用學校來源明確且核准的設備，這次不靠私人補缺",
+            "action": "導師已使用學校來源明確且核准的設備，這次不靠私人補缺",
+            "tradeoff": "可能排不到，也須重排教學內容"
+          },
+          {
+            "id": 4,
+            "text": "請他只提供現有交易憑證與實際狀況，不再四處找人試用",
+            "action": "導師已請他只提供現有交易憑證與實際狀況，不再四處找人試用",
+            "tradeoff": "不能立即確認真偽，也避免擴大個資"
+          },
+          {
+            "id": 5,
+            "text": "私下聽他原先想幫班上解決什麼，再說明可行的非贈物方式",
+            "action": "導師已私下聽他原先想幫班上解決什麼，再說明可行的非贈物方式",
+            "tradeoff": "需要另花時間，也不一定有他想做的事"
+          },
+          {
+            "id": 6,
+            "text": "向有需要的班務同學說明私人借物先確認，不點他的購物故事",
+            "action": "導師已向有需要的班務同學說明私人借物先確認，不點他的購物故事",
+            "tradeoff": "可能引起猜測，教師須控制範圍"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也曾被折扣沖昏頭，拿自己一次買錯的非敏感收據給他看，先把你花冤枉錢的事講清楚",
+          "action": "導師已自願以本人無敏感資料的既有購物經驗作私人分享，不發送賣場連結或推薦交易，必要查證仍由適當窗口辦理",
+          "tradeoff": "要暴露自己的糗，也不能拿舊案例代替這次查證"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 380993532
+        },
+        "selectedIds": [
+          1,
+          3,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 1,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "f2ef1d46ad78c01c84403f68dd9fc79b7b9b3c82747321af7eeb1eb562b7e2ed"
+      },
+      "consequenceDirections": {
+        "A": "學生能處理自己的交易問題，卻不能把教師出面當成一定討得回錢。",
+        "B": "好意不替商品背書，但學生仍需有正常查詢途徑。",
+        "C": "學生可能比較敢承認失望，也可能覺得老師一樣不會買；你仍不能替他的商品下未核實結論。",
+        "D": "課程資源責任回到學校，學生卻可能覺得自己的熱心全無用途。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "66f7691d8aafd43b3c6c592b4b7ce2fb5ee5565b55072555f078cb682ed7fd86",
+      "checkedAt": "2026-11-30T04:34:33.554Z",
+      "resultCausality": {
+        "R1": "已提供正式查詢管道，商品真偽與退換結果未定，設備尚未收用。",
+        "R2": "教師已明確拒收未查明來源的私人耳機，未認定學生故意買仿品。",
+        "R3": "導師分享去識別化購物經驗，學生開始整理查證資料，真偽仍未確認。",
+        "R4": "課堂改用核准器材，未收用學生耳機，私人購物由家庭處理。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生發現網友評論不足以判定真偽，採信未查證訊息的傾向降低",
+        "R1:student_a:3-2": "學生開始比較交易來源與後續處理方式，情境判斷微增",
+        "R1:teacher:3-2": "導師經由正式管道整理交易權責，更能判斷何者不應自行保證",
+        "R2:student_a:2-4": "學生原想分享折扣好物，拒收使當下喜悅減少",
+        "R2:student_a:8-3": "學生注意到未查明資訊的風險，減少直接採信賣場宣稱",
+        "R2:teacher:3-2": "導師以來源風險而非學生人格作拒收判斷，提升情境分析能力",
+        "R3:student_a:8-3": "學生看到導師也曾誤判，改以事實查核而非網友保證決定",
+        "R3:student_a:3-2": "學生依當次情況整理交易證據，判斷能力微增",
+        "R3:teacher:3-2": "導師把舊經驗與當次證據界線分清，情境判斷增加",
+        "R4:student_a:8-3": "學生理解賣場傳聞不能取代正式設備來源查核",
+        "R4:student_a:2-4": "學生未能分享原預期好物，當下愉悅減少",
+        "R4:teacher:3-2": "導師比較來源與可用時段後調整教學設備，判斷能力增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b8bfcb2f70bcd95a81a138fcf6c9e0cdd18cd1efc58812f648f7be232f74770e",
+      "checkedAt": "2026-12-04T16:19:32.665Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "664ecb2c5acdf5bdfa76bfe08981047b8fb82abd3ca762484d434f01b447c47d",
+        "beforeSha256": "7327a5863610504b2f2d06deb7a10f396f6e9f83a12a88be2e75fa39bfd6abd4",
+        "beforeEvidenceSha256": "058f5820867dcf1cca6ccdfd1c52ce5e9703ec41e6a1cac0f1190240554db96a",
+        "afterSha256": "b8bfcb2f70bcd95a81a138fcf6c9e0cdd18cd1efc58812f648f7be232f74770e",
+        "evidenceStateSha256": "3e62a342f416c0d77e5787558f99e8de6c763ce72f017386d96afde905bdd008"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b8bfcb2f70bcd95a81a138fcf6c9e0cdd18cd1efc58812f648f7be232f74770e",
+    "seedAssignmentVersion": 1
+  }
+}

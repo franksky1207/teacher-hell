@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0371",
+  "seedId": "S0532",
+  "codes": [
+    "5-3",
+    "7-1",
+    "10-1",
+    "12-2"
+  ],
+  "batch": "G0361-G0384",
+  "sourcePath": "content/events-v1/G/G0361-G0384/G0371.md",
+  "planningSourcePath": "content/events-v1/G/G0361-G0384/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0540ccd28f3e3f7dd2a172cc33c084f32510cc501f91995d2650e7138a323ded",
+      "checkedAt": "2026-11-27T06:02:48.991Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只做一般招呼，不談學生與班級比較",
+            "action": "導師已只做一般招呼，不談學生與班級比較",
+            "tradeoff": "可能被覺得冷淡，你也要承受場面變安靜"
+          },
+          {
+            "id": 2,
+            "text": "直接說今天只在等候，不接受校務問答",
+            "action": "導師已直接說今天只在等候，不接受校務問答",
+            "tradeoff": "對方可能失望，也不能為拒絕補更多私人理由"
+          },
+          {
+            "id": 3,
+            "text": "在候診規則允許下換到可用座位，不占他人位置",
+            "action": "導師已在候診規則允許下換到可用座位，不占他人位置",
+            "tradeoff": "可能失去原本安靜角落，也須留意叫號"
+          },
+          {
+            "id": 4,
+            "text": "若家長自願，接受他把話題帶回公開日常，不讓他替你說病情",
+            "action": "導師已若家長自願，接受他把話題帶回公開日常，不讓他替你說病情",
+            "tradeoff": "他也在陪親人，不能變成你的專屬擋話人"
+          },
+          {
+            "id": 5,
+            "text": "給正式校務聯絡方式，讓需要的人另向窗口詢問",
+            "action": "導師已給正式校務聯絡方式，讓需要的人另向窗口詢問",
+            "tradeoff": "可能還要多說一句，也不保證對方立刻停"
+          },
+          {
+            "id": 6,
+            "text": "只聊雙方都願意的一個非隱私日常話題，不開成小型親師會",
+            "action": "導師已只聊雙方都願意的一個非隱私日常話題，不開成小型親師會",
+            "tradeoff": "要控制時間，也隨時可因叫號結束"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你其實有點怕空等，問他願不願意一起猜候診雜誌的謎題，今天不帶課",
+          "action": "導師已邀家長自願在候診規則允許範圍使用公開可讀雜誌作短暫趣味問答，不記他人資料、不延誤就醫或要求陪伴",
+          "tradeoff": "可能答不出來，也須尊重他陪親人的時間與候診規則"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2349699117
+        },
+        "selectedIds": [
+          3,
+          5,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 5,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "9e6afb94ed8ca45554d648b296f5bc4e5f6c313607cb4f94dd1b700fa337c0a7"
+      },
+      "consequenceDirections": {
+        "A": "你能暫離圍問，卻不能讓換位被解讀成診間優先或特別服務。",
+        "B": "真正問題有可用去處，卻不是你答應私人代查。",
+        "C": "兩人可以一起打發幾分鐘，家長也可拒絕；你不必把猜輸說成在示範教法。",
+        "D": "相處能自然轉向，教師仍要自己守住後續問題的界線。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "df742365e2ac15a3ff53b7d580a71342faffbcfb08a8d3fe74f16ac4dad676da",
+      "checkedAt": "2026-12-04T23:42:22.240Z",
+      "resultCausality": {
+        "R1": "教師合法換座並保留候診責任，家長自願一次提醒旁人，未被指定長期代答。 家人代為完成原定採買。",
+        "R2": "教師只提供校務正式窗口、未在候診區透露校務或病情；家長支持私人界線。 家人代為完成原定收衣家務。",
+        "R3": "雙方自願短暫猜謎並即時依叫號停止，不涉及學生資料或醫療處置。 家人已接下原定家庭事項。",
+        "R4": "家長自願短暫談公開日常，未代說教師病情，教師本人仍自行維持界線。 家人代為完成原定家庭收拾。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:5-3": "家長看見教師尊重彼此候診及隱私，對其處事原則的敬重增加",
+        "R1:guardian_a:10-1": "家長主動支持教師不在就醫時答校務，對其處理立場更認同",
+        "R1:teacher:7-1": "導師家人已代買其原應採購的晚餐，家庭支持有實際增加",
+        "R2:guardian_a:5-3": "家長看到教師不在私人候診時替班級下判斷，敬重其守界線",
+        "R2:guardian_a:10-1": "家長主動認同私人時間不接臨時校務的決策",
+        "R2:teacher:7-1": "家人已代為收妥導師原本輪到的家務，實際家庭支持增加",
+        "R3:guardian_a:5-3": "家長見導師不強留陪伴且尊重親人就醫，敬重提高",
+        "R3:guardian_a:10-1": "家長支持這種不談校務、可隨時停止的私人互動安排",
+        "R3:teacher:7-1": "家人實際接下導師原需處理的家庭工作，家庭支持增加",
+        "R4:guardian_a:5-3": "家長看到導師自己承擔拒談校務的說明而非使旁人替擋，對其原則敬重增強",
+        "R4:guardian_a:10-1": "家長認同導師自行維持私人界線的處理",
+        "R4:teacher:7-1": "家人已實際承接導師原定當日家務工作，家庭支持提高"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "df742365e2ac15a3ff53b7d580a71342faffbcfb08a8d3fe74f16ac4dad676da",
+      "checkedAt": "2026-12-04T23:42:22.243Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "72165f01564552f16d28f31089445999de368e2c31dfd7ee85378ee3705cb870",
+        "beforeSha256": "b92fca8c3bea5cb7cbc3294525ee0577e8d8014934a29f49d3df68f0907e319b",
+        "beforeEvidenceSha256": "939652f27804c8b194b90c0019c8cba7b1e2142efb7197b6ca689814444129dc",
+        "afterSha256": "8a1b2e6709263e866318ef0804ba774359c056c6b0ab28850dd7ce4209fb8840",
+        "evidenceStateSha256": "af41df8174f977226c217e6ead4444131473ee7b34220fd817e221c8f88112f4"
+      },
+      "lastDialoguePolish": {
+        "plan": "f92af473c3881cae15b70d9ec6f6c5ad39267434f99ae94ac074e88787983aee",
+        "beforeSource": "8a1b2e6709263e866318ef0804ba774359c056c6b0ab28850dd7ce4209fb8840",
+        "beforeEvidence": "d27383fad201c39c69a0b9e7aa1ecbb12ab7bbd0cb17d6e50698cb4cfb099b89",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "把候診時猜謎改為親眼看叫號、玩一題以及答錯時的互動。保留親人叫號即停，不把成績當笑點。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "df742365e2ac15a3ff53b7d580a71342faffbcfb08a8d3fe74f16ac4dad676da",
+    "seedAssignmentVersion": 1
+  }
+}

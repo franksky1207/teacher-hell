@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0848",
+  "seedId": "S1294",
+  "codes": [
+    "1-4",
+    "2-1",
+    "7-2",
+    "8-3"
+  ],
+  "batch": "G0841-G0864",
+  "sourcePath": "content/events-v1/G/G0841-G0864/G0848.md",
+  "planningSourcePath": "content/events-v1/G/G0841-G0864/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G08",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "53a7b40fdd30287e1b772b3660578dc36d02c1516478876622be0b5101ae42c3",
+      "checkedAt": "2026-11-27T14:55:21.591Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只協助他依真實條件提出原可申請項目。",
+            "action": "導師已提供原程序內有限退費申請協助，未核准或取得退款。",
+            "tradeoff": "未必能退"
+          },
+          {
+            "id": 2,
+            "text": "安排由原收費窗口在可用時段逐項回覆。",
+            "action": "導師已提出有限正式費用諮詢需求，未取得時段或裁定。",
+            "tradeoff": "他還得再等"
+          },
+          {
+            "id": 3,
+            "text": "把可公開的必要收費依據交他帶回，不再口頭反覆講。",
+            "action": "導師已提供限可公開的有限費用依據，不披他人收費資訊。",
+            "tradeoff": "像一疊冷資料"
+          },
+          {
+            "id": 4,
+            "text": "若他願意，告知既有助學資訊及申請管道，不請他當場說家計。",
+            "action": "導師已提供既有合法支持資訊，不蒐集非必要家庭財務或代核資格。",
+            "tradeoff": "可能覺得被誤解成求救"
+          },
+          {
+            "id": 5,
+            "text": "受理一個仍未釐清的具體項目交原主管，不一次承諾整份翻案。",
+            "action": "導師已提出限原權責的一項正式釐清需求，未獲判定。",
+            "tradeoff": "其他疑問還要排"
+          },
+          {
+            "id": 6,
+            "text": "必要內容答完，今天不再加談，保留原正式申覆管道。",
+            "action": "導師已結束本人非急延伸面談，維持原合法費用異議途徑。",
+            "tradeoff": "他可能帶著氣離開"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想他一回家又被那篇截圖嚇到，自己寫一張只談這筆費用的查核便條給他，不用他再轉述我的一大串話。",
+          "action": "導師已製作本人可確認的有限個案費用重點供私下核對，不冒正式退費核准。",
+          "tradeoff": "自己要多整理，還可能被當私人保證"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4235653987
+        },
+        "selectedIds": [
+          4,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 4,
+          "D": 1
+        },
+        "optionsDigest": "6ab916b05f28556b1830b0149156b267f88733d3d4726f4cb2dcb39520f02212"
+      },
+      "consequenceDirections": {
+        "A": "可設工作界線，不撤正當反映。",
+        "B": "教師新增個案有限書面重點而非公版依據，不簽退款保證或代官方核定。",
+        "C": "可有選擇，不保證資格或取得補助。",
+        "D": "可保權益，不把申請當全額到帳。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "2443bbed16b910b976cca27c799e1467604c465488f3e2c300667a5a9efff13e",
+      "checkedAt": "2026-12-04T23:42:22.371Z",
+      "resultCausality": {
+        "R1": "非急談話結束，原申覆權保留，未核准退款。",
+        "R2": "教師交付個案核對摘要，未核准退款。 家長逐項對照而發現錯套條件的過程，讓輕信與怒氣下降有可見證據，不核准退款。",
+        "R3": "已提供助學資訊，未蒐集家計或核准補助。",
+        "R4": "提供單項合法退費程序協助，未取得核准或退款。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師堅守規定不假允退款，守原則提高。",
+        "R1:guardian_a:2-1": "家長因本次無法取得退款承諾，激動責問教師只拿公文擋人，當場怒氣升高；原家庭開銷未因此新增。",
+        "R2:teacher:1-4": "教師區分摘要和正式核准，守原則提高。",
+        "R2:guardian_a:8-3": "家長對照規定，輕信下降。",
+        "R2:guardian_a:2-1": "家長獲得可查資訊，怒氣下降。",
+        "R3:teacher:1-4": "教師不擅自判家計資格，守原則提高。",
+        "R3:guardian_a:2-1": "家長了解選擇後怒氣下降。",
+        "R4:teacher:1-4": "教師按規則提供協助，不假允退款。",
+        "R4:guardian_a:8-3": "家長認清錯訊，輕信下降。",
+        "R4:guardian_a:2-1": "家長知道可查管道，怒氣下降。",
+        "R1:teacher:2-1": "教師看見家長仍為錯訊與費用激動，自己受到質疑後怒氣短暫增加。",
+        "R2:teacher:2-1": "教師將家長對錯誤退費訊息的施壓轉向可核實文件及正式管道，怒氣下降。",
+        "R3:teacher:2-1": "教師將家長對錯誤退費訊息的施壓轉向可核實文件及正式管道，怒氣下降。",
+        "R4:teacher:2-1": "教師將家長對錯誤退費訊息的施壓轉向可核實文件及正式管道，怒氣下降。",
+        "R1:guardian_a:1-4": "家長在未得退款時仍決定只列實際爭議項目，不把錯誤截圖當成已核准承諾，受挫後仍守住申覆的真實原則；並未重算第一階段已澄清的錯訊。",
+        "R3:guardian_a:1-4": "家長在聽清助學與申覆不同後，明確願按各自真實條件處理、不拿家計困難替代申覆事實，守原則提高；未取得補助或家庭負擔減輕。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2443bbed16b910b976cca27c799e1467604c465488f3e2c300667a5a9efff13e",
+      "checkedAt": "2026-12-04T23:42:22.373Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a22456d61a9ca3e1d20345ce088366159eca49cb467cdb370b44da9d03ca0551",
+        "beforeSha256": "c7459213c9c6684c1d70e35259cf4f9bc5cba97a1747c877aa8d5ac9f2a7d732",
+        "beforeEvidenceSha256": "8d35a2c1a2c63640a5ca2ba6427ef129b605705fde713f90a6ce33060244e1f3",
+        "afterSha256": "7e1566bf3b66bc7c1ec987aa3cfec3793554689f89f288fb5e3c4f46653f8006",
+        "evidenceStateSha256": "1d9d086d3ccd02148b89c7ab4befb61888afa7eea1d440cd9c1ff06f9b8dc0e3"
+      },
+      "lastDialoguePolish": {
+        "plan": "4a8d012ff58247ab47568c8bb8bd5a81ff315e1bc221ee2b91b09e671c1f32f1",
+        "beforeSource": "7e1566bf3b66bc7c1ec987aa3cfec3793554689f89f288fb5e3c4f46653f8006",
+        "beforeEvidence": "77966329652e2f695fc9c1dabd07f825f119350858ecea73872648c9c6dd665c",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "保留助學窗口、費用申覆與自願了解資訊分開。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2443bbed16b910b976cca27c799e1467604c465488f3e2c300667a5a9efff13e",
+    "seedAssignmentVersion": 1
+  }
+}

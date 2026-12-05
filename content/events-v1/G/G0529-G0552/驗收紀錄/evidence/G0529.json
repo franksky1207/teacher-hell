@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0529",
+  "seedId": "S0774",
+  "codes": [
+    "1-1",
+    "2-1",
+    "4-1",
+    "5-2"
+  ],
+  "batch": "G0529-G0552",
+  "sourcePath": "content/events-v1/G/G0529-G0552/G0529.md",
+  "planningSourcePath": "content/events-v1/G/G0529-G0552/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a7f46abc02bff76d2cb503259ba2189e7dd971ca5318b5fbeda34cbb5765fa22",
+      "checkedAt": "2026-11-27T07:50:12.942Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "給他一次完整短段，回饋放到段落結束後。",
+            "action": "導師已與學生確認並執行一段自願連讀，必要回饋改於段後提供。",
+            "tradeoff": "要忍住立即糾正"
+          },
+          {
+            "id": 2,
+            "text": "取消學生暖場，由我讀自己的例子。",
+            "action": "導師已撤回額外暖場邀請，改以自有可用文本示範。",
+            "tradeoff": "少了同儕版本"
+          },
+          {
+            "id": 3,
+            "text": "讓他先私下讀一次，再自己決定是否公開。",
+            "action": "導師已發出私下短讀邀請，未預定公開演出。",
+            "tradeoff": "要另留時間"
+          },
+          {
+            "id": 4,
+            "text": "改成兩人各自短讀，不設唯一領頭示範。",
+            "action": "導師已在授課權限內改採兩人自願輪讀，必要個別協助照常。",
+            "tradeoff": "聲音與節奏會分散"
+          },
+          {
+            "id": 5,
+            "text": "問他願不願意只交自己想聽的兩處回饋，其餘另按正常教學。",
+            "action": "導師已徵詢本次自願延伸回饋焦點，不取消必要教學。",
+            "tradeoff": "當下回饋範圍有限"
+          },
+          {
+            "id": 6,
+            "text": "暫不公開朗讀，先讓各人標停頓，課內再接續。",
+            "action": "導師已調整本節非必要公開朗讀為個別準備，明示正常課內接續。",
+            "tradeoff": "公開練習延後"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想知道被插話多煩，另邀同事空檔聽我念，不請學生教訓我。",
+          "action": "導師已向適當同事提出私人短讀回饋邀請，尚未獲同意，不使用學生材料。",
+          "tradeoff": "花自己的時間，也可能不好受"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4130356265
+        },
+        "selectedIds": [
+          1,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 5,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "77ab8c9f60998940b05875b9d421465f4ba6e6215c2aab3899dab1799de1d546"
+      },
+      "consequenceDirections": {
+        "A": "能聽見連續表達，錯誤仍需之後具體回應。",
+        "B": "學生能說想處理什麼，教師仍須回應必要盲點。",
+        "C": "成人能給回饋，學生不需負責讓教師體會。",
+        "D": "學生可退出，等待者仍有可參照內容。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "94cfd66e261d19b7a9e559626784d0d29854d9da1f9e1c6d4e2089e2afca5151",
+      "checkedAt": "2026-12-02T01:52:09.644Z",
+      "resultCausality": {
+        "R1": "學生完整讀完自願短段並於段後接受一處具體回饋；必要教學回饋保留。",
+        "R2": "學生自主選定兩處額外回饋焦點；教師完成有限回饋，必要正音與原課程仍照常。",
+        "R3": "同事未接受當日私人短讀邀請；學生自行準備原暖場短段，教師維持必要課內回饋。",
+        "R4": "導師完成自有文本示範並取消學生額外暖場；學生自行標記兩處練習字，無強制再次公開讀。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-1": "學生完成承諾的暖場朗讀",
+        "R1:student_a:2-1": "原本被打斷的怒氣在讀完後下降",
+        "R1:student_a:4-1": "學生完成原定完整短段的目標",
+        "R1:teacher:1-1": "教師讓學生按約不中斷讀完",
+        "R1:teacher:4-1": "教師實際練習聽完再處理錯誤",
+        "R2:student_a:2-1": "學生不再一直和教師爭插話、轉向具體回饋",
+        "R2:student_a:4-1": "學生自己選出兩個要改善的地方",
+        "R2:student_a:5-2": "學生敢向親近導師詢問正音和自選回饋的界線",
+        "R2:teacher:1-1": "教師確實按約提供有限額外回饋",
+        "R2:teacher:4-1": "教師改採學生自主選定焦點的教學回饋",
+        "R3:student_a:1-1": "學生自行另抄短段以履行原暖場約定",
+        "R3:student_a:4-1": "學生自己整理停頓繼續完成朗讀目標",
+        "R3:student_a:2-1": "學生停止當面頂撞並整理原段落，怒氣略緩",
+        "R3:teacher:1-1": "教師即使私人邀請未成仍完成課內責任",
+        "R3:teacher:4-1": "教師主動向成人邀請短讀練習而非要求學生陪同",
+        "R4:student_a:2-1": "學生確認不再強制上台後怒氣減輕",
+        "R4:student_a:4-1": "學生自願標出兩處想練的字",
+        "R4:student_a:5-2": "學生直接說出顧慮並得到導師尊重，親近稍增",
+        "R4:teacher:1-1": "教師承接取消暖場後的示範工作",
+        "R4:teacher:4-1": "教師改用整句示範而非頻繁插話"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "561d2806782747fd25409fc4c7fba957924ac0ca492b28619a55c7111074d4b7",
+      "checkedAt": "2026-12-04T16:19:41.900Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c543037e757fd427becd2c8499ebc7d55c3e0bf01ca82668edd837824573bd8e",
+        "beforeSha256": "ac97f194ee4747106caf6a11ef479b22642b593feebf9879d6599678432a0906",
+        "beforeEvidenceSha256": "f6b56b7c8e39b25964b13e2ad3dcac73a5e3d6c8a8c84a719f2908516b5f73fe",
+        "afterSha256": "561d2806782747fd25409fc4c7fba957924ac0ca492b28619a55c7111074d4b7",
+        "evidenceStateSha256": "2fef19494854161eec4b8bec9ee0685e1cf6ac30924c7ff1a6b088169c0ef117"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "561d2806782747fd25409fc4c7fba957924ac0ca492b28619a55c7111074d4b7",
+    "seedAssignmentVersion": 1
+  }
+}

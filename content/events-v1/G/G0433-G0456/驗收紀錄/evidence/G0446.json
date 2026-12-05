@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0446",
+  "seedId": "S0629",
+  "codes": [
+    "7-1",
+    "8-1",
+    "10-4",
+    "11-2"
+  ],
+  "batch": "G0433-G0456",
+  "sourcePath": "content/events-v1/G/G0433-G0456/G0446.md",
+  "planningSourcePath": "content/events-v1/G/G0433-G0456/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "dc00c681d8de894fc137ea30b07a80d9f464df7da481542af6992be8af968783",
+      "checkedAt": "2026-11-27T06:31:02.117Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "立刻停下，讓他照接送時間離開。",
+            "action": "導師已立刻停下，讓他照接送時間離開。",
+            "tradeoff": "尊重原行程，也可能把剛抓住的感覺放掉"
+          },
+          {
+            "id": 2,
+            "text": "請他先問家人能否等一個明確的短時間，不同意就停。",
+            "action": "導師已請他先問家人能否等一個明確的短時間，不同意就停。",
+            "tradeoff": "有機會多試一次，仍須接受拒絕"
+          },
+          {
+            "id": 3,
+            "text": "另約彼此有空且場地准許的時間，今天收琴。",
+            "action": "導師已另約彼此有空且場地准許的時間，今天收琴。",
+            "tradeoff": "可完整準備，也可能一直喬不到"
+          },
+          {
+            "id": 4,
+            "text": "經他同意，只用不含旁人的手部短示範留給他回看。",
+            "action": "導師已經他同意，只用不含旁人的手部短示範留給他回看。",
+            "tradeoff": "能帶走方法，少了現場互相對拍"
+          },
+          {
+            "id": 5,
+            "text": "在譜上標清楚節拍，把器材歸位後各自走。",
+            "action": "導師已在譜上標清楚節拍，把器材歸位後各自走。",
+            "tradeoff": "沒有影像，也要靠他之後自己試"
+          },
+          {
+            "id": 6,
+            "text": "問他要不要今天只把卡住處說清楚，不再實際彈。",
+            "action": "導師已問他要不要今天只把卡住處說清楚，不再實際彈。",
+            "tradeoff": "保留問題，沒有立即練成的滿足"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我還想彈，讓他先走，自己留下練我那一部。",
+          "action": "導師已確認場地仍在允許時間、自身安全返程可行後自行練自有部分，不扣住接送者或同事、不逾時使用設施。",
+          "tradeoff": "多花私人時間，也要自己確認場地與返程"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1770955903
+        },
+        "selectedIds": [
+          1,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 1,
+          "D": 3
+        },
+        "optionsDigest": "c5b13e37168b925e69b9f1d9e8a8db32b58dd6428ed5713eb1a236301c8bb84a"
+      },
+      "consequenceDirections": {
+        "A": "記號可能有幫助，也可能仍需要下次當面釐清。",
+        "B": "同事不再負責陪到我滿意，教師獨練可能發現問題在自己",
+        "C": "下次須重新找回節奏，不把家人等待當理所當然。",
+        "D": "練習不綁在接送空檔，私人安排要重新協調。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b8428dbcd988c5322f310f6a838cccb83c8bd640d6a167ca07537157215d4d41",
+      "checkedAt": "2026-11-30T11:43:12.655Z",
+      "resultCausality": {
+        "R1": "已完成節拍記號標註與器材歸位；同事依原接送安排離開，未延期排練。",
+        "R2": "同事依接送時間離開，導師在合法時段獨自練習並完成場地關閉；未延誤接送者。",
+        "R3": "導師即時停練，同事依家人接送離開；導師獨自完成收琴與場地確認，耗用剩餘私人空檔，未另約後續練習。",
+        "R4": "兩人已確認下一次合法可用的練習時段並完成當日收琴；後續演奏尚未發生。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:8-1": "同事肯定導師以清楚節拍標記協助理解音樂概念的教學表現",
+        "R1:teacher_a:10-4": "同事實際與導師確認記號並共同完成器材歸位",
+        "R1:teacher:11-2": "導師用原短暫自由時段完成節拍標註與收拾，剩餘可練習時間減少",
+        "R2:teacher_a:10-4": "同事離開前主動提供放慢末拍的指引，完成一次有限合作",
+        "R2:teacher:11-2": "導師把原可休息的私人時段拿來獨自練習，時間餘裕減少",
+        "R3:teacher_a:10-4": "同事配合停練、收譜並表達願在合理時段再談的合作意願",
+        "R3:teacher:11-2": "同事先依接送離開後，導師實際用自己的剩餘私人空檔收整器材及確認場地，可用時間減少；不把未追加練琴當新增時間",
+        "R4:teacher_a:10-4": "同事實際與導師核對並確認下一次合法練習時段",
+        "R4:teacher:11-2": "導師另花一段可用時間協調雙方課表與場地，當下時間餘裕減少",
+        "R2:teacher_a:7-1": "同事依已到場家人的接送離開，本次返程得到原先約定的家庭實際協助，家庭支持微增；不是把私人友善或音樂興趣當專業肯定",
+        "R3:teacher_a:7-1": "同事依已到場家人的接送離開，本次返程得到原先約定的家庭實際協助，家庭支持微增；不是把私人友善或音樂興趣當專業肯定",
+        "R4:teacher_a:7-1": "同事依已到場家人的接送離開，本次返程得到原先約定的家庭實際協助，家庭支持微增；不是把私人友善或音樂興趣當專業肯定"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B19 24篇96R獨立語意核讀及29R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0483d78044612ef0975401cf9d9a49cc1071d8b7a23419b82b90c13f52118121",
+      "checkedAt": "2026-12-04T16:19:39.148Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "112cdf8e42816610b21d7d0bdf46b4254019d26e1bf7f6b68e79f9805df1b3d8",
+        "beforeSha256": "2ae3d4c73f2a467d13bc31e572ad173890f00374e1148080754152691ebdaf46",
+        "beforeEvidenceSha256": "ef15b338e95662698dcec429005dcc52d48fd9f346bc4696cb6c7090198ce01f",
+        "afterSha256": "0483d78044612ef0975401cf9d9a49cc1071d8b7a23419b82b90c13f52118121",
+        "evidenceStateSha256": "8db0466821b947c8fb5e5869c518b3b1f2884a08716f99b0a949bdd1d67c1855"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0483d78044612ef0975401cf9d9a49cc1071d8b7a23419b82b90c13f52118121",
+    "seedAssignmentVersion": 1
+  }
+}

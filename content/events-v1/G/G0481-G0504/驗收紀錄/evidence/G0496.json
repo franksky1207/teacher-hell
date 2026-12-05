@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0496",
+  "seedId": "S0717",
+  "codes": [
+    "1-2",
+    "2-1",
+    "6-2",
+    "10-4"
+  ],
+  "batch": "G0481-G0504",
+  "sourcePath": "content/events-v1/G/G0481-G0504/G0496.md",
+  "planningSourcePath": "content/events-v1/G/G0481-G0504/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e4a50ffc2ab0c8f7ed2dfd1b63b23f7f425b0420833a9b2b9c957f55bf2c68c9",
+      "checkedAt": "2026-11-27T07:24:36.304Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "今天取消這段表演，回到原有課內工作。",
+            "action": "導師已取消本次可自主取消的非必要表演，不省略原事件必要處理。",
+            "tradeoff": "少一次練習，也讓想演的人失望"
+          },
+          {
+            "id": 2,
+            "text": "提出全新虛構情境，徵詢願意者是否重做。",
+            "action": "導師已發出另作虛構內容的自願邀請，未沿用可指認片段或假定參與同意。",
+            "tradeoff": "要重新準備，也可能沒人參加"
+          },
+          {
+            "id": 3,
+            "text": "改成個別寫短對話，不要求上台。",
+            "action": "導師已在自身可調整課程內改為個別文字練習，保留必要回饋，不強制公開私事。",
+            "tradeoff": "少了現場互動，書面回饋變多"
+          },
+          {
+            "id": 4,
+            "text": "讓原作者自行收回稿，今天不用改給全班看。",
+            "action": "導師已交還自有稿件作者，停止本次展示使用，依法須保存資料另按共同前提處理。",
+            "tradeoff": "現成材料少一份"
+          },
+          {
+            "id": 5,
+            "text": "私下分別問兩人是否願意談剛才哪句造成影響。",
+            "action": "導師已分別發出可拒絕的後續短談邀請，未促成強制對質。",
+            "tradeoff": "得另花談話時間"
+          },
+          {
+            "id": 6,
+            "text": "請願意者只練說故事的節奏，不演誰犯了什麼錯。",
+            "action": "導師已提出以無個人指認文本練敘述節奏的替代練習，尚未指定學生上台。",
+            "tradeoff": "練習目標縮小"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想把自己的糗事講出來，挑一件只牽涉我的短短說完。",
+          "action": "導師已於可用課內時間自願說明一件僅涉本人、無他人私事的小失誤，不要求學生笑或交換揭露。",
+          "tradeoff": "得自己承受沒人笑的尷尬"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 806935420
+        },
+        "selectedIds": [
+          1,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 5,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "def17f2b48fe97af3ba4be28a29d7614666e20818ddb0b6d508bde959ab0f719"
+      },
+      "consequenceDirections": {
+        "A": "受影響者不用為全班失去機會負責。",
+        "B": "一人願談不等於另一人必須加入，不能用互相取笑算扯平。",
+        "C": "教師可成為自嘲主體，學生不用拿同桌當笑點。",
+        "D": "學生可在文字中試不同說法，作品不自動公開。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f0ec94de565730d6d6ce8189504423c9f5f79771bce2fbe80585bcad9a66a727",
+      "checkedAt": "2026-11-30T13:46:03.021Z",
+      "resultCausality": {
+        "R1": "非必要表演已取消，原課內工作照常；學生停止當場衝動動作，涉及嘲笑的必要處理持續。",
+        "R2": "一人接受個別短談並自行停止使用爭議例子；另一人拒絕談話，未強制對質或宣稱和解。",
+        "R3": "導師自願分享僅涉本人的小失誤；學生自行調整案例不再指涉同桌，原嘲笑事件仍須處理。",
+        "R4": "課程已改個別文字練習，學生自行改寫不指涉同桌；不需上台，導師增加逐份回饋工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "該常駐角色本人在結果中確有此事：「那人看著其他人安靜做事，自己也把椅子推回去，小聲說：「我不是要大家都不能笑。」；據此判斷衝動傾向當次減少1，未代算其他人物的數值。",
+        "R1:student_a:2-1": "該常駐角色本人在結果中確有此事：「那人看著其他人安靜做事，自己也把椅子推回去，小聲說：「我不是要大家都不能笑。」；據此判斷憤怒當次減少1，未代算其他人物的數值。",
+        "R1:teacher:1-2": "導師本人察覺要立刻叫學生也上台的衝動並收住，改回原課內工作、不以表演報復，當次衝動微減；不是學生推回椅子算教師自制",
+        "R2:student_a:2-1": "該常駐角色本人在結果中確有此事：「他原本一直說別人也有笑，等你問到自己說過哪一句，才承認那句確實傷人。」；據此判斷憤怒當次減少1，未代算其他人物的數值。",
+        "R2:student_a:6-2": "該常駐角色本人在結果中確有此事：「他原本一直說別人也有笑，等你問到自己說過哪一句，才承認那句確實傷人。」；據此判斷6-2當次減少1，未代算其他人物的數值。",
+        "R2:teacher:1-2": "導師本人原急著促成雙方談清，在一人拒絕後實際停下追問，不把局部同意擴成和解，衝動微減；不借學生承認傷人抵充",
+        "R3:student_a:6-2": "學生不再沿用同伴取笑同桌的版本，自主改寫僅涉本人的句子，當次不隨原嘲笑風向，從眾微減",
+        "R3:student_a:1-2": "學生聽到本人同意與他人同意不同後，實際停下指涉同桌的寫法再自改，不直接把不滿丟回對方，衝動微減",
+        "R3:teacher:1-2": "導師本人一時想公開糗事便說，未先考慮會否引出教師可講學生不行的誤解，這次即興衝動微增；不是自願揭露本身等於衝動",
+        "R4:student_a:2-1": "學生從仍用同桌失誤的稿，轉為可交出的虛構內容、不再推椅或爭喊，當下怒勢微緩；不代表已和解",
+        "R4:student_a:6-2": "學生自行停筆改掉指認同桌的內容、未再跟原嘲笑取得掌聲，當次從眾微減",
+        "R4:teacher:1-2": "導師本人收住未經同意抽稿公開念的即時念頭，改用個別回饋，衝動微減；不是改課程形式就自動降低"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B21 independent 24-story / 96R semantic review under provisional V2 section 7; targeted corrections and affected-R review completed"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "7b5e8bdfc72fc869fab2e01f6be15a439e68df6cec43bf39d0c33509f2d5a7c7",
+      "checkedAt": "2026-12-04T16:19:40.729Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "7188f447e781632a5e80fb59d651495bf8028624b2a701ce112cf9815d2ca662",
+        "beforeSha256": "c05b2e427e2589e83ac8c667b69f8ff464de6f8a052cd3b03822c3345576831b",
+        "beforeEvidenceSha256": "08876fcf18340a5becb2394c797f354639123fd081b57b441f6e32aa97285b9e",
+        "afterSha256": "7b5e8bdfc72fc869fab2e01f6be15a439e68df6cec43bf39d0c33509f2d5a7c7",
+        "evidenceStateSha256": "454498106c8b3848fc97f236273896f508bbb4a5ac0178c3107af56c3d6f5219"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "7b5e8bdfc72fc869fab2e01f6be15a439e68df6cec43bf39d0c33509f2d5a7c7",
+    "seedAssignmentVersion": 1
+  }
+}

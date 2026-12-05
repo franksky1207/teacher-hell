@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0759",
+  "seedId": "S1174",
+  "codes": [
+    "3-3",
+    "4-3",
+    "6-3",
+    "7-1"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0759.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "17fc09af85c0ddd68ee5e599cf9c3a3ca589da4d298f5119c69b0d231dfb6f76",
+      "checkedAt": "2026-11-27T13:59:04.237Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "在成人核准的輕量條件內比較接點，不比誰快。",
+            "action": "導師已提出限核准範圍的比較需求，未自行加載或判承重。",
+            "tradeoff": "要再等確認"
+          },
+          {
+            "id": 2,
+            "text": "依已確認的低限用途使用，不再添書作展示。",
+            "action": "導師已限定本次架件使用於已核准範圍，不追加載重。",
+            "tradeoff": "用途較少"
+          },
+          {
+            "id": 3,
+            "text": "這次暫不投入使用，只用本人同意圖解談結構。",
+            "action": "導師已停止本人非必要投用，提出限合法圖解的回饋方案，未公開原圖。",
+            "tradeoff": "少了實用成就感"
+          },
+          {
+            "id": 4,
+            "text": "請有權成人依原說明調整需修的格，不要求學生重做全部。",
+            "action": "導師已向正式承辦提出依核定方法調整需求，未擅修或保證完成。",
+            "tradeoff": "要等人力"
+          },
+          {
+            "id": 5,
+            "text": "邀他自願說明先用哪件工具的理由，不用重裝證明。",
+            "action": "導師已發出限本人方法的自願短分享邀請，未要求拆件。",
+            "tradeoff": "同學可能還嫌慢"
+          },
+          {
+            "id": 6,
+            "text": "讓願意的同伴各畫一個連接步驟，原架不再動。",
+            "action": "導師已提供有限自願結構圖記及個別替代，不新增實物試裝義務。",
+            "tradeoff": "圖可能不準"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我那句簡單講太快，自己拿第三格照圖慢慢裝；他願意才指點，老師卡住也別剪掉。",
+          "action": "導師已在安全工具及成人監督可行範圍提出本人余件試裝與自願指點邀請，未取得答應、完成或核准承載。",
+          "tradeoff": "自己的時間和面子，還可能讓他覺得被叫來當師傅"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2241499342
+        },
+        "selectedIds": [
+          2,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 5,
+          "D": 4
+        },
+        "optionsDigest": "136d0b69030042f90ddcf93b682efa3f9a2b36a8141c222a4382e7160c3dfdf2"
+      },
+      "consequenceDirections": {
+        "A": "教師親自付出才知道難度，不把新格裝好當已核准使用。",
+        "B": "可保真實成果，不能超出成人核定。",
+        "C": "可看決策，不把能說變全班維修責任。",
+        "D": "可以修具體部分，邀請不代表已修好。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c6ddfc50ac14c0557aace60b7a660912cae67991d73511914d0d3c28c045636c",
+      "checkedAt": "2026-12-02T02:25:42.522Z",
+      "resultCausality": {
+        "R1": "教師提出安全試裝邀請但未取得同意，實際完成圖面零件順序核對，未裝架。",
+        "R2": "架件只供原核准低限用途，教師修正用途標示，未加載重。",
+        "R3": "學生自願口頭解說工具順序並與原同學確認理解，沒有重拆架件。",
+        "R4": "正式承辦接收有限調整需求但尚未修復，既有安全用途仍受限制。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "教師依圖完成可核對的試裝順序記錄並逐項檢核，落實準備步驟的執行；未宣稱組裝或承載檢驗成功。",
+        "R1:teacher:6-3": "教師主動邀學生可拒絕地給有限指點，社交主動增加。",
+        "R1:student_a:4-3": "學生自行拒絕當師傅並維持工具安排自主性。",
+        "R1:student_a:6-3": "學生主動指出圖上接點供教師核對，社交主動增加。",
+        "R2:teacher:3-3": "導師實際把已核定用途落實於展示卡並核對限制，執行增加；不虛稱親自檢核了未安裝的接點。",
+        "R2:student_a:3-3": "學生再次依圖檢查接點用途，實作判斷提高。",
+        "R2:student_a:4-3": "學生主動決定不接受額外載重展示，堅持合法自主範圍。",
+        "R3:teacher:6-3": "教師主動邀請限度內分享，社交主動性增加。",
+        "R3:student_a:3-3": "學生能依原實作清楚解析工具順序，執行判斷提高。",
+        "R3:student_a:6-3": "學生自主找同學確認理解，社交主動增加。",
+        "R4:teacher:6-3": "教師主動完成與正式承辦的必要協調。",
+        "R4:student_a:4-3": "學生本人明確提出只交圖、不再帶重裝的工作方式要求，自主需求具體表達；非僅因教師沒要求重做便推定增加。",
+        "R4:student_a:6-3": "學生自願提供原圖給承辦參考，社交主動提高。",
+        "R2:teacher:6-3": "導師主動向原協作同學溝通低限用途，再實作修正標示，社交主動增加；維持安全界線不等於本人自主需求增加。",
+        "R3:teacher:3-3": "導師實際完成三步工具順序記錄並核對，落實本次回饋的執行能力增加，不以自行選擇教法就增加自主需求。",
+        "R4:teacher:3-3": "導師按核定方法完成承辦申請與待辦範圍確認，落實應辦步驟的執行增加，未把申請當修復；不以轉介等同自主需求增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9710a152c7eb2033a2c1860502f0a4667b43e67ff0914ba89a8451ef693ebaed",
+      "checkedAt": "2026-12-04T16:19:51.056Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "851861c4ea4f69a7e9ab795951de55d4cfd0d3daaafec142d7b2e0585f9716e6",
+        "beforeSha256": "badb113479be7872bdc6750e02dc43eec69a1d3d82ca164ba87b75f0192ea9c4",
+        "beforeEvidenceSha256": "5e859daba3fccae68e6dde0895a22ccdb0911bcfdf23b9beb5c89e1bc68aedb6",
+        "afterSha256": "9710a152c7eb2033a2c1860502f0a4667b43e67ff0914ba89a8451ef693ebaed",
+        "evidenceStateSha256": "219593028e4f0978e8d4f7933a619bff3d75dbe6fa9655d9e5eb527d014a5d7f"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9710a152c7eb2033a2c1860502f0a4667b43e67ff0914ba89a8451ef693ebaed",
+    "seedAssignmentVersion": 1
+  }
+}

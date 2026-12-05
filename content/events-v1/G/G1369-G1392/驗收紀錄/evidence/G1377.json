@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1377",
+  "seedId": "S2011",
+  "codes": [
+    "1-4",
+    "4-1",
+    "6-1",
+    "11-1"
+  ],
+  "batch": "G1369-G1392",
+  "sourcePath": "content/events-v1/G/G1369-G1392/G1377.md",
+  "planningSourcePath": "content/events-v1/G/G1369-G1392/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "be5f00fb1bfeef75456159aea2df5a6c8053c40916f8922a056d40a862f0d20e",
+      "checkedAt": "2026-11-28T00:57:41.600Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先問每個人，真都願意也有安全餘裕才照原規則打完。",
+            "action": "提出自願繼續原局的意向，逐一確認雙方成人與場館許可，不足條件即停止。",
+            "tradeoff": "可能繼續耗體力，也可能被拒。"
+          },
+          {
+            "id": 2,
+            "text": "同意記平手，今晚就停。",
+            "action": "徵求雙方合意如實以未分勝負結束，不假報勝利。",
+            "tradeoff": "心裡留未完成的氣。"
+          },
+          {
+            "id": 3,
+            "text": "我自己退出，其他人要不要換合法自願替手由他們決定。",
+            "action": "結束本人參與，依共同規則讓其他成人自行決定是否續玩或停止。",
+            "tradeoff": "放棄親自贏球機會，可能錯過結局。"
+          },
+          {
+            "id": 4,
+            "text": "不爭那球，問大家願不願另定一個短決勝方式，不同意就平手。",
+            "action": "提出合意重設休閒決勝方式，規則先清楚且可自由拒絕，不宣稱原判已改。",
+            "tradeoff": "新方式可能被認為不公平。"
+          },
+          {
+            "id": 5,
+            "text": "這局先保留未完，改天有空再約，不要求別人一定回來。",
+            "action": "提出自願另日續局邀約，記錄真實未完狀態，不保證後續一定成行。",
+            "tradeoff": "掛念延長、再約時間可能更麻煩。"
+          },
+          {
+            "id": 6,
+            "text": "先短休一次，再各自決定，不把休息當答應續打。",
+            "action": "在場館允許下提出限定安全休息，雙方之後自選是否結束。",
+            "tradeoff": "多花等候，熱身冷下來也未必適合再打。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不甘心，但不想再靠全隊陪我撐；今晚自己退場，另向場館問私人練習時段。",
+          "action": "坦白勝負執念並結束本人本局，另查詢本人自願、自費安全練習的合法時段，未預約不稱成立、不要求隊友陪。",
+          "tradeoff": "失去本局勝負並可能增加未來費用與時間。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 339128601
+        },
+        "selectedIds": [
+          2,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 5,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "cb80d526dcb31e01e9ad307688b48984d301f9979f43e58b0ee9e77b01dd8fb8"
+      },
+      "consequenceDirections": {
+        "A": "可承接原則與休息在沒有贏家的晚上怎麼共存。",
+        "B": "可發展執著一局的教師是否能接受無法圓滿。",
+        "C": "可發展好勝心由動員眾人轉自己承擔的代價，與單純退出不同。",
+        "D": "可承接講原則的人是否願意在事前同意後改尺度。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b936129bb9859bc6b30252fbfa1c316d1657c99daae276f0b0d13a1719380abb",
+      "checkedAt": "2026-12-02T23:07:06.969Z",
+      "resultCausality": {
+        "R1": "雙方成人合意以平手結束本局，未假報勝負；導師保留未分勝負的遺憾感，但避免進一步體力透支並準時返家休息。",
+        "R2": "本局以未完狀態收場，導師提出另日自願續局邀約；隊友與對手反應保留，未約定明確日期，後續能否成行尚未確定。",
+        "R3": "導師坦白勝負執念並結束本人參與，不再要求隊友陪打；另向場館查詢個人自費安全練習時段並取得時段表，尚未預約成立。",
+        "R4": "導師提出合意一球決勝負的休閒替代方式並明訂可自由拒絕；因對手與隊友均婉拒，最終仍依約以平手收場，未改變原判。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "導師在關鍵平手時刻放下贏球執念、接受未分勝負收兵，當場成就動機下降。",
+        "R1:teacher:1-4": "導師雖不甘心仍如實記為平手、不假報勝利或模糊結果，守住計分誠實原則。",
+        "R1:teacher:11-1": "提早收兵返家休息，避免晚間過度消耗把疲累拖進原本繁重的工作週，負荷緩解。",
+        "R2:teacher:4-1": "導師不甘心草率算平手而堅持記下未完比數等待續局，執著於分出勝負的成就動機上升。",
+        "R2:teacher:6-1": "導師提議另約續局時隊友與對手反應保留、無人敲定日期，場上群體影響力下降。",
+        "R3:teacher:6-1": "導師不再以號召力動員全隊咬牙撐完，主動退場解除對隊友的帶動壓力。",
+        "R3:teacher:1-4": "導師坦白勝負執念並自己承擔加練成本、不強迫他人配合，守住公平與尊重界線。",
+        "R3:teacher:11-1": "在工作週已繁重的情況下仍向櫃檯索取時段表打算另排自費練習，預期負荷增加。",
+        "R4:teacher:1-4": "導師原本堅持正式計分規則到底，為求收尾改提一球定勝負的變通尺度，原則性略降。",
+        "R4:teacher:6-1": "導師提出的替代決勝方式遭對手與隊友婉拒，未能帶動全場配合。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "b55-58-depth-independent-reviewer"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "53e79f2285eb553560d2a985d4f158c4767bb21696b64100b8a668626e312e1a",
+      "checkedAt": "2026-12-04T16:20:13.169Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "161227e1ed5932a9a9dc72c602eb080245b7219e6fb3d6fcd39b3de2fc444833",
+        "beforeSha256": "46883be29aaae70691aee2d8e283154b900d37c1dcbb4a83e35d7f17db9ba043",
+        "beforeEvidenceSha256": "4c596ad767a37279516ac53bd4c2a4b9bbc5aa382b10f1d67027469855d90875",
+        "afterSha256": "53e79f2285eb553560d2a985d4f158c4767bb21696b64100b8a668626e312e1a",
+        "evidenceStateSha256": "29686a05bc739926b229d7fe2ce615e1aa76e304c15e9b123e261a1eca5af4a9"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "53e79f2285eb553560d2a985d4f158c4767bb21696b64100b8a668626e312e1a",
+    "seedAssignmentVersion": 1
+  }
+}

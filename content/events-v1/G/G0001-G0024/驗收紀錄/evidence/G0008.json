@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0008",
+  "seedId": "S0019",
+  "codes": [
+    "1-1",
+    "2-2",
+    "10-4",
+    "12-2"
+  ],
+  "batch": "G0001-G0024",
+  "sourcePath": "content/events-v1/G/G0001-G0024/G0008.md",
+  "planningSourcePath": "content/events-v1/G/G0001-G0024/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G04",
+    "G05",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "1629fd03c5bcefdfe7351b8e24f1e47c6e2ab7ced7b3e9bf9301ff9d45bf8895",
+      "checkedAt": "2026-11-28T12:55:13.453Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "買好自己的午餐，問他要不要一起吃。",
+            "action": "導師已買足自己的午餐，邀他自願一起吃。",
+            "tradeoff": "互助自然，但可能被誤讀成回報。"
+          },
+          {
+            "id": 2,
+            "text": "私下約課後聊聊早上怎麼趕時間，不當場追問家裡狀況。",
+            "action": "導師已私下約課後短談早晨出門動線，不當場追問家庭細節。",
+            "tradeoff": "保護隱私，但多約一次時間。"
+          },
+          {
+            "id": 3,
+            "text": "告訴他學校有哪些地方可以自己申請餐食協助。",
+            "action": "導師已向學生介紹可自行使用的校內餐食支持入口。",
+            "tradeoff": "增加選擇，但他可能不願使用。"
+          },
+          {
+            "id": 4,
+            "text": "說清楚不再分他的飯糰，陪他去校內各自選午餐。",
+            "action": "導師已把飯糰收受範圍講清楚，陪他去校內販售點各自選餐。",
+            "tradeoff": "保留自主，但你需陪走一趟。"
+          },
+          {
+            "id": 5,
+            "text": "先說自己怎麼忘帶午餐，讓他挑願意講的早晨小事。",
+            "action": "導師已先談自己的忘餐習慣，請他只說願意分享的早晨片段。",
+            "tradeoff": "降低審問感，但資訊可能有限。"
+          },
+          {
+            "id": 6,
+            "text": "問過他願意後，和供餐人員商量適合的份量。",
+            "action": "導師已徵得本人同意後，協調午餐窗口提供合適份量。",
+            "tradeoff": "有具體支持，但牽涉第三方知情。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "「我今天不想再當只會叫人吃飯的老師。」拿零錢去買份簡單熱食，回來陪他坐著吃。",
+          "action": "導師已自嘲不想當只會叫人吃飯的大人，拿口袋零錢去買簡單餐點回來陪他同桌吃完。",
+          "tradeoff": "接住親近且解決自己空腹，但正式關懷稍後另約。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1019213060
+        },
+        "selectedIds": [
+          2,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 2,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "0a480c659a96da353fc98f69f58fc6ea5eef95796a9db64a10c7823bc00719a0"
+      },
+      "consequenceDirections": {
+        "A": "互助自然，學生可能放心或誤以為在還人情；早餐問題待後續確認。",
+        "B": "課後可找出趕車等實際障礙，學生可能仍怕被追問；不推定家庭失職。",
+        "C": "學生有求助路徑，是否使用由本人決定；需避免貼標籤。",
+        "D": "師生同桌簡單吃飽，氣氛緩和；導師仍須找適當私下時機跟進早晨狀況。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:20:44.949Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正emotional缺乏明確食物來源、改為使用零錢另買簡單餐點同桌吃，並移除ord2將確認吃飽專屬單一分支的寫法，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "買好自己的午餐，問他要不要一起吃。",
+                "action": "導師已買足自己的午餐，邀他自願一起吃。",
+                "tradeoff": "互助自然，但可能被誤讀成回報。"
+              },
+              {
+                "id": 2,
+                "text": "私下約課後聊早上怎麼趕時間，今天先確認他有吃飽。",
+                "action": "導師已私下約課後短談早餐動線，今天先確認他吃足。",
+                "tradeoff": "保護隱私，但多約一次時間。"
+              },
+              {
+                "id": 3,
+                "text": "告訴他學校有哪些地方可以自己申請餐食協助。",
+                "action": "導師已向學生介紹可自行使用的校內餐食支持入口。",
+                "tradeoff": "增加選擇，但他可能不願使用。"
+              },
+              {
+                "id": 4,
+                "text": "說清楚不再分他的飯糰，陪他去校內各自選午餐。",
+                "action": "導師已把飯糰收受範圍講清楚，陪他去校內販售點各自選餐。",
+                "tradeoff": "保留自主，但你需陪走一趟。"
+              },
+              {
+                "id": 5,
+                "text": "先說自己怎麼忘帶午餐，讓他挑願意講的早晨小事。",
+                "action": "導師已先談自己的忘餐習慣，請他只說願意分享的早晨片段。",
+                "tradeoff": "降低審問感，但資訊可能有限。"
+              },
+              {
+                "id": 6,
+                "text": "問過他願意後，和供餐人員商量適合的份量。",
+                "action": "導師已徵得本人同意後，協調午餐窗口提供合適份量。",
+                "tradeoff": "有具體支持，但牽涉第三方知情。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "「我今天不想再當只會叫人吃飯的老師。」先坐下吃完午餐。",
+              "action": "導師已笑說今天不想當會教不會吃飯的大人，先坐下把午餐吃完。",
+              "tradeoff": "接住親近，但正式關懷稍後安排。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3881016939
+            },
+            "selectedIds": [
+              2,
+              3,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 2,
+              "C": 5,
+              "D": 3
+            },
+            "optionsDigest": "edc13f58669417ddd5acfb7fa23eb6d5b1f1a14cf490befa6035f689e80af79f"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生可能放心同桌吃，教師需另外履行關心承諾。",
+            "B": "可找出趕車等實際障礙，學生可能仍怕被追問；不推定家庭失職。",
+            "C": "學生可能主動透露困難；導師不能據此保證問題已解決。",
+            "D": "學生有求助路徑，是否接受由本人決定；需避免貼標籤。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b9b778c979abf7ca46311bd60d8a28de7779ba0fa2877275b8954ca302ab2c02",
+      "checkedAt": "2026-12-01T22:54:46.442Z",
+      "resultCausality": {
+        "R1": "學生自願同桌並吃回自己的半份，釐清不是以分食換回報；早餐情況未公開，尚需另找私下時機。",
+        "R2": "依自願私下短談確認趕車是早餐障礙之一；學生拒絕隔夜備餐，改選前晚收齊用品、早上少找東西，願意試一天；不立即聯絡家裡，未推定家庭失職。",
+        "R3": "學生取得支持資訊但明確拒絕立即帶辦，暫未申請；導師尊重選擇且不把分食推論為經濟困難。",
+        "R4": "導師買回熱食並與學生同桌吃完，學生同意日後另私談早餐，未以同桌吃飯代替正式關懷或公開家庭資訊。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-4": "自願同桌吃並說清分食不是交換，接受導師買足自己的餐食。",
+        "R2:student_a:10-4": "學生依約參與私下短談，說明趕車障礙；拒絕不合口味的隔夜備餐後，自提先收齊用品並願試一天，維持可協商且不被強迫的溝通。",
+        "R4:student_a:12-2": "吃完仍留意導師忘拿餐具與空袋子，主動提醒午餐。",
+        "R3:student_a:12-2": "確認導師未將分食當成申請證明而鬆口氣後，仍主動轉而關心導師午餐買到了沒。",
+        "R1:student_a:12-2": "當旁人問起為何一起吃飯時，學生只說老師忘記帶便當而未提及自己的早上，對個人隱私與教師仍維持一定距離。",
+        "R1:teacher:1-1": "教師自己買足一份餐盒避免佔用學生食物，並守住不公開追問早餐情況的分寸，履行師長照看與保密責任。",
+        "R2:student_a:12-2": "學生在短談中明確提出先不要幫忙打電話回家的界線，在溝通同時仍維持與教師介入家庭的距離。",
+        "R2:teacher:2-2": "教師確認學生並非家裡沒東西吃，聽取他拒絕隔夜備餐的理由後，找到本人願試一天的出門準備方式，對早餐障礙有可跟進的方向，焦慮略降；不將試行當已改善飲食。",
+        "R3:student_a:2-2": "學生聽到教師表示可以先收著資訊、不會現在就帶去申請後，鬆開壓在筆袋上的手，焦慮明顯緩解。",
+        "R3:teacher:1-1": "教師提供餐食協助資訊但尊重學生拒絕立即帶辦的選擇，不以分食妄下困難推論，盡到告知與尊重責任。",
+        "R4:student_a:10-4": "學生在教師私下詢問時同意日後可以再聊早上來不及吃的情況，對教師的溝通開放度提高。",
+        "R4:teacher:1-1": "教師買回熱食與學生同桌吃完並私下約定日後再談早餐情況，不以同桌吃飯代替正式關懷，負起後續追蹤責任。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-12-01篇幅與敘事專項：B01全96R核讀，受影響R修後語意、後果、逐人數值理由及四直接狀態複核；非新V5製作",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "a96184f2a80236a5d400fcf630cde9ac3b8ce6c4",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "064e7fb42caae05f3ef1a3ce679cec68dd968042e1a8383d3c4c59aab5c72aae",
+            "checkedAt": "2026-11-29T10:53:45.401Z",
+            "semanticReviewed": true,
+            "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+          },
+          "scope": "B01～B37篇幅與敘事專項；B01全96R實際核讀後只回修本篇受影響R，保留數值及四直接狀態。",
+          "resultIds": [
+            "R2"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "346913067440fba5702f0e97d40e85f84b8b12827b417b58056d821c78f3aa1b",
+      "checkedAt": "2026-12-04T11:17:32.611Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "613c7139d9417ad65e330d739ee49065c7c3cb272c58580434dc598102e8f7d1",
+        "beforeSha256": "cf71c801dc0f3c4eb71baaf6daba3eeabf32a8481a168a9393a51a3ef22383e0",
+        "beforeEvidenceSha256": "c04a748fbb1560370bd6e01f5f3c000d9ee97115d867e3c5a93154caa8cfc84e",
+        "afterSha256": "346913067440fba5702f0e97d40e85f84b8b12827b417b58056d821c78f3aa1b",
+        "evidenceStateSha256": "4ac34da81b2b6eecd8fba6ad0984e4f1bda87819fcf1e60fefbdfabaefe1513e"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "346913067440fba5702f0e97d40e85f84b8b12827b417b58056d821c78f3aa1b",
+    "seedAssignmentVersion": 1
+  }
+}

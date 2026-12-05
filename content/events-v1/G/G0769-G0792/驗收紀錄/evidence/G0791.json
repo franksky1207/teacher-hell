@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0791",
+  "seedId": "S1223",
+  "codes": [
+    "2-2",
+    "8-2",
+    "9-1",
+    "10-2"
+  ],
+  "batch": "G0769-G0792",
+  "sourcePath": "content/events-v1/G/G0769-G0792/G0791.md",
+  "planningSourcePath": "content/events-v1/G/G0769-G0792/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "07d5b894e4727a5663b17b516c1dd7ddba544e26fda19d616cbc1968c9608d15",
+      "checkedAt": "2026-11-27T14:07:59.147Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先聽他原本那頁的說法，不借同桌全份標記。",
+            "action": "導師已在原課內維持有限個人原文分享，不代用他人筆記。",
+            "tradeoff": "可能說錯或只說一小段"
+          },
+          {
+            "id": 2,
+            "text": "雙方自願各讀一種筆跡，從同一已讀段落比較。",
+            "action": "導師已提出限雙方自願及已讀範圍的比較讀法，未取得參與或定論。",
+            "tradeoff": "原分享順序要動"
+          },
+          {
+            "id": 3,
+            "text": "各人先寫一處原文和自己的疑問，不公開當場比懂多少。",
+            "action": "導師已安排原負擔內有限原文疑問記錄，不增排名或公開個人錯漏。",
+            "tradeoff": "口頭熱度下降"
+          },
+          {
+            "id": 4,
+            "text": "我先用另一已讀短段教怎麼找敘事者，再回原分享。",
+            "action": "導師已在原授課範圍補充有限辨認方法，未代定原作品唯一解釋。",
+            "tradeoff": "少了學生先發現的驚喜"
+          },
+          {
+            "id": 5,
+            "text": "問同桌是否願把有限標記借他核對，明說是同學幫的。",
+            "action": "導師已提出限物主自願的有限筆記核對邀請，未取得借用或完成理解。",
+            "tradeoff": "他可能更覺得自己落後"
+          },
+          {
+            "id": 6,
+            "text": "今天這小段只列出待查的敘事線索，不急著作全書結論。",
+            "action": "導師已限縮本人本段教學結論範圍，保留有限原文待查線索，不宣稱完成全書分析。",
+            "tradeoff": "沒有漂亮總結"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我被他催到也有點不服氣，拿自己的已讀筆記攤開，請他自願找一處我漏掉的；這回不是我要驗他讀完沒。",
+          "action": "導師已提供本人可用且非敏感的有限閱讀筆記並提出自願查漏邀請，未取得參與或證實解讀。",
+          "tradeoff": "老師可能真的漏很多，會占一段分享時間"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3039403219
+        },
+        "selectedIds": [
+          5,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 1,
+          "D": 6
+        },
+        "optionsDigest": "e2148e896a301c64283c98b3f6756f0de4ea723f55cfbd397d75edd2a9265e35"
+      },
+      "consequenceDirections": {
+        "A": "可合法用他人協助，不把借筆記當自己已懂。",
+        "B": "教師開放自己閱讀產物被檢視，不索同桌答案或要學生證明老師輸。",
+        "C": "可保本人理解，正常糾正不因焦慮省掉。",
+        "D": "可以容納未知，必要讀法回饋仍完成。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "85a6d121ce6d0e761d74510a15b5d6942983331a176e5f0143041021a66839b0",
+      "checkedAt": "2026-12-02T02:29:50.105Z",
+      "resultCausality": {
+        "R1": "同桌自願短借一頁標記供核對，未借全本、代替理解或提前揭結局。",
+        "R2": "學生自願指出教師已讀筆記一處待查線索，未核定全書解讀或揭露結局。",
+        "R3": "學生完成限已讀頁的原文分享並留下待查解讀，未偷翻或代用全份筆記。",
+        "R4": "共讀只整理已讀範圍線索，未擅揭結局或宣稱全書解讀完成。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "教師察覺原回饋可能不足，對後續處理感到焦慮。",
+        "R1:student_a:2-2": "學生有可核對的範圍，分享焦慮略降。",
+        "R1:student_a:8-2": "學生辨認只記情節不足以分清說話者，專業質疑具體化。",
+        "R1:student_a:9-1": "學生仍按章核對，認同不偷翻原規則。",
+        "R2:teacher:2-2": "教師須重新核讀已讀筆記而增加焦慮。",
+        "R2:student_a:2-2": "學生有具體線索可說，分享焦慮下降。",
+        "R2:student_a:8-2": "學生具體挑戰只記情節的讀法，專業質疑提高。",
+        "R2:student_a:10-2": "學生得到教師回應後，不再催他先讀完整本書。",
+        "R3:teacher:2-2": "教師見學生能從原文形成有限論述，回饋焦慮下降。",
+        "R3:student_a:2-2": "學生完成有限分享，說不出答案的焦慮下降。",
+        "R3:student_a:9-1": "學生依原章節順序讀而未偷看結局。",
+        "R3:student_a:10-2": "學生不再催教師搶先讀完後面頁數。",
+        "R4:teacher:2-2": "教師不再須當場硬給未讀結論，焦慮下降。",
+        "R4:student_a:2-2": "學生有線索可整理，分享焦慮下降。",
+        "R4:student_a:8-2": "學生將對情節記錄方式的質疑化為具體問題。",
+        "R4:student_a:9-1": "學生主動遵守按章不偷翻的約定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "7a776a6666552d47de5666ef2392a3109388bf25",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "cde4d84d7478b3dbb6bd770d2027507f8fc017a69fa545d8e65c0007647eb1a0",
+            "checkedAt": "2026-12-01T10:21:58.103Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B33 全24篇96R獨立語意驗收（2026-12-01）"
+          },
+          "scope": "第二輪＜140字精簡續作；只改目標R正文，原後果／數值／理由／58庫及例外不變。",
+          "resultIds": [
+            "R3"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "28961a001fc2693e3953d1894014087af18840a028ced22bc9f5355738c72cad",
+      "checkedAt": "2026-12-04T22:54:37.305Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "0d6e4874d6ad8873ffdc696c0fa4a09f77238263261d58fb9944e378bc6822dc",
+        "beforeSha256": "980f2ef124152dce09eef85c5887564de60eacb774ba9ec2776d62a4c7136166",
+        "beforeEvidenceSha256": "cbc4c54ec3e86977d34ca6655f09207381a0e7191694f21e4656cb8afd219dc1",
+        "afterSha256": "28961a001fc2693e3953d1894014087af18840a028ced22bc9f5355738c72cad",
+        "evidenceStateSha256": "78a54ece6e2ed8ad6700690f172b520a63b2dc6500ddee884f8428d4585f7544"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "28961a001fc2693e3953d1894014087af18840a028ced22bc9f5355738c72cad",
+    "seedAssignmentVersion": 1
+  }
+}

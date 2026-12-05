@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1239",
+  "seedId": "S1865",
+  "codes": [
+    "2-3",
+    "5-1",
+    "6-2",
+    "11-4"
+  ],
+  "batch": "G1225-G1248",
+  "sourcePath": "content/events-v1/G/G1225-G1248/G1239.md",
+  "planningSourcePath": "content/events-v1/G/G1225-G1248/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4fd92c65e41841b3fbce7c7c6c9825c6fd46690704e69196bb0f3346bced1c0e",
+      "checkedAt": "2026-11-27T18:40:52.241Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我接下評估工作，請總務判斷全批能不能用。",
+            "action": "徵詢家長同意後提出全批受贈及安全適用評估需求，核准前不安裝。",
+            "tradeoff": "教師增加送審與保管，不保證能用。"
+          },
+          {
+            "id": 2,
+            "text": "只申請收可用的掛勾，電線盒請他領回。",
+            "action": "提出部分受贈方案，掛勾也須確認承重及場地，不擅自貼設。",
+            "tradeoff": "教師仍需確認，家長須處理部分退物。"
+          },
+          {
+            "id": 3,
+            "text": "這次全批婉拒，請他選方便的合法領回時段。",
+            "action": "不承擔新增安裝工作，與家長協商全批領回。",
+            "tradeoff": "家長多一次搬運，可能覺得信任落空。"
+          },
+          {
+            "id": 4,
+            "text": "問他可否改捐校內共用庫，由總務決定用途。",
+            "action": "徵詢改受贈對象同意，再向總務提出接收需求，不逕將物品轉出。",
+            "tradeoff": "教師多一段協調，總務可能不收。"
+          },
+          {
+            "id": 5,
+            "text": "先不收作電線用途，詢問盒子能否經核可改放一般文具。",
+            "action": "提出改作一般非電器收納的評估方案，仍須家長同意及校方確認適用。",
+            "tradeoff": "教師要找實際需要，可能也無處放。"
+          },
+          {
+            "id": 6,
+            "text": "等他出差回來，再一起和總務談，不急著替他全盤決定。",
+            "action": "徵詢暫緩受贈並預約日後共同討論的方案，物品按合法暫存或領回處理。",
+            "tradeoff": "教師多花共同會談時間，家長可能不想再參與。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也累了，直說我沒力氣接安裝，願意幫他安排一次合法退物交接就好。",
+          "action": "婉拒本次受贈，提出由教師額外協調家長授權代領者或合法物流退回的選擇，不先替其付運費。",
+          "tradeoff": "教師仍負協調時間，家長需同意方式與可能運費，可能覺得被退得很徹底。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2334971903
+        },
+        "selectedIds": [
+          3,
+          1,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 3,
+          "D": 2
+        },
+        "optionsDigest": "b7bc8dd4007ecdbc18d39e357c80ee9b94360f1661b02ec540028aa197084ae7"
+      },
+      "consequenceDirections": {
+        "A": "疲勞雙方能否接受教師自我保護及資源提供落空可發展，非只有說不要收。",
+        "B": "家長的信任與資源提供能否接受行政等待可發展。",
+        "C": "疲勞與被退心意如何影響資源意願可發展。",
+        "D": "不從眾的實用心意能否接受拆分可發展。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "03f9faafb93950eab7774087b114017833be41b077b9e4b0992d1861d6f27339",
+      "checkedAt": "2026-12-02T13:14:33.839Z",
+      "resultCausality": {
+        "R1": "家長同意自付合法物流退回，全批已交接取件；教師未受贈或安裝，關係有疏離。",
+        "R2": "全批受贈及安全評估已經同意並補件，仍待審；物品合法暫存，未安裝。",
+        "R3": "家長選擇合法時段並親自領回全批；未受贈，教師完成必要領回協調。",
+        "R4": "部分受贈經家長同意且掛勾依核可限重位置使用；電線盒已領回，未改動電線。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R3": [
+          -1,
+          -2,
+          0,
+          1
+        ],
+        "R4": [
+          -2,
+          0,
+          1,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "教師額外查詢取件、包裝交接與核單，身心疲勞增加。",
+        "R1:parent_a:5-1": "家長明言以後不敢直接想到教師，對教師能接住其託付的信任下降。",
+        "R1:parent_a:11-4": "全批退回且家長表明收斂日後提供物資的意願。",
+        "R2:teacher:2-3": "教師重拍標示、補件及保管增加實際疲勞。",
+        "R2:parent_a:5-1": "家長看到教師具體回報評估缺件，願繼續交其依法處理，信任增加。",
+        "R2:parent_a:11-4": "家長實際補提供購買頁面與規格資訊，增加合法資源支援。",
+        "R3:teacher:2-3": "教師追加查時段及核對交接，增加少量疲勞。",
+        "R3:parent_a:2-3": "家長於出差返程後再搬回紙箱，增加本人實際疲勞。",
+        "R3:parent_a:5-1": "家長認為託付反添搬運且互動轉冷，對教師接住其託付的信任下降。",
+        "R3:parent_a:11-4": "本次資源提供未成並顯露不願再提捐物，提供意願降低。",
+        "R4:teacher:2-3": "教師分流送審、確認承重和交接，增加本人疲勞。",
+        "R4:parent_a:5-1": "家長見到教師依核可實際使用及回報，增加對妥善處理的信任。",
+        "R4:parent_a:11-4": "家長同意保留可合法使用的掛勾並願下次先供規格，增加有效資源提供意願。"
+      },
+      "state58Reasons": {
+        "R1": "物流協調耗精神，退回心意的疏離削弱熱忱與情緒；退物完成使此事的工作邊界可掌握。",
+        "R2": "送審補件重耗精神，實際推進適用評估保有熱忱；核可和追蹤不在本人掌握使掌控下降，情緒無明顯淨變。",
+        "R3": "額外協調耗精神，拒絕善意的拉扯削弱熱忱；退物確實結案使掌控增加，情緒混雜無明顯淨變。",
+        "R4": "分流評估與交接耗精神，有限使用成事令情緒稍暖；新增限重追蹤牽制掌控，熱忱無明顯淨變。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B52獨立Reviewer b52_independent_reviewer；從遠端114ed54e完整核讀24篇96R與Evidence一次，定向修正並複核G1235-R3；非作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b866bef4cc859272fadbd54adfdc29c4094f34fff23743632bee465170b6eff2",
+      "checkedAt": "2026-12-04T16:20:08.688Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "fdfd34ebd25123d5083e84bd9e408c3ee5cd2ffa750cf1ea50efadaa8834538d",
+        "beforeSha256": "652496e094bbd2b4cd7f7930791857ea59d39ba3efa3f40e874a42a540041047",
+        "beforeEvidenceSha256": "58fc3546642293cdd9b83baffcdaeae9655cf9e2bea67a5f9c5f456a2482710b",
+        "afterSha256": "b866bef4cc859272fadbd54adfdc29c4094f34fff23743632bee465170b6eff2",
+        "evidenceStateSha256": "10fdd6b19590821b9166706cb3057a12e17048aeedbede47e00781343a114480"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b866bef4cc859272fadbd54adfdc29c4094f34fff23743632bee465170b6eff2",
+    "seedAssignmentVersion": 1
+  }
+}

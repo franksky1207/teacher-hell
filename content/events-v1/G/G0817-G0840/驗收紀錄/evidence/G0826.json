@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0826",
+  "seedId": "S1270",
+  "codes": [
+    "2-1",
+    "6-1",
+    "7-4",
+    "11-1"
+  ],
+  "batch": "G0817-G0840",
+  "sourcePath": "content/events-v1/G/G0817-G0840/G0826.md",
+  "planningSourcePath": "content/events-v1/G/G0817-G0840/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "177f2da9c6bb40f67871e13f00d96d5fe5afd87dde67af4a357f188be52c4ef3",
+      "checkedAt": "2026-11-27T14:27:47.337Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只代表本人依正式管道反映，不替其他人發言。",
+            "action": "玩家已提出本人有限工作負荷意見，不冒其他教師立場或擅離工作。",
+            "tradeoff": "大家可能覺得被放下"
+          },
+          {
+            "id": 2,
+            "text": "願意反映的人，各自寫下真實工作負荷、自己署名，再送正式窗口。",
+            "action": "玩家已提出有限自願個別事實整理邀請，未取得聯署或代表權。",
+            "tradeoff": "要整理，也可能有人退"
+          },
+          {
+            "id": 3,
+            "text": "先申請原可用工作會談時段，不今天突然圍辦公室。",
+            "action": "玩家已提出原程序內的有限工作會談申請，未獲准或形成代表團。",
+            "tradeoff": "熱度會降，也未必約成"
+          },
+          {
+            "id": 4,
+            "text": "本次只把本人非急可調工作提出重排需求，不談全校。",
+            "action": "玩家已提出本人原權限可申請的有限工作重排需求，未獲准或免正式責任。",
+            "tradeoff": "同事可能覺得只顧自己"
+          },
+          {
+            "id": 5,
+            "text": "先把這頓飯安靜吃完，之後各人照正常管道反映。",
+            "action": "玩家已結束本人非必要午餐動員，保留各人正常反映權與原任務接續。",
+            "tradeoff": "像潑了冷水"
+          },
+          {
+            "id": 6,
+            "text": "詢問原合法教師組織的正常諮詢方式，不自任帶頭者。",
+            "action": "玩家已查詢既有合法工作諮詢管道，未建立新組織或取得代理。",
+            "tradeoff": "程序未必快"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想再笑說只是隨口，這次願意當申請會談的聯絡人，但先逐一問誰真的要來，不替沒答應的人掛名。",
+          "action": "玩家已提出本人擔任有限正式會談聯繫的意願並發出自願參與詢問，未取得代表權、會談核准或出席同意。",
+          "tradeoff": "自己的名字會被記住，之後得花時間聯繫"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3159858422
+        },
+        "selectedIds": [
+          1,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 1,
+          "D": 2
+        },
+        "optionsDigest": "5befe444b6fb9ca59a2d941e0c2b8fa1b619917412f50c10c10d9065b23eebf8"
+      },
+      "consequenceDirections": {
+        "A": "玩家自願承擔有限程序協調，與只送本人意見不同，不讓領導欲變強迫出席或未核准集結。",
+        "B": "可停止非必要動員，不否認剛才的不滿或阻他人發聲。",
+        "C": "可有真實個人意見，不把附和當授權。",
+        "D": "可讓來源明確，不強迫聯署或留敏感私事。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "49b8a11f1d6271f82b873637a392df5c1408d98f274b7cd19e6e348eabe02ec4",
+      "checkedAt": "2026-12-02T02:49:52.489Z",
+      "resultCausality": {
+        "R1": "教師提出有限會談聯絡需求並逐一確認意願；同事僅各自表達不同程度參與，未形成代表團或獲准會談。",
+        "R2": "教師停止本人非必要午餐動員；同事保留各自正式反映權，原任務接續未受影響。",
+        "R3": "教師具名提出本人工作負荷意見；未代表同事、未取得工作調整或免除原任務。",
+        "R4": "教師提出自願個別事實整理方式；部分同事表示願準備資料，尚無正式聯署或代表授權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-1": "同事開始把教師視為聯絡窗口，教師的群體影響力增加。",
+        "R1:teacher:11-1": "逐一確認意願及整理工作量資料，實際增加教師任務負荷。",
+        "R1:teacher:2-1": "把怒氣轉成具體聯繫工作後，教師當下憤怒略降。",
+        "R2:teacher:2-1": "教師不再延續午餐桌上的激動情緒，當下怒氣下降。",
+        "R2:teacher:6-1": "同事改為各自處理，教師不再帶動群體行動，群體影響力下降。",
+        "R3:teacher:11-1": "撰寫並提交個人紀錄增加額外工作，原任務仍須完成。",
+        "R3:teacher:6-1": "教師只代表自己，未帶動集體反映，群體影響力下降。",
+        "R4:teacher:6-1": "同事願意依教師提出的方式各自整理，教師對群體的帶動力提高。",
+        "R4:teacher:11-1": "教師實際說明個別署名、原窗口與收件方式，新增本次說明工作；不假定日後由他代收或彙整他人資料。",
+        "R4:teacher:2-1": "把情緒發洩轉為可查資料後，教師當下怒氣稍降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "915b712880aa81e50e122c8816705b1f8505e00f4a28738297dd6d0db9218a63",
+      "checkedAt": "2026-12-04T16:19:53.227Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1ead5d2f1c36e4bfdd0600e713702a34bbcddd088d022c3530888d7a02d854f0",
+        "beforeSha256": "5724852f1ee7226b716b4379d8b0ac85e9623d3f9a3afa3ae66dd175d91fbd29",
+        "beforeEvidenceSha256": "489d3db165e2e35f961cc2e3fc9bd4b7b7adb49b20978a994a24d14732d96ccd",
+        "afterSha256": "915b712880aa81e50e122c8816705b1f8505e00f4a28738297dd6d0db9218a63",
+        "evidenceStateSha256": "0f466913317b551386edc594bf1f755e685a863f1f75b9ab0109a031c9d08853"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "915b712880aa81e50e122c8816705b1f8505e00f4a28738297dd6d0db9218a63",
+    "seedAssignmentVersion": 1
+  }
+}

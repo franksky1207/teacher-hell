@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0052",
+  "seedId": "S0084",
+  "codes": [
+    "4-4",
+    "7-4",
+    "9-2",
+    "10-4"
+  ],
+  "batch": "G0049-G0072",
+  "sourcePath": "content/events-v1/G/G0049-G0072/G0052.md",
+  "planningSourcePath": "content/events-v1/G/G0049-G0072/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "909317f3f87812f2ce14d70f7570be88fc2228d2a53d502e459dfdf169697992",
+      "checkedAt": "2026-11-27T03:26:38.660Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "自然打聲招呼，之後各走各的。",
+            "action": "導師已自然問好後各自離開。",
+            "tradeoff": "界線清楚但少互動。"
+          },
+          {
+            "id": 2,
+            "text": "讓同事自己決定要介紹多少。",
+            "action": "導師已讓同事自行決定要介紹到哪裡。",
+            "tradeoff": "尊重主導但可能冷場。"
+          },
+          {
+            "id": 3,
+            "text": "他願意的話，陪他移到不擋路處，再談怎麼應對。",
+            "action": "導師已經同意陪他移到不妨通行處再談界線。",
+            "tradeoff": "降低壓力但多停留。"
+          },
+          {
+            "id": 4,
+            "text": "只說你們下班各有事，不代講他的私生活。",
+            "action": "導師已只說兩人下班各有安排，不代講私事。",
+            "tradeoff": "自然收束但資訊有限。"
+          },
+          {
+            "id": 5,
+            "text": "問他以後碰見學生，希望怎麼打招呼。",
+            "action": "導師已詢問同事以後偶遇希望怎樣招呼。",
+            "tradeoff": "可長期合作但得另談。"
+          },
+          {
+            "id": 6,
+            "text": "你先和學生簡單聊，讓同事決定要不要加入。",
+            "action": "導師已由你與學生簡短寒暄，讓同事自選是否加入。",
+            "tradeoff": "緩衝現場但自己多應對。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "壓住想看道具的八卦心，改聊今天買什麼便當。",
+          "action": "導師已把自己想看道具的八卦壓下去，拉開話題聊今天便當。",
+          "tradeoff": "保住私事但對話可能尷尬。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2260544242
+        },
+        "selectedIds": [
+          3,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 1,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "d8804be73107e416bf2e28c41411e6d54992474cfd0cb5debb6c4247223bdafe"
+      },
+      "consequenceDirections": {
+        "A": "界線較明確；不能要求學生裝不認識。",
+        "B": "學生可能不介意；同事需自行收尾。",
+        "C": "同事可說需要；不讓學生背錯。",
+        "D": "同事可鬆口氣；學生可能笑成人轉話題太明顯。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:26:38.659Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a9407d67ec1d4d047602de183b44796ddba1488118f7e67d95ccbd62ab12147d",
+      "checkedAt": "2026-12-04T23:26:08.155Z",
+      "resultCausality": {
+        "R1": "同事明確提出未來可自然問候、不主動揭露排練內容的界線；是否介紹私事由同事自行決定。",
+        "R2": "學生正常問候後各自離開，同事私下行程未被導師揭露；未建立強迫學生裝不認識的規則。",
+        "R3": "同事自願移至不擋路處並說出對被追問的顧慮，未向學生揭露私事；由本人保留介紹決定權。",
+        "R4": "導師以便當話題轉開對私事的好奇，學生察覺尷尬但未得知排練內容；同事保有自行說明權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G039",
+          "values": [
+            0,
+            -1,
+            1,
+            -2
+          ],
+          "key": "0,-1,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:10-4": "同事與導師實際商議可共同遵守的偶遇招呼方式。",
+        "R3:teacher_a:4-4": "在安全的私下對話後減少對學生目光的過度戒心。",
+        "R4:teacher_a:9-2": "同事配合突兀但善意的現場寒暄，避免當眾透露未同意的私人安排。",
+        "R2:teacher_a:9-2": "配合導師自然打招呼後各自離開的安排，未在店門口僵持或追問，並低聲致謝且隔天如常回校備課。",
+        "R1:teacher:4-4": "導師尊重同事自行決定界線，不替其宣布私事也不因學生眼光而刻意掩飾。",
+        "R1:teacher_a:9-2": "同事在取餐時與導師輕鬆自嘲方才躲袋子的樣子，兩人互動更為自然友善。",
+        "R2:teacher:7-4": "導師自然問候後各自離開，未製造強迫隱瞞的規定，維持日常教學與下班生活穩定。",
+        "R2:teacher_a:7-4": "同事私下排練行程未被打亂且隔天在學校照常備課，生活與工作節奏保持穩定。",
+        "R3:teacher:4-4": "導師不替同事遮掩也不預設學生反應來迎合，保持自在獨立的應對態度。",
+        "R3:teacher_a:9-2": "同事向導師坦承擔心被追問的顧慮，並在對話後笑著釋懷，互動親近度提升。",
+        "R4:teacher:4-4": "導師沒有為了圓場而硬編故事討好學生，坦然以各自下課帶過。",
+        "R4:teacher_a:10-4": "同事肯定導師守住界線沒有替自己講出私事，保留自行說明的權利。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a9407d67ec1d4d047602de183b44796ddba1488118f7e67d95ccbd62ab12147d",
+      "checkedAt": "2026-12-04T23:26:08.159Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d75fb08df6005b50d16149773fb26544c4e91411ffc3a7e5377e32f37ea53a54",
+        "beforeSha256": "47c6ac940823422b3e637a128a372a21e08c66e4451d84d7699b9dff878e7ab9",
+        "beforeEvidenceSha256": "7251a7e01596a1239c5cc35401f30f9dcf4ee4fc43cf7331865bba3a9df055c2",
+        "afterSha256": "ef2c0662cc6875dcd1baf5f9ead24d16f4baaf7093b43c7db69d73277a3a66fe",
+        "evidenceStateSha256": "a01aa79833235568c8ecb97ad6a3ca7a4f493b0bc544999666799a33f90c2b91"
+      },
+      "lastDialoguePolish": {
+        "plan": "7f109e917fce3c47ab3efdd3b9260ca2fb6a01cefb200ac007d14c98a7e63c00",
+        "beforeSource": "ef2c0662cc6875dcd1baf5f9ead24d16f4baaf7093b43c7db69d73277a3a66fe",
+        "beforeEvidence": "b27a5c9d38fe56fe55bdce22ad214174bf532f6f6a78bab5fd8f713873207b5d",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "原話在假設被問中，不變成真的被人盤問；保留同事自己選擇是否回答，沒有補愛好內容。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a9407d67ec1d4d047602de183b44796ddba1488118f7e67d95ccbd62ab12147d",
+    "seedAssignmentVersion": 1
+  }
+}

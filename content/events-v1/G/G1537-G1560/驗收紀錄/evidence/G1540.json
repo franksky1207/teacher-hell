@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1540",
+  "seedId": "S2182",
+  "codes": [
+    "1-1",
+    "4-4",
+    "9-1",
+    "12-1"
+  ],
+  "batch": "G1537-G1560",
+  "sourcePath": "content/events-v1/G/G1537-G1560/G1540.md",
+  "planningSourcePath": "content/events-v1/G/G1537-G1560/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "1d7c917c6ccf76f2dc018a742bbb331fa6a6af8d01c527f81c24aafbd91f1cd7",
+      "checkedAt": "2026-11-28T02:54:05.885Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我維持現有合法學生自理流程，不加群組核對活動。",
+            "action": "拒非必要改制，必要支持照常。",
+            "tradeoff": "家長覺得熱情沒出口。"
+          },
+          {
+            "id": 2,
+            "text": "我和有需要家庭依學生意願談有限私人核對，不公開接龍。",
+            "action": "提出合宜個別支持協商，不承諾教師夜間無限回覆。",
+            "tradeoff": "多個別聯繫。"
+          },
+          {
+            "id": 3,
+            "text": "我提出在校內可調時間教學生互核記錄，不由家長接手。",
+            "action": "公平有限自願學習支持，不披個別資料。",
+            "tradeoff": "占班務、未必立刻改善。"
+          },
+          {
+            "id": 4,
+            "text": "我邀他另談最想被看見哪種用心，不幫他造一場評比。",
+            "action": "有限成人動機交流，不否認正常家長參與。",
+            "tradeoff": "時間、他可能尷尬。"
+          },
+          {
+            "id": 5,
+            "text": "我蒐集家庭對資訊取得的自願一般意見，再決定需不需要新安排。",
+            "action": "額外需求蒐集，不讓多數強迫少數夜間在線。",
+            "tradeoff": "教師整理成本。"
+          },
+          {
+            "id": 6,
+            "text": "我邀他把表改作自己家庭自願工具，不放群裡點別人的名。",
+            "action": "提出私用界線建議，仍尊重學生自主隱私，不預稱採納。",
+            "tradeoff": "他失去帶領全班的成就感。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想被說帶班有一套，差點就接了；我願公開把本班家長不必晚上上線這件事說明白，額外替不方便出聲的人承擔掃興，不拿全員打卡當我的漂亮數字。",
+          "action": "教師額外承擔成人群組一般工作時段界線說明，不披誰反對，不把必要功課資訊只留此分支提供。",
+          "tradeoff": "少了漂亮團結畫面、得面對提案者失落。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1111782268
+        },
+        "selectedIds": [
+          1,
+          4,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 2,
+          "D": 1
+        },
+        "optionsDigest": "6baa7ea2faf1291b36314fc83ef54d81fd8acb9735e2863264fb7687e79b1037"
+      },
+      "consequenceDirections": {
+        "A": "可發展最團結的想像能否容納沒空的人。",
+        "B": "可發展老師的認可需求也可能推著家長一起忙。",
+        "C": "可承接全班形象與個別實際困難不同。",
+        "D": "可發展認同規範不等於需要加碼監督。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5a0eb346d7bc95b3abfb21380128e47333418a089bd265d30710019f32362339",
+      "checkedAt": "2026-12-03T04:30:51.866Z",
+      "semanticReviewed": true,
+      "reviewer": "Google Agent Independent Reviewer (B65)",
+      "resultCausality": {
+        "R1": "教師執行A致電釐清家長提案背後的被看見動機並明確不設假評比；家長打消全員打卡要求但語氣落寞，必要功課資訊與學生自理維持。",
+        "R2": "教師執行B於工作時段公開說明家長不必夜間上線打卡並自行承擔掃興；雙薪家庭壓力緩解，提案家長因公開被拒而感失落轉冷。",
+        "R3": "教師執行C拒絕公開接龍後依學生意願與有需要家庭談白天有限私人核對；有需要家長配合，提案家長仍不解為何不放群組一起盯。",
+        "R4": "教師執行D維持現有學生自理流程，婉拒新增群組核對活動；班親群免於夜間打擾，但提案家長熱情受挫並退回冷淡旁觀。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "reason": "二十分鐘電話安撫失落的家長耗費大量精神與情緒，但守住學生自理信念未挫熱忱，並成功擋下夜間打卡拿回掌控。"
+        },
+        "R2": {
+          "stateProfileId": "G040",
+          "values": [
+            0,
+            1,
+            -2,
+            -1
+          ],
+          "reason": "公開當壞人面對提案家長轉冷讓情緒受挫、與該家長互動一時僵住而降掌控，但替雙薪家庭擋下壓力保住熱忱。"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "reason": "多出個別聯繫協調工作大耗精神，看見真正需要的家庭獲得幫助讓熱忱微升，但得防溝通範圍滑向夜間使掌控略降。"
+        },
+        "R4": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ],
+          "reason": "沒接額外群組事務省下精神並守住流程掌控，但看著熱心家長冷掉轉為公事公辦讓熱忱與情緒下降。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "守住培養高中生自理學習細節的導師責任，不被團結口號帶偏。",
+        "R1:teacher:4-4": "明確拒絕替自己與班級製造表面被稱讚的評比畫面。",
+        "R1:parent_a:4-4": "被溫和點破想被誇獎最用心的念頭後，對公開表揚的依賴略降。",
+        "R1:parent_a:12-1": "打消把學生自理改成家長每日群組打卡的程序要求。",
+        "R2:teacher:4-4": "拒絕拿家長全員打卡當作自己帶班有方的漂亮數字，放下外部誇獎依賴。",
+        "R2:parent_a:4-4": "熱心提案被公開婉拒後，覺得沒能在群組展現用心而落空感浮現。",
+        "R2:parent_a:9-1": "原本力挺導師規範，因公開畫界線而對老師做法有些微詞。",
+        "R2:parent_a:12-1": "群組已明確公告不採行，對改制的要求被迫撤回。",
+        "R3:teacher:1-1": "在拒絕全員打卡的同時，仍負起責任協助真正有漏抄困難的學生與家庭。",
+        "R3:parent_a:9-1": "看見導師確實有具體方法幫容易漏抄的學生，對導師規範運作的認同回升。",
+        "R3:parent_a:12-1": "公開全員打卡的改制要求不再推動，轉為有限接受個別方案。",
+        "R4:teacher:1-1": "堅守讓高中生為自己聯絡簿負責的原則，不以家長代勞取代。",
+        "R4:parent_a:1-1": "熱情被拒後縮手，不再像之前那樣主動盯群組與幫班上張羅。",
+        "R4:parent_a:9-1": "覺得自己挺老師的規範卻被擋在門外，對導師規定的熱情支持略降。",
+        "R4:parent_a:12-1": "因導師明確維持現制而停止繼續推動改制。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a4373cda3a4236ecde257708d7afe2444074d162d476559dbe85ba55b65fb1ba",
+      "checkedAt": "2026-12-04T16:20:20.569Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3676010cc248f6f6b2092fac7b7783d7b66ed86335b03a9ba68c5ed6b2473df9",
+        "beforeSha256": "95cd9254d56bcfbaaafd487679d2dac2d2955e25266818f3a176438932175b0c",
+        "beforeEvidenceSha256": "9557d48de1e16b733e4b1a99f7353313bd2f4b4c2a767dca458ffc4fad3b820e",
+        "afterSha256": "a4373cda3a4236ecde257708d7afe2444074d162d476559dbe85ba55b65fb1ba",
+        "evidenceStateSha256": "a335485fffdf8f2e52b62efe1d69333d69e88bd6c154b13e677540199d0fbc22"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a4373cda3a4236ecde257708d7afe2444074d162d476559dbe85ba55b65fb1ba",
+    "seedAssignmentVersion": 1
+  }
+}

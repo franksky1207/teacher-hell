@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0387",
+  "seedId": "S0550",
+  "codes": [
+    "4-4",
+    "6-4",
+    "7-1",
+    "12-3"
+  ],
+  "batch": "G0385-G0408",
+  "sourcePath": "content/events-v1/G/G0385-G0408/G0387.md",
+  "planningSourcePath": "content/events-v1/G/G0385-G0408/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "2b8dc6bd2b66e32c176f83a2c79056de978956be5d249318cae60c86057c94b7",
+      "checkedAt": "2026-11-27T06:15:38.939Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先私下聽孩子怎麼看接送與評論，不讓成人代答",
+            "action": "導師已先私下聽孩子怎麼看接送與評論，不讓成人代答",
+            "tradeoff": "要另留時間，也不保證本人想多說"
+          },
+          {
+            "id": 2,
+            "text": "陪家長練一句把道謝與接受評論分開的說法",
+            "action": "導師已陪家長練一句把道謝與接受評論分開的說法",
+            "tradeoff": "她要自己開口，親屬也可能不接受"
+          },
+          {
+            "id": 3,
+            "text": "請家長自己先向親屬說明感謝，不借孩子替成人證明家教",
+            "action": "導師已請家長自己先向親屬說明感謝，不借孩子替成人證明家教",
+            "tradeoff": "可能要面對親人的不滿"
+          },
+          {
+            "id": 4,
+            "text": "提供可自願使用的家庭溝通支持，不替家庭開命令",
+            "action": "導師已提供可自願使用的家庭溝通支持，不替家庭開命令",
+            "tradeoff": "需要後續時間，也未必想使用"
+          },
+          {
+            "id": 5,
+            "text": "若各方真願意，只協助確認可談的範圍，不主持誰孝順的評比",
+            "action": "導師已若各方真願意，只協助確認可談的範圍，不主持誰孝順的評比",
+            "tradeoff": "多一段協調，也要尊重本人拒絕"
+          },
+          {
+            "id": 6,
+            "text": "請家長先和親屬確認支援做到哪裡，再由家庭決定如何致意",
+            "action": "導師已請家長先和親屬確認支援做到哪裡，再由家庭決定如何致意",
+            "tradeoff": "可能發現時間本來就需重排"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你被最乖這種話弄得煩，這次只寫你親眼看到的在校表現，不替家庭打分",
+          "action": "導師已依本人親見且依法可向該家長提供的在校事實製作有限書面回覆，不評家庭道德、不記無關他人私事或代命孩子道謝",
+          "tradeoff": "要整理真實觀察，也可能被拿回去當另一張背書"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4203776289
+        },
+        "selectedIds": [
+          5,
+          4,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 4,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "75204eadecd7d1e36b586c0f12d03324eb389763355d41ec0d78dee8f411d57c"
+      },
+      "consequenceDirections": {
+        "A": "直接溝通有機會成立，卻不能以坐下談當作已和好。",
+        "B": "家長有較完整協助，這次仍須得到你明確的校內回應。",
+        "C": "支援能被承認，孩子卻不必先答應所有評論才配得接送。",
+        "D": "家長有具體資料，卻不能把教師記錄解讀成對孩子或家長的好壞認證，你仍須說清用途。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "6a389ccfaab80dec3f0b345f82c5db4eb6970e23ae395ffacf38fac3dc5a11ab",
+      "checkedAt": "2026-12-04T23:42:22.274Z",
+      "resultCausality": {
+        "R1": "家長與親屬僅確認願談接送時段，課業評論與孩子本人意願仍待各自確認。",
+        "R2": "家長已向正式支持窗口詢問並撤回強制道謝稿，尚未安排家庭會談。",
+        "R3": "家長已自行感謝親屬，對方尚未同意停止評論，沒有強迫學生道謝。",
+        "R4": "有限在校事實書面回覆已交家長，家庭轉傳仍須合法確認，不含孝順評分。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:6-4": "家長實際發訊表明部分不同意見，減少迴避與親屬摩擦",
+        "R1:guardian_a:12-3": "家長不再要求導師指定孩子道謝，對教師決定介入降低",
+        "R2:guardian_a:12-3": "家長停止要求導師命令孩子道謝，決策介入減少",
+        "R2:guardian_a:4-4": "家長不再急於以教師公開證明自己的教養得當，認同依賴下降",
+        "R3:guardian_a:6-4": "家長主動向親屬表達立場，不再完全迴避可能爭執",
+        "R3:guardian_a:12-3": "家長不用教師替家庭下達謝意命令，決策介入下降",
+        "R4:guardian_a:12-3": "家長接受教師不替家庭指定孝順評價，決策介入降低",
+        "R4:guardian_a:4-4": "家長沒再要求教師證明教養成績，認同依賴下降",
+        "R1:teacher:6-4": "導師直接向家長說明不主持家庭孝順評比，沒有迴避可能引起家長不滿的意見衝突，衝突迴避傾向下降",
+        "R2:teacher:6-4": "導師清楚說明家庭溝通窗口不會替家長命令孩子，沒有因對方焦慮而逃避界線討論，衝突迴避下降",
+        "R3:teacher:6-4": "導師向家長明確指出感謝親屬應由成人自行表達，不躲開親子不同意見，衝突迴避傾向下降",
+        "R4:teacher:6-4": "導師親自說清校園書面紀錄不能判定家庭孝順，不因家長期待就閃避可能的不滿，衝突迴避傾向下降"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "6a389ccfaab80dec3f0b345f82c5db4eb6970e23ae395ffacf38fac3dc5a11ab",
+      "checkedAt": "2026-12-04T23:42:22.276Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3b8073537c984a03e56c2a2dd5d83b8fb07736580e5efdbaf5ad5452486d3793",
+        "beforeSha256": "26337cf765104e6cdd523a277754970fd46673a76144bdf3716761ac86891216",
+        "beforeEvidenceSha256": "2cccc79ec14e6a36047c294c43c2bd6e20d9079265a53c0cb164dd8a6647c340",
+        "afterSha256": "5a71b6447cd4ead548a26a1aa7f2a868490e34562a4b4cd2ce7ad71054bfef82",
+        "evidenceStateSha256": "c35dcfc42eaf9702c1c4f8d74d81ad5467b28520dae6138f06b812b2bb0158f9"
+      },
+      "lastDialoguePolish": {
+        "plan": "af4eb38ccfae1af87467cf84bbf2a10f3f1b5f53e3950c3926fd880ab7f77b80",
+        "beforeSource": "5a71b6447cd4ead548a26a1aa7f2a868490e34562a4b4cd2ce7ad71054bfef82",
+        "beforeEvidence": "fcd79f48fbdf606e6ea95038b168b1bc2d9c48079d796670779e0337860af69f",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "只確認各方意願，不讓孩子傳話。親屬只願談時間、未答應停止評論成績；教師明說不能評孝順，未把訊息當成全員同意。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "6a389ccfaab80dec3f0b345f82c5db4eb6970e23ae395ffacf38fac3dc5a11ab",
+    "seedAssignmentVersion": 1
+  }
+}

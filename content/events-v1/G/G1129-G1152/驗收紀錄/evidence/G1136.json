@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1136",
+  "seedId": "S1744",
+  "codes": [
+    "1-3",
+    "7-4",
+    "10-1",
+    "12-3"
+  ],
+  "batch": "G1129-G1152",
+  "sourcePath": "content/events-v1/G/G1129-G1152/G1136.md",
+  "planningSourcePath": "content/events-v1/G/G1129-G1152/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3f0ab58942c88220232e49a4675cc3169cf0e6302f8cac5144ada6be33e978d9",
+      "checkedAt": "2026-11-27T17:35:17.190Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "徵詢不含住址的一般通勤困難，學生可不答。",
+            "action": "提出自願去識別通勤經驗徵詢，不以填表才可合法退出。",
+            "tradeoff": "要整理，可能資料不足。"
+          },
+          {
+            "id": 2,
+            "text": "向校方提一般交通時刻與晚自習時段協調建議。",
+            "action": "提出額外制度協調意見，不代變更全校時段。",
+            "tradeoff": "需準備，可能不採用。"
+          },
+          {
+            "id": 3,
+            "text": "提供正式交通資訊來源，供各家自行查。",
+            "action": "額外整理公開交通入口，不定位學生或保證班次。",
+            "tradeoff": "資訊可能變動。"
+          },
+          {
+            "id": 4,
+            "text": "邀願意的學生討論返家後如何保留休息。",
+            "action": "提出一般自願生活安排交流，不干預家庭或加作業。",
+            "tradeoff": "花課間，學生可拒。"
+          },
+          {
+            "id": 5,
+            "text": "不額外主持跨戶協商，讓各家保有私下選擇。",
+            "action": "婉拒額外家庭集體會談，不停止必要告知與個案送辦。",
+            "tradeoff": "家長可能覺得不積極。"
+          },
+          {
+            "id": 6,
+            "text": "詢問校內可公開的交通支持資源資訊。",
+            "action": "查詢既有資源，不取得接駁車或補助。",
+            "tradeoff": "可能沒有。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他說住近才有餘裕，我有點被說中，想在自己的下一次可用放學空檔，另問願意的人帶我看公開站牌路線，不跟到住家。",
+          "action": "提出經權責可行、安全與學生自願的公開交通資訊交流邀請，未取得同意或帶隊，不取代必要照看。",
+          "tradeoff": "本人要多花時間，可能被拒。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3141927645
+        },
+        "selectedIds": [
+          1,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 1,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "f1d1de9617da9eecb0a887e7968193ec3fa3b52d8e3f2f911e381dcc483dab90"
+      },
+      "consequenceDirections": {
+        "A": "未交流不影響退出資格。",
+        "B": "不把家長觀察當他戶已同意。",
+        "C": "個別合法申請不等制度改完。",
+        "D": "不得夜間臨時跟隨學生，若無合規安排則不成立；看站牌不證通勤已安全。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ea6eb7b2cf9bdea2e1f8373121bb89f9760b1b4dee632d77a1cd5895aab69287",
+      "checkedAt": "2026-12-02T11:34:25.184Z",
+      "resultCausality": {
+        "R1": "完成少數自願學生的休息交流；家長支持該做法但不代他家表態，晚自習時段未變。",
+        "R2": "完成自願去識別徵詢，僅整理一般困難；家長不取得個別原單，改提一般議題。",
+        "R3": "一般協調建議已受理待評估，未核准時段變更；家長支持先釐清路線差異並降低直接介入。",
+        "R4": "一次自願公開站牌交流已完成；教師重查自家回程，家長支持實地了解但增加提早離校介入，未核准時段變更。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "教師依學生描述修正到家即可休息的想像，更理解通勤者的喘息需要。",
+        "R1:parent_a:1-3": "家長由他人休息需求反省接送時追問功課的習慣，同理增加。",
+        "R1:parent_a:10-1": "家長明確支持導師保留隱私的小範圍談話立場。",
+        "R2:teacher:1-3": "教師從回覆中的候車與轉乘細節理解原先忽略的處境。",
+        "R2:parent_a:1-3": "家長由自家隱私的提問體會其他家庭不願曝光的需要。",
+        "R2:parent_a:12-3": "家長收回查看個案與代他家安排的介入，改提一般建議。",
+        "R3:teacher:1-3": "教師重新計算轉乘等待，增進對不同通勤處境的理解。",
+        "R3:parent_a:10-1": "家長明確支持導師先辨明路線差異的立場。",
+        "R3:parent_a:12-3": "家長暫停要求導師直接給統一例外的決策介入。",
+        "R4:teacher:1-3": "教師親看候車限制而修正對返家便利性的想像。",
+        "R4:parent_a:10-1": "家長明確支持導師以公開站牌了解通勤的做法。",
+        "R4:parent_a:12-3": "家長因交流再次要求導師先決定早走，決策介入增加。"
+      },
+      "playerStateReasons": {
+        "R1": "精神−2：投入課間逐一聆聽；熱忱+1：生活細節使交流有意義；情緒−1：起初被嫌做得太少；掌控0：休息經驗更清楚但制度未變。",
+        "R2": "精神−2：分類及重整匿名資料；熱忱0：資料有限尚無改善結果；情緒−1：拒交原單有摩擦；掌控+1：可討論的一般問題已整理清楚。",
+        "R3": "精神−1：補充說明及追蹤費心；熱忱−1：協調尚無時程；情緒−1：家長不滿帶來壓力；掌控+1：評估權責及待辦範圍明確。",
+        "R4": "精神−2：放學額外步行與查車耗力；熱忱−1：親看限制後仍被追問立即決定；情緒0：交流平和但問題仍在；掌控+1：取得公開路線具體資訊。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer Agent /root/independent_reviewer（B48，分離上下文與工作樹，未參與作者製作）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f9cc5a7eb24be323fada770c5ae26b981d3621384584ad0dd3c6645e5fa8a07e",
+      "checkedAt": "2026-12-04T16:20:05.527Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "121bf8e2352f86a824b5199732a234059c47121136a316248fab5c51d735e27c",
+        "beforeSha256": "54b9fcab2ab425e322662fa7ba4d6eda6bd888a78abca2439409522003f80aa2",
+        "beforeEvidenceSha256": "408b229d058a692e4d6658a2d9c5ca3535d3df5d2bee662b0292d8a28287aae9",
+        "afterSha256": "f9cc5a7eb24be323fada770c5ae26b981d3621384584ad0dd3c6645e5fa8a07e",
+        "evidenceStateSha256": "24b7575f069f0cc1da4e00c94835080944647c9a35e25f7737669786cc9c519e"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f9cc5a7eb24be323fada770c5ae26b981d3621384584ad0dd3c6645e5fa8a07e",
+    "seedAssignmentVersion": 1
+  }
+}

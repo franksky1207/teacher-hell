@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0763",
+  "seedId": "S1180",
+  "codes": [
+    "2-4",
+    "5-3",
+    "6-4",
+    "11-2"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0763.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "671c1ca911ee3edc8e64035a551bf9492266a04bd9c7436d3b3b8493b09ae5f2",
+      "checkedAt": "2026-11-27T13:59:04.240Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先只回應畫者想問的線條，不替路人解讀。",
+            "action": "導師已在作者意願範圍提供有限私人技法回饋，不轉移原作。",
+            "tradeoff": "可能掃路人的興"
+          },
+          {
+            "id": 2,
+            "text": "原作先還畫者，本次不協調贈送。",
+            "action": "導師已返還本人受邀觀看的原作，婉拒代辦本次贈畫，不替作者承諾。",
+            "tradeoff": "路人可能失望"
+          },
+          {
+            "id": 3,
+            "text": "問畫者是否願意自行決定贈原作，不給他壓力。",
+            "action": "導師已提出可拒絕的原作去向詢問，未取得答應或交付。",
+            "tradeoff": "可能失去自己很滿意的一張"
+          },
+          {
+            "id": 4,
+            "text": "只詢問雙方是否願在原地再看一小會，不拿走。",
+            "action": "導師已發出限原地自願觀看邀請，未取得同意、拍攝或轉交。",
+            "tradeoff": "多用休息時間"
+          },
+          {
+            "id": 5,
+            "text": "若作者想分享，提議只給依法可製的有限副本，原件自留。",
+            "action": "導師已提出限本人權利的可拒絕副本建議，未複製或取得新用途同意。",
+            "tradeoff": "需另處理，也可能根本不願"
+          },
+          {
+            "id": 6,
+            "text": "只向路人說明是本次速寫偶然相似，不替畫者追問那人私事。",
+            "action": "導師已提供有限創作性質說明，不核定真實肖像或代作者決定。",
+            "tradeoff": "少了故事的溫度"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被那句像勾住了，問雙方願不願讓路人講一小段不涉私事的記憶，我另紙記，不寫進他的畫。",
+          "action": "導師已提出限非敏感、自願敘述及獨立短記的交流邀請，未取得答應、記錄同意或原作使用權。",
+          "tradeoff": "原本評畫時間沒了，還可能搶走畫者主角"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4241423961
+        },
+        "selectedIds": [
+          6,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 6,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "7a95f971479ec2736165f58fd9dfc9e3f1ba8cc5892e8d2f5ed5b11645bef227"
+      },
+      "consequenceDirections": {
+        "A": "可以有不同讀者，不能把看畫變複製授權。",
+        "B": "可避免真實人物被誤指，不能宣稱已知陌生人的過去。",
+        "C": "教師滿足當場好奇，雙方可拒，記憶不等於畫中人真實身份。",
+        "D": "可保初讀意見，不能否定別人相似感或代送畫。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "1066b3a4d1053c6622e108a84e9b569998e565df56d78c9dc6bcb8c7de7a826b",
+      "checkedAt": "2026-12-02T02:25:42.537Z",
+      "resultCausality": {
+        "R1": "雙方自願原地短看速寫，原畫由畫者保管，未轉交或辨認現實人物。",
+        "R2": "教師說明速寫性質並停止身份推測，路人未取得原作。",
+        "R3": "雙方自願短聊非敏感場景記憶，沒有記錄、改作或取得原畫使用權。",
+        "R4": "教師在作者同意範圍完成有限技法回饋，原作未移交或作身份解讀。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "教師花掉自身部分休息時間陪同原地觀看，時間餘裕下降。",
+        "R1:teacher_a:2-4": "同事因速寫能被認真觀看而重新感到開心。",
+        "R1:teacher_a:5-3": "同事見導師尊重原畫權利，不取笑相似誤認，對其敬重增加。",
+        "R2:teacher:6-4": "教師直接面對路人索畫及身份誤認的問題，減少迴避衝突。",
+        "R2:teacher_a:5-3": "同事見導師守住創作與私人故事界線，敬重增加。",
+        "R2:teacher_a:6-4": "同事不再只退後避開路人要求，主動說明自己真正擔心的用途。",
+        "R3:teacher:11-2": "教師把本人原休息時間用於自願短談，時間餘裕下降。",
+        "R3:teacher_a:2-4": "同事從畫作引出一段不侵入私事的交流而愉悅增加。",
+        "R3:teacher_a:5-3": "同事見導師主動放下未獲同意的筆記，對其原則敬重提高。",
+        "R4:teacher:11-2": "教師額外花自己的休息時間完成私人線條回饋。",
+        "R4:teacher_a:2-4": "同事得到期待的技法交流，速寫愉悅增加。",
+        "R4:teacher_a:6-4": "同事明確說出自己想得到的回饋，不再迴避路人的期待。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "90ee965fe96bd7217277801fedbbb70cc4d46d22b94e1f1e4c5ed449b09b4714",
+      "checkedAt": "2026-12-04T16:19:51.106Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "15095135505afea59e06c84b7cd21c3d40db0471e7720d999106082b7770f9d4",
+        "beforeSha256": "7620c59929973fdc97e5f7f29b73c00652b8e8a55ce172240951a32e82ea4a99",
+        "beforeEvidenceSha256": "bbbb6d4857da947f11784e355055d9d47f44c0d794bfe60d943807bc540270eb",
+        "afterSha256": "90ee965fe96bd7217277801fedbbb70cc4d46d22b94e1f1e4c5ed449b09b4714",
+        "evidenceStateSha256": "4cee61242f762effc1c8bc8f03ab282fa74e1990d2c8216d7e253c92eac0feac"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "90ee965fe96bd7217277801fedbbb70cc4d46d22b94e1f1e4c5ed449b09b4714",
+    "seedAssignmentVersion": 1
+  }
+}

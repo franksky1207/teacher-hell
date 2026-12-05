@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0074",
+  "seedId": "S0120",
+  "codes": [
+    "3-2",
+    "4-3",
+    "8-2",
+    "9-4"
+  ],
+  "batch": "G0073-G0096",
+  "sourcePath": "content/events-v1/G/G0073-G0096/G0074.md",
+  "planningSourcePath": "content/events-v1/G/G0073-G0096/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G04",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8d4622d8f969e5c5b22f00542e8fd901fceda624ca6e556be071af94013e642e",
+      "checkedAt": "2026-11-28T13:10:06.051Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "照校護交代的限制，讓他提兩個能坐的位置。",
+            "action": "導師已在專業限制內讓本人提兩個可行座位。",
+            "tradeoff": "保有主導但需核對。"
+          },
+          {
+            "id": 2,
+            "text": "再請校護等負責人員確認，座位必須符合哪些條件。",
+            "action": "導師已請校護等有權人員確認座位必要條件。",
+            "tradeoff": "依據清楚但需等待。"
+          },
+          {
+            "id": 3,
+            "text": "原座若符合限制，先讓他回去，之後再談。",
+            "action": "導師已先恢復符合限制的原座，另約討論。",
+            "tradeoff": "減少曝光但可能要再調。"
+          },
+          {
+            "id": 4,
+            "text": "陪他實走一次安全路線，不公開健康細節。",
+            "action": "導師已與本人實走安全路線，不公開健康細節。",
+            "tradeoff": "具體可驗但花課間。"
+          },
+          {
+            "id": 5,
+            "text": "符合校護限制且周邊同學同意的話，調整附近家具，不單獨把他移到門口。",
+            "action": "導師已提議在符合校護限制與周邊同學同意後調整家具，不單獨將本人移到門口。",
+            "tradeoff": "較自然但須徵詢周邊同學且影響配置。"
+          },
+          {
+            "id": 6,
+            "text": "向全班簡短更正剛才的指定，不解釋他的病況。",
+            "action": "導師已向全班簡短更正你剛才的命令，不說個案原因。",
+            "tradeoff": "修復公開影響但再引注意。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "「我剛怕出事，只想把你放眼前。」問他要不要現在談。",
+          "action": "導師已直說自己剛才怕出事就想把人放眼前，先請他選要不要現在談。",
+          "tradeoff": "承認焦慮但權威受挑戰。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 567839331
+        },
+        "selectedIds": [
+          4,
+          6,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 2,
+          "C": 6,
+          "D": "emotional"
+        },
+        "optionsDigest": "21d2feaae9a961563fe5007926be5f5f99f7ad66986a8c81c5e6b4c54239a558"
+      },
+      "consequenceDirections": {
+        "A": "學生可指出障礙；教師須接受修正。",
+        "B": "請校護等有權人員確認座位必要條件，依據清楚但需等待。",
+        "C": "向全班簡短更正命令且不說病況，修復公開影響但再引注意。",
+        "D": "本人可拒談；必要照護仍照專業執行。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:29:59.107Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord5（原A）未核對校護限制與周邊同學同意前寫成「已經同意調整」，改為提出條件式調整提議，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "照校護交代的限制，讓他提兩個能坐的位置。",
+                "action": "導師已在專業限制內讓本人提兩個可行座位。",
+                "tradeoff": "保有主導但需核對。"
+              },
+              {
+                "id": 2,
+                "text": "再請校護等負責人員確認，座位必須符合哪些條件。",
+                "action": "導師已請校護等有權人員確認座位必要條件。",
+                "tradeoff": "依據清楚但需等待。"
+              },
+              {
+                "id": 3,
+                "text": "原座若符合限制，先讓他回去，之後再談。",
+                "action": "導師已先恢復符合限制的原座，另約討論。",
+                "tradeoff": "減少曝光但可能要再調。"
+              },
+              {
+                "id": 4,
+                "text": "陪他實走一次安全路線，不公開健康細節。",
+                "action": "導師已與本人實走安全路線，不公開健康細節。",
+                "tradeoff": "具體可驗但花課間。"
+              },
+              {
+                "id": 5,
+                "text": "取得同意後調整附近家具，不單獨把他移到門口。",
+                "action": "導師已經同意調整周邊家具，不把本人單獨搬到門口。",
+                "tradeoff": "較自然但影響同學配置。"
+              },
+              {
+                "id": 6,
+                "text": "向全班簡短更正剛才的指定，不解釋他的病況。",
+                "action": "導師已向全班簡短更正你剛才的命令，不說個案原因。",
+                "tradeoff": "修復公開影響但再引注意。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "「我剛怕出事，只想把你放眼前。」問他要不要現在談。",
+              "action": "導師已直說自己剛才怕出事就想把人放眼前，先請他選要不要現在談。",
+              "tradeoff": "承認焦慮但權威受挑戰。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 2517377760
+            },
+            "selectedIds": [
+              5,
+              1,
+              4
+            ],
+            "finalChoiceMap": {
+              "A": 5,
+              "B": 1,
+              "C": 4,
+              "D": "emotional"
+            },
+            "optionsDigest": "f3597f9cac89c6cb561b8d1bc35c39c6c1bb3d684e99fd0e43e73a3321151c62"
+          },
+          "previousConsequenceDirections": {
+            "A": "照看可維持；他人需適應。",
+            "B": "學生可比較；未必都可採。",
+            "C": "學生可指出障礙；教師須接受修正。",
+            "D": "本人可拒談；必要照護仍照專業執行。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "94be241c6d9cf6cdc61690093f951fa3edf6013145523500ac01344ae4fb713e",
+      "checkedAt": "2026-11-29T11:01:52.377Z",
+      "resultCausality": {
+        "R1": "實測安全動線並辨認兩個可評估位置，座位尚待核對決定。",
+        "R2": "專業人員釐清必要條件、未指定唯一座位；學生提出另一候選，最終仍待確認。",
+        "R3": "導師公開撤回不當座位指定且未揭露病況；學生仍感受短暫注目。",
+        "R4": "導師說明焦慮並提供是否談話的選擇，學生選擇延後，座位未定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-2": "學生在實際路線比較中使用條件判斷，而非接受未驗證的指定。",
+        "R3:student_a:4-3": "原本被當眾剝奪的選座發言權重新交還本人，學生有實際參與空間。",
+        "R2:student_a:4-3": "依校護安全條件自行挑出另一候選座位，並要求先自己看完再決定，自主決定需求提升。",
+        "R2:student_a:3-2": "結合校護說明的動線與照看條件重新評估並選出候選位置，情境判斷力提升。",
+        "R4:student_a:8-2": "當面反問「那你怕的時候，我就得照做喔？」，對導師因自身焦慮先指定座位的專業判斷質疑度略升。",
+        "R1:teacher:9-4": "導師陪學生實測兩條路線並記錄較窄轉角，維持校護活動限制，提升安全意識。",
+        "R1:student_a:4-3": "由學生自行圈選可評估座位，不再由全班或導師單方面替他作主。",
+        "R2:teacher:9-4": "導師主動聯絡校護確認必要照看與動線條件，不自行編造限制。",
+        "R3:teacher:3-2": "導師公開撤回未先確認的指定座位，並察覺公開更正仍讓學生承受短暫注目。",
+        "R3:student_a:8-2": "學生低聲反映公開更正讓大家又看他一次，對導師處理方式仍有質疑。",
+        "R4:teacher:9-4": "導師把已移走的椅子推回安全位置，並按校護原交代安排照看。",
+        "R4:student_a:4-3": "導師提供是否談話的選擇後，學生自主決定延後談話先回去上課。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "07942d7bc6723a94134e6d1616523e3885332f63392b7f0f317268f574156200",
+      "checkedAt": "2026-12-04T16:19:25.271Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b177d9ca519ed8bf6b180cdf10d5d7599e2ebf31099222d4585d797e264c146b",
+        "beforeSha256": "751adf1ce4759bbc90c41ecccd24b8573b4619d67fa833deaf772beb0ddf9b10",
+        "beforeEvidenceSha256": "b0c9fad23063b3164b378b9d526909ee6973bbfbb94344ed3252cbad2e6c3e42",
+        "afterSha256": "07942d7bc6723a94134e6d1616523e3885332f63392b7f0f317268f574156200",
+        "evidenceStateSha256": "22ea7d14687d8d1fb4100ed2023719993bb454c159514c0d964df395dc3f259d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "07942d7bc6723a94134e6d1616523e3885332f63392b7f0f317268f574156200",
+    "seedAssignmentVersion": 1
+  }
+}

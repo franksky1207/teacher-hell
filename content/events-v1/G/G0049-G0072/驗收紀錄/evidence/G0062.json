@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0062",
+  "seedId": "S0103",
+  "codes": [
+    "3-2",
+    "7-1",
+    "10-4",
+    "12-3"
+  ],
+  "batch": "G0049-G0072",
+  "sourcePath": "content/events-v1/G/G0049-G0072/G0062.md",
+  "planningSourcePath": "content/events-v1/G/G0049-G0072/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "2717a32122316ad19f183c15b6725a9a290948b299bc76838a74bdab62aac480",
+      "checkedAt": "2026-11-27T03:26:38.678Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請家人先談妥今天怎麼接，之後再談自己回家的事。",
+            "action": "導師已請家庭合意完成當日接送，再談日後自主。",
+            "tradeoff": "先有安全安排但孩子可能失望。"
+          },
+          {
+            "id": 2,
+            "text": "找個地方讓三人短暫私下談。",
+            "action": "導師已提供短暫私談空間，讓三人自行討論。",
+            "tradeoff": "減少公開尷尬但需等候。"
+          },
+          {
+            "id": 3,
+            "text": "確認離校條件和安全都允許後，再幫家庭談自主返程。",
+            "action": "導師已在合法及安全條件均確認後，協助家庭討論自主返程。",
+            "tradeoff": "尊重需要但核對較多。"
+          },
+          {
+            "id": 4,
+            "text": "請兩位大人各說今天自己能做什麼，不替對方答應。",
+            "action": "導師已請兩位成人各說今天可提供的範圍，不替對方承諾。",
+            "tradeoff": "資訊清楚但可能暴露誤會。"
+          },
+          {
+            "id": 5,
+            "text": "和家長說好，以後出發前先確認今天誰來接。",
+            "action": "導師已與家長建立每次出發前確認接送者的簡單約定。",
+            "tradeoff": "預防重疊但多一個步驟。"
+          },
+          {
+            "id": 6,
+            "text": "請孩子說想自己安排哪一段，再照規定評估。",
+            "action": "導師已請孩子列出想自主的那一段，另循正式條件評估。",
+            "tradeoff": "需求具體但不即時實現。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "把想替他們指一個人的手收回，直接說今天不幫選。",
+          "action": "導師已把想幫忙一指決定的手收回，明說這次不替任何人選。",
+          "tradeoff": "卸下裁判角色但家長可能不快。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1096232388
+        },
+        "selectedIds": [
+          4,
+          3,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 4,
+          "D": 2
+        },
+        "optionsDigest": "420995b992f0e4d7a5eb5b94063915dd90a8edac13cc993f5f41dd1b8eeaddd9"
+      },
+      "consequenceDirections": {
+        "A": "可能有可行方案；不能先放行再補。",
+        "B": "家庭須面對協商；導師仍守離校安全。",
+        "C": "可找到單一安排；需控制公開內容。",
+        "D": "孩子可表達；未必立即有共識。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:26:38.677Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "aab06a89bb438da1acf9f2f766c94fbca1cbbd4c399008feb327bf1a5fea4646",
+      "checkedAt": "2026-11-29T10:59:12.129Z",
+      "resultCausality": {
+        "R1": "合法安全條件確認後家庭同意本次自主返程，完成校方放行程序；後續安排仍由家庭另談。",
+        "R2": "導師拒絕替家庭裁決，家庭在安全放行前自行確認當日接送者；仍有一方感到不快。",
+        "R3": "家庭各自陳述實際可提供的接送範圍並確認本日單一接送安排；未公開不必要家庭細節。",
+        "R4": "私下討論讓孩子提出意願並確認當日合法接送，長期分工未談妥；導師不代選家庭關係。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:3-2": "家長依實際路線與安全條件比較接送選項，而非只在兩位接送者間選一位。",
+        "R2:guardian_a:10-4": "家長原想由導師代替協調選定接送者未獲支持，當場協商意願下降。",
+        "R3:guardian_a:10-4": "家長實際參與以個別承諾取代互相猜測，接送協調方式改善。",
+        "R4:guardian_a:12-3": "私談後家長改由孩子與兩位成人協商當日接送，減少要求導師代選接送者。",
+        "R1:guardian_a:7-1": "兩位成人核對路線、時間與聯絡方式後達成共識，讓孩子安全返程並約定到家回報。",
+        "R1:teacher:3-2": "導師核對合法安全條件後照程序完成當日放行，且不越權替家庭訂永久通勤規則。",
+        "R2:guardian_a:12-3": "家長臉色一沉，要求「學校總該給個答案」，試圖要導師介入家庭接送裁決。",
+        "R2:teacher:3-2": "導師收回差點指向車輛的手，清楚區分安全程序核對與家庭內部接送決定。",
+        "R3:guardian_a:7-1": "兩位成人陳述各自時間並化解「以為對方先講好」的誤會，選定單一接送安排。",
+        "R3:teacher:3-2": "導師請雙方輪流說今日可行範圍、不追問家庭細節，精準聚焦確認當日接送。",
+        "R4:guardian_a:10-4": "家長未再要求導師代選家庭關係，尊重導師僅核對離校規定後完成放行。",
+        "R4:teacher:3-2": "導師提供短暫私談空間並留在外面等，確認符合原有離校規定後完成放行。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B03 Chat施工包逐篇核讀原1～4區、後果方向及96個結果，完成行動承接、知情資格、人物自主反應、四R差異與數值因果定向修正；工程交付者自審，非外部獨立複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8f78d7a812542b426afae06532cc9362683a8a6d3d04548e97668fea23596649",
+      "checkedAt": "2026-12-04T16:19:24.608Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "aa2979a995680743bc1f7a77abad3d5e0ddbe2d7f863100ecdfbe7b9f3d4ae1a",
+        "beforeSha256": "84fba548b563055a2fb060e10a900e9069198d4f9249bb4b51baf328c5e0e70d",
+        "beforeEvidenceSha256": "365eedf191c1bc9539c67a3f55ce37013452d360d4d05556058a65879f96ecda",
+        "afterSha256": "8f78d7a812542b426afae06532cc9362683a8a6d3d04548e97668fea23596649",
+        "evidenceStateSha256": "7ceb9aae7e343cbf311d3d5ad7d8fa1fe487debf1f76936a4a3dce0f0413eceb"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8f78d7a812542b426afae06532cc9362683a8a6d3d04548e97668fea23596649",
+    "seedAssignmentVersion": 1
+  }
+}

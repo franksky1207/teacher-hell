@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0418",
+  "seedId": "S0591",
+  "codes": [
+    "1-1",
+    "8-1",
+    "9-3",
+    "12-4"
+  ],
+  "batch": "G0409-G0432",
+  "sourcePath": "content/events-v1/G/G0409-G0432/G0418.md",
+  "planningSourcePath": "content/events-v1/G/G0409-G0432/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f1eed329a87848ed05ee4c535b5b6531052aabf9b30857e1937f8564f9aef36f",
+      "checkedAt": "2026-11-27T06:23:07.090Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "保留已完成的分區整理，僅修正不符合供餐規定的部分。",
+            "action": "導師已保留已完成的分區整理，僅修正不符合供餐規定的部分。",
+            "tradeoff": "不推翻整份工作，但要逐項分清楚"
+          },
+          {
+            "id": 2,
+            "text": "請供餐承辦說明未食用餐點的正確去向，再更新班上做法。",
+            "action": "導師已請供餐承辦說明未食用餐點的正確去向，再更新班上做法。",
+            "tradeoff": "來源較明確，當下可能要等回覆"
+          },
+          {
+            "id": 3,
+            "text": "我向值日小組說明自己漏看哪一項，不讓他替我傳話。",
+            "action": "導師已我向值日小組說明自己漏看哪一項，不讓他替我傳話。",
+            "tradeoff": "承認疏漏，也要避免把說明講成找藉口"
+          },
+          {
+            "id": 4,
+            "text": "把轉送工作從學生原分工中拿掉，只做確認可由學生承擔的整理。",
+            "action": "導師已把轉送工作從學生原分工中拿掉，只做確認可由學生承擔的整理。",
+            "tradeoff": "角色較單純，但成人須接回其餘工作"
+          },
+          {
+            "id": 5,
+            "text": "請他把今天實際有效的步驟留下，往後有改動先逐項說明。",
+            "action": "導師已請他把今天實際有效的步驟留下，往後有改動先逐項說明。",
+            "tradeoff": "保留學生經驗，也多一次整理"
+          },
+          {
+            "id": 6,
+            "text": "午餐後另約短時間聽值日生還遇過哪些臨時改口。",
+            "action": "導師已午餐後另約短時間聽值日生還遇過哪些臨時改口。",
+            "tradeoff": "不只處理眼前一件，也會占額外工作時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再靠他提醒，下一次自己跟完一輪正常收桌。",
+          "action": "導師已安排在可用工作時段親自參與一次依規定的收桌流程，不轉嫁必要成人工作給學生、不以此代替本次規則補正。",
+          "tradeoff": "占我的工作時間，也不能站旁邊只挑毛病"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2218095153
+        },
+        "selectedIds": [
+          6,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 6,
+          "D": 5
+        },
+        "optionsDigest": "62d48dff96178a69407898a66791d1c811115db64503c5b4daa4d6e44b195d23"
+      },
+      "consequenceDirections": {
+        "A": "學生能接續原流程，仍須知道哪一步不能照做。",
+        "B": "親自參與會看見指示轉成動作的麻煩，改法得接受實際檢驗",
+        "C": "可能發現其他指示互相矛盾，需定向向相關承辦確認。",
+        "D": "流程能區分既有可用處與待確認處，不再整張重寫。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c8af8daca882162cee4b8162e7cee54c3c22291a5b4664baa9425b991bd7af86",
+      "checkedAt": "2026-12-02T01:07:05.727Z",
+      "resultCausality": {
+        "R1": "保留合法的既有整理成果，違規轉送已停止修正；教師當面更正自己未查清規定的指示。",
+        "R2": "本次完成現場違規處理與教師自我檢討，未來跟班尚未執行，學生不再被當成唯一法規把關者。",
+        "R3": "導師已蒐集值日生實際經驗並更正今日錯誤指示；需正式核准的程序尚未更動。",
+        "R4": "值日小組留下經教師核對的現行合規步驟，未經確認的新流程沒有被當成正式規範。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-1": "學生看到導師保留合規分工而肯定教師核對能力",
+        "R1:student_a:12-4": "導師當面交代錯誤來源及修正，減少學生繼續追問原決定的必要",
+        "R1:teacher:1-1": "導師承認錯誤並完成承諾的供餐規定查核",
+        "R2:student_a:12-4": "教師明確承認此前未跟完收桌流程，學生得到實際說明",
+        "R2:student_a:1-1": "學生在原收桌任務中堅持合法處理而不代教師把關",
+        "R2:teacher:1-1": "導師確實登記下一次自行跟班及今日應處理事項，承擔查核責任",
+        "R3:student_a:12-4": "學生得到教師親自聽取並回應臨時改口原因的機會",
+        "R3:student_a:9-3": "學生實際提供今日值日工作流程問題與改善資訊",
+        "R3:teacher:9-3": "導師實際與值日組核對整理現行班務流程",
+        "R4:student_a:9-3": "學生實際寫下並核對合規收桌步驟",
+        "R4:student_a:8-1": "學生看到教師實際負責核對規則而增加專業肯定",
+        "R4:teacher:9-3": "導師核對並完成班級收桌步驟整理"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "8db4893872ddecf2df23464471a5e96ca18bd0ea",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "78c65e60ab7daf6c30e65b36edbcd647f835498ca6e597452677889a44a943c0",
+            "checkedAt": "2026-11-30T10:41:30.998Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B18 96R獨立語意核讀與受影響R定向複核（2026-11-30）"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R4"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "bb7373fdbdfdefddd0b3568e1acebee05737e982372838dcca3765e835a5526d",
+      "checkedAt": "2026-12-04T16:19:38.367Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "527c302fbbfa2598e8fae4fc65e82460236d5aa75ab90d2efdcab41e5e6ab0cf",
+        "beforeSha256": "e02c2fac4eec32cf8ddb1ce557242041a078e163c934916bca7a232790388441",
+        "beforeEvidenceSha256": "71dd70877d79993779bb4fd2ecc3255a82ae79dec5bc167615fcdfac32cb9c72",
+        "afterSha256": "bb7373fdbdfdefddd0b3568e1acebee05737e982372838dcca3765e835a5526d",
+        "evidenceStateSha256": "9ef1236173cfeb22468d8d4046fc1233ffef1c0f802c2ae0e18229b2f5b50ed8"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "bb7373fdbdfdefddd0b3568e1acebee05737e982372838dcca3765e835a5526d",
+    "seedAssignmentVersion": 1
+  }
+}

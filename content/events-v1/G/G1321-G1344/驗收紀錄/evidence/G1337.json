@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1337",
+  "seedId": "S1968",
+  "codes": [
+    "1-2",
+    "4-2",
+    "9-2",
+    "11-4"
+  ],
+  "batch": "G1321-G1344",
+  "sourcePath": "content/events-v1/G/G1321-G1344/G1337.md",
+  "planningSourcePath": "content/events-v1/G/G1321-G1344/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a96686854b0627d863505c33243648c1e8237ab41a1a0f31671436bdceea1bad",
+      "checkedAt": "2026-11-28T00:39:11.980Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "核准後只收安全放得下的部分，其餘請你領回。",
+            "action": "徵詢家長願否分量贈與，校方核可且確認責任空間才收部分，餘物約合法領回。",
+            "tradeoff": "清櫃與分批交接耗時，家長可能掃興。"
+          },
+          {
+            "id": 2,
+            "text": "這次整批婉拒，約你方便的時間領回。",
+            "action": "不新增受贈管理，安排物主合法領回全數，不擅拆用。",
+            "tradeoff": "承受好意全退的尷尬。"
+          },
+          {
+            "id": 3,
+            "text": "你若願意，我陪你問健康中心能不能正式接。",
+            "action": "詢問其他校內受贈單位需求與規範，未同意不移物。",
+            "tradeoff": "增加協調，可能同樣不缺。"
+          },
+          {
+            "id": 4,
+            "text": "先問店家是否可依規退貨，運費與程序由你決定。",
+            "action": "徵詢家長願否向賣方查合法退貨條件，導師可協助整理品項資訊，不保證可退。",
+            "tradeoff": "多一段聯絡，可能有運費或被拒。"
+          },
+          {
+            "id": 5,
+            "text": "若你想另捐，我查正式校外管道，你選好再自行交付。",
+            "action": "依物主意願查詢可公開受贈需求，不擅自轉贈、不承諾收受。",
+            "tradeoff": "導師查詢時間與家長後續運送負擔。"
+          },
+          {
+            "id": 6,
+            "text": "我申請校方共用庫評估，若不收就照約領回。",
+            "action": "提出由正式共用耗材庫審核數量及保管的申請，不先認定有空間或獲准。",
+            "tradeoff": "等待及追蹤耗時，可能仍全退。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再用自己的櫃子硬塞；我拍一張不含個資的空間示意，讓你親眼看困難。",
+          "action": "因怕拒絕好意又不願犧牲工作空間，額外整理合法可分享的櫃區容量示意供家長理解，不公開其捐贈或學生資料。",
+          "tradeoff": "花整理時間，可能被說小題大作。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1038476853
+        },
+        "selectedIds": [
+          4,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 4,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "48205132668dfd8dabe7da7acfb58bea38423e29791b2aead11d74d83a3ebc3b"
+      },
+      "consequenceDirections": {
+        "A": "可承接家長的衛生關心是否能接受超出本班的公共使用。",
+        "B": "可承接家長是否願為衝動訂單收尾，不替其作消費決定。",
+        "C": "可發展資源熱心與教師實際收納負荷被看見後的反應。",
+        "D": "可發展資源提供期待與真實需求不合的反應。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "semanticReviewed": true,
+      "reviewer": "b56-independent-reviewer",
+      "sourceVersion": "e2ad863603d477c117e114edd6810d0896ba35bacf8ba94d6dc379a1051a54fe",
+      "checkedAt": "2026-12-02T14:40:19.203Z",
+      "resultCausality": {
+        "R1": "A 申請校方共用耗材庫評估並說明不收則照約領回，家長雖配合送審但對物資未能留給本班感到遺憾。",
+        "R2": "B 整理品項供家長自行向店家詢問退貨條件，家長承擔退貨與運費煩惱，正視衝動下單的代價。",
+        "R3": "C 拍攝去識別化櫃區空間示意讓家長親眼看見收納困難，家長收斂堅持但導師仍須安撫其敏感愧疚。",
+        "R4": "D 陪同向健康中心確認真實庫存與酒精儲放上限後，家長打消捐贈念頭並約定領回三箱物資。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "依正式共用庫評估程序慢下來處理，未衝動拆箱收下。",
+        "R1:teacher:4-2": "重視教室動線安全與校方保管規範，不隨意堆放酒精耗材。",
+        "R1:parent_a:1-2": "經過正式程序與等待審核，原本一急就送物資的衝動降溫。",
+        "R1:parent_a:9-2": "雖有遺憾，仍願意配合導師送共用庫評估的程序。",
+        "R2:teacher:1-2": "冷靜整理品項清單，不被家長人情壓力推著當場收受。",
+        "R2:teacher:4-2": "堅持不讓過量酒精濕巾佔據教室空間，維護安全規範。",
+        "R2:parent_a:1-2": "面對退貨運費與手續，深刻體會未經確認就衝動下單的代價。",
+        "R2:parent_a:9-2": "好意被婉拒且要自行聯絡退貨，合作配合的熱度略降。",
+        "R2:parent_a:11-4": "改走退貨方向後，實際能提供給班級的物資資源減少。",
+        "R3:teacher:4-2": "守住通道安全與個人工作空間的明確界線。",
+        "R3:parent_a:1-2": "親眼看見櫃位容量不足後，對自己衝動寄送的行為有所收斂。",
+        "R3:parent_a:4-2": "看到備品櫃已放滿校內備品，對班上欠缺防護的焦慮略降。",
+        "R4:teacher:1-2": "按跨單位詢問程序陪家長確認需求，未擅自移物。",
+        "R4:teacher:4-2": "確認健康中心遵循酒精儲放規範與安全上限。",
+        "R4:parent_a:1-2": "親耳聽見校內不缺後，下次下單前會更謹慎。",
+        "R4:parent_a:4-2": "得知校內防疫備品充足，對環境防護的擔憂下降。",
+        "R4:parent_a:9-2": "見導師願意陪著跑流程確認，依然肯定並配合導師安排。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "14549236373732c7c022ca52830b1f73c3e53b5765dbc72afbcec99ea21d9e9e",
+      "checkedAt": "2026-12-04T16:20:11.836Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "6813d02076b2f16437d300fe3e7f09e06e6f288d79517709ac5297d6a78f7bc4",
+        "beforeSha256": "85f96289977a35605564b378c0e0053dc95a11599e8d5dcfec70f3333a0c97bd",
+        "beforeEvidenceSha256": "e0d3e3a7627de2dafbd2cfd97a1271b96dc6d55264e0d86805d0435a722ea44b",
+        "afterSha256": "14549236373732c7c022ca52830b1f73c3e53b5765dbc72afbcec99ea21d9e9e",
+        "evidenceStateSha256": "6db3631046787614afcf4a4c463204ea29fce08bb88dac60ce65ee32702137a4"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "14549236373732c7c022ca52830b1f73c3e53b5765dbc72afbcec99ea21d9e9e",
+    "seedAssignmentVersion": 1
+  }
+}

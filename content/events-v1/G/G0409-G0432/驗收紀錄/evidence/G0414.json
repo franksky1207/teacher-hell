@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0414",
+  "seedId": "S0587",
+  "codes": [
+    "1-3",
+    "2-4",
+    "4-4",
+    "12-2"
+  ],
+  "batch": "G0409-G0432",
+  "sourcePath": "content/events-v1/G/G0409-G0432/G0414.md",
+  "planningSourcePath": "content/events-v1/G/G0409-G0432/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3f10713b6e8a83b5d3144d92751162d2ef86654603f52949a7dbcc25b853eb57",
+      "checkedAt": "2026-11-27T06:41:18.515Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "今天先一起看半分鐘，鐘響就各自去上課。",
+            "action": "導師已今天先一起看半分鐘，鐘響就各自去上課。",
+            "tradeoff": "接住邀請，卻不一定等得到鳥"
+          },
+          {
+            "id": 2,
+            "text": "請他把圖帶回，另約不影響休息與上課的短時間同看。",
+            "action": "導師已請他把圖帶回，另約不影響休息與上課的短時間同看。",
+            "tradeoff": "不耽誤當下，也可能錯過今天那隻鳥"
+          },
+          {
+            "id": 3,
+            "text": "問他願不願意說是哪一隻，我先聽他怎麼辨認。",
+            "action": "導師已問他願不願意說是哪一隻，我先聽他怎麼辨認。",
+            "tradeoff": "換成學生帶路，留給賞鳥的時間較少"
+          },
+          {
+            "id": 4,
+            "text": "讓他自己選要留在這裡看，還是先回教室，不把陪老師當成任務。",
+            "action": "導師已讓他自己選要留在這裡看，還是先回教室，不把陪老師當成任務。",
+            "tradeoff": "保留自主，也可能讓他覺得邀請落空"
+          },
+          {
+            "id": 5,
+            "text": "徵得同意後只看圖中的辨識特徵，不接走原作。",
+            "action": "導師已徵得同意後只看圖中的辨識特徵，不接走原作。",
+            "tradeoff": "保留作品用途，也可能顯得仍在談畫而沒陪看"
+          },
+          {
+            "id": 6,
+            "text": "直接承認我剛才搶著誇畫，沒聽見他的邀請。",
+            "action": "導師已直接承認我剛才搶著誇畫，沒聽見他的邀請。",
+            "tradeoff": "說清楚誤會，但當下未必還有時間一起看"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想留住那個畫面，自己回去畫一張，畫不像也不借他的交差。",
+          "action": "導師已於私人時間自行畫賞鳥速寫，不要求學生贈畫、代畫或保證再次陪看。",
+          "tradeoff": "花自己的時間，也要接受畫得比學生差"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1349634193
+        },
+        "selectedIds": [
+          1,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 2,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "fe4c4ac8b46696dd2a4091905686832574547d80eb03caf6407c28ff2ce6cb5c"
+      },
+      "consequenceDirections": {
+        "A": "圖能變成辨鳥的小幫手，原件仍由作者帶走。",
+        "B": "下一次能否赴約比作品稱讚更重要。",
+        "C": "之後兩人可交換觀察，教師不再順手把學生作品當紀念品",
+        "D": "共同等待可能什麼也沒發生，學生仍能知道你明白原意。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f1718cd29dd8aa2ef3fd3f11951538dbbf2a7fd79f3b27335628be9288f6c561",
+      "checkedAt": "2026-12-04T23:42:22.315Z",
+      "resultCausality": {
+        "R1": "導師經同意短暫觀賞並討論畫作辨識特徵；原作由學生保留，未形成贈與。",
+        "R2": "學生帶回原作，雙方已約定週五合法交流時段的半分鐘看鳥；是否有鳥仍未知，未建立固定來訪義務。",
+        "R3": "導師於課務結束後的私人時間自行完成粗略鳥圖，學生保有原畫，未借走、代畫或要求學生額外授課。",
+        "R4": "雙方在不延誤上課的前提下短暫觀察，鳥未現身；學生保留作品並自行離開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-3": "學生察覺教師伸手容易造成誤會而說清只想分享",
+        "R1:student_a:4-4": "學生保有畫作而非為得到導師笑容被迫贈與",
+        "R1:teacher:1-3": "導師實際收回伸手動作並照顧學生自主權",
+        "R2:student_a:4-4": "學生不必等導師指定明天見面才決定是否再來",
+        "R2:student_a:1-3": "學生理解教師上課與休息界線並帶走原畫",
+        "R2:teacher:1-3": "導師顧及學生擔心被要求固定來訪的心情",
+        "R3:student_a:2-4": "學生因一起比畫鳥尾羽而真實發笑",
+        "R3:student_a:1-3": "學生留意導師也想記住窗外畫面，主動說明尾羽細節、用手比畫協助其理解，對導師處境的體諒微增",
+        "R3:teacher:2-4": "導師在私人時間實際完成自己的粗略鳥圖，因獨立創作而得到愉快",
+        "R3:teacher:1-3": "導師尊重學生保留原畫並避免要求代畫",
+        "R4:student_a:2-4": "學生和導師一起短暫看樹枝時實際笑出聲",
+        "R4:student_a:4-4": "學生鐘響自主收畫離開而非等導師重複誇獎",
+        "R4:teacher:1-3": "導師注意學生上課時間並尊重短暫交流界線"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f1718cd29dd8aa2ef3fd3f11951538dbbf2a7fd79f3b27335628be9288f6c561",
+      "checkedAt": "2026-12-04T23:42:22.317Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "23ddaafb0dff0ed97120cd0cfa53b5f1bf5e2d0584e7a2708fb3538e9d3e9800",
+        "beforeSha256": "4d847548970be0a0061bf41f36deaa64899c2c3ac985bc4fccbff627c75431a3",
+        "beforeEvidenceSha256": "425c3c218fad26a754247a2a8965a5174f56e5bc1df52124199d0a9b291e4d70",
+        "afterSha256": "226972672d5eb7f9b6804111465bb488de64b40e6e305297722e193256396bc6",
+        "evidenceStateSha256": "661123e6476b289c01243c4ad7fa9e535701a426a9a62f038353567416e79496"
+      },
+      "lastDialoguePolish": {
+        "plan": "ca9c963cf582261fcb628a444a043b3ee24adedb51603ad5a1a43219e8919685",
+        "beforeSource": "226972672d5eb7f9b6804111465bb488de64b40e6e305297722e193256396bc6",
+        "beforeEvidence": "8d3e4be08dbab8aaa6527b08f6b03f789d59626fb92c91be485505db7346e02f",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "保留告知只看半分鐘、同意、鳥未出現與原有接話；不改鐘響返回。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f1718cd29dd8aa2ef3fd3f11951538dbbf2a7fd79f3b27335628be9288f6c561",
+    "seedAssignmentVersion": 1
+  }
+}

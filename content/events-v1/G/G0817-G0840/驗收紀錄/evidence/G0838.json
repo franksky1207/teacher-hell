@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0838",
+  "seedId": "S1283",
+  "codes": [
+    "4-4",
+    "7-1",
+    "9-3",
+    "10-2"
+  ],
+  "batch": "G0817-G0840",
+  "sourcePath": "content/events-v1/G/G0817-G0840/G0838.md",
+  "planningSourcePath": "content/events-v1/G/G0817-G0840/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "bdfd139ec4952b40064be75712d2cdcbc7f74730b034f5638654301502b0cc00",
+      "checkedAt": "2026-11-27T14:27:47.348Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "依原時點一次交接，不逐節讓他追問。",
+            "action": "導師已在原班務權限確認有限固定交接時點，不減必要通知。",
+            "tradeoff": "他得忍住等"
+          },
+          {
+            "id": 2,
+            "text": "這週不再找他額外幫忙，收發由原來負責的成人接回。",
+            "action": "導師已停止本人本週非必要幫手需求，按原成人責任接回收發。",
+            "tradeoff": "可能像失去被誇獎的位置"
+          },
+          {
+            "id": 3,
+            "text": "只讓他送已封妥的整份，不等批改結果。",
+            "action": "導師已提出限非敏感封件的有限交接分工，未取得學生意願或改資料權限。",
+            "tradeoff": "完成感變少"
+          },
+          {
+            "id": 4,
+            "text": "依原正常親師管道向家長說明幫手工作範圍，不公開批評孩子。",
+            "action": "導師已提出限必要知情的有限班務範圍說明，不索家庭細節。",
+            "tradeoff": "家長可能覺得自己誇錯"
+          },
+          {
+            "id": 5,
+            "text": "他願意的話，只談哪些班務想繼續、哪些不想做。",
+            "action": "導師已提出有限自願班務意願確認，不以回答換肯定。",
+            "tradeoff": "他可能只回答都可以"
+          },
+          {
+            "id": 6,
+            "text": "原回條用現有合法收件盒交成人，不再由學生逐本催。",
+            "action": "導師已在既有安全保管條件下接回成人點收，不授予學生查閱或新蒐集權。",
+            "tradeoff": "教師要自己點收"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被追得想躲，今天明說下課這幾分鐘我要自己走，不帶小幫手；他有事仍用原管道，我不再用「再幫一下」留他。",
+          "action": "導師已停止本人本次非必要隨行與臨時差遣邀請，保留學生正常求助及既定班務交接。",
+          "tradeoff": "他可能失落，我也少一雙隨叫隨到的手"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 200215151
+        },
+        "selectedIds": [
+          1,
+          5,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "7a1716d13ca4d8e1a594bba8da3de864bae4f1dc77acbe8c8be63c389ad0a9f6"
+      },
+      "consequenceDirections": {
+        "A": "可有可預期節奏，急迫必要事項仍可反映。",
+        "B": "教師退出本人非必要隨行互動與臨時差遣，必要回覆和原收發不消失，不把學生趕離公共區。",
+        "C": "可減依附壓力，不懲罰其熱心或扣正常參與。",
+        "D": "可保選擇，不以會說不作成熟測驗。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "94d366a193e1f970924055e43c8221df824dc22d8ca6eabb8f12c384b6546b92",
+      "checkedAt": "2026-12-04T23:42:22.361Z",
+      "resultCausality": {
+        "R1": "教師建立原班務權限內固定交接時點，必要進度回覆與收發仍照常；學生未再逐節追問。",
+        "R2": "教師停止本次非必要隨行與臨時差遣，保留正常班務及學生求助管道；學生未再守候洗手間。",
+        "R3": "本週非必要幫手需求停止，成人接回原收發責任；學生仍在班，不受懲罰或取消正常參與。",
+        "R4": "學生自願表達願意保留收發、不願再追問批改；教師依原班務安排確認，未以回答交換肯定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "教師實際建立並執行班務交接節奏，班務參與度提高。",
+        "R1:student_a:10-2": "固定時點已能取得進度，學生反覆追問的督促程度下降。",
+        "R1:student_a:4-4": "學生開始接受不必隨時得到教師肯定也能完成幫手工作，認同依賴下降。",
+        "R1:student_a:9-3": "學生仍按固定時點完成收發交接，班務參與持續。",
+        "R2:teacher:9-3": "教師親自重申並執行班務與私人空間界線，班務參與度提高。",
+        "R2:student_a:4-4": "學生因擔心失去小幫手位置而更在意教師是否肯定自己，認同依賴增加。",
+        "R2:student_a:10-2": "教師已說明不必逐節追問，學生停止當面催進度，督促程度下降。",
+        "R3:teacher:9-3": "教師重新安排成人收發並確認交接，班務參與度提高。",
+        "R3:student_a:9-3": "本週不再承擔額外收發協助，班務參與量下降。",
+        "R3:student_a:4-4": "失去被稱讚的幫手角色後，學生更在意自己是否仍被肯定，依賴增加。",
+        "R3:student_a:10-2": "不再負責追蹤教師批改，學生進度督促行為減少。",
+        "R4:teacher:9-3": "教師完成一次班務意願確認並依回覆安排，班務參與度提高。",
+        "R4:student_a:9-3": "學生明確選擇保留自己願意做的收發工作，班務參與更自主。",
+        "R4:student_a:10-2": "學生表示不再追問教師批改進度，督促程度下降。",
+        "R4:student_a:4-4": "學生能在不擔心失去教師肯定下說出拒絕，認同依賴下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "94d366a193e1f970924055e43c8221df824dc22d8ca6eabb8f12c384b6546b92",
+      "checkedAt": "2026-12-04T23:42:22.364Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "802cfe06b0605f517b7669758991c711ca458d8de62e700382266119aea32058",
+        "beforeSha256": "ebcacf8ea5fdbefcb7fbbfb81cf5dcb61a7d8a77a6916cdcf720e9e555eba7d2",
+        "beforeEvidenceSha256": "e26a2fe658ded7cb8f6baccab9a68de0ca81388fd9fed0ebf4fdcda7f09c6361",
+        "afterSha256": "178deab6d19feef5a5cda3e23c82210b228681256cf6849234668ea32abd87a9",
+        "evidenceStateSha256": "9208b016bc30e363ae92fd65de6b2b0bc6480b32e178e5107c9707a4e401f615"
+      },
+      "lastDialoguePolish": {
+        "plan": "07ec53c0902e8907793fd4cd549b4d7b9d8ac3e599bd22acacd00cd1f64ca472",
+        "beforeSource": "178deab6d19feef5a5cda3e23c82210b228681256cf6849234668ea32abd87a9",
+        "beforeEvidence": "29605b68f75ef43056c1bbfe0fc51a7a36488b995dee6d2c58844d0a88fc9abf",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "把收發、跟到廁所、批改順序分清；不新增安慰或留任承諾。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "94d366a193e1f970924055e43c8221df824dc22d8ca6eabb8f12c384b6546b92",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0817",
+  "seedId": "S1255",
+  "codes": [
+    "2-4",
+    "6-1",
+    "11-2",
+    "12-1"
+  ],
+  "batch": "G0817-G0840",
+  "sourcePath": "content/events-v1/G/G0817-G0840/G0817.md",
+  "planningSourcePath": "content/events-v1/G/G0817-G0840/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "bd2fb157400d77832672aa05c3f11055ba5c1ab825f17b93b55aa6fec224e2a9",
+      "checkedAt": "2026-11-27T14:27:47.324Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "維持本週原約定，正常體育與既有休息照常。",
+            "action": "導師已維持原合法有限外堂借具約定，不變更正常體育權益。",
+            "tradeoff": "同事會覺得太緊"
+          },
+          {
+            "id": 2,
+            "text": "依原程序徵詢學生是否調整，再由有權者確認。",
+            "action": "導師已提出原權限內的有限規則檢討，不取得改定或場地許可。",
+            "tradeoff": "不能今天立刻出場"
+          },
+          {
+            "id": 3,
+            "text": "這一小段改在教室伸展，不借球具；先跟體育老師確認怎麼帶。",
+            "action": "導師已提出需原成人及場地條件確認的有限室內活動，不啟動未核可動作。",
+            "tradeoff": "沒有對打樂趣"
+          },
+          {
+            "id": 4,
+            "text": "申請原可用操場作一次成人照看的無球散步。",
+            "action": "導師已提出原程序內有限戶外短行申請，未獲准或帶隊出發。",
+            "tradeoff": "需要核可，也少了備課短段"
+          },
+          {
+            "id": 5,
+            "text": "問科任是否願在自己原有合法課內安排適當活動，不借走別科時間。",
+            "action": "導師已提出限科任原職權的課內方案，未取得答應或更動其他課程。",
+            "tradeoff": "他可能想要的是額外時段"
+          },
+          {
+            "id": 6,
+            "text": "先只准按原已核可方式在既定休息時段借具，不延至外堂。",
+            "action": "導師已確認原已允許的休息借具範圍，不擴張外堂或改規則。",
+            "tradeoff": "沒有得到要求的放風時段"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想出去喘口氣，申請自己陪這班短練一次；場地和時間沒核准，就不先答應學生。",
+          "action": "導師已提出本人陪同的原權限內短練申請，未取得場地、同意或啟動活動。",
+          "tradeoff": "要用自己的可調時間，還可能球打得最差"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1695732778
+        },
+        "selectedIds": [
+          5,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 3,
+          "D": 1
+        },
+        "optionsDigest": "a4d847025665e5c3d9d84e263822807bb4912786753826a77e1e1ed7da5a8fb1"
+      },
+      "consequenceDirections": {
+        "A": "教師提出本人實際參與的有限活動及責任，需核可、不用熱情取代安全和學習安排。",
+        "B": "可回授課自主，未同意不對學生宣布。",
+        "C": "可有短休息，身體與參與需要仍照顧。",
+        "D": "可以守未改程序，不把收心擴成全面禁動。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "0906816f4f3c55aea2d16dbba28a5ab2a802df3841394fb62675c16714da2b96",
+      "checkedAt": "2026-12-04T23:42:22.559Z",
+      "resultCausality": {
+        "R1": "教師為自身陪同短練申請追加安全分工及附件整理，原有時間餘裕減少；導師已提出本人陪同的短練申請；科任表示願協助詢問時段並再次動員同事，場地、學生同意及活動均未核准或啟動。",
+        "R2": "教師親自追蹤科任本科可調課段，實際占用課間可用時間；科任未答應變更原課程，只表示會自行檢視本科可調段落；未更動別科時間或本班約定。",
+        "R3": "教師補做伸展安全提醒整理與確認，時間餘裕減少；室內伸展方式經任課教師確認後，科任接受不借球具的有限方案；原考前約定及正常體育課均維持。",
+        "R4": "教師因遭科任誤解其善意，當下愉悅減少；本週原有限借具約定維持，正常體育及休息權益不變；科任停止當場動員，但仍不認同既定程序。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-4": "科任聽見導師願親自陪同，對短練構想更愉快、更期待。",
+        "R1:teacher_a:6-1": "科任把討論再次帶給其他同事，實際擴大同儕附和。",
+        "R1:teacher_a:12-1": "科任仍希望藉此改變考前一週既定程序，要求強度上升。",
+        "R2:teacher_a:11-2": "科任開始盤點自己課內可用時段，原有時間餘裕被實際協調工作占用。",
+        "R2:teacher_a:12-1": "科任把要求縮回本科可調範圍，不再堅持導師修改班級程序。",
+        "R2:teacher_a:6-1": "科任停止帶動其他老師聯合要求，群體號召暫時收斂。",
+        "R3:teacher_a:2-4": "科任接受的活動不再是他期待的操場放風，當下愉悅感下降。",
+        "R3:teacher_a:11-2": "科任須配合確認伸展內容與時段，原有空檔被實際協調占用。",
+        "R3:teacher_a:12-1": "科任接受不改班級借具程序，停止要求導師變更原約定。",
+        "R4:teacher_a:2-4": "科任未能推動他期待的放風安排，當下愉悅感下降。",
+        "R4:teacher_a:6-1": "其他老師未再跟進，科任這次帶動同儕的影響力下降。",
+        "R4:teacher_a:12-1": "科任仍認為考前程序應調整，要求改變的意願未消，反而更明確。",
+        "R1:teacher:11-2": "教師為本人陪同的可行性申請整理附件與安全分工，實際占用原可用休息時間。",
+        "R2:teacher:11-2": "教師本人追加科任課段追蹤與核對，實際壓縮當日可用時間。",
+        "R3:teacher:11-2": "教師在原可用時間追加整理安全伸展提醒並向科任核對，實際減少時間餘裕。",
+        "R4:teacher:2-4": "科任將守住原規範解讀為完全不肯試，教師感到被誤解，愉悅感下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0906816f4f3c55aea2d16dbba28a5ab2a802df3841394fb62675c16714da2b96",
+      "checkedAt": "2026-12-04T23:42:22.561Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "85715d9d3ba260dac60f11cf4b17543097eb6616b2a8cadcdded3a4ef484cf68",
+        "beforeSha256": "5438e893f7d7f128fa43400deb0a18b00289f539d372a99ff657c3b9ebc2b107",
+        "beforeEvidenceSha256": "de83cbf4eb593272e8f16916f4b93df327b7b73f0eb22b9cf37f1e5d2859f354",
+        "afterSha256": "f2b5d39c1da0e4b5474c3430a336f17dd04c83f4b101ba2a4d15bb6597cf6a9b",
+        "evidenceStateSha256": "67ac8020cf6db8029a69c94919563fef81ac95281398486826d2d9de7bd24aee"
+      },
+      "lastDialoguePolish": {
+        "plan": "34ab3ccec19af3a9102aff89453884fd123e6377300487f7b6643237bdc14008",
+        "beforeSource": "f2b5d39c1da0e4b5474c3430a336f17dd04c83f4b101ba2a4d15bb6597cf6a9b",
+        "beforeEvidence": "cf7b14ffa2c91b0d6a1f69dc25d4d9db377c1015c858378b17996d62532a5319",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "維持進度、科任尚未承諾放風，只有可調練習才由科任向學生說明，不借科。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0906816f4f3c55aea2d16dbba28a5ab2a802df3841394fb62675c16714da2b96",
+    "seedAssignmentVersion": 1
+  }
+}

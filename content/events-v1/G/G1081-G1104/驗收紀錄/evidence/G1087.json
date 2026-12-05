@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1087",
+  "seedId": "S1676",
+  "codes": [
+    "3-3",
+    "6-3",
+    "9-3",
+    "10-3"
+  ],
+  "batch": "G1081-G1104",
+  "sourcePath": "content/events-v1/G/G1081-G1104/G1087.md",
+  "planningSourcePath": "content/events-v1/G/G1081-G1104/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "421fa36ed7b40314f76d7cbc018d956f0238b2b3a1514a93e6195153fa858e32",
+      "checkedAt": "2026-11-27T17:18:02.249Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "幫他向場地承辦詢問合規換書時段與空間。",
+            "action": "提出場地條件詢問，未取得許可或代外班同意。",
+            "tradeoff": "需協調，未必有空間。"
+          },
+          {
+            "id": 2,
+            "text": "提議改成各自帶一本到課間合意交換，不設攤。",
+            "action": "提出本班範圍低規模自願實體互換，不占走道或午休。",
+            "tradeoff": "交換量少，需尊重原有課務。"
+          },
+          {
+            "id": 3,
+            "text": "邀他先用虛構書單試一次交換規則。",
+            "action": "以假資料進行紙上交換流程演練，不實際收書或代表核准。",
+            "tradeoff": "多做準備，可能覺得拖。"
+          },
+          {
+            "id": 4,
+            "text": "願意協助寫一份『還在詢問』的跨班邀請說明。",
+            "action": "額外協助草擬真實未核准狀態的說明，由相關人自行確認發布。",
+            "tradeoff": "占時間，可能讓熱度降低。"
+          },
+          {
+            "id": 5,
+            "text": "讓他選擇是否只做自願書況目錄，暫不交換。",
+            "action": "提出去識別且經物主同意的書況目錄方案，不公開私人聯絡方式。",
+            "tradeoff": "需整理，不能立即換到書。"
+          },
+          {
+            "id": 6,
+            "text": "我不額外協辦跨班場，讓他循既有學生提案管道。",
+            "action": "婉拒本人非必要協辦，提供已知提案入口，不阻擋合法申請。",
+            "tradeoff": "少了成人協調便利。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "看他連搬桌子都排好了，我有點想湊熱鬧；願意拿出自己一本舊書，等活動真獲准再參加。",
+          "action": "提出本人私有合法書籍的附條件自願參與意願，未移交書籍或當成活動已准。",
+          "tradeoff": "要放掉自己的書，可能等不到活動。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4273487806
+        },
+        "selectedIds": [
+          3,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 4,
+          "D": 3
+        },
+        "optionsDigest": "72dfbcb45f3789f0ebfb5233307f485dab9ef273e679ce151e268bf860f691d1"
+      },
+      "consequenceDirections": {
+        "A": "物主可不換，不能強迫湊對。",
+        "B": "學生可不想換教師的書，教師不得因此影響評價或場地審核。",
+        "C": "外班可退出，說明不使活動自動成立。",
+        "D": "可看出規則漏洞，也可能仍無場地。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "4887deb278315f0e8788cab86d191327369b2be91bf0cc2eab32841f1af2fec2",
+      "checkedAt": "2026-12-02T09:27:37.087Z",
+      "resultCausality": {
+        "R1": "僅在合法課間促成兩組物主自願單本交換，未擺攤、未占走道或午休；幹部撤去預排搬桌名單。",
+        "R2": "教師提出附條件捐出私有舊書意願，未交付或核准跨班活動；幹部改向參與者澄清待准狀態。",
+        "R3": "完成未核准跨班換書說明草稿，交相關人確認但未公開活動或設攤；幹部承認場地與時間仍需核可。",
+        "R4": "只用虛構名單完成交換流程演練，辨識物主同意與交換落空問題；未收書、未設攤或核准活動。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-3": "撤去搬桌安排後實際聯絡同學並促成兩組交換，展現完成小規模工作的執行力。",
+        "R1:student_a:9-3": "實際調整幹部協調方式，讓少量合法交換能進行。",
+        "R1:student_a:10-3": "由大量設攤改接受課間單本自願互換，實際調整自己要求的活動規模。",
+        "R1:teacher:9-3": "在不干擾午休與走道的前提下協調班級借換書活動。",
+        "R2:student_a:6-3": "見導師有參與意願，幹部對同儕交換活動的投入感增加。",
+        "R2:student_a:10-3": "接受將教師名字改為有意願待核准，並先整理物主意願，調整原先把口頭承諾當活動成立的要求。",
+        "R2:student_a:9-3": "實際向跨班參與者澄清待准狀態並整理物主意願，增加幹部班務投入。",
+        "R3:student_a:3-3": "實際重新整理活動說明與條件，將行動力用於可查核準備。",
+        "R3:student_a:9-3": "與導師重寫活動說明並交兩班確認，實際班務參與增加，並非因主導信心受挫就減少。",
+        "R3:student_a:10-3": "接受向兩班權責者再次確認，持續推進正式協商。",
+        "R3:teacher:3-3": "親自協助編修條件明確的活動草稿，增加本人執行投入。",
+        "R4:student_a:3-3": "實際用假書單找出交換規則缺漏並重畫流程。",
+        "R4:student_a:9-3": "開始釐清圖書幹部能做的自願登記與物主確認工作。",
+        "R4:student_a:10-3": "原嫌紙上演練多餘，實際接受先檢查物主與交換規則，調整立即設攤的要求。",
+        "R4:teacher:3-3": "親自設計並完成虛構流程測試，增加本人工作執行。",
+        "R2:teacher:3-3": "實際選定私人書籍作未來活動候選，並當場阻止被當作已核准參與名單，增加本人執行與確認工作。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B46獨立Reviewer；完整核讀24篇96R與24份Evidence，來源0e75df2c0aa00faa094f191da6c8053896957341；定向修正15faff5872195d6bc9879851edabe9d153b9a49b後複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3b3c782d10fa2b0e4633dfa8923b543386d64c3391ba6904d0cf3fbb39e518a8",
+      "checkedAt": "2026-12-04T22:35:02.574Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a1a34a235bc5ab61a764f776f24ab28dc83637ca250f4aadbf7abf682ab08164",
+        "beforeSha256": "269f7f9026eb101d9e97ddf388e907d0d9f00d1c10e9119888790cf1d86d506a",
+        "beforeEvidenceSha256": "98ca3d81927fc9024fbf15f3ff510b7e23b62964638e613ad4198543d1c1dcdd",
+        "afterSha256": "3b3c782d10fa2b0e4633dfa8923b543386d64c3391ba6904d0cf3fbb39e518a8",
+        "evidenceStateSha256": "01ccde65a76477148bdb9a510b9767400ec0b4b88423ae7a39549019ac2a3b39"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3b3c782d10fa2b0e4633dfa8923b543386d64c3391ba6904d0cf3fbb39e518a8",
+    "seedAssignmentVersion": 1
+  }
+}

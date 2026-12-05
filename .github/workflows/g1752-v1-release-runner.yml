@@ -1,0 +1,37 @@
+name: Release G1752 into V1 and Pages
+on:
+  push:
+    branches: [work/g1752-v1-release-runner-20261205]
+    paths: [.github/workflows/g1752-v1-release-runner.yml, .release-g1752/**]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: teacher-hell-g1752-first-v1-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref_name == 'work/g1752-v1-release-runner-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+      - name: Install existing project build dependencies
+        run: |
+          npm ci --ignore-scripts
+          python3 -m pip install --quiet Pillow numpy
+      - name: Validate, promote, publish, and verify two endpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: publish
+        run: |
+          export RELEASE_HELPERS="$RUNNER_TEMP/g1752-release"
+          mkdir -p "$RELEASE_HELPERS"
+          cp .release-g1752/* "$RELEASE_HELPERS/"
+          bash "$RELEASE_HELPERS/run.sh"

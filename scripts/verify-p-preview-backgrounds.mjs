@@ -34,7 +34,7 @@ for(const entry of BACKGROUND_ENTRIES){
  available++;
  if(status==='候選測試（未核准）')candidatePairs++;
 }
-if(pending+candidatePairs!==32||candidatePairs!==index.availableCandidatePairs)throw Error('Candidate count mismatch');
+if(pending+candidatePairs+index.officialPCount!==32||candidatePairs!==index.availableCandidatePairs)throw Error('Candidate count mismatch');
 manifest['web/background-scenes.js']=sha256(await readFile(catalogPath));
 const report={pPreview:true,pCommit:process.env.P_PREVIEW_COMMIT??null,mainCommit:mainSha,artCommit:artSha,sceneVersions:BACKGROUND_ENTRIES.length,availableScenePairs:available,pendingScenePairs:pending,candidateScenePairs:candidatePairs};
 const reportText=JSON.stringify(report,null,2)+'\n';

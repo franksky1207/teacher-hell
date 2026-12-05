@@ -17,6 +17,7 @@ if(rows.length!==32)throw Error('Expected exactly 32 approved P catalog records;
 const approvedGroupIds=['home','outside','leisure','travel','overseas'];
 const labels={home:'私人居家',outside:'一般校外',leisure:'休閒與娛樂',travel:'交通與國內旅遊',overseas:'海外旅遊'};
 const candidates=[];const seen=new Set(groups.flatMap(g=>g.scenes.map(s=>s.id)));
+const official=new Set(source.BACKGROUND_ENTRIES.map(e=>e.filename));
 for(const row of rows){
  const cells=row.split('|').slice(1,-1).map(c=>c.trim().replace(/^\x60|\x60$/g,''));
  if(cells.length!==8)throw Error('Malformed P catalog row: '+row);
@@ -24,11 +25,14 @@ for(const row of rows){
  const groupId=id.split('-')[0];
  if(!approvedGroupIds.includes(groupId)||groupLabel!==labels[groupId])throw Error('Invalid P group: '+id);
  if(!/^\d{2}$/.test(number)||!/^[a-z0-9-]+$/.test(id)||!['day','night','shared'].includes(variant))throw Error('Invalid scene row: '+row);
- if(key!==groupId+':'+id.slice(groupId.length+1)||filename!==id+'-'+variant+'.webp'||seen.has(id))throw Error('P scene mapping conflict: '+id);
- seen.add(id);
- let group=groups.find(g=>g.id===groupId);
- if(!group){group={id:groupId,label:labels[groupId],scenes:[]};groups.push(group);}
- group.scenes.push({id,label,variants:[variant]});
+ if(key!==groupId+':'+id.slice(groupId.length+1)||filename!==id+'-'+variant+'.webp')throw Error('P scene mapping conflict: '+id);
+ if(seen.has(id)&&!official.has(filename))throw Error('P scene ID collision: '+id);
+ if(!seen.has(id)){
+  seen.add(id);
+  let group=groups.find(g=>g.id===groupId);
+  if(!group){group={id:groupId,label:labels[groupId],scenes:[]};groups.push(group);}
+  group.scenes.push({id,label,variants:[variant]});
+ }
  candidates.push({id,key,variant,filename});
 }
 if(candidates.length!==32)throw Error('Unexpected candidate count');
@@ -38,8 +42,9 @@ groups.find(g=>g.id==='home').label='私人居家';
 const cafe=groups.find(g=>g.id==='outside').scenes.find(s=>s.id==='outside-cafe');if(cafe)cafe.label='咖啡廳';
 const states={};
 for(const g of groups)for(const s of g.scenes)for(const v of s.variants)states[s.id+'-'+v+'.webp']='正式素材';
-const published=[];
+const published=[];let officialPCount=0;
 for(const entry of candidates){
+ if(official.has(entry.filename)){states[entry.filename]='正式素材';officialPCount++;continue;}
  const paths=['desktop','mobile'].map(dir=>join(dist,'web/assets/backgrounds',dir,entry.filename));
  const exists=await Promise.all(paths.map(p=>stat(p).then(s=>s.isFile()&&s.size>0).catch(()=>false)));
  if(exists[0]!==exists[1])throw Error('Partial candidate pair: '+entry.filename);
@@ -56,6 +61,6 @@ const out=[
  ''
 ].join('\n');
 await writeFile(join(dist,'web/background-scenes.js'),out);
-const index={pPreview:true,mainCommit:mainSha,artCommit:artSha,pCandidateCount:candidates.length,availableCandidatePairs:published.length,availableCandidateIds:published};
+const index={pPreview:true,mainCommit:mainSha,artCommit:artSha,pCandidateCount:candidates.length,availableCandidatePairs:published.length,availableCandidateIds:published,officialPCount};
 await writeFile(join(dist,'p-preview-background-index.json'),JSON.stringify(index,null,2)+'\n');
 console.log('PASS assembled '+groups.length+' groups, '+candidates.length+' P candidates, '+published.length+' complete candidate pairs');

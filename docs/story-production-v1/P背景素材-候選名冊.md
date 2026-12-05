@@ -1,65 +1,54 @@
-# P 背景素材｜候選名冊與製圖方向
+# P 背景素材｜32 場所正式技術名冊
 
-> 2026-12-05 討論整理。**不是已核准製圖名冊。** 以 [P 主規劃](./P事件-主規劃.md) 管理制度；本文件管理候選場所、畫面定義和時段。正式 ID、AVG 鍵、檔名、參考圖、預計及實際故事使用數尚未核定，不能由製圖者自行定案。
+> 十一批討論已確認場所、版本、ID、AVG 代碼與檔名；**不代表已核准試製或量產**。每場所完整製圖要求請讀 [32 場所製圖規格](./P背景素材-32場所製圖規格.md)。
 
-## 一、已確認的取捨
+## 規模與分類
 
-- P3 聚焦特定節日與春節生活，不安排出國；海外旅遊及機場候選僅 P2。P1 仍以單日國內生活為主。
-- 早餐店、小吃店分開保留；一般餐廳與原有咖啡廳也是不同場所。原有「餐廳／咖啡店」中文顯示名擬改「咖啡廳」，保留 outside-cafe、outside:cafe、outside-cafe-shared.webp 及全部舊引用；尚未實作。
-- 刪除飛機客艙，搭機過程以文字交代。一般商店因無法清楚區分便利商店、超市等而自候選移除；停車場亦從最新候選移除。後兩項是討論採用的清單精簡方向，非刪除既有素材。
-- 熱帶度假海灘改為更通用的海外自然景觀，不限海島或海岸。
-- 既有校外教學三場所及畢旅六場所專供相應活動，不拿來充當私人旅行；聖誕禮堂亦保留活動用途。全部 82 張舊圖保留。
-- P4、P5 優先利用既有校內及固定活動素材；目前不預列新圖。必要例外另議，不能把一般私人生活硬塞入 P4。
+既有 27 場所／41 版本／82 張全數保留。新增 32 場所 × 橫直各一＝64 張；day 14、night 1、shared 17；完成後共 8 類、59 場所、73 版本、146 張。既有五個分類 ID（school、home、outside、fieldtrip、graduation）保留，新增 leisure、travel、overseas。既有 outside-cafe 只規劃修改中文顯示名為「咖啡廳」，原 ID、AVG、檔名及 T/G 引用不動。
 
-## 二、候選清單（32 場所）
+## 正式技術名冊
 
-以下為最新討論快照，時段為**提案**。day＝白天，night＝夜晚，shared＝無明確時段的共用室內圖。P 類別表示合理用途而非自動觸發資格；實際需符合故事日期、日型與情境。
+| 編號 | 分類 | 場所 | 場所 ID | AVG 代碼 | 版本 | WebP 檔名 | 適用 |
+|---:|---|---|---|---|---|---|---|
+| 01 | 私人居家 | 廚房 | `home-kitchen` | `home:kitchen` | `shared` | `home-kitchen-shared.webp` | P1–P3 |
+| 02 | 私人居家 | 住宅大樓門廳 | `home-apartment-lobby` | `home:apartment-lobby` | `shared` | `home-apartment-lobby-shared.webp` | P1–P3 |
+| 03 | 私人居家 | 親友住家客廳 | `home-guest-living-room` | `home:guest-living-room` | `shared` | `home-guest-living-room-shared.webp` | P1–P3 |
+| 04 | 一般校外 | 一般餐廳 | `outside-restaurant` | `outside:restaurant` | `shared` | `outside-restaurant-shared.webp` | P1–P3 |
+| 05 | 一般校外 | 早餐店 | `outside-breakfast-shop` | `outside:breakfast-shop` | `day` | `outside-breakfast-shop-day.webp` | P1–P3 |
+| 06 | 一般校外 | 小吃店 | `outside-local-eatery` | `outside:local-eatery` | `shared` | `outside-local-eatery-shared.webp` | P1–P3 |
+| 07 | 一般校外 | 便利商店 | `outside-convenience-store` | `outside:convenience-store` | `shared` | `outside-convenience-store-shared.webp` | P1–P3 |
+| 08 | 一般校外 | 超市／賣場 | `outside-supermarket` | `outside:supermarket` | `shared` | `outside-supermarket-shared.webp` | P1–P3 |
+| 09 | 一般校外 | 傳統市場 | `outside-traditional-market` | `outside:traditional-market` | `day` | `outside-traditional-market-day.webp` | P1–P3 |
+| 10 | 一般校外 | 百貨商場 | `outside-shopping-mall` | `outside:shopping-mall` | `shared` | `outside-shopping-mall-shared.webp` | P1–P3 |
+| 11 | 一般校外 | 夜市 | `outside-night-market` | `outside:night-market` | `night` | `outside-night-market-night.webp` | P1–P3 |
+| 12 | 休閒與娛樂 | 公園步道 | `leisure-park-path` | `leisure:park-path` | `day` | `leisure-park-path-day.webp` | P1–P3 |
+| 13 | 休閒與娛樂 | 海邊／海岸 | `leisure-coast` | `leisure:coast` | `day` | `leisure-coast-day.webp` | P1–P3 |
+| 14 | 休閒與娛樂 | 山林步道 | `leisure-forest-trail` | `leisure:forest-trail` | `day` | `leisure-forest-trail-day.webp` | P1–P3 |
+| 15 | 休閒與娛樂 | 書店 | `leisure-bookstore` | `leisure:bookstore` | `shared` | `leisure-bookstore-shared.webp` | P1–P3 |
+| 16 | 休閒與娛樂 | 電影院 | `leisure-cinema` | `leisure:cinema` | `shared` | `leisure-cinema-shared.webp` | P1–P3 |
+| 17 | 休閒與娛樂 | 健身房 | `leisure-gym` | `leisure:gym` | `shared` | `leisure-gym-shared.webp` | P1–P3 |
+| 18 | 休閒與娛樂 | 藝文展覽空間 | `leisure-art-gallery` | `leisure:art-gallery` | `shared` | `leisure-art-gallery-shared.webp` | P1–P3 |
+| 19 | 交通與國內旅遊 | 車站 | `travel-railway-station` | `travel:railway-station` | `shared` | `travel-railway-station-shared.webp` | P1–P3 |
+| 20 | 交通與國內旅遊 | 大眾運輸車廂 | `travel-train-interior` | `travel:train-interior` | `shared` | `travel-train-interior-shared.webp` | P1–P3 |
+| 21 | 交通與國內旅遊 | 旅館房間 | `travel-hotel-room` | `travel:hotel-room` | `shared` | `travel-hotel-room-shared.webp` | P1–P3 |
+| 22 | 交通與國內旅遊 | 機場 | `travel-airport` | `travel:airport` | `shared` | `travel-airport-shared.webp` | P2 |
+| 23 | 交通與國內旅遊 | 國內觀光街區 | `travel-tourist-district` | `travel:tourist-district` | `day` | `travel-tourist-district-day.webp` | P1–P3 |
+| 24 | 海外旅遊 | 日本城市街道 | `overseas-japan-city` | `overseas:japan-city` | `day` | `overseas-japan-city-day.webp` | P2 |
+| 25 | 海外旅遊 | 日本傳統街道 | `overseas-japan-traditional` | `overseas:japan-traditional` | `day` | `overseas-japan-traditional-day.webp` | P2 |
+| 26 | 海外旅遊 | 韓國城市街道 | `overseas-korea-city` | `overseas:korea-city` | `day` | `overseas-korea-city-day.webp` | P2 |
+| 27 | 海外旅遊 | 東南亞城市街道 | `overseas-southeast-asia-city` | `overseas:southeast-asia-city` | `day` | `overseas-southeast-asia-city-day.webp` | P2 |
+| 28 | 海外旅遊 | 歐洲城市街道 | `overseas-europe-city` | `overseas:europe-city` | `day` | `overseas-europe-city-day.webp` | P2 |
+| 29 | 海外旅遊 | 海外自然景觀 | `overseas-natural-landscape` | `overseas:natural-landscape` | `day` | `overseas-natural-landscape-day.webp` | P2 |
+| 30 | 海外旅遊 | 海外露天／景觀餐廳 | `overseas-outdoor-restaurant` | `overseas:outdoor-restaurant` | `day` | `overseas-outdoor-restaurant-day.webp` | P2 |
+| 31 | 海外旅遊 | 海外觀光商圈／購物街 | `overseas-shopping-arcade` | `overseas:shopping-arcade` | `shared` | `overseas-shopping-arcade-shared.webp` | P2 |
+| 32 | 海外旅遊 | 海外景點廣場 | `overseas-tourist-square` | `overseas:tourist-square` | `day` | `overseas-tourist-square-day.webp` | P2 |
 
-| 編號 | 分類 | 場所 | 版本 | 適用 | 畫面定位 |
-|---:|---|---|---|---|---|
-| 01 | 私人居家 | 廚房 | shared | P1–P3 | 住家料理區；與既有自家客廳、房間的裝潢語言相容 |
-| 02 | 私人居家 | 住宅大樓門廳 | shared | P1–P3 | 信箱、管理櫃台、室內公共門廳 |
-| 03 | 私人居家 | 親友住家客廳 | shared | P1–P3 | 與自家客廳有明顯不同的家具及裝潢，不固定親友身分 |
-| 04 | 一般校外 | 一般餐廳 | shared | P1–P3 | 完整室內用餐區、舒適桌椅，正餐及聚餐 |
-| 05 | 一般校外 | 早餐店 | day | P1–P3 | 台式早餐店、煎台、點餐櫃台、飲料冰箱 |
-| 06 | 一般校外 | 小吃店 | shared | P1–P3 | 傳統平價麵飯水餃店面，牆面菜單、簡單桌椅 |
-| 07 | 一般校外 | 便利商店 | shared | P1–P3 | 冷藏櫃、食品貨架、收銀台 |
-| 08 | 一般校外 | 超市／賣場 | shared | P1–P3 | 生鮮、貨架、購物推車 |
-| 09 | 一般校外 | 傳統市場 | day | P1–P3 | 日間攤販、生鮮、半露天走道 |
-| 10 | 一般校外 | 百貨商場 | shared | P1–P3 | 專櫃、中庭、手扶梯 |
-| 11 | 一般校外 | 夜市 | night | P1–P3 | 夜間攤販、燈光與戶外步行空間 |
-| 12 | 休閒與娛樂 | 公園步道 | day | P1–P3 | 都市綠地、散步及休憩；兼容合理河濱步道情境 |
-| 13 | 休閒與娛樂 | 海邊／海岸 | day | P1–P3 | 臺灣海岸、可合理停留的觀景空間 |
-| 14 | 休閒與娛樂 | 山林步道 | day | P1–P3 | 臺灣山林、健行路徑 |
-| 15 | 休閒與娛樂 | 書店 | shared | P1–P3 | 綜合型書店、書架、展示桌、文具及生活小物；擬優先試製 |
-| 16 | 休閒與娛樂 | 電影院 | shared | P1–P3 | 電影院室內公共空間；確切取景待核准 |
-| 17 | 休閒與娛樂 | 健身房 | shared | P1–P3 | 室內健身設備 |
-| 18 | 休閒與娛樂 | 室內娛樂空間 | shared | P1–P3 | 電子遊樂機台、夾娃娃機，不畫成百貨中庭 |
-| 19 | 交通與國內旅遊 | 車站 | shared | P1–P3 | 室內候車空間、座椅與指標 |
-| 20 | 交通與國內旅遊 | 大眾運輸車廂 | shared | P1–P3 | 通用軌道車廂、不強調窗外景色 |
-| 21 | 交通與國內旅遊 | 旅館房間 | shared | P1–P3 | 旅館室內照明與住宿空間 |
-| 22 | 交通與國內旅遊 | 機場 | shared | P2 | 室內航廈 |
-| 23 | 交通與國內旅遊 | 國內觀光街區 | day | P1–P3 | 臺灣觀光商店與步行空間；不同於一般都市街道 |
-| 24 | 海外旅遊 | 日本城市街道 | night | P2 | 夜間霓虹與日本都市商業街景 |
-| 25 | 海外旅遊 | 日本傳統街道 | day | P2 | 日本傳統建築及街道 |
-| 26 | 海外旅遊 | 韓國城市街道 | day | P2 | 韓國都市觀光街景 |
-| 27 | 海外旅遊 | 東南亞城市街道 | day | P2 | 東南亞都市風貌 |
-| 28 | 海外旅遊 | 歐洲城市街道 | day | P2 | 歐洲建築與人文街景 |
-| 29 | 海外旅遊 | 海外自然景觀 | day | P2 | 開闊山水、草地、湖泊或觀景步道；不限定熱帶、海島、國家或季節 |
-| 30 | 海外旅遊 | 海外餐飲空間 | shared | P2 | 異國餐飲室內空間；泛用性及風格待檢討 |
-| 31 | 海外旅遊 | 海外觀光商圈／購物街 | shared | P2 | 室內購物街，避免與各國戶外街道重疊 |
-| 32 | 海外旅遊 | 海外景點廣場 | day | P2 | 開放廣場、特色建築及地標周邊，不限定特定景點 |
+正式圖檔使用 `web/assets/backgrounds/desktop/{檔名}` 與 `web/assets/backgrounds/mobile/{檔名}`，同名不同資料夾；正式來源只在 main，P 分支不放圖。P3 不出國；海外類及機場只供 P2，P4／P5 優先使用既有活動景。
 
-統計：私人居家 3、一般校外 8、休閒與娛樂 7、交通與國內旅遊 5、海外旅遊 9。逐列重算為白天 12、夜晚 2、共用 18（取代先前口頭 12／2／18 統計）。每場所單版本、橫直各一張，新增 64 張，與既有 82 張合計 146 張、59 場所、73 版本；尚非最終製作配額。
+## 特別調整
 
-## 三、畫面與版本策略
+海外露天／景觀餐廳改白天版；日本城市街道改現代通用白天版；室內娛樂空間改藝文展覽空間；車站定為通用鐵路車站大廳；國內觀光街區必須是現代特色商圈而非畢旅傳統老街。書店定為綜合型並指定為第一組試製，但**尚未授權製圖**。不預製傍晚、四季、天氣及雙時段版本。
 
-- 每場所原則只做一種時段。不預製傍晚、不預製白天夜晚雙版；公園、海岸、國內觀光街區等若後續有充分故事需求再評估追加。不能因素材只做一版而把不符情境的圖硬套。
-- 共用版由構圖避免明顯室外日照、天空及夜景，以合理室內照明達成真正共用。夜市與日本夜間街景的選用必須符合故事實際時間；日間限定場所亦同。
-- 電影院、健身房、海外餐飲等仍需以摘要使用效益審查；海外各國街道、室內購物街、景點廣場要有清楚辨識差異。
-- 分類暫定八類：校內、私人居家、一般校外、休閒與娛樂、交通與國內旅遊、海外旅遊、校外教學、畢業旅行；既有五類未改程式。不得因中文分類改名變更既有 ID 或路徑。
-- 場景效益門檻、A/B/C 層級依主規劃，不硬湊故事或素材。摘要累計使用篇數後核准量產；試製例外須獨立授權。
+## 使用效益與核准
 
-## 四、正式名冊待補欄位
-
-每列待補：唯一場所 ID、合法 AVG 鍵、正式 WebP 檔名（橫直同名）、既有畫風參考路徑、必要物件、禁止事項、預計及實際使用篇數、核准狀態。不得把候選編號當作正式 ID。書店優先試製只是提案；待正式試製指令才核定其 ID、檔名及參考圖。
+32 個場所設計已確認，但每場所預計及實際故事使用篇數尚未統計；摘要完成後再累計，不填入推測數字。若需改動已確認場所或追加版本，要取得新決議。首組書店 2 張、擴大測試 6 張、剩餘量產 56 張分別受到授權條件限制。

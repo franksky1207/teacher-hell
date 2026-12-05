@@ -58,7 +58,8 @@ async function paintStudent(canvas,manifest){
  if(!isStudent(id))return;
  let wear=canvas.dataset.storyWear??'uniform-summer';
  if(!legalWear.has(wear))wear='uniform-summer';
- const expression=canvas.dataset.expression??'calm',cell=canvas.dataset.storyCell??'';
+ const rawExpression=canvas.dataset.expression??'calm',cell=canvas.dataset.storyCell??'';
+ const expression=wear==='casual'?rawExpression:(expressionKeys.includes(rawExpression)?rawExpression:'calm');
  const index=indexFor(wear,expression,cell);
  if(index<0||wear==='casual'&&!legalCasual.has(cell))return;
  let entry=calibrationEntry(manifest,id,wear);
@@ -89,7 +90,10 @@ async function paintStudent(canvas,manifest){
    canvas.closest('.story-actor')?.classList.add('story-actor--art-ready');
    canvas.closest('.notebook-student-portrait')?.classList.add('notebook-student-portrait--art-ready');
   }
- }catch{ /* Keep existing neutral shape, never block game or saves. */ }
+ }catch(error){
+  console.warn('Student portrait unavailable:',id,wear,error?.message??error);
+  /* Keep existing neutral shape, never block game or saves. */
+ }
 }
 async function paintAdult(canvas){
  const id=canvas.dataset.storyAdult,pose=canvas.dataset.adultPose??'neutral';

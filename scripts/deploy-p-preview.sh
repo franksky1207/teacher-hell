@@ -23,10 +23,12 @@ git show "$main_sha:web/background-scenes.js" > dist/web/background-scenes.js
 # Candidate names come from the user-approved P catalog; never copy unknown
 # or unapproved scene filenames from the art branch.
 if [[ "$art_sha" != none ]]; then
- while IFS='|' read -r serial group name scene_id avg variant filename applicable; do
-  serial="$(echo "$serial" | xargs)"
-  [[ "$serial" =~ ^[0-9][0-9]$ ]] || continue
-  filename="$(echo "$filename" | xargs | tr -d '\x60')"
+ while IFS= read -r line; do
+  serial="$(printf '%s' "$line" | cut -d '|' -f 2 | xargs)"
+  [[ "$serial" =~ ^[0-9]{2}$ ]] || continue
+  filename="$(printf '%s' "$line" | cut -d '|' -f 8 | xargs)"
+  # Markdown cell is a code span: strip one pair of surrounding backticks.
+  filename="${filename:1:${#filename}-2}"
   [[ "$filename" =~ ^[a-z0-9-]+\.webp$ ]] || { echo "Invalid catalog filename: $filename" >&2; exit 1; }
   desktop="web/assets/backgrounds/desktop/$filename"
   mobile="web/assets/backgrounds/mobile/$filename"

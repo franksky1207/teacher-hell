@@ -3,7 +3,8 @@
  */
 import {MUSIC_TRACKS,MUSIC_KEYS} from '../src/runtime/story-music.js';
 export {MUSIC_TRACKS,MUSIC_KEYS};
-export const MUSIC_STORE_KEY='teacher-hell:music:v1';
+import {PREVIEW_MUSIC_KEY} from './preview-scope.js';
+export const MUSIC_STORE_KEY=PREVIEW_MUSIC_KEY;
 export function parseMusicSettings(text){
  try {const data=JSON.parse(text);return {
   enabled:typeof data.enabled==='boolean'?data.enabled:true,

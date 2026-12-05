@@ -1,3 +1,4 @@
+import {PREVIEW_SAVE_ID,PREVIEW_NAMES_NAMESPACE} from './preview-scope.js';
 /** Existing saved-session operations and read projections off the rendering thread. */
 import {teacherDisplayName} from '../src/runtime/teacher-profile.js';
 import {createIndexedDBStorage} from '../src/storage/indexeddb.js';
@@ -18,23 +19,23 @@ self.onmessage=async({data})=>{
  let storage;
  try{
   // Separate clean preview saves do not overwrite older development careers.
-  storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
+  storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:PREVIEW_SAVE_ID});
   const session=await createStoredSession(storage,data.slot);
   const before=data.request?new Set(session.savedGivenNames()):null;
   let nameMemoryWarning=false;
-  async function rememberCommitted(names){try{await rememberNames({factory:indexedDB,namespace:'development',names});}catch(error){nameMemoryWarning=true;console.warn('Name history could not be updated',error);}}
+  async function rememberCommitted(names){try{await rememberNames({factory:indexedDB,namespace:PREVIEW_NAMES_NAMESPACE,names});}catch(error){nameMemoryWarning=true;console.warn('Name history could not be updated',error);}}
   async function saveNewCareer(opening,persist){
    // Serialize competing new-career operations across tabs when Web Locks
    // exists; do not require Web Locks on browsers without the API.
    const work=async()=>{
     try{
-     const names=await readNameMemory({factory:indexedDB,namespace:'development'});
+     const names=await readNameMemory({factory:indexedDB,namespace:PREVIEW_NAMES_NAMESPACE});
      preferUnusedOpeningNames(opening,names);
     }catch(error){nameMemoryWarning=true;console.warn('Name history unavailable during opening',error);}
     await persist();
     await rememberCommitted(session.savedGivenNames()); // Only AFTER a committed save
    };
-   return self.navigator?.locks?.request?self.navigator.locks.request('teacher-hell:development:career-names',work):work();
+   return self.navigator?.locks?.request?self.navigator.locks.request(`teacher-hell:${PREVIEW_NAMES_NAMESPACE}:career-names`,work):work();
   }
   if(['request','initialize','restart','replaceOpening','import','delete','retry'].filter(k=>Object.hasOwn(data,k)).length>1)throw Error('One stored operation per worker request');
   if(data.request){await session.execute(data.request,{expectedToken:data.expectedToken});

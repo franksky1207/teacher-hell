@@ -36,8 +36,8 @@ export function mountBackgroundPreview(root){
  const selected=()=>BACKGROUND_ENTRIES[index];
  const renderNav=()=>{
   nav.innerHTML=BACKGROUND_GROUPS.map(g=>{
-   const entries=BACKGROUND_ENTRIES.filter(x=>x.group===g.id),open=expanded===g.id;
-   return '<div class="background-group"><button type="button" class="background-group-title" data-bg-group="'+esc(g.id)+'" aria-expanded="'+open+'">'+esc(g.label)+'（'+entries.length+'）</button>'+
+   const open=expanded===g.id;
+   return '<div class="background-group"><button type="button" class="background-group-title" data-bg-group="'+esc(g.id)+'" aria-expanded="'+open+'">'+esc(g.label)+'（'+g.scenes.length+'）</button>'+
     (open?'<div class="background-scene-list">'+g.scenes.map(s=>'<button type="button" data-bg-scene="'+esc(s.id)+'" aria-current="'+(s.id===selected().scene)+'">'+esc(s.label)+'</button>').join('')+'</div>':'')+'</div>';
   }).join('');
  };
@@ -59,7 +59,9 @@ export function mountBackgroundPreview(root){
   prev.disabled=index===0;next.disabled=index===BACKGROUND_ENTRIES.length-1;
   indexLabel.textContent=(index+1)+'／'+BACKGROUND_ENTRIES.length;
   image.hidden=true;image.removeAttribute('src');missing.hidden=false;missing.textContent='正在檢查背景…';
-  status.textContent=e.groupLabel+'／'+e.sceneLabel+'／'+BACKGROUND_VARIANT_LABELS[e.variant]+'｜'+(direction==='desktop'?'橫式':'直式')+'｜'+(BACKGROUND_PREVIEW_STATES[e.filename]??'正式素材');
+  const state=BACKGROUND_PREVIEW_STATES[e.filename]??'正式素材';
+  status.textContent=e.groupLabel+'／'+e.sceneLabel+'／'+BACKGROUND_VARIANT_LABELS[e.variant]+'｜'+(direction==='desktop'?'橫式':'直式')+'｜' +state;
+  if(state==='尚未製作'){missing.textContent='尚未製作背景：'+e.sceneLabel;return;}
   const url=backgroundUrl(e,direction,document.baseURI),candidate=new Image();
   candidate.onload=()=>{
    if(token!==request||!root.isConnected)return;

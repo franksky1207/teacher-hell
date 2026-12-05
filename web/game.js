@@ -1,3 +1,4 @@
+import {PREVIEW_SAVE_ID,PREVIEW_NAMES_NAMESPACE} from './preview-scope.js';
 import {loadStoryIndex,loadStoryPreview,renderStoryPerformancePreview,adjacentAvgResultId,DEFAULT_G_COSTUME_CONTEXT,resolveGCostumeTrigger,withGPreviewCostumeContext,currentPreviewAppVersion,isIsolatedBatchPreview,loadPreviewReleaseInfo,loadStoryReleaseInfo,detectPreviewUpdate,classifyPreviewLoadError} from './story-performance-preview.js';
 import {choosePreviewCast,renderPreviewCastControls} from './story-preview-cast.js';
 import {renderAvgStoryPicker,pickAvgStories} from './story-preview-picker.js';
@@ -48,7 +49,7 @@ app.style.setProperty('--fallback-gate-desktop',`url("${gateDesktop}")`);
 app.style.setProperty('--fallback-gate-mobile',`url("${gateMobile}")`);
 // Keep former preview careers intact; the clean eventless preview uses
 // its existing separate development IndexedDB namespace.
-const storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
+const storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:PREVIEW_SAVE_ID});
 let current=null,slot=0,draft=null,proposal=null,viewedWeek=null,screen='home',openingPage=0,storyBusy=false;
 let ceremonyPage=0;
 let ui2PreviewState=makeUi2PreviewState();
@@ -393,7 +394,7 @@ async function makeProposal(){
  // from the three save slots and survives save deletion/replacement.
  const opening=createCareerOpening({candidate:draft.candidate,seed:draft.seed,taipeiDate:draft.taipeiDate,difficulty:draft.difficulty,subject:draft.subject,careerKey:draft.careerKey,teacherName:makeTeacherProfile(draft.surname,draft.givenName)});
  let recent=[];
- try{recent=await readNameMemory({factory:indexedDB,namespace:'development'});draft.nameMemoryWarning=false;}
+ try{recent=await readNameMemory({factory:indexedDB,namespace:PREVIEW_NAMES_NAMESPACE});draft.nameMemoryWarning=false;}
  catch(error){draft.nameMemoryWarning=true;console.warn('姓名記憶庫無法讀取；本次僅保證生涯內不重名',error);}
  preferUnusedOpeningNames(opening,recent);
  return opening;

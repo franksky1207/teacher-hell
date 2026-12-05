@@ -56,17 +56,19 @@ cp -R dist/. "$site_tmp/site/preview-p/"
 version="${p_sha:0:12}-${main_sha:0:12}-${art_sha:0:12}"
 mkdir -p "$site_tmp/site/preview-p/assets/$version"
 cp -R dist/src dist/web "$site_tmp/site/preview-p/assets/$version/"
-# Shared art must exist only once in the stable /preview-p/web/assets/ tree.
+# Keep background and music bytes in the stable P tree. Large student sheets use pinned GitHub source to keep the entire Pages site under 1 GB.
 rm -rf "$site_tmp/site/preview-p/assets/$version/web/assets/backgrounds"
-rm -rf "$site_tmp/site/preview-p/assets/$version/web/assets/characters/students"
+rm -rf "$site_tmp/site/preview-p/assets/$version/web/assets/characters/students" "$site_tmp/site/preview-p/web/assets/characters/students"
 rm -rf "$site_tmp/site/preview-p/assets/$version/web/assets/music"
-sed "s#\\./web/#./assets/$version/web/#g" dist/index.html > "$site_tmp/site/preview-p/index.html"
+sed "s#\\./web/#./assets/$version/web/#g" dist/index.html | sed "s#</head>#<meta name=\"preview-p-student-art\" content=\"https://raw.githubusercontent.com/franksky1207/teacher-hell/$p_sha/web/assets/characters/students/\"></head>#" > "$site_tmp/site/preview-p/index.html"
 test -s "$site_tmp/site/preview-p/assets/$version/web/background-scenes.js"
 test -s "$site_tmp/site/preview-p/web/assets/backgrounds/desktop/school-classroom-day.webp"
 test -s "$site_tmp/site/preview-p/p-preview-background-source.json"
 test -e "$site_tmp/site/preview/index.html"
-touch "$site_tmp/site/.nojekyll"
-git -C "$site_tmp/site" add -A -- preview-p .nojekyll
+test -f "$site_tmp/site/.nojekyll"
+site_bytes="$(find "$site_tmp/site" -type f ! -name .git -printf '%s\n' | awk '{s+=$1} END {printf "%.0f",s}')"
+[[ "$site_bytes" -lt 1000000000 ]] || { echo "ERROR: Pages site exceeds 1 GB ($site_bytes bytes)" >&2; exit 1; }
+git -C "$site_tmp/site" add -A -- preview-p
 if ! git -C "$site_tmp/site" diff --cached --quiet; then
  git -C "$site_tmp/site" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish isolated P preview ${p_sha:0:12} main ${main_sha:0:12} art ${art_sha:0:12}"
  git -C "$site_tmp/site" push origin HEAD:refs/heads/gh-pages

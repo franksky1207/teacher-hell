@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "phase": 3,
+  "number": 22,
+  "name": "機場",
+  "id": "travel-airport",
+  "avg": "travel:airport",
+  "variant": "shared",
+  "assetCommit": "fba0057b06e0749f2586852204c908d494fd04f0",
+  "branch": "art/p-backgrounds",
+  "status": "uploaded_verified_pending_user_review",
+  "userApproval": "pending",
+  "mainIntegration": "not_integrated",
+  "deployment": "not_performed",
+  "sources": {
+    "planningCommit": "f6aa291bb29b00d5cddcc9856cbb7bd409d026ed",
+    "mainCommit": "f741657e80c8ad083fe32865432fb29fed306fd1",
+    "references": [
+      {
+        "commit": "f741657e80c8ad083fe32865432fb29fed306fd1",
+        "path": "web/assets/backgrounds/desktop/fieldtrip-grade1-fall-day.webp",
+        "sha256": "b20ca6fca1c1da18f2a81b6612c01ca89f97b2aca21d45d5f3f64ea856e2229c"
+      },
+      {
+        "commit": "f741657e80c8ad083fe32865432fb29fed306fd1",
+        "path": "web/assets/backgrounds/desktop/graduation-hotel-lounge-night.webp",
+        "sha256": "e1535c87d590cfe7dde7ee534d12944edbaa5524c565432b196dba9c1cff389c"
+      },
+      {
+        "commit": "f741657e80c8ad083fe32865432fb29fed306fd1",
+        "path": "web/assets/backgrounds/mobile/fieldtrip-grade1-fall-day.webp",
+        "sha256": "f803e988b465b989ec4416a8647cfcca05779a6351b60f56699785e8ebdc2431"
+      },
+      {
+        "commit": "f741657e80c8ad083fe32865432fb29fed306fd1",
+        "path": "web/assets/backgrounds/mobile/graduation-hotel-lounge-night.webp",
+        "sha256": "0157a5345fd61ba21fe8dd8cc3676b7a0b0d82895808c67d777dbfc1fe9b5197"
+      }
+    ],
+    "visualQualityBenchmark": "de92545f54549b9b5b868fddab474bed04b1810e",
+    "imageSource": "Dot ImageGen",
+    "portraitSource": "Independent reframing of landscape master"
+  },
+  "visualQA": {
+    "細節密度": "行李車、排隊帶、報到螢幕及吊掛航班板構成具體使用情境。",
+    "空間層次": "前左行李推車、中右報到櫃台、後方離境通道，透視動線清楚。",
+    "光影氣氛": "初稿玻璃露出白天，橫直各重做一次為磨砂玻璃，改用局部人工補光而不讓外景限定時段。",
+    "材質差異": "輪車金屬、不透明磨砂玻璃、編帶、座椅與石材地坪各異。",
+    "場所辨識度": "大型航廈報到與出境廳，不畫客艙或特定機場與航司；資訊以抽象列表示。",
+    "AVG 構圖": "直式重取移近行李推車，保留告示板、排隊帶和報到櫃台的位置，以 CSS 單雙人及對話框驗證。"
+  },
+  "files": {
+    "desktop": {
+      "path": "web/assets/backgrounds/desktop/travel-airport-shared.webp",
+      "sourcePixels": [
+        1672,
+        941
+      ],
+      "sourceSHA256": "56aa85873d25272c4a5f012ce7946ccd1630701f6b59a9b605bff7cb4a4a999a",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "format": "WebP",
+      "encoderQuality": 94,
+      "bytes": 434680,
+      "sha256": "b132b58838226987753079d550dcaf1fbc638f54220fb5819d1a6e9c1a98e519",
+      "decoded": true,
+      "remoteSHA256": "b132b58838226987753079d550dcaf1fbc638f54220fb5819d1a6e9c1a98e519",
+      "assetCommit": "fba0057b06e0749f2586852204c908d494fd04f0",
+      "remoteReadback": "byte_sha256_and_decode_match",
+      "userApproval": "pending",
+      "status": "uploaded_verified_pending_user_review",
+      "generationAttempts": 2
+    },
+    "mobile": {
+      "path": "web/assets/backgrounds/mobile/travel-airport-shared.webp",
+      "sourcePixels": [
+        941,
+        1672
+      ],
+      "sourceSHA256": "2ffabf00096064cf4e892d117489d4f8ac9a493c757cfec6bf93c0f694db688a",
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB",
+      "format": "WebP",
+      "encoderQuality": 94,
+      "bytes": 422580,
+      "sha256": "f18e2746dde27af1bb8186aad6ce7569fe8bb24bd8aef6f3f193dc0bb6532b4a",
+      "decoded": true,
+      "remoteSHA256": "f18e2746dde27af1bb8186aad6ce7569fe8bb24bd8aef6f3f193dc0bb6532b4a",
+      "assetCommit": "fba0057b06e0749f2586852204c908d494fd04f0",
+      "remoteReadback": "byte_sha256_and_decode_match",
+      "userApproval": "pending",
+      "status": "uploaded_verified_pending_user_review",
+      "generationAttempts": 2
+    }
+  },
+  "approvedMasterCheckpoint": "private_library",
+  "recovery": "Take both candidate records at the art branch tip, redownload the pair from assetCommit; match SHA256, dimensions and decoding before resuming."
+}

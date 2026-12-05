@@ -57,10 +57,10 @@ const out=[
  'export const BACKGROUND_VARIANT_LABELS=Object.freeze('+JSON.stringify(source.BACKGROUND_VARIANT_LABELS)+');',
  'export const BACKGROUND_ENTRIES=Object.freeze(BACKGROUND_GROUPS.flatMap(g=>g.scenes.flatMap(s=>s.variants.map(variant=>Object.freeze({group:g.id,groupLabel:g.label,scene:s.id,sceneLabel:s.label,variant,filename:s.id+\'-\'+variant+\'.webp\'})))));',
  'export const BACKGROUND_PREVIEW_STATES=Object.freeze('+JSON.stringify(states)+');',
- 'export function backgroundUrl(entry,orientation,baseUrl){return new URL(\'./web/assets/backgrounds/\'+(orientation===\'mobile\'?\'mobile\':\'desktop\')+\'/\'+entry.filename,baseUrl).href;}',
+ 'export function backgroundUrl(entry,orientation,baseUrl){const formal=BACKGROUND_PREVIEW_STATES[entry.filename]===\'正式素材\';const u=new URL((formal?\'../preview/\':\'./\')+\'web/assets/backgrounds/\'+(orientation===\'mobile\'?\'mobile\':\'desktop\')+\'/\'+entry.filename,baseUrl);if(formal)u.searchParams.set(\'v\','+JSON.stringify(mainSha.slice(0,12))+');return u.href;}',
  ''
 ].join('\n');
 await writeFile(join(dist,'web/background-scenes.js'),out);
-const index={pPreview:true,mainCommit:mainSha,artCommit:artSha,pCandidateCount:candidates.length,availableCandidatePairs:published.length,availableCandidateIds:published,officialPCount};
+const index={pPreview:true,mainCommit:mainSha,artCommit:artSha,pCandidateCount:candidates.length,availableCandidatePairs:published.length,availableCandidateIds:published,officialPCount,sharedBackgroundPairs:official.size,sharedPagesCommit:process.env.P_SHARED_PAGES_SHA??null};
 await writeFile(join(dist,'p-preview-background-index.json'),JSON.stringify(index,null,2)+'\n');
 console.log('PASS assembled '+groups.length+' groups, '+candidates.length+' P candidates, '+published.length+' complete candidate pairs');

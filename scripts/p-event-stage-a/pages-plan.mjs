@@ -10,6 +10,7 @@ import { CAPS } from './taxonomy.mjs';
 import { inputsFrom, preparePRelease } from './release.mjs';
 import { projectPPage } from '../../web/p-story-avg.js';
 import { P2_ART_COMMIT, P2_ART_PAGES_COMMIT, P2_PREVIEW_BACKGROUNDS, p2AssetPath } from '../../web/p2-story-backgrounds.js';
+import { parseP2Itineraries, checkP2Itinerary } from './p2-itinerary.mjs';
 import { validatePIndex } from '../../web/p-story-library.js';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
@@ -143,7 +144,15 @@ async function main(){
     const info=await stat(resolve(root,p));need(info.isFile(),'tracked input missing: '+p);
    }
   }
-  const result=await preparePRelease(await inputsFrom(resolve(root,pRoot),'production',categories),{
+  const inputs=await inputsFrom(resolve(root,pRoot),'production',categories);
+  if(categories.includes('P2')){
+   const itineraries=new Map(parseP2Itineraries().map(row=>[row.id,row]));
+   for(const {bytes} of inputs){
+    const story=JSON.parse(bytes);
+    if(story.category==='P2')checkP2Itinerary(story,itineraries.get(story.id));
+   }
+  }
+  const result=await preparePRelease(inputs,{
    mode:'production',sourceCommit:sourceSHA,backgroundCommit:preview.backgroundRelease.main,assetCommit:pagesSHA,
    backgroundGroups:BACKGROUND_GROUPS,assets,projectPage:(story,page)=>projectPPage(story,page,{backgroundEntries:BACKGROUND_ENTRIES})});
   validateIncrement(old,result.manifest,requested);

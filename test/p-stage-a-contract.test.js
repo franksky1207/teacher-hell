@@ -5,11 +5,11 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { catalogFromGroups } from '../scripts/p-event-pilot/contract.mjs';
 import { validatePStory, validPId, sha256 } from '../scripts/p-event-stage-a/contract.mjs';
-import { CAPS, planTaxonomy } from '../scripts/p-event-stage-a/taxonomy.mjs';
-import { preparePRelease, auditPStory } from '../scripts/p-event-stage-a/release.mjs';
+import { CAPS, planTaxonomy, p4PoolForDate } from '../scripts/p-event-stage-a/taxonomy.mjs';
+import { preparePRelease, auditPStory, inputsFrom, isPStorySourceFile } from '../scripts/p-event-stage-a/release.mjs';
 import { projectPStoryEvidence, pTextSha256 } from '../scripts/p-event-stage-a/evidence.mjs';
 import { projectPPage } from '../web/p-story-avg.js';
-import { loadPRelease, loadPStory, allowSyntheticP } from '../web/p-story-library.js';
+import { loadPRelease, loadPStory, allowSyntheticP, validatePIndex, storyFile } from '../web/p-story-library.js';
 
 const raw=JSON.parse(readFileSync(new URL('../scripts/p-event-stage-a/fixtures.json',import.meta.url)));
 const {BACKGROUND_GROUPS:discovered}=await import(process.env.P_STAGE_CATALOG
@@ -41,8 +41,8 @@ function fakeFetch(files) { return async url=>{
   const data=files.get(new URL(url).pathname.replace(location.pathname,''));
   return new Response(data??null,{status:data?200:404});
 }; }
-test('formal ranges, namespace segregation and all 575 fixed slots',()=>{
-  assert.equal(Object.values(CAPS).reduce((a,b)=>a+b),575);
+test('formal ranges, namespace segregation and all 606 fixed slots',()=>{
+  assert.equal(Object.values(CAPS).reduce((a,b)=>a+b),606);
   for(const [category,n] of Object.entries(CAPS)){
     assert.ok(validPId(category+'-001',category));
     assert.ok(validPId(category+'-'+String(n).padStart(3,'0'),category));
@@ -135,4 +135,43 @@ test('release gate requires exact independent evidence; verified is not deploy',
   evidence.issues.push({page:1,status:'open',decisionRef:null,question:'有疑義'});
   await assert.rejects(()=>preparePRelease([{bytes,evidence}],options),/unresolved/);
   await assert.rejects(()=>preparePRelease([{bytes:Buffer.concat([bytes,Buffer.from(' ')]),evidence}],options),/stale/);
+});
+
+test('P4 exact 17 pools, 80 distinct dates, 111 fixed story IDs and grade quotas',()=>{
+ const p4=taxonomy.find(x=>x.category==='P4'),topics=p4.groups.flatMap(g=>g.topics);
+ assert.equal(topics.length,17);
+ assert.deepEqual(p4.groups.map(g=>g.quota),[23,23,65]);
+ assert.equal(new Set(topics.flatMap(t=>t.dates)).size,80);
+ assert.equal(new Set(topics.flatMap(t=>t.storyIds)).size,111);
+ for(const g of p4.groups)for(const t of g.topics)for(const date of t.dates)
+   assert.deepEqual(p4PoolForDate(taxonomy,date,t.grades[0]),{groupId:g.id,topicId:t.id});
+ assert.equal(p4PoolForDate(taxonomy,'2028-12-09',3),null);
+ assert.deepEqual(p4PoolForDate(taxonomy,'2028-09-09',3),{groupId:'grade-3',topicId:'parents'});
+ assert.equal(p4PoolForDate(taxonomy,'2029-01-22',2),null);
+ for(let i=1;i<=3;i++)assert.equal(p4PoolForDate(taxonomy,'2029-01-'+(19+i),3).topicId,'formal-gsat-day'+i);
+});
+test('P4 formal IDs match approved pool; all 111 validate and browser accepts new IDs',async()=>{
+ const p4=taxonomy.find(x=>x.category==='P4');
+ const {manifest}=await complete();
+ const idx={...manifest,mode:'production',stories:[]};
+ for(const g of p4.groups)for(const t of g.topics)for(const id of t.storyIds){
+   const s=fixture(3);s.id=id;s.classification={groupId:g.id,topicId:t.id};
+   s.trigger={poolRef:t.id,grades:t.grades,slots:['morning']};
+   validatePStory(s,{...ctx,mode:'production'});
+   const sha='a'.repeat(64);
+   idx.stories.push({id,category:'P4',groupId:g.id,topicId:t.id,title:s.title,sha256:sha,file:storyFile(id,sha)});
+ }
+ assert.equal(validatePIndex(idx).stories.length,111);
+ const s=fixture(3);s.id='P4-111';
+ assert.throws(()=>validatePStory(s,{...ctx,mode:'production'}),/approved summary pool/);
+ s.classification={groupId:'grade-3',topicId:'parents'};s.trigger={poolRef:'parents',grades:[3],slots:['afternoon']};
+ s.id='test:p4:parents';assert.throws(()=>validatePStory(s,ctx),/morning only/);
+ s.trigger.slots=['morning'];s.pages[0].light='night';assert.throws(()=>validatePStory(s,ctx),/daytime only/);
+});
+test('narration sidecars excluded, unexpected JSON rejected, actual empty P4 directory readable',async()=>{
+ assert.equal(isPStorySourceFile('P1','零事件旁白.json'),false);
+ assert.equal(isPStorySourceFile('P4','零事件旁白.json'),false);
+ assert.equal(isPStorySourceFile('P4','P4-111.json'),true);
+ assert.throws(()=>isPStorySourceFile('P4','unknown.json'),/unexpected JSON/);
+ assert.deepEqual(await inputsFrom(resolve('content/events-v1/P'),'production',['P4']),[]);
 });

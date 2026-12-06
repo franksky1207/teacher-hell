@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { calendarDay, gradeAt } from '../../src/calendar/calendar.js';
+import { calendarDay, gradeAt, examSchedule } from '../../src/calendar/calendar.js';
 
 const read = filename => readFileSync(new URL('../../docs/story-production-v1/' + filename, import.meta.url), 'utf8');
-export const CAPS = Object.freeze({P1:243,P2:63,P3:87,P4:80,P5:102});
+export const CAPS = Object.freeze({P1:243,P2:63,P3:87,P4:111,P5:102});
 const trim = s => s.trim();
 function group(id,label,topics,quota) { return {id,label,topics,...(quota===undefined?{}:{quota})}; }
 function topic(id,label,quota,extra={}) {return {id,label,...(quota===undefined?{}:{quota}),...extra};}
@@ -46,17 +46,208 @@ function p5Groups() {
     throw new Error('P5 calendar references no longer reconcile with 34 dates / 102 drafts');
   return out;
 }
+// Approved summary pool IDs and counts; dates and ID membership are checked against the source on each compile.
+const P4_POOLS=[
+  {
+    "g": "高一",
+    "label": "段考",
+    "id": "regular-exam",
+    "grade": 1,
+    "quota": 10,
+    "n": 8
+  },
+  {
+    "g": "高二",
+    "label": "段考",
+    "id": "regular-exam",
+    "grade": 2,
+    "quota": 10,
+    "n": 8
+  },
+  {
+    "g": "高三",
+    "label": "段考",
+    "id": "regular-exam",
+    "grade": 3,
+    "quota": 7,
+    "n": 6
+  },
+  {
+    "g": "高一",
+    "label": "期末考",
+    "id": "final-exam",
+    "grade": 1,
+    "quota": 7,
+    "n": 6
+  },
+  {
+    "g": "高二",
+    "label": "期末考",
+    "id": "final-exam",
+    "grade": 2,
+    "quota": 7,
+    "n": 6
+  },
+  {
+    "g": "高三",
+    "label": "期末考",
+    "id": "final-exam",
+    "grade": 3,
+    "quota": 3,
+    "n": 2
+  },
+  {
+    "g": "高三",
+    "label": "畢業考",
+    "id": "graduation-exam",
+    "grade": 3,
+    "quota": 6,
+    "n": 2
+  },
+  {
+    "g": "高一",
+    "label": "家長日",
+    "id": "parents",
+    "grade": 1,
+    "quota": 6,
+    "n": 2
+  },
+  {
+    "g": "高二",
+    "label": "家長日",
+    "id": "parents",
+    "grade": 2,
+    "quota": 6,
+    "n": 2
+  },
+  {
+    "g": "高三",
+    "label": "家長日",
+    "id": "parents",
+    "grade": 3,
+    "quota": 6,
+    "n": 2
+  },
+  {
+    "g": "高三",
+    "label": "週六自習",
+    "id": "grade3-saturday",
+    "grade": 3,
+    "quota": 23,
+    "n": 22
+  },
+  {
+    "g": "高三",
+    "label": "學測模考",
+    "id": "mock-gsat",
+    "grade": 3,
+    "quota": 8,
+    "n": 8
+  },
+  {
+    "g": "高三",
+    "label": "分科模考",
+    "id": "mock-subject",
+    "grade": 3,
+    "quota": 2,
+    "n": 2
+  },
+  {
+    "g": "高三",
+    "label": "學測考前放假",
+    "id": "gsat-eve",
+    "grade": 3,
+    "quota": 1,
+    "n": 1
+  },
+  {
+    "g": "高三",
+    "label": "學測第一天",
+    "id": "formal-gsat-day1",
+    "grade": 3,
+    "quota": 3,
+    "n": 1
+  },
+  {
+    "g": "高三",
+    "label": "學測第二天",
+    "id": "formal-gsat-day2",
+    "grade": 3,
+    "quota": 3,
+    "n": 1
+  },
+  {
+    "g": "高三",
+    "label": "學測第三天",
+    "id": "formal-gsat-day3",
+    "grade": 3,
+    "quota": 3,
+    "n": 1
+  }
+];
+function p4SummaryDates(line) {
+  let year,month; const dates=[];
+  for(const part of line.replace(/^適用日期：/,'').replace(/（上午）。?$|。$/g,'').split(/[、；]/)){
+    const m=/^(?:(\d{4})-)?(?:(\d{2})-)?(\d{2})(?:～(\d{2}))?$/.exec(part);
+    if(!m)throw new Error('P4 invalid date token: '+part);
+    year=m[1]??year;month=m[2]??month;
+    for(let d=Number(m[3]);d<=Number(m[4]??m[3]);d++)dates.push(year+'-'+month+'-'+String(d).padStart(2,'0'));
+  }
+  return dates;
+}
+function p4CalendarTopic(date,grade) {
+  const day=calendarDay(date,grade);
+  const kinds=day.activities.map(a=>a.kind);
+  if(kinds.includes('formal-gsat')) {
+    const node=day.activities.find(a=>a.kind==='formal-gsat');
+    return 'formal-gsat-day'+(node.dates.indexOf(date)+1);
+  }
+  if(grade===3&&day.holiday.some(h=>h.name==='高三學測考前放假'))return 'gsat-eve';
+  for(const id of ['parents','mock-gsat','mock-subject'])if(kinds.includes(id))return id;
+  if(day.exam){
+    const rounds=examSchedule(day.courseSemesterId,grade),round=rounds.find(r=>r.dates.includes(date));
+    if(!round)throw new Error('P4 exam date not resolved: '+date);
+    return round.kind==='graduation-exam'?'graduation-exam':round.round===rounds.at(-1).round?'final-exam':'regular-exam';
+  }
+  if(day.kind==='grade3-saturday'&&!day.activities.length)return 'grade3-saturday';
+  return null;
+}
 function p4Groups() {
-  // Names from the P4 dedicated rules and the detailed calendar qualification table.
-  const base=[topic('regular-exam','段考'),topic('parents','家長日')];
-  const senior=[...base,topic('graduation-exam','畢業考'),topic('grade3-saturday','高三週六自習'),
-    topic('mock-gsat','學測模考'),topic('mock-subject','分科模考'),topic('formal-gsat','正式學測'),topic('gsat-eve','學測考前放假')];
-  return [group('grade-1','高一',base,16),group('grade-2','高二',base,16),group('grade-3','高三',senior,48)];
+  const source=readFileSync(new URL('../../content/events-v1/P/P4/故事主題與摘要規劃.md',import.meta.url),'utf8');
+  const groups=[group('grade-1','高一',[],23),group('grade-2','高二',[],23),group('grade-3','高三',[],65)];
+  const allDates=new Set(),allIds=new Set(),calendarDates=new Map();
+  for(let d=new Date('2026-07-20T00:00:00Z');d<=new Date('2029-06-01T00:00:00Z');d.setUTCDate(d.getUTCDate()+1)){
+    const date=d.toISOString().slice(0,10),grade=gradeAt(date,2026),id=p4CalendarTopic(date,grade);
+    if(id){const key=grade+'/'+id;const list=calendarDates.get(key)??[];list.push(date);calendarDates.set(key,list);}
+  }
+  for(const {g,label,id,grade,quota,n} of P4_POOLS){
+    const heading='## '+g+'｜'+label+'（'+quota+' 篇）';
+    const section=source.split(heading+'\n')[1]?.split('\n## ')[0];
+    if(!section)throw new Error('P4 missing approved summary pool: '+heading);
+    const dates=p4SummaryDates(section.split('\n').find(l=>l.startsWith('適用日期：'))??'');
+    const storyIds=section.split('\n').map(l=>/^\|\s*(P4-\d{3})\s*\|/.exec(l)?.[1]).filter(Boolean);
+    const expected=calendarDates.get(grade+'/'+id)??[];
+    if(dates.length!==n||JSON.stringify(dates)!==JSON.stringify(expected)||storyIds.length!==quota)
+      throw new Error('P4 approved summary/calendar mismatch: '+heading);
+    for(const date of dates){if(allDates.has(date))throw new Error('P4 overlapping date: '+date);allDates.add(date);}
+    for(const storyId of storyIds){if(allIds.has(storyId))throw new Error('P4 duplicate ID: '+storyId);allIds.add(storyId);}
+    groups[grade-1].topics.push(topic(id,label,quota,{dates,grades:[grade],storyIds}));
+  }
+  if(calendarDates.size!==17||allDates.size!==80||allIds.size!==CAPS.P4||
+     groups.some(g=>g.topics.reduce((n,t)=>n+t.quota,0)!==g.quota)||
+     Array.from({length:CAPS.P4},(_,i)=>'P4-'+String(i+1).padStart(3,'0')).some(id=>!allIds.has(id)))
+    throw new Error('P4 authoritative planning mismatch: 17 pools / 80 days / 111 stories');
+  return groups;
+}
+export function p4PoolForDate(taxonomy,date,grade) {
+  const g=taxonomy.find(s=>s.category==='P4')?.groups.find(g=>g.id==='grade-'+grade);
+  const t=g?.topics.find(t=>t.dates.includes(date));
+  return t?{groupId:g.id,topicId:t.id}:null;
 }
 export function planTaxonomy() {
   // Read the four dedicated rules too. Refuse silent drift instead of minting substitute pools.
   for(const [c,n,anchors] of [
-    ['P2',63,['寒假 30','暑假 33']], ['P3',87,['春節 54','其他節日 33']], ['P4',80,['高一 16','高二 16','高三 48']], ['P5',102,['34 天','29 小類']]
+    ['P2',63,['寒假 30','暑假 33']], ['P3',87,['春節 54','其他節日 33']], ['P4',111,['17 個獨立抽選池','80 個適用日']], ['P5',102,['34 天','29 小類']]
   ]) {
     const source=read(c+'事件.md');
     if(!source.includes(n+' 篇')||!anchors.every(a=>source.includes(a)))throw new Error('Planning authority changed: '+c);

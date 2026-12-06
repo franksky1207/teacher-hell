@@ -3,7 +3,7 @@ const hash=/^[a-f0-9]{64}$/;
 const commit=/^[a-f0-9]{40}$/;
 const key=/^[A-Za-z0-9][A-Za-z0-9:_-]*$/;
 const categories=['P1','P2','P3','P4','P5'];
-const cap=[243,63,87,80,102];
+const cap=[243,63,87,111,102];
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 export function allowSyntheticP(location=globalThis.location) {
   return !!location&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&

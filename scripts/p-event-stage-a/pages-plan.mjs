@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { isDeepStrictEqual } from 'node:util';
 import { sha256 } from './contract.mjs';
 import { CAPS } from './taxonomy.mjs';
-import { inputsFrom, preparePRelease } from './release.mjs';
+import { inputsFrom, preparePRelease, isPStorySourceFile } from './release.mjs';
 import { projectPPage } from '../../web/p-story-avg.js';
 import { P2_ART_COMMIT, P2_ART_PAGES_COMMIT, P2_PREVIEW_BACKGROUNDS, p2AssetPath } from '../../web/p2-story-backgrounds.js';
 import { parseP2Itineraries, checkP2Itinerary } from './p2-itinerary.mjs';
@@ -133,7 +133,7 @@ async function main(){
   const expected=new Set(git(root,['ls-tree','-rz','--name-only',sourceSHA,'--',pRoot]).toString().split('\0'));
   for(const category of categories){
    for(const entry of await readdir(resolve(root,pRoot,category),{withFileTypes:true})){
-    if(!entry.name.endsWith('.json'))continue;
+    if(!entry.isFile()||!isPStorySourceFile(category,entry.name))continue;
     const rel=pRoot+'/'+category+'/'+entry.name;
     for(const p of [rel,pRoot+'/'+category+'/evidence/'+entry.name]){
      need(expected.has(p),'untracked source: '+p);

@@ -76,7 +76,12 @@ export function validatePStory(story,{mode,taxonomy,backgrounds,assets}) {
   }
   if(story.category==='P2')need(p.trigger?.season===group.id,'trigger.season','must match the planning pool');
   if(story.category==='P3'&&group.id==='spring-festival')need(Array.isArray(story.trigger?.festivalDays),'trigger.festivalDays','declare all days compatible with the episode');
-  if(story.category==='P4')need(p.trigger?.grades?.[0]===Number(group.id.at(-1)),'trigger.grades','must match the grade pool');
+  if(story.category==='P4'){
+    need(p.trigger?.grades?.length===1&&p.trigger.grades[0]===Number(group.id.at(-1)),'trigger.grades','must match the grade pool');
+    if(mode==='production')need(topic.storyIds?.includes(story.id),'classification','P4 formal ID must match approved summary pool');
+    if(p.trigger?.slots)need(p.trigger.slots.every(s=>['morning','afternoon','early','p1','p2','p3','p4','lunch','noon','p5','p6','p7','p8'].includes(s)&&
+      (topic.id!=='parents'||['morning','early','p1','p2','p3','p4'].includes(s))),'trigger.slots','P4 daytime only; parent day morning only');
+  }
   if(story.category==='P5'&&p.trigger?.grades)
     need(p.trigger.grades.every(grade=>topic.grades.includes(grade)),'trigger.grades','not qualified for this calendar reference');
   if(['P3','P4','P5'].includes(story.category))need(p.trigger?.poolRef===topic.id,'trigger.poolRef','must match chosen planning/calendar reference');
@@ -96,6 +101,7 @@ export function validatePStory(story,{mode,taxonomy,backgrounds,assets}) {
     const key='pages['+i+']';
     shape(page,key,['text'],['speaker','presentation','background','light','variant','dayOffset','enter','exit','expression','pose']);
     const {expression,pose,variant,...common}=page;
+    if(story.category==='P4')need(page.light===undefined||page.light==='day',key+'.light','P4 daytime only');
     if(variant!==undefined)need(storyBackgrounds.get(page.background)?.variants.includes(variant)&&
       ((variant==='christmas'&&page.background==='school-auditorium'&&story.category==='P5'&&group.id==='christmas')||
        (variant==='winter'&&p2SeasonalVariant(story,page.background,page.light)==='winter')),

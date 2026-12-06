@@ -86,6 +86,55 @@ export async function preparePRelease(inputs,{mode,sourceCommit,backgroundCommit
   return {manifest,files,audits};
 }
 
+// Only the known narration sidecar is excluded; unknown JSON still fails closed.
+export function isPStorySourceFile(category,name) {
+  if(!name.endsWith('.json'))return false;
+  if(['P1','P4'].includes(category)&&name==='零事件旁白.json')return false;
+  need(new RegExp('^'+category+'-\\d{3}\\.json(directory,mode,categories=Object.keys(CAPS)) {
+  if(mode==='synthetic-test'){
+    const raw=JSON.parse(await readFile(directory,'utf8'));
+    need(raw.purpose==='synthetic-test'&&Array.isArray(raw.stories),'P release: synthetic fixture envelope required');
+    return raw.stories.map(story=>({bytes:Buffer.from(JSON.stringify(story)+'\n')}));
+  }
+  const inputs=[];
+  for(const category of categories){
+    const dir=resolve(directory,category);
+    for(const file of (await readdir(dir,{withFileTypes:true})).filter(x=>x.isFile()&&isPStorySourceFile(category,x.name)).map(x=>x.name).sort()){
+      const bytes=await readFile(resolve(dir,file));
+      need(JSON.parse(bytes).id+'.json'===file,'P release: formal filename must match story ID');
+      const evidence=JSON.parse(await readFile(resolve(dir,'evidence',file),'utf8'));
+      inputs.push({bytes,evidence});
+    }
+  }
+  return inputs;
+}
+// Outputs only to a new local directory. Never runs deploy scripts, Git or a network request.
+async function main() {
+  const [mode,source,out,catalog,sourceCommit,backgroundCommit,assetCommit,inventory,...extra]=process.argv.slice(2);
+  need(!extra.length&&inventory,'Usage: release.mjs MODE SOURCE OUTPUT CATALOG SOURCE_SHA BACKGROUND_SHA PAGES_SHA ASSET_PATH_LIST');
+  const dest=resolve(out);
+  const exists=await stat(dest).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e;});
+  need(!exists,'P release: output must be a new directory');
+  const {BACKGROUND_GROUPS, BACKGROUND_ENTRIES}=await import(pathToFileURL(resolve(catalog)));
+  const {projectPPage}=await import('../../web/p-story-avg.js');
+  const assets=new Set((await readFile(inventory,'utf8')).split(/\r?\n/).filter(Boolean));
+  const projectPage=(story,index)=>projectPPage(story,index,{backgroundEntries:BACKGROUND_ENTRIES});
+  const result=await preparePRelease(await inputsFrom(resolve(source),mode),
+    {mode,sourceCommit,backgroundCommit,assetCommit,backgroundGroups:BACKGROUND_GROUPS,assets,projectPage});
+  const parent=dirname(dest); await mkdir(parent,{recursive:true});
+  const stage=await mkdtemp(resolve(parent,'.p-release-'));
+  try {
+    await mkdir(resolve(stage,'story'));
+    for(const [file,bytes] of result.files)await writeFile(resolve(stage,file),bytes,{flag:'wx'});
+    await rename(stage,dest);
+  } finally { await rm(stage,{recursive:true,force:true}); }
+  console.log(JSON.stringify({releaseId:result.manifest.releaseId,mode,count:result.manifest.stories.length,audits:result.audits},null,2));
+}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url)
+  main().catch(e=>{console.error(e.message);process.exitCode=1;});
+).test(name),'P release: unexpected JSON source: '+category+'/'+name);
+  return true;
+}
 export async function inputsFrom(directory,mode,categories=Object.keys(CAPS)) {
   if(mode==='synthetic-test'){
     const raw=JSON.parse(await readFile(directory,'utf8'));

@@ -1,12 +1,15 @@
-# P 背景素材｜32 場所正式技術名冊
+# P 背景素材｜共用背景技術名冊（既有正式 32 場所＋本批 9 個候選版本）
 
-> 十一批討論已確認場所、版本、ID、AVG 代碼與檔名；書店第一階段已另行授權試製並完成重製版美術審核，**不代表第二階段或量產已獲授權**。每場所完整製圖要求請讀 [32 場所製圖規格](./P背景素材-32場所製圖規格.md)。
+> 本名冊將先前的 32 場所與 P2 新增 9 組背景放在同一套八大分類及檔名規則內。**33～41 列為新增候選規格，尚未製圖、驗收、併入 main 或發布**。既有 32 場所與舊版檔名保留；詳細美術要求見 [共用製圖規格](./P背景素材-32場所製圖規格.md)，技術驗收見 [Dot 製作與接入規劃](./P背景素材-Dot製作與接入規劃.md)。
 
 ## 規模與分類
 
-既有 27 場所／41 版本／82 張全數保留。新增 32 場所 × 橫直各一＝64 張；day 14、night 1、shared 17；完成後共 8 類、59 場所、73 版本、146 張。既有五個分類 ID（school、home、outside、fieldtrip、graduation）保留，新增 leisure、travel、overseas。既有 outside-cafe 只規劃修改中文顯示名為「咖啡廳」，原 ID、AVG、檔名及 T/G 引用不動。
+- 原有基礎：27 場所／41 版本／82 張；第一批核准增補：32 個新場所／32 版本／64 張，完成後 **59 場所／73 版本／146 張**。
+- 本批 P2 背景新增 **6 場所**與 **3 個既有場所的冬季版本**，共 **9 版本／18 張**；全部經核准正式整合後合計 **8 大分類、65 場所、82 版本、164 張**。上述為目標總量，不代表候選圖片已存在。
+- 原有八分類 ID 不變：`school`、`home`、`outside`、`fieldtrip`、`graduation`、`leisure`、`travel`、`overseas`；正式圖片皆橫直成對。原 `outside-cafe` 只調預覽中文顯示名稱為「咖啡廳」，ID／舊檔名／T/G 引用不動。
+- 「適用」欄位描述可用範圍，**不是強制創作篇數或抽選池**；P1～P3 可以依日期、地點、情節合理共用；P4／P5 以既有校務、活動背景優先，必要例外再議。P3 不出國，海外背景僅 P2 使用。
 
-## 正式技術名冊
+## 既有 32 場所（已定規格）
 
 | 編號 | 分類 | 場所 | 場所 ID | AVG 代碼 | 版本 | WebP 檔名 | 適用 |
 |---:|---|---|---|---|---|---|---|
@@ -43,15 +46,33 @@
 | 31 | 海外旅遊 | 海外觀光商圈／購物街 | `overseas-shopping-arcade` | `overseas:shopping-arcade` | `shared` | `overseas-shopping-arcade-shared.webp` | P2 |
 | 32 | 海外旅遊 | 海外景點廣場 | `overseas-tourist-square` | `overseas:tourist-square` | `day` | `overseas-tourist-square-day.webp` | P2 |
 
+## 本批新增 9 個版本（6 個新場所＋3 個季節版本）
+
+| 編號 | 分類 | 場所／版本 | 場所 ID | AVG 代碼（建議） | 檔案版本 | WebP 檔名 | 適用 |
+|---:|---|---|---|---|---|---|---|
+| 33 | 休閒與娛樂 | 臺灣親水公園戲水區 | `leisure-water-park` | `leisure:water-park` | `day` | `leisure-water-park-day.webp` | P2；P3 視情節 |
+| 34 | 休閒與娛樂 | 通用溫泉浴場 | `leisure-hot-spring` | `leisure:hot-spring` | `shared` | `leisure-hot-spring-shared.webp` | P2、P3 |
+| 35 | 交通與國內旅遊 | 旅館景觀露台 | `travel-hotel-terrace` | `travel:hotel-terrace` | `day` | `travel-hotel-terrace-day.webp` | P2；P3 視情節 |
+| 36 | 休閒與娛樂 | 山林步道（冬季版本） | `leisure-forest-trail` | `leisure:forest-trail` | `winter` | `leisure-forest-trail-winter.webp` | P1–P3 |
+| 37 | 休閒與娛樂 | 海邊／海岸（冬季版本） | `leisure-coast` | `leisure:coast` | `winter` | `leisure-coast-winter.webp` | P1–P3 |
+| 38 | 休閒與娛樂 | 公園步道（冬季版本） | `leisure-park-path` | `leisure:park-path` | `winter` | `leisure-park-path-winter.webp` | P1–P3 |
+| 39 | 休閒與娛樂 | 熱帶沙灘／海島海灘 | `leisure-tropical-beach` | `leisure:tropical-beach` | `day` | `leisure-tropical-beach-day.webp` | P2；P3 視情節 |
+| 40 | 交通與國內旅遊 | 港口／渡輪碼頭 | `travel-ferry-terminal` | `travel:ferry-terminal` | `day` | `travel-ferry-terminal-day.webp` | P2；P3 視情節 |
+| 41 | 海外旅遊 | 海外特色室內餐廳 | `overseas-indoor-restaurant` | `overseas:indoor-restaurant` | `shared` | `overseas-indoor-restaurant-shared.webp` | P2 |
+
+**季節版本兼容**：36～38 共用原場所 ID 與 AVG 代碼，既有 `-day.webp` 不更名、不重新繪製；新增 `-winter.webp`。只有這三個場所的**預覽選項**將現有 `day` 顯示為「夏季」，`winter` 顯示為「冬季」，其他場所的「白天／夜晚／共用」保持原樣。此為 UI 文案與合法季節選圖需求，尚未程式接線；正式 AVG 應按校曆與故事時段核對，不能把冬季圖誤當夜景。
+
+**露台時間**：35 僅白天版本，P2 的 9 篇露台故事已統一改為早晨／上午／下午，不作傍晚、夜間演出。冬季圖為臺灣冬季景象，不添加不合理雪景。
+
 正式圖檔使用 `web/assets/backgrounds/desktop/{檔名}` 與 `web/assets/backgrounds/mobile/{檔名}`，同名不同資料夾；正式來源只在 main，P 分支不放圖。P3 不出國；海外類及機場只供 P2，P4／P5 優先使用既有活動景。
 
 ## 特別調整
 
-海外露天／景觀餐廳改白天版；日本城市街道改現代通用白天版；室內娛樂空間改藝文展覽空間；車站定為通用鐵路車站大廳；國內觀光街區必須是現代特色商圈而非畢旅傳統老街。書店定為綜合型並指定為第一組試製；首組已另行授權、完成重製，使用者確認新版畫面具可接受的精緻度（技術驗收仍須以美術分支實際紀錄核對）。不預製傍晚、四季、天氣及雙時段版本。
+海外露天／景觀餐廳改白天版；日本城市街道改現代通用白天版；室內娛樂空間改藝文展覽空間；車站定為通用鐵路車站大廳；國內觀光街區必須是現代特色商圈而非畢旅傳統老街。書店定為綜合型並指定為第一組試製；首組已另行授權、完成重製，使用者確認新版畫面具可接受的精緻度（技術驗收仍須以美術分支實際紀錄核對）。既有 32 場所原決議不另外預製傍晚、四季、天氣及雙時段；本批明確核准的三個冬季版本是限定例外，不推廣為每場所自動製作四季圖。
 
-## 使用效益與核准
+## 需求、版本及核准界線
 
-32 個場所設計已確認，但每場所預計及實際故事使用篇數尚未統計；摘要完成後再累計，不填入推測數字。若需改動已確認場所或追加版本，要取得新決議。首組書店 2 張、擴大測試 6 張、剩餘量產 56 張分別受到授權條件限制。
+原 32 場所已完成既定美術製作流程，歷史審核及正式接入狀態以 main 與 art 目前實際檔案為準；本批 9 版本只完成規格決議，P2 的使用細節在 P2 每日行程，P3 使用情形仍待其 87 篇逐篇規劃，不填推測篇數。若需改動已確認場所或追加版本，要取得新決議。原 32 場所的階段授權為歷史製作流程；本批另依使用者指定的「18 張一輪、逐組提交、最後集中審核、再決定修正及接入」處理，不能把本批候選列為已核准或已接入。
 
 ## 書店重製品質參考（2026-12-05）
 

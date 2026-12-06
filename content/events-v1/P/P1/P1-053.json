@@ -1,0 +1,55 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-053",
+  "category": "P1",
+  "classification": {
+    "groupId": "g2",
+    "topicId": "04"
+  },
+  "title": "長椅朝街上",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "這排長椅都朝車道，只有轉角那張斜過半邊。你順著椅背往外看，一位頭髮花白的阿姨從後面走來，停在長椅旁。",
+      "background": "outside-street",
+      "light": "day",
+      "enter": [
+        "woman"
+      ]
+    },
+    {
+      "text": "坐這裡看得到對面那座鐘嗎？樹長密了，我站這邊只看到一半。",
+      "speaker": "woman",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "靠街口那端看得到。我剛才往那邊站一點，連下面一排小窗戶都看得見。",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "阿姨順著你的視線把頭轉了一點，這下總算看見鐘面。她走過長椅，拐進前面的街口，身影被轉角的牆完全遮住。"
+    },
+    {
+      "text": "你接著往前散步。走沒幾步，鐘面又被另一棵樹擋住，只剩窗戶排在樹幹與樹幹之間，像少了一格的月曆。",
+      "exit": [
+        "woman"
+      ]
+    }
+  ],
+  "participants": {
+    "woman": {
+      "ref": "temporary:p1-053-woman",
+      "label": "長椅旁的阿姨",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-senior-female-01"
+      }
+    }
+  }
+}

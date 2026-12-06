@@ -1,0 +1,54 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-214",
+  "category": "P1",
+  "classification": {
+    "groupId": "g7",
+    "topicId": "20"
+  },
+  "title": "今天不用等到開場",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "你本來只是經過影城前廳，看到通往側邊的入口掛著幾張放大的劇照，腳就慢下來。門邊的男工作人員正把一塊立牌扶正。",
+      "background": "leisure-cinema",
+      "enter": [
+        "staff"
+      ]
+    },
+    {
+      "text": "這一區也要等有場次才能進去看嗎？我只是剛好經過。",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "不用，前廳這幾張免費看。沿著這排走一圈就會回到這裡。",
+      "speaker": "staff",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "他抬手指過最靠外的照片，讓出入口。你走進去時，他收起空了的紙箱，走到服務門裡，門一闔就看不到他了。"
+    },
+    {
+      "text": "你沿板子繞了一小圈，有一張差點略過，還轉回去看了幾秒。再出來時是同一面立牌，你這才接著往原本想走的方向去。",
+      "exit": [
+        "staff"
+      ]
+    }
+  ],
+  "participants": {
+    "staff": {
+      "ref": "temporary:p1-214-staff",
+      "label": "影廳外的工作人員",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  }
+}

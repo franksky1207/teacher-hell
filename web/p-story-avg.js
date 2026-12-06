@@ -11,6 +11,17 @@ const silhouettes = new Set(NPC_SILHOUETTE_IDS.map(({id}) => id));
 const wearIds = new Set(STUDENT_ART_OUTFITS.map(([id]) => id));
 const casualIds = new Set(FULL_SHEET_CASUAL_SCENES.map(([id]) => id));
 const remote = new Set(['phone','chat','email']);
+const teacherStates = ['精神', '熱忱', '情緒', '掌控'];
+const signed = n => n>0?'+'+n:String(n);
+function pAvgTeacherDelta(story){
+ if(!['P3','P4','P5'].includes(story.category)||!story.teacherDelta)return '';
+ const values=teacherStates.map(name=>[name,story.teacherDelta[name]]);
+ if(!values.every(([,n])=>Number.isFinite(n)))return '';
+ const rawTotal=values.reduce((sum,[,n])=>sum+n,0);
+ const total=Math.abs(rawTotal-8)<=1e-12?8:rawTotal;
+ return '<span data-p-teacher-delta>｜教師四狀態（僅展示）：'+
+  values.map(([name,n])=>name+' '+signed(n)).join('、')+'；合計 '+signed(total)+'</span>';
+}
 const cueKeys = ['enter','exit','expression','pose'];
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -132,6 +143,6 @@ export function renderPStoryAvg(story,state,options) {
   </nav>
   ${view}
   <p class="ui2-preview-caption" role="status">${esc(story.id)}｜${esc(story.title)}｜${esc(sceneView.label)}
-   ${state.ended?'｜故事已結束。':''} ${esc(scene.warning)} <span data-avg-background-status></span></p>
+   ${state.ended?'｜故事已結束。':''} ${esc(scene.warning)} <span data-avg-background-status></span>${pAvgTeacherDelta(story)}</p>
  </main>`};
 }

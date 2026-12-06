@@ -1,6 +1,11 @@
 /** P presentation only. The existing T/G core and its formal index are unchanged. */
 const PAGE_SIZE = 50;
 const STATES = ['精神', '熱忱', '情緒', '掌控'];
+const signed = n => n>0?'+'+n:String(n);
+export function pReaderDeltaTotal(delta){
+ const total=delta.reduce((sum,[,n])=>sum+n,0);
+ return Math.abs(total-8)<=1e-12?8:total;
+}
 const CHANNELS = {phone:'通話', chat:'訊息', email:'電子郵件', monologue:'獨白'};
 const normalize = value => String(value ?? '').normalize('NFKC').trim().toLocaleLowerCase('zh-Hant');
 
@@ -127,8 +132,9 @@ export async function bootPReader({renderText, mobileClose, currentTGId, initial
   delta.hidden=!content.delta;
   values.replaceChildren();
   for(const [label,n] of content.delta??[]){
-   values.append(make('dt',label),make('dd',n>0?'+'+n:String(n),n>0?'delta-positive':n<0?'delta-negative':'delta-neutral'));
+   values.append(make('dt',label),make('dd',signed(n),n>0?'delta-positive':n<0?'delta-negative':'delta-neutral'));
   }
+  if(content.delta) values.append(make('dt','合計（僅展示）'),make('dd',signed(pReaderDeltaTotal(content.delta))));
   $article.hidden=false;
  }
  function setHash(id){

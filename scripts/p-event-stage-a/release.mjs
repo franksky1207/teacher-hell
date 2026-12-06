@@ -84,14 +84,14 @@ export async function preparePRelease(inputs,{mode,sourceCommit,backgroundCommit
   return {manifest,files,audits};
 }
 
-async function inputsFrom(directory,mode) {
+export async function inputsFrom(directory,mode,categories=Object.keys(CAPS)) {
   if(mode==='synthetic-test'){
     const raw=JSON.parse(await readFile(directory,'utf8'));
     need(raw.purpose==='synthetic-test'&&Array.isArray(raw.stories),'P release: synthetic fixture envelope required');
     return raw.stories.map(story=>({bytes:Buffer.from(JSON.stringify(story)+'\n')}));
   }
   const inputs=[];
-  for(const category of Object.keys(CAPS)){
+  for(const category of categories){
     const dir=resolve(directory,category);
     for(const file of (await readdir(dir,{withFileTypes:true})).filter(x=>x.isFile()&&x.name.endsWith('.json')).map(x=>x.name).sort()){
       const bytes=await readFile(resolve(dir,file));

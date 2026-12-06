@@ -91,3 +91,12 @@ node scripts/p-event-stage-a/review.mjs production "$STORY_JSON" "$MAIN_BACKGROU
 ```sh
 python scripts/p-event-stage-a/browser-smoke.py http://127.0.0.1:8773/teacher-hell "$CHROMIUM"
 ```
+
+## 六、P1～P5 正式雙頁增量發布（另有授權才執行）
+
+舊版 `deploy-preview.sh`／`deploy-story-reader.sh` 會重建整個站點目錄；**不要拿它們發布 P，也不要在有 P 內容時直接跑舊流程覆蓋頁面**。本流程只產出增量，使用已發布 V1 和閱讀器的 T/G 資料與素材，不另複製背景、人物或音樂。
+
+1. 固定乾淨 P 工作樹 HEAD 與最新 gh-pages HEAD。執行 `node scripts/p-event-stage-a/pages-plan.mjs <可讀取 Pages 提交的 Git 倉庫> <P HEAD> <Pages HEAD> <本次已授權類別，如 P1 或 P2,P3> <新輸出目錄>`。以 Pages 實際正式背景名冊、固定素材與既有契約，重驗本次類別及所有保留類別。只讀已發布或本次明確指定的類別；不納入其他草稿／合成資料。完整類別配額從共用分類契約取得。
+2. 產物 `changes/` 加上 `plan.json`，供本機隔離疊加與差異白名單核對：只更新兩頁入口和單一 `stories/p-data/index.json`，增添必要的版本化 P 介面模組與不可變 `story/<ID>.<sha256>.json`。原 T/G 索引、詳細資料、程式依賴路徑及其他 Pages 檔案保留，各次舊的不可變故事均保留供既有頁面快取安全讀取；不公開 A1／A2／B。若既有正式介面基準改版，須先檢查相容性、重做差異與雙頁試演再更新基準，不得跳過檢查。
+3. 先以原 Pages 樹加上增量，驗證兩頁功能、素材、T/G 與完整容量；核對計劃各路徑 SHA256。核對最新 HEAD 未前進、沒有其他部署競爭後，以同一個非強制 fast-forward 提交更新兩頁、索引、模組及話本；不要分批切換公開索引。如果 HEAD 改變，重新釘住來源、建置、測試，不覆蓋競爭提交。
+4. 等 Pages 生效後，實際打開兩個網址，複驗故事、雜湊、桌機及手機、T/G 及獨立背景站。出錯先定向修正；未能安全修復時，用新提交逆轉本次白名單差異，禁止強制重設 Pages 分支。P3～P5 數值只顯示，不觸發結算；正式生涯不接線。

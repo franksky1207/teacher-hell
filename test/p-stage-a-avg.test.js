@@ -124,3 +124,22 @@ test('production P AVG requires the currently published matching formal backgrou
  assert.throws(()=>assertPPreviewAssetVersion(release,null),/無法對應/);
  assert.doesNotThrow(()=>assertPPreviewAssetVersion({...release,mode:'synthetic-test'},null));
 });
+
+test('P3–P5 AVG renders validated fixtures as read-only signed values and totals; no P1/P2 display',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {stories}=JSON.parse(await readFile(new URL('../scripts/p-event-stage-a/fixtures.json',import.meta.url),'utf8'));
+ for(const fixture of stories){
+  const before=structuredClone(fixture), html=renderPStoryAvg(fixture,{page:0,ended:false},{
+   backgroundEntries:fixture.pages.filter(page=>page.background).map(page=>({
+    scene:page.background,sceneLabel:page.background,variant:page.variant??page.light
+   }))
+  }).html;
+  if(['P1','P2'].includes(fixture.category))assert.doesNotMatch(html,/data-p-teacher-delta/);
+  else {
+   assert.match(html,/教師四狀態（僅展示）/);
+   assert.ok(html.includes('合計 '+(fixture.category==='P4'?'0':'+8')));
+   for(const [name,n] of Object.entries(fixture.teacherDelta))assert.ok(html.includes(name+' '+(n>0?'+'+n:n)));
+  }
+  assert.deepEqual(fixture,before);
+ }
+});

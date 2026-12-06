@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {safeDetailPath,validateReaderIndex} from '../story-reader/reader-core.js';
-import {pReaderFilters,pReaderPage,pNeighbors,projectPReader} from '../story-reader/p-reader.js';
+import {pReaderFilters,pReaderPage,pNeighbors,projectPReader,pReaderDeltaTotal} from '../story-reader/p-reader.js';
 
 const row=(id,category,groupId,topicId,title)=>({id,category,groupId,topicId,title});
 const rows=[
@@ -60,5 +60,19 @@ test('a P story cannot enter through the legacy T/G reader route',()=>{
   const detail='stories/'+id+'.json';
   assert.throws(()=>safeDetailPath(detail),/非法故事資料路徑/);
   assert.throws(()=>validateReaderIndex({schemaVersion:1,count:1,stories:[{storyId:id,detail}]}),/索引ID/);
+ }
+});
+
+test('P reader projects signed, neutral and positive values and the correct totals from fixtures',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {stories}=JSON.parse(await readFile(new URL('../scripts/p-event-stage-a/fixtures.json',import.meta.url),'utf8'));
+ for(const fixture of stories){
+  const before=structuredClone(fixture), projected=projectPReader(fixture);
+  if(['P1','P2'].includes(fixture.category))assert.equal(projected.delta,null);
+  else {
+   assert.deepEqual(projected.delta,Object.entries(fixture.teacherDelta));
+   assert.equal(pReaderDeltaTotal(projected.delta),fixture.category==='P4'?0:8);
+  }
+  assert.deepEqual(fixture,before);
  }
 });

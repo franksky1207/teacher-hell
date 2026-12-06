@@ -133,7 +133,9 @@ async function main(){
   const expected=new Set(git(root,['ls-tree','-rz','--name-only',sourceSHA,'--',pRoot]).toString().split('\0'));
   for(const category of categories){
    for(const entry of await readdir(resolve(root,pRoot,category),{withFileTypes:true})){
-    if(!entry.isFile()||!isPStorySourceFile(category,entry.name))continue;
+    if(!entry.name.endsWith('.json'))continue;
+    need(entry.isFile(),'JSON source must be a regular file: '+category+'/'+entry.name);
+    if(!isPStorySourceFile(category,entry.name))continue;
     const rel=pRoot+'/'+category+'/'+entry.name;
     for(const p of [rel,pRoot+'/'+category+'/evidence/'+entry.name]){
      need(expected.has(p),'untracked source: '+p);

@@ -79,8 +79,14 @@ export function validatePStory(story,{mode,taxonomy,backgrounds,assets}) {
   if(story.category==='P4'){
     need(p.trigger?.grades?.length===1&&p.trigger.grades[0]===Number(group.id.at(-1)),'trigger.grades','must match the grade pool');
     if(mode==='production')need(topic.storyIds?.includes(story.id),'classification','P4 formal ID must match approved summary pool');
-    if(p.trigger?.slots)need(p.trigger.slots.every(s=>['morning','afternoon','early','p1','p2','p3','p4','lunch','noon','p5','p6','p7','p8'].includes(s)&&
-      (topic.id!=='parents'||['morning','early','p1','p2','p3','p4'].includes(s))),'trigger.slots','P4 daytime only; parent day morning only');
+    if(topic.id==='parents'){
+      // The official school calendar assigns the whole parent activity only to the morning slot.
+      need(Array.isArray(p.trigger?.slots)&&p.trigger.slots.length===1&&p.trigger.slots[0]==='morning',
+        'trigger.slots','parent day morning only; explicitly use ["morning"]');
+    } else if(p.trigger?.slots!==undefined) {
+      need(Array.isArray(p.trigger.slots)&&p.trigger.slots.every(s=>['morning','afternoon','early','p1','p2','p3','p4','lunch','noon','p5','p6','p7','p8'].includes(s)),
+        'trigger.slots','P4 daytime only');
+    }
   }
   if(story.category==='P5'&&p.trigger?.grades)
     need(p.trigger.grades.every(grade=>topic.grades.includes(grade)),'trigger.grades','not qualified for this calendar reference');

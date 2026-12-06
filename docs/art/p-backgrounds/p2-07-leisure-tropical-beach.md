@@ -2,19 +2,19 @@
 
 狀態：已上傳驗證／待使用者審核；未接入、未部署。
 
-- 細節密度：有明顯分群的遊客、陽傘、躺椅及水花；近景無可辨識固定人物。
-- 空間層次：從淺灘及乾沙的中景分群延伸到遠方沙岸，人像尺度隨景深變小。
-- 光影氣氛：保留原夏日日照、清澈海水和樹蔭，畫面仍清爽。
-- 材質差異：乾濕沙、半透明水面、陽傘與木棚可辨。
-- 場所辨識度：明確是人潮多的海外度假海灘，未加入辨識特定國籍的建築。
-- AVG 構圖：單／雙立繪與底框測試後主要人潮多留在兩側與中景，前景供角色使用。
-- 橫直一致性：同一弧形沙岸、棕櫚、木棚及遠島，兩向維持相近人潮密度但沿用原來各自視角。
+- 細節密度：摺疊躺椅、陽傘、毛巾、腳印與遊客活動可各自辨識。
+- 空間層次：左側成列休憩區、中央沙岸與右側水域沿弧形海灣延伸到遠方。
+- 光影氣氛：晴天水面與沙地反差清楚，遮陽區及投影方向一致。
+- 材質差異：帆布、金屬椅腳、乾濕沙與海面區分明顯。
+- 場所辨識度：以芭東海灘實景重設熱門度假海岸，取消原版木棚與大長椅。
+- AVG 構圖：模擬單人、雙人與底框後仍見人潮、陽傘和海灣；同距離的椅面低於膝、椅長約成人躺下需求。
+- 橫直一致性：橫直兩版均維持左陽傘、右海、遠方綠色山岬；直式重取沙灘視角，非裁切。
 
 | 方向 | 實圖 | 規格 | bytes | SHA256（固定提交回讀一致） | 生成／重畫 |
 |---|---|---|---:|---|---:|
-| desktop | [leisure-tropical-beach-day.webp](https://github.com/franksky1207/teacher-hell/blob/36d1b9902793dcfcb913f63d01a0ed180d2344c2/web/assets/backgrounds/desktop/leisure-tropical-beach-day.webp) | 1920×1080 RGB WebP | 675424 | `27f905d656305af58746fd0165c93d8ad68b270e591ead8212544e89fe4eade0` | 2／1 |
-| mobile | [leisure-tropical-beach-day.webp](https://github.com/franksky1207/teacher-hell/blob/36d1b9902793dcfcb913f63d01a0ed180d2344c2/web/assets/backgrounds/mobile/leisure-tropical-beach-day.webp) | 1080×1920 RGB WebP | 665080 | `6a6c5afb89229d122c68828a3e631991076bdb496d505452825c4b6b1c21cc22` | 2／1 |
+| desktop | [leisure-tropical-beach-day.webp](https://github.com/franksky1207/teacher-hell/blob/493d99c41d8e5ad00b0a032ffd0eeccdcae6541f/web/assets/backgrounds/desktop/leisure-tropical-beach-day.webp) | 1920×1080 RGB WebP | 863726 | `440c45a9cad1c140fb03492c54df913ffdeab4647aa4c69ad7d2c0843b39086b` | 3／2 |
+| mobile | [leisure-tropical-beach-day.webp](https://github.com/franksky1207/teacher-hell/blob/493d99c41d8e5ad00b0a032ffd0eeccdcae6541f/web/assets/backgrounds/mobile/leisure-tropical-beach-day.webp) | 1080×1920 RGB WebP | 768170 | `1b8ccf90defb35514d4163d07e2b33b5a76cf99a14a17b5640ddfc41a2f74375` | 3／2 |
 
-原圖提交：`36d1b9902793dcfcb913f63d01a0ed180d2344c2`。第 7 組初版（`c674974cff5b208c65b15426bab9fec2ba3ef247`）海灘格局保留，本版依[芭東海灘實景](https://www.thephuketnews.com/step-by-step-phuket-is-it-time-to-think-about-a-plan-b-91699.php)加入大量不具名的小比例遊客、陽傘及躺椅。其他組、故事與部署沒有更動。
+原圖提交：`493d99c41d8e5ad00b0a032ffd0eeccdcae6541f`。第 7 組前版（`36d1b9902793dcfcb913f63d01a0ed180d2344c2`）因椅子與人物尺度不合而退回。本版參照[芭東海灘實景](https://www.thephuketnews.com/step-by-step-phuket-is-it-time-to-think-about-a-plan-b-91699.php)完全重構；未使用舊圖。其他組、故事及部署無更動。
 
-限制：只改第 7 組候選圖，待使用者確認，不開始第 9 組、不部署。
+限制：只重製第 7 組，等待使用者檢視。第 9 組未開始，未部署。

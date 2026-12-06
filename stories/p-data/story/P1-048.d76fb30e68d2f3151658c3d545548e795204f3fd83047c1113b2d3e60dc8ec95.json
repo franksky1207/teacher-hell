@@ -1,0 +1,55 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-048",
+  "category": "P1",
+  "classification": {
+    "groupId": "g2",
+    "topicId": "04"
+  },
+  "title": "先走雙號這一側",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "你站在騎樓柱邊，才確認這一側從四十二跳到五十，對街仍是單號。斑馬線那頭走來一位男子，在你旁邊停下，把手機螢幕轉過來。",
+      "background": "outside-street",
+      "light": "day",
+      "enter": [
+        "pedestrian"
+      ]
+    },
+    {
+      "text": "不好意思，四十六號是在這一側嗎？我只看到四十二，再來就五十了。",
+      "speaker": "pedestrian",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "對，雙號在這邊。你往前走到那條巷子，進去看牆上。剛在外面有瞄到一塊門牌，可能就在那裡。",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "男子低頭看了眼手機，朝你說的巷口走去。走到那裡，他回頭點個頭，收起手機，拐進巷子。"
+    },
+    {
+      "text": "騎樓那頭已經看不見他了。你沒跟進去，照原本的方向沿雙號這側走。繞過一根柱子，下個門牌是五十二。",
+      "exit": [
+        "pedestrian"
+      ]
+    }
+  ],
+  "participants": {
+    "pedestrian": {
+      "ref": "temporary:p1-048-pedestrian",
+      "label": "問路男子",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    }
+  }
+}

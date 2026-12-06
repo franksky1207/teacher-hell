@@ -1,0 +1,67 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-127",
+  "category": "P1",
+  "classification": {
+    "groupId": "g4",
+    "topicId": "11"
+  },
+  "title": "遲到的那個也聽見了",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "餐廳的桌上擺了三副餐具，先到的朋友已坐在裡側。她拿兩雙還包在紙套裡的筷子比作兩扇門，一雙壓在桌上，另一雙還握在手裡。",
+      "background": "outside-restaurant",
+      "enter": [
+        "early"
+      ]
+    },
+    {
+      "text": "我剛才推這扇，紙上寫請走對面。我就繞過去，結果對面門上寫……",
+      "speaker": "early",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "另一位朋友剛走到桌旁，把外套搭在空椅背上。她見他還沒坐，也沒從頭重講，只把手上那雙筷子擺到第一雙對面。",
+      "enter": [
+        "late"
+      ]
+    },
+    {
+      "text": "結果寫「請走對面」。",
+      "speaker": "early",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "喔，難怪。我剛才在門口來回兩趟，差點以為你們訂的是對街那間。",
+      "speaker": "late",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "她把兩雙筷子都推到他面前。他還站著，就用兩根指頭在筷子中間演了一遍，走到一頭又折回另一頭。椅子還沒拉開，三個人就先笑了。"
+    }
+  ],
+  "participants": {
+    "early": {
+      "ref": "temporary:p1-127-early",
+      "label": "先到的朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-02"
+      }
+    },
+    "late": {
+      "ref": "temporary:p1-127-late",
+      "label": "剛到的朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  }
+}

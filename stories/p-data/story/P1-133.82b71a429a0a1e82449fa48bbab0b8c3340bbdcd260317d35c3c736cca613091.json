@@ -1,0 +1,71 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-133",
+  "category": "P1",
+  "classification": {
+    "groupId": "g4",
+    "topicId": "11"
+  },
+  "title": "空下來的那一張椅子",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "咖啡店最裡頭那桌有三把椅子，先到的朋友挑了靠牆那張。他才跟你提起路上那塊牌子，手就伸出去把外側的空椅拉開了一點。",
+      "background": "outside-cafe",
+      "enter": [
+        "departing"
+      ]
+    },
+    {
+      "text": "另一位朋友這時走到桌邊。她把外側那張椅子轉正，坐到你旁邊。靠牆那位把桌上第三杯水遞給她。",
+      "enter": [
+        "staying"
+      ]
+    },
+    {
+      "text": "我剛講到那塊牌喔，上面寫往前走，結果那個箭頭……啊不行，我真的要走了。",
+      "speaker": "departing",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "他看了一眼時間，杯底還剩一口也沒喝，把外套勾在手上就起身。過了玻璃門，他朝街角走去，轉彎後就看不到了。"
+    },
+    {
+      "text": "等門外已經看不到他了，她才把外側的椅子推回桌下，換到靠牆那張。你還朝著門口，直到她把杯子挪過來，才轉回桌邊。",
+      "exit": [
+        "departing"
+      ]
+    },
+    {
+      "text": "箭頭朝下啦！我也走過那裡，還真的低頭找了半天。",
+      "speaker": "staying",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "你聽到「朝下」也下意識低頭。這一低頭只看見剛被她推回桌底的椅腳。杯子都抬到嘴邊了，你還是先放下來笑。"
+    }
+  ],
+  "participants": {
+    "departing": {
+      "ref": "temporary:p1-133-departing",
+      "label": "先走的朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    },
+    "staying": {
+      "ref": "temporary:p1-133-staying",
+      "label": "留下的朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-01"
+      }
+    }
+  }
+}

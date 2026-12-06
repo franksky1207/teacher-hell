@@ -1,0 +1,48 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-228",
+  "category": "P1",
+  "classification": {
+    "groupId": "g8",
+    "topicId": "22"
+  },
+  "title": "最晚那分鐘也算",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "你走到公園步道入口時，告示板上一張手寫紙正被風吹起一角。旁邊一位頭髮花白的女士停住，從袋裡摸出一小卷紙膠帶。",
+      "background": "leisure-park-path",
+      "light": "day",
+      "enter": [
+        "elder"
+      ]
+    },
+    {
+      "text": "她先按住紙角，讓膠帶從指尖貼到板上，再沿著邊一寸一寸抹平。原先被捲進去的那行字露了出來：「離園請從右側小門」。"
+    },
+    {
+      "text": "紙下面寫著從幾點開始，看看時間，也只差一兩分鐘了。她用指背把膠帶尾端再壓一下，收起那卷膠帶，提著袋子沿步道拐過彎，就看不見了。"
+    },
+    {
+      "text": "你走了兩步又回頭。紙沒再翹起來，右側小門那幾個字站在這裡就看得到。好，等一下繞回來，別再往大門那頭走。",
+      "exit": [
+        "elder"
+      ]
+    }
+  ],
+  "participants": {
+    "elder": {
+      "ref": "temporary:p1-228-elder",
+      "label": "整理告示的女士",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-senior-female-01"
+      }
+    }
+  }
+}

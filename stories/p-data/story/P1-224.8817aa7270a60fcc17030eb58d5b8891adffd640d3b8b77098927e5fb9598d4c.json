@@ -1,0 +1,47 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-224",
+  "category": "P1",
+  "classification": {
+    "groupId": "g8",
+    "topicId": "22"
+  },
+  "title": "有背光那一面留給你",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "你坐在咖啡店的壁燈下讀一張折成四格的紙。字一到折痕就被亮光吃掉，你把紙往前移一點，那一欄反而全白了。",
+      "background": "outside-cafe"
+    },
+    {
+      "text": "旁邊的男店員正把空杯收到托盤裡。他見你又把紙轉了半圈，另一隻手順勢碰了碰燈罩，把光從桌面轉向牆。",
+      "enter": [
+        "clerk"
+      ]
+    },
+    {
+      "text": "他沒說話，把杯墊疊到托盤一角，再端著杯子往櫃檯走。光落到了牆上，你不用再把紙拿起來，攤在原處就把摺痕那一欄讀到了句點。"
+    },
+    {
+      "text": "你把紙轉正。桌旁已經空了，燈罩還朝著牆。要把紙摺回去前，你把那一欄又讀了一遍。",
+      "exit": [
+        "clerk"
+      ]
+    }
+  ],
+  "participants": {
+    "clerk": {
+      "ref": "temporary:p1-224-clerk",
+      "label": "調燈的店員",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    }
+  }
+}

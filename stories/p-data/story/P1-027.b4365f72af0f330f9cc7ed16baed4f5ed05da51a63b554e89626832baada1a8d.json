@@ -1,0 +1,55 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-027",
+  "category": "P1",
+  "classification": {
+    "groupId": "g1",
+    "topicId": "02"
+  },
+  "title": "市場的第一瓣橘子",
+  "trigger": {
+    "slots": [
+      "morning"
+    ]
+  },
+  "pages": [
+    {
+      "text": "水果攤上兩籃橘子顏色差不多，你看了半天也分不出來。",
+      "background": "outside-traditional-market",
+      "light": "day"
+    },
+    {
+      "text": "哪一籃比較不酸？我今天就要吃。",
+      "speaker": "teacher",
+      "presentation": "dialogue",
+      "enter": [
+        "vendor"
+      ]
+    },
+    {
+      "text": "那你試試這籃，旁邊的還酸一點。",
+      "speaker": "vendor",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "他從靠你那籃拿了一顆橘子，用小刀切開，遞來一小瓣。你把果肉從皮上咬下來，舌尖先碰到一點酸，嚼兩口才甜。就這籃吧。你單手挑了三顆，讓他幫你秤。"
+    },
+    {
+      "text": "付完錢換手提袋子，你才發現自己還捏著那片橘子皮。皮都被你折出一道痕了。抬手找地方丟，才聞到一股橘子香，原來手上也沾了。",
+      "exit": [
+        "vendor"
+      ]
+    }
+  ],
+  "participants": {
+    "vendor": {
+      "ref": "temporary:p1-027-vendor",
+      "label": "男攤主",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    }
+  }
+}

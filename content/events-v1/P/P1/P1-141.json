@@ -1,0 +1,54 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-141",
+  "category": "P1",
+  "classification": {
+    "groupId": "g4",
+    "topicId": "12"
+  },
+  "title": "以前那句你念反了",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "你在書店翻到一頁，順口把「風往窗裡走」念成「窗往風裡走」。旁邊正在看書的她轉過來，你這才認出是很久沒聯絡的那位朋友。",
+      "background": "leisure-bookstore",
+      "enter": [
+        "friend"
+      ]
+    },
+    {
+      "text": "你以前也是這樣念。後來還硬說窗戶有腳。",
+      "speaker": "friend",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "我居然一直都記反。欸，好久不見。你剛才是不是等我念完才敢叫我？",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "她點了一下頭，笑著把手上的書闔起來。你們沒往下盤點這幾年；她指了指另一排書架，走過去，轉進書架後面就看不到了。"
+    },
+    {
+      "text": "你把手上的書翻回剛才那一頁，這回照著印的字慢慢念。念到一半又停下來，覺得有腳的窗戶好像也沒什麼不對。",
+      "exit": [
+        "friend"
+      ]
+    }
+  ],
+  "participants": {
+    "friend": {
+      "ref": "temporary:p1-141-friend",
+      "label": "書店裡的朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-03"
+      }
+    }
+  }
+}

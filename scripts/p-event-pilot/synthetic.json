@@ -1,0 +1,43 @@
+{
+  "kind": "teacher-hell-p-events",
+  "version": 1,
+  "purpose": "synthetic-test",
+  "stories": [
+    {
+      "id": "test:p1:short", "category": "P1", "title": "【測試】單頁",
+      "pages": [{"text": "測試旁白 01。", "background": "home-living-room"}]
+    },
+    {
+      "id": "test:p2:sequence", "category": "P2", "title": "【測試】同週段多日、多場景",
+      "trigger": {"season": "summer", "slots": ["vacation-day"]},
+      "participants": {"first": "synthetic:first", "second": "synthetic:second", "third": "synthetic:third"},
+      "pages": [
+        {"text": "測試旁白 02-1。", "background": "outside-street", "light": "day"},
+        {"text": "測試對白 02-2。", "enter": ["first", "second"], "speaker": "first"},
+        {"text": "測試對白 02-3。", "speaker": "second"},
+        {"text": "測試旁白 02-4。", "exit": ["first", "second"], "background": "home-living-room", "light": "night", "dayOffset": 1},
+        {"text": "測試訊息 02-5。", "speaker": "third", "presentation": "chat"},
+        {"text": "測試對白 02-6。", "enter": ["third"], "speaker": "third", "dayOffset": 3},
+        {"text": "測試旁白 02-7。", "exit": ["third"]}
+      ]
+    },
+    {
+      "id": "test:p3:festival", "category": "P3", "title": "【測試】節日本日",
+      "trigger": {"poolRef": "test-festival", "slots": ["festival-day"]},
+      "teacherDelta": {"精神": 4, "熱忱": 2, "情緒": 1, "掌控": 1},
+      "pages": [{"text": "測試旁白 03。", "background": "home-living-room"}]
+    },
+    {
+      "id": "test:p4:exam", "category": "P4", "title": "【測試】指定年級與情境",
+      "trigger": {"poolRef": "test-exam", "grades": [2]},
+      "teacherDelta": {"精神": 2, "熱忱": -1, "情緒": -1, "掌控": 0},
+      "pages": [{"text": "測試旁白 04。", "background": "school-classroom"}]
+    },
+    {
+      "id": "test:p5:activity", "category": "P5", "title": "【測試】活動情境",
+      "trigger": {"poolRef": "test-activity"},
+      "teacherDelta": {"精神": 2, "熱忱": 2, "情緒": 2, "掌控": 2},
+      "pages": [{"text": "測試旁白 05。", "background": "school-auditorium"}]
+    }
+  ]
+}

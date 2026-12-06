@@ -90,7 +90,10 @@ export async function preparePRelease(inputs,{mode,sourceCommit,backgroundCommit
 export function isPStorySourceFile(category,name) {
   if(!name.endsWith('.json'))return false;
   if(['P1','P4'].includes(category)&&name==='零事件旁白.json')return false;
-  need(new RegExp('^'+category+'-\\d{3}\\.json(directory,mode,categories=Object.keys(CAPS)) {
+  need(new RegExp('^'+category+'-\\d{3}\\.json$').test(name),'P release: unexpected JSON source: '+category+'/'+name);
+  return true;
+}
+export async function inputsFrom(directory,mode,categories=Object.keys(CAPS)) {
   if(mode==='synthetic-test'){
     const raw=JSON.parse(await readFile(directory,'utf8'));
     need(raw.purpose==='synthetic-test'&&Array.isArray(raw.stories),'P release: synthetic fixture envelope required');

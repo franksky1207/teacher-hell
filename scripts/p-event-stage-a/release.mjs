@@ -5,6 +5,7 @@ import { catalogFromGroups } from '../p-event-pilot/contract.mjs';
 import { CAPS, planTaxonomy, classificationIn } from './taxonomy.mjs';
 import { sha256, validatePStory } from './contract.mjs';
 import { validatePStoryEvidence } from './evidence.mjs';
+import { p2AssetPath } from '../../web/p2-story-backgrounds.js';
 import { storyFile, validatePIndex } from '../../web/p-story-library.js';
 
 const gitHex=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
@@ -29,7 +30,8 @@ export function auditPStory(story,bytes,{mode,taxonomy,backgrounds,assets,projec
         const {background,variant}=screen.scene;
         need(!!variant,story.id+' page '+(i+1)+': unresolved background light/variant');
         if(assets)for(const orientation of ['desktop','mobile'])
-          need(assets.has('web/assets/backgrounds/'+orientation+'/'+background+'-'+variant+'.webp'),
+          need(assets.has(screen.scene.entry?.p2Proof?p2AssetPath(screen.scene.entry,orientation):
+            'web/assets/backgrounds/'+orientation+'/'+background+'-'+variant+'.webp'),
             story.id+': missing published background file');
       }
     }

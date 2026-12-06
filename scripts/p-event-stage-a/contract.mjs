@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { validatePilotBundle, assertFitsP2Window } from '../p-event-pilot/contract.mjs';
 import { CAPS, classificationIn } from './taxonomy.mjs';
+import { validateP2StoryWindow } from './p2-calendar.mjs';
+import { p2Catalog, p2SeasonalVariant } from '../../web/p2-story-backgrounds.js';
 import { STUDENT_ART_IDS, STUDENT_ART_OUTFITS, FULL_SHEET_CASUAL_SCENES } from '../../web/full-sheet-preview.js';
 import { NPC_SILHOUETTE_IDS } from '../../web/npc-silhouette-preview.js';
 import { STORY_EXPRESSIONS, STORY_ADULT_POSES } from '../../src/runtime/story-performance.js';
@@ -56,6 +58,7 @@ export function validatePStory(story,{mode,taxonomy,backgrounds,assets}) {
   need(story.kind==='teacher-hell-p-story'&&story.version===1,'story','unsupported P format/version');
   need(validPId(story.id,story.category,mode),'story.id','ID outside its formal/test-only namespace or category range');
   shape(story.classification,'classification',['groupId','topicId']);
+  const storyBackgrounds=p2Catalog(backgrounds,story);
   const {group,topic}=classificationIn(taxonomy,story.category,story.classification);
   const p={id:'test:'+story.category.toLowerCase()+':validation',category:story.category,title:story.title};
   if(own(story,'trigger')) {
@@ -93,8 +96,9 @@ export function validatePStory(story,{mode,taxonomy,backgrounds,assets}) {
     const key='pages['+i+']';
     shape(page,key,['text'],['speaker','presentation','background','light','variant','dayOffset','enter','exit','expression','pose']);
     const {expression,pose,variant,...common}=page;
-    if(variant!==undefined)need(variant==='christmas'&&page.background==='school-auditorium'&&
-      story.category==='P5'&&group.id==='christmas'&&backgrounds.get(page.background)?.variants.includes(variant),
+    if(variant!==undefined)need(storyBackgrounds.get(page.background)?.variants.includes(variant)&&
+      ((variant==='christmas'&&page.background==='school-auditorium'&&story.category==='P5'&&group.id==='christmas')||
+       (variant==='winter'&&p2SeasonalVariant(story,page.background,page.light)==='winter')),
     key+'.variant','unavailable dedicated scene variant');
     // Phase-one validator still checks entrance order and on-screen count.
     if(Array.isArray(page.exit))for(const r of page.exit)cast.delete(r);
@@ -116,11 +120,12 @@ export function validatePStory(story,{mode,taxonomy,backgrounds,assets}) {
     return common;
   });
   validatePilotBundle({kind:'teacher-hell-p-events',version:1,purpose:'synthetic-test',stories:[p]},
-    {backgrounds,people,slots:sceneSlots});
+    {backgrounds:storyBackgrounds,people,slots:sceneSlots});
   if(story.category==='P2'){
     if(story.pages.some(page=>own(page,'dayOffset')))
       need(Array.isArray(story.trigger?.segmentDays),'trigger.segmentDays','cross-day stories need a declared minimum window');
     for(const n of story.trigger?.segmentDays??[])assertFitsP2Window(p,n);
+    if(mode==='production')validateP2StoryWindow(story);
   }
   return story;
 }

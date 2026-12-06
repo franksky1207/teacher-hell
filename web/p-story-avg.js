@@ -1,5 +1,6 @@
 /** P AVG adapter: reuse V1 cast replay and presentation without opening a world. */
 import {BACKGROUND_ENTRIES} from './background-scenes.js';
+import {p2Entries,p2SeasonalVariant} from './p2-story-backgrounds.js';
 import {STUDENT_ART_IDS, STUDENT_ART_OUTFITS, FULL_SHEET_CASUAL_SCENES} from './full-sheet-preview.js';
 import {NPC_SILHOUETTE_IDS} from './npc-silhouette-preview.js';
 import {adultPoseForExpression} from './story-art-context.js';
@@ -63,10 +64,11 @@ export function pSceneAt(story, index, {backgroundEntries=BACKGROUND_ENTRIES, sl
    authoredLight=null;
    authoredVariant=null;
   }
-  if (page.light!==undefined) authoredLight=page.light;
+  if (page.light!==undefined) { authoredLight=page.light; if(authoredVariant==='winter'&&authoredLight!=='day')authoredVariant=null; }
   if (page.variant!==undefined) {
-   if (page.variant!=='christmas'||page.background!=='school-auditorium'||story.category!=='P5'||story.classification?.groupId!=='christmas')
-    throw new RangeError('聖誕專用背景只能用於 P5 聖誕活動禮堂');
+   const christmas = page.variant==='christmas'&&page.background==='school-auditorium'&&story.category==='P5'&&story.classification?.groupId==='christmas';
+   const winter = page.background&&page.variant==='winter'&&p2SeasonalVariant(story,page.background,authoredLight)==='winter';
+   if(!christmas&&!winter)throw new RangeError(page.variant==='christmas'?'聖誕專用背景只能用於 P5 聖誕活動禮堂':'冬季專用背景只能用於 P2 冬季的三處白晝季節場景');
    authoredVariant=page.variant;
   }
  }
@@ -75,12 +77,13 @@ export function pSceneAt(story, index, {backgroundEntries=BACKGROUND_ENTRIES, sl
  if (slotId!==undefined && slots?.length && !slots.includes(slotId)) throw new RangeError('試演時段不在故事資格中');
  const light=authoredLight??(dayOffset===0?slotLight(selectedSlot):null);
  if (background===null) return {dayOffset, background,light,variant:null,entry:null,label:'未指定場所',warning:''};
- const versions=backgroundEntries.filter(entry=>entry.scene===background);
+ const versions=p2Entries(backgroundEntries,story).filter(entry=>entry.scene===background);
  if (!versions.length) throw new RangeError('未知正式背景場所：'+background);
- const entry=authoredVariant?versions.find(entry=>entry.variant===authoredVariant)??null:
+ const variant=authoredVariant??p2SeasonalVariant(story,background,light);
+ const entry=variant?versions.find(entry=>entry.variant===variant)??null:
   versions.find(entry=>entry.variant===light)??versions.find(entry=>entry.variant==='shared')??null;
  return {dayOffset, background,light,variant:entry?.variant??null,entry,label:versions[0].sceneLabel,
-  warning:entry?'':authoredVariant?'此場所沒有聖誕專用素材，以中性底色顯示。':light?'此場所沒有對應的 '+light+' 正式素材，保留場所並以中性底色顯示。':'未指定或無法判定時段，保留場所並以中性底色顯示。'};
+  warning:entry?'':variant?'此場所沒有指定版本的素材，以中性底色顯示。':light?'此場所沒有對應的 '+light+' 正式素材，保留場所並以中性底色顯示。':'未指定或無法判定時段，保留場所並以中性底色顯示。'};
 }
 
 const labelFor = (participants,role) => role==='teacher'?'老師':role===null?'旁白':participants[role]?.label??role;

@@ -3,10 +3,10 @@
   "version": 1,
   "mode": "production",
   "storyId": "P2-061",
-  "storySha256": "6d309008512ac51606d75ff9cccfcaa729af46dba5182bf9c65b25a70857b4f3",
+  "storySha256": "37e0b8c96d7179f66aee7049c1223613acb632a1a74a08e6fcb376b2df0333ae",
   "reviews": [
     {
-      "reviewerId": "dot:/root/p2a1:p2-b08c",
+      "reviewerId": "dot:pfull4-independent-person-1:p2-08",
       "method": "independent-prose-read",
       "identities": {
         "friend_a": {
@@ -15,7 +15,7 @@
             "kind": "silhouette",
             "id": "adult-female-01"
           },
-          "reason": "第一日餐廳的成年熟人，不同於後來兩位及屋主；關係性別未界定，通用成年人剪影。"
+          "reason": "首日在餐廳坐對面、一起吃飯並先出門的熟人甲。"
         },
         "friend_b": {
           "ref": "temporary:p2-061-acquaintance-b",
@@ -23,7 +23,7 @@
             "kind": "silhouette",
             "id": "adult-male-01"
           },
-          "reason": "第三日咖啡廳的另一位成年熟人，到桌邊分餅乾；通用成年人剪影，不固定親等。"
+          "reason": "第三日在咖啡廳分餅乾、聊坐過站並先離場的熟人乙。"
         },
         "friend_c": {
           "ref": "temporary:p2-061-acquaintance-c",
@@ -31,7 +31,7 @@
             "kind": "silhouette",
             "id": "adult-female-02"
           },
-          "reason": "第四日商場碰到的成年熟人，只帶來路線圖和短暫聊天，通用成年人剪影。"
+          "reason": "第四日在商場手扶梯前交路線圖、說明後下梯的熟人丙。"
         },
         "host": {
           "ref": "temporary:p2-061-host",
@@ -39,7 +39,7 @@
             "kind": "silhouette",
             "id": "adult-male-02"
           },
-          "reason": "第六日家中接待玩家的成年親友，性別和親等未述，通用成年人剪影，不沿用前三熟人。"
+          "reason": "第六天在自己家客廳給靠枕、聊天並送主角到門邊的親友。"
         }
       },
       "pages": [
@@ -49,6 +49,8 @@
           "background": "outside-restaurant",
           "light": "day",
           "dayOffset": 0,
+          "reason": "中午熟人甲進餐廳，在主角對面坐下翻菜單；尚未說話，無其他桌者。",
+          "assessment": "confirmed",
           "present": [
             "friend_a"
           ],
@@ -61,9 +63,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人甲推門實際坐於對面並翻菜單，手上有動作未有直接台詞。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 2,
@@ -71,6 +71,8 @@
           "background": "outside-restaurant",
           "light": "day",
           "dayOffset": 0,
+          "reason": "熟人甲當面建議先點兩碗，實際有他的台詞。",
+          "assessment": "confirmed",
           "present": [
             "friend_a"
           ],
@@ -79,9 +81,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "甲當面建議先點兩碗，仍坐餐桌對面。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 3,
@@ -89,6 +89,8 @@
           "background": "outside-restaurant",
           "light": "day",
           "dayOffset": 0,
+          "reason": "甲與主角同桌吃飯，旁白概述共同聊天，未提供本頁可獨立分派給甲的直接台詞；在場但本頁不立台詞。",
+          "assessment": "confirmed",
           "present": [
             "friend_a"
           ],
@@ -99,9 +101,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "甲盯著飯碗、伸筷與主角聊天，對話用旁白轉述，角色需在。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 4,
@@ -109,6 +109,8 @@
           "background": "outside-restaurant",
           "light": "day",
           "dayOffset": 0,
+          "reason": "甲收手機和包、比拇指後出門，本頁保留末動作；「說還得去領東西」是旁白概述，沒有可獨立分派給甲的直接台詞。",
+          "assessment": "confirmed",
           "present": [
             "friend_a"
           ],
@@ -119,9 +121,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "看時間、說要領東西及比拇指都是甲在場到走出門前的行為。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 5,
@@ -129,6 +129,8 @@
           "background": "outside-restaurant",
           "light": "day",
           "dayOffset": 0,
+          "reason": "門闔後焦點只剩主角把飯吃完，甲已退；門聲非另一個進門的人。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [
@@ -137,9 +139,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "門已闔上，甲明確離開，玩家單獨吃完飯。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 6,
@@ -147,15 +147,15 @@
           "background": "home-living-room",
           "light": "day",
           "dayOffset": 1,
+          "reason": "第二天主角獨自在客廳調小風扇、收兩張紙，不提誰待在現場和時刻。沿用既定白天舞台照明；不是由此推定正文鐘點。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "次日獨坐家裡調電扇和整理皺紙，無他人。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 7,
@@ -163,15 +163,15 @@
           "background": "home-living-room",
           "light": "day",
           "dayOffset": 1,
+          "reason": "主角看手機想是否近中午便反扣，沒收訊；「沒有人在等」直接排除通訊人物。沿用既定白天舞台照明；不是由此推定正文鐘點。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "「沒有人在等」明示獨處，手機沒有私人訊息。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 8,
@@ -179,6 +179,8 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 2,
+          "reason": "第三天下午在咖啡廳和另一熟人碰面；乙來到桌邊攤袋分餅乾，櫃檯購買已略過。",
+          "assessment": "confirmed",
           "present": [
             "friend_b"
           ],
@@ -191,9 +193,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "另一位熟人乙現場展紙袋、撥碎餅乾，從這頁開始在場。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 9,
@@ -201,6 +201,8 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 2,
+          "reason": "熟人乙當面說拿咖啡時撞檯面，讓主角吃完整那塊。",
+          "assessment": "confirmed",
           "present": [
             "friend_b"
           ],
@@ -209,9 +211,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "乙當面說餅乾撞碎經過並分配兩塊。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 10,
@@ -219,6 +219,8 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 2,
+          "reason": "乙在場喝咖啡並拍桌，坐過站的談話由旁白概述，未提供乙本頁的直接台詞。",
+          "assessment": "confirmed",
           "present": [
             "friend_b"
           ],
@@ -229,16 +231,16 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "乙和玩家在桌邊互動且拍桌，文字不以角色台詞呈現也不能隱去剪影。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 11,
-          "textSha256": "9a83839b1ee1811a2a3e5521eaf28748f912078e48e9fa88995004ea12fc766d",
+          "textSha256": "868a0936e48c23ae697923dff26ffca1cb0a00f107cd8e8e3caf4c636cbe1845",
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 2,
+          "reason": "乙在同桌包餅乾、還椅、點頭後推門離開；『聊到要走』沒另指乙的台詞，保留到末動作。",
+          "assessment": "confirmed",
           "present": [
             "friend_b"
           ],
@@ -249,9 +251,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "乙站起、收椅和向主角點頭後自己推門，這頁不可提前消失。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 12,
@@ -259,6 +259,8 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 2,
+          "reason": "前頁乙親手推門離場；門外遠去的是他的影子，沒有新人物、沒有對乙重新發話或特別提及，焦點只在自己擦桌、喝咖啡。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [
@@ -267,9 +269,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "門外影子已遠，乙離場，只有本人處理桌上屑。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 13,
@@ -277,6 +277,8 @@
           "background": "outside-shopping-mall",
           "light": "day",
           "dayOffset": 3,
+          "reason": "第四日手扶梯前丙實際入場，把路線圖塞向主角；「邊說」是旁白概述，不立可分派的本頁直接台詞。沿用商場既定白天照明，不加正文鐘點。",
+          "assessment": "confirmed",
           "present": [
             "friend_c"
           ],
@@ -289,9 +291,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "商場遇到的新熟人丙親手塞路線圖，旁白概括正說話但無直接引句。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 14,
@@ -299,6 +299,8 @@
           "background": "outside-shopping-mall",
           "light": "day",
           "dayOffset": 3,
+          "reason": "熟人丙當面解釋去找店路段和別走打叉那條，仍在手扶梯前。沿用既定白天舞台照明；不是由此推定正文鐘點。",
+          "assessment": "confirmed",
           "present": [
             "friend_c"
           ],
@@ -307,9 +309,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "丙當面講自己快走和看圖示，仍在欄杆旁。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 15,
@@ -317,6 +317,8 @@
           "background": "outside-shopping-mall",
           "light": "day",
           "dayOffset": 3,
+          "reason": "兩人交談由旁白概述，沒有本頁直接台詞；丙描叉、添箭頭並揮手下梯後才不見，保留本頁末動作。沿用既定白天舞台照明，不添加鐘點。",
+          "assessment": "confirmed",
           "present": [
             "friend_c"
           ],
@@ -327,16 +329,16 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "丙把叉描粗並招手，下扶梯才離開視線。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 16,
-          "textSha256": "65473cd03b0061693ed6348012b4e7e2b7081b5fd965de0eb88ff8dea5d200d2",
+          "textSha256": "df283103cc7ca0a0d4aab5ee8098e512608358a3a70147abbd9eac2f2c6fdda8",
           "background": "outside-shopping-mall",
           "light": "day",
           "dayOffset": 3,
+          "reason": "欄杆旁只剩主角，丙已不在；主角看同張圖，圖本身不指丙再通訊。沿用既定白天舞台照明；不是由此推定正文鐘點。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [
@@ -345,9 +347,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "欄杆前明示只剩自己，丙已下樓退場。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 17,
@@ -355,15 +355,15 @@
           "background": "home-living-room",
           "light": "day",
           "dayOffset": 4,
+          "reason": "第五天在家從口袋掏上次路線圖，只敘箭頭透墨，未指丙或實際時間。沿用既定白天舞台照明；不是由此推定正文鐘點。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "回家整理的是前一日留下的圖，不是丙仍在身邊或遠端傳圖。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 18,
@@ -371,6 +371,8 @@
           "background": "home-guest-living-room",
           "light": "day",
           "dayOffset": 5,
+          "reason": "第六天進親友家客廳，親友挪邊桌再招手指座；未引直接台詞，依手勢表意。沿用既定白天舞台照明；不是由此推定正文鐘點。",
+          "assessment": "confirmed",
           "present": [
             "host"
           ],
@@ -383,9 +385,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "新的親友到客廳挪邊桌、叫玩家坐，是現場屋主而非遠端。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 19,
@@ -393,6 +393,8 @@
           "background": "home-guest-living-room",
           "light": "day",
           "dayOffset": 5,
+          "reason": "親友當面建議把靠枕塞背後，仍在原客廳。沿用既定白天舞台照明；不是由此推定正文鐘點。",
+          "assessment": "confirmed",
           "present": [
             "host"
           ],
@@ -401,9 +403,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "親友當面說靠枕和深沙發，沒有他人參與。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 20,
@@ -411,6 +411,8 @@
           "background": "home-guest-living-room",
           "light": "day",
           "dayOffset": 5,
+          "reason": "親友同主角談椅子、笑著送到門邊；旁白概述談話與主角應聲，沒有本頁可分派給親友的直接台詞，送客動作仍留。沿用原白天舞台，不新增告別時刻。",
+          "assessment": "confirmed",
           "present": [
             "host"
           ],
@@ -421,9 +423,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "屋主接回靠枕、起身送門、一直笑到玩家出門，應保留本頁。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 21,
@@ -431,6 +431,8 @@
           "background": "home-living-room",
           "light": "day",
           "dayOffset": 6,
+          "reason": "末日回到自己的客廳，親友不在此場；像被自己沙發吞下延續比喻，不是提及特定他人。沿用既定白天舞台照明；不是由此推定正文鐘點。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [
@@ -439,14 +441,12 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "次日是自己家，只由本人回想相似沙發感受，親友已與玩家分別。",
-          "assessment": "confirmed"
+          "crowds": []
         }
       ]
     },
     {
-      "reviewerId": "dot:/root/p2a2:p2-b08c",
+      "reviewerId": "dot:pfull4-independent-person-2:p2-08",
       "method": "independent-prose-read",
       "identities": {
         "friend_a": {
@@ -455,7 +455,7 @@
             "kind": "silhouette",
             "id": "adult-female-01"
           },
-          "reason": "第一天餐廳相約的成年熟人，後續去領物，和後幾個會面對象分開，以中性成人剪影呈現，不補性別或家庭背景。"
+          "reason": "第一天餐廳中午碰面、聊天和分飯後拿包出門的熟人。"
         },
         "friend_b": {
           "ref": "temporary:p2-061-acquaintance-b",
@@ -463,7 +463,7 @@
             "kind": "silhouette",
             "id": "adult-male-01"
           },
-          "reason": "第三天下午咖啡廳相約、分享碎餅乾的另一名成年熟人，沿用通用成人剪影但可選不同於甲的輪廓，不指認為任何既有固定人物。"
+          "reason": "第三天下午買小餅乾、分碎餅乾聊天、收紙袋離開的另一熟人。"
         },
         "friend_c": {
           "ref": "temporary:p2-061-acquaintance-c",
@@ -471,7 +471,7 @@
             "kind": "silhouette",
             "id": "adult-female-02"
           },
-          "reason": "第四天在商場邊交出手繪路線圖、打過招呼就下樓的成年熟人；不和前兩位合併，無身分細節可推定。"
+          "reason": "第四天商場扶梯旁遞路線圖、描叉箭頭後先走的熟人。"
         },
         "host": {
           "ref": "temporary:p2-061-host",
@@ -479,7 +479,7 @@
             "kind": "silhouette",
             "id": "adult-male-02"
           },
-          "reason": "第六天在自家客廳迎接並在門口送客的一位成年親友。文本只給泛稱，不指定親屬關係、性別或既有身分，使用通用成人剪影。"
+          "reason": "第六天在自己住處挪桌招呼、給靠枕、送主角到門邊的親友。"
         }
       },
       "pages": [
@@ -489,6 +489,8 @@
           "background": "outside-restaurant",
           "light": "day",
           "dayOffset": 0,
+          "reason": "正文第一日中午在餐廳，熟人甲推門入同桌翻菜單；其本頁沒有台詞。",
+          "assessment": "confirmed",
           "present": [
             "friend_a"
           ],
@@ -501,9 +503,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人甲從門口進來到桌對面坐下、翻菜單，新入場而沒直接台詞。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 2,
@@ -511,6 +511,8 @@
           "background": "outside-restaurant",
           "light": "day",
           "dayOffset": 0,
+          "reason": "熟人甲面對主角說先點兩碗，仍在同一桌。",
+          "assessment": "confirmed",
           "present": [
             "friend_a"
           ],
@@ -519,9 +521,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人甲當面說點兩碗，保持同桌。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 3,
@@ -529,6 +529,8 @@
           "background": "outside-restaurant",
           "light": "day",
           "dayOffset": 0,
+          "reason": "熟人甲看飯碗後用筷先吃，兩人聊天由旁白概述，沒有可單列的直接台詞；飯上桌未見上菜人。",
+          "assessment": "confirmed",
           "present": [
             "friend_a"
           ],
@@ -539,9 +541,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人甲瞥碗和動筷，聊天由旁白轉述，沒有直接台詞段落但仍在場。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 4,
@@ -549,6 +549,8 @@
           "background": "outside-restaurant",
           "light": "day",
           "dayOffset": 0,
+          "reason": "熟人甲塞手機、旁白說他要領東西，又比大拇指拿包出門；仍有最後動作，沒有直接台詞頁。",
+          "assessment": "confirmed",
           "present": [
             "friend_a"
           ],
@@ -559,9 +561,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人甲看時間、比拇指、拿包並出門，動作仍必須在這頁顯示；說去領物只由旁白轉述。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 5,
@@ -569,6 +569,8 @@
           "background": "outside-restaurant",
           "light": "day",
           "dayOffset": 0,
+          "reason": "門已闔，主角自己吃碗底飯，第一個確實無熟人甲的畫面。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [
@@ -577,9 +579,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "門已關上，桌邊只剩主角，熟人甲在此退出。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 6,
@@ -587,15 +587,15 @@
           "background": "home-living-room",
           "light": "day",
           "dayOffset": 1,
+          "reason": "第二天在家調風扇與收皺紙，無人物，正文未定時段。 依正文無時段衝突，沿用既有舞台日景；這是舞台明暗，不另指定鐘點。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "第二天主角在自家調風扇，沒延續前日人物。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 7,
@@ -603,15 +603,15 @@
           "background": "home-living-room",
           "light": "day",
           "dayOffset": 1,
+          "reason": "同日在家聽雨緩才拿手機，想看是否快中午但沒確認；明寫沒有人等待，無通訊。 原客廳日景；主角想看是不是快到中午卻關了螢幕，未確立鐘點。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "『沒有人在等』是否定，不是提到特定角色。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 8,
@@ -619,6 +619,8 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 2,
+          "reason": "第三天下午換和熟人乙喝咖啡；乙拿裝餅乾紙袋來、將碎的移向自己，首次同場無台詞。",
+          "assessment": "confirmed",
           "present": [
             "friend_b"
           ],
@@ -631,9 +633,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "和前一位不同的熟人乙已在桌旁、拿餅乾分碎塊，本頁沒直接台詞。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 9,
@@ -641,6 +641,8 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 2,
+          "reason": "熟人乙當面說撞到檯面，請主角拿完整片。",
+          "assessment": "confirmed",
           "present": [
             "friend_b"
           ],
@@ -649,9 +651,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人乙說明撞到櫃檯和請主角拿完整餅乾，仍在現場。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 10,
@@ -659,6 +659,8 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 2,
+          "reason": "熟人乙還在喝與拍桌，旁白轉述搭車坐過站，沒有直接台詞；先前乘車無具體司機。",
+          "assessment": "confirmed",
           "present": [
             "friend_b"
           ],
@@ -669,16 +671,16 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人乙自己喝咖啡、拍桌並由旁白轉述坐過站，仍是同一人。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 11,
-          "textSha256": "9a83839b1ee1811a2a3e5521eaf28748f912078e48e9fa88995004ea12fc766d",
+          "textSha256": "868a0936e48c23ae697923dff26ffca1cb0a00f107cd8e8e3caf4c636cbe1845",
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 2,
+          "reason": "熟人乙收袋、推椅、點頭後推門離開，本頁仍有最後在場動作，沒有直接台詞。",
+          "assessment": "confirmed",
           "present": [
             "friend_b"
           ],
@@ -689,9 +691,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人乙把袋子收好、點頭並推門出去，應保留這一頁以呈現動作。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 12,
@@ -699,6 +699,8 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 2,
+          "reason": "門外只有熟人乙離去後走遠的影，主拍已回主角擦桌喝咖啡；不是他仍作同桌在場。 影跡自然與前一頁乙離開相接，但它沒有顯示新的可辨人物，也不把乙留作實體在場。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [
@@ -707,9 +709,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "所見已是熟人乙離店後遠去的影子，不留在店內同框；主角才擦桌收尾。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 13,
@@ -717,6 +717,8 @@
           "background": "outside-shopping-mall",
           "light": "day",
           "dayOffset": 3,
+          "reason": "第四天扶梯前碰熟人丙，丙從包抽圖邊說邊遞，旁白未呈現直接一句，天色未明。 依正文無時段衝突，沿用既有舞台日景；這是舞台明暗，不另指定鐘點。",
+          "assessment": "confirmed",
           "present": [
             "friend_c"
           ],
@@ -729,9 +731,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人丙是新一日事先約好的商場對象，在手扶梯旁將紙遞過來，‘邊說’是敘述而非獨立台詞。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 14,
@@ -739,6 +739,8 @@
           "background": "outside-shopping-mall",
           "light": "day",
           "dayOffset": 3,
+          "reason": "熟人丙直接說自己將走並指示正確動線。 依正文無時段衝突，沿用既有舞台日景；這是舞台明暗，不另指定鐘點。",
+          "assessment": "confirmed",
           "present": [
             "friend_c"
           ],
@@ -747,9 +749,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人丙當場指示路線，仍在欄杆邊。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 15,
@@ -757,6 +757,8 @@
           "background": "outside-shopping-mall",
           "light": "day",
           "dayOffset": 3,
+          "reason": "熟人丙描叉補箭頭、招手下扶梯；旁白概述聊幾句，未給直接台詞，仍有最後動作。 依正文無時段衝突，沿用既有舞台日景；這是舞台明暗，不另指定鐘點。",
+          "assessment": "confirmed",
           "present": [
             "friend_c"
           ],
@@ -767,16 +769,16 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "熟人丙添箭頭、招手並往下搭手扶梯，頁中需要看見他離開前的動作。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 16,
-          "textSha256": "65473cd03b0061693ed6348012b4e7e2b7081b5fd965de0eb88ff8dea5d200d2",
+          "textSha256": "df283103cc7ca0a0d4aab5ee8098e512608358a3a70147abbd9eac2f2c6fdda8",
           "background": "outside-shopping-mall",
           "light": "day",
           "dayOffset": 3,
+          "reason": "欄杆旁明確只剩主角，熟人丙撤；依圖找出口沒有他人介入。 依正文無時段衝突，沿用既有舞台日景；這是舞台明暗，不另指定鐘點。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [
@@ -785,9 +787,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "欄杆旁明寫只剩自己，熟人丙要退出。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 17,
@@ -795,15 +795,15 @@
           "background": "home-living-room",
           "light": "day",
           "dayOffset": 4,
+          "reason": "第五天在家較晚才從外套摸圖，「晚一點」不是明定入夜。圖紙只承接物件沒有再指熟人丙。 原客廳日景；「晚一點才」是相對第五天先休息，不明示已入夜。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "主角獨自在家重看路線圖，未打電話給送圖者或提他新的事蹟。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 18,
@@ -811,6 +811,8 @@
           "background": "home-guest-living-room",
           "light": "day",
           "dayOffset": 5,
+          "reason": "第六天主角到親友家，親友挪桌並招手請坐，沒有直接台詞；正文沒定時刻。 依正文無時段衝突，沿用既有舞台日景；這是舞台明暗，不另指定鐘點。",
+          "assessment": "confirmed",
           "present": [
             "host"
           ],
@@ -823,9 +825,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "親友到客廳迎接、挪桌與招手，是這天新入場人物；不是前三位熟人。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 19,
@@ -833,6 +833,8 @@
           "background": "home-guest-living-room",
           "light": "day",
           "dayOffset": 5,
+          "reason": "親友當面提醒深沙發容易陷並傳靠枕，仍同場。 依正文無時段衝突，沿用既有舞台日景；這是舞台明暗，不另指定鐘點。",
+          "assessment": "confirmed",
           "present": [
             "host"
           ],
@@ -841,9 +843,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "親友當面講靠枕和深沙發，保持同框。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 20,
@@ -851,6 +851,8 @@
           "background": "home-guest-living-room",
           "light": "day",
           "dayOffset": 5,
+          "reason": "兩人談椅子與親友笑皆經旁白；仍可見親友送到門邊，末句才由主角穿鞋離開，沒有分頁直接台詞。誰家作泛問而非人物。 依正文無時段衝突，沿用既有舞台日景；這是舞台明暗，不另指定鐘點。",
+          "assessment": "confirmed",
           "present": [
             "host"
           ],
@@ -861,9 +863,7 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "親友站起相送並笑，主角在頁末出門；送客動作前不能消掉剪影，文中沒點名其他哪家的人。",
-          "assessment": "confirmed"
+          "crowds": []
         },
         {
           "page": 21,
@@ -871,6 +871,8 @@
           "background": "home-living-room",
           "light": "day",
           "dayOffset": 6,
+          "reason": "最後一天明說自己的沙發，和親友家的上一場已分開，親友首次不在畫；想起陷沙發的比喻不等同再提親友。 原客廳日景可沿用；第七天的沙發停留沒有具體時刻。",
+          "assessment": "confirmed",
           "present": [],
           "enter": [],
           "exit": [
@@ -879,9 +881,7 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": [],
-          "reason": "下一天在主角自己的家，沒有親友留在畫面。",
-          "assessment": "confirmed"
+          "crowds": []
         }
       ]
     }
@@ -1133,7 +1133,7 @@
     },
     {
       "page": 11,
-      "textSha256": "9a83839b1ee1811a2a3e5521eaf28748f912078e48e9fa88995004ea12fc766d",
+      "textSha256": "868a0936e48c23ae697923dff26ffca1cb0a00f107cd8e8e3caf4c636cbe1845",
       "background": "outside-cafe",
       "light": "day",
       "variant": "shared",
@@ -1263,7 +1263,7 @@
     },
     {
       "page": 16,
-      "textSha256": "65473cd03b0061693ed6348012b4e7e2b7081b5fd965de0eb88ff8dea5d200d2",
+      "textSha256": "df283103cc7ca0a0d4aab5ee8098e512608358a3a70147abbd9eac2f2c6fdda8",
       "background": "outside-shopping-mall",
       "light": "day",
       "variant": "shared",

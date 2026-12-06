@@ -1,66 +1,73 @@
 #!/usr/bin/env node
-/** Build P-only scene catalog from pinned main catalog + approved P planning table.
- * Candidate pairs are read from the optional art branch separately by deploy script.
- * Do not write anything to main, to P tracked web assets, or to the candidate branch.
- */
-import {readFile,writeFile,stat} from 'node:fs/promises';
-import {resolve,join} from 'node:path';
+/** P-only catalog and candidate materialization from fixed Git commits. */
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve,join,dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
-
-const [distArg,mainSha,artSha='none']=process.argv.slice(2);
-if(!distArg||!/^[0-9a-f]{40}$/.test(mainSha??'')||(artSha!=='none'&&!/^[0-9a-f]{40}$/.test(artSha)))throw Error('Usage: node scripts/assemble-p-preview-backgrounds.mjs DIST MAIN_SHA [ART_SHA|none]');
-const dist=resolve(distArg);
-const source=await import(pathToFileURL(join(dist,'web/background-scenes.js')).href);
-const groups=structuredClone(source.BACKGROUND_GROUPS);
-const rows=(await readFile('docs/story-production-v1/P背景素材-候選名冊.md','utf8')).split(/\r?\n/).filter(x=>/^\|\s*\d{2}\s*\|/.test(x));
-if(rows.length!==32)throw Error('Expected exactly 32 approved P catalog records; got '+rows.length);
-const approvedGroupIds=['home','outside','leisure','travel','overseas'];
-const labels={home:'私人居家',outside:'一般校外',leisure:'休閒與娛樂',travel:'交通與國內旅遊',overseas:'海外旅遊'};
-const candidates=[];const seen=new Set(groups.flatMap(g=>g.scenes.map(s=>s.id)));
-const official=new Set(source.BACKGROUND_ENTRIES.map(e=>e.filename));
-for(const row of rows){
- const cells=row.split('|').slice(1,-1).map(c=>c.trim().replace(/^\x60|\x60$/g,''));
- if(cells.length!==8)throw Error('Malformed P catalog row: '+row);
- const [number,groupLabel,label,id,key,variant,filename]=cells;
- const groupId=id.split('-')[0];
- if(!approvedGroupIds.includes(groupId)||groupLabel!==labels[groupId])throw Error('Invalid P group: '+id);
- if(!/^\d{2}$/.test(number)||!/^[a-z0-9-]+$/.test(id)||!['day','night','shared'].includes(variant))throw Error('Invalid scene row: '+row);
- if(key!==groupId+':'+id.slice(groupId.length+1)||filename!==id+'-'+variant+'.webp')throw Error('P scene mapping conflict: '+id);
- if(seen.has(id)&&!official.has(filename))throw Error('P scene ID collision: '+id);
- if(!seen.has(id)){
-  seen.add(id);
-  let group=groups.find(g=>g.id===groupId);
-  if(!group){group={id:groupId,label:labels[groupId],scenes:[]};groups.push(group);}
-  group.scenes.push({id,label,variants:[variant]});
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {parseRoster,mergeCatalog,entriesFor,imagePath,dimensions,statuses,labelFor} from './p-preview-catalog.mjs';
+const [out,mainSha,artSha='none']=process.argv.slice(2);
+const pSha=process.env.P_PREVIEW_COMMIT, pagesSha=process.env.P_SHARED_PAGES_SHA;
+const hex=x=>/^[a-f0-9]{40}$/.test(x??'');
+if(!out||![mainSha,pSha,pagesSha].every(hex)||artSha!=='none'&&!hex(artSha))throw Error('Expected DIST, MAIN_SHA, ART_SHA and pinned P_PREVIEW_COMMIT/P_SHARED_PAGES_SHA');
+const git=(...args)=>execFileSync('git',args,{maxBuffer:32*1024*1024});
+const read=(id,p)=>git('show',id+':'+p);
+const dir=resolve(out);
+const source=await import(pathToFileURL(join(dir,'web/background-scenes.js')).href);
+const roster=parseRoster(read(pSha,'docs/story-production-v1/P背景素材-候選名冊.md').toString());
+const groups=mergeCatalog(source.BACKGROUND_GROUPS,roster);
+const formal=new Set(source.BACKGROUND_ENTRIES.map(e=>e.filename));
+if(formal.size!==source.BACKGROUND_ENTRIES.length)throw Error('Duplicate main version filename');
+const artTree=new Set(artSha==='none'?[]:git('ls-tree','-rz','--name-only',artSha).toString().split('\0'));
+const approvedPath='docs/art/p-backgrounds/p2-progress.json';
+const approval=artTree.has(approvedPath)?JSON.parse(read(artSha,approvedPath)):{groups:[]};
+const artGroups=new Map();
+for(const group of approval.groups){
+ const f=group.id+'-'+group.variant+'.webp';
+ if(artGroups.has(f)||!roster.some(r=>r.filename===f)||!/^docs\/art\/p-backgrounds\/p2-[a-z0-9-]+\.json$/.test(group.record))throw Error('Invalid art approval: '+f);
+ artGroups.set(f,group);
+}
+const states={},available=[],approved=[],candidateProof={};
+const sha256=b=>createHash('sha256').update(b).digest('hex');
+let officialPCount=0;
+for(const entry of entriesFor(groups)){
+ const filename=entry.filename;
+ if(formal.has(filename)){states[filename]=statuses.formal;if(roster.some(r=>r.filename===filename))officialPCount++;continue;}
+ const dirs=Object.keys(dimensions);
+ const paths=dirs.map(d=>imagePath(d,filename));
+ const hits=paths.filter(p=>artTree.has(p)).length;
+ if(hits===1)throw Error('Incomplete art pair: '+filename);
+ const a=artGroups.get(filename);
+ if(!hits){if(a)throw Error('Recorded art pair missing: '+filename);states[filename]=statuses.pending;continue;}
+ const evidence=a?JSON.parse(read(artSha,a.record)):null;
+ if(evidence&&(evidence.id+'-'+evidence.variant+'.webp'!==filename||!hex(evidence.assetCommit)||a.assetCommit!==evidence.assetCommit||a.status!==evidence.status))throw Error('Art approval or version conflict: '+filename);
+ const userApproved=evidence?.status==='user_approved'&&evidence?.userApproval==='approved'&&a?.userApproval==='approved';
+ if(a?.status==='user_approved'&&!userApproved)throw Error('Inconsistent art approval: '+filename);
+ for(const [i,path] of paths.entries()){
+  const bytes=read(artSha,path),sha=sha256(bytes);
+  if(evidence){
+   const f=evidence.files[dirs[i]],[w,h]=dimensions[dirs[i]];
+   if(!f||f.path!==path||f.width!==w||f.height!==h||f.mode!=='RGB'||f.format.toLowerCase()!=='webp'||f.bytes!==bytes.length||f.sha256!==sha||f.remoteSHA256!==sha||f.decoded!==true)throw Error('Art verification record mismatch: '+path);
+  }
+  candidateProof[path]=sha;
+  await mkdir(dirname(join(dir,path)),{recursive:true});await writeFile(join(dir,path),bytes,{flag:'wx'});
  }
- candidates.push({id,key,variant,filename});
+ states[filename]=userApproved?statuses.approved:statuses.candidate;
+ available.push(filename);if(userApproved)approved.push(filename);
 }
-if(candidates.length!==32)throw Error('Unexpected candidate count');
-const order=['school','home','outside','leisure','travel','overseas','fieldtrip','graduation'];
-groups.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
-groups.find(g=>g.id==='home').label='私人居家';
-const cafe=groups.find(g=>g.id==='outside').scenes.find(s=>s.id==='outside-cafe');if(cafe)cafe.label='咖啡廳';
-const states={};
-for(const g of groups)for(const s of g.scenes)for(const v of s.variants)states[s.id+'-'+v+'.webp']='正式素材';
-const published=[];let officialPCount=0;
-for(const entry of candidates){
- if(official.has(entry.filename)){states[entry.filename]='正式素材';officialPCount++;continue;}
- const paths=['desktop','mobile'].map(dir=>join(dist,'web/assets/backgrounds',dir,entry.filename));
- const exists=await Promise.all(paths.map(p=>stat(p).then(s=>s.isFile()&&s.size>0).catch(()=>false)));
- if(exists[0]!==exists[1])throw Error('Partial candidate pair: '+entry.filename);
- states[entry.filename]=exists[0]?'候選測試（未核准）':'尚未製作';
- if(exists[0])published.push(entry.id);
-}
-const out=[
- '// Auto-generated for isolated /preview-p/ only; do not commit into main.',
+const variantLabels={...source.BACKGROUND_VARIANT_LABELS,winter:'冬季'};
+const cache=[mainSha.slice(0,12),artSha.slice(0,12)];
+await writeFile(join(dir,'web/background-scenes.js'),[
+ '// Generated for P background preview, not the production AVG.',
  'export const BACKGROUND_GROUPS=Object.freeze('+JSON.stringify(groups)+');',
- 'export const BACKGROUND_VARIANT_LABELS=Object.freeze('+JSON.stringify(source.BACKGROUND_VARIANT_LABELS)+');',
- 'export const BACKGROUND_ENTRIES=Object.freeze(BACKGROUND_GROUPS.flatMap(g=>g.scenes.flatMap(s=>s.variants.map(variant=>Object.freeze({group:g.id,groupLabel:g.label,scene:s.id,sceneLabel:s.label,variant,filename:s.id+\'-\'+variant+\'.webp\'})))));',
+ 'export const BACKGROUND_VARIANT_LABELS=Object.freeze('+JSON.stringify(variantLabels)+');',
+ 'export const BACKGROUND_ENTRIES=Object.freeze(('+entriesFor.toString()+')(BACKGROUND_GROUPS));',
  'export const BACKGROUND_PREVIEW_STATES=Object.freeze('+JSON.stringify(states)+');',
- 'export function backgroundUrl(entry,orientation,baseUrl){const formal=BACKGROUND_PREVIEW_STATES[entry.filename]===\'正式素材\';const u=new URL((formal?\'../preview/\':\'./\')+\'web/assets/backgrounds/\'+(orientation===\'mobile\'?\'mobile\':\'desktop\')+\'/\'+entry.filename,baseUrl);if(formal)u.searchParams.set(\'v\','+JSON.stringify(mainSha.slice(0,12))+');return u.href;}',
+ 'export const backgroundVariantLabel=entry=>('+labelFor.toString()+')(entry,BACKGROUND_VARIANT_LABELS);',
+ "export function backgroundUrl(entry,orientation,baseUrl){const formal=BACKGROUND_PREVIEW_STATES[entry.filename]==='正式素材';const u=new URL((formal?'../preview/':'./')+'web/assets/backgrounds/'+(orientation==='mobile'?'mobile':'desktop')+'/'+entry.filename,baseUrl);u.searchParams.set('v',("+JSON.stringify(cache)+")[formal?0:1]);return u.href;}",
  ''
-].join('\n');
-await writeFile(join(dist,'web/background-scenes.js'),out);
-const index={pPreview:true,mainCommit:mainSha,artCommit:artSha,pCandidateCount:candidates.length,availableCandidatePairs:published.length,availableCandidateIds:published,officialPCount,sharedBackgroundPairs:official.size,sharedPagesCommit:process.env.P_SHARED_PAGES_SHA??null};
-await writeFile(join(dist,'p-preview-background-index.json'),JSON.stringify(index,null,2)+'\n');
-console.log('PASS assembled '+groups.length+' groups, '+candidates.length+' P candidates, '+published.length+' complete candidate pairs');
+].join('\n'));
+const index={pPreview:true,mainCommit:mainSha,artCommit:artSha,pCommit:pSha,sharedPagesCommit:pagesSha,
+ pCandidateCount:roster.length,officialPCount,sharedBackgroundPairs:formal.size,availableCandidatePairs:available.length,
+ availableCandidateFilenames:available,approvedCandidateFilenames:approved,candidateProof};
+await writeFile(join(dir,'p-preview-background-index.json'),JSON.stringify(index,null,2)+'\n');

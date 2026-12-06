@@ -1,0 +1,54 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-084",
+  "category": "P1",
+  "classification": {
+    "groupId": "g3",
+    "topicId": "07"
+  },
+  "title": "同一部，兩種畫幅",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "同一部片在售票檯上排了兩行，片名連標點都一樣，右上卻各蓋了一種畫幅的字樣。櫃檯後站著一位男售票員，你指了指那兩行。",
+      "background": "leisure-cinema",
+      "enter": [
+        "cashier"
+      ]
+    },
+    {
+      "text": "這兩場是同一部嗎？我想看畫面比較接近方形的那一版。",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "同一部。您說的是第二行的四比三，還要等一個鐘頭。快開場的是寬銀幕版。",
+      "speaker": "cashier",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "你原本是照開場時間來的，這次改點了下面那行。售票員把票印出來，送到檯面上，拇指還壓著票角，讓你先核對場次。"
+    },
+    {
+      "text": "你拿著票退到等候區，立牌正好把整個櫃檯擋住。票上有了新的時間，你把它和剛才記的那一場並排看了一眼，才把手機裡那個提醒關掉。",
+      "exit": [
+        "cashier"
+      ]
+    }
+  ],
+  "participants": {
+    "cashier": {
+      "ref": "temporary:p1-084-cashier",
+      "label": "售票員",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-03"
+      }
+    }
+  }
+}

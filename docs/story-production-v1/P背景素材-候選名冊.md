@@ -80,3 +80,20 @@
 - 首版書店存在地板與天花板留白偏多、陳列重複與細節較少、光影較平均、偏文創商品店等問題；重製版改善了書籍主體、前中遠景、展示台與後方書區的空間延伸、材質和光影。使用者已確認新版視覺品質可接受，可當作後續場所的**精緻度品質參考**。
 - **不是通用構圖模板**：其他場所不複製書店的色調、書架或裝潢；逐場遵循 [獨立製圖規格與六項美術基準](./P背景素材-32場所製圖規格.md)。
 - 書店的品質認可不等於所有檔案 SHA256、跨工作階段恢復、完整工具鏈均經本次核驗，亦不等於允許自動展開第二階段。實際已提交檔案、使用者核准與技術驗收狀態以 `art/p-backgrounds` 的圖片及進度紀錄為準。
+
+## P3／P4 新增九個版本（本批固定名冊）
+
+| 編號 | 分類 | 場所 | 正式場所 ID | AVG 鍵 | 版本 | WebP 檔名 | 使用篇章 |
+|---|---|---|---|---|---|---|---|
+| 42 | 休閒與娛樂 | 戶外烤肉場所 | `leisure-outdoor-barbecue` | `leisure:outdoor-barbecue` | `day` | `leisure-outdoor-barbecue-day.webp` | P3-N01：P3-001、P3-044、P3-080 |
+| 43 | 休閒與娛樂 | 戶外烤肉場所 | `leisure-outdoor-barbecue` | `leisure:outdoor-barbecue` | `night` | `leisure-outdoor-barbecue-night.webp` | P3-N02：P3-001、P3-044、P3-080 |
+| 44 | 休閒與娛樂 | 河濱步道 | `leisure-riverside-path` | `leisure:riverside-path` | `day` | `leisure-riverside-path-day.webp` | P3-N03：P3-019、P3-028、P3-062、P3-075 |
+| 45 | 休閒與娛樂 | 河濱步道 | `leisure-riverside-path` | `leisure:riverside-path` | `night` | `leisure-riverside-path-night.webp` | P3-N04：P3-006、P3-057 |
+| 46 | 休閒與娛樂 | 公園步道 | `leisure-park-path` | `leisure:park-path` | `night` | `leisure-park-path-night.webp` | P3-N05：P3-005 |
+| 47 | 休閒與娛樂 | 臺灣傳統廟宇 | `leisure-taiwanese-temple` | `leisure:taiwanese-temple` | `day` | `leisure-taiwanese-temple-day.webp` | P3-N06：P3-041、P3-043、P3-070、P3-071 |
+| 48 | 休閒與娛樂 | 公共活動廣場 | `leisure-public-event-plaza` | `leisure:public-event-plaza` | `day` | `leisure-public-event-plaza-day.webp` | P3-N07：P3-020、P3-040、P3-061、P3-072 |
+| 49 | 一般校外 | 校外考場入口 | `outside-exam-venue-entrance` | `outside:exam-venue-entrance` | `day` | `outside-exam-venue-entrance-day.webp` | P4-N02：P4-103、P4-111 |
+| 50 | 一般校外 | 考生服務休息區 | `outside-exam-candidate-lounge` | `outside:exam-candidate-lounge` | `day` | `outside-exam-candidate-lounge-day.webp` | P4-N03：P4-104、P4-106、P4-107、P4-108、P4-110 |
+
+基準為實際 73 組 main 正式版＋9 組已核准的 P2 美術候選。P3／P4 全數合格並發布後，背景預覽目標為 8 分類、71 場所、91 版本、182 張；本段僅固定名冊，不代表已完成圖檔、正式 AVG 接入或使用者美術核准。公園步道沿用既有 ID 及 AVG 鍵，其餘六個場所為新增。
+

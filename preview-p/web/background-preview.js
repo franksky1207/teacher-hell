@@ -1,4 +1,4 @@
-import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,BACKGROUND_VARIANT_LABELS,BACKGROUND_PREVIEW_STATES,backgroundUrl} from './background-scenes.js?v=089afcc76c0a-5eaf724968c0-3a3ba2cb561c';
+import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,BACKGROUND_VARIANT_LABELS,BACKGROUND_PREVIEW_STATES,backgroundUrl} from './background-scenes.js?v=0b3e4c4b192a-5eaf724968c0-be9217ea0fc2';
 export const shownVariant=entry=>entry.seasonal&&entry.variant==='day'?'夏季':BACKGROUND_VARIANT_LABELS[entry.variant]??entry.variant;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderBackgroundPreview(){

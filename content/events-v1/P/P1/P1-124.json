@@ -1,0 +1,54 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-124",
+  "category": "P1",
+  "classification": {
+    "groupId": "g3",
+    "topicId": "10"
+  },
+  "title": "這個位子有人用嗎",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "你看見器材旁的小平台擱著一條摺好的毛巾，手伸到一半又縮回。穿場務背心的男子從器材架那頭走過來，在通道邊停下。",
+      "background": "leisure-gym",
+      "enter": [
+        "attendant"
+      ]
+    },
+    {
+      "text": "這個位子有人用嗎？旁邊的毛巾我不確定能不能動。",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "那是整理區的備用毛巾，留在那裡就好。這台目前空著。",
+      "speaker": "attendant",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "男子拿起架上的補充用品，沿走道拐進器材間。門在他身後闔上，你已經看不見他。毛巾原封不動，還擱在那塊小平台。"
+    },
+    {
+      "text": "你把自己的水瓶放到隨身架裡，坐到器材前確認設定。第一下起手時，眼睛不再往毛巾那邊瞄，照原來的節奏做下去。",
+      "exit": [
+        "attendant"
+      ]
+    }
+  ],
+  "participants": {
+    "attendant": {
+      "ref": "temporary:p1-124-attendant",
+      "label": "場務",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  }
+}

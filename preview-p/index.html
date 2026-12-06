@@ -6,7 +6,7 @@
  <meta name="theme-color" content="#14243b">
  <title>教師荒謬地獄｜P 背景美術驗收</title>
  <link rel="icon" href="data:,">
- <link rel="stylesheet" href="./web/p-background-preview.css">
+ <link rel="stylesheet" href="./web/p-background-preview.css?v=089afcc76c0a-5eaf724968c0-3a3ba2cb561c">
 </head>
 <body>
  <main>
@@ -14,9 +14,8 @@
   <div id="background-app"></div>
   <footer><a href="./p-preview-background-source.json">部署來源快照</a></footer>
  </main>
- <script type="importmap">{"imports":{"./web/background-scenes.js":"./web/background-scenes.js?v=shared-00ea62be72d4"}}</script>
  <script type="module">
-  import {renderBackgroundPreview,mountBackgroundPreview} from './web/background-preview.js';
+  import {renderBackgroundPreview,mountBackgroundPreview} from './web/background-preview.js?v=089afcc76c0a-5eaf724968c0-3a3ba2cb561c';
   const app=document.querySelector('#background-app');
   app.innerHTML=renderBackgroundPreview();
   mountBackgroundPreview(app.querySelector('.background-preview'));

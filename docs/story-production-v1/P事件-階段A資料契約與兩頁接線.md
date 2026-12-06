@@ -1,0 +1,93 @@
+# P 事件｜階段 A：正式格式與兩頁接線
+
+本階段只做技術整備。P1～P5 專屬規則仍由 [P 主規劃](./P事件-主規劃.md) 與各類文件管理。第一階段 [隔離契約](./P事件-第一階段執行資料契約.md) 原封保留；新的正式 v1 契約重用其被動故事、日偏移、四狀態與演出限制。**沒有創作正式 P 故事，不占任何號，不更新公開網站，不接世界規則。**
+
+## 一、工作來源
+
+| 內容 | 開工固定來源 |
+|---|---|
+| P 工作分支（包含人物語意驗收整合） | `546e6db8617caacd3730273a5857688a27945dac` |
+| main（正式背景 59 場所／73 版本／146 橫直圖） | `5eaf724968c08caf15192c9e1331d33c76d71e5d` |
+| Pages（正式發行網站及人物素材） | `33df370da94bdcb0683ce976b4b2a067f5272315` |
+| 已發布 AVG／全文 T/G 的來源 | `a4fa996979b79721188b754283136453372f6e30` |
+| T/G 製作分支 HEAD | `d565f96d8c0c45b09133bbbbf27f51466fa517df`，未當成已發布版本 |
+| 美術來源 HEAD | `00ea62be72d4336540f9a78bf1c50630341cb7b3`，本階段不從美術分支掛候選圖 |
+
+核對了 P1～P5 規劃、各摘要骨架、P 主規劃 §7.10、第一階段契約與相容性盤點、正式校曆／活動／背景名冊。既有程式檢視重點：`web/{game,story-performance-preview,story-preview-picker,story-view,story-scene,story-art-context,story-portraits,scene-background}.js`、`src/runtime/story-performance.js`、`story-reader/{index.html,reader.js,reader-core.js,reader.css}`、`scripts/{export-story-reader.mjs,deploy-story-reader.sh,deploy-preview.sh}` 與固定 Pages 故事索引。P 不往 T/G 四選項讀取器注入資料。
+
+## 二、唯一正式故事 JSON
+
+檔案：`content/events-v1/P/<分類>/<故事ID>.json`。實際正文、表演及場景只改這份；Markdown 可留規格與審查，不保存另一份正式正文。故事版本＝**原始 UTF-8 JSON 整檔 SHA256**，不是只認標題。編號固定、不因修文改號；範圍 P1-001～243、P2-001～063、P3-001～087、P4-001～080、P5-001～102，每類三位數、全域不重複；無 P6。未定故事不占號。
+
+最小線性事件示意（以下 JSON 是合成文件測試，不是正式稿）：
+
+```json
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "test:p1:single",
+  "category": "P1",
+  "classification": { "groupId": "g1", "topicId": "01" },
+  "title": "【合成】單頁旁白",
+  "pages": [{"text":"【測試｜單頁】一段測試旁白。","background":"home-kitchen","light":"day"}]
+}
+```
+
+| JSON 欄位 | 檢查與用途 |
+|---|---|
+| `kind,version,id,category,classification,title,pages` | 必填。正式包只收正式 ID；合成包只收 `test:pN:...`。`classification` 為 `groupId,topicId` 查規劃／校曆對照。任一不存在或未知欄位拒絕。 |
+| `trigger` | 僅描述已知資格（不執行選篇）。P2 `season` 對應寒暑假，跨日須附 `segmentDays`（可合法出現的週段長度清單），校驗**每個**宣告長度能容納最後偏移。P3 春節以 `festivalDays` 0～5 表示除夕至初五，可多天；P3～P5 的 `poolRef` 必須對應 topic，P4 限一個相符年級。時間限定可另標 `slots`，不代表時鐘／排程已接線。 |
+| `participants` | 可省略。角色別名映射 `{ref,label,art}`。具校驗立繪的學生用其相同的既有 `student-001`…`student-044` 素材參照；這不是在籍認定、現行班級座號或正式生涯綁定。成人無專屬圖用 `person:...` 參照加合適剪影；臨時人物用 `temporary:...` 和既有剪影，不新增永久人物或資產。學生 `wear` 選正式整張圖，便服必指明既有 `cell`；剪影依 V1 既有 PNG ID 與成人 pose。 |
+| `pages[]` | 一頁以上。每頁只必填 `text`。有 `speaker` 預設對話，無則旁白，亦可用 monologue（導師）、phone、chat、email；讀者頁不顯示舞台技術指令。可加 `enter,exit,expression,pose`；退後進、最多兩個確實在場 NPC，表情服裝和姿勢依實際素材；遠端角色不自動進場。 |
+| `background,light,variant,dayOffset`（按頁） | 場所 ID 與主目錄對應；先指定內容光線，未限定可從該故事唯一合法 slot 推導，否則不猜。shared 共用；若確有對應需求而沒有合理版本，AVG 顯示警示／保留場所中性底色，匯出驗收拒絕。不拿白天代夜晚。P5 聖誕活動禮堂可指定正式 `christmas` 專用版。P2 日偏移非遞減、0～6、不得超合法週段，每日切換重新判定燈光；敘事不推遊戲日期，畫面人物由明示進退場與兩份讀稿核對決定，不無條件清場也不默認一定續留。 |
+| `teacherDelta` | P1/P2 禁填；P3/P5 四狀態合計 +8，各項 −1～+4；P4 整數、合計 0、−1～+2、最多一項 0（原 18 組）。不新增世界數值。AVG 只是試演；閱讀器可看原始值。 |
+| 結尾 | 最後一頁結束，可重新播放，不請玩家做決定。沒有選項、結果矩陣、種子、正式結算或後續事件。 |
+
+### 分類與索引
+
+- P1：編譯器逐列讀取 P1 現有規劃表，**8 大類、25 小主題、243 篇**；01「居家日常」14 的配額已驗證，未占號。P2：寒 30／暑 33，依週段規則；P3：原四類節日本日＋春節，春節適用日可多選，同稿仍只算一次。P4：高一／高二／高三各 16／16／48，再按既有段考、模考、家長日等規則分類。
+- P5：按 `07` 活動名稱與三年校曆既有活動 ID 建**查詢參照**及「每活動天數 ×3」。程式對帳 34 天、102 篇。P5 文件有「29 小類」統計，P 分支摘要仍是骨架，沒有列出 29 類到每個活動日期的完整對照，因此不宣稱把 34 個校曆日期鍵改成 34 個正式池，也不重訂 29 類。待開始 P5 個別創作前核定對照；不擋本階段展示或階段 B 的 P1。P4 沒有逐小情境已核定篇數者不臆分。
+- 索引列有固定 ID、類別、分類、題名、版本雜湊及詳細路徑。公開既有 TG 索引原樣保留；兩個頁面均透過獨立 P 索引選 P，搜尋、篩選、每 50 篇一頁僅是畫面操作，不是抽選池。
+
+## 三、兩頁共用發布資料、但本工具只寫隔離目錄
+
+`scripts/p-event-stage-a/release.mjs` 從同一份正式 JSON 建一份可供兩頁共同使用的 `/stories/p-data/index.json` 和 `story/<id>.<sha256>.json`。**共存一個目錄、每篇只發一份原始位元組**。兩頁使用 `web/p-story-library.js` 驗 index digest、檔名、內容 digest、詳細 ID／分類／標題一致；尋址以不可變的故事 SHA256 防止部分覆蓋混版；索引用 no-store 重新查版本。AVG 使用同一正式資源，全文閱讀把同份 JSON 投影為玩家可讀段落，沒有二份人工稿，也沒有搬 146 張背景或其他素材。
+
+`sourceCommit`、`backgroundCommit`、`assetCommit` 鎖三個來源。正式封包須先提供**固定已發布 V1** 的素材清單，核對每個已選人物 PNG 與實際頁面背景兩個方向；預覽端核對背景版本。QA serve 工具只監聽 loopback，從固定 git 樹**唯讀取得**實際圖片、既有 T/G 索引與詳細資料，沒有第二套圖庫。正式工作流程仍未部署，也不在本次修改；取得部署授權後需把兩頁模組和 P data 封包放入原發布快照、保留既有 T/G `data/` 位元組不變，做發布前的合併路徑核對，不能直接拿合成套件發站。公開程式只接受 production，合成必須 localhost + `?p-test=1`。
+
+立繪驗證分三層：正式清單行與現場／遠端映射、固定 Pages 檔案路徑、Chromium 實際解碼繪畫。固定正式樹核對 18 張既有成人剪影、44 人各 5 套（220 張）學生圖；瀏覽器用合成涵蓋的既有素材作代表，並非逐張人工圖片驗收。舊 T/G 的結果、選角及演出機制不因 P 替換。
+
+## 四、人物驗收與狀態
+
+見 [逐頁人物證據契約](./P事件-階段A人物證據契約.md)。正式故事在同類資料夾下的 `evidence/<ID>.json` 為證據 sidecar，不進玩家資料。兩次可追溯獨立正文盤點不是從 enter/exit 或 B 反推；B 由與 AVG 同一轉接器實際 replay 產生。比對會抓出遺漏人物、無台詞者、已離開殘留、通訊誤入場、錯素材、時間／換景及跨日不一致；兩份盤點有爭議或證據過期即不能申請發布。這不是機器理解了所有自然語言。
+
+`review.mjs` 可建立 B 並稽核狀態；無 A 不代表通過。可記錄的關卡：`draft`（含格式未過）→ `format-verified` → `avg-technical-verified` → `semantic-verified` → `isolated-playable` → `release-request-eligible`。稽核同時保留個別結果與阻擋原因；合成格式／技術過後可測，不冒充通過正式語意或可發布。正式匯出需有效人員語意證據、固定素材檔案存在且版本精確；**申請資格不是公開發布授權**。構成疑慮時以使用者決定為準，不自動把不確定列為通過。
+
+## 五、執行例（隔離、不發布）
+
+```sh
+# ASSETS_LIST: 固定 gh-pages 的 preview/ 下已存在路徑；去掉 preview/ 前綴
+node scripts/p-event-stage-a/release.mjs synthetic-test \
+  scripts/p-event-stage-a/fixtures.json "$P_DATA_DIR" "$MAIN_BACKGROUND_CATALOG" \
+  "$P_PIN" "$MAIN_PIN" "$PAGES_PIN" "$ASSETS_LIST"
+node scripts/p-event-stage-a/serve-isolated.mjs "$READ_ONLY_LOCAL_GIT_REPO" "$PAGES_PIN" "$P_DATA_DIR" 8773
+# 瀏覽器同一個 loopback origin 的 /teacher-hell/preview/?p-test=1
+# 或 /teacher-hell/stories/?p-test=1
+P_STAGE_CATALOG="$MAIN_BACKGROUND_CATALOG" P_STAGE_ASSETS="$ASSETS_LIST" \
+  node --test test/p-stage-a-*.test.js scripts/p-event-pilot/contract.test.mjs
+node scripts/p-event-stage-a/review.mjs production "$STORY_JSON" "$MAIN_BACKGROUND_CATALOG" "$ASSETS_LIST"
+```
+
+階段 B 技術上可開始 01「居家日常」14 篇的獨立製作與證據流程，仍需使用者另行啟動；不把候選不足、校曆衝突、正式存檔、P5 29 小類對照等留待原規則的問題擴大到本階段。
+
+## 六、階段 A 驗收紀錄
+
+- Node.js v24：指定回歸測試 **2,529 通過、0 失敗、0 跳過**。其中 76 項為 P 隔離套件（41 項新、35 項第一階段）；整體包含原 2,400 件 T/G 的匯出、讀入與 AVG 逐頁投影，以及舊選單、演出、閱讀 UI 回歸。不是宣稱所有歷史遊戲測試均已修復。
+- `npm run check`：297 個 JavaScript 檔案語法、130 個 runtime 模組的層級及循環檢查通過。
+- Chromium／loopback：AVG 1280×720 與 390×844，全文 1440×900 與 390×844。AVG 用實際正式背景位元組及代表性成人剪影／學生 PNG 繪畫，逐一開啟 P1～P5，驗收 P2 通訊、換日、夜市、返回、結束／重播及手機與桌機路徑；T1-001、G0001 的四選項、8／4 結果正常。全文驗 8／25 導覽、ID 搜尋、正文、相鄰篇及 P3 四原始值；回 T/G 正常，合成不允許在未開測試旗標的入口顯示。PNG 全量為固定樹路徑核對，非逐張瀏覽器解碼。
+- 未跑公開預覽部署流程、未跑生涯長期模擬或正式 P 存檔整合、未寫 B 批次故事；只驗證此階段涉及的版面、顯示與發布申請門檻。
+
+重跑已包含的 Chromium 煙霧測試（需 Python Playwright 及本機 Chromium，請先啟動上述 loopback overlay）：
+```sh
+python scripts/p-event-stage-a/browser-smoke.py http://127.0.0.1:8773/teacher-hell "$CHROMIUM"
+```

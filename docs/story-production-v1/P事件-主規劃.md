@@ -252,3 +252,7 @@ P2 週段長度分布與配稿見其文件；各類時間細分、季節限制�
 - [原始數值提案](https://chatgpt.com/c/6afd7c0d-c35c-83e8-917e-dcd25adb6f68?messageId=29732c17-556f-40f4-ac28-fa493bbc240c)及[確認逐篇平均的對話](https://chatgpt.com/c/6afd7c0d-c35c-83e8-917e-dcd25adb6f68?messageId=821908e7-68ed-42cc-9b0b-e4a0a3d8d3eb)
 - [原始 Git 規格 `044fafb9`](https://github.com/franksky1207/teacher-hell/blob/044fafb9/docs/17D-%E4%BA%8B%E4%BB%B6%E5%85%A7%E5%AE%B9%E9%87%8F%E7%94%A2SOP.md#L210-L235)
 - [AVG 分組原始對話](https://chatgpt.com/c/6b01a8bd-1414-83ec-8c10-496698b72300?messageId=787b5807-a3e1-4dc2-9305-2825e846ec20)與 [V1 既有選單程式](../../web/story-preview-picker.js)
+
+## 十一、階段 A 共用格式與兩頁接線
+
+[階段 A 資料契約與兩頁接線](./P事件-階段A資料契約與兩頁接線.md) 記錄使用者已決議的正式編號、各頁的單一 JSON、既有分類與 [逐頁人物證據](./P事件-階段A人物證據契約.md)。本節更新舊文「故事編號／正式稿格式／驗收接線待定」的技術狀態；不改 P1～P5 各類規則、校曆或抽選。仍未開工正式稿；階段 B 只在另行授權後處理 P1 01「居家日常」14 篇，公開發布還要另外核准。

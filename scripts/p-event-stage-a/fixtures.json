@@ -1,0 +1,54 @@
+{
+  "purpose": "synthetic-test",
+  "stories": [
+    {
+      "kind": "teacher-hell-p-story", "version": 1, "id": "test:p1:single", "category": "P1",
+      "classification": {"groupId":"g1","topicId":"01"}, "title": "【合成】單頁旁白",
+      "pages": [{"text":"【測試｜單頁】一段測試旁白。","background":"home-kitchen","light":"day"}]
+    },
+    {
+      "kind": "teacher-hell-p-story", "version": 1, "id": "test:p2:trip", "category": "P2",
+      "classification": {"groupId":"summer","topicId":"summer"}, "title": "【合成】跨日與通訊",
+      "trigger": {"season":"summer","slots":["vacation-day"],"segmentDays":[4,5,6,7]},
+      "participants": {
+        "clerk":{"ref":"temporary:clerk","label":"測試店員","art":{"kind":"silhouette","id":"adult-young-female-01"}},
+        "companion":{"ref":"temporary:companion","label":"測試同行者","art":{"kind":"silhouette","id":"adult-male-01"}},
+        "remote":{"ref":"person:remote","label":"測試遠端人物","art":{"kind":"silhouette","id":"adult-senior-male-01"}}
+      },
+      "pages": [
+        {"text":"【測試】測試店員和測試同行者走進車站，同行者沒有說話。","background":"travel-railway-station","light":"day","enter":["clerk","companion"]},
+        {"text":"【測試】測試同行者站在旁邊，店員說：這是測試句。","speaker":"clerk","pose":{"clerk":"gesture"}},
+        {"text":"【測試】店員和同行者已離開。電話裡傳來測試遠端人物的聲音。","speaker":"remote","presentation":"phone","exit":["clerk","companion"]},
+        {"text":"【測試】第三天之後的夜間街景，只有旁白。","background":"outside-night-market","light":"night","dayOffset":3},
+        {"text":"【測試】遠端測試訊息。","speaker":"remote","presentation":"chat"},
+        {"text":"【測試】遠端測試郵件。","speaker":"remote","presentation":"email"},
+        {"text":"【測試】導師的獨白。","speaker":"teacher","presentation":"monologue"}
+      ]
+    },
+    {
+      "kind":"teacher-hell-p-story","version":1,"id":"test:p3:festival","category":"P3",
+      "classification":{"groupId":"spring-festival","topicId":"spring-festival"},"title":"【合成】春節與原始數值",
+      "trigger":{"poolRef":"spring-festival","slots":["festival-day"],"festivalDays":[1,2]},
+      "teacherDelta":{"精神":3,"熱忱":2,"情緒":2,"掌控":1},
+      "pages":[{"text":"【測試】P3 春節群組的格式測試。","background":"home-living-room","light":"day"},
+        {"text":"【測試】入夜背景切換。","light":"night"}]
+    },
+    {
+      "kind":"teacher-hell-p-story","version":1,"id":"test:p4:grade2","category":"P4",
+      "classification":{"groupId":"grade-2","topicId":"regular-exam"},"title":"【合成】段考與正式學生素材",
+      "trigger":{"poolRef":"regular-exam","grades":[2],"slots":["p1"]},
+      "participants":{"student":{"ref":"student-001","label":"測試學生 001","art":{"kind":"student","id":"student-001","wear":"uniform-summer"}}},
+      "teacherDelta":{"精神":2,"熱忱":-1,"情緒":-1,"掌控":0},
+      "pages":[{"text":"【測試】學生 001 已入場。","background":"school-classroom","light":"day","enter":["student"]},
+        {"text":"【測試】學生 001 的測試對話。","speaker":"student","expression":{"student":"happy"}},
+        {"text":"【測試】學生 001 離開。","exit":["student"]}]
+    },
+    {
+      "kind":"teacher-hell-p-story","version":1,"id":"test:p5:christmas","category":"P5",
+      "classification":{"groupId":"christmas","topicId":"2026:autumn:christmas:123"},"title":"【合成】指定活動背景",
+      "trigger":{"poolRef":"2026:autumn:christmas:123","slots":["private"]},
+      "teacherDelta":{"精神":2,"熱忱":2,"情緒":2,"掌控":2},
+      "pages":[{"text":"【測試】P5 聖誕晚會指定場景。","background":"school-auditorium","variant":"christmas","light":"night"}]
+    }
+  ]
+}

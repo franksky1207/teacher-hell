@@ -3,10 +3,10 @@
   "version": 1,
   "mode": "production",
   "storyId": "P1-007",
-  "storySha256": "c9d2514fd7db7beeaa7f9e561fafa79bd1a0713eb0288c0c217b91496142b5ea",
+  "storySha256": "d671a937e51ed529786fd25d9faf99363c3c1c7cfc40b2203755f8a0ae02896b",
   "reviews": [
     {
-      "reviewerId": "dot-b-blind-r3-a1",
+      "reviewerId": "dot:independent-p1-r1:p1-01",
       "method": "independent-prose-read",
       "identities": {
         "caller": {
@@ -15,12 +15,16 @@
             "kind": "silhouette",
             "id": "adult-male-02"
           },
-          "reason": "單篇電話熟人，正文以「他」代稱；綁定既有成年男性剪影作技術身份參照，本篇不渲染該立繪。"
+          "reason": "玩家認識的熟人，為測試新耳麥打電話且不開視訊；代名詞「他」可辨，因此是同一位遠端熟人，不設任何在場剪影。"
         }
       },
       "pages": [
         {
           "page": 1,
+          "textSha256": "3fb72efc1d071f91b3a26db2fdc374440821355eca68c1dadd8c8399aba2e276",
+          "background": "home-living-room",
+          "light": "day",
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
@@ -30,51 +34,33 @@
           ],
           "mentioned": [],
           "crowds": [],
-          "reason": "旁白轉述熟人來電告知耳麥剛插上、請你試聽；只通電話，未在客廳現身。",
-          "assessment": "confirmed",
-          "textSha256": "8bddaa49fbd786f16c9837616477161d4a9e4047da3ebf0eed6a4f94b26839ab",
-          "background": "home-living-room",
-          "light": "day",
-          "dayOffset": 0
+          "reason": "玩家接到熟人的電話，敘事明說對方透過通話請求試音，沒有當面拜訪。",
+          "assessment": "confirmed"
         },
         {
           "page": 2,
-          "present": [],
-          "enter": [],
-          "exit": [],
-          "silent": [],
-          "remote": [
-            "caller"
-          ],
-          "mentioned": [],
-          "crowds": [],
-          "reason": "熟人透過電話試音並發問；聲音遠端傳來，沒有進入客廳。",
-          "assessment": "confirmed",
           "textSha256": "e4dfcdd304b97e0794bdfa2f3b67bb0c50e86412f96e86a18d4c0f3f21a2dd12",
           "background": "home-living-room",
           "light": "day",
-          "dayOffset": 0
+          "dayOffset": 0,
+          "present": [],
+          "enter": [],
+          "exit": [],
+          "silent": [],
+          "remote": [
+            "caller"
+          ],
+          "mentioned": [],
+          "crowds": [],
+          "reason": "試音的問句由熟人在電話另一頭說，非客廳人物。",
+          "assessment": "confirmed"
         },
         {
           "page": 3,
-          "present": [],
-          "enter": [],
-          "exit": [],
-          "silent": [],
-          "remote": [
-            "caller"
-          ],
-          "mentioned": [],
-          "crowds": [],
-          "reason": "電話那頭傳來熟人的笑聲，隨即被風扇蓋住；笑聲是遠端可感知的反應。",
-          "assessment": "confirmed",
           "textSha256": "fd191caf9fa6f15a7f9c2152a290318534e4f89690e4af9daf9ca1bf91cb9df8",
           "background": "home-living-room",
           "light": "day",
-          "dayOffset": 0
-        },
-        {
-          "page": 4,
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
@@ -84,33 +70,49 @@
           ],
           "mentioned": [],
           "crowds": [],
-          "reason": "熟人透過電話數數、詢問杯聲並說先掛；整段話為遠端語音，沒有實體進退場。",
-          "assessment": "confirmed",
+          "reason": "玩家口頭回應，電話另一頭立即傳來熟人笑聲；風扇屬對方的環境音，不是第三人。",
+          "assessment": "confirmed"
+        },
+        {
+          "page": 4,
           "textSha256": "571c3c9c64619f72eceb7e0116322690457b3022fa79ac858c03be47fc8dd814",
           "background": "home-living-room",
           "light": "day",
-          "dayOffset": 0
+          "dayOffset": 0,
+          "present": [],
+          "enter": [],
+          "exit": [],
+          "silent": [],
+          "remote": [
+            "caller"
+          ],
+          "mentioned": [],
+          "crowds": [],
+          "reason": "同一熟人關風扇再數拍，說要掛電話但當頁仍是有效通話。",
+          "assessment": "confirmed"
         },
         {
           "page": 5,
+          "textSha256": "d5c49d7531353a207bbd8fa46f0f98f8c572f7fd25577e4e05f105cab6befb12",
+          "background": "home-living-room",
+          "light": "day",
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
           "remote": [],
-          "mentioned": [],
+          "mentioned": [
+            "caller"
+          ],
           "crowds": [],
-          "reason": "只寫你回想自己放杯子、通話介面已收起以及杯底碰桌聲；沒有提到對方本人，也無遠端聲音。",
-          "assessment": "confirmed",
-          "textSha256": "0e35fef95f3e1bc21507a7b56e85ebbdaf5958d2d29a10f4d940472ac21026c3",
-          "background": "home-living-room",
-          "light": "day",
-          "dayOffset": 0
+          "reason": "電話已掛掉，「他那邊」回想剛結束的測試，只作提及，不再顯示遠端通訊。",
+          "assessment": "confirmed"
         }
       ]
     },
     {
-      "reviewerId": "dot-b-blind-r3-a2",
+      "reviewerId": "dot:independent-p1-r2:p1-01",
       "method": "independent-prose-read",
       "identities": {
         "caller": {
@@ -119,12 +121,16 @@
             "kind": "silhouette",
             "id": "adult-male-02"
           },
-          "reason": "單篇電話熟人，正文以「他」代稱；綁定既有成年男性剪影作技術身份參照，本篇不渲染該立繪。"
+          "reason": "只透過手機通話、測新耳麥的熟人，使用者說不用開視訊；在關門或切景前後都不使用現場剪影，不能把風扇或回音變成另一個人。"
         }
       },
       "pages": [
         {
           "page": 1,
+          "textSha256": "3fb72efc1d071f91b3a26db2fdc374440821355eca68c1dadd8c8399aba2e276",
+          "background": "home-living-room",
+          "light": "day",
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
@@ -134,51 +140,33 @@
           ],
           "mentioned": [],
           "crowds": [],
-          "reason": "熟人來電並透過電話說要測試耳麥，沒有出現在客廳。",
-          "assessment": "confirmed",
-          "textSha256": "8bddaa49fbd786f16c9837616477161d4a9e4047da3ebf0eed6a4f94b26839ab",
-          "background": "home-living-room",
-          "light": "day",
-          "dayOffset": 0
+          "reason": "熟人來電並說想試音，主角在客廳接聽；沒有視訊或來訪。",
+          "assessment": "confirmed"
         },
         {
           "page": 2,
-          "present": [],
-          "enter": [],
-          "exit": [],
-          "silent": [],
-          "remote": [
-            "caller"
-          ],
-          "mentioned": [],
-          "crowds": [],
-          "reason": "熟人透過電話出聲，詢問自己的音量。",
-          "assessment": "confirmed",
           "textSha256": "e4dfcdd304b97e0794bdfa2f3b67bb0c50e86412f96e86a18d4c0f3f21a2dd12",
           "background": "home-living-room",
           "light": "day",
-          "dayOffset": 0
+          "dayOffset": 0,
+          "present": [],
+          "enter": [],
+          "exit": [],
+          "silent": [],
+          "remote": [
+            "caller"
+          ],
+          "mentioned": [],
+          "crowds": [],
+          "reason": "熟人的聲音從電話確認音量，並沒有在客廳出現。",
+          "assessment": "confirmed"
         },
         {
           "page": 3,
-          "present": [],
-          "enter": [],
-          "exit": [],
-          "silent": [],
-          "remote": [
-            "caller"
-          ],
-          "mentioned": [],
-          "crowds": [],
-          "reason": "電話那頭實際傳來熟人的笑聲，接著被風扇聲蓋過。",
-          "assessment": "confirmed",
           "textSha256": "fd191caf9fa6f15a7f9c2152a290318534e4f89690e4af9daf9ca1bf91cb9df8",
           "background": "home-living-room",
           "light": "day",
-          "dayOffset": 0
-        },
-        {
-          "page": 4,
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
@@ -188,28 +176,44 @@
           ],
           "mentioned": [],
           "crowds": [],
-          "reason": "熟人仍透過電話說話、數數並道別；頁內確實有其聲音。",
-          "assessment": "confirmed",
+          "reason": "主角正在與同一位熟人通話，對方的笑有被風扇壓住，風扇是電話另一端背景。",
+          "assessment": "confirmed"
+        },
+        {
+          "page": 4,
           "textSha256": "571c3c9c64619f72eceb7e0116322690457b3022fa79ac858c03be47fc8dd814",
           "background": "home-living-room",
           "light": "day",
-          "dayOffset": 0
+          "dayOffset": 0,
+          "present": [],
+          "enter": [],
+          "exit": [],
+          "silent": [],
+          "remote": [
+            "caller"
+          ],
+          "mentioned": [],
+          "crowds": [],
+          "reason": "熟人關風扇、念測試詞與準備掛電話仍是通話中，沒有實際進到客廳。",
+          "assessment": "confirmed"
         },
         {
           "page": 5,
+          "textSha256": "d5c49d7531353a207bbd8fa46f0f98f8c572f7fd25577e4e05f105cab6befb12",
+          "background": "home-living-room",
+          "light": "day",
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
           "remote": [],
-          "mentioned": [],
+          "mentioned": [
+            "caller"
+          ],
           "crowds": [],
-          "reason": "通話畫面已收起，本頁未描寫熟人說話、動作或被提到；在場只有讀者。",
-          "assessment": "confirmed",
-          "textSha256": "0e35fef95f3e1bc21507a7b56e85ebbdaf5958d2d29a10f4d940472ac21026c3",
-          "background": "home-living-room",
-          "light": "day",
-          "dayOffset": 0
+          "reason": "電話已掛，主角一人喝水，正文以「他那邊」回想熟人的耳麥聽力，僅提到同一人而非仍在線。",
+          "assessment": "confirmed"
         }
       ]
     }
@@ -217,7 +221,7 @@
   "actualPages": [
     {
       "page": 1,
-      "textSha256": "8bddaa49fbd786f16c9837616477161d4a9e4047da3ebf0eed6a4f94b26839ab",
+      "textSha256": "3fb72efc1d071f91b3a26db2fdc374440821355eca68c1dadd8c8399aba2e276",
       "background": "home-living-room",
       "light": "day",
       "variant": "day",
@@ -273,7 +277,7 @@
     },
     {
       "page": 5,
-      "textSha256": "0e35fef95f3e1bc21507a7b56e85ebbdaf5958d2d29a10f4d940472ac21026c3",
+      "textSha256": "d5c49d7531353a207bbd8fa46f0f98f8c572f7fd25577e4e05f105cab6befb12",
       "background": "home-living-room",
       "light": "day",
       "variant": "day",

@@ -1,0 +1,60 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-008",
+  "category": "P1",
+  "classification": {
+    "groupId": "g1",
+    "topicId": "01"
+  },
+  "title": "鞋不用換",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "participants": {
+    "neighbor": {
+      "ref": "temporary:p1-008-neighbor",
+      "label": "男鄰居",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    }
+  },
+  "pages": [
+    {
+      "text": "下午有人敲門。你開了門，之前借你延長線的男鄰居站在客廳入口的地墊邊。他沒往裡走，只彎下腰要解鞋帶。延長線你早就捲好，放在客廳桌角。",
+      "background": "home-living-room",
+      "light": "day",
+      "enter": [
+        "neighbor"
+      ]
+    },
+    {
+      "text": "不用脫啦，我拿給你。你看，是這條吧？",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "對，這個插頭歪一點的。你有幫我捲喔？我自己收都打結。",
+      "speaker": "neighbor",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "他接過去比了比長度，你在門邊替他抓住另一端。線拉直，地墊上那隻快要被他踩扁的紙袋皺了一聲。你一抬腳把紙袋撥開，他也把線收回手裡。"
+    },
+    {
+      "text": "好，謝啦。我等等就要用。",
+      "speaker": "neighbor",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "他提著線轉身走了，你關好門，回客廳把桌角那張墊延長線的紙拿掉。空出來的地方剛夠放一杯水，杯把轉一下，還可以朝外。",
+      "exit": [
+        "neighbor"
+      ]
+    }
+  ]
+}

@@ -61,7 +61,7 @@
 
 ## 五、零事件過場
 
-P1／P4 當天確定未抽到額外 P 事件時，以一句符合日型的旁白帶過；不算事件、不占稿量、不改數值、不新增點擊，不取消既有行程。只沿用 [V1 零 T/G 概念](./02-事件分類與時間資格.md)，不搬用[原有 100 句上課日旁白](https://github.com/franksky1207/teacher-hell/blob/33f14a1c480e7a7d0a0b1c2be69cfe735ccbbebb/web/assets/zero-tg-day-lines.json)，也不套用其跳日操作。P1／P4 專屬旁白已建立，依下列資源與程式讀取契約取用。
+P1／P4 當天確定未抽到額外 P 事件時，以一句符合日型的旁白帶過；不算事件、不占稿量、不改數值、不新增點擊，不取消既有行程。只沿用 [V1 零 T/G 概念](./02-事件分類與時間資格.md)，不搬用[原有 100 句上課日旁白](../../web/assets/zero-tg-day-lines.json)，也不套用其跳日操作。P1／P4 專屬旁白已建立，依下列資源與程式讀取契約取用。
 
 ## 六、故事製作與摘要規劃
 
@@ -266,17 +266,35 @@ P2 週段長度、63 篇每日行程與背景配置已在其文件；跨類背�
 
 ## 零事件旁白資源與程式讀取契約（2026-12-07）
 
-既有 T/G 100 句不變；P1 300 句、P4 104 句，新增 404 句，總計 504 句，不計入 606 篇正式故事。P1／P4 每日確定零件才展示一句，固定行程、休假自然恢復與其他獨立制度照常，不增加點擊或額外推進日期。
+T/G 原有 100 句已由歷史提交恢復至現行工作分支，逐句文字與排列順序不變；P1 300 句、P4 104 句，共 **504 句、14 個獨立池**。旁白不計入 T/G 2400 篇或 P 606 篇正式故事，不生成事件選項、不改數值。
 
-唯一正文來源（UTF-8 JSON，勿另造平行文字庫）：
+### 唯一正文來源與統一格式
 
-- [P1 零事件旁白](../../content/events-v1/P/P1/零事件旁白.json)：`category=P1`、1 池、300 句。
-- [P4 零事件旁白](../../content/events-v1/P/P4/零事件旁白.json)：`category=P4`、12 池、104 句。
+以下三份 UTF-8 JSON 為各類旁白唯一正式文字來源，未來打包工具必須顯式納入，不得只掃描正式故事 JSON 或從歷史提交下載：
 
-兩檔皆採 `version:1`、`selection`、`zeroEventProbability`、`pools[]`；每池 `id` 為穩定機器鍵，`label` 為人類可讀名稱，`grades` 為適用年級，`eligibleDays` 為規劃核對數而非抽選權重，`lineCount` 必須等於 `lines.length`，`lines[]` 是按序顯示的原文。學測前三日與考前放假另有 `date`，家長日 `presentation=morning-fixed-activity-completion`；其餘 `normal-day-flow-summary` 不表示額外的操作時間。程式應先由正式校曆決定實際 P 日型、年級及日期，再映射池 ID，不能由文字猜測日型；考前放假與正式學測日別不得混用。
+| 類別鍵 | 現行資源 | 池數 | 句數 |
+|---|---|---:|---:|
+| `TG` | [zero-tg-day-lines.json](../../web/assets/zero-tg-day-lines.json) | 1 | 100 |
+| `P1` | [零事件旁白.json](../../content/events-v1/P/P1/零事件旁白.json) | 1 | 300 |
+| `P4` | [零事件旁白.json](../../content/events-v1/P/P4/零事件旁白.json) | 12 | 104 |
 
-建議存檔鍵（未接線）：`zeroPLineState={nextIndexByPool:{},lastShown:{date,category,poolId,index}}`；池鍵使用 `category + ":" + pool.id`，索引從 0 開始。當日確定無額外 P 事件且尚未選定旁白，讀取該池 nextIndex（初始0），取得原文，將已選日期／池／索引與更新後的 nextIndex 同一存檔交易保存；索引以池長取餘數。若當日已選定則讀回同一索引，不重選、不再累加。各池獨立循環，只在池耗盡後回第一句；同一輪三年不因學期或年級重置，新生涯才初始化。不可隨機洗牌，也不可因快轉或重載而重複消耗。舊存檔無此欄位可初始化，但不得對已結算日期補消耗。資源缺失、日型未映射或欄位非法須明確報錯／保留既有行程，不得拿其他池或 T/G 文字補用。
+三檔共用 `version:1`、`category`、`selection`、`zeroEventProbability`、`pools[]`；每池 `id` 為穩定機器鍵，`label` 為人類可讀名稱，`grades` 為適用年級，`eligibleDays` 是規劃核對數而非權重，`lineCount` 必須等於 `lines.length`，`lines[]` 是按序顯示的原文。T/G 的 0.1 僅是候選件數為 0 的規劃機率，若候選不足或排程後實際可演出為 0 亦屬零事件；不可將此欄位當作第二次機率抽選。P1／P4 機率仍為 0.7／0.6。各檔案的機率只供規劃核對，不由旁白讀取器負責抽事件。
 
-P4 池明細：`regular-exam` 27、`final-exam-junior` 15、`final-exam-senior` 3、`parent-day` 8、`graduation-exam` 3、`saturday-study` 27、`gsat-mock` 10、`subject-mock` 3、`gsat-eve` 2、`gsat-day1` 2、`gsat-day2` 2、`gsat-day3` 2。各池按適用日 × 0.6 × 2 無條件進位；旁白池不等於17個正式故事池。P1 單池 `general-holiday` 300 句。三年全部適用日均為零事件的極端情況，P1／P4 各池仍不耗盡。
+### 日型映射及顯示方式
 
-本契約僅供未來程式讀取，非遊戲引擎接入；正式部署、校曆映射、存檔交易與畫面整合須另行授權及測試。
+程式先依正式校曆與實際事件排程決定合法日型，確認當日最終沒有額外事件後，才選擇對應資源與池。禁止以文字猜測日型、跨類補文或額外擲骰。
+
+- T/G：`TG:general-school-day`；只用於 550 個合法 T/G 日，且最終實際可演出事件為零。維持原先只顯示日期與一句旁白、玩家按一次繼續後換日的操作，既有制度結算仍須依法執行。呈現鍵 `date-and-narration-confirm-next-day`。
+- P1：`P1:general-holiday`，單池 300 句。
+- P4：按正式日型映射 12 池，期末考須再分高一／二、高三；家長日三個年級共用，僅上午半天，呈現鍵 `morning-fixed-activity-completion`；學測考前放假及正式學測三天用明確 `date` 核對。
+- P1／P4：一般呈現鍵 `normal-day-flow-summary`，跟著原本流程帶過，不增加點擊，不額外推進日期，不取代固定行程、休假自然恢復及其他獨立制度。P2／P3／P5／H4 不使用本旁白庫。
+
+### 統一索引與存讀檔（待正式接線）
+
+建議統一存檔鍵：`zeroEventLineState={nextIndexByPool:{},lastShown:{date,category,poolId,index}}`。池鍵為 `category + ":" + pool.id`，索引自 0 開始。當日已確定最終零事件且未選定旁白，取該池 nextIndex（預設0），將本日選定日期／類別／池／索引及更新後 nextIndex 同一存檔交易保存，索引以池長取餘數。同日重載讀回同一索引，不重選或再次遞增；同一生涯跨學期、年級、年度不重置，各池獨立，只有新生涯才初始化。按序取用，耗盡才循環，不隨機洗牌。歷史 T/G 原用法保持不變；舊契約中的 `zeroPLineState` 為尚未接線的建議鍵，改用此統一鍵；若日後發現有已使用的舊欄位，遷移須保留索引及當日紀錄，不得默默重置。舊存檔確無相關欄位才初始化，不補消耗已結算日期。資源缺失、日型未映射或欄位非法須明確報錯，保留既定行程，不以其他池補用。
+
+P4 池明細：`regular-exam` 27、`final-exam-junior` 15、`final-exam-senior` 3、`parent-day` 8、`graduation-exam` 3、`saturday-study` 27、`gsat-mock` 10、`subject-mock` 3、`gsat-eve` 2、`gsat-day1` 2、`gsat-day2` 2、`gsat-day3` 2。各池按適用日 × 0.6 × 2 無條件進位，與17個正式故事池區別。P1／P4 即使三年所有適用日為零件亦不耗盡；T/G 100 句若實際零件日超過100天，依原規則循環。
+
+### 接線驗收與界線
+
+未來程式須從上列現行檔案解析三類資源，驗證 14 池／504 句、ID 唯一、池數及句數、日期和年級映射、T/G與P不同呈現操作、索引跨存讀檔保留、用完循環與新生涯重置；檢查 P 正式故事匯出器不要將旁白 JSON 當正式故事。實際部署須確保資源均進入輸出並由瀏覽器可取得。此為資料契約，不代表事件引擎、存檔、頁面、正式部署已接線或驗收。

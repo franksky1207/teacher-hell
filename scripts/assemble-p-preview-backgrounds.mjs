@@ -19,13 +19,23 @@ const groups=mergeCatalog(source.BACKGROUND_GROUPS,roster);
 const formal=new Set(source.BACKGROUND_ENTRIES.map(e=>e.filename));
 if(formal.size!==source.BACKGROUND_ENTRIES.length)throw Error('Duplicate main version filename');
 const artTree=new Set(artSha==='none'?[]:git('ls-tree','-rz','--name-only',artSha).toString().split('\0'));
-const approvedPath='docs/art/p-backgrounds/p2-progress.json';
-const approval=artTree.has(approvedPath)?JSON.parse(read(artSha,approvedPath)):{groups:[]};
 const artGroups=new Map();
-for(const group of approval.groups){
- const f=group.id+'-'+group.variant+'.webp';
- if(artGroups.has(f)||!roster.some(r=>r.filename===f)||!/^docs\/art\/p-backgrounds\/p2-[a-z0-9-]+\.json$/.test(group.record))throw Error('Invalid art approval: '+f);
- artGroups.set(f,group);
+for(const [batch,first,last] of [['p2',33,41],['p34',42,Infinity]]){
+ const progressPath='docs/art/p-backgrounds/'+batch+'-progress.json';
+ if(!artTree.has(progressPath))continue;
+ const {groups:records}=JSON.parse(read(artSha,progressPath));
+ if(!Array.isArray(records))throw Error('Invalid art progress: '+batch);
+ for(const group of records){
+  const f=group.id+'-'+group.variant+'.webp';
+  const row=roster.find(r=>r.filename===f&&r.number>=first&&r.number<=last);
+  const recordPath='docs/art/p-backgrounds/';
+  const recordName=batch==='p2'?/^p2-[a-z0-9-]+\.json$/:/^p[34]-n0[1-7]-[a-z0-9-]+\.json$/;
+  if(artGroups.has(f)||!row||typeof group.record!=='string'||!group.record.startsWith(recordPath)||
+    !recordName.test(group.record.slice(recordPath.length)))throw Error('Invalid art evidence registration: '+f);
+  if(batch==='p34'&&(group.status!=='uploaded_verified_pending_user_review'||group.userApproval!=='pending'))
+   throw Error('Invalid P3/P4 art review status: '+f);
+  artGroups.set(f,group);
+ }
 }
 const states={},available=[],approved=[],candidateProof={};
 const sha256=b=>createHash('sha256').update(b).digest('hex');
@@ -39,6 +49,7 @@ for(const entry of entriesFor(groups)){
  if(hits===1)throw Error('Incomplete art pair: '+filename);
  const a=artGroups.get(filename);
  if(!hits){if(a)throw Error('Recorded art pair missing: '+filename);states[filename]=statuses.pending;continue;}
+ if(!a&&roster.some(r=>r.filename===filename&&r.number>=33))throw Error('Missing technical evidence for candidate: '+filename);
  const evidence=a?JSON.parse(read(artSha,a.record)):null;
  if(evidence&&(evidence.id+'-'+evidence.variant+'.webp'!==filename||!hex(evidence.assetCommit)||a.assetCommit!==evidence.assetCommit||a.status!==evidence.status))throw Error('Art approval or version conflict: '+filename);
  const userApproved=evidence?.status==='user_approved'&&evidence?.userApproval==='approved'&&a?.userApproval==='approved';
@@ -47,6 +58,9 @@ for(const entry of entriesFor(groups)){
   const bytes=read(artSha,path),sha=sha256(bytes);
   if(evidence){
    const f=evidence.files[dirs[i]],[w,h]=dimensions[dirs[i]];
+   if(evidence.batch==='p34'&&(!f||f.assetCommit!==evidence.assetCommit||
+     sha256(read(evidence.assetCommit,path))!==sha||f.remoteReadback!=='byte_sha256_and_decode_match'))
+      throw Error('Candidate diverges from its fixed source: '+path);
    if(!f||f.path!==path||f.width!==w||f.height!==h||f.mode!=='RGB'||f.format.toLowerCase()!=='webp'||f.bytes!==bytes.length||f.sha256!==sha||f.remoteSHA256!==sha||f.decoded!==true)throw Error('Art verification record mismatch: '+path);
   }
   candidateProof[path]=sha;

@@ -7,15 +7,16 @@ const doc=readFileSync(new URL('../docs/story-production-v1/P背景素材-候選
 const main=groupsInOrder.map(id=>({id,label:id,scenes:id==='leisure'?['forest-trail','coast','park-path'].map(t=>({id:'leisure-'+t,label:t,variants:['day']})):[]}));
 test('merge adds only new scene IDs; winter remains a variant of existing locations',()=>{
  const rows=parseRoster(doc),merged=mergeCatalog(main,rows),all=entriesFor(merged);
- assert.equal(rows.length,41);
+ assert.equal(rows.length,50);
  assert.equal(merged.length,8);
- assert.equal(all.length,41);
- assert.equal(new Set(all.map(x=>x.scene)).size,38);
+ assert.equal(all.length,50);
+ assert.equal(new Set(all.map(x=>x.scene)).size,44);
  assert.equal(main.find(g=>g.id==='leisure').scenes[0].variants.length,1);
  for(const entry of all){
   const label=labelFor(entry,{day:'白天',winter:'冬季'});
   assert.equal(label==='夏季',entry.seasonal&&entry.variant==='day');
   if(entry.variant==='winter')assert.equal(label,'冬季');
+  if(entry.variant==='night')assert.equal(labelFor(entry,{night:'夜晚'}),'夜晚');
  }
 });
 test('invalid scene mapping, missing seasonal parent, and duplicate version all fail',()=>{
@@ -28,4 +29,16 @@ test('already formal roster scene/variant does not double register',()=>{
  const merged=mergeCatalog(main,parseRoster(doc));
  const second=mergeCatalog(merged,parseRoster(doc));
  assert.deepEqual(second,merged);
+});
+
+test('P3 and P4 register their nine approved technical IDs without affecting seasons',()=>{
+ const rows=parseRoster(doc),entries=entriesFor(mergeCatalog(main,rows));
+ assert.deepEqual(rows.slice(41).map(x=>x.filename),[
+  'leisure-outdoor-barbecue-day.webp','leisure-outdoor-barbecue-night.webp',
+  'leisure-riverside-path-day.webp','leisure-riverside-path-night.webp','leisure-park-path-night.webp',
+  'leisure-taiwanese-temple-day.webp','leisure-public-event-plaza-day.webp',
+  'outside-exam-venue-entrance-day.webp','outside-exam-candidate-lounge-day.webp',
+ ]);
+ assert.deepEqual(entries.filter(x=>x.scene==='leisure-park-path').map(x=>x.variant),['day','winter','night']);
+ assert.equal(entries.filter(x=>x.seasonal).length,7);
 });

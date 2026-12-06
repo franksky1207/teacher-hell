@@ -1,0 +1,55 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-015",
+  "category": "P1",
+  "classification": {
+    "groupId": "g1",
+    "topicId": "02"
+  },
+  "title": "豆漿先別封口",
+  "trigger": {
+    "slots": [
+      "morning"
+    ]
+  },
+  "pages": [
+    {
+      "text": "早餐店的店員把蛋餅盤推過來，另一手拿著裝好豆漿的紙杯，正要往封膜機送。你指了指杯口。都要在這裡吃了，少一張膜也好。",
+      "background": "outside-breakfast-shop",
+      "light": "day",
+      "enter": [
+        "clerk"
+      ]
+    },
+    {
+      "text": "溫豆漿不用封，我在這裡喝就好。",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "好，那我放桌上，你別捏杯口，這個杯子軟。",
+      "speaker": "clerk",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "她把豆漿放在你手邊，朝煎台那頭一看。你拿筷子把蛋餅翻了個面，沒沾到醬的那角剛好朝上，就從那裡夾了一塊。"
+    },
+    {
+      "text": "店員已經去忙別的。你本來單手抓杯子，想起她才交代過，換成兩手捧。下一口夾到有醬的地方，有點鹹，再喝口豆漿就順了。最後剩一小塊，也不用補醬。",
+      "exit": [
+        "clerk"
+      ]
+    }
+  ],
+  "participants": {
+    "clerk": {
+      "ref": "temporary:p1-015-clerk",
+      "label": "女店員",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-01"
+      }
+    }
+  }
+}

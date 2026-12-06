@@ -1,0 +1,54 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-144",
+  "category": "P1",
+  "classification": {
+    "groupId": "g4",
+    "topicId": "13"
+  },
+  "title": "一個人也用兩張紙巾",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "咖啡店只空出共桌的一角，你坐下時，對面的女子已在桌面兩側各放了一張紙巾。杯下那張濕了一圈，另外那張還全乾。",
+      "background": "outside-cafe",
+      "enter": [
+        "woman"
+      ]
+    },
+    {
+      "text": "這張也是妳的嗎？我怕推到妳要用的東西。",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "是我的，等走之前要擦桌子。我每次杯子拿起來才看到那圈水，現在先放一張在旁邊，拿了就能擦。",
+      "speaker": "woman",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "她喝完，把杯子一提，另一隻手就抽到剛才那張乾的。桌上的水圈擦掉了，她把紙巾捏成一小團，跟杯子一起拿著站了起來。"
+    },
+    {
+      "text": "你低頭把自己的杯子挪一下，再看時，對面的座位已經空了。桌面只剩木頭原來的紋路，也沒留下一角紙巾。",
+      "exit": [
+        "woman"
+      ]
+    }
+  ],
+  "participants": {
+    "woman": {
+      "ref": "temporary:p1-144-woman",
+      "label": "共桌的女子",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-02"
+      }
+    }
+  }
+}

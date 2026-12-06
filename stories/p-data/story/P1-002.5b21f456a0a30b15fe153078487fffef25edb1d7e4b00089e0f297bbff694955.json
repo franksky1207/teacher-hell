@@ -1,0 +1,58 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-002",
+  "category": "P1",
+  "classification": {
+    "groupId": "g1",
+    "topicId": "01"
+  },
+  "title": "兩格信箱中間",
+  "trigger": {
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "neighbor": {
+      "ref": "temporary:p1-002-neighbor",
+      "label": "女鄰居",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-senior-female-01"
+      }
+    }
+  },
+  "pages": [
+    {
+      "text": "你在大樓門廳開了信箱，紙袋朝裡橫著，得用兩隻手拉。門廳來了一位頭髮花白的女鄰居，她走到你隔壁那格信箱前，拎著布袋等了一下。",
+      "background": "home-apartment-lobby",
+      "light": "day",
+      "enter": [
+        "neighbor"
+      ]
+    },
+    {
+      "text": "你先拿。兩邊一起開會卡住。",
+      "speaker": "neighbor",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "袋子出來了，她把自己的信箱門拉開一點，門邊幾乎碰到你的。她又收回手，低頭把鬆掉的布袋提把繞上手腕，等你把門合上。"
+    },
+    {
+      "text": "你往上抬一點就能關。別推，我上次推半天也沒用。",
+      "speaker": "neighbor",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "你依她說的往上托，鎖舌果然進去了。她抽出一張薄薄的廣告紙，朝你點點頭，拎起布袋，伸手去推玻璃門。"
+    },
+    {
+      "text": "玻璃門關上了。你在門廳順手翻了翻，挑出那張宣傳單，對摺一下丟進紙類回收桶。剩下兩封信跟紙袋一起夾在腋下，帶上樓拆。",
+      "exit": [
+        "neighbor"
+      ]
+    }
+  ]
+}

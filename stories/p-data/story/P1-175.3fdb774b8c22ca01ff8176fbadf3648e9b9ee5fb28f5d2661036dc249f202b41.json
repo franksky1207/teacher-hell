@@ -1,0 +1,54 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-175",
+  "category": "P1",
+  "classification": {
+    "groupId": "g6",
+    "topicId": "16"
+  },
+  "title": "早就到了，電梯卻往上",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "門廳的電梯叮一聲，你剛踏出半步，才看見門楣的箭頭朝上。你把腳收回來。一位女子也走到等候線旁，順著你抬頭的方向看。",
+      "background": "home-apartment-lobby",
+      "enter": [
+        "woman"
+      ]
+    },
+    {
+      "text": "這台是往上的喔？我從那邊過來沒看到燈，剛好要上樓。",
+      "speaker": "woman",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "對，這台往上。我在等往下的，剛剛聽到叮一聲就差點走進去了。",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "她點點頭走進去，轉身按了一下樓層。你往旁邊退開，讓出門口。門還沒關，她又抬頭確認了一次箭頭。"
+    },
+    {
+      "text": "電梯門闔上，向上的箭頭還亮著。你本來以為還得等那部跑完一圈，旁邊這時也叮了一聲。這次你先抬頭，等向下的箭頭亮了才走。",
+      "exit": [
+        "woman"
+      ]
+    }
+  ],
+  "participants": {
+    "woman": {
+      "ref": "temporary:p1-175-woman",
+      "label": "等電梯的女子",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-02"
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-023",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "regular-exam"
+  },
+  "title": "考完才知道哪一科忘了帶複習本",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-015",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-015",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "兩科中間休息時，一個學生在走廊上翻書包。他手裡已經有一本複習本，看了封面一眼，卻還是低頭往包包裡找。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "老師，我下一科那本放在教室，帶出來的是剛考完的。難怪我剛才怎麼翻都是已經不用看的。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "現在還在休息，回去拿就好。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "我出門前還想說，等下休息不用特地跑回去。結果白帶一本出來。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "他自己笑了，抱著那本剛考完的書，轉身往教室走。",
+      "background": "school-corridor",
+      "light": "day",
+      "expression": {
+        "student": "happy"
+      }
+    },
+    {
+      "text": "教室門口已經空了。走廊上還沒響起下一科開考的鐘聲，時間是還夠，只是他原本想省的那一趟，這下還是走了。",
+      "background": "school-corridor",
+      "light": "day",
+      "exit": [
+        "student"
+      ]
+    }
+  ]
+}

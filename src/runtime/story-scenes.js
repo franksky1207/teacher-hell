@@ -115,6 +115,23 @@ export const STORY_SCENE_LOCATIONS=Object.freeze({
   "graduation:evening-party": {
     "scene": "graduation-evening-party",
     "label": "畢旅晚會"
-  }
+  },
+  "school:anniversary-stalls": {"scene":"school-anniversary-stalls","label":"校慶－班級擺攤區"},
+  "school:spring-fair-stalls": {"scene":"school-spring-fair-stalls","label":"春季園遊會－商家攤位區"},
+  "school:auditorium-university-fair": {"scene":"school-auditorium-university-fair","label":"禮堂－大學博覽會"},
+  "school:auditorium-competition": {"scene":"school-auditorium-competition","label":"禮堂－正式比賽"},
+  "graduation:immersive-light-gallery": {"scene":"graduation-immersive-light-gallery","label":"沉浸式光影體驗館"},
+  "graduation:retro-arcade": {"scene":"graduation-retro-arcade","label":"復古遊戲館"},
+  "graduation:mountain-village": {"scene":"graduation-mountain-village","label":"山城觀光聚落"},
+  "graduation:mountain-viewpoint": {"scene":"graduation-mountain-viewpoint","label":"山城高處觀景平台"},
+  "graduation:go-kart-track": {"scene":"graduation-go-kart-track","label":"卡丁車體驗場"},
+  "graduation:high-ropes-course": {"scene":"graduation-high-ropes-course","label":"高空繩索冒險區"},
+  "graduation:paintball-field": {"scene":"graduation-paintball-field","label":"戶外漆彈活動場"},
+  "graduation:aquarium-exhibit": {"scene":"graduation-aquarium-exhibit","label":"海洋生物館大型展區"},
+  "graduation:aquarium-tunnel": {"scene":"graduation-aquarium-tunnel","label":"海底隧道"},
+  "graduation:ferry-deck": {"scene":"graduation-ferry-deck","label":"渡輪戶外甲板"},
+  "graduation:wildlife-viewing": {"scene":"graduation-wildlife-viewing","label":"野生動物觀賞區"},
+  "graduation:animal-feeding": {"scene":"graduation-animal-feeding","label":"動物餵食體驗區"},
+  "school:auditorium-graduation": {"scene":"school-auditorium-graduation","label":"禮堂－畢業典禮"}
 });
 export const STORY_SCENE_IDS=Object.freeze(Object.keys(STORY_SCENE_LOCATIONS));

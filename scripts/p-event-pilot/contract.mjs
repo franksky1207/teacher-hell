@@ -37,13 +37,14 @@ function effects(story, path) {
   shape(delta, path, STATUS);
   const values = STATUS.map(k => delta[k]);
   const p4 = story.category === 'P4';
+  const integerDelta = p4 || story.category === 'P3';
   for (const [i, n] of values.entries())
-    check(Number.isFinite(n) && n >= -1 && n <= (p4 ? 2 : 4) && (!p4 || Number.isInteger(n)),
+    check(Number.isFinite(n) && n >= -1 && n <= (p4 ? 2 : 4) && (!integerDelta || Number.isInteger(n)),
       path + '.' + STATUS[i], 'invalid raw delta');
   const total = values.reduce((a, b) => a + b, 0);
   check(p4 ? total === 0 : Math.abs(total - 8) <= 1e-12, path,
     p4 ? 'P4 raw total must be 0' : 'P3/P5 raw total must be +8');
-  if (p4) check(values.filter(n => n === 0).length <= 1, path, 'P4 allows at most one zero');
+  if (integerDelta) check(values.filter(n => n === 0).length <= 1, path, story.category + ' allows at most one zero');
 }
 export function catalogFromGroups(groups) {
   const pairs = groups.flatMap(group => group.scenes.map(s => [s.id, { group: group.id, variants: s.variants }]));

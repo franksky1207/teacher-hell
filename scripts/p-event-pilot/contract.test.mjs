@@ -73,6 +73,8 @@ invalid('no choices', b => b.stories[0].choices = [], /unknown field/);
 invalid('no next story handoff', b => b.stories[0].nextStoryId = 'test:p1:other', /unknown field/);
 invalid('no P1/P2 teacher delta', b => b.stories[0].teacherDelta = {}, /no teacher delta/);
 invalid('P3/P5 raw sum required even if individual values are within range', b => b.stories[4].teacherDelta['情緒'] = 1, /total must be \+8/);
+invalid('P3 fractional values rejected even with a legal sum', b => b.stories[2].teacherDelta = {'精神':3.5,'熱忱':2.5,'情緒':1,'掌控':1}, /invalid raw delta/);
+invalid('P3 two zeros rejected even with a legal sum', b => b.stories[2].teacherDelta = {'精神':4,'熱忱':4,'情緒':0,'掌控':0}, /at most one zero/);
 invalid('P4 cannot use four zeros', b => Object.keys(b.stories[3].teacherDelta).forEach(k => b.stories[3].teacherDelta[k] = 0), /at most one zero/);
 invalid('P4 fractional values rejected', b => b.stories[3].teacherDelta['精神'] = 1.5, /invalid raw delta/);
 invalid('future bundle versions not guessed', b => b.version = 2, /unsupported contract version/);

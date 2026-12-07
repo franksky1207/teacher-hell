@@ -47,7 +47,8 @@ function update(target,item){
  if(item.simulateMissing){fail();return;}
  const orientation=query.matches?'mobile':'desktop';
  const proof=item.entry.p2Proof?.[orientation] ?? item.entry.p3Proof?.[orientation] ?? item.entry.p4Proof?.[orientation];
- const base=proof?new URL('../preview-p/',document.baseURI):document.baseURI;
+ // Archived previews have their own explicitly pinned overlay; V1 always loads its local assets.
+ const base=document.baseURI;
  const urls=sceneImageUrls(item.entry,base);
  if(!urls?.[orientation]){fail();return;}
  const assetUrl=new URL(urls[orientation]);

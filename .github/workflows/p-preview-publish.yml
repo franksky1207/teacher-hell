@@ -1,28 +1,25 @@
-name: Publish isolated P preview (manual)
+name: Validate V1 P release candidate (no publication)
+
 on:
   workflow_dispatch:
+
 permissions:
-  contents: write
-concurrency:
-  group: teacher-hell-preview-publication
-  cancel-in-progress: false
+  contents: read
+
 jobs:
-  publish-p:
-    if: github.ref == 'refs/heads/work/p-events-pilot-20261205'
+  validate-v1:
+    if: github.ref == 'refs/heads/content/events-production-v1'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - name: Publish P preview (main official art + optional art branch candidates)
-        run: bash scripts/deploy-p-preview.sh
-      - name: Confirm both previews remain available in Pages tree
+      - name: Validate 606 stories and prepare a local-only candidate
         run: |
-          git fetch origin gh-pages
-          git cat-file -e 'origin/gh-pages:preview/index.html'
-          git cat-file -e 'origin/gh-pages:preview-p/index.html'
-          git cat-file -e 'origin/gh-pages:preview-p/p-preview-background-source.json'
+          node scripts/p-event-stage-a/career-catalog.mjs --check
+          node scripts/p-event-stage-a/v1-release.mjs "$RUNNER_TEMP/v1-p-candidate"

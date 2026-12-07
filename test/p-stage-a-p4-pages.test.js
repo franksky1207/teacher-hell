@@ -10,7 +10,7 @@ import {BACKGROUND_GROUPS} from '../web/background-scenes.js';
 import {planTaxonomy} from '../scripts/p-event-stage-a/taxonomy.mjs';
 const options={mode:'production',taxonomy:planTaxonomy(),backgrounds:catalogFromGroups(BACKGROUND_GROUPS)};
 const source=id=>readFile(new URL('../content/events-v1/P/P4/'+id+'.json',import.meta.url),'utf8').then(JSON.parse);
-test('P4 published exam art uses only approved story IDs and exact shared desktop/mobile paths', async()=>{
+test('P4 formal exam art resolves exact V1 entries, preserves archived proofs and refuses other story IDs', async()=>{
   const seen=new Map();
   for(const route of P4_PREVIEW_BACKGROUNDS){
     assert.equal(p4AssetPath(route,'desktop'),'preview-p/web/assets/backgrounds/desktop/'+route.filename);
@@ -20,7 +20,10 @@ test('P4 published exam art uses only approved story IDs and exact shared deskto
       const story=await source(id);
       validatePStory(story,options);
       const frames=story.pages.map((_,i)=>projectPPage(story,i,{backgroundEntries:BACKGROUND_ENTRIES}));
-      assert.ok(frames.some(x=>x.scene.entry===route),id+' must actually use '+route.scene);
+      const canonical=BACKGROUND_ENTRIES.find(entry=>entry.scene===route.scene&&entry.variant===route.variant);
+      assert.ok(canonical,id+' must have a formal V1 asset');
+      assert.ok(frames.some(x=>x.scene.entry===canonical),id+' must actually use canonical '+route.scene);
+      assert.equal(canonical.p4Proof,undefined,'V1 should not use the old Pages art-copy proof route');
       seen.set(id,route.scene);
     }
   }

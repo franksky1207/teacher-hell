@@ -18,11 +18,11 @@ function once(source,needle,replacement){
 }
 function avgSource(raw, moduleURL){
   const src="import {p3IsolatedEntries,p3IsolatedSeasonalVariant} from "+JSON.stringify(moduleURL)+";\n"+raw;
-  return once(once(src,'const versions=p3Entries(p2Entries(backgroundEntries,story),story).filter(entry=>entry.scene===background);',
+  return once(once(src,'const versions=scopedPBackgroundEntries(backgroundEntries,story).filter(entry=>entry.scene===background);',
     'const versions=[...p2Entries(backgroundEntries,story),...p3IsolatedEntries(story,P2_PREVIEW_BACKGROUNDS)].filter(entry=>entry.scene===background);'),
   'const variant=authoredVariant??p2SeasonalVariant(story,background,light)??p3SeasonalVariant(story,background,light);',
   'const variant=authoredVariant??p2SeasonalVariant(story,background,light)??p3IsolatedSeasonalVariant(story,background,light);')
-  .replace('{p2Entries,p2SeasonalVariant}','{p2Entries,p2SeasonalVariant,P2_PREVIEW_BACKGROUNDS}');
+  .replace('{p2SeasonalVariant}','{p2Entries,p2SeasonalVariant,P2_PREVIEW_BACKGROUNDS}');
 }
 export async function loadP3Isolated({root,repo,pagesSha,mainSha}){
   need(path.isAbsolute(root)&&path.isAbsolute(repo)&&hex(mainSha)&&pagesSha===P3_ART_PAGES_COMMIT,
@@ -90,7 +90,7 @@ export async function buildP3Isolated({root,repo,pagesSha,mainSha,sourceSha,out,
   for(const n of modules){
     let src=await fs.readFile(path.join(root,'web',n),'utf8');
     if(n==='p-story-avg.js')src=avgSource(src,'./'+name);
-    if(n==='scene-background.js')src=once(src,'item.entry.p2Proof?.[orientation]',
+    if(n==='scene-background.js')src=once(once(src,'const base=document.baseURI;',"const base=proof?new URL('../preview-p/',document.baseURI):document.baseURI;"),'item.entry.p2Proof?.[orientation]',
       'item.entry.p2Proof?.[orientation] ?? (["127.0.0.1","localhost","[::1]"].includes(location.hostname) ? item.entry.isolatedArtProof?.[orientation] : null)');
     await write(base+suffix(n),src.replace(/(['"])\.\/([a-zA-Z0-9-]+\.js)\1/g,(whole,q,key)=>modules.has(key)?q+'./'+suffix(key)+q:whole));
   }

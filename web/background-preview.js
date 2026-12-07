@@ -1,4 +1,7 @@
-import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,BACKGROUND_VARIANT_LABELS,BACKGROUND_PREVIEW_STATES,backgroundUrl} from './background-scenes.js';
+import * as catalogue from './background-scenes.js';
+const {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,BACKGROUND_VARIANT_LABELS,backgroundUrl}=catalogue;
+// Historic candidate bundles supply provenance; formal V1 uses the regular catalogue.
+const BACKGROUND_PREVIEW_STATES=catalogue.BACKGROUND_PREVIEW_STATES??{};
 export const shownVariant=entry=>entry.seasonal&&entry.variant==='day'?'夏季':BACKGROUND_VARIANT_LABELS[entry.variant]??entry.variant;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderBackgroundPreview(){

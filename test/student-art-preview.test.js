@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import {ART_PREVIEW_CATEGORIES,renderArtPreview} from '../web/art-preview.js';
 import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,backgroundUrl} from '../web/background-scenes.js';
 import {renderBackgroundPreview} from '../web/background-preview.js';
@@ -235,11 +236,18 @@ test('transfer students share student-015 height baseline and consistent six-pos
  }
 });
 
-test('15-C backgrounds have 41 unique paired 16:9/9:16 preview entries',()=>{
- assert.equal(BACKGROUND_GROUPS.length,5);
- assert.equal(BACKGROUND_ENTRIES.length,41);
- assert.equal(new Set(BACKGROUND_ENTRIES.map(e=>e.filename)).size,41);
- assert.deepEqual(BACKGROUND_GROUPS.map(g=>BACKGROUND_ENTRIES.filter(e=>e.group===g.id).length),[23,4,5,3,6]);
+test('15-C backgrounds have 108 unique paired 16:9/9:16 preview entries',()=>{
+ assert.equal(BACKGROUND_GROUPS.length,8);
+ assert.equal(BACKGROUND_ENTRIES.length,108);
+ assert.equal(BACKGROUND_GROUPS.reduce((total,g)=>total+g.scenes.length,0),88);
+ const expectedNames=BACKGROUND_ENTRIES.map(e=>e.filename).sort();
+ for(const orientation of ['desktop','mobile']){
+  const files=readdirSync(new URL('../web/assets/backgrounds/'+orientation+'/',import.meta.url)).filter(f=>f.endsWith('.webp')).sort();
+  assert.deepEqual(files,expectedNames,orientation);
+ }
+
+ assert.equal(new Set(BACKGROUND_ENTRIES.map(e=>e.filename)).size,108);
+ assert.deepEqual(BACKGROUND_GROUPS.map(g=>BACKGROUND_ENTRIES.filter(e=>e.group===g.id).length),[28,7,15,20,7,10,3,18]);
  const base='https://franksky1207.github.io/teacher-hell/preview/';
  for(const e of BACKGROUND_ENTRIES){
   assert.equal(backgroundUrl(e,'desktop',base),base+'web/assets/backgrounds/desktop/'+e.filename);

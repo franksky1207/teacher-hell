@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {isDeepStrictEqual} from 'node:util';
 import {parseRoster,entriesFor,imagePath,dimensions,statuses} from './p-preview-catalog.mjs';
 const [out,mainSha,artSha='none']=process.argv.slice(2);
-const pagesSha=process.env.P_SHARED_PAGES_SHA,pSha=process.env.P_PREVIEW_COMMIT;
+const pagesSha=process.env.P_SHARED_PAGES_SHA,pSha=process.env.V1_PREVIEW_COMMIT??process.env.P_PREVIEW_COMMIT;
 if(!out||![mainSha,pagesSha,pSha].every(v=>/^[a-f0-9]{40}$/.test(v??''))||(artSha!=='none'&&!/^[a-f0-9]{40}$/.test(artSha)))throw Error('Missing fixed P, main, art or baseline Pages source');
 const root=resolve(out);
 const git=(...args)=>execFileSync('git',args,{maxBuffer:32*1024*1024});

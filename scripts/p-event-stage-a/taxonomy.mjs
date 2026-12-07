@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { calendarDay, gradeAt, examSchedule } from '../../src/calendar/calendar.js';
+import { calendarDay, gradeAt } from '../../src/calendar/calendar.js';
+import { p4CalendarPool } from '../../src/runtime/p-career.js';
 
 const read = filename => readFileSync(new URL('../../docs/story-production-v1/' + filename, import.meta.url), 'utf8');
 export const CAPS = Object.freeze({P1:243,P2:63,P3:87,P4:111,P5:102});
@@ -195,29 +196,12 @@ function p4SummaryDates(line) {
   }
   return dates;
 }
-function p4CalendarTopic(date,grade) {
-  const day=calendarDay(date,grade);
-  const kinds=day.activities.map(a=>a.kind);
-  if(kinds.includes('formal-gsat')) {
-    const node=day.activities.find(a=>a.kind==='formal-gsat');
-    return 'formal-gsat-day'+(node.dates.indexOf(date)+1);
-  }
-  if(grade===3&&day.holiday.some(h=>h.name==='高三學測考前放假'))return 'gsat-eve';
-  for(const id of ['parents','mock-gsat','mock-subject'])if(kinds.includes(id))return id;
-  if(day.exam){
-    const rounds=examSchedule(day.courseSemesterId,grade),round=rounds.find(r=>r.dates.includes(date));
-    if(!round)throw new Error('P4 exam date not resolved: '+date);
-    return round.kind==='graduation-exam'?'graduation-exam':round.round===rounds.at(-1).round?'final-exam':'regular-exam';
-  }
-  if(day.kind==='grade3-saturday'&&!day.activities.length)return 'grade3-saturday';
-  return null;
-}
 function p4Groups() {
   const source=readFileSync(new URL('../../content/events-v1/P/P4/故事主題與摘要規劃.md',import.meta.url),'utf8');
   const groups=[group('grade-1','高一',[],23),group('grade-2','高二',[],23),group('grade-3','高三',[],65)];
   const allDates=new Set(),allIds=new Set(),calendarDates=new Map();
   for(let d=new Date('2026-07-20T00:00:00Z');d<=new Date('2029-06-01T00:00:00Z');d.setUTCDate(d.getUTCDate()+1)){
-    const date=d.toISOString().slice(0,10),grade=gradeAt(date,2026),id=p4CalendarTopic(date,grade);
+    const date=d.toISOString().slice(0,10),grade=gradeAt(date,2026),id=p4CalendarPool(calendarDay(date,grade),grade);
     if(id){const key=grade+'/'+id;const list=calendarDates.get(key)??[];list.push(date);calendarDates.set(key,list);}
   }
   for(const {g,label,id,grade,quota,n} of P4_POOLS){

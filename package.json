@@ -47,7 +47,8 @@
     "content:draft-check": "node scripts/check-story-draft.mjs",
     "content:production": "node scripts/check-story-production.mjs",
     "test:story-draft": "node --test test/story-draft-validator.test.js",
-    "content:state-matrix": "node scripts/story-state-matrix.mjs"
+    "content:state-matrix": "node scripts/story-state-matrix.mjs",
+    "test:p": "node --test --test-concurrency=1 test/p-*.test.js test/p2-*.test.js test/background-unified.test.js scripts/p-event-pilot/contract.test.mjs"
   },
   "devDependencies": {
     "acorn": "8.15.0"

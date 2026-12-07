@@ -767,3 +767,8 @@ button:active:not(:disabled){transform:translateY(0)}
 @media(max-width:650px),(orientation:portrait){.notebook-student-portrait{width:min(100%,220px)}}
 .avg-update-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin:.35rem 0;padding:.5rem .75rem;border:1px solid #d4a64a;border-radius:.55rem;background:rgba(43,34,14,.92);color:#fff3d1;font-size:.86rem}
 .avg-update-banner button{padding:.32rem .75rem;border:1px solid #f0c66c;border-radius:.45rem;background:#d49d35;color:#1b1507;font-weight:700;cursor:pointer}
+/* Formal P uses the same story frame as T/G, with private event context kept
+   above the stage rather than occupying the authored body or dialogue panel. */
+.game--story .p-career-view{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.2rem}
+.p-career-view__status{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;padding:.15rem .4rem;color:#fff1d8;font-size:.75rem;background:rgba(17,31,53,.78);border-radius:.45rem}
+.p-career-view__status button{margin-inline-start:auto;padding:.15rem .4rem;font-size:inherit}

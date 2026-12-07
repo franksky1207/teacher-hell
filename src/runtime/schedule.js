@@ -1,4 +1,5 @@
 import {rejectedIssueReservation} from './issue-candidates.js';
+import {currentPCareerStory,pAllowsTG,pCareerAction} from './p-career-state.js';
 import { runtimeCalendarDay,runtimeSlot,aftercareActive,retiredAftercareReservation } from './aftercare-calendar.js';
 import { permitsStoryFollowup } from './story-content.js';
 /** Calendar boundary used by runtime/model and transactions; never imports runtime authority. */
@@ -141,15 +142,20 @@ export function planVacation(world,op,before){
 }
 export function nextVacationOperation(world){
  const plan=world.extensions['teacher-hell/world'].plan,task=plan.vacation;if(!isFormal(plan)||!task)return {status:'idle'};
- const state=world.extensions['teacher-hell/world'];
- if(state.history.some(h=>h.type==='academic')){
+ const state=world.extensions['teacher-hell/world'], legacy=pAllowsTG(world);
+ const pStory=currentPCareerStory(world), pAction=pCareerAction(world);
+ if(pStory&&!pStory.completed)return {status:'p-story-required',storyId:pStory.storyId,occurrenceKey:pStory.occurrenceKey,direction:task.direction,endDate:task.endDate};
+ if(pAction?.type==='p-draw'){
+  return {status:'p-draw-required',direction:task.direction,endDate:task.endDate,request:{id:createId('operation',[world.identity.attemptId,task.id,String(plan.cursor),'vacation-p-draw']),attemptId:world.identity.attemptId,expectedRevision:state.revision,actorId:world.identity.playerId,preconditions:[],operations:[pAction],calendarContext:{kind:'formal-event'}}};
+ }
+ if(legacy&&state.history.some(h=>h.type==='academic')){
   const reserved=state.history.filter(h=>h.type==='event-selection').flatMap(h=>h.data.selected).find(s=>s.date===world.position.date&&s.slotId===world.position.slotId&&!retiredAftercareReservation(world,s.eventId)&&!rejectedIssueReservation(world,s.eventId)&&!world.events.some(e=>e.id===s.eventId));
   if(reserved)return {status:'admission-required',eventId:reserved.eventId};
   if(!state.history.some(h=>h.type==='event-selection'&&h.at.date===world.position.date))return {status:'event-draw-required',catalogueId:state.history.findLast(h=>h.type==='event-catalogue')?.data.catalogueId??null,direction:task.direction,endDate:task.endDate};
  }
  const story=world.extensions['teacher-hell/world'].history.filter(h=>h.type==='story');
  const attention=world.events.map(e=>({event:e,state:story.findLast(h=>h.eventId===e.id)?.data.state})).find(x=>x.state&&x.state.mode!=='ended'&&(x.state.mode!=='waiting'||x.state.dueDate<=world.position.date&&permitsStoryFollowup(world,x.event)&&!formalSlot(world).slot.protected));
- if(attention)return {status:attention.state.mode==='waiting'?'follow-up-required':'decision-required',eventId:attention.event.id,direction:task.direction,endDate:task.endDate};
+ if(legacy&&attention)return {status:attention.state.mode==='waiting'?'follow-up-required':'decision-required',eventId:attention.event.id,direction:task.direction,endDate:task.endDate};
  if(world.events.some(e=>e.choice&&e.choice.confirmedOptionId===null))return {status:'decision-required',direction:task.direction,endDate:task.endDate};
  const r=world.extensions['teacher-hell/world'];return {status:'advance',direction:task.direction,endDate:task.endDate,request:{id:createId('operation',[world.identity.attemptId,task.id,String(plan.cursor),'vacation-step']),attemptId:world.identity.attemptId,expectedRevision:r.revision,actorId:world.identity.playerId,preconditions:[],operations:[...(r.history.some(h=>h.type==='slot-complete'&&h.cursor===plan.cursor)?[]:[{type:'finish-slot',completedActivityIds:[]}]),{type:'advance-time',planId:plan.id,steps:1}],calendarContext:{kind:'routine'}}};
 }

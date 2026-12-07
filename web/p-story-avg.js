@@ -1,8 +1,8 @@
 /** P AVG adapter: reuse V1 cast replay and presentation without opening a world. */
 import {BACKGROUND_ENTRIES} from './background-scenes.js';
-import {p2Entries,p2SeasonalVariant} from './p2-story-backgrounds.js';
-import {p3Entries,p3SeasonalVariant} from './p3-story-backgrounds.js';
-import {p4Entries} from './p4-story-backgrounds.js';
+import {p2SeasonalVariant} from './p2-story-backgrounds.js';
+import {p3SeasonalVariant} from './p3-story-backgrounds.js';
+import {scopedPBackgroundEntries} from './p-story-background-scope.js';
 import {STUDENT_ART_IDS, STUDENT_ART_OUTFITS, FULL_SHEET_CASUAL_SCENES} from './full-sheet-preview.js';
 import {NPC_SILHOUETTE_IDS} from './npc-silhouette-preview.js';
 import {adultPoseForExpression} from './story-art-context.js';
@@ -30,7 +30,7 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;',
 
 export function assertPPreviewAssetVersion(release,published) {
  if (release.mode!=='production') return;
- const main=published?.backgroundRelease?.main;
+ const main=published?.canonicalBackgroundRelease?.main??published?.backgroundRelease?.main;
  if (typeof main!=='string'||!/^[a-f0-9]{40}$/.test(main)||main!==release.backgroundCommit) {
   throw new RangeError('V1 預覽與 P 故事的正式背景版本無法對應，請重新同步來源後再試');
  }
@@ -79,8 +79,7 @@ export function pSceneAt(story, index, {backgroundEntries=BACKGROUND_ENTRIES, sl
  if (slotId!==undefined && slots?.length && !slots.includes(slotId)) throw new RangeError('試演時段不在故事資格中');
  const light=authoredLight??(dayOffset===0?slotLight(selectedSlot):null);
  if (background===null) return {dayOffset, background,light,variant:null,entry:null,label:'未指定場所',warning:''};
- backgroundEntries=p4Entries(backgroundEntries,story);
- const versions=p3Entries(p2Entries(backgroundEntries,story),story).filter(entry=>entry.scene===background);
+ const versions=scopedPBackgroundEntries(backgroundEntries,story).filter(entry=>entry.scene===background);
  if (!versions.length) throw new RangeError('未知正式背景場所：'+background);
  const variant=authoredVariant??p2SeasonalVariant(story,background,light)??p3SeasonalVariant(story,background,light);
  const entry=variant?versions.find(entry=>entry.variant===variant)??null:
@@ -101,6 +100,12 @@ export function projectPPage(story,index,options) {
  const {dayOffset}=scene;
  const participants=story.participants??{};
  for (const participant of Object.values(participants)) validatePArt(participant.art);
+ // Preview uses authored exhibition art. A career transaction supplies its
+ // already-saved actor identities; it never mutates the authored record.
+ const resolve=options?.resolveParticipant;
+ const resolved=new Map(Object.entries(participants).map(([role,participant])=>
+  [role, resolve?.(role,participant)??null]));
+ const nameFor=role=>resolved.get(role)?.name??labelFor(participants,role);
  const roles=new Map(Object.entries(participants));
  const pages=story.pages.slice(0,index+1).map(item=>{
   const speaker=item.speaker??null;
@@ -113,14 +118,15 @@ export function projectPPage(story,index,options) {
   const {ref,art}=participants[role];
   const student=art.kind==='student';
   if (student && actor.pose!==undefined) throw new RangeError('學生立繪不使用成人剪影姿勢：'+role);
-  return {role,id:ref,kind:art.kind,artId:art.id,name:labelFor(participants,role),position,expression,
+  return {role,id:ref,kind:art.kind,artId:art.id,name:nameFor(role),position,expression,
    pose:student?null:actor.pose??adultPoseForExpression(expression), speaking:page.speaker===role,
-   wear:student?art.wear??'uniform-summer':null,cell:student?art.cell??null:null};
+   wear:student?art.wear??'uniform-summer':null,cell:student?art.cell??null:null,
+   ...resolved.get(role)};
  });
- const speaker=story.pages[index].presentation==='monologue'?'老師（獨白）':labelFor(participants,page.speaker);
+ const speaker=story.pages[index].presentation==='monologue'?'老師（獨白）':nameFor(page.speaker);
  return {dayOffset,scene:{background:scene.background,light:scene.light,variant:scene.variant,entry:scene.entry,warning:scene.warning},
   page,sceneView:{label:scene.label,cast,speaker},
-  chatMessages:chatPages.map(message=>({speaker:labelFor(participants,message.speaker),text:message.text,own:message.speaker==='teacher'}))};
+  chatMessages:chatPages.map(message=>({speaker:nameFor(message.speaker),text:message.text,own:message.speaker==='teacher'}))};
 }
 
 export function pAvgAction(state,action,count) {
@@ -132,22 +138,28 @@ export function pAvgAction(state,action,count) {
  return state;
 }
 
-export function renderPStoryAvg(story,state,options) {
+export function projectPStoryView(story,state,options) {
  const projected=projectPPage(story,state.page,options);
  const {page,sceneView,scene,dayOffset,chatMessages}=projected;
  const last=state.page===story.pages.length-1;
  const metadata=story.category==='P2'&&story.pages.some(item=>item.dayOffset!==undefined)
   ? '<span class="p-day-label" data-p-day-offset="'+dayOffset+'">故事內第 '+(dayOffset+1)+' 天</span>' : '';
- const view=renderStoryView({page,sceneView,chatMessages,showSceneInSpecial:remote.has(page.presentation)&&sceneView.cast.length>0,
+ const view={page,sceneView,chatMessages,showSceneInSpecial:remote.has(page.presentation)&&sceneView.cast.length>0,
   pageIndex:state.page,pageCount:story.pages.length,canNext:!last&&!state.ended,
-  canPrevious:state.page>0&&!state.ended,canFinish:last&&!state.ended,ended:state.ended});
+  canPrevious:state.page>0&&!state.ended,canFinish:last&&!state.ended,ended:state.ended};
+ return {view,scene,metadata};
+}
+
+export function renderPStoryAvg(story,state,options) {
+ const {view,scene,metadata}=projectPStoryView(story,state,options);
+ const {sceneView}=view;
  return {entry:scene.entry,html:`<main class="game game--story ui2-preview avg-story-preview" data-p-avg="true">
   <nav class="ui2-preview-tools avg-compact-tools" aria-label="P 故事演出測試">
    <button type="button" data-action="avg-settings" aria-label="開啟 AVG 試演設定">⚙ 設定</button>
    <button type="button" data-action="p-avg-replay">重新播放</button>
    ${metadata}
   </nav>
-  ${view}
+  ${renderStoryView(view)}
   <p class="ui2-preview-caption" role="status">${esc(story.id)}｜${esc(story.title)}｜${esc(sceneView.label)}
    ${state.ended?'｜故事已結束。':''} ${esc(scene.warning)} <span data-avg-background-status></span>${pAvgTeacherDelta(story)}</p>
  </main>`};

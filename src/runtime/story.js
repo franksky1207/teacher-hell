@@ -3,7 +3,7 @@ import {renderStoryText,storySubject} from './story-text.js';
 import {validateIssueReservation,issueReservationDefinition,issueFollowupAllowed} from './event-candidates.js';
 import {boundRoles,validateBoundSelection} from './issue-candidates.js';
 import {compileConsequences} from './story-consequences.js';
-import { storyHistoryView,replayStoryNumeric,compactStoryPanelDelta,auditStoryNumericWitness } from './story-history-view.js';
+import { storyHistoryView,replayStoryNumeric,compactStoryPanelDelta,auditStoryNumericWitness,pOffsetBeforeStory } from './story-history-view.js';
 import { permitsStoryFollowup } from './story-content.js';
 import { homeroomOperation,homeroomBaseline,HOMEROOM_KEY } from './homeroom.js';
 import { institutionState } from './procedures.js';
@@ -259,6 +259,11 @@ export function validateStoryHistory(w){
      compiled.state.panelDelta=Object.fromEntries(Object.keys(delta).map(name=>[name,compiled.state.panelDelta[name]+delta[name]]));
     }else {
     const before=structuredClone(contract===2||witnessed||c.stages.some(s=>s.choices.some(o=>o.outcome.duty))?atWorld.numeric.evolution.world:w.numeric.evolution.world),after=structuredClone(before);
+    // Before the first P event, a legacy non-compact story must not inherit
+    // a correction from the final world used to replay this earlier receipt.
+    const pOffset=pOffsetBeforeStory(w,effect.order);
+    if(pOffset){before.pTeacherState={version:1,offset:pOffset};after.pTeacherState={version:1,offset:pOffset};}
+    else {delete before.pTeacherState;delete after.pTeacherState;}
     for(const x of effect.data.observed){const change=effect.data.changes.find(c=>same(c.target,x.target)&&c.code===x.code);need(change&&x.after===applyDelta(x.before,change.delta),'invalid numerical observation');if(contract===2)need(targetRecord(before,x.target)[x.code]===x.before,'numeric checkpoint differs from effect observation');targetRecord(before,x.target)[x.code]=x.before;targetRecord(after,x.target)[x.code]=x.after;}
     const a=deriveWorldPanel(before),b=deriveWorldPanel(after);compiled.state.panelDelta=Object.fromEntries(Object.keys(a).map(k=>[k,compiled.state.panelDelta[k]+(b[k]-a[k])]));
     }

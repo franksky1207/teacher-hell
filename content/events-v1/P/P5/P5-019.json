@@ -1,0 +1,123 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-019",
+  "classification": {
+    "groupId": "christmas",
+    "topicId": "2026:autumn:christmas:123"
+  },
+  "title": "聖誕老人的神祕助手",
+  "trigger": {
+    "poolRef": "2026:autumn:christmas:123",
+    "slots": [
+      "private"
+    ],
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-003",
+      "label": "老師左邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-022",
+      "label": "靠走道的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-022",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 1,
+    "情緒": 4,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "聖誕晚會還沒開始，禮堂的燈也還亮著。坐我左邊的同學忽然湊過來：",
+      "light": "night",
+      "background": "school-auditorium",
+      "variant": "christmas",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「老師，你知道聖誕老人有助手嗎？」\n\n",
+      "light": "night",
+      "speaker": "a"
+    },
+    {
+      "text": "我說：",
+      "light": "night"
+    },
+    {
+      "text": "「知道啊，馴鹿。」\n\n",
+      "light": "night",
+      "speaker": "teacher"
+    },
+    {
+      "text": "「不是啦，」",
+      "light": "night",
+      "speaker": "b",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "靠走道的同學壓低聲音，",
+      "light": "night"
+    },
+    {
+      "text": "「是學長姐。他們等一下會發小禮物。」",
+      "light": "night",
+      "speaker": "b"
+    },
+    {
+      "text": "說完還往椅背一靠，好像自己只是順便講一下。\n\n",
+      "light": "night"
+    },
+    {
+      "text": "晚會演到一半，舞台旁果然有人提著袋子開始分送。左邊那位還盯著舞台，靠走道的已經把腳縮到椅子下，讓出整條路，身子卻越探越外面。\n\n",
+      "light": "night",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "「你不是早就知道了嗎？」",
+      "light": "night",
+      "speaker": "teacher"
+    },
+    {
+      "text": "我笑著問。\n\n",
+      "light": "night"
+    },
+    {
+      "text": "一小包禮物總算到了手上。那位同學往膝上一放，兩手護住：",
+      "light": "night"
+    },
+    {
+      "text": "「知道跟真的拿到，是兩回事啊！」",
+      "light": "night",
+      "speaker": "b"
+    }
+  ]
+}

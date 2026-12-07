@@ -3,6 +3,7 @@ import { validatePilotBundle, assertFitsP2Window } from '../p-event-pilot/contra
 import { CAPS, classificationIn } from './taxonomy.mjs';
 import { validateP2StoryWindow } from './p2-calendar.mjs';
 import { p2Catalog, p2SeasonalVariant } from '../../web/p2-story-backgrounds.js';
+import { p3Catalog } from '../../web/p3-story-backgrounds.js';
 import { STUDENT_ART_IDS, STUDENT_ART_OUTFITS, FULL_SHEET_CASUAL_SCENES } from '../../web/full-sheet-preview.js';
 import { NPC_SILHOUETTE_IDS } from '../../web/npc-silhouette-preview.js';
 import { STORY_EXPRESSIONS, STORY_ADULT_POSES } from '../../src/runtime/story-performance.js';
@@ -58,7 +59,7 @@ export function validatePStory(story,{mode,taxonomy,backgrounds,assets}) {
   need(story.kind==='teacher-hell-p-story'&&story.version===1,'story','unsupported P format/version');
   need(validPId(story.id,story.category,mode),'story.id','ID outside its formal/test-only namespace or category range');
   shape(story.classification,'classification',['groupId','topicId']);
-  const storyBackgrounds=p2Catalog(backgrounds,story);
+  const storyBackgrounds=p3Catalog(p2Catalog(backgrounds,story),story);
   const {group,topic}=classificationIn(taxonomy,story.category,story.classification);
   const p={id:'test:'+story.category.toLowerCase()+':validation',category:story.category,title:story.title};
   if(own(story,'trigger')) {

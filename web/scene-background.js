@@ -21,10 +21,10 @@ function imageFor(url,sha){
  if(!sha)img.src=url;
  else void (async()=>{
   const r=await fetch(url,{cache:'force-cache',mode:'same-origin',redirect:'error'});
-  if(!r.ok)throw new Error('P2 background unavailable');
+  if(!r.ok)throw new Error('Trial background unavailable');
   const bytes=await r.arrayBuffer();
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
-  if(digest!==sha)throw new Error('P2 background differs from approved revision');
+  if(digest!==sha)throw new Error('Trial background differs from approved revision');
   // Same cache-busted URL was just fetched and verified; CSS uses that URL too.
   img.src=url;
  })().catch(()=>img.onerror());
@@ -46,7 +46,7 @@ function update(target,item){
  target.dataset.sceneAsset='loading';
  if(item.simulateMissing){fail();return;}
  const orientation=query.matches?'mobile':'desktop';
- const proof=item.entry.p2Proof?.[orientation];
+ const proof=item.entry.p2Proof?.[orientation] ?? item.entry.p3Proof?.[orientation];
  const base=proof?new URL('../preview-p/',document.baseURI):document.baseURI;
  const urls=sceneImageUrls(item.entry,base);
  if(!urls?.[orientation]){fail();return;}

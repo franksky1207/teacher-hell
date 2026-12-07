@@ -1,6 +1,7 @@
 /** P AVG adapter: reuse V1 cast replay and presentation without opening a world. */
 import {BACKGROUND_ENTRIES} from './background-scenes.js';
 import {p2Entries,p2SeasonalVariant} from './p2-story-backgrounds.js';
+import {p3Entries,p3SeasonalVariant} from './p3-story-backgrounds.js';
 import {STUDENT_ART_IDS, STUDENT_ART_OUTFITS, FULL_SHEET_CASUAL_SCENES} from './full-sheet-preview.js';
 import {NPC_SILHOUETTE_IDS} from './npc-silhouette-preview.js';
 import {adultPoseForExpression} from './story-art-context.js';
@@ -77,9 +78,9 @@ export function pSceneAt(story, index, {backgroundEntries=BACKGROUND_ENTRIES, sl
  if (slotId!==undefined && slots?.length && !slots.includes(slotId)) throw new RangeError('試演時段不在故事資格中');
  const light=authoredLight??(dayOffset===0?slotLight(selectedSlot):null);
  if (background===null) return {dayOffset, background,light,variant:null,entry:null,label:'未指定場所',warning:''};
- const versions=p2Entries(backgroundEntries,story).filter(entry=>entry.scene===background);
+ const versions=p3Entries(p2Entries(backgroundEntries,story),story).filter(entry=>entry.scene===background);
  if (!versions.length) throw new RangeError('未知正式背景場所：'+background);
- const variant=authoredVariant??p2SeasonalVariant(story,background,light);
+ const variant=authoredVariant??p2SeasonalVariant(story,background,light)??p3SeasonalVariant(story,background,light);
  const entry=variant?versions.find(entry=>entry.variant===variant)??null:
   versions.find(entry=>entry.variant===light)??versions.find(entry=>entry.variant==='shared')??null;
  return {dayOffset, background,light,variant:entry?.variant??null,entry,label:versions[0].sceneLabel,

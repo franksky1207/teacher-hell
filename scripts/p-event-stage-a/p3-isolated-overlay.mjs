@@ -18,9 +18,9 @@ function once(source,needle,replacement){
 }
 function avgSource(raw, moduleURL){
   const src="import {p3IsolatedEntries,p3IsolatedSeasonalVariant} from "+JSON.stringify(moduleURL)+";\n"+raw;
-  return once(once(src,'const versions=p2Entries(backgroundEntries,story).filter(entry=>entry.scene===background);',
+  return once(once(src,'const versions=p3Entries(p2Entries(backgroundEntries,story),story).filter(entry=>entry.scene===background);',
     'const versions=[...p2Entries(backgroundEntries,story),...p3IsolatedEntries(story,P2_PREVIEW_BACKGROUNDS)].filter(entry=>entry.scene===background);'),
-  'const variant=authoredVariant??p2SeasonalVariant(story,background,light);',
+  'const variant=authoredVariant??p2SeasonalVariant(story,background,light)??p3SeasonalVariant(story,background,light);',
   'const variant=authoredVariant??p2SeasonalVariant(story,background,light)??p3IsolatedSeasonalVariant(story,background,light);')
   .replace('{p2Entries,p2SeasonalVariant}','{p2Entries,p2SeasonalVariant,P2_PREVIEW_BACKGROUNDS}');
 }
@@ -85,7 +85,7 @@ export async function buildP3Isolated({root,repo,pagesSha,mainSha,sourceSha,out,
   const write=async(p,b)=>{const dst=path.join(out,p); await fs.mkdir(path.dirname(dst),{recursive:true});await fs.writeFile(dst,b);};
   for(const [p,b] of files)await write('stories/p-data/'+p,b);
   await write(base+name,await fs.readFile(new URL('./p3-isolated-backgrounds.mjs',import.meta.url)));
-  const modules=new Set(['game.js','story-preview-picker.js','story-view.js','p-story-library.js','p-story-avg.js','p2-story-backgrounds.js','scene-background.js']);
+  const modules=new Set(['game.js','story-preview-picker.js','story-view.js','p-story-library.js','p-story-avg.js','p2-story-backgrounds.js','p3-story-backgrounds.js','scene-background.js']);
   const suffix=n=>n.replace(/\.js$/,'-p3-loopback.js');
   for(const n of modules){
     let src=await fs.readFile(path.join(root,'web',n),'utf8');

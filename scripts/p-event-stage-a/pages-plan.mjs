@@ -10,6 +10,7 @@ import { CAPS } from './taxonomy.mjs';
 import { inputsFrom, preparePRelease, isPStorySourceFile } from './release.mjs';
 import { projectPPage } from '../../web/p-story-avg.js';
 import { P2_ART_COMMIT, P2_ART_PAGES_COMMIT, P2_PREVIEW_BACKGROUNDS, p2AssetPath } from '../../web/p2-story-backgrounds.js';
+import { P3_ART_APPROVAL_COMMIT, P3_ART_PAGES_COMMIT, P3_PREVIEW_BACKGROUNDS, p3AssetPath } from '../../web/p3-story-backgrounds.js';
 import { parseP2Itineraries, checkP2Itinerary } from './p2-itinerary.mjs';
 import { validatePIndex } from '../../web/p-story-library.js';
 
@@ -47,31 +48,70 @@ export function validateIncrement(old,next,requested) {
   need(isDeepStrictEqual(ids,expected),'requested category is incomplete: '+category);
  }
 }
-/** Fail before writing public artifacts if any approved P2 background no longer matches the fixed art and Pages proof. */
+function backgroundSnapshot(at, mainSHA) {
+ const index=JSON.parse(at('preview-p/p-preview-background-index.json'));
+ const manifest=JSON.parse(at('preview-p/manifest.json'));
+ const source=JSON.parse(at('preview-p/p-preview-background-source.json'));
+ need(index.pPreview===true&&source.scope==='background-art-qa-only'&&
+  index.mainCommit===mainSHA&&source.mainCommit===mainSHA&&index.artCommit===source.artCommit,
+  'background preview manifest has inconsistent source');
+ return {index,manifest,source};
+}
+function matchArtProof(snapshot, path, filename, checksum) {
+ const relative=path.slice('preview-p/'.length);
+ need(snapshot.index.availableCandidateFilenames.includes(filename)&&
+  snapshot.index.candidateProof[relative]===checksum&&snapshot.manifest[relative]===checksum,
+  'published background hash proof mismatch: '+path);
+ return relative;
+}
+/** A newer art QA snapshot may add groups, but pinned and current P2 proofs must agree per file. */
 export function verifyP2PagesAssets(repo, pagesSHA, mainSHA, at) {
- const indexBytes=at('preview-p/p-preview-background-index.json');
- const manifestBytes=at('preview-p/manifest.json');
- const provenanceBytes=at('preview-p/p-preview-background-source.json');
- for(const [path,bytes] of [
-  ['p-preview-background-index.json',indexBytes],['manifest.json',manifestBytes],['p-preview-background-source.json',provenanceBytes]
- ])need(bytes.equals(git(repo,['show',P2_ART_PAGES_COMMIT+':preview-p/'+path])),'P2 background source pin changed: '+path);
- const art=JSON.parse(indexBytes), manifest=JSON.parse(manifestBytes), provenance=JSON.parse(provenanceBytes);
- need(art.pPreview===true&&provenance.scope==='background-art-qa-only'&&art.artCommit===P2_ART_COMMIT&&
-  provenance.artCommit===P2_ART_COMMIT&&art.mainCommit===mainSHA&&provenance.mainCommit===mainSHA&&
-  provenance.approvedCandidatePairs===P2_PREVIEW_BACKGROUNDS.length,'P2 background manifest has inconsistent source/approval');
+ const pinned=backgroundSnapshot(path=>git(repo,['show',P2_ART_PAGES_COMMIT+':'+path]), mainSHA);
+ const actual=backgroundSnapshot(at, mainSHA);
+ need(pinned.index.artCommit===P2_ART_COMMIT,'P2 background approval pin mismatch');
  const paths=[];
  for(const entry of P2_PREVIEW_BACKGROUNDS){
-  need(art.approvedCandidateFilenames.includes(entry.filename),'P2 background not approved: '+entry.filename);
+  need([pinned,actual].every(x=>x.index.approvedCandidateFilenames.includes(entry.filename)),
+   'P2 background not approved: '+entry.filename);
   for(const orientation of ['desktop','mobile']){
-   const path=p2AssetPath(entry,orientation), relative=path.slice('preview-p/'.length);
-   const checksum=entry.p2Proof[orientation];
-   need(art.candidateProof[relative]===checksum&&manifest[relative]===checksum,'P2 background hash proof mismatch: '+path);
-   const bytes=at(path);
-   need(sha256(bytes)===checksum&&sha256(git(repo,['show',P2_ART_COMMIT+':'+relative]))===checksum,'P2 background bytes changed: '+path);
+   const path=p2AssetPath(entry,orientation), checksum=entry.p2Proof[orientation];
+   const relative=matchArtProof(pinned,path,entry.filename,checksum);
+   matchArtProof(actual,path,entry.filename,checksum);
+   need(sha256(at(path))===checksum&&sha256(git(repo,['show',P2_ART_PAGES_COMMIT+':'+path]))===checksum&&
+    sha256(git(repo,['show',P2_ART_COMMIT+':'+relative]))===checksum,'P2 background bytes changed: '+path);
    paths.push(path);
   }
  }
  return {artCommit:P2_ART_COMMIT, verifiedPagesCommit:pagesSHA, assetPinCommit:P2_ART_PAGES_COMMIT, paths};
+}
+/** Only known, approved P3 revisions may use shared art paths. Approval was recorded after the initial art preview. */
+export function verifyP3PagesAssets(repo, pagesSHA, mainSHA, at, publishedPaths) {
+ const pinned=backgroundSnapshot(path=>git(repo,['show',P3_ART_PAGES_COMMIT+':'+path]),mainSHA);
+ const actual=backgroundSnapshot(at,mainSHA);
+ const artwork=path=>git(repo,['show',P3_ART_APPROVAL_COMMIT+':'+path]);
+ const approvals=JSON.parse(artwork('docs/art/p-backgrounds/p34-progress.json'));
+ const paths=[];
+ for(const entry of P3_PREVIEW_BACKGROUNDS){
+  const row=approvals.groups.find(x=>x.code===entry.code);
+  need(row?.id===entry.scene&&row.variant===entry.variant&&row.assetCommit===entry.assetCommit&&
+   row.status==='user_approved'&&row.userApproval==='approved','P3 art approval entry mismatch: '+entry.code);
+  const details=JSON.parse(artwork(row.record));
+  need(details.status==='user_approved'&&details.userApproval==='approved'&&
+   isDeepStrictEqual(details.storyIds,entry.storyIds),'P3 art approval scope mismatch: '+entry.code);
+  for(const orientation of ['desktop','mobile']){
+   const path=p3AssetPath(entry,orientation), checksum=entry.p3Proof[orientation], file=details.files[orientation];
+   const relative=matchArtProof(pinned,path,entry.filename,checksum);
+   matchArtProof(actual,path,entry.filename,checksum);
+   need(!publishedPaths.has('preview/'+relative),'P3 background duplicates/replaces a V1 asset: '+path);
+   need(file?.path===relative&&file.status==='user_approved'&&file.decoded===true&&file.sha256===checksum&&
+    file.remoteSHA256===checksum&&file.bytes===at(path).length,'P3 art file approval mismatch: '+path);
+   need(sha256(at(path))===checksum&&sha256(git(repo,['show',P3_ART_PAGES_COMMIT+':'+path]))===checksum&&
+    sha256(artwork(relative))===checksum&&sha256(git(repo,['show',entry.assetCommit+':'+relative]))===checksum,
+    'P3 background bytes changed: '+path);
+   paths.push(path);
+  }
+ }
+ return {artCommit:P3_ART_APPROVAL_COMMIT, verifiedPagesCommit:pagesSHA, assetPinCommit:P3_ART_PAGES_COMMIT, paths};
 }
 function git(repo,args){return execFileSync('git',['-C',repo,...args],{maxBuffer:120*1024*1024});}
 function replaceOnce(source,from,to){
@@ -126,8 +166,9 @@ async function main(){
   await writeFile(catalog,catalogBytes);
   const {BACKGROUND_GROUPS, BACKGROUND_ENTRIES}=await import(pathToFileURL(catalog));
   const categories=[...new Set([...requested,...(old?.stories??[]).map(row=>row.category)])].sort();
-  const p2Backgrounds=categories.includes('P2')?verifyP2PagesAssets(repo,pagesSHA,preview.backgroundRelease.main,at):null;
-  if(p2Backgrounds)for(const path of p2Backgrounds.paths)assets.add(path);
+  const p2Backgrounds=categories.some(c=>c==='P2'||c==='P3')?verifyP2PagesAssets(repo,pagesSHA,preview.backgroundRelease.main,at):null;
+  const p3Backgrounds=categories.includes('P3')?verifyP3PagesAssets(repo,pagesSHA,preview.backgroundRelease.main,at,tree):null;
+  for(const proof of [p2Backgrounds,p3Backgrounds])if(proof)for(const path of proof.paths)assets.add(path);
   // Enumerate only tracked source JSONs: reject ignored/untracked or shadow inputs.
   const pRoot='content/events-v1/P';
   const expected=new Set(git(root,['ls-tree','-rz','--name-only',sourceSHA,'--',pRoot]).toString().split('\0'));
@@ -167,7 +208,7 @@ async function main(){
    need(!writes.has(path),'duplicated output: '+path);
    writes.set(path,b);
   }
-  const gameFiles=new Set(['game.js','story-preview-picker.js','story-view.js','p-story-library.js','p-story-avg.js','p2-story-backgrounds.js','scene-background.js']);
+  const gameFiles=new Set(['game.js','story-preview-picker.js','story-view.js','p-story-library.js','p-story-avg.js','p2-story-backgrounds.js','p3-story-backgrounds.js','scene-background.js']);
   for(const name of gameFiles){
    let source=await local('web/'+name);
    source=source.replace(/(['"])\.\/([a-zA-Z0-9-]+\.js)\1/g,(all,q,dep)=>
@@ -188,13 +229,20 @@ async function main(){
   readerHTML=replaceOnce(readerHTML,'./reader.css','./'+suffix('reader.css'));
   readerHTML=replaceOnce(readerHTML,'./reader.js','./'+suffix('reader.js'));
   add('stories/index.html',readerHTML);
-  for(const [path,b] of result.files)add('stories/p-data/'+path,b);
+  for(const [path,b] of result.files){
+   const out='stories/p-data/'+path;
+   if(path!=='index.json'&&!tree.has(out)){
+    const id=path.slice('story/'.length).split('.')[0];
+    need(requested.has(result.manifest.stories.find(row=>row.id===id)?.category),'unapproved immutable file addition: '+path);
+   }
+   add(out,b);
+  }
   const BEFORE=[...tree.values()].reduce((s,b)=>s+b.size,0);
   let bytes=BEFORE, count=tree.size;
   for(const [p,b] of writes){bytes+=b.length-(tree.get(p)?.size??0);if(!tree.has(p))count++;}
   need(bytes<1_000_000_000,'Pages at or above 1 GB: '+bytes);
   const plan={sourceSHA,pagesSHA,backgroundSHA:preview.backgroundRelease.main,tgSourceSHA:reader.sourceCommit,
-   releaseId:result.manifest.releaseId,...(p2Backgrounds?{p2Backgrounds}:{}),authorized:[...requested].sort(),categories,stories:result.manifest.stories.length,
+   releaseId:result.manifest.releaseId,...(p2Backgrounds?{p2Backgrounds}:{}),...(p3Backgrounds?{p3Backgrounds}:{}),authorized:[...requested].sort(),categories,stories:result.manifest.stories.length,
    before:{files:tree.size,bytes:BEFORE},after:{files:count,bytes},
    entries:[...writes].map(([path,b])=>({path,sha256:sha256(b),bytes:b.length,previousBlob:tree.get(path)?.blob??null}))};
   const stage=resolve(scratch,'changes');

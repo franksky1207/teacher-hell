@@ -63,5 +63,5 @@ test('pinned Pages and approved art blobs match all 9 pairs; image/manifest tamp
  assert.equal(new Set(verified.paths).size,18);
  assert.equal(P2_PREVIEW_BACKGROUNDS.length,9);
  assert.throws(()=>verifyP2PagesAssets(repo,pages,main,path=>path.endsWith('.webp')?Buffer.from('tamper'):at(path)),/bytes changed/);
- assert.throws(()=>verifyP2PagesAssets(repo,pages,main,path=>path.endsWith('manifest.json')?Buffer.from('{}'):at(path)),/source pin changed/);
+ assert.throws(()=>verifyP2PagesAssets(repo,pages,main,path=>path.endsWith('manifest.json')?Buffer.from('{}'):at(path)),/published background hash proof mismatch/);
 });

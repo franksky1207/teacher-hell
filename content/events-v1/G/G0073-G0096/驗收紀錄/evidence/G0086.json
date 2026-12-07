@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0086",
+  "seedId": "S0141",
+  "codes": [
+    "2-3",
+    "3-2",
+    "9-3",
+    "11-2"
+  ],
+  "batch": "G0073-G0096",
+  "sourcePath": "content/events-v1/G/G0073-G0096/G0086.md",
+  "planningSourcePath": "content/events-v1/G/G0073-G0096/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "19c753f89855af5e2d7d134e47df36c4e4eca8d436af36400bc3cc9b229747ab",
+      "checkedAt": "2026-11-27T03:29:59.127Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "在剩下能打掃的時間裡，每人認一小塊。",
+            "action": "導師已各人認領合法時間內的一小塊清潔。",
+            "tradeoff": "可完成部分但需分工。"
+          },
+          {
+            "id": 2,
+            "text": "今天只做必要的衛生項目，其他先降低要求。",
+            "action": "導師已降低今日目標，只做必要衛生項目。",
+            "tradeoff": "不超時但整潔程度下降。"
+          },
+          {
+            "id": 3,
+            "text": "分別問全組，剛才為什麼都在等。",
+            "action": "導師已分別談全組等待的理由。",
+            "tradeoff": "責任清楚但需後續時間。"
+          },
+          {
+            "id": 4,
+            "text": "由你確認剩哪些事，帶全組做一輪短清掃。",
+            "action": "導師已由你確認待辦並帶全組做一輪短清掃。",
+            "tradeoff": "示範明確但教師加勞。"
+          },
+          {
+            "id": 5,
+            "text": "下次改成每人確認自己的工作，不全等組長。",
+            "action": "導師已調整下次掃除為個人工作確認制。",
+            "tradeoff": "減少等人但登記增加。"
+          },
+          {
+            "id": 6,
+            "text": "按健康需要讓組長休息，其他人做完原本各自的任務。",
+            "action": "導師已先讓組長按健康需要休息，其他人完成各自原任務。",
+            "tradeoff": "照顧疲倦但需成人判斷。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "忍住「都幾歲了」，自己只示範一角，不替整組掃完。",
+          "action": "導師已收起想罵「都幾歲了」的火氣，自己只做示範的一角，不替整組掃完。",
+          "tradeoff": "克制又留界線但收尾較慢。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1730769201
+        },
+        "selectedIds": [
+          6,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 6,
+          "D": 4
+        },
+        "optionsDigest": "47a68a0db3315101098e154ae03e1289eef49b2821d9c5f29d39f2f9aa796215"
+      },
+      "consequenceDirections": {
+        "A": "學生需真接手；教師少了快速結案。",
+        "B": "學生可按時離開；餘項需交接。",
+        "C": "組員可承擔；不以休息當懲罰。",
+        "D": "各人能上手；需避免形成新依賴。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:29:59.126Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "07c706658fddf62da28d7dcc34a44f6ede94abf1e89961fb2a1b4bd8e759ceff",
+      "checkedAt": "2026-12-04T23:26:08.255Z",
+      "resultCausality": {
+        "R1": "導師示範一角後由原組員分工收拾，組長未被要求獨自補全組。",
+        "R2": "先完成必要衛生，細部清潔延後且記錄未完成項目。",
+        "R3": "組長按健康需要休息，其他人完成原任務，組長清醒後自行參與掃具整理。",
+        "R4": "導師帶全組完成短清掃並示範順序，自己的工作延後，組長疲勞問題未解。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R4": {
+          "stateProfileId": "G002",
+          "values": [
+            -2,
+            -2,
+            1,
+            1
+          ],
+          "key": "-2,-2,1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "組長在清醒後實際分辨可完成事項，採取可行的清掃工作。",
+        "R3:student_a:2-3": "組長得到當次實際休息安排，眼前疲勞負荷略有降低，但不推定長期作息解決。",
+        "R4:student_a:3-2": "組長透過實際短清掃學會依有限時間排序工作。",
+        "R2:student_a:3-2": "聽見導師分清必要衛生與各人責任後，不再把全組未動手全攬成自己一人的過錯，對班務責任判斷更清楚。",
+        "R1:student_a:3-2": "組長在導師說明後，能判斷自身狀況並起身選取自己還做得到的一項工作。",
+        "R1:teacher:9-3": "導師彎腰示範門口一小角掃除並引導組員重拾班務分工。",
+        "R1:teacher:11-2": "導師花了比直接罵人更多的時間示範與協調，時間餘裕減少。",
+        "R2:student_a:9-3": "學生依先後順序完成垃圾、積水及通道等必要衛生清潔。",
+        "R2:teacher:3-2": "導師核對剩餘時間後判斷優先處理必要衛生，並如實留下未完成紀錄。",
+        "R2:teacher:9-3": "導師實際督導並協助組員分工完成必要班務清潔。",
+        "R3:student_a:9-3": "組長清醒後主動詢問並參與能力所及的掃具整理工作。",
+        "R3:teacher:3-2": "導師確認無急性狀況後適切判斷讓組長先休息，同時釐清全組責任界線。",
+        "R3:teacher:9-3": "導師協調全組完成原本分工並安排組長後續整理掃具，維持班務運作。",
+        "R4:student_a:9-3": "組長整理出當日工作順序並與全組在鐘響前清掉明顯垃圾。",
+        "R4:teacher:9-3": "導師親自搬畚箕並帶全組完成短清掃示範。",
+        "R4:teacher:11-2": "導師帶組清掃導致原本要整理的講義只好延後，時間餘裕減少。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "07c706658fddf62da28d7dcc34a44f6ede94abf1e89961fb2a1b4bd8e759ceff",
+      "checkedAt": "2026-12-04T23:26:08.257Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "96fd1b3f25791bf2964a50e731914b8112d59a2d16542e649e1277e3e23a5249",
+        "beforeSha256": "54e6d8c093c7ab2f5cbb2a6fe4c798db34f237e210dbad724506eac3933b50bd",
+        "beforeEvidenceSha256": "69d05d00d80fc18da6a51f0aba0acea228c947cc1483b183b58cef314afe00c9",
+        "afterSha256": "6603b0bafd89dc7ef5155828d00d9ee3c109f169049784c0f0ba3be6d4dcfdf0",
+        "evidenceStateSha256": "44bc19c621812e6af4ba65b0bb13115708a65c318bda2f450d4e5fae0540a7e3"
+      },
+      "lastDialoguePolish": {
+        "plan": "25a9eb265251de86e29b7910eb071338016201d9426d7be6b72df6e2c8113854",
+        "beforeSource": "6603b0bafd89dc7ef5155828d00d9ee3c109f169049784c0f0ba3be6d4dcfdf0",
+        "beforeEvidence": "0ed24497cd28c019e6a7a273f9143f9e9c06955330f733744fab1c35541b75ce",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "保留他真聽錯鐘聲、當天清掃仍要完成、未強迫他背全組責任；先前未說出口的不耐煩仍留在旁白。"
+          },
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "保留先處理原有衛生項目和保留下一合規時段；組長問責任、教師說多人應負責，未把未完宣稱全完成。"
+          },
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "不把匿名抱怨套給組長；疲倦不等於全組免掃或永久免責，整理掃具是他清醒後自己提的可行部分。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "07c706658fddf62da28d7dcc34a44f6ede94abf1e89961fb2a1b4bd8e759ceff",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0747",
+  "seedId": "S1158",
+  "codes": [
+    "2-4",
+    "8-2",
+    "9-4",
+    "11-2"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0747.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "9c4a176d493379b19b8fe14b491e19cb55190b1c65a5c72f6b5e4317ab694da8",
+      "checkedAt": "2026-11-27T13:59:04.226Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "看既有可用的正確示範影像，不再靠我臨場猜。",
+            "action": "導師已選用經核對可用的有限示範素材，不追加學生動作量。",
+            "tradeoff": "少了即時互動"
+          },
+          {
+            "id": 2,
+            "text": "問他是否願意在安全乾地自選一小步示範，其他人不跟做。",
+            "action": "導師已提出有限自願單步示範邀請，未取得答應或要求他人模仿。",
+            "tradeoff": "他可能不想"
+          },
+          {
+            "id": 3,
+            "text": "我畫靜態足位示意，只談位置不再表演轉身。",
+            "action": "導師已以自有中性足位圖提供有限回饋，不作危險或不熟動作。",
+            "tradeoff": "少了動態感"
+          },
+          {
+            "id": 4,
+            "text": "只請他口述剛才怎麼調整，不再把成功重做一遍。",
+            "action": "導師已發出限本人方法的自願口頭回顧邀請，未要求補演。",
+            "tradeoff": "看不到完整動作"
+          },
+          {
+            "id": 5,
+            "text": "把原可用說明的適用條件讀清楚，不再以速度催他。",
+            "action": "導師已查核並提供既有可用練習說明，不作個別健康診斷。",
+            "tradeoff": "節奏慢了"
+          },
+          {
+            "id": 6,
+            "text": "今天不再加練，各自回原休息。",
+            "action": "導師已結束本人非必要追加練舞邀請，必要原回饋照常完成。",
+            "tradeoff": "正起勁卻停下"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "被他說中我有點不服，自己在乾地只走一小步，請他願意就指出我哪裡還錯，不找藉口說剛才只是故意。",
+          "action": "導師已在確認可負荷的乾地完成本人安全單步並提出自願觀察邀請，不嘗試轉身高難動作或假稱已改正。",
+          "tradeoff": "老師可能更難看，也占自己的休息"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 20635694
+        },
+        "selectedIds": [
+          5,
+          4,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 4,
+          "D": 3
+        },
+        "optionsDigest": "676a392e663977473c152de08708aaf2538975f33ed45925a450ec79d508d6cd"
+      },
+      "consequenceDirections": {
+        "A": "教師接受被看見，不要求學生教到會或跟做。",
+        "B": "可以知道限制，不能假稱一般說明已判每人適合。",
+        "C": "可以保留經驗，不能把口述當其他人已學會。",
+        "D": "可說清一個點，不能以圖代實際身體評估。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "56bb5bf24267b477fc396c90d97799da8ab6f7e312f96a1e96df0bde739f1356",
+      "checkedAt": "2026-12-04T23:42:22.746Z",
+      "resultCausality": {
+        "R1": "教師只做安全單步，學生自願提供落腳提醒，沒有高難度轉身。",
+        "R2": "教師核對既有練習條件，學生補記安全重點，未執行新的高風險練習。 學生以既有說明追問催快與落點矛盾、教師對頁認錯，紙上圈條件而不重做動作。",
+        "R3": "學生自願口述方法，沒有補演；教師完成有限聆聽。 教師差點聽偏、學生糾正方法重點及教師重述確認的實際回顧，雙方用掉午休而未補演。",
+        "R4": "教師完成靜態足位說明並修正圖例，學生補充安全警示。 靜態圖箭頭仍可能混淆位置與方向、師生對圖修正的過程，沒有新動作示範。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師實際修正落腳並區分危險位置，安全意識增加。",
+        "R1:teacher:11-2": "教師用部分午休完成自身單步練習，時間餘裕下降。",
+        "R1:student_a:9-4": "學生新指出外開膝蓋及濕滑位置的風險。",
+        "R1:student_a:8-2": "學生見教師坦承示範失誤並更正，對其專業質疑稍減。",
+        "R2:teacher:9-4": "教師實際把安全地面條件放回教學解說，安全意識提高。",
+        "R2:student_a:9-4": "學生重新整理地面與重心風險，安全判斷更清楚。",
+        "R2:student_a:8-2": "學生確認教師理解原本的安全疑慮，專業質疑下降。",
+        "R3:teacher:11-2": "教師額外占用自己的午休聽方法，時間餘裕下降。",
+        "R3:student_a:8-2": "學生見教師不再執著錯誤示範，對教法疑慮降低。",
+        "R3:student_a:11-2": "學生自願多花午休時間說明，時間餘裕下降。",
+        "R4:teacher:9-4": "教師實際把場地濕滑與落點偏差標入示意圖，安全意識提高。",
+        "R4:student_a:9-4": "學生主動補充濕區及足位風險，安全辨識提高。",
+        "R4:student_a:8-2": "學生見教師公開修正而非堅持原示範，專業質疑降低。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "56bb5bf24267b477fc396c90d97799da8ab6f7e312f96a1e96df0bde739f1356",
+      "checkedAt": "2026-12-04T23:42:22.748Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastDialoguePolish": {
+        "plan": "69b3a6e53be7cfe26d4e30f702006797671b1cf9faf6c8ce85a143ac0138a744",
+        "beforeSource": "434d793181f0f9b9658b54d061557460cd88f1e9e751e388fb9e1cfa077d2d1c",
+        "beforeEvidence": "dda3b84a7b884380d373e6c873de01ff42ea622cf81d6fd5f20e2026e741dabf",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "學生指圖確認只講落點；不拿圖叫誰再轉一次。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "56bb5bf24267b477fc396c90d97799da8ab6f7e312f96a1e96df0bde739f1356",
+    "seedAssignmentVersion": 1
+  }
+}

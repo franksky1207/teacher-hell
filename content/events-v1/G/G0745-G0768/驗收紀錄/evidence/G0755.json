@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0755",
+  "seedId": "S1169",
+  "codes": [
+    "2-1",
+    "3-4",
+    "10-2",
+    "12-4"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0755.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4bf521b37c5e9a0f734377f9d6b4663ef26fa9b112761b3fb3677a91e48719fe",
+      "checkedAt": "2026-11-27T13:59:04.235Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "原圖只作反例練習，不當門牌，先問作者用途。",
+            "action": "導師已提出限非指路教學的原圖用途詢問，未取得授權或展示。",
+            "tradeoff": "得意轉印成了錯例"
+          },
+          {
+            "id": 2,
+            "text": "我另作正確的練習圖，不改他的原件。",
+            "action": "導師已以自有內容製作不同正確練習圖，不複製或更動學生原作。",
+            "tradeoff": "教師多做一份"
+          },
+          {
+            "id": 3,
+            "text": "問作者是否願只重做班號，其他鏡面設計保留。",
+            "action": "導師已提出限局部的自願改作邀請，未取得答應或要求交件。",
+            "tradeoff": "要多花他的時間，也可拒絕"
+          },
+          {
+            "id": 4,
+            "text": "改成無班號的圖案練習，不再承擔指路功能。",
+            "action": "導師已提供本課有限無指路圖案替代，不改正式標示。",
+            "tradeoff": "失去原想放門上的用途"
+          },
+          {
+            "id": 5,
+            "text": "這次不用他的圖作共同教材，還稿只給個別回饋。",
+            "action": "導師已婉拒本次原圖教材用途並返還，提供有限個別回饋。",
+            "tradeoff": "少了公開亮相"
+          },
+          {
+            "id": 6,
+            "text": "只用原有中性圖講翻面規則，不在門口來回驗新牌。",
+            "action": "導師已選用既有可用中性例圖承接本課，不製作新門牌或妨礙通行。",
+            "tradeoff": "少了空間直觀感"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想證明自己不是只會刪，自己寫兩面名字給他翻著檢，錯就留著改，不再先說老師一定對。",
+          "action": "導師已以自有紙筆製作本人姓名鏡射練習稿並提出自願檢視邀請，不作指路標示或宣稱已驗對。",
+          "tradeoff": "自己的面子，還得接受他可能不想幫看"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 55369855
+        },
+        "selectedIds": [
+          6,
+          5,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 5,
+          "D": 6
+        },
+        "optionsDigest": "fc71d060b3e2d5ca5d63ed97e3691384113a5bc15cb2c3ad1b85b7e271fcf05d"
+      },
+      "consequenceDirections": {
+        "A": "可以學變換，不能把新功能自動套在原授權上。",
+        "B": "教師做出可檢驗的新稿，不讓學生代教師確認正式指示。",
+        "C": "拒用不否定方法，原權益及正常支持仍在。",
+        "D": "可回概念，不將文字解說當所有版面都正確。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "eb8456443271cc4f32bf34f0f66d98292e316231c1c4f544b47d7121cd4be927",
+      "checkedAt": "2026-12-02T02:25:42.489Z",
+      "resultCausality": {
+        "R1": "學生把退回設計改為不具指路用途的圖案練習，正式門牌不變。",
+        "R2": "學生自願指出教師自製練習一處鏡射錯誤；雙方未製作或更換正式標示。",
+        "R3": "學生收回原圖並自行標記修正方向，未公開張貼或更動正式門牌。 學生取回原圖後自主將追還稿便條轉為技法修正的過程，停止催張貼而不新增公開用途。",
+        "R4": "教師用既有中性圖完成有限翻面教學；學生補充方向差異，門口動線未受影響。 教師翻中性例圖、學生區分圖案與文字檢驗的實際教學過程，門口不再試新牌。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "教師把原本用於正式標示的翻面檢查方法轉用到練習例子。",
+        "R1:student_a:3-4": "學生實際將鏡射技巧改用於無班號圖案，應用增加。",
+        "R1:student_a:2-1": "學生看到作品仍可用於練習，落選怒意略減。",
+        "R2:teacher:3-4": "教師以自身姓名把鏡射判斷實際轉用於新練習題。",
+        "R2:student_a:3-4": "學生將翻面檢驗應用於教師的新稿，能力遷移增加。",
+        "R2:student_a:12-4": "學生得到可討論的技術問題後，暫停重複追問已說明的落選決策。",
+        "R3:teacher:3-4": "教師將標示檢核經驗轉為個別回饋的實際修正方法。",
+        "R3:student_a:3-4": "學生把新學的翻面檢驗用於原稿背面標記。",
+        "R3:student_a:10-2": "學生確認取得原圖後，不再反覆催教師返還或公告。",
+        "R4:teacher:3-4": "教師將門牌問題轉用為中性圖的翻面教學，方法遷移增加。",
+        "R4:student_a:3-4": "學生實際運用翻面檢驗解釋閱讀方向差異。",
+        "R4:student_a:2-1": "學生不再把原圖落選視為完全否定技巧，怒意稍減。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0790d79320fee3e865bd3cf149468b0f5b2ac71f522cb6f467aa2f1561e7f9e9",
+      "checkedAt": "2026-12-04T02:00:28.799Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z"
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0790d79320fee3e865bd3cf149468b0f5b2ac71f522cb6f467aa2f1561e7f9e9",
+    "seedAssignmentVersion": 1
+  }
+}

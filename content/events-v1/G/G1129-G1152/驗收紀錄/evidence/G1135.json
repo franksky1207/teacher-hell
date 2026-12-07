@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1135",
+  "seedId": "S1743",
+  "codes": [
+    "6-3",
+    "8-3",
+    "9-4",
+    "10-2"
+  ],
+  "batch": "G1129-G1152",
+  "sourcePath": "content/events-v1/G/G1129-G1152/G1135.md",
+  "planningSourcePath": "content/events-v1/G/G1129-G1152/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G09",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "46e57ee99fe0f28aa973c967ce36d8f25aef754516f9f6383744d48b026cdc1a",
+      "checkedAt": "2026-11-27T17:35:17.189Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀他練一段簡短的『我傳早了』，不再替水質背保證。",
+            "action": "提出額外自願溝通演練，不取代必要真實更正。",
+            "tradeoff": "要面對面子，花課間。"
+          },
+          {
+            "id": 2,
+            "text": "請總務評估是否能辦一次自願的檢驗表閱讀說明。",
+            "action": "提出額外專業說明邀請，未安排人力或新檢驗。",
+            "tradeoff": "可能無空。"
+          },
+          {
+            "id": 3,
+            "text": "另做一張看日期與範圍的資料閱讀卡。",
+            "action": "自製一般原創資訊識讀工具，不改原報告或宣稱新檢驗。",
+            "tradeoff": "占備課，可能不用。"
+          },
+          {
+            "id": 4,
+            "text": "邀學生用虛構案例區分轉傳提醒和已知事實。",
+            "action": "提出去識別自願媒體討論，不讓當事人公開認錯表演。",
+            "tradeoff": "占班務，可能被猜。"
+          },
+          {
+            "id": 5,
+            "text": "不加跨班說明活動，依既有正式資訊接續。",
+            "action": "婉拒額外跨班教師代言，必要更正、支持與安全訊息照辦。",
+            "tradeoff": "學生可能失望。"
+          },
+          {
+            "id": 6,
+            "text": "詢問校內是否有正式水質資料公開入口可自查。",
+            "action": "查詢既有公開管道，未建新平台或取得檢驗。",
+            "tradeoff": "可能不完整。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也差點只看大字就信了，願意公開示範讀一張去識別的資料，讓大家看我也得找日期，不把他一人叫上台。",
+          "action": "提出教師本人參與的自願資料閱讀示例，使用合法一般素材，不以示範證水質。",
+          "tradeoff": "自己可能找錯，占班務。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 852006212
+        },
+        "selectedIds": [
+          3,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "optionsDigest": "11915b01e8baf13d780b6fca4254a0ae840032bf122fad8ddb6c27c28b936e42"
+      },
+      "consequenceDirections": {
+        "A": "學生可不參加，示例不買到當事人的信任或免必要更正。",
+        "B": "他可拒，不能代全體宣布從此安全。",
+        "C": "說明不延長原檢驗效力。",
+        "D": "卡片不能替代合法正式資料。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "e5a1ed67d086a1fc0e295c7505f009aaa5871ee99e2b7a225330fdd52b164342",
+      "checkedAt": "2026-12-02T11:34:25.182Z",
+      "resultCausality": {
+        "R1": "完成自願一般資料閱讀示例；學生自行指出截圖缺來源並停止追加教師保證，正式檢驗效力不延長。",
+        "R2": "學生自願練習後私訊原收訊者，未被迫公開認錯；公開群組未新增演練稿。",
+        "R3": "額外說明邀請被婉拒，取得既有閱讀指引；學生自願分享指引，無新檢驗或新場次。",
+        "R4": "完成原創識讀卡並供自願試用；學生取消另一則無來源轉傳，仍希望增加公告頻率。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "教師親身漏讀日期後逐張檢查素材，降低只憑標題採信的傾向。",
+        "R1:student_a:8-3": "學生辨認原截圖無來源，轉而核對正式報告日期，降低未查證採信。",
+        "R1:student_a:10-2": "學生不再追催導師追加安全保證，改自行解釋既有資料。",
+        "R2:teacher:8-3": "教師在演練中另查自己順口採信的網路說法來源，降低未查證採信。",
+        "R2:student_a:8-3": "學生自己辨明截圖未查證並向原收訊者說明。",
+        "R2:student_a:10-2": "學生新增追問教師何時取得後續檢測更新，對進度的督促增加；詢問回訊息措辭本身不算督促。",
+        "R3:teacher:8-3": "教師核對回信實際內容，未把學生對無法排場的猜測當成事實。",
+        "R3:student_a:8-3": "學生分清人力回覆與水質事實，刪掉無據保證。",
+        "R3:student_a:10-2": "得知無法排場後改用現有指引，停止催辦新增說明。",
+        "R4:teacher:8-3": "教師試卡時發現自存舊頁並改查原始來源，降低未查證採信。",
+        "R4:student_a:8-3": "學生實際取消無來源轉傳並向朋友追問來源。",
+        "R4:student_a:10-2": "學生追加要求總務每天貼新資料，對導師推動進度的期待增加。"
+      },
+      "playerStateReasons": {
+        "R1": "精神−2：逐張核對示範素材耗神；熱忱+1：學生主動請求下一張練習；情緒−1：公開漏讀日期尷尬；掌控0：閱讀活動可進行，跨班疑問仍存在。",
+        "R2": "精神−2：多次陪練及查來源；熱忱0：完成有限私訊，尚無額外振奮；情緒−1：反覆卡住與追問帶來煩悶；掌控+1：演練範圍與回覆責任變得明確。",
+        "R3": "精神−1：比對回信及補寫解釋；熱忱−1：額外活動未能成行；情緒−1：被質疑迴避令人悶；掌控+1：已確定專業端可提供的範圍。",
+        "R4": "精神−2：試用後重修卡片字級；熱忱−1：工具引出新的日更要求而受挫；情緒0：學生嫌麻煩但仍自行使用；掌控+1：形成可反覆操作的閱讀步驟。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer Agent /root/independent_reviewer（B48，分離上下文與工作樹，未參與作者製作）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b27af3b510ba37085db49dec2cd0ea8b1dc86e51624e8e8a35b344068c5f68eb",
+      "checkedAt": "2026-12-04T16:20:05.510Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f2a7ffa0b06be53a2cb8525774878d5011fdf957a12168a848c596d9c82e7bf7",
+        "beforeSha256": "0498a3c9806e70d05b96dbf8190c796c796f5b0b004cefad5f6f67e22f9c70b6",
+        "beforeEvidenceSha256": "c4ff4d3041488c62bf6b8a05d718cae742031dfeaf1d5a71a120673fe2811696",
+        "afterSha256": "b27af3b510ba37085db49dec2cd0ea8b1dc86e51624e8e8a35b344068c5f68eb",
+        "evidenceStateSha256": "24f51aecff14ff65bb3202205076e37a13590b53ece0f634f88ae83432f4880a"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b27af3b510ba37085db49dec2cd0ea8b1dc86e51624e8e8a35b344068c5f68eb",
+    "seedAssignmentVersion": 1
+  }
+}

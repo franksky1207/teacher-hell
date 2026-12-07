@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1193",
+  "seedId": "S1818",
+  "codes": [
+    "3-2",
+    "8-4",
+    "9-3",
+    "10-2"
+  ],
+  "batch": "G1177-G1200",
+  "sourcePath": "content/events-v1/G/G1177-G1200/G1193.md",
+  "planningSourcePath": "content/events-v1/G/G1177-G1200/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "bd86c2e4d2cbccc413a186b6d9ae056e207070270b2b798c6c59fe045d287f77",
+      "checkedAt": "2026-11-27T17:53:20.644Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀他另談回報到哪裡就可以回自己的生活。",
+            "action": "提出額外自願幹部界線交流，不免成人必要查明。",
+            "tradeoff": "花課間。"
+          },
+          {
+            "id": 2,
+            "text": "我願做一張一般求助資訊卡，不列疑似違規者。",
+            "action": "自製原創一般工具，不要求打卡或蒐證。",
+            "tradeoff": "占備課。"
+          },
+          {
+            "id": 3,
+            "text": "提議把非必要手機班務工作從副班長職務分開。",
+            "action": "提出自願角色調整協商，不免成人責任或擅撤職。",
+            "tradeoff": "要重新分工。"
+          },
+          {
+            "id": 4,
+            "text": "另邀全班談課間能怎麼休息，不追問誰去哪。",
+            "action": "提出一般自願生活交流，不追蹤行蹤。",
+            "tradeoff": "占班務。"
+          },
+          {
+            "id": 5,
+            "text": "不加私人巡邏安排，依正式權責接線索。",
+            "action": "拒絕學生提出的額外帶隊抓人模式，維持必要成人處理。",
+            "tradeoff": "他可能覺得白講。"
+          },
+          {
+            "id": 6,
+            "text": "詢問校內是否有合規的手機規範說明素材。",
+            "action": "查詢既有公開資源，不代核准新搜查方式。",
+            "tradeoff": "可能無資料。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他把五分鐘全押在抓人上，我也被催得想衝，卻願意把自己的課間留下來聽他說別的事，問一次他今天本來想做什麼。",
+          "action": "提出教師本人有限自願一般近況交流，不讓學生提供更多行蹤線索、不以參與換必要查明。",
+          "tradeoff": "花休息，可能被嫌轉話題。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2911110485
+        },
+        "selectedIds": [
+          5,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 4,
+          "D": 5
+        },
+        "optionsDigest": "02f2f410977940d58ad0974840fb7c2fbd66929844b2fab94916aa17c9e03d71"
+      },
+      "consequenceDirections": {
+        "A": "可拒交流，成人必要安全與正當處理不因聊天延誤。",
+        "B": "拒談不影響其合法回報與待遇。",
+        "C": "不以活動處理替代具體必要安全查明。",
+        "D": "拒私人模式不等不查已知危險。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "97b1989ef84c14a22206f757a8204a94e61f62a1604ebb7a147755168c487bec",
+      "checkedAt": "2026-12-04T23:42:22.454Z",
+      "resultCausality": {
+        "R1": "成人必要查明未因交流中斷；學生自願短談一般近況並正常入班，未提供新監控線索、未取得他人處理細節。",
+        "R2": "學生自願另談，分清親見與推測並退出持續追查；不撤合法回報、不免成人查明，未宣稱違規已證實。",
+        "R3": "已提出一般自願交流，因誤解暫不舉辦；不追行蹤、不增幹部回報任務，必要成人查明持續。",
+        "R4": "拒絕學生帶隊額外巡邏，不停止成人查明；學生暫不願再主動回報，正常待遇及合法回報管道維持。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -2,
+          -1,
+          2
+        ],
+        "R4": [
+          -1,
+          -1,
+          -2,
+          2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "教師在成人接續查明後額外處理幹部角色過度占用課間的班務互動。",
+        "R1:student_a:9-3": "學生停止將剩餘課間全投入監看，當次額外班務投入減少。",
+        "R1:student_a:10-2": "學生不再催教師立即帶隊，僅問可告知的回覆範圍。",
+        "R2:teacher:3-2": "教師依學生說明區分親見與猜測，修正對線索可信範圍的判斷。",
+        "R2:student_a:3-2": "學生能識別襪子藏手機只是推測，不再把推論當現場證據。",
+        "R2:student_a:9-3": "學生結束談話後回自己的活動，降低超出角色的追查投入。",
+        "R3:teacher:3-2": "教師根據全班把休息交流誤聽成禁令的反應，調整舉辦時機判斷。",
+        "R3:student_a:8-4": "副班長主動向教師說明不願擔任休息報告者及今後只回報親見，新增資訊傳達。",
+        "R3:student_a:9-3": "學生拒接額外群體休息回報工作，班務投入範圍縮小。",
+        "R4:teacher:9-3": "教師本人保存線索並追蹤成人接續處理，未把責任退給幹部。",
+        "R4:student_a:8-4": "學生明說下次別問，當次後續主動傳達意願下降。",
+        "R4:student_a:10-2": "學生不再站著催教師立即出發，停止這一輪現場進度督促。"
+      },
+      "state58Reasons": {
+        "R1": "額外聆聽耗精神，聽見學生自己的興趣增加本人熱忱；情緒無明顯淨變，備課被切斷使當次掌控下降。",
+        "R2": "另外談話與補紀錄耗精神並降低熱忱；清楚回報界線提高本人掌控，情緒無明顯淨變。",
+        "R3": "提案澄清耗精神，群體戒備損耗熱忱和情緒；辨明不宜即辦及幹部界線提升本人掌控。",
+        "R4": "承受衝突及記錄耗精神、熱忱並傷情緒；明確成人責任與可告知範圍提高本人掌控。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "97b1989ef84c14a22206f757a8204a94e61f62a1604ebb7a147755168c487bec",
+      "checkedAt": "2026-12-04T23:42:22.461Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "69636042bcd66fbf5a99b1f6e87933cc98f223d65cabe0cc49759665b2f84c01",
+        "beforeSha256": "3338647a88468b7b32417b6622c119b319ba66fb6dbe5ec7b2bfb2a9667fec07",
+        "beforeEvidenceSha256": "429ed66945d8a03bbf2435176982cbf5f24b07b3b779aa914f649ad24d0cd62d",
+        "afterSha256": "1d3c6a6248b6e641caa824d0f10aa4cc57457b655d92290f2cf8a56779ad0ff0",
+        "evidenceStateSha256": "7cb3f5ff67848f17413a14c09be3c23a8ead8d6efb380cbe14ee48b898377938"
+      },
+      "lastDialoguePolish": {
+        "plan": "d8a2523bf7e3b67db4ea9dd01a312f2c74546093cd7c8d1046f1e112945a3107",
+        "beforeSource": "1d3c6a6248b6e641caa824d0f10aa4cc57457b655d92290f2cf8a56779ad0ff0",
+        "beforeEvidence": "6cae36cd803722a346e53fb1a1a72d3a4553d752b3aea8c06d187ad4597f8f7b",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "學生在私談承認推測，教師保留已知線索且不交辦跟監。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "97b1989ef84c14a22206f757a8204a94e61f62a1604ebb7a147755168c487bec",
+    "seedAssignmentVersion": 1
+  }
+}

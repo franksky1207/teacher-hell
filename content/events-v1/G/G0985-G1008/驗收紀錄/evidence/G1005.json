@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1005",
+  "seedId": "S1552",
+  "codes": [
+    "1-4",
+    "2-4",
+    "5-1",
+    "9-4"
+  ],
+  "batch": "G0985-G1008",
+  "sourcePath": "content/events-v1/G/G0985-G1008/G1005.md",
+  "planningSourcePath": "content/events-v1/G/G0985-G1008/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3f0b1ea76be45bb6c2c0cae6ad3eed0ec05b7bf42d1cde71752121cf1e73c663",
+      "checkedAt": "2026-11-27T16:20:58.422Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我在班會談一次，想休息的人怎麼拒絕揪球。",
+            "action": "安排非個案化的自願相處討論，不揭傷者資料。",
+            "tradeoff": "多練表達，佔班會。"
+          },
+          {
+            "id": 2,
+            "text": "邀校護提供已有的運動前後提醒資訊。",
+            "action": "詢問可提供的通用衛教資料，未安排入班或代其授課。",
+            "tradeoff": "有專業來源，仍需讀取。"
+          },
+          {
+            "id": 3,
+            "text": "問學生願不願意另談，為什麼上次沒告訴我。",
+            "action": "提出自願信任短談，不把回答當照護條件。",
+            "tradeoff": "可能了解顧慮，需課間時間。"
+          },
+          {
+            "id": 4,
+            "text": "不加新活動，照原照護安排走。",
+            "action": "不追加非必要班級活動，維持已確認的追蹤與支持。",
+            "tradeoff": "少增工作，班級文化未必改變。"
+          },
+          {
+            "id": 5,
+            "text": "向體育教師提議課內多一種合宜參與方式。",
+            "action": "提出符合醫護限制的課內參與選擇建議，未代體育教師核定。",
+            "tradeoff": "可能減少被排除感，需協調。"
+          },
+          {
+            "id": 6,
+            "text": "問家長願不願意說說，孩子平常怎麼談運動。",
+            "action": "提出自願一般生活交流，不追加健康資料蒐集。",
+            "tradeoff": "多一個視角，家長可能不便回覆。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我被她笑著堵得沒話說，請她教我一句不會把學生嚇跑的關心話。",
+          "action": "邀校護自願以成人對話示範一般關心措辭，不代做諮商。",
+          "tradeoff": "承認自己嘴笨，耗她時間且可能被婉拒。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1892166284
+        },
+        "selectedIds": [
+          3,
+          1,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 3,
+          "D": 2
+        },
+        "optionsDigest": "b3c2daee5561575ec1cdac1bf04a5a14aafe71fdb7e0c7471983493a98f57b8d"
+      },
+      "consequenceDirections": {
+        "A": "校護可能給一句例子或提醒沒有萬用說法，導師須自行承擔開口的尷尬。",
+        "B": "學生可能說出同儕壓力或覺得無聊，校護不一定看得到改變；醫療建議仍共同維持。",
+        "C": "他可沉默或說怕被禁球，教師須接受不被信任的可能。",
+        "D": "校護可能提供或無適合版本，教師不能把通用資料當個別醫囑。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "65991d37c8627eeab63ca541bb38ac4618072d704d23fbb058620888880beb96",
+      "checkedAt": "2026-12-02T04:53:10.237Z",
+      "resultCausality": {
+        "R1": "校護自願示範一般關心措辭，教師修正質問式問法；未代諮商或增加個案照護條件。",
+        "R2": "已完成非個案化自願討論並將一般困難告知校護，未推定學生已學會拒絕或揭露個案。",
+        "R3": "學生拒絕額外短談，教師停止追問並完成既有照護交接；校護僅知拒談，未推定原因。",
+        "R4": "取得通用衛教資料與公開來源，修正教師過度概括，未代醫護訂個別活動限制。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "學會將當下不適與必要照護優先，不以追問隱瞞取代傷勢注意。",
+        "R1:staff_a:5-1": "見導師主動修正質問措辭並記住照護界線，更信其可自行接續關心。",
+        "R1:staff_a:2-4": "成人練習中能自嘲問錯並愉快回應，交流帶來當次輕鬆心情。",
+        "R2:teacher:9-4": "具體辨識掃興壓力可能阻礙休息與示警，增加對班級運動安全的理解。",
+        "R2:staff_a:9-4": "由導師回報得知一般同儕壓力，不再只將不參與困難理解為活動安排。",
+        "R2:staff_a:2-4": "得知仍有人怕被嘲掃興，原本愉快的表情轉為擔心。",
+        "R3:teacher:1-4": "在學生拒談後仍維持照護、停止追問，實際落實自願與照護不交換原則。",
+        "R3:staff_a:5-1": "得知導師尊重拒談仍完成交接，對其可靠照護的信任增加。",
+        "R3:staff_a:1-4": "明確重申沉默不能當無事，維持依評估照護而非以回答判斷的原則。",
+        "R4:teacher:9-4": "經校護糾正後分清通用資訊與個別活動限制，不再自行追加休一週。",
+        "R4:staff_a:5-1": "見導師實際刪除錯誤概括並重讀，對其妥善轉用資訊的信任提高。",
+        "R4:staff_a:1-4": "當面拒絕把通用單張變成統一個別醫囑，明確維持專業界線。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b42_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "6f64429010bf25cd1c7cc79f3d4842fb1b31b400935546400129dee6d8df23b6",
+      "checkedAt": "2026-12-04T16:19:58.959Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "2a11d19209c8b55800751ece82764c4eb83c0580f61d09508507af9f6c264938",
+        "beforeSha256": "f08bb5d67daa3aa8f111ab3dbca59b1b173f03dcf6777da49f349de77f03a932",
+        "beforeEvidenceSha256": "666b41661cac35590a06ff8bc34ebef11486ffac5620bc79fba67d538a3a852a",
+        "afterSha256": "6f64429010bf25cd1c7cc79f3d4842fb1b31b400935546400129dee6d8df23b6",
+        "evidenceStateSha256": "d4c92f296482b94fafc016aa4eadc2da900ecf6a294da7f669b87c5e11f5d0e5"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "6f64429010bf25cd1c7cc79f3d4842fb1b31b400935546400129dee6d8df23b6",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1049",
+  "seedId": "S1614",
+  "codes": [
+    "3-1",
+    "6-1",
+    "7-1",
+    "10-4"
+  ],
+  "batch": "G1033-G1056",
+  "sourcePath": "content/events-v1/G/G1033-G1056/G1049.md",
+  "planningSourcePath": "content/events-v1/G/G1033-G1056/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "914f76a7757f7f91273c4ea86126519fa270215496633097aceadcbf02280d96",
+      "checkedAt": "2026-11-27T16:42:35.273Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "在可調班會安排十分鐘說明，留時間給反對意見。",
+            "action": "依合法班會規範提供有限自願討論時段，不代全班表態。",
+            "tradeoff": "壓縮原議程，可能爭論。"
+          },
+          {
+            "id": 2,
+            "text": "先把兩個議題分開，讓各人清楚自己支持哪項。",
+            "action": "協助提出分題討論方式，不變更原簽名同意內容或代重新連署。",
+            "tradeoff": "程序較慢，要重講。"
+          },
+          {
+            "id": 3,
+            "text": "邀他先做一張不含名單的議題摘要給大家讀。",
+            "action": "提出自願摘要製作邀請，不作合法提案受理門檻。",
+            "tradeoff": "多一份準備，可能被拒。"
+          },
+          {
+            "id": 4,
+            "text": "向學生會詢問現有議題說明資源。",
+            "action": "查詢合法自治資源，不代學生會承諾或掌握簽名名冊。",
+            "tradeoff": "需聯絡，未必適用。"
+          },
+          {
+            "id": 5,
+            "text": "不追加班級聯名，支持各人依合法管道表達。",
+            "action": "不以導師名義增設全班一致提案，保留原合法討論與送辦權。",
+            "tradeoff": "少共同聲量，發起者失望。"
+          },
+          {
+            "id": 6,
+            "text": "邀他練一次如何回應不同意，不找同學當假敵人。",
+            "action": "提出成人與學生自願的反對意見回應演練。",
+            "tradeoff": "花課間，可能更焦躁。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想把一直不敢說的使用問題講出來，這次只以個人具名提意見。",
+          "action": "依合法管道另提出教師本人可核實的設施使用意見，不替學生或全班連署。",
+          "tradeoff": "得面對主管詢問，耗時間。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 366900931
+        },
+        "selectedIds": [
+          4,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 6,
+          "D": 5
+        },
+        "optionsDigest": "edd70fb78bf308a017772e5ec7d81dc9101826b8432c15041b93ced114f0d1f9"
+      },
+      "consequenceDirections": {
+        "A": "學生會可有既有安排，教師不得把查詢當活動已核准。",
+        "B": "學生可能覺得有人理解或認為教師搶話，提案權責仍各自分明。",
+        "C": "他可拒絕或發現不會回答，教師不以演練表現決定權益。",
+        "D": "學生仍可依法倡議，教師不得用個人不聯名封鎖原班會必要議程。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "fb0b47d4c0a44404c2d78357443760329b42c267d8151f1825b42eef2f8390e4",
+      "checkedAt": "2026-12-02T06:56:48.873Z",
+      "resultCausality": {
+        "R1": "導師完成學生會資源查詢並獲知下週才有跨班說明會、本週無進班資源，未替代承諾或核准班會提案；發起學生原連署送辦權不變，須自行重整說明方式。",
+        "R2": "導師依合法管道以個人具名提出場地使用意見，未替學生或全班連署；部分學生覺得獲理解亦有同學擔心焦點被搶，兩條提案權責維持分明。",
+        "R3": "導師與學生進行自願的反對意見回應演練，暴露出其講稿未處理「捆綁議題」的盲點，未以演練表現限制其連署送件權益；學生收起自信決定回家修改說帖。",
+        "R4": "導師未增設全班共同提案，保留學生原連署送辦權與原班會必要議程；發起學生認為導師怕麻煩而感到失望，未再進一步溝通。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "清楚向學生會查證並精準轉達限制，未混淆查詢與核准，展現有效溝通。",
+        "R1:student_a:10-4": "雖未借到這週班會，但在導師協助對接下了解正式窗口時程，維持程序配合。",
+        "R1:student_a:6-1": "同學剛對細節提出異議，又沒能借到班會講台，在班上的號召氣勢略受壓抑。",
+        "R2:teacher:3-1": "清楚區分教師個人意見與學生自治連署，對內對外都把界線與立場表達明白。",
+        "R2:teacher:6-1": "雖無意搶話，但教師具名介入同一議題仍讓部分學生覺得大人的聲音壓過班級討論。",
+        "R2:student_a:10-4": "看到導師用合法分流方式各自發聲，對與導師協作界線的接受度提高。",
+        "R2:student_a:6-1": "教師另提具名意見分散了班上對他原本連署案的注意力，群體號召焦點略降。",
+        "R3:teacher:3-1": "用具體追問示範如何在不製造敵人的前提下釐清反對意見，溝通引導能力發揮良好。",
+        "R3:student_a:3-1": "經過實戰追問發現自己說帖的盲點並著手拆解重寫，溝通表達能力獲得實際鍛鍊。",
+        "R3:student_a:7-1": "發現父母在家陪練的順風模擬不足以應對真實異議，對家庭事前練習的依賴與信心略降。",
+        "R3:student_a:10-4": "肯定導師沒直接封殺而是願意陪練細節，協調合作度提高。",
+        "R4:teacher:6-1": "面對過半連署的群體壓力仍能守住少數異議與不參與權，維持班級公共空間的平衡。",
+        "R4:student_a:6-1": "無法把三分之二的連署轉成全班共同名義，在班上的集體動員受阻。",
+        "R4:student_a:10-4": "認為導師怕事不願配合班級倡議，對與導師協調班務的意願明顯下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b44_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a50b8f938f4ebebc166b2dba9b7ac3cabe04e4312f426106e22e6c6f23110b9a",
+      "checkedAt": "2026-12-04T16:20:00.418Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "43e8b51888ed76e527240693c40844af1e962e98f6137d3a26f1ca5795ae0c9e",
+        "beforeSha256": "0ec462096a0f8029d9e04d0519e8153c8c281628c2a93c67b1f9cdd7bca4fa00",
+        "beforeEvidenceSha256": "d4a1d3733ad78d0cfaa0396c057fea5d2e67184578c314c3783f87dd991f4f52",
+        "afterSha256": "a50b8f938f4ebebc166b2dba9b7ac3cabe04e4312f426106e22e6c6f23110b9a",
+        "evidenceStateSha256": "d4e1cc2871e314fa7193dc1fc244abc209988c16c8095219f82b987bff115c27"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a50b8f938f4ebebc166b2dba9b7ac3cabe04e4312f426106e22e6c6f23110b9a",
+    "seedAssignmentVersion": 1
+  }
+}

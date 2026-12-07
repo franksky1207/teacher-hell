@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1269",
+  "seedId": "S1899",
+  "codes": [
+    "1-4",
+    "6-4",
+    "10-4",
+    "11-1"
+  ],
+  "batch": "G1249-G1272",
+  "sourcePath": "content/events-v1/G/G1249-G1272/G1269.md",
+  "planningSourcePath": "content/events-v1/G/G1249-G1272/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "83d167527944f9dddcc46d87e13d467b4f832621dba156892c4d19b89861a89b",
+      "checkedAt": "2026-11-27T18:53:46.141Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先查現場能否依法送件，核准趕得上才用這次時段。",
+            "action": "向正式系統窗口詢問現場合法申請方式並提出完整申請，未核准前不入場，學生合規照看。",
+            "tradeoff": "教師花當次課段等待，可能仍來不及。"
+          },
+          {
+            "id": 2,
+            "text": "帶學生回原教室，申請下次可用時段。",
+            "action": "放棄當次借用，依規提出另次場地申請，當日改做原教室可行的非錄影準備。",
+            "tradeoff": "重排課務並增加教師準備時間。"
+          },
+          {
+            "id": 3,
+            "text": "這次取消非必要錄影，直接用現場口頭呈現完成學習。",
+            "action": "在授課權責內改用等值口頭呈現，不申請本次場地，不剝奪必要學習。",
+            "tradeoff": "少了錄影回看素材，教師需調整回饋。"
+          },
+          {
+            "id": 4,
+            "text": "請共同授課者自願協助帶班，我去辦公室依法完成當次申請。",
+            "action": "向合格共同授課者提出短段照管需求，確實同意且合規後才分工送件；無人即不離開學生。",
+            "tradeoff": "教師多跑一趟且人力不保證可得，核准仍可能趕不上。"
+          },
+          {
+            "id": 5,
+            "text": "我申請改用本來就有設備的合法場地，不只盯著這一間。",
+            "action": "提出其他合適空間的查詢與正式申請，核准前維持安全原課務。",
+            "tradeoff": "教師增加場地協調，可能沒有替代空間。"
+          },
+          {
+            "id": 6,
+            "text": "先結束這次臨時借用，另約他把日後流程對清楚。",
+            "action": "撤回當次未完成借用意向，提出正常工作時段流程協商邀約，當日課務採合法替代。",
+            "tradeoff": "教師花會談與課務調整時間，對方可能沒空。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再讓他替我的漏單緊張，願拿自己可合規的設備，回原教室只錄已同意的作品。",
+          "action": "提出以教師自有可用錄影設備在原教室進行合法作品拍攝的替代方案，先確認校規、作品與肖像授權及場地適用，未成立不拍。",
+          "tradeoff": "教師承擔私人設備使用與素材管理，畫面效果受限且未必可行；不以私人設備繞過隱私規範。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3479974014
+        },
+        "selectedIds": [
+          1,
+          5,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 1,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "47085f8d4809d61e735a50665da004b43da42e1b0f414abe0833e25d874753e0"
+      },
+      "consequenceDirections": {
+        "A": "職員協調意願與工作繁重下的等待可發展。",
+        "B": "職員原則與協調合作如何面對不保證即准可發展。",
+        "C": "職員是否放心教師自擔替代成本與不再逼開門，原則與合作可發展。",
+        "D": "協調合作能否承受原則下的不同資源選擇可發展。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "607efef9c784e7a95b2b66022b5f0b3ff9dd28ff88cafd919d374f21143b424f",
+      "checkedAt": "2026-12-02T13:37:44.920Z",
+      "resultCausality": {
+        "R1": "照管同意後送件補齊並核准，入場完成縮短練習及還鑰匙。",
+        "R2": "現場完整送件，核准過晚未領鑰匙；完成原教室分鏡替代課務。",
+        "R3": "替代條件核對成立，完成限定授權近拍與素材整理；未完成原錄影目標。",
+        "R4": "替代場地正式核准後入場，完成走位練習及復原，未完成正式收音。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -1,
+          -2,
+          0,
+          1
+        ],
+        "R3": [
+          -2,
+          0,
+          1,
+          -1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "本人增加往返補件、縮短課程與還鑰匙工作。",
+        "R1:staff_a:10-4": "本人願銜接補件與核准後交接，合作增加。",
+        "R1:staff_a:6-4": "本人得到尊重流程的明確回應，不再以反覆道歉迴避交涉。",
+        "R2:teacher:11-1": "本人完成當次申請並額外重排未錄成的練習。",
+        "R2:staff_a:11-1": "本人不需為本次晚核准再辦臨時領還鑰匙交接。",
+        "R2:staff_a:6-4": "本人在導師承認時間估算失誤後停止迴避式反覆詢問。",
+        "R3:teacher:11-1": "本人增加自有設備架設、授權核對及素材管理。",
+        "R3:staff_a:11-1": "本人解除保留後免辦這次場地與鑰匙交接。",
+        "R3:staff_a:10-4": "本人配合核對替代方案並完成時段銜接。",
+        "R4:teacher:11-1": "本人新增替代場地申請、改課與復原工作。",
+        "R4:staff_a:10-4": "本人主動查替代空間並銜接設備限制與交接。",
+        "R4:staff_a:11-1": "本人多辦一處替代場地的設備確認及交接。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B53全新分離上下文獨立Reviewer；實讀24篇96R、本人因果與四態，集中修正後僅複核受影響R"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "46380c148b1dc5ffe4879f2b46efc44b52fe3a9ad96364b5293fa1c33d927338",
+      "checkedAt": "2026-12-04T16:20:09.548Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b5617a6237319222303966efa09c1e688567d64eb295bba4799f145be2ab1b29",
+        "beforeSha256": "10f0d7d0b88ffd88cac69ef8a8afcb406b9b34db4f621cb970e7a504df8b7bce",
+        "beforeEvidenceSha256": "088a073fe3354251763b5dcd711f280aea10aebd95ecb4a37fa9ded37940c2bc",
+        "afterSha256": "46380c148b1dc5ffe4879f2b46efc44b52fe3a9ad96364b5293fa1c33d927338",
+        "evidenceStateSha256": "232c7017ac0135b748e406d3c1300b0ecebf854b34369a75a60bf13049c83116"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "46380c148b1dc5ffe4879f2b46efc44b52fe3a9ad96364b5293fa1c33d927338",
+    "seedAssignmentVersion": 1
+  }
+}

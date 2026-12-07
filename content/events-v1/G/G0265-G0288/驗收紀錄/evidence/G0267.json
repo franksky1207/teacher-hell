@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0267",
+  "seedId": "S0388",
+  "codes": [
+    "1-2",
+    "3-3",
+    "8-2",
+    "9-2"
+  ],
+  "batch": "G0265-G0288",
+  "sourcePath": "content/events-v1/G/G0265-G0288/G0267.md",
+  "planningSourcePath": "content/events-v1/G/G0265-G0288/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8018d4b5b07161d021acbf098acf70bf4c99e2b7f2528fdfd37e98c73d2d9076",
+      "checkedAt": "2026-11-27T05:05:35.310Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "按原規則安排每人獨立重作必要小段",
+            "action": "導師已按原規則安排每人獨立重作必要小段",
+            "tradeoff": "要花課內時間，不能只叫這名學生替大家補"
+          },
+          {
+            "id": 2,
+            "text": "請他先說明自己確實會的一步，再看需要補什麼",
+            "action": "導師已請他先說明自己確實會的一步，再看需要補什麼",
+            "tradeoff": "他可能把說明也當成要證明老師錯"
+          },
+          {
+            "id": 3,
+            "text": "保留經核實的交件紀錄，另約時間談他對收件方式的質疑",
+            "action": "導師已保留經核實的交件紀錄，另約時間談他對收件方式的質疑",
+            "tradeoff": "他可能覺得被拖延，教師也須真的回應"
+          },
+          {
+            "id": 4,
+            "text": "改看每人一個關鍵步驟，不再只點份數",
+            "action": "導師已改看每人一個關鍵步驟，不再只點份數",
+            "tradeoff": "你要多看多問，收件速度下降"
+          },
+          {
+            "id": 5,
+            "text": "請另外兩人各自陳述參與情形，不讓他代言",
+            "action": "導師已請另外兩人各自陳述參與情形，不讓他代言",
+            "tradeoff": "說法可能不一致，需再核對"
+          },
+          {
+            "id": 6,
+            "text": "讓全班用相同方式交未完成版本與疑問，不靠整齊外觀過關",
+            "action": "導師已讓全班用相同方式交未完成版本與疑問，不靠整齊外觀過關",
+            "tradeoff": "教師會收到較多缺口，也要另作教學回應"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你被只看份數戳中，有點想證明自己真的會看，當場拿你自己的錯解請他找一處問題",
+          "action": "導師已提供本人製作且明標錯例的原創解法，邀學生自願指出問題並當節核正，不更改原查證與公平評量",
+          "tradeoff": "你可能被指出不只一處，也要清楚標錯並核正"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2822665264
+        },
+        "selectedIds": [
+          1,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 1,
+          "D": 3
+        },
+        "optionsDigest": "85875e99d0cf4493cb6df8073bd19bf3154131e62b3bd6e05378661056543b55"
+      },
+      "consequenceDirections": {
+        "A": "學生不用假裝全做好，但不能把透明交件變成永遠不完成的許可。",
+        "B": "他能把質疑用在實際內容上，但不能把挑出教師錯處當作原交件就算有效。",
+        "C": "各自理解能被看見，但原先交件行為仍須另按事實處理。",
+        "D": "行為與教法能分開處理，學生仍可能不接受原結果。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "29f5173e20dadc780d25e90960665cbf80cfd668a15260874f62c012a3e2ecfe",
+      "checkedAt": "2026-11-30T03:34:55.506Z",
+      "resultCausality": {
+        "R1": "班上依真實完成情況交件，原摺成一份的紀錄另依規查核。",
+        "R2": "學生指出原創錯例的一處問題，原作業查核與公平評量維持。",
+        "R3": "個別小段重作已安排，既有交件事實仍需另外處理。",
+        "R4": "交件紀錄與收件方式討論分開處理，學習結果未先行認定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "導師依實際作答狀況完成進度核對",
+        "R1:student_a:3-3": "學生開始整理本人真實完成的題目",
+        "R1:student_a:9-2": "學生開始配合透明收件安排",
+        "R2:teacher:3-3": "導師利用本人原創錯例進行實際教學核正",
+        "R2:student_a:3-3": "學生當場辨識一項解題條件錯誤",
+        "R2:student_a:9-2": "學生願依原課程方式完成必要個別查核",
+        "R3:teacher:3-3": "導師實際安排逐人重作以辨認學習情況",
+        "R3:student_a:3-3": "學生開始獨立完成本人需負責的練習",
+        "R3:student_a:9-2": "學生配合原規則進行個別重作",
+        "R4:teacher:3-3": "導師實際記錄核實的個別交件進度",
+        "R4:student_a:9-2": "學生接受另約時間而非要求當場撤銷原規",
+        "R4:student_a:3-3": "學生主動標示個別作答範圍以供查核"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fca8ed7d271048494c6a0c47551e8eeb2ea3c4b672f9c67d97cc74966932fa22",
+      "checkedAt": "2026-12-04T16:19:31.709Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3cf191b65cbd1f72b02abcd8b4e2e7802a60ec5c082246e9285f74b8beba66ab",
+        "beforeSha256": "a1c182d091f650e874f455aeab1073144441fd55d4b596a79ac02f004c585f86",
+        "beforeEvidenceSha256": "6a8c0bb2b9b4d78c31aeeae8a469d8f66df577f06326519f3f47e33a310e14ea",
+        "afterSha256": "fca8ed7d271048494c6a0c47551e8eeb2ea3c4b672f9c67d97cc74966932fa22",
+        "evidenceStateSha256": "9599f76b341ffe46471c70b942798e5826788ad035dfbb2a81bf5a3ef96e1649"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fca8ed7d271048494c6a0c47551e8eeb2ea3c4b672f9c67d97cc74966932fa22",
+    "seedAssignmentVersion": 1
+  }
+}

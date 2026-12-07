@@ -1,0 +1,197 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-014",
+  "category": "P5",
+  "classification": {
+    "groupId": "sports",
+    "topicId": "2026:autumn:sports:123"
+  },
+  "title": "最後一棒的意外英雄",
+  "trigger": {
+    "poolRef": "2026:autumn:sports:123",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-003",
+      "label": "最後一棒的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "sports-winter"
+      }
+    },
+    "b": {
+      "ref": "student-021",
+      "label": "倒數第二棒的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-021",
+        "wear": "sports-winter"
+      }
+    },
+    "c": {
+      "ref": "student-035",
+      "label": "第二棒的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-035",
+        "wear": "sports-winter"
+      }
+    },
+    "d": {
+      "ref": "student-008",
+      "label": "揮帽子加油的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "sports-winter"
+      }
+    },
+    "e": {
+      "ref": "student-027",
+      "label": "被擋住視線的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-027",
+        "wear": "sports-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 3,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "班上跑接力，我站在操場邊，看著我們班的倒數第二棒握著棒子往交棒區衝。別班已經交棒了，我們還差幾步。",
+      "background": "school-field",
+      "light": "day",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "這時最後一棒也從交棒區裡起跑，一伸手，接過了棒子。",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "剛追出去時，看得出中間隔著一段空跑道；到了彎道出口，從我這個角度，兩件背心竟有一瞬間疊在一起。身旁原本坐著的人全站了起來。",
+      "exit": [
+        "b"
+      ]
+    },
+    {
+      "text": "我沒看清楚誰先過線，倒看清楚我們班那一排手，全伸向跑完正往回走的最後一棒。那孩子一路拍過去，漏了一隻，還倒退兩步回去補拍。\n\n"
+    },
+    {
+      "text": "休息時我到中庭透氣。剛才負責倒數第二棒的同學在長椅上解鞋帶，一看見我就問：",
+      "background": "school-courtyard",
+      "light": "day",
+      "exit": [
+        "a"
+      ],
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「老師，我交出去那時候，是不是差超遠？」",
+      "speaker": "b"
+    },
+    {
+      "text": "我問那時還看得見前面嗎。"
+    },
+    {
+      "text": "「看不到啊！我只盯著接棒那隻手，放開以後才敢抬頭。」",
+      "speaker": "b"
+    },
+    {
+      "text": "鞋子重新綁好，這位交棒的選手便起身去收背心。\n\n"
+    },
+    {
+      "text": "跑第二棒的同學過來坐了那個空位，說自己明明早就跑完，看到最後一棒開始追，兩隻手又在原地擺了起來。",
+      "exit": [
+        "b"
+      ],
+      "enter": [
+        "c"
+      ],
+      "expression": {
+        "c": "calm"
+      }
+    },
+    {
+      "text": "「還好不用我再跑，我的腳跟手已經沒聯絡了。」",
+      "speaker": "c"
+    },
+    {
+      "text": "說完揉揉大腿，靠著椅背閉目養神。\n\n"
+    },
+    {
+      "text": "回操場時，替大家加油的一位同學正把倒扣的帽子翻回正面，說剛才拿它在頭上揮，差點飛進跑道。帽子一戴好，人又鑽回看臺。",
+      "background": "school-field",
+      "light": "day",
+      "exit": [
+        "c"
+      ],
+      "enter": [
+        "d"
+      ],
+      "expression": {
+        "d": "calm"
+      }
+    },
+    {
+      "text": "我旁邊另一位加油的同學卻說沒看到最後那幾步：",
+      "exit": [
+        "d"
+      ],
+      "enter": [
+        "e"
+      ],
+      "expression": {
+        "e": "calm"
+      }
+    },
+    {
+      "text": "「前面全站起來，我只看到一排屁股。可是光聽就知道我們班跑回來了！」\n\n",
+      "speaker": "e"
+    },
+    {
+      "text": "下一組接力準備起跑，那同學趕緊找個看得見的位置。"
+    },
+    {
+      "text": "我才有機會問最後一棒，剛剛跑回來，怎麼還記得回頭補拍？那孩子把喝到一半的水放下：",
+      "exit": [
+        "e"
+      ],
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「那隻手一直伸在那裡啊，老師。我都跑那麼遠了，哪有差那兩步。」",
+      "speaker": "a"
+    }
+  ]
+}

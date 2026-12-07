@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0475",
+  "seedId": "S0688",
+  "codes": [
+    "3-1",
+    "5-2",
+    "9-4",
+    "11-1"
+  ],
+  "batch": "G0457-G0480",
+  "sourcePath": "content/events-v1/G/G0457-G0480/G0475.md",
+  "planningSourcePath": "content/events-v1/G/G0457-G0480/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "1b1e02bbb94f26428d2acdeac7d45efafffb818003f87042bef5bf2a42d8d525",
+      "checkedAt": "2026-11-27T06:41:18.680Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "當場取消我能決定的一件非必要工作，不叫他換形式補回。",
+            "action": "導師已當場取消我能決定的一件非必要工作，不叫他換形式補回。",
+            "tradeoff": "真正減量，也少了原本期待的成品"
+          },
+          {
+            "id": 2,
+            "text": "陪他向組內交回班刊校字，讓實際接手者明確答應。",
+            "action": "導師已陪他向組內交回班刊校字，讓實際接手者明確答應。",
+            "tradeoff": "不再一人扛，但其他人會增加工作"
+          },
+          {
+            "id": 3,
+            "text": "在我有權決定的範圍接受實作補件延後；他科則替他詢問原教師。",
+            "action": "導師已在我有權決定的範圍接受實作補件延後；他科則替他詢問原教師。",
+            "tradeoff": "保住約好的訪談，補件回饋會晚"
+          },
+          {
+            "id": 4,
+            "text": "先收他已完成的部分，不要求為了三份都完整而全部扣著。",
+            "action": "導師已先收他已完成的部分，不要求為了三份都完整而全部扣著。",
+            "tradeoff": "留下實際成果，仍有缺漏要處理"
+          },
+          {
+            "id": 5,
+            "text": "聯繫原訪談對象詢問可否改時，由對方自由決定。",
+            "action": "導師已聯繫原訪談對象詢問可否改時，由對方自由決定。",
+            "tradeoff": "有機會騰出時間，也可能無法配合"
+          },
+          {
+            "id": 6,
+            "text": "在正常工作時間和相關負責者一起重排這次到期項目。",
+            "action": "導師已在正常工作時間和相關負責者一起重排這次到期項目。",
+            "tradeoff": "不是只教他排程，但要多一道成人協調"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再用一句「快去做」把人送走，自己接下有限的一頁校字。",
+          "action": "導師已在自身可用工作時間、經班刊負責者確認後接下一頁非評量代作的校字，範圍明確，不代學生完成受評實作或訪談。",
+          "tradeoff": "用掉我的備課空檔，也不能讓他默認往後都由我救場"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3908811585
+        },
+        "selectedIds": [
+          3,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 1,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "0e275c3591fdef76cde32558777b40f7cf320c029e89fccbda62f02a56555a75"
+      },
+      "consequenceDirections": {
+        "A": "若改約不成就須取捨其他任務，不把等待成本丟給受訪者。",
+        "B": "學生能保住其他承諾，教師須接受缺少一份成果。",
+        "C": "這次能交出一頁，剩餘份量仍要真實取捨",
+        "D": "延期須有可行新時間，不是把負荷推到下一個滿檔日。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "215677cc5d60ac9f280dbca6c3a02751659826a4e9fd0e869f6aabe2ffed0916",
+      "checkedAt": "2026-12-01T23:25:14.209Z",
+      "resultCausality": {
+        "R1": "已取得訪談對象對改期的回覆，但原時段不變；其餘衝突仍須按各工作權責協調。",
+        "R2": "導師已取消本人有權決定的非必要任務且不補作；學生原三件工作減為兩件。 以學生再問是否改形式補交、教師明確回覆不追作及學生分放紙張重看剩餘期限，取代無關的通道尾句。",
+        "R3": "導師合法完成一頁非評量校字；學生仍負責本人實作與訪談，未取得其他未確認的延期。",
+        "R4": "導師已合法同意本人管轄的實作補件延後，其餘學科期限仍待權責教師答覆。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-1": "學生能據對方實際回覆理解訪談時段限制",
+        "R1:teacher:3-1": "導師親自詢問並如實傳達原訪談對象的決定",
+        "R2:student_a:11-1": "一件非必要工作已真正取消，學生個人任務負荷減輕",
+        "R2:student_a:3-1": "學生與導師明確溝通被取消的工作不須改形式補回",
+        "R2:teacher:3-1": "導師清楚說明取消範圍並向學生確認餘項權責",
+        "R3:student_a:11-1": "學生不再負擔已由導師合法接手的一頁非評量校字",
+        "R3:student_a:3-1": "學生依重新確認的分工說明自身仍需完成的事項",
+        "R3:teacher:3-1": "導師與班刊負責者核對接手邊界並實際回覆學生",
+        "R4:student_a:11-1": "實作補件不再擠在原截止時段，學生眼前任務負荷下降",
+        "R4:student_a:3-1": "學生依已核准與待確認的不同項目重新說明工作安排",
+        "R4:teacher:3-1": "導師清楚區分本人核准與向他科詢問的不同狀態",
+        "R1:student_a:5-2": "學生在導師實際詢問並如實回覆後仍願把其餘困難移到面前繼續談，親近微增；三項未減量不等於任務新增"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字定向整修：實讀目標R、必要開場固定選項、同篇R差異及Stage2相依因果；修後核讀目標文字、合法增減理由與四直接狀態；保留原核准歷史與單篇例外。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "10a1457b6f6edd9964b172430821b652a8b32fd35c92fe465c66091f2d9516f6",
+      "checkedAt": "2026-12-04T16:19:40.001Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "9fcb2359fe732ecdaec6241e35a2e55feb9b288b3c2b3ac6223e36515fa48159",
+        "beforeSha256": "21c42a39b5407bd0cab3b1e09d067af8a2772a0f7a8ecf90ccf5ab7548816bda",
+        "beforeEvidenceSha256": "bd59b3787bcbcf00ba91ca88608f53a71f79e5c0ee6bc24e0681c06c6db78e6a",
+        "afterSha256": "10a1457b6f6edd9964b172430821b652a8b32fd35c92fe465c66091f2d9516f6",
+        "evidenceStateSha256": "cc42a28ad98b3d0b2902f948ae6fa019bd363f3cc281997e5daaf06138ded79b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "10a1457b6f6edd9964b172430821b652a8b32fd35c92fe465c66091f2d9516f6",
+    "seedAssignmentVersion": 1
+  }
+}

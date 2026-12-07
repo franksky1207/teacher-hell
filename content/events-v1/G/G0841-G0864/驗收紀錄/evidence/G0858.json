@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0858",
+  "seedId": "S1308",
+  "codes": [
+    "1-4",
+    "6-3",
+    "7-3",
+    "8-3"
+  ],
+  "batch": "G0841-G0864",
+  "sourcePath": "content/events-v1/G/G0841-G0864/G0858.md",
+  "planningSourcePath": "content/events-v1/G/G0841-G0864/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6f0383e7c58f273f8a78d06cf8481893eaf6a129c89149aac409e2ba59057940",
+      "checkedAt": "2026-11-27T14:55:21.598Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只收好本人收據，今天結束運動回家。",
+            "action": "玩家已收存本人消費紀錄並結束當晚非必要活動，不逃既有費用。",
+            "tradeoff": "放鬆被尷尬打斷"
+          },
+          {
+            "id": 2,
+            "text": "向櫃檯詢問本人會員真正包含的項目。",
+            "action": "玩家已查詢本人會員現有權益，未取得新優惠或退費。",
+            "tradeoff": "要再花時間"
+          },
+          {
+            "id": 3,
+            "text": "私下告知常客剛才的說法不準，不要求他賠。",
+            "action": "玩家已向原傳訊者作本人可核實的有限費用更正，不索賠或定罪。",
+            "tradeoff": "可能回得不客氣"
+          },
+          {
+            "id": 4,
+            "text": "按正常管道反映標示是否可再清楚，不拍人上網。",
+            "action": "玩家已提出限本人實際經驗的有限標示改善意見，不取得採用或補償。",
+            "tradeoff": "可能看起來像自己找台階"
+          },
+          {
+            "id": 5,
+            "text": "在原時間與身體可行範圍繼續免費已含的運動項目，不再用椅子。",
+            "action": "玩家已選用本人現有會員合法項目，不新增按摩使用或保證身體改善。",
+            "tradeoff": "少了原本想休息的方式"
+          },
+          {
+            "id": 6,
+            "text": "詢問場館是否有可用的正常付費方案，今天不再買。",
+            "action": "玩家已查詢場館正常公開付費方案，不購買新服務或取得退費。",
+            "tradeoff": "沒省到這次費"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我還想保住自己不是不看字的人，請櫃檯若有空讓我自己指一次價目在哪；看完承認就是我漏看，不拖常客來公審。",
+          "action": "玩家已提出需店方方便時的有限價目位置確認請求，未取得協助、優惠或完成爭議處理。",
+          "tradeoff": "顯得很在意面子，也可能被拒"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 421661999
+        },
+        "selectedIds": [
+          3,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 3,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "662bc8fac93cc718243c5ab7274c9fe58a2d833b28cd27a365ac97aa0e17639b"
+      },
+      "consequenceDirections": {
+        "A": "可結束耗損，必要費用與異議仍照程序。",
+        "B": "可停止誤訊，不用交情定對方故意騙人。",
+        "C": "玩家實際核讀本人漏看的收費標示，不假稱無告知或用認錯換減免。",
+        "D": "可有服務建議，不能假稱原告示完全沒有。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "53627d2628f646291cd17eb0b3877acadee16a21b1f74f681c312224d8e5d47a",
+      "checkedAt": "2026-12-02T00:07:12.447Z",
+      "resultCausality": {
+        "R1": "教師保存本人收據並結束活動，未向常客索償或逃避原費用。 收據上費用再觸尷尬、常客招呼時教師選擇不延伸互動的過程，保留正常付款與當下社交主動下降。",
+        "R2": "教師已私下更正常客錯誤計費說法，沒有索賠或認定其故意。 私下等候、更正時拿本人收據區分不同方案的互動，不將錯訊定成故意或索賠。",
+        "R3": "教師提出有限價目位置確認請求，尚未取得專人協助或折扣。 教師想保面子追問又收回、尊重櫃檯忙碌自行等候的過程，維持尚未取得專人協助。",
+        "R4": "教師已提出有限價目標示改善建議，未獲採納承諾或補償。 教師寫反映時刪除泛稱所有人誤會、確認僅轉評估的過程，將主動反映與推責區分，不新增補償。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師照實承擔本人已使用的付費服務，守原則提高。",
+        "R1:teacher:6-3": "教師不再找常客爭論費用，當下社交主動性下降。",
+        "R2:teacher:1-4": "教師明確區分提醒與索賠，維持原則提高。",
+        "R2:teacher:6-3": "教師主動向原說話者澄清，社交主動性提高。",
+        "R2:teacher:8-3": "教師不再直接相信會員免費的口耳相傳，輕信傾向下降。",
+        "R3:teacher:1-4": "教師承認自己未查價而非怪罪他人，原則性提高。",
+        "R3:teacher:6-3": "教師主動向櫃台提出可拒絕的確認請求，社交主動性提高。",
+        "R4:teacher:1-4": "教師按實際經驗反映而未推卸付款責任，原則性提高。",
+        "R4:teacher:6-3": "教師主動使用正式服務反映管道，社交主動性提高。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字第四段續作：實讀目標R修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "13e3a701cc8726aa488163924a9ce095023bfa27a7f09ad2b92ce10b63ed3d45",
+      "checkedAt": "2026-12-04T16:19:54.078Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "6aee8bfbc64631aa506fe94da48580b1a4ead7607a5f9f08a17c0680521d0a10",
+        "beforeSha256": "90a79a29951c3c6e53a62f2cfe86b3bbd7d366b6ab2ba8ac814c220bd822f7ad",
+        "beforeEvidenceSha256": "4381271ab838bfbc58fdbe2496da7b98808c9f390674093765730c044bf73373",
+        "afterSha256": "13e3a701cc8726aa488163924a9ce095023bfa27a7f09ad2b92ce10b63ed3d45",
+        "evidenceStateSha256": "055571b568133ddefcaf9e6713654208a556f2ed899ac54897faacf6bdc7aaee"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "13e3a701cc8726aa488163924a9ce095023bfa27a7f09ad2b92ce10b63ed3d45",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0139",
+  "seedId": "S0223",
+  "codes": [
+    "1-2",
+    "9-4",
+    "10-2",
+    "12-3"
+  ],
+  "batch": "G0121-G0144",
+  "sourcePath": "content/events-v1/G/G0121-G0144/G0139.md",
+  "planningSourcePath": "content/events-v1/G/G0121-G0144/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "cd2efb0c4eddb5cc426afd120f43824d18ceeb48c464758e782c9bb00eb32836",
+      "checkedAt": "2026-11-27T03:57:12.287Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只保留當次必要的分開，約明確時間再檢視。",
+            "action": "導師已只保留當次必要的分開，約明確時間再檢視。",
+            "tradeoff": "不把臨時安全當永久排位；需持續確認。"
+          },
+          {
+            "id": 2,
+            "text": "改用不固定成對的排隊方式，事先說明通則。",
+            "action": "導師已改用不固定成對的排隊方式，事先說明通則。",
+            "tradeoff": "少配對尷尬；全班需重適應。"
+          },
+          {
+            "id": 3,
+            "text": "請學生各自私下說能接受的行走距離，不由同伴代答。",
+            "action": "導師已請學生各自私下說能接受的行走距離，不由同伴代答。",
+            "tradeoff": "保留意願；詢問較慢。"
+          },
+          {
+            "id": 4,
+            "text": "協調有職責成人在容易接近處照看，不用遠離朋友作懲罰。",
+            "action": "導師已協調有職責成人在容易接近處照看，不用遠離朋友作懲罰。",
+            "tradeoff": "安全有人管；增加人力。"
+          },
+          {
+            "id": 5,
+            "text": "有持續侵擾跡象時，把已查事實交正式校內處理。",
+            "action": "導師已有持續侵擾跡象時，把已查事實交正式校內處理。",
+            "tradeoff": "責任清楚；程序較長。"
+          },
+          {
+            "id": 6,
+            "text": "向職員說明可回報的進度時點，不交私人交往細節。",
+            "action": "導師已向職員說明可回報的進度時點，不交私人交往細節。",
+            "tradeoff": "減少反覆催問；資訊有限。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "不想當感情裁判，退回代挑位的提議，只收具體推擠或侵擾事實。",
+          "action": "導師已明確拒絕依感情判斷指定遠離朋友的位置，請職員只回報具體行為；當次安全隔開照常維持。",
+          "tradeoff": "界線直接；可能讓職員覺得熱心被擋。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1126149439
+        },
+        "selectedIds": [
+          3,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 3,
+          "D": 5
+        },
+        "optionsDigest": "01536da12e5d184e705af3308eaf52efe6646045dc24b60b68767208e16d88db"
+      },
+      "consequenceDirections": {
+        "A": "學生能留正常同儕支持，職員需分工；不能承諾隨時一對一陪。",
+        "B": "安全資訊仍能通報，私人猜測不決定排位；教師需自行承擔後續安排。",
+        "C": "可找到可行間隔，兩人可能需求不同；最終安全仍由成人決定。",
+        "D": "行為可被持續處理，兩人可能各有說法；不能靠一張隊表取代調查。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "abd84d8d462863a97a3fe360c4190217a919ee8e0e83e5b985bef41ed0ba1380",
+      "checkedAt": "2026-11-29T11:07:40.532Z",
+      "resultCausality": {
+        "R1": "有權成人協調現場可見照看，沒有固定把學生移到末位，值勤者保留意見。",
+        "R2": "職員撤回依感情傳聞指定站位，改記錄已查推擠事實；必要安全隔開仍維持。",
+        "R3": "兩位學生分別表達不同距離需求，未形成正式固定排隊安排。",
+        "R4": "已查行為紀錄正式送交權責窗口待評估，未裁定違規或核准永久分隊。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:9-4": "職員實際依樓梯推擠風險調整照看範圍，重視安全。",
+        "R1:staff_a:12-3": "職員在導師說明權責後未再直接替導師指定學生隊位，決策介入減少。",
+        "R2:staff_a:12-3": "職員親手撤銷越過職權的指定站位提議，當次介入決策降低。",
+        "R2:staff_a:9-4": "職員轉而依已查風險位置留存安全紀錄。",
+        "R3:staff_a:12-3": "職員聽見兩人不同意願後不再直接指定一人去隊尾。",
+        "R3:staff_a:10-2": "職員再次明確詢問後續正式安排何時確認，進度督促增加。",
+        "R4:staff_a:10-2": "職員在紀錄送交後當面追問導師何時能確認窗口回覆，向導師提出具體進度要求，而非把對第三方窗口的詢問記給導師。",
+        "R4:staff_a:9-4": "職員親自補全推擠位置等安全風險資訊。",
+        "R1:teacher:9-4": "教師協調在易觀察位置增派成人視線照看，維護學生通過樓梯的安全。",
+        "R2:teacher:1-2": "教師退回依感情傳聞指定站位的草率提議，堅持只收集可查的推擠與侵擾行為。",
+        "R3:teacher:1-2": "教師不憑兩句偏好立刻衝動公告改隊形，先釐清可執行的安全安排。",
+        "R4:teacher:9-4": "教師將查得的侵擾行為紀錄依程序送交權責窗口，並持續維持現場安全留意。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a13bcc146f62d768f9c237113803f0fdfa4a97e2ec13edc6b2026f447e280a55",
+      "checkedAt": "2026-12-04T16:19:27.526Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "bbeaed456e22cd9b38fb2a6d88577f09a16f5941f4fc138dab70c5114fb7ea1d",
+        "beforeSha256": "4718493375b293bccb0c17e33151ea4d2881eedbdd6ef6fc7358a4a82b2204bf",
+        "beforeEvidenceSha256": "08ba86a405d6881be7359a190c6dbc7359297e2c9c21a37235159a51f5d3c469",
+        "afterSha256": "a13bcc146f62d768f9c237113803f0fdfa4a97e2ec13edc6b2026f447e280a55",
+        "evidenceStateSha256": "fa3598cca625480928fbc2804971b73aa372dcef084c78107e89b5d256e649c8"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a13bcc146f62d768f9c237113803f0fdfa4a97e2ec13edc6b2026f447e280a55",
+    "seedAssignmentVersion": 1
+  }
+}

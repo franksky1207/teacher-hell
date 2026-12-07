@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0080",
+  "seedId": "S0134",
+  "codes": [
+    "5-2",
+    "6-4",
+    "7-2",
+    "12-2"
+  ],
+  "batch": "G0073-G0096",
+  "sourcePath": "content/events-v1/G/G0073-G0096/G0080.md",
+  "planningSourcePath": "content/events-v1/G/G0073-G0096/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "58d0e6f4ea1e1dff5e67cf52a4bd812cb68fd73760d8b73c4228df5197378f4b",
+      "checkedAt": "2026-11-27T03:29:59.118Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "陪他等起鬨的人離開，再讓他選要不要錄。",
+            "action": "導師已陪他等起鬨者離開，再由本人選是否錄。",
+            "tradeoff": "保留機會但教師延留。"
+          },
+          {
+            "id": 2,
+            "text": "幫忙問另一個安靜地方能不能借用。",
+            "action": "導師已協助確認另一個合規安靜處。",
+            "tradeoff": "減少干擾但需申請。"
+          },
+          {
+            "id": 3,
+            "text": "要不要只向一位誤會的同學說明，由他決定。",
+            "action": "導師已讓本人決定是否只向一位誤會者說明。",
+            "tradeoff": "可能修復但有揭露風險。"
+          },
+          {
+            "id": 4,
+            "text": "私下問他一直得讓父親開心，會不會很累。",
+            "action": "導師已私下談他覺得必須安撫父親的負荷。",
+            "tradeoff": "接住需要但錄音暫停。"
+          },
+          {
+            "id": 5,
+            "text": "提供不用唱歌的祝福方式，讓他自己選。",
+            "action": "導師已提供不需唱歌的祝福形式供本人選。",
+            "tradeoff": "降低壓力但可能覺得心意變少。"
+          },
+          {
+            "id": 6,
+            "text": "只向相關同學說清楚，不要追問別人的私人創作。",
+            "action": "導師已只向相關同學重申不得追問他人私人創作。",
+            "tradeoff": "界線明確但個別關係未必好轉。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "先放下自己的待辦，陪他坐五分鐘，不勸他唱。",
+          "action": "導師已先把自己的待辦放下，陪他在角落安靜坐五分鐘，不勸唱。",
+          "tradeoff": "給陪伴但自己晚走。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3615002229
+        },
+        "selectedIds": [
+          6,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 6,
+          "D": 2
+        },
+        "optionsDigest": "b2eb14c49971388264b537587e4126a28b6e4e1baa45b095f6eff842638acaf6"
+      },
+      "consequenceDirections": {
+        "A": "他可改寫或不送；不代定家庭責任。",
+        "B": "學生可能願意談；沉默也可保留。",
+        "C": "學生少被逼澄清；導師需留意後續。",
+        "D": "本人可重新選；不可自行借室。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:29:59.118Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c36762cc0a1c6d89b2accc89e01b21f9650e48506d82c3f00cd829f3080b5c78",
+      "checkedAt": "2026-11-29T15:01:23.504Z",
+      "resultCausality": {
+        "R1": "學生獲得不唱歌的替代祝福形式並試錄普通語音，最終採用方式未定。",
+        "R2": "導師履行陪坐五分鐘且不勸錄；學生自行決定當天不錄音。",
+        "R3": "相關同學被要求停止追問及散布猜測，家庭原因未公開，後續相處仍待觀察。",
+        "R4": "確認另一個可申請的練習空間，學生仍自主決定是否及何時錄音。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R2:student_a:5-2": "學生在與導師具體相處時獲得可自行選擇談或不談的安全互動，師生親近感有所增加。",
+        "R1:student_a:5-2": "願意在導師面前試錄三次語音並自嘲像客服，在未被強迫表演的互動中情感親近略增。",
+        "R3:student_a:6-4": "遠遠看見導師與起鬨同學談話時未走過去，等對方離開才過來確認情況，維持衝突迴避。",
+        "R4:student_a:6-4": "雖有新空間可申請，仍擔心有人路過被聽見而先收好手機，延後到確定不被打擾時再試。",
+        "R1:student_a:12-2": "學生接納導師提供的不唱歌替代祝福方案，並主動拿出手機試錄普通語音。",
+        "R2:student_a:7-2": "學生吐露父親去年說孤單使他一直想把小事做成驚喜，呈現沉重的家庭情緒負擔。",
+        "R3:teacher:6-4": "導師未迴避衝突，直接找起鬨同學重申界線並要求停止轉傳猜測。",
+        "R3:student_a:5-2": "學生見同學離開後主動前來詢問並接受導師說明的界線，對導師親近信任提升。",
+        "R4:student_a:12-2": "學生記下導師協助詢問的合規安靜空間時段，接受此協作選項並自主安排何時再試。",
+        "R1:teacher:6-4": "導師面對學生受起鬨影響、不敢繼續錄音的困境，主動提出不必公開的多種祝福替代方式並讓學生自行試錄，而非迴避難題，衝突迴避傾向略降。",
+        "R2:teacher:6-4": "導師確實停下待辦陪坐五分鐘，聽完父親生日帶來的壓力，並直接確認學生有權決定不錄，不藉勸錄或逃開話題迴避困難對話。",
+        "R4:teacher:6-4": "導師主動向校內管理人員查詢合法安靜場地申請方式，坦承換房間仍不能消除被猜測的顧慮，持續處理實際困境而未推開責任。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "ChatGPT（2026-11-29 B01～B06 數值調整後定向語意核讀；保留原階段二審查證據）",
+      "numericReconciliation": {
+        "originalReviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）",
+        "previousSourceVersion": "8d4e001c7bf92d520f332cbdce883f81c01efd6c33a14ed7c0b785737d79655e",
+        "scope": "Only result-specific numeric causality notes; G0124 removes obsolete objective consequence asserting no bottom-layer deltas",
+        "reviewedKeys": [
+          "R1:teacher:6-4",
+          "R2:teacher:6-4",
+          "R4:teacher:6-4"
+        ],
+        "newReviewer": "ChatGPT",
+        "reason": "Recheck after 2026-11-29 numeric pass. Prior stage2 story/choice reviews remain historically preserved."
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fb1a7aae89491bbf3c8d9334c0bd52e3efcdb0e2ba180fa484e737b3e0339e7c",
+      "checkedAt": "2026-12-04T23:05:12.688Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ee49a498dbadee31d0ad0dc6cef2d405216d1fc113b81c8996686b73a3157b58",
+        "beforeSha256": "bbb5fa4208de1a7f1f1f3157f7824dabcf65dac3b83e088ca1d45f7450fa4514",
+        "beforeEvidenceSha256": "3963dc10d16ef6792dad5ce0342c034df854273bcf281deea7ce0d6dcff3db4e",
+        "afterSha256": "fb1a7aae89491bbf3c8d9334c0bd52e3efcdb0e2ba180fa484e737b3e0339e7c",
+        "evidenceStateSha256": "f6d8f11856b89958c5e3742120a799b79b067d9c96f881cd0cd041a9f23510cb"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fb1a7aae89491bbf3c8d9334c0bd52e3efcdb0e2ba180fa484e737b3e0339e7c",
+    "seedAssignmentVersion": 1
+  }
+}

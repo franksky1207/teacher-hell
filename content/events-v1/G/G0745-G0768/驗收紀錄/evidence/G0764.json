@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0764",
+  "seedId": "S1182",
+  "codes": [
+    "2-3",
+    "6-4",
+    "10-2",
+    "11-4"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0764.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ae0ea58613a3aae64278d469e54cef00b6ea81d19ab2ed3c4216f954e4d965a5",
+      "checkedAt": "2026-11-27T13:59:04.240Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "原單張格式不變，只重排校名避開折痕，再送原承辦核。",
+            "action": "導師已製作限原格式的校名位置修稿，未核准或大量印製。",
+            "tradeoff": "要再排一次"
+          },
+          {
+            "id": 2,
+            "text": "向承辦申請依真實樣張調整工期，不叫同事承諾加班。",
+            "action": "導師已提出原印製工期調整申請，未定案或擅停正式責任。",
+            "tradeoff": "可能被追問原估算"
+          },
+          {
+            "id": 3,
+            "text": "提出既有授權電子版，請承辦決定是否可替本次紙本用途。",
+            "action": "導師已提出電子用途替代建議，未獲准、公開或削減必要資訊。",
+            "tradeoff": "有人不方便看電子版"
+          },
+          {
+            "id": 4,
+            "text": "改用學校現有可支用紙，不再借這批私紙。",
+            "action": "導師已停止本人額外借私紙需求，選用已可支用校材，不擅新增採購。",
+            "tradeoff": "少了現成供料的方便"
+          },
+          {
+            "id": 5,
+            "text": "提議將原紙折成正式摺頁，校名移到完整面，先做樣。",
+            "action": "導師已提出並製作限內部評估的摺頁樣，不宣稱已核准發行。",
+            "tradeoff": "閱讀方式改，也要再核"
+          },
+          {
+            "id": 6,
+            "text": "提議改成必要資訊的純文字小卡，不追原大圖版。",
+            "action": "導師已向有權承辦提出內容不失真的小卡方案，未定案或印發。",
+            "tradeoff": "宣傳效果較素"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我捨不得他拿來的紙被嫌沒用，先用允許試作的一張折成桌上立卡，校名朝外給承辦看；過不了就走公辦，不要他再補。",
+          "action": "導師已在物主及印前用途允許範圍製作單張內審立卡樣，不擴張供料或外發權。",
+          "tradeoff": "可能被嫌寒酸，也費自己的時間"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2195106676
+        },
+        "selectedIds": [
+          2,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 1,
+          "D": 3
+        },
+        "optionsDigest": "e75198a43357f707435b8cdcad811d12becd237983446f843082c75080a0c615"
+      },
+      "consequenceDirections": {
+        "A": "教師做出具體替代樣，不把喜歡折紙當正式核准。",
+        "B": "能呈現限制，未准前必要工作仍依法接續。",
+        "C": "可保內容，不把改稿當已准外發。",
+        "D": "替代需可及與核准，不能只發連結就算完成原任務。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "7eab82615987a3651985ef7f23af209dc126905bcd9218437188195e6d5af65f",
+      "checkedAt": "2026-12-02T02:25:42.544Z",
+      "resultCausality": {
+        "R1": "教師完成一張內審立卡試樣，承辦只提出複核事項，未核准外發。",
+        "R2": "調整工期申請已提出但未核准，同事未承諾加班或追加私紙。",
+        "R3": "教師完成原格式的校名位置修稿並提交核稿，尚未大量印製或外發。 標折線、重排與核回原格式的過程，同事確認不是用私紙補排版缺陷，仍待正式核准。",
+        "R4": "電子替代方案送承辦評估但未核准；原必要紙本義務未取消。 教師向承辦提出電子替代時逐項對用途與取得限制的工作，處理既有缺陷但不宣稱已省紙或取消紙本。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "教師自行試折並核對內審樣張，疲勞增加。",
+        "R1:teacher:6-4": "教師主動向承辦展示試樣及限制，不再迴避紙張問題。",
+        "R1:teacher_a:10-2": "同事見試樣已提出且有明確下一步，不再反覆催立即定稿。",
+        "R1:teacher_a:11-4": "同事決定不再追加私人紙材，提供意願減少。",
+        "R2:teacher:2-3": "教師新增與承辦說明原估算及補件的工作，疲勞增加。",
+        "R2:teacher:6-4": "教師直接面對承辦追問而非避談折痕缺陷，迴避傾向下降。",
+        "R2:teacher_a:10-2": "同事得到具體申請進度後，對導師的催促暫減。",
+        "R2:teacher_a:11-4": "同事表明私人供紙上限，不再答應追加材料。",
+        "R3:teacher:2-3": "教師實際重新排版與製作核稿，疲勞增加。",
+        "R3:teacher:6-4": "教師主動把版面問題送交正式承辦，不再迴避缺陷。",
+        "R3:teacher_a:10-2": "同事不再催當天必須印完，改詢問實際核稿節點。",
+        "R3:teacher_a:11-4": "同事確認不須再出私人紙張解決排版錯誤，提供意願減少。",
+        "R4:teacher:2-3": "教師新增向承辦說明電子方案與限制的工作，疲勞增加。",
+        "R4:teacher:6-4": "教師直接回應紙本必要性與電子替代風險，迴避傾向下降。",
+        "R4:teacher_a:10-2": "同事獲知需正式評估後不再急催當場決定。",
+        "R4:teacher_a:11-4": "同事不再以私人供紙作唯一救援，額外提供意願下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "eb9aca267a3289ca66ea3443c83a2c19919775dc",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "7941c03dfed416879749338b43dcbeef054abff389626190709094f67c21aa7f",
+            "checkedAt": "2026-12-01T23:57:43.463Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／≤120字第三段續作：實讀目標R、必要開場固定選項、同篇差異及原Stage2證據；修後核對本人合法增減、非零理由與四直接狀態，保留原核准歷史與單篇例外。"
+          },
+          "scope": "第二輪＜140字精簡續作；只改目標R正文，原後果／數值／理由／58庫及例外不變。",
+          "resultIds": [
+            "R1"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "36a37fd650c34a22f5a8f150fcabd17a1abea79d9f2c0535291ffd0302f47b00",
+      "checkedAt": "2026-12-04T16:19:51.123Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "bbe4e21ba711fca014691a8f65ded544d0d21fbbc8264e2a83f1a7a3e06f5bb3",
+        "beforeSha256": "806119047d9f8adfe1f6771e8fbadbbfec5a0ba5dd4fee35e3c643c9d8f57ac0",
+        "beforeEvidenceSha256": "620535ef7f434192c6d978defbe8bd9ef5d778eb214d53ddddf7113ed724722e",
+        "afterSha256": "36a37fd650c34a22f5a8f150fcabd17a1abea79d9f2c0535291ffd0302f47b00",
+        "evidenceStateSha256": "c647274d8c1fd9043cbdd1a5cf1d539bec1db6c6178e4ea15f8dc0f09c398c9f"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "36a37fd650c34a22f5a8f150fcabd17a1abea79d9f2c0535291ffd0302f47b00",
+    "seedAssignmentVersion": 1
+  }
+}

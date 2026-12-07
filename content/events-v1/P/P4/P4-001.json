@@ -1,0 +1,88 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-001",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "regular-exam"
+  },
+  "title": "考試座位表上的自己",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "lost": {
+      "ref": "student-019",
+      "label": "坐錯的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-019",
+        "wear": "uniform-summer"
+      }
+    },
+    "guide": {
+      "ref": "student-007",
+      "label": "指路的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-007",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "段考前，黑板旁多貼了一張座位表。一個學生走進教室，跟平常一樣把椅子拉開，一坐下就開始翻鉛筆盒。坐前面的同學回過頭，忍著笑指了指靠窗那排。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "lost",
+        "guide"
+      ],
+      "expression": {
+        "lost": "calm",
+        "guide": "happy"
+      }
+    },
+    {
+      "text": "你今天坐那裡。你看，你的座號在倒數第二個。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "guide"
+    },
+    {
+      "text": "我剛明明有看啊……喔，我只看有沒有我的座號，沒看它在哪一格。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "lost": "surprised"
+      },
+      "speaker": "lost"
+    },
+    {
+      "text": "他抱著鉛筆盒換去靠窗那排，坐下前還特地拿座位表比了一次。這回總算沒錯。他才剛坐穩，就隔著一排桌子，朝剛才指路的同學喊了一句。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "lost": "embarrassed",
+        "guide": "calm"
+      }
+    },
+    {
+      "text": "先說喔，我剛才只是去你後面坐一下，不是坐錯。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "lost"
+    }
+  ]
+}

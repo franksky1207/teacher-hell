@@ -1,0 +1,331 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-102",
+  "classification": {
+    "groupId": "graduation",
+    "topicId": "2029:spring:graduation:3"
+  },
+  "title": "最後一次點名",
+  "trigger": {
+    "poolRef": "2029:spring:graduation:3",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-023",
+      "label": "拿空資料夾、習慣看黑板的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-023",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-033",
+      "label": "開玩笑想練習答有的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-033",
+        "wear": "uniform-summer"
+      }
+    },
+    "c": {
+      "ref": "student-017",
+      "label": "在禮堂說三年過得快的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-017",
+        "wear": "uniform-summer"
+      }
+    },
+    "d": {
+      "ref": "student-036",
+      "label": "禮堂用氣音反問何時盼放假的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-036",
+        "wear": "uniform-summer"
+      }
+    },
+    "e": {
+      "ref": "student-014",
+      "label": "回教室提到以前找教室的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-014",
+        "wear": "uniform-summer"
+      }
+    },
+    "f": {
+      "ref": "student-038",
+      "label": "回教室模仿提書包的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-038",
+        "wear": "uniform-summer"
+      }
+    },
+    "g": {
+      "ref": "student-011",
+      "label": "最後扶著椅背、說今天不想走的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-011",
+        "wear": "uniform-summer"
+      }
+    },
+    "h": {
+      "ref": "student-039",
+      "label": "最後背著書包、眼眶泛紅的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-039",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 3,
+    "情緒": 4,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "上午我走進教室，前排有兩個同學正在整理書包。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "a",
+        "b"
+      ],
+      "expression": {
+        "a": "calm",
+        "b": "calm"
+      }
+    },
+    {
+      "text": "一位拿著空空的資料夾，抬頭往黑板角落看了好幾秒，才想起今天不用抄作業。",
+      "light": "day"
+    },
+    {
+      "text": "坐旁邊那位看見了，轉過來問我：",
+      "light": "day"
+    },
+    {
+      "text": "「老師，不然你再點一次名？我想練習最後一次答有。」\n\n",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "我笑說等一下先照集合順序走，不要在教室自己多排一項。",
+      "light": "day"
+    },
+    {
+      "text": "拿資料夾的同學把袋口摺好，另一位又很小聲地試答了一次。",
+      "light": "day"
+    },
+    {
+      "text": "兩人這才背起書包，往門邊跟上出去集合的人。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "依流程進禮堂後，我在本班座位旁坐下。",
+      "background": "school-auditorium-graduation",
+      "light": "day",
+      "exit": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "text": "校長在台上致詞，接著輪到代表上台領畢業證書。",
+      "light": "day"
+    },
+    {
+      "text": "走道對面坐著兩位早上沒一起收書包的同學，靠走道的那位拍完手，低聲跟隔壁說，三年怎麼一下子就過了。\n\n",
+      "light": "day",
+      "enter": [
+        "c",
+        "d"
+      ],
+      "expression": {
+        "c": "calm",
+        "d": "calm"
+      }
+    },
+    {
+      "text": "坐隔壁的同學頭沒轉過去，只用氣音回了一句：",
+      "light": "day"
+    },
+    {
+      "text": "「以前是誰星期一就在等放假？」\n\n",
+      "light": "day",
+      "speaker": "d"
+    },
+    {
+      "text": "靠走道那位差點笑出來，趕快把嘴抿起來。",
+      "light": "day",
+      "expression": {
+        "c": "happy"
+      }
+    },
+    {
+      "text": "兩個人再往舞台看，安靜地把後面的儀式聽完。\n\n",
+      "light": "day",
+      "expression": {
+        "c": "calm"
+      }
+    },
+    {
+      "text": "近中午，散場的人陸續回教室。有兩位早上進教室時我還沒遇到的同學，正在座位旁收東西。",
+      "background": "school-classroom",
+      "light": "day",
+      "exit": [
+        "c",
+        "d"
+      ],
+      "enter": [
+        "e",
+        "f"
+      ],
+      "expression": {
+        "e": "calm",
+        "f": "calm"
+      }
+    },
+    {
+      "text": "剛才在禮堂，他們坐得比較後面，跟走道對面那兩位隔了幾排。",
+      "light": "day"
+    },
+    {
+      "text": "其中一位說自己剛進高中時沿著走廊找教室，走過門口還沒發現；",
+      "light": "day"
+    },
+    {
+      "text": "旁邊那位記得的倒是有次出門太急，到了桌前才發現該帶的東西還在家。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "提到找教室的同學忽然轉了個身，背對我站好：",
+      "light": "day"
+    },
+    {
+      "text": "「老師，假如我只從門口走過去，你看背影認得出來嗎？」\n\n",
+      "light": "day",
+      "speaker": "e"
+    },
+    {
+      "text": "另一位一看，就學起他平常把書包往肩上提的動作，走了兩步，自己先笑了。",
+      "light": "day",
+      "expression": {
+        "f": "happy"
+      }
+    },
+    {
+      "text": "我說，本來只看背影可能得想一下，現在兩位連提書包都故意提成一樣，反而更難猜了。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "兩個人笑完分頭把自己的東西收齊，一個把忘在抽屜裡的筆塞回袋子，另一個先和走廊上的同學道別，才都離開。",
+      "light": "day",
+      "expression": {
+        "e": "happy"
+      }
+    },
+    {
+      "text": "外頭經過的人還很熱鬧，教室裡卻已經聽得出來，少了好幾張椅子被拉開的聲音。\n\n",
+      "light": "day",
+      "exit": [
+        "e",
+        "f"
+      ]
+    },
+    {
+      "text": "最後留在教室的是原本在後面慢慢整理的兩位。",
+      "light": "day",
+      "enter": [
+        "g",
+        "h"
+      ],
+      "expression": {
+        "g": "calm",
+        "h": "calm"
+      }
+    },
+    {
+      "text": "早上我也只遠遠看見他們，現在兩人的東西都收好了。",
+      "light": "day"
+    },
+    {
+      "text": "一位站在原來的位子旁，手搭著椅背，望了好一會兒才說：",
+      "light": "day"
+    },
+    {
+      "text": "「老師，我今天有點不想走。」\n\n",
+      "light": "day",
+      "speaker": "g",
+      "expression": {
+        "g": "sad"
+      }
+    },
+    {
+      "text": "另一位已經把書包背起來，聽完又把背帶鬆了一點。",
+      "light": "day"
+    },
+    {
+      "text": "「平常都在等放學。今天沒有人叫我再坐一下，我反而不太想出去。」",
+      "light": "day",
+      "speaker": "h"
+    },
+    {
+      "text": "那位同學眼眶有點紅，轉頭看著我說：",
+      "light": "day",
+      "expression": {
+        "h": "sad"
+      }
+    },
+    {
+      "text": "「老師，我們真的畢業了。」\n\n",
+      "light": "day",
+      "speaker": "h"
+    },
+    {
+      "text": "我說，可以慢慢來，現在不用趕著把椅子推好就往外跑。",
+      "light": "day"
+    },
+    {
+      "text": "原先扶著椅背的同學看向對方，小聲說：",
+      "light": "day"
+    },
+    {
+      "text": "「以後有機會還可以回來看老師啊。不然你今天先陪我走到門口。」\n\n",
+      "light": "day",
+      "speaker": "g"
+    },
+    {
+      "text": "背書包的那位點了點頭，替同伴把差點落下的提袋往前推了推。",
+      "light": "day"
+    },
+    {
+      "text": "走到門口，兩人都回頭跟我道別，才一起往走廊走去。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "我回身把靠走道那張椅子往裡面推了一點。窗外還有人招呼同學，遠處也還聽得到笑聲。",
+      "light": "day",
+      "exit": [
+        "g",
+        "h"
+      ]
+    },
+    {
+      "text": "教室慢慢靜了下來，這一次沒有人再回頭問我，黑板上還有沒有什麼要抄。",
+      "light": "day"
+    }
+  ]
+}

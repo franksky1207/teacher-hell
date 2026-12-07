@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0865",
+  "seedId": "S1318",
+  "codes": [
+    "3-4",
+    "4-2",
+    "5-4",
+    "9-4"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0865.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e9f23b31b42331ab8c072fa397393a284bc5595e794514b51881cb45ff645502",
+      "checkedAt": "2026-11-27T15:03:31.110Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "由成人依原校方方式處理入門，不請他提醒別人。",
+            "action": "導師已接回本人原現場管理，停止非必要學生代催，不免必要安全。",
+            "tradeoff": "他少了能幹的位置"
+          },
+          {
+            "id": 2,
+            "text": "請他自願只示範自己的傘怎麼套，不碰同伴。",
+            "action": "導師已提出有限自願本人操作示範邀請，未取得參與或准操作他人物。",
+            "tradeoff": "可能被拒，也占短段時間"
+          },
+          {
+            "id": 3,
+            "text": "按校方原可用傘架方式收置，不強求每把都套。",
+            "action": "導師已在原核可範圍選用有限傘架接續，不占通道或操作危險物。",
+            "tradeoff": "要多一種安排"
+          },
+          {
+            "id": 4,
+            "text": "只把現有正確用法標示指給入門者，不辦新示範。",
+            "action": "導師已提供校方既有操作資訊，不取得所有人已理解結果。",
+            "tradeoff": "看不懂者仍要成人協助"
+          },
+          {
+            "id": 5,
+            "text": "向原總務反映這次入口流程卡住，請評估動線。",
+            "action": "導師已提出限原職權的入口流程建議，未取得動線變更許可。",
+            "tradeoff": "回覆可能慢"
+          },
+          {
+            "id": 6,
+            "text": "等原清理完成，依原分流各自回班，不延伸談誰比較守規矩。",
+            "action": "導師已結束本人非必要公開比較，維持原安全分流。",
+            "tradeoff": "他會覺得沒被肯定"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我被他喊得也有點嘴硬，自己拿著那把我能處理的濕傘站在成人收置點等，不搶著說都會了；讓他看老師也得照次序。",
+          "action": "導師已以本人可用物依既有安全收置程序等候及辦理，不碰同學傘或新增規則。",
+          "tradeoff": "自己慢一步，還可能被覺得演給人看"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3089932006
+        },
+        "selectedIds": [
+          2,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 2,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "2076b96e59885f3abc878103d18eddef4ded27e03a1b0b254d22355cc0b778c1"
+      },
+      "consequenceDirections": {
+        "A": "可停對峙，必要事實與安全回覆仍完成。",
+        "B": "可分享技能，不拿沒套者當反例。",
+        "C": "教師用本人合法可支配傘配合真實成人流程，不以示範代必要清理或逼學生鼓掌。",
+        "D": "可回權責，不把學得快當管人資格。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "33bf9d154adb25f4f4b3aa88eefcf62aba716e697c6033dc9e3ad4641e9f5833",
+      "checkedAt": "2026-12-01T15:42:28.755Z",
+      "resultCausality": {
+        "R1": "原安全分流完成、學生回班；本人指出清潔後仍需注意的積水點，由導師送交原窗口，未把學生改派糾察或宣告設備有問題。",
+        "R2": "學生自願只示範本人傘，遇到卡住時依既有標示處理；導師回報操作卡點，未讓學生處理他人傘，也未推定所有傘都適用。",
+        "R3": "教師以本人可處理物完成既有成人收置流程，付出短暫等候及交接時間；學生停止當場指責同學，未取得任何管理授權。",
+        "R4": "現場管理與必要說明由成人完成，學生不再代催或攔人；他仍對導師說明不及時有怨言，未獲得糾察職權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "教師根據這次學生仍只認傘套的反應，把原本未講清的兩條合法分流改成具體入口說明，對新設備人流的應對更適切；不宣稱原已採用的成人收置路徑到此才初次得知。",
+        "R1:student_a:5-4": "聽見導師承認分流說明不清，他對導師只會口頭要求的反感略減。",
+        "R1:student_a:9-4": "學生自己辨認清理後的殘留濕點，這次將安全注意延伸到實際地面而不只盯傘套。",
+        "R2:teacher:3-4": "導師根據這次親見的卡點調整自己對新設備的理解，能區分熟練與適用性。",
+        "R2:student_a:3-4": "學生實際重新操作並學會依標示排除本人操作的小卡點，出現新適應經驗。",
+        "R2:student_a:5-4": "導師尊重他的示範界線，他也主動承認先前指責過快，對導師的不滿稍降。",
+        "R3:teacher:3-4": "教師本人親走一次成人收置程序，改善對不同合法收傘路徑的實際掌握。",
+        "R3:student_a:5-4": "看見導師也照原流程等候，學生當場收手，對導師標準不一的反感稍退。",
+        "R3:student_a:9-4": "學生主動把注意焦點從傘套有無轉向地面實際濕滑風險，形成新的安全判斷。",
+        "R4:teacher:3-4": "教師經這次處理具體調整入口指令，把設備操作與不公開個人適用理由的說明分開。",
+        "R4:student_a:5-4": "學生明言不滿導師太晚說明且自己不能指揮，對導師處理方式的反感增加。",
+        "R4:student_a:9-4": "經成人說明後，學生理解安全處理包含不適用者的合法收置與不阻擋通道，新增操作之外的安全判準。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b6ab0d38e14280e1674970be359fffcfe3e17ec76085af599fef0fed268b6a61",
+      "checkedAt": "2026-12-04T22:54:37.553Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "808b1b01acb182697722513a4bfb6f851931234dd16ee5162595caa43ba7b6e6",
+        "beforeSha256": "4bdfa885ddb36632af3c36aa4ebb18b40c20acc8f82128d7f2a976f48f1e8d93",
+        "beforeEvidenceSha256": "fc200cb8a65c859499de6ed61f56bf9e0959514d496a61f6cd9c11af39feaf6c",
+        "afterSha256": "b6ab0d38e14280e1674970be359fffcfe3e17ec76085af599fef0fed268b6a61",
+        "evidenceStateSha256": "c6072212e8e3127be3ddbea3bc9380da6687fd7a646c9ac1b907d9b753bc2bd7"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b6ab0d38e14280e1674970be359fffcfe3e17ec76085af599fef0fed268b6a61",
+    "seedAssignmentVersion": 1
+  }
+}

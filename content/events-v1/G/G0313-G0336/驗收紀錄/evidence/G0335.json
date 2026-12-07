@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0335",
+  "seedId": "S0487",
+  "codes": [
+    "1-1",
+    "5-4",
+    "7-4",
+    "11-4"
+  ],
+  "batch": "G0313-G0336",
+  "sourcePath": "content/events-v1/G/G0313-G0336/G0335.md",
+  "planningSourcePath": "content/events-v1/G/G0313-G0336/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8fd21c63de01f4e11538a7a338f0c21abd72a55e648d23afc58f2260e8242c5a",
+      "checkedAt": "2026-11-27T05:20:42.398Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只收下原約最後一期，不再提續購",
+            "action": "導師已只收下原約最後一期，不再提續購",
+            "tradeoff": "共同習慣會停，你也得接受往後沒有新刊"
+          },
+          {
+            "id": 2,
+            "text": "雙方願意就一起翻完，不另約訂閱",
+            "action": "導師已雙方願意就一起翻完，不另約訂閱",
+            "tradeoff": "要留私人時間，也可能聊到不想談的告別"
+          },
+          {
+            "id": 3,
+            "text": "坦白你過去主要看其中一欄，讓他自行決定往後怎麼讀",
+            "action": "導師已坦白你過去主要看其中一欄，讓他自行決定往後怎麼讀",
+            "tradeoff": "可能令他失落，也不用假裝每頁都珍惜"
+          },
+          {
+            "id": 4,
+            "text": "為擅自期待他續買道歉，聽完不滿再談物件交付",
+            "action": "導師已為擅自期待他續買道歉，聽完不滿再談物件交付",
+            "tradeoff": "你得承受批評，也不保證立刻恢復親近"
+          },
+          {
+            "id": 5,
+            "text": "若他願意，請他自己選一則最想留下的合法剪報，只供合規私人留存",
+            "action": "導師已若他願意，請他自己選一則最想留下的合法剪報，只供合規私人留存",
+            "tradeoff": "不能任意複製整刊，也可能一則都不想選"
+          },
+          {
+            "id": 6,
+            "text": "讓他自己保留最後一期，不勉強照原約交給你",
+            "action": "導師已讓他自己保留最後一期，不勉強照原約交給你",
+            "tradeoff": "你少一份熟悉閱讀，也得明說不怪他"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你突然很捨不得那段閒聊，邀他以後偶爾只來喝杯各自準備的茶，不用帶任何東西",
+          "action": "導師已提出不附帶物資、雙方自願的偶爾私人飲茶邀請，不代人續訂或設定新定期義務，原刊依法處理",
+          "tradeoff": "需要私人時間，也不能把偶爾又訂成固定打卡"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2241240684
+        },
+        "selectedIds": [
+          6,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 2,
+          "C": 5,
+          "D": "emotional"
+        },
+        "optionsDigest": "0532b164244d4ecb7aa684262ca24091b18e28e381b2ebd24bad0560dd3bb7b7"
+      },
+      "consequenceDirections": {
+        "A": "物件能留給更想保存的人，兩人仍須適應日後少了固定相遇。",
+        "B": "最後一期有一段共同閱讀，卻不會因此阻止原習慣結束。",
+        "C": "習慣可留下小片段，卻不必延長為下一個每月任務。",
+        "D": "同事可以保留相處而不續購，卻可能根本想完整結束這段節奏，你要接受拒絕。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a8a1d7d587814af2673351a5cc524d698fe35c2a238975b5d418fcddef4b9016",
+      "checkedAt": "2026-11-30T05:39:38.071Z",
+      "resultCausality": {
+        "R1": "同事保留最後一期，原每月私人分享慣例結束；導師原定閱讀節奏需調整。",
+        "R2": "雙方自願共同閱讀最後一期，沒有新增訂閱或固定會面義務；原月刊節奏結束。",
+        "R3": "同事自選一則可能留存的文章，複製使用仍須依法確認；固定送刊慣例不再延續。",
+        "R4": "導師提出無固定義務的自願飲茶邀請，未成立定期聚會；停刊後原閱讀節奏中止。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:7-4": "同事固定送刊與閱讀的生活節奏因停刊告一段落，穩定度下降",
+        "R1:teacher_a:5-4": "導師沒有勉強再分享，同事對其不滿稍減",
+        "R1:teacher:7-4": "導師原本固定獲得副刊的私人閱讀安排確實中止，生活節奏穩定度下降",
+        "R2:teacher_a:7-4": "原每月帶刊的固定安排確實停止，同事生活節奏暫受影響",
+        "R2:teacher_a:5-4": "導師尊重其不想找替代品的意願，同事不滿下降",
+        "R2:teacher:7-4": "導師原固定期刊閱讀來源中斷，私人生活節奏短暫失去慣性",
+        "R3:teacher_a:7-4": "停刊後原按月剪報與送刊的生活習慣被打斷，穩定度下降",
+        "R3:teacher_a:5-4": "導師未強迫選文或複製，同事對其不滿稍緩",
+        "R3:teacher:7-4": "玩家每月被動取得固定副刊的閱讀節奏已停止，生活穩定度小降",
+        "R4:teacher_a:7-4": "同事原固定送刊與剪報行程實際結束，生活穩定節奏微降",
+        "R4:teacher_a:5-4": "教師不要求以新聚會取代舊工作，同事對其不滿下降",
+        "R4:teacher:7-4": "導師先前固定每月獲得閱讀材料的私人節奏停止，生活穩定度小幅下降"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c196157374d4dc8a2793c3160b03ab0cbf670bc903f4a00c04f030e4cf8cfef7",
+      "checkedAt": "2026-12-04T16:19:33.546Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a67ea39fe1684ac6b5a1afd8a845fd6c2776c24ca9f55b3831c47b0e043adaac",
+        "beforeSha256": "c45f42cd56622609f0176e01a4c5240bb0896255d4cbf48eed006ea1493c3e55",
+        "beforeEvidenceSha256": "74bd76147d1e5c3452c70033b4a7e0cc919a55025d5ab81adcbac0df682e0b7a",
+        "afterSha256": "c196157374d4dc8a2793c3160b03ab0cbf670bc903f4a00c04f030e4cf8cfef7",
+        "evidenceStateSha256": "72ee0360ab50f3e5a4a43660cc1c37d8096cd8cd9b711e9caa52ac63bf4e4b5b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c196157374d4dc8a2793c3160b03ab0cbf670bc903f4a00c04f030e4cf8cfef7",
+    "seedAssignmentVersion": 1
+  }
+}

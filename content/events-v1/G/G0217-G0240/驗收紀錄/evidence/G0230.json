@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0230",
+  "seedId": "S0347",
+  "codes": [
+    "4-1",
+    "6-4",
+    "10-3",
+    "11-4"
+  ],
+  "batch": "G0217-G0240",
+  "sourcePath": "content/events-v1/G/G0217-G0240/G0230.md",
+  "planningSourcePath": "content/events-v1/G/G0217-G0240/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "07bbaa172ed6bf28f9c18c1c7b1ef3016612ebc61d552dc40ead5cdd40bb3868",
+      "checkedAt": "2026-11-27T04:36:25.789Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "不採用自費採買案，先用校內現有材料完成必要課程",
+            "action": "導師已不採用自費採買案，先用校內現有材料完成必要課程",
+            "tradeoff": "成果可能不如原想像亮眼，他也會失去一個想展示的設計"
+          },
+          {
+            "id": 2,
+            "text": "協助他向有權單位詢問加給條件與申請方式，不替他承諾結果",
+            "action": "導師已協助他向有權單位詢問加給條件與申請方式，不替他承諾結果",
+            "tradeoff": "他得直接面對自己原本迴避的待遇問題"
+          },
+          {
+            "id": 3,
+            "text": "和他協議一次不需新增購物的小範圍試教",
+            "action": "導師已和他協議一次不需新增購物的小範圍試教",
+            "tradeoff": "仍要花備課與試用時間，不能當成已獲加給"
+          },
+          {
+            "id": 4,
+            "text": "依原授權只借用他已備好且願意提供的一小部分，約明歸還與不再追加",
+            "action": "導師已依原授權只借用他已備好且願意提供的一小部分，約明歸還與不再追加",
+            "tradeoff": "他可撤回未成立的借用，材料數量也有限"
+          },
+          {
+            "id": 5,
+            "text": "請他把教學價值與預估成本分開寫清楚，交權責方評估是否由校方負擔",
+            "action": "導師已請他把教學價值與預估成本分開寫清楚，交權責方評估是否由校方負擔",
+            "tradeoff": "要等審核，也可能不核准"
+          },
+          {
+            "id": 6,
+            "text": "請他暫停這次額外提案，先保留既定工作與休息，再決定是否重送",
+            "action": "導師已請他暫停這次額外提案，先保留既定工作與休息，再決定是否重送",
+            "tradeoff": "可能錯過他想把握的機會，也要明說不是嫌他能力差"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不喜歡自己只站在旁邊勸他別花錢，提出用你一段正式可用的協作時間一起備課，讓他決定是否接受",
+          "action": "導師已在本人有資格且可合法安排的時段提出一次自願共同備課，不代核待遇、強派工作或追加私人支出",
+          "tradeoff": "會壓縮你的工作彈性，也不能拿共同備課當待遇承諾"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3221442314
+        },
+        "selectedIds": [
+          2,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 2,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "a9e0c8e4577a24a0b4ba46132b551f37c075f613a94e3adb44984b6b52200cbf"
+      },
+      "consequenceDirections": {
+        "A": "需求可正式進入預算討論，但不能先買再把費用丟給學校。",
+        "B": "是否有機會按正式規則判斷，不必先花錢證明忠誠。",
+        "C": "設計可用實際效果討論，但若成效普通，他仍需接受據實回饋。",
+        "D": "他得到的是成人實際人力而非再一盒材料，但兩人仍得面對誰做哪些事與成效如何。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批已定位旁白規格腔定向潤飾與語意複核；保留事件、候選及A～D"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b4c31020af2eeec6827a7221ffb581b2e627af52228018b15307ae4295c81eed",
+      "checkedAt": "2026-12-04T23:26:08.214Z",
+      "resultCausality": {
+        "R1": "提出正式成本與教學效益評估，未購物或核定待遇。",
+        "R2": "取得加給申請資訊，待遇與材料費均未核定。",
+        "R3": "完成一次小範圍試教安排，未新增材料購置或待遇承諾。",
+        "R4": "雙方約定一次自願合法備課，未取得加給核定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "導師選擇先把教學效益說清楚再爭取正式評估，將做出適用課材而非買齊樣本作為本次努力目標，成就動機小幅提高；不是完成評估就自動加能力。",
+        "R1:teacher_a:10-3": "同事接受縮小需求範圍",
+        "R1:teacher_a:11-4": "同事撤回原自費提供昂貴材料的意願",
+        "R2:teacher:6-4": "導師主動面對原本難開口的待遇問題",
+        "R2:teacher_a:6-4": "同事自行向有權窗口詢問",
+        "R2:teacher_a:10-3": "同事願調整先買材料的要求",
+        "R3:teacher:4-1": "導師願把教學想法放進可試做的小步驟、以實際效果檢查，而非停在勸人別買，對推進教學成果的動機略增。",
+        "R3:teacher_a:10-3": "同事依試做結果調整要求",
+        "R3:teacher_a:11-4": "同事停止打算自費購買非必要材料",
+        "R4:teacher:4-1": "導師由只在旁勸說轉為願投入一次共同備課，想把可用教案做出來的意願略增；不是把同事得人力直接算成玩家資源或精神。",
+        "R4:teacher_a:10-3": "同事接受先備課後評估購物",
+        "R4:teacher_a:11-4": "同事暫停自費提供非必要材料"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b4c31020af2eeec6827a7221ffb581b2e627af52228018b15307ae4295c81eed",
+      "checkedAt": "2026-12-04T23:26:08.215Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1aeb0ce438a3f30d9939e4feaf81647c042f28f52862be90759dde4e3198ac20",
+        "beforeSha256": "fb0753ad64c612368f2e782970050f2351a9a8e9ef3bf4f5d67dbce947e1d35b",
+        "beforeEvidenceSha256": "542287e8c546604967dbb1528ba079a58a07214bb876117a538fbea6cb709d7b",
+        "afterSha256": "4614493423868e3e8361cb5b1956a2ae1243962990da33814d78e234140f5f13",
+        "evidenceStateSha256": "d7a6b65843acb89f8e82b2f25d25ca81473734b4acb75e52f3bc69c74ac0c7de"
+      },
+      "lastDialoguePolish": {
+        "plan": "d20fb210a4c2fd5b4f03367a37b0ac8f6a1d1ffd248a882e99513c08ba759cf6",
+        "beforeSource": "4614493423868e3e8361cb5b1956a2ae1243962990da33814d78e234140f5f13",
+        "beforeEvidence": "72de8f4d11efa6b6b3676e538b0becea474405cc521e4fbe15dd77699952139c",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "現有可安排空堂只有一次，仍需雙方自願，沒有代做全部樣本，既定課務仍優先。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b4c31020af2eeec6827a7221ffb581b2e627af52228018b15307ae4295c81eed",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0995",
+  "seedId": "S1533",
+  "codes": [
+    "6-1",
+    "7-4",
+    "8-4",
+    "11-2"
+  ],
+  "batch": "G0985-G1008",
+  "sourcePath": "content/events-v1/G/G0985-G1008/G0995.md",
+  "planningSourcePath": "content/events-v1/G/G0985-G1008/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G10",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "9b494a6d87a4ebfd06a51d64bd77f1013a2e9380d6274bbd444114b3f1d9342c",
+      "checkedAt": "2026-11-27T16:20:58.401Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "替店家整理常見問題，回答仍由店家自己確認。",
+            "action": "自願彙整公開常見提問交店家參考，不代其報價。",
+            "tradeoff": "減少重複問答，花整理時間。"
+          },
+          {
+            "id": 2,
+            "text": "只附店家聯絡方式，這次不再介入。",
+            "action": "提供店家允許公開的聯絡資訊後停止額外媒合。",
+            "tradeoff": "保住私人晚上，鄰居需自行詢問。"
+          },
+          {
+            "id": 3,
+            "text": "問店家能不能自己開單，我只幫轉一次。",
+            "action": "詢問店家自行建立正式訂購方式的意願，未取得承諾或代收款。",
+            "tradeoff": "可能形成清楚入口，仍需聯絡。"
+          },
+          {
+            "id": 4,
+            "text": "我願意只統計不含姓名的需求數，讓店家評估。",
+            "action": "徵詢自願匿名意向並僅交匯總數，不當正式訂單。",
+            "tradeoff": "幫店家估量，意向可能不成交。"
+          },
+          {
+            "id": 5,
+            "text": "邀附近願意的人自己去店裡看，不再隔空猜。",
+            "action": "提出自願到店了解的私人邀請，未預約包場或替人下單。",
+            "tradeoff": "能直接看貨，花出門時間。"
+          },
+          {
+            "id": 6,
+            "text": "暫時關掉貼文留言，留清楚的店家資訊。",
+            "action": "在澄清與必要回覆完成後，暫停本人貼文新增留言，不刪已成立交易紀錄。",
+            "tradeoff": "止住通知，可能被說不耐煩。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我就是愛湊熱鬧，願意當一次主揪，但先跟店家把數量與責任談清楚。",
+          "action": "提出僅一次、須雙方另確認條件的代訂協商，未成立訂單或收款。",
+          "tradeoff": "滿足號召慾，將增加整理與分貨責任。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1228496209
+        },
+        "selectedIds": [
+          4,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "bb9c788965b22afc84ebd181711a25d898e09d165cb5d0a9d7342c5dc9d7e479"
+      },
+      "consequenceDirections": {
+        "A": "店家可不同意，鄰居可不參加；若未談成維持資訊分享，不憑衝動先收錢。",
+        "B": "店家可能高估需求，教師須明示非保證購買；鄰居仍各自決定。",
+        "C": "鄰居可能理解或嫌麻煩，店家需自行接洽；教師不承擔訂單。",
+        "D": "有人可能同行或沒人來，店家可能忙不過來；不強迫購物。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5a34e3abe98cdd61cfbef7b89e08a9aaab886967d0e6dc951352113eb629df2e",
+      "checkedAt": "2026-12-02T04:53:10.221Z",
+      "resultCausality": {
+        "R1": "A行動已實際執行；僅一次代訂協商未談成，無訂單收款；已再澄清並列待議責任，店家未備貨。 四直接狀態：回覆與列條件耗精神；原先湊熱鬧的興頭遭未談成、鄰居退出與反覆催款磨損，熱忱與情緒小降。教師明確選定談不成就不開、不先收款的停止條件，對本人可承擔範圍掌控小升；不以仍有通知推定熱忱增加。",
+        "R2": "B行動已實際執行；已交匿名匯總且標示時間、非訂單；店家僅查供應未進貨，無個資轉交或收款。 四直接狀態：核數耗精神並磨損熱忱；設截止並分清意向與訂單提升本人掌控，情緒未因數字漂亮而改善。",
+        "R3": "C行動已實際執行；公開聯絡資訊後停止額外媒合；鄰居自行決定交易，未代傳個資或催單。 四直接狀態：手機擱遠並實際閱讀讓本人精神喘息；退出熱鬧降低熱忱，埋怨仍令情緒低落，不把他人自行購買當本人掌控。",
+        "R4": "D行動已實際執行；自願到店了解已發生；查得庫存限制並獲准補資訊，無代訂或強迫購買。 四直接狀態：出門花精神，熱鬧期待落空令情緒下降；親自問清可說明的商品資訊提升本人掌控，不以鄰居不買推算責任減少。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          1,
+          -2,
+          -1,
+          0
+        ],
+        "R4": [
+          -1,
+          0,
+          -2,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "主動再次公布未開團與不收款，具體傳達條件未定。",
+        "R1:teacher:11-2": "逐一回覆與整理責任消耗原本可自由運用的晚上。",
+        "R1:teacher:6-1": "部分鄰居退出，原先一呼百應的本次號召效果下降。",
+        "R2:teacher:8-4": "向店家與鄰居明確傳達匯總限制及尚未成交。",
+        "R2:teacher:11-2": "反覆修正與核對自願意向消耗可用時間。",
+        "R3:teacher:8-4": "主動公開獲允許的聯絡方式並反覆說清退出媒合範圍。",
+        "R3:teacher:6-1": "退出帶動與催購角色，本次團體號召影響減少。",
+        "R4:teacher:8-4": "核對實物庫存與價格後經店家同意補正公開資訊。",
+        "R4:teacher:11-2": "實際出門陪看與補訊息占用本人私人時間。",
+        "R4:teacher:6-1": "原期待的小隊僅一人同行且未購買，本次號召效果下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b42_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b16bbeb557b41657703e6d0e46870d7f43467f232f872be62d5f731e80cf8466",
+      "checkedAt": "2026-12-04T16:19:58.809Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "987a1c2029125f0e8173684e29ab38199c7f722f5822a52a4794735df8d282ae",
+        "beforeSha256": "df9d258edf525a84a3dbf3df3da630436c3657f8c9cf7818094e8bb2a2716cce",
+        "beforeEvidenceSha256": "7db4e62c37bdeacdf329fdd5c7ba3b53f332af61126fb1f1ba0c7fab57e18041",
+        "afterSha256": "b16bbeb557b41657703e6d0e46870d7f43467f232f872be62d5f731e80cf8466",
+        "evidenceStateSha256": "4b938030542405e6c66810c6b086078cf3044436cfc1fd0b64ab2f4cef4b2e8b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b16bbeb557b41657703e6d0e46870d7f43467f232f872be62d5f731e80cf8466",
+    "seedAssignmentVersion": 1
+  }
+}

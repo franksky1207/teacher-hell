@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1383",
+  "seedId": "S2017",
+  "codes": [
+    "2-3",
+    "4-2",
+    "5-2",
+    "11-4"
+  ],
+  "batch": "G1369-G1392",
+  "sourcePath": "content/events-v1/G/G1369-G1392/G1383.md",
+  "planningSourcePath": "content/events-v1/G/G1369-G1392/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0cc86fbc642dc84b0f7fe45d396e7f0484eb71670113fd25bb5daafd59392e94",
+      "checkedAt": "2026-11-28T00:57:41.609Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "你先依法完成撥發欄，我額外列印、簽自己那行再送回。",
+            "action": "待正式合法文件送達後代做本人可做的列印及交件，不代簽撥發。",
+            "tradeoff": "花課間與紙張處理。"
+          },
+          {
+            "id": 2,
+            "text": "今天不急領，照核准保管，約下一合法時段交付。",
+            "action": "在必要醫材足夠及規範許可下不新增當日跑件，正式程序完成才領。",
+            "tradeoff": "補充延後，仍須排後續。"
+          },
+          {
+            "id": 3,
+            "text": "我詢問有權成人是否能合法代送文件，不代任何人簽。",
+            "action": "提出正式文書運送協助需求，未同意不宣稱有人接。",
+            "tradeoff": "增加協調，可能無人有空。"
+          },
+          {
+            "id": 4,
+            "text": "若校方有合法電子流程，我陪你問能否使用，不拿聊天截圖代單。",
+            "action": "向正式窗口查電子領用規範，未核定前維持原程序。",
+            "tradeoff": "詢問耗時，未必適用。"
+          },
+          {
+            "id": 5,
+            "text": "我去健康中心依法簽領並帶回，先確認你自己的欄已完成。",
+            "action": "在合法可行時段由本人到處室完成自身領用與搬運，程序未齊不先拿。",
+            "tradeoff": "多走往返，壓縮休息。"
+          },
+          {
+            "id": 6,
+            "text": "本次照接續，我另提出今後送物前確認單據的分工建議。",
+            "action": "額外與校護協商未來交付前核對提醒，維持各人欄位責任。",
+            "tradeoff": "需溝通且可能被認為責備失誤。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我有點怕友情變成每次代跑；我請主管把我這次能額外代送的範圍講清楚，再接非必要差事。",
+          "action": "因不願默默累積人情負擔，額外向有權者提出合法分工釐清，不延誤必要保管、急救或本人簽領。",
+          "tradeoff": "花正式協調並可能讓好友覺得小事被升高。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3553183338
+        },
+        "selectedIds": [
+          4,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 1,
+          "D": 4
+        },
+        "optionsDigest": "348c516fee0c97e090b8435bff3a57f481d66320f7cdd5a9d62e772adf97bf42"
+      },
+      "consequenceDirections": {
+        "A": "可發展資源送到門口又改回自己走的尷尬。",
+        "B": "可發展親近同事對界線明說而非私下吞下的反應。",
+        "C": "可發展好友對有限幫忙的感激或仍嫌麻煩。",
+        "D": "可承接親近與便利需要正式制度支撐。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f9cb86f36aece5397d58e095873c978dac87fb493d238f8151885d18fe1599a1",
+      "checkedAt": "2026-12-02T23:07:06.982Z",
+      "resultCausality": {
+        "R1": "校護補填撥發欄後，導師本人完成領用簽署並將補充包帶回班級；程序完全合規，但雙方各耗體力且人情氣氛略顯生硬。",
+        "R2": "未完成程序的補充包交還健康中心保管，教師向主管提出額外代送分工釐清；急救備品可及性維持，但好友同事因界線明說而明顯降溫。",
+        "R3": "校護完成電子撥發欄後，導師代為列印並簽領繳回紙本，補充包正式交付班級；校護免於再次往返，導師耗盡該節下課休息時間。",
+        "R4": "向總務窗口查證確認無電子領用流程，維持紙本規定並由健康中心暫管補充包；程序與安全無虞，但當日未完成撥補且雙方耗時。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "key": "-1,-2,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:2-3": "原已疲憊還要中斷健檢文書處理立即補填領用單，疲勞感增加。",
+        "R1:staff_a:5-2": "認為好友堅持照規矩抱下樓不願通融，彼此親近感略降。",
+        "R1:staff_a:11-4": "正式補簽撥發欄並完成補充包撥給班級，合法提供物資。",
+        "R1:teacher:2-3": "利用課間抱著補充包往返健康中心，消耗休息體力。",
+        "R1:teacher:4-2": "親眼確認醫材領用雙簽合規，強化安全與程序保障感。",
+        "R2:staff_a:5-2": "因好友為了兩行領用單找主管釐清代送範圍，對導師的親近感明顯下降。",
+        "R2:staff_a:11-4": "補充包退回健康中心暫管，今日未完成對班級的物資撥補。",
+        "R2:teacher:2-3": "將補充包送回並與主管釐清分工佔用課間，增加疲勞。",
+        "R2:teacher:4-2": "透過正式分工釐清與安全暫管，確保自身不受人情代簽風險影響。",
+        "R3:staff_a:2-3": "免去再次爬樓梯送單與取件的體力消耗，疲勞略減。",
+        "R3:staff_a:5-2": "感謝導師在守法前提下代印並跑腿繳單，維持並增進同事親近情誼。",
+        "R3:staff_a:11-4": "順利完成撥發程序並將急救補充包正式交付班級。",
+        "R3:teacher:2-3": "整節下課全耗在列印、簽名與上下樓送件，教師疲勞明顯上升。",
+        "R4:staff_a:2-3": "陪導師走去總務詢問電子流程又把盒子鎖回櫃子，疲勞增加。",
+        "R4:staff_a:4-2": "確認校內仍須紙本雙簽，對合規留存憑證的安全意識提高。",
+        "R4:staff_a:11-4": "因無電子流程且當場未補紙本單據，今日未完成補充包撥發。",
+        "R4:teacher:2-3": "陪同事跑總務窗口查詢直到上課鐘響，消耗休息時間增加疲勞。",
+        "R4:teacher:4-2": "核實正式領用流程並拒絕截圖代單，強化程序安全保障。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "b55-58-depth-independent-reviewer"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "13949b03587879ae64cf29a4386f24cd69d64e3258e9e7968e0edde556638b3f",
+      "checkedAt": "2026-12-04T16:20:13.259Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a5c660a29ce670fdb4754b3d13de0ab60b4eed08ef539fe639d9aa668ad2ff8e",
+        "beforeSha256": "35a6b4d7e9bb59c34a1a653f518542eea7c06027689301d65aa8cf884690dc58",
+        "beforeEvidenceSha256": "b033057e55eb38bae3ea179fec2c5367a254db8d9de6fbfe967d9ad7c3593dac",
+        "afterSha256": "13949b03587879ae64cf29a4386f24cd69d64e3258e9e7968e0edde556638b3f",
+        "evidenceStateSha256": "4a4a4eaf1d22fec119e2f0554031b359cb2b943cd463b06d846444bafbeac350"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "13949b03587879ae64cf29a4386f24cd69d64e3258e9e7968e0edde556638b3f",
+    "seedAssignmentVersion": 1
+  }
+}

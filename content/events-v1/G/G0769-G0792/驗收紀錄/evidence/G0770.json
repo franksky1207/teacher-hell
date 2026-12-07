@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0770",
+  "seedId": "S1194",
+  "codes": [
+    "7-2",
+    "8-4",
+    "9-4",
+    "12-4"
+  ],
+  "batch": "G0769-G0792",
+  "sourcePath": "content/events-v1/G/G0769-G0792/G0770.md",
+  "planningSourcePath": "content/events-v1/G/G0769-G0792/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3e7a194324f70a6e3c927e3adcdcd5e509a499a880735925f10db7f62ed43a44",
+      "checkedAt": "2026-11-27T14:07:59.129Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "全班原地重做一輪接收確認，不走動。",
+            "action": "導師已安排原核可範圍內的有限靜態訊息確認，不作正式撤離演練。",
+            "tradeoff": "已聽清的人要再花時間"
+          },
+          {
+            "id": 2,
+            "text": "分前後排各說剛才實際收到哪句，由我補齊。",
+            "action": "導師已在原地逐區查核已接收內容並補充必要訊息，不移轉指揮責任。",
+            "tradeoff": "進度暫停"
+          },
+          {
+            "id": 3,
+            "text": "使用既有可用文字提示，再核對一次意思。",
+            "action": "導師已提供核可文字輔助及必要理解確認，未證實原擴音已改善。",
+            "tradeoff": "少了只聽口令的測試"
+          },
+          {
+            "id": 4,
+            "text": "先結束這段示範，向承辦提出後排聽音問題。",
+            "action": "導師已結束非必要重試並提出具體場地訊息問題，必要交接與安全安排照常。",
+            "tradeoff": "當天沒有新測試結果"
+          },
+          {
+            "id": 5,
+            "text": "只對剛才沒收完整的區域作原地短確認，其餘讀原班會資料。",
+            "action": "導師已在可照看範圍分配有限靜態核對及原資料閱讀，未讓前排代管後排。",
+            "tradeoff": "班內同時兩種安排較難照看"
+          },
+          {
+            "id": 6,
+            "text": "請各人匿名標出自己漏聽的位置，作改善附件。",
+            "action": "導師已收集限本次接收位置的非敏感回饋，不判定正式演練合格。",
+            "tradeoff": "回收整理要時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再站前面喊「大家都有聽到吧」，這段改由我坐最後排，請原有成人夥伴在前方說，我也填漏聽的字。",
+          "action": "導師已提出需原在場成人同意的站位交換測試，未獲同意或完成試驗。",
+          "tradeoff": "要協調成人，也可能證明自己的安排很差"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 38791215
+        },
+        "selectedIds": [
+          1,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 1,
+          "D": 6
+        },
+        "optionsDigest": "7f6ebea4989094807c4e28b9ae68fffba4c273dd8ab2b592b127f43ac12ddc12"
+      },
+      "consequenceDirections": {
+        "A": "可以不讓全班重複，成人仍照顧所有區域。",
+        "B": "教師親自改接收位置，未答應前不啟動，不把學生當指揮。",
+        "C": "可以檢查是否人人收到，不以整齊動作當聽懂。",
+        "D": "能留下可查問題，不以匿名紙代替當下必要說明。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3a7d11f60201264c7cc48ac398ec9839a030c5b35f1cac666d7a4db23556665a",
+      "checkedAt": "2026-12-02T02:29:49.966Z",
+      "resultCausality": {
+        "R1": "後排完成有限靜態訊息核對，前排閱讀既有資料；安全照看未中斷。",
+        "R2": "經成人同意後完成靜態接收測試，教師記錄漏聽，未作移動演練。",
+        "R3": "全班完成一次靜態覆述並辨識漏聽差異，沒有移動或正式合格判定。",
+        "R4": "教師完成匿名漏聽分布整理，沒有宣告官方演練結果。 匿名回收與教師比對缺漏、停筆拆分的操作，讓接收差異不再只是一句整理結論。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G008",
+          "values": [
+            -2,
+            0,
+            -2,
+            2
+          ],
+          "key": "-2,0,-2,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "教師明確交代前後排不同的核對及閱讀工作。",
+        "R1:teacher:9-4": "教師辨認單一成人難以兼顧兩區，維持安全照看。",
+        "R1:student_a:8-4": "學生親自向教師說明後排漏聽處。",
+        "R1:student_a:9-4": "學生再次指出跟著前排移動的安全風險。",
+        "R2:teacher:8-4": "教師主動交代自己實際漏聽的字句。",
+        "R2:teacher:9-4": "教師親自看見位置造成資訊接收風險。",
+        "R2:student_a:8-4": "學生具體說明家庭覆述確認的方法。",
+        "R2:student_a:12-4": "學生得到原判定錯誤的解釋，停止追問。",
+        "R3:teacher:8-4": "教師清楚要求同學依本人聽見的內容回報。",
+        "R3:teacher:9-4": "教師維持不移動的安全規範。",
+        "R3:student_a:9-4": "學生指出同學誤跟前排的風險。",
+        "R3:student_a:12-4": "學生得知原完成判定已撤回，不再反覆詢問。",
+        "R4:teacher:8-4": "教師實際整理並傳達各位置接收差異。",
+        "R4:teacher:9-4": "教師辨認座位差異帶來的安全資訊風險。",
+        "R4:student_a:8-4": "學生具體提醒各人接收內容可能不同。",
+        "R4:student_a:9-4": "學生指出應確認真實接收，不能只看動作。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "7a776a6666552d47de5666ef2392a3109388bf25",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "f69ee2cf721c0c1a3b68c7bf274ee5d7f716b01661b0a3a914c0be20edcd085c",
+            "checkedAt": "2026-12-02T00:01:52.340Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／≤120字第四段續作：實讀目標R與修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
+          },
+          "scope": "第二輪＜140字精簡續作；只改目標R正文，原後果／數值／理由／58庫及例外不變。",
+          "resultIds": [
+            "R2"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8707b1804d6edf12bb4427c6a6cdd8bb13ee357e05a7926fa0de4805b3e8a881",
+      "checkedAt": "2026-12-04T16:19:51.537Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c80ff29d47c11c8ab3fc9a45e435224ff7d7bf6f86456d9085920d1ebdf10ed0",
+        "beforeSha256": "0423bed89b6c8a6d3d64966293ec43ab8e41e9085eba43d5d01e738b14b7e2f1",
+        "beforeEvidenceSha256": "1ece7b7425fa3b3d02fdd80be5c41e332354544c0262e41963842cc5b6f2c2f4",
+        "afterSha256": "8707b1804d6edf12bb4427c6a6cdd8bb13ee357e05a7926fa0de4805b3e8a881",
+        "evidenceStateSha256": "5728ed4ed9bde9a52738c16a1da3d246c3f26a72efa9495f54a10b1e0be189f8"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8707b1804d6edf12bb4427c6a6cdd8bb13ee357e05a7926fa0de4805b3e8a881",
+    "seedAssignmentVersion": 1
+  }
+}

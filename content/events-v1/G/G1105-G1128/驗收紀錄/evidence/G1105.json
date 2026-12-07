@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1105",
+  "seedId": "S1698",
+  "codes": [
+    "4-4",
+    "6-3",
+    "9-4",
+    "12-3"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1105.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "92f6232012ac6f7d9e53e0d895e9d54429404ad52295254e3a0053b7408ed197",
+      "checkedAt": "2026-11-27T17:26:48.370Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "一起查正式練習申請流程，讓學生自行提案。",
+            "action": "額外協助查詢合規課後練習條件，不代准或取得家長同意。",
+            "tradeoff": "花時間，可能無時段。"
+          },
+          {
+            "id": 2,
+            "text": "提議改以課內可調時間的短練習，由權責教師評估。",
+            "action": "提出既有課務權限內短段練習建議，未獲准。",
+            "tradeoff": "壓縮別的活動。"
+          },
+          {
+            "id": 3,
+            "text": "我願協助學生寫清楚需要幾次、每次多久。",
+            "action": "提供全新練習需求草稿協助，不將未核准時間列已排定。",
+            "tradeoff": "占備課，可能白做。"
+          },
+          {
+            "id": 4,
+            "text": "邀校安談他願意接到哪裡，別把稱讚當排班。",
+            "action": "提出自願成人任務邊界交流，不變更必要職責。",
+            "tradeoff": "可能傷他的面子。"
+          },
+          {
+            "id": 5,
+            "text": "不額外帶練，讓學生走校內既有活動申請入口。",
+            "action": "婉拒教師非必要帶練，提供已知正式入口。",
+            "tradeoff": "少了教師協助。"
+          },
+          {
+            "id": 6,
+            "text": "邀學生用紙上動線圖重畫不擋門的練習需求。",
+            "action": "提出自願空間規畫習作，不實地試撞或核准場地。",
+            "tradeoff": "需整理，可能不合空間。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我很想回他一句『不要亂罩』，改成明講我不願再替未通知的加時接家長電話，請他下次把額外邀約先交正式窗口。",
+          "action": "表達本人不接受臨時非必要加時代言的界線，提出未來邀約交正式窗口的要求，不拒當下必要聯繫。",
+          "tradeoff": "同事可能覺得不給情面。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2938338832
+        },
+        "selectedIds": [
+          1,
+          5,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 4,
+          "D": 1
+        },
+        "optionsDigest": "64721d5b459da0db1146a9c8a8f005abeaa1236a0bf8def92066271904c10d6b"
+      },
+      "consequenceDirections": {
+        "A": "基本安全與合法活動機會仍維持。",
+        "B": "他可不服，教師仍須依法交接，不能以生氣中止必要照看。",
+        "C": "可拒談，不當他已答應未來值勤。",
+        "D": "學生可不申請，未准不練到晚。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "959e86814edcabc15255a2a43895950abd7752d6cf4d299a54179a4459c9dafb",
+      "checkedAt": "2026-12-04T23:42:22.320Z",
+      "resultCausality": {
+        "R1": "教師拒絕額外帶練並提供正式申請入口；校安記下轉介方式，未取得場地、監護同意或新練習時段。",
+        "R2": "教師完成非必要臨時加時的工作界線告知；校安撤回尚未發出的下次邀約，但沒有承諾全面配合。",
+        "R3": "完成自願任務界線交流；校安自行圈列待詢問勤務時段，未核准任何留校或調整職務。",
+        "R4": "完成正式流程查詢並向學生說明；校安提醒具體場地風險，學生未送出申請、未獲同意。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師親自向學生分辨有人看守與合法安全管理不同，對留校風險辨識更明確。",
+        "R1:staff_a:12-3": "校安發現自己不能替學生簽核留校，開始把加練要求轉向權責窗口，減少直接介入決策的企圖。",
+        "R1:staff_a:4-4": "學生追問申請資格而非稱讚其熱心，使校安稍微放下靠學生肯定證明自己的念頭。",
+        "R2:teacher:9-4": "導師把未通知家長的留校風險具體說明並要求正式轉介，增進本人安全辨識。",
+        "R2:staff_a:12-3": "校安撤回自己準備發出的下一次加練邀約，減少未經核准介入安排的行為。",
+        "R2:staff_a:4-4": "面對導師公開劃清界線的尷尬，校安更在意學生是否仍把自己當成暖心靠山。",
+        "R3:teacher:6-3": "導師主動和校安進行工作邊界交流，增加本人與同事的直接互動。",
+        "R3:staff_a:4-4": "校安說出自己受學生稱讚牽動的原因，略降低以認同交換額外值勤的依賴。",
+        "R3:staff_a:12-3": "校安改為向主管確認勤務而非直接替學生安排時段，減少越權介入的傾向。",
+        "R4:teacher:9-4": "導師查明課後活動須兼顧場地、監護與人員責任，提升本人留校安全意識。",
+        "R4:staff_a:9-4": "校安進一步把原本只關注玻璃門碰撞的安全判斷擴及未核准留校的交接風險。",
+        "R4:staff_a:12-3": "校安主動說明自己的口頭邀約不能取代正式核准，減少直接替學生決定的傾向。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "959e86814edcabc15255a2a43895950abd7752d6cf4d299a54179a4459c9dafb",
+      "checkedAt": "2026-12-04T23:42:22.322Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "496ceeb735c77b16b4840a770da9481c917b630d71cee553c7483822b1a9dc57",
+        "beforeSha256": "e05b2da5a40b7e37a6513436f54657226d0aa0ef8f6ba9157ddb53b875c3b929",
+        "beforeEvidenceSha256": "b72008a3ff0d46aa2027d488fd18d2de429a52af03b43421c46944c1ee2afb7c",
+        "afterSha256": "107dc292daa98a509c7cafe8dd96b8b9425e2914b330fd152e42b5bc353bc71c",
+        "evidenceStateSha256": "eaf0cd4ab7ff127d0ace0e444072597fd5635da5006b97d17892b7f108a72c13"
+      },
+      "lastDialoguePolish": {
+        "plan": "09dfc074c3ce9c07ee6775005f42c411b99bd3b6a10df922690f2d66ad06cac3",
+        "beforeSource": "107dc292daa98a509c7cafe8dd96b8b9425e2914b330fd152e42b5bc353bc71c",
+        "beforeEvidence": "353d890a4f511306db18d49b5107efeb5914093a7f7071e5c9d01d0583d51943",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "學生直接詢問誰能簽同意書，保留校安沒說出口的話與權限界線。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "959e86814edcabc15255a2a43895950abd7752d6cf4d299a54179a4459c9dafb",
+    "seedAssignmentVersion": 1
+  }
+}

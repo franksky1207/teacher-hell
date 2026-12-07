@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0167",
+  "seedId": "S0267",
+  "codes": [
+    "7-4",
+    "9-2",
+    "11-2",
+    "12-4"
+  ],
+  "batch": "G0145-G0168",
+  "sourcePath": "content/events-v1/G/G0145-G0168/G0167.md",
+  "planningSourcePath": "content/events-v1/G/G0145-G0168/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "09c90f2a167969a6787d4bd1aeb7c60bfb0fd96d84f7cc8c5d8137a057fd2247",
+      "checkedAt": "2026-11-27T04:09:32.304Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先問她目前能留幾分鐘，只談最必要且可以清楚說完的事項",
+            "action": "導師已先問她目前能留幾分鐘，只談最必要且可以清楚說完的事項",
+            "tradeoff": "其餘問題得另找時間，不能硬塞成完整會談"
+          },
+          {
+            "id": 2,
+            "text": "提供幾個你確實能出席的時段，讓家長決定是否改約",
+            "action": "導師已提供幾個你確實能出席的時段，讓家長決定是否改約",
+            "tradeoff": "你得調整自己的安排，家長也未必有合適空檔"
+          },
+          {
+            "id": 3,
+            "text": "徵得家長同意，把適合書面說明的內容透過核可管道送出",
+            "action": "導師已徵得家長同意，把適合書面說明的內容透過核可管道送出",
+            "tradeoff": "書面可能被誤讀，也不能代替需要雙向確認的議題"
+          },
+          {
+            "id": 4,
+            "text": "詢問家長是否願意由具資格且必要知情的同仁先說明可交接部分",
+            "action": "導師已詢問家長是否願意由具資格且必要知情的同仁先說明可交接部分",
+            "tradeoff": "對方未必能即時接手，家長也有權不接受換人"
+          },
+          {
+            "id": 5,
+            "text": "把議題分成今天必須告知與可以後續討論的兩部分，和她確認各自的回覆方式",
+            "action": "導師已把議題分成今天必須告知與可以後續討論的兩部分，和她確認各自的回覆方式",
+            "tradeoff": "需要重新整理，今天不能得到所有共識"
+          },
+          {
+            "id": 6,
+            "text": "簡短說明延誤的時段與未通知的疏漏，請她指出哪種通知方式才接得到",
+            "action": "導師已簡短說明延誤的時段與未通知的疏漏，請她指出哪種通知方式才接得到",
+            "tradeoff": "必須聽見她對等待的不滿，也不能透露其他當事人資訊"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你懊惱到不想再說空泛的不好意思，主動把這次未通知的經過寫進正式工作紀錄，向主管提出檢視自己的約談安排",
+          "action": "導師已如實記錄自己的延誤與通知疏漏，向主管提出檢視約談安排，不記載無關第三人的私事",
+          "tradeoff": "自己的疏漏會留下紀錄，也可能被要求說明與改善"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3368649218
+        },
+        "selectedIds": [
+          5,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 6,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "cb664a5e3b2c54d6d387af8c0040efa0ea2fffbb5a16a8627ffe37ee8f75093f"
+      },
+      "consequenceDirections": {
+        "A": "家長可在下班後閱讀，卻可能又生出必須當面釐清的疑問。",
+        "B": "以後的延誤有較可行的通知路徑，但這次損失的時間仍無法補回。",
+        "C": "家長不必只憑口頭承諾等下一次，學校則可能調整預約與通知責任，但眼前班次仍得先顧。",
+        "D": "急需資訊不會跟著全案延後，長期議題則有較清楚的後續責任。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ab9cf508de9be134d80cdfb116a23a1a514aebebd503fc4dcc413802b0889eec",
+      "checkedAt": "2026-11-29T22:05:11.707Z",
+      "resultCausality": {
+        "R1": "已依同意透過核可管道提供可書面說明內容，雙向議題仍待確認，家長趕赴工作。",
+        "R2": "導師承認未及時通知，家長提出可用聯繫限制與重約要求；原議題未完成。",
+        "R3": "已記錄導師本次通知疏漏並向主管提出檢視，未形成懲處或調查結論；會談待補。",
+        "R4": "家長已知悉當日必要的一項資訊，其他事項留待適當方式再談；沒有取得全部共識。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R2": {
+          "stateProfileId": "G016",
+          "values": [
+            -2,
+            2,
+            -2,
+            0
+          ],
+          "key": "-2,2,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "導師另須安排後續雙向確認時間",
+        "R1:guardian_a:9-2": "家長同意使用核可書面管道接收部分事項",
+        "R1:guardian_a:12-4": "家長仍要求教師說明並改善遲延通知",
+        "R2:teacher:11-2": "導師需另排補談時間以彌補未完成會談",
+        "R2:guardian_a:12-4": "家長明確要求導師解釋並改進延誤通知",
+        "R3:teacher:11-2": "導師需投入時間撰寫紀錄與重新安排會談",
+        "R3:guardian_a:12-4": "家長明確要求交代疏漏並防止再發",
+        "R4:teacher:11-2": "導師需重新整理並安排後續未完成事項",
+        "R4:guardian_a:9-2": "家長在可用時間內配合確認必要資訊",
+        "R4:guardian_a:12-4": "家長再次提出未事先通知延誤的問責要求",
+        "R2:guardian_a:9-2": "家長明說願依適當管道另約，只拒絕沒有預告地久候；對可行後續安排仍願配合，無法繼續當日面談不等於配合意願下降。",
+        "R3:guardian_a:11-2": "家長在原已延誤半小時後，還需聽取及確認本次工作紀錄，耗用僅剩的趕班空檔；未假稱已誤班，也未把導師單方留待另約當成家長已答應新安排。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "4828cd3e5c4c6a4f5196fb877ea8bcfabd0ba0236083787a2bf9801e9d38f300",
+      "checkedAt": "2026-12-04T16:19:28.353Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d8b4f9a62fdde6da670b416817d8b400fc73f306d8ed3c92dafaca194fcb783b",
+        "beforeSha256": "e5d41e85ec2e54e67ed4bcfeb194a512d599dde3d97410567a99f0d7a21fe012",
+        "beforeEvidenceSha256": "40f731016a7c4da82142c55e9f272ae5e599f4ec394c3dd5217defd2927d3cf0",
+        "afterSha256": "4828cd3e5c4c6a4f5196fb877ea8bcfabd0ba0236083787a2bf9801e9d38f300",
+        "evidenceStateSha256": "f518e6e54a446341e66929e81ade36939e0401bbeb8b85de380d8dbdcdca4eb6"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "4828cd3e5c4c6a4f5196fb877ea8bcfabd0ba0236083787a2bf9801e9d38f300",
+    "seedAssignmentVersion": 1
+  }
+}

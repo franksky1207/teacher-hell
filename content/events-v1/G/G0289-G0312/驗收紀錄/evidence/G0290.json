@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0290",
+  "seedId": "S0419",
+  "codes": [
+    "4-1",
+    "7-2",
+    "11-2",
+    "12-4"
+  ],
+  "batch": "G0289-G0312",
+  "sourcePath": "content/events-v1/G/G0289-G0312/G0290.md",
+  "planningSourcePath": "content/events-v1/G/G0289-G0312/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "22d5039e73709acd3a07e4ef9cf355dea2e4db23eda3db9f9ee8dec02587ff5a",
+      "checkedAt": "2026-11-27T05:13:30.055Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "說清楚原決定只管校內收款，不限制家庭合法消費",
+            "action": "導師已說清楚原決定只管校內收款，不限制家庭合法消費",
+            "tradeoff": "要承擔原措辭混淆，也不能替店家保證交易"
+          },
+          {
+            "id": 2,
+            "text": "收回把消費叫奢侈的話，讓家長回應",
+            "action": "導師已收回把消費叫奢侈的話，讓家長回應",
+            "tradeoff": "你得面對不滿，不能用原意良善壓過感受"
+          },
+          {
+            "id": 3,
+            "text": "向同樣收到訊息的家庭補充決定範圍，不點這戶名字",
+            "action": "導師已向同樣收到訊息的家庭補充決定範圍，不點這戶名字",
+            "tradeoff": "會讓更多人注意到措辭問題"
+          },
+          {
+            "id": 4,
+            "text": "讓孩子自己說想跟同學買的原因，再由家庭決定",
+            "action": "導師已讓孩子自己說想跟同學買的原因，再由家庭決定",
+            "tradeoff": "要另留合適時間，也不能替孩子說服家長付款"
+          },
+          {
+            "id": 5,
+            "text": "把校內合訂的實際規則交家長核對，不延伸評論品味",
+            "action": "導師已把校內合訂的實際規則交家長核對，不延伸評論品味",
+            "tradeoff": "說明可能生硬，也無法替家庭處理生日失望"
+          },
+          {
+            "id": 6,
+            "text": "今天只談她急需確認的範圍，其餘另約，不延誤上班",
+            "action": "導師已今天只談她急需確認的範圍，其餘另約，不延誤上班",
+            "tradeoff": "有些不滿暫時談不完，你得守住後續聯繫"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你覺得自己那句話很丟臉，主動把原訊息的錯誤措辭與更正留成正式聯繫紀錄，不只口頭說算了",
+          "action": "導師已如實保存本人原措辭及更正的正式聯繫紀錄，不含無關家庭私事，不變更合法收款處理或替家庭決定購買",
+          "tradeoff": "留下可核對疏漏，也可能被主管要求說明"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1434031505
+        },
+        "selectedIds": [
+          6,
+          5,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 6,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "6803da8d5b190ece0943301df758bc1dfdb8cfd68f4e9d3d5751ebd1310b9216"
+      },
+      "consequenceDirections": {
+        "A": "家長知道存錢的努力未被否定，卻不必因此同意你先前的處理口氣。",
+        "B": "家長不用因追問教師又損失工時，但不能讓改約變成迴避說明。",
+        "C": "家長不必再重複證明老師曾說什麼，你卻要接受文字更正不等於原諒。",
+        "D": "制止的依據可被檢視，家長仍可能認為你那句話不必要。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "6b0bce156e6fce762b88230a0709772374025fcfa9bf92906207d54a39fc4428",
+      "checkedAt": "2026-11-30T04:34:33.543Z",
+      "resultCausality": {
+        "R1": "導師收回不當消費評語，校內團購禁令未變；家長仍保有家庭購買決定權。",
+        "R2": "已釐清校內收款範圍並約定後續聯絡，家長私人選購尚未決定。",
+        "R3": "教師已留存原錯誤措辭及更正紀錄，未揭露家庭私事，校內收款處理維持。",
+        "R4": "已提供並說明班內收款規範，家庭自行購買未受限制。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-4": "家長獲得對原措辭的明確回應，繼續要求教師查核說明的強度減少",
+        "R1:teacher:11-2": "導師需要另外整理並更正訊息，原可自行安排的下課時間減少",
+        "R2:guardian_a:11-2": "家長當下上工前的空檔因急迫溝通再被占用少許",
+        "R2:guardian_a:12-4": "家長取得初步規範說明，當下要求即刻查核的壓力小幅減少但仍待回覆",
+        "R2:teacher:11-2": "導師已增加一個承諾回覆時段，短期自由時間餘裕下降",
+        "R3:guardian_a:12-4": "家長看到能被追溯的更正，當下追究說明的強度稍減",
+        "R3:teacher:11-2": "教師預留後續向主管說明的時間，短期可自行安排時間減少",
+        "R4:guardian_a:12-4": "家長已取得可核對的校內規則，對程序說明的追問強度下降",
+        "R4:teacher:11-2": "導師為釐清規則額外整理資訊，占用部分原本可安排時間",
+        "R1:guardian_a:11-2": "家長實際用上工前有限空檔回應、核對說明或查看更正，當次時間餘裕微減；她原已努力要讓孩子選蛋糕，不能只因仍想完成就重算成就動機。",
+        "R3:guardian_a:11-2": "家長實際用上工前有限空檔回應、核對說明或查看更正，當次時間餘裕微減；她原已努力要讓孩子選蛋糕，不能只因仍想完成就重算成就動機。",
+        "R4:guardian_a:11-2": "家長實際用上工前有限空檔回應、核對說明或查看更正，當次時間餘裕微減；她原已努力要讓孩子選蛋糕，不能只因仍想完成就重算成就動機。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "04e452b7f41f0e30ecfb2729885a11793e4ae17d57d84484770ebd1b871b5672",
+      "checkedAt": "2026-12-04T16:19:32.461Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c0b755d312014072ccf91a19fdfa6ea500c0b1e1f8cff108546a341f6da8ecff",
+        "beforeSha256": "2ce21bac6a1de67911396abfb7dc6055057d9422103a9de07e3e43fb6c3ec0f4",
+        "beforeEvidenceSha256": "124d8b57e320a3fe66f63bfff05c6a3e154569e40c31d430ed7055cb381a2b1c",
+        "afterSha256": "04e452b7f41f0e30ecfb2729885a11793e4ae17d57d84484770ebd1b871b5672",
+        "evidenceStateSha256": "e3aa641df78e2663ae8b29c58dc32717708cde937d3d283caebc847c1c1288be"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "04e452b7f41f0e30ecfb2729885a11793e4ae17d57d84484770ebd1b871b5672",
+    "seedAssignmentVersion": 1
+  }
+}

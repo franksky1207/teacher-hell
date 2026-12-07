@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0222",
+  "seedId": "S0338",
+  "codes": [
+    "1-1",
+    "5-2",
+    "7-4",
+    "8-1"
+  ],
+  "batch": "G0217-G0240",
+  "sourcePath": "content/events-v1/G/G0217-G0240/G0222.md",
+  "planningSourcePath": "content/events-v1/G/G0217-G0240/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "90742888d3ad8489a55281742c9a6013f2ba37f01ef2967bee6c600ce644d649",
+      "checkedAt": "2026-11-27T04:34:20.586Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "取出可合法分享的教案，先問他是否真的要用，再由本人同意留存",
+            "action": "導師已取出可合法分享的教案，先問他是否真的要用，再由本人同意留存",
+            "tradeoff": "要整理版本與用途，也可能仍得留一份備查"
+          },
+          {
+            "id": 2,
+            "text": "只留下自己願意保存的一頁，其餘合法書籍照原計畫寄售",
+            "action": "導師已只留下自己願意保存的一頁，其餘合法書籍照原計畫寄售",
+            "tradeoff": "原教案不再完整，也可能之後想找卻找不回"
+          },
+          {
+            "id": 3,
+            "text": "確認可售範圍後照原計畫寄售，不因同事重視就替自己撤回",
+            "action": "導師已確認可售範圍後照原計畫寄售，不因同事重視就替自己撤回",
+            "tradeoff": "他可能失落，之後也不能保證能買回原本那冊"
+          },
+          {
+            "id": 4,
+            "text": "把尚未決定的這一小份暫留，約一個自己能做決定的期限",
+            "action": "導師已把尚未決定的這一小份暫留，約一個自己能做決定的期限",
+            "tradeoff": "又得帶一點東西回家，期限到時仍要面對取捨"
+          },
+          {
+            "id": 5,
+            "text": "在合法授權與不影響店家交易下，把同事需要的部分轉為他可留用的副本",
+            "action": "導師已在合法授權與不影響店家交易下，把同事需要的部分轉為他可留用的副本",
+            "tradeoff": "需要時間與可能費用，不能複製不具權限的內容"
+          },
+          {
+            "id": 6,
+            "text": "請他說出教案中哪個做法曾有用，只聽這一次，再由你自己決定去留",
+            "action": "導師已請他說出教案中哪個做法曾有用，只聽這一次，再由你自己決定去留",
+            "tradeoff": "可能勾起不想談的工作回憶，也不能要求他說服你"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你今天就是想把箱子清空，請店家依規定估可收的合法書籍，未收的自家紙本交合規回收，不再帶回家",
+          "action": "導師已就本人有權處分且不涉敏感資料的紙本決定依店規估收與合法回收，不處分他人或校有物",
+          "tradeoff": "可能少了寄售收入，也會失去日後反悔的機會"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1098286690
+        },
+        "selectedIds": [
+          2,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 1,
+          "D": 2
+        },
+        "optionsDigest": "71d28c4c365b75ca93876b63a64b1a4a5cc0e8bb53b16ea8214f9d353998d3df"
+      },
+      "consequenceDirections": {
+        "A": "方法可以離開舊書繼續被用，你自己則可以真正放手實體。",
+        "B": "整理在今天有明確終點，同事可能不捨，但不能再靠替你留一箱延長這個決定。",
+        "C": "同事能保住曾有幫助的方法，你卻不必把整箱帶回家。",
+        "D": "記憶有一個小位置，生活空間則真正減少占用。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5627be3c07789382e9889e09ac368289aa5e2324bd24469600eedff218206e24",
+      "checkedAt": "2026-12-04T23:26:08.208Z",
+      "resultCausality": {
+        "R1": "同事取得合法且自願提供的教案副本，書籍其餘部分依原交易規則處理。",
+        "R2": "本人合法紙本完成估收或回收，沒有處分校產或同事所有的資料。",
+        "R3": "同事依同意範圍留用部分合法教案，其他書籍仍照原安排處理。",
+        "R4": "導師保存自己的一頁教案，其餘合法書籍寄售，同事另提出日後專業交流。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "導師堅持授權清楚才提供個人教材",
+        "R1:teacher_a:5-2": "同事感受到導師願保留彼此共用過的教學記憶",
+        "R1:teacher_a:8-1": "同事因重新討論實際課程用途而肯定導師對教材的專業判斷",
+        "R2:teacher:1-1": "導師依既有授權與所有權完成整理",
+        "R2:teacher_a:5-2": "同事因共同教學記憶未被保留而略感疏離",
+        "R3:teacher:1-1": "導師依用途與授權範圍提供教材",
+        "R3:teacher_a:5-2": "同事因共同教學經驗獲尊重而更願親近交流",
+        "R3:teacher_a:8-1": "同事重新核對教材仍有合適的專業用途",
+        "R4:teacher:7-4": "導師形成保留少量個人記憶的新整理方式",
+        "R4:teacher_a:5-2": "同事因共同回憶被尊重而願繼續交流",
+        "R4:teacher_a:8-1": "同事主動提議以現行教學專業作下一次交流主題",
+        "R2:teacher_a:1-1": "同事在正式交付前自行抽回屬於自己的便條，對本人資料的去向負起最後處理責任，責任感小幅增加；沒有憑日後再詢問教材便推定生活節奏已改善。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5627be3c07789382e9889e09ac368289aa5e2324bd24469600eedff218206e24",
+      "checkedAt": "2026-12-04T23:26:08.209Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "8fb683f8836fda559aaf2b5bd8e180c95b8b3957b7c6034bef42fb8d8618babd",
+        "beforeSha256": "01fe82d994bce0e2cc8018edf6c847cc7e7b9017caf5c27f446e4c050af7c9c2",
+        "beforeEvidenceSha256": "272d7b1d4fc9188e899b1fe6add2a143e2b98e7b60c140335d9e6c880f7fcdc9",
+        "afterSha256": "10367a9ce74eca07c24c1b7e706feee5596b02611975382e0fef2e12c9265a1c",
+        "evidenceStateSha256": "feb349a82bc53ab7362f93b6475f4cdbac4cf5d927d0a17908244ae1643674eb"
+      },
+      "lastDialoguePolish": {
+        "plan": "34268d8acd7ffb4c94ec8be573c8db5f7786d851ba72ebebce144c89dfd634fd",
+        "beforeSource": "10367a9ce74eca07c24c1b7e706feee5596b02611975382e0fef2e12c9265a1c",
+        "beforeEvidence": "1646bda8cd1a8e5d5b19ffe236a41990f1b72f2f80d46ff4cc6bd2fd18de933d",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "保留本人可能後悔但不想再佔家空間、同事未來先問，不另外指定保留教材。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5627be3c07789382e9889e09ac368289aa5e2324bd24469600eedff218206e24",
+    "seedAssignmentVersion": 1
+  }
+}

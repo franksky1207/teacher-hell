@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0121",
+  "seedId": "S0194",
+  "codes": [
+    "5-4",
+    "6-2",
+    "9-4",
+    "11-3"
+  ],
+  "batch": "G0121-G0144",
+  "sourcePath": "content/events-v1/G/G0121-G0144/G0121.md",
+  "planningSourcePath": "content/events-v1/G/G0121-G0144/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "7f2f248780eda8b77c21a1c11aeff53dfc3cdf6bb173aac59a2e3235661f667a",
+      "checkedAt": "2026-11-27T03:57:12.269Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "取消掃地賭注，請實際玩的人各清自己弄亂的部分。",
+            "action": "導師已取消掃地賭注，請實際玩的人各清自己弄亂的部分。",
+            "tradeoff": "不把輸贏當班務依據；需重新分清垃圾來源。"
+          },
+          {
+            "id": 2,
+            "text": "請原值日生照原班表做，玩遊戲的人另約時間談取笑。",
+            "action": "導師已請原值日生照原班表做，玩遊戲的人另約時間談取笑。",
+            "tradeoff": "維持原分工，值日生仍有負擔。"
+          },
+          {
+            "id": 3,
+            "text": "讓參與者商量一個不分輸贏、大家都同意的補做方式。",
+            "action": "導師已讓參與者商量一個不分輸贏、大家都同意的補做方式。",
+            "tradeoff": "可自己協調，但午休得再花時間。"
+          },
+          {
+            "id": 4,
+            "text": "由你陪留下的學生一起做安全區清理，不叫其他人繼續玩。",
+            "action": "導師已由你陪留下的學生一起做安全區清理，不叫其他人繼續玩。",
+            "tradeoff": "回應他的付出，卻占用導師午休。"
+          },
+          {
+            "id": 5,
+            "text": "把遊戲移到下次班會討論，只先記下不同人的說法。",
+            "action": "導師已把遊戲移到下次班會討論，只先記下不同人的說法。",
+            "tradeoff": "先弄清爭議，今日沒有立刻的遊戲新規。"
+          },
+          {
+            "id": 6,
+            "text": "請學生自己選今天還要不要幫，拒絕不扣班務表現。",
+            "action": "導師已請學生自己選今天還要不要幫，拒絕不扣班務表現。",
+            "tradeoff": "把自願說清，但值日人力可能變少。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "不想再聽「輸不起」，直接把這回的輸贏紀錄撤掉。",
+          "action": "導師已宣布這回輸贏紀錄不作任何班務或同儕處置依據，撤下記分，制止輸不起的指責；未替人免除實際弄亂責任。",
+          "tradeoff": "停止以輸贏貼標籤，也會讓贏家覺得白玩。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 995390698
+        },
+        "selectedIds": [
+          6,
+          1,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 2,
+          "D": 6
+        },
+        "optionsDigest": "97bb8b52fd2d481ca448beb5742b68423ef8f425dfab2bc47f766b2bdc4c7fcc"
+      },
+      "consequenceDirections": {
+        "A": "賭注依附的紀錄不再有效，學生可能鬆口氣或爭辯；清理責任仍按實際行為處理。",
+        "B": "各人有明確清理範圍，贏家可能抗議不算數；教師須現場釐清誰弄亂什麼。",
+        "C": "值日不再按輸贏換人，留下的學生可自願幫；原值日工作未減少。",
+        "D": "他可離開或留下，值日生須按原分工完成；教師不能拿幫忙當認罰。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f718913735e77d599341d90a60bbcb500703bea11b2335cf49f1749dee3143f0",
+      "checkedAt": "2026-11-29T11:07:40.465Z",
+      "resultCausality": {
+        "R1": "記分撤銷，遊戲參與者自行清理弄亂處，學生仍對導師先前的反應不滿。",
+        "R2": "參與者各自清理可確認的垃圾，學生公開區分自願協助與認輸，仍有少量共同待清部分。",
+        "R3": "原值日按班表工作，學生僅有限度自願幫忙；取笑另約談，尚未解決。",
+        "R4": "學生自主選擇短暫離開又回來協助，不因拒絕被扣班務；原值日責任未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R2:student_a:11-3": "學生自願完成安全區垃圾收袋與值日協助。",
+        "R2:student_a:6-2": "學生不再跟隨同伴以輸贏決定分工，當場明確表明自己的選擇。",
+        "R3:student_a:5-4": "學生對導師維持班表卻未即時處理參與者亂丟的做法提出更強烈反感。",
+        "R3:student_a:11-3": "學生親自協助值日生扶袋完成當次收尾。",
+        "R4:student_a:6-2": "學生不再因同儕起鬨跟著行動，明說下次可自行選擇。",
+        "R4:student_a:11-3": "學生自行返回安全區提垃圾袋，完成實際協助。",
+        "R1:student_a:11-3": "學生在取消賭注後仍自願清理安全區，為導師維持班級清理工作實際出力；原有不滿仍在，正文未顯示進一步加深，故不另加5-4。",
+        "R1:student_a:5-4": "學生挑起紙團卻不肯與導師對看，且結尾仍對導師先前的笑容反應不滿。",
+        "R1:teacher:9-4": "導師明確未讓任何人再靠近鬆動的櫃子，並要求清理安全區散落紙團。",
+        "R2:teacher:6-2": "導師取消掃地賭注，不順從學生起鬨把責任全推給輸家的同儕邏輯，堅持依桌邊範圍個別釐清。",
+        "R3:teacher:6-2": "導師未受現場起鬨壓力影響而當場改班表，堅持按原分工繼續並另行記錄參與者。",
+        "R4:teacher:6-2": "導師承諾依已公布規則處理、不將留下協助與否當作賭注或評語籌碼，並向全班重申。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c0e7dec5917c00f4c4e3ebc019c0166089511af7f9ebe1e3d864a70633760e6c",
+      "checkedAt": "2026-12-04T16:19:27.095Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "411771d1e8d3e4683a1b6577a58666c8e45da2ffc8d23ddb378094ebd2c790a3",
+        "beforeSha256": "10fa66228477b71b3b2eb433fb0f0e1fca12fde23befc2c74452cdb7fb1a03c2",
+        "beforeEvidenceSha256": "4bf4688b113692184267ca759f80c46dd5b906b5c3715443de819c8a766aeb45",
+        "afterSha256": "c0e7dec5917c00f4c4e3ebc019c0166089511af7f9ebe1e3d864a70633760e6c",
+        "evidenceStateSha256": "f64d5e1b5de9561fa4f2b10b3158fd51820d824785f80b639f82c9c1dcacd6f7"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c0e7dec5917c00f4c4e3ebc019c0166089511af7f9ebe1e3d864a70633760e6c",
+    "seedAssignmentVersion": 1
+  }
+}

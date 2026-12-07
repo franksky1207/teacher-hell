@@ -316,10 +316,10 @@
  }
  .game--story .story-view--avg .story-bottom-frame{max-height:78dvh}
 }
+/* Keep the dialogue scrollable on short viewports, but do not globally shrink
+   an illustrated portrait to 20rem. Desktop landscape has its own stage-aware
+   framing rule below; mobile portrait retains the approved thigh-up calibration. */
 @media(max-height:650px){
- .game--story .story-view--avg .story-portrait-canvas{
-  width:min(42vw,20rem);
- }
  .game--story .story-view--avg .story-bottom-frame{max-height:85dvh}
 }
 @media(max-width:650px) and (orientation:portrait){
@@ -393,10 +393,32 @@
   bottom:clamp(8rem,20dvh,14rem);
  }
 }
+/* Desktop landscape, short browser windows: the dialogue is a compact
+   foreground strip, not a tall blank card. Frame the actual thigh-up figure
+   by scaling and lifting its square canvas together; keep the mobile portrait
+   calibration and all story states unchanged. Long text can scroll in-panel. */
 @media (min-width:651px) and (orientation:landscape) and (max-height:700px){
- .game--story .story-view--avg .story-portrait-canvas,
+ .game--story .story-view--avg .story-bottom-frame{
+  min-height:clamp(7.75rem,19dvh,9.25rem);
+  max-height:min(48dvh,21rem);
+  padding:clamp(.55rem,1.3dvh,.85rem) clamp(.7rem,1.6vw,1rem);
+  gap:.25rem;
+  overflow:visible;
+ }
+ .game--story .story-view--avg .story-reader{
+  flex:1 1 auto;min-height:0;overflow-y:auto;
+  overscroll-behavior:contain;
+ }
+ .game--story .story-view--avg[data-story-state="choosing"] .story-bottom-frame,
+ .game--story .story-view--avg[data-story-state="confirming"] .story-bottom-frame{
+  max-height:min(63dvh,27rem);
+ }
+ .game--story .story-view--avg .story-portrait-canvas{
+  width:clamp(26rem,min(47vw,82dvh),40rem);
+  bottom:clamp(6rem,20dvh,9rem);
+ }
  .game--story .story-view--avg .story-actor-shape{
-  bottom:clamp(3rem,9dvh,6rem);
+  bottom:clamp(6rem,20dvh,9rem);
  }
 }
 
@@ -410,4 +432,91 @@
 .avg-preview-empty{display:grid;place-items:center;text-align:center;padding:1rem}
 @media(max-width:650px),(orientation:portrait){
  .avg-story-preview{background-image:linear-gradient(180deg,rgba(7,18,35,.32),rgba(7,18,35,.18) 65%,rgba(7,18,35,.44)),var(--scene-preview-mobile,linear-gradient(180deg,#30445b,#131f33))}
+}
+
+/* 開發試演人物選單與故事選擇共用工具列，不另佔舞台一列。 */
+.game--story.ui2-preview.avg-story-preview{grid-template-rows:auto auto minmax(0,1fr) auto!important}
+.avg-story-preview .ui2-preview-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .6rem}
+.avg-story-preview .avg-cast-choices{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .6rem;min-width:0}
+.avg-story-preview .avg-cast-choices label{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;white-space:nowrap}
+.avg-story-preview .avg-cast-choices select{min-width:7rem;max-width:11rem;font-size:.82rem;padding:.3rem;color:white;background:#203753;border:1px solid #a9a8a2;border-radius:8px}
+@media(max-width:650px),(orientation:portrait){
+ .avg-story-preview .ui2-preview-tools{gap:.3rem}
+ .avg-story-preview .avg-cast-choices{gap:.25rem}
+ .avg-story-preview .avg-cast-choices label{font-size:.75rem}
+ .avg-story-preview .avg-cast-choices select{min-width:5.5rem;max-width:8.5rem}
+}
+
+/* AVG formal reader: one fixed-height toolbar, all other controls in its settings dialog. */
+.game--story.ui2-preview.avg-story-preview{
+ grid-template-rows:auto minmax(0,1fr) auto!important;
+ gap:.25rem;padding-top:clamp(.45rem,1.2dvh,.85rem);
+}
+.avg-story-preview .avg-compact-tools{
+ display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;
+ min-height:44px;max-height:48px;gap:.4rem;padding:.15rem .35rem;
+ position:relative;z-index:2;
+}
+.avg-story-preview .avg-compact-tools .avg-compact-results{
+ flex:0 1 min(70vw,32rem);min-width:0;display:flex;align-items:center;gap:.35rem;white-space:nowrap;
+}
+.avg-story-preview .avg-compact-results select{
+ width:100%;max-width:none;min-width:0;
+}
+.avg-story-preview .avg-compact-tools>button{flex:none;white-space:nowrap;min-height:40px}
+.avg-story-preview>.story-view{min-height:0;overflow:hidden}
+.avg-story-preview .avg-preview-empty{min-height:0}
+.avg-settings-body{display:grid;gap:1rem}
+.avg-settings-body .avg-mode-control{justify-content:flex-start}
+.avg-settings-body .avg-mode-control select,
+.avg-settings-body select,.avg-settings-body input{min-height:44px}
+.avg-picker{display:grid;gap:.65rem;min-width:0}
+.avg-picker__tabs{display:flex;gap:.35rem;flex-wrap:wrap}
+.avg-picker__tabs button{flex:1;min-height:44px}
+.avg-picker__tabs button.selected,.avg-picker__results button.selected{outline:2px solid #f5cd7d}
+.avg-picker__search{display:grid;gap:.35rem}
+.avg-picker__search input{width:100%;box-sizing:border-box}
+.avg-picker__filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem}
+.avg-picker__filters label{display:grid;gap:.35rem;min-width:0}
+.avg-picker__filters select{width:100%;max-width:100%;min-width:0}
+.avg-picker__count{margin:0;font-size:.8rem;opacity:.85}
+.avg-picker__results{display:grid;align-content:start;gap:.3rem;max-height:min(29dvh,18rem);overflow-y:auto;overscroll-behavior:contain}
+.avg-picker__results button{text-align:left;display:flex;align-items:flex-start;gap:.6rem;min-height:42px}
+.avg-picker__results button strong{flex:none}
+.avg-picker__results button span{min-width:0;overflow-wrap:anywhere}
+.avg-picker__paging{display:flex;gap:.6rem;align-items:center;justify-content:center}
+.avg-picker__paging button:disabled{opacity:.4}
+.avg-settings-cast{display:grid;gap:.4rem}
+.avg-settings-cast h3{margin:0}
+.avg-settings-cast .avg-cast-choices{display:grid;gap:.5rem}
+.avg-settings-cast .avg-cast-choices label{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.avg-settings-cast .avg-cast-choices select{flex:1;min-width:10rem;max-width:100%}
+.avg-settings-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.dialog:has(.avg-settings-body){width:min(100%,760px)}
+@media(max-width:650px),(orientation:portrait){
+ .avg-story-preview .avg-compact-tools{flex-wrap:nowrap;max-height:48px}
+ .avg-story-preview .avg-compact-results select{max-width:100%;font-size:.78rem}
+ .avg-picker__results{max-height:min(31dvh,14rem)}
+ .avg-picker__results button{font-size:.85rem}
+}
+
+/* Result-page quick navigation shares the single left-aligned toolbar row. */
+.avg-story-preview .avg-compact-tools .avg-result-step{
+ flex:0 0 40px;min-width:40px;min-height:40px;max-width:44px;
+ padding:0;font-size:1.65rem;line-height:1;
+}
+.avg-story-preview .avg-compact-tools .avg-result-step:disabled{opacity:.38;cursor:not-allowed}
+.avg-settings-selection{margin:0;font-size:.86rem;overflow-wrap:anywhere}
+@media(max-width:650px),(orientation:portrait){
+ .avg-story-preview .avg-compact-tools .avg-result-step{flex-basis:36px;min-width:36px;max-width:36px}
+ .avg-story-preview .avg-compact-results span{display:none}
+ .avg-story-preview .avg-compact-tools .avg-compact-results{flex:1;max-width:min(48vw,21rem)}
+ .avg-story-preview .avg-compact-tools>button[data-action="avg-settings"]{padding:.3rem .42rem}
+}
+
+/* Keep the music controls on the far right unobstructed even on narrow phones. */
+@media(max-width:650px),(orientation:portrait){
+ .avg-story-preview .avg-compact-tools{box-sizing:border-box;padding-right:4.9rem;width:100%;min-width:0}
+ .avg-story-preview .avg-compact-tools .avg-compact-results{min-width:0;flex:1 1 0;max-width:none}
+ .avg-story-preview .avg-compact-tools .avg-compact-results select{min-width:0;width:100%}
 }

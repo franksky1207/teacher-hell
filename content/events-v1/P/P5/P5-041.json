@@ -1,0 +1,128 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-041",
+  "classification": {
+    "groupId": "teachers-day",
+    "topicId": "2027:autumn:teachers-day:123"
+  },
+  "title": "教師節限定：老師的三分鐘假期",
+  "trigger": {
+    "poolRef": "2027:autumn:teachers-day:123",
+    "slots": [
+      "p6",
+      "p7"
+    ],
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-012",
+      "label": "負責計時的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-012",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-035",
+      "label": "負責安靜的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-035",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 1,
+    "情緒": 4,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "教師節那天，有個同學把手機放上教室講桌，先讓我看螢幕上的三分鐘。\n\n",
+      "light": "day",
+      "background": "school-classroom",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「送老師三分鐘假期，從現在開始。我負責計時。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "旁邊那位把手指豎到嘴前，說自己負責安靜。我才靠回椅背，負責安靜的那位就往前湊：",
+      "light": "day",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「老師，如果有人有急事，到底要不要讓他過來問？」\n\n",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "計時的同學抬起頭：",
+      "light": "day"
+    },
+    {
+      "text": "「你現在就在問啊。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "「我是在確認規則。這不算吧？」",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "那位又轉過來看我，",
+      "light": "day"
+    },
+    {
+      "text": "「老師，你覺得這算嗎？」\n\n",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "我把本來已經闔上的眼睛睜開。",
+      "light": "day"
+    },
+    {
+      "text": "「這得看我這三分鐘算休假，還是算值班。」\n\n",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "兩個人越講越小聲，話倒是沒停過。等手機一響，我才終於有空伸個懶腰。",
+      "light": "day"
+    },
+    {
+      "text": "負責安靜的同學看了眼時間：",
+      "light": "day",
+      "expression": {
+        "b": "surprised"
+      }
+    },
+    {
+      "text": "「咦，這麼快？我還有一個狀況沒問到欸。」",
+      "light": "day",
+      "speaker": "b"
+    }
+  ]
+}

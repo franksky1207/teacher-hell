@@ -1,3 +1,4 @@
+import {renderStoryText} from '../src/runtime/story-text.js';
 import {renderSpecialStoryBody} from '../web/story-formats.js';
 import {projectStoryScene,renderStoryScene,studentArtForActor} from '../web/story-scene.js';
 import test from 'node:test';
@@ -40,13 +41,15 @@ test('13-A: rejects invalid projection and option counts',()=>{
 
 test('13-C: only confirmed disclosures and public, rounded panel changes are shown',()=>{
  const content={pageIndex:2,canNext:false,canFinish:true,resultConfirmed:true,result:['教師已知道<事實>。'],
-  teacherDelta:{教學能力:1.8,精神:-2.1,體力:0.2,隱藏參數:99}};
+  teacherDelta:{教學能力:1.8,精神:-2.1,掌控:2.2,熱忱:0.2,抗壓:1,聲望:-1,體力:9,隱藏參數:99}};
  const html=renderStoryView(read(content));
  assert.match(html,/aria-label="事件結果"/);
  assert.match(html,/教師已知道&lt;事實&gt;/);
  assert.match(html,/教學能力 \+2/);
  assert.match(html,/精神 -2/);
- assert.doesNotMatch(html,/隱藏參數|體力 \+0|<事實>/);
+ assert.match(html,/掌控 \+2/);
+ assert.match(html,/抗壓 \+1/);assert.match(html,/聲望 -1/);
+ assert.doesNotMatch(html,/隱藏參數|體力|熱忱 \+0|<事實>/);
  const before=renderStoryView(read({...content,canFinish:false,choices}));
  assert.doesNotMatch(before,/aria-label="事件結果"/);
  const pending=renderStoryView(read({...content,canFinish:false,confirmation:{optionId:'listen',text:choices[0].text}}));
@@ -201,4 +204,21 @@ test('UI-2 formal expressions: only current speaker updates; narration and liste
  assert.equal(at3.get('participant'),'embarrassed');assert.equal(at3.get('companion'),'surprised');
  assert.equal(expressionsThroughPage(pages,1).get('participant'),'happy');
  assert.deepEqual([...expressionsThroughPage(pages,3)],[...at3]);
+});
+
+test('rendered teaching subject uses existing HTML escaping across all story presentations',()=>{
+ const raw='{{teacher.subject}} <b>&</b>';
+ for(const format of ['narration','dialogue','phone','chat','notice','email','news']){
+  const view=read({page:{text:renderStoryText(raw,'歷史'),speaker:null,presentation:format,cast:[]}});
+  if(format==='chat')view.chatMessages=[{text:renderStoryText(raw,'歷史'),speaker:'老師'}];
+  const html=renderStoryView(view);
+  assert.match(html,/歷史 &lt;b&gt;&amp;&lt;\/b&gt;/,format);
+  assert.doesNotMatch(html,/&amp;lt;|{{teacher.subject}}/,format);
+ }
+ for(const subject of [undefined,null,'<script>','數學A'])assert.equal(renderStoryText(raw,subject),raw);
+ for(const token of ['{{teacher.name}}','{{teacher.subj}}','{{{teacher.subject}}}','{{teacher.subject}}}','{{teacher.subject}']){
+  assert.equal(renderStoryText(token,'數學'),token);
+ }
+ assert.equal(renderStoryText('不含占位符','數學'),'不含占位符');
+ assert.equal(renderStoryText('{{ teacher.subject }}與{{teacher.subject}}','數學'),'數學與數學');
 });

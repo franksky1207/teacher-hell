@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0310",
+  "seedId": "S0450",
+  "codes": [
+    "6-1",
+    "7-2",
+    "9-2",
+    "11-1"
+  ],
+  "batch": "G0289-G0312",
+  "sourcePath": "content/events-v1/G/G0289-G0312/G0310.md",
+  "planningSourcePath": "content/events-v1/G/G0289-G0312/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "47f8593af56459890035a25d2f8bb34ee88ccd3b55163c0f8fd2c38adbfa6805",
+      "checkedAt": "2026-11-27T05:13:30.074Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "把其餘人確實能做的工作重新分清，不等帶頭者醒來",
+            "action": "導師已把其餘人確實能做的工作重新分清，不等帶頭者醒來",
+            "tradeoff": "大家要自己承擔，也可能進展較慢"
+          },
+          {
+            "id": 2,
+            "text": "讓他這次不當負責人，另由自願且適任者接續",
+            "action": "導師已讓他這次不當負責人，另由自願且適任者接續",
+            "tradeoff": "可能找不到人，需要縮小活動"
+          },
+          {
+            "id": 3,
+            "text": "其餘人先各自練習，約定時間再集合核對",
+            "action": "導師已其餘人先各自練習，約定時間再集合核對",
+            "tradeoff": "共同討論時間減少，題目仍可能卡住"
+          },
+          {
+            "id": 4,
+            "text": "請全組先列出只有他才會的說法，核對哪些其實可以自己查",
+            "action": "導師已請全組先列出只有他才會的說法，核對哪些其實可以自己查",
+            "tradeoff": "要花時間，也可能承認長期依賴"
+          },
+          {
+            "id": 5,
+            "text": "在學生自願下提供校內可用的安靜學習與支持資訊",
+            "action": "導師已在學生自願下提供校內可用的安靜學習與支持資訊",
+            "tradeoff": "仍須按規定申請，不能代家庭保證住處改善"
+          },
+          {
+            "id": 6,
+            "text": "把這次共同目標縮到人手能完成的範圍，休息者不算待補人力",
+            "action": "導師已把這次共同目標縮到人手能完成的範圍，休息者不算待補人力",
+            "tradeoff": "成果減少，有人可能不甘心"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也不想每次都先叫第一名來救，親自坐進這組當一次普通提問者，不替他們分工或講完答案",
+          "action": "導師已在合法輔導時段向小組提出必要學習問題並聽各自回答，保留正常教學支持，不代學生完成共同任務或喚醒休息者",
+          "tradeoff": "會占你的輔導空檔，也可能聽見很多沒準備的沉默"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1841566089
+        },
+        "selectedIds": [
+          2,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 6,
+          "D": 1
+        },
+        "optionsDigest": "a0d5f3f01400ab3e01898e83ff55ff48fa1f82489878df941ececb85342abbb4"
+      },
+      "consequenceDirections": {
+        "A": "其他人得回應自己的思路，教師卻要忍住又變成第二個全能隊長。",
+        "B": "休息不只是閉眼幾分鐘，學生也不必醒來就立刻補齊所有指揮。",
+        "C": "全組得接受現實負荷，卻不能以少做為由排擠需要休息的人。",
+        "D": "讀書會能往前一點，卻不能把成果不好全怪在少了第一名。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ef9d177b350a16fae3a906438f06d1af1d6e14024d6ebb24f2bbb0db10a8c2f1",
+      "checkedAt": "2026-11-30T04:34:33.559Z",
+      "resultCausality": {
+        "R1": "導師以普通提問者身分聽取小組答案，休息學生未被喚醒或代工。",
+        "R2": "帶頭學生本次退出負責人角色，其他組員自願接續有限任務。",
+        "R3": "共同目標已縮至合法必要範圍，休息者不列為欠補人力。",
+        "R4": "已由其他組員依能力承接必要進度，帶頭學生未被要求醒來接管。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-1": "帶頭者不再被當成本次小組唯一開工條件，對群體影響程度降低",
+        "R1:student_a:11-1": "本次學習工作沒有全部等他醒來處理，近期個人工作負荷減少",
+        "R1:teacher:11-1": "導師需另協助未準備好的組員，工作需求增加",
+        "R2:student_a:6-1": "帶頭學生暫不再擔任小組唯一指揮核心，群體影響力微減",
+        "R2:student_a:11-1": "原本由帶頭者統整的工作分由他人接續，本人負荷下降",
+        "R2:teacher:11-1": "導師需確認新分工與課業公平，個人工作負荷增加",
+        "R3:student_a:11-1": "帶頭學生無須補做被刪除的非必要共同任務，工作負荷下降",
+        "R3:student_a:6-1": "小組不再以其能力作為全部成果標準，群體影響力微減",
+        "R3:teacher:11-1": "導師需重新核對每人必要進度並解釋調整，工作需求微增",
+        "R4:student_a:6-1": "帶頭者不再是組員唯一聽從來源，本次群體影響程度下降",
+        "R4:student_a:11-1": "本次共同工作分擔到其他同學，帶頭者負荷減少",
+        "R4:teacher:11-1": "導師需協調分工與追蹤進度，本人工作負荷增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "ed3d20e3a357fb9232fcc009a47e33dfc2e77d8f1172a687304dfc97f72c4320",
+      "checkedAt": "2026-12-04T16:19:32.813Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c95a52b7f2e7b50b606984f54cbeb8fb13d6508024b95191968abb0dce966c2c",
+        "beforeSha256": "09cf62ca40be94dff77f373369fce1507537b34f8fe58eefed07badf555ec5d8",
+        "beforeEvidenceSha256": "cbea96d9e2fe0f3c365d41f6888d93ae8a7ab30a49664f1f873519e26c80eff1",
+        "afterSha256": "ed3d20e3a357fb9232fcc009a47e33dfc2e77d8f1172a687304dfc97f72c4320",
+        "evidenceStateSha256": "f8ce6d2bed35af7358f858be778c1e45679e1a2979c774b641fa0439b327c49d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "ed3d20e3a357fb9232fcc009a47e33dfc2e77d8f1172a687304dfc97f72c4320",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -2,6 +2,13 @@
 # Manual Pages publication. Preserve the root and unrelated files in gh-pages.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# The old whole-preview publisher cannot produce the paired P release metadata
+# or preserve the already-published V1 AVG shell. Keep the explicitly manual
+# entrypoint, but fail closed before a build, fetch, commit, or Pages write.
+if [[ -f scripts/p-event-stage-a/v1-release.mjs ]]; then
+  printf '%s\n' 'Publication stopped: the legacy preview writer is incompatible with the unified T/G/P release. Use a separately authorized, reviewed dual-page release.' >&2
+  exit 2
+fi
 npm run build
 preview_tmp=$(mktemp -d)
 preview_branch="preview-publish-$$"

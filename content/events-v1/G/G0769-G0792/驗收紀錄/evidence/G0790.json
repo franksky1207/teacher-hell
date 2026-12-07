@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0790",
+  "seedId": "S1221",
+  "codes": [
+    "1-2",
+    "4-2",
+    "7-4",
+    "9-3"
+  ],
+  "batch": "G0769-G0792",
+  "sourcePath": "content/events-v1/G/G0769-G0792/G0790.md",
+  "planningSourcePath": "content/events-v1/G/G0769-G0792/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G04",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5afd9ac8c5042cf163771eb6bd615c4a1405ad4b0791ce25ca38c9e7de96e17d",
+      "checkedAt": "2026-11-27T14:07:59.147Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "在原允許等候時間陪他坐著，不再追問住處細節。",
+            "action": "導師已在既有照看安排及允許時限內提供本人有限安靜陪等，不變更返家交接。",
+            "tradeoff": "自己的原約會晚一點"
+          },
+          {
+            "id": 2,
+            "text": "由原有已知情成人接續照看，我完成交接後按原安排離開。",
+            "action": "導師已依既定可行安排完成本人必要交接，不將學生單獨留置。",
+            "tradeoff": "學生可能捨不得你走"
+          },
+          {
+            "id": 3,
+            "text": "在公共區和他寫下已確認的返家步驟，寫完按原接續走。",
+            "action": "導師已協助整理當下已核實的有限返家資訊，不保證未確認結果。",
+            "tradeoff": "感受可能沒說到"
+          },
+          {
+            "id": 4,
+            "text": "他若願意，只談明天放學希望提前知道哪一件事。",
+            "action": "導師已提出有限自願次日需求詢問，未承諾新照看時段或家庭改變。",
+            "tradeoff": "今天不會立刻改好"
+          },
+          {
+            "id": 5,
+            "text": "讓他在允許時間自選公共區安全座位，成人仍照看。",
+            "action": "導師已提供原照看範圍內的有限座位選擇，不延長留校或退出照護。",
+            "tradeoff": "沒有熟悉教室的感覺"
+          },
+          {
+            "id": 6,
+            "text": "在原接續前做一件他願意的中性小事，例如讀自己帶的書，不談燈。",
+            "action": "導師已提供原允許等候內的自願安靜活動，不減必要照看及交接。",
+            "tradeoff": "問題暫時沒有被說透"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也很捨不得他那一眼，取消自己尚可取消的私人碰面，依原允許時段留到當次交接完成，先把晚到的事如實告訴朋友。",
+          "action": "導師已取消本人可自主取消的私人邀約並通知對方，在原允許照看時限內留至既定交接，不延長學生留校。",
+          "tradeoff": "私人關係受影響，也不能保證學生就安心"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4076716296
+        },
+        "selectedIds": [
+          1,
+          2,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 6,
+          "D": 1
+        },
+        "optionsDigest": "f6f31d5fbe257dd9deb875be867395587b8934f72e603e9f17e29c8552f07411"
+      },
+      "consequenceDirections": {
+        "A": "可保可靠接續，不把轉交當已不需要支持。",
+        "B": "教師改動自身私人安排以多留完整陪伴，必要照看原已共同有保障，不以犧牲換學生感謝。",
+        "C": "可以降低追問壓力，不以轉移注意代替必要支持。",
+        "D": "可有安靜陪伴，不超過正式交接或許可留校時間。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "9cd564d3dbcc69f059b3474aea6a985f891cd5868bd77fed9506c81a65a43732",
+      "checkedAt": "2026-12-04T23:42:22.529Z",
+      "resultCausality": {
+        "R1": "教師完成原成人交接、合法離室及斷電，學生於照明公共區由原成人接手。",
+        "R2": "教師取消本人私人邀約並完成原允許時段照看，未延長學生留校或留燈。",
+        "R3": "學生自願在合法明亮公共區閱讀，按原時點完成成人交接，未新增留校。",
+        "R4": "教師有限陪等及既定成人交接完成，未改返家安排、留校時限或斷電規定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "教師確認明亮公共區及成人交接已依規安排，安全感提高。",
+        "R1:teacher:9-3": "教師完成離室交接及原班務收整責任。",
+        "R1:student_a:4-2": "學生有可預見的明亮等候場所，安全感提高。",
+        "R1:student_a:9-3": "學生實際完成原值日收整工作。",
+        "R2:teacher:4-2": "教師按原時段維持明亮公共區照看，安全感提高。",
+        "R2:teacher:9-3": "教師實際完成必要交接及收整。",
+        "R2:student_a:4-2": "學生在既定交接前持續獲成人陪等，安全感增加。",
+        "R2:student_a:9-3": "學生完成原值日後依原程序離室。",
+        "R3:teacher:4-2": "教師持續確認合法公共區照明及照看，安全感增加。",
+        "R3:teacher:9-3": "教師完成必要交接及離室班務。",
+        "R3:student_a:4-2": "學生因成人陪等與光線可見而提高安全感。",
+        "R3:student_a:1-2": "學生沒有再因催關燈衝口拒絕，衝動反應減少。",
+        "R4:teacher:4-2": "教師守住明亮公共區及成人照看，安全感增加。",
+        "R4:teacher:9-3": "教師親自完成班務及返家交接。",
+        "R4:student_a:4-2": "學生在可見環境與陪等中安全感略升。",
+        "R4:student_a:1-2": "學生不再衝口拒絕必要離室安排。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9cd564d3dbcc69f059b3474aea6a985f891cd5868bd77fed9506c81a65a43732",
+      "checkedAt": "2026-12-04T23:42:22.531Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "afd964fa05bd0e950e7b47c82add231c21e1c4eb3348697f957138652aed89da",
+        "beforeSha256": "7b6d1b5c59090a47eb9fcc2faaad0e931e0841ef7285feb549cbed1b3a3d7e59",
+        "beforeEvidenceSha256": "81ba2e1ff2046ca61aa540c3e551de6adca850434931258a4bb939ced4778723",
+        "afterSha256": "fc633ef0a2041209effbf2242b547662c42f840cf866b9d6f92dece00dda6135",
+        "evidenceStateSha256": "4c81542c8f3558b6629b956c80bfdf2ea9a40288a69944cb7df510a8f47b9988"
+      },
+      "lastDialoguePolish": {
+        "plan": "f4d65403838fd9736fb049b207a53b547a1e7a8f6e672aaf36b86608ca799595",
+        "beforeSource": "fc633ef0a2041209effbf2242b547662c42f840cf866b9d6f92dece00dda6135",
+        "beforeEvidence": "75c90ec02872cec3d28acd0c8e7e226fe320bf9f6488a7797dcdbed57cf67348",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "維持離室斷電與公共區、交接依原安全安排，不承諾燈會長開。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9cd564d3dbcc69f059b3474aea6a985f891cd5868bd77fed9506c81a65a43732",
+    "seedAssignmentVersion": 1
+  }
+}

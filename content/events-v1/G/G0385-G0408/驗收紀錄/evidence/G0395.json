@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0395",
+  "seedId": "S0562",
+  "codes": [
+    "5-2",
+    "7-1",
+    "9-2",
+    "11-2"
+  ],
+  "batch": "G0385-G0408",
+  "sourcePath": "content/events-v1/G/G0385-G0408/G0395.md",
+  "planningSourcePath": "content/events-v1/G/G0385-G0408/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "2fca12a91a2993c486542fc178df0ffd94067e0ff8e7bde43827fb15675e90b7",
+      "checkedAt": "2026-11-27T06:15:38.948Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "照原先說好的聽完這一句，然後去搭車。",
+            "action": "導師已照原先說好的聽完這一句，然後去搭車。",
+            "tradeoff": "守住回程安排，也可能錯過他最想吹的段落"
+          },
+          {
+            "id": 2,
+            "text": "請他挑最想吹的那一小段，今天不從頭來。",
+            "action": "導師已請他挑最想吹的那一小段，今天不從頭來。",
+            "tradeoff": "把有限時間留給重點，整首曲子仍聽不完整"
+          },
+          {
+            "id": 3,
+            "text": "另外約一個彼此有空的時間，今天先各自回家。",
+            "action": "導師已另外約一個彼此有空的時間，今天先各自回家。",
+            "tradeoff": "不必趕著演奏，但改約可能一直喬不攏"
+          },
+          {
+            "id": 4,
+            "text": "請他說說口琴怎麼找回來的，今天先不續吹。",
+            "action": "導師已請他說說口琴怎麼找回來的，今天先不續吹。",
+            "tradeoff": "換成聊天，仍要明確控制離開時間"
+          },
+          {
+            "id": 5,
+            "text": "問他願不願意日後錄一小段傳給我，不用特地等我有空。",
+            "action": "導師已問他願不願意日後錄一小段傳給我，不用特地等我有空。",
+            "tradeoff": "給他自己安排的餘地，也把聆聽延到之後"
+          },
+          {
+            "id": 6,
+            "text": "問旁邊也正要離開的熟同事有沒有空接著聽，不替人答應。",
+            "action": "導師已問旁邊也正要離開的熟同事有沒有空接著聽，不替人答應。",
+            "tradeoff": "我能準時走，老師則要重新確認對方意願"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我想聽完，先確認還有車可搭，改搭下一班。",
+          "action": "導師已確認後續安全交通與私人安排可調整，自願放棄原班次聽完這首，不要求同事延後自己的行程。",
+          "tradeoff": "晚一點到家，等車時間由自己承擔"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1689961704
+        },
+        "selectedIds": [
+          5,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 1,
+          "D": 3
+        },
+        "optionsDigest": "dc381f22d4c531ad1a615f98451d9cc25a817b341a14a3ff00eb43d9df706f91"
+      },
+      "consequenceDirections": {
+        "A": "完整曲子可能勾起更多聊天，導師得自己守住下一個離開時間",
+        "B": "老師可能慢慢錄，也可能一直覺得沒吹好而沒傳。",
+        "C": "短短的演奏停在約定處，老師可決定下次是否還拿出來。",
+        "D": "能否再碰上空檔，決定這次興致會不會延續。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3518e1d6fd5df33bf3f978cb3e8e0ce32b25c7f10a5f08b23ec7658f8d6f615f",
+      "checkedAt": "2026-11-30T09:39:58.656Z",
+      "resultCausality": {
+        "R1": "導師已自願改搭安全可行的下一班車，聽完同事口琴；雙方不另負持續演奏義務。",
+        "R2": "已提出自願日後錄音邀請但未取得錄音；導師按原班次離開。",
+        "R3": "導師依原約聽完短句並搭原班車，同事不被要求額外演奏。",
+        "R4": "雙方已約定下週四放學後於原班車前有限聆聽，臨時課務則另聯絡，今日各自按原行程回家。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-2": "同事感受到被真心聆聽，與導師親近感增加",
+        "R1:teacher_a:11-2": "同事自願多演奏一段，私人可用時間略減",
+        "R1:teacher:11-2": "導師改搭下一班車，自己的私人時間餘裕下降",
+        "R2:teacher_a:5-2": "導師接受其可拒絕錄音的權利，同事感到關係較自在",
+        "R3:teacher_a:5-2": "同事見導師真心聆聽又不評分，親近感提升",
+        "R4:teacher_a:5-2": "同事感到私人嗜好受到尊重，親近感提高",
+        "R2:teacher:11-2": "導師實際花私人等車空檔詢問日後錄音與接受對方回覆，自己的可自由安排時間略減",
+        "R3:teacher:11-2": "導師照原約聆聽一段口琴並互動，雖未錯過車班，本次仍耗用少量原可自行安排的時間",
+        "R4:teacher:11-2": "導師實際花休息處的私人空檔核對行程、約定下週四有限聆聽，晚上另回覆照片訊息，當次自由時間微減",
+        "R2:teacher_a:9-2": "同事接受導師提出自願、無交件期限的錄音邀請，回覆有空再試而非被要求當晚補錄，對此有限安排的配合意願微增",
+        "R3:teacher_a:9-2": "同事按與導師約定吹完短句便停，主動讓導師上車，對具體時間安排的配合度微增",
+        "R4:teacher_a:9-2": "同事與導師實際確認下次有限聆聽的時點，願在該範圍配合，未承諾額外錄音或固定演出"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B17一次完整獨立語意驗收及30R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b3edc8b33941091818fac48bab458e8c786ea77f83e6bd4f409ebb4151019141",
+      "checkedAt": "2026-12-04T16:19:37.680Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4bd0cd2c7a587f72860af3fb6ca38b792f616a820e7879e6ed008cec182bbf24",
+        "beforeSha256": "d5f23ee018b2bcc84b6b0c8f0396adde4a81b11be65ec2771f3f584acbe2948c",
+        "beforeEvidenceSha256": "9bb4dd084a9707cd96301669f4ce9f13482d8b8964a0759a4d0f8836ea4e2098",
+        "afterSha256": "b3edc8b33941091818fac48bab458e8c786ea77f83e6bd4f409ebb4151019141",
+        "evidenceStateSha256": "ed1b92e344a792b6d31580a6688dca794681d3680fa620b5cb666948d19c5d0f"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b3edc8b33941091818fac48bab458e8c786ea77f83e6bd4f409ebb4151019141",
+    "seedAssignmentVersion": 1
+  }
+}

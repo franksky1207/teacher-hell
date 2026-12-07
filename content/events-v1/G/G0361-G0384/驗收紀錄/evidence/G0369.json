@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0369",
+  "seedId": "S0529",
+  "codes": [
+    "3-1",
+    "5-2",
+    "7-3",
+    "9-3"
+  ],
+  "batch": "G0361-G0384",
+  "sourcePath": "content/events-v1/G/G0361-G0384/G0369.md",
+  "planningSourcePath": "content/events-v1/G/G0361-G0384/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d1deda8606f34524f76b5eb05f8ec27c51a906a702c511de263017a1f798d7a9",
+      "checkedAt": "2026-11-27T06:02:48.988Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先核對裝冊最低用量，留出各方同意的份量再談其他用途",
+            "action": "導師已先核對裝冊最低用量，留出各方同意的份量再談其他用途",
+            "tradeoff": "剩下可玩的線減少，也要尊重原提供範圍"
+          },
+          {
+            "id": 2,
+            "text": "讓願意的人保留已做手環，不要求拆掉來補班刊",
+            "action": "導師已讓願意的人保留已做手環，不要求拆掉來補班刊",
+            "tradeoff": "裝冊可能缺料，教師須另找方案"
+          },
+          {
+            "id": 3,
+            "text": "改以安全可用的簡單裝訂，不追原設計線色",
+            "action": "導師已改以安全可用的簡單裝訂，不追原設計線色",
+            "tradeoff": "外觀變普通，也要學校有材料可用"
+          },
+          {
+            "id": 4,
+            "text": "讓各組保留散頁，先按必要內容交件",
+            "action": "導師已讓各組保留散頁，先按必要內容交件",
+            "tradeoff": "收存不便，也少了整冊成就感"
+          },
+          {
+            "id": 5,
+            "text": "請物主重新確認願意提供的範圍，不把帶來等於全部送出",
+            "action": "導師已請物主重新確認願意提供的範圍，不把帶來等於全部送出",
+            "tradeoff": "他可能收回部分，教室得接受資源變少"
+          },
+          {
+            "id": 6,
+            "text": "把裝訂與自願飾品分成不同時段，先確認材料與參與",
+            "action": "導師已把裝訂與自願飾品分成不同時段，先確認材料與參與",
+            "tradeoff": "需要教師協調，也可能有人不想再玩"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也很想有一條醜手環，先用自己的可用餘線做一條，不動裝冊那份",
+          "action": "導師已以本人合法取得餘線自願製作私人小物，不挪用預留裝冊材料、不要求學生供料或免費代作",
+          "tradeoff": "花自己的空檔，還可能比學生做得更鬆垮"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2743247726
+        },
+        "selectedIds": [
+          6,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 6,
+          "D": 1
+        },
+        "optionsDigest": "c160ce21cae585778aa1c423991693ee1a6ca0e3bff0e938581c60619ac0cdd2"
+      },
+      "consequenceDirections": {
+        "A": "教師能參與純粹的試玩，卻不能把想玩的心情又塞成全班必做；班刊缺口仍照正常方式處理。",
+        "B": "學習成果不會因缺線被當作沒做，後續仍須自行保管。",
+        "C": "兩種用途能各有位置，但不能用分時名義預支家庭更多餘線。",
+        "D": "班刊有機會裝起來，學生卻需面對先前邀大家任取說得太滿。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "48891b244bed84ba8b795a45ba4e01e03f63f32951a3b70e822c57c34e2363e4",
+      "checkedAt": "2026-11-30T08:50:56.001Z",
+      "resultCausality": {
+        "R1": "教師以自有餘線製作私人手環且未動裝冊材料，學生重新辨識線長用途差異。",
+        "R2": "目前按允許的散頁形式保存必要內容，裝訂仍待合法資源；學生自願補頁碼。",
+        "R3": "已分開班刊裝訂與自願飾品時段，材料使用依原提供者同意，無強制補料。",
+        "R4": "已核定最低裝冊用量並依同意分袋保存，其他用途須另獲材料所有者許可。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-1": "學生更清楚向導師說明短線與裝冊長線的差異，溝通表達提高",
+        "R1:teacher:7-3": "導師確實耗用自己的合法餘線製作手環，可支配材料略減",
+        "R2:student_a:3-1": "學生主動向同學清楚說明暫停剪線及頁碼保留方式，溝通能力提高",
+        "R2:student_a:9-3": "學生實際參與班刊頁碼整理與保存工作，班務參與增加",
+        "R2:teacher:9-3": "導師親自安排散頁交件及保留後續裝訂資料，班務參與增加",
+        "R3:student_a:3-1": "學生清楚對各組說明家庭原授權的用途與數量，表達能力增加",
+        "R3:student_a:9-3": "學生實際完成班刊裝訂材料的分流登記，班務參與提高",
+        "R3:teacher:9-3": "導師協助兩種活動時段與安全材料登記，實際班務參與增加",
+        "R4:student_a:3-1": "學生能具體解釋完整長線與短線的不同用途及授權條件，溝通提升",
+        "R4:student_a:9-3": "學生主動進行分類及材料分袋，班務投入提高",
+        "R4:teacher:9-3": "導師親自核對用量並協助合理班刊分工，班務參與微增",
+        "R1:student_a:9-3": "學生在導師自製手環後親自將剩餘長線捲妥並整理班刊裝訂可用材料，本次班務實際參與增加；未重算開場已耗掉的餘線"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B16一次完整獨立語意驗收及15R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2c59c77be887125676e5264d8989e02fe991f6f2e127bb5bd964085c8f62b4b7",
+      "checkedAt": "2026-12-04T16:19:36.918Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a17678aeb938cd39e948524853df87b2e1059977c5155a74e29a866619b0ad0b",
+        "beforeSha256": "45aa4382ada6877c437eeb21fb5b54eb315c6c144ce0e38078fbea5c5f460f93",
+        "beforeEvidenceSha256": "e2a67fde3437487b29f4707023a89ac1af8ba969c1bc21eacc40ef6c2629659b",
+        "afterSha256": "2c59c77be887125676e5264d8989e02fe991f6f2e127bb5bd964085c8f62b4b7",
+        "evidenceStateSha256": "0a66a8546c8dfbe09089bb9757f0f3c102d065f00a7238ee4615dc3b0ab1ac7a"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2c59c77be887125676e5264d8989e02fe991f6f2e127bb5bd964085c8f62b4b7",
+    "seedAssignmentVersion": 1
+  }
+}

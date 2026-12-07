@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0568",
+  "seedId": "S0874",
+  "codes": [
+    "4-2",
+    "7-2",
+    "9-2",
+    "12-2"
+  ],
+  "batch": "G0553-G0576",
+  "sourcePath": "content/events-v1/G/G0553-G0576/G0568.md",
+  "planningSourcePath": "content/events-v1/G/G0553-G0576/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e49e96fb6c1a7e921e52314bc6407018345bc33db2f11ca37bcf6f07b298d19b",
+      "checkedAt": "2026-11-27T08:11:20.192Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先分開聽各人的親見，不安排共同場面。",
+            "action": "導師已提出分別短談安排，必要查核仍依實際權責辦理。",
+            "tradeoff": "成人要多花時間"
+          },
+          {
+            "id": 2,
+            "text": "若各方願意，採斜向座位的有限共同短談，可隨時停。",
+            "action": "導師已分別徵詢有限共同談話意願，未將接受座位等同談話同意。",
+            "tradeoff": "仍可能緊張"
+          },
+          {
+            "id": 3,
+            "text": "暫不用共同會面，讓各人自願交自己的短文字。",
+            "action": "導師已提供非強制的個別文字補充方式，不取消必要聽取機會。",
+            "tradeoff": "文字可能需再釐清"
+          },
+          {
+            "id": 4,
+            "text": "今天非急部分只談未來需要怎樣配合，既有事實另按原流程。",
+            "action": "導師已限縮本次非急延伸主題，必要事實核實與回應照常。",
+            "tradeoff": "可能有人仍想當場論輸贏"
+          },
+          {
+            "id": 5,
+            "text": "邀適當主管協助主持，不請熟人站隊。",
+            "action": "導師已提出經當事人知悉的適當主持需求，尚未有人同意接手。",
+            "tradeoff": "要配合排程"
+          },
+          {
+            "id": 6,
+            "text": "非急共同段改約正常工作時段，今天先各自回原安排。",
+            "action": "導師已結束當日非必要共同延伸並提出後續邀約，急迫事項不延遲。",
+            "tradeoff": "問題要延後"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被夾得很煩，另找同事談自己的悶，不拉孩子安慰我。",
+          "action": "導師已向適當同事發出私人情緒支持邀請，不透露可識別家庭資料，尚未獲應允。",
+          "tradeoff": "占自己的空檔，也可能聽到不好聽的提醒"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 97641802
+        },
+        "selectedIds": [
+          4,
+          3,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 4,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "0326324fa863302cbc344130720fd5bc750d2e839618cddde19375a903c77ff3"
+      },
+      "consequenceDirections": {
+        "A": "坐法不保證安全感，任一方可拒談。",
+        "B": "可留下具體請求，不把放下爭辯當全案和解。",
+        "C": "成人可有情緒去處，不把吐苦水變代查個案。",
+        "D": "可有可回看的版本，不由孩子代寫成人立場。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ba716371a80a81ce755ccf449282bd9e907f3a1e45e02df33b81767d67420b20",
+      "checkedAt": "2026-11-30T15:52:40.479Z",
+      "resultCausality": {
+        "R1": "共同短談未獲各方同意，保留個別陳述；家長另請學校證明其無漏水責任，導師明確不作私人責任判定。",
+        "R2": "非急談話限縮為未來配合，家長自列本人可行聯繫時段；校方未介入漏水爭議。",
+        "R3": "私人同事談話尚未約成；家長願交本人所見並索取另一方陳述，導師拒絕越權轉交並保留必要紀錄。",
+        "R4": "家長自願交有限文字並請導師證明無責；導師僅核查校內事項、不簽認私人漏水責任，未宣稱各方一致。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:4-2": "家長確認不被強迫當面對質後，對會談安全界線的不確定需求略降低",
+        "R1:guardian_a:9-2": "家長自願留下自己看到的事實，願配合既有個別查核方式",
+        "R1:teacher:4-2": "家長本R實際要求在學校紀錄加入其無漏水責任的證明，導師面對本人職務紀錄可能被用為私人責任背書的具體壓力，對清楚保障自己職權與紀錄範圍的需求微增；不是把家長安心轉給教師",
+        "R2:guardian_a:4-2": "家長得知談話不會變成家庭責任對質後，對會談保障的急迫需求略緩",
+        "R2:guardian_a:9-2": "家長實際列出本人可配合的學校聯繫時間，對合法安排配合度提高",
+        "R2:teacher:4-2": "導師面對家長反覆帶入家庭爭論，實際感到必須加強保護談話界線，安全需求增加",
+        "R3:guardian_a:4-2": "家長知道只需陳述本人所見，不被安排為對質人，對會面安全需求略緩",
+        "R3:guardian_a:9-2": "家長主動回覆願在既有合法範圍個別說明，配合度增加",
+        "R3:teacher:4-2": "家長本R實際要求導師轉交另一方陳述，讓導師面對本人資料處理可能越權的具體壓力，因而更需要清楚保護職務紀錄與資訊界線；不以私人傾訴未約成或家長安全感結算教師",
+        "R4:guardian_a:4-2": "家長不必面對面代答，對校內會面保障的不確定感下降",
+        "R4:guardian_a:9-2": "家長實際完成限定個別文字說明，對正常程序的配合度提高",
+        "R4:teacher:4-2": "導師實際收到附帶要求本人證明私人無責的字條，自己的簽認與職權遭到具體越界請求，更需要明確保護本人紀錄及回覆範圍；不是想像任何字條都會出事"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B24依正式SOP及暫行V3獨立完整核讀24篇96R一次、逐人本人因果與58庫審查，集中定向修正且只複核受影響R；原CLI、Stage2測試與工程檢查已通過"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a46ea77a92dc82632c57b5ad148610053b8ee407d988374e896cc1d741bfc6f9",
+      "checkedAt": "2026-12-04T16:19:42.879Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "de4b951964849094beea88dd0962e7d3492cbb10ffee6669e3257f4d19fd065b",
+        "beforeSha256": "81224a39a05a50270d7e26034b461792c160e1a7ecc2268a65be5ac61ab70b61",
+        "beforeEvidenceSha256": "19b3ff59793aac4fd377dbee520bd9f061be8900d01ee2b4ca1702ea8d44514d",
+        "afterSha256": "a46ea77a92dc82632c57b5ad148610053b8ee407d988374e896cc1d741bfc6f9",
+        "evidenceStateSha256": "13615e04778e94c82055da915db000cb1ebf1fbc701d0e000ab363d49b7bb20e"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a46ea77a92dc82632c57b5ad148610053b8ee407d988374e896cc1d741bfc6f9",
+    "seedAssignmentVersion": 1
+  }
+}

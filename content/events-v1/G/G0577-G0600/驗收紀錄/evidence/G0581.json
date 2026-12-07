@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0581",
+  "seedId": "S0892",
+  "codes": [
+    "1-2",
+    "2-4",
+    "4-4",
+    "6-1"
+  ],
+  "batch": "G0577-G0600",
+  "sourcePath": "content/events-v1/G/G0577-G0600/G0581.md",
+  "planningSourcePath": "content/events-v1/G/G0577-G0600/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d8426c152c30cf0f45a9b87647f36e2be5690beebe91412582d7fb8350845764",
+      "checkedAt": "2026-11-27T08:46:53.291Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "這次不再拍，恢復原課間安排。",
+            "action": "導師已結束本次非必要拍攝徵詢，不擅刪依法須保存資料。",
+            "tradeoff": "笑點沒完成"
+          },
+          {
+            "id": 2,
+            "text": "只詢問本人是否願保留僅含自己的可用片段。",
+            "action": "導師已提出限本人素材的使用評估與意願詢問，未假稱已去識別或獲授權。",
+            "tradeoff": "作品會短，也可能無法乾淨切開"
+          },
+          {
+            "id": 3,
+            "text": "改寫成虛構人物的文字笑話，不重演真人。",
+            "action": "導師已提出非強制的無指認文字創作替代，未收作業或公開原事件。",
+            "tradeoff": "少了影像效果"
+          },
+          {
+            "id": 4,
+            "text": "把道具留作可自願玩的東西，不錄影、不演固定人的糗事。",
+            "action": "導師已在校規允許範圍提出不錄影的自願道具玩法，未取得全班參與同意。",
+            "tradeoff": "沒成片可重看"
+          },
+          {
+            "id": 5,
+            "text": "只給作者私下看構圖的回饋，不把影片當班級節目。",
+            "action": "導師已提供限定私下技術回饋方式，不保證或新增影像使用權。",
+            "tradeoff": "曝光少，也需另留時間"
+          },
+          {
+            "id": 6,
+            "text": "暫停這次非必要分享，讓作者自己決定是否還想創作。",
+            "action": "導師已取消自身當次額外成片分享邀請，未要求作者繼續或撤去正常支持。",
+            "tradeoff": "興致可能淡掉"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "冷笑話我自己也愛，回去拍個只有小物件的短片，只給自己笑。",
+          "action": "導師已以自有安全物件與本人創作內容製作私人短片，不含他人聲畫、不強迫分享或評論。",
+          "tradeoff": "花自己的材料與空檔，也可能很無聊"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2420394890
+        },
+        "selectedIds": [
+          6,
+          4,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 6,
+          "D": 3
+        },
+        "optionsDigest": "e25eee440f86fae05118bb129e00e5eae6f89e8c56b52c9b1e062b8cbb1b2039"
+      },
+      "consequenceDirections": {
+        "A": "樂趣可在現場，沒人必須替作者撐效果。",
+        "B": "教師可有私人口味，不拿學生湊觀眾。",
+        "C": "不需用立刻重拍證明沒生氣，正常課業不受影響。",
+        "D": "可以保留創作，不能用化名繼續影射朋友。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "9fc1976954093a9ae1db5cbef20aa5d7f8216417ad512985f7837336662018c5",
+      "checkedAt": "2026-11-30T21:52:07.150Z",
+      "resultCausality": {
+        "R1": "導師提出不錄影自願玩法並收回一律參與的話頭；同伴分別選擇留下或回座，學生停止催人重演，舊影像依規處理。",
+        "R2": "教師完成只含自有物件的私人短片並自覺好笑；同伴聽完其不作評分的說明後收好道具離開，未再為教師重拍。",
+        "R3": "非必要分享取消；導師收住衝口評語、說清本次不續拍，同伴不再等候並各自離開，作者停止召集，原影像依法處理。",
+        "R4": "導師提出虛構文字替代並收住真人指認；作者刪去識別線索，兩名同伴也各改虛構角色，未再錄製真人。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-2": "學生停止衝動按錄影催人再演",
+        "R1:student_a:4-4": "學生不再堅持必須取得教師一句好笑才重拍",
+        "R1:teacher:6-1": "同伴在導師改以各自選擇的說明後，實際分別選擇留下玩或回座，不再一起等待重拍，形成群體行動變化",
+        "R2:student_a:4-4": "學生承認並稍減對教師肯定的依賴",
+        "R2:student_a:1-2": "學生停止衝動要求同伴重演",
+        "R2:teacher:2-4": "教師完成私人興趣短片而獲得當下愉快",
+        "R3:student_a:1-2": "學生不再衝動發出重拍招呼",
+        "R3:student_a:6-1": "學生停止帶動同伴參與本次重拍",
+        "R3:teacher:6-1": "原等拍同學在導師說清取消與不用再等後實際放下道具、回原活動，群體反應有正文支持；不是只看教師發出取消通知",
+        "R4:student_a:1-2": "學生克制直接按錄影的衝動",
+        "R4:student_a:4-4": "學生不再以教師立即發笑決定要否再拍",
+        "R4:teacher:6-1": "兩名原想演的同伴在導師以虛構設定說明後也改寫不指人的角色，不再共同等著出鏡，實際群體引導微增",
+        "R1:teacher:1-2": "導師在示範時說出「大家都」即停住話頭、改為逐人徵詢，克制本人要一口氣叫全班配合的衝動；與其他人的選擇分開結算",
+        "R2:teacher:6-1": "原等著重拍的兩名同學聽完導師不以私人短片打分的說明後，自行收道具離開，群體因本人具體說明改變行動；不以影片存在就推算影響",
+        "R3:teacher:1-2": "導師把到嘴邊的「早就該停了」收住，先交代實際安排，克制本人當場下評語的衝動",
+        "R4:teacher:1-2": "導師把差點說出口的真人對照收住，只談虛構設定，克制當場指認的衝動；沒有真的揭露學生身分"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "6ded4a9290f02d89a05a3a2d85056451bd3bf971856dfbf12ea4b7efd4331fbc",
+      "checkedAt": "2026-12-04T16:19:43.445Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "be1baeb3ad5acfd49c2abf2e31d351890a4c00088daafdfce8eb33d9d3a9d06c",
+        "beforeSha256": "aa21f7f74e47e7b4d82390096eef7ebd7d0e5beedd10ecac08496d740c9f749c",
+        "beforeEvidenceSha256": "0f537ed831478a4f09bed0fa49d637539550ea356159ca90c54b20638f4204ae",
+        "afterSha256": "6ded4a9290f02d89a05a3a2d85056451bd3bf971856dfbf12ea4b7efd4331fbc",
+        "evidenceStateSha256": "a6bd0c0a5927b97fc7e16a5cf7d442a2f040f136a50cadbbb1e38f8d786045e6"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "6ded4a9290f02d89a05a3a2d85056451bd3bf971856dfbf12ea4b7efd4331fbc",
+    "seedAssignmentVersion": 1
+  }
+}

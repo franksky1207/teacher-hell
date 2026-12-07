@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0449",
+  "seedId": "S0633",
+  "codes": [
+    "3-4",
+    "4-4",
+    "9-3",
+    "11-4"
+  ],
+  "batch": "G0433-G0456",
+  "sourcePath": "content/events-v1/G/G0433-G0456/G0449.md",
+  "planningSourcePath": "content/events-v1/G/G0433-G0456/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d819a72da9b9c2911350284f7d4206812cc98f64929ead3e64cf5f83eb50bbe2",
+      "checkedAt": "2026-11-27T06:41:18.564Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "詢問姓名本人是否願意在明確範圍留下，不同意就不用。",
+            "action": "導師已詢問姓名本人是否願意在明確範圍留下，不同意就不用。",
+            "tradeoff": "保留選擇，也可能整件無法進班刊"
+          },
+          {
+            "id": 2,
+            "text": "請作者收回這件自有成品，班刊不用這個印面。",
+            "action": "導師已請作者收回這件自有成品，班刊不用這個印面。",
+            "tradeoff": "物品歸屬清楚，也少了一份現成設計"
+          },
+          {
+            "id": 3,
+            "text": "若作者願意，改設計無姓名的圖案，實作依安全規定安排。",
+            "action": "導師已若作者願意，改設計無姓名的圖案，實作依安全規定安排。",
+            "tradeoff": "保留手作，也要多花材料與時間"
+          },
+          {
+            "id": 4,
+            "text": "班刊改用經同意的手繪圖，不一定要做成印章。",
+            "action": "導師已班刊改用經同意的手繪圖，不一定要做成印章。",
+            "tradeoff": "少了拓印效果，也降低重作工具需求"
+          },
+          {
+            "id": 5,
+            "text": "讓班刊留白這一格，等作者決定是否另交新作。",
+            "action": "導師已讓班刊留白這一格，等作者決定是否另交新作。",
+            "tradeoff": "尊重不再提供，也接受版面不完整"
+          },
+          {
+            "id": 6,
+            "text": "先談清楚材料是否真願意捐，沒有同意就不把它列成公用用品。",
+            "action": "導師已先談清楚材料是否真願意捐，沒有同意就不把它列成公用用品。",
+            "tradeoff": "不以做成功為理由收走，也可能另找材料"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我想玩拓印，自己用安全的現成圖章試，不拿他的成品續印。",
+          "action": "導師已以私人預算購用安全、不含他人姓名的現成圖章於私人時間試印，不使用學生材料或要求代刻。",
+          "tradeoff": "花自己的小錢與空檔，也可能沒有手作那麼有趣"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1923945372
+        },
+        "selectedIds": [
+          6,
+          4,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 2,
+          "C": 6,
+          "D": "emotional"
+        },
+        "optionsDigest": "bedab4522825c6d33e8c4b008798efdf99560ffd27440901b25832c8d299d21e"
+      },
+      "consequenceDirections": {
+        "A": "作者能換一種方式提供作品，原章不必硬改。",
+        "B": "回收不代表可再公開使用姓名，作者可另做無姓名作品。",
+        "C": "提供資源與姓名使用被分開，作者能各自決定。",
+        "D": "教師的興趣不再要求學生供應作品，班刊仍另按原流程決定"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "67d9ea9cbd28d367bd0d4ad1191f4aeb3f961af0a863309b284833bf286b861b",
+      "checkedAt": "2026-11-30T11:43:12.658Z",
+      "resultCausality": {
+        "R1": "班刊已改用經確認同意的手繪圖，含同學姓名的印面不再公開使用；學生仍參與設計工作。",
+        "R2": "含姓名的私人成品已交還作者保管並退出班刊，其他合法圖材待另行準備。",
+        "R3": "已確認學生僅同意本次借用試印、未捐贈材料；含姓名印面停用並由本人保管，班刊資源尚待另行安排。",
+        "R4": "導師已自行試印安全的無姓名圖章；學生於後續班刊討論中改成不指向個人的圖樣，原私人成品未再使用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:3-4": "學生從文字拓印改成不指向他人的手繪圖，調整設計方式",
+        "R1:student_a:9-3": "學生實際交出可用的班刊手繪設計，持續參與班務",
+        "R1:teacher:3-4": "導師改用取得同意的手繪作品完成班刊版面",
+        "R2:student_a:11-4": "學生收回自有刻章且不再提供作班刊公用印面，當次資源提供減少",
+        "R2:student_a:3-4": "學生理解同學姓名的使用限制，主動提出改成無姓名圖樣",
+        "R2:teacher:3-4": "導師依作者所有權與同意條件改變班刊素材安排",
+        "R3:student_a:11-4": "學生澄清原材料不供班刊捐贈或長期共用，資源提供範圍縮小",
+        "R3:student_a:3-4": "學生分清本次借用與捐贈的差別，開始考慮校內空白圖材替代，調整製作方法的認知；尚未取材或完成新作",
+        "R3:teacher:3-4": "導師實際分開確認材料所有權、借用及姓名公開授權，據此調整班刊素材處理；未宣稱已執行採購",
+        "R4:student_a:3-4": "學生看見合法替代示例後，改用抽象設計取代帶姓名的刻印",
+        "R4:student_a:9-3": "學生自願將新設計交給班刊編輯核對，實際持續參與班務",
+        "R4:teacher:3-4": "導師透過私人合法試印找到可替代含姓名印面的製作方式"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B19 24篇96R獨立語意核讀及29R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "1ffa15188a38343cedeff62a5f118466b03c4ea2a40942582416f4a65624756f",
+      "checkedAt": "2026-12-04T23:05:14.952Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c7031f5a9618f2ed5f4de2f416c4b9ff806492cd82f16f50211214830fa16cd0",
+        "beforeSha256": "22e29045aff484d64c7e300a53101310d552cb0abd7045ad7f1890c469122bb9",
+        "beforeEvidenceSha256": "d4a2285c082ea79b812f6b1f84e2d7f5bfc80357e07deabff7374822099f6c91",
+        "afterSha256": "1ffa15188a38343cedeff62a5f118466b03c4ea2a40942582416f4a65624756f",
+        "evidenceStateSha256": "959fdbec07cb1fd398fbfc832c2131a632bfd68e382b365fc9704e67b3191275"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "1ffa15188a38343cedeff62a5f118466b03c4ea2a40942582416f4a65624756f",
+    "seedAssignmentVersion": 1
+  }
+}

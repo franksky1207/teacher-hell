@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0363",
+  "seedId": "S0521",
+  "codes": [
+    "3-1",
+    "4-2",
+    "9-4",
+    "12-2"
+  ],
+  "batch": "G0361-G0384",
+  "sourcePath": "content/events-v1/G/G0361-G0384/G0363.md",
+  "planningSourcePath": "content/events-v1/G/G0361-G0384/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "bedb597b47448feebe4c67dc5bad6f58e6170e2ba7c3d7276e39ce5c8ef5b203",
+      "checkedAt": "2026-11-27T06:02:48.982Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "停用這一扇窗作迎接點，改從正常門口進班",
+            "action": "導師已停用這一扇窗作迎接點，改從正常門口進班",
+            "tradeoff": "少了熟悉小儀式，也不能擠住門口"
+          },
+          {
+            "id": 2,
+            "text": "把等候位置移到已確認安全的區域，不再圍窗",
+            "action": "導師已把等候位置移到已確認安全的區域，不再圍窗",
+            "tradeoff": "需要重新說明動線，還得有人適當照看"
+          },
+          {
+            "id": 3,
+            "text": "請總務確認窗簾可用的操作方式，再談何時恢復",
+            "action": "導師已請總務確認窗簾可用的操作方式，再談何時恢復",
+            "tradeoff": "要等處理結果，不能先試拉看看"
+          },
+          {
+            "id": 4,
+            "text": "把教材放回核准的收納處，移動用途先交代",
+            "action": "導師已把教材放回核准的收納處，移動用途先交代",
+            "tradeoff": "你得多走幾趟，也可能少了順手方便"
+          },
+          {
+            "id": 5,
+            "text": "和班上改用不需搬物拉簾的短招呼",
+            "action": "導師已和班上改用不需搬物拉簾的短招呼",
+            "tradeoff": "熱鬧方式改變，也要尊重不想參加的人"
+          },
+          {
+            "id": 6,
+            "text": "請場地管理者一起確認教具暫放範圍，不只靠值勤者提醒",
+            "action": "導師已請場地管理者一起確認教具暫放範圍，不只靠值勤者提醒",
+            "tradeoff": "要協調，也不保證原想要的位置可用"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也嫌每天搬一大袋太累，刪掉自己非必要的大道具，只帶本節真會用的",
+          "action": "導師已精簡本人可決定的非必要教具，依課程需求另備可用材料，必要安全處理與正常教學不減省",
+          "tradeoff": "少了你喜歡的展示效果，得重新備課"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 512802287
+        },
+        "selectedIds": [
+          4,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 4,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "934af5c53b13ed6f95c569eb93053f8c0e2a9ae21976bc624192238dd7876854"
+      },
+      "consequenceDirections": {
+        "A": "學生仍可表達歡迎，卻不把教具與繩索當遊戲的一部分。",
+        "B": "同仁能預期窗旁情況，教師卻要真的守住放置安排。",
+        "C": "窗邊不再成你的臨時倉庫，同仁卻仍可指出剩餘動線問題，不必因你少帶就說安全了。",
+        "D": "責任與位置較清楚，但不能送出詢問就放回未准處。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a5d9003a375acb1cbb940ce53fd18f3f3baf444f566325330d03fc5a06095110",
+      "checkedAt": "2026-12-02T00:43:41.050Z",
+      "resultCausality": {
+        "R1": "已改用不碰窗簾的招呼，現場不再靠近繩索，教具暫放另須合法處理。",
+        "R2": "本人教材已回合法收納處，通道維持清楚，同仁協助核實視線；導師搬運耗時。",
+        "R3": "已精簡本人教具且保留必要標示；同仁指出仍需保留的安全資訊，教師重備課。",
+        "R4": "場地管理者已受理暫放需求但未准新位置；同仁具體提出時段及角落風險。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:9-4": "同仁在新招呼中辨識另一路徑的書包碰撞風險，安全注意提高",
+        "R1:staff_a:3-1": "同仁當面把不需值勤趕到窗邊的理由具體告知導師，溝通更清楚",
+        "R1:teacher:9-4": "導師實際比較兩種招呼對動線的影響，校園安全意識提高",
+        "R2:staff_a:9-4": "同仁實際核對新收納後的窗台及轉角視線，安全注意微增",
+        "R2:staff_a:3-1": "同仁向導師具體說明變更後可預期的通道需求，表達更明確",
+        "R2:teacher:9-4": "導師由搬回教材觀察到原位置的動線危害，安全認知增加",
+        "R3:staff_a:9-4": "同仁注意到減袋後仍有必要安全標示，安全判斷較細",
+        "R3:staff_a:3-1": "同仁主動指出不可隨精簡刪除的告示，溝通能力增加",
+        "R3:teacher:9-4": "導師重新評估教具大小及必要標示對動線的影響，安全注意上升",
+        "R4:staff_a:9-4": "同仁在場勘中辨識早上進出和其他時段不同的安全風險",
+        "R4:staff_a:3-1": "同仁把地點與時間具體告知管理者和導師，溝通表達提升",
+        "R4:teacher:9-4": "導師依新時段風險調整暫放判斷，安全意識提高"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "4408e45acd056c6b8873dc0563abfbeb1ee5e41f",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "913c000322e2b7f9d45e827a9a9f090f421766519428e84832438f89eaf1182f",
+            "checkedAt": "2026-11-30T08:50:55.990Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B16一次完整獨立語意驗收及15R定向複核（2026-11-30）"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R1"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "1ce2e308ebd0d10fcb1a2d7ae3f8163a9ab310c783053e4a5bad8a2f97fd719a",
+      "checkedAt": "2026-12-04T16:19:36.817Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "08bc95a05dd8138111cc58472b868ae40f326d5c375548e8c04822c655624176",
+        "beforeSha256": "2d8d843d9691db0fdf9f2fef07cd28e8f3e43e96bce88bd3b4a90ae4440809f7",
+        "beforeEvidenceSha256": "7b6e783cdc1919daa538ec9c9581a797a18db7282eeb7805a70c904177cbb399",
+        "afterSha256": "1ce2e308ebd0d10fcb1a2d7ae3f8163a9ab310c783053e4a5bad8a2f97fd719a",
+        "evidenceStateSha256": "8a467cc94db02d7d1eb1c4f3b40fcc4dff3fb9246be3425ebeb24f1725a60435"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "1ce2e308ebd0d10fcb1a2d7ae3f8163a9ab310c783053e4a5bad8a2f97fd719a",
+    "seedAssignmentVersion": 1
+  }
+}

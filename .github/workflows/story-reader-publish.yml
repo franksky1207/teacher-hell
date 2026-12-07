@@ -1,0 +1,23 @@
+name: Verify story reader candidate (no publication)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-reader:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify reader and exact story sources
+        run: |
+          node --test test/story-reader-export.test.js test/story-reader-ui.test.js test/p-stage-a-reader.test.js
+          STORY_SOURCE_BRANCH=main STORY_SOURCE_COMMIT="$GITHUB_SHA" node scripts/export-story-reader.mjs
+          node scripts/p-event-stage-a/v1-release.mjs "$RUNNER_TEMP/main-p-candidate"

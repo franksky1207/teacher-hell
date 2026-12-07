@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1360",
+  "seedId": "S1992",
+  "codes": [
+    "1-3",
+    "5-3",
+    "8-1",
+    "11-2"
+  ],
+  "batch": "G1345-G1368",
+  "sourcePath": "content/events-v1/G/G1345-G1368/G1360.md",
+  "planningSourcePath": "content/events-v1/G/G1345-G1368/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8c23d84e30ebea5eb05dc03a75b950fc8e7521130856e047ff00dc9d926e327f",
+      "checkedAt": "2026-11-28T00:48:25.674Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "明天不另請你代看，我自己接原班務。",
+            "action": "婉拒新增自願代看，按合法課務承擔自身工作，不取消必要支援。",
+            "tradeoff": "教師失去可用空檔，同事可能覺得被嫌。"
+          },
+          {
+            "id": 2,
+            "text": "你若願意，先談清楚安靜自習的具體做法再協作。",
+            "action": "額外與科任協調合法代看範圍與可行提醒方式，未同意不排入。",
+            "tradeoff": "需交辦時間，也可能被看作不信任。"
+          },
+          {
+            "id": 3,
+            "text": "我邀你先看我帶一小段，再決定還想不想幫。",
+            "action": "提出合法自願觀察班務邀約，不作考核或叫學生演乖。",
+            "tradeoff": "花共同時段且可能無空。"
+          },
+          {
+            "id": 4,
+            "text": "若要幫忙，改為你願意的成人文書工作，自習我自己看。",
+            "action": "在資格及校規允許下提出不同合法分工，待其自願同意，不移轉學生機密。",
+            "tradeoff": "導師仍進班，需另作交接。"
+          },
+          {
+            "id": 5,
+            "text": "我和學生談不同老師在時也要自主守約，不讓你獨扛。",
+            "action": "額外於合法班務自願討論共同自習約定，不把過錯全歸同事或強迫承認。",
+            "tradeoff": "占班務，學生可能認為規定反覆。"
+          },
+          {
+            "id": 6,
+            "text": "我向主管詢問正式代看支援，以後不只靠你私人空堂。",
+            "action": "提出成人支援制度詢問，未取得不宣稱有人接班。",
+            "tradeoff": "多協調且可能無資源。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我其實很想保留這個空檔；但這次我願和你一起在班上坐一段，不拿你的好意當免費休息。",
+          "action": "坦承需要喘息，額外提出合法時段共同代看交流，經其意願與課務允許才成立，必要看顧不空窗。",
+          "tradeoff": "少了獨自休息的便利，也可能讓同事覺得被監督。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 393814186
+        },
+        "selectedIds": [
+          2,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 2,
+          "D": 3
+        },
+        "optionsDigest": "31d15465c841a2905c712938c27ba497416f3744143a0f588c61da503edfde45"
+      },
+      "consequenceDirections": {
+        "A": "可發展尊重與專業肯定能否容納一起承受現場噪音管理。",
+        "B": "可發展敬重與好意未被再次接受的微妙失落。",
+        "C": "可發展專業肯定與實際管理差異。",
+        "D": "可承接以為輕鬆的工作被具體看見後的感受。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a4738517f5642a555ac091d8ad813d71c522c60089911e8acd9dc6903c84c659",
+      "checkedAt": "2026-12-02T14:59:08.716Z",
+      "resultCausality": {
+        "R1": "兩位教師於合法時段共同看顧自習前段，班級秩序維持穩定；科任同事對現場噪音管理之實務困難有更具體體會。",
+        "R2": "導師婉拒翌日代看提議並自行承擔原班務；同事未再主動提供空堂代看協助，互動略顯微妙。",
+        "R3": "導師與同事溝通安靜自習提醒方式，同事因不確定能否掌握界線而未當場應允翌日代看；班表尚未排入。",
+        "R4": "同事自願旁觀十分鐘班務後，具體了解秩序維持難度並同意翌日協助看顧，主動確認需留意的座位。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "導師體諒同事出於好意幫忙而非推責，願在合法時段共同坐鎮分擔現場壓力。",
+        "R1:teacher:11-2": "導師雖保留前段喘息困難的事實，仍撥出原本空檔進班共同看顧而減少時間餘裕。",
+        "R1:teacher_a:5-3": "同事親眼看見導師現場穩住班級秩序的節奏與功夫，對導師為人與行事更感敬重。",
+        "R1:teacher_a:8-1": "同事理解安靜自習並非坐著就好，對導師平日帶班的專業肯定度提升。",
+        "R1:teacher_a:11-2": "同事實質撥出自己的空堂前二十分鐘進班共同坐鎮，可用空堂時間餘裕減少。",
+        "R2:teacher:11-2": "導師婉拒翌日代看提議並收回自行進班責任，明日可用時間餘裕減少。",
+        "R2:teacher_a:1-3": "同事原本出於同理心相挺卻遭婉拒，主動替導師分憂的體諒熱度略降。",
+        "R2:teacher_a:5-3": "同事感覺好意被嫌幫倒忙而略顯尷尬失落，對導師的敬重互動產生微妙降溫。",
+        "R2:teacher_a:11-2": "同事明日不需再進班幫忙看自習，保留回自己原本的空堂時間餘裕。",
+        "R3:teacher:11-2": "導師花時間與同事溝通自習標準且明日仍無確定代看人選，時間餘裕受壓。",
+        "R3:teacher_a:8-1": "同事聽完具體自習規範與鄰班抗議細節後，更肯定導師日常秩序管理的專業難度。",
+        "R3:teacher_a:11-2": "同事因不確定能否掌握界線而未當場接下明日代看，暫時保留自身空堂餘裕。",
+        "R4:teacher:1-3": "導師體諒同事以為看自習很輕鬆的困惑，主動安排十分鐘旁觀讓對方親見實況。",
+        "R4:teacher:11-2": "導師額外撥出下午班務共同時段讓同事旁觀示範，自身時間餘裕略減。",
+        "R4:teacher_a:5-3": "同事見導師自然控場而不需演乖，對導師的帶班風範更為敬重。",
+        "R4:teacher_a:8-1": "同事親見幾個愛講話的苗頭被迅速收住，對導師專業帶班能力給予高度肯定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "b57-independent-reviewer"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "e9322d8f9a35e1b2a5f39c50b8f26cde530b4b22cb1b252465fb4ec3149afe99",
+      "checkedAt": "2026-12-04T16:20:12.548Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f1deae45731b49f94ef8f114a49098eebb25b441a3911feaa27be27134fa9c2d",
+        "beforeSha256": "bf68a02ed201b9541b7f49002889921ff0ce053f42ad584462bf985079efa649",
+        "beforeEvidenceSha256": "546095b88953b0eeed557258ef7a89763ec433e005838d4319adc12583d057f5",
+        "afterSha256": "e9322d8f9a35e1b2a5f39c50b8f26cde530b4b22cb1b252465fb4ec3149afe99",
+        "evidenceStateSha256": "decbfeb3f0d003f739587ee379aa8b0710e24637feaca88e11b71a4ba56a0406"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "e9322d8f9a35e1b2a5f39c50b8f26cde530b4b22cb1b252465fb4ec3149afe99",
+    "seedAssignmentVersion": 1
+  }
+}

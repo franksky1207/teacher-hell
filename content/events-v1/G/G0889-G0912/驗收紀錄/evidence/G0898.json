@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0898",
+  "seedId": "S1381",
+  "codes": [
+    "1-3",
+    "9-4",
+    "10-2",
+    "12-4"
+  ],
+  "batch": "G0889-G0912",
+  "sourcePath": "content/events-v1/G/G0889-G0912/G0898.md",
+  "planningSourcePath": "content/events-v1/G/G0889-G0912/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "99f81177ace34744e907f0085b131d9dd3ee3ddba3bfad1135633e8a86d6711b",
+      "checkedAt": "2026-11-27T15:12:48.830Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只把本人實際宣導與現場接續記清交原窗口。",
+            "action": "導師已提交本人可核實的有限工作資訊，不以紀錄代設施處理。",
+            "tradeoff": "看起來像文件多"
+          },
+          {
+            "id": 2,
+            "text": "在原班務短段只確認學生知道哪條現行安全路，不重演追跑。",
+            "action": "導師已安排有限現行安全資訊確認，不新增危險演練。",
+            "tradeoff": "用掉班務時間"
+          },
+          {
+            "id": 3,
+            "text": "請原設施權責提供真實維修狀態，由原窗口回。",
+            "action": "導師已提出有限正式維修狀態需求，未取得完工或通行核准。",
+            "tradeoff": "仍可能等不到日期"
+          },
+          {
+            "id": 4,
+            "text": "原可調課間安排改在既有安全活動區，不靠待修段。",
+            "action": "導師已在原權限安排有限安全活動位置，不解除隔離或代核路線。",
+            "tradeoff": "活動空間小"
+          },
+          {
+            "id": 5,
+            "text": "邀職員在原工作可行時段與我只核一項資訊斷點。",
+            "action": "導師已提出有限自願工作資訊核對邀請，未取得參與或專業結論。",
+            "tradeoff": "他可能覺得還要重說"
+          },
+          {
+            "id": 6,
+            "text": "本次不加全班長訓話，原必要個別提醒照實做。",
+            "action": "導師已停止本人非必要公開長訓話，維持必要具體安全回饋。",
+            "tradeoff": "有人覺得不夠嚴"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也怕一句有講過只是保我面子，這次自願在原安全課間站點多留一段觀察實際走法，回報我真的看見的，不讓學生演給我看。",
+          "action": "導師已在原合法工作及安全站點安排本人有限額外觀察，不試走危險區或宣稱已改善。",
+          "tradeoff": "自己的休息少，也可能看到原提醒沒效果"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3820649282
+        },
+        "selectedIds": [
+          4,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 1,
+          "D": 5
+        },
+        "optionsDigest": "4d328a2d3206c44737579540d4aa3cac1a3ad1d49c0d2e14f8f749bcf57bb0b9"
+      },
+      "consequenceDirections": {
+        "A": "可調非必要活動，不把學生正常如廁動線擅斷。",
+        "B": "教師增加本人有限在場觀察，不取代專業封鎖、必要照看或要求他人加班。",
+        "C": "可有真實資訊，不冒已無風險。",
+        "D": "可找工作接縫，不把邀請當共同巡檢已做。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "fd1a65de542f9e861cfca71ada302c75736bfa1e8a65649ef34a155bf906a1b1",
+      "checkedAt": "2026-12-01T22:17:10.285Z",
+      "resultCausality": {
+        "R1": "可調課間活動在原安全區輪流，正常如廁動線維持；職員補安全箭頭，隔離未解除。",
+        "R2": "導師完成一次有限安全站點觀察與回報，職員自行接續觀察；原隔離與成人照看維持。",
+        "R3": "原窗口收到分別署名的實見紀錄，職員維持原修繕接續，無解除隔離。",
+        "R4": "兩人只核公告視角斷點，職員向承辦核重印；原安全路線未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "實際按活動區大小改輪流並保留既有安全通行，警覺分流增加。",
+        "R1:staff_a:9-4": "見學生認不出轉角，立即補安全箭頭並指引。",
+        "R1:staff_a:10-2": "到場後停止原先逐項催問宣導進度，改對眼前轉向問題處理。",
+        "R2:teacher:9-4": "親見被作業遮擋視線的實際轉向問題，回報具體安全斷點。",
+        "R2:staff_a:1-3": "看到導師實際站過課間後，主動體諒其休息需求並自行承接下節。",
+        "R2:staff_a:9-4": "依可核的時點及轉角問題，親自安排一次成人後續觀察。",
+        "R3:teacher:9-4": "紀錄僅取本人能確認的安全接續，並修正晚到學生可能漏聽的提醒。",
+        "R3:staff_a:10-2": "讀過資料後追加追問下一次能確認繞道的時間，增加對導師的進度督促。",
+        "R3:staff_a:12-4": "就導師交件未涵蓋追跑及晚到情況要求具體說明。",
+        "R4:teacher:9-4": "辨明箭頭須配觀看方向，主動用正確視角向同事交接。",
+        "R4:staff_a:9-4": "從走路者拿托盤的實際視角發現漏點，轉原承辦確認標示。",
+        "R4:staff_a:12-4": "查明兩張公告對應不同視角後，親口撤回對導師貼錯方向的歸責。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex / B38+B39 Stage2 自然語言與因果專項複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "759cd96d9d65b4b9924da76cdc498a09ac14b7a0cd98fd5de0c657b6e39469bd",
+      "checkedAt": "2026-12-04T16:19:55.664Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4b7493567a32c69ef56d758e0f13e7237430cdec3671b0751c85f469f28edf9e",
+        "beforeSha256": "d0d14f1994524c13d3d4f786ebbc05cef063f4509867efe1ed732ad078c64d83",
+        "beforeEvidenceSha256": "45751540d84dcbc2db48cdea0a6c0e9a9d950e99a1512a991347f2d30a4531dc",
+        "afterSha256": "759cd96d9d65b4b9924da76cdc498a09ac14b7a0cd98fd5de0c657b6e39469bd",
+        "evidenceStateSha256": "47c169d38703f13a533eb1930796c0a6671484a713854b1fd8d4dd1dc25d764e"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "759cd96d9d65b4b9924da76cdc498a09ac14b7a0cd98fd5de0c657b6e39469bd",
+    "seedAssignmentVersion": 1
+  }
+}

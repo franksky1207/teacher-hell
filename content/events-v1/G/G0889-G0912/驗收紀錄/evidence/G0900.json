@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0900",
+  "seedId": "S1383",
+  "codes": [
+    "2-2",
+    "8-2",
+    "9-4",
+    "11-3"
+  ],
+  "batch": "G0889-G0912",
+  "sourcePath": "content/events-v1/G/G0889-G0912/G0900.md",
+  "planningSourcePath": "content/events-v1/G/G0889-G0912/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d5fd55210cb6cdb6a49c2238abcfe2636c5f42778fca4c6f6f6c2d6bdbdc07da",
+      "checkedAt": "2026-11-27T15:12:48.831Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請原負責成人在既有安全路線依次搬，不加學生協作。",
+            "action": "導師已依原合法安全安排提出有限逐件成人搬運接續，不讓學生搬重物。",
+            "tradeoff": "速度慢"
+          },
+          {
+            "id": 2,
+            "text": "把本人能確認的現行分流畫成簡圖，供原成人核。",
+            "action": "導師已製作有限現行路線示意供權責核對，未新增動線核准。",
+            "tradeoff": "要時間"
+          },
+          {
+            "id": 3,
+            "text": "申請延後非急桌椅調整，原必要通道先維持。",
+            "action": "導師已提出有限非急搬動展延需求，未獲准或撤必要安全處理。",
+            "tradeoff": "佈置晚完成"
+          },
+          {
+            "id": 4,
+            "text": "只搬原必要幾件，其餘在原核可位置不動。",
+            "action": "導師已在本人可調範圍限縮非必要新搬動，不更改安全核准。",
+            "tradeoff": "新座位樣子不完整"
+          },
+          {
+            "id": 5,
+            "text": "向總務查既有合適搬運人力，不讓他一人加班。",
+            "action": "導師已提出既有安全搬運人力需求，未取得人力或完成搬運。",
+            "tradeoff": "可能等不到"
+          },
+          {
+            "id": 6,
+            "text": "原工作之外不再爭論誰不嚴謹，先照已核安全方式接。",
+            "action": "導師已停止本人非必要專業互評爭辯，維持原安全搬動接續。",
+            "tradeoff": "關係仍僵"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想讓出力的人一直替我盯，自己在原安全站點接一段現場聯繫，讓他只做本人願做且適任的一項，不再兩頭跑。",
+          "action": "導師已在本人原職務範圍承接有限現場聯繫並提出需同事同意的分工調整，未取得答應或免必要安全。",
+          "tradeoff": "自己少處理其他事，還可能被提醒漏話"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1376520880
+        },
+        "selectedIds": [
+          2,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 1,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "7a171365b6e597ef890db12e6ec74dd2e8314152a5b0c3986613764e808ea94d"
+      },
+      "consequenceDirections": {
+        "A": "可找正式支援，查詢不等已到。",
+        "B": "可保原接續，不冒搬完結果。",
+        "C": "教師承接有限成人聯繫工作，不指派他人超能力搬運或假稱取代專業檢查。",
+        "D": "可有共用資訊，不以教師圖代專業判斷。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "8ff8d29e21d67d18df5b83d5aab8e0246fd2862b9f378f0b6f65d566402378fa",
+      "checkedAt": "2026-12-02T02:52:10.793Z",
+      "resultCausality": {
+        "R1": "總務適任人員持推車到場，待安全空檔搬第一張桌；職員不再兼搬，只短時看轉角。",
+        "R2": "依安全路線由成人逐件搬運，因通行暫停一次，部分桌椅待原排定時段。",
+        "R3": "職員自願專看轉角，導師接現場聯繫並增復誦，原成人搬運權責維持。",
+        "R4": "示意經原權責核對改正後供成人使用，未改核定安全分流；導師撤回兩張舊圖。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "按真實人力與走廊狀況等待適當空檔，沒有用迫近的時間逼搬。",
+        "R1:staff_a:11-3": "正式人力到場後實際卸下重物搬運，只留短時適任看守。",
+        "R1:staff_a:2-2": "看到推車與安全等待確實到位後，不再搶著扛桌以防來不及。",
+        "R2:teacher:9-4": "通道人員出現時主動令搬運停穩，按實況而非催速度處置。",
+        "R2:staff_a:8-2": "親見導師會暫停搬運保留安全通行，明言修正對其專業處理的預期。",
+        "R2:staff_a:11-3": "本人多留一輪在門邊看守，實際額外投入支援。",
+        "R3:teacher:9-4": "及時發現傳話可能顛倒，改成先確認再轉達以降低通行風險。",
+        "R3:staff_a:2-2": "實際聽到教師逐句回讀後，不再離開轉角反覆來門邊確認。",
+        "R3:staff_a:11-3": "自願由兼顧搬運和來回聯繫縮為在適任站點看守。",
+        "R4:teacher:9-4": "依實地門片遮蔽修正說明，使用前先交權責驗看。",
+        "R4:staff_a:9-4": "主動找管理人核對既有路線，察覺門片造成圖示誤讀。",
+        "R4:staff_a:8-2": "見導師實地核對並修正，接受查過的圖，停止準備獨立再畫。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9bd9bbc2bce54660bc248ebc0960349274233359b436e9d57b2081c5309066b6",
+      "checkedAt": "2026-12-04T16:19:55.701Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f99c0b1db9d763d03b5293bb00a8cec07b37e6383419f025b16ff943284ed533",
+        "beforeSha256": "98425b85edfd9a39399ce1d34f598a8d4465943fb92a58a87234c16323ec66bb",
+        "beforeEvidenceSha256": "d0f2adebe8fde674ab3467bbeb556570278c7d8f749c16220b9f10e34eb307ef",
+        "afterSha256": "9bd9bbc2bce54660bc248ebc0960349274233359b436e9d57b2081c5309066b6",
+        "evidenceStateSha256": "dde863cad6c0fbc739a1f975131adfa870e2bd8dc5e1b010f9aacd2cdf21e93d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9bd9bbc2bce54660bc248ebc0960349274233359b436e9d57b2081c5309066b6",
+    "seedAssignmentVersion": 1
+  }
+}

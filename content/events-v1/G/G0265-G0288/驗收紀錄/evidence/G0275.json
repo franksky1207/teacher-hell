@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0275",
+  "seedId": "S0396",
+  "codes": [
+    "3-4",
+    "6-1",
+    "8-4",
+    "10-1"
+  ],
+  "batch": "G0265-G0288",
+  "sourcePath": "content/events-v1/G/G0265-G0288/G0275.md",
+  "planningSourcePath": "content/events-v1/G/G0265-G0288/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8189424ac8ec17b2675a1bd55003e4828ecb2715ff0aa4ee720c9396f9777d4c",
+      "checkedAt": "2026-11-27T05:05:35.317Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只收不指人且內容正確的版本，整理成課內匿名教材",
+            "action": "導師已只收不指人且內容正確的版本，整理成課內匿名教材",
+            "tradeoff": "要逐則核對與取得使用同意，工作不少"
+          },
+          {
+            "id": 2,
+            "text": "讓學生自願票選可用句子，教師仍確認正確與不傷人",
+            "action": "導師已讓學生自願票選可用句子，教師仍確認正確與不傷人",
+            "tradeoff": "投票花時間，也不以多數票放行針對笑話"
+          },
+          {
+            "id": 3,
+            "text": "今天不印，只保留已確認合適的口頭練習",
+            "action": "導師已今天不印，只保留已確認合適的口頭練習",
+            "tradeoff": "成品感消失，也要避免口頭又變回綽號"
+          },
+          {
+            "id": 4,
+            "text": "把小冊改成每人自己的記憶卡，不強制全班用同一笑點",
+            "action": "導師已把小冊改成每人自己的記憶卡，不強制全班用同一笑點",
+            "tradeoff": "製作較分散，也失去共同作品的熱鬧"
+          },
+          {
+            "id": 5,
+            "text": "請發起者只交代自己同意分享的版本，不替其他作者答應",
+            "action": "導師已請發起者只交代自己同意分享的版本，不替其他作者答應",
+            "tradeoff": "要逐一詢問，可能少很多內容"
+          },
+          {
+            "id": 6,
+            "text": "先實際試記一小段，再決定是否印製",
+            "action": "導師已先實際試記一小段，再決定是否印製",
+            "tradeoff": "要多觀察一次，不能只因好笑就當有效"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你很想把自己最冷那句救回來，邀學生設一輪不計分的冷笑話挑戰，你也交一張原創卡",
+          "action": "導師已提出自願非評量原創記憶卡挑戰並提交本人版本，所有內容同樣接受正確性與不傷人確認，不賭獎金",
+          "tradeoff": "可能沒人笑，你得接受作品被淘汰"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4077715222
+        },
+        "selectedIds": [
+          5,
+          3,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "8bfa0120961ab90f73b57fdb44ea6df17bca4bfdcfb24542ae7b9628574b76d8"
+      },
+      "consequenceDirections": {
+        "A": "課內能試效果，學生卻可能遺憾整理半天沒有一本書。",
+        "B": "師生可比實際記憶效果，教師卻不能因為是自己的句子就強迫印進去。",
+        "C": "學生有參與，最後卻可能不喜歡教師刪掉人氣最高那句。",
+        "D": "領頭者不用包辦全班授權，但成果可能因不同意分享而縮小。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "abcba3569401e8777d4e1d6efc1ba75da1a1545f3b3973032d5b041eca9a4c58",
+      "checkedAt": "2026-11-30T03:34:55.514Z",
+      "resultCausality": {
+        "R1": "只保留合法口頭記憶練習，原小冊未印發或公開。",
+        "R2": "完成自願非評量記憶卡比較，原小冊仍未核定印發。",
+        "R3": "學生只在已排除傷人內容的合規候選中自願票選；私寫的影射句不計入，再核正選出內容。",
+        "R4": "發起者只彙整本人有權分享的合規內容，其他作者未被代授權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "導師主動說明可用記憶方式與限制",
+        "R1:student_a:8-4": "學生實際向同伴轉述已確認合適的記憶線索",
+        "R1:student_a:10-1": "學生支持導師暫不印發傷人版本的處理",
+        "R2:teacher:8-4": "導師以本人原創卡主動傳達可驗證學習線索",
+        "R2:student_a:8-4": "學生主動指出記憶卡錯誤之處並向同伴說明",
+        "R2:student_a:10-1": "學生支持以準確不傷人的標準淘汰笑話",
+        "R3:teacher:8-4": "導師主動傳達正確內容使用與公開界線",
+        "R3:student_a:8-4": "學生將合法可用記憶句整理給同伴",
+        "R3:student_a:10-1": "學生接受教師排除影射內容的決定",
+        "R4:teacher:8-4": "導師清楚主動說明教材傳播與授權規範",
+        "R4:student_a:8-4": "學生向相關作者確認分享意願並正確轉述",
+        "R4:student_a:10-1": "學生支持教師要求逐一取得分享同意"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "cb1c78b3dc7eff8f2f5a9f1a08ad6be123a1dfb43af436abd79253bbfb0afa4a",
+      "checkedAt": "2026-12-04T16:19:31.859Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "5ed05cd749d36ca974424b9fdd5ad5540c14c0a6e99fb11f9c0398a3b7f4af04",
+        "beforeSha256": "ea079a72e175c0c39f17f43473d8435618c4707d5311eadf4e38ac24df9ede48",
+        "beforeEvidenceSha256": "a6e8d9ad5c9774e8d785456569baad34f75d9d87f8dee6f43a88750e91cce7a5",
+        "afterSha256": "cb1c78b3dc7eff8f2f5a9f1a08ad6be123a1dfb43af436abd79253bbfb0afa4a",
+        "evidenceStateSha256": "b6c83ec1b0397a0d1736b139fa08905e1cc9460aa15bbf3087aeebb599091872"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "cb1c78b3dc7eff8f2f5a9f1a08ad6be123a1dfb43af436abd79253bbfb0afa4a",
+    "seedAssignmentVersion": 1
+  }
+}

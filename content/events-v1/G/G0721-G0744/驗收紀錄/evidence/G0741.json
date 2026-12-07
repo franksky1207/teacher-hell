@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0741",
+  "seedId": "S1152",
+  "codes": [
+    "2-3",
+    "3-3",
+    "4-3",
+    "10-3"
+  ],
+  "batch": "G0721-G0744",
+  "sourcePath": "content/events-v1/G/G0721-G0744/G0741.md",
+  "planningSourcePath": "content/events-v1/G/G0721-G0744/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "89ca1b4edeac1c0faff563401f7fcf7c655b2a303f3cfa6d0d78eb9e60c7da86",
+      "checkedAt": "2026-11-27T13:36:30.153Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "停在現在的杯型，後續只由他自選要不要修。",
+            "action": "導師已停止本人對原作的改作提議，不接觸他人坯體或保證成品性能。",
+            "tradeoff": "孔可能留著不好處理"
+          },
+          {
+            "id": 2,
+            "text": "問他要不要請現場師傅看可行修法，不替他說一定要救杯。",
+            "action": "導師已提出需本人同意的原課技術詢問，未取得師傅回應或代決作品用途。",
+            "tradeoff": "可能聽到不喜歡的建議"
+          },
+          {
+            "id": 3,
+            "text": "若他仍想試，提議由他自己改成香座，不替他動手。",
+            "action": "導師已提出可拒絕的改作建議，未取得本人同意、改坯或宣稱可燃香。",
+            "tradeoff": "可能失去原杯，也未必成功"
+          },
+          {
+            "id": 4,
+            "text": "問他願不願意只留下此刻的私人照片，今天不再修。",
+            "action": "導師已提出限本人私用的拍照及暫停建議，未拍攝、取得同意或延長保管。",
+            "tradeoff": "成品暫停，還要等保存條件"
+          },
+          {
+            "id": 5,
+            "text": "用我自己的餘土做一小塊試孔，不碰他的杯。",
+            "action": "導師已以自有安全餘土在課程允許範圍作有限試孔，不操作他人原作或保證修復。",
+            "tradeoff": "要用自己的材料"
+          },
+          {
+            "id": 6,
+            "text": "我先不再給意見，照原安排去做自己的修底。",
+            "action": "導師已停止本人非必要指導，回到自身原作的安全修整，不代對方停課。",
+            "tradeoff": "少了幫忙救回作品的滿足"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我就是想知道香座會不會更好，拿我自己已成形的杯坯改，改壞算我的，不再勸他犧牲那只歪杯。",
+          "action": "導師已在課程許可及安全條件下改動本人既有杯坯作造型試作，不碰他人作品或宣稱實用性能。",
+          "tradeoff": "自己的杯功能可能沒了，也可能更難看"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 88807387
+        },
+        "selectedIds": [
+          3,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 3,
+          "D": 2
+        },
+        "optionsDigest": "6721f288aa323a5d78509bd8d01319e48c035475ca5f4c60fb3ba68912480786"
+      },
+      "consequenceDirections": {
+        "A": "可尊重自主，不能保證原杯功能還能實現。",
+        "B": "教師把偏執落在自己的投入，不用成功逼同事照做。",
+        "C": "選擇仍是他的，實際用途須經課程安全確認。",
+        "D": "專業有入口，本人仍可選不繼續，邀問不等於修好。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "1bae8d2fcaf24c1fecd99e78c149f4ec92bfe9cfe323fbd41ab8f53bfc8194f4",
+      "checkedAt": "2026-12-02T02:24:10.155Z",
+      "resultCausality": {
+        "R1": "同事自主選擇保留杯型且停止本次追加修坯；尚未驗證實用性能。",
+        "R2": "導師在允許範圍改造本人杯坯並承擔造型結果；同事保留原杯，有限提供技術建議。",
+        "R3": "同事拒絕本次追加改孔，保留杯型，另記未來可自願試土的想法。",
+        "R4": "師傅只提供技術意見；兩位教師各記接縫檢查，原坯未再改作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-3": "同事親自決定保留作品為杯型並停止他人代改，作品自主需求得到表達。",
+        "R1:teacher_a:10-3": "同事由完全反對修改轉為願意日後只討論杯口一小處，協商彈性增加，但尚未約定。",
+        "R2:teacher:3-3": "教師親手安全試作自身坯體並檢查停刀位置，操作執行能力提高。",
+        "R2:teacher_a:4-3": "同事見導師不碰自己的坯體，進一步明確主張仍保留原杯型，作品自主提高。",
+        "R2:teacher_a:10-3": "同事願有限分享避免塌邊的實作建議，不必犧牲自己的作品，協商彈性增加。",
+        "R3:teacher_a:4-3": "同事自己決定不再改孔並保留杯口，對作品主導需求得到實際保障。",
+        "R3:teacher_a:10-3": "同事提出若日後願試可先用練習土的較小方案，協商彈性增加，尚未執行。",
+        "R4:teacher_a:4-3": "同事明確保留是否及何時修坯的最終選擇權，自主需求獲得保障。",
+        "R1:teacher:2-3": "導師停止追加改作討論、放下工具實際休息，當次疲勞略減，不把尊重他人自主當成本人需求增加。",
+        "R3:teacher:2-3": "導師又多花一輪討論替代造型及接受拒絕，實際感到耗神，疲勞略增，非他人自主需求。",
+        "R4:teacher:2-3": "導師另花時間抄記技術步驟後手痠，疲勞稍增；未實作檢查，不計操作執行能力增加。",
+        "R4:teacher_a:10-3": "同事願先聽技術檢查方法再決定修法，調整原先拒絕進一步處理的要求，但未改作，協商彈性小幅增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "587b7f449d3737075f5ade8d3a7e75d5e25e0d0b",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "b74aa4f443a8c176dbe71bab3c63d2fbedd5498366ee696cb925b8e9cbbdaa06",
+            "checkedAt": "2026-12-01T06:29:31.851Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B31 全24篇96R獨立語意驗收（2026-12-01）"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R2"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9adebcdcd5691f39e520dcb52b467d291b605ce5198aea86abac3e43294d507e",
+      "checkedAt": "2026-12-04T16:19:50.464Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f7982b39fc02211b8bb5cdfad411d4f498ab5665c702be00b436ce6022870830",
+        "beforeSha256": "6820e383a577dba239f1e0f67078c9dbae900de510a271de7eeb06dcb4c3f313",
+        "beforeEvidenceSha256": "77433ad30c9ce09f47eb4e4825c0ff539ff6b058291fa8c7f4372c724fd47abb",
+        "afterSha256": "9adebcdcd5691f39e520dcb52b467d291b605ce5198aea86abac3e43294d507e",
+        "evidenceStateSha256": "3b6d625ce70aeca201d93ccab901a6589b4c74f4ce492373feb905b5909e7685"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9adebcdcd5691f39e520dcb52b467d291b605ce5198aea86abac3e43294d507e",
+    "seedAssignmentVersion": 1
+  }
+}

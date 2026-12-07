@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1011",
+  "seedId": "S1560",
+  "codes": [
+    "1-3",
+    "2-2",
+    "5-1",
+    "6-1"
+  ],
+  "batch": "G1009-G1032",
+  "sourcePath": "content/events-v1/G/G1009-G1032/G1011.md",
+  "planningSourcePath": "content/events-v1/G/G1009-G1032/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d3f06cbc8adfdb70b1b75de614ad7ee9904d58081b64fe55834e372ae01f0922",
+      "checkedAt": "2026-11-27T16:30:48.622Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先問本人願不願意收這張卡，不讓大家站著等回答。",
+            "action": "提出私下自願收卡詢問，未代本人接受。",
+            "tradeoff": "可能被拒，發起者失落。"
+          },
+          {
+            "id": 2,
+            "text": "另邀發起者談一次，擔心朋友時自己能做到哪裡。",
+            "action": "提出關心界線的自願短談，不將危機照護交學生。",
+            "tradeoff": "花時間，他可能不服。"
+          },
+          {
+            "id": 3,
+            "text": "提議改成私下邀約一般活動，不把考試當主題。",
+            "action": "向朋友提出不涉成績的自願相處邀請建議，未取得本人同意。",
+            "tradeoff": "可能更自在，也可能不想參加。"
+          },
+          {
+            "id": 4,
+            "text": "這次先不追加任何集體關心。",
+            "action": "婉拒額外群體活動，保留本人需要的必要支持。",
+            "tradeoff": "給空間，朋友可能覺得無用。"
+          },
+          {
+            "id": 5,
+            "text": "班會改談如何問人需不需要幫忙，不點這件事。",
+            "action": "安排去識別的自願求助相處討論。",
+            "tradeoff": "佔班會，可能仍被猜。"
+          },
+          {
+            "id": 6,
+            "text": "邀朋友各自寫一句不要求回應的祝福，先留在自己手上。",
+            "action": "提出自願書寫但不逕送的情緒整理方式。",
+            "tradeoff": "未必有即時互動，也需時間。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被八個人的聲量嚇到，私下請發起者陪我坐一下，先讓我把心跳放慢。",
+          "action": "提出教師與學生自願安靜短坐邀請，不讓學生負責教師情緒或危機照護。",
+          "tradeoff": "坦露慌張，可能被笑膽小。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 191535840
+        },
+        "selectedIds": [
+          3,
+          6,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 6,
+          "D": 3
+        },
+        "optionsDigest": "854922af360cb614d5aff5a9429c440afea3263b443bffbf1001296c7fcf9b22"
+      },
+      "consequenceDirections": {
+        "A": "他可能理解成人支援或認為被指責，必要支持仍由適當成人承擔。",
+        "B": "學生可拒絕或終於感受場面壓力，教師仍自行負責情緒與工作。",
+        "C": "發起者可不寫或較能放下立即回應期待，不能日後擅自公開。",
+        "D": "死黨可拒絕，發起者須接受不能靠號召讓對方開心。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c3e867922daf30ebdc29e9f17b97817b72619f4963c290d90c0d65950801123b",
+      "checkedAt": "2026-12-02T05:38:46.393Z",
+      "resultCausality": {
+        "R1": "完成關心界線短談，危機照護維持由成人承擔；發起者收起加油紙但對受限仍有不服。",
+        "R2": "短暫安靜共坐後發起者體會場面壓迫感；教師自行承擔後續事務，未讓學生扛責。",
+        "R3": "改為自願書寫並暫留個人手中，未公開內容；部分同學放棄書寫，發起者仍感無力。",
+        "R4": "提出私下一般活動建議但遭死黨婉拒；發起者理解不能強迫陪同，失落感尚未消化。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          1,
+          -2
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          -2,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "知道已有成人接手陪著死黨，焦慮略減。",
+        "R1:student_a:5-1": "覺得導師不領情還把好意講成越界，對導師的信任略降。",
+        "R1:teacher:1-3": "先肯定學生在意朋友的出發點再談界線，展現理解與同理。",
+        "R1:teacher:2-2": "順利把危機照護與學生責任分開，對現場風險的焦慮降低。",
+        "R2:student_a:1-3": "透過教師坦露被聲量嚇到，開始同理當事人被圍住的壓力。",
+        "R2:student_a:2-2": "安靜坐下來後，急躁焦慮的情緒稍緩。",
+        "R2:student_a:5-1": "看見導師沒有高高在上指責而是坦誠對話，信任感上升。",
+        "R2:teacher:1-3": "願意在學生面前展現真實感受，拉近彼此理解。",
+        "R2:teacher:2-2": "靠這段短暫靜坐讓自己受到驚嚇的心跳與焦慮平復。",
+        "R3:student_a:2-2": "覺得加油卡片送不出去幫不上忙，擔心死黨的焦慮反而上升。",
+        "R3:student_a:6-1": "原本靠號召帶頭的集體行動被改為各自保留，在群體中的帶頭勢頭受挫。",
+        "R3:teacher:2-2": "遏止了可能造成二次壓力的集體公開送卡，對場面失控的擔憂下降。",
+        "R3:teacher:6-1": "主動引導全組改變互動方式並設下保密規則，發揮班級領導力。",
+        "R4:student_a:1-3": "經歷遭拒後開始體會對方可能真的需要空間而非熱鬧。",
+        "R4:student_a:6-1": "發現並非靠號召就能讓朋友開心出門，對人際號召的依賴下降。",
+        "R4:teacher:1-3": "體貼死黨不願被成績貼標籤的處境，引導轉向一般相處。",
+        "R4:teacher:6-1": "並未親自替學生召集活動，退居建議角色。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b43_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5e4325fde8531723d801cb829d16045fbf2c43605d1c5b2dfb6c2c3d7f8fb75c",
+      "checkedAt": "2026-12-04T22:54:37.900Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "9578f8b3af3edbd6e43dacecb5d6ac054fb51b268331da7b25d1996ce1f4917b",
+        "beforeSha256": "1304d992e76a719ca0aa0e2959de06daf2c8eb7b1854adfb9ac0071e75b32ada",
+        "beforeEvidenceSha256": "23a68edeb66f6f421d6779c13a2f75b646913dc88d4b3b812295801d3f015c12",
+        "afterSha256": "5e4325fde8531723d801cb829d16045fbf2c43605d1c5b2dfb6c2c3d7f8fb75c",
+        "evidenceStateSha256": "abc7463908752988c7ad883559581c5a2d35770127fa8cd24bcd9a656419a4bd"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5e4325fde8531723d801cb829d16045fbf2c43605d1c5b2dfb6c2c3d7f8fb75c",
+    "seedAssignmentVersion": 1
+  }
+}

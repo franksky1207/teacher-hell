@@ -1,0 +1,72 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-059",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "parents"
+  },
+  "title": "原來聯絡方式一直存錯名稱",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      2
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "parent": {
+      "label": "家長",
+      "ref": "person:p4-h2-parent-59",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-03"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "家長日上午，你在教室指給一位家長看校方說明上的班級聯絡方式。家長說應該早就存好了，打開手機找了一會兒，卻用「高二」兩個字怎麼搜都找不到。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "parent"
+      ],
+      "pose": {
+        "parent": "side"
+      }
+    },
+    {
+      "text": "等一下，有了。原來我那時候存的是「高一導師」。明明還是同一個聯絡方式，我每次都往高二找。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "neutral"
+      },
+      "speaker": "parent"
+    },
+    {
+      "text": "對照後發現聯絡方式沒變，只是名稱還停在孩子剛入學。家長把手機上的名稱改了一下，沒有另外再加一筆。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "side"
+      }
+    },
+    {
+      "text": "我這次不寫年級了。寫個班級聯絡就好，不然明年又要找一次。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "parent"
+    }
+  ]
+}

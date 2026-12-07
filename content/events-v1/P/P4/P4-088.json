@@ -1,0 +1,84 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-088",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "今天誰負責提醒休息",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "window": {
+      "ref": "student-020",
+      "label": "靠窗的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-020",
+        "wear": "uniform-summer"
+      }
+    },
+    "near": {
+      "ref": "student-016",
+      "label": "隔壁的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-016",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "到了原定的自習休息時間，你在教室後排看到兩個學生。靠窗的那個還低頭寫講義，隔壁的同學托著下巴看他。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "window",
+        "near"
+      ],
+      "expression": {
+        "window": "calm",
+        "near": "calm"
+      }
+    },
+    {
+      "text": "你是不是又沒發現可以休息了？我剛剛也在想，把這題寫完再停，結果手自己跑去寫下一題。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "near"
+    },
+    {
+      "text": "欸，那我們誰先發現就叫一下啊。像現在，你有看到我還在寫，你就叫我。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "window"
+    },
+    {
+      "text": "我現在不就是在叫你嗎？",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "near"
+    },
+    {
+      "text": "靠窗的學生這才發現自己手裡還捏著筆，笑著把它放下。兩個人聊了會兒別的，等自習接著進行，就各自讀自己的。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "window": "happy"
+      }
+    }
+  ]
+}

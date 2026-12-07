@@ -1,0 +1,63 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-114",
+  "category": "P1",
+  "classification": {
+    "groupId": "g3",
+    "topicId": "09"
+  },
+  "title": "先把最深那一塊擦掉",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "咖啡店的桌上擱著兩套畫具。同桌畫街景的男子往你這邊看了看，拿筆尾先指你紙上那塊黑，又指了指窗沿留白的地方。",
+      "background": "outside-cafe",
+      "enter": [
+        "artist"
+      ],
+      "pose": {
+        "artist": "gesture"
+      }
+    },
+    {
+      "text": "我第一眼是看到下面這塊黑的耶。窗沿那邊，要靠近一點才看得到。",
+      "speaker": "artist",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "我本來是想讓人先看窗沿。那我擦淡一點好了，也不用全擦掉。",
+      "speaker": "teacher",
+      "presentation": "dialogue",
+      "pose": {
+        "artist": "neutral"
+      }
+    },
+    {
+      "text": "你拿橡皮在黑的地方擦了兩下，留著底下淡淡的灰。男子看了一眼，把筆收進袋裡，提著袋子朝店門走，經過門口就看不見了。",
+      "pose": {
+        "artist": "side"
+      }
+    },
+    {
+      "text": "你掃掉橡皮屑，在亮邊下面補了一小截斜線。收進包包前，你把畫拿遠一點看。這次先看到的，總算是窗沿那一小截白。",
+      "exit": [
+        "artist"
+      ]
+    }
+  ],
+  "participants": {
+    "artist": {
+      "ref": "temporary:p1-114-artist",
+      "label": "同桌畫友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-03"
+      }
+    }
+  }
+}

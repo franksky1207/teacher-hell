@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0959",
+  "seedId": "S1478",
+  "codes": [
+    "1-1",
+    "2-3",
+    "5-3",
+    "10-3"
+  ],
+  "batch": "G0937-G0960",
+  "sourcePath": "content/events-v1/G/G0937-G0960/G0959.md",
+  "planningSourcePath": "content/events-v1/G/G0937-G0960/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "061de78d133c8949b998fb026bdd43f37f252508b4b058fb0493d7491f0c6f93",
+      "checkedAt": "2026-11-27T15:37:19.087Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "採用已確認合規的併車接續，按真實延誤告知家長。",
+            "action": "導師已在原授權範圍配合已確認合規併車接續，不變更路線或忽略必要交接。",
+            "tradeoff": "到家較晚"
+          },
+          {
+            "id": 2,
+            "text": "詢問家長是否願且能按原合法方式接，未成仍守安全候車。",
+            "action": "導師已提出有限自願合法接送詢問，未取得同意或完成交付。",
+            "tradeoff": "可能接不到"
+          },
+          {
+            "id": 3,
+            "text": "向調度查原有下一班是否合規可接，不先帶孩子移點。",
+            "action": "導師已提出既有合法車次銜接查詢，未取得名額或變更交接。",
+            "tradeoff": "可能等更久"
+          },
+          {
+            "id": 4,
+            "text": "申請在原核可有成人照看的室內候車，不逼孩子站門口。",
+            "action": "導師已提出限原管理允許的有限候車位置調整，未取得場地或移動核准。",
+            "tradeoff": "要協調位置"
+          },
+          {
+            "id": 5,
+            "text": "將家長已確認的真實回覆交原窗口統一接續，不口頭替他們答應。",
+            "action": "導師已提供限必要知情的已確認接送回覆，不代家長決定或核定車次。",
+            "tradeoff": "自己多一段整理"
+          },
+          {
+            "id": 6,
+            "text": "在安全候車內提供原可用安靜自選活動，不新增必做功課。",
+            "action": "導師已提供原允許候車範圍的有限自願安靜活動，不放棄成人照看。",
+            "tradeoff": "不像立刻能走"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想讓他們看著大人互相抱歉，原工作許可下自己多留一段陪已由成人照看的候車，交接仍走原程序；我不把這三十分鐘當誰欠我。",
+          "action": "導師已提出本人原允許時段內的有限額外陪等意願，未取得核准、交通結果或移轉必要照看。",
+          "tradeoff": "自己少了可用下班時間，也可能孩子根本不想聊天"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4163988874
+        },
+        "selectedIds": [
+          1,
+          5,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 1,
+          "D": 3
+        },
+        "optionsDigest": "e16fc2f6c71fe5eb35e66a775643ab9466947ca185c88d1091f3cd1596579aa2"
+      },
+      "consequenceDirections": {
+        "A": "可有準確資訊，不將未知填同意。",
+        "B": "教師增加本人有限在場陪伴，不讓必要成人保障僅此分支存在、不越工時與場地規定。",
+        "C": "可保交通，不把通知當家長已接走。",
+        "D": "可查資源，不把詢問當有位。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "acc9477e075719fb7aa20f0e392fe58db1621d3457378d8aa31dbf9f770469d4",
+      "checkedAt": "2026-12-02T03:03:05.464Z",
+      "resultCausality": {
+        "R1": "核對個別回覆並依實況分流，未代答家長或變更車次。",
+        "R2": "經允許額外陪等並完成原交接，未取代值班照看。",
+        "R3": "完成合規併車並告知真實延誤，路線維持、交接照原方式。",
+        "R4": "查明下一班路線不適用，學生未移點，原合規安排接續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "查清個別實際回覆後交由承接者處理。",
+        "R1:staff_a:10-3": "依兩家不同答案保留兩種原合規方案。",
+        "R1:staff_a:1-1": "修改標記並接續實際交接。",
+        "R2:teacher:1-1": "依約在候車點完成陪等及原分工。",
+        "R2:staff_a:2-3": "值班同仁按既有分工巡看候車點，疲累的承辦有短時間坐下歇息。",
+        "R2:staff_a:5-3": "看見導師尊重學生及原交接，主動向值班者肯定其配合方式。",
+        "R3:teacher:1-1": "逐一交代真實延誤及不得代答的路線。",
+        "R3:staff_a:1-1": "在實際併車時逐筆核對及確認偏遠站。",
+        "R3:staff_a:2-3": "額外對照路線與交接增加疲勞，出現重複折錯。",
+        "R4:teacher:1-1": "確認路線限制後留原候車點並向必要家長說明。",
+        "R4:staff_a:10-3": "捨棄原擬移點，轉採能及原站的選擇。",
+        "R4:staff_a:1-1": "親自查原承接車回覆，沒有憑空位把人送走。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0ed4867b88b08141e314ea1843f03b2b0bb3edfdf34979a0218f7068ad193c2d",
+      "checkedAt": "2026-12-04T16:19:57.459Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "aa630a18e083828750651da5cc91913c887e8eeabc8442695f6b227ca7d36aa4",
+        "beforeSha256": "fb92902c47ec5577e9b2c0020dd937ed7adec257fd8ba69cdf72fe2e4a6a7af4",
+        "beforeEvidenceSha256": "741af31dc16026cf2c53545fca50401831926d7f9e89259d28177bb9a11ad306",
+        "afterSha256": "0ed4867b88b08141e314ea1843f03b2b0bb3edfdf34979a0218f7068ad193c2d",
+        "evidenceStateSha256": "5325a64fe9d66dacc3b11eead0c8a417bb3999c657160047825ccad0a92204d4"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0ed4867b88b08141e314ea1843f03b2b0bb3edfdf34979a0218f7068ad193c2d",
+    "seedAssignmentVersion": 1
+  }
+}

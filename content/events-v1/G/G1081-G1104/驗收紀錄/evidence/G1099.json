@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1099",
+  "seedId": "S1691",
+  "codes": [
+    "5-1",
+    "7-1",
+    "10-3",
+    "11-2"
+  ],
+  "batch": "G1081-G1104",
+  "sourcePath": "content/events-v1/G/G1081-G1104/G1099.md",
+  "planningSourcePath": "content/events-v1/G/G1081-G1104/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8300fa905b156827118e670824930ea72d0d596839957c86f8aa8f1fd78ea925",
+      "checkedAt": "2026-11-27T17:18:02.271Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "另邀孩子自願談這週最想保住哪段時間。",
+            "action": "提出學生一般時間感受交流，不將回答作請假條件。",
+            "tradeoff": "花課間，可能與家長不同。"
+          },
+          {
+            "id": 2,
+            "text": "協助家庭做不含他人資料的一週時間比較表。",
+            "action": "額外提供原創時間比較工具，不代定琴房或准假。",
+            "tradeoff": "占備課，家庭可能不用。"
+          },
+          {
+            "id": 3,
+            "text": "提供既有術科準備的校內諮詢入口。",
+            "action": "提供合法既有資源資訊，不代轉介、報名或保證名額。",
+            "tradeoff": "可能無合適時段。"
+          },
+          {
+            "id": 4,
+            "text": "婉拒私人的琴房排程評估，讓家長自己決定是否申請。",
+            "action": "拒絕非必要私人課程規畫，必要送辦照常。",
+            "tradeoff": "家長可能覺得不夠支持。"
+          },
+          {
+            "id": 5,
+            "text": "邀家長比較一個放學後替代時段，再自行取捨。",
+            "action": "提出查詢另一次私人時段的建議，未取得琴房或教師人力。",
+            "tradeoff": "可能要改原安排。"
+          },
+          {
+            "id": 6,
+            "text": "問科任是否願意另提供本週重點資訊供家庭參考。",
+            "action": "提出額外資訊協作邀請，不代其同意、加課或免作業。",
+            "tradeoff": "多一次聯絡，對方可無空。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他把信任說得太滿，我反而怕答應過頭，想坦白我不懂這次檢定，另找正式簡章一起看，不替孩子喊衝刺。",
+          "action": "額外查閱可核實檢定公開資訊並提出有限交流，不承諾錄取、准假或效益。",
+          "tradeoff": "花私人時間，可能看不出排程結論。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2251554332
+        },
+        "selectedIds": [
+          2,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 3,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "d666cc55cd4d319b66e0b979a8dd05c173249cd36065ec85d12f92a2a38ee99a"
+      },
+      "consequenceDirections": {
+        "A": "若無時段不代表正課自動可借，仍依核定。",
+        "B": "家庭可不用，提供資訊不等已有專業建議。",
+        "C": "表可顯出負擔也可能資訊不足，不宣稱最佳排程。",
+        "D": "家長可失望，教師須承認資訊限制，不能以查閱當專業認證。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "7f47f75e8e3bd31a5ca9af35339f85c2769f111ca8b282b727e955e718f081a9",
+      "checkedAt": "2026-12-02T09:27:37.105Z",
+      "resultCausality": {
+        "R1": "家長查得放學後琴房候補資訊但未取得師資或孩子同意；課中離校仍待正式申請及核准。",
+        "R2": "教師提供正式術科諮詢入口，家長尚未取得諮詢名額；課中離校依法送辦，未獲准前不得離校。",
+        "R3": "教師提供原創一週時間比較表，孩子表達保留社團的意願；家庭尚未決定新練習安排，正式請假仍須核可。",
+        "R4": "教師查閱合法公開簡章並與家庭有限交流，孩子提出先了解程度；未核准離校或取得琴房新安排。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          -1,
+          2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:10-3": "主動聯絡琴房並比較替代時段，持續協商。",
+        "R1:parent_a:11-2": "額外花時間查候補時段與師資，個人時間餘裕減少。",
+        "R1:parent_a:5-1": "願讓導師協助釐清孩子意願，仍保有對其專業判斷的信任。",
+        "R1:teacher:11-2": "額外協助家庭比較替代時段並詢問孩子意願，耗用本人空檔。",
+        "R2:parent_a:5-1": "導師未替課中離校背書，對原先期待的特別信任略受挫。",
+        "R2:parent_a:10-3": "實際查詢正式諮詢名額，持續處理家庭安排。",
+        "R2:parent_a:11-2": "查詢窗口並重新盤點琴房時間，耗去原有私人時間。",
+        "R2:teacher:11-2": "額外查詢校內諮詢入口並向家庭說明，減少本人工作餘裕。",
+        "R3:parent_a:10-3": "願意暫緩要求立刻挪正課，改回家庭行程取捨或向指導老師確認需求，協商彈性略升。",
+        "R3:parent_a:11-2": "重新盤點家庭接送與孩子行程，花費額外協調時間。",
+        "R3:teacher:11-2": "自製時程比較表並與家庭說明，耗用本人備課空檔。",
+        "R4:parent_a:5-1": "導師坦承不熟悉而願查正式資訊，家長對其誠實與審慎的信任增加。",
+        "R4:parent_a:10-3": "願意暫緩要求立刻挪正課，改回家庭行程取捨或向指導老師確認需求，協商彈性略升。",
+        "R4:parent_a:11-2": "共同查閱簡章並重新協商課表，耗去私人時間。",
+        "R4:teacher:11-2": "另外查詢公開檢定資料並陪家庭釐清需求，減少本人空檔。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B46獨立Reviewer；完整核讀24篇96R與24份Evidence，來源0e75df2c0aa00faa094f191da6c8053896957341；定向修正15faff5872195d6bc9879851edabe9d153b9a49b後複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "23a3ccb813b0e9d76cf34428ecc351bc0b77c1c410f004673e219931551132db",
+      "checkedAt": "2026-12-04T16:20:04.109Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "117120c80081e5c8c070d699b4e9e2967ff826e5bcece9d56226fb66f8df679d",
+        "beforeSha256": "d4724693b1c93cc707e76241daf1f27d8bc56d13212e22d83e7492ecd8c6a8ed",
+        "beforeEvidenceSha256": "ddd4e4b3c0c30f49523be52f57dd929dd7bf907fea1654ea182fdf4d03754853",
+        "afterSha256": "23a3ccb813b0e9d76cf34428ecc351bc0b77c1c410f004673e219931551132db",
+        "evidenceStateSha256": "15b500b72f5f05edc00c820af8e6a32a26670329d9824c8058cf2ebb857ad24c"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "23a3ccb813b0e9d76cf34428ecc351bc0b77c1c410f004673e219931551132db",
+    "seedAssignmentVersion": 1
+  }
+}

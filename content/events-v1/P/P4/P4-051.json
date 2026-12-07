@@ -1,0 +1,81 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-051",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "parents"
+  },
+  "title": "原來孩子在學校是這樣",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      1
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "parent": {
+      "label": "家長",
+      "ref": "person:p4-h1-parent-51",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "家長日上午，你在教室和一位家長談起孩子平常用東西的習慣。家長說，在家找筆得先翻桌子，還得看沙發旁邊，孩子用完放在哪裡全靠回想。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "parent"
+      ],
+      "pose": {
+        "parent": "neutral"
+      }
+    },
+    {
+      "text": "我都以為他在學校應該也一樣。桌上那些東西放久了，我有時候都分不出是他還在用，還是忘了拿走。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "gesture"
+      },
+      "speaker": "parent"
+    },
+    {
+      "text": "在班上不太一樣。他用完小組借的彩色筆，會把整盒收好才拿回去。少一支還會自己找一下。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "teacher",
+      "pose": {
+        "parent": "neutral"
+      }
+    },
+    {
+      "text": "家長停了一下，像是在想像那雙在家到處放筆的手，居然在教室裡會清點一整盒。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "neutral"
+      }
+    },
+    {
+      "text": "原來是會收喔。我一直以為，他只是走到哪裡就放到哪裡。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "parent"
+    }
+  ]
+}

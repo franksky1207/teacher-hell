@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0721",
+  "seedId": "S1116",
+  "codes": [
+    "1-4",
+    "2-3",
+    "7-4",
+    "8-4"
+  ],
+  "batch": "G0721-G0744",
+  "sourcePath": "content/events-v1/G/G0721-G0744/G0721.md",
+  "planningSourcePath": "content/events-v1/G/G0721-G0744/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "70b07e4410bd1da38aad538effcae35e4d2e95509734c5d024a0a4a15a74a53b",
+      "checkedAt": "2026-11-27T14:36:30.411Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請同事一起核對兩份只換數字的題目，確認難度一致，再給各自的班用。",
+            "action": "導師已向有權授課者提出雙變式核對需求，尚未核准或發放新題。",
+            "tradeoff": "需要再核對，不能立刻發"
+          },
+          {
+            "id": 2,
+            "text": "這題不用，改用我們原已有的另一題。",
+            "action": "導師已在本人授課範圍選用既有可用替代題，未擅改他班。",
+            "tradeoff": "少了一段原備課"
+          },
+          {
+            "id": 3,
+            "text": "讓本班先各寫一個解題起點，不公布完整答案。",
+            "action": "導師已提供本課有限個別起始練習，不以資訊先後評分。",
+            "tradeoff": "只能看有限理解"
+          },
+          {
+            "id": 4,
+            "text": "用已講過的答案反查條件，練習找哪一步依賴原數字。",
+            "action": "導師已在本人課內安排有限已知答案逆向檢視，明示非正式評量。",
+            "tradeoff": "不再有未知答案的挑戰"
+          },
+          {
+            "id": 5,
+            "text": "今天只討論方法，不收這份作分數。",
+            "action": "導師已取消本人可決定的本次非正式計分，保留正常教學與必要回饋。",
+            "tradeoff": "少了一筆可比較成績"
+          },
+          {
+            "id": 6,
+            "text": "讓學生自願挑一個還卡住的步驟，由負責這節課的老師回答。",
+            "action": "導師已提供限原課時間的自願提問方式，未替同事承諾延時。",
+            "tradeoff": "問題可能很分散"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "別再叫他解釋三遍了，我這班的講評自己接，讓他停下這段額外協作。",
+          "action": "導師已收回本人這段可取消的協作請求並接回自身有權講評，不擅代他科或他班正式課。",
+          "tradeoff": "自己多做，也少了他的即時專長"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4015858782
+        },
+        "selectedIds": [
+          2,
+          6,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 1,
+          "D": 6
+        },
+        "optionsDigest": "c63c63eb81a055d465613de61d838fba421d1d9638027a688712c373a8b49efa"
+      },
+      "consequenceDirections": {
+        "A": "可接續教學，不能把換題當學生已懂原概念。",
+        "B": "同事可能鬆口氣，也可能覺得被趕；正式課務與更正仍照原程序。",
+        "C": "能避免先聽者占便宜，確認前不能當兩份已等值。",
+        "D": "專長仍能發揮，不把同事留到所有額外問題問完。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第七輪候選ID、文字與原行動恢復同步定向語意複核（非獨立審查）"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3699c2d6a5370ababefa3df979f83aa99390cf8a2cbb24f9f507ac38ae140bf7",
+      "checkedAt": "2026-12-04T23:42:22.652Z",
+      "resultCausality": {
+        "R1": "本班改用已核准替代題；同事停止本次額外雙題比較，原課務與誤講更正未免除。",
+        "R2": "教師接回本班講評；同事退出可取消的額外協作，未承諾新的批閱或代課。",
+        "R3": "兩份變式仍未確認等值或發放；同事自願圈出一處疑點，正式核定待後續。",
+        "R4": "本課完成有限自願提問；同事僅回答原時段內的一項問題，餘項由導師接續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "導師選用合法替代題且不以原錯題懲罰學生，公平原則得到落實。",
+        "R1:teacher:8-4": "導師明確告知本班替代題的使用範圍，不把兩份新題誤稱等值，資訊傳達更完整。",
+        "R1:teacher_a:2-3": "任課教師不必繼續核對本節之外的題目，當次疲憊略緩。",
+        "R1:teacher_a:1-4": "同事主動提醒學生完成新題不能直接抵免舊概念理解，公平原則更明確。",
+        "R2:teacher:1-4": "導師收回自己本班講評，不把同事疲倦時的合作意願算成義務，原則性提高。",
+        "R2:teacher:8-4": "導師清楚告知班上後續講評改由本人接續，傳達更加完整。",
+        "R2:teacher_a:2-3": "同事不用再講第三遍，當次疲憊略減。",
+        "R3:teacher:1-4": "導師暫不發放尚未確認等值的變式題，維持公平原則。",
+        "R3:teacher:8-4": "導師向本班交代仍須正式核對的部分，資訊傳達增加。",
+        "R3:teacher_a:8-4": "同事實際發現兩份變式中的一處條件差異並主動告知，傳達意願提升。",
+        "R3:teacher_a:2-3": "同事在原已有疲勞之外又圈出一處錯誤，當次疲憊微增。",
+        "R4:teacher:1-4": "導師維持本課有限自願問答與不要求同事延時的原則。",
+        "R4:teacher:8-4": "導師將已回答與仍待回饋的問題清楚分開告知，資訊傳達更確實。",
+        "R4:teacher_a:8-4": "同事實際回答一個自願提出的困難點，訊息傳達增加。",
+        "R4:teacher_a:2-3": "同事只在原本時段有限回答，不需追加原本要延伸的講解，疲憊略減。",
+        "R2:teacher_a:8-4": "任課教師主動向導師提醒那道漏條件的題今天不能發，明確交代後續核對界線，訊息告知增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "587b7f449d3737075f5ade8d3a7e75d5e25e0d0b",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "6a1bd52ed1139537532ede0fbc58715b9e12335f8120d3d6ccd480259b23d68e",
+            "checkedAt": "2026-12-01T06:29:31.817Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B31 全24篇96R獨立語意驗收（2026-12-01）"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R3"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3699c2d6a5370ababefa3df979f83aa99390cf8a2cbb24f9f507ac38ae140bf7",
+      "checkedAt": "2026-12-04T23:42:22.654Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a585da05777e3856efbb45e10e001e77e46677402764757177466483a15f1b34",
+        "beforeSha256": "04a30a1006919fb729ccac56ddfddca2685d9c507f7096a1edda1b26f2e28890",
+        "beforeEvidenceSha256": "160b7fc2ff2126b73650ab8e1036c1ae3b76e3eb3a3dee6d0f20347604dfe710",
+        "afterSha256": "e1ca71d42c2474f575882b3159f516288dc0180fa96a3cf6358fae6a5fea9b71",
+        "evidenceStateSha256": "b4cb15ec5ba5e39e43e9b4b53974954803e8e1613612a2a057688d4c16b4573d"
+      },
+      "lastDialoguePolish": {
+        "plan": "e50197ef4bcfcc307f8dd5cd74c814b331de654b54fd116350c6501153e7e8c6",
+        "beforeSource": "e1ca71d42c2474f575882b3159f516288dc0180fa96a3cf6358fae6a5fea9b71",
+        "beforeEvidence": "27a918733075882ed13ed1a465c002122d5728ce6546c2b16d72820abb342904",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "原漏水未修，今晚不願再硬撐比數字；原班必要交接未免除。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3699c2d6a5370ababefa3df979f83aa99390cf8a2cbb24f9f507ac38ae140bf7",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0056",
+  "seedId": "S0094",
+  "codes": [
+    "1-3",
+    "6-3",
+    "9-4",
+    "11-1"
+  ],
+  "batch": "G0049-G0072",
+  "sourcePath": "content/events-v1/G/G0049-G0072/G0056.md",
+  "planningSourcePath": "content/events-v1/G/G0049-G0072/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G04",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "c15ac211c8a3c432541667f51d2a51fdf8e3142d7fc8ebbf0712d6b2f6add506",
+      "checkedAt": "2026-11-27T03:26:38.667Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請能接手的支援老師，個別陪目擊學生。",
+            "action": "導師已請合法支援成人個別陪伴目擊者。",
+            "tradeoff": "照顧直接但需交班。"
+          },
+          {
+            "id": 2,
+            "text": "你留下陪學生，協調別人接續原本工作。",
+            "action": "導師已由你陪目擊者，協調他人接續原工作。",
+            "tradeoff": "支持明確但影響排程。"
+          },
+          {
+            "id": 3,
+            "text": "只向班上說能公開的安全情況和求援方式。",
+            "action": "導師已向班上只說可公開的安全及求援資訊。",
+            "tradeoff": "降低猜測但內容有限。"
+          },
+          {
+            "id": 4,
+            "text": "請負責人員評估下一節課要不要調整。",
+            "action": "導師已請權責方評估接續課程是否調整。",
+            "tradeoff": "兼顧狀態但非你逕定。"
+          },
+          {
+            "id": 5,
+            "text": "和職員回想，學生嚇得不動時可以怎麼具體引導。",
+            "action": "導師已與職員回顧僵住時可用的具體引導語。",
+            "tradeoff": "改善應對但需時間。"
+          },
+          {
+            "id": 6,
+            "text": "讓目擊者知道可以自願找輔導老師，不強迫重講經過。",
+            "action": "導師已提供目擊者自願輔導入口，不強迫重述。",
+            "tradeoff": "有後續支持但未必使用。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "先讓職員坐下喝水，由你接下一通不涉及醫療判斷的聯繫。",
+          "action": "導師已先讓職員坐下喝水，自己接起下一通非醫療聯繫。",
+          "tradeoff": "分擔耗竭但你加工作。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 893221553
+        },
+        "selectedIds": [
+          4,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 4,
+          "D": 5
+        },
+        "optionsDigest": "fc5a19f836137cee0fa6335f82b887bdf8975b45225a765ef7e64fe09a32726d"
+      },
+      "consequenceDirections": {
+        "A": "職員可喘氣；專業照護仍由原窗口處理。",
+        "B": "學生不再獨自羞愧；需確認代接。",
+        "C": "班級可獲緩衝；進度有代價。",
+        "D": "下次可能更易讓路；不追責目擊者。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:26:38.667Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "fbc566435d2c501f4644bfaa11a65095680815678925047114475d52df511154",
+      "checkedAt": "2026-12-04T23:26:08.240Z",
+      "resultCausality": {
+        "R1": "導師承接非醫療聯繫，專業照護與值勤仍由權責人員接續；職員獲短暫休息並完成交班。",
+        "R2": "目擊學生獲導師陪伴，導師原工作由他人接續；未提供未確認醫療訊息，也未追究學生驚嚇反應。",
+        "R3": "權責人員評估並安排下一節課的緩衝活動，課程進度調整；職員依流程回報，無擅自停課。",
+        "R4": "職員與導師整理具體疏導語及支援時機並交接值勤資訊；不要求目擊學生重演，也不取代安全處置。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:11-1": "職員將原先仍想獨自承擔的後續值勤正式交接，當下工作負擔減少。",
+        "R4:staff_a:1-3": "職員回想學生嚇住時的反應，主動改用能協助受驚者理解的個別引導說法。",
+        "R2:staff_a:1-3": "看見目擊學生在導師陪伴下慢慢喝水回穩，從急著自責轉為理解學生驚嚇後的緩衝需求。",
+        "R3:staff_a:11-1": "看到權責人員安排下一節緩衝活動後鬆了口氣，不必在下一項勤務前額外掛心或催促學生回班，負荷略減。",
+        "R1:teacher:1-3": "導師察覺職員發抖，讓他坐下喝水休息並安撫其對學生反應的擔憂。",
+        "R1:teacher:11-1": "導師主動接起只需確認聯繫窗口的電話，暫代部分現場聯繫負荷。",
+        "R1:staff_a:1-3": "職員自省剛才是否太兇並掛念被嚇到的學生，展現對學生受驚感受的同理。",
+        "R2:teacher:1-3": "導師留下陪伴並安撫自責的目擊學生，不追究其驚嚇反應。",
+        "R2:teacher:6-3": "導師主動協調另一位人員接手自己原訂工作，並引導走廊催促者走代接窗口。",
+        "R2:staff_a:11-1": "導師接手安撫目擊學生並使其慢慢平復，減輕職員持續照看現場的壓力負荷。",
+        "R3:teacher:6-3": "導師主動向負責人員說明學生尚未平復的狀態，協調評估下一節課緩衝安排。",
+        "R3:teacher:9-4": "導師確認走廊安全處置並依正式程序回報，未擅自停課而交由權責人員評估。",
+        "R3:staff_a:9-4": "職員依安全處置流程補寫當時經過，落實校園安全事件回報責任。",
+        "R4:teacher:1-3": "導師不指責職員當時語氣太急，同理其緊張處境並陪伴練習改寫疏導語。",
+        "R4:teacher:9-4": "導師與職員共同整理具體疏導語與請支援時機，強化校園突發狀況安全應變意識。",
+        "R4:staff_a:9-4": "職員將疏導語與請支援時機寫在值勤便條並交接同事，提升未來校園安全處置準備。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fbc566435d2c501f4644bfaa11a65095680815678925047114475d52df511154",
+      "checkedAt": "2026-12-04T23:26:08.242Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "53bc0e060f256020a1bd9139633dd57d973a0f693a00601d9fd52d36cf304178",
+        "beforeSha256": "970c92eaf01304599a598e8d27b075a5c581abeba0365c0e7ebb4da8458ab378",
+        "beforeEvidenceSha256": "b167eeb387f3f55ad89a09d56c8f9f5f4858703d54deece8d75b1570695070ca",
+        "afterSha256": "095022d5ccc8862007bc9d1835b7e12534b4c367a8233c4ec33db75168f8f55e",
+        "evidenceStateSha256": "18da535ecaff190502c1d9788c57f833fad0b920939e55d15e07d7017708dffa"
+      },
+      "lastDialoguePolish": {
+        "plan": "ae1e7c991191d6315677016f39f131d33844a6d5dcac3ced43ca8a2d73b20760",
+        "beforeSource": "095022d5ccc8862007bc9d1835b7e12534b4c367a8233c4ec33db75168f8f55e",
+        "beforeEvidence": "7136e7a220e86e01ca4d799ba08d84c0d2a7c719267f80579f473bbbf4cc4f6a",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "把已存在的練習原話演成教師示範，不把練習誤當當時現場指令，也不增加責任判定。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fbc566435d2c501f4644bfaa11a65095680815678925047114475d52df511154",
+    "seedAssignmentVersion": 1
+  }
+}

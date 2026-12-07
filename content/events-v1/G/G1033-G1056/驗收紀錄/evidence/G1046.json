@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1046",
+  "seedId": "S1611",
+  "codes": [
+    "4-3",
+    "5-2",
+    "7-3",
+    "10-4"
+  ],
+  "batch": "G1033-G1056",
+  "sourcePath": "content/events-v1/G/G1033-G1056/G1046.md",
+  "planningSourcePath": "content/events-v1/G/G1033-G1056/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G02",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "638d7b6005c782577102be2194382b7d6023d71c9bbbeb1f643a3a3fc12dd6b6",
+      "checkedAt": "2026-11-27T16:42:35.267Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "在可調範圍讓每人選合適讀物，不按買雜誌的人分組。",
+            "action": "提供含既有免費資源的合適自選閱讀方案，依必要核准後實施。",
+            "tradeoff": "需準備多種材料。"
+          },
+          {
+            "id": 2,
+            "text": "原晨讀不換，另邀他課間自願薦書。",
+            "action": "提出課間口頭推薦邀請，不要求公開刊物內容。",
+            "tradeoff": "花課間，可能冷場。"
+          },
+          {
+            "id": 3,
+            "text": "向圖書館查詢可供全班合法借的同程度刊物。",
+            "action": "查詢合法替代館藏，不保證取得或含同一期。",
+            "tradeoff": "等待且可能無書。"
+          },
+          {
+            "id": 4,
+            "text": "問他願不願意先只用一本，保留其他私藏。",
+            "action": "提出有限實體出借方案，未取得同意或班級採用核准。",
+            "tradeoff": "流通慢，保管需協商。"
+          },
+          {
+            "id": 5,
+            "text": "讓他自行留課外看，本次不另採全組方案。",
+            "action": "婉拒額外集體調整，尊重私人合規閱讀與必要支持。",
+            "tradeoff": "少合作機會，他可能失落。"
+          },
+          {
+            "id": 6,
+            "text": "邀願意的同學只談閱讀主題偏好，不比誰讀得難。",
+            "action": "提出不涉及財力的自願題材討論，不重製刊文。",
+            "tradeoff": "佔班務，可能無共識。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我真想讀其中一本，私下問他能不能借我，期限他訂。",
+          "action": "向物主提出教師私人借閱請求，未取得同意或書籍，不取代學生既有合法順位。",
+          "tradeoff": "新增私人保管責任，可能被拒。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3317733556
+        },
+        "selectedIds": [
+          2,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 3,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "d49a5583bd270e44f90d5ecdf26349dcffb3d49a730c8bb349eab4f2955bcba9"
+      },
+      "consequenceDirections": {
+        "A": "他可能收回或另找同好，教師不能將未提供書籍判不合群。",
+        "B": "學生可能失望或找到新選擇，教師不以查詢宣稱資源差已補齊。",
+        "C": "他可拒絕，同學可不聽，不能把推薦當已免晨讀。",
+        "D": "他可拒借或感到有同好，教師須履行合意期限；不以借教師換晨讀特例。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "819fddfb423086577ef7abb6fcbaa4cb29f0e831883b9d6b7018f05ad629916c",
+      "checkedAt": "2026-12-02T06:56:48.867Z",
+      "resultCausality": {
+        "R1": "統一晨讀照常進行，未採全組自備外刊方案；學生收回私人雜誌並感到失落，與導師互動轉淡，未因不提供私物而被負面評斷。",
+        "R2": "已完成合法館藏查詢並發現複本不足且無最新一期，未以查詢宣稱資源差距已補齊；學生對無法當場成團感到失望，但記下替代舊刊書目準備課後自行借閱。",
+        "R3": "統一晨讀維持原案，學生自願於課間進行短暫口頭薦書但反應冷淡，未以此抵免晨讀要求；學生體驗到同學關注差異，未再要求全組換讀。",
+        "R4": "導師提出私人借閱請求並未當場取書，學生同意待週末讀完後於下週一借出並自訂兩週歸還期限；早自習仍照統一進度進行，未以私人借閱換取任何班級特例。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "頂住親近學生的請求與期待，導師自主守住班級公平與晨讀規範界線。",
+        "R1:student_a:4-3": "希望在早自習自主選擇高階讀物的要求被婉拒，自決空間受限。",
+        "R1:student_a:5-2": "原以為與導師交情好能商量通融，被拒後感到失落而略為疏遠。",
+        "R1:student_a:10-4": "主動提案協調分流未成，短期內較不願再找導師商量班級活動。",
+        "R2:teacher:4-3": "不順應私物分組也不敷衍了事，導師自主依公共資源途徑查證並誠實回覆限制。",
+        "R2:student_a:10-4": "看到導師真的去查館藏並給出具體限制，學生維持後續與導師溝通協調的意願。",
+        "R2:student_a:4-3": "雖無法在早讀換書，但從查詢結果自己挑出感興趣的舊刊書目，自主探索感略增。",
+        "R3:teacher:4-3": "在維持統一晨讀的同時，導師自主設計不涉及財力與私物義務的課間替代方案。",
+        "R3:student_a:10-4": "課間薦書遇冷後發現同學未必買單，對推動班級共讀協調的積極度略降。",
+        "R3:student_a:4-3": "自行決定試講與何時收尾，在自願範圍內行使選擇權。",
+        "R3:student_a:5-2": "課間冷場讓學生有些尷尬，覺得導師的提議沒能幫上忙而略顯疏遠。",
+        "R4:teacher:4-3": "因個人好奇而向學生開口私下借書，增加了對他人私物保管與履約的依賴與顧慮。",
+        "R4:student_a:5-2": "發現導師真的懂且欣賞自己的閱讀品味，學生對導師的親近感大幅提升。",
+        "R4:student_a:4-3": "由自己決定何時借出與兩週歸還期限，物主自主權獲得充分尊重。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b44_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b343b127553d664c131a682dbec0b365f37a6a2d2b95cf87e2825a360749faad",
+      "checkedAt": "2026-12-04T22:54:38.078Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "505572b77c01e96b5b55a46e53367dade1c52f8c9b80aa0753950fe4fa883813",
+        "beforeSha256": "899cac4e584c20e7a31c7dba19daf7d97e9c9a0a407398f76777f50814dcc033",
+        "beforeEvidenceSha256": "fc73ab666d37e5afe0ef2337b3fae2504795a72cbf69d9edd1bb2d584de5ad21",
+        "afterSha256": "b343b127553d664c131a682dbec0b365f37a6a2d2b95cf87e2825a360749faad",
+        "evidenceStateSha256": "50158713709bfa86658924afd3bf751a9a34dcbc3096f08b4c810c57ea3f6c97"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b343b127553d664c131a682dbec0b365f37a6a2d2b95cf87e2825a360749faad",
+    "seedAssignmentVersion": 1
+  }
+}

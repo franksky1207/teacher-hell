@@ -1,7 +1,7 @@
 /** Explicit suites + module selection; no arbitrary paths or silent empty passes. */
 import { spawnSync } from 'node:child_process';
 
-const legacy = ['assessment','changes','core','evolution','evolution-stress','integration','player','random','social','world'];
+const legacy = ['assessment','changes','core','evolution','integration','player','random','social','world'];
 export const suites = Object.freeze({
   academic: ['support-index','progression','aftercare','admissions','academic-roster','senior-academics','senior-calendar','academics','cohort','contracts','architecture','tooling'],
   unit: ['core','random'],
@@ -10,7 +10,7 @@ export const suites = Object.freeze({
   scenario: ['scenario'],
   tooling: ['architecture','tooling'],
   quick: ['support-index','progression','aftercare','admissions','academic-roster','senior-academics','senior-calendar','launch','three-year','cohort','completion','failure','annual','reviews','procedures','academics','autonomy','story','story-view','story-performance','story-controller','story-shell','story-test-runner','notebook-view','notebook-people','notebook-events','notebook-events-view','notebook-academics','notebook-academics-view','notebook-reviews','events','school','calendar','calendar-integration','storage','runtime','core','random','contracts','scenario','architecture','tooling'],
-  regression: ['support-index','progression','aftercare','admissions','academic-roster','senior-academics','senior-calendar','launch','three-year','cohort','completion','failure','annual','reviews','procedures','academics','autonomy','story','story-view','story-performance','story-controller','story-shell','story-test-runner','notebook-view','notebook-people','notebook-events','notebook-events-view','notebook-academics','notebook-academics-view','notebook-reviews','events','school','calendar','calendar-integration','storage',...legacy,'runtime','runtime-stress','contracts','scenario','architecture','tooling'],
+  regression: ['support-index','progression','aftercare','admissions','academic-roster','senior-academics','senior-calendar','launch','three-year','cohort','completion','failure','annual','reviews','procedures','academics','autonomy','story','story-view','story-performance','story-controller','story-shell','story-test-runner','notebook-view','notebook-people','notebook-events','notebook-events-view','notebook-academics','notebook-academics-view','notebook-reviews','events','school','calendar','calendar-integration','storage',...legacy,'runtime','contracts','scenario','architecture','tooling'],
 });
 export function testSelection(args) {
   const [selection = 'regression', ...rest] = args;
@@ -29,7 +29,7 @@ export function runTests(args) {
   const { selection, files, pattern, coverage } = testSelection(args);
   const flags = ['--test','--test-isolation=none','--test-reporter=tap', ...(coverage?['--experimental-test-coverage']:[]), ...(pattern?['--test-name-pattern',pattern]:[]), ...files];
   console.log(`Suite: ${selection}; selected files: ${files.join(', ')}`);
-  console.log('Not executed: full 30-year simulation; browsers/Safari; other unselected suites. Node reports passed/failed/skipped below.');
+  console.log('Not executed: career simulation and opt-in stress tests; browsers/Safari; other unselected suites. Node reports passed/failed/skipped below.');
   const result = spawnSync(process.execPath, flags, { encoding:'utf8', maxBuffer:32*1024*1024, cwd:new URL('../',import.meta.url) });
   if (result.error) throw result.error;
   process.stdout.write(result.stdout); process.stderr.write(result.stderr);

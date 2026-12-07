@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1028",
+  "seedId": "S1586",
+  "codes": [
+    "7-1",
+    "9-3",
+    "11-3",
+    "12-2"
+  ],
+  "batch": "G1009-G1032",
+  "sourcePath": "content/events-v1/G/G1009-G1032/G1028.md",
+  "planningSourcePath": "content/events-v1/G/G1009-G1032/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e3d6bedb5643f1051d4681a61523821306acab2e21a5588cee2c05f19b41e75c",
+      "checkedAt": "2026-11-27T16:30:48.650Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只在固定一段時間討論班務，其他課間不用守著我。",
+            "action": "提出有限班務交流時段，不要求學生待命。",
+            "tradeoff": "少即時協助，須守約。"
+          },
+          {
+            "id": 2,
+            "text": "邀他自己選一件有興趣的公開班務，不做私人跑腿。",
+            "action": "提出可拒絕的公開班務選擇，不新增超負荷職責。",
+            "tradeoff": "可能沒人願做其他工作。"
+          },
+          {
+            "id": 3,
+            "text": "這週不再接他的額外協助，讓他自己的下課自己用。",
+            "action": "婉拒本人非必要額外幫忙，不撤必要幹部權責。",
+            "tradeoff": "保住空間，學生可能失落。"
+          },
+          {
+            "id": 4,
+            "text": "問他願不願意談，他自己最想學的到底是什麼。",
+            "action": "提出自願興趣短談，不將服務當學習資格。",
+            "tradeoff": "佔時間，可能說不出。"
+          },
+          {
+            "id": 5,
+            "text": "提供校內現有自願服務資訊，不替他報名。",
+            "action": "提供合法自願服務入口，未安排任務或轉介。",
+            "tradeoff": "可能增加他想扛的工作。"
+          },
+          {
+            "id": 6,
+            "text": "徵得他願意後，和家長談談『分擔』不等於一直跟著。",
+            "action": "提出在合意與必要知情範圍內的家庭交流邀請，不責怪家長。",
+            "tradeoff": "增加聯絡，可能被誤解。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我就是想自己拿一張紙，笑著邀他跟我比誰能好好休息五分鐘。",
+          "action": "提出不作考核的自願休息小玩笑，教師實際留一段可用課間自行休息，不要求學生看守。",
+          "tradeoff": "可能顯得幼稚，少做一點工作。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3598964730
+        },
+        "selectedIds": [
+          4,
+          2,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 6,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "1a4528f1ee915b3f54441b1dfe6412e10f57a906bc0948e601808a5d43f4d9b7"
+      },
+      "consequenceDirections": {
+        "A": "學生可不選，教師仍自行負責必要分工，不能把選擇當全天授權。",
+        "B": "學生或家長可拒額外談話，教師仍維持隱私界線。",
+        "C": "學生可不接梗或終於離開，教師不能將休息比賽變新服從任務。",
+        "D": "學生可拒談或提出新目標，教師不保證能提供機會。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "9cfefdf406322770e1e8ec9d16956330458e4ac40a517aa0ed3f5e56114ddff2",
+      "checkedAt": "2026-12-04T23:42:22.632Z",
+      "resultCausality": {
+        "R1": "學生自選一項公開班務，停止私人跑腿；其他零碎雜事仍由導師自行處理。",
+        "R2": "徵得學生同意後與家長溝通，雙方就課間界線達成初步理解；家長仍擔心孩子積極性受挫。",
+        "R3": "教師實際取得五分鐘課間休息；學生未接玩笑並返回座位，未將休息變為新任務。",
+        "R4": "學生說出主持討論的真實興趣，教師釐清服務與學習資格無關；後續安排待另定。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          1,
+          -2,
+          0,
+          -1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "在公開班務表中自選點名夾整理工作，練習具體的幹部職責分工。",
+        "R1:student_a:11-3": "放下替老師跑腿與拿私物的習慣，減少非必要的即時勞力投入。",
+        "R1:student_a:12-2": "不再隨時守在走廊兩步外緊盯教師動作，僅偶爾抬頭確認後收回視線。",
+        "R1:teacher:9-3": "明確區分公開班務與私人跑腿，建立幹部職責邊界。",
+        "R2:student_a:7-1": "家長聽完教師說明後答應回家調整「主動分擔」的說法，減少家庭要求待命的壓力。",
+        "R2:student_a:12-2": "在家庭與學校共同釐清界線後，減少課間緊盯教師的行為。",
+        "R2:teacher:9-3": "透過親師生三方對焦，穩固課間班務分工與個人喘息界線。",
+        "R3:student_a:11-3": "未接教師休息玩笑，課間先返回座位而不再搶著幫忙。",
+        "R3:student_a:12-2": "整個課間未再站在兩步外盯著教師，暫時移開視線。",
+        "R3:teacher:9-3": "以輕鬆方式帶開過度的班務服務，但也少了一次正式重整幹部職責的機會。",
+        "R4:student_a:9-3": "說出自己想學習主持班會討論的目標，對幹部歷練有更具體的方向。",
+        "R4:student_a:12-2": "對話後眼神不再只盯著教師手上的紙箱，轉向自己的學習目標。",
+        "R4:teacher:9-3": "釐清服務並非換取學習資格的條件，將主持練習納入後續班務規劃。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9cfefdf406322770e1e8ec9d16956330458e4ac40a517aa0ed3f5e56114ddff2",
+      "checkedAt": "2026-12-04T23:42:22.633Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b955b6568db2050f694ce4983d94466fbd4923bef23935b240183183f6bb70de",
+        "beforeSha256": "573557289be81d3ca1e1659c49e5cf7f83f6a84ec57f523d2eda5e95d731b6ee",
+        "beforeEvidenceSha256": "e0e964c58168cd46ceffde28a247df7e0828c92ef27ec16a6340e53682ab32f6",
+        "afterSha256": "2478b0e6dbfe9b9f51f592b0b6219ca1a7d1b453fdf554bb6ddb48f7080aa510",
+        "evidenceStateSha256": "d24288cdedf60f694bbd24aaebedb51daa7f11cfeaecea186c9d883800ed6c26"
+      },
+      "lastDialoguePolish": {
+        "plan": "d340f774cf748e4c30b8e9770f3f1d1358cb02360a88ad91cfe0d792166f04f1",
+        "beforeSource": "2478b0e6dbfe9b9f51f592b0b6219ca1a7d1b453fdf554bb6ddb48f7080aa510",
+        "beforeEvidence": "579701efe06601cc372ea74d9c96af807093942afd39877a528d4932f6944985",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "保留學生卡很久、想練班會主持、怕做不好才搶拿物品，未新增獲准。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9cfefdf406322770e1e8ec9d16956330458e4ac40a517aa0ed3f5e56114ddff2",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0151",
+  "seedId": "S0240",
+  "codes": [
+    "1-3",
+    "7-3",
+    "10-2",
+    "12-3"
+  ],
+  "batch": "G0145-G0168",
+  "sourcePath": "content/events-v1/G/G0145-G0168/G0151.md",
+  "planningSourcePath": "content/events-v1/G/G0145-G0168/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5ea3bcdc8c9b2c7fd4ccd5002ee4f5d5f517eb31af0ca904ca639707956be933",
+      "checkedAt": "2026-11-27T04:09:32.288Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請孩子私下選出能接受的款式，再把符合補助條件的選擇交給家長",
+            "action": "導師已請孩子私下選出能接受的款式，再把符合補助條件的選擇交給家長",
+            "tradeoff": "需要另約短時間確認，不能保證每款都有補助"
+          },
+          {
+            "id": 2,
+            "text": "和家長先列出修鞋與平價換鞋的實際費用，由家長決定目前負擔得起哪一種",
+            "action": "導師已和家長先列出修鞋與平價換鞋的實際費用，由家長決定目前負擔得起哪一種",
+            "tradeoff": "可能只能先處理眼前破損，無法買到最想要的鞋"
+          },
+          {
+            "id": 3,
+            "text": "向承辦人確認案件進度，約定一次明確的回覆時間",
+            "action": "導師已向承辦人確認案件進度，約定一次明確的回覆時間",
+            "tradeoff": "你得追蹤回覆，但不能代替承辦人核准"
+          },
+          {
+            "id": 4,
+            "text": "徵得孩子同意後，和承辦人約好私下交付方式",
+            "action": "導師已徵得孩子同意後，和承辦人約好私下交付方式",
+            "tradeoff": "要多安排領取時間，不能直接送到班上省事"
+          },
+          {
+            "id": 5,
+            "text": "把可自行購買後申請的規則查清楚，讓家長判斷是否先墊款",
+            "action": "導師已把可自行購買後申請的規則查清楚，讓家長判斷是否先墊款",
+            "tradeoff": "家長必須先承擔支出，核銷仍有條件"
+          },
+          {
+            "id": 6,
+            "text": "詢問學校是否有尺寸合適且衛生安全的備用鞋，取得孩子同意再借用",
+            "action": "導師已詢問學校是否有尺寸合適且衛生安全的備用鞋，取得孩子同意再借用",
+            "tradeoff": "只是短期借用，尺寸與外觀未必理想"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你有點受不了一再被催，明說不替孩子挑鞋；改把已查明的規則一次寫清楚，之後非急件集中在約定時間回覆",
+          "action": "導師已拒絕代選鞋款，交付查明的書面說明並約定非急件回覆時間，急迫安全問題仍即時處理",
+          "tradeoff": "家長可能覺得你變得難找，你也得守住自己的回覆承諾"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3557673632
+        },
+        "selectedIds": [
+          6,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 4,
+          "D": 6
+        },
+        "optionsDigest": "6ab6f0002efbb1a85efc2708c7d0d8dd47f85cb66a5cfe35652ec3e9b91b8350"
+      },
+      "consequenceDirections": {
+        "A": "家長拿到可反覆核對的說明，臨時追問減少，卻可能轉向承辦單位抱怨聯繫不便。",
+        "B": "孩子能指出尺寸與外觀需求，家長仍須依核定範圍購買，急用的時間壓力沒有消失。",
+        "C": "鞋子不會在全班面前出現，孩子比較願意領取，承辦流程則多了一次協調。",
+        "D": "孩子能先安全上學，家長仍須完成正式換鞋安排，借還期限也要說清楚。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c0ff1e8bebe720a2d101765df77db2e6437342f876778d1617c2d47bbd9d5f7c",
+      "checkedAt": "2026-11-29T22:05:11.695Z",
+      "resultCausality": {
+        "R1": "導師拒絕代選鞋並交付正確規則；家長仍關心審核進度，補助與購鞋均未完成。",
+        "R2": "孩子私下提出可接受款式，家長接手核對尺寸與補助；尚未購買或核准。",
+        "R3": "已依孩子意願約定未來可能的私下交付方式；補助尚未核准，也未實際領鞋。",
+        "R4": "已詢問並試看備用鞋，是否正式借用仍待衛生與規範確認；家長暫停要求導師購鞋。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "導師顧及孩子不願被公開送鞋的感受而拒絕代選",
+        "R1:guardian_a:10-2": "家長明確表示仍要追問補助申請進度",
+        "R1:guardian_a:12-3": "家長關閉要求教師代選鞋的購物頁，減少介入購買決定",
+        "R2:teacher:1-3": "導師先聽孩子對外觀與被注目的顧慮",
+        "R2:guardian_a:12-3": "家長停止要求導師直接指定鞋款",
+        "R3:teacher:1-3": "導師尊重孩子避免公開領鞋的感受",
+        "R3:guardian_a:12-3": "家長撤回要求教師公開交付鞋子的介入",
+        "R3:guardian_a:10-2": "家長繼續詢問補助核定與領取聯繫進度",
+        "R4:guardian_a:12-3": "家長停止要求教師直接代購鞋款",
+        "R4:guardian_a:10-2": "家長仍保留對補助及借用程序的進度追問",
+        "R2:guardian_a:1-3": "家長聽孩子說明不想被同學問價錢，撤掉自己偏好的亮色鞋，實際顧及孩子感受；核對尺寸價格不是向導師催問進度。",
+        "R4:teacher:1-3": "導師讓孩子試過再決定、沒有替他接受不合腳的鞋，顧及本人感受；發現校內備用鞋不等於導師本人的生活資源增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a661c039b25962379f98846f0008b29286d25fcdb463dc4feff6d79734023988",
+      "checkedAt": "2026-12-04T16:19:28.108Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a8b70550ec4a838b72295c53ee6f7fa8880836ac68e6d24bfcb5ddd0fd23375b",
+        "beforeSha256": "9bf4752c8d450126d14009e14f1ec5de075097037aa4d05d38995df353a20c23",
+        "beforeEvidenceSha256": "114d4d8b0f8f3d36027b3dfa11c15461bb12fb08d272d5005f1a82cd32e00672",
+        "afterSha256": "a661c039b25962379f98846f0008b29286d25fcdb463dc4feff6d79734023988",
+        "evidenceStateSha256": "585f9eaf7c49175306083995c1a87a059a98ae9398bd8b796d6dfb9ae3a465c1"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a661c039b25962379f98846f0008b29286d25fcdb463dc4feff6d79734023988",
+    "seedAssignmentVersion": 1
+  }
+}

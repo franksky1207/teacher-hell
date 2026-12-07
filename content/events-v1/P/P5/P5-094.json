@@ -1,0 +1,114 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-094",
+  "classification": {
+    "groupId": "christmas",
+    "topicId": "2028:autumn:christmas:123"
+  },
+  "title": "老師，聖誕老人也需要放寒假！",
+  "trigger": {
+    "poolRef": "2028:autumn:christmas:123",
+    "slots": [
+      "private"
+    ],
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-012",
+      "label": "靠走道、主張聖誕老人很悠閒的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-012",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-028",
+      "label": "指著樹下禮物盒的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-028",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "聖誕晚會中間，我還在看台上那棵亮著燈的樹，靠走道的同學突然說：",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      },
+      "light": "night",
+      "background": "school-auditorium",
+      "variant": "christmas"
+    },
+    {
+      "text": "「聖誕老人的工作也太好了吧。一年只上一天班，其他天都可以休息欸。」\n\n",
+      "speaker": "a",
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "旁邊那位指了指台上樹下幾個裝飾用的盒子。",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「你看，光這幾盒就要包半天。全世界的禮物是要包到什麼時候？」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "「可以找助手啊。」靠走道的拿手指算了一下，「有人包，有人貼名字，至少要兩個。」\n\n",
+      "speaker": "a",
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「那送錯了誰去換？你是不是還少一個？」\n\n",
+      "speaker": "b",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "我問："
+    },
+    {
+      "text": "「你們是在幫他排工作進度喔？」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "指盒子的那位想了想，說：",
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「對啊，而且聖誕老人也需要放寒假。不然他二十五號才送完，二十六號就要回來處理送錯的那幾箱。」",
+      "speaker": "b",
+      "expression": {
+        "b": "happy"
+      }
+    }
+  ]
+}

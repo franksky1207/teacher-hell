@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0464",
+  "seedId": "S0663",
+  "codes": [
+    "5-3",
+    "7-4",
+    "11-4",
+    "12-3"
+  ],
+  "batch": "G0457-G0480",
+  "sourcePath": "content/events-v1/G/G0457-G0480/G0464.md",
+  "planningSourcePath": "content/events-v1/G/G0457-G0480/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "c20670d6d75b64269c6c2ebc5a3ac9b048e05435c1e5b21ee308cc6193eed56b",
+      "checkedAt": "2026-11-27T06:41:18.668Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "婉拒水壺，這個月不約運動。",
+            "action": "導師已婉拒水壺，這個月不約運動。",
+            "tradeoff": "休息安排清楚，也少了固定碰面的機會"
+          },
+          {
+            "id": 2,
+            "text": "只同意想走時再聯繫，不排每週固定任務。",
+            "action": "導師已只同意想走時再聯繫，不排每週固定任務。",
+            "tradeoff": "保留偶爾同行，也可能整月都沒成行"
+          },
+          {
+            "id": 3,
+            "text": "借下水壺但不承諾同行，先說好歸還時間。",
+            "action": "導師已借下水壺但不承諾同行，先說好歸還時間。",
+            "tradeoff": "物品與行程分開，也可能仍被誤會會一起跑"
+          },
+          {
+            "id": 4,
+            "text": "改約不涉及運動的短碰面，前提是雙方都有空。",
+            "action": "導師已改約不涉及運動的短碰面，前提是雙方都有空。",
+            "tradeoff": "友情可續，也多一項私人排程"
+          },
+          {
+            "id": 5,
+            "text": "請他照原跑團計畫，不為我的休跑更改路線。",
+            "action": "導師已請他照原跑團計畫，不為我的休跑更改路線。",
+            "tradeoff": "不讓一人影響全團，也少了被照顧的方便"
+          },
+          {
+            "id": 6,
+            "text": "先把自己的休跑訊息告知需要知道的跑團聯絡人，不請同事代為說服。",
+            "action": "導師已先把自己的休跑訊息告知需要知道的跑團聯絡人，不請同事代為說服。",
+            "tradeoff": "減少轉述，也得自己面對勸說"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我今天連散步都不想談，先回家睡，水壺也不拿。",
+          "action": "導師已在無後續必要職務、交通安全可行且無未完私人承諾下結束今日聚談返家休息，未承諾整月與人斷聯或由同事代辦。",
+          "tradeoff": "放棄這段聊天，也可能被覺得太直接"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2451212099
+        },
+        "selectedIds": [
+          2,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 4,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "08ab9bfc1f1557e39ec1a7c94f6d8cd987c4f2ac632b447d7abab2205819f411"
+      },
+      "consequenceDirections": {
+        "A": "同事可繼續夜跑，兩人要接受一段各自行動。",
+        "B": "對方可能更想跑步而婉拒，兩種選擇都可保留。",
+        "C": "教師得到當晚的安靜，之後仍要自己處理朋友的失落",
+        "D": "同事不能按固定空檔等人，導師須明說沒有預約。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a59a121e13573088b9f4bc7c67bad0c0b79ee62e1f185ec75ac98a911db165cd",
+      "checkedAt": "2026-12-01T23:25:14.196Z",
+      "resultCausality": {
+        "R1": "已婉拒水壺與整月運動邀約；導師當晚按私人作息休息，無新增每週安排。",
+        "R2": "雙方已按自願約定完成一次非運動短碰面，導師保留睡眠安排，無固定跑團義務。 補出短碰面時同事又想談未來跑步、導師再次限定今天聊天，同事收起路線而詢問近況的過程。",
+        "R3": "導師結束當日聚談並依私人時間休息；同事沒有取得後續運動承諾，隔天仍正常互動。",
+        "R4": "未成立固定運動約定或器材交付，導師維持私人休息日程；偶爾同行僅為未來可能。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:12-3": "同事停止試圖替導師決定固定散步日程",
+        "R1:teacher_a:5-3": "同事尊重導師明白說出休息需要的態度",
+        "R1:teacher:7-4": "導師實際按原定作息休息，未再插入固定運動活動",
+        "R2:teacher_a:12-3": "同事不再堅持導師固定加入散步或跑步",
+        "R2:teacher_a:5-3": "同事理解導師願維持友誼但不願運動的界線",
+        "R2:teacher:7-4": "導師按自己可接受的時段完成短碰面並準時維持原睡眠節奏",
+        "R3:teacher_a:12-3": "同事未再替導師排運動或要求補約",
+        "R3:teacher:7-4": "導師實際按自身原作息入睡，休息節奏恢復",
+        "R4:teacher_a:12-3": "同事停止對導師介入固定運動時間安排",
+        "R4:teacher_a:5-3": "同事接受不必排班也可維持友誼的往來",
+        "R4:teacher:7-4": "導師確實維持自己的休息行程，沒有每週外加運動任務",
+        "R3:teacher_a:11-4": "同事將未借出的備用水壺收回自用，本次原提出的資源供給撤回；不把友誼疏離誤記成行事尊重下降"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字定向整修：實讀目標R、必要開場固定選項、同篇R差異及Stage2相依因果；修後核讀目標文字、合法增減理由與四直接狀態；保留原核准歷史與單篇例外。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a19e40018ad1b62a1b6aacec89ec1d094c90d248b59c4ae8ba517b1edcc797f1",
+      "checkedAt": "2026-12-04T16:19:39.781Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "7018332f29c01b23c52491b6ef3c10071a72e546a38c9ad81633b589d531c227",
+        "beforeSha256": "d7be5be26953bb4133cd6e881f22716e7632c4518a0f5dc6aea9a46cd101d11b",
+        "beforeEvidenceSha256": "dd20c82e92596e627044fbf61a12319f08ba06ffc20b78605d1ec04ec8e45da2",
+        "afterSha256": "a19e40018ad1b62a1b6aacec89ec1d094c90d248b59c4ae8ba517b1edcc797f1",
+        "evidenceStateSha256": "dc6606288aae58f209cb5c213fa58c6296d7ad6e80917c46bfe77746d12faf46"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a19e40018ad1b62a1b6aacec89ec1d094c90d248b59c4ae8ba517b1edcc797f1",
+    "seedAssignmentVersion": 1
+  }
+}

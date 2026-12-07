@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0750",
+  "seedId": "S1164",
+  "codes": [
+    "2-4",
+    "3-4",
+    "5-1",
+    "7-4"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0750.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "2fbbd9620e26090b708ded4c278d4706e678758324ea8a657d3b4d4c30bc23b7",
+      "checkedAt": "2026-11-27T13:59:04.229Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "看完就當場還本人，只說一個自己看到的動作。",
+            "action": "導師已在原同意範圍看完並返還原冊，給有限私人回應，不展示。",
+            "tradeoff": "沒有更多共同讀者"
+          },
+          {
+            "id": 2,
+            "text": "問他是否願自選一位同學看，拒絕就不另找人。",
+            "action": "導師已提出限定單一自願讀者的詢問，未轉交或取得同意。",
+            "tradeoff": "也許被聽成教師暗示"
+          },
+          {
+            "id": 3,
+            "text": "只談逐格移動的技巧，不再追問畫裡的生活。",
+            "action": "導師已在本人意願範圍提供有限私人技法回饋，不蒐集家事或公開。",
+            "tradeoff": "少了被理解心情的感覺"
+          },
+          {
+            "id": 4,
+            "text": "問他能否自選一格只供我當次記住，不拍照也不留副本。",
+            "action": "導師已提出限當次私人觀看的自選靜格詢問，未拍攝、複製或取得新用途同意。",
+            "tradeoff": "動態效果失去"
+          },
+          {
+            "id": 5,
+            "text": "用我自己的不同圖樣說明逐格變化，原冊還他。",
+            "action": "導師已以自有不同圖例作有限個別說明並返還原冊，不複製原作。",
+            "tradeoff": "少了繼續看魚的樂趣"
+          },
+          {
+            "id": 6,
+            "text": "這次不再看，他依原自主決定收回，正常休息照常。",
+            "action": "導師已停止本人非必要延伸觀看並返還原冊，不影響學生既有權益。",
+            "tradeoff": "可能讓他失望"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我看得捨不得還，直接問能不能借到今天工作結束，我自己少休息看，不偷偷讓別人翻。",
+          "action": "導師已提出限當日明確返還及原私人用途的可拒絕借閱詢問，未取得借用同意或扣留原冊。",
+          "tradeoff": "想留的時間變長，也可能當面被拒"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3171722154
+        },
+        "selectedIds": [
+          2,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 2,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "ed2b60f7059d7936517db665bc031caf923c6610bf9450cbcd5f49444e7a8ab6"
+      },
+      "consequenceDirections": {
+        "A": "可以保能力，不要求解釋為何畫空缸。",
+        "B": "新讀者需雙方同意，不能以猜到內容當使用權。",
+        "C": "教師承認自己的喜愛，學生不需等老師下班或用借畫換好感。",
+        "D": "可以留未說完，不把停止解讀成不喜歡他。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f7217f02a5ce9a0a38682ce213277c13db7dcd6c684b8940e8b90f40e8eade10",
+      "checkedAt": "2026-12-04T23:42:22.475Z",
+      "resultCausality": {
+        "R1": "學生自主修正一格尾鰭的逐格畫法；原冊未展示或複製。 師生對兩格尾鰭位置而非只說技巧的過程，原冊的生活內容不被追問或公開。",
+        "R2": "學生保留未來分享可能，但當次沒有授權新讀者。",
+        "R3": "學生拒借並當場取回小冊；教師沒有扣留或轉借。",
+        "R4": "學生自行收回小冊，教師停止觀看，沒有探問住處或公開原作。 學生仍期待更多回應、教師也捨不得卻確實不再拉回冊子，呈現提早收回帶來的低落而非只講守約。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師親見學生修正後有趣的翻頁效果，愉悅增加。",
+        "R1:student_a:3-4": "學生把原學技法進一步應用於新畫面修正，能力遷移提高。",
+        "R1:student_a:5-1": "學生確認教師守住私下技法回饋、不探聽家事的約定，信任提高。",
+        "R2:teacher:2-4": "教師期待一起欣賞有趣畫作的機會落空，當下愉悅稍降。",
+        "R2:student_a:5-1": "學生看到教師接受拒絕、沒有私自轉交，信任提高。",
+        "R2:student_a:2-4": "學生仍想分享卻暫時不敢，當下原有歡樂略減。",
+        "R3:teacher:2-4": "教師看到學生自在談論作品且自己翻頁，當下愉悅增加。",
+        "R3:student_a:5-1": "學生見教師接受拒借仍保持原約定，信任提高。",
+        "R3:student_a:2-4": "學生自願再翻頁分享魚游的畫面，當次愉悅增加。",
+        "R4:teacher:2-4": "教師停止原本想繼續觀看的有趣畫面，當下愉悅稍降。",
+        "R4:student_a:5-1": "學生實際取回原冊，教師遵守約定，信任提高。",
+        "R4:student_a:2-4": "學生原希望教師多談幾格，提早結束而稍感失落。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f7217f02a5ce9a0a38682ce213277c13db7dcd6c684b8940e8b90f40e8eade10",
+      "checkedAt": "2026-12-04T23:42:22.477Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "124411d0e048adb18fa0e236aec862ad2d07b2de84f61d7aff6948dfdf6cdb20",
+        "beforeSha256": "3d05232e13697d4bfed85c822da22577f9150f77d2ae82b2ff96b2c8a47eaa4f",
+        "beforeEvidenceSha256": "4c03e1b88981f81e458a7fe19c735f8ed2ffd08789afac8ebd16b57c456b08ef",
+        "afterSha256": "921f66b8b118749c243c3c2f83d377d05d26caca19fb9a7a1caf84a1fd04e552",
+        "evidenceStateSha256": "94b7053c57ccdabb3d786752dc73a7c8bb91e6ad53b703542bdb63522e66144d"
+      },
+      "lastDialoguePolish": {
+        "plan": "589ddc4a1c8833848c19de349bf18a70da1fc82c9ecefb5d144e71fb98902b47",
+        "beforeSource": "921f66b8b118749c243c3c2f83d377d05d26caca19fb9a7a1caf84a1fd04e552",
+        "beforeEvidence": "559f763dc175c3a223d24c9f5bb185a717fddff60dcd29f1d7d9ba3263883b73",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "原先可拒絕且教師不代問確實是在回應學生，不增發話。"
+          },
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "借閱只到今天工作結束，是否同意由本人，教師未獲借閱前不先決定。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f7217f02a5ce9a0a38682ce213277c13db7dcd6c684b8940e8b90f40e8eade10",
+    "seedAssignmentVersion": 1
+  }
+}

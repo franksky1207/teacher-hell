@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0378",
+  "seedId": "S0539",
+  "codes": [
+    "6-4",
+    "9-4",
+    "10-3",
+    "11-4"
+  ],
+  "batch": "G0361-G0384",
+  "sourcePath": "content/events-v1/G/G0361-G0384/G0378.md",
+  "planningSourcePath": "content/events-v1/G/G0361-G0384/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "7e1dfc87a53eec7de9210715091cf481d20d5f5a8ce5a293a31ea3b04b63a264",
+      "checkedAt": "2026-11-27T06:02:48.995Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "維持已確認的局部隔離，照可用通路安排",
+            "action": "導師已維持已確認的局部隔離，照可用通路安排",
+            "tradeoff": "活動空間變小，仍須保持成人照看"
+          },
+          {
+            "id": 2,
+            "text": "暫停這輪非必要搬件，先讓正常通行恢復",
+            "action": "導師已暫停這輪非必要搬件，先讓正常通行恢復",
+            "tradeoff": "整理進度延後，也得另外安排"
+          },
+          {
+            "id": 3,
+            "text": "請場地管理者接手範圍與時段協調",
+            "action": "導師已請場地管理者接手範圍與時段協調",
+            "tradeoff": "需要完整交接，不等於你可不再顧本班"
+          },
+          {
+            "id": 4,
+            "text": "將物品移到核准暫放處，由適任成人處理",
+            "action": "導師已將物品移到核准暫放處，由適任成人處理",
+            "tradeoff": "要有人力與可用空間，不能轉堵別處"
+          },
+          {
+            "id": 5,
+            "text": "和同仁當面核對顧慮，不再把默默放錐當全部說明",
+            "action": "導師已和同仁當面核對顧慮，不再把默默放錐當全部說明",
+            "tradeoff": "要花他的正常工作空檔，也可能聽到更多不滿"
+          },
+          {
+            "id": 6,
+            "text": "改約人流少且正式允許的時段整理",
+            "action": "導師已改約人流少且正式允許的時段整理",
+            "tradeoff": "會影響你的工作排程，也不保證立刻排得上"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想再欠私人器材的人情，向總務申請學校標錐，按交接把他的還回去",
+          "action": "導師已向總務提出校有器材接替需求，確認同等安全措施與物主歸還方式後才交還私人標錐，不空置防護或強派人力",
+          "tradeoff": "未必有現貨，也不能未確認就撤掉必要隔離"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3456294150
+        },
+        "selectedIds": [
+          5,
+          4,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 3,
+          "D": 5
+        },
+        "optionsDigest": "ab7071c7940fe5d1400b9ae3a408772be9a678e175a7cf0359f5623a56d26eac"
+      },
+      "consequenceDirections": {
+        "A": "資源責任回到學校，同仁可收回自己的物件，但你得接受申請與交接的工作，不是說還就走。",
+        "B": "原通道能真正清楚，搬運卻可能比留原地費時。",
+        "C": "決定有正式承接，值勤者也不用只用私人標錐替大家撐場。",
+        "D": "界線有共同理解，但不能談完就省略現場必要管理。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5579ba559543f9c51da7e5d60f78bebe5795a65efffa3a6e6b86f5e089c77e28",
+      "checkedAt": "2026-11-30T08:50:56.018Z",
+      "resultCausality": {
+        "R1": "已申請校有標錐但尚無接替確認；私人器材依安全與約定繼續暫用。",
+        "R2": "重箱已由適任成人安全移往核准區，同仁補充新轉角風險，通路持續保護。",
+        "R3": "場地管理者已接手協調但未核新長期配置；同仁提出可有條件調整的值勤交接時段，接替未確認前維持原防護。",
+        "R4": "已核對同仁真實安全顧慮及私人器材歸還時間，仍需場地核實其他班通行。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:6-4": "值勤同仁主動說出私人器材的歸還界線，不再避談可能衝突",
+        "R1:staff_a:11-4": "同仁確認可用時限後不再默認無限供應私人標錐，資源提供意願收斂",
+        "R1:teacher:9-4": "導師辨識接替未到前撤錐會破壞安全防護，安全意識增加",
+        "R2:staff_a:6-4": "同仁願指出新風險而非怕與導師爭論，衝突迴避傾向下降",
+        "R2:staff_a:9-4": "同仁辨識推車在新轉角的掃幅，校園安全注意提高",
+        "R2:teacher:9-4": "導師將暫放安全與通行轉角一起核實，安全意識增強",
+        "R3:staff_a:6-4": "同仁主動表達借用時限與場地顧慮，不再以沉默避開意見衝突",
+        "R3:staff_a:10-3": "同仁當場願意將本人原要求全程值勤改為有合格接替的兩次交接，協商條件有實際鬆動；不冒稱管理者已核准或接替已發生",
+        "R3:teacher:9-4": "導師不再將私有標錐誤當永久保護，安全注意提高",
+        "R4:staff_a:6-4": "同仁把原本怕說的限制直接說給導師，衝突迴避傾向下降",
+        "R4:teacher:9-4": "導師確認成人顧慮及其他班通行仍需防護，安全意識增加",
+        "R4:staff_a:9-4": "同仁在當面核對時另提出其他班突然進入的通行風險，安全辨識比單純固定隔離範圍更細緻"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B16一次完整獨立語意驗收及15R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "370aa3a5ebda5079acb73e8df06224918fb36b75ba9d42ca8b961e12dd890171",
+      "checkedAt": "2026-12-04T16:19:37.052Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "7c3add723b34bfcc04194dc3b5cb3c9a3e4e9903abe66a75b60fab646a4bb95e",
+        "beforeSha256": "87c205585ae17222497152b9d49a6297460472730bf14ecfdacbeb8e8145bccf",
+        "beforeEvidenceSha256": "f73e7739ca1f6f1e0c89d91f1b8126f403b2d2f469fc5ae4faf2cdf4f8d58262",
+        "afterSha256": "370aa3a5ebda5079acb73e8df06224918fb36b75ba9d42ca8b961e12dd890171",
+        "evidenceStateSha256": "7cceba8b47ef2ed02dc6b1fe58dc314bc52d7f9b6cf6d9eb41e3955ead1e7a41"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "370aa3a5ebda5079acb73e8df06224918fb36b75ba9d42ca8b961e12dd890171",
+    "seedAssignmentVersion": 1
+  }
+}

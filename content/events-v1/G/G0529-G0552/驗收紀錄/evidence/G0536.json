@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0536",
+  "seedId": "S0785",
+  "codes": [
+    "2-3",
+    "7-2",
+    "8-2",
+    "11-2"
+  ],
+  "batch": "G0529-G0552",
+  "sourcePath": "content/events-v1/G/G0529-G0552/G0536.md",
+  "planningSourcePath": "content/events-v1/G/G0529-G0552/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6641d5cbe336254d37b533c0fb332b7e8512979c1075c6d36618e12221b5427e",
+      "checkedAt": "2026-11-27T07:50:12.951Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只示範如何從這一題找第一個不確定步驟。",
+            "action": "導師已在自身可回應範圍示範單題查錯，不承諾全本代解。",
+            "tradeoff": "不能一次解完全本"
+          },
+          {
+            "id": 2,
+            "text": "約孩子在正常課內自己說一題，不讓家長繼續代報。",
+            "action": "導師已向學生發出課內回饋安排，未將家長表述直接當學生已懂或不懂。",
+            "tradeoff": "家長暫時聽不到完整答案"
+          },
+          {
+            "id": 3,
+            "text": "提供短小的查錯提問卡，家長可用也可不用。",
+            "action": "導師已提供可使用的通用查錯提問，明示非必填或家長責任。",
+            "tradeoff": "材料未必完全合適"
+          },
+          {
+            "id": 4,
+            "text": "把我負責的練習回饋縮成幾個真正卡住處，不再整頁同樣評語。",
+            "action": "導師已重整自身批閱範圍之具體回饋，不刪原必要評量。",
+            "tradeoff": "教師要重看原稿"
+          },
+          {
+            "id": 5,
+            "text": "若屬他科，向原任課者提出一次有限說明需求。",
+            "action": "導師已按必要範圍聯繫授課者，尚未取得額外會談或延期同意。",
+            "tradeoff": "需等工作回覆"
+          },
+          {
+            "id": 6,
+            "text": "讓家長先按時上工，非急內容另約，不當場拖長電話。",
+            "action": "導師已結束當次非急延伸並提出正常工作回覆邀約，未延誤急迫事項。",
+            "tradeoff": "要另排時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我有點不服那句改整本沒用，請同事空檔看我怎麼給回饋，不先替自己辯。",
+          "action": "導師已發出同儕教學回饋邀請，僅用無學生個資的自製例子，尚未獲同意。",
+          "tradeoff": "會被挑出自己的問題，也占成人時間"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3945326286
+        },
+        "selectedIds": [
+          6,
+          5,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 6,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "f58d0b18a74bbc4bf9d07153c274e36b5dd1f865a96dafa7fe58775d068289a3"
+      },
+      "consequenceDirections": {
+        "A": "問題能交給真正授課者，不由導師保證答案。",
+        "B": "教師須確實接續，不能把之後再說當結案。",
+        "C": "家庭可減少一題題講解，不能把卡片變新作業。",
+        "D": "可獲另一種看法，學生不需替教師證明批改有效。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "655b9107035bb62ac7655c7b3dcd1ef41e3af19f579f88bec43b0e7a237307aa",
+      "checkedAt": "2026-11-30T15:02:01.172Z",
+      "resultCausality": {
+        "R1": "原任課者說明邀請已提出但未同意；家長自行整理一題待問，家庭輪班負擔未變。",
+        "R2": "家長如期赴班，非急長談停止；一題待回覆仍在，導師另保留正常工作時段。",
+        "R3": "家長自願使用一項通用查錯提問，孩子指出一處錯誤步驟；未要求每日回報或取代正式教學。",
+        "R4": "同事尚未接受回饋觀察邀請；家長只保留一題待問，導師完成無個資示例準備。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-3": "家長在本已疲憊的上工前又花時間整理錯題，當次疲勞增加",
+        "R1:guardian_a:8-2": "家長了解教師未把非本職課程當成自己都能代答，對專業處置疑慮減少",
+        "R1:guardian_a:11-2": "家長上工前有限的通話空檔又耗去一段，時間餘裕下降",
+        "R1:teacher:11-2": "導師為跨科必要聯絡新增追蹤與回覆時間，自己的工作空檔減少",
+        "R2:guardian_a:11-2": "家長得以按原班表赴班，當次可用時間不再被延伸通話占用",
+        "R2:guardian_a:8-2": "家長見導師不以拖長通話冒充已解決，對回饋方法的專業疑慮稍減",
+        "R2:teacher:11-2": "導師另排工作時間回覆未解錯題，新增後續處理時間",
+        "R3:guardian_a:8-2": "家長親自聽見孩子能指出錯誤步驟，對教師提問方式的專業疑慮降低",
+        "R3:guardian_a:11-2": "家長實際改以一個短問題讓孩子指出錯步，當次少了逐行複述及一圈猜答案的時間占用，短空檔得以釋出；不臆定此通電話發生在夜間",
+        "R3:teacher:11-2": "導師仍需在正式工作內說明通用提問卡的使用界線及後續回饋，空檔減少",
+        "R4:guardian_a:8-2": "家長見導師願檢視自身回饋而非全推給家庭，專業質疑略減",
+        "R4:guardian_a:11-2": "家長把提問限縮為一題，保留其有限的上工前時間",
+        "R4:teacher:2-3": "導師額外重寫一份無個資例題並準備接受同儕回饋，當次疲勞增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B23 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed; G0546 excluded pending lawful resolution"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "7704aede9133428919bfbfd831300fd30d6674592570a2ae427daae38b55f6c4",
+      "checkedAt": "2026-12-04T16:19:42.026Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e4fc166164702014928bae7cc1d1223ec4eff610b97343fb3e4e576ee0ebba51",
+        "beforeSha256": "eacaa8670012560347154bab0acf4ad9752403e8f7be276959d689a1f8ade24f",
+        "beforeEvidenceSha256": "bf95a1f489e8f01ee6c3b38bce2ff5999175663bcb40e49244d43b29825c85ea",
+        "afterSha256": "7704aede9133428919bfbfd831300fd30d6674592570a2ae427daae38b55f6c4",
+        "evidenceStateSha256": "bc9ccc3d1f10358ea11d9c168ee774912a2f3335536cbc21ea31deda2e181c8b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "7704aede9133428919bfbfd831300fd30d6674592570a2ae427daae38b55f6c4",
+    "seedAssignmentVersion": 1
+  }
+}

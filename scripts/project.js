@@ -45,6 +45,29 @@ export async function buildProject() {
     await mkdir(resolve(target,'..'),{recursive:true});
     await cp(file,target);
   }
+  // Publishable career assets are the exact formal JSON sources, never Evidence,
+  // authoring files, or a separately maintained copy of a story's text.
+  const { P_CAREER_STORIES } = await import('../src/runtime/p-career-catalog.generated.js');
+  const { renderPCareerCatalog, pCareerGeneratedPath } = await import('./p-event-stage-a/career-catalog.mjs');
+  if (await readFile(pCareerGeneratedPath, 'utf8') !== await renderPCareerCatalog()) {
+    throw new Error('P career catalog is stale. Regenerate it from the formal stories and Evidence.');
+  }
+  for (const row of P_CAREER_STORIES) {
+    const id = row.id;
+    if (!/^P[1-5]-[0-9]{3}$/.test(id)) throw new Error(`Invalid P career catalog ID: ${id}`);
+    const pathname = `content/events-v1/P/${id.slice(0, 2)}/${id}.json`;
+    const source = await readFile(resolve(root, pathname));
+    if (createHash('sha256').update(source).digest('hex') !== row.sha256) {
+      throw new Error(`Stale P career catalog: ${id}`);
+    }
+    const target = resolve(destination, pathname);
+    await mkdir(resolve(target, '..'), {recursive:true});
+    await writeFile(target, source);
+  }
+  for (const category of ['P1', 'P4']) {
+    const pathname = `content/events-v1/P/${category}/零事件旁白.json`;
+    await cp(resolve(root, pathname), resolve(destination, pathname));
+  }
   // Engineering preview only. Synthetic test data never enters a player save store.
   const { foundationScenario } = await import('../test/support/scenarios.js');
   await writeFile(resolve(destination,'health-fixture.json'),JSON.stringify(foundationScenario(11))+'\n');

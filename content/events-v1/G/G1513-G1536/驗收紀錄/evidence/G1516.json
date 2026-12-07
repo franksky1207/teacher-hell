@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1516",
+  "seedId": "S2155",
+  "codes": [
+    "3-3",
+    "9-1",
+    "11-4",
+    "12-1"
+  ],
+  "batch": "G1513-G1536",
+  "sourcePath": "content/events-v1/G/G1513-G1536/G1516.md",
+  "planningSourcePath": "content/events-v1/G/G1513-G1536/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4630a1a57196fac36814855c372e100e6f0e03bed2cc7b238acc791e9037090a",
+      "checkedAt": "2026-11-28T02:43:52.818Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我試行各桌輪流先洗，教師先承擔輪序提醒。",
+            "action": "於原午餐時段有限試作輪序，不延午休。",
+            "tradeoff": "教師多提醒、全班多記一件事。"
+          },
+          {
+            "id": 2,
+            "text": "我不改清洗程序，經同意只用板提示目前人潮。",
+            "action": "保留原程序，將有限現況提示與固定桌序分開。",
+            "tradeoff": "尖峰還會排隊、原表得改。"
+          },
+          {
+            "id": 3,
+            "text": "我提出自願錯開起身的短期試用，不固定誰最後。",
+            "action": "有限非強迫時間分散，個別吃飯需求優先。",
+            "tradeoff": "難預估、可能仍擠。"
+          },
+          {
+            "id": 4,
+            "text": "我邀各桌推自願代表談最不願犧牲哪段時間，再決定可調安排。",
+            "action": "額外有限公平協商，不以討論拖過午休。",
+            "tradeoff": "占可調班務時間、結果延後。"
+          },
+          {
+            "id": 5,
+            "text": "我暫不採新制，自己在原時段多觀察幾次真實等待。",
+            "action": "教師額外有限蒐集現況，不叫學生全天計時。",
+            "tradeoff": "多在場時間、倡議者失望。"
+          },
+          {
+            "id": 6,
+            "text": "我詢問有權處室現有洗手台配置能否合規分流。",
+            "action": "提出場地使用查詢，不預設新增設備或可借別區。",
+            "tradeoff": "協調成本、未必可行。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也最討厭排隊，差點只看平均；我願在不延誤照看下，把自己這幾次的可調清洗排最後，先體驗那一桌一直等的感覺，不把它當全班新規。",
+          "action": "教師自願承擔本人可調等候，維持必要值勤與食安，不要求學生跟著犧牲、不虛稱已驗證成效。",
+          "tradeoff": "教師少自己的午間空檔。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3806764723
+        },
+        "selectedIds": [
+          4,
+          6,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 6,
+          "D": 4
+        },
+        "optionsDigest": "ded79b5730370259782c4e187939a7e99873bfa6be2e7c18300b5ac7b76d172c"
+      },
+      "consequenceDirections": {
+        "A": "可發展自發調整能否少一點管理。",
+        "B": "可發展提出效率者看見老師也在乎誰把時間讓出去。",
+        "C": "可承接誰等最久也可能是資源配置問題。",
+        "D": "可承接說平均前先聽承受最慢者。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b929ab239754ce652c272475f665867df061b5a2ae05b8f99bba516fa7eb1a26",
+      "checkedAt": "2026-12-03T02:00:03.887Z",
+      "semanticReviewed": true,
+      "reviewer": "Google Agent Independent Reviewer (B64)",
+      "resultCausality": {
+        "R1": "教師執行A實施自願錯開起身的短期試用並保留擦寫板；最後一桌不再固定殿後，但尖峰時段仍出現排隊須教師協調。",
+        "R2": "教師執行B在可調時段自願排最後清洗且未改全班常態規定；倡議學生主動向最後一桌了解等候感受，新流程尚未定案。",
+        "R3": "教師執行C完成處室洗手台分流查詢但尚未獲核准；班上維持原有各自清洗，學生暫時收起擦寫板等待回覆。",
+        "R4": "教師執行D主持各桌自願代表有限協商並佔去部分班務時間；釐清彼此在意時段但尚未定案新規，學生擦除原爭議排次準備重改。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "維持通道暢通與公平氣氛保有掌控，但十二點二十仍擠成一團須現場盯場消耗精神與情緒。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "少掉午間喘息空檔且自己排最後耗費精神與情緒，但以身作則帶動學生反思使熱忱微升。"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "reason": "主動向處室查核場地保有掌控，但多跑協調且問題暫時未解使精神、熱忱與情緒微降。"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "reason": "佔去班務時間且聽各方抱怨消耗精神與情緒，但促成學生願意動手修改爭議表格使熱忱微升。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "現場實際引導並維持錯開試用的秩序與通道安全，落實折衷安排。",
+        "R1:student_a:3-3": "原本自豪能縮短等待的分桌規劃被擱置，執行成效不如預期。",
+        "R1:student_a:11-4": "自己提供的擦寫板分工表被擦掉大半，工具實際發揮的功用下降。",
+        "R1:student_a:12-1": "看見最後一桌反彈後暫時收回強制分桌的要求。",
+        "R2:teacher:3-3": "以自身實際行動示範並維持照看與體驗的平衡。",
+        "R2:student_a:9-1": "更認同導師在減塑與公平之間兼顧大家的帶班原則。",
+        "R2:student_a:12-1": "看見老師親身站到隊尾後，不再執著立刻硬推原本的固定分桌表。",
+        "R3:teacher:3-3": "依權責主動向處室查核場地與分流可行性。",
+        "R3:student_a:9-1": "見導師認真對待減塑清洗衍生的動線問題，對班級規範更認同。",
+        "R3:student_a:11-4": "擦寫板暫時收進櫃子，現階段未再提供班級使用。",
+        "R3:student_a:12-1": "理解須等處室空間評估，暫緩在班內強推變更流程。",
+        "R4:teacher:3-3": "成功在有限時間內組織各桌代表完成溝通而不拖過午休。",
+        "R4:student_a:3-3": "聽見現場需求後開始著手修正原本粗糙的分工表，執行思考更周延。",
+        "R4:student_a:11-4": "願意繼續保留並配合全班修改自己的擦寫板工具。",
+        "R4:student_a:12-1": "放棄原本單方面提出的固定分桌改制要求。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a6eac49d82f93f6d9fddcf2a1a47a08e3ac951d413c5e3dc74f37b3071739fe5",
+      "checkedAt": "2026-12-04T22:46:08.601Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f88277c58a4a81c17efe8562cd8e100a6b6ac00401ec8af63546c43d0a0b4a50",
+        "beforeSha256": "f12e94ef01bbaa7aa0d8f878b5330c9bc71ba021228e1eaf8c78c9a59f7993c4",
+        "beforeEvidenceSha256": "fd16b939927a288532890382ae3a45dc3eefd27187fedd04055044505c00c3a9",
+        "afterSha256": "a6eac49d82f93f6d9fddcf2a1a47a08e3ac951d413c5e3dc74f37b3071739fe5",
+        "evidenceStateSha256": "e02bd6328775f9934fa5f99682e1c8e8f878d6871e9d96eae354587fa3eb8507"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a6eac49d82f93f6d9fddcf2a1a47a08e3ac951d413c5e3dc74f37b3071739fe5",
+    "seedAssignmentVersion": 1
+  }
+}

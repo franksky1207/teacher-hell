@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0416",
+  "seedId": "S0589",
+  "codes": [
+    "1-4",
+    "8-2",
+    "9-3",
+    "11-4"
+  ],
+  "batch": "G0409-G0432",
+  "sourcePath": "content/events-v1/G/G0409-G0432/G0416.md",
+  "planningSourcePath": "content/events-v1/G/G0409-G0432/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "384da09b5fc20bf4d391c5d3b7a076f28af873341f5c7ae39e7f4e900cd814a1",
+      "checkedAt": "2026-11-27T06:41:18.519Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "改由我核對，學生只自行標出想問的題目。",
+            "action": "導師已改由我核對，學生只自行標出想問的題目。",
+            "tradeoff": "責任清楚，但批閱速度會變慢"
+          },
+          {
+            "id": 2,
+            "text": "先公布可核對的答案與步驟，讓各人檢查自己的版本。",
+            "action": "導師已先公布可核對的答案與步驟，讓各人檢查自己的版本。",
+            "tradeoff": "人人能檢查，但錯誤理由仍可能看不出來"
+          },
+          {
+            "id": 3,
+            "text": "讓小組輪流說明不同算法，不安排唯一學生裁判。",
+            "action": "導師已讓小組輪流說明不同算法，不安排唯一學生裁判。",
+            "tradeoff": "增加說理機會，會占用討論時間"
+          },
+          {
+            "id": 4,
+            "text": "先處理最後那題的兩種算法，其餘按原課程稍後核對。",
+            "action": "導師已先處理最後那題的兩種算法，其餘按原課程稍後核對。",
+            "tradeoff": "聚焦爭點，其他答案暫時未回覆"
+          },
+          {
+            "id": 5,
+            "text": "把筆還給他，先用教室現有工具完成今天的討論。",
+            "action": "導師已把筆還給他，先用教室現有工具完成今天的討論。",
+            "tradeoff": "解除捐筆與接受規則的連結，也少了現成材料"
+          },
+          {
+            "id": 6,
+            "text": "請學生各挑一題寫出理由，下次課內再交換提問。",
+            "action": "導師已請學生各挑一題寫出理由，下次課內再交換提問。",
+            "tradeoff": "把回饋延後，但每人都要準備一小段"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我想知道自己限時會錯幾題，另外做一次同份練習，不把學生當觀眾評分。",
+          "action": "導師已在自身工作空檔自行試做這份可使用的練習，另保留正式批閱責任，不安排學生替教師打分或追加競賽。",
+          "tradeoff": "占自己的空檔，也可能做得不比他們快"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2584151447
+        },
+        "selectedIds": [
+          2,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 1,
+          "D": 3
+        },
+        "optionsDigest": "d6cac660513863ffe39a8c0ee6132d19398f0506b5595985a6fa284738258351"
+      },
+      "consequenceDirections": {
+        "A": "教師可拿實際卡住處回來說明，但不把比快再立成標準",
+        "B": "學生會帶著具體步驟來問，而非只看誰蓋了對勾。",
+        "C": "不同解法能被教師看見，學生須等待回覆。",
+        "D": "有爭議的地方仍由教師確認，快答者不再包辦。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "9af1f6448fb63849044a2675c860b66ca2d34729ee4a36dfb179de8092d3d4a8",
+      "checkedAt": "2026-12-01T23:22:54.001Z",
+      "resultCausality": {
+        "R1": "教師完成自身一份限時練習，沒有把學生指定成唯一批閱者；正式評量責任仍屬教師。",
+        "R2": "每人已按公開步驟自行檢核，教師仍負責判定與解答；不同合法算法得到核對。 補出學生指認兩種寫法分歧，導師核對條件與接回結果的過程，教師仍負正確性判定責任。",
+        "R3": "教師取回批閱責任，學生提出疑題而非替同學評分；部分題本仍待批改。",
+        "R4": "小組已輪流呈現不同算法，教師保有正確性判斷；仍有未完成的解法核對工作。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-4": "學生清楚堅持每人都有權核對解題理由",
+        "R1:student_a:8-2": "教師停止指定速度最快者評分，學生對處理方式的疑慮減少",
+        "R1:teacher:1-4": "導師親自參與同份練習並堅持教師負責評量",
+        "R2:student_a:8-2": "教師公布可核對步驟及接受有效替代解法，減少專業質疑",
+        "R3:student_a:8-2": "導師明確取回正式批閱權責，學生不再擔心同儕裁判",
+        "R3:student_a:1-4": "學生仍能對自己想問的題目自主提問",
+        "R4:student_a:1-4": "學生不再接受唯一快速者裁判而參與不同解法討論",
+        "R2:teacher:1-4": "導師親自承擔解法正確性的判定，提供可核對的不同推理途徑而不由最快學生裁決，教學中的公平正義感微增；不把學科教學當成班務",
+        "R3:teacher:1-4": "導師親自承擔解法正確性的判定，提供可核對的不同推理途徑而不由最快學生裁決，教學中的公平正義感微增；不把學科教學當成班務",
+        "R4:teacher:1-4": "導師親自承擔解法正確性的判定，提供可核對的不同推理途徑而不由最快學生裁決，教學中的公平正義感微增；不把學科教學當成班務",
+        "R2:student_a:1-4": "學生主動提出另一種有效算法要求同等核對，實際維護不同解法受公平判定的機會",
+        "R4:student_a:8-2": "原握綠筆的學生見教師實際逐組核對方法，改請同伴呈現代入過程，不再以速度替代教師判斷，對其專業處理的質疑微降"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字定向整修：實讀目標R、必要開場固定選項、同篇R差異及Stage2相依因果；修後核讀目標文字、合法增減理由與四直接狀態；保留原核准歷史與單篇例外。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "617d27dbbe4fb45d43041115d7b5383beb92440450be9530d71d8ff9d9cc1526",
+      "checkedAt": "2026-12-04T16:19:38.338Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a84b6e306f28bb9c8183bb7c1e25e2ad43a51090ec943206f8c6d04a9e34e167",
+        "beforeSha256": "09b0fda235b98a008e67c1cc9d1f322881461e0faab06243d4ca98ae855cb898",
+        "beforeEvidenceSha256": "cfbadf6577ccb9572a3d177c800310fd83bc61d784f639c764a080c13d139997",
+        "afterSha256": "617d27dbbe4fb45d43041115d7b5383beb92440450be9530d71d8ff9d9cc1526",
+        "evidenceStateSha256": "7eb5b14aa810d9b9b62760270fbebc6fdc5b044ccfa648abb238b26427e21234"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "617d27dbbe4fb45d43041115d7b5383beb92440450be9530d71d8ff9d9cc1526",
+    "seedAssignmentVersion": 1
+  }
+}

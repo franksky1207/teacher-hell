@@ -1,0 +1,75 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-065",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "parents"
+  },
+  "title": "想問的事情變多了",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      3
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "parent": {
+      "label": "家長",
+      "ref": "person:p4-grade3-parent-65",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-01"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 0,
+    "情緒": -1,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "家長日上午，一位家長帶著自己的行事曆來教室。上面抄的是已公布、但日期還沒到的幾個升學日程。家長圈了好幾格，其中兩格還打了星號，現在卻分不清哪個比較急。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "parent"
+      ],
+      "pose": {
+        "parent": "side"
+      }
+    },
+    {
+      "text": "我把看到的都先寫進來了。這一格是那天就要處理，還是從那時候開始可以去查？",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "gesture"
+      },
+      "speaker": "parent"
+    },
+    {
+      "text": "這一格是公告寫的開放時間，旁邊這格才是要留意的截止。先照今天已經公布的版本記，還沒公告的不用先填。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "teacher",
+      "pose": {
+        "parent": "neutral"
+      }
+    },
+    {
+      "text": "家長把其中一顆星擦掉，留下需要留時間的那格，另一格在旁邊補了個「可查」。原來不是每個圈起來的日子，都得先空下來。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "side"
+      }
+    }
+  ]
+}

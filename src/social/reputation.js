@@ -1,3 +1,5 @@
+import {STATE_NAMES} from '../player/panel.js';
+import {clamp} from '../numeric/math.js';
 import { derivePanel, assertShape, identifier } from '../player/panel.js';
 import { validateWorld } from '../world/validation.js';
 import { resolveWorldEvaluations } from '../world/evaluations.js';
@@ -50,9 +52,14 @@ export function activateReputation(world,selections) {
     });
   });
 }
-export function deriveWorldPanel(world) {
+export function deriveBaseWorldPanel(world) {
   validateWorld(world,{stage:'runtime'});
   return derivePanel(world.player.current,{resolveEvaluations:entries=>resolveWorldEvaluations(world,entries)});
+}
+export function deriveWorldPanel(world) {
+  const panel=deriveBaseWorldPanel(world);
+  if(world.pTeacherState)for(const name of STATE_NAMES)panel[name]=clamp(panel[name]+world.pTeacherState.offset[name]);
+  return panel;
 }
 export function evaluationView(world,fromId,toId,kind = 'person') {
   validateWorld(world,{stage:'runtime'});

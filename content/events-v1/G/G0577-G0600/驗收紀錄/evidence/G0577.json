@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0577",
+  "seedId": "S0885",
+  "codes": [
+    "3-4",
+    "6-3",
+    "8-3",
+    "9-3"
+  ],
+  "batch": "G0577-G0600",
+  "sourcePath": "content/events-v1/G/G0577-G0600/G0577.md",
+  "planningSourcePath": "content/events-v1/G/G0577-G0600/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "7767329bd6a19d1251b13d32747bdf06b51e4ddcd12e1b20cf7133cd856ffa1f",
+      "checkedAt": "2026-11-27T08:46:53.287Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只處理已明確同意且符合必要限制的一項交換。",
+            "action": "導師已在本人安排權限內確認並准予一項合宜交換，未批准其餘提案。",
+            "tradeoff": "其他提案要等"
+          },
+          {
+            "id": 2,
+            "text": "這一輪全部不換，今天照原合法座位上課。",
+            "action": "導師已結束本次自願換位作業，恢復原合宜座位，必要調整照常。",
+            "tradeoff": "已談好者也可能失望"
+          },
+          {
+            "id": 3,
+            "text": "先只收紙面提案，不在這節實際搬桌。",
+            "action": "導師已限縮本次作業為自願紙面提案，未據此核准換位。",
+            "tradeoff": "沒有立即結果"
+          },
+          {
+            "id": 4,
+            "text": "不再請他代收交換意願，讓各人直接向我提出。",
+            "action": "導師已接回非必要換位聯絡，未交付學生同儕私事或撤其正常班務。",
+            "tradeoff": "教師工作增加"
+          },
+          {
+            "id": 5,
+            "text": "另在正常班務時段聽各人想解決的座位困難。",
+            "action": "導師已發出自願一般需求短談邀約，不延遲必要支持。",
+            "tradeoff": "要挪一點時間"
+          },
+          {
+            "id": 6,
+            "text": "這節討論改用原位交換題卡，不為討論再換座。",
+            "action": "導師已在本人授課範圍改用不含私事的題卡交換，未調整他科。",
+            "tradeoff": "移動變少，但交流方式受限"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "理想教室我留給自己玩，回家用廢紙折小桌，不在現場試全班。",
+          "action": "導師已於私人可用時間以自有安全廢紙作無學生資料的小模型，不指示真實換位或挪公物。",
+          "tradeoff": "花私人時間，可能紙上也擺不下"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2601712994
+        },
+        "selectedIds": [
+          3,
+          2,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 6,
+          "C": 2,
+          "D": 3
+        },
+        "optionsDigest": "4ae6a9977835b56eb73fa25db735477ebf2a850b5b76a050e7a397d6b61e5648"
+      },
+      "consequenceDirections": {
+        "A": "教師可滿足設計慾，不拿學生當沙盤。",
+        "B": "學生能接續同目標工作，不把提案錯誤算全班懲罰。",
+        "C": "課程能接續，交換須另提而非以搬過作數。",
+        "D": "可看見哪裡仍未一致，不把紙片當授權。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "1bf3723e46cb9080a5627615934eb20d5aeb2b7a386b37c977970b0cd6816e0e",
+      "checkedAt": "2026-11-30T21:52:07.139Z",
+      "resultCausality": {
+        "R1": "導師私下試折紙桌並依出口遮擋調整模型，未用於真教室；次日本人核對兩名提案者來源、保留未核對者，不把提出當雙方同意。",
+        "R2": "導師在原位安排交換題卡、主動與學生互談各自選擇；學生實際協助有限班務，未核准座位交換。",
+        "R3": "本輪換位結束；導師主動與失望者分別談本人需要，不許諾新換位，班務學生完成原位確認與錯誤傳話更正。",
+        "R4": "導師只收自願紙面提案、不核准換位；對代遞紙片另向本人確認是否願提出，學生完成有限班務，原座位不變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生不再採信未確認的轉述",
+        "R1:student_a:3-4": "學生修正紙片排列與確認方式",
+        "R1:teacher:3-4": "導師在本人紙桌模型第三次試排看出出口遮擋，改開轉角完成安排，依試作結果調整方法，學習適應微增；模型不能推知學生同意",
+        "R2:student_a:9-3": "學生實際協助本次題卡班務",
+        "R2:student_a:8-3": "學生改為當面確認交換意願",
+        "R2:teacher:9-3": "教師實際完成本次討論方式的班務調整",
+        "R3:student_a:8-3": "學生承認原傳聞不足以確認同意",
+        "R3:student_a:9-3": "學生實際完成原位班務整理",
+        "R3:teacher:9-3": "教師實際完成座位恢復與課堂交接",
+        "R4:student_a:8-3": "學生修正對未查證意願的採信",
+        "R4:student_a:9-3": "學生完成有限紙面提案班務",
+        "R4:teacher:9-3": "教師已實際限縮本輪班務作業",
+        "R1:teacher:8-3": "導師本人分別向兩名提案者核實紙片來源，排除把個人提出誤當交換雙方同意，降低未查證就採信轉述的傾向；不借學生的分堆結果抵本人核實",
+        "R2:teacher:6-3": "導師本人主動走到學生面前、發出可拒絕的題卡互談邀請並聽各自選擇，實際發起人際互動；另有9-3管理本課練習，不混作群體影響力",
+        "R3:teacher:6-3": "導師本人主動向兩名失望學生開啟有限談話，聽各自需要、不只公布取消，社交主動性微增；不把他們同意取消或未獲准換位當結果",
+        "R4:teacher:8-3": "導師本人對代遞紙片再次向所寫當事人確認提出意願，不採信「他應該想換」的轉述，未核實採信傾向下降；正式批准仍未成立"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0032087d83a3a730ec332b77791e0d9b43cb9d63aa13e858ee827a22205b20f0",
+      "checkedAt": "2026-12-04T16:19:43.363Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ad4d716113b6ca892a9d6b03710f97d2def01946ae468e6a7f927df9e814cc44",
+        "beforeSha256": "85ce9ab2576b7e6b7f70c84c8dc6f0fa8d9e4781904155f4d272dabb44ea66af",
+        "beforeEvidenceSha256": "acefac4a676da282e1bdd3e372c5db187e9b743ffcea448f9df2e113868cc233",
+        "afterSha256": "0032087d83a3a730ec332b77791e0d9b43cb9d63aa13e858ee827a22205b20f0",
+        "evidenceStateSha256": "0c917ffeaaf22b722d427420bdf7b06141c56f49d09c0056d12c34cffec36401"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0032087d83a3a730ec332b77791e0d9b43cb9d63aa13e858ee827a22205b20f0",
+    "seedAssignmentVersion": 1
+  }
+}

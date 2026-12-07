@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0207",
+  "seedId": "S0323",
+  "codes": [
+    "3-1",
+    "4-1",
+    "5-2",
+    "11-3"
+  ],
+  "batch": "G0193-G0216",
+  "sourcePath": "content/events-v1/G/G0193-G0216/G0207.md",
+  "planningSourcePath": "content/events-v1/G/G0193-G0216/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "05d4798445a7858496cfd18853bcb7fc974c9700f9e22be3b64a641f96c702ea",
+      "checkedAt": "2026-11-27T04:25:53.914Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請他只完成自己能解釋的那一步，不替你回應刁難",
+            "action": "導師已請他只完成自己能解釋的那一步，不替你回應刁難",
+            "tradeoff": "他少了替老師出頭的角色，也可能還在意剛才的笑聲"
+          },
+          {
+            "id": 2,
+            "text": "把模仿的笑點接回自己身上，接著由你完成必要說明",
+            "action": "導師已把模仿的笑點接回自己身上，接著由你完成必要說明",
+            "tradeoff": "你得接受一點自嘲，不能用笑話掩蓋原問題"
+          },
+          {
+            "id": 3,
+            "text": "先讓全班各寫出最後一步，再比較不同說法",
+            "action": "導師已先讓全班各寫出最後一步，再比較不同說法",
+            "tradeoff": "要多用課堂時間，原先的即興氣氛會降下來"
+          },
+          {
+            "id": 4,
+            "text": "私下問他是否還想上台，若不想就由你接續",
+            "action": "導師已私下問他是否還想上台，若不想就由你接續",
+            "tradeoff": "需給他不尷尬的退場方式，也不能把拒絕當不挺老師"
+          },
+          {
+            "id": 5,
+            "text": "和全班說清可以質疑解法、不能拿人當笑柄，再請願意者提出具體疑問",
+            "action": "導師已和全班說清可以質疑解法、不能拿人當笑柄，再請願意者提出具體疑問",
+            "tradeoff": "有些學生會嫌你突然認真，討論也可能冷下來"
+          },
+          {
+            "id": 6,
+            "text": "把他願意分享的解法留下，依相同規則邀其他人補充，不做師徒表演",
+            "action": "導師已把他願意分享的解法留下，依相同規則邀其他人補充，不做師徒表演",
+            "tradeoff": "會占用其他進度，他也未必是唯一說得好的"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你看他學得太像，自己也有點好奇，請他在自願且不嘲弄的前提下指出你哪句口頭禪最讓人聽不懂",
+          "action": "導師已自願邀請學生就本人教學口頭用語提出具體回饋，限制於內容不評人格，不要求學生模仿他人或維護教師權威",
+          "tradeoff": "可能真的被學生笑，也會占用你的面子"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2062143668
+        },
+        "selectedIds": [
+          6,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 6,
+          "D": 3
+        },
+        "optionsDigest": "399aea512e62e9aad7133411f9861bd7de0ec0b03adfb9780bd95a284eec7840"
+      },
+      "consequenceDirections": {
+        "A": "原來的刁難若有實質問題仍能被處理，學生不必替你擋掉所有批評。",
+        "B": "全班可從教師說法的具體問題談回理解，你卻可能發現原本覺得清楚的提示只有自己懂。",
+        "C": "親近教師不再成為獨占講解機會，內容則可能因同儕補充更完整。",
+        "D": "注意力可能回到題目，但學生也可能把剛才未完的笑話留到下課。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b2f7bab5889b4df2707da1cd4f33ad5b993c4b065e2a5cb1c1bf5186581e4c9d",
+      "checkedAt": "2026-12-02T00:38:48.504Z",
+      "resultCausality": {
+        "R1": "全班改以具體解法提問，學生完成原先未講完的計算步驟。",
+        "R2": "學生自願提供具體教學用語回饋，未要求模仿或維護教師權威。",
+        "R3": "學生解法與其他人合法補充並列，未形成師徒式表演。",
+        "R4": "全班完成一次獨立寫題與比較，仍有部分步驟待個別釐清。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "導師引導學生將嘲弄轉為有實質內容的提問",
+        "R1:student_a:4-1": "學生實際完成、比較或補充解題步驟，從只想替教師救場轉為呈現自己能說明的成果，預期追求把題目講清的動機略增；不是僅獲展示或肯定就把4-1當成果認可值。",
+        "R1:student_a:11-3": "學生主動完成原本願意負責的講解",
+        "R2:teacher:3-1": "導師根據學生回饋檢視自身講解方式",
+        "R2:student_a:4-1": "學生透過具體解說獲得表達成果的機會",
+        "R2:student_a:5-2": "學生因導師願意聽取直接回饋而感到更親近",
+        "R3:teacher:3-1": "導師整理多種可核對的題目表達方法",
+        "R3:student_a:4-1": "學生實際完成、比較或補充解題步驟，從只想替教師救場轉為呈現自己能說明的成果，預期追求把題目講清的動機略增；不是僅獲展示或肯定就把4-1當成果認可值。",
+        "R3:student_a:11-3": "學生持續參與題目講解與比較",
+        "R4:teacher:3-1": "導師以獨立作答確認實際理解",
+        "R4:student_a:4-1": "學生實際完成、比較或補充解題步驟，從只想替教師救場轉為呈現自己能說明的成果，預期追求把題目講清的動機略增；不是僅獲展示或肯定就把4-1當成果認可值。",
+        "R4:student_a:11-3": "學生主動指出共通漏項協助同伴"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "4408e45acd056c6b8873dc0563abfbeb1ee5e41f",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "e2516bd272a6be901ee2b7fcd919a23aac6964cf9e5940346db05440e0ac1f76",
+            "checkedAt": "2026-11-29T23:16:48.596Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B09獨立語意驗收：實際完整核讀24篇原稿1～5區、96R與對應stage2 evidence及既定後果方向，逐人逐R核對持碼、非零門檻、碼義方向幅度與58庫因果；特別複核G0195、G0206、G0210及G0194、G0204、G0214。定向修正後重讀受影響結果及理由，原CLI、本機137項回歸及npm check已通過；獨立於Chat製作端，未冒稱另有第三位審查者。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R1"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9a3c867efe16b3ede04709cbfdcea1ffd50f9bc2993f316c8d0935816ebdd0fc",
+      "checkedAt": "2026-12-04T16:19:29.779Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "0cd27466d965976cb0fcf55317f0f352fe63c465485291ee3e01d23aedcb17dc",
+        "beforeSha256": "dc26abb8d542ec4dc5293a7805bd66091220a8049872711128a37d3da2e28977",
+        "beforeEvidenceSha256": "85569cb51bb34cf6fa0091d831dd41789f72c5514ab2b94ff0a558ae9f68270e",
+        "afterSha256": "9a3c867efe16b3ede04709cbfdcea1ffd50f9bc2993f316c8d0935816ebdd0fc",
+        "evidenceStateSha256": "73fdfc0a6eb75cbc76feb4252e841ca553b91f414846e71b1a28af75e8477370"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9a3c867efe16b3ede04709cbfdcea1ffd50f9bc2993f316c8d0935816ebdd0fc",
+    "seedAssignmentVersion": 1
+  }
+}

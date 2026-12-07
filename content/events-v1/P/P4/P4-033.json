@@ -1,0 +1,72 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-033",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "final-exam"
+  },
+  "title": "同事的放假第一件事",
+  "trigger": {
+    "poolRef": "final-exam",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "colleague": {
+      "label": "同事",
+      "ref": "person:p4-h1-holiday-plan",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 0,
+    "情緒": 2,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "考務交接完，你回到辦公室。一個同事正在想放假要先做什麼，桌上還有一小堆資料，他把它往裡推了一點，說現在只想回去躺。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "enter": [
+        "colleague"
+      ],
+      "pose": {
+        "colleague": "neutral"
+      }
+    },
+    {
+      "text": "我早上還想，第一天就把這桌清乾淨。現在改了。第一天我先不要看到桌子。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "colleague"
+    },
+    {
+      "text": "不錯啊。我只想把床單丟進洗衣機，等它自己洗。我連幾點要起來都不想排。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "放假還沒開始，你們已經把原本會排一整天的事減到差不多只剩一件。那位同事又看了眼桌上的紙。",
+      "background": "school-teachers-office",
+      "light": "day"
+    },
+    {
+      "text": "欸，換乾淨床單再去躺好像不錯。這件可以留。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "colleague": "neutral"
+      },
+      "speaker": "colleague"
+    }
+  ]
+}

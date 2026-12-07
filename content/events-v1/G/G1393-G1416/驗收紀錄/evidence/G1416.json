@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1416",
+  "seedId": "S2050",
+  "codes": [
+    "2-1",
+    "5-3",
+    "7-3",
+    "11-4"
+  ],
+  "batch": "G1393-G1416",
+  "sourcePath": "content/events-v1/G/G1393-G1416/G1416.md",
+  "planningSourcePath": "content/events-v1/G/G1393-G1416/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4b21e6d2d72fd944e066025dc00827a72bb6b835b8dc3f42abc18680cfd0c3e4",
+      "checkedAt": "2026-11-28T01:09:58.139Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我額外陪家長參與正式協調，讓他親自問程序內能答的問題。",
+            "action": "提出有限合法成人會面，不揭無關學生個資、不保證查出單一責任者。",
+            "tradeoff": "增加時間與可能的當面緊張。"
+          },
+          {
+            "id": 2,
+            "text": "我經他同意額外查維修可能與報價，再交正式窗口處理，不先承諾付錢。",
+            "action": "提供有限物品修復資訊協助，未委修付款、不動班費或向學生追繳。",
+            "tradeoff": "多聯繫，報價可能不划算。"
+          },
+          {
+            "id": 3,
+            "text": "我婉謝未來私人器材出借，另向學校申請公共備品。",
+            "action": "不再追加非必要私人借用，申請依法公共資源不保證已買到。",
+            "tradeoff": "暫時少了便利，家長可能覺得被切斷關係。"
+          },
+          {
+            "id": 4,
+            "text": "我額外檢視講桌物品配置，提合法固定與收納改善，不拿它取代追查。",
+            "action": "提出預防性空間調整並經有權同意才執行，必要安全處理已共同維持。",
+            "tradeoff": "教師增加整理與協調。"
+          },
+          {
+            "id": 5,
+            "text": "正式事件處理之外，我另排一般的借物尊重討論，不提這次誰碰倒。",
+            "action": "額外班務討論共同價值，不公開個案、連坐反省或代替查證。",
+            "tradeoff": "占班務時間，家長可能覺得仍太抽象。"
+          },
+          {
+            "id": 6,
+            "text": "我不加其他活動或代修，由正式窗口依事實接續，正常關係照常。",
+            "action": "婉拒額外善後工作，必要告知、物權與責任處理不撤。",
+            "tradeoff": "家長可能覺得導師只走程序。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我很怕辜負這份信任；我願自費安排合法的物品領送，把損壞物照他同意的方式還給他，不讓他再為我的班多跑一趟。",
+          "action": "因歉疚，額外提出本人負擔經物主同意的安全物流或親送合法交接成本，不代認全部法律責任、不掩蓋調查或把運送當賠款。",
+          "tradeoff": "教師增加時間或實際成立的運送費用，家長未必領情。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 65951925
+        },
+        "selectedIds": [
+          3,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 3,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "ba9663c738cac0d66fe0a0f8d9179c53af9fc3b75c0da1181c138612efc6b972"
+      },
+      "consequenceDirections": {
+        "A": "可發展制度保管與個人不愛惜並非同一件事。",
+        "B": "可承接支持資源與不想再把人情放上講桌的界線。",
+        "C": "可發展家長要責任態度而非錢，教師額外善後仍可能不能換回借物信心。",
+        "D": "可發展敬重導師與想看見具體責任承接的需求。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "086799d01ff6a774ee79112ca98fbabb5409ad9bb1920392c48e38eb2a180931",
+      "checkedAt": "2026-12-02T23:34:59.418Z",
+      "resultCausality": {
+        "R1": "取得同意後完成收納改善，調查與物品交接仍依程序；家長暫停借物。",
+        "R2": "公共備品已申請未取得；停止追加私人借用，原損壞責任與歸還處理不撤。",
+        "R3": "物主同意後完成安全親送與原狀核對，教師實付車資；非賠款、不終結責任程序。",
+        "R4": "正式成人協調完成且確認接續窗口，未揭無關個資、未判賠；家長不在班群點名。"
+      },
+      "state58Combination": {
+        "R1": {
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1",
+          "stateProfileId": "G005"
+        },
+        "R2": {
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2",
+          "stateProfileId": "G023"
+        },
+        "R3": {
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0",
+          "stateProfileId": "G006"
+        },
+        "R4": {
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1",
+          "stateProfileId": "G009"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "實際完成可行改善，使本人面對責難的煩躁稍降。",
+        "R1:parent_a:2-1": "看見具體保管修正後怒氣稍緩。",
+        "R1:parent_a:5-3": "明確認可教師承認保管疏失的行事態度。",
+        "R2:teacher:2-1": "被誤解成切斷往來且備品未得，當次煩躁增加。",
+        "R2:parent_a:11-4": "明確撤回另一備用器材及未來借物意願。",
+        "R2:parent_a:5-3": "仍認可教師不把私人善意當必須供應的原則。",
+        "R3:teacher:7-3": "本人確實支付親送往返車資，可用生活資源減少。",
+        "R3:parent_a:5-3": "認可教師親自安全交還、重視物權的態度。",
+        "R3:parent_a:11-4": "交接後仍明確停止未來出借。",
+        "R4:teacher:2-1": "陪同釐清後不必承受無頭反覆來電，本人煩躁稍緩。",
+        "R4:parent_a:5-3": "肯定教師親自到場而未躲避。",
+        "R4:parent_a:11-4": "會後仍明確終止私人器材提供意願。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer /root/b59_independent_reviewer",
+      "authorStateReview": {
+        "R1": "整理協調耗精神熱忱，具體改善增加可控。",
+        "R2": "衝突耗情緒精神，未來借用範圍清楚。",
+        "R3": "親送耗時間精神，妥善交還有少量安心，但歉疚未消。",
+        "R4": "陪同及會後確認耗心，緊張仍在，窗口明確增加掌控。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "777af7c32818619f03867290fd3ac1d25d3a869e638cb596b021bb692698d775",
+      "checkedAt": "2026-12-04T16:20:14.287Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a5c954bba09a8ffa29af4a053d6710d0debbc21ed09b54fa08e5304c50563a55",
+        "beforeSha256": "6a59c61569f8d67c5bbbad53ac5978bf797c49977f4e3f87bc1d1d15473f7d8e",
+        "beforeEvidenceSha256": "5142a07a9d081c697a2c1873625b47220ae7927d1bc77307e1824774e1212546",
+        "afterSha256": "777af7c32818619f03867290fd3ac1d25d3a869e638cb596b021bb692698d775",
+        "evidenceStateSha256": "de222c1b01d427dda10b33d581a1b29086a27796b812a231f6996021f836a66b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "777af7c32818619f03867290fd3ac1d25d3a869e638cb596b021bb692698d775",
+    "seedAssignmentVersion": 1
+  }
+}

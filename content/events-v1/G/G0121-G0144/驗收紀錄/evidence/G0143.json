@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0143",
+  "seedId": "S0227",
+  "codes": [
+    "2-2",
+    "3-3",
+    "4-2",
+    "10-2"
+  ],
+  "batch": "G0121-G0144",
+  "sourcePath": "content/events-v1/G/G0121-G0144/G0143.md",
+  "planningSourcePath": "content/events-v1/G/G0121-G0144/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a26cebb41e7821875ea52c70ac07b7583267121a2176afa4fbb9f8984340f64d",
+      "checkedAt": "2026-11-27T03:57:12.291Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先告訴他已查到哪裡，只講確定的部分。",
+            "action": "導師已先告訴他已查到哪裡，只講確定的部分。",
+            "tradeoff": "能減少未知；答案仍不完整。"
+          },
+          {
+            "id": 2,
+            "text": "給一個你能履行的回覆時間，請他先回原課間安排。",
+            "action": "導師已給一個你能履行的回覆時間，請他先回原課間安排。",
+            "tradeoff": "可預期；老師須守時。"
+          },
+          {
+            "id": 3,
+            "text": "退回不在原責任內的補做，不用多做換不被罵。",
+            "action": "導師已退回不在原責任內的補做，不用多做換不被罵。",
+            "tradeoff": "縮回範圍；他可能怕不夠。"
+          },
+          {
+            "id": 4,
+            "text": "查明後只向必要經手者說明，不全班公開追究。",
+            "action": "導師已查明後只向必要經手者說明，不全班公開追究。",
+            "tradeoff": "保護範圍；旁人未必知道結果。"
+          },
+          {
+            "id": 5,
+            "text": "私下問他最怕會發生什麼，不要求再交一次已補資料。",
+            "action": "導師已私下問他最怕會發生什麼，不要求再交一次已補資料。",
+            "tradeoff": "回應焦慮；占用短談時間。"
+          },
+          {
+            "id": 6,
+            "text": "只找這項資料的實際經手者核對，不向全班問誰弄丟。",
+            "action": "導師已只找這項資料的實際經手者核對，不向全班問誰弄丟。",
+            "tradeoff": "查證聚焦；可能較慢。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "不想看他繼續繞桌，接回剩下由老師能做的整理，讓他先走。",
+          "action": "導師已收回本人有權完成的剩餘整理工作，明說學生不需再額外補做，原查核照常且按約回覆。",
+          "tradeoff": "教師多做；原缺漏線索可能少。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3087683342
+        },
+        "selectedIds": [
+          2,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 3,
+          "D": 1
+        },
+        "optionsDigest": "cd7ae64533c71708a28942900b0f52bdd0fdd90aa549cca99c1ec46012e7b79b"
+      },
+      "consequenceDirections": {
+        "A": "他不用一直來等，若到時未查完仍需主動說；不能以約時拖延必要核實。",
+        "B": "資料整理能往前，他不再反覆補交；教師仍要查明原漏項，不以代做蓋掉問題。",
+        "C": "工作不再無限加碼，原漏項仍須處理；安心不一定立即恢復。",
+        "D": "他知道不是毫無進度，可能仍追問；不能把推測講成結論。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "646c0e571cb1e1096c605a7952f1a7143ea3bbc9ce0c291c7b74657b2fd68a81",
+      "checkedAt": "2026-12-04T23:26:08.067Z",
+      "resultCausality": {
+        "R1": "教師承諾明確回覆時間，學生返回課間；資料查核未完成。",
+        "R2": "教師接手權責內剩餘整理，學生停止超額補做，原缺漏仍待核查。",
+        "R3": "超出責任的補做被退回，學生保留待查項目，尚未完成查核或裁定。",
+        "R4": "導師向學生提供已確認的兩項進度，原始登記待核對，未形成最後裁定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-2": "學生得知可履行的具體回覆時間後停止當次反覆追問進度。",
+        "R2:student_a:10-2": "學生在明確知道剩餘工作由教師處理後，當次停止催問及反覆守候。",
+        "R3:student_a:10-2": "學生在知道哪些項目已收件後停止當次多次追問及追加資料。",
+        "R4:student_a:10-2": "學生得知已確認與待核兩項後，不再每幾分鐘折返，改記下進度及下一次詢問時間，當次催問減少；記錄讓範圍可預期，不等於安全需求增加。",
+        "R1:teacher:3-3": "教師訂出明確可履行的回覆時程並實際著手查核資料。",
+        "R1:student_a:2-2": "學生獲得明確回覆時間後回到課間且未再折返，焦慮感略為緩解。",
+        "R2:teacher:3-3": "教師接回權責內剩餘整理並實際花時間核對資料。",
+        "R2:student_a:2-2": "學生聽聞不必再額外補做且教師會依約回覆後，放下多餘名單離開。",
+        "R3:teacher:3-3": "教師逐項盤點已收件與待查項目並退回超額補做，展現清晰執行力。",
+        "R3:student_a:2-2": "在教師逐項說明後，學生停止焦急堆疊無關工作並將多帶的紙收回書包。",
+        "R4:teacher:3-3": "教師清楚回報已確認進度並堅守未核完不先定論的查核程序。",
+        "R4:student_a:4-2": "學生急切確認是否沒事，獲知未結案後記下進度與下次詢問時間以求確定感。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "c344eeb9db18f07bf3e88d9516aca96e7a2a5ebd03290e7573feb4cab7d4ee43",
+            "checkedAt": "2026-11-29T11:07:40.548Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R1"
+          ]
+        },
+        {
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "ae22fe731ee244cd548a618db65099e62a7a23975c0ab673df180c5aa996811a",
+            "checkedAt": "2026-12-02T00:19:47.681Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核"
+          },
+          "scope": "同組修後複核：將學生確認不必加交資料放在首次離開前，保留不再折返的原後果與理由。",
+          "resultIds": [
+            "R1"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "646c0e571cb1e1096c605a7952f1a7143ea3bbc9ce0c291c7b74657b2fd68a81",
+      "checkedAt": "2026-12-04T23:26:08.069Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a0ae14c4e05e32034688577e6204f98e81ef82a0faf31bedddd1d23b568e85f3",
+        "beforeSha256": "eb1a627b401cd131b8ed6c05fe43c1963a1745322ebac446a727c10a4d93f143",
+        "beforeEvidenceSha256": "2bf8ff8069a00c29a4b98657d76f8bf15cfc0ce74e51f24e28ea9698178b6d37",
+        "afterSha256": "c98bb0fb2be960fa7d7ae1c16dc87cc4c68c53c6f1100d873075b966de6152f5",
+        "evidenceStateSha256": "75cf645340ce4dd8f9a14e8b4eb1c482973f927726a9e50821ee37da64ee63b8"
+      },
+      "lastDialoguePolish": {
+        "plan": "aae2f3e6aca7176cf17b409ea3ec0a6c510e9de9fdd125569d3195dad537c4c5",
+        "beforeSource": "c98bb0fb2be960fa7d7ae1c16dc87cc4c68c53c6f1100d873075b966de6152f5",
+        "beforeEvidence": "fe885fecb4e32ad8e3353b520f4c7ffcea00d2939371a59be2a3e613cc6fdf2d",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "收到可補交資料僅是進度，不是真相已明；學生仍要確認何時再問，未知責任未公開。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "646c0e571cb1e1096c605a7952f1a7143ea3bbc9ce0c291c7b74657b2fd68a81",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0010",
+  "seedId": "S0024",
+  "codes": [
+    "1-2",
+    "2-1",
+    "5-3",
+    "12-3"
+  ],
+  "batch": "G0001-G0024",
+  "sourcePath": "content/events-v1/G/G0001-G0024/G0010.md",
+  "planningSourcePath": "content/events-v1/G/G0001-G0024/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5c67d3c72da08263d7a221f7b18337c615922736748137176e78872f20800680",
+      "checkedAt": "2026-11-28T12:55:13.471Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請值勤人員照學校原本的方式轉交餐袋。",
+            "action": "導師已請值勤人員按既有收件路徑轉交餐袋。",
+            "tradeoff": "維持一致，但家長需等候。"
+          },
+          {
+            "id": 2,
+            "text": "先把班上交給接手老師，再由自己親自領餐。",
+            "action": "導師已在可離班且已有照看交接時親領餐袋。",
+            "tradeoff": "當次迅速，但占用導師時間。"
+          },
+          {
+            "id": 3,
+            "text": "問校方這次是否符合例外，由負責的人決定。",
+            "action": "導師已核對校方是否有適用的必要例外，由權責者決定。",
+            "tradeoff": "保留合理彈性，但不能保證核准。"
+          },
+          {
+            "id": 4,
+            "text": "和家長確認餐點能放多久，安排最近一次可送進來的時間。",
+            "action": "導師已與家長確認安全保存時限，協調最近一次合規配送。",
+            "tradeoff": "兼顧可食性，但未必符合家長理想時間。"
+          },
+          {
+            "id": 5,
+            "text": "孩子和家長都同意的話，今天吃校內餐，餐袋請家長帶回。",
+            "action": "導師已徵得孩子及家長同意，今天用校內餐，餐袋由家長帶回。",
+            "tradeoff": "不耽誤吃飯，但家庭準備落空。"
+          },
+          {
+            "id": 6,
+            "text": "這次送妥後，和家長說好以後固定怎麼交餐。",
+            "action": "導師已完成當次轉交後，和家長約定往後固定收件方式。",
+            "tradeoff": "改善持續性，但多一次協調。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "坦白自己也還沒吃飯、不想在電話裡僵持，先請值勤照規送餐，晚點再傳文字說明。",
+          "action": "導師已坦言自己還沒吃午飯、不願繼續電話拉扯，先掛斷交由值勤按規送餐，晚點再以文字補齊說明。",
+          "tradeoff": "快速止住爭執且不破例，但家長可能覺得被敷衍而火氣更大。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1189151600
+        },
+        "selectedIds": [
+          2,
+          5,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 4,
+          "D": 2
+        },
+        "optionsDigest": "d0d9ef568f70fae7bca2ba32921814a0ed4515428f9395ae48cd221b5ca5d951"
+      },
+      "consequenceDirections": {
+        "A": "孩子可能失落或鬆口氣，家長需處理帶回餐點；不預設可久放。",
+        "B": "當次收件照規完成且導師得以脫身，但家長情緒可能累積到晚點文字回覆時爆發。",
+        "C": "在保存時限內協調配送，家長未必滿意等待。",
+        "D": "餐點較快送到，但導師失去自己吃飯與休息時間。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "targetedRevisionNotes": "跨批輕量觀察發現角色列誤把次要提及人物當作持碼主體；依原核准人物與四碼因果定向更正槽位，開場、候選客觀行動及抽選不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:20:44.951Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord2語病，並將emotional改為導師坦白餓得不想電話僵持、先交值勤按規送餐再文字說明的實質取捨，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "請值勤人員照學校原本的方式轉交餐袋。",
+                "action": "導師已請值勤人員按既有收件路徑轉交餐袋。",
+                "tradeoff": "維持一致，但家長需等候。"
+              },
+              {
+                "id": 2,
+                "text": "先把班上交給接手老師，再由你親自領餐。",
+                "action": "導師已由你在可離班且已有照看交接時親領餐袋。",
+                "tradeoff": "當次迅速，但占用導師時間。"
+              },
+              {
+                "id": 3,
+                "text": "問校方這次是否符合例外，由負責的人決定。",
+                "action": "導師已核對校方是否有適用的必要例外，由權責者決定。",
+                "tradeoff": "保留合理彈性，但不能保證核准。"
+              },
+              {
+                "id": 4,
+                "text": "和家長確認餐點能放多久，安排最近一次可送進來的時間。",
+                "action": "導師已與家長確認安全保存時限，協調最近一次合規配送。",
+                "tradeoff": "兼顧可食性，但未必符合家長理想時間。"
+              },
+              {
+                "id": 5,
+                "text": "孩子和家長都同意的話，今天吃校內餐，餐袋請家長帶回。",
+                "action": "導師已徵得孩子及家長同意，今天用校內餐，餐袋由家長帶回。",
+                "tradeoff": "不耽誤吃飯，但家庭準備落空。"
+              },
+              {
+                "id": 6,
+                "text": "這次送妥後，和家長說好以後固定怎麼交餐。",
+                "action": "導師已完成當次轉交後，和家長約定往後固定收件方式。",
+                "tradeoff": "改善持續性，但多一次協調。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "坦白自己也餓得不想再解釋，仍親自向家長把流程說完。",
+              "action": "導師已坦白自己也餓得不想講規則，仍親自把當次流程向家長說完。",
+              "tradeoff": "讓孩子免於傳話，但教師得承受火氣。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 2296654423
+            },
+            "selectedIds": [
+              1,
+              6,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": 1,
+              "B": 5,
+              "C": 6,
+              "D": "emotional"
+            },
+            "optionsDigest": "f137d65f350ab70e2776b12027495a38e2ad2afac403ad5c0270cd0a2c6d99b6"
+          },
+          "previousConsequenceDirections": {
+            "A": "餐點進入正式交接，家長可能嫌慢；學生不用自行下樓。",
+            "B": "孩子可能失落或鬆口氣，家長需處理帶回餐點；不預設可久放。",
+            "C": "下次較可預期，家長可能需改行程；學生減少門口尷尬。",
+            "D": "家長可能尊重成人出面，也可能繼續抱怨；交付仍走既有流程。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5c9bcafb7ac7515feaa0c7264dcc704df1896c42dea877ca20a7e5a9c1bc9d14",
+      "checkedAt": "2026-11-29T10:53:45.410Z",
+      "resultCausality": {
+        "R1": "雙方已同意校內餐替代，家長帶回餐袋自行處理，學生未下樓也未被要求替導師安撫家長；下次收件時段待確認。",
+        "R2": "餐點經合規流程送達，導師稍後履行文字說明；家長明確不滿急掛電話，未因配送成功自動和解。",
+        "R3": "依已確認安全時限完成最近合規配送，家長接受交件但不滿等待；學生留在樓層，實際送達時間有回覆。",
+        "R4": "完成照看交接後導師親領餐，學生未違反樓層規則且不需代為答辯；家長肯定教師自己出面，導師犧牲午餐空檔。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-3": "雖失望仍履行雙方同意的替代安排，帶回餐袋並改問下次正常收件。",
+        "R2:guardian_a:2-1": "收到晚點文字說明仍明確表達被急掛電話的火氣。",
+        "R3:guardian_a:12-3": "接受最近合規配送而非堅持指定孩子下樓，轉問下次提早送的方式。",
+        "R4:guardian_a:5-3": "看到導師自己出面說明、未讓孩子受問，明確致謝其承擔方式。",
+        "R4:guardian_a:2-1": "看見導師親自領餐並替其說明後，原本想抱怨的火氣平息並傳訊致謝。",
+        "R1:guardian_a:2-1": "家長雖同意改吃校內餐，但電話那頭仍重重嘆氣並抱怨「那我白跑了」，帶著不快情緒。",
+        "R1:teacher:1-2": "面對家長嘆氣抱怨，導師未推給孩子安撫，冷靜自行說明改餐安排與下次確認時間，保持克制。",
+        "R2:guardian_a:5-3": "家長不滿導師急掛電話，僅冷淡回覆「收到」而未接受好意，對導師配合好感下降。",
+        "R2:teacher:1-2": "收到家長指責後，導師刪掉已打好的重複規定並誠實承認收線未講完整，克制衝突衝動。",
+        "R3:guardian_a:2-1": "家長雖交件仍不斷念叨少等幾分鐘不就好了並追問送達時間，顯露煩躁與不滿。",
+        "R3:teacher:1-2": "導師未叫孩子下樓取巧，依合規時限處理並冷靜回覆實際送達時間，展現克制與原則。",
+        "R4:teacher:1-2": "面對家長抱怨與要求代答，導師先完成照看交接後親領餐袋並自行說明經過，處置冷靜克制。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "1321bfbe71e3eb78c6253f73c0749df62bddc54f12017c8311554f8b67ef76bc",
+      "checkedAt": "2026-12-04T11:19:27.106Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3f37a4e43b1385f6c5051b2c828dceb9d39e15ca5bc5167007c9a4ea94fe2b63",
+        "beforeSha256": "e6e41754ce28c9fe38ea8fbea605d59a0065c574ca91fdd5c768ee30ad8cb9fa",
+        "beforeEvidenceSha256": "cf3ddaca651e2a4ecbea1b71c3f22bbdbb58df2b280a48e982b57313f1434076",
+        "afterSha256": "1321bfbe71e3eb78c6253f73c0749df62bddc54f12017c8311554f8b67ef76bc",
+        "evidenceStateSha256": "86efb95f371a9994cf16b1bc985b3139b81300109df3d14c66da9efb75bfb6a8"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "1321bfbe71e3eb78c6253f73c0749df62bddc54f12017c8311554f8b67ef76bc",
+    "seedAssignmentVersion": 1
+  }
+}

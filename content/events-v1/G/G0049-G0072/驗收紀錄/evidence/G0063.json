@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0063",
+  "seedId": "S0104",
+  "codes": [
+    "2-2",
+    "4-1",
+    "6-4",
+    "8-2"
+  ],
+  "batch": "G0049-G0072",
+  "sourcePath": "content/events-v1/G/G0049-G0072/G0063.md",
+  "planningSourcePath": "content/events-v1/G/G0049-G0072/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "17bf1f68578b9bdf1c755decc43f2e5f6f13aab3c370bc816fe9e65affeabaa4",
+      "checkedAt": "2026-11-28T12:59:32.853Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "改用作者同意、沒有寫名字的短作品。",
+            "action": "導師已改用已獲同意的不具名短件。",
+            "tradeoff": "降低人情壓力但仍可能猜作者。"
+          },
+          {
+            "id": 2,
+            "text": "由你先示範一段具體回饋。",
+            "action": "導師已由教師先示範一段具體回饋。",
+            "tradeoff": "有語言支架但占用時間。"
+          },
+          {
+            "id": 3,
+            "text": "讓他先評自己的作品，別人願意再補充。",
+            "action": "導師已保留自評，讓他人自願補充。",
+            "tradeoff": "自主較高但觀點有限。"
+          },
+          {
+            "id": 4,
+            "text": "雙方都同意的話再換件，不當成在逃避。",
+            "action": "導師已提議在雙方都同意的前提下換件練習，不把換件當成逃避。",
+            "tradeoff": "可保練習但須等雙方點頭且需重新配對。"
+          },
+          {
+            "id": 5,
+            "text": "評語先私下交給你，不直接給好友。",
+            "action": "導師已將回饋改為私下交教師，不直接交好友。",
+            "tradeoff": "減低當面壓力但教師多轉譯。"
+          },
+          {
+            "id": 6,
+            "text": "改用虛構作品練習判斷，不評班上作品。",
+            "action": "導師已改談虛構示例的判準，不評本班作品。",
+            "tradeoff": "風險低但真實性較少。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "「我也最怕評熟人。」今天先拿自己的教案寫一張回饋。",
+          "action": "導師已承認自己最怕評熟人，今天先把第一張回饋寫給自己的教案。",
+          "tradeoff": "接住焦慮但教師暴露不足。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4045404410
+        },
+        "selectedIds": [
+          5,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 2,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "f5c56b96ca27aca4dff99e86cf6cfab6c581b3c28f0ec60c30cfec79ea2aedd5"
+      },
+      "consequenceDirections": {
+        "A": "回饋改私下交教師，減低當面壓力但教師多轉譯。",
+        "B": "教師先示範一段具體回饋，有語言支架但占用時間。",
+        "C": "學生可能願意嘗試；不能要求以感動換參與。",
+        "D": "若雙方同意換件可減輕友誼壓力，否則仍須另尋配對。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:26:38.679Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord4（原B）以雙方同意為條件卻寫成「已經雙方同意換件」且主詞錯亂，改為提出條件式換件提議，依SOP重抽。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "改用作者同意、沒有寫名字的短作品。",
+                "action": "導師已改用已獲同意的不具名短件。",
+                "tradeoff": "降低人情壓力但仍可能猜作者。"
+              },
+              {
+                "id": 2,
+                "text": "由你先示範一段具體回饋。",
+                "action": "導師已由教師先示範一段具體回饋。",
+                "tradeoff": "有語言支架但占用時間。"
+              },
+              {
+                "id": 3,
+                "text": "讓他先評自己的作品，別人願意再補充。",
+                "action": "導師已保留自評，讓他人自願補充。",
+                "tradeoff": "自主較高但觀點有限。"
+              },
+              {
+                "id": 4,
+                "text": "雙方都同意的話換件，不當成在逃避。",
+                "action": "導師已經雙方同意換件，不把換件當逃避。",
+                "tradeoff": "可保練習但需重新配對。"
+              },
+              {
+                "id": 5,
+                "text": "評語先私下交給你，不直接給好友。",
+                "action": "導師已將回饋改為私下交教師，不直接交好友。",
+                "tradeoff": "減低當面壓力但教師多轉譯。"
+              },
+              {
+                "id": 6,
+                "text": "改用虛構作品練習判斷，不評班上作品。",
+                "action": "導師已改談虛構示例的判準，不評本班作品。",
+                "tradeoff": "風險低但真實性較少。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "「我也最怕評熟人。」今天先拿自己的教案寫一張回饋。",
+              "action": "導師已承認自己最怕評熟人，今天先把第一張回饋寫給自己的教案。",
+              "tradeoff": "接住焦慮但教師暴露不足。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3417585349
+            },
+            "selectedIds": [
+              3,
+              1,
+              4
+            ],
+            "finalChoiceMap": {
+              "A": 3,
+              "B": 4,
+              "C": "emotional",
+              "D": 1
+            },
+            "optionsDigest": "8ab82e84b6dbf4938f334821da801707cc0ac2f05e842c5b1a914c832e869ebe"
+          },
+          "previousConsequenceDirections": {
+            "A": "本人可展示判斷；同學未必響應。",
+            "B": "友誼壓力減少；其他人也需同意。",
+            "C": "學生可能願意嘗試；不能要求以感動換參與。",
+            "D": "學生可練判斷；需選不可回指片段。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f672c48acb4fb07c2f69b764ac29619c0c527160bc29024ffae9f43f690bde39",
+      "checkedAt": "2026-12-04T23:26:07.992Z",
+      "resultCausality": {
+        "R1": "學生完成私下評語提交，教師依約處理回饋而非直接轉給好友；教師增加整理負擔。",
+        "R2": "導師提供具體回饋語句示範，學生開始寫出觀察但仍可保留不立即提交；練習時間延後。",
+        "R3": "導師先對自己教案示範具體評語並修改一項內容，學生暫未評好友作品；練習延後且保留拒絕權。",
+        "R4": "原評閱雙方及交換對象皆自願同意後重新配對，學生開始針對不同作品寫回饋；不強迫友誼立即和好。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "避免直接對好友交評語後，學生對當面傷害關係的擔心稍降。",
+        "R3:student_a:4-1": "學生親自指出導師教案的一個不清楚條件，證明自己也能提出具體評閱意見。",
+        "R4:student_a:4-1": "學生原本拒接指定好友作品，換成雙方同意的作品後願意重新寫卡、主動指出段落，恢復投入評閱練習的意願。",
+        "R2:student_a:2-2": "聽見具體觀察而非評價人的示範後，對寫評語會傷友誼的擔憂略減，開始在卡上寫出半句觀察。",
+        "R1:student_a:4-1": "學生終於寫下具體優點與看不懂之處完成回饋卡，並在午餐後試著問好友願不願意聽其中一點。",
+        "R1:teacher:4-1": "導師承擔額外整理工作，確認可回饋內容並完成私下評語的中繼引導。",
+        "R2:student_a:4-1": "學生在導師示範後開始試著在回饋卡上寫出半句具體觀察。",
+        "R2:teacher:6-4": "導師直接示範如何指出待補充之處而不迴避問題，並坦然說明練習時間延後。",
+        "R3:student_a:6-4": "原本不敢評的學生鼓起勇氣指出老師題目裡一個不清楚的條件，降低迴避。",
+        "R3:teacher:6-4": "導師公開承認自己也怕評熟人，直接拿自己教案示範被挑毛病並當場修改。",
+        "R4:student_a:2-2": "確認雙方同意換件且好友理解不是寫太差才被拒評後，學生對評閱的焦慮降低。",
+        "R4:teacher:4-1": "導師以雙方同意機制重新配對並負責正式分數，讓學生順利開始寫具體回饋。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f672c48acb4fb07c2f69b764ac29619c0c527160bc29024ffae9f43f690bde39",
+      "checkedAt": "2026-12-04T23:26:07.994Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "7936d9fbfaf131c687bc3a3114439a823d1143ed47ab0109e6a07c57fb7af7e1",
+        "beforeSha256": "f3b1ffdd2d521b708a1cc8d79afc4b7a6eb36e7cc68d775ad23c429a33fb744f",
+        "beforeEvidenceSha256": "35c1e90034dcf192864824edf283338bed27dd7ee07e827622f1d9017b418a54",
+        "afterSha256": "b87ecc3a9416d17f9f51283b3a274cf57b85e1c029e60cd7621b4fc83cc1df4d",
+        "evidenceStateSha256": "a02e7f5e21fe42dc52a88b96aaa553539196a8d95e502e909e91e7c6967d66c6"
+      },
+      "lastDialoguePolish": {
+        "plan": "09b5204247d11a86af0565c80f8fff8e47bfd852b2a20aa58c7263fe8e10b6b0",
+        "beforeSource": "b87ecc3a9416d17f9f51283b3a274cf57b85e1c029e60cd7621b4fc83cc1df4d",
+        "beforeEvidence": "015717812f838aac7a49d9344f4244fd7182736104f2162d1ad0be198ebbd4c6",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "保留教師原句、不替好友評分、以看得到的線索寫回饋及不立即交；把學生的間接問句還原成當面確認。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f672c48acb4fb07c2f69b764ac29619c0c527160bc29024ffae9f43f690bde39",
+    "seedAssignmentVersion": 1
+  }
+}

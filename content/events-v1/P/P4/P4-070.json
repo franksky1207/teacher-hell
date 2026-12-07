@@ -1,0 +1,75 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-070",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "讀書也有自己的順序",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "short": {
+      "ref": "student-032",
+      "label": "先做短題的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-032",
+        "wear": "uniform-summer"
+      }
+    },
+    "long": {
+      "ref": "student-039",
+      "label": "先讀長篇的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-039",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 2,
+    "情緒": 0,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "週六自習，你經過教室的走道，看到靠邊的學生把長篇閱讀資料往旁邊放，先寫手邊的幾道短題。隔了沒幾張桌子，另一位學生卻先把長的那份攤開，短題壓在下面。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "short",
+        "long"
+      ],
+      "expression": {
+        "short": "calm",
+        "long": "calm"
+      }
+    },
+    {
+      "text": "第一位寫完一題就翻下一題，沒多久才拿起長的那份，從頭開始讀。另一位一直讀到段落結束，才把短題抽出來，低頭開始寫。兩個人沒有交談，也沒顧著看對方做哪一頁。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "短的先做，比較容易坐定。長的先讀也好，剛開始還比較有精神。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "teacher",
+      "presentation": "monologue"
+    },
+    {
+      "text": "等你再經過，兩張桌面上擺的資料，剛好跟一開始對換了。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

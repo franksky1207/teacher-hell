@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0532",
+  "seedId": "S0778",
+  "codes": [
+    "1-4",
+    "4-2",
+    "7-3",
+    "11-1"
+  ],
+  "batch": "G0529-G0552",
+  "sourcePath": "content/events-v1/G/G0529-G0552/G0532.md",
+  "planningSourcePath": "content/events-v1/G/G0529-G0552/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "33e8558696d3d48c33d2231c3ffe0a5812e7a9085edf8f13ff38294293f36ed9",
+      "checkedAt": "2026-11-28T13:35:29.264Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只詢問一次有限示範，數量另由本人明確同意。",
+            "action": "導師已提出一次性限量示範邀請，尚未取得設備與人力使用同意。",
+            "tradeoff": "能看見的份量少"
+          },
+          {
+            "id": 2,
+            "text": "向學校提出正式預算與人力估算，不靠私盒續印。",
+            "action": "導師已提交可行性與預算評估需求，未承諾經費或新增同事任務。",
+            "tradeoff": "要等待審核"
+          },
+          {
+            "id": 3,
+            "text": "拒絕行政提出的擴班想法，只留原本已准許的部分。",
+            "action": "導師已明確婉拒超出原核定範圍的擴班構想，僅維持原已准許部分，未取消他人正式權利或必要課務。",
+            "tradeoff": "失去推廣機會"
+          },
+          {
+            "id": 4,
+            "text": "改提供可合法自行列印的自製電子檔，不代印裝訂。",
+            "action": "導師已提供本人有權分享、無學生個資的自製檔案，明示不含印製服務。",
+            "tradeoff": "接收者要自行處理成冊"
+          },
+          {
+            "id": 5,
+            "text": "詢問校內既有影印裝訂管道能否接這個有限需求。",
+            "action": "導師已向承辦查詢既有服務與條件，尚未取得預約或核准。",
+            "tradeoff": "需配合原排程"
+          },
+          {
+            "id": 6,
+            "text": "今天不再示範製作，交流只談已完成樣本的教法。",
+            "action": "導師已取消自身非必要現場製作環節，改以已授權樣本作有限討論。",
+            "tradeoff": "少了操作體驗"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我其實喜歡手工，自己買材料做一小本，不把興趣報成各班都做得到。",
+          "action": "導師已用自費安全材料完成一本自用小冊，不借同事設備或要求續印。",
+          "tradeoff": "花私人預算，也可能做得很慢"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3851884113
+        },
+        "selectedIds": [
+          3,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 3,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "0a32f41ddd27bce642a6858dc9904e18bb0ea6e3d625764ec39f4ef250f2abf1"
+      },
+      "consequenceDirections": {
+        "A": "學校可看見真實成本，未准前不可先接單。",
+        "B": "明確拒絕行政擴班構想僅維持原准許範圍，失去推廣機會但守住同事負荷。",
+        "C": "教師可保留樂趣，不拿私人成品當免費量產證明。",
+        "D": "提出一次性限量示範邀請須待設備與人力同意，能見份量少。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:35:29.259Z",
+          "reason": "B4定向修正：修正ord3「撤教師原擴班提案」與開場行政想擴各班不符，改為明確婉拒行政提出的擴班想法、僅維持原已准許部分，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "只詢問一次有限示範，數量另由本人明確同意。",
+                "action": "導師已提出一次性限量示範邀請，尚未取得設備與人力使用同意。",
+                "tradeoff": "能看見的份量少"
+              },
+              {
+                "id": 2,
+                "text": "向學校提出正式預算與人力估算，不靠私盒續印。",
+                "action": "導師已提交可行性與預算評估需求，未承諾經費或新增同事任務。",
+                "tradeoff": "要等待審核"
+              },
+              {
+                "id": 3,
+                "text": "拒絕我自己提出的擴班建議，只用原已准許部分。",
+                "action": "導師已撤回自身非必要擴班提案，未取消他人正式權利或必要課務。",
+                "tradeoff": "失去推廣機會"
+              },
+              {
+                "id": 4,
+                "text": "改提供可合法自行列印的自製電子檔，不代印裝訂。",
+                "action": "導師已提供本人有權分享、無學生個資的自製檔案，明示不含印製服務。",
+                "tradeoff": "接收者要自行處理成冊"
+              },
+              {
+                "id": 5,
+                "text": "詢問校內既有影印裝訂管道能否接這個有限需求。",
+                "action": "導師已向承辦查詢既有服務與條件，尚未取得預約或核准。",
+                "tradeoff": "需配合原排程"
+              },
+              {
+                "id": 6,
+                "text": "今天不再示範製作，交流只談已完成樣本的教法。",
+                "action": "導師已取消自身非必要現場製作環節，改以已授權樣本作有限討論。",
+                "tradeoff": "少了操作體驗"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我其實喜歡手工，自己買材料做一小本，不把興趣報成各班都做得到。",
+              "action": "導師已用自費安全材料完成一本自用小冊，不借同事設備或要求續印。",
+              "tradeoff": "花私人預算，也可能做得很慢"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 2375868625
+            },
+            "selectedIds": [
+              5,
+              2,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 5,
+              "B": "emotional",
+              "C": 6,
+              "D": 2
+            },
+            "optionsDigest": "f865d4632f2b7d7e30e1f7b75e2715b511e5a23e41b3e22623788ef4c4d76a5c"
+          },
+          "previousConsequenceDirections": {
+            "A": "可用資源未必足夠，不能轉身再逼同事救急。",
+            "B": "教師可保留樂趣，不拿私人成品當免費量產證明。",
+            "C": "材料可被理解，但樣本仍須本人同意使用。",
+            "D": "學校可看見真實成本，未准前不可先接單。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5e965496ed766d3cf1719478c55715e4b9f0d0ec3b4d7ff401de10c78ba59729",
+      "checkedAt": "2026-11-30T15:02:01.167Z",
+      "resultCausality": {
+        "R1": "學校已收到預算人力評估，尚未核准；同事不承擔新增印製，既有少量作業續行。",
+        "R2": "額外擴班構想已拒絕，原核定少量印製維持；同事按既有分工處理餘量，無新增私人供應。",
+        "R3": "導師自費完成一冊私人小本並收拾材料；同事只口頭提醒方法，未出借設備或答應擴印。",
+        "R4": "一次示範邀請未獲接受，設備及人力均未授權；導師新增條件確認待辦，原少量印製繼續。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G026",
+          "values": [
+            -1,
+            -1,
+            2,
+            -2
+          ],
+          "key": "-1,-1,2,-2"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:1-4": "同事堅持私人設備不得被當成學校常態供應，維持工作原則",
+        "R1:teacher_a:4-2": "同事確認無新印製授權，對自己必須承擔整年級要求的安全顧慮略減",
+        "R1:teacher:1-4": "導師將個人設備與正式公費責任分開列明，維持原則",
+        "R1:teacher:11-1": "導師取消原擬自願幫忙的額外裝訂時段，降低自身非必要工作",
+        "R2:teacher_a:1-4": "同事堅持本來核准多少就做到多少，不接受行政模糊加量",
+        "R2:teacher_a:4-2": "同事確定不會被臨時要求擴班印製，對私人器材耗損的安全需求稍降",
+        "R2:teacher:1-4": "導師清楚拒絕超出核准範圍的擴印，守住職務與私人資源界線",
+        "R2:teacher:11-1": "導師不再追辦原來臨時擴班的額外協調工作",
+        "R3:teacher_a:1-4": "同事仍維持私人設備與正式學校供應不得混用的原則",
+        "R3:teacher_a:4-2": "同事確認導師只用自己的材料，不會再動用其私人機具，安全顧慮減輕",
+        "R3:teacher:1-4": "導師完成自用冊且明確不拿它當學校供應保證，守住資源界線",
+        "R3:teacher:11-1": "導師實際自費裝訂並收拾兩次失敗碎紙，增加本人當次私人工作",
+        "R4:teacher_a:1-4": "同事向導師明定私人機具使用前須確認數量與操作者，維持原則",
+        "R4:teacher_a:4-2": "同事見沒有任何人強行借走其工具，對器材被擅用的顧慮略減",
+        "R4:teacher:1-4": "導師沒有把尚未取得同意的邀請當成設備可用，守住授權界線",
+        "R4:teacher:11-1": "導師新增向承辦查明操作者、數量與期限的實際待辦"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B23 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed; G0546 excluded pending lawful resolution"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "411aafa1c29105a0dd79e4668728c79737b3e4ee266c9579577a43948ccf0c0a",
+      "checkedAt": "2026-12-04T16:19:41.954Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "455f43f99b90d7cf8933ccd75518dad6d66d201cadcb6e36d8bdbd14c8e63383",
+        "beforeSha256": "2f67e15a8f445329092bd341a691681e133f5783b7bc27029db02c8bfe220958",
+        "beforeEvidenceSha256": "de617a72d986c1a1e563d713627ae33fc92f0e87883d92f97ee0b974ed7dad8e",
+        "afterSha256": "411aafa1c29105a0dd79e4668728c79737b3e4ee266c9579577a43948ccf0c0a",
+        "evidenceStateSha256": "8c69d338ec43d6e88521f99498df1e219bf1228297b354973284629ed793b04f"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "411aafa1c29105a0dd79e4668728c79737b3e4ee266c9579577a43948ccf0c0a",
+    "seedAssignmentVersion": 1
+  }
+}

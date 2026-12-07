@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0147",
+  "seedId": "S0235",
+  "codes": [
+    "2-4",
+    "3-4",
+    "4-3",
+    "11-3"
+  ],
+  "batch": "G0145-G0168",
+  "sourcePath": "content/events-v1/G/G0145-G0168/G0147.md",
+  "planningSourcePath": "content/events-v1/G/G0145-G0168/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f80717f7f8befdf0ced6dc53e9be844101a5528e0435b033a153b1574fa3408d",
+      "checkedAt": "2026-11-27T04:09:32.283Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請同事用同一題走另一條可行解法。",
+            "action": "導師已請同事用同一題走另一條可行解法。",
+            "tradeoff": "看得見多解；多用課時。"
+          },
+          {
+            "id": 2,
+            "text": "先讓學生完成自己的解法，再分享願意公開的部分。",
+            "action": "導師已先讓學生完成自己的解法，再分享願意公開的部分。",
+            "tradeoff": "保留主導；作品會不整齊。"
+          },
+          {
+            "id": 3,
+            "text": "保留圖像法，標出在哪些條件才適用。",
+            "action": "導師已保留圖像法，標出在哪些條件才適用。",
+            "tradeoff": "方法有界線；說明較長。"
+          },
+          {
+            "id": 4,
+            "text": "由同事自願再帶一小組，其餘依原進度練。",
+            "action": "導師已由同事自願再帶一小組，其餘依原進度練。",
+            "tradeoff": "能細看；同事額外投入。"
+          },
+          {
+            "id": 5,
+            "text": "請學生只解釋一個轉折，不比誰畫得最像。",
+            "action": "導師已請學生只解釋一個轉折，不比誰畫得最像。",
+            "tradeoff": "聚焦理解；教師需逐一聽。"
+          },
+          {
+            "id": 6,
+            "text": "把兩種已確認可用的作法並排，不標哪張是老師的。",
+            "action": "導師已把兩種已確認可用的作法並排，不標哪張是老師的。",
+            "tradeoff": "降低權威暗示；整理費工。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "不服大家覺得照畫就會，拿你自己一張故意標錯轉彎的圖請他們找。",
+          "action": "導師已以本人製作且明標錯例的圖作短練習，要求找出轉折錯誤並由授課者核正，不更動學生原解法評分。",
+          "tradeoff": "用錯例挑戰；也可能把人弄亂。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1275202018
+        },
+        "selectedIds": [
+          3,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 2,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "274291cab3960cdcfc6e0f619757668faef1272f7f5bdcdde8bc8921e2ad3410"
+      },
+      "consequenceDirections": {
+        "A": "可辨會想或只描，同學可能緊張；不能以口快判能力。",
+        "B": "原想法可能留下，學生也可能選圖像法；教師要看不同版本。",
+        "C": "學生能看例外，任課可保設計；未必立即會判斷。",
+        "D": "學生可指出錯處，教師得清楚標示是錯例並在當節核正；不能讓錯版流作答案。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5c509b392835d3ca6543a480cae9de5baff288fb13adeb965abbb9f9ee0d0e3f",
+      "checkedAt": "2026-11-29T22:05:11.690Z",
+      "resultCausality": {
+        "R1": "學生以一個轉折說明理解，任課教師認可合條件的不同走法，原圖不再當唯一標準。",
+        "R2": "學生先完成自己的解法再選擇分享，同事取得不同解題過程，沒有統一重畫。",
+        "R3": "圖像方法被標示適用條件，任課教師當場修正不適用的路徑並增加反例討論。",
+        "R4": "已使用明標錯例的圖供學生辨錯，任課老師核正條件，學生原解法未被改分。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G033",
+          "values": [
+            -1,
+            2,
+            -1,
+            -2
+          ],
+          "key": "-1,2,-1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-4": "導師把比較圖形改為聆聽推理，實際調整指導方式",
+        "R1:teacher_a:3-4": "任課教師依學生回應調整圖像示範節奏",
+        "R1:teacher_a:11-3": "同事實際投入額外時間逐一看學生替代解法",
+        "R2:teacher:3-4": "導師改採先獨立完成再分享的教學安排",
+        "R2:teacher_a:2-4": "同事看見學生真實思路與可討論的成果而感到高興",
+        "R2:teacher_a:3-4": "同事由統一圖示轉向分析不同解法",
+        "R3:teacher:3-4": "導師將示範調整成先核對適用條件",
+        "R3:teacher_a:3-4": "同事親自修正原圖並改採條件檢查",
+        "R3:teacher_a:11-3": "同事額外投入時間帶學生找反例與核正",
+        "R4:teacher:3-4": "導師自行設計標明錯誤的練習，拓展解題引導方式",
+        "R4:teacher_a:3-4": "同事依學生質疑改問更能檢查推理的問題",
+        "R4:teacher_a:11-3": "同事親自接續學生對錯例難度的質疑、改問判斷步驟，實際投入額外引導；投入教學不直接等於愉悅增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5631ddfa21c830aa80669d9fdd05f98f0babe745d8dbaa9377a398a3b889074d",
+      "checkedAt": "2026-12-04T16:19:28.034Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "2211a775e471d70485a87a4662697ac8e1f6cce8dbd29e16c3857f8e74337027",
+        "beforeSha256": "2d5d3c9b9b27bb68ac8ae1386f7fa6440947fd29941edb203f496f1e39fee413",
+        "beforeEvidenceSha256": "51f9869d67b32604257bc2f6c1bdb34223bb9a4285d5e46697fae4f3711f28cb",
+        "afterSha256": "5631ddfa21c830aa80669d9fdd05f98f0babe745d8dbaa9377a398a3b889074d",
+        "evidenceStateSha256": "da8aa784fe2f673a00cfd8cc827b7372578a55aacb94baa69057bfb6a1f12378"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5631ddfa21c830aa80669d9fdd05f98f0babe745d8dbaa9377a398a3b889074d",
+    "seedAssignmentVersion": 1
+  }
+}

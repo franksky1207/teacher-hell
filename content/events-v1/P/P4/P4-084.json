@@ -1,0 +1,78 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-084",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "行政資料少了一張影本",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "admin": {
+      "label": "行政同事",
+      "ref": "person:p4-saturday-office-admin",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-03"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 0,
+    "情緒": -1,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "週六到行政辦公室辦例行文件，你和收件的行政同事照清單點份數。輪到最後那張空白格式，正本在你手上，附件裡卻還少一張影本。",
+      "background": "school-administration",
+      "light": "day",
+      "enter": [
+        "admin"
+      ],
+      "pose": {
+        "admin": "side"
+      }
+    },
+    {
+      "text": "這張正本你要帶回去用，這邊留影本就好。照原來的方式，拿正本印一張就行。",
+      "background": "school-administration",
+      "light": "day",
+      "pose": {
+        "admin": "gesture"
+      },
+      "speaker": "admin"
+    },
+    {
+      "text": "好，難怪我怎麼數都差一張。我剛還把正本一起算進去。",
+      "background": "school-administration",
+      "light": "day",
+      "speaker": "teacher",
+      "pose": {
+        "admin": "neutral"
+      }
+    },
+    {
+      "text": "你在辦公室裡照平常的流程印了一張，自己留好正本，把剛印的那張交給同事。他順著清單點到最後，把補齊的整份收下。",
+      "background": "school-administration",
+      "light": "day",
+      "pose": {
+        "admin": "neutral"
+      }
+    },
+    {
+      "text": "這樣就齊了。正本帶走就好，不用再跑一趟。",
+      "background": "school-administration",
+      "light": "day",
+      "speaker": "admin"
+    }
+  ]
+}

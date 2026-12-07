@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0803",
+  "seedId": "S1237",
+  "codes": [
+    "2-3",
+    "5-4",
+    "6-4",
+    "12-2"
+  ],
+  "batch": "G0793-G0816",
+  "sourcePath": "content/events-v1/G/G0793-G0816/G0803.md",
+  "planningSourcePath": "content/events-v1/G/G0793-G0816/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "25a334466b8b5f9c1e44baf1491b39643f1d48536532b83a97f26aed655534e8",
+      "checkedAt": "2026-11-27T14:16:49.428Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "之後本人的班務只用原可安排時段，不再私下借他的課。",
+            "action": "導師已撤回本人未定的非必要私借需求，維持原正式排課程序。",
+            "tradeoff": "自己的時間更擠"
+          },
+          {
+            "id": 2,
+            "text": "邀他私下只談已核實的兩次借課，不追問誰傳話。",
+            "action": "導師已提出可拒絕的有限工作事實談話邀請，未取得答應或判定動機。",
+            "tradeoff": "可能只得到沒關係"
+          },
+          {
+            "id": 3,
+            "text": "請教務以原程序統一受理班務調課需求，不由熟人口頭協調。",
+            "action": "導師已提出限現行制度的正式受理需求，不核定新排課規則。",
+            "tradeoff": "程序變慢"
+          },
+          {
+            "id": 4,
+            "text": "把本人可公開的班務時段提供他看，不要求他交自己的行程。",
+            "action": "導師已提供本人非敏感工作安排的有限說明，不蒐集他人私事。",
+            "tradeoff": "可能看起來像辯解"
+          },
+          {
+            "id": 5,
+            "text": "這次不再延伸談茶水間話，原必要回覆只以正式文字確認。",
+            "action": "導師已停止本人非必要傳話追問，將原必要工作確認轉為允許的文字方式。",
+            "tradeoff": "私人距離會拉開"
+          },
+          {
+            "id": 6,
+            "text": "若他願意，一起列出下次調課前必須明說的條件。",
+            "action": "導師已提出限原工作範圍的自願條件確認，不取得同意或新增制度。",
+            "tradeoff": "像又多一項整理工作"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被那句刺到，今天不再陪著說笑，直說我聽了不舒服，但不追究來源；這杯茶喝完各自做事。",
+          "action": "導師已作本人有限私人感受表達並結束非必要寒暄，不認定傳聞為已證實言論或撤正式合作。",
+          "tradeoff": "交情可能暫時降溫，自己也不好下台"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1389760579
+        },
+        "selectedIds": [
+          3,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 5,
+          "D": 3
+        },
+        "optionsDigest": "108cf20caf8dd210d8713659f71e1e27da577ef454bc9f413ebfda9e5fda477d"
+      },
+      "consequenceDirections": {
+        "A": "教師直接表達自身人際受傷並退出額外寒暄，必要補課與工作溝通仍照常，不公審同事。",
+        "B": "可以改真實工作方式，正式必要調課仍走原程序。",
+        "C": "可保工作準確，不把冷處理擴成拒絕合作。",
+        "D": "可減私人壓力，申請不是規則已改。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "6964b2ed40d8090aa2ea0f513253f24ed542b3bdb5cb4977c6dce481fe770d34",
+      "checkedAt": "2026-12-02T02:30:57.489Z",
+      "resultCausality": {
+        "R1": "導師表達本人感受並停止非必要寒暄，無傳聞定責或撤正式合作。 導師此次直接說出自身不舒服，沒有為避免衝突繼續附和寒暄。",
+        "R2": "教師撤回未定非必要私借需求；科任確認負擔界線，原必要排課與既有交接不變。",
+        "R3": "必要課務完成書面確認，未追究傳聞；科任減少對導師動向的私下監看。 導師避開私人不滿的正面討論，只完成必要課務文字確認。",
+        "R4": "提出依原程序受理班務調課，未獲新規則；科任不再私下承諾借課。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:5-4": "科任對導師當面指出彼此尷尬的作法不滿增加。",
+        "R2:teacher:2-3": "導師將班務塞回自身有限時段，疲勞增加。",
+        "R2:teacher_a:5-4": "科任見非必要借課已停止，對導師作法的不滿減少。",
+        "R2:teacher_a:6-4": "科任直接說出不想再勉強答應，迴避正面表達的傾向降低。",
+        "R3:teacher_a:12-2": "科任取得正式時段資訊後不再私下盯導師進出。",
+        "R3:teacher_a:6-4": "科任改以書面明確回覆界線，不再以模糊同意逃避。",
+        "R4:teacher:2-3": "班務需等待正式時段，導師本人時間壓力與疲勞增加。",
+        "R4:teacher_a:5-4": "科任不必再應付私人借課，不滿降低。",
+        "R4:teacher_a:6-4": "科任明確表示不再私下含糊答應，迴避表達減少。",
+        "R1:teacher:6-4": "教師雖怕同事關係尷尬，仍當面說清自身感受，迴避衝突傾向下降。",
+        "R3:teacher:6-4": "教師主動選擇避開私人衝突、以正式文字取代當面感受表達，迴避衝突傾向提高。",
+        "R1:teacher_a:6-4": "同事只說以後少講並刻意避開視線，未就不滿正面討論，衝突迴避增加；被動聽見教師界線不等於本人更能面對衝突。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3875a9ed2935bef82373857b1cdd8b119efa729c5c50d62c93a931fd64a7a55e",
+      "checkedAt": "2026-12-04T16:19:52.464Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f031c58b4f896aa3be0dfe62f01c5bb603bf4d7a60f82a5a9818a2afbd1bfaa6",
+        "beforeSha256": "91bd8f3e250dc7bf8f829670a770da7fa5d3fac7d7e046a74b7452b0dfdfabf4",
+        "beforeEvidenceSha256": "6ffd50be76471a1b8feada6c82a9a5cf658fb60725cf9db60a1062763734022d",
+        "afterSha256": "3875a9ed2935bef82373857b1cdd8b119efa729c5c50d62c93a931fd64a7a55e",
+        "evidenceStateSha256": "a466f8ea0bc2ea8cb44e912e2b353f6991791c45994c881761eb4216ed470a06"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3875a9ed2935bef82373857b1cdd8b119efa729c5c50d62c93a931fd64a7a55e",
+    "seedAssignmentVersion": 1
+  }
+}

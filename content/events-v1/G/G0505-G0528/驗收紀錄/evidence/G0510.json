@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0510",
+  "seedId": "S0742",
+  "codes": [
+    "2-4",
+    "6-4",
+    "8-3",
+    "11-1"
+  ],
+  "batch": "G0505-G0528",
+  "sourcePath": "content/events-v1/G/G0505-G0528/G0510.md",
+  "planningSourcePath": "content/events-v1/G/G0505-G0528/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "98123c0d8f2b621a177ae778cb7e3cfd14f970a1550943f5a0417d797b2a16f6",
+      "checkedAt": "2026-11-27T07:36:54.778Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請同事用這個反例帶學生看漏掉的條件。",
+            "action": "導師已向同事提出由其帶反例討論的合作邀請，尚未替其答應授課安排。",
+            "tradeoff": "要面對自己先前說錯"
+          },
+          {
+            "id": 2,
+            "text": "我接回自己有權教的下一段，先用完整步驟練。",
+            "action": "導師已在雙方確認的授課分工內接回本人段落，不擅接他科或保證學生已理解。",
+            "tradeoff": "自己工作增加，短片捷徑先不用"
+          },
+          {
+            "id": 3,
+            "text": "暫不再加新題，先讓學生說明剛才怎麼得出答案。",
+            "action": "導師已在自身可調整課程內停止追加題量，聽取原有解題步驟，不取代必要錯誤更正。",
+            "tradeoff": "進度放慢"
+          },
+          {
+            "id": 4,
+            "text": "用已確認的教科書例子接續，這次不採短片方法。",
+            "action": "導師已在有權範圍改用確認過的既有例子，不將未查短片再交學生驗證。",
+            "tradeoff": "少了省力趣味"
+          },
+          {
+            "id": 5,
+            "text": "課後邀他一起重整自用教法筆記，只留已確認的適用範圍。",
+            "action": "導師已提出雙方正常工作時間的教法筆記整理邀約，尚未取得同意。",
+            "tradeoff": "增加成人整理時間"
+          },
+          {
+            "id": 6,
+            "text": "向主管反映可取消的重複工作，別只叫他擠時間查新法。",
+            "action": "導師已提出非必要重複工作減量需求，未擅停正式任務。",
+            "tradeoff": "可能不獲准"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也差點被那句口訣哄走，自己找另一個反例試給自己看。",
+          "action": "導師已以自有可用題目完成一次私人反例試算，不替代本案共同必要更正。",
+          "tradeoff": "花我的時間，也可能找不到"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1544976289
+        },
+        "selectedIds": [
+          3,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 6,
+          "C": 5,
+          "D": "emotional"
+        },
+        "optionsDigest": "d7e2734196cb469120606d4d9c791021e2b54f9a0201a6976bf427b8c902adfb"
+      },
+      "consequenceDirections": {
+        "A": "可看出記口訣與懂條件的差異，不靠答對就結束。",
+        "B": "若無減量仍須完成必要查核，不能以忙當通則。",
+        "C": "可減少下次套錯，不能叫學生代清舊筆記。",
+        "D": "教師能看到自己同樣會貪快，不要求同事替我驗算。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f1e7631dbc0b8b354e628c50c286ac64bf38570ece05882eb3394b745c412864",
+      "checkedAt": "2026-11-30T14:28:59.744Z",
+      "resultCausality": {
+        "R1": "學生實際說出錯誤套用步驟；同事標出原示範需更正，教師增加一次解法回饋與後續更正工作。",
+        "R2": "主管尚未核准減量；同事實際指出兩份重複紀錄，導師須補交具體重疊說明，正式更正未停。",
+        "R3": "同事同意下週有限共備時段，已在自用口訣標註適用限制；全份筆記尚未完成，正式教學更正仍待執行。",
+        "R4": "導師完成私人反例核算，同事自行再核算並確認原口訣不適用；學生更正尚待正式教學。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:8-3": "同事親見換數字後口訣失效，不再採信其可套全部題目的通則",
+        "R1:teacher_a:6-4": "同事當面承認原示範只看了成功例子，減少迴避正視錯誤",
+        "R1:teacher:8-3": "導師讓學生逐步檢驗口訣適用性，而非沿用網路說法",
+        "R1:teacher:11-1": "導師新增逐個聽取解法及後續安排更正的實際工作",
+        "R2:teacher_a:6-4": "同事主動向主管指出自己處理不了的重複工作，不再只私下抱怨",
+        "R2:teacher_a:11-1": "同事必須整理兩份重複紀錄作後續正式盤點，新增當次待辦",
+        "R2:teacher:6-4": "導師主動向主管表明非必要重複工作的困境，而非避談",
+        "R2:teacher:11-1": "主管要求導師補交具體工作重疊說明，增加後續任務",
+        "R3:teacher_a:8-3": "同事不再把原網路口訣當普遍通則，親手補上限定條件",
+        "R3:teacher_a:6-4": "同事同意與導師面對適用範圍問題，不再迴避改寫筆記",
+        "R3:teacher:8-3": "導師拿原反例重新核對並限制可採信的解題通則",
+        "R3:teacher:6-4": "導師主動提出共同處理錯誤並在談話中明確指出不能照搬口訣",
+        "R4:teacher_a:8-3": "同事實際重算反例後放棄直接信任網路口訣的普遍性",
+        "R4:teacher_a:6-4": "同事說願意向學生說明原示例的錯誤，不再避談",
+        "R4:teacher:8-3": "導師自己算出反例，糾正對網路口訣適用性原本差點採信的判斷",
+        "R4:teacher:11-1": "導師為私人反例核查及準備後續必要更正增加實際備課工作"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B22 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "82f93e09edc000b8133aa9c5c39d738f35acc9a3e33b62ea1743f8d720dfd659",
+      "checkedAt": "2026-12-04T16:19:41.284Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ec3b520c9aa565ee1cc8eab2d9f6e4150077f4cea1d2635ccc7e88e024d56921",
+        "beforeSha256": "bc3f888faffe09cec8728ff89566484de9cc6b974f6b9551bf02de248e9571c3",
+        "beforeEvidenceSha256": "5cc264882aa1ea4cfbcc42e2da08e7f325770db2ce67f2ce6fcac58809f7f7d2",
+        "afterSha256": "82f93e09edc000b8133aa9c5c39d738f35acc9a3e33b62ea1743f8d720dfd659",
+        "evidenceStateSha256": "1aa7af468e619a603907ea1009f7e0270a1e9db2eb291cc51e0a12225dd31dfa"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "82f93e09edc000b8133aa9c5c39d738f35acc9a3e33b62ea1743f8d720dfd659",
+    "seedAssignmentVersion": 1
+  }
+}

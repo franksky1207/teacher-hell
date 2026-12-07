@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0786",
+  "seedId": "S1216",
+  "codes": [
+    "1-1",
+    "4-3",
+    "9-3",
+    "11-2"
+  ],
+  "batch": "G0769-G0792",
+  "sourcePath": "content/events-v1/G/G0769-G0792/G0786.md",
+  "planningSourcePath": "content/events-v1/G/G0769-G0792/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "7dd53d33246d6e2fb14a2c41bd15f8e6f63af31245081d4b1544d85e367d1c79",
+      "checkedAt": "2026-11-27T14:07:59.143Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "清掃按原責任做完，今天不補畫。",
+            "action": "導師已維持原必要有限整理，不增設本人非必要補畫活動。",
+            "tradeoff": "他刻意留的安排消失"
+          },
+          {
+            "id": 2,
+            "text": "他願意的話，在自己的可用小紙上重畫，自行留著。",
+            "action": "導師已提供限本人材料與自願的私人重畫選擇，未取得成品或公開許可。",
+            "tradeoff": "班上不一定看得到"
+          },
+          {
+            "id": 3,
+            "text": "問班級是否願在核可可移除紙上共同作新圖，不稱復原。",
+            "action": "導師已提出限原場規的自願新圖方案，未獲核准或完成重畫。",
+            "tradeoff": "要時間，也可能沒人想參加"
+          },
+          {
+            "id": 4,
+            "text": "只讓他口頭說希望下次清掃先保留哪些可留物，依校規再定。",
+            "action": "導師已提出有限未來清掃界線討論，不核定新留物規則。",
+            "tradeoff": "原圖仍不回來"
+          },
+          {
+            "id": 5,
+            "text": "他若還記得，在空白紙寫一句對原圖的描述，不補形狀。",
+            "action": "導師已提供有限自願文字記憶方式，不收件或要求自揭作者。",
+            "tradeoff": "看不到愛心本來模樣"
+          },
+          {
+            "id": 6,
+            "text": "本次不作任何創作，他把剩餘可支配午休拿回休息。",
+            "action": "導師已停止本人非必要追加邀請，維持學生可支配休息及原責任交接。",
+            "tradeoff": "想展示的那一段沒了"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我看他捨不得，問他願不願在我自有便條畫一顆，這回貼在我自己的收納盒上，不占教室窗戶。",
+          "action": "導師已提出限本人私物、原作者自願的新作收受邀請，未取得作品、贈與或展示授權。",
+          "tradeoff": "心意會像變成送老師，也可能被拒"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4286268459
+        },
+        "selectedIds": [
+          4,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": "emotional",
+          "C": 4,
+          "D": 5
+        },
+        "optionsDigest": "d3a46975d9539d11bfab49c223f23e595a4afbd8116d38ed5d544db553fce52e"
+      },
+      "consequenceDirections": {
+        "A": "可保私人創作，不要求承認原作者。",
+        "B": "教師提出明確私人收受用途，作者同意才留，不把幫忙者排除成壞人。",
+        "C": "可處理溝通，不讓一人永久保留公共窗面。",
+        "D": "可以留記憶，不強留情感證據或交作業。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "860cf9ece67d03a27bb64c26297a32d7abdd6d5a46bacd9e636a3cfa01063f20",
+      "checkedAt": "2026-12-02T02:29:50.083Z",
+      "resultCausality": {
+        "R1": "學生自願在私人小紙重畫並完成原窗台整理，未復原原玻璃圖樣或公開作者。",
+        "R2": "學生自願新畫一顆便條愛心並限教師私人收納盒展示，原圖未恢復。",
+        "R3": "學生自願提出未來清掃討論方向，未新增校規或復原原圖，必要清掃完成。",
+        "R4": "學生私人寫下一句原圖描述並完成原窗台清掃，未復原或揭露原作者。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "教師維持必要班務照看責任，未要求他人強補原圖。",
+        "R1:teacher:9-3": "教師協助完成原窗台清掃安排，班務參與增加。",
+        "R1:student_a:4-3": "股長可自行決定私人新圖留存方式，自主性增加。",
+        "R1:student_a:9-3": "股長實際完成可及窗台整理。",
+        "R1:student_a:11-2": "股長用部分自願午休畫圖，私人休息餘裕下降。",
+        "R2:teacher:1-1": "教師確實尊重作者匿名及展示界線，責任感增加。",
+        "R2:teacher:9-3": "教師協助維持原清掃班務與合法新圖處置。",
+        "R2:student_a:4-3": "股長親自決定新畫的用途與不署名，自主性提高。",
+        "R2:student_a:9-3": "股長完成既有清掃工作。",
+        "R2:student_a:11-2": "股長使用自己可安排的午休作新畫，時間餘裕減少。",
+        "R3:teacher:1-1": "教師保留必要清潔權責而不擅定新規。",
+        "R3:teacher:9-3": "教師實際回應並協助完成原窗台整理。",
+        "R3:student_a:1-1": "股長完成原清掃責任。",
+        "R3:student_a:4-3": "股長提出可否保留由本人及校規決定的自主主張。",
+        "R3:student_a:9-3": "股長實際整理窗台未中斷必要班務。",
+        "R4:teacher:1-1": "教師保留不強辨作者及原清掃安全的責任。",
+        "R4:teacher:9-3": "教師完成必要班務安排，參與增加。",
+        "R4:student_a:4-3": "股長自行控制私人文字留存，自主性增加。",
+        "R4:student_a:9-3": "股長完成原窗台整理。",
+        "R4:student_a:11-2": "股長用自願午休寫下回憶，個人休息餘裕減少。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0a09d159f183e14666f279173084599bad2e92991b47100955bc541620d3f08e",
+      "checkedAt": "2026-12-04T22:54:37.282Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "cbe54112c61d766b22301239c3b4ce9d77a65aa4910fed8c7483f84bd3d3b7c6",
+        "beforeSha256": "e8595a97f98884b8cdfdbe9ba828345583f85affaed795c8de5eaf5263bae936",
+        "beforeEvidenceSha256": "38669d336881b0ad05904a0ad8d18e8d2646062290af16d6b355b54d66f31440",
+        "afterSha256": "0a09d159f183e14666f279173084599bad2e92991b47100955bc541620d3f08e",
+        "evidenceStateSha256": "1efbf93a572f1cbe06815554a86f3775afc82bbd24d59857736869e36e4cd2f6"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0a09d159f183e14666f279173084599bad2e92991b47100955bc541620d3f08e",
+    "seedAssignmentVersion": 1
+  }
+}

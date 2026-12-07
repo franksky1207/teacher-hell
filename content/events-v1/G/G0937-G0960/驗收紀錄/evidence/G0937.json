@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0937",
+  "seedId": "S1442",
+  "codes": [
+    "3-2",
+    "6-2",
+    "7-4",
+    "11-1"
+  ],
+  "batch": "G0937-G0960",
+  "sourcePath": "content/events-v1/G/G0937-G0960/G0937.md",
+  "planningSourcePath": "content/events-v1/G/G0937-G0960/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ed5b0d68e3590df90a9f1d06bb9b0981cf7bb79add4f59562b5b6ccb0fcd582b",
+      "checkedAt": "2026-11-27T15:37:19.062Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向店家提出恢復原約定鞋底的修正需求。",
+            "action": "玩家已提出限原約定的修正請求，未取得返修完成或交期。",
+            "tradeoff": "要再等"
+          },
+          {
+            "id": 2,
+            "text": "先用家中現有合腳鞋應付明天，這雙按原店規留待處理。",
+            "action": "玩家已選用本人既有可安全穿著替代鞋，提出原鞋合法保管接續，不宣稱修正完成。",
+            "tradeoff": "不是原本想穿的"
+          },
+          {
+            "id": 3,
+            "text": "詢問原消費條件可行的退費或解約，不先說一定能退。",
+            "action": "玩家已提出限本案事實的退費條件詢問，未取得款項或解約。",
+            "tradeoff": "可能無法全退"
+          },
+          {
+            "id": 4,
+            "text": "查另一家適任店是否能評估恢復，不先交物或付新費。",
+            "action": "玩家已查詢有限專業評估可能性，未取得修復或新委託。",
+            "tradeoff": "多跑一趟"
+          },
+          {
+            "id": 5,
+            "text": "請師傅把本次實際做的項目與原差異寫清，不口頭帶過。",
+            "action": "玩家已提出有限真實施工項目說明需求，未認定適腳或完成爭議。",
+            "tradeoff": "會顯得計較"
+          },
+          {
+            "id": 6,
+            "text": "依原正常管道反映本次錯件，今天不再當面耗。",
+            "action": "玩家已提出限本案事實的正式消費反映途徑，不公開第三人或取得裁定。",
+            "tradeoff": "鄰里熟店關係尷尬"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我就是捨不得這家熟店的情，提出自己願意另接受這個硬底版本，原單仍是他看錯；不合腳就不穿，別拿明天的腳替我嘴硬。",
+          "action": "玩家已提出本人自願接受現版本的有限協商意願，未取得新結算共識或專業適腳結論。",
+          "tradeoff": "可能多留一雙用不到的鞋，也像自己吞下委屈"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1020591643
+        },
+        "selectedIds": [
+          6,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 3,
+          "C": 6,
+          "D": "emotional"
+        },
+        "optionsDigest": "bc6b0b62cfabbeeb6319c277a3a6989b0f0d202b29ef1285eb98a67463125cfa"
+      },
+      "consequenceDirections": {
+        "A": "可回契約，不把提出當已修好。",
+        "B": "可查權益，不以吵架取現金。",
+        "C": "可停對峙，不撤正當補救權。",
+        "D": "玩家提出真實自願變更接受意願，不宣稱適腳或要求他人同意不實說法，費用仍須雙方合法確認。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "cd8544433ec0c1e5adca97ba62365aa09b9c47b97390b8be3a39e649df4a1d39",
+      "checkedAt": "2026-12-02T03:03:05.303Z",
+      "resultCausality": {
+        "R1": "店家同意依原約返修並寫明取件日期，尚未完工。",
+        "R2": "收到有條件退費提議，未同意留鞋、解約或收到退款。",
+        "R3": "送出個案消費反映，店家暫留鞋，雙方未取得裁定或和解。",
+        "R4": "取回現版本，價差未議定，教師決定暫不穿用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-2": "先摸料並核對書面料號，改用可辨條件判斷修鞋選項。",
+        "R1:teacher:11-1": "返修不能趕上原班務，得另外聯絡協調迎賓分工。",
+        "R2:teacher:3-2": "比較退費條件與本人需保留鞋子的需求後沒有倉促同意。",
+        "R2:teacher:6-2": "鄰居當面勸他照熟客習慣把鞋留下，教師仍按自己的需求帶走。",
+        "R3:teacher:3-2": "將書面約定與現物差異整理成可查證資料，知道該把爭點放哪。",
+        "R3:teacher:7-4": "多年固定社區店家互助關係因改走反映管道暫時中斷，生活便利稍降。",
+        "R4:teacher:3-2": "將是否合腳與是否留情分開，試走後決定不用硬底鞋應付隔天。",
+        "R4:teacher:11-1": "明早迎賓前多了一件確認服裝的班務，後續價差仍待另談。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "6c9ea8fb487ed7e5e04b91a23cf5fbc0f4ebff7ff05c0010148cdb0d70783130",
+      "checkedAt": "2026-12-04T16:19:57.094Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3a589b7bc0bd03dacac964d0688b1e32a440451d0c82789185a5ba3bded13259",
+        "beforeSha256": "300538695dd4fdb834ba72497a55fdd8194d7e7bebb9f5b2a4d94081776d6aea",
+        "beforeEvidenceSha256": "4019610cdc9c871adc74136c2cdca44f7e76a7a6af6fe580e6c7a2bf46aa743d",
+        "afterSha256": "6c9ea8fb487ed7e5e04b91a23cf5fbc0f4ebff7ff05c0010148cdb0d70783130",
+        "evidenceStateSha256": "0e0e403901c69f707cb8e79add86283176d3820d9843978c1ada96e2d938701d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "6c9ea8fb487ed7e5e04b91a23cf5fbc0f4ebff7ff05c0010148cdb0d70783130",
+    "seedAssignmentVersion": 1
+  }
+}

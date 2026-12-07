@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0493",
+  "seedId": "S0713",
+  "codes": [
+    "2-3",
+    "5-1",
+    "9-4",
+    "11-2"
+  ],
+  "batch": "G0481-G0504",
+  "sourcePath": "content/events-v1/G/G0481-G0504/G0493.md",
+  "planningSourcePath": "content/events-v1/G/G0481-G0504/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "64db7502b8a8f1cadb10bb6e1e8d8e4695916eed8b9c0129f4a654e97a1c5c2d",
+      "checkedAt": "2026-11-27T07:24:36.302Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "取消我自己加的課後技巧講評，正常教學另接。",
+            "action": "導師已撤去自身非必要的下課前追加講評，未影響必要安全資訊與原課程。",
+            "tradeoff": "少了一次即時提醒"
+          },
+          {
+            "id": 2,
+            "text": "把非急迫回饋寫成短紙條，下一個正常課內時段再給。",
+            "action": "導師已將本人非急迫運動回饋改為課內交付的短書面，不要求學生在休息時訂正。",
+            "tradeoff": "批寫占教師時間，也少了即時問答"
+          },
+          {
+            "id": 3,
+            "text": "向體育老師提議後續先用不需這件重器材的課內練習。",
+            "action": "導師已向授課教師提出不用該重件的後續練習建議，尚未取得採用同意。",
+            "tradeoff": "可能犧牲原技巧練習"
+          },
+          {
+            "id": 4,
+            "text": "請器材管理者評估下次能否另放這件器材，不占出口。",
+            "action": "導師已提交未來存放位置評估需求，未移動公物或把新位置當已核准。",
+            "tradeoff": "需重新規劃，未必有位置"
+          },
+          {
+            "id": 5,
+            "text": "詢問體育老師下次正常課內能否帶一次空手收器材演練。",
+            "action": "導師已提出正常課內安全收整流程教學建議，尚未排定或要求學生額外留校。",
+            "tradeoff": "會用掉部分課程時間"
+          },
+          {
+            "id": 6,
+            "text": "另約正常班務時間聽他說，這種短空檔想怎麼用。",
+            "action": "導師已發出可拒絕的班務短談邀請，不占本次三分鐘或改變原承諾。",
+            "tradeoff": "多一段非必要談話，也可能被拒"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不要趁這三分鐘再塞工作，收起技巧卡，喝我自己的水。",
+          "action": "導師已在自身可用休息且必要職務已妥善交接下收起額外教材並補水，不要求學生代值勤。",
+          "tradeoff": "放棄一小段備課進度"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 108380341
+        },
+        "selectedIds": [
+          4,
+          5,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 5,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "469a0b8081e154fb649cfa6962d19835a8d5c8fbff9b9d4d6a61b01e73508b00"
+      },
+      "consequenceDirections": {
+        "A": "替代方案若獲採用，課程會縮小；未核准前不擅改課。",
+        "B": "學生可學交接順序，不能以練習替代成人搬重件。",
+        "C": "長期存放若能調整可減少搬移，當次安全仍照常完成。",
+        "D": "教師停止加碼，必要照看仍有確實接手者。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "667280c235488294bdac31b56a2603abb7dbec186f2c739475834ce7debff3fe",
+      "checkedAt": "2026-11-30T13:46:03.015Z",
+      "resultCausality": {
+        "R1": "後續課程替代建議已交授課教師，尚未採用；重件由成人接續處理，學生獲得原定休息。",
+        "R2": "正常課內安全演練建議已提出，尚未排程；學生指出出口風險後依原安排休息。",
+        "R3": "器材管理者受理存放評估並排除一處不安全候選位置；新位置未核准，現場已由成人處理。",
+        "R4": "導師已停止額外講解並補水，必要交接已完成；學生停止搬運並依原時段休息。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-3": "學生本人在原約定休息時段靠牆休息，原體育疲勞微緩；不是教師提出替代練習就算恢復",
+        "R1:student_a:9-4": "學生本人向成人限定指出所見出口位置、將重件排除留給成人，實際運用安全回報邊界，不重算開場發現堵塞",
+        "R1:teacher:9-4": "導師本人在結果中確有此事：「你向體育老師提出後續改用不需那件重器材的練習。」；據此判斷校園安全意識當次增加1，未代算其他人物的數值。",
+        "R2:student_a:9-4": "學生本人指出出口易擠處並提醒未來演練須納入評估，安全認知運用微增；演練本身尚未排定",
+        "R2:student_a:2-3": "學生告知位置後即依原約定實際休息，未被留場等重件處理，原疲累微緩",
+        "R2:teacher:9-4": "導師本人在結果中確有此事：「你已向體育老師詢問能否在正常課內教一次空手收整流程。」；據此判斷校園安全意識當次增加1，未代算其他人物的數值。",
+        "R3:student_a:9-4": "該常駐角色本人在結果中確有此事：「」他沒有再進危險區域，只向成人說明自己看到的轉折。」；據此判斷校園安全意識當次增加1，未代算其他人物的數值。",
+        "R3:student_a:2-3": "學生本人回原休息處坐下、實際歇到鈴響，原疲勞微緩；不是只因不進危險區就當恢復",
+        "R3:teacher:9-4": "導師本人在結果中確有此事：「你把未來器材存放位置的問題交給管理者評估，沒有自行挪動公物。」；據此判斷校園安全意識當次增加1，未代算其他人物的數值。",
+        "R4:student_a:2-3": "學生本人坐在一旁實際休息，肩膀漸放下再按鈴回班，體育後疲累略緩，不把教師喝水算學生休息",
+        "R4:teacher:2-3": "導師本人在結果中確有此事：「你已收起原想加講的技巧卡，在合法休息時段喝完自己帶的水。」；據此判斷疲勞當次減少1，未代算其他人物的數值。",
+        "R4:student_a:5-1": "學生親見導師確實不在三分鐘內追加講解或搬運、能按原約休息並回班，對教師履行承諾的信任微增；不重算開場已識別的出口風險"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B21 independent 24-story / 96R semantic review under provisional V2 section 7; targeted corrections and affected-R review completed"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "424b3547f47dfb230276f7dd9a5dc72814d97cb5c186581b05085e3908964367",
+      "checkedAt": "2026-12-04T16:19:40.684Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "6916ca6585867a1465875a3de30b598223a998b39540eeadfaf6eda99851cf7e",
+        "beforeSha256": "a5282275d15d5ea072045a15fc285d2e3284e2520c0fd17099de4711172141d4",
+        "beforeEvidenceSha256": "e0d405d4a9a466b2e4f6eaf20f745f24f21223c52c0209b221bef22c740d8e2b",
+        "afterSha256": "424b3547f47dfb230276f7dd9a5dc72814d97cb5c186581b05085e3908964367",
+        "evidenceStateSha256": "97f40bbbb44002c7f9de819e09a00f50a9ea2f4f1b9bd6f82f0922dcb0fcd692"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "424b3547f47dfb230276f7dd9a5dc72814d97cb5c186581b05085e3908964367",
+    "seedAssignmentVersion": 1
+  }
+}

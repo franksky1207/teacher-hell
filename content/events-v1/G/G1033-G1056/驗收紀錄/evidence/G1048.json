@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1048",
+  "seedId": "S1613",
+  "codes": [
+    "2-4",
+    "4-1",
+    "10-3",
+    "11-4"
+  ],
+  "batch": "G1033-G1056",
+  "sourcePath": "content/events-v1/G/G1033-G1056/G1048.md",
+  "planningSourcePath": "content/events-v1/G/G1033-G1056/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ebc233ccc1bf8d8a0d14a4ef09973ff1a05bd78ac3a2581bc6c2f8ecee74ad69",
+      "checkedAt": "2026-11-27T16:42:35.271Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "問他是否願意無條件依校規捐贈，選拔另照公開規則。",
+            "action": "提出無附帶選拔條件的合法受贈詢問，未完成接收。",
+            "tradeoff": "可能被收回，需行政程序。"
+          },
+          {
+            "id": 2,
+            "text": "婉拒這箱私人捐物，維持現有學習資源。",
+            "action": "拒絕本次非必要受贈，不剝奪家長與孩子權益。",
+            "tradeoff": "少一套資源，可能傷心意。"
+          },
+          {
+            "id": 3,
+            "text": "向校內詢問是否有共同可用的同類資源。",
+            "action": "查詢合法共用資源，不取得或替換選拔標準。",
+            "tradeoff": "需等待，未必有。"
+          },
+          {
+            "id": 4,
+            "text": "請他只提供公開書目，讓有興趣者自行查閱。",
+            "action": "邀家長分享合法公開書目，不發整本重製或要求購買。",
+            "tradeoff": "實用性較少。"
+          },
+          {
+            "id": 5,
+            "text": "邀學生自願談對競賽準備方式的期待。",
+            "action": "徵詢不涉及家庭財力的自願準備意見，不以票數變更既定資格。",
+            "tradeoff": "佔時間，可能起爭。"
+          },
+          {
+            "id": 6,
+            "text": "提出辦一段不作選拔的自願益智活動。",
+            "action": "建議另開與代表資格無關的自願活動，素材須合法合意，不保證成行。",
+            "tradeoff": "教師增加準備。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他那句公平讓我有點刺，願意具名向主管提出捐物與選拔應分開說明。",
+          "action": "額外提交通用捐物與資格界線說明建議，不揭家庭私密或預定違規。",
+          "tradeoff": "增加人際壓力，需文書。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3394692017
+        },
+        "selectedIds": [
+          1,
+          5,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 4,
+          "D": 1
+        },
+        "optionsDigest": "ae82a513dd36ee1259d416f20a334815b27de27a3000bb94c0411421ea9c04b2"
+      },
+      "consequenceDirections": {
+        "A": "主管可不採用，家長可能覺得被影射；公平本來各分支都守住。",
+        "B": "學生可能偏好不同，教師仍須維持公平且不得追認捐書特例。",
+        "C": "家長可不願提供，學生可不用；書目不當必考範圍。",
+        "D": "家長可拒贈，教師不能因此影響孩子正常參選。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c77e63a2c7442c6785a1a2dbea40d783587ecb9f70e63cd498a283511ed18bcc",
+      "checkedAt": "2026-12-02T06:56:48.871Z",
+      "resultCausality": {
+        "R1": "導師具名提交通用捐物與選拔界線說明建議但未獲主管採納另發公告，未揭露家庭隱私；家長感到被影射而略帶委屈，班級選拔公平維持不變。",
+        "R2": "學生自願表達多元準備偏好並一度產生爭執，導師收斂意見並重申公開選拔規則不變，未追認捐書特例；家長贈書箱仍未完成接收。",
+        "R3": "家長婉拒提供書目並抱回整箱書籍，班級未受贈亦未建立必讀書單；選拔維持原有公開標準，親子與親師互動轉冷。",
+        "R4": "家長拒絕無條件捐贈並收回書箱，未進入校規受贈程序；導師明確承諾不影響該生正常參選權益，維持選拔公平。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "提案未被採用又被家長反過來質疑小題大作，導師原本的心情明顯變沉。",
+        "R1:teacher:4-1": "堅持把制度界線向體制反映，對維護教育公平目標的投入度略增。",
+        "R1:parent_a:2-4": "原本孩子得獎的亢奮喜悅被這場懷疑風波沖淡不少。",
+        "R1:parent_a:10-3": "覺得善意被制度化防範，家長對後續跟導師協商的彈性下降。",
+        "R2:teacher:4-1": "積極引導學生聚焦公開公平的準備方式，在班務推進上展現目標感。",
+        "R2:parent_a:4-1": "發現導師把準備方式交給全班討論且未採納自家那套書當基準，替孩子搶佔優勢的企圖受阻。",
+        "R2:parent_a:11-4": "因班上討論與自己預期不同，捐出該批書籍的意願跟著動搖。",
+        "R3:teacher:2-4": "好言提出折衷卻被家長冷淡抱箱離開，導師當下心情略顯低落。",
+        "R3:parent_a:11-4": "拒絕被降格成只給書單，家長乾脆把整箱實體資源收回自用。",
+        "R3:parent_a:10-3": "不接受導師的折衷方案，協商彈性明顯收縮。",
+        "R3:parent_a:2-4": "本來興致勃勃想分享榮耀卻無功而返，家長愉悅感下降。",
+        "R4:teacher:4-1": "清楚把受贈程序與競賽公平切開並履行承諾，展現穩健的專業操守。",
+        "R4:parent_a:10-3": "雖收回書籍，但在確認孩子參選權益不受影響後，接受各自按規則來的結果。",
+        "R4:parent_a:11-4": "取消對班級的物資捐贈，將資源留回自家使用。",
+        "R4:parent_a:4-1": "把書帶回家專心準備下個月的公開選拔，幫孩子爭取成績的動機不減反增。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b44_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "185db6b45ec9c6b837e9b7b72464feb2fe61fad1c93952652b425e143135df03",
+      "checkedAt": "2026-12-04T16:20:00.403Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "22d66654fab562a9e981ea909a3498eedc5fe0c7af77b5d7e377555801acaf81",
+        "beforeSha256": "888b8c52a9458342618464cb0ab83b6b3692d5e0834748a1a4ff0506a5fc54cd",
+        "beforeEvidenceSha256": "d88b42490fb3ac7721d410a6cc5936080f34bb30b90e6e4f8470ae36bab3d96b",
+        "afterSha256": "185db6b45ec9c6b837e9b7b72464feb2fe61fad1c93952652b425e143135df03",
+        "evidenceStateSha256": "89d1c54173858f62719d05b03bd2b5ad4a1914021d4f8e6afb50a04e6d132897"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "185db6b45ec9c6b837e9b7b72464feb2fe61fad1c93952652b425e143135df03",
+    "seedAssignmentVersion": 1
+  }
+}

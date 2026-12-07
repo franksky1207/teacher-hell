@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0114",
+  "seedId": "S0183",
+  "codes": [
+    "4-4",
+    "7-4",
+    "8-2",
+    "11-3"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0114.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "27e78b0abd7307e213a254b9068e4038ed8d0c7e81b58ae7f97ede6c9b54d23a",
+      "checkedAt": "2026-11-27T03:34:18.799Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "下次先把發言交回本人，不補他沒同意你講的內容。",
+            "action": "導師已下次發言先明確交回本人，不補未授權內容。",
+            "tradeoff": "保有聲音但可能冷場。"
+          },
+          {
+            "id": 2,
+            "text": "同事同意後，向會議成員更正被你簡化的重點。",
+            "action": "導師已經同事同意更正會議中被你簡化的重點。",
+            "tradeoff": "修復紀錄但需再提起。"
+          },
+          {
+            "id": 3,
+            "text": "分開問清眼前誰接看學生、誰自己發言。",
+            "action": "導師已把眼前照看協助與發言權分開確認。",
+            "tradeoff": "互助清楚但需兩次交接。"
+          },
+          {
+            "id": 4,
+            "text": "讓同事自己整理要交給負責人的需求。",
+            "action": "導師已邀同事自行整理想交給權責方的需求。",
+            "tradeoff": "本人主導但增加工作。"
+          },
+          {
+            "id": 5,
+            "text": "會前先問需要你怎樣幫，不預設替他接話。",
+            "action": "導師已約定會前只核對需要哪種支持。",
+            "tradeoff": "減少誤會但多準備。"
+          },
+          {
+            "id": 6,
+            "text": "雙方願意的話，練一段讓他自己完整說明、不需你補話的內容。",
+            "action": "導師已在合意範圍共同演練一段不需你補話的說明。",
+            "tradeoff": "可增信心但占時間。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "請同事照原安排先回家，你接回能負責的看班，不再靠他幫忙證明關係沒壞。",
+          "action": "導師已請同事按原定安排先返家，自己接回已授權的照看，不再靠受幫忙證明關係沒壞。",
+          "tradeoff": "停止索取好人認同，但自己承擔後續時間。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4191590415
+        },
+        "selectedIds": [
+          5,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 5,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "a904a55b1c18e3ca5a135b953b47148416d6705e4fec8041ccd6aba391abf133"
+      },
+      "consequenceDirections": {
+        "A": "同事可用自己的語句向權責者提出教學困難，可能獲支援也可能需補充；整理需求增加他的工作，導師不再代作定論。",
+        "B": "同事可選不幫；不能預設永遠救場。",
+        "C": "同事可接受結束當次支援，也可能想再談；教師自行處理等待學生，發言修復仍要另作。",
+        "D": "若同事同意，可向原會議參與者補充曾被簡化的困難；可能改善理解，也可能重啟尷尬，不能保證權責方接受。"
+      },
+      "semanticReviewed": true,
+      "selectionRevisionHistory": [
+        {
+          "reason": "語意審查發現情緒候選客觀行動過於含糊或與普通候選重疊，僅定向修改此候選並依SOP真實重新抽選一次；舊結果保留。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "下次發言先明確交回本人，不補未授權內容。",
+                "action": "導師已下次發言先明確交回本人，不補未授權內容。",
+                "tradeoff": "保有聲音但可能冷場。"
+              },
+              {
+                "id": 2,
+                "text": "經同事同意更正會議中被你簡化的重點。",
+                "action": "導師已經同事同意更正會議中被你簡化的重點。",
+                "tradeoff": "修復紀錄但需再提起。"
+              },
+              {
+                "id": 3,
+                "text": "把眼前照看協助與發言權分開確認。",
+                "action": "導師已把眼前照看協助與發言權分開確認。",
+                "tradeoff": "互助清楚但需兩次交接。"
+              },
+              {
+                "id": 4,
+                "text": "邀同事自行整理想交給權責方的需求。",
+                "action": "導師已邀同事自行整理想交給權責方的需求。",
+                "tradeoff": "本人主導但增加工作。"
+              },
+              {
+                "id": 5,
+                "text": "約定會前只核對需要哪種支持。",
+                "action": "導師已約定會前只核對需要哪種支持。",
+                "tradeoff": "減少誤會但多準備。"
+              },
+              {
+                "id": 6,
+                "text": "在合意範圍共同演練一段不需你補話的說明。",
+                "action": "導師已在合意範圍共同演練一段不需你補話的說明。",
+                "tradeoff": "可增信心但占時間。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "坦白你替人圓場也想被當好同事，今天先把那個好人位置讓開。",
+              "action": "導師已坦白你替人圓場也想被當好同事，今天先把那個好人位置讓開。",
+              "tradeoff": "承認私心但關係尷尬。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 2613837976
+            },
+            "selectedIds": [
+              3,
+              5,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 6,
+              "B": "emotional",
+              "C": 5,
+              "D": 3
+            },
+            "optionsDigest": "7ec15bcdab64a20902ff128de17980f087ad331bdbc7ced6d591babeff6bb5f6"
+          },
+          "previousConsequenceDirections": {
+            "A": "同事可保原意；不是訓練其配合你。",
+            "B": "同事可能更敢說；後續需真停止代言。",
+            "C": "同事可選不幫；不能預設永遠救場。",
+            "D": "同事可幫或拒；不再拿幫忙當認同。"
+          }
+        }
+      ],
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.798Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "53d94d417a8efa518c7c05ad149e6206cbb19f154ffbced8464fe1ba4ceae7aa",
+      "checkedAt": "2026-11-29T11:04:55.358Z",
+      "resultCausality": {
+        "R1": "任課同事自行撰寫支援需求草稿，是否正式提交及獲核准仍待本人與權責方決定。",
+        "R2": "同事自行指定下次會議發言與補充範圍，導師同意不代說未授權內容。",
+        "R3": "同事按既定安排返家，導師完成合法照看，未完成需求另待討論。",
+        "R4": "經本人同意並核對用詞後補送會議重點，權責方尚未核准支援。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-4": "同事選擇自行說明困難而非等待他人認可的漂亮說法，對外在肯定的依賴略降。",
+        "R4:teacher_a:8-2": "同事看見導師事前經其確認並依本人原意更正會議紀錄，對導師處理會議資訊的專業疑慮稍降。",
+        "R2:teacher_a:4-4": "同事坦承原先怕全場安靜才讓導師接話，這次指定第一段由自己說並練習完整表達，減少依賴別人代言以取得肯定。",
+        "R3:teacher_a:11-3": "同事在導師接回照看後實際結束本次額外支援、按原安排返家，本段提供的人力投入減少；不推定他從此不願合作，也不把導師想證明關係的心理套給他。",
+        "R1:teacher_a:8-2": "導師未代寫官樣文章而是協助釐清困難與需求，使同事降低對導師處事方式的疑慮並著手自寫。",
+        "R1:teacher:4-4": "導師拒絕為討好權責方而代同事潤飾成漂亮官樣文章，減少迎合式做法。",
+        "R2:teacher_a:8-2": "雙方會前明確核對發言與補充範圍，同事不再需要猜測導師會中接話意圖。",
+        "R2:teacher:4-4": "導師未搶著答應全面代為解釋或救場，放手讓同事自行表達。",
+        "R3:teacher_a:4-4": "同事不再把留下幫忙當成維持同事情誼的必要條件，降低對他人認同的依賴。",
+        "R3:teacher_a:7-4": "同事得以按原定安排先返家，維持個人下班生活作息。",
+        "R3:teacher:4-4": "導師明確表示不必靠同事留下加班來證明雙方沒鬧翻，不以人情綁定關係。",
+        "R3:teacher:7-4": "導師接回已授權的照看工作而多花了自己的下班時間。",
+        "R4:teacher_a:4-4": "同事堅持保留會讓主管不舒服的真實用詞「教不下去」，不再為迎合而妥協。",
+        "R4:teacher:4-4": "導師依同事修正保留原意，未為避諱主管不悅而擅自刪改內容。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a29094f279934b31f586e36d80828f4fb4cfb6f1ed12b3466d48adc34ebd7289",
+      "checkedAt": "2026-12-04T16:19:26.382Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d6eba87fe30bfb891f94e5568f461fcf357ccaa13292c34ae88a6b64a72cca19",
+        "beforeSha256": "d8ed036e5122ea4087d85b90b80b62d571014cfae0a2a42386e6f5274baab273",
+        "beforeEvidenceSha256": "45e4cf19402e5ec10cf5bda29c1a3f40d3c31b5268d54b24c884d829446056db",
+        "afterSha256": "a29094f279934b31f586e36d80828f4fb4cfb6f1ed12b3466d48adc34ebd7289",
+        "evidenceStateSha256": "357c20c6f7e2bea283f0d0547c4ed7c1b75cb468c3b4dab71efdfd84d2c2004a"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a29094f279934b31f586e36d80828f4fb4cfb6f1ed12b3466d48adc34ebd7289",
+    "seedAssignmentVersion": 1
+  }
+}

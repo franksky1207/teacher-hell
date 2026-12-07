@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0437",
+  "seedId": "S0614",
+  "codes": [
+    "3-2",
+    "6-3",
+    "7-2",
+    "12-3"
+  ],
+  "batch": "G0433-G0456",
+  "sourcePath": "content/events-v1/G/G0433-G0456/G0437.md",
+  "planningSourcePath": "content/events-v1/G/G0433-G0456/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "86d0ceef1f8deff0983e9dc4a4cfe123ca35d486bce7ddda5e296c710c6a5951",
+      "checkedAt": "2026-11-27T06:41:18.543Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先讓他只撤回自己尚未成立的採買承諾，其他人的選擇另問本人。",
+            "action": "導師已先讓他只撤回自己尚未成立的採買承諾，其他人的選擇另問本人。",
+            "tradeoff": "可減少負擔，卻不能保證團購價格不變"
+          },
+          {
+            "id": 2,
+            "text": "先查學校現有材料能完成哪些部分，提供不必家庭加購的做法。",
+            "action": "導師已先查學校現有材料能完成哪些部分，提供不必家庭加購的做法。",
+            "tradeoff": "降低支出，但成品效果可能不同"
+          },
+          {
+            "id": 3,
+            "text": "若已有訂單，請家長和實際下單者按真實條件聯繫店家。",
+            "action": "導師已若已有訂單，請家長和實際下單者按真實條件聯繫店家。",
+            "tradeoff": "釐清責任，也可能有不能退的部分"
+          },
+          {
+            "id": 4,
+            "text": "請小組各自說還願意採買什麼，不公開家長收入變動。",
+            "action": "導師已請小組各自說還願意採買什麼，不公開家長收入變動。",
+            "tradeoff": "保留他人選擇，但要多一次協調"
+          },
+          {
+            "id": 5,
+            "text": "停止以班級名義追加未經同意的採購，先處理既有承諾。",
+            "action": "導師已停止以班級名義追加未經同意的採購，先處理既有承諾。",
+            "tradeoff": "避免負擔繼續長，原計畫會縮小"
+          },
+          {
+            "id": 6,
+            "text": "問有權決定實作的老師能否簡化本次材料要求。",
+            "action": "導師已問有權決定實作的老師能否簡化本次材料要求。",
+            "tradeoff": "可能根本減少需求，也須尊重授課目標"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再當比價中間人，請實際買的人直接對店家，我退出代傳價格。",
+          "action": "導師已退出非必要的私人代詢價與代傳服務，清楚交還未決事項給實際訂購者，不放棄校內必要資源協助或既有依法應負責任。",
+          "tradeoff": "少了熱心形象，也可能被嫌幫到一半"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2157683017
+        },
+        "selectedIds": [
+          3,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 1,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "7c6cac22774bbd8628d73e8fc48c775a395d8339622e3d490533848b5b299e27"
+      },
+      "consequenceDirections": {
+        "A": "可能改成部分採買、部分用現有材料，未必全組一致。",
+        "B": "小組得重談採買方式，家長不再代表全組。",
+        "C": "資訊少一層轉述，各人的實際訂購責任更明確",
+        "D": "退款與取消範圍會影響後續選擇，不能由導師一句全退承諾。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪定向語意複核：同一行動完成事實措辭、場景化旁白，保留候選身分與原映射"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d2a91cdb3efba0d039c86afcff4040b9e3927091161897bd9bbeb53397820cfd",
+      "checkedAt": "2026-11-30T11:43:12.633Z",
+      "resultCausality": {
+        "R1": "小組已分別表達願意承擔的採買範圍；家長不再替全組決策，未形成額外訂購承諾。",
+        "R2": "家長已撤回尚未成立的代買承諾；其他組員的材料選擇與團購價格尚待各方確認。",
+        "R3": "導師已退出非必要私人代詢價，將未定訂購交回實際購買者；家長縮減自己詢價的範圍，校內必要協助仍保留。",
+        "R4": "已區分尚未成交詢價與已付訂金的訂單；家長不再代全組取消，退訂與費用仍依實際交易條件決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:12-3": "家長聽取組員個別意願後，停止替整組決定材料方案",
+        "R1:guardian_a:6-3": "家長親自說明可協助核對的有限範圍而非沉默代決",
+        "R1:teacher:6-3": "導師主動召集並請各人分別說明採買意願",
+        "R2:guardian_a:7-2": "取消尚未成立的私人代買承諾，減少當次家庭為全組跑店比價的負擔",
+        "R2:guardian_a:12-3": "家長不再將個人撤回延伸為代全組更換材料的決定",
+        "R2:teacher:6-3": "導師主動詢問承諾與訂單是否成立並引導本人分別說明",
+        "R3:guardian_a:12-3": "家長停止透過導師介入全組比價及採買決定",
+        "R3:teacher:6-3": "導師親自向相關人說清不再代詢私人價格與校務必要協助的界線",
+        "R4:guardian_a:12-3": "家長確認已有他人付款後，收回代全組決定取消的要求",
+        "R4:guardian_a:6-3": "家長直接與實際下單者核對交易並澄清本人能處理的部分",
+        "R4:teacher:6-3": "導師主動促成權責當事人核對訂單狀態而不代替做決策",
+        "R3:guardian_a:3-2": "家長實際重新分類價目表、比較自己可能購買的兩項而縮小詢價範圍，分析判斷微增；尚未聯絡店家，不把打算打電話當已主動聯繫"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B19 24篇96R獨立語意核讀及29R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5a8005b7c0d6b0951e168fd1b2b99881000dab079bbef959e321d4015a0ce08b",
+      "checkedAt": "2026-12-04T16:19:39.006Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "39adc869620b605b8e4bf777a06d9f32c25817496d21dd8ce80df10b06f97dc4",
+        "beforeSha256": "03f70e3c14ee8e125341fe5c88b56b6517202f160e20cd5827c8470a8025cc9c",
+        "beforeEvidenceSha256": "841a58cd83dcdf1ea64c131554f5e8c1dd9d4241789a62d6becc843df5c7bca6",
+        "afterSha256": "5a8005b7c0d6b0951e168fd1b2b99881000dab079bbef959e321d4015a0ce08b",
+        "evidenceStateSha256": "98ea7df9d0b5ab54bfebfcf878ffcd0b8277ee39ba293565ee0a18bf3cc30915"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5a8005b7c0d6b0951e168fd1b2b99881000dab079bbef959e321d4015a0ce08b",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0884",
+  "seedId": "S1353",
+  "codes": [
+    "2-3",
+    "4-1",
+    "5-3",
+    "7-2"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0884.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G04",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a5e28916828f31014923df964ffc2806aefd30d613fc9ee4d00fefacadcd4f70",
+      "checkedAt": "2026-11-27T15:03:31.130Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提供本人有權給的這段簡要課內重點，不要求補抄整份。",
+            "action": "導師已提供限原課合法材料的有限重點支持，不加強迫補量。",
+            "tradeoff": "內容較少"
+          },
+          {
+            "id": 2,
+            "text": "待健康可行，由原任課者安排一次有限自願口頭回顧。",
+            "action": "導師已提出需健康可行及原授課安排允許的有限回顧邀請，未取得參與或結果。",
+            "tradeoff": "要另排可用短段"
+          },
+          {
+            "id": 3,
+            "text": "本次不新增補件，原必要學習依健康調整接續。",
+            "action": "導師已停止本人本次非必要補件要求，保留必要健康與教學支持。",
+            "tradeoff": "他可能不甘心空著"
+          },
+          {
+            "id": 4,
+            "text": "請適任輔導者依本人需要協助看長期負荷。",
+            "action": "導師已提出限必要知情的既有負荷支持需求，未取得服務或診斷。",
+            "tradeoff": "可能不想重說"
+          },
+          {
+            "id": 5,
+            "text": "若他願，先把自己最在意的一個問題記在教師紙上，暫不解完整題。",
+            "action": "導師已提供有限自願問題留存方式，不宣稱答完或要求繼續學習。",
+            "tradeoff": "只留一小點"
+          },
+          {
+            "id": 6,
+            "text": "讓原已同意分享的非敏感課堂摘要供他自行取用，不指定同學代抄。",
+            "action": "導師已提供既有合法摘要取用資訊，不代取、公開個資或增加同儕任務。",
+            "tradeoff": "未必符合他習慣"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也捨不得他把休息算成輸，自己在他原筆記旁只寫下「停在這裡」，經他同意才標；這回不替他補成完美的一頁。",
+          "action": "導師已提出需物主同意的有限筆記斷點標記，未取得同意或更改原作品內容。",
+          "tradeoff": "看著缺口可能更不舒服，我也得忍住幫完的習慣"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1799999492
+        },
+        "selectedIds": [
+          3,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 5,
+          "D": 2
+        },
+        "optionsDigest": "156eda441af2edb6aa19c68e34d920a8d6e6ddc78db13fa6aff8d15f3d40915c"
+      },
+      "consequenceDirections": {
+        "A": "可減額外負荷，不把免補當他不在乎學業。",
+        "B": "教師提出本人自願的具體斷點標記，而非重新教學或強迫抄寫，必要健康仍先行。",
+        "C": "可留期待，不讓記下變當天必解承諾。",
+        "D": "可有互動，邀約不是回顧已做。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "7078307d737f74cecde5eb85ddb031d4fb534f499058694ed6409835fef10364",
+      "checkedAt": "2026-12-01T15:42:28.793Z",
+      "resultCausality": {
+        "R1": "教師停止本次額外補件要求，學生在健康照看下留下學習停點；必要學習與家庭責任仍依原程序處理。",
+        "R2": "取得學生同意後僅在原筆記可標區寫入學習停點，不代完成內容；健康照看與必要教學接續不變。",
+        "R3": "學生自願留下單一具體疑問，未繼續做題或取得解答；健康程序及原必要學習仍維持。",
+        "R4": "原任課者收到健康可行的有限口頭回顧詢問，未核准時段或進行回顧；學生保留自願與休息權利。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "教師本人不再拿這堂課是否立即補齊半頁來衡量自己的教學完成，當次對立即完成的成就追求略降；不是把學生的目標或衝動當教師數值。",
+        "R1:student_a:4-1": "學生接受本次可停在原進度而非硬補，對立刻完成的成就追求稍降",
+        "R1:student_a:5-3": "學生明言教師並未把休息視為不努力，對導師敬重提高",
+        "R2:teacher:4-1": "教師雖一度仍想寫滿，最後不再認為補完整頁才算自己教得完整，當次即刻完成導向降低；克制動作本身不等於動機變化。",
+        "R2:student_a:4-1": "學生接受留下未完斷點，不再堅持當場整頁補齊",
+        "R2:student_a:5-3": "學生對教師尊重作品且不強迫補寫表示更信任與敬重",
+        "R3:teacher:4-1": "教師完成問題留存後放下非由自己當場解完才算教到的立即目標，當次成就追求略降，必要學習仍接續。",
+        "R3:student_a:4-1": "學生不再要求立即完成抄寫，而願意只保留一個待解問題",
+        "R3:student_a:5-3": "學生感受到導師願意記住問題卻不逼他繼續，敬重增加",
+        "R4:student_a:4-1": "學生由當場補滿改為願意日後以理解內容回顧，短期成就焦慮減少",
+        "R4:student_a:5-3": "學生感受到教師仍在意其學習但尊重休息，對教師敬重提高",
+        "R4:teacher:2-3": "教師本人核對待回顧問題與原任課聯繫、完成必要接續筆記後更疲倦，新增當次疲勞；不以學生改願日後理解就推定教師成就動機下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "7a0b420078c57bece59b1edc50919f708f6c9db6bd7d1b6ea1f9cf23c9df3b10",
+      "checkedAt": "2026-12-04T16:19:55.018Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "55e69b957c62d88485fd18fbc412db3b5df10070dbbb13c11b90af504d7effc5",
+        "beforeSha256": "48e249fd00d520b0bd8ba9de7566477972499c5264cea688df5a89d4790a9027",
+        "beforeEvidenceSha256": "46c5f6556d56777e2df8096dd9366bdb1e6ca80e5cff69ed7f1b112e327d3734",
+        "afterSha256": "7a0b420078c57bece59b1edc50919f708f6c9db6bd7d1b6ea1f9cf23c9df3b10",
+        "evidenceStateSha256": "198de142095d23b735212d16c2df9fe2bc998a42d736f208ff30be077d30c1c2"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "7a0b420078c57bece59b1edc50919f708f6c9db6bd7d1b6ea1f9cf23c9df3b10",
+    "seedAssignmentVersion": 1
+  }
+}

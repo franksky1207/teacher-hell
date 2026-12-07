@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1529",
+  "seedId": "S2168",
+  "codes": [
+    "2-1",
+    "4-1",
+    "5-1",
+    "7-1"
+  ],
+  "batch": "G1513-G1536",
+  "sourcePath": "content/events-v1/G/G1513-G1536/G1529.md",
+  "planningSourcePath": "content/events-v1/G/G1513-G1536/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e615a2e3be9a320751d4eb0e94b718f6d49b6bcb3abc11af2eda005e2a05b727",
+      "checkedAt": "2026-11-28T02:43:52.843Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我陪他依正式途徑整理一個具體詢問，不保證可翻盤。",
+            "action": "額外有限程序協助，法定權益不依此才有。",
+            "tradeoff": "教師時間、可能被誤會站隊。"
+          },
+          {
+            "id": 2,
+            "text": "若已有合法評語，我陪他讀具體建議，沒有就不編評審想法。",
+            "action": "額外有限學習回饋，必要資訊照常接。",
+            "tradeoff": "他可能覺得老師只要他改。"
+          },
+          {
+            "id": 3,
+            "text": "我邀家長一起談這次期待，不把投入時間算成應得名次。",
+            "action": "提出有限親師生交流，不預設同意或披他生。",
+            "tradeoff": "多排程、學生怕更失望。"
+          },
+          {
+            "id": 4,
+            "text": "我正常接續課務，暫不加下一場訓練或代跑。",
+            "action": "不承接非必要加碼，必要關懷與正當程序仍在。",
+            "tradeoff": "他可能覺得被拋下。"
+          },
+          {
+            "id": 5,
+            "text": "我邀他自願為自己保留這次作品，不拿落選就否定兩個月。",
+            "action": "額外有限作品回顧，不假稱作品應得冠軍。",
+            "tradeoff": "教師時間、他可能不願再看。"
+          },
+          {
+            "id": 6,
+            "text": "我提供確有公開的其他合適發表資訊，由他自己決定是否另投。",
+            "action": "有限資訊查詢，不保證收件或替他報名。",
+            "tradeoff": "查找成本、可能像叫他換地方贏。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也心疼他準備那麼久，想替他贏回來；我願額外陪他在合適場合自己向承辦提出具體問題，話讓他說，不替他把評審叫來教訓。",
+          "action": "提出教師有限成人陪同支持，需合法程序與本人意願，不干預分數或預稱面談成立。",
+          "tradeoff": "教師課間時間、得忍住替他講完。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2364849412
+        },
+        "selectedIds": [
+          4,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 4,
+          "D": 2
+        },
+        "optionsDigest": "127ffaa76b6f3cbf8741a7a90a68bc2fb4e20b53bbb38915aa0373a3017e5151"
+      },
+      "consequenceDirections": {
+        "A": "可發展家庭支持會不會變一定要贏的壓力。",
+        "B": "可發展被信任的老師如何陪輸，而不是代打。",
+        "C": "可承接失敗後不必立刻變下一個計畫。",
+        "D": "可承接家人投入和他人評分間的落差。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十三輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "72b4589b24897eeb1e7237ad7bcf1f61ae2496fb0dc7f2c2d9224dc010c2864f",
+      "checkedAt": "2026-12-04T23:42:22.397Z",
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）",
+      "resultCausality": {
+        "R1": "教師執行A拒問評審並提出邀家長談期待；學生聞言繃緊且擔心回家更難交代，氣憤與信任均受衝擊。",
+        "R2": "教師執行B承諾課間陪同學生自行向承辦提問；學生止哭並整理問題且信任加深，尚未會面或取得評語。",
+        "R3": "教師執行C說明管道後維持正常課務不代跑不加練；學生感被冷落並帶著失望離開，信任明顯滑落。",
+        "R4": "教師執行D查證尚無個別評語後陪學生重看原稿與口條；學生情緒稍緩並找出待改段落，仍留不甘。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "reason": "安撫情緒與排程聯絡耗神且面對學生僵持，但守住評分界線並推進親師溝通。"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "reason": "預支課間陪同並克制搶話耗神、看孩子紅眼酸楚，但支持他自己發問使熱忱上升。"
+        },
+        "R3": {
+          "stateProfileId": "G019",
+          "values": [
+            -1,
+            -2,
+            -1,
+            2
+          ],
+          "reason": "硬下心拒絕額外陪伴讓人無力且氣氛沉重，但明確守住職責界線與正常課務。"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "reason": "陪讀原稿耗神且給不出他最想聽的評審答案使掌控微降，但務實引導改進維持熱忱。"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-1": "聽到要找家長談期待而非去問評審，委屈與氣憤反升。",
+        "R1:student_a:5-1": "覺得最信任的導師沒有站在自己這邊撐腰，信任感微降。",
+        "R1:student_a:7-1": "擔心家人得知落選且導師要談期待會帶來失望壓力，感受到的家庭支持感暫時動搖。",
+        "R1:teacher:2-1": "保持冷靜未隨學生激動而動氣，穩住情緒界線。",
+        "R2:student_a:2-1": "情緒獲得承接且有了自己發問的出口，暴怒稍緩。",
+        "R2:student_a:4-1": "願意把不甘轉為自己整理具體問題，維持參賽改進的企圖。",
+        "R2:student_a:5-1": "見導師既沒敷衍也沒越權、仍願陪走正當管道，對導師的信任加深。",
+        "R2:teacher:2-1": "先同理自己的心疼卻沒有衝動替學生出頭，維持冷靜。",
+        "R2:teacher:4-1": "鼓勵並支持學生透過正當程序追求精進而非放棄。",
+        "R3:student_a:2-1": "覺得被導師冷淡推開，氣悶與委屈未消。",
+        "R3:student_a:4-1": "接連被拒後興致受挫，對繼續衝刺競賽的動機下降。",
+        "R3:student_a:5-1": "原本最指望導師撐腰卻得到照章辦事的回應，信任感明顯滑落。",
+        "R3:teacher:2-1": "沒有被學生的哭訴牽著動怒或失控。",
+        "R4:student_a:2-1": "靜下心一起檢視自己的稿子，當下的激動怒氣稍降。",
+        "R4:student_a:4-1": "開始對照自己唸得太急的段落，保持想把下一次做好的動機。",
+        "R4:student_a:5-1": "見導師不編造評審想法、實事求是陪看稿，信任度小幅回升。",
+        "R4:teacher:4-1": "引導學生把注意力從名次拉回實際作品表現的精進。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "72b4589b24897eeb1e7237ad7bcf1f61ae2496fb0dc7f2c2d9224dc010c2864f",
+      "checkedAt": "2026-12-04T23:42:22.399Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "05a2d0fa5eb8d31e0bea1c23c4335fca44a0991d63ffa5b0f59b4e93de9ebbd5",
+        "beforeSha256": "3b104ddd05fe54c2602a2baffcd786786bb91e3b9c9bdab80d5a66a41aa9a3b5",
+        "beforeEvidenceSha256": "241eaf3ae7b0846686a57fc960c73c975cc31f6dbda468bfde264831ac9bcfeb",
+        "afterSha256": "822c90efbfbff8106ddc9b5174b2cb63df8e364fe533f306e898fc4ef36702fa",
+        "evidenceStateSha256": "c06be550e0e4f614ccd871e67f6beec071515206bf61e928348d1cc4872923d1"
+      },
+      "lastDialoguePolish": {
+        "plan": "3cc93f6609326f93d2054563c89a97fb0e92d888737fa2c406ed15be2a2f9f0d",
+        "beforeSource": "822c90efbfbff8106ddc9b5174b2cb63df8e364fe533f306e898fc4ef36702fa",
+        "beforeEvidence": "690b3d6719654cd18f220e671f5443e3188831017f02d040e9f189abd852e8d0",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "保留準備兩月不保證入選、不查分與比較作品、邀約及學生擔心失望。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "72b4589b24897eeb1e7237ad7bcf1f61ae2496fb0dc7f2c2d9224dc010c2864f",
+    "seedAssignmentVersion": 1
+  }
+}

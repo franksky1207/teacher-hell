@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0944",
+  "seedId": "S1453",
+  "codes": [
+    "2-1",
+    "8-3",
+    "9-1",
+    "11-1"
+  ],
+  "batch": "G0937-G0960",
+  "sourcePath": "content/events-v1/G/G0937-G0960/G0944.md",
+  "planningSourcePath": "content/events-v1/G/G0937-G0960/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "bf6ba55c128bddc19c4b8a29572664d73fbf8e7bdf9370f400fee010802bd603",
+      "checkedAt": "2026-11-27T15:38:05.079Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "重申原合法課堂規範，不為傳聞新增全班禁令。",
+            "action": "導師已提供原可公開課堂規範，不擴張保管或處分權。",
+            "tradeoff": "他可能覺得不夠"
+          },
+          {
+            "id": 2,
+            "text": "請他在原任課權限先確認當節具體用途，不憑科目封面判人。",
+            "action": "導師已提出限原授課角色的有限用途確認建議，不代定學生動機。",
+            "tradeoff": "要多問一步"
+          },
+          {
+            "id": 3,
+            "text": "向原教學協作提出課間收發與下一節準備的銜接問題。",
+            "action": "導師已提出有限正式課務銜接需求，未取得共識或改課。",
+            "tradeoff": "需要協調"
+          },
+          {
+            "id": 4,
+            "text": "原班務短段用無識別假例說明桌面與作業交接，不重演本案。",
+            "action": "導師已安排有限虛構一般流程說明，不公開原個案。",
+            "tradeoff": "用掉短段時間"
+          },
+          {
+            "id": 5,
+            "text": "本次不追誰先傳話，已核實資訊留在原必要範圍。",
+            "action": "導師已停止本人非必要來源追問，維持必要澄清。",
+            "tradeoff": "他可能還想找人問"
+          },
+          {
+            "id": 6,
+            "text": "把學校現有的工作支援資訊給他，要不要再詢問，由他自己選。",
+            "action": "導師已提供既有合法工作支持資訊，不代申請或取得人力。",
+            "tradeoff": "可能幫不上"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被副科兩字聽得不舒服，自己向班上說我任教的科目同樣得等該上它的時間，不借導師身份搶別人的課。",
+          "action": "導師已明示本人不提出非必要跨科佔時要求，維持原合法課程與必要協調，不要求學生站隊。",
+          "tradeoff": "自己也少了便利，還可能引來學生翻舊帳"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2263267147
+        },
+        "selectedIds": [
+          5,
+          3,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 3,
+          "D": 5
+        },
+        "optionsDigest": "9ed7c03a05fdf94c1af45fd96a359f00dca36959a20a237f223c7d955aff61e7"
+      },
+      "consequenceDirections": {
+        "A": "教師對本人未來課務要求作明確有限限制，不以表態代必要規則或掩以往實際錯誤。",
+        "B": "可給做法，不羞辱當事人。",
+        "C": "可減誤見，不把送案當新程序。",
+        "D": "可停擴散，不壓必要事實與正式反映。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批定向文字同步語意複核：維持原候選行動、代價、映射及後果方向，非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b35a41aba8d1b47554e15bc5255850bfdc02889d6c2dda45dded0489a29f6e77",
+      "checkedAt": "2026-12-02T03:03:05.364Z",
+      "resultCausality": {
+        "R1": "導師停止跨科提前發放，本科原規照行，科任先確認實況。",
+        "R2": "完成無識別練習，科任依既有規範補充做法，未重演本案。",
+        "R3": "提出跨科銜接議題，科任先調整本科收件動作，未通過共同新安排。",
+        "R4": "終止非必要追問，科任撤回待發詢問並先查本班實況。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "原可提前完成的收發改由本人保留到自己課內處理。",
+        "R1:teacher_a:9-1": "看見兩人同樣遵守時段，重新認同桌面規範可公平執行。",
+        "R1:teacher_a:2-1": "見導師實際收回作業，對本科被占用的怒意稍退。",
+        "R2:teacher:11-1": "額外設計並主持練習，班務說明須另排。",
+        "R2:teacher_a:9-1": "主動補出能實作的收納方式並在本科重申。",
+        "R2:teacher_a:8-3": "改用當班親見的疑問處理，不再引用別班傳話。",
+        "R3:teacher:11-1": "準備會談摘要並需另向班上交代收件方式。",
+        "R3:teacher_a:11-1": "取消在自己開課前逐本補收的負擔。",
+        "R3:teacher_a:2-1": "說出最在意的開課干擾後改動自己的環節，少了指責語氣。",
+        "R4:teacher:11-1": "不再為找流言源頭加派自選查問工作。",
+        "R4:teacher_a:8-3": "撤下追源訊息，改以當場詢問確認所見。",
+        "R4:teacher_a:2-1": "未獲流言來源仍直言對副科說法動怒。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "15cd14e167e59b8fe72df7556532d44011577a946d25c579c578cb5e6b99631d",
+      "checkedAt": "2026-12-04T16:19:57.226Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3a44d8c494c9fea4c56cfc7b19872be86e59175da69a248b0102658b207649dd",
+        "beforeSha256": "f30fd44c904dbea3ccce6bef1518db35e644f5bba8bb2760cd784c8d5d3998da",
+        "beforeEvidenceSha256": "bf39e80c805bea0117bde20bff12319210c19e926da990d96a298a61d2593f5c",
+        "afterSha256": "15cd14e167e59b8fe72df7556532d44011577a946d25c579c578cb5e6b99631d",
+        "evidenceStateSha256": "93e4a31cfdc4662883385d1a6bbc34c6af72ade2fe73270f91b1cfe67380d8ba"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "15cd14e167e59b8fe72df7556532d44011577a946d25c579c578cb5e6b99631d",
+    "seedAssignmentVersion": 1
+  }
+}

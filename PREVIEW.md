@@ -1,11 +1,8 @@
-# 開發預覽部署
+# 本機開發預覽與公開發布界線
 
-預覽使用 `development` IndexedDB 命名空間，與 `player` 分開；網址是公開可讀的開發預覽，不應放秘密或玩家資料。正式遊戲尚未發布。
+預覽使用 `development` IndexedDB 命名空間，與 `player` 分開；公開預覽不應有私密資料或玩家存檔。
 
-從整合分支手動執行 `npm ci --ignore-scripts`，再執行 `npm run deploy:preview`。指令建立必要產物，取回 `gh-pages`，只替換其 `preview/` 並保留根目錄其他檔案，使用普通 push 防止覆蓋並行更新。GitHub Pages 從 `gh-pages` 根目錄發布，故固定網址為 `https://franksky1207.github.io/teacher-hell/preview/`。每次一般程式 push 不會部署；部署不執行自然三年或 30 年模擬。指令需對儲存庫有 push 權限，並要求本機 git 已設定提交者身分。
-
-若 Pages 尚未啟用，儲存庫擁有者在 GitHub 的 Settings → Pages → Build and deployment 選擇 Deploy from a branch、`gh-pages`、`/(root)`，按 Save。發布後應等 Pages 建置完成，再開啟上述網址並確認載入、資源及重整；Actions 成功本身不代表網址已可用。
-
-## 本機 AVG 驗收
-
-要驗收實際學生立繪，先以已安裝 Pillow 和 NumPy 的 Python 執行 `python scripts/portrait-calibration.py`，再執行 `npm run build` 和 `npm run preview`。校正腳本只產生原流程使用的校正資料。正式故事演出讀取同站 `/stories/` 的資料，單獨啟動本機預覽時可讀取 GitHub Pages 上已發布的故事。
+- 本機：使用 `.nvmrc` 指定的 Node.js，執行 `npm ci --ignore-scripts`、`npm run build`、`npm run preview`。需要驗證實際立繪切圖時，先依素材契約準備 Python、Pillow、NumPy 與核准素材，執行 `python scripts/portrait-calibration.py`。
+- 正式故事來源為固定 `main`，內容與審稿界線依 [故事唯一入口](docs/story-production-v1/00-總覽與規格狀態.md)。T/G 與 P 依各自契約生成本機候選，不從某舊工作分支或公開網站倒推原稿。
+- GitHub Pages 的現有 [AVG 預覽](https://franksky1207.github.io/teacher-hell/preview/)、[背景預覽](https://franksky1207.github.io/teacher-hell/preview-p/) 和 [全文](https://franksky1207.github.io/teacher-hell/stories/) 是已發布結果，不等同 main 最新提交。
+- **只有明確發布授權才允許手動部署。** 不在普通 push／PR 中部署，不以舊整站腳本覆寫。固定來源及目標 SHA，先核對差異與素材不可變，再依 [正式發布說明](docs/story-reader-publish-v1.md) 確認。Actions 綠燈不等同站點實際可讀。

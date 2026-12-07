@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0142",
+  "seedId": "S0226",
+  "codes": [
+    "3-3",
+    "4-1",
+    "7-2",
+    "10-4"
+  ],
+  "batch": "G0121-G0144",
+  "sourcePath": "content/events-v1/G/G0121-G0144/G0142.md",
+  "planningSourcePath": "content/events-v1/G/G0121-G0144/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "cf3a1d7acc6e1207377fb3491da3ff6cb6138c0b44a4924f73ec0258785be111",
+      "checkedAt": "2026-11-27T03:57:12.290Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "讓全組穿自備衣物，保留原角色不必買新的。",
+            "action": "導師已讓全組穿自備衣物，保留原角色不必買新的。",
+            "tradeoff": "費用少；造型不齊。"
+          },
+          {
+            "id": 2,
+            "text": "用教室可用紙材做角色標示，讓組員自願分工。",
+            "action": "導師已用教室可用紙材做角色標示，讓組員自願分工。",
+            "tradeoff": "不需購物；手作費時。"
+          },
+          {
+            "id": 3,
+            "text": "把服裝需求刪掉，改用開場台詞說明身分。",
+            "action": "導師已把服裝需求刪掉，改用開場台詞說明身分。",
+            "tradeoff": "準備較省；台詞要改。"
+          },
+          {
+            "id": 4,
+            "text": "問學校有無允許借用的服裝或配件，沒借到也不要求買。",
+            "action": "導師已問學校有無允許借用的服裝或配件，沒借到也不要求買。",
+            "tradeoff": "保留造型；借還增加工作。"
+          },
+          {
+            "id": 5,
+            "text": "請全組共同檢查哪些造型真的必要，先不決定誰退出。",
+            "action": "導師已請全組共同檢查哪些造型真的必要，先不決定誰退出。",
+            "tradeoff": "目的更清楚；排練暫停。"
+          },
+          {
+            "id": 6,
+            "text": "讓本人自選穿現有衣物回到角色，其他人也享同樣選擇。",
+            "action": "導師已讓本人自選穿現有衣物回到角色，其他人也享同樣選擇。",
+            "tradeoff": "不拆全案；可能視覺不一致。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "看他連自己都剪了很捨不得，這次你自己做一份簡單配件給全組用。",
+          "action": "導師已用本人可支配的安全材料製作簡單共用配件供全組自願選用，不動班費、不要求家庭負擔，也不代完成學生主要演出。",
+          "tradeoff": "熱心換成教師工時；可能太像成人代做。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 514689637
+        },
+        "selectedIds": [
+          3,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 5,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "7566f987f0825c2ab0d797fdbb09124b88e092ea362244d4ddf93bdf32d5cd51"
+      },
+      "consequenceDirections": {
+        "A": "他可回到演出，組員可能失望；需把辨識方法另想清楚。",
+        "B": "可刪不必要要求，大家可能有分歧；不讓本人揭家計求同意。",
+        "C": "全組有共用辨識物，他不必出錢；教師失去備課時間，孩子仍可不用。",
+        "D": "觀眾可聽懂角色，表演者得重新練；負責者可保留設計想法。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5def03444d74049fa057954ed0d2f12eb11c70884191066b6437c577ed008813",
+      "checkedAt": "2026-12-02T00:19:47.679Z",
+      "resultCausality": {
+        "R1": "全組改穿自備衣物、原角色恢復並試做共用手勢，無新增團服支出。",
+        "R2": "全組確認造型目的並提出兩種免購買方案，尚未選定正式呈現。",
+        "R3": "導師提供自製安全共用配件，學生自行改良並完成一次排演，團服購買不再必要。",
+        "R4": "服裝要求撤除，學生實際重寫開場並試演，發生一次忘詞需再練。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G002",
+          "values": [
+            -2,
+            -2,
+            1,
+            1
+          ],
+          "key": "-2,-2,1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-4": "學生在導師提出的免購衣物安排中與導師共同處理呈現方法，學生與組員實際協調共同手勢以代替同款服裝。 不推定全組已和解。",
+        "R1:student_a:3-3": "學生親自調整演出順序與手勢完成可演版本。",
+        "R2:student_a:10-4": "學生在導師提出的免購衣物安排中與導師共同處理呈現方法，學生親自與組員共同討論並記下替代方案，協調合作度增加。 不推定全組已和解。",
+        "R3:student_a:10-4": "學生在導師提出的免購衣物安排中與導師共同處理呈現方法，學生邀請組員試戴並共同調整配件，實際協作。 不推定全組已和解。",
+        "R3:student_a:3-3": "學生親自修剪綁帶並安排試演，完成具體流程調整。",
+        "R4:student_a:3-3": "學生親自重整開場台詞及角色出場安排。",
+        "R4:student_a:10-4": "學生在導師提出的免購衣物安排中與導師共同處理呈現方法，學生與組員協作試演並處理忘詞狀況。 不推定全組已和解。",
+        "R1:teacher:3-3": "教師取消購買團服限制並保留原角色，使排練得以實際接續推進。",
+        "R2:teacher:3-3": "教師引導全組拆解必要服裝效果以找出免購買替代方案，實際推動問題解決。",
+        "R2:student_a:3-3": "學生將兩種免購買替代方案寫進草稿並規劃試演後再行選定。",
+        "R3:teacher:3-3": "教師利用休息時間以安全材料製作共用配件，使全組得以完成一次排演。",
+        "R4:teacher:3-3": "教師果斷刪去服裝要求改以開場台詞交代角色，排除參與障礙並推進試演。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "756a905f7b6f04ab0217ac820a1cbe1ed5eb1fce834632a13c4a4956ae6aacf7",
+            "checkedAt": "2026-11-29T11:07:40.544Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R2"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fa4cf1d7269aa7709107d6416a6a77240cb8e5c0e7ce2a22f944608a600bd3d7",
+      "checkedAt": "2026-12-04T16:19:27.570Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c7783ea1ad02d614cb9136286c18acfa96e65ff28bf4e26a507ea4a439a72c60",
+        "beforeSha256": "0b2aeb8758a4ca00f3fae3899841b2fcffaaf88ece13a877b1e7a08373b241a2",
+        "beforeEvidenceSha256": "3256d532f108bf92af9e03593718ae441aaaa0a61e8fe58a3e9c90743c0fae02",
+        "afterSha256": "fa4cf1d7269aa7709107d6416a6a77240cb8e5c0e7ce2a22f944608a600bd3d7",
+        "evidenceStateSha256": "a55420e9e71d5d469d33b402353b307a470fdf94822d77641470edda3dae1ac4"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fa4cf1d7269aa7709107d6416a6a77240cb8e5c0e7ce2a22f944608a600bd3d7",
+    "seedAssignmentVersion": 1
+  }
+}

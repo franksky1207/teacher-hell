@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0565",
+  "seedId": "S0870",
+  "codes": [
+    "1-3",
+    "7-2",
+    "10-3",
+    "12-4"
+  ],
+  "batch": "G0553-G0576",
+  "sourcePath": "content/events-v1/G/G0553-G0576/G0565.md",
+  "planningSourcePath": "content/events-v1/G/G0553-G0576/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d704c465d13f97187719e87d74607ab260048f1551ca91d0e6e38e7bea5a6003",
+      "checkedAt": "2026-11-27T08:11:20.191Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "保留原正常課內練習，不私自另挪家庭時間。",
+            "action": "導師已維持原合法課務，不自行核准中途離校。",
+            "tradeoff": "眼前家庭不便仍在"
+          },
+          {
+            "id": 2,
+            "text": "詢問原授課者能否讓可調整部分改正常課內分段。",
+            "action": "導師已提出限授權範圍的課內分段建議，尚未核准。",
+            "tradeoff": "進度需協調"
+          },
+          {
+            "id": 3,
+            "text": "提供可確認的校內家庭支持資訊，由家長自行評估。",
+            "action": "導師已提供可用支持聯絡資訊，不介入家事裁決或代派學生照料。",
+            "tradeoff": "另多一道聯繫"
+          },
+          {
+            "id": 4,
+            "text": "撤回我自己加的非必要補練邀請，保留正常教學。",
+            "action": "導師已取消自身尚未成正式課務的額外補練徵詢，不取消法定課程。",
+            "tradeoff": "少一次額外練習"
+          },
+          {
+            "id": 5,
+            "text": "讓孩子在正常課內私下說自己的需要，不由兩位成人互猜。",
+            "action": "導師已發出可拒絕的正常工作學生短談邀請，不替家長或孩子承諾結果。",
+            "tradeoff": "要另留時間"
+          },
+          {
+            "id": 6,
+            "text": "另約正常工作時段，只談下次怎樣先確認，不延長今天爭辯。",
+            "action": "導師已提出限定未來聯繫的親師短談邀約，尚未約成。",
+            "tradeoff": "後續需履約"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我其實很委屈，另找熟同事說句「我也沒想害人」，不把這話丟給孩子接。",
+          "action": "導師已在可用時間向適當同事表達自身挫折，不透露可識別個案或以此代替必要回應。",
+          "tradeoff": "用掉自己的空檔，也可能被反問哪裡沒先確認"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2978120711
+        },
+        "selectedIds": [
+          6,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 5,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "7d65f904c06dc3a39b2a7ba55e9636d141859c8b72186c02a671bddbd5e773ec"
+      },
+      "consequenceDirections": {
+        "A": "可把溝通流程說清，必要當下處理不延後。",
+        "B": "本人可能提出不同想法，仍須依實際權限安排。",
+        "C": "教師有成人傾訴去處，家庭不需安慰導師。",
+        "D": "必要協助另接，不能把孩子出勤當雙方交換。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "16358acf540626be580da5462c03cf5e934febfb7a4a680013d03e9445912f72",
+      "checkedAt": "2026-11-30T15:52:40.475Z",
+      "resultCausality": {
+        "R1": "家長尚未接受另約短談，但提出下次確認聯繫順序；既有請假及接送仍依原流程。",
+        "R2": "學生自願完成有限短談且同意轉述部分需求；家長調整詢問方式，未取得離校許可。",
+        "R3": "導師已向同事私下抒發委屈且不洩露個資；家長確認原程序未變，仍要求解釋先前失當。",
+        "R4": "學生當次依原安排完成課務；家長改循正式管道詢問請假，未取得例外離校許可。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:10-3": "家長願從立即爭執轉向先討論下次的聯繫順序，協商調整意願稍增",
+        "R1:guardian_a:12-4": "家長本R不只延續口頭疑問，另明確要求導師書面交代當初允諾依據，對已做決策的解釋要求具體增加",
+        "R1:teacher:1-3": "導師察覺家長必須先確認家中照顧交接，沒有催促當日約成而改以待回覆方式安排，體察增加",
+        "R2:guardian_a:1-3": "家長實際聽見孩子對照顧安排的區別，不再把每個下午都當相同意願，對孩子需要的體察增加",
+        "R2:guardian_a:10-3": "家長願改為逐日確認家中缺口，而非要求一概提前返家，協商彈性上升",
+        "R2:teacher:1-3": "導師先取得孩子自願談話及轉述範圍，並區分其意願與請假程序，對學生處境的理解加深",
+        "R3:guardian_a:12-4": "家長確認原出勤未改後，進一步要求逐項說明先前允諾依據，對教師已做決策的追責要求增加；不以單純維持原問句算新增",
+        "R3:guardian_a:10-3": "家長願先沿用原照顧與出勤安排、再等正式說明，協商上較能區分今日與往後",
+        "R3:teacher:1-3": "導師聽到同事指出不能先替孩子允諾，實際收住要孩子安慰的做法，回到對家長程序疑問的逐項回覆，更能體察當事人不願被代作決定的處境；不臆稱同事透露了新的家庭照顧細節",
+        "R4:guardian_a:10-3": "家長改為詢問正式選項而非要求教師當場擅自放人，對可行程序的協商彈性提高",
+        "R4:guardian_a:12-4": "家長確認導師不再單方允諾，對先前做法的追責急迫度稍降",
+        "R4:teacher:1-3": "導師聽清家長今日仍缺照顧人手，但不再以擅改課務作回應，更準確兼顧學生與家庭需要"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B24依正式SOP及暫行V3獨立完整核讀24篇96R一次、逐人本人因果與58庫審查，集中定向修正且只複核受影響R；原CLI、Stage2測試與工程檢查已通過"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "bba488f9b386bbcee73d39e94332fe364ee4f15692cab20c14273666e530c351",
+      "checkedAt": "2026-12-04T16:19:42.833Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "72d25ce2fd08d15df3d3b21e7c926305cb80a4bb8f4509c9950b8f5a8296c1cc",
+        "beforeSha256": "e1ed6858ab787eb81e9312662279ef3e2bedb29c32cc03f8eb1edb7d9c0e666e",
+        "beforeEvidenceSha256": "3f251ac880a8bff01dfecf14cfde51cbe729493b2d6b0dc78d768014d2158a24",
+        "afterSha256": "bba488f9b386bbcee73d39e94332fe364ee4f15692cab20c14273666e530c351",
+        "evidenceStateSha256": "0ebaf41191febd792745d6e4030cb3023ee4e95850427549d9eb50c8d8b7b0d2"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "bba488f9b386bbcee73d39e94332fe364ee4f15692cab20c14273666e530c351",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1147",
+  "seedId": "S1762",
+  "codes": [
+    "4-1",
+    "6-3",
+    "7-3",
+    "11-1"
+  ],
+  "batch": "G1129-G1152",
+  "sourcePath": "content/events-v1/G/G1129-G1152/G1147.md",
+  "planningSourcePath": "content/events-v1/G/G1129-G1152/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "453b8bac97bf0b9935128c6fe5ef01dfd7fe0c0805599b997ce0ecbd2521f925",
+      "checkedAt": "2026-11-27T17:35:17.208Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提出取消本人明天步行私約，讓朋友自行決定行程。",
+            "action": "通知本人不參加非必要步行約，不代取消他人安排。",
+            "tradeoff": "錯過聚會，可能有已成立費用。"
+          },
+          {
+            "id": 2,
+            "text": "詢問朋友是否願另改成日後不需移動的交流。",
+            "action": "提出新成人自願替代邀約，未取得同意或醫療可行結論。",
+            "tradeoff": "可能約不成。"
+          },
+          {
+            "id": 3,
+            "text": "查詢符合必要評估建議的合法交通服務。",
+            "action": "額外整理私人交通選擇，不預訂或自駕冒險。",
+            "tradeoff": "可能花錢。"
+          },
+          {
+            "id": 4,
+            "text": "請球友自願把本人可安全處理的裝備帶到合意位置。",
+            "action": "提出非必要物品運送協助請求，未讓他負醫療或人身運送責任。",
+            "tradeoff": "欠人情，可能被拒。"
+          },
+          {
+            "id": 5,
+            "text": "暫停未來新增球局邀約，先保留休息。",
+            "action": "停止本人未成立的額外邀賽計畫，不擅撤別人既約。",
+            "tradeoff": "少社交機會。"
+          },
+          {
+            "id": 6,
+            "text": "我願記下真實受傷前安排，供自己下次抓負荷。",
+            "action": "製作私人工作運動負擔備忘，不自行判定傷因或復健處方。",
+            "tradeoff": "花時間，面對逞強。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我就是還很想贏，今晚願意另邀球友線上棋賽，腳不再上場，嘴還想拚一次。",
+          "action": "提出成人自願低負擔線上棋類邀約，依必要休養限制且不再賭錢，不保證對方接受。",
+          "tradeoff": "花休息，可能連棋也輸。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1604367163
+        },
+        "selectedIds": [
+          3,
+          5,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 5,
+          "D": 4
+        },
+        "optionsDigest": "265eab28853369e6882d2cd7ee8f6be13ed1d48bb8a816afa43cb6b2b6eaf477"
+      },
+      "consequenceDirections": {
+        "A": "查詢不等車已到，必要安全返程已另接妥。",
+        "B": "若不合休養需要即不進行，遊戲不替代醫療或安全返程。",
+        "C": "不以休息承諾取代專業評估。",
+        "D": "無人同意不把器材當已收好。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "87253b91463d062075657c3766e41727d6d9fe8d52aafc7308c4df1c1d9e94c3",
+      "checkedAt": "2026-12-02T11:34:25.200Z",
+      "resultCausality": {
+        "R1": "完成私人交通資料比較，無預訂付款；停止另揪球局，必要返程照原安排。",
+        "R2": "已提出線上棋邀約，球友拒絕當晚參與；未開賽、無下注，額外聯絡占用休息。",
+        "R3": "停止未成立的新增邀賽，不取消他人既約；教師當次爭勝動機及社交發起減弱，未結算不存在的已承擔球局工作。",
+        "R4": "球友自願完成球袋短距離搬送至合意安全位置；無人身運送或醫療責任移轉。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          0,
+          -2,
+          -1,
+          1
+        ],
+        "R4": [
+          -1,
+          -1,
+          1,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-1": "教師刪去加賽邀訊，不再急於以另一場球補回勝負。",
+        "R1:teacher:6-3": "教師主動詢問球友休息安排，增加私人交流主動性。",
+        "R2:teacher:4-1": "停賽後仍想用棋局爭勝，本次勝負動機上升。",
+        "R2:teacher:6-3": "教師實際主動發出新的私人棋局邀請。",
+        "R3:teacher:6-3": "教師退出本次新增揪局角色並將群組靜音，社交發起減少。",
+        "R4:teacher:11-1": "球友實際接下器材搬送，教師新增收拾任務略減。",
+        "R4:teacher:6-3": "教師主動致謝並提出日後喝茶交流。",
+        "R3:teacher:4-1": "教師聽到別組歡呼仍放下另找一場補贏的念頭，當次爭勝動機稍降；未成立球局不算已減工作。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer Agent /root/independent_reviewer（B48，分離上下文與工作樹，未參與作者製作）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "ab7d0d1fee2b207a9ec042ee2a3a5fae913814a558acaf39bdbcfc9a7ea03677",
+      "checkedAt": "2026-12-04T16:20:05.725Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "56b66edaf35afdd07bd58829910c649e6fe77df093f96fccb05ad194be44fad1",
+        "beforeSha256": "ed7dca5aab50966cb600ab58b81d8aa8749ceb0e4171b4dc1dad470d4dae1dc5",
+        "beforeEvidenceSha256": "c7bdec951c89f4c02693bebefde101f774d1fe5181f042a69caad701cc889128",
+        "afterSha256": "ab7d0d1fee2b207a9ec042ee2a3a5fae913814a558acaf39bdbcfc9a7ea03677",
+        "evidenceStateSha256": "ac8e7ba2e5309a756ee9406bd5f26c631b9bc9d64f5d24a625b256bb94414e6b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "ab7d0d1fee2b207a9ec042ee2a3a5fae913814a558acaf39bdbcfc9a7ea03677",
+    "seedAssignmentVersion": 1
+  }
+}

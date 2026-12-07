@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1040",
+  "seedId": "S1601",
+  "codes": [
+    "2-1",
+    "3-4",
+    "4-4",
+    "12-2"
+  ],
+  "batch": "G1033-G1056",
+  "sourcePath": "content/events-v1/G/G1033-G1056/G1040.md",
+  "planningSourcePath": "content/events-v1/G/G1033-G1056/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "470d0ff3d3721f60a86de586936221aa7cc64078589737a147d895becbbc9122",
+      "checkedAt": "2026-11-27T16:42:35.256Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "另邀他談談自己最想學什麼，不談誰比較厲害。",
+            "action": "提出自願技術興趣短談，不派其固定維修任務。",
+            "tradeoff": "花時間，可能被拒。"
+          },
+          {
+            "id": 2,
+            "text": "我自己寫一份給成人使用的操作卡。",
+            "action": "由教師製作自身合法操作提醒，不取用被撕私稿。",
+            "tradeoff": "要核對，可能仍按錯。"
+          },
+          {
+            "id": 3,
+            "text": "只在適合的操作上公開徵詢自願者。",
+            "action": "提出未來一般合法操作的自願協助方式，不保證輪到特定人。",
+            "tradeoff": "可能反應慢，需管理。"
+          },
+          {
+            "id": 4,
+            "text": "我先不加安排，讓他保留自己的作品與空間。",
+            "action": "不追加操作或展示邀約，維持必要班務與相處。",
+            "tradeoff": "少一次修復關係機會。"
+          },
+          {
+            "id": 5,
+            "text": "提供校內現有資訊學習資源。",
+            "action": "提供合法學習入口，不替其報名或取得設備權限。",
+            "tradeoff": "可能不合期待。"
+          },
+          {
+            "id": 6,
+            "text": "問他願不願意把未來的操作心得做成自己的私人筆記。",
+            "action": "提出自願個人學習整理建議，不要求重寫被撕稿給班用。",
+            "tradeoff": "多花學生時間，可能不願。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我被他嗆得有點窘，請他先教我一個我老是忘的按鍵，讓我自己按。",
+          "action": "提出自願一般操作示範邀請，教師在權限內自行操作，不要求學生修設備。",
+          "tradeoff": "承認自己不熟，可能仍失敗。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 191940271
+        },
+        "selectedIds": [
+          2,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 6,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "800592143ddacd7981601d22037e5e437178b259fc8c0f41931c089f2c1cc6e3"
+      },
+      "consequenceDirections": {
+        "A": "學生可不用，教師不能當已安排專長培育。",
+        "B": "他可拒絕或找到自用價值，教師不將筆記作換取認可條件。",
+        "C": "學生可拒教或得意起來，教師須接受不被立即諒解；不承諾以後都點他。",
+        "D": "學生可能覺得被取代或鬆口氣，教師需承擔自主操作的失誤。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "0c0e66314b90c9823f35dc67a2ed351c57c25f642cbd21702ffb65fb60a12c0f",
+      "checkedAt": "2026-12-02T06:56:48.854Z",
+      "resultCausality": {
+        "R1": "提供校內合法資訊學習資源入口，未代為報名或給設備權限；學生口頭表示無興趣且未收起單張，情緒仍悶。",
+        "R2": "提出自願整理私人學習筆記的建議，未要求重寫班用稿；學生傾訴想被看見的失落，清理碎紙但尚未決定是否重寫。",
+        "R3": "學生自願口頭示範快捷鍵，教師在權限內自行操作成功，未承諾日後固定點他；學生得意中帶點失落，氣消但仍期待關注。",
+        "R4": "教師自行製作合法操作卡並獨立操作，未取用學生被撕私稿；學生感到被取代而失落，課堂仍出現一次險些按錯的狀況。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "R4": [
+          -2,
+          -1,
+          -1,
+          2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:4-4": "被給一張社團報名單公事公辦帶過，覺得沒被看重而更渴望師長認可。",
+        "R1:student_a:12-2": "把單子推向抽屜邊後整節下課不再看講台，對導師操作動態的關注下降。",
+        "R1:teacher:3-4": "冷靜避開情緒拉扯，靈活將學生引導至校內合法資訊學習管道。",
+        "R2:student_a:2-1": "在導師蹲下放輕聲音肯定其整理能力後火氣消退，主動倒掉碎紙。",
+        "R2:student_a:3-4": "開始思考把快捷鍵心得轉成自己做報告也能用的筆記，學習適應略升。",
+        "R2:student_a:4-4": "聽進本領記在自己腦袋裡才不白費，對必須當眾表現的認同依賴略減。",
+        "R2:teacher:2-1": "壓下被學生頂嘴的不快，心平氣和蹲在桌邊疏導。",
+        "R2:teacher:3-4": "靈活將設備小插曲轉化為引導學生建立個人筆記的機會。",
+        "R3:student_a:2-1": "被導師反過來請教快捷鍵後獲得台階，原本的怒氣消退。",
+        "R3:student_a:4-4": "因導師坦承老是忘記而請自己示範，更強化「老師需要我」的認同依賴。",
+        "R3:student_a:12-2": "示範完退回座位後眼神仍黏在講台，等著看導師下次會不會再忘記。",
+        "R3:teacher:2-1": "被學生嗆一句又補一刀「你每次都忘」，心裡有點窘迫與微慍。",
+        "R3:teacher:3-4": "放下身段以請教按鍵化解尷尬，並實際學會切換雙螢幕操作。",
+        "R4:student_a:2-1": "見導師自己寫操作卡且刻意避開他的縮寫，覺得被取代而悶怒用力關抽屜。",
+        "R4:student_a:4-4": "看見導師不靠自己也能操作，想當唯一小幫手的依賴期待受挫。",
+        "R4:student_a:12-2": "就算導師差點按錯也沒再出聲提醒，收斂對講台操作的關注。",
+        "R4:teacher:3-4": "自行核對主機標示寫成成人操作卡，並靠它救回一次險些按錯的操作。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b44_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0fc14949c6e697910ae9bcecaba83c3daab36141aa7f2bf521830a06fed9f0af",
+      "checkedAt": "2026-12-04T22:54:38.034Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "2d8f1a11e96a0ed09c5ca67e1c5c2e1d01a15f96d0d2d88ae7dbdea0ed493d8e",
+        "beforeSha256": "71071f45a6d647ce53ed1cdc48565049fc9ce8fb9e144c38e34d5384f745acf2",
+        "beforeEvidenceSha256": "f1e746361027d94b887faf3ae318f1c442e30d0cd2bd30e8bac81a4f75fcea24",
+        "afterSha256": "0fc14949c6e697910ae9bcecaba83c3daab36141aa7f2bf521830a06fed9f0af",
+        "evidenceStateSha256": "7606c08cc65737fc7bb150f079ac53f637dc92951ae8a83a2cfc5f44327a3c77"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0fc14949c6e697910ae9bcecaba83c3daab36141aa7f2bf521830a06fed9f0af",
+    "seedAssignmentVersion": 1
+  }
+}

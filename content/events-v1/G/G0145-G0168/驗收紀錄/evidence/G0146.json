@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0146",
+  "seedId": "S0232",
+  "codes": [
+    "4-3",
+    "5-4",
+    "7-2",
+    "8-4"
+  ],
+  "batch": "G0145-G0168",
+  "sourcePath": "content/events-v1/G/G0145-G0168/G0146.md",
+  "planningSourcePath": "content/events-v1/G/G0145-G0168/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6b8f9402d71bb3d56618e421b77aaacadfcffcf3588df2a9d93304bce4a861be",
+      "checkedAt": "2026-11-28T13:15:50.470Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向學生說明你先前誤解哪裡，讓他回應。",
+            "action": "導師已向學生說明你先前誤解哪裡，讓他回應。",
+            "tradeoff": "回應私人不滿；未定往後辦法。"
+          },
+          {
+            "id": 2,
+            "text": "和他核對規定內能自行使用的聯絡方式。",
+            "action": "導師已和他核對規定內能自行使用的聯絡方式。",
+            "tradeoff": "保留自主；選項可能有限。"
+          },
+          {
+            "id": 3,
+            "text": "與家長確認緊急交接訊息應直接找哪個校內窗口。",
+            "action": "導師已與家長確認緊急交接訊息應直接找哪個校內窗口。",
+            "tradeoff": "減少學生奔走；多一方協調。"
+          },
+          {
+            "id": 4,
+            "text": "請原窗口只回傳必要確認，不讓訊息散到每位老師。",
+            "action": "導師已請原窗口只回傳必要確認，不讓訊息散到每位老師。",
+            "tradeoff": "縮小知情；回覆較集中。"
+          },
+          {
+            "id": 5,
+            "text": "提議在符合規定與本人意願下，協助申請短時確認安排。",
+            "action": "導師已向學生提出協助申請合規短時確認安排之提議，待本人決定是否申請並依校規核定，不改變現行手機規範。",
+            "tradeoff": "可預期；須本人意願與校方正式同意。"
+          },
+          {
+            "id": 6,
+            "text": "私下問他下次想自己說還是請成人代傳。",
+            "action": "導師已私下問他下次想自己說還是請成人代傳。",
+            "tradeoff": "做法合用；不是所有情況都能自選。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "不想再看他跑一圈，今天把必要聯絡時間和窗口直接寫給他。",
+          "action": "導師已提供核對過的窗口及可聯絡時段書面資訊，不寫家事細節，未增加學生代辦責任或改變校規。",
+          "tradeoff": "圖快有用；教師要核實資訊。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1972983544
+        },
+        "selectedIds": [
+          4,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 3,
+          "C": 5,
+          "D": "emotional"
+        },
+        "optionsDigest": "efde0d4bb51d5857e9462acc81b31c2d782d932fdd4698dd60fb0a49fca1b604"
+      },
+      "consequenceDirections": {
+        "A": "學生少重講家事，其他教師可能資訊不足；急事仍可轉有權支援。",
+        "B": "家庭可有穩定路徑，學生不必當全天中介；需家長同意可用時段。",
+        "C": "若學生願意申請且獲校規核可，日後有可預期短時確認窗口；未核可前仍依現行校規。",
+        "D": "他手上有具體找人路徑，可能仍對公開斥責不滿；紙卡不等於特許用機。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:15:50.464Z",
+          "reason": "B4定向修正：修正ord5未確認校規與學生意願卻寫成「已另訂短時聯絡」，改為提出協助申請合規安排之提議，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "向學生說明你先前誤解哪裡，讓他回應。",
+                "action": "導師已向學生說明你先前誤解哪裡，讓他回應。",
+                "tradeoff": "回應私人不滿；未定往後辦法。"
+              },
+              {
+                "id": 2,
+                "text": "和他核對規定內能自行使用的聯絡方式。",
+                "action": "導師已和他核對規定內能自行使用的聯絡方式。",
+                "tradeoff": "保留自主；選項可能有限。"
+              },
+              {
+                "id": 3,
+                "text": "與家長確認緊急交接訊息應直接找哪個校內窗口。",
+                "action": "導師已與家長確認緊急交接訊息應直接找哪個校內窗口。",
+                "tradeoff": "減少學生奔走；多一方協調。"
+              },
+              {
+                "id": 4,
+                "text": "請原窗口只回傳必要確認，不讓訊息散到每位老師。",
+                "action": "導師已請原窗口只回傳必要確認，不讓訊息散到每位老師。",
+                "tradeoff": "縮小知情；回覆較集中。"
+              },
+              {
+                "id": 5,
+                "text": "另訂符合規定的短時確認安排，由本人選是否申請。",
+                "action": "導師已另訂符合規定的短時確認安排，由本人選是否申請。",
+                "tradeoff": "可預期；須正式同意。"
+              },
+              {
+                "id": 6,
+                "text": "私下問他下次想自己說還是請成人代傳。",
+                "action": "導師已私下問他下次想自己說還是請成人代傳。",
+                "tradeoff": "做法合用；不是所有情況都能自選。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "不想再看他跑一圈，今天把必要聯絡時間和窗口直接寫給他。",
+              "action": "導師已提供核對過的窗口及可聯絡時段書面資訊，不寫家事細節，未增加學生代辦責任或改變校規。",
+              "tradeoff": "圖快有用；教師要核實資訊。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 4287389636
+            },
+            "selectedIds": [
+              2,
+              3,
+              4
+            ],
+            "finalChoiceMap": {
+              "A": 3,
+              "B": "emotional",
+              "C": 2,
+              "D": 4
+            },
+            "optionsDigest": "457c072012005a27aa1dfc0e3bc240df29af20a6343fa76401ce3ddec0b90062"
+          },
+          "previousConsequenceDirections": {
+            "A": "家庭可有穩定路徑，學生不必當全天中介；需家長同意可用時段。",
+            "B": "他手上有具體找人路徑，可能仍對公開斥責不滿；紙卡不等於特許用機。",
+            "C": "他下次能找正確管道，可能仍嫌不方便；不能承諾任意用機。",
+            "D": "學生少重講家事，其他教師可能資訊不足；急事仍可轉有權支援。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "04f21729f07b43ea86093dbabefd081a5ec4dd2d229639f13b872708730ffc46",
+      "checkedAt": "2026-11-29T22:05:11.689Z",
+      "resultCausality": {
+        "R1": "必要聯繫結果集中回覆，家事未再擴散；學生仍保留對當眾誤解的不滿。",
+        "R2": "家長與導師確認緊急通聯窗口，學生獲知合法方式；校內手機規範不變。",
+        "R3": "學生知道可申請的合法方式，尚未決定是否申請；規定與核准狀態維持不變。",
+        "R4": "核實過的聯絡資訊已交學生，學生知悉窗口與時段；未改校規或轉移成人責任。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "導師主動限制並清楚傳遞必要聯絡結果",
+        "R2:teacher:8-4": "導師核實並傳遞合法窗口與回覆方式",
+        "R2:student_a:8-4": "學生主動說明希望自己記住、使用正式窗口，不要每次由導師帶領，當次清楚傳達本人的通聯需要；不是把被動接收資訊記為主動傳遞。",
+        "R2:student_a:5-4": "導師承認需求並協助核對，使學生對導師的不滿稍減",
+        "R3:student_a:4-3": "學生主張自己決定是否申請而非被代辦",
+        "R3:student_a:5-4": "學生對等待核准仍表達不耐與對教師處理的不滿",
+        "R4:teacher:8-4": "導師主動整理並提供核實後的窗口資訊",
+        "R4:student_a:8-4": "學生收到資訊並表明下一次會直接向指定窗口提出需求",
+        "R4:student_a:5-4": "學生明確指出教師太晚提供資訊的不滿仍在",
+        "R1:student_a:8-4": "學生把未完求助紙條收回，不再向路過成人逐一重說，當次主動傳達家事的量減少；收到窗口回覆不是資訊傳達主動性增加。",
+        "R1:student_a:7-2": "必要結果集中單一窗口後，學生往後不必反覆充當家庭交接的校內傳話中介，該項家庭溝通負擔有細微減輕的合理後效；未聲稱家中照顧工作取消，也不將原不滿仍在當新增反感。",
+        "R3:teacher:8-4": "導師主動說明短時確認的申請管道、今天已聯繫與未核定的差別，資訊傳達增加；尊重學生的自主選擇不等於導師本人自主需求增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent，獨立於Chat製作端：已完整核讀B07 24篇96R、原第1～4區、各份stage1後果方向與stage2逐筆理由；完成修後定向複核、逐人逐R玩家／NPC固定碼義、合法持碼及非零硬門檻、合理後續影響與玩家58庫情節貼合審查。原CLI、相關回歸測試與npm check實際通過，未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "d52a34d704c87a511d1b14c96801bb254dcaf0fcf9454a80c5e11d792f1a16b1",
+      "checkedAt": "2026-12-04T23:05:13.065Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "286f1abefb26f10f585ba3dfe712fca03f16e3bc17eb689b5a9803fbd1e21d26",
+        "beforeSha256": "47262ddcd48d7dd964964539fc573e7c65679a74abba741cfb33b0e72f5fe532",
+        "beforeEvidenceSha256": "a61534a143c55665e02995509160f4f9b5fd374ad05ffde6218feceeb4dc29f6",
+        "afterSha256": "d52a34d704c87a511d1b14c96801bb254dcaf0fcf9454a80c5e11d792f1a16b1",
+        "evidenceStateSha256": "64750a8d72320ddff265e32e41dcfb676664dc7e405fdaedd1a16e6f0f0bb1f7"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "d52a34d704c87a511d1b14c96801bb254dcaf0fcf9454a80c5e11d792f1a16b1",
+    "seedAssignmentVersion": 1
+  }
+}

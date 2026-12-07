@@ -1,0 +1,25 @@
+name: Validate the main P release candidate (no publication)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-main:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Validate 606 stories and prepare a local-only candidate
+        run: |
+          node scripts/p-event-stage-a/career-catalog.mjs --check
+          node scripts/p-event-stage-a/v1-release.mjs "$RUNNER_TEMP/v1-p-candidate"

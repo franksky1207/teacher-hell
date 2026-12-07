@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0376",
+  "seedId": "S0537",
+  "codes": [
+    "1-4",
+    "4-2",
+    "9-3",
+    "10-2"
+  ],
+  "batch": "G0361-G0384",
+  "sourcePath": "content/events-v1/G/G0361-G0384/G0376.md",
+  "planningSourcePath": "content/events-v1/G/G0361-G0384/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "2118323789e1fd4ee2e957f23838b157a2bcf6bfe87e33aeb9fe72a641a31b61",
+      "checkedAt": "2026-11-27T06:02:48.994Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "給明確可履行的回覆時間，未定部分如實說未定",
+            "action": "導師已給明確可履行的回覆時間，未定部分如實說未定",
+            "tradeoff": "你要跟進，也不能為準時隨便核准"
+          },
+          {
+            "id": 2,
+            "text": "先準備不綁特定主持人的通用段落，參加仍另問",
+            "action": "導師已先準備不綁特定主持人的通用段落，參加仍另問",
+            "tradeoff": "可能有準備用不上，也不把先做當錄取"
+          },
+          {
+            "id": 3,
+            "text": "取消尚未成立的指定主持，改由核准後自願徵詢",
+            "action": "導師已取消尚未成立的指定主持，改由核准後自願徵詢",
+            "tradeoff": "等待可能拉長，原期待者會失落"
+          },
+          {
+            "id": 4,
+            "text": "由你向原小組澄清他沒有先得消息，不要求他自己辯解",
+            "action": "導師已由你向原小組澄清他沒有先得消息，不要求他自己辯解",
+            "tradeoff": "要承擔回覆遲延帶來的誤會"
+          },
+          {
+            "id": 5,
+            "text": "請承辦直接提供核定範圍與徵詢方式，避免多層轉述",
+            "action": "導師已請承辦直接提供核定範圍與徵詢方式，避免多層轉述",
+            "tradeoff": "需要正常交接，也可能得到較少選項"
+          },
+          {
+            "id": 6,
+            "text": "聽他目前願意接哪一小項，不先把全部班務算他答應",
+            "action": "導師已聽他目前願意接哪一小項，不先把全部班務算他答應",
+            "tradeoff": "可能沒有足夠人手，也不強迫先承諾"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也怕最後冷場，先備一段自己的短開場，不再靠他先拉人湊",
+          "action": "導師已準備本人原創備用短稿，僅在正常核可與實際需要時使用，不代承辦核准主持、不預約學生人力或壓過公平徵詢",
+          "tradeoff": "增加你的準備，也可能核准後根本用不到"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3559487477
+        },
+        "selectedIds": [
+          3,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 6,
+          "D": 3
+        },
+        "optionsDigest": "8baf6a124b9390a7c307f448f61a4a943dcac3ed8f97d537ef530e17f1bf0193"
+      },
+      "consequenceDirections": {
+        "A": "學生知道何時再確認，但不確定性仍可能讓他緊張。",
+        "B": "學生不用替教師擔心有沒有人救場，你卻須接受自己的稿不一定上台，不能因此搶走自願者機會。",
+        "C": "投入可有邊界，原計畫若不夠人就須縮小或另排。",
+        "D": "名額不再靠私下追問先拿，但必要流程仍得清楚公布。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "397fc57033ab3567dfa315a6cc3a608edd525ea3db9342c341344e6e441aeb72",
+      "checkedAt": "2026-11-30T08:50:56.015Z",
+      "resultCausality": {
+        "R1": "導師已按時如實回覆未定主持範圍；學生未擅發邀請，後續等待核准。",
+        "R2": "導師已準備非必要備用短稿但未獲主持核准；學生沒有被預約徵人。",
+        "R3": "學生自願承接有限的既有資料整理，未代表全班答應主持或拉人。",
+        "R4": "尚未成立的指定主持已取消，班會必要議程正常進行；日後徵詢待核准。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-4": "學生守住未核准不邀人的承諾，即使失望仍維持原則",
+        "R1:student_a:10-2": "導師在約定時點完成實際回覆，學生不必反覆追問相同進度",
+        "R1:teacher:1-4": "導師承擔自己曾允諾回覆的責任，不以未定就逃避說明",
+        "R2:student_a:1-4": "學生不替未核准活動發邀請，維持對承諾的原則",
+        "R2:student_a:10-2": "看到導師自備而非讓他一直問，學生減少催促的必要",
+        "R2:teacher:9-3": "導師實際完成可選用備用稿，為本次班會提供有限自願準備",
+        "R3:student_a:1-4": "學生只承諾自己有能力完成的部分，維持履約原則",
+        "R3:student_a:10-2": "目前接受範圍已確定，學生不再重複催問是否已被指定",
+        "R3:teacher:9-3": "導師親自整理本輪自願分工與未成立工作，班務參與增加",
+        "R4:student_a:1-4": "學生停止為未成立的名額代人承諾，守住原則",
+        "R4:student_a:10-2": "學生要求往後核准前先公開條件，對教師進度督促增加",
+        "R4:teacher:9-3": "導師實際承擔未定主持的正常班會議程與後續徵詢安排，班務參與提高"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B16一次完整獨立語意驗收及15R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "e565a7c0b5d23df17af364019e95c680231dc25c72f06f0686ced09a115e9e90",
+      "checkedAt": "2026-12-04T23:05:14.245Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "be5b0e37646db2233d43df39ca5e97f8c90273b5a709b3218fd4d71ad1734ae6",
+        "beforeSha256": "f93e450606fb88e304a8622c82e24e19c47547df94529af778fa5defc8a7ba1c",
+        "beforeEvidenceSha256": "9ac8b7e61c4fb671aaaac902ec54a1a006994fcfe61b6c6808747bfba8ff9375",
+        "afterSha256": "e565a7c0b5d23df17af364019e95c680231dc25c72f06f0686ced09a115e9e90",
+        "evidenceStateSha256": "0df5bfa64152df5f376beff685fa1b2697bf7462e321dc3abd65664282e9ab41"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "e565a7c0b5d23df17af364019e95c680231dc25c72f06f0686ced09a115e9e90",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1169",
+  "seedId": "S1794",
+  "codes": [
+    "4-3",
+    "8-3",
+    "9-1",
+    "12-1"
+  ],
+  "batch": "G1153-G1176",
+  "sourcePath": "content/events-v1/G/G1153-G1176/G1169.md",
+  "planningSourcePath": "content/events-v1/G/G1153-G1176/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G04",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "93ba473f61fecbbbc02ea6654c36bfddc8d88b2563c3297cbb20a1ac9b78abab",
+      "checkedAt": "2026-11-27T17:44:26.128Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提出一般飲水規則檢視，與這個配方分開。",
+            "action": "提議依健康需要與權責檢視班規，不代批准配方。",
+            "tradeoff": "要協調，可能不改。"
+          },
+          {
+            "id": 2,
+            "text": "邀他查官方健康資訊，整理想問專業者的問題。",
+            "action": "提出自願資料查詢，不混飲或診斷。",
+            "tradeoff": "花時間，可能沒有同配方資料。"
+          },
+          {
+            "id": 3,
+            "text": "提供校內健康諮詢入口供自選。",
+            "action": "給既有合法資訊，不代預約或取得醫囑。",
+            "tradeoff": "可能需等。"
+          },
+          {
+            "id": 4,
+            "text": "另提不含飲品的自願讀書節奏交流。",
+            "action": "提出一般時間安排活動，不指定生理作息或醫療方案。",
+            "tradeoff": "占課間。"
+          },
+          {
+            "id": 5,
+            "text": "我願做一張誇大倍率廣告的辨識示例。",
+            "action": "自製虛構非醫療處方素材，不拿學生當負例。",
+            "tradeoff": "占備課。"
+          },
+          {
+            "id": 6,
+            "text": "拒絕這次特調例外，不阻合法一般規則提案。",
+            "action": "不接受具體未有依據的額外飲品申請，保留合理權益與正式提案。",
+            "tradeoff": "學生可能覺得保守。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也靠咖啡撐過不少天，今天不想裝成從不累；願意把自己下一杯非必要咖啡改成休息，邀他看我也得放掉一點進度。",
+          "action": "決定本人下一可休息時段不新增非必要咖啡消費，以合法休息取代額外備課，不要求學生跟隨或宣稱療效。",
+          "tradeoff": "少做一段私人加碼工作，可能不習慣。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2659332777
+        },
+        "selectedIds": [
+          4,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 3,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "e0510361f5dd8a8703d7485835c5f0940581f2660ac123c044927da14a4de8fa"
+      },
+      "consequenceDirections": {
+        "A": "正常飲水與必要調整所有分支維持。",
+        "B": "必要不適處理不以用此入口為條件。",
+        "C": "不拿自身選擇當醫療建議或取消學生合理飲水權。",
+        "D": "可拒，不用自述健康換自主。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "28c94b3eb22cc9a0088bcf89c1e754a82109ad4391912286d8422c3639093dcd",
+      "checkedAt": "2026-12-04T23:42:22.428Z",
+      "resultCausality": {
+        "R1": "一般規則檢視建議已提出，未批准任何飲品；學生撤掉無據效能主張並維持現行桌面規則。",
+        "R2": "健康諮詢資訊已提供，學生自行考慮詢問，未代約、無醫囑或配方核准。 教師四狀態：核對入口與陪改問題耗精神；仍被抱怨使協助熱忱及情緒略降；確認諮詢不是配方認證使掌控略增。",
+        "R3": "教師已實際休息並未加購非必要咖啡；學生不照抄休息安排，撤回對三倍來源的採信，班規不變。 教師四狀態：實際停止加碼並休息使精神小幅回升；放下想完成內容使熱忱略降；未完成欲望添明顯不甘；不以休息推定工作已受控，掌控不變。",
+        "R4": "自願一般節奏交流已局部進行；學生自選一段安排，不作療效驗證，飲水規則未改。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          1,
+          -1,
+          -2,
+          0
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "實查僅有轉述後刪掉三倍專注，對未證實訊息採信下降。",
+        "R1:student_a:9-1": "仍有修規要求卻主動收回上桌咖啡，對現行規範的接受略增。",
+        "R2:teacher:8-3": "本人重新查入口原文而不憑想像把諮詢當審核，未查證採信傾向略降。",
+        "R2:student_a:8-3": "不再以網文配方當待認證答案，改問疲倦需求，採信略降。",
+        "R2:student_a:12-1": "學生取得諮詢入口後仍明確要求把只准水那條列入修規討論，對導師程序變更的要求增加；非以嫌煩推定。",
+        "R3:teacher:4-3": "教師察覺加碼備課的壓力，明確想保留本人休息時段的決定權，實際不以手機補做，當次自主需求增加。",
+        "R3:student_a:4-3": "拒絕照抄教師休息時段並選擇自身讀書安排，自主略增。",
+        "R3:student_a:8-3": "自己查不到三倍來源而滑掉網文，不再當成依據。",
+        "R4:teacher:4-3": "教師面對追問明說要自行決定額外交流時段、不再延長，當次自主需求增加，非僅維持規則立場。",
+        "R4:student_a:4-3": "不再照抄同儕所有方法，留下自己選的一段，自主略增。",
+        "R4:student_a:8-3": "主動不用特調的無據效能作安排依據，採信略降。",
+        "R1:teacher:8-3": "教師親自回查網文僅有轉述的依據，未把效能標語當事實，未充分查證採信傾向小減；重新判斷規則本身不等自主需求增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "28c94b3eb22cc9a0088bcf89c1e754a82109ad4391912286d8422c3639093dcd",
+      "checkedAt": "2026-12-04T23:42:22.430Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "bd04d27fe322dc8859c9da57927bc3f9c09fe4808940a4112594209db35184be",
+        "beforeSha256": "8473bac10cd3a23b9a075ab95ada020da6c1740caea5686c32d95b32113606c5",
+        "beforeEvidenceSha256": "31fc1414c16c0c560999d6fb60ae081dd01ffd0a885d35f44e0ccfa9646cdac9",
+        "afterSha256": "ba6c5bf9fb138e7296d272948e08c513528f48045d0f9846cf5140c923e1fe9b",
+        "evidenceStateSha256": "d613bce31b09baa313c247af781a45b3de557a8614efc840ec1dfb3bcbe276b5"
+      },
+      "lastDialoguePolish": {
+        "plan": "f3974df0990c6da2b662a3cf027e93a578fa518d3d9a7375c391f2e53d7c944d",
+        "beforeSource": "ba6c5bf9fb138e7296d272948e08c513528f48045d0f9846cf5140c923e1fe9b",
+        "beforeEvidence": "ebb8f24a15e9e243f2f3d9743251d886b34c9062cd6ec1bf642def452fc64cb4",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "讓學生能質疑飲水規則，教師把讀書交流與規則分開，不偷渡放寬。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "28c94b3eb22cc9a0088bcf89c1e754a82109ad4391912286d8422c3639093dcd",
+    "seedAssignmentVersion": 1
+  }
+}

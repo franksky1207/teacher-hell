@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1189",
+  "seedId": "S1814",
+  "codes": [
+    "2-2",
+    "9-3",
+    "10-2",
+    "11-4"
+  ],
+  "batch": "G1177-G1200",
+  "sourcePath": "content/events-v1/G/G1177-G1200/G1189.md",
+  "planningSourcePath": "content/events-v1/G/G1177-G1200/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "014f61958475203c369fb253641327c583a7b711e2d19941ecf0bc749de512ca",
+      "checkedAt": "2026-11-27T17:53:20.638Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提議合規的自願點心區安排，保留必要飲食便利。",
+            "action": "提出不剝奪健康權益的場域協調，未取得同意或新增強制禁令。",
+            "tradeoff": "空間有限。"
+          },
+          {
+            "id": 2,
+            "text": "詢問校方有無合宜清潔耗材與成人協助。",
+            "action": "查詢額外資源，不取得人力。",
+            "tradeoff": "可能沒預算。"
+          },
+          {
+            "id": 3,
+            "text": "邀全班自願提出吃完自己可做的善後方法。",
+            "action": "提出一般分工建議，不以多數強逼少數危險勞務。",
+            "tradeoff": "占班務。"
+          },
+          {
+            "id": 4,
+            "text": "請股長自選是否收回尚未成立捐贈的拖把。",
+            "action": "提出物主自願保留私物的方案，不強迫捐贈或私人賠償。",
+            "tradeoff": "少新工具。"
+          },
+          {
+            "id": 5,
+            "text": "我願做一張不同污漬交由誰處理的公開提問圖。",
+            "action": "額外整理一般問題交權責核對，不教學生刮磨或亂配清潔劑。",
+            "tradeoff": "花備課。"
+          },
+          {
+            "id": 6,
+            "text": "拒絕臨時全面禁食，維持合規必要支持。",
+            "action": "不採具體不合理加碼要求，保留可依法調整的正常飲食安排。",
+            "tradeoff": "股長可能不滿。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他那句撐不住我聽得煩又心疼，想自己出一段空堂陪他把原本安全的掃具整理好，今天別再一起追分數。",
+          "action": "提出教師本人參與的有限非必要安全工具收納協助，不用刮刀、不代必要清潔、不逼學生參加。",
+          "tradeoff": "花休息，可能被說老師也來管小事。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 453042990
+        },
+        "selectedIds": [
+          6,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 2,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "822ad30ec4a88996753faa2c8ac9f2768e9c431a34d423f74e485661453c9853"
+      },
+      "consequenceDirections": {
+        "A": "物品取回不免校方必要合宜耗材。",
+        "B": "必要安全清潔不能丟給股長。",
+        "C": "對方可拒，收納不等工作量已合理，必要責任仍共同維持。",
+        "D": "不能只拒禁令卻放任不合理清掃負擔。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "8fa287ca8f5d774db32ebb0f995f281be536e9aed84bbbe80c281541e0de9662",
+      "checkedAt": "2026-12-02T12:28:22.592Z",
+      "resultCausality": {
+        "R1": "物主決定一支當日短借、一支帶回；不成立永久捐贈，必要清潔及合理飲食照常。",
+        "R2": "已查明額外耗材申請及人力評估管道，未取得新增物資或成人；股長縮小需求，必要清潔仍有原安排。",
+        "R3": "雙方自願完成一次安全掃具整理，斷柄工具交由成人處理；未保證評比或全面改善工作量，不用危險刮刀。",
+        "R4": "拒絕臨時全面禁食；具體地面問題依既有合理分工處理，不把股長焦慮變成額外清潔義務。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -2,
+          2
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R4": [
+          -1,
+          -2,
+          -1,
+          2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-3": "教師親自確認掃具及借還安排，新增實際班務參與。",
+        "R1:student_a:11-4": "股長收回一支並把另一支限當日短借，對導師的資源提供意願下降。",
+        "R1:student_a:2-2": "禁令未獲承諾且新工具不能保證分數，股長對評比更不安。",
+        "R2:teacher:9-3": "教師新增耗材需求查詢與接續申請的班務投入。",
+        "R2:student_a:10-2": "改以明確回音時點追問導師，新增進度督促。",
+        "R2:student_a:11-4": "收起購物頁並刪減自費添購打算，對導師的追加資源提供意願下降。",
+        "R3:teacher:9-3": "教師本人額外完成掃具整理與交接，實際班務參與增加。",
+        "R3:student_a:2-2": "完成可掌握的一項整理且暫停追分，評比焦慮稍降。",
+        "R3:student_a:9-3": "自願整理原有工具並指出濕拖把分區，新增實際班務參與。",
+        "R3:student_a:10-2": "學生明說今天暫停追問評比分數，不再催教師即刻改令。",
+        "R4:teacher:9-3": "教師核實髒污並確認合理分工，新增具體班務投入。",
+        "R4:student_a:2-2": "具體髒污獲處理且無新增負擔，對立刻扣分的擔憂略減。",
+        "R4:student_a:10-2": "雖保留不滿，股長停止逐課間催導師頒禁令，回座位上課。"
+      },
+      "state58Reasons": {
+        "R1": "處理借還耗精神；資源與禁令拉扯使熱忱及情緒下降；確定物權與歸還時點提高本人掌控。",
+        "R2": "查詢與釐清需求耗精神，等候使情緒下降；掌握真實管道略增掌控，教學熱忱無明顯新增收益。",
+        "R3": "實作與補備課消耗精神；共同整理激起本人班務熱忱，情緒無明顯淨變；耗時超出原估使當次掌控下降。",
+        "R4": "拒絕與確認輪值耗精神，持續對立削弱熱忱及情緒；把處理範圍落到實際髒污提高本人掌控。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex B50 independent Reviewer /root/independent_reviewer（遠端15d3de910分離上下文及工作樹；完整24篇96R語意與逐筆本人碼義獨立核讀）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "384ae5f101d6e285653f6dbe891cd13531497e036226cfe18d527cdccae9a6e0",
+      "checkedAt": "2026-12-04T16:20:07.114Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "0070bfd926fde157c27c4fcc7769d9b6a0fa724deaf559adaf0127cc0405ff3c",
+        "beforeSha256": "4ca68e40e2242ebe244cb6a96f2d9c73a906d5b2c0b71bbe0d5a53c829f8eabf",
+        "beforeEvidenceSha256": "71bf1364ec2a98cb7150f563597eba0c5a0ea889fa209f2a7c3ef0221fcc4117",
+        "afterSha256": "384ae5f101d6e285653f6dbe891cd13531497e036226cfe18d527cdccae9a6e0",
+        "evidenceStateSha256": "f44b242d7aea18e6cdd228ccbedf58a1393cfd730bf401e7268d0a18cb3ba024"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "384ae5f101d6e285653f6dbe891cd13531497e036226cfe18d527cdccae9a6e0",
+    "seedAssignmentVersion": 1
+  }
+}

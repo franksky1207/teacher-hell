@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0564",
+  "seedId": "S0869",
+  "codes": [
+    "1-1",
+    "5-3",
+    "7-2",
+    "11-4"
+  ],
+  "batch": "G0553-G0576",
+  "sourcePath": "content/events-v1/G/G0553-G0576/G0564.md",
+  "planningSourcePath": "content/events-v1/G/G0553-G0576/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4b8db4a0decc99be06f20c8218ae9e934d0de467ab6fc6c9452c7892c7b0b749",
+      "checkedAt": "2026-11-28T13:36:50.115Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向窗口提出只收確實可用部分的申請。",
+            "action": "導師已提出有限品項收受申請，尚未獲准或將紙入庫。",
+            "tradeoff": "剩餘仍要帶走"
+          },
+          {
+            "id": 2,
+            "text": "婉拒這次提供，讓家長自行決定其他去處。",
+            "action": "導師已拒絕本人可拒絕的額外徵集，不處分家長財物。",
+            "tradeoff": "可能多一次搬運"
+          },
+          {
+            "id": 3,
+            "text": "只提供可詢問的回收管道，不替它保證全收。",
+            "action": "導師已提供一般回收資訊，未交付紙張或代作處分同意。",
+            "tradeoff": "家長得自行聯繫"
+          },
+          {
+            "id": 4,
+            "text": "若他願意，先留一份尺寸說明給窗口，紙仍帶回。",
+            "action": "導師已徵詢有限品項初評方案，尚未移交紙張或取得收受同意。",
+            "tradeoff": "要等回覆，家庭未必願再搬"
+          },
+          {
+            "id": 5,
+            "text": "不擴大用紙，班上改用既有可取得資料完成原任務。",
+            "action": "導師已在本人課程改採原有可用資料，不把未捐入紙張算資源。",
+            "tradeoff": "少了實體成品效果"
+          },
+          {
+            "id": 6,
+            "text": "請家長今天先不用急著把整批搬進來，等我對完班上實際用得上的尺寸再通知他。",
+            "action": "導師已請家長暫緩搬運整批餘紙、待教師核對班內實際可用尺寸後再行聯繫，未將紙張先入庫或變成新需求。",
+            "tradeoff": "避免堆了一堆不能用的紙；家長得先帶回或暫留家裡。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也有一疊亂紙不想看，空檔先整理自己的，別拉他留下聽我講分類。",
+          "action": "導師已於自身可用時間整理自有無學生資料紙張，不混公物、家長餘紙或延長其等待。",
+          "tradeoff": "花自己的時間，也可能越理越多"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2475623213
+        },
+        "selectedIds": [
+          2,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 2,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "d9237ae39b3a1585d04f673b9206c261befe8a301f3731335d2e433b6225b5a4"
+      },
+      "consequenceDirections": {
+        "A": "課程不靠家庭持續供應，也不要求學生加購。",
+        "B": "婉拒額外徵集讓家長自行決定去處，可能多一次搬運。",
+        "C": "提供一般回收資訊不保證全收，家長得自行聯繫。",
+        "D": "教師能面對自己的堆積，不用別人送物替自己當收納專家。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:36:50.109Z",
+          "reason": "B4定向修正：移除ord6未在開場建立的「精裝小冊提案」，改為請家長暫緩搬運整批餘紙、待教師核對班內實際可用尺寸後再聯繫，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "向窗口提出只收確實可用部分的申請。",
+                "action": "導師已提出有限品項收受申請，尚未獲准或將紙入庫。",
+                "tradeoff": "剩餘仍要帶走"
+              },
+              {
+                "id": 2,
+                "text": "婉拒這次提供，讓家長自行決定其他去處。",
+                "action": "導師已拒絕本人可拒絕的額外徵集，不處分家長財物。",
+                "tradeoff": "可能多一次搬運"
+              },
+              {
+                "id": 3,
+                "text": "只提供可詢問的回收管道，不替它保證全收。",
+                "action": "導師已提供一般回收資訊，未交付紙張或代作處分同意。",
+                "tradeoff": "家長得自行聯繫"
+              },
+              {
+                "id": 4,
+                "text": "若他願意，先留一份尺寸說明給窗口，紙仍帶回。",
+                "action": "導師已徵詢有限品項初評方案，尚未移交紙張或取得收受同意。",
+                "tradeoff": "要等回覆，家庭未必願再搬"
+              },
+              {
+                "id": 5,
+                "text": "不擴大用紙，班上改用既有可取得資料完成原任務。",
+                "action": "導師已在本人課程改採原有可用資料，不把未捐入紙張算資源。",
+                "tradeoff": "少了實體成品效果"
+              },
+              {
+                "id": 6,
+                "text": "把我自己額外想做的精裝小冊取消，不讓這批紙變成新需求。",
+                "action": "導師已取消自身非必要精裝製作提案，未更動正式必要教材。",
+                "tradeoff": "少一件漂亮成果"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我也有一疊亂紙不想看，空檔先整理自己的，別拉他留下聽我講分類。",
+              "action": "導師已於自身可用時間整理自有無學生資料紙張，不混公物、家長餘紙或延長其等待。",
+              "tradeoff": "花自己的時間，也可能越理越多"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 4015462963
+            },
+            "selectedIds": [
+              1,
+              4,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 5,
+              "C": 4,
+              "D": 1
+            },
+            "optionsDigest": "cdd2990314ddd4e417f264232d6c9f2818d6039a6c8e8246022d7538bc74a0f3"
+          },
+          "previousConsequenceDirections": {
+            "A": "教師能面對自己的堆積，不用別人送物替自己當收納專家。",
+            "B": "課程不靠家庭持續供應，也不要求學生加購。",
+            "C": "能先判需求，不扣住當事人的清理進度。",
+            "D": "限量可減少學校整理負擔，不代表家長欠下一批。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5d8bd29adcfd212cbf68358db5a70f15be8f4124a393fe3096d2dd4ec2f38a5c",
+      "checkedAt": "2026-12-04T23:42:22.460Z",
+      "resultCausality": {
+        "R1": "導師改用原校內可用資料，家長當場撤回本次紙張提供；未產生捐入資源。",
+        "R2": "家長帶回紙張且不再等待收用，學校未接收；導師照原課程進行。",
+        "R3": "家長自行確認合法回收並實際處理一小袋合格紙材，其餘待處理；學校未收用餘紙。",
+        "R4": "導師完成自有無個資紙張整理；家長帶回待確認餘紙，未留校捐用。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:5-3": "家長肯定導師不把一次心意變長期徵集，對其行事原則更敬重",
+        "R1:guardian_a:11-4": "家長已把本次餘紙收回並撤回提供，當次可供學校的資源意願下降",
+        "R1:teacher:1-1": "導師履行原教學任務而不依賴未核准餘紙，對既定班內工作責任確實承擔",
+        "R2:guardian_a:5-3": "家長理解導師以規範婉拒而非強求捐助，更敬重教師守界線的作法",
+        "R2:guardian_a:11-4": "家長當次明確決定不提供這批紙張，資源提供意願及數量下降",
+        "R2:teacher:1-1": "導師清楚完成合規拒收與原課程安排，履行自己應負的職務責任",
+        "R3:guardian_a:7-2": "家長實際完成一小袋紙材回收，清理長輩房間的家庭待辦負擔稍減",
+        "R3:guardian_a:5-3": "家長肯定導師只提供可查詢資訊、不要求代為捐入，對其處理原則更敬重",
+        "R3:teacher:1-1": "導師提供明確可自行核實的管道且不冒稱全部回收成功，負責任地完成回覆",
+        "R4:guardian_a:5-3": "家長見導師不要求延長等待或持續捐助，對其不轉嫁責任的作法更敬重",
+        "R4:guardian_a:11-4": "家長明確撤回本次餘紙提供、決定帶回，當次資源提供下降",
+        "R4:teacher:1-1": "導師親自完成自己本應處理的紙張整理且保護資料界線，履行個人工作責任"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5d8bd29adcfd212cbf68358db5a70f15be8f4124a393fe3096d2dd4ec2f38a5c",
+      "checkedAt": "2026-12-04T23:42:22.462Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "52b585b213eea93382b32361de87f02c32f9d84298d38fc5599b0b1c159a0eb7",
+        "beforeSha256": "547230f9f2086a049ecead89a9ce6cb4d3af50d8112ae4539900c46a63763779",
+        "beforeEvidenceSha256": "af57e3b4e4b8dc6de0bffd641a51d7853632ea50a3bcb893cc852d7b6ed504c8",
+        "afterSha256": "41d7ee0283f64705b76faa338e86c3826256cc7e11324ff329125d3e3b14b2f5",
+        "evidenceStateSha256": "6a87e0f8e300d5f08309fa1e3b41b1376af7fad19cedd5c1af97fe52399d6e26"
+      },
+      "lastDialoguePolish": {
+        "plan": "28e9f3add4365f17741894739458b694584abadfbf146d5960978f76015ceec9",
+        "beforeSource": "41d7ee0283f64705b76faa338e86c3826256cc7e11324ff329125d3e3b14b2f5",
+        "beforeEvidence": "fe68e9a0b203791d2454bd2e0db98c838de25a0c2a41f3d5d58b712bd2ce7f12",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "家長羞窘、學校依收用規範、無須再整理、不新增捐贈承諾，日後有需要看正式公告。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5d8bd29adcfd212cbf68358db5a70f15be8f4124a393fe3096d2dd4ec2f38a5c",
+    "seedAssignmentVersion": 1
+  }
+}

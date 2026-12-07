@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0250",
+  "seedId": "S0369",
+  "codes": [
+    "4-2",
+    "5-3",
+    "10-3",
+    "11-2"
+  ],
+  "batch": "G0241-G0264",
+  "sourcePath": "content/events-v1/G/G0241-G0264/G0250.md",
+  "planningSourcePath": "content/events-v1/G/G0241-G0264/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0b3a5c9ff39346c5008abc08b06786f0089c239c86c06cc2c6df24a09784d6cc",
+      "checkedAt": "2026-11-27T04:57:56.078Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "到別家兩人都接受的店，不再等這個位置",
+            "action": "導師已到別家兩人都接受的店，不再等這個位置",
+            "tradeoff": "要多走一段路，也可能找不到同樣便宜的選擇"
+          },
+          {
+            "id": 2,
+            "text": "改買外帶，在可停留的地方短聊再各自離開",
+            "action": "導師已改買外帶，在可停留的地方短聊再各自離開",
+            "tradeoff": "少了舒適座位，天候與場地須合適"
+          },
+          {
+            "id": 3,
+            "text": "各自安排，他留在原店等，你依自己的時間離開",
+            "action": "導師已各自安排，他留在原店等，你依自己的時間離開",
+            "tradeoff": "今晚少了共同休息，可能有點生分"
+          },
+          {
+            "id": 4,
+            "text": "訂一個雙方都能接受的等候截止時間，沒輪到就離開",
+            "action": "導師已訂一個雙方都能接受的等候截止時間，沒輪到就離開",
+            "tradeoff": "等待仍會吃掉空檔，也得真的依約停"
+          },
+          {
+            "id": 5,
+            "text": "今天不消費，改在安全路段一起散步一小段",
+            "action": "導師已今天不消費，改在安全路段一起散步一小段",
+            "tradeoff": "喝不到原想要的咖啡，也可能有人不想走"
+          },
+          {
+            "id": 6,
+            "text": "詢問店家其他合法可用座位，接受不能保證安靜的答覆",
+            "action": "導師已詢問店家其他合法可用座位，接受不能保證安靜的答覆",
+            "tradeoff": "可能仍吵，也不能要求店家趕走別人"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想再花錢等安靜，今天先不買，改邀他下次到你家各帶飲料坐坐",
+          "action": "導師已取消本人尚未成立的咖啡消費，提出雙方自願且另約時間的私人到訪邀請，不代取消同事訂單或要求赴約",
+          "tradeoff": "要提供自己的私人空間與時間，他也可以不接受，今晚聚會仍會落空"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 4259830312
+        },
+        "selectedIds": [
+          5,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 3,
+          "C": 5,
+          "D": "emotional"
+        },
+        "optionsDigest": "68e32ad1c102a93d8166269accd4dc70909a2fa153710c495a0162f3b8fb8b3c"
+      },
+      "consequenceDirections": {
+        "A": "兩人能留下一點相處，卻不能把站著喝當成對方原本想要的休息。",
+        "B": "同事能留住習慣，你也不用一直看鐘，之後是否再約須重新談。",
+        "C": "相處不必依賴一張桌子，卻不能假設散步就能取代安靜坐著。",
+        "D": "同事可能喜歡不用候位，也可能不自在進你家；你得承擔真正招待的時間，不是一句改天就能消除今晚的失望。"
+      },
+      "semanticReviewed": true,
+      "selectionRevisionHistory": [
+        {
+          "reason": "當批語意核讀發現原情緒候選仍落在普通候選行動範圍內；改成不同的私人邀約、成人試講或承辦自主持說明，重新確認行動與代價後依原工具真實重抽一次，保留原抽選及後果，不指定組合。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "到別家兩人都接受的店，不再等這個位置",
+                "action": "導師已到別家兩人都接受的店，不再等這個位置",
+                "tradeoff": "要多走一段路，也可能找不到同樣便宜的選擇"
+              },
+              {
+                "id": 2,
+                "text": "改買外帶，在可停留的地方短聊再各自離開",
+                "action": "導師已改買外帶，在可停留的地方短聊再各自離開",
+                "tradeoff": "少了舒適座位，天候與場地須合適"
+              },
+              {
+                "id": 3,
+                "text": "各自安排，他留在原店等，你依自己的時間離開",
+                "action": "導師已各自安排，他留在原店等，你依自己的時間離開",
+                "tradeoff": "今晚少了共同休息，可能有點生分"
+              },
+              {
+                "id": 4,
+                "text": "訂一個雙方都能接受的等候截止時間，沒輪到就離開",
+                "action": "導師已訂一個雙方都能接受的等候截止時間，沒輪到就離開",
+                "tradeoff": "等待仍會吃掉空檔，也得真的依約停"
+              },
+              {
+                "id": 5,
+                "text": "今天不消費，改在安全路段一起散步一小段",
+                "action": "導師已今天不消費，改在安全路段一起散步一小段",
+                "tradeoff": "喝不到原想要的咖啡，也可能有人不想走"
+              },
+              {
+                "id": 6,
+                "text": "詢問店家其他合法可用座位，接受不能保證安靜的答覆",
+                "action": "導師已詢問店家其他合法可用座位，接受不能保證安靜的答覆",
+                "tradeoff": "可能仍吵，也不能要求店家趕走別人"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "你突然不想再用一杯咖啡證明自己還有社交力，坦白今天要獨處，回家前不再另約活動",
+              "action": "導師已告知同事本人今晚取消未成立的私人聚會、改為獨處，不替對方取消訂單或要求費用補償",
+              "tradeoff": "對方可能失落，你也失去難得有人陪的空檔"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 1355942250
+            },
+            "selectedIds": [
+              3,
+              1,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": 3,
+              "B": 1,
+              "C": 5,
+              "D": "emotional"
+            },
+            "optionsDigest": "f570477141f5f2583e9a98d7363409d1b1005d341e9f84e17dbcdf8744f508cd"
+          },
+          "previousConsequenceDirections": {
+            "A": "同事能留住習慣，你也不用一直看鐘，之後是否再約須重新談。",
+            "B": "休息有機會真正開始，同事卻得放下熟悉的安全感。",
+            "C": "相處不必依賴一張桌子，卻不能假設散步就能取代安靜坐著。",
+            "D": "同事知道這不是店家不夠好，而是你今天不想聊天；彼此仍可能需要適應拒絕邀約的新說法。"
+          }
+        }
+      ],
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "de234343c2cfcd04a8308430d1339d0a58544231f61e5719dcf4ae9abf9f792c",
+      "checkedAt": "2026-12-04T23:26:08.281Z",
+      "resultCausality": {
+        "R1": "雙方完成短時外帶交流，沒有保證取代原店內休息習慣。",
+        "R2": "導師按時離開，同事自行候位，雙方未被迫共同行動。",
+        "R3": "雙方完成不消費的自願短時散步，保留日後各自選擇。",
+        "R4": "導師取消本人當晚咖啡消費並提出另日自願私人邀請，同事尚未確認參加；未代同事處理訂購。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G041",
+          "values": [
+            0,
+            1,
+            -1,
+            -2
+          ],
+          "key": "0,1,-1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "導師仍花私人空檔完成短時交流",
+        "R1:teacher_a:10-3": "同事實際接受由店內久坐改為外帶短聊",
+        "R1:teacher_a:11-2": "同事避免繼續長時間候位而保留部分下班時間",
+        "R2:teacher:11-2": "導師結束候位而保留個人休息時段",
+        "R2:teacher_a:10-3": "同事接受雙方分開處理晚間安排",
+        "R2:teacher_a:11-2": "同事自行選擇繼續候位耗用下班空檔",
+        "R3:teacher:11-2": "導師避開候位而保留部分私人時段",
+        "R3:teacher_a:10-3": "同事接受以步行代替本次店內候位",
+        "R3:teacher_a:11-2": "同事免去持續排隊而恢復部分下班時間",
+        "R4:teacher:11-2": "導師不再耗用今晚空檔候位",
+        "R4:teacher_a:10-3": "同事願考慮另一種自願交流方式",
+        "R4:teacher_a:11-2": "同事本次仍花空檔討論替代邀請、還要查自己的行程，可用時間小幅消耗；正文沒有明確取消本人候位，不假稱已多出免陪候的時間。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "4408e45acd056c6b8873dc0563abfbeb1ee5e41f",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "60bc646de213af4a9ddcb88a8b13ee0f5b80cb1e30d917f532e388e4f95c2564",
+            "checkedAt": "2026-11-30T02:08:31.736Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent｜B11獨立完整核讀一次、集中定向修正及受影響結果複核"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R3"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "de234343c2cfcd04a8308430d1339d0a58544231f61e5719dcf4ae9abf9f792c",
+      "checkedAt": "2026-12-04T23:26:08.283Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "6f9a5c3ca82e92d82e521ee0eb44484336cff6a5297947fe3fcce760cfe1881e",
+        "beforeSha256": "b737810677cbbb1136a4d3d10691c2d943c4ecb6305a6285622c034ff2a06fa9",
+        "beforeEvidenceSha256": "345591798af8d2b9d4b82484d2345c3f45589c84cea9dc70e950896aa037d6f0",
+        "afterSha256": "91f5b406fb0744ba84ee83ae31ed5b5b57c5d446831f04d92e8e071e22ee724e",
+        "evidenceStateSha256": "126e8dc5b24f89a8d7a2bd2495f47c502ffb0cdc336a09aadd9b7028f0f83601"
+      },
+      "lastDialoguePolish": {
+        "plan": "8a1a84d66ba0b3d421a9b8bd8446567b2b0ff54d05a612907868575249fe61bb",
+        "beforeSource": "91f5b406fb0744ba84ee83ae31ed5b5b57c5d446831f04d92e8e071e22ee724e",
+        "beforeEvidence": "38026310adb2930c1057017560d60ef99d88e771a1d82c522018ee31a174ccba",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "保留不是拒絕店而是當日時間不足、仍偏好窗邊、各自在原約定地離開日後再約，未確認新日期。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "de234343c2cfcd04a8308430d1339d0a58544231f61e5719dcf4ae9abf9f792c",
+    "seedAssignmentVersion": 1
+  }
+}

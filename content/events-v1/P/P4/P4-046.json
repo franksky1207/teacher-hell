@@ -1,0 +1,64 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-046",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "graduation-exam"
+  },
+  "title": "考完這科就不用再翻這本書",
+  "trigger": {
+    "poolRef": "graduation-exam",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-003",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "畢業考考完一科，教室裡有個學生把那一科的書合了起來。他不像平常那樣留在桌面上，方便一下子又打開，而是直接放進書包最裡面。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "這本可以收了耶。拿它出來讀了這麼多次，這下不用再為了這一次的考試翻這本了。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "他伸手要把拉鍊一口氣拉到底，才想到下一科的資料也在同一個書包裡。他停了一下，把另一份抽出來放在桌上，才把包包拉好。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "是這本畢業了，不是我。後面還有要考的。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "student"
+    }
+  ]
+}

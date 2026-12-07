@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0840",
+  "seedId": "S1285",
+  "codes": [
+    "2-3",
+    "5-3",
+    "7-4",
+    "10-2"
+  ],
+  "batch": "G0817-G0840",
+  "sourcePath": "content/events-v1/G/G0817-G0840/G0840.md",
+  "planningSourcePath": "content/events-v1/G/G0817-G0840/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3c90e51f1a3599f4397ee9ffaca0e4ac4deac680a2f5a617d58d82e9c5dbd16c",
+      "checkedAt": "2026-11-27T14:27:47.350Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "照已說好的聯繫方式回進度，不請他再來門口等。",
+            "action": "導師已提供原正式聯繫的有限進度回覆方式，不要求家長現場守候。",
+            "tradeoff": "他可能還是忍不住來"
+          },
+          {
+            "id": 2,
+            "text": "向原承辦提出正式協調時段需求，待各方同意才確認。",
+            "action": "導師已提出需原權責及各方自願的有限協調需求，未形成日期或和解。",
+            "tradeoff": "要等，也可能無共同時間"
+          },
+          {
+            "id": 3,
+            "text": "問他願不願提供幾個真的能接電話的時間，不要整天為這件事空著。",
+            "action": "導師已提出有限自願可聯繫時段確認，未取得資料或約談同意。",
+            "tradeoff": "可選時段少，更難合"
+          },
+          {
+            "id": 4,
+            "text": "在原程序允許下請承辦先分別聽雙方，不急著同桌。",
+            "action": "導師已提出限原程序的分別聆聽建議，未取得同意或和解結果。",
+            "tradeoff": "看不到立刻握手"
+          },
+          {
+            "id": 5,
+            "text": "他願意的話，只寫最希望解決的一件事給承辦，不用把所有事重說一遍。",
+            "action": "導師已提出可拒絕的有限協調期待整理，不代寫認錯或保證採用。",
+            "tradeoff": "可能覺得又寫東西"
+          },
+          {
+            "id": 6,
+            "text": "今天不再延伸談，原必要處理照常，讓他依自己選擇回去休息。",
+            "action": "導師已停止本人非必要現場長談，保留原正式接續與進度回覆。",
+            "tradeoff": "問題還沒一個結束日期"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "看他快站著睡著，我也不想再說等電話。和窗口商量，由我挪出他收攤後能接的短時間聯絡進度，別讓他天天追到門口。",
+          "action": "導師已提出限本人可支配聯絡時段的特定進度聯繫承接方案，未取得同意、聯繫完成或確定和解日期。",
+          "tradeoff": "自己得把可調聯絡時間挪開，對方仍可能沒空"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3272501150
+        },
+        "selectedIds": [
+          3,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 5,
+          "D": 3
+        },
+        "optionsDigest": "2b966d850901ca81477d4991d3b7e31159346e32f4a14c527c01fe72d7e9ea79"
+      },
+      "consequenceDirections": {
+        "A": "可減無效等候，不承諾一定當天約成。",
+        "B": "教師提出本人有限時段承接而非保證和解，須本人與原窗口同意、不侵其他方時間或超職權。",
+        "C": "可有具體要求，不逼認錯或洩別家資料。",
+        "D": "可保家庭營業，不用辛苦換對方讓步。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "39f918b2bbc37d1447e2b0803044ad6b27b796672bb0353544112fdff6da3ce4",
+      "checkedAt": "2026-12-01T13:44:38.253Z",
+      "resultCausality": {
+        "R1": "教師依原正式聯繫方式提供真實進度；家長表示不再每天到校門口等候，和解日期仍未確定。",
+        "R2": "教師提出特定可聯絡時段的進度回覆方案；家長表示較能配合，尚未完成聯繫或確定和解日期。",
+        "R3": "家長自願提供一項協調期待，教師轉交原承辦；未代寫認錯、未取得和解日期或保證採用。",
+        "R4": "家長自願提供兩個可聯繫時段供承辦協調；未取得另一方同意、未確定會談或和解日期。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "不必反覆在門口應付同一進度問題，教師疲勞略降。",
+        "R1:guardian_a:2-3": "家長不再每天清晨守候，可回去補眠，疲勞下降。",
+        "R1:guardian_a:10-2": "家長表示改等正式通知，不再每天到門口追問，進度督促下降。",
+        "R1:guardian_a:5-3": "教師持續如實回報且不假約，家長對其行事原則的敬重增加。",
+        "R2:teacher:7-4": "教師挪動原有私人時段以配合聯繫，生活節奏穩定略降。",
+        "R2:teacher:2-3": "額外安排聯繫與追蹤使教師工作疲勞增加。",
+        "R2:guardian_a:2-3": "家長不必清晨站候，能把部分時間留給休息，疲勞下降。",
+        "R2:guardian_a:10-2": "家長願意改等約定時段，不再每天到門口追問，督促程度下降。",
+        "R2:guardian_a:5-3": "教師願意提供具體且不虛構的進度安排，家長對其原則敬重增加。",
+        "R3:teacher:2-3": "教師新增整理與轉交工作，疲勞增加。",
+        "R3:guardian_a:10-2": "家長交出期待後又追加詢問今天能否聯繫、下午是否再打，當次追問頻率增加；不是只因仍想知道日期便自動加值。",
+        "R3:guardian_a:5-3": "教師讓其具體期待進入正式程序，家長對教師的處理原則更加敬重。",
+        "R3:guardian_a:2-3": "等待未定日期且清晨作息不變，家長疲勞持續並略增。",
+        "R4:guardian_a:5-3": "教師沒有假約，並讓家長自行決定可聯絡時間，家長敬重其原則。",
+        "R4:guardian_a:2-3": "家長不再清晨站候，可按自己的收攤時間安排休息，疲勞下降。",
+        "R4:teacher:2-3": "家長接受供時段並離開、不再每日站候，教師反覆接待同一進度的心理耗力減少；彙整工作仍在，沒有據此改教師家庭生活穩定。",
+        "R4:guardian_a:10-2": "家長提供可聯繫時段、接受原程序找共同時間並不再每日站候，督促下降；提供資料是配合，不是催問增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B35 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0d66d39907bb41ddf40e9681c993dc06e340e0eba8811091c77dda048cff5fe4",
+      "checkedAt": "2026-12-04T16:19:53.432Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e9e1293d326d364f82d0048989ee043e47184c5a7c3bfd685a4f8c7918a0293d",
+        "beforeSha256": "45102c0b473f4531cffd3a4c36a3dcf8d263fc13625007ff9bd7c1496eadc333",
+        "beforeEvidenceSha256": "b08be4fde544ad4dc0ad2a040330ad1926b83a0a77bdb00882240816f531e265",
+        "afterSha256": "0d66d39907bb41ddf40e9681c993dc06e340e0eba8811091c77dda048cff5fe4",
+        "evidenceStateSha256": "6af3785eae9532b615f613eb3af1b4c577dbd9e47902fe51329a29622eab6296"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0d66d39907bb41ddf40e9681c993dc06e340e0eba8811091c77dda048cff5fe4",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0071",
+  "seedId": "S0113",
+  "codes": [
+    "1-3",
+    "2-3",
+    "5-2",
+    "6-3"
+  ],
+  "batch": "G0049-G0072",
+  "sourcePath": "content/events-v1/G/G0049-G0072/G0071.md",
+  "planningSourcePath": "content/events-v1/G/G0049-G0072/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "9e09083700de45589de78e8d3f610c11ee1d7c57e4a948d59927a8d2f76c18bc",
+      "checkedAt": "2026-11-28T12:59:32.871Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "說清今天想安靜，等能聊時再主動找他。",
+            "action": "導師已明說今天只需要安靜，約定下次可聊時再主動找他。",
+            "tradeoff": "界線清楚但對方可能失落。"
+          },
+          {
+            "id": 2,
+            "text": "另約短短一頓午餐，只聊生活，不談個案。",
+            "action": "導師已另約短暫的非個案午餐聊天。",
+            "tradeoff": "保留關係但需排時。"
+          },
+          {
+            "id": 3,
+            "text": "只請他協助自己職務內、可以知道的不急事項分流。",
+            "action": "導師已請他只協助其職權內的非急事項分流。",
+            "tradeoff": "互助具體但需確認授權。"
+          },
+          {
+            "id": 4,
+            "text": "告訴他便條已照流程收妥、今天不談公事，順路一起走到校門口聊點別的。",
+            "action": "導師已說明便條已循流程收妥且今天不談公事，邀同事一起走到校門口聊非工作話題。",
+            "tradeoff": "兼顧下班與關係，但仍需花一點社交力氣。"
+          },
+          {
+            "id": 5,
+            "text": "問他今天是不是也想早點走。",
+            "action": "導師已詢問他今天是否也想早點離開。",
+            "tradeoff": "互相關照但可能被當轉移。"
+          },
+          {
+            "id": 6,
+            "text": "說好用簡單訊號表示今天能聊，還是想獨處。",
+            "action": "導師已約定以簡單訊號表示能聊或需獨處。",
+            "tradeoff": "減少誤讀但需磨合。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "苦笑說今天真的連「謝謝」都擠不出來，請他先在旁邊滑五分鐘手機，等喘口氣再一起走。",
+          "action": "導師已坦言今天真的沒力氣聊天，請同事安靜坐在旁邊滑五分鐘手機、等自己喘口氣再各自離開。",
+          "tradeoff": "誠實守住不聊天的界線又沒趕人，但氣氛略尷尬且延後離校五分鐘。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 258886581
+        },
+        "selectedIds": [
+          2,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "8b4310fa57b52fb47784463df7e333363ea861e679fb76a56bdbcaf8d25ba741"
+      },
+      "consequenceDirections": {
+        "A": "兩人放下公事邊走邊聊生活，同事不會覺得被拒，導師仍花少許社交精力。",
+        "B": "同事獲得具體的無聲陪伴方式不再自責，兩人安靜喘口氣後各自下班。",
+        "C": "另約短暫非個案午餐聊天，保留關係但需排時。",
+        "D": "同事可說需求；不逼表達。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:26:38.690Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：拉開ord1、ord4與emotional的實質行動差異，ord4改為不談個案順路聊生活走到校門，emotional改為苦笑坦言沒力氣聊但請對方坐五分鐘滑手機再一起走，依SOP重抽。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "說清今天想安靜，等能聊時再主動找他。",
+                "action": "導師已明說今天只需要安靜，約定下次可聊時再主動找他。",
+                "tradeoff": "界線清楚但對方可能失落。"
+              },
+              {
+                "id": 2,
+                "text": "另約短短一頓午餐，只聊生活，不談個案。",
+                "action": "導師已另約短暫的非個案午餐聊天。",
+                "tradeoff": "保留關係但需排時。"
+              },
+              {
+                "id": 3,
+                "text": "只請他協助自己職務內、可以知道的不急事項分流。",
+                "action": "導師已請他只協助其職權內的非急事項分流。",
+                "tradeoff": "互助具體但需確認授權。"
+              },
+              {
+                "id": 4,
+                "text": "說明便條已照流程處理，今天不再延長工作。",
+                "action": "導師已說明便條已循流程處理，今天不再延長工作。",
+                "tradeoff": "降低掛心但不能交代細節。"
+              },
+              {
+                "id": 5,
+                "text": "問他今天是不是也想早點走。",
+                "action": "導師已詢問他今天是否也想早點離開。",
+                "tradeoff": "互相關照但可能被當轉移。"
+              },
+              {
+                "id": 6,
+                "text": "說好用簡單訊號表示今天能聊，還是想獨處。",
+                "action": "導師已約定以簡單訊號表示能聊或需獨處。",
+                "tradeoff": "減少誤讀但需磨合。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "「今天想當一個不會聊天的人。」背起包，直接道別。",
+              "action": "導師已直接說「今天我想當一個不會聊天的人」，背起包道別。",
+              "tradeoff": "保留幽默但略倉促。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 1094892268
+            },
+            "selectedIds": [
+              1,
+              5,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 6,
+              "B": "emotional",
+              "C": 1,
+              "D": 5
+            },
+            "optionsDigest": "38aaabcc5f65ef167ecd7eb5bdb4dc3495a7b64a0418deec3e7c7eb799ecd1e6"
+          },
+          "previousConsequenceDirections": {
+            "A": "親近可保留；不是隨時可打擾。",
+            "B": "同事可能理解或受傷；需日後適度回應。",
+            "C": "同事可理解；不能空約不履行。",
+            "D": "同事可說需求；不逼表達。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "82713f1ea1181559dc42b0d089c06707eac4e005e28778e506d24085af82e8d3",
+      "checkedAt": "2026-12-04T23:26:08.047Z",
+      "resultCausality": {
+        "R1": "兩人保留保密界線並短暫聊生活後各自下班；學生便條未被透露，導師仍花少量社交力氣。",
+        "R2": "同事按導師要求提供五分鐘無聲陪伴後各自離校；未談個案，離校時間略延後。",
+        "R3": "另約並完成非個案短午餐，保密及公私界線維持；兩人另外投入可控制的生活交流時間。",
+        "R4": "兩人確認工作及保密處理後提早各自離校，未增添不必要談話與個案查閱；同事重新表達自身疲累。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R2:staff_a:1-3": "同事理解導師疲憊時不需要被追問，願以短暫安靜陪伴取代連續提問。",
+        "R3:staff_a:5-2": "兩人另外約成不談個案的午餐，互說下班疲憊與點餐糗事，增加原有工作支持以外的私人熟悉感。",
+        "R1:staff_a:5-2": "遵守不談公事界線並一起走到校門口聊晚餐排隊與生活日常，彼此情感親近略增。",
+        "R4:staff_a:2-3": "承認自己也在硬撐後放下「留下才算幫忙」的想法，確認交接並提早下班休息，疲勞感得以緩和。",
+        "R1:staff_a:6-3": "同事主動開口問晚餐吃什麼並接續聊排隊話題，想到界線後也主動收住話題改約下次。",
+        "R1:teacher:6-3": "導師主動邀同事走到校門口、聊晚餐並在門口主動詢問對方要往哪邊走，花費社交主動性。",
+        "R2:staff_a:5-2": "同事體貼導師疲累給予安靜陪伴，臨走時溫柔提醒下次不想講可直接說，彼此好感度提升。",
+        "R2:teacher:2-3": "導師獲得五分鐘不被問話的安靜休息後，離校時聲音總算沒有卡在喉嚨，疲勞稍獲緩解。",
+        "R3:staff_a:6-3": "同事配合不帶工作資料，在短午餐時主動分享自己回家連電視都懶得開的日常狀態。",
+        "R3:teacher:6-3": "導師主動另約只聊生活的短午餐並維持非個案交流，展現社交主動性。",
+        "R4:staff_a:5-2": "同事感受到導師的體諒而不必硬撐留下，並主動關心明天會不會比較好，彼此好感增加。",
+        "R4:teacher:1-3": "導師察覺同事打哈欠卻不嘲笑，反而溫和提議一起收工早點走，展現同理心。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "82713f1ea1181559dc42b0d089c06707eac4e005e28778e506d24085af82e8d3",
+      "checkedAt": "2026-12-04T23:26:08.049Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "0a3eea4a909b85f77b116fb79fc873c96782bb3fde162d4ee4d1a511ce9e35e2",
+        "beforeSha256": "dbd289c42a4a6c6cf0544c9dad90869e65a89c4b86ca778980d6bd26e853da3a",
+        "beforeEvidenceSha256": "c58e8b51ca17c119d16d4c80be3dcb7a5ca1b97f63ff1ce4592d10271b0a7368",
+        "afterSha256": "c0b4ad3652eb95f428eef843d54a6fb28be01c38c6c69c28c1bccc4db5dcbc03",
+        "evidenceStateSha256": "cc40f79b256475247014514aac4aa66fcf0361dada07795bc8f27be0b0702a9e"
+      },
+      "lastDialoguePolish": {
+        "plan": "2acf8e7501e054e6b3d551f23df0c9c502c6f261ed0e7ede6459385aed9921b0",
+        "beforeSource": "c0b4ad3652eb95f428eef843d54a6fb28be01c38c6c69c28c1bccc4db5dcbc03",
+        "beforeEvidence": "985853104f91c15d0beca660019d4fc001b8cb23509595a1b87899402b6375ed",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "保留哈欠揭露反應、確定工作交接後才能收工、明天不保證、只提今晚可以先吃飯，無新邀約。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "82713f1ea1181559dc42b0d089c06707eac4e005e28778e506d24085af82e8d3",
+    "seedAssignmentVersion": 1
+  }
+}

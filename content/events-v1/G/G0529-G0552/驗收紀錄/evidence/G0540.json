@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0540",
+  "seedId": "S0796",
+  "codes": [
+    "1-1",
+    "3-4",
+    "5-3",
+    "9-3"
+  ],
+  "batch": "G0529-G0552",
+  "sourcePath": "content/events-v1/G/G0529-G0552/G0540.md",
+  "planningSourcePath": "content/events-v1/G/G0529-G0552/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "096575d1d6c9881b7a0194fc99d7f5a3d338e8aad9f62c365dca0927fc5d1f7c",
+      "checkedAt": "2026-11-28T13:35:29.296Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只挑一個小步驟換手，不重做整區。",
+            "action": "導師已在正常掃除時間安排安全小步驟自願換手，不另加整區清掃。",
+            "tradeoff": "學到的範圍有限"
+          },
+          {
+            "id": 2,
+            "text": "讓新同學選想試哪一步，熟手只在需要時說。",
+            "action": "導師已提供可安全選擇的步驟，未把新同學停頓當拒做。",
+            "tradeoff": "速度會慢"
+          },
+          {
+            "id": 3,
+            "text": "今天由原分工完成，另在正常時段排一次新手練習。",
+            "action": "導師已停止當下額外重做，提出既有時段內的後續安全教學安排，未預約私人留校。",
+            "tradeoff": "學習延後"
+          },
+          {
+            "id": 4,
+            "text": "我自己帶新同學試，讓原值日生回自己剩餘工作。",
+            "action": "導師已接回安全清掃說明與陪同，不讓學生負成人照看責任。",
+            "tradeoff": "教師多花時間"
+          },
+          {
+            "id": 5,
+            "text": "用現有工具畫一份簡單步驟圖，供之後輪值查。",
+            "action": "導師已自行整理安全班務步驟圖供班內使用，不要求學生加畫。",
+            "tradeoff": "要花教師整理時間"
+          },
+          {
+            "id": 6,
+            "text": "下次在原輪值中讓兩人換區，不再固定一人擦桌。",
+            "action": "導師已在可調整原輪值內提出換區安排，未加派學生額外時數。",
+            "tradeoff": "要重核分工"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "也想趕快讓大家收工，但不能又叫熟手全包，自己先接過其他人的掃把去放好，讓原值日生留在旁陪新同學把剩下那小步做完。",
+          "action": "導師已協助先收整其他閒置工具以緩解催促氣氛，讓原值日生得以安穩陪同新同學完成剩餘安全小步驟，不省略安全檢查。",
+          "tradeoff": "新同學終於能慢慢試完一步；你多動手收了工具，旁邊趕著走的人仍可能不耐煩。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1558166916
+        },
+        "selectedIds": [
+          4,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 1,
+          "D": 4
+        },
+        "optionsDigest": "33e3fd712936c984953d7b70672868c3308cb9df59b0257ba58289828ca0af7f"
+      },
+      "consequenceDirections": {
+        "A": "下次在原輪值內換區可打破固定擦桌，須重核分工。",
+        "B": "旁人催促的壓力因工具先收好而緩解，新同學能安全做完小步驟，教師自己多動手收整。",
+        "C": "新同學能真的試，熟手也不需整段重來。",
+        "D": "教師親自帶新同學試能減輕學生壓力，但多花教師時間。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:35:29.292Z",
+          "reason": "B4定向修正：移除E未在開場建立的「清掃成果擺拍」，改為自己先收整其他閒置工具以緩解催促氣氛、讓原值日生安穩陪新同學完成剩餘安全小步驟，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "只挑一個小步驟換手，不重做整區。",
+                "action": "導師已在正常掃除時間安排安全小步驟自願換手，不另加整區清掃。",
+                "tradeoff": "學到的範圍有限"
+              },
+              {
+                "id": 2,
+                "text": "讓新同學選想試哪一步，熟手只在需要時說。",
+                "action": "導師已提供可安全選擇的步驟，未把新同學停頓當拒做。",
+                "tradeoff": "速度會慢"
+              },
+              {
+                "id": 3,
+                "text": "今天由原分工完成，另在正常時段排一次新手練習。",
+                "action": "導師已停止當下額外重做，提出既有時段內的後續安全教學安排，未預約私人留校。",
+                "tradeoff": "學習延後"
+              },
+              {
+                "id": 4,
+                "text": "我自己帶新同學試，讓原值日生回自己剩餘工作。",
+                "action": "導師已接回安全清掃說明與陪同，不讓學生負成人照看責任。",
+                "tradeoff": "教師多花時間"
+              },
+              {
+                "id": 5,
+                "text": "用現有工具畫一份簡單步驟圖，供之後輪值查。",
+                "action": "導師已自行整理安全班務步驟圖供班內使用，不要求學生加畫。",
+                "tradeoff": "要花教師整理時間"
+              },
+              {
+                "id": 6,
+                "text": "下次在原輪值中讓兩人換區，不再固定一人擦桌。",
+                "action": "導師已在可調整原輪值內提出換區安排，未加派學生額外時數。",
+                "tradeoff": "要重核分工"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我也想趕快走，刪掉自己原想做的漂亮擺拍，只收安全完成的現況。",
+              "action": "導師已取消自身非必要清掃成果拍攝，不重排學生或略過安全檢查。",
+              "tradeoff": "沒有整齊宣傳照"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 261947935
+            },
+            "selectedIds": [
+              2,
+              3,
+              1
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 1,
+              "C": 2,
+              "D": 3
+            },
+            "optionsDigest": "a6b2a09b1d486a7872c2fa49c13ff5bc39e35ed958922becb8d5303bcf3bceea"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生不需為教師照片再擦一輪，必要收拾仍完成。",
+            "B": "新同學能真的試，熟手也不需整段重來。",
+            "C": "本人有選擇，不能為求快又全部接走。",
+            "D": "當天能準時結束，後續要確實給機會。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "bf9ac2f8a0319feb99f4ed2385f02bfad1c72c3682c4e1add6d96a11d1b227f7",
+      "checkedAt": "2026-11-30T15:02:01.178Z",
+      "resultCausality": {
+        "R1": "導師提出下次輪值換區安排；原值日生實際與新同學確認一項安全小步驟，未加時重掃。",
+        "R2": "教師收整閒置掃具、學生完成一項安全換手步驟；必要安全檢查照常，未延長掃除。",
+        "R3": "兩名學生完成有限安全換手練習，原值日責任與必要場地檢查不變。",
+        "R4": "教師完成新同學安全說明與陪同，原值日生完成自身剩餘工作；成人安全責任未轉嫁。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:1-1": "原值日生主動履行帶會新同學的承諾，重新說明安全步驟",
+        "R1:student_a:3-4": "學生從自己包辦改為讓新同學選小步接手，調整帶領方法",
+        "R1:student_a:9-3": "學生實際完成原輪值的安全分工說明，班務參與增加",
+        "R1:teacher:1-1": "導師保留原輪值安全責任並提出可核對的下次換區安排",
+        "R1:teacher:9-3": "導師實際確認本輪與下輪班級掃除分工，完成班務工作",
+        "R2:student_a:1-1": "原值日生履行要帶新同學試做的承諾，沒再自己全包",
+        "R2:student_a:3-4": "學生改用站旁提示而非搶回工具的方式帶領",
+        "R2:student_a:9-3": "學生實際帶同學完成本輪原掃除的小步分工",
+        "R2:teacher:1-1": "導師接下現場工具收整及必要安全檢查責任",
+        "R2:teacher:9-3": "導師實際整理閒置工具以支援合法班務分工",
+        "R3:student_a:1-1": "原值日生按承諾讓新同學真正完成一項步驟",
+        "R3:student_a:3-4": "學生從自己最快的做法轉為旁邊提醒並適應他人試作",
+        "R3:student_a:9-3": "學生在原值日時間帶領完成合法的一項分工",
+        "R3:teacher:1-1": "導師維持安全照看及原值日責任，不為練習漏掉必要檢查",
+        "R3:teacher:9-3": "導師安排並實際完成一次班務安全換手練習",
+        "R4:student_a:1-1": "原值日生完成自己尚未做完的原值日責任",
+        "R4:student_a:3-4": "學生接受暫由成人陪同、自己先回本職的調整，並提出下次再帶",
+        "R4:student_a:9-3": "學生確實完成剩餘值日分工而非滯留旁觀",
+        "R4:teacher:1-1": "導師親自履行新同學的安全說明與必要成人檢查責任",
+        "R4:teacher:9-3": "導師實際承接安全清掃教學與班務檢核工作"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B23 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed; G0546 excluded pending lawful resolution"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "062463403611a8fab5cfa6e2c59a85617c0b902c405170fe4d53bf009d84bee3",
+      "checkedAt": "2026-12-04T16:19:42.090Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4dfbcbe8984f8f349cd4858427c52adb3dff166fd243880b9e3b1794617fef8c",
+        "beforeSha256": "2373fb3c25b1a6cc63098352dfaca4631b419326be73df99562d532e653f8026",
+        "beforeEvidenceSha256": "9f8b02e3dc97a113b255351f93ab1d3efcd8ad4e18190cb0efc6c82d63af120b",
+        "afterSha256": "062463403611a8fab5cfa6e2c59a85617c0b902c405170fe4d53bf009d84bee3",
+        "evidenceStateSha256": "a6f6048317477ac666fa68444b8d4c51c13d0e18053b569f57d62f261c73aa5a"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "062463403611a8fab5cfa6e2c59a85617c0b902c405170fe4d53bf009d84bee3",
+    "seedAssignmentVersion": 1
+  }
+}

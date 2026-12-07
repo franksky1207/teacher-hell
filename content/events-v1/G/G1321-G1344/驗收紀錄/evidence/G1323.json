@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1323",
+  "seedId": "S1953",
+  "codes": [
+    "4-2",
+    "5-4",
+    "6-1",
+    "12-1"
+  ],
+  "batch": "G1321-G1344",
+  "sourcePath": "content/events-v1/G/G1321-G1344/G1323.md",
+  "planningSourcePath": "content/events-v1/G/G1321-G1344/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f2862fc0e82278224a6e8578525f7312bb67897c7cc67aab8f3899e576c2c887",
+      "checkedAt": "2026-11-28T00:39:11.952Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我陪你把開窗提案送總務，請他們回覆，不先承諾照做。",
+            "action": "協助正式提出班級通風建議，保留原規範直到有權回覆。",
+            "tradeoff": "花送件說明時間，可能被拒絕。"
+          },
+          {
+            "id": 2,
+            "text": "先讓全班談體感，不只讓簽名的人替大家回答。",
+            "action": "於合法班務時間徵詢所有人可自願表達的悶熱、噪音等感受，不以投票推翻安全規範。",
+            "tradeoff": "占用班務且意見可能分裂。"
+          },
+          {
+            "id": 3,
+            "text": "在規定範圍內，我們先試調座向與可用送風，不動大窗。",
+            "action": "與權責者確認可行的座向與既有送風調整，再於不影響他人權益下試行。",
+            "tradeoff": "導師需安排，未必改善悶感。"
+          },
+          {
+            "id": 4,
+            "text": "換位那件事我另外跟你說清楚，別讓連署替我們吵舊帳。",
+            "action": "邀學生自願於合法課間討論上次換位理由與不滿，通風提案仍正常受理。",
+            "tradeoff": "教師需直面被討厭的感受，學生可能拒談。"
+          },
+          {
+            "id": 5,
+            "text": "我請環境承辦來說明一次規定的依據，大家可以事先交問題。",
+            "action": "提出有權成人對全班的說明邀約，問題自願且不揭個人病況，未同意不宣稱已排定。",
+            "tradeoff": "多方協調且學生可能覺得老師搬權威。"
+          },
+          {
+            "id": 6,
+            "text": "想要大開窗，我提出關冷氣的可行時段供大家討論，不讓兩套規定打架。",
+            "action": "在校規、空氣與天候安全許可下提出暫停冷氣、採自然通風的方案，先確認可行與需求，不直接實施。",
+            "tradeoff": "失去冷房舒適，怕熱者可能反對。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我有點不服氣被說成不聽；我願多花一段課間，坐你說最悶的位置把感受記下來。",
+          "action": "因不甘被貼標籤，自願於安全合法時段親自體驗指定座位並據實記下主觀感受，不作空氣品質檢測或醫療判斷。",
+          "tradeoff": "犧牲休息，體驗不能證明全班狀況。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 36080145
+        },
+        "selectedIds": [
+          2,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 6,
+          "D": 2
+        },
+        "optionsDigest": "a1c53fd45d7e4f00d570aa5705287c869ebc2bd965037afa0ef86934766f982b"
+      },
+      "consequenceDirections": {
+        "A": "可發展學生認為折衷是敷衍或實際協商的不同反應。",
+        "B": "可發展學生對教師親自投入的反應，仍可能質疑未改大窗的決定。",
+        "C": "可承接健康訴求者是否願承擔自己提案的體感代價。",
+        "D": "可承接號召力遇到不同需求時的同儕關係變化。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "semanticReviewed": true,
+      "reviewer": "b56-independent-reviewer",
+      "sourceVersion": "794a9ff9f398f108cebf9bbc2c2054c53e640066ddd6e3a5578de51cc5bb0fd1",
+      "checkedAt": "2026-12-02T14:40:19.172Z",
+      "resultCausality": {
+        "R1": "全班於校規範圍內試行調整座向與既有送風，未開啟大窗；部分連署學生停止起鬨，發起聯名學生認為導師只是敷衍而心懷更深不滿。",
+        "R2": "導師於合法課間親自體驗指定座位並記錄主觀感受，未作醫療或儀器檢測，亦未承諾開大窗；發起聯名學生對教師態度略為緩和，仍質疑現行規定。",
+        "R3": "導師提出於合法天候許可下暫停冷氣採自然通風之替代方案供討論，未直接實施；部分連署學生不願承擔失去冷氣的體感代價，削弱連署氣勢。",
+        "R4": "導師於合法班務時間徵詢全班對悶熱與噪音等多元體感，未以投票推翻規範；同儕不同需求公開後，發起聯名學生撤回紙張，同儕關係出現裂痕。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "在合規範圍內調整送風與座向，兼顧學生體感健康與節能安全。",
+        "R1:teacher:6-1": "部分原本連署同學接受折衷調整並停止起鬨，班級引導力回穩。",
+        "R1:student_a:5-4": "認為導師只是敷衍打發，對導師累積的不滿進一步加深。",
+        "R1:student_a:6-1": "部分連署同學低頭收筆不再起鬨，削弱其原先一呼百應的號召力。",
+        "R2:teacher:4-2": "親自坐進最悶座位體驗並記錄感受，強化對教室空氣體感的重視。",
+        "R2:teacher:6-1": "親自體驗的誠意讓旁觀同學安靜下來，緩和部分對立氣氛。",
+        "R2:student_a:5-4": "看見導師願意坐下來實地體會，對教師從不聽話的怨氣略微下降。",
+        "R2:student_a:12-1": "仍堅持大窗不開還是會悶，未放棄要求修改冷氣門窗規定。",
+        "R3:teacher:4-2": "提出合法天候條件下暫停冷氣採自然通風的替代方案供討論。",
+        "R3:teacher:6-1": "攤開規定代價後讓多數同學自行權衡，導師對班級討論的影響力提升。",
+        "R3:student_a:6-1": "失去冷氣的體感代價浮現後連署同學動搖，其班上號召力明顯下滑。",
+        "R3:student_a:12-1": "關冷氣方案使強推「開冷氣配大開窗」的改規訴求失去支撐。",
+        "R4:teacher:4-2": "將悶熱與室外噪音等多元健康與環境體感同時納入討論。",
+        "R4:teacher:6-1": "讓未簽名多數發聲，打破少數連署綁架全班意見的局面。",
+        "R4:student_a:5-4": "覺得導師當眾讓自己被同學拆台下不了台，對導師的不滿增加。",
+        "R4:student_a:6-1": "其他同學公開表達不同需求後，其一呼百應的同儕凝聚力受挫。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2226a461bacc19bf79316c9d4a0edaaf0546b67b2c9a27e10efa2991cc64066b",
+      "checkedAt": "2026-12-04T16:20:11.597Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1e0ed4f0191e62d7b4a4778a863a179b4eeeab19af6849ffd7bfd93e62478efe",
+        "beforeSha256": "caf211ff2af7a3b5783d06edf7983605b87c9b9f13ac669d952cd30232238a09",
+        "beforeEvidenceSha256": "d99a4450267b5ebba016244f19b2a326d19852d14b85b62be290670138fe7e11",
+        "afterSha256": "2226a461bacc19bf79316c9d4a0edaaf0546b67b2c9a27e10efa2991cc64066b",
+        "evidenceStateSha256": "8b5307e2e37bedb23437ad9d7e64ddb3540e7d516939169381f9a3d1d08aecca"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2226a461bacc19bf79316c9d4a0edaaf0546b67b2c9a27e10efa2991cc64066b",
+    "seedAssignmentVersion": 1
+  }
+}

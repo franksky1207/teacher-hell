@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1083",
+  "seedId": "S1671",
+  "codes": [
+    "1-2",
+    "3-4",
+    "7-3",
+    "9-4"
+  ],
+  "batch": "G1081-G1104",
+  "sourcePath": "content/events-v1/G/G1081-G1104/G1083.md",
+  "planningSourcePath": "content/events-v1/G/G1081-G1104/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "02a660b20cdedc9caef0c5b1e117f12b22719a5851a298ea31bb6a6781cf2068",
+      "checkedAt": "2026-11-27T17:18:02.238Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "問店家未拆封零件能不能退，自己去處理。",
+            "action": "詢問私人購買未使用零件的正常退貨條件，不將私購報成校方支出。",
+            "tradeoff": "可能不能退，須再跑。"
+          },
+          {
+            "id": 2,
+            "text": "將未用零件收回家，不再拿來校內修。",
+            "action": "收回本人未使用且不屬校產的零件，停止校內私修用途。",
+            "tradeoff": "自己承擔無用支出。"
+          },
+          {
+            "id": 3,
+            "text": "請總務說明，將來急件怎麼提出優先評估。",
+            "action": "在本案必要報修外詢問急件排序申請方式，不要求插隊或保證縮時。",
+            "tradeoff": "須溝通，也可能仍得等。"
+          },
+          {
+            "id": 4,
+            "text": "自願整理一次報修介面的操作截圖給同事參考。",
+            "action": "以不含個資的測試畫面製作系統操作說明，未把私修包裝示範。",
+            "tradeoff": "占備課，可能沒人看。"
+          },
+          {
+            "id": 5,
+            "text": "另請教務協調這幾天能否借用合宜教室。",
+            "action": "提出臨時場地調度請求，未獲准，不解除原安全隔離。",
+            "tradeoff": "可能無教室，需調整教具。"
+          },
+          {
+            "id": 6,
+            "text": "問總務是否接受未用零件的合規捐贈，不合規就自己留。",
+            "action": "提出低價零件自願捐贈詢問，未移交、未換優先排修。",
+            "tradeoff": "可能被拒，還得保管。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "學生都看見了，我很丟臉，還是想拿這包買錯的零件，另講一次為什麼會用系統不等於會修窗。",
+          "action": "提出本人以未使用零件包裝作自願安全辨識短談的邀請，不拆裝、不讓學生動工具，不代替必要更正。",
+          "tradeoff": "再占班務，得公開自己的莽撞。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2790696823
+        },
+        "selectedIds": [
+          4,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 3,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "c16d99c54dc1c69521345d17d43220fe31d1f51d448d70ec15040d3ea3fa4f63"
+      },
+      "consequenceDirections": {
+        "A": "同事可不用，資料不代替專業維修。",
+        "B": "可學到管道或獲現有說明，不能代專業判定急迫。",
+        "C": "學生可不願額外聽或直接反問，教師須承受丟臉，不宣稱課談能防所有事故。",
+        "D": "店家可拒退，損失不轉嫁學生或校方。"
+      },
+      "semanticReviewed": true,
+      "selectionRevisionHistory": [
+        {
+          "reason": "原私人便條與核心互動較弱，改為教師額外承擔失誤示例的班級互動，非必要報修教學。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "問店家未拆封零件能不能退，自己去處理。",
+                "action": "詢問私人購買未使用零件的正常退貨條件，不將私購報成校方支出。",
+                "tradeoff": "可能不能退，須再跑。"
+              },
+              {
+                "id": 2,
+                "text": "將未用零件收回家，不再拿來校內修。",
+                "action": "收回本人未使用且不屬校產的零件，停止校內私修用途。",
+                "tradeoff": "自己承擔無用支出。"
+              },
+              {
+                "id": 3,
+                "text": "請總務說明，將來急件怎麼提出優先評估。",
+                "action": "在本案必要報修外詢問急件排序申請方式，不要求插隊或保證縮時。",
+                "tradeoff": "須溝通，也可能仍得等。"
+              },
+              {
+                "id": 4,
+                "text": "自願整理一次報修介面的操作截圖給同事參考。",
+                "action": "以不含個資的測試畫面製作系統操作說明，未把私修包裝示範。",
+                "tradeoff": "占備課，可能沒人看。"
+              },
+              {
+                "id": 5,
+                "text": "另請教務協調這幾天能否借用合宜教室。",
+                "action": "提出臨時場地調度請求，未獲准，不解除原安全隔離。",
+                "tradeoff": "可能無教室，需調整教具。"
+              },
+              {
+                "id": 6,
+                "text": "問總務是否接受未用零件的合規捐贈，不合規就自己留。",
+                "action": "提出低價零件自願捐贈詢問，未移交、未換優先排修。",
+                "tradeoff": "可能被拒，還得保管。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "被學生看著我很掛不住，還是想把這次莽撞寫成自己的備忘，貼在報修畫面旁提醒我別再伸手。",
+              "action": "自製僅供本人觀看的行動提醒，記錄本次真實失誤，不曝光學生或要求他人認同。",
+              "tradeoff": "得一直看見自己的丟臉。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3995043767
+            },
+            "selectedIds": [
+              6,
+              5,
+              2
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 6,
+              "C": 5,
+              "D": 2
+            },
+            "optionsDigest": "3abcc959ca7b484c1b75fbff2facf30a3823a98422ba65a154d40f33e36a9291"
+          },
+          "previousConsequenceDirections": {
+            "A": "可能克制下次衝動也可能覺得刺眼，不取代必要檢討與接管。",
+            "B": "規格可能不合，不能要求施工人員用私人料件。",
+            "C": "若不准需維持原安全安排，不假設換室已成。",
+            "D": "主任可能仍追究流程，收回物品不免原責任。"
+          }
+        }
+      ],
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "2a7bce52096a1b9ed4c074df06996b786d0c161cce77c6d7515bff051b99cd35",
+      "checkedAt": "2026-12-02T09:27:37.079Z",
+      "resultCausality": {
+        "R1": "教師另製一頁無個資報修介面說明，總務僅指出欄位位置，未正式推廣；擅修事件仍由專業人員接管。",
+        "R2": "教師詢問並記下急件評估與聯絡程序，未獲保證提前派工；原擅修與安全隔離維持專業處理。",
+        "R3": "教師在合適班務時段以未拆封包裝說明安全界線並承認私修錯誤，未動工具；窗戶仍待技工檢查。",
+        "R4": "店家查核未拆封非代訂商品並依規定完成私人退款；原私修仍由校方專業接管，窗扇隔離持續。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R3": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R4": [
+          -2,
+          0,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "承認先前急於拆修的衝動，改以非施工的資訊說明處理後續。",
+        "R1:teacher:3-4": "實際整理並修正系統操作說明，增進本人對報修介面的熟悉程度。",
+        "R1:teacher:9-4": "清楚區分線上通報與專業維修的安全界線，不再讓學生接觸工具。",
+        "R2:teacher:1-2": "放棄自行搶修的做法，改向權責單位詢問實際急件處理。",
+        "R2:teacher:3-4": "查明系統案件分類與值班聯絡方式，提升本人使用報修流程的熟悉度。",
+        "R2:teacher:9-4": "明確持續隔離受損窗扇並確認學生不接近，落實當次安全管理。",
+        "R3:teacher:1-2": "公開承認先前衝動擅修並明確改採停止施工的做法，降低同類衝動傾向。",
+        "R3:teacher:9-4": "以實際安全提醒及隔離措施說明禁止無資格拆修，強化本人安全意識。",
+        "R4:teacher:1-2": "不再衝動自行處理校舍五金，轉向正常私人物品退貨查詢。",
+        "R4:teacher:7-3": "店家確認商品符合退貨條件並實際退款，私人購物支出回到本人可支配預算。",
+        "R4:teacher:9-4": "沒有讓私購零件繼續進入校舍維修，遵守隔離並等待專業檢查的安全安排。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B46獨立Reviewer；完整核讀24篇96R與24份Evidence，來源0e75df2c0aa00faa094f191da6c8053896957341；定向修正15faff5872195d6bc9879851edabe9d153b9a49b後複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "af11ed0edb76a4701f3b3f40fe14a8ad36fae843d9ed1fb4d15fb7fa32e5a2f8",
+      "checkedAt": "2026-12-04T16:20:03.847Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "5abf6fbc2200dfbaf463e5e93f7324e245cf017d1b9991dc784dddd9292632d0",
+        "beforeSha256": "2a179e9588030e29a24005a3e23a58e70747c7068e7828a88da872eb60464a24",
+        "beforeEvidenceSha256": "b0acab99f4fd71b09dad9145e155b520a5e041478d1d7f519a53fde9a75853f3",
+        "afterSha256": "af11ed0edb76a4701f3b3f40fe14a8ad36fae843d9ed1fb4d15fb7fa32e5a2f8",
+        "evidenceStateSha256": "2c8369ce02f8a3447f2bb3553c9d5a7656ab0401eb9fa6e8ba469ba1338fb6a9"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "af11ed0edb76a4701f3b3f40fe14a8ad36fae843d9ed1fb4d15fb7fa32e5a2f8",
+    "seedAssignmentVersion": 1
+  }
+}

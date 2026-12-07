@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0422",
+  "seedId": "S0595",
+  "codes": [
+    "1-1",
+    "8-2",
+    "9-3",
+    "10-2"
+  ],
+  "batch": "G0409-G0432",
+  "sourcePath": "content/events-v1/G/G0409-G0432/G0422.md",
+  "planningSourcePath": "content/events-v1/G/G0409-G0432/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "59d61829492a6f7b7392e45bed610aa4a635950a38879caad20f956c1c0e87f9",
+      "checkedAt": "2026-11-28T13:28:28.124Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "由我直接向班上說明已確認與待確認的時段，不讓他代答。",
+            "action": "導師已由我直接向班上說明已確認與待確認的時段，不讓他代答。",
+            "tradeoff": "減少學生夾在中間，我得自己面對追問"
+          },
+          {
+            "id": 2,
+            "text": "向有權安排場地的人確認剩餘問題，約好回覆進度的時間。",
+            "action": "導師已向有權安排場地的人確認剩餘問題，約好回覆進度的時間。",
+            "tradeoff": "來源清楚，也可能發現可用段比預期少"
+          },
+          {
+            "id": 3,
+            "text": "重新詢問每人的實際需求，再排可用時段。",
+            "action": "導師已重新詢問每人的實際需求，再排可用時段。",
+            "tradeoff": "比先到先排貼近需要，但得多一次整理"
+          },
+          {
+            "id": 4,
+            "text": "在確定可用的範圍內提出輪替方式，讓學生先看再決定報名。",
+            "action": "導師已在確定可用的範圍內提出輪替方式，讓學生先看再決定報名。",
+            "tradeoff": "分配較可預期，但常用者得讓出部分機會"
+          },
+          {
+            "id": 5,
+            "text": "請他只保留原本查詢任務，名單與分配由我接回。",
+            "action": "導師已請他只保留原本查詢任務，名單與分配由我接回。",
+            "tradeoff": "角色清楚，也減少他練習統整的機會"
+          },
+          {
+            "id": 6,
+            "text": "把今天確實還沒獲准的時段先從名單上劃掉，只保留已確認合法可用的自習空間。",
+            "action": "導師已從名單劃除尚未獲准的時段，僅保留已確認合法可用的自習空間供學生登記。",
+            "tradeoff": "不再讓大家空等；但可用時段變少，沒排到的人得另找去處。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "不想再把這張起毛的名單修來修去，直接走到走廊向探頭的同學喊一聲「確定有借到的只有這些，沒在裡面的今天先各自回家自習」。",
+          "action": "導師已向等候學生明確宣布僅開放已獲准之合法自習時段、未獲准時段今日不排候，保留學生原有合法場地權益與必要照看。",
+          "tradeoff": "當場切斷走廊追問；但語氣較硬，沒排上的學生可能埋怨你早說不就好了。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 442188294
+        },
+        "selectedIds": [
+          3,
+          5,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 3,
+          "C": 6,
+          "D": "emotional"
+        },
+        "optionsDigest": "87e766b7635c5e59afa8f2ca359f62801737ac3a47da52388157118ffeda917e"
+      },
+      "consequenceDirections": {
+        "A": "先通知已確認者並請其各自準備可減少混亂，但未獲准者仍失望。",
+        "B": "實際核准結果決定可安排人數，不能為兌現期待超借。",
+        "C": "名單上未獲准時段被劃除後不再引起誤會，學生另找自習處。",
+        "D": "走廊追問立刻止住，學生清楚哪些時段確定可用，但較硬的語氣可能讓沒排上的人覺得被潑冷水。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:28:28.118Z",
+          "reason": "B4定向修正：移除E未在開場建立的「自辦陪讀」及ord6「未核准加開構想」，改為ord6劃除名單上未獲准時段、E向走廊等候學生明確宣布僅開放已獲准合法自習且未獲准時段不排候，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "由我直接向班上說明已確認與待確認的時段，不讓他代答。",
+                "action": "導師已由我直接向班上說明已確認與待確認的時段，不讓他代答。",
+                "tradeoff": "減少學生夾在中間，我得自己面對追問"
+              },
+              {
+                "id": 2,
+                "text": "向有權安排場地的人確認剩餘問題，約好回覆進度的時間。",
+                "action": "導師已向有權安排場地的人確認剩餘問題，約好回覆進度的時間。",
+                "tradeoff": "來源清楚，也可能發現可用段比預期少"
+              },
+              {
+                "id": 3,
+                "text": "重新詢問每人的實際需求，再排可用時段。",
+                "action": "導師已重新詢問每人的實際需求，再排可用時段。",
+                "tradeoff": "比先到先排貼近需要，但得多一次整理"
+              },
+              {
+                "id": 4,
+                "text": "在確定可用的範圍內提出輪替方式，讓學生先看再決定報名。",
+                "action": "導師已在確定可用的範圍內提出輪替方式，讓學生先看再決定報名。",
+                "tradeoff": "分配較可預期，但常用者得讓出部分機會"
+              },
+              {
+                "id": 5,
+                "text": "請他只保留原本查詢任務，名單與分配由我接回。",
+                "action": "導師已請他只保留原本查詢任務，名單與分配由我接回。",
+                "tradeoff": "角色清楚，也減少他練習統整的機會"
+              },
+              {
+                "id": 6,
+                "text": "取消還未核准的加開構想，只安排已確認的合法自習。",
+                "action": "導師已取消還未核准的加開構想，只安排已確認的合法自習。",
+                "tradeoff": "不再讓大家空等，也少了可能的使用機會"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我不想再把這張表修到深夜，這次不另外加開我自己提的陪讀。",
+              "action": "導師已取消自身自願提出、非必要且未成既定課務的額外陪讀，不取消學生原有合法場地權益或必要照看安排。",
+              "tradeoff": "少了我的額外協助，也得向期待的人改口"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 841878745
+            },
+            "selectedIds": [
+              1,
+              2,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": 1,
+              "B": "emotional",
+              "C": 2,
+              "D": 5
+            },
+            "optionsDigest": "245e0aa848ebca4afb195d09b67ce98ae3c1eb14a77d8241b95c0d904d43af89"
+          },
+          "previousConsequenceDirections": {
+            "A": "班上不再把未定內容算到他名下，未確認處仍須接續。",
+            "B": "原已核准自習照常，學生需區分場地可用與教師是否陪讀",
+            "C": "實際核准結果決定可安排人數，不能為兌現期待超借。",
+            "D": "他不必替未授權的安排負責，教師的工作量會增加。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "951622f1cc0b57ae9f4132434bee6a483e247c3685b2ecc8b7be879ca588f332",
+      "checkedAt": "2026-12-04T23:42:22.348Z",
+      "resultCausality": {
+        "R1": "學生保留原詢問任務的成果移交，導師接回名單分配與公告責任並分列核准及待回覆時段；未收到的許可未當成預約。",
+        "R2": "導師已蒐集實際需求並依已核准空間做暫行分配，未核准時段仍空白。",
+        "R3": "原名單已排除未核准時段，合法可用場地資訊已釐清，未創造額外場地資格。",
+        "R4": "導師已向原等候範圍公告確定時段並澄清未核准資訊，學生查詢責任未被誤認為預約權。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-2": "導師明確區分核准與未核准的時段，學生暫不必反覆追問同一進度",
+        "R1:student_a:9-3": "學生實際把原查詢名單交給導師，並就未確定部分的後續公告提出問題，完成自己在班務中的查詢移交；核准差異由導師標示",
+        "R1:teacher:1-1": "導師接回原本由自己負責的場地分配及公告義務",
+        "R2:student_a:9-3": "學生實際協助查明同學真實自習需求並更新名單",
+        "R2:student_a:8-2": "學生見教師不再只按先來後到而核對需要，疑慮下降",
+        "R2:teacher:9-3": "導師實際完成需求調查及合法場地暫行分配",
+        "R3:student_a:9-3": "學生實際更新名單並刪除未核准的代填資料",
+        "R3:student_a:10-2": "學生獲得當日確定資訊而減少繼續催詢同一回覆",
+        "R3:teacher:9-3": "導師核對並實際清理非法預約名單",
+        "R4:student_a:10-2": "導師直接公布已核准時段後學生不再須代人追答",
+        "R4:student_a:8-2": "學生看見教師承認公告過晚並更正，專業疑慮減少",
+        "R4:teacher:9-3": "導師完成面向原等候學生的合法時段公告"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "951622f1cc0b57ae9f4132434bee6a483e247c3685b2ecc8b7be879ca588f332",
+      "checkedAt": "2026-12-04T23:42:22.350Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "515ebbb2a29d1ddb0d0700d1d10ecb1b4d9900adafb141a96d4e722209bb9970",
+        "beforeSha256": "583ad5381aa4fd095f2f7736eacd384febb30dc1eed3601c9b30847889e9e3dd",
+        "beforeEvidenceSha256": "ddc2aaa45fe4af23be9a4aff8d18a23cc7bb26ff07b2a9b98c6a8b9ab69dc775",
+        "afterSha256": "d8c372ea1de88bc62980c1bd5e8f0fd8160f7202c48ba668d24de3c7e425d4c1",
+        "evidenceStateSha256": "6ce66ad09ffc25fb089f657c0e0b953b2c1a7c841e5a69a111fb8966ed2bbf7f"
+      },
+      "lastDialoguePolish": {
+        "plan": "49be49e4adef77c1385f582442074dc7a2c196c30e9a7526f1f2aa4936ac8cab",
+        "beforeSource": "d8c372ea1de88bc62980c1bd5e8f0fd8160f7202c48ba668d24de3c7e425d4c1",
+        "beforeEvidence": "c5b69517c37f2fa0f2df44c65c558efe8ed0c2427764c10d276ad841fde6d0dc",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "僅保留合法可用空間，未取得許可不能代訂或保證添位置，主角自行移除代填姓名。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "951622f1cc0b57ae9f4132434bee6a483e247c3685b2ecc8b7be879ca588f332",
+    "seedAssignmentVersion": 1
+  }
+}

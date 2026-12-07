@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1063",
+  "seedId": "S1643",
+  "codes": [
+    "1-4",
+    "3-3",
+    "9-4",
+    "11-4"
+  ],
+  "batch": "G1057-G1080",
+  "sourcePath": "content/events-v1/G/G1057-G1080/G1063.md",
+  "planningSourcePath": "content/events-v1/G/G1057-G1080/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e5c16e57c57042c6c6060b9613a88c00c00673958dbc25ab6359f9137f70a3b1",
+      "checkedAt": "2026-11-27T16:56:08.333Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向校方提出適用公用墊的採購建議。",
+            "action": "提出合法公用器材預算建議，未採購或獲准。",
+            "tradeoff": "需文書，可能很慢。"
+          },
+          {
+            "id": 2,
+            "text": "支持他收回私物，讓權責者安排替代課。",
+            "action": "婉拒長期依賴私人出借，依物主意願接續收回，不代排他科。",
+            "tradeoff": "少便利，須另協調。"
+          },
+          {
+            "id": 3,
+            "text": "問他能否只限一次合適課程借用，寫清歸還。",
+            "action": "提出有限自願出借方案，未取得同意。",
+            "tradeoff": "增加保管聯繫，可能拒借。"
+          },
+          {
+            "id": 4,
+            "text": "邀他和組長另談臨時停用的通知銜接。",
+            "action": "提出成人非緊急合作討論，不代主管核定報廢。",
+            "tradeoff": "需雙方時間。"
+          },
+          {
+            "id": 5,
+            "text": "我不加新器材計畫，維持既有正式處理。",
+            "action": "不追加非必要器材方案，維持停用與必要教學支持。",
+            "tradeoff": "省協調，改進可能較慢。"
+          },
+          {
+            "id": 6,
+            "text": "提供現有校內安全器材借用資訊。",
+            "action": "查詢並提供合法借用入口，未取得器材。",
+            "tradeoff": "未必有合適規格。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我看他搬得一身汗，不想只說謝謝，自願幫他整理這次實際搬運工時供主管參考。",
+          "action": "額外整理本人可核實的私人資源投入事實並徵詢是否可送主管，不保證補貼。",
+          "tradeoff": "花時間，他可能不想留名。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3211767929
+        },
+        "selectedIds": [
+          4,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 4,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "0a9f8fd7f1cb9657b1fb41c8ca83e2fdfcdfc3ab71e2576d74485a355acd314b"
+      },
+      "consequenceDirections": {
+        "A": "科任可仍願借或收回，學生必要學習須由權責者維持。",
+        "B": "組長可不願談，科任可能更生氣；必要通知已共同完成。",
+        "C": "他可拒絕，主管可不回應；不能以感謝交換出借或安全復用。",
+        "D": "科任可拒絕，不能以支持安全要求無償續借。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "312d3970532de4ff839681a9eef141c8efc1d86110c313abdbd7ac7ebbaee2a8",
+      "checkedAt": "2026-12-02T07:27:44.228Z",
+      "resultCausality": {
+        "R1": "私人墊清點收回，科任自調課程並由組長接續器材安排，舊墊仍停用。",
+        "R2": "兩人實際討論停用通知，科任試寫交接訊息；報廢、長期借墊均未核定。",
+        "R3": "可核實投入紀錄經本人刪修同意後送主管，未獲補貼；私人出借範圍另註明。",
+        "R4": "一次借用被物主拒絕，私人墊收回，組長接續需求；未把提案當借用成立。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -2,
+          0,
+          1,
+          -1
+        ],
+        "R4": [
+          -2,
+          -1,
+          -1,
+          2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "完成清點與班級地點通知，增加實際執行經驗。",
+        "R1:teacher_a:11-4": "收回私人墊並不再承諾隨時續借，供班級使用的資源意願降低。",
+        "R1:teacher_a:3-3": "自行改寫缺墊時的教學內容，推進替代課程。",
+        "R2:teacher:3-3": "促成課間討論並確認交接訊息送達。",
+        "R2:teacher_a:3-3": "將安全照片整理為可用交接訊息並試寫。",
+        "R2:teacher_a:9-4": "把危險位置與數量納入停用通知，強化安全銜接意識。",
+        "R3:teacher:3-3": "完成本人同意範圍內的紀錄修訂與送交。",
+        "R3:teacher_a:1-4": "主動刪除不實工時並堅持紀錄不得變成長期承諾。",
+        "R3:teacher_a:11-4": "要求縮限後續私人出借範圍，不再開放無期限供應。",
+        "R4:teacher:1-4": "在拒借後守住物主自主界線並更正班級訊息。",
+        "R4:teacher_a:11-4": "明確拒絕本次出借，實際可供本班使用的私人器材減少。",
+        "R4:teacher_a:1-4": "頂住續留兩張的要求，維持私人器材使用界線。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b45_independent_review（實際 /root/b45_independent_review）",
+      "playerStateReasons": {
+        "R1": "清點與銜接消耗精神，收回私物後仍缺替代器材，削弱再加碼協助的意願；明確歸還及通知範圍提高掌控，情緒未另變。",
+        "R2": "安排談話少了休息，見安全交接能具體討論支持熱忱；爭執尚存使情緒受損，未取得器材安排權故掌控不變。",
+        "R3": "反覆核對佔用精神，做成不浮報的協助帶來情緒安定；追加刪修與註記使原本改作業進度落後，掌控略降，熱忱不另計。",
+        "R4": "更正班級資訊並再次核對聯繫消耗精神；協調未成削弱追加協作意願，學生嘀咕帶來有限不快，沒有重大情緒重挫；停止勸借並控制訊息正確性支持自身掌控。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8d0757ba01bc964122b17d431d40b1be4ba5d0d894f62547c142875277ca8cb7",
+      "checkedAt": "2026-12-04T16:20:01.014Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "695fe9591cb01f16a061c876d74d0632f225d98bf1232981e4bf4da46aa01283",
+        "beforeSha256": "ae6e3c5cfc2f359e4832ab5fbabacb6ab2cda864605fdcdaf4d8b77ed673a3d1",
+        "beforeEvidenceSha256": "4e6fd2eebadc81f42d6141fd35f47c47dd09ebbe3e7e0fdb37b98b36799e3546",
+        "afterSha256": "8d0757ba01bc964122b17d431d40b1be4ba5d0d894f62547c142875277ca8cb7",
+        "evidenceStateSha256": "1c4286de88a1f84e57fe9a506190cbfb00a545ff59783664c0d8663920b3368d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8d0757ba01bc964122b17d431d40b1be4ba5d0d894f62547c142875277ca8cb7",
+    "seedAssignmentVersion": 1
+  }
+}

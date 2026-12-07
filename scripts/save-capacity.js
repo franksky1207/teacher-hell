@@ -205,7 +205,7 @@ async function fixtures(directory='work/s1'){
  await write('t2-failure',createSave(failed,opening),'New S1 measurement: bounded actual T2 social-failure branch, <=6 civil days, actual production commands; not a three-year checkpoint.');
  const opts={attemptId:id('attempt','s1-real-retry'),seeds:{settlement:33,streams:Object.fromEntries(Object.keys(opening.random).map(k=>[k,3]))},failureId:terminal.id,failedAttemptId:failed.identity.attemptId,schoolYearId:failed.position.schoolYearId,expectedRevision:failed.extensions[RUNTIME].revision};
  const retried=forkWorldAttempt(opening,opts,failed);await write('t2-retry',createSave(retried,opening),'New S1 measurement: authorized actual retry from the short failure branch; original opening retained, failed attempt IDs retired.');
- const legacy=failureOpening();await write('legacy-30-opening',createSave(legacy,legacy),'New S1 measurement: actual untouched retained 30-year core opening; no completed years.');
+ const hard=failureOpening();await write('t2-hard-opening',createSave(hard,hard),'New S1 measurement: actual untouched three-year hard-mode opening; no completed years.');
  // A small explicitly unverified-calendar contract fixture with a non-empty shared receipt/history
  // prefix and a changed belief/event with the same IDs. It is not natural gameplay evidence.
  let w=runtimeScenario(),e=event(w,'s1-prefix');w=prepareWorldOperation(w,request(w,'s1-event',[open(e),fact(e)])).world;

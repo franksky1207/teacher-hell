@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0762",
+  "seedId": "S1177",
+  "codes": [
+    "5-4",
+    "7-4",
+    "8-4",
+    "12-2"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0762.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0310bf073d8394eaf0b0fede9306d1355eabcdb24fc6b2356fa3b7ef39df1412",
+      "checkedAt": "2026-11-27T13:59:04.239Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "在原可用時間陪他自行試音，我不替他選。",
+            "action": "導師已提出限原時段的自願陪選，不代按、下單或延誤課務。",
+            "tradeoff": "午休用掉大半"
+          },
+          {
+            "id": 2,
+            "text": "只比較公開規格，不再反覆試響。",
+            "action": "導師已查閱店家公開鐘款資訊，不作健康判定或代購。",
+            "tradeoff": "聽不到真實聲音"
+          },
+          {
+            "id": 3,
+            "text": "請店員按店規介紹功能，不提他睡覺或聽錯的事。",
+            "action": "導師已詢問一般商品功能，不揭同事私事或要求店員選病症適用品。",
+            "tradeoff": "可能較制式"
+          },
+          {
+            "id": 4,
+            "text": "今天先不買，各記自己想要的型號再回原休息。",
+            "action": "導師已停止本人促成購買的額外建議並記公開型號，不替同事退訂或下單。",
+            "tradeoff": "可能錯過現貨"
+          },
+          {
+            "id": 5,
+            "text": "我照自己的原時間先回去，他願意才自己續看。",
+            "action": "導師已婉拒本人非必要續陪，依原時限離店，不取消同事自主購物。",
+            "tradeoff": "可能被當成不願陪"
+          },
+          {
+            "id": 6,
+            "text": "問店家是否有依規可退換或試用條件，讓本人再決定。",
+            "action": "導師已詢問店家公開試用退換條件，未成交、退款或保證適用。",
+            "tradeoff": "可能沒有，條件也有限"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也有點想要那只誇張的，自己自費買一只先結帳，不再站旁邊盯他挑；他不用跟我買一樣。",
+          "action": "導師已自費購買本人私人鐘款並結清本人款項，不代同事下單、取笑或抵原道歉責任。",
+          "tradeoff": "多花自己的錢，也可能被他當成又拿聲音開玩笑"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3183889097
+        },
+        "selectedIds": [
+          2,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 6,
+          "D": 2
+        },
+        "optionsDigest": "885a47a0a0b3ffb4dea102bcae4731bc2e5bf7721e780c8c3d87aecb0ccc71ea"
+      },
+      "consequenceDirections": {
+        "A": "教師作自己的消費，讓同事能自己選，但不能宣稱買同款就表示已和好。",
+        "B": "專業資訊可參考，仍由本人選擇與付費。",
+        "C": "查詢不是退款承諾，不能要求無條件保障睡眠。",
+        "D": "可少刺激，不能以規格保證睡得好。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "078d62c851d4a6694dd05b978397d5439a138c06247580df762803f6097c7ccc",
+      "checkedAt": "2026-12-01T23:57:43.461Z",
+      "resultCausality": {
+        "R1": "教師自行購買私人鐘款並清楚告知不代他人選購；同事繼續自主比較。 店員順勢推薦同款、教師說清不代選而同事自行轉問另一款的互動，不擴張購買或健康保證。",
+        "R2": "店員完成一般功能介紹，同事自述選購條件，無代購或健康判定。 同事直接向店員核問功能、教師分點說明而不替他洩露睡眠私事的過程。",
+        "R3": "教師取得店家公開試用退換資訊，同事自行保留購買決定，未成交或保證可退。 同事由跟看教師購物轉向自己款式詢問試用條件、保留未成交決定的互動。",
+        "R4": "教師完成公開規格比較，同事自行記錄型號，沒有試響或成交。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "教師主動說明自己的購買選擇不應套用在同事身上，傳達更明確。",
+        "R1:teacher_a:5-4": "同事見教師未拿私人睡眠困擾開玩笑，對其不滿略減。",
+        "R1:teacher_a:12-2": "同事不再持續注意教師是否又看自己出糗，關注減少。",
+        "R2:teacher:8-4": "教師把公開商品設定清楚轉述同事，資訊傳達增加。",
+        "R2:teacher_a:8-4": "同事主動說明自身所需功能，資訊傳達增加。",
+        "R2:teacher_a:5-4": "教師不再以聽錯鈴聲當笑話，同事原不滿減少。",
+        "R3:teacher:8-4": "教師主動清楚轉述店家公開退換限制，資訊傳達提高。",
+        "R3:teacher_a:8-4": "同事新向店員說明自身想試的條件，傳達主動增加。",
+        "R3:teacher_a:12-2": "同事不再追蹤教師購物去向而改專注自己需求，關注減少。",
+        "R4:teacher:8-4": "教師將公開規格差異主動說明給同事，資訊傳達增加。",
+        "R4:teacher_a:8-4": "同事向教師清楚說出真正需要的規格，傳達主動提高。",
+        "R4:teacher_a:5-4": "教師不嘲弄同事聽錯鈴聲，同事對教師的不滿略降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字第三段續作：實讀目標R、必要開場固定選項、同篇差異及原Stage2證據；修後核對本人合法增減、非零理由與四直接狀態，保留原核准歷史與單篇例外。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "4125acb6654dfd3257ffaf4ca193b60133984fb0de42c9bdfe23a49d370eed72",
+      "checkedAt": "2026-12-04T16:19:51.092Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "904c5512dd1f1a70556af657ef686a4b1836198298dce48ff8a78f221848b2c1",
+        "beforeSha256": "d105a0b11eb7bae73f16c988744a29d55e473eff7c1b9b56ef839d795a9d1078",
+        "beforeEvidenceSha256": "dbf9f68455a1bbc8c8c4783006dc0734fa6916e9e7dcefbd60b8e17d1b3d053b",
+        "afterSha256": "4125acb6654dfd3257ffaf4ca193b60133984fb0de42c9bdfe23a49d370eed72",
+        "evidenceStateSha256": "d34dececd8f68d90b994d76401c58178dbf09fdbe7d709c36570ab447aeec5fc"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "4125acb6654dfd3257ffaf4ca193b60133984fb0de42c9bdfe23a49d370eed72",
+    "seedAssignmentVersion": 1
+  }
+}

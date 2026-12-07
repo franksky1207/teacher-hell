@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0106",
+  "seedId": "S0171",
+  "codes": [
+    "1-3",
+    "2-3",
+    "4-4",
+    "5-2"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0106.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "435960693ba7500ef3939b56ad82d840e562c22cad9adf54b96fe5481eb866a4",
+      "checkedAt": "2026-11-27T03:34:18.787Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "私下謝謝他，請他先回班休息。",
+            "action": "導師已私下感謝後請他回班休息。",
+            "tradeoff": "卸下照顧責任但他可能失落。"
+          },
+          {
+            "id": 2,
+            "text": "問他願不願意幫一分鐘，列幾個能用的班會題材。",
+            "action": "導師已邀本人自願協助一分鐘列可用班會題材。",
+            "tradeoff": "保留參與但不能轉嫁備課。"
+          },
+          {
+            "id": 3,
+            "text": "改做學校原已允許、不用教材的班會活動。",
+            "action": "導師已改用已核准可用的無教材班會活動。",
+            "tradeoff": "可接課但原計畫延後。"
+          },
+          {
+            "id": 4,
+            "text": "再向同學說清站旁邊不代表犯錯，別繼續猜。",
+            "action": "導師已向同學更正站旁不等於犯錯，停止猜測。",
+            "tradeoff": "修復名聲但再引注意。"
+          },
+          {
+            "id": 5,
+            "text": "請能協助的同事拿替代教材，不叫學生跑腿。",
+            "action": "導師已請合法同事協助取用替代教材，學生不跑腿。",
+            "tradeoff": "不轉嫁但需成人支援。"
+          },
+          {
+            "id": 6,
+            "text": "問他現在想休息還是想說話，不只問你自己需要什麼。",
+            "action": "導師已詢問本人需要休息還是想說話，分清彼此需要。",
+            "tradeoff": "支持個別但花時間。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "說現在不用哄你，但很高興他願陪一下，到鐘響就一起回班。",
+          "action": "導師已告訴他你現在不需要被哄，卻很高興有人願意安靜陪一下，到鐘響就一起回班。",
+          "tradeoff": "接住親近但時間有限。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1886458711
+        },
+        "selectedIds": [
+          5,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 6,
+          "C": 5,
+          "D": 1
+        },
+        "optionsDigest": "0339fd827d45c6dbe52cfe12808bbd171978d335bb89551f682d8f98215236b9"
+      },
+      "consequenceDirections": {
+        "A": "學生不必無限安慰；教師仍自行處理課程。",
+        "B": "他可表達疲倦；不以懂事獎勵。",
+        "C": "班會可進行；同事未必有空。",
+        "D": "學生可回座；教師自處教材。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.787Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "78c8ecda9c84fa772a237be9a9fb60061a57b4a277ccf9014253a39cc5c2cb33",
+      "checkedAt": "2026-12-04T23:26:08.061Z",
+      "resultCausality": {
+        "R1": "學生自主陪伴並準時回班，未承擔教師忘帶教材的補救工作。",
+        "R2": "學生選擇回班喝水休息，放下陪站任務，教師自行處理教材。",
+        "R3": "正式教職員提供替代教材，學生不需離班跑腿，班會仍按可行方式開始。",
+        "R4": "學生在獲私下感謝後自願返回班級休息，導師自行處理教材。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G036",
+          "values": [
+            0,
+            -2,
+            1,
+            -1
+          ],
+          "key": "0,-2,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-2": "學生在不被要求持續照顧教師的情況下仍願靠近並如實說明當次互動。",
+        "R2:student_a:4-4": "學生當場不再靠持續陪教師換取被肯定的感覺，對外在認同的依賴稍降。",
+        "R3:student_a:4-4": "學生得到不以代做教師責任換取肯定的具體經驗，當次不再堅持幫忙跑腿。",
+        "R4:student_a:4-4": "學生接受陪伴可以停止且不失去教師肯定，外在認同依賴略降。",
+        "R1:teacher:1-3": "肯定並接納學生願意陪站的心意，同時體貼地不讓學生承擔老師忘帶教材的補救工作。",
+        "R1:student_a:1-3": "因看到老師忘帶東西而主動安靜陪站一下，展現對老師處境的體察與關心。",
+        "R2:teacher:1-3": "主動詢問學生想休息還是說話，體諒其疲累並勸回座位喝水，不把自己的困窘壓在學生身上。",
+        "R2:student_a:5-2": "向老師坦承今天很累並接受安撫回座喝水，不再擔心這樣是否不夠貼心，維繫師生互信。",
+        "R3:teacher:1-3": "顧及學生想幫忙的心意，溫和說明「不是不信他」，同時守住不讓學生替老師跑腿的界線。",
+        "R3:student_a:5-2": "回座後隔著門比加油手勢，並接受老師「大人處理自己份內事」的說明而笑著釋懷，保持良好師生信任。",
+        "R4:teacher:1-3": "私下感謝學生並顧慮他不必替自己處理窘境、不必一直撐著當懂事的人，展現同理與體貼。",
+        "R4:student_a:2-3": "在獲私下感謝與確認不用陪站後自願返回教室休息，放下勉強撐著陪站的負擔。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "78c8ecda9c84fa772a237be9a9fb60061a57b4a277ccf9014253a39cc5c2cb33",
+      "checkedAt": "2026-12-04T23:26:08.063Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "86b004f757d9e3329bb94c877bed8dc219eaa3a077681912a09bf6afd1c137b4",
+        "beforeSha256": "571ee08fb7be45475f7bdcbe427189e8897113f2938ee06123cc2b81614c777e",
+        "beforeEvidenceSha256": "33a39ce39934e73378ff9fb3cce7814ee705d246c5c45d93baeffd7439010a53",
+        "afterSha256": "d186be38b12c270d4c76a4fbfd733003696dccec158548cb6e93984f4ed5b871",
+        "evidenceStateSha256": "02a13f66e8b1d0115d4a50e74fc9c0d246ade23b3de14cbd01f1a3bcac99a47a"
+      },
+      "lastDialoguePolish": {
+        "plan": "11f82f4fdec432eabbb26df604e82426e200ca4f6ce00525825510395df78b1b",
+        "beforeSource": "d186be38b12c270d4c76a4fbfd733003696dccec158548cb6e93984f4ed5b871",
+        "beforeEvidence": "a9aed1c8a258aaa11a70d24e3885084a6b572d346a7c425dc3868ca2c31654d2",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "把學生想休息又怕老師更難過、拒絕讓其幫教材，以及進門前關心化成實際來回；最後喝水及班會仍由導師處理不變。"
+          },
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "學生仍關心老師而不是故意干擾；私下謝他、讓他休息且不讓學生替大人處理仍不變。"
+          },
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "保留學生不替老師處理教材；沒幫到也不意味沒價值；事情由大人各做分內事，未替學生增加新的代辦。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "78c8ecda9c84fa772a237be9a9fb60061a57b4a277ccf9014253a39cc5c2cb33",
+    "seedAssignmentVersion": 1
+  }
+}

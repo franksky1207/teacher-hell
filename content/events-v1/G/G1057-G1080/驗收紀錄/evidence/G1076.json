@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1076",
+  "seedId": "S1662",
+  "codes": [
+    "6-4",
+    "9-4",
+    "10-1",
+    "11-2"
+  ],
+  "batch": "G1057-G1080",
+  "sourcePath": "content/events-v1/G/G1057-G1080/G1076.md",
+  "planningSourcePath": "content/events-v1/G/G1057-G1080/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a58baa431a775273c35338f9970fd61eeebe29df44e50cfde6e403b6dcb08e28",
+      "checkedAt": "2026-11-27T16:56:08.355Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀他練一次簡短成人通知，不用學生扮危險。",
+            "action": "提出自願口頭通知演練，不以完成才給安全支援。",
+            "tradeoff": "花時間，可能尷尬。"
+          },
+          {
+            "id": 2,
+            "text": "向主管提出非緊急修繕可同步到教師的資訊建議。",
+            "action": "提出一般資訊銜接改善建議，不代核定流程。",
+            "tradeoff": "需文書，可能不採。"
+          },
+          {
+            "id": 3,
+            "text": "我另整理教室附近可用動線給自己上課時參考。",
+            "action": "製作本人非敏感動線備註，依權責現況更新，不核定復用。",
+            "tradeoff": "要更新，可能麻煩。"
+          },
+          {
+            "id": 4,
+            "text": "不加新工具，照現有正式告知方式維持。",
+            "action": "不自建額外通報表，維持必要真實聯絡。",
+            "tradeoff": "省維護，職員可能不安。"
+          },
+          {
+            "id": 5,
+            "text": "邀學生自願說哪些一般標示真的看得懂。",
+            "action": "提出無危險現場的標示理解討論，不讓學生測試隔離效果。",
+            "tradeoff": "佔班務，意見未必專業。"
+          },
+          {
+            "id": 6,
+            "text": "另邀職員談他怕打擾誰，先不叫他改個性。",
+            "action": "提出成人自願工作感受短談，不要求揭露他人私事。",
+            "tradeoff": "花休息，可能無解。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不愛被突然叫出去，願意把自己可用的非緊急聯絡時段講清楚，不再只說別打擾。",
+          "action": "額外提供本人可履約的非緊急交流時段，急迫安全仍立即聯繫。",
+          "tradeoff": "需守約，少一段空堂。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3828082932
+        },
+        "selectedIds": [
+          1,
+          6,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 5,
+          "C": "emotional",
+          "D": 6
+        },
+        "optionsDigest": "858b5ef031b702230f011e8224c46c793bc68399abd5ba042e51aabd7ba05d84"
+      },
+      "consequenceDirections": {
+        "A": "他可拒絕或覺得較敢說，教師不能用演練取代必要通知。",
+        "B": "學生可不答，權責者仍負安全判斷，不以票數選防護。",
+        "C": "職員可能安心或仍不敢講，教師須接受不是單靠時段就能解決。",
+        "D": "他可拒談，教師不能因理解怕衝突免必要告知。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "700d3c2cdd855fd3d09f6d49bb2e78bcc972347e2525ed2af101461be30aca5a",
+      "checkedAt": "2026-12-02T07:27:44.249Z",
+      "resultCausality": {
+        "R1": "成人自願完成一次簡短通知演練，不替代原安全處置；職員仍保留面對衝突的擔心。",
+        "R2": "完成無危險現場的自願標示討論；草圖僅供成人參考，原隔離不變，班務延後。",
+        "R3": "提供並實際履行非緊急聯絡時段；職員試用且縮減話題，急迫安全聯絡不受限制。",
+        "R4": "完成有限成人感受交流，尊重不點名及不受指導的意願；必要通知不豁免，未約定長期談話。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "R3": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:6-4": "克服當次尷尬，直接說出通知位置與需求。",
+        "R1:staff_a:11-2": "自願使用原有空檔完成演練。",
+        "R1:teacher:6-4": "明知會尷尬仍當面指出通知不清楚。",
+        "R2:staff_a:6-4": "主動走近詢問學生的理解而非避開對話。",
+        "R2:staff_a:9-4": "發現同一箭頭可能被誤讀，增加對辨識性的注意。",
+        "R2:teacher:11-2": "討論占用原班務時間，未完班務須另排。",
+        "R3:staff_a:6-4": "依約直接帶疑問來談，減少當次避開教師的行為。",
+        "R3:staff_a:11-2": "本人花空檔到場核對一件問題。",
+        "R3:teacher:11-2": "實際履約使用原改卷空堂，工作需另排。",
+        "R4:staff_a:6-4": "直接拒絕被指導並表達不點名界線。",
+        "R4:staff_a:10-1": "教師接受其界線後，願意支持必要通知仍照辦的立場。",
+        "R4:teacher:6-4": "面對對方拒絕仍承認自己的失當，沒有躲過不舒服的對話。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b45_independent_review（實際 /root/b45_independent_review）",
+      "playerStateReasons": {
+        "R4": "休息短談耗心力，自己的指導被拒帶來有限失落與熱忱消耗；停筆承認越界並不以坦白換承諾，增加本人談話界線掌控；職員鬆手不當教師情緒收益。",
+        "R2": "範例討論及制止同學互評消耗精神，實際聽到不同讀法使教師仍想繼續了解，熱忱小增；爭論和班務延後帶來輕度不快及當次進度失控。現場無新危險、草圖未採用，不能把原有安全隔離當本R新增掌控，也無明顯重度情緒打擊。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "e419fb2b429f740c4bfe4ab58c5b2106359253f2aff8ed7d1d9b17f348d1dda0",
+      "checkedAt": "2026-12-04T16:20:01.219Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "0ef1996e1ce406c7049e024241821538d12e655d450bcfe90351bf3936d5d84d",
+        "beforeSha256": "ee9aa542bfcbd0a849f600bdc321debef1b56cfa2bffa98e98e6d74ffd84936f",
+        "beforeEvidenceSha256": "11989b12af1e2039cc950720f12cd9ea61e4fc6971d437594696aa26523d6018",
+        "afterSha256": "e419fb2b429f740c4bfe4ab58c5b2106359253f2aff8ed7d1d9b17f348d1dda0",
+        "evidenceStateSha256": "f528ab17bb1692d6685e38866ef41da4cc4f369f5dcd8b2f64ef9d20ede07be1"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "e419fb2b429f740c4bfe4ab58c5b2106359253f2aff8ed7d1d9b17f348d1dda0",
+    "seedAssignmentVersion": 1
+  }
+}

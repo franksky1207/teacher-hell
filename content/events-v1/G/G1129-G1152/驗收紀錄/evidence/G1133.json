@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1133",
+  "seedId": "S1740",
+  "codes": [
+    "6-2",
+    "7-4",
+    "9-4",
+    "11-2"
+  ],
+  "batch": "G1129-G1152",
+  "sourcePath": "content/events-v1/G/G1129-G1152/G1133.md",
+  "planningSourcePath": "content/events-v1/G/G1129-G1152/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "21231ebf5acfc8cac731bc0d7f5241e60f1a696e17b96530242287c7048b7f39",
+      "checkedAt": "2026-11-27T17:35:17.186Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提出按核准工項分區搬物，不一次清空全室。",
+            "action": "建議經專業同意的分區工作協調，不自行縮減隔離範圍。",
+            "tradeoff": "需細排，可能不適合。"
+          },
+          {
+            "id": 2,
+            "text": "向教務詢問合規借教室的可行性。",
+            "action": "提出臨時場地需求，未取得新教室。",
+            "tradeoff": "可能無空間，需搬教材。"
+          },
+          {
+            "id": 3,
+            "text": "我願先整理本人教具，減少非必要搬移。",
+            "action": "整理本人可處置物品，不讓學生搬危險設備或丟他人物件。",
+            "tradeoff": "占空堂，拿取不便。"
+          },
+          {
+            "id": 4,
+            "text": "邀科任提出這週不能中斷的器材需求。",
+            "action": "徵詢成人額外課務需求，不代其調課或免必要授課。",
+            "tradeoff": "聯繫耗時，可能互相衝突。"
+          },
+          {
+            "id": 5,
+            "text": "請總務提供可公開的工項進度格式供班級參照。",
+            "action": "查詢額外施工資訊呈現方式，不要求專業人員保證完成日。",
+            "tradeoff": "可能要等。"
+          },
+          {
+            "id": 6,
+            "text": "不另加教師私人搬運班，按校方合規安排配合。",
+            "action": "婉拒非必要額外搬運邀約，必要清場及安全交接仍照辦。",
+            "tradeoff": "可能較慢，需協調人力。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "七張紙看得我很煩，又知道他不是找碴；願意自己出一段休息時間，和他把門上的便條做成不擋公告的整理板。",
+          "action": "提出本人額外製作一般工項資訊整理板的協作，不改技術結論或移除必要安全標示。",
+          "tradeoff": "花休息，可能做完仍滿牆。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 238078148
+        },
+        "selectedIds": [
+          2,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "1c5768a46cea7a1fe375f1130b6cbd98332614f616462a09c620999c5e8e25b0"
+      },
+      "consequenceDirections": {
+        "A": "他可不需要，板不代必要書面報修及專業認定。",
+        "B": "有衝突仍由權責協調，不能票決安全。",
+        "C": "若無場地仍維持必要安全接續。",
+        "D": "進度可能變動，不能用表格當已修好證明。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "07d96a2c5a6e014279e0a3ef9d655a78d3f3892f815f6cc3c899ae6eb6b872cd",
+      "checkedAt": "2026-12-02T11:34:25.178Z",
+      "resultCausality": {
+        "R1": "已共同製作部分一般資訊板；未改必要標示或冒稱工期，職員追加核對時間。 教師四態：製板耗精神，共同做出可讀資訊提升熱忱；工期與完成量仍受他人流程限制，情緒無額外改善。",
+        "R2": "已收集成人課務需求並轉交；未取得搬物、調課或施工核准，衝突仍待協調。 教師四態：密集聯繫耗精神，需求衝突壓低熱忱情緒；把原始需求整理清楚提升可掌握程度。",
+        "R3": "已取得待查可借訊息，未獲教室；雙方實際補列器材與安全限制，無擅自搬遷。 教師四態：補資料耗精神、場地懸而未決壓低熱忱；知道暫不搬動使情緒稍安，場地控制權仍未改變。",
+        "R4": "已取得並核對公開進度格式，保留未定日期；安全狀態不由送辦欄代判。 教師四態：往返核對耗精神，重複解說與工期未定壓熱忱情緒；資訊清楚提升掌控。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R2": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R3": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R4": [
+          -1,
+          -1,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "教師實際花午休剪貼核對，時間餘裕減少。",
+        "R1:teacher:9-4": "教師從職員核對中辨識外觀輕微不等於低風險。",
+        "R1:staff_a:11-2": "職員追加一個空檔補編號，實際可用空檔減少。",
+        "R1:staff_a:9-4": "職員實際區分需求、送辦與安全標示，精確化風險資訊。",
+        "R2:teacher:11-2": "教師空堂用於聯繫分類，時間餘裕減少。",
+        "R2:teacher:9-4": "教師具體辨識器材與隔離範圍衝突的安全問題。",
+        "R2:staff_a:11-2": "職員實際重畫示意及核尺寸，原有空檔被占用。",
+        "R2:staff_a:9-4": "職員把器材放置與專業隔離需求交叉檢視。",
+        "R3:teacher:11-2": "教師另用空堂補列場地與器材需求，時間餘裕下降。",
+        "R3:teacher:9-4": "教師確認借室未決也不能撤除必要隔離。",
+        "R3:staff_a:11-2": "職員實際用空檔核對搬運限制與拍攝位置。",
+        "R3:staff_a:9-4": "職員在場地不確定下仍重新辨識並保存隔離風險資訊。",
+        "R4:teacher:11-2": "教師實際花十分鐘核對格式，餘裕減少。",
+        "R4:teacher:9-4": "教師辨識送辦與解除隔離不同，改寫易誤認欄位。",
+        "R4:staff_a:11-2": "職員實際往返查單並整理七項狀態，占用空檔。",
+        "R4:staff_a:9-4": "職員以真實工項狀態呈現風險，不以空泛日期掩蓋。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer Agent /root/independent_reviewer（B48，分離上下文與工作樹，未參與作者製作）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "6b9dfa5fbd3ad5748b9d244c4f78b77076dad65d1d653a71c2ebd5471caaaff1",
+      "checkedAt": "2026-12-04T16:20:05.475Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "a5e8a77688912650d49379ab94c8ec492a1ab4fb7770c70b4c4fab7a88e0a230",
+        "beforeSha256": "22d4f4eded4d801eb8e678e7ed5353e97a65e401208c27df745c71d79bb259e9",
+        "beforeEvidenceSha256": "15d57f91716a9f77432b69925c039e8996eb687fd1853096cb4600c269c6d0c0",
+        "afterSha256": "6b9dfa5fbd3ad5748b9d244c4f78b77076dad65d1d653a71c2ebd5471caaaff1",
+        "evidenceStateSha256": "a900e2680a20f9a346c4c100549934d90df9c6f87543fd3a13e41e43d85f3044"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "6b9dfa5fbd3ad5748b9d244c4f78b77076dad65d1d653a71c2ebd5471caaaff1",
+    "seedAssignmentVersion": 1
+  }
+}

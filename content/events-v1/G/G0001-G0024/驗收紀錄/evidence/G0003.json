@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0003",
+  "seedId": "S0011",
+  "codes": [
+    "2-2",
+    "4-4",
+    "5-2",
+    "9-4"
+  ],
+  "batch": "G0001-G0024",
+  "sourcePath": "content/events-v1/G/G0001-G0024/G0003.md",
+  "planningSourcePath": "content/events-v1/G/G0001-G0024/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "c63ffad8b80e4b2ab9defcb442cf97c0d44049bf4a235948f1dd6e8a7680066c",
+      "checkedAt": "2026-11-27T03:20:44.940Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "帶他走一次不會碰到櫃子的路，再讓他回班。",
+            "action": "導師已帶學生走一次安全通行線，確認後讓他回班。",
+            "tradeoff": "具體學會避險，但需占用課間。"
+          },
+          {
+            "id": 2,
+            "text": "和值勤人員說好暫時在哪裡等，再告訴班上。",
+            "action": "導師已與值勤人員確認暫時等候點，向本班說明。",
+            "tradeoff": "減少群聚，但改變原等候習慣。"
+          },
+          {
+            "id": 3,
+            "text": "請他說自己看到的經過，由你補進報修內容。",
+            "action": "導師已請學生只口述親見經過，由你補入報修。",
+            "tradeoff": "保留有用資訊，但學生不能自行決定修法。"
+          },
+          {
+            "id": 4,
+            "text": "問過值勤人員後，陪他在不擋路的地方放提醒。",
+            "action": "導師已經值勤方同意，與學生在不占動線處放簡短警示。",
+            "tradeoff": "讓他參與，但警示仍需有人維護。"
+          },
+          {
+            "id": 5,
+            "text": "私下謝謝他的提醒，也說清楚不能公開鼓勵大家擋路。",
+            "action": "導師已私下肯定提醒，明說不公開表揚設障。",
+            "tradeoff": "保護尷尬，但善意不會獲全班掌聲。"
+          },
+          {
+            "id": 6,
+            "text": "和他說好，下次看到危險先找哪位大人。",
+            "action": "導師已和學生約定發現公共危害時先找哪個成人。",
+            "tradeoff": "建立通報路徑，但無法立即獲得參與感。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "蹲下陪他緩一緩：「我也怕一幫忙反而弄得更糟。」",
+          "action": "導師已蹲下陪他喘口氣，承認自己也怕好心幫倒忙。",
+          "tradeoff": "安撫關係，但多花停留時間。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2733368545
+        },
+        "selectedIds": [
+          4,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 3,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "65950b9ba779f2a2076d77c6c87a181e537ea75a9e7f2af06b5b075a46f9a255"
+      },
+      "consequenceDirections": {
+        "A": "警示可能提醒後來者，學生有新的幫忙方式；不得代替修繕。",
+        "B": "修繕收到具體線索，學生可能覺得被認真聽見；仍需等待處理。",
+        "C": "學生可能說出怕被笑的部分；現場安全由值勤方持續接手。",
+        "D": "學生可能理解善意與作法可分開；仍可能失落，需要觀察。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:20:44.939Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "77ff1782f86dfbd6e65d21ca73145df1a7770c83f57ad8d764ff039cf5407965",
+      "checkedAt": "2026-11-29T10:53:45.369Z",
+      "resultCausality": {
+        "R1": "經值勤方同意的警示位於動線外，維護交回值勤方；學生不再以書包守住危險，修繕尚未完成。",
+        "R2": "報修補入親見的勾掛部位與障礙已移除紀錄，學生確認文字並提供位置，未取得自行修理或決定修法的權力。",
+        "R3": "學生說出不敢移走書包的尷尬並主動要求同行，現場持續由值勤方照看；情緒緩和未被寫成櫃體已修好。",
+        "R4": "未公開表揚設障；學生仍失落，另向原詢問者說明善意並得到有限回應，表示下次直接找教師，未重新設障。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-4": "確認警示不占通道並把維護交接值勤方，放棄以書包擋路。",
+        "R2:student_a:9-4": "口述具體勾掛位置，接受報修交專業而不自行拆櫃。",
+        "R3:student_a:5-2": "因教師陪伴而坦承怕被看笑話，主動拉袖要求一起走。",
+        "R4:student_a:9-4": "雖因未獲公開表揚而失落，仍向同學釐清原意並明確表示下次直接找教師處理，不再自行拿書包設障擋路。",
+        "R1:student_a:2-2": "值勤人員承諾看顧且教師陪他交代清楚紙被風吹倒的處理方式後，學生慢慢鬆開背帶離開，焦慮緩解。",
+        "R1:teacher:9-4": "教師陪學生與值勤人員確認警示位置在動線外及防風細節，落實校園安全維護交接。",
+        "R2:student_a:5-2": "教師轉過螢幕讓學生一起確認報修內容，學生雖對無法指定把手略感失望，仍把畫好的位置留給教師處理而不自行拆卸，展現對教師的信任。",
+        "R2:teacher:9-4": "教師將親見的勾掛部位、障礙已移除及把手方向補入報修系統並與學生核對，落實校園安全通報。",
+        "R3:student_a:4-4": "學生不再留在現場等大家稱讚，也不再在意旁人詢問而只簡短回應已報修，對同儕眼光與認同的依賴度降低。",
+        "R3:teacher:2-2": "值勤人員確認接手現場且學生情緒緩和並安全離開通道，教師對現場安全與學生受挫的焦慮下降。",
+        "R4:student_a:5-2": "教師陪他當面澄清善意後，學生明確表示下次會直接叫教師來處理，對教師處置的信任度提高。",
+        "R4:teacher:9-4": "教師肯定提醒善意但明確劃清不可用書包設障的界線，維持通道暢通而不以公開表揚鼓勵危險行為。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "7e5b6c331521c76f5cca74c959a6884861a0f01302d374fe9a2a30965ebf99cf",
+      "checkedAt": "2026-12-04T11:14:55.233Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1905d89e1c1493dc4b67bd624abc2198d277e0b19f502020fa62f70bbd2af7df",
+        "beforeSha256": "5792bc671c8b0749ea7052acf60ca5ab73df88b31750ccbfff3701dac1328964",
+        "beforeEvidenceSha256": "8529dfa88820cee16cc9d7149b0d8b6ca7d20046b51604e5ab80d9a5d4deec82",
+        "afterSha256": "7e5b6c331521c76f5cca74c959a6884861a0f01302d374fe9a2a30965ebf99cf",
+        "evidenceStateSha256": "b5376fe1d9988392a3d2bbc29dc5c39145d9e22b6c6200c27f103aa34f99c7a1"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "7e5b6c331521c76f5cca74c959a6884861a0f01302d374fe9a2a30965ebf99cf",
+    "seedAssignmentVersion": 1
+  }
+}

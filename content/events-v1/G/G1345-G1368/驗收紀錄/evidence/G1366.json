@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1366",
+  "seedId": "S2000",
+  "codes": [
+    "2-3",
+    "4-3",
+    "9-2",
+    "12-3"
+  ],
+  "batch": "G1345-G1368",
+  "sourcePath": "content/events-v1/G/G1345-G1368/G1366.md",
+  "planningSourcePath": "content/events-v1/G/G1345-G1368/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G04",
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "34a1e2d862ad265eb809ad67198a0c389fefff600e146af2330494ef433b625c",
+      "checkedAt": "2026-11-28T00:48:25.683Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我額外協調一次合法課間同儕短談，大家真願意才排。",
+            "action": "提出不占必要休息的自願白天同儕交流，成人責任照常。",
+            "tradeoff": "教師需媒合與控時。"
+          },
+          {
+            "id": 2,
+            "text": "正常求助管道照常，我不再另設固定小組。",
+            "action": "維持必要科任與學習支持，婉拒額外班級共學安排。",
+            "tradeoff": "學生可能失落，家長仍需理解教師界線。"
+          },
+          {
+            "id": 3,
+            "text": "我替孩子問科任，能不能在正常課內集中回應幾個問題。",
+            "action": "徵詢學生意願及任課合法課務安排，不代承諾加時。",
+            "tradeoff": "跨科聯絡，未必能排。"
+          },
+          {
+            "id": 4,
+            "text": "若親子願意，我另約短談，把孩子想問問題和接送疲倦都說出來。",
+            "action": "提出自願合法親師生討論，不洩未同意私談、不以改接送為目標強迫。",
+            "tradeoff": "多方時間難湊。"
+          },
+          {
+            "id": 5,
+            "text": "我提供既有合規的非同步提問方式，不新增夜間即時服務。",
+            "action": "額外說明已可合法用的提問資訊，未有平台則不假定已有，不保證即時答覆。",
+            "tradeoff": "教師需核對資訊，學生失去現場討論感。"
+          },
+          {
+            "id": 6,
+            "text": "我問孩子想一起讀的是誰，再徵求對方白天有沒有空，不先訂時段。",
+            "action": "經本人同意提供一次有限媒合詢問，對方拒絕不失權益。",
+            "tradeoff": "可能被拒且需要聯絡。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想下班再當催人機器；我願把自己的班務空檔挪一小段，白天聽孩子問，不叫家長再等。",
+          "action": "在本人授課資格與合法工作時段內提出有限一般學習討論，專科問題轉合格科任，不延後必要班務或接送，不保證解答所有題。",
+          "tradeoff": "教師少一段備課餘裕，孩子可能需要別科專業仍得轉介。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2099552660
+        },
+        "selectedIds": [
+          2,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 2,
+          "D": 6
+        },
+        "optionsDigest": "b11f6ddff80b82278ae314bef58f2dd7bc60e1abcac29571ffdd577ab622aaa9"
+      },
+      "consequenceDirections": {
+        "A": "可發展家長是否接受不改接送仍能留住共學。",
+        "B": "可發展疲勞家長對教師額外投入的感受與教師不願延長下班的私心。",
+        "C": "可承接準時回家與額外同儕機會減少的代價。",
+        "D": "可承接特定同伴關係與一般資源替代的落差。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十二輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3c980c78cbdd3a2a1b311f09d88f9a08f6154e0963b4b0ece0e6c647678236d5",
+      "checkedAt": "2026-12-02T14:59:08.726Z",
+      "resultCausality": {
+        "R1": "學生放學準時離校，家長未再於校門乾等；白天同儕短談僅湊出八分鐘有限交流，其餘問題仍須另尋正常管道。",
+        "R2": "學生放學準時離校，導師於白天工作空檔完成有限一般學習討論並將專科題轉介科任；家長減輕等待負擔，導師減少一段休息餘裕。",
+        "R3": "放學準時離校且未另設班級共學小組，家長接送作息如願維持；學生維持既有科任求助管道，但失去同儕討論機會而失落。",
+        "R4": "特定同儕媒合未成且對方未受損權益，學生改以正常科任管道求助並準時放學；家長接受準時接送結果，學生仍有些許失落。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:2-3": "確認準時接送不再多等半小時，家長連日接送的疲勞壓力稍有緩解。",
+        "R1:parent_a:9-2": "見導師守住準時離校底線又安排好白天方案，家長更願意配合後續班務。",
+        "R1:parent_a:12-3": "放學時間照自己要求定案，家長減少再介入校內共學安排的必要。",
+        "R1:teacher:2-3": "導師額外花課間媒合同學與控管時程，自身疲勞感上升。",
+        "R2:parent_a:2-3": "確定不必再於校門乾等，家長緊繃疲勞感下降。",
+        "R2:parent_a:9-2": "對導師願挪用自己空檔替親子解套心懷感謝，家長配合意願明顯提升。",
+        "R2:teacher:2-3": "導師讓出原本的班務喘息空檔陪學生看題，身心疲勞增加。",
+        "R2:teacher:4-3": "不想下班繼續催人離校，導師主動依自己意願調整白天工時分配。",
+        "R3:parent_a:4-3": "自己的早睡與準時接送規律完全照原意執行，家長的主見獲得維持。",
+        "R3:parent_a:9-2": "導師迅速依要求放行且未多加額外程序，家長維持對班務的配合。",
+        "R3:teacher:4-3": "婉拒額外設組，守住導師自身班務與時間界線。",
+        "R4:parent_a:2-3": "確認孩子準時放學不耽誤接送，家長減輕多等人的疲勞負擔。",
+        "R4:parent_a:12-3": "見放學動線照原要求維持，家長不再進一步干預校內安排。",
+        "R4:teacher:2-3": "導師多跑一趟徵詢同學又再轉回科任資源，耗費額外精力。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "b57-independent-reviewer"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "355f9c517690f88c46fde9e712b1431968839a17a493f9984e0a2a95f1f0f154",
+      "checkedAt": "2026-12-04T22:35:02.038Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "7e750c6aedb210bfd8ba3e8c4122bc8d023b3a5ebf980f3ce056346bddaf36fd",
+        "beforeSha256": "4ca2f885f003e257c507f5a8116d587d71629b09cb3fc8339ef84559fbe565b6",
+        "beforeEvidenceSha256": "e5594195e9a37fda8ff583f4d817186f27d1496182f21fca121be70a192846f6",
+        "afterSha256": "355f9c517690f88c46fde9e712b1431968839a17a493f9984e0a2a95f1f0f154",
+        "evidenceStateSha256": "97dc3b3cd5423ec4942fc52f505da106e31c2a6103fc60e9154f2bc7fdeb87b8"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "355f9c517690f88c46fde9e712b1431968839a17a493f9984e0a2a95f1f0f154",
+    "seedAssignmentVersion": 1
+  }
+}

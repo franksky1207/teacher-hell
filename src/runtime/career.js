@@ -71,7 +71,7 @@ export function careerEvidence(w,{years:span=3}={}){
  }
  // New outcome kinds are narrow observations, using the existing N7 rubric.
  // Each underlying achievement has exactly one scoring owner. Final states are
- // already owned by N7 quality, so historical quality excludes year 30.
+ // already owned by N7 quality, so historical quality excludes the third-year endpoint.
  function observe(h,kind,key,value,source,significant=false,subjectId=w.identity.playerId){
   const summary=records.get(h.data.evidence.summaryRef),header={provenance:'formal',playerId:w.identity.playerId,schoolId:w.identity.schoolId,year:h.data.year,attemptId:h.attemptId},factId=`career:${h.id}:${key}:fact`,id=`career:${h.id}:${key}`;
   put({id:factId,kind:'fact',...header,confirmed:true,subjectIds:[...new Set([w.identity.playerId,subjectId])]});
@@ -132,7 +132,7 @@ export function composeCareerEnding({rating,start,end,events=[],opinions=[],rela
  const fragments=[{layer:'objective',text:'三個學年的正式紀錄在這裡合攏；未結的事情沒有因此消失。',refs:[start.id,end.id]}];
  const growing=ABILITY_NAMES.filter(n=>end.abilities[n]>start.abilities[n]);
  if(growing.length)fragments.push({layer:'objective',text:`與生涯起點相比，${growing.join('、')}有所成長。`,refs:[start.id,end.id]});
- if(end.states.精神<35||end.states.體力<30)fragments.push({layer:'objective',text:'最後留下的體力與精神紀錄，也記下了這段工作的消耗。',refs:[end.id]});
+ if(end.states.精神<35||end.states.掌控<30)fragments.push({layer:'objective',text:'從最後的掌控與精神紀錄，也看得出這段工作的消耗。',refs:[end.id]});
  if(growing.length&&end.states.聲望<40)fragments.push({layer:'objective',text:'能力的累積，沒有換來同樣高的聲望。',refs:[start.id,end.id]});
  for(const e of events.slice(0,10))fragments.push({layer:'known-fact',text:e.description,refs:[e.id]});
  for(const o of opinions.slice(0,10))fragments.push({layer:'subjective-known',text:o.statement,personId:o.sourceId,refs:[o.id,o.versionId]});

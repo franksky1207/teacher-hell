@@ -58,7 +58,7 @@ test('S1 codecs: Gzip/Brotli and Node Web Streams preserve UTF-8, reject truncat
   await assert.rejects(decompressBytes(compressed,codec,raw.length-1));await assert.rejects(decompressBytes(compressed.subarray(0,Math.floor(compressed.length/2)),codec,raw.length));
  }
 });
-test('S1 combined: all three T2 difficulties and retained 30-year opening pass unchanged full validators',async()=>{
+test('S1 combined: three T2 difficulties and the hard-mode failure-route opening round-trip unchanged',async()=>{
  for(const w of [experiencedOpening('easy'),experiencedOpening('normal'),experiencedOpening('hard'),failureOpening()]){
   const original=createSave(w,w),p=packPrefix(original),raw=Buffer.from(JSON.stringify(p));
   for(const codec of ['gzip','brotli'])assert.deepEqual(unpackPrefix((await decompressBytes(await compressBytes(raw,codec),codec,raw.length)).toString('utf8')),original);

@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0506",
+  "seedId": "S0737",
+  "codes": [
+    "1-4",
+    "2-3",
+    "4-4",
+    "6-3"
+  ],
+  "batch": "G0505-G0528",
+  "sourcePath": "content/events-v1/G/G0505-G0528/G0506.md",
+  "planningSourcePath": "content/events-v1/G/G0505-G0528/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "86a5af400c6adec159f99a1fa8841a71297cfcdba95a41b04b763155fd52c96b",
+      "checkedAt": "2026-11-27T07:36:54.774Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "這桌只核對一個明確項目，到原約定時間就停。",
+            "action": "導師已限縮本人發起的自願共備範圍與結束時間，不宣稱查核已完成。",
+            "tradeoff": "其餘仍待處理"
+          },
+          {
+            "id": 2,
+            "text": "結束這次臨時共備，剩下新材料另在工作時間處理。",
+            "action": "導師已取消未成立的額外共備，保留正式工作查核責任。",
+            "tradeoff": "準備進度延後"
+          },
+          {
+            "id": 3,
+            "text": "今天用已確認可用的舊教材，不趕著換新。",
+            "action": "導師已在本人授課範圍改用已確認教材，不以省事放棄必要更新。",
+            "tradeoff": "少了期待的新設計"
+          },
+          {
+            "id": 4,
+            "text": "讓各人自願認領一個小項目，不由他一直拉人。",
+            "action": "導師已提出可拒絕的小項自願認領，未指定未同意者負責。",
+            "tradeoff": "回報會分散"
+          },
+          {
+            "id": 5,
+            "text": "我只核對自己原本負責的部分，不接受順便包全份。",
+            "action": "導師已明示並完成自身原分工內的有限核對，其他項目未假稱通過。",
+            "tradeoff": "整份不會立刻完成"
+          },
+          {
+            "id": 6,
+            "text": "向主管提出刪減重複整理的需求，不自行停必要查核。",
+            "action": "導師已提出非必要重複整理的減量申請，尚未核准。",
+            "tradeoff": "多一次協調"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也有點好勝，拿自己那份示例另外查一題，看我是不是也會漏。",
+          "action": "導師已以自有另一示例完成私人檢核，不替代當次必要材料查核，不要求他人加班。",
+          "tradeoff": "花我的空檔，可能丟自己的臉"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3190896173
+        },
+        "selectedIds": [
+          1,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 1,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "7b902d3f38d70bb8437173b95f2a1da24461fdd8e8480e9a7473c267a3dd7eb6"
+      },
+      "consequenceDirections": {
+        "A": "分工缺口能被看見，不能把沉默當同意接手。",
+        "B": "留下者知道範圍，未查材料仍不能先用。",
+        "C": "自測可暴露盲點，不用同事陪著比輸贏。",
+        "D": "同事可回原行程，教師須確保未查材料不入課。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f49c92491956d16844dfba78ffb6e2cf78f62c27e8a88eb6fde34d187e264663",
+      "checkedAt": "2026-11-30T14:28:59.734Z",
+      "resultCausality": {
+        "R1": "導師已完成本人原分工；受臨時挽留的同事離開，任課同事自己標出未核欄位，未宣稱全份完成。",
+        "R2": "臨時共備按時停止，留下待正式查核的一個錯誤；同事不再延長現場臨時徵求，當次得以正常休息。",
+        "R3": "導師私人示例已完成並自行更正一處疏漏；同事調整自己的核對步驟，正式材料仍待依權責查驗。",
+        "R4": "額外共備取消；同事停止臨時群組徵人並標出自身待辦，正式查核義務保持原分工。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-4": "同事坦承原先怕不被肯定而拉人留下，改為自行標示未完成部分，對外界肯定的依賴略降",
+        "R1:teacher_a:1-4": "同事不再要求無分工者代簽，回到由原負責人核對的原則",
+        "R1:teacher:1-4": "導師只簽核自己確實完成的部分，沒有為維持和氣認下他人欄位",
+        "R2:teacher_a:2-3": "同事在原時間停止額外共備並坐下休息，當次疲勞負擔稍緩",
+        "R2:teacher_a:4-4": "同事接受有錯誤未完成也應停下，不再要求所有人留下證明自己有效率",
+        "R2:teacher:1-4": "導師守住事先公布的共備界線，到點停止，不以未核完為由改口",
+        "R3:teacher_a:1-4": "同事把依條件逐項查核寫回自己的步驟，不再憑快法視為正確",
+        "R3:teacher_a:4-4": "同事不再等導師讚許效率，主動說要依正式程序確認",
+        "R3:teacher:1-4": "導師發現示例自身疏漏後重算並保留正式查核界線",
+        "R3:teacher:2-3": "導師在既有工作外完成另一份示例的檢查與重算，當次精神疲勞增加",
+        "R4:teacher_a:6-3": "同事明確停止向群組臨時徵求額外共備的主動接觸，當次社交邀約減少",
+        "R4:teacher_a:4-4": "同事承認原先以人多證明認真，改為自行確認分工，外界認可依賴降低",
+        "R4:teacher:1-4": "導師取消非必要徵召但保留正式自身核查，堅持工作與私人時間的原則",
+        "R1:teacher:2-3": "導師自天未亮持續完成本人的有限核對，收筆時出現眼睛疲勞",
+        "R2:teacher:2-3": "導師按原約定停止額外共備，實際坐下補水休息，當次疲勞緩和",
+        "R4:teacher:2-3": "導師結束未成立的額外共備並按原時段離開休息，當次疲勞減輕"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B22 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f3890941f8e85d217c33971d628141a5ddec5da0aa51d9309d7644f1c9b72944",
+      "checkedAt": "2026-12-04T16:19:41.216Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "42014841e5c1c7f1341b2bdfb3fcc808eb23d2723ce0224ee1133563fbda0a3c",
+        "beforeSha256": "d361cd520ddb4f8ed4b6d06b826638b05484d15f6a492ae68af205cbd1ba2358",
+        "beforeEvidenceSha256": "159ed36c30bd0b322db5dbd282b794b7d489254665b9953a3cc52e576bb25ced",
+        "afterSha256": "f3890941f8e85d217c33971d628141a5ddec5da0aa51d9309d7644f1c9b72944",
+        "evidenceStateSha256": "1213d6934e75cffc639dcc5e8250caf1eb8c4f9937bd79387f7671f5129ef022"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f3890941f8e85d217c33971d628141a5ddec5da0aa51d9309d7644f1c9b72944",
+    "seedAssignmentVersion": 1
+  }
+}

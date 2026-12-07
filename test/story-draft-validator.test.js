@@ -1,8 +1,8 @@
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {validateStoryDraft,seedCodesFromMarkdown,topicIdsFromMarkdown} from '../scripts/story-draft-validator.js';
-import {readTopicWindows} from '../scripts/story-production-ledger.js';
+import {STATE_GROUPS,validateStoryDraft,seedCodesFromMarkdown,topicIdsFromMarkdown} from '../scripts/story-draft-validator.js';
+import {readTopicWindows} from '../scripts/story-windows.js';
 const windows=readTopicWindows(readFileSync(new URL('../docs/T1-T6-特定故事20主題與觸發日期.md',import.meta.url),'utf8'));
 const seeds=seedCodesFromMarkdown('| S1461 | 1-1 | 2-3 | 7-4 | 9-1 |');
 const topics=topicIdsFromMarkdown('| **T1-1** | 首次進班 |');
@@ -16,10 +16,11 @@ function draft(){
   '- **玩家四狀態**（體力、精神、熱忱、情緒）：1,1,1,1'
  ].join('\n')).join('\n');
  return [
- '## 1｜故事基本資料與必要資格',
+ '## 1｜故事基本資料',
  '| 欄位鍵 | 填寫值 |','|---|---|',
- '| §draft_ref§｜稿件暫識別 | SAMPLE-1461 |',
- '| §story_id§｜正式故事ID | 【待驗收鎖定後由管理端配號】 |',
+ '| §story_id§｜正式故事ID | G-0001 |',
+ '| §seed_id§｜種子ID | S1461 |',
+ '| §quota_date§｜配額歸屬日 | 無 |',
  '| §event_type§｜事件類型 | G |',
  '| §t_topic_id§｜T主題ID | 無 |',
  '| §tags§｜T/G共用11類多標籤 | G02、G04 |',
@@ -32,7 +33,6 @@ function draft(){
  '| 導師困境 | 規範與支持之間取捨 |',
  '| 故事獨特性 | 學生當場提出不同替代方案 |',
  '## 3｜四碼種子及角色槽位',
- '- **種子ID**：S1461',
  '- **本篇四碼**：1-1／2-3／7-4／9-1',
  '- **選角方向**：偏負向',
  '- **常駐數值角色槽位**：',
@@ -66,7 +66,7 @@ function draft(){
  '- **0權重因果理由**：無'
  ].join('\n').replaceAll('§',String.fromCharCode(96));
 }
-const audit=(s,stage='full')=>validateStoryDraft(s,{stage,seeds,topics,windows});
+const audit=(s,stage='full')=>validateStoryDraft(s,{stage,stateRulesVersion:2,seeds,topics,windows});
 test('seed source syntax is parsed correctly',()=>assert.deepEqual(seeds.get('S1461'),['1-1','2-3','7-4','9-1']));
 test('a synthetic full filled draft passes mechanical checking, without narrative approval',()=>{
  const r=audit(draft());assert.equal(r.mechanicalPass,true,JSON.stringify(r.errors));assert.ok(r.warnings.length>0);
@@ -111,11 +111,10 @@ test('S0451 isolated draft fixture passes all three mechanical stages without cl
  assert.equal(fullSeeds.size,2400);
  assert.equal(fullTopics.size,20);
  for(const stage of ['summary','choices','full']){
-  const report=validateStoryDraft(fixture,{stage,seeds:fullSeeds,topics:fullTopics});
+  const report=validateStoryDraft(fixture,{stage,stateRulesVersion:2,seeds:fullSeeds,topics:fullTopics});
   assert.equal(report.mechanicalPass,true,stage+': '+JSON.stringify(report.errors));
  }
- assert.match(fixture,/SAMPLE-S0451-01/);
- assert.match(fixture,/【待驗收鎖定後由管理端配號】/);
+ assert.match(fixture,/G-0001/);
 });
 
 const rejected=(s,code,stage='full')=>assert.ok(audit(s,stage).errors.some(e=>e.code===code),code+': '+JSON.stringify(audit(s,stage).errors));
@@ -134,8 +133,11 @@ test('batch09 stages, metadata, tables and placeholders reject malformed drafts'
   ['missing field',s=>s.replace(/^.*required_conditions.*\n/m,''),'metadata','summary'],
   ['missing window',s=>s.replace(/^.*required_window.*\n/m,''),'metadata','summary'],
   ['missing story ID field',s=>s.replace(/^.*story_id.*\n/m,''),'story_id','summary'],
-  ['wrong story ID',s=>s.replace('【待驗收鎖定後由管理端配號】','T1-001'),'story_id','summary'],
-  ['bad draft ID',s=>s.replace('SAMPLE-1461','??'),'draft_ref','summary'],
+  ['obsolete draft field',s=>s.replace('## 2｜','| `draft_ref`｜稿件暫識別 | T-DRAFT-0001 |\n## 2｜'),'metadata_unknown','summary'],
+  ['obsolete ID placeholder',s=>s.replace('G-0001','【待驗收鎖定後由管理端配號】'),'story_id','summary'],
+  ['obsolete first heading',s=>s.replace('故事基本資料','故事基本資料與必要資格'),'section_format','summary'],
+  ['missing seed metadata',s=>s.replace(/^.*seed_id.*\n/m,''),'seed','summary'],
+  ['wrong story ID',s=>s.replace('G-0001','T1-001'),'story_id','summary'],
   ['duplicate metadata',s=>s.replace('## 2｜','| `event_type`｜事件類型 | G |\n## 2｜'),'metadata_duplicate','summary'],
   ['bad metadata columns',s=>s.replace('| G |','| G | extra |'),'metadata_format','summary'],
   ['invalid type',s=>s.replace('| G |','| P |'),'type','summary'],
@@ -144,7 +146,7 @@ test('batch09 stages, metadata, tables and placeholders reject malformed drafts'
   ['bad tag',s=>s.replace('G02、G04','G00'),'tags','summary'],
   ['duplicate tag',s=>s.replace('G02、G04','G02、G02'),'tags','summary'],
   ['G topic',s=>s.replace('T主題ID | 無','T主題ID | T1-1'),'topic','summary'],
-  ['T unknown topic',s=>s.replace('| G |','| T |').replace('T主題ID | 無','T主題ID | T1-999'),'topic','summary'],
+  ['T unknown topic',s=>s.replace('| G |','| T |').replace('G-0001','T1-001').replace('配額歸屬日 | 無','配額歸屬日 | 2026-07-20').replace('T主題ID | 無','T主題ID | T1-999'),'topic','summary'],
   ['invalid flag',s=>s.replace('| true |','| TRUE |'),'choice_flag','choices'],
   ['missing choice',s=>s.replace(/^\| D \| 改派.*\n/m,''),'choice_missing','choices'],
   ['duplicate choice',s=>s.replace('| D | 改派','| A | 改派'),'choice_duplicate','choices'],
@@ -156,12 +158,13 @@ test('batch09 stages, metadata, tables and placeholders reject malformed drafts'
  ];
  for(const [name,mutate,code,stage] of cases)await t.test(name,()=>rejected(mutate(draft()),code,stage));
  const summary=draft().split('## 3｜')[0];assert.equal(audit(summary,'summary').mechanicalPass,true);
- const validT=summary.replace('| G |','| T |').replace('T主題ID | 無','T主題ID | T1-1').replace('活動窗口 | 無','活動窗口 | T1-1:single');
+ const validT=summary.replace('| G |','| T |').replace('G-0001','T1-001').replace('配額歸屬日 | 無','配額歸屬日 | 2026-07-20').replace('T主題ID | 無','T主題ID | T1-1').replace('活動窗口 | 無','活動窗口 | T1-1:single');
  assert.equal(audit(validT,'summary').mechanicalPass,true,JSON.stringify(audit(validT,'summary').errors));
  rejected(summary,'section','choices');
 });
 test('batch09 seed, whole-NPC eligibility, causes and illegal settlements',async t=>{
  const cases=[
+  ['duplicated seed in section three',s=>s.replace('## 3｜四碼種子及角色槽位','## 3｜四碼種子及角色槽位\n- **種子ID**：S1461'),'seed_location'],
   ['unknown seed',s=>s.replace('S1461','S9999'),'seed'],
   ['seed suffix',s=>s.replace('S1461','S1461junk'),'seed'],
   ['duplicate code',s=>s.replace('1-1／2-3／7-4／9-1','1-1／1-1／7-4／9-1'),'codes'],
@@ -248,11 +251,11 @@ test('batch09 incomplete role type and opening pages are rejected',()=>{
 
 test('batch10 draft required_window is an authoritative pool identity',()=>{
  const fullTopics=new Set(windows.topics.keys());
- const check=s=>validateStoryDraft(s,{stage:'summary',seeds,topics:fullTopics,windows});
- const s=draft().replace('| G |','| T |').replace('T主題ID | 無','T主題ID | T1-4').replace('活動窗口 | 無','活動窗口 | T1-4:before');
+ const check=s=>validateStoryDraft(s,{stage:'summary',stateRulesVersion:2,seeds,topics:fullTopics,windows});
+ const s=draft().replace('| G |','| T |').replace('G-0001','T1-001').replace('配額歸屬日 | 無','配額歸屬日 | 2026-11-04').replace('T主題ID | 無','T主題ID | T1-4').replace('活動窗口 | 無','活動窗口 | T1-4:before');
  assert.equal(check(s).mechanicalPass,true);
  for(const value of ['2026/11/04','T1-4:unknown','T1-3:before','前5日'])assert.ok(check(s.replace('活動窗口 | T1-4:before','活動窗口 | '+value)).errors.some(e=>e.code==='window'));
- assert.ok(validateStoryDraft(s,{stage:'summary',seeds,topics:fullTopics}).errors.some(e=>e.code==='window'));
+ assert.ok(validateStoryDraft(s,{stage:'summary',stateRulesVersion:2,seeds,topics:fullTopics}).errors.some(e=>e.code==='window'));
  assert.equal(check(draft()).mechanicalPass,true); // G needs no pool.
  assert.ok(check(draft().replace('活動窗口 | 無','活動窗口 | T1-4:before')).errors.some(e=>e.code==='window'));
 });
@@ -330,6 +333,90 @@ test('V2 malformed results are excluded and do not produce misleading aggregate 
  assert.equal(r.errors.filter(e=>e.code.startsWith('state_')).length,1);
  assert.equal(r.errors.find(e=>e.code==='state_format').detail.includes('R1'),true);
  for(const stage of ['summary','choices'])assert.equal(audit(broken,stage).details.stateDistribution,null);
+});
+
+
+function draftV3(){
+ let i=0;
+ const cols=[STATE_GROUPS.A,STATE_GROUPS.B,STATE_GROUPS.C,STATE_GROUPS.D];
+ return draft().replace('## 1｜故事基本資料','## 1｜故事基本資料\n| state_rules_version｜數值規則版本 | 3 |')
+  .replaceAll('- **合法底層增減**：student_a:1-1:+2','- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1')
+  .replace(/- \*\*玩家四狀態\*\*（體力、精神、熱忱、情緒）：[^\n]*/g,()=>'- **玩家四狀態**（精神、熱忱、情緒、掌控）：'+cols.map((arr,j)=>arr[(i+j*2)%8]).join(',')+(++i&&''));
+}
+test('V3 NPC averages beyond ±3 pass while single ±8 remains enforced',()=>{
+ const s=draftV3().replaceAll('student_a:1-1:+2','student_a:1-1:+8');
+ const result=validateStoryDraft(s,{stage:'full',seeds,topics,windows});
+ assert.equal(result.mechanicalPass,true,JSON.stringify(result.errors));
+ assert.ok(result.details.npcAudit.warningIds.includes('npc_single_actor'));
+ assert.ok(result.details.npcAudit.warningIds.includes('npc_all_zero_code:student_a:7-4'));
+ assert.equal(result.details.npcAudit.byActor.student_a.byCode['1-1'].positive,8);
+ assert.ok(validateStoryDraft(s.replace('student_a:1-1:+8','student_a:1-1:+9'),{stage:'full',seeds,topics,windows}).errors.some(e=>e.code==='delta_range'));
+});
+test('V3 NPC multiple valid slots get independent opposite delta statistics',()=>{
+ const s=draftV3().replace('| `student_a` | 本班學生 | 在籍當日知情 | 是，四碼合法 |','| `student_a` | 本班學生 | 在籍當日知情 | 是，四碼合法 |\n| student_b | 本班學生 | 在籍當日知情 | 是，四碼合法 |')
+  .replaceAll('- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1','- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; student_b:1-1:-1; student_b:2-3:+1; teacher:1-1:+1; teacher:2-3:-1');
+ const result=validateStoryDraft(s,{stage:'full',seeds,topics,windows});
+ assert.equal(result.mechanicalPass,true,JSON.stringify(result.errors));
+ assert.equal(result.details.npcAudit.actorCount,2);
+ assert.equal(result.details.npcAudit.activeActorCount,2);
+ assert.equal(result.details.npcAudit.byActor.student_b.byCode['1-1'].negative,8);
+ assert.ok(!result.details.npcAudit.warningIds.some(x=>x.startsWith('npc_identical_pattern')));
+});
+test('V3 2026-11-29 per-R per-character nonzero and max-2-zero rules',()=>{
+ const withCodes=(codes,deltas)=>{
+  const sSeeds=new Map([['S1461',codes]]);
+  let out=draftV3()
+   .replace('1-1／2-3／7-4／9-1',codes.join('／'))
+   .replace('| 1-1 | student_a |',`| ${codes[0]} | student_a |`)
+   .replace('| 2-3 | student_a |',`| ${codes[1]} | student_a |`)
+   .replace('| 7-4 | student_a |',`| ${codes[2]} | student_a |`)
+   .replace('| 9-1 | student_a |',`| ${codes[3]} | student_a |`)
+   .replaceAll('- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1','- **合法底層增減**：'+deltas);
+  return validateStoryDraft(out,{stage:'full',seeds:sSeeds,topics,windows});
+ };
+ // k=0: player has 0 personal codes -> not applicable, only NPC needs >=2 nonzero
+ assert.equal(withCodes(['5-1','8-1','10-1','12-1'],'student_a:5-1:+1; student_a:8-1:-1').mechanicalPass,true);
+ // k=1: player has 1 personal code, 0 nonzero -> fail
+ assert.ok(withCodes(['1-1','5-1','8-1','10-1'],'student_a:1-1:+1; student_a:5-1:-1').errors.some(e=>e.code==='delta_player_all_zero'));
+ // k=1: player has 1 personal code, 1 nonzero -> pass
+ assert.equal(withCodes(['1-1','5-1','8-1','10-1'],'student_a:1-1:+1; student_a:5-1:-1; teacher:1-1:+1').mechanicalPass,true);
+ // k=2: player has 2 personal codes, 1 nonzero -> pass
+ assert.equal(withCodes(['1-1','2-3','5-1','8-1'],'student_a:1-1:+1; student_a:5-1:-1; teacher:1-1:+1').mechanicalPass,true);
+ // k=3: player has 3 personal codes, 1 nonzero -> pass
+ assert.equal(withCodes(['1-1','2-3','3-2','5-1'],'student_a:1-1:+1; student_a:5-1:-1; teacher:1-1:+1').mechanicalPass,true);
+ // k=4: player has 4 personal codes, 1 nonzero -> fail (>2 zeros)
+ assert.ok(withCodes(['1-1','2-3','3-2','4-1'],'student_a:1-1:+1; student_a:2-3:+1; teacher:1-1:+1').errors.some(e=>e.code==='delta_player_too_many_zeros'));
+ // k=4: player has 4 personal codes, 2 nonzero -> pass
+ assert.equal(withCodes(['1-1','2-3','3-2','4-1'],'student_a:1-1:+1; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1').mechanicalPass,true);
+ // NPC all zero -> fail
+ assert.ok(withCodes(['1-1','2-3','3-2','4-1'],'teacher:1-1:+1; teacher:2-3:-1').errors.some(e=>e.code==='delta_npc_all_zero'));
+ // NPC only 1 nonzero -> fail
+ assert.ok(withCodes(['1-1','2-3','3-2','4-1'],'student_a:1-1:+1; teacher:1-1:+1; teacher:2-3:-1').errors.some(e=>e.code==='delta_npc_too_many_zeros'));
+ // Multiple NPCs cannot be pooled: student_a has 2 nonzero, student_b has 1 nonzero -> fail
+ const twoNpcs=draftV3().replace('| `student_a` | 本班學生 | 在籍當日知情 | 是，四碼合法 |','| `student_a` | 本班學生 | 在籍當日知情 | 是，四碼合法 |\n| student_b | 本班學生 | 在籍當日知情 | 是，四碼合法 |')
+  .replaceAll('- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; teacher:1-1:+1; teacher:2-3:-1','- **合法底層增減**：student_a:1-1:+2; student_a:2-3:+1; student_b:1-1:-1; teacher:1-1:+1; teacher:2-3:-1');
+ assert.ok(validateStoryDraft(twoNpcs,{stage:'full',seeds,topics,windows}).errors.some(e=>e.code==='delta_npc_too_many_zeros'&&e.detail.includes('student_b')));
+ // Illegal player code (relationship code) -> fail
+ assert.ok(withCodes(['1-1','2-3','5-1','8-1'],'student_a:1-1:+1; student_a:5-1:-1; teacher:5-1:+1').errors.some(e=>e.code==='delta_eligibility'));
+});
+
+test('subject placeholders follow the same validation in all three draft stages',()=>{
+ const token='{{teacher.subject}}';
+ const source=draft().replace('學生早自習無法完成任務',token+'課後的情形')
+  .replace('確認學生情況','確認'+token+'學習情況')
+  .replace('學生產生第1種不同的反應。','學生談到'+token+'。');
+ for(const stage of ['summary','choices','full']){
+  assert.equal(audit(source,stage).mechanicalPass,true,stage);
+  const bad=audit(source.replaceAll(token,'{{teacher.topic}}'),stage);
+  assert.ok(bad.errors.some(e=>e.code==='placeholder'&&e.detail.includes('未知教師欄位')));
+ }
+ for(const [token,diagnostic] of [
+  ['{{ghost.name}}','未知人物槽位'],['{{student_a.subject}}','未知人物欄位'],
+  ['{{teacher.subject}','格式錯誤'],['{{{teacher.subject}}}','格式錯誤'],['{{teacher subject}}','格式錯誤']
+ ]){
+  const report=audit(source.replace('學生談到{{teacher.subject}}','學生談到'+token),'full');
+  assert.ok(report.errors.some(e=>e.code==='placeholder'&&e.detail.includes(diagnostic)),token);
+ }
 });
 
 test('optional AVG block is validated without changing choices or result weights',()=>{

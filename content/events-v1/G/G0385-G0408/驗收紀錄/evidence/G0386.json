@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0386",
+  "seedId": "S0549",
+  "codes": [
+    "2-2",
+    "8-3",
+    "9-4",
+    "12-1"
+  ],
+  "batch": "G0385-G0408",
+  "sourcePath": "content/events-v1/G/G0385-G0408/G0386.md",
+  "planningSourcePath": "content/events-v1/G/G0385-G0408/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "8b4d2b41f8fc37afab48c759c894b93021b9a9cf370a50e01a9c7c2dac8aebe9",
+      "checkedAt": "2026-11-28T13:27:35.424Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "今天暫不使用這間室，必要課程依原正常安排進行",
+            "action": "導師已決定今日暫不使用該空間，必要課程依原正常安排進行。",
+            "tradeoff": "少了原想要的空間，也不能讓學生無課可上"
+          },
+          {
+            "id": 2,
+            "text": "請場地管理者在允許時帶看可用區與限制",
+            "action": "導師已請場地管理者在允許時帶看可用區與限制",
+            "tradeoff": "需要人員與時間，也不保證今天能進"
+          },
+          {
+            "id": 3,
+            "text": "取消尚未成立的當日借用意向，不以門開當已預約",
+            "action": "導師已取消尚未成立的當日借用意向，不以門開當已預約",
+            "tradeoff": "原計畫要重排，也須向相關人說清"
+          },
+          {
+            "id": 4,
+            "text": "把可確認的進出規則交給全班，不點名兩人",
+            "action": "導師已把可確認的進出規則交給全班，不點名兩人",
+            "tradeoff": "要核對最新資訊，也不能取代個別房間現場限制"
+          },
+          {
+            "id": 5,
+            "text": "請他只說自己親見的經過，不代朋友認錯或作證",
+            "action": "導師已請他只說自己親見的經過，不代朋友認錯或作證",
+            "tradeoff": "資訊可能不完整，也要另聽其他人"
+          },
+          {
+            "id": 6,
+            "text": "向管理者提出借用前有明確確認人的需求，不先承諾制度已改",
+            "action": "導師已向管理者提出借用前有明確確認人的需求，不先承諾制度已改",
+            "tradeoff": "要等正式回覆，也可能有其他可行方式"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "不想再讓大家看到門開著就猜能不能進，當場先拿白紙暫貼門邊寫「搬運作業中、未確認勿入」，再去找場地管理者補正式標示。",
+          "action": "導師已暫設現場警示標示以防止誤入搬運區域，並向場地管理者反映補齊正式標示，不取消學生合法申請空間的機會。",
+          "tradeoff": "當場止住誤入風險；但得自己先跑一趟找管理員，白紙標示也不能代替正式規範。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 741339242
+        },
+        "selectedIds": [
+          4,
+          2,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 6,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "6e2163447798763926ae65263d805c36a1bcb58fdb2ead7d8a84b9c82c265552"
+      },
+      "consequenceDirections": {
+        "A": "請場地管理者帶看可用區與限制能釐清範圍，但未必今天就能進。",
+        "B": "學生的提議有承接，卻不能拿正在討論就自行進入。",
+        "C": "把可確認規則交給全班能避免下次誤闖，但不點名兩人。",
+        "D": "現場門邊先貼出暫時警示避免其他人誤闖搬運區，你得另跑一趟請管理者補齊正式標示。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:27:35.412Z",
+          "reason": "B4定向修正：移除E未在開場建立的「專科室展示申請」，改為當場暫設警示標示防止誤入並找管理者補正式標示；區分ord1改回原正常安排與ord3取消未成立借用意向，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "今天暫不使用這間室，必要課程依原正常安排進行",
+                "action": "導師已今天暫不使用這間室，必要課程依原正常安排進行",
+                "tradeoff": "少了原想要的空間，也不能讓學生無課可上"
+              },
+              {
+                "id": 2,
+                "text": "請場地管理者在允許時帶看可用區與限制",
+                "action": "導師已請場地管理者在允許時帶看可用區與限制",
+                "tradeoff": "需要人員與時間，也不保證今天能進"
+              },
+              {
+                "id": 3,
+                "text": "取消尚未成立的當日借用意向，不以門開當已預約",
+                "action": "導師已取消尚未成立的當日借用意向，不以門開當已預約",
+                "tradeoff": "原計畫要重排，也須向相關人說清"
+              },
+              {
+                "id": 4,
+                "text": "把可確認的進出規則交給全班，不點名兩人",
+                "action": "導師已把可確認的進出規則交給全班，不點名兩人",
+                "tradeoff": "要核對最新資訊，也不能取代個別房間現場限制"
+              },
+              {
+                "id": 5,
+                "text": "請他只說自己親見的經過，不代朋友認錯或作證",
+                "action": "導師已請他只說自己親見的經過，不代朋友認錯或作證",
+                "tradeoff": "資訊可能不完整，也要另聽其他人"
+              },
+              {
+                "id": 6,
+                "text": "向管理者提出借用前有明確確認人的需求，不先承諾制度已改",
+                "action": "導師已向管理者提出借用前有明確確認人的需求，不先承諾制度已改",
+                "tradeoff": "要等正式回覆，也可能有其他可行方式"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "你不想再為自己的非必要展示找空房，撤掉這次額外展示申請，先不追那個場面",
+              "action": "導師已撤回本人未成立的非必要專科室展示意向，保留正常課務與必要場地確認，不取消學生合法申請空間的機會",
+              "tradeoff": "少一次你想做的呈現，正常教學仍要安排好"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 4254088055
+            },
+            "selectedIds": [
+              1,
+              6,
+              3
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 6,
+              "C": 1,
+              "D": 3
+            },
+            "optionsDigest": "7d628694074fe1a3749e996233419ba7e1ed7fe97a387b27818bdc40987a6e43"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生不必替教師的展示需求到處探門，教師卻要接受成果普通，不再私下請人先進去看看。",
+            "B": "學生的提議有承接，卻不能拿正在討論就自行進入。",
+            "C": "人不再站在搬運區等，後續仍要回覆可用場地。",
+            "D": "不會一直靠未核實的空房安排課程，學生卻可能失望白等。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b3bb231d49efa1f11085853fa8b219ceaf89f7dc362240f27ce18249fd688e32",
+      "checkedAt": "2026-11-30T09:39:58.641Z",
+      "resultCausality": {
+        "R1": "已提出合規帶看申請，未獲立即帶看許可；學生停止自行探查搬運空間。",
+        "R2": "已向管理者提出單一確認窗口需求，但制度未改；學生改採正式資訊查證。",
+        "R3": "已向全班澄清准入原則，另一組實際按公告詢問而未直接進入搬運區。",
+        "R4": "已張貼臨時安全警示並通知管理者；學生停止誤入，正式公告仍待權責確認。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-2": "確知有正式確認途徑後，學生對再次誤闖的焦慮稍緩",
+        "R1:student_a:9-4": "學生明確停止自行沿開門教室探查，安全注意提高",
+        "R1:teacher:9-4": "導師辨識帶看須待搬運結束而非立即通行，安全意識提升",
+        "R2:student_a:8-3": "學生辨識同學轉傳不是正式准入，未查證採信傾向下降",
+        "R2:student_a:2-2": "知道可詢問的既有窗口後，誤闖焦慮稍緩",
+        "R2:teacher:9-4": "導師確認各區權責不同及公告限制，安全判斷更加具體",
+        "R3:student_a:8-3": "學生公開承認原先誤信口耳傳言，採信未查消息下降",
+        "R3:student_a:9-4": "學生與其他組實際不再憑開門闖入，安全意識提高",
+        "R3:teacher:9-4": "導師從班級追問發現未標示與可進入的混淆風險，提高安全注意",
+        "R4:student_a:9-4": "學生實際注意臨時標示並詢問值勤成人，安全意識提高",
+        "R4:student_a:8-3": "學生不再照傳言認為門開著就可進入，輕信下降",
+        "R4:teacher:9-4": "導師親自發現臨時警示仍可能脫落、須配合現場成人管制，安全注意提升"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B17一次完整獨立語意驗收及30R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "e646a218e9d31a2bffa0d64b6fd7b6c0a412fcb20d857a3b004393c27b57ba8f",
+      "checkedAt": "2026-12-04T16:19:37.520Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "00ea321674ed9994d7ac766205844f1ae2f4c7bd771582bd5cb827034be4c961",
+        "beforeSha256": "1f7f804f0c58a642fd20f414cbcc032766ee4b34dd50a9a68ba372a78b8ae6e5",
+        "beforeEvidenceSha256": "d666e09bea2b096da57963c6d90b86316ec5044f9baac233fa6a1fa681890ec9",
+        "afterSha256": "e646a218e9d31a2bffa0d64b6fd7b6c0a412fcb20d857a3b004393c27b57ba8f",
+        "evidenceStateSha256": "8ea6a1fa52ee42621816cba51ca93ac2633f82b1adcb9deb0adb3d1797ad0042"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "e646a218e9d31a2bffa0d64b6fd7b6c0a412fcb20d857a3b004393c27b57ba8f",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0926",
+  "seedId": "S1425",
+  "codes": [
+    "4-3",
+    "5-2",
+    "8-4",
+    "9-4"
+  ],
+  "batch": "G0913-G0936",
+  "sourcePath": "content/events-v1/G/G0913-G0936/G0926.md",
+  "planningSourcePath": "content/events-v1/G/G0913-G0936/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G04",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "dada2abd957cab35fafc6f63b449cc6b40a3067d6ef51353714b01c5fba1b60b",
+      "checkedAt": "2026-11-27T15:22:49.804Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "後續練習交原社團負責者依真實核實結果接，不私下保證照練。",
+            "action": "導師已提出原合法活動權責接續需求，不取得場地可用結論或免封停。",
+            "tradeoff": "他可能覺得你不幫忙"
+          },
+          {
+            "id": 2,
+            "text": "原場地未確認前，提供既有可行的非實地訓練資訊供自願選。",
+            "action": "導師已提供既有合法一般練習資訊，不新增實地活動或取得資源。",
+            "tradeoff": "不像真正打球"
+          },
+          {
+            "id": 3,
+            "text": "邀他在原安全談話處自願說擔心失去哪段練習，不問他代查風險。",
+            "action": "導師已提出有限自願活動顧慮詢問，未取得完整現場資訊或心理結論。",
+            "tradeoff": "可能仍只說沒事"
+          },
+          {
+            "id": 4,
+            "text": "請校方按程序回覆原報修與場地進度，我只轉核實內容。",
+            "action": "導師已提出原正式維修與場地資訊需求，未取得檢查結論或開放核准。",
+            "tradeoff": "可能要等"
+          },
+          {
+            "id": 5,
+            "text": "這次不再請他額外接報修聯絡，原成人直接處理。",
+            "action": "導師已停止本人非必要學生維修中介需求，維持必要成人核實與資訊接續。",
+            "tradeoff": "少了他熟場地的方便"
+          },
+          {
+            "id": 6,
+            "text": "向原權責詢問是否有已核准安全替代場地，不先讓人移去。",
+            "action": "導師已查詢既有合法替代場地資訊，未取得空間或活動核准。",
+            "tradeoff": "可能沒有"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也捨不得他只聽到封場兩字，提出自己在原可調時間陪一次合法室內無球動作練習；先讓社團與校方評估，不拿陪練換他把話說完整。",
+          "action": "導師已提出需原活動權責核可的本人有限自願陪練申請，未獲准、執行或替代必要封停。",
+          "tradeoff": "自己得多留時間，也可能幫不上忙"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1059521356
+        },
+        "selectedIds": [
+          4,
+          5,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 5,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "10d8813dbea1808c368d2a3a817e1c338bcad112d81b43b676f46d35efb82e0f"
+      },
+      "consequenceDirections": {
+        "A": "可有來源，不用模糊語句判完工。",
+        "B": "可減學生壓力，不阻其正常補充事實。",
+        "C": "可聽需求，不以怕取消免實際危害處理。",
+        "D": "教師提出本人有限活動投入，不作安全查核條件或原球場可用保證，參與需自願核可。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d2c7bbcc90a61e2d650d7483e3b0ceac204d0cca23371b5ee87a58b33a4d867f",
+      "checkedAt": "2026-12-02T02:57:59.961Z",
+      "resultCausality": {
+        "R1": "收到並轉達核實停用狀態，社團學生撤下舊時間，未獲開放日。",
+        "R2": "報修聯絡由成人直接接續，學生停止充當中介並提醒同伴。",
+        "R3": "學生自願說明失去的時段並留自用備忘，成人安全流程照常，未安排替代場地。",
+        "R4": "當次陪練在原許可及照看下完成，學生調整動作並主動提出傳達場地限制，原停用照常。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "按專業回覆向學生明說仍停用，強化以核實資訊控管現場。",
+        "R1:student_a:8-4": "改為明確轉告同伴停用資訊，沒再淡化問題。",
+        "R1:student_a:9-4": "主動阻止同伴按舊安排接近確認停用的區域。",
+        "R2:teacher:9-4": "實際收回學生中介並確認成人交接，排除學生重回疑點風險。",
+        "R2:student_a:9-4": "接受自己不必到欄邊指認，主動提醒同伴別照舊去問。",
+        "R2:student_a:8-4": "擦掉自己要繼續去查問的備註，減少代傳維修進展。",
+        "R3:teacher:9-4": "學生以為說了安全疑慮就不再有任何活動，導師把交代清楚停用範圍納入後續談話，以免有疑慮時再被淡化。",
+        "R3:student_a:5-2": "願向導師說自己真正怕失去的時段，並明講哪些資訊希望留在兩人間。",
+        "R3:student_a:4-3": "把想保有的練習空段自己寫下，主動考慮本人能選的替代。",
+        "R4:teacher:9-4": "陪練時按核可條件看顧空間並收回動線，增強以場域條件安排活動。",
+        "R4:student_a:9-4": "自己察覺椅子會擋腳步並改動步幅。",
+        "R4:student_a:8-4": "提出主動向新來的人說明場地限制，願說完整。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "e52ce0b3da21557acb16f54aa91993c3b72dfc67f14b3bbc328e35d687460339",
+      "checkedAt": "2026-12-04T16:19:56.569Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b031f63a6e36f4abf76a2a435d55159fdc10285e6a5a96bb4e1fc78a09701a5d",
+        "beforeSha256": "39e5149e71a25c6775960f76b532b807c6443497e9b36937cf4ff8665ecc4573",
+        "beforeEvidenceSha256": "eed7f041d3aada5e8dcd4af2309711a42fc75342098e8c5af2ddf534b186748e",
+        "afterSha256": "e52ce0b3da21557acb16f54aa91993c3b72dfc67f14b3bbc328e35d687460339",
+        "evidenceStateSha256": "e0d8d39827b6f7cadb55d69f823e535b39c64fcf8a6d183068dcceb06e8c5ecf"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "e52ce0b3da21557acb16f54aa91993c3b72dfc67f14b3bbc328e35d687460339",
+    "seedAssignmentVersion": 1
+  }
+}

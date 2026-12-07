@@ -14,12 +14,14 @@ export function executeSchool(world,op,numericSession){
  if(change.type==='school-initialize'){
   ensure(op.basisFactId===null&&!original&&world.enrollments.length===0&&runtimeOf(world).revision===0,'MIGRATION','School initialization requires an untouched runtime');
   ensure(change.academicYear===(plan.startYear??Number(at.slice(0,4))),'TIME','Initial school year differs from calendar');
- }else if(['school-year','school-cohort'].includes(change.type)){
+ }else if(change.type==='school-cohort'){
+  ensure(false,'ANNUAL','Replacing the original homeroom cohort is not supported');
+ }else if(change.type==='school-year'){
   ensure(op.basisFactId===null,'SCHEMA','Annual school structure uses the calendar boundary');
-  const target=change.academicYear??original?.academicYear;
+  const target=change.academicYear;
   const y=yearData(target),dayBefore=new Date(Date.parse(`${y.summerCamp}T00:00:00Z`)-86400000).toISOString().slice(0,10);
   ensure(at>=dayBefore&&at<=y.autumnStart,'TIME','Annual affiliations change only at the summer opening boundary');
-  if(change.type==='school-year')ensure(target===Number(at.slice(0,4)),'TIME','School year cannot run ahead of time');
+  ensure(target===Number(at.slice(0,4)),'TIME','School year cannot run ahead of time');
  }else{
   ensure(op.basisFactId!==null,'REFERENCE','School changes require an objective causal fact');
   const fact=findFact(world,op.basisFactId);

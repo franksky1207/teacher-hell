@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0045",
+  "seedId": "S0073",
+  "codes": [
+    "2-1",
+    "7-4",
+    "8-1",
+    "10-3"
+  ],
+  "batch": "G0025-G0048",
+  "sourcePath": "content/events-v1/G/G0025-G0048/G0045.md",
+  "planningSourcePath": "content/events-v1/G/G0025-G0048/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d98ea5f44ab73617e265920ebdc00c0f794f04e8f87348a19b40e862c7249983",
+      "checkedAt": "2026-11-27T03:23:32.026Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "改記在學校准用的工具裡，只留必要待辦。",
+            "action": "導師已改用現有授權工具記最少必要待辦。",
+            "tradeoff": "可追蹤但需登入。"
+          },
+          {
+            "id": 2,
+            "text": "仍當面談，但當場講清誰做、何時要好。",
+            "action": "導師已保留當面談，當場在校內確認責任與期限。",
+            "tradeoff": "自然直接但需停下記錄。"
+          },
+          {
+            "id": 3,
+            "text": "每天約一小段交接，急事另外照原方式處理。",
+            "action": "導師已約每日短交接時段，急件另循程序。",
+            "tradeoff": "可預期但不即時。"
+          },
+          {
+            "id": 4,
+            "text": "需要正式回覆的事，交回原本負責的窗口。",
+            "action": "導師已將需正式回覆事項交回權責窗口。",
+            "tradeoff": "責任清楚但流程較慢。"
+          },
+          {
+            "id": 5,
+            "text": "口頭交辦先確認你確實接下，才算交接。",
+            "action": "導師已只接受有明確接手確認的口頭任務。",
+            "tradeoff": "降低漏失但彈性減少。"
+          },
+          {
+            "id": 6,
+            "text": "先一起核對沒做完的事，已經不用做的就刪掉。",
+            "action": "導師已先核對當前未完待辦，關閉已失效提醒。",
+            "tradeoff": "減少堆積但要花一段時間。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "今天準時收包，請他把不急的話留到明天在校內談。",
+          "action": "導師已今天準時收包，請同事把非急話留到明天校內再談。",
+          "tradeoff": "守私人時間但對方可能不快。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 513835931
+        },
+        "selectedIds": [
+          3,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 1,
+          "C": "emotional",
+          "D": 3
+        },
+        "optionsDigest": "9fadc56b7b215db11d3aff5c7d76749dab9a5fa630f6f2a0948a211c2640e692"
+      },
+      "consequenceDirections": {
+        "A": "同事有追蹤出口；導師少臨時代辦。",
+        "B": "同事可確認；不得擴大知情。",
+        "C": "同事需接受等待；急件仍走合法窗口。",
+        "D": "同事可集中；非急事需等待。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:23:32.025Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "0f4ffc72533a7d318deeb92d9d1805cc13f2803d07a8a51794df56315f4837c1",
+      "checkedAt": "2026-12-01T23:03:28.201Z",
+      "resultCausality": {
+        "R1": "需正式答覆事項回權責窗口並可追蹤，同事補本人掌握資料；流程較慢但不再由導師臨時代辦，急件原程序維持。",
+        "R2": "現有授權工具中完成最少必要待辦與時間核對，同事接受登入成本並參與校正；未擴大知情或再生成私用學生資料便條。",
+        "R3": "導師準時離校、非急交接另約明確校內空檔，同事不快但停止當場加話；急件不被延誤、未用私人便條帶學生內容回家。",
+        "R4": "依約進行每日短交接，先核責任與期限、轉回非導師事項，非急剩項進授權位置；等待增加但下班補講減少，急件另循原流程。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:10-3": "雖嫌流程慢仍補本人資料、改走可追蹤窗口，不再以走廊口頭要求代辦。",
+        "R2:staff_a:10-3": "接受登入的額外時間並參與更正期限，願用最少必要授權紀錄代私便條。",
+        "R3:staff_a:2-1": "導師準時收包後同事沉臉反問、硬聲接受改約，未寫成立即理解。",
+        "R4:staff_a:10-3": "按短交接先核責任、把非急剩項記於授權處等待，接受不再追下班路線。",
+        "R1:teacher:7-4": "不再接私用便條回家等著想起來，保護下班後私生活不被臨時代辦干擾，生活穩定度提升。",
+        "R1:staff_a:2-1": "因須自己補填資料且仍嫌正式流程步驟多，對作業繁瑣感到不耐。",
+        "R2:teacher:7-4": "在校內授權工具完成核對，公事包不再多一張私用學生便條，維持下班生活穩定界線。",
+        "R2:staff_a:8-1": "看到漏掉的提醒在授權工具中有了明確位置並參與校正，對正式工具紀錄方式信任提升。",
+        "R3:teacher:7-4": "準時離校且未把便條或整串工作內容帶進家庭聊天裡，維持生活穩定度。",
+        "R3:staff_a:10-3": "雖然不快，仍依約停止當場加話、同意另約校內空檔並發訊提醒明天別忘。",
+        "R4:teacher:7-4": "下班補講減少，合上包不用再摸內袋找提醒便條，下班生活穩定度提升。",
+        "R4:staff_a:8-1": "實際試行短交接與准用工具後，同意把非急剩項留在授權位置待明日再對，對正式機制更信任。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B02封箱後篇幅與敘事複查",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "26d1a6ddba01add4dd6df512fd967015fb724112",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "42a0d645790b63e4224bfb414c94231ee3b88cc7d4af1a95f043f8b257ce5a41",
+            "checkedAt": "2026-11-29T10:56:30.084Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
+          },
+          "resultIds": [
+            "R4"
+          ],
+          "scope": "B02封箱後敘事定向潤飾，原因果與數值成立"
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "59e5e089aca55df0fd4d279550d0c083c9926aac98587e16163b74a29e920925",
+      "checkedAt": "2026-12-04T11:41:01.075Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b3900e9d2a1a674264cb19fd174510dbedc3093c44cebff2cd3332f1e3f4a90c",
+        "beforeSha256": "7a0da87384a64be1598bf5e426fa6a055968bfa983d489bf956ed28c7f8e524e",
+        "beforeEvidenceSha256": "599ac6cfd8587f466a5b32531094a627ae00e7224c0a92b5fd2c39de9cb2e46d",
+        "afterSha256": "59e5e089aca55df0fd4d279550d0c083c9926aac98587e16163b74a29e920925",
+        "evidenceStateSha256": "c89d3f96dd64b32711528039a688b307a4e7eaa2b8c91d5a1f15f7e25fe73dc3"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "59e5e089aca55df0fd4d279550d0c083c9926aac98587e16163b74a29e920925",
+    "seedAssignmentVersion": 1
+  }
+}

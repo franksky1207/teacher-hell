@@ -1,3 +1,4 @@
+import {validatePTeacherState} from '../player/p-state.js';
 import { validatePrehistory } from './prehistory.js';
 import { validateRegistry, historicalSchoolBasis } from './registry.js';
 import { resolveWorldEvaluations, validateSocial } from './evaluations.js';
@@ -22,7 +23,8 @@ function uniqueList(ids) {
 /** O(people + care links + stored relationships); no all-pairs traversal. */
 export function validateWorld(world, { stage = 'initial' } = {}) {
   if (!['initial','runtime'].includes(stage)) throw new RangeError('Unknown validation stage');
-  assertShape(world,['version','player','school','classroom','people','families','careLinks','contacts','relationships','reputations','random',...(Object.hasOwn(world,'social')?['social']:[]),...(Object.hasOwn(world,'registry')?['registry']:[]),...(Object.hasOwn(world,'background')?['background']:[])]);
+  assertShape(world,['version','player','school','classroom','people','families','careLinks','contacts','relationships','reputations','random',...(Object.hasOwn(world,'social')?['social']:[]),...(Object.hasOwn(world,'registry')?['registry']:[]),...(Object.hasOwn(world,'background')?['background']:[]),...(Object.hasOwn(world,'pTeacherState')?['pTeacherState']:[])]);
+  if(Object.hasOwn(world,'pTeacherState'))validatePTeacherState(world.pTeacherState);
   if (world.version!==1) throw new RangeError('Unsupported world version');
   const player=restoreCreation(world.player,{resolveEvaluations: entries => resolveWorldEvaluations(world,entries)});
   if (player.phase!=='confirmed') throw new RangeError('Confirm player before world initialization');

@@ -1,0 +1,77 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P2-002",
+  "category": "P2",
+  "classification": {
+    "groupId": "winter",
+    "topicId": "winter"
+  },
+  "title": "開學前的下午茶",
+  "trigger": {
+    "season": "winter",
+    "segmentDays": [
+      1
+    ],
+    "poolRef": "vacation:2029-02-18:2029-02-18:0",
+    "slots": [
+      "vacation-day"
+    ]
+  },
+  "participants": {
+    "clerk": {
+      "ref": "temporary:p2-002-clerk",
+      "label": "店員",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-01"
+      }
+    }
+  },
+  "pages": [
+    {
+      "text": "午後到咖啡店，你在櫃檯看了半天，點熱拿鐵跟最後一塊布丁。店員把布丁端到靠窗的小桌，放下一支細柄的匙。",
+      "background": "outside-cafe",
+      "light": "day",
+      "dayOffset": 0,
+      "enter": [
+        "clerk"
+      ]
+    },
+    {
+      "text": "這邊比較斜喔，咖啡不要擺太外面。",
+      "background": "outside-cafe",
+      "light": "day",
+      "dayOffset": 0,
+      "speaker": "clerk",
+      "presentation": "dialogue",
+      "pose": {
+        "clerk": "gesture"
+      }
+    },
+    {
+      "text": "店員端著空托盤回櫃檯。你剛把杯子往裡挪，匙就自己滑了半圈，碰到杯碟。原來不是客氣提醒，這張桌子真的有點斜。",
+      "background": "outside-cafe",
+      "light": "day",
+      "dayOffset": 0,
+      "pose": {
+        "clerk": "side"
+      }
+    },
+    {
+      "text": "你把匙擱進盤裡，挖一口布丁。焦糖比想像中苦，配熱拿鐵剛好。坐到窗邊那塊亮斑離開桌角，你才喝完。",
+      "background": "outside-cafe",
+      "light": "day",
+      "dayOffset": 0,
+      "exit": [
+        "clerk"
+      ]
+    },
+    {
+      "text": "下午回到家，你一坐上沙發就把兩腳往茶几下一伸。出門時忘了拉窗簾，客廳比店裡還亮。你瞇著眼睛找遙控器，它就擱在膝蓋旁邊。",
+      "background": "home-living-room",
+      "light": "day",
+      "dayOffset": 0
+    }
+  ]
+}

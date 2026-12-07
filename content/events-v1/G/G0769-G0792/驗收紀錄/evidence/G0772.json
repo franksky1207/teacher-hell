@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0772",
+  "seedId": "S1196",
+  "codes": [
+    "1-1",
+    "2-3",
+    "4-1",
+    "11-2"
+  ],
+  "batch": "G0769-G0792",
+  "sourcePath": "content/events-v1/G/G0769-G0792/G0772.md",
+  "planningSourcePath": "content/events-v1/G/G0769-G0792/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "7d84127fbb765ef200e66e633c46a50d4690cecf8233cc483ccaad596d454248",
+      "checkedAt": "2026-11-27T14:29:11.503Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "退到側邊，這輪只看教練，不追求跳完整首。",
+            "action": "玩家已在教練允許位置退出本輪跟跳，改為有限觀察。",
+            "tradeoff": "今晚的目標延後"
+          },
+          {
+            "id": 2,
+            "text": "請教練允許我只練那個轉向，不參加整首。",
+            "action": "玩家已提出有限分段練習請求，未獲准或完成練習。",
+            "tradeoff": "要切開練習，也可能不被允許"
+          },
+          {
+            "id": 3,
+            "text": "照教練安排，移到沒人靠我認動作的位置繼續跳。",
+            "action": "玩家已在教練同意的非示範位置參與原有限課程，不保證完成。",
+            "tradeoff": "放掉前排位置"
+          },
+          {
+            "id": 4,
+            "text": "今天身體到這裡，向教練告退。",
+            "action": "玩家已結束本人當日自願舞課參與，依場地規則離開。",
+            "tradeoff": "白期待了一整天"
+          },
+          {
+            "id": 5,
+            "text": "在休息處只記下錯拍，這輪不跳也不錄別人。",
+            "action": "玩家已在允許休息處記錄本人錯拍並停止本輪動作。",
+            "tradeoff": "少了身體練習"
+          },
+          {
+            "id": 6,
+            "text": "問後排願不願下課後口頭告訴我跟反在哪裡。",
+            "action": "玩家已提出可拒絕的短回饋邀請，未取得答應或延長場地使用。",
+            "tradeoff": "會用一點休息時間，也可能被拒"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我偏不甘心用退場結束，問教練能不能讓我面向大家只喊拍、不跳，這次把左右交還給教練。",
+          "action": "玩家已提出在教練掌課下的有限喊拍協助，未獲准或實際領拍。",
+          "tradeoff": "整首仍沒跳完，還可能喊錯挨笑"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1750312949
+        },
+        "selectedIds": [
+          3,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 1,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "2207947383e8fd92ff14b078027c214affae4d8cc37c1175e1dc82c16bd5f508"
+      },
+      "consequenceDirections": {
+        "A": "可以追整首，不再自任示範，疲勞仍須隨時停。",
+        "B": "可以降低誤帶，觀察不代表已學會。",
+        "C": "可讓疲憊停下，不將退課說成別人害自己。",
+        "D": "玩家換成需核可的有限節拍協助，不因想贏過自己取得指導權。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／跨批已定位措辭與主詞定向語意複核，非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "8a29d10f0caee2487d6bbcd24bacf35df030baae5f4f927acce35f8d41cdc33e",
+      "checkedAt": "2026-12-02T00:01:52.342Z",
+      "resultCausality": {
+        "R1": "教師在教練核准的非示範位置完成有限跟跳，未完成整首或領隊。 失去示範位置後教師收回帶人習慣、停步重新接拍的過程，維持有限跟跳與疲勞代價。",
+        "R2": "教師退出本輪跟跳並完成有限觀察，未加練或指揮其他成人。",
+        "R3": "教師提前結束私人舞課，未疲勞續跳，教練接續正常授課。 向教練告退、站穩讓位與看見課程續行的過程，讓停止強撐不只留在回家後的摘要。",
+        "R4": "教師提出有限喊拍邀請但未獲允許，遵照教練要求休息，沒有帶隊。 教師提案遭拒後仍想補救、聽見教練顧及單一拍子才收手的情緒轉折，不變成獲准領拍。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G054",
+          "values": [
+            2,
+            -2,
+            -1,
+            -1
+          ],
+          "key": "2,-2,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-1": "教師實際遵守教練安排而不再誤導後排，責任感增加。",
+        "R1:teacher:2-3": "教師又完成短段練習，疲勞加重。",
+        "R1:teacher:11-2": "教師繼續投入自己的下班時間，個人時間餘裕減少。",
+        "R2:teacher:2-3": "教師停止體力跟跳，疲勞下降。",
+        "R2:teacher:4-1": "教師原本希望整首跳完的個人目標未實現。",
+        "R2:teacher:11-2": "教師不再額外占用晚間時間練習，時間餘裕增加。",
+        "R3:teacher:1-1": "教師親自負責停止危險的疲勞跟跳，責任感提高。",
+        "R3:teacher:4-1": "教師本次未達到整首舞蹈的挑戰目標。",
+        "R3:teacher:11-2": "教師提早結束私人活動，保有剩餘晚間時間。",
+        "R4:teacher:1-1": "教師尊重教練掌控課程與安全的權責，責任感提升。",
+        "R4:teacher:4-1": "教師無法用喊拍挽回原本的完跳目標，成就動機下降。",
+        "R4:teacher:11-2": "教師不再加練，保有當晚剩餘自主時間。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字第四段續作：實讀目標R與修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "cda2a09bce403dec631b97495af838d906b4c5bf965acde0b5cc5efd77564b4e",
+      "checkedAt": "2026-12-04T16:19:51.576Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "890fde911afb0f2e45c933799ac57f119b86bf04df1ff65dd1f1cd461a2a5343",
+        "beforeSha256": "d37e154c2153d0d2aa892a0aa81af482db584e7334a9251164f4662bf393953c",
+        "beforeEvidenceSha256": "5b7eb58c6f6b8b0dc37158799d319b15e168bdca92fee802abe2c25e6b51f720",
+        "afterSha256": "cda2a09bce403dec631b97495af838d906b4c5bf965acde0b5cc5efd77564b4e",
+        "evidenceStateSha256": "2d07e54a840b4f39ed91764794d5d4d6d7f96a974ce91b9af7c98f7df9a29bee"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "cda2a09bce403dec631b97495af838d906b4c5bf965acde0b5cc5efd77564b4e",
+    "seedAssignmentVersion": 1
+  }
+}

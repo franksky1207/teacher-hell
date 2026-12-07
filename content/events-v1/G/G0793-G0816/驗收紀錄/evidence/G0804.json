@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0804",
+  "seedId": "S1238",
+  "codes": [
+    "1-1",
+    "2-2",
+    "3-1",
+    "4-4"
+  ],
+  "batch": "G0793-G0816",
+  "sourcePath": "content/events-v1/G/G0793-G0816/G0804.md",
+  "planningSourcePath": "content/events-v1/G/G0793-G0816/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "091980bd860cfcce8f0134db225d758aaa2efd8e9496ddda7fc46f8264bde62e",
+      "checkedAt": "2026-11-27T14:16:49.429Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "今晚到這裡，說明身體不舒服，按安全方式回去。",
+            "action": "玩家已婉拒本人非必要續攤並安排安全離開，不承諾硬撐或自行危險駕駛。",
+            "tradeoff": "怕朋友下次不找"
+          },
+          {
+            "id": 2,
+            "text": "若身體允許，只留原安全短段坐著，不再主持。",
+            "action": "玩家已提出限身體可承受的短留安排，退出本人非必要控場角色。",
+            "tradeoff": "可能有冷場"
+          },
+          {
+            "id": 3,
+            "text": "只跟一位自願留下的老友說最近實在沒別的話題。",
+            "action": "玩家已提出可拒絕的有限私人談話邀請，不要求他人保密不當資訊或陪續攤。",
+            "tradeoff": "顯得沒有想像中有趣"
+          },
+          {
+            "id": 4,
+            "text": "拒絕續攤，但約一個尚待雙方同意的改日簡單見面。",
+            "action": "玩家已婉拒當晚非必要續攤並提出日後有限自願邀約，未取得同意或預訂。",
+            "tradeoff": "今天沒接上，未來也未必約成"
+          },
+          {
+            "id": 5,
+            "text": "在原仍可行的餐廳停留內，自己點安全適量食物補吃，不再夾菜。",
+            "action": "玩家已按身體狀況及店規提出本人適量餐點需求，未宣稱取得餐點或症狀改善。",
+            "tradeoff": "多花時間與餐費"
+          },
+          {
+            "id": 6,
+            "text": "今晚不安排新聚會，只把原聯絡資訊留好，先結束。",
+            "action": "玩家已結束本人當晚非必要社交安排，維持既有合法私人聯繫。",
+            "tradeoff": "可能像退回邊緣"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我餓到不想再演熱絡，直接說「我整晚忙著讓你們吃，自己沒吃到」，請願意的人在這裡陪我安靜補幾口，不續攤。",
+          "action": "玩家已婉拒續攤並提出原店允許、身體可承受的有限安靜陪餐邀請，未取得答應或保證進食完成。",
+          "tradeoff": "可能被聽成抱怨，還得自己付該付的餐費"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 266772868
+        },
+        "selectedIds": [
+          5,
+          6,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 6,
+          "D": 5
+        },
+        "optionsDigest": "9167a5c0b996081739d947d5a2e4fdcfa2b0bfe4cdb550c68d1a387a24c47928"
+      },
+      "consequenceDirections": {
+        "A": "玩家坦白不滿並要求不同互動方式，可被拒，身體需要仍先處理，不把服務換陪伴當義務。",
+        "B": "可有真實交流，邀請不等於對方願聽。",
+        "C": "可保普通聯繫，不強求立刻證明人緣。",
+        "D": "可回身體需要，不拿吃完保證胃痛已解。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "66f32de107c72ca8d2684f62ac6f389360a1cbbc51f64cc60c077862bc5080b2",
+      "checkedAt": "2026-12-02T02:30:57.498Z",
+      "resultCausality": {
+        "R1": "玩家婉拒續攤並與一位自願同學作有限交流，無保證餐點或症狀改善。",
+        "R2": "一位老友自願進行短談，無新增續攤；玩家減少整桌控場，冷場焦慮略減但尚未消失。",
+        "R3": "玩家結束非必要晚間社交，不新增續攤邀約；私人焦慮略減但尚在，不再主持全場。",
+        "R4": "玩家依店規補點適量餐點並完成進食，停止替全場夾菜控場；對冷場的焦慮略減，不宣稱治癒胃痛。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "玩家說出怕自己無趣的焦慮並得到非評價式回應，當下焦慮稍減。",
+        "R1:teacher:4-4": "玩家不再要求自己照顧整桌以獲舊友肯定，認同依賴減少。",
+        "R2:teacher:4-4": "玩家接受不需全場注意也能與老友相處，認同依賴下降。",
+        "R3:teacher:4-4": "玩家不再為了老友肯定而留下續攤。",
+        "R4:teacher:4-4": "玩家不再以照顧整桌換取舊友肯定。",
+        "R2:teacher:2-2": "老友不要求教師立刻變幽默，教師不再急以熱鬧遮掩，冷場時繃緊的肩膀鬆些，焦慮略減；短談不等於溝通能力下降。",
+        "R3:teacher:2-2": "教師告辭後沒有回頭確認他人評價，原先非確認不可的緊張慢慢降低，焦慮略減但未消失；非減少說話便失去溝通能力。",
+        "R4:teacher:2-2": "教師吃飯並聽老友自行接話，原先怕冷場的緊張鬆些，焦慮下降；停止不必要控場不等於責任感降低。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a578b321403a6ef09d8b75fdb47e47f9fcafdd59d828b4ab9a7f9dedbe791410",
+      "checkedAt": "2026-12-04T16:19:52.480Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d8076f7c231ce70e44f02337cf4f7d595d8797c5caa185d9cfa35a9309778dae",
+        "beforeSha256": "7a98455cabd8dad5b463d68de74fb59f46684f7a9b621b4b044da980c4174c9a",
+        "beforeEvidenceSha256": "656fbd06ca256da0bcf983d6eb57788983c7e5bdd1ba8d62f98fb9f440ebfaaf",
+        "afterSha256": "a578b321403a6ef09d8b75fdb47e47f9fcafdd59d828b4ab9a7f9dedbe791410",
+        "evidenceStateSha256": "313d208f3c46fda32b37d7fcaa8d5c40097e01e970d0a3478a8d29c970d85489"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a578b321403a6ef09d8b75fdb47e47f9fcafdd59d828b4ab9a7f9dedbe791410",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0753",
+  "seedId": "S1167",
+  "codes": [
+    "2-2",
+    "3-1",
+    "7-1",
+    "9-2"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0753.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "704613ba90664b26bdb90520890593925e7120d9e25baf6ebdb70c98ba932f61",
+      "checkedAt": "2026-11-27T13:59:04.232Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提示他自願只讀已核對的主旨句，時間到停。",
+            "action": "導師已提出限原核可時間的單句提示，不強迫學生續說。",
+            "tradeoff": "其餘內容不在聲音裡"
+          },
+          {
+            "id": 2,
+            "text": "我接回原剩餘播音，他不用補演。",
+            "action": "導師已在本人原權限內接回有限播音，不搶設備或羞辱學生。",
+            "tradeoff": "學生沒能自己收尾"
+          },
+          {
+            "id": 3,
+            "text": "這段到時結束，不再加演，照原文字頁接資訊。",
+            "action": "導師已按原時限結束本段播音，明示正式文字資訊來源。",
+            "tradeoff": "少了漂亮口頭結尾"
+          },
+          {
+            "id": 4,
+            "text": "問他是否想在正常課內另作一次不廣播的短試。",
+            "action": "導師已發出有限自願課內短試邀請，未約成或新增全校播音。",
+            "tradeoff": "需要等，也可拒絕"
+          },
+          {
+            "id": 5,
+            "text": "只提醒正式文字在哪，不再追完整稿。",
+            "action": "導師已依原權限提供既有正式資訊位置，不省略必要消息渠道。",
+            "tradeoff": "聽眾還要另讀"
+          },
+          {
+            "id": 6,
+            "text": "讓他原稿私留一個想改的地方，不交回也不再上台。",
+            "action": "導師已提供有限私人自願改稿方式，不收件或重播。",
+            "tradeoff": "看不到立即改善"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想他最後只剩被接走麥克風，乾脆在剩下時間問一句：「那今天最想提醒哪件事？」我也陪他冒一次空白的風險。",
+          "action": "導師已在原核可剩餘時段提出單一自願播音提問，未取得回應或宣稱主旨已播出。",
+          "tradeoff": "可能九秒都沒等到答案，老師也顯得救場失敗"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1508973699
+        },
+        "selectedIds": [
+          2,
+          5,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 5,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "01076bd9496ba6b482e2da57de5c1f149b6aa93527779628c39d62dfc1746808"
+      },
+      "consequenceDirections": {
+        "A": "能按時完成，不能把接手當他沒有能力。",
+        "B": "能找到正確資訊，不把指路當已傳全文。",
+        "C": "可以留真實未完，不擅加廣播時段。",
+        "D": "教師採雙人問答，不以回答為學生離場或支持條件，完整訊息仍依原渠道。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "54b656bb3ff68627998272c75e505920d0f12547093e3c0c1f2c2aaa1e47ad42",
+      "checkedAt": "2026-12-04T23:42:22.483Z",
+      "resultCausality": {
+        "R1": "教師完成有限播音交接，學生未補演，正式公告仍由原管道提供。",
+        "R2": "正式消息來源已廣播提示；學生收拾設備並協助指出公告位置。 學生由翻卡追字轉為親自指明正式資訊位置的銜接，教師不加播或要求背全稿。",
+        "R3": "播音按時結束，正式資訊由文字頁提供；學生自行規劃下次提示方式。 學生確認未唸兩行仍在正式渠道、以遮卡方式自行想下次重點，讓焦慮下降有過程但未新增播音。",
+        "R4": "學生自願用剩餘時間補一句提醒，未超時；正式公告仍由文字頁提供。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-1": "教師實際以簡短說明接續播音並指向正式資訊，表達運用提高。",
+        "R1:student_a:2-2": "學生失去自行收尾機會後，明確擔心下次仍講不完，焦慮略增，非將單純失落混作焦慮。",
+        "R1:student_a:9-2": "學生依安排交還麥克風並結束本次工作，配合增加。",
+        "R2:teacher:3-1": "教師以明確而有限的口頭指引銜接文字資訊，表達能力運用增加。",
+        "R2:student_a:2-2": "學生知道不需硬背完公告後，上台緊張略減。",
+        "R2:student_a:9-2": "學生主動照既定工作將下一位引至資訊來源，配合度提高。",
+        "R3:teacher:2-2": "教師在按時結束並完成必要資訊交接後，當次緊張減少。",
+        "R3:student_a:2-2": "學生理解無需硬背完整公告，緊張下降。",
+        "R3:student_a:9-2": "學生依原工作將器材歸位並配合既定收尾。",
+        "R4:student_a:2-2": "學生完成自選收尾後，上台緊張減少。",
+        "R4:student_a:3-1": "學生首次用自己選的話清楚說明正式公告的必要性，表達提高。",
+        "R4:teacher:2-2": "教師原先擔心九秒空白，實際聽到學生完成提醒後放下心，當次緊張淨減；不將過程短暫壓力當成最後仍加劇。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "eb9aca267a3289ca66ea3443c83a2c19919775dc",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "6aff1842604197399028742a4d7c9b64f38816f0ca60433ccb45c9e0e3cd5358",
+            "checkedAt": "2026-12-01T23:57:43.447Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／≤120字第三段續作：實讀目標R、必要開場固定選項、同篇差異及原Stage2證據；修後核對本人合法增減、非零理由與四直接狀態，保留原核准歷史與單篇例外。"
+          },
+          "scope": "第二輪＜140字精簡續作；只改目標R正文，原後果／數值／理由／58庫及例外不變。",
+          "resultIds": [
+            "R1"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "54b656bb3ff68627998272c75e505920d0f12547093e3c0c1f2c2aaa1e47ad42",
+      "checkedAt": "2026-12-04T23:42:22.485Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d6c5323048b0c124219ae1d24eb3494601ec805ffbeb45e20e74d954cdd8305a",
+        "beforeSha256": "dc687ec63172b80fea3bd6f3415579d70d8e52e76cc696c6e5b7c6cffb5de7c8",
+        "beforeEvidenceSha256": "2aff3084dfc9e56f2e302c2e38609ac869cc3a64ccd4d523bf741a15efb877d4",
+        "afterSha256": "379d2c9c307eb57d0b53fd5cd38e97e161a16a0b8acbabe3528f48a3ee30c8ca",
+        "evidenceStateSha256": "03e62b1f3b7c8fab6c383b74bfda4b04c4ec0a1cff4ac18b3043b45f5b5c91dd"
+      },
+      "lastDialoguePolish": {
+        "plan": "3ab7544417f68150960b659caa2a196f30d1629147be9c368ee19dac8733589b",
+        "beforeSource": "379d2c9c307eb57d0b53fd5cd38e97e161a16a0b8acbabe3528f48a3ee30c8ca",
+        "beforeEvidence": "7dd36b342cf02b763b86f8626b36bb2b99c36d1646c4598f29b0c555a7686215",
+        "routes": [
+          {
+            "r": "R1",
+            "mode": "revoice",
+            "why": "保留針對握法清楚的回應與返回原安排休息。"
+          },
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "區分廣播時限與完整公告，保留同一個已說出的提醒。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "54b656bb3ff68627998272c75e505920d0f12547093e3c0c1f2c2aaa1e47ad42",
+    "seedAssignmentVersion": 1
+  }
+}

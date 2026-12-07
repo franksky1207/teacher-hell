@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0075",
+  "seedId": "S0123",
+  "codes": [
+    "1-1",
+    "2-3",
+    "10-2",
+    "12-4"
+  ],
+  "batch": "G0073-G0096",
+  "sourcePath": "content/events-v1/G/G0073-G0096/G0075.md",
+  "planningSourcePath": "content/events-v1/G/G0073-G0096/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "4c3462889a4ad6450910fee109c10fc685b813591c2dcbd4fa0a8d55988c133f",
+      "checkedAt": "2026-11-27T03:29:59.109Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向原本聽見的學生說明錯在哪裡、道歉，不要求接受。",
+            "action": "導師已向原聽見的學生說明錯誤並道歉，不要求接受。",
+            "tradeoff": "公開修復但自己難堪。"
+          },
+          {
+            "id": 2,
+            "text": "幫本科老師整理這節沒講清楚的內容，安排在課內補。",
+            "action": "導師已協助本科整理本節未清楚內容供合法補教。",
+            "tradeoff": "回應學習但增加整理。"
+          },
+          {
+            "id": 3,
+            "text": "向課務窗口說明代課太滿，請他評估支援。",
+            "action": "導師已向課務窗口反映代課負荷，請評估支援。",
+            "tradeoff": "處理結構但不即刻解決。"
+          },
+          {
+            "id": 4,
+            "text": "和同事核對這節實際發生什麼，不把累到停頓直接當失職。",
+            "action": "導師已與同事核對當節事實，避免疲倦被寫成失職。",
+            "tradeoff": "資訊準確但需時間。"
+          },
+          {
+            "id": 5,
+            "text": "找能配合的老師，一起補一段課內說明。",
+            "action": "導師已協調可用成人共同補一段課內說明。",
+            "tradeoff": "分攤工作但要授權。"
+          },
+          {
+            "id": 6,
+            "text": "和同事說定你會在哪個時間向學生說明。",
+            "action": "導師已與同事約定你向學生說明的明確時間。",
+            "tradeoff": "可追蹤但同事仍須等。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "讓他先說完對你的不滿，不再急著講自己也很忙。",
+          "action": "導師已讓他把對你的不滿說完，這次不急著搬出自己的忙。",
+          "tradeoff": "承受難受但談話較長。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3895679615
+        },
+        "selectedIds": [
+          1,
+          5,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 5,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "05b09ed4f5d9dac88e5b90dae19614901afc741673aab1d5a96705a518161fe5"
+      },
+      "consequenceDirections": {
+        "A": "雙方可修正說法；不替代道歉。",
+        "B": "學生可補足；原進度可能延後。",
+        "C": "同事可能願再合作；實際修復仍須做。",
+        "D": "學生可表達影響；同事可能仍追問。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:29:59.108Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c5c8c8bcc078e640f32d955fc47bbda45ac6794fb5160a04d28b96fca09dfd87",
+      "checkedAt": "2026-12-02T00:19:47.663Z",
+      "resultCausality": {
+        "R1": "當節事實與不當指控分別釐清；尚未完成課務減量及學生補教。",
+        "R2": "完成授權內的共同補充教學，代課負荷與先前責備仍須另處理。",
+        "R3": "任課教師完整表達不滿與疲勞，是否向課務反映仍由本人決定。",
+        "R4": "導師向原聽見的學生明確道歉、不要求接受；學生仍提出對未來判斷的疑慮。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G002",
+          "values": [
+            -2,
+            -2,
+            1,
+            1
+          ],
+          "key": "-2,-2,1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:12-4": "同事對導師的問責獲具體回應，當次追究需要稍減。",
+        "R2:teacher_a:10-2": "雖感謝共同補課協助，在趕往下一節代課前仍追問導師是否已與該學生談完。",
+        "R3:teacher_a:10-2": "吐露連日代課疲憊後，臨走前仍回頭叮囑「那個學生的事，談完再跟我說」，持續追蹤處理進度。",
+        "R4:teacher_a:1-1": "聽完導師向學生道歉的經過後，隨即翻到上次沒講完的那一頁準備補課，維持教學責任感。",
+        "R4:teacher_a:10-2": "翻出未講完的頁面等導師回覆後續補課安排，持續督促收尾進度。",
+        "R1:teacher:1-1": "導師與任課教師核對經過，記下自己未經證據責備學生的責任部分。",
+        "R1:teacher_a:1-1": "任課教師翻開課本對照停頓段落，釐清事實並確認能向學生說明的內容。",
+        "R2:teacher:1-1": "導師協調有授權且能配合的教師整理停住段落，完成授權內補充教學。",
+        "R2:teacher_a:2-3": "任課教師雖獲協助補課，仍須接下一節代課，揉額頭趕出教室，疲勞上升。",
+        "R3:teacher:1-1": "導師把手機倒扣專心聽完同事陳述，並另記下須追蹤處理學生的事項。",
+        "R3:teacher_a:12-4": "任課教師指出先前責備帶過的不適，並要求導師談完學生後回報，問責要求上升。",
+        "R4:teacher:1-1": "導師向原聽見責備的學生明確承認無根據指責之錯誤，並記下學生的疑慮。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "003d89e97855a2816995d9d5e7e9517bf1149ac1b5eae23f6807500ff8f0ee64",
+            "checkedAt": "2026-11-29T11:01:52.384Z",
+            "semanticReviewed": true,
+            "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R4"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9db9f8fd5112c4a33d8401e6d07c9689a78863641d34f188ce1be138e88eb602",
+      "checkedAt": "2026-12-04T23:05:12.613Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "16239e56b3aa1bd6c63644b7e3f5b7f6e9970677b3a79157b9f2fbaab4e61fc6",
+        "beforeSha256": "d155c5abfabac85d4212571f64b3383b550fdf80f415b79142f1789f8ef223bd",
+        "beforeEvidenceSha256": "327d588caf5a5f2674b97c46dd1a0e5b198dff8663fb218bc85c9f8a1de30b2b",
+        "afterSha256": "9db9f8fd5112c4a33d8401e6d07c9689a78863641d34f188ce1be138e88eb602",
+        "evidenceStateSha256": "2d59ed03cd9efd32883575deb7a77054b373ae88afef2dcde7995c5120cd6960"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9db9f8fd5112c4a33d8401e6d07c9689a78863641d34f188ce1be138e88eb602",
+    "seedAssignmentVersion": 1
+  }
+}

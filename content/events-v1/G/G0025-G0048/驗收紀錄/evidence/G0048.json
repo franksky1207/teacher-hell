@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0048",
+  "seedId": "S0077",
+  "codes": [
+    "6-2",
+    "7-4",
+    "9-4",
+    "11-1"
+  ],
+  "batch": "G0025-G0048",
+  "sourcePath": "content/events-v1/G/G0025-G0048/G0048.md",
+  "planningSourcePath": "content/events-v1/G/G0025-G0048/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "9e6664e5dde48bfcb42aae5c2ef69659d1ddbf06d22cfdedb3b99d558b61b9c4",
+      "checkedAt": "2026-11-27T03:23:32.032Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "本班先回教室等，不急的材料晚點交。",
+            "action": "導師已讓本班先回教室等候，延後非急材料交接。",
+            "tradeoff": "動線清楚但任務較晚。"
+          },
+          {
+            "id": 2,
+            "text": "照值勤老師指引，分小組走安全路線。",
+            "action": "導師已依值勤指引分小組走安全路線。",
+            "tradeoff": "維持移動但需帶隊。"
+          },
+          {
+            "id": 3,
+            "text": "請負責窗口另找能用的遮雨等候處。",
+            "action": "導師已請權責窗口協調另一個合法遮雨等候點。",
+            "tradeoff": "空間較足但未必可用。"
+          },
+          {
+            "id": 4,
+            "text": "讓需要慢走的人先過，其餘在班內等。",
+            "action": "導師已安排有需要者優先慢行，其餘先在班內等。",
+            "tradeoff": "照顧差異但時間不齊。"
+          },
+          {
+            "id": 5,
+            "text": "不急的材料交回你手上，學生先到該去的地方。",
+            "action": "導師已由你接回非急材料，讓學生先完成課間移動。",
+            "tradeoff": "減輕負荷但導師加做。"
+          },
+          {
+            "id": 6,
+            "text": "在班內說好轉角不能擠，雨小一點再走。",
+            "action": "導師已在班內說明轉角保持淨空，雨勢轉弱再放行。",
+            "tradeoff": "避免再擠但可用課間縮短。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "把想搶乾處的腳步收回，站在安全地方陪最後一批等。",
+          "action": "導師已把自己也想搶乾地的腳收回來，站在安全處陪最後一批等。",
+          "tradeoff": "示範等待但自己被雨濺濕。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3551339999
+        },
+        "selectedIds": [
+          3,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 6,
+          "D": 4
+        },
+        "optionsDigest": "148d6ca624b244d136dd6575dc7dc70e4723119d25aff7281bcfcca2d45c8c7e"
+      },
+      "consequenceDirections": {
+        "A": "學生可分流；不能自行占用。",
+        "B": "學生可能願跟隨；不能以陪等取代分流。",
+        "C": "學生可能抱怨；須配合值勤規定。",
+        "D": "學生可能接受等待；不可公開貼弱勢標籤。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:23:32.031Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3884a1fdbdd5993348d97a34343ec78f5c106dd2a634cc8bdcc63131c12d785a",
+      "checkedAt": "2026-11-29T10:56:30.097Z",
+      "resultCausality": {
+        "R1": "已請權責窗口協調，但新等候點尚未確定，學生維持安全等待並通知材料延遲；不自行占用或以申請冒充已分流。",
+        "R2": "導師安全陪等並配合值勤分批通行，學生未再從眾搶乾處、材料完成交付核對；導師被濺濕，陪等不取代實際分流。",
+        "R3": "班內等待避免轉角再擠，雨弱後依指引放行並回報延遲；可用課間縮短、班務未全完成而需交代，未犧牲上課或逼跑。",
+        "R4": "有需要者優先安全慢行，其餘班內等候，學生接受差異順序並阻止同儕提前走；不公開個人標籤，材料交付時間不齊。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-1": "新點未確認仍需等候，另負擔材料延遲回報與外頁晾放。",
+        "R2:student_a:6-2": "跟隨教師在安全處等、依值勤分批而不再跟人擠乾角落。",
+        "R4:student_a:6-2": "即使同儕催走仍指明尚未輪到，依序放行而不跟前面擠。",
+        "R3:student_a:9-4": "忍住趕時間的焦躁配合班內等待，待雨弱依安全指引通行而不搶擠潮濕轉角，安全意識略增。",
+        "R3:student_a:11-1": "因等雨耗去半個課間，原本待送班務未全完成而需另行交代補辦，任務負荷略增。",
+        "R1:teacher:9-4": "要求學生按值勤指引在安全處等待，不催他搶跑或自行占用乾角落，維護動線安全。",
+        "R1:teacher:11-1": "須請權責窗口協調新等候點、通知接收端材料延遲並持續跟進未回覆訊息，增加協調負荷。",
+        "R1:student_a:9-4": "按值勤指引在安全處等候、仍沒往乾角落擠並妥善護住材料，維持安全意識。",
+        "R2:teacher:9-4": "在安全處陪等最後一批並配合值勤指引分批通行，提醒站穩再笑，確保行走安全。",
+        "R2:teacher:11-1": "陪等最後一批致褲管與鞋進水，且須協助在乾處重新排好紙張，額外付出照看與善後負荷。",
+        "R2:student_a:9-4": "配合值勤分批通行不搶乾處，並記取經驗表示下次要多帶一層套子，提升安全防護意識。",
+        "R3:teacher:9-4": "安排班內等待避免轉角擁擠，待雨弱後依值勤允許路線放行，維護校園動線安全。",
+        "R3:teacher:11-1": "須向接收端說明延遲、承接學生抱怨並處理未完成班務的交代，增加協調與善後負荷。",
+        "R4:teacher:9-4": "執行需要慢走者優先通行的安全分流順序，並核清下一段可走後才放行，確保轉角淨空。",
+        "R4:teacher:11-1": "須現場管制放行順序、面對學生質疑並核清路線後分批放行，增加現場調度負荷。",
+        "R4:student_a:9-4": "依安全順序在班內等候並在旁人催促時阻止提前走，確認轉角淨空，校園安全意識提升。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0d352ad244267e0c8204358ab675efb6b03d47c59593b41c71d37b3fac9f205f",
+      "checkedAt": "2026-12-04T11:41:01.337Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "570d7b1809479e355591898ed5f5854d9764d218f319c17d1f86292ef005543c",
+        "beforeSha256": "3c92933891583de1e5b7e18942b10203852b31503317bd38c1fc1ddb44ba445f",
+        "beforeEvidenceSha256": "3d1416c6ca891e1943e1005eabb8b2c99205b1cc490a164f3071e99c2c53b70d",
+        "afterSha256": "0d352ad244267e0c8204358ab675efb6b03d47c59593b41c71d37b3fac9f205f",
+        "evidenceStateSha256": "fd8c1cfd46b20b2052d335fb17be3b8abdb7b83df028477730e7e4606075b2e9"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0d352ad244267e0c8204358ab675efb6b03d47c59593b41c71d37b3fac9f205f",
+    "seedAssignmentVersion": 1
+  }
+}

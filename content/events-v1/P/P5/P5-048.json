@@ -1,0 +1,108 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-048",
+  "classification": {
+    "groupId": "english-song",
+    "topicId": "2027:autumn:english-song:2"
+  },
+  "title": "比賽結束，嘴巴還停不下來",
+  "trigger": {
+    "poolRef": "2027:autumn:english-song:2",
+    "slots": [
+      "p6",
+      "p7"
+    ],
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-010",
+      "label": "拿水壺的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-010",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-039",
+      "label": "隔壁跟著哼的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-039",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 2,
+    "熱忱": 1,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "班上唱完英文歌，大家回到禮堂座位。我旁邊的同學拿起水壺，才吞下一口水，嘴裡又溜出剛才那段旋律。\n\n",
+      "light": "day",
+      "background": "school-auditorium-competition",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "隔壁那位本來沒出聲，不知怎麼也跟著哼了下去，哼完才笑：",
+      "light": "day",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「欸，我以為只有我腦袋還停在這首。你下次能不能不要從同一段開始？我會忍不住接。」\n\n",
+      "light": "day",
+      "speaker": "b",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "拿水壺的同學把蓋子轉緊：",
+      "light": "day"
+    },
+    {
+      "text": "「我有試著停啊。等一下回家吃飯，嚼一口搞不好還會算一拍。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "「吃飯還好，睡覺也繼續唱怎麼辦？」",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "隔壁那位自己說完，又用手指在膝上點了兩下。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "我笑著叫他們回家換首歌聽。拿水壺的同學想了一下：",
+      "light": "day"
+    },
+    {
+      "text": "「那如果兩首都卡住，晚上是不是要輪班？」",
+      "light": "day",
+      "speaker": "a",
+      "expression": {
+        "a": "happy"
+      }
+    }
+  ]
+}

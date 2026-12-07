@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0869",
+  "seedId": "S1329",
+  "codes": [
+    "1-3",
+    "2-1",
+    "6-2",
+    "11-4"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0869.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "52acf837dcb4e028cc118847a6ad42784b5c751c2adab8c882b7952e187238ba",
+      "checkedAt": "2026-11-27T15:03:31.115Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先只選和原課需要相符的一頁，不整本加派。",
+            "action": "導師已在授課協作權限提出有限單頁選用方案，未擅改本科或取得新用途權。",
+            "tradeoff": "同事可能覺得心力被切小"
+          },
+          {
+            "id": 2,
+            "text": "請原任課者在自己的合法課內決定怎麼用，我不代派。",
+            "action": "導師已將新增講義使用決策交原任課職權，不承諾派發。",
+            "tradeoff": "班級看不到統一安排"
+          },
+          {
+            "id": 3,
+            "text": "本人只私下借閱作理解參考，不交學生新份。",
+            "action": "導師已提出有限私人借閱邀請，未取得講義或複製授權。",
+            "tradeoff": "不能立刻看到成效"
+          },
+          {
+            "id": 4,
+            "text": "學生若願，提供原課內一次有限個別回饋，不加總量。",
+            "action": "導師已提出原一般學習範圍的有限自願個別回饋，未取得參與或成效。",
+            "tradeoff": "要教師時間"
+          },
+          {
+            "id": 5,
+            "text": "把講義作原教學協作的可選資料，不先決定這次採用。",
+            "action": "導師已提出有限正式材料協作評估，不取得共識或新增作業。",
+            "tradeoff": "他會覺得冷掉"
+          },
+          {
+            "id": 6,
+            "text": "這次婉拒額外整本供料，先用原已有材料接續。",
+            "action": "導師已婉拒本人非必要整本供料，採原合法材料，不處分原稿。",
+            "tradeoff": "同事可能失望"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不服孩子只剩一句教不會，自己挪原可調時間，和同事申請一起試這一小段；我陪著看，不把他丟回一整本。",
+          "action": "導師已提出需原教學安排與雙方同意的有限協同短段，未取得核准、參與或學習結果。",
+          "tradeoff": "自己的原工作要挪，也可能試不出好方法"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1492207767
+        },
+        "selectedIds": [
+          5,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 4,
+          "C": "emotional",
+          "D": 1
+        },
+        "optionsDigest": "27eacc8076042d3e07e6237fdf9ccf2d529fff8f6e7ed54b6b62ab360d355747"
+      },
+      "consequenceDirections": {
+        "A": "可看適用性，不以資源多等於有用。",
+        "B": "可有支持，不用參加證明努力或免嘲弄。",
+        "C": "教師提出雙成人有限共同教學投入，不逼學生示範成效或代替必要支持。",
+        "D": "可聚焦，不把全部資料變學生欠的功課。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "1f2828c63db019462dbdb3a4831c92b429498e7680d6309b5e61039a87ae242a",
+      "checkedAt": "2026-12-01T15:42:28.766Z",
+      "resultCausality": {
+        "R1": "講義進入原正式協作評估，尚未加派作業或形成教材共識；同事自行決定修訂其中一題，不再公開延燒口角。",
+        "R2": "同事自願把教材縮成兩道可供選擇的題例；學生是否願參與及原課是否採用尚未確定，未增加必要作業量。",
+        "R3": "教師提出有限協同短段並列需協調的工作，尚未核准或實施；同事主動整理一道題的提示供可能採用。",
+        "R4": "同事依導師有限單頁提議刪去過難延伸題，原授課權責與學生選用尚待確認；未新增整本作業。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "導師看見學生可能被額外教材壓垮，實際調整支持方式，對學生處境的同理提高",
+        "R1:teacher_a:2-1": "同事從拍桌轉為討論題例，當下怒氣略緩",
+        "R1:teacher_a:11-4": "同事決定帶走一份修訂稿再提供更精準的題例，新增實際教材資源投入",
+        "R2:teacher:1-3": "導師顧及被單獨關注的學生可能感到被貼標籤，對其處境的理解更細緻",
+        "R2:teacher_a:1-3": "同事反思整本練習可能造成負擔，調整為兩題選用，更細緻體察學生處境",
+        "R2:teacher_a:2-1": "同事明言先前太生氣，改以限量材料討論，怒氣稍退",
+        "R3:teacher:1-3": "導師在協同安排中親自考慮學生每一步卡住的處境，同理與理解提高",
+        "R3:teacher_a:11-4": "同事當場增補一道三步提示的實際教材資源",
+        "R3:teacher_a:2-1": "同事停止繼續當眾怒罵，轉為核對執行條件，怒氣稍緩",
+        "R4:teacher:1-3": "導師看見學生面對厚講義可能受挫，主動限縮到能承受的一頁，對學生負擔的同理提高",
+        "R4:teacher_a:1-3": "同事根據學生可能受挫情況主動刪減超出程度的延伸題",
+        "R4:teacher_a:11-4": "同事現場加工出一頁適合評估的補充題例，增加可用教學資源"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8d8d7fe1a84651960be21c68931a63ef98d8f1be0d26861c4f74b2f438c3fa2a",
+      "checkedAt": "2026-12-04T16:19:54.691Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e7333477c31f8d5fc32769747432239f6b7a83fd5691c3d58e079ea907515fa3",
+        "beforeSha256": "5693c6cdce85a61b500c48a49f0d4426a266135488929689ff8025dff4d21779",
+        "beforeEvidenceSha256": "73fa44a17809b2912b3e005b9bbe9a56003f952d62468eed0118227155fac7ab",
+        "afterSha256": "8d8d7fe1a84651960be21c68931a63ef98d8f1be0d26861c4f74b2f438c3fa2a",
+        "evidenceStateSha256": "a16b939c47281069d91670096296b7bc51da8fea1f74ad3de5467dc065c9e79d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8d8d7fe1a84651960be21c68931a63ef98d8f1be0d26861c4f74b2f438c3fa2a",
+    "seedAssignmentVersion": 1
+  }
+}

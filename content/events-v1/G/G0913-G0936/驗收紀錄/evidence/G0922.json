@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0922",
+  "seedId": "S1419",
+  "codes": [
+    "2-1",
+    "5-2",
+    "8-2",
+    "10-3"
+  ],
+  "batch": "G0913-G0936",
+  "sourcePath": "content/events-v1/G/G0913-G0936/G0922.md",
+  "planningSourcePath": "content/events-v1/G/G0913-G0936/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "410fcd9cae4172079ee990b3c19605b984a8b8e0e710869886edca070efef548",
+      "checkedAt": "2026-11-27T15:22:49.801Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提出原程序內的有限補教時段申請，不連動補考標準。",
+            "action": "導師已提出需原權責核可的有限補教排課需求，未取得課時或改標準。",
+            "tradeoff": "可能不准"
+          },
+          {
+            "id": 2,
+            "text": "請他在本科原可調段落重教該概念，不借早自習。",
+            "action": "導師已提出限原任課職權的有限補教建議，未取得同意。",
+            "tradeoff": "範圍較小"
+          },
+          {
+            "id": 3,
+            "text": "我用本人原授課可用例題補一個共同卡點，不代改他的成績。",
+            "action": "導師已在本人合法授課範圍提供有限概念支持，不代核本科評量。",
+            "tradeoff": "自己多做"
+          },
+          {
+            "id": 4,
+            "text": "邀兩人看一份合法匿名作答，先找方法哪一步漏。",
+            "action": "導師已提出有限自願匿名題例檢視邀請，未取得參與或定論。",
+            "tradeoff": "會花空檔"
+          },
+          {
+            "id": 5,
+            "text": "原安排維持，提出減少本人非必要重複班務的可行部分。",
+            "action": "導師已在本人權限限縮非必要重複班務，不核定他科課務。",
+            "tradeoff": "班務要重整"
+          },
+          {
+            "id": 6,
+            "text": "把仍未定的教學分歧交原協作管道，不在友情裡換條件。",
+            "action": "導師已提出有限正式教學協調需求，停止本人非必要私人條件交換。",
+            "tradeoff": "私交可能冷"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不服一句沒用就打掉學生做過的事，自己先整理那次報告真有做到、沒做到的部分給原教學會談看，不只跟他比誰嗓門大。",
+          "action": "導師已整理本人合法知情的有限教學現況供正式協作，不改成績或預定方法有效。",
+          "tradeoff": "自己的教法可能露更多洞，也得多整理"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1456375439
+        },
+        "selectedIds": [
+          2,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "9f9249744750d5b3e8f732a9493a147019a8798d9572fc0e6e3d40bd005fc004"
+      },
+      "consequenceDirections": {
+        "A": "教師提交本人有權核實的真實教學檢視，不公開學生錯誤或拿辛苦替成效背書。",
+        "B": "可有具體支援，須玩家本來具授課能力與權限。",
+        "C": "可回授課，不代他排全課。",
+        "D": "可減擠壓，不削必要教學或照看。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "cfc30dcf98b9c765a7f772f116b3a36f8fd913b818ed53b89220f637b340d086",
+      "checkedAt": "2026-12-02T02:57:59.931Z",
+      "resultCausality": {
+        "R1": "正式會談辨明兩項既有教學結果，雙方各準備一項觀察，原課時與成績不變。",
+        "R2": "導師在本人授課範圍補一題，科任認領後續練習，未調成績與課時。",
+        "R3": "科任在本科原課內完成一次重教，兩人交流無記名解法，未借早自習。",
+        "R4": "導師減少本人重複班務，原課程及評量安排維持，科任未取得額外課時。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G047",
+          "values": [
+            1,
+            -1,
+            -2,
+            0
+          ],
+          "key": "1,-1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "把被一句沒用點起的怒氣轉成承認本人教學缺口，聽得進對方提出的題。",
+        "R1:teacher_a:8-2": "看到報告有可核的概念表達，降低對整套教法的質疑。",
+        "R1:teacher_a:10-3": "同意以雙方各自可調的觀察代替要求借課交換。",
+        "R2:teacher:2-1": "親自補教並看到學生能分辨兩種寫法，對同事苛評的怒意稍緩。",
+        "R2:teacher_a:8-2": "空題確實對準本科所見卡點，對導師的概念支援疑慮減少。",
+        "R2:teacher_a:10-3": "接受分開在各自課內處理，收起原先借課換補考的說法。",
+        "R3:teacher:2-1": "聽到科任改談實際卡點並保留本人課時，對先前遭指責的火氣減少。",
+        "R3:teacher_a:10-3": "願意把原本留給延伸題的短段調出，不再堅持借別人的時段。",
+        "R3:teacher_a:2-1": "看見學生在同一步停住後，把怒氣轉為辨認具體障礙。",
+        "R4:teacher:2-1": "科任仍誤以為精簡等於讓課時，教師壓下被曲解後起的火氣。",
+        "R4:teacher_a:10-3": "知道沒有借到段落，當下不再提出雙方交換的方案。",
+        "R4:teacher_a:5-2": "仍交接工作但跳過原本熟悉的坐談，情感上的靠近略退。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fc88824bc569dda3e14e289af23d88004ce36905dec459ba0b5ab6d35f67fc26",
+      "checkedAt": "2026-12-04T16:19:56.498Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "74f67b2aa08820ed9e5c28d6ee4d6bb8e8fcf02dd0f4775f5e196f83444dcbf2",
+        "beforeSha256": "e70a40f5a6264fe22c73176689d9e77a1f979a1b6fc46b1928ddb99faa3b6901",
+        "beforeEvidenceSha256": "fb926c2b5a85f343051aac8deb12c58c3892872898bce9d2d1f47dc5c205f334",
+        "afterSha256": "fc88824bc569dda3e14e289af23d88004ce36905dec459ba0b5ab6d35f67fc26",
+        "evidenceStateSha256": "58eddc24dfaaa79395d89bcca74b800e000fb975faa1106deabff1e8ac50f138"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fc88824bc569dda3e14e289af23d88004ce36905dec459ba0b5ab6d35f67fc26",
+    "seedAssignmentVersion": 1
+  }
+}

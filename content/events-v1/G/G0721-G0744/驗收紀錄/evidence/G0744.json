@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0744",
+  "seedId": "S1155",
+  "codes": [
+    "2-1",
+    "5-3",
+    "6-4",
+    "11-1"
+  ],
+  "batch": "G0721-G0744",
+  "sourcePath": "content/events-v1/G/G0721-G0744/G0744.md",
+  "planningSourcePath": "content/events-v1/G/G0721-G0744/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6904ceae09dfa361dd86aba79c183af08ebb00caf348feeb4341630c6fac8e22",
+      "checkedAt": "2026-11-27T13:36:30.157Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我向主管申請在自己合法可用時段接這項工作，不先頂班。",
+            "action": "導師已提出本人有限接任申請，未排定或省略正式交接。",
+            "tradeoff": "自己的時間減少，也可能不獲准"
+          },
+          {
+            "id": 2,
+            "text": "請他自願只列已有工作與時段，我不代填他說有空。",
+            "action": "導師已發出限職務負荷的自願資訊詢問，未取得答應或替其承諾。",
+            "tradeoff": "可能仍不想當面說"
+          },
+          {
+            "id": 3,
+            "text": "請主管按現有合法課務資料核定，不以我一句推薦決定。",
+            "action": "導師已向有權主管提出依既有資料正式核定的需求，未自行派人或揭學生內容。",
+            "tradeoff": "要等有權人處理"
+          },
+          {
+            "id": 4,
+            "text": "提議把尚未核定的任務分成可清楚交接的小段，再徵詢人力。",
+            "action": "導師已提出有限分段人力方案，未改定正式職務或把必要責任留白。",
+            "tradeoff": "協調比較慢"
+          },
+          {
+            "id": 5,
+            "text": "若權限與時段都可行，只詢問能否協看一份匿名練習，不接整疊。",
+            "action": "導師已提出限合法匿名單份的自願協看邀請，未取走卷子或完成批閱。",
+            "tradeoff": "幫助很有限，也需本人同意"
+          },
+          {
+            "id": 6,
+            "text": "向主管提議先確認這項工作的最低必要內容，不把漂亮格式也算必做。",
+            "action": "導師已提出未定任務的非必要規格限縮建議，未獲核准或停止正式必要工作。",
+            "tradeoff": "可能被認為不積極，也未必採納"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他這疊放得像要我吞下去，我也火了，原封推回：我不接代批來替這口氣收尾，派工的事就在會裡說清。",
+          "action": "導師已將未受託的整疊卷件交還原合法持有人並明確婉拒額外代閱，不展示學生資料或拒絕本人正式職務。",
+          "tradeoff": "可能讓他覺得連你也不幫，還可能發現根本是我誤會他的意思"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2435393403
+        },
+        "selectedIds": [
+          2,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 2,
+          "D": 6
+        },
+        "optionsDigest": "3cd483c1399c7d57e3faceea4c7f123116ebc4f5469e6ea2619bc67e5d8f50d5"
+      },
+      "consequenceDirections": {
+        "A": "可以提出人力，不把申請當原教師已解套。",
+        "B": "教師拒的是未成立私人代閱，不轉交卷給別人或免除必要派工回應。",
+        "C": "資料可限必要範圍，不以拒絕自述當接受新派工。",
+        "D": "可談工作規模，不能自行刪去法定或正式必要事項。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3a16b4bcefc6277f0b11b7ebbf2781f109c9e0f300a0ac8643157a5517ceed77",
+      "checkedAt": "2026-12-04T23:42:22.739Z",
+      "resultCausality": {
+        "R1": "導師提出有限接任申請尚未獲核准；同事明確保留原三項任務，未轉交新工作。",
+        "R2": "未受託卷件退回原合法持有人；導師將已作更正留入紀錄並請主管確認，正式派工未變。",
+        "R3": "同事自願整理既有三項負荷摘要，未授權導師代為承諾；原推薦已更正，本次摘要未成為核准免派工的依據。",
+        "R4": "提出非必要規格限縮建議待回覆；同事指出可討論的封面項目，原工作不變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-1": "教師親自新增自己可用時段與申請範圍核對，當次任務負荷增加，不冒稱已接任。",
+        "R1:teacher_a:2-1": "同事見教師承認不能先把自己列為代班人，對擅自薦人的怒意略減。",
+        "R1:teacher_a:5-3": "同事對教師願先說清個人承接範圍的行事原則重新產生些許敬重。",
+        "R2:teacher:2-1": "導師對卷件被推來的動作仍感火大，當面表達派工須明講；怒意來自本次衝突，不虛構因被要求負責而生氣。",
+        "R2:teacher_a:2-1": "同事見教師不再以代批敷衍擅自薦人的問題，對其怒意稍緩。",
+        "R2:teacher_a:5-3": "同事因教師承認公開失言並願自行說明，對其做事原則的敬重提高。",
+        "R3:teacher:11-1": "導師新增會議補充紀錄及負荷摘要整理，任務負荷增加；保留開場已完成推薦更正的事實。",
+        "R3:teacher_a:2-1": "同事見教師停止代替他答應，對原來推薦事件的怒意稍緩。",
+        "R3:teacher_a:5-3": "同事因導師實際尊重其是否提供摘要的意願，對行事原則的敬重提高。",
+        "R4:teacher:11-1": "教師親自整理新增的必要性核對清單，當次工作負荷增加，未宣稱主管核准。",
+        "R4:teacher_a:2-1": "同事見教師先問清工作內容而不是再指定誰做，對先前擅薦的怒意略降。",
+        "R4:teacher_a:5-3": "同事對教師不再把所有漂亮格式都推給空堂者的處理原則，敬重略有回升。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3a16b4bcefc6277f0b11b7ebbf2781f109c9e0f300a0ac8643157a5517ceed77",
+      "checkedAt": "2026-12-04T23:42:22.741Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "6cb9576fb3d8aa1e0a201495d641b96ed2188af18cdf233a097095b6bed020ce",
+        "beforeSha256": "deddcc4fb2bd5cdb3b87e2d53b3a9ec0c39ec399e53fdb35d429481746672798",
+        "beforeEvidenceSha256": "feaf6b4302127dcbb0e07380b524d5102e6eafe53eef7b604058db698953a8d7",
+        "afterSha256": "eda13cbfc52270a41cfaf5bf72248dc4aca161506265e016281b4908432a6892",
+        "evidenceStateSha256": "93b49accdd30ca872b6f566a3711f9e2fa9aa52bd98dbd33c43a19a5ec3f8782"
+      },
+      "lastDialoguePolish": {
+        "plan": "29dbca1f00f411effab98d324c30377faa453ded7f72524ded46cde68b225c17",
+        "beforeSource": "eda13cbfc52270a41cfaf5bf72248dc4aca161506265e016281b4908432a6892",
+        "beforeEvidence": "816a2befc9500915e824c8988361b954af3d4eeddfe993b226db86006e8a22a2",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "保留生氣但明講派工必須在會議談，沒有把卷件當同意。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3a16b4bcefc6277f0b11b7ebbf2781f109c9e0f300a0ac8643157a5517ceed77",
+    "seedAssignmentVersion": 1
+  }
+}

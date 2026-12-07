@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0600",
+  "seedId": "S0916",
+  "codes": [
+    "2-4",
+    "7-1",
+    "9-2",
+    "10-4"
+  ],
+  "batch": "G0577-G0600",
+  "sourcePath": "content/events-v1/G/G0577-G0600/G0600.md",
+  "planningSourcePath": "content/events-v1/G/G0577-G0600/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a60800d9ec305163217c6feda2ebd9b0c20402f9ec76a88490ae2b4257b99eb0",
+      "checkedAt": "2026-11-27T08:46:53.308Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "照原約吃完就分開，我自己回家。",
+            "action": "導師已婉拒本次新增排練邀請，完成自身餐費並依私人安排離開，不替同事作決定。",
+            "tradeoff": "少一次合唱相處"
+          },
+          {
+            "id": 2,
+            "text": "願意接這個新邀請，先請原訂位者確認能加入。",
+            "action": "導師已表達本人參加意願並提出加入詢問，尚未取得場地及原參與者確認。",
+            "tradeoff": "晚點回家，也要配合原安排"
+          },
+          {
+            "id": 3,
+            "text": "只在合宜公共位置打個招呼，不進去唱。",
+            "action": "導師已提出有限短招呼邀請，尚未同行或取得進入私人場地權利。",
+            "tradeoff": "仍花一小段時間"
+          },
+          {
+            "id": 4,
+            "text": "另約一次兩人都能完整空出的私人短聚，今天不續。",
+            "action": "導師已發出可拒絕的日後私人邀約，未替對方取消原練習。",
+            "tradeoff": "可能很難喬"
+          },
+          {
+            "id": 5,
+            "text": "若大家都願意，提議改成短聊不唱，原排練費用照實處理。",
+            "action": "導師已提出需各當事人同意的私人改約建議，未取消他人安排、費用或場所。",
+            "tradeoff": "原想練歌的人可能失望"
+          },
+          {
+            "id": 6,
+            "text": "我不去，若他本來就有可合法分享的個人短段，願意時再傳我聽。",
+            "action": "導師已發出限定本人既有授權素材的自願分享邀請，不含他人聲畫、不預設同意或取樣。",
+            "tradeoff": "少了現場共同記憶，也可能沒收到"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我還想吃那碗甜湯，自己加點，你們照原約先走，別等我。",
+          "action": "導師已在店家允許續坐時自費下單個人甜湯，婉拒當次續練，不要求同事或伙伴改約等候。",
+          "tradeoff": "多花自己的錢，也會錯過同行"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1410393519
+        },
+        "selectedIds": [
+          3,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 5,
+          "D": 3
+        },
+        "optionsDigest": "56ca071868bc2f1a5796ac4b34c0a6b09f403a10c3994baa663c8fb1f49ddc4d"
+      },
+      "consequenceDirections": {
+        "A": "同事可赴其原約，不需為教師一同離場。",
+        "B": "教師可享受小任性，不把吃慢變全團等候。",
+        "C": "所有人都可說不，教師不能替別人退訂。",
+        "D": "可以見到伙伴，不能被默認再留整晚。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d4f58d1046c60248b801430599ea86ab6c4847364766f63fe6821eec8fccc156",
+      "checkedAt": "2026-11-30T21:52:07.177Z",
+      "resultCausality": {
+        "R1": "教師完成原餐約後自行離開；同事向伙伴釐清未取得教師的新增排練同意。",
+        "R2": "教師自費加點甜湯並婉拒當次排練；同事與伙伴可照原私人安排離開。",
+        "R3": "教師提出改短聊建議；同事本人不接受改其排練但實際轉達提案，另一伙伴尚未回覆，原排練與費用未取消。",
+        "R4": "教師已提出公共位置短招呼邀約、尚未成行；同事不再為教師預留未同意的排練位置。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:9-2": "同事願配合教師不參加本次新增排練的決定",
+        "R1:teacher_a:10-4": "同事實際向伙伴協調說明原邀約界線",
+        "R1:teacher:2-4": "教師因錯過喜愛的合唱相處而略感失落",
+        "R2:teacher_a:9-2": "同事接受教師留店吃甜湯、不加入排練的選擇",
+        "R2:teacher_a:10-4": "同事實際協調伙伴依原約先走",
+        "R2:teacher:2-4": "教師如願吃到自費甜湯而感到開心",
+        "R3:teacher_a:10-4": "同事雖本人選擇原排練，仍實際向伙伴轉達導師提案並確認另一人尚未回覆，協調合作微增；未算全體已同意",
+        "R3:teacher:2-4": "導師希望短聊的新提案遭同事本人拒絕、其他人亦未全體答覆，原期待未成的當下失落支持小幅愉悅下降；未說原排練已取消",
+        "R4:teacher_a:9-2": "同事願配合教師不進排練室的有限選擇",
+        "R4:teacher_a:10-4": "同事主動協調伙伴勿將教師計入排練人數",
+        "R4:teacher:2-4": "教師因能保留禮貌短招呼選項而心情稍好",
+        "R3:teacher_a:9-2": "同事本人明確不接受將原排練改成短聊，對此新增具體安排的配合下降；他仍可合作傳達，不代表接受改約"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a0d85dd847987f95ce37936859680e395f098b4dca55bde9d06961c5f0519173",
+      "checkedAt": "2026-12-04T16:19:43.749Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "798db2c90cb20eefd3f67690cafa67a730184be863b337ac02d5ce1c6e9b3a08",
+        "beforeSha256": "97cfc82ceaea25e4057660cd41ffa10fcd763d2d4247bed42ab7c73cfac2ca69",
+        "beforeEvidenceSha256": "885e0b70cbd96c0ec5b7bed6a14747df2b39f4945ded9eb0b4fcda4e2a246864",
+        "afterSha256": "a0d85dd847987f95ce37936859680e395f098b4dca55bde9d06961c5f0519173",
+        "evidenceStateSha256": "903e311fe171d67004d764a3c5998039384a715c5dc3b75a3e6321e4a0e8700a"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a0d85dd847987f95ce37936859680e395f098b4dca55bde9d06961c5f0519173",
+    "seedAssignmentVersion": 1
+  }
+}

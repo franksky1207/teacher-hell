@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0099",
+  "seedId": "S0159",
+  "codes": [
+    "1-3",
+    "2-2",
+    "9-3",
+    "11-4"
+  ],
+  "batch": "G0097-G0120",
+  "sourcePath": "content/events-v1/G/G0097-G0120/G0099.md",
+  "planningSourcePath": "content/events-v1/G/G0097-G0120/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "1948bcd97f57048443dafd59c2d5cf868694c29e24e4fef5190573db667265cc",
+      "checkedAt": "2026-11-28T13:11:52.256Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先私下問本人，想接受哪種幫忙。",
+            "action": "導師已先私下詢問本人想接受的協助。",
+            "tradeoff": "支持合用但資訊有限。"
+          },
+          {
+            "id": 2,
+            "text": "介紹學校原有、能使用的餐食協助。",
+            "action": "導師已介紹既有合法餐食支持管道。",
+            "tradeoff": "較穩定但可能不願使用。"
+          },
+          {
+            "id": 3,
+            "text": "向學校申請核准後，辦全班自願共食，不把誰需要吃當主題。",
+            "action": "導師已向校方提出全班自願共食的申請，待核准後再辦理、不以需求者為主角。",
+            "tradeoff": "自然但須先等校方核准且準備較多。"
+          },
+          {
+            "id": 4,
+            "text": "照食安規定試辦分享，不要求學生登記自己為什麼需要。",
+            "action": "導師已試設合規無須登記個人需求的分享方式。",
+            "tradeoff": "降低曝光但管理費工。"
+          },
+          {
+            "id": 5,
+            "text": "請發起者只提供物資資訊，不負責找誰來領。",
+            "action": "導師已請發起者只提供物資資訊，不負責找受助者。",
+            "tradeoff": "減少壓力但少直接回饋。"
+          },
+          {
+            "id": 6,
+            "text": "先不設分享角，和班上說清不要追問別人的餐食。",
+            "action": "導師已先不設新角落，與班級談不追問他人餐食的通則。",
+            "tradeoff": "保護界線但物資未用。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "說你也怕熱心落空，今天先把物資收好，不等人來表態。",
+          "action": "導師已告訴他你也怕熱心被晾著，今天先把物資收好，不等人表態。",
+          "tradeoff": "容許落空但沒有活動成果。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1641941664
+        },
+        "selectedIds": [
+          1,
+          6,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 2,
+          "D": 6
+        },
+        "optionsDigest": "3c2f4c8e17d74315707a68d1aceebc41ac86071d9b575835c11fa1c855220fe4"
+      },
+      "consequenceDirections": {
+        "A": "學生可能鬆口氣；不妨礙即時餐食支持。",
+        "B": "本人可拒公開；即時吃足仍須確認。",
+        "C": "學生有選擇；不能貼標籤。",
+        "D": "先不設分享角並談不追問餐食通則，保護界線但物資未用。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:34:18.776Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord3未獲校方授權前寫成「已經核准辦全班自願共食」，改為向校方提出申請待核准，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先私下問本人，想接受哪種幫忙。",
+                "action": "導師已先私下詢問本人想接受的協助。",
+                "tradeoff": "支持合用但資訊有限。"
+              },
+              {
+                "id": 2,
+                "text": "介紹學校原有、能使用的餐食協助。",
+                "action": "導師已介紹既有合法餐食支持管道。",
+                "tradeoff": "較穩定但可能不願使用。"
+              },
+              {
+                "id": 3,
+                "text": "學校同意後，辦全班自願共食，不把誰需要吃當主題。",
+                "action": "導師已經核准辦全班自願共食，不以需求者為主角。",
+                "tradeoff": "自然但準備較多。"
+              },
+              {
+                "id": 4,
+                "text": "照食安規定試辦分享，不要求學生登記自己為什麼需要。",
+                "action": "導師已試設合規無須登記個人需求的分享方式。",
+                "tradeoff": "降低曝光但管理費工。"
+              },
+              {
+                "id": 5,
+                "text": "請發起者只提供物資資訊，不負責找誰來領。",
+                "action": "導師已請發起者只提供物資資訊，不負責找受助者。",
+                "tradeoff": "減少壓力但少直接回饋。"
+              },
+              {
+                "id": 6,
+                "text": "先不設分享角，和班上說清不要追問別人的餐食。",
+                "action": "導師已先不設新角落，與班級談不追問他人餐食的通則。",
+                "tradeoff": "保護界線但物資未用。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "說你也怕熱心落空，今天先把物資收好，不等人來表態。",
+              "action": "導師已告訴他你也怕熱心被晾著，今天先把物資收好，不等人表態。",
+              "tradeoff": "容許落空但沒有活動成果。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 430331458
+            },
+            "selectedIds": [
+              4,
+              1,
+              2
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 4,
+              "C": 2,
+              "D": 1
+            },
+            "optionsDigest": "bb7cd8888eafde7f99046d35de71e8b26f3e252adf137e92903ac73c9a20e19c"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生可能鬆口氣；不妨礙即時餐食支持。",
+            "B": "可自由取用；不保證有人拿。",
+            "C": "學生有選擇；不能貼標籤。",
+            "D": "本人可拒公開；即時吃足仍須確認。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "0ff00832fc148a3480234ac2fbcfda93e3bf3d5c31f8922bc1e2e466ab5916a2",
+      "checkedAt": "2026-11-29T11:04:55.284Z",
+      "resultCausality": {
+        "R1": "物資當日未公開擺放，學生自行保管並改以尊重接受者意願的方式考慮下次。",
+        "R2": "受影響學生私下表達匿名需求，發起者停止公開分享角構想並主動詢問合法窗口。",
+        "R3": "學生按正式窗口要求自主分類捐物，部分不合條件物資被撤回，尚未發放。",
+        "R4": "全班建立不追問餐食界線，發起者自行改提匿名合法捐贈方案，實際收受未定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "發起者仍主動整理物資並提出後續可行方式，班務參與行為實際延續。",
+        "R2:student_a:9-3": "發起者在明確接獲匿名需求後調整自己要做的班務方式，持續投入不曝光方案。",
+        "R4:student_a:9-3": "學生從倡議公開分享角改為提出可合規執行的匿名班務協助，仍有具體參與。",
+        "R3:student_a:9-3": "學生依正式窗口條件主動檢視包裝與期限、撤回不合規品，持續實際參與班級餐食協助籌備。",
+        "R1:student_a:1-3": "學生聽進導師提醒後，主動提出下次要先問受助本人願不願意且不公開是誰準備，展現同理心。",
+        "R1:teacher:1-3": "導師體諒學生熱心被晾著的擔心，同時顧及受助學生的尊嚴，不讓善意成為壓力。",
+        "R1:teacher:2-2": "導師坦承自身擔憂並妥善收好物資，確認用餐不足者已有正式照看後，焦慮略為緩解。",
+        "R2:student_a:1-3": "發起學生得知對方不願被辨認後，收起招牌並主動改問能否只提供給既有窗口，體諒受助者處境。",
+        "R2:teacher:1-3": "導師私下詢問受助同學且嚴守隱私邊界，僅轉達匿名偏好，充分體貼學生感受。",
+        "R3:student_a:1-3": "學生在不公開受助者的前提下依規定核對包裝期限並撤回不合條件物資，顧及受助同學的安全與體面。",
+        "R3:teacher:1-3": "導師肯定學生善意不至多餘，同時堅守校方收受與受助者選擇的界線，兼顧雙方立場。",
+        "R4:student_a:1-3": "學生從原本不服轉為願意在不寫名字、不知道誰吃不飽的情況下提供物資，學會顧及受助者感受。",
+        "R4:teacher:1-3": "導師保護弱勢學生隱私並引導發起學生思考匿名助人方式，展現同理心。",
+        "R4:teacher:9-3": "導師在班上建立不得評論或追問他人午餐來源的班級規範。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：逐篇核讀B05共24篇96R與第一階段既定行動、知情及自主反應；逐R核對固定四碼資格、增減方向幅度與非零因果、58庫情節貼合性，定向修正後完整複核96R並通過原CLI。非另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2205fa988fb6eb1935d48cfff32675b2a2ae140f6e4d4cb392a72015b774fcdf",
+      "checkedAt": "2026-12-04T16:19:26.094Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f7d3852599c19e0f4ec32097287c7efdd6d45e46d05b89c604894d48d658da73",
+        "beforeSha256": "51a3a65e8961e49ec6970dab5fde6d5aae22ae23a9952a768d51d4a38bb8aba5",
+        "beforeEvidenceSha256": "1f0ac933fd1bf4e8385a60c7735302ec1a8d3c8c18738d24c4055b1dc744c2eb",
+        "afterSha256": "2205fa988fb6eb1935d48cfff32675b2a2ae140f6e4d4cb392a72015b774fcdf",
+        "evidenceStateSha256": "81f4ffc74084b7b4ca9eb6b249e1101820609ae9b0b2dcc2c4b07311dc0db0e3"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2205fa988fb6eb1935d48cfff32675b2a2ae140f6e4d4cb392a72015b774fcdf",
+    "seedAssignmentVersion": 1
+  }
+}

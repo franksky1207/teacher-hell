@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0235",
+  "seedId": "S0353",
+  "codes": [
+    "1-4",
+    "8-2",
+    "9-4",
+    "10-4"
+  ],
+  "batch": "G0217-G0240",
+  "sourcePath": "content/events-v1/G/G0217-G0240/G0235.md",
+  "planningSourcePath": "content/events-v1/G/G0217-G0240/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ae3e7764dd7b85ea941ce4cb115c52c0d9b04bf569f1157b200a2c088518317e",
+      "checkedAt": "2026-11-27T04:34:20.602Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "接受任課教師核定的安全分流方式，依約協助其中一組",
+            "action": "導師已接受任課教師核定的安全分流方式，依約協助其中一組",
+            "tradeoff": "你得先學清楚帶法，也要分配合格成人照看"
+          },
+          {
+            "id": 2,
+            "text": "請任課教師先帶全班做一次必要示範，你協助觀察學生看不懂哪裡",
+            "action": "導師已請任課教師先帶全班做一次必要示範，你協助觀察學生看不懂哪裡",
+            "tradeoff": "實際練習時間減少，也可能有人仍只看不會做"
+          },
+          {
+            "id": 3,
+            "text": "由任課教師重排順序，先做不受場地限制的安全基本步驟",
+            "action": "導師已由任課教師重排順序，先做不受場地限制的安全基本步驟",
+            "tradeoff": "原定賽式延後，學生可能覺得又沒玩到"
+          },
+          {
+            "id": 4,
+            "text": "向場地權責者確認另有可用場地後，依任課安排移動",
+            "action": "導師已向場地權責者確認另有可用場地後，依任課安排移動",
+            "tradeoff": "移動會用掉時間，也可能根本沒有空場"
+          },
+          {
+            "id": 5,
+            "text": "協助任課教師記下今日因場地未能完成的實作，另依課程安排接續",
+            "action": "導師已協助任課教師記下今日因場地未能完成的實作，另依課程安排接續",
+            "tradeoff": "當日成果不完整，也要另找正式機會"
+          },
+          {
+            "id": 6,
+            "text": "先請任課教師指出你原提案漏掉的課程目標，依其專業調整你的協助",
+            "action": "導師已先請任課教師指出你原提案漏掉的課程目標，依其專業調整你的協助",
+            "tradeoff": "要承認自己判斷不夠，也可能臨時做得不熟"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你被問得有點不服，乾脆在任課老師允許下自己當一次初學者，照最慢那套步驟試給他看，再決定你能幫哪一段",
+          "action": "導師已向任課教師提出本人在安全核可下短暫試做初學步驟的請求，依其決定執行，不越權改課或讓學生跟做未確認動作",
+          "tradeoff": "你可能當場也做不好，會占用一小段可調整時間"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1187955853
+        },
+        "selectedIds": [
+          3,
+          1,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 3,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "93e5d4e6ce48240683a8c5212b14d1f51dbefeec7de9be5ad1ffcf1eeab3ea43"
+      },
+      "consequenceDirections": {
+        "A": "不同程度的人能實際練習，但不能讓分組變成永久貼上快慢標籤。",
+        "B": "技巧仍能往前一點，但教師得說清楚這不是用跑圈取代全部內容。",
+        "C": "教師能看出成人新手也會卡住的地方，你卻不能用自己試過一次就取代專業安全與教學判斷。",
+        "D": "學生不會被記成已會，但補足練習的責任也明確留下。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a4fd55173ac9f9c7cdd525eda2fd30ae416637fcb81a3a57b6788ea274e0820a",
+      "checkedAt": "2026-11-29T23:53:55.894Z",
+      "resultCausality": {
+        "R1": "任課教師核可分流，導師協助一組安全練習，未越權改課。",
+        "R2": "任課教師改排合法基本訓練，積水區未重新開放。",
+        "R3": "導師於核可範圍試做基礎動作，正式教學仍由體育老師決定。",
+        "R4": "未完成的技術活動已記錄，後續由任課教師排定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師依任課核可範圍完成安全分流",
+        "R1:teacher_a:10-4": "體育老師實際與導師協作分組",
+        "R1:teacher_a:8-2": "體育老師見導師依核可方式協助而略減專業質疑",
+        "R2:teacher:9-4": "導師遵守任課安排協助維持場地安全",
+        "R2:teacher_a:10-4": "任課教師與導師完成具體器材及分組協調",
+        "R2:teacher_a:8-2": "任課教師看到導師不再擅自取代課程",
+        "R3:teacher:9-4": "導師在任課核准及安全範圍試做",
+        "R3:teacher_a:10-4": "體育老師實際配合提供安全示範條件",
+        "R3:teacher_a:8-2": "體育老師見導師願先學再協助而略減質疑",
+        "R4:teacher_a:10-4": "任課老師實際與導師分工完成紀錄",
+        "R4:teacher_a:8-2": "任課教師見導師尊重課程權責而減少質疑",
+        "R4:teacher:1-4": "導師把未做的實作如實留白、不用跑圈或想像補成已學會，守住教學紀錄誠實的原則；整理技術紀錄不一概當作安全認知新增。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "bddab750254da42dc9af80dd0fbc2f9ef1e6a01c2a71e3435ea34ee48fb57758",
+      "checkedAt": "2026-12-04T16:19:30.592Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "58382564b4b92bf431a4bb9b380aa54418695a19d1668dc4098535108b04d732",
+        "beforeSha256": "9218c44fda80aeac8e7e81c931effe34ae0a9a729be4851d9e5556443f19f07a",
+        "beforeEvidenceSha256": "4c25e81ccc63d9275b3d7eae5336e9ba1fa21d92b5643f51f41b62ec9dc333ee",
+        "afterSha256": "bddab750254da42dc9af80dd0fbc2f9ef1e6a01c2a71e3435ea34ee48fb57758",
+        "evidenceStateSha256": "2ccf050c64d4b86c590c79d9c85ff0cfe1d60ae694205b70b47b5f6b65ffec5f"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "bddab750254da42dc9af80dd0fbc2f9ef1e6a01c2a71e3435ea34ee48fb57758",
+    "seedAssignmentVersion": 1
+  }
+}

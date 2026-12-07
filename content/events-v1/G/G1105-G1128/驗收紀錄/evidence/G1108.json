@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1108",
+  "seedId": "S1703",
+  "codes": [
+    "2-3",
+    "6-4",
+    "8-3",
+    "10-1"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1108.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f3e5eed3f811ee627ba8e97c708a8064233a6edb7d3e3b14937484af5a7551fb",
+      "checkedAt": "2026-11-27T17:26:48.379Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "一起找原始研究的範圍，先不拿譯文改規定。",
+            "action": "額外查閱合法公開來源與限制，不宣稱已完成專業研究評析。",
+            "tradeoff": "占空堂，可能找不到全文。"
+          },
+          {
+            "id": 2,
+            "text": "提供一個班級可見的普通時鐘，少用手機看時間。",
+            "action": "以本人合法預算添置普通時鐘，不代替正式校時或剝奪聯絡。",
+            "tradeoff": "花錢，未必改善注意力。"
+          },
+          {
+            "id": 3,
+            "text": "提議用明確的課前說明取代每次臨場爭執。",
+            "action": "提出符合校規的教學說明腳本協作，不強制對方採用。",
+            "tradeoff": "要準備，仍可能有人違規。"
+          },
+          {
+            "id": 4,
+            "text": "詢問校方是否有合規的教學使用手機申請。",
+            "action": "查詢正式課程例外管道，未取得許可。",
+            "tradeoff": "可能程序多。"
+          },
+          {
+            "id": 5,
+            "text": "邀學生自願提保管時真正不方便的事。",
+            "action": "提出不蒐敏感健康資料的一般使用需求徵詢。",
+            "tradeoff": "花時間，可能變抱怨。"
+          },
+          {
+            "id": 6,
+            "text": "不協辦放桌上方案，維持目前合規安排。",
+            "action": "拒絕非必要改制協作，不拒絕處理已知學生支持需求。",
+            "tradeoff": "同事可能覺得沒被體諒。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想再當手機警察，願意用自己的課先試一次不用手機的查資料任務，讓他看看不是只能抓人。",
+          "action": "提出本人授課權限內合法替代教學試作，不改他科規範、不預設成效。",
+          "tradeoff": "自己多備課，可能不好玩。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3667762279
+        },
+        "selectedIds": [
+          3,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 3,
+          "D": 6
+        },
+        "optionsDigest": "2e74b5fee2e20aae0f789142367ba51096cefe240f6cd766158dee85f52b8aed"
+      },
+      "consequenceDirections": {
+        "A": "學生可仍分心，示例不證明可解決所有保管爭議。",
+        "B": "查不到須承認，必要合理支持仍維持。",
+        "C": "腳本不免正當處理與必要照顧。",
+        "D": "仍須由權責支持疲勞教師，不用維持規範逼其冒險。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "8e7398acda41475526a21c6a8944c41f525abcb2f98347794623fc7b3ec98889",
+      "checkedAt": "2026-12-02T11:01:51.472Z",
+      "resultCausality": {
+        "R1": "教師在本人課堂試作合法紙本活動並修正題目；科任僅參考資料，未放寬集中保管規範。",
+        "R2": "完成公開研究摘要與譯文初步比對，科任撤回以譯文要求改制的理由；未完成正式研究評析或變更校規。",
+        "R3": "完成合規課前說明腳本，科任尚未決定使用；手機保管及必要支持不變。",
+        "R4": "教師拒絕額外改制協作並重申既有必要程序；科任暫依原規範，對工作負擔仍有意見。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-3": "導師完成額外備課與實作修改，本人疲勞程度因新增工作小幅上升。",
+        "R1:teacher_a:8-3": "科任對照實際活動後，不再把單篇譯文當成唯一判斷依據，輕信程度下降。",
+        "R1:teacher_a:10-1": "科任看見導師提供不違反校規的替代教法，對其維持專注規範的立場支持增加。",
+        "R2:teacher_a:8-3": "科任核對後承認原先過度概括，明確減少對該論壇說法的輕信。",
+        "R2:teacher_a:6-4": "科任願直接承認自己誤讀並撤回主張，減少以迴避衝突取代說明的行為。",
+        "R3:teacher:2-3": "教師投入額外空堂協作腳本，增加本人當次工作疲勞。",
+        "R3:teacher_a:6-4": "科任主動提出難回答的緊急聯絡問題並練習說明，較願正面處理規範分歧。",
+        "R3:teacher_a:8-3": "科任放棄將論壇焦慮說法一概套用，開始區分適用情境。",
+        "R4:teacher:6-4": "教師直接向同事拒絕未核准方案並承受不滿，降低本人迴避衝突傾向。",
+        "R4:teacher_a:10-1": "科任對導師拒絕協助自己尋找減負方式感到失望，當次對處理立場支持稍降。",
+        "R2:teacher:2-3": "教師額外利用空堂搜尋原文摘要並逐項比對譯文範圍，增加本人當次疲勞；不重算科任的既有疲憊。",
+        "R4:teacher_a:6-4": "科任直接反駁導師、說明自己的負擔與不滿，當次較不以沉默或躲避處理成人分歧。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "57621f834ded9cc32e7b9e041ed92d7f3e72a093fc54d6e72fac4610d928ec56",
+      "checkedAt": "2026-12-04T16:20:04.679Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "39c7b61b243c57847b111a01ab76d961b3e7cba8e2d69b417bfc987b467bf864",
+        "beforeSha256": "fa81c8af7cc107cccfce1c9e96ce0107685624d7da03a4e9c7f49c6c1efbc23f",
+        "beforeEvidenceSha256": "0690cc9c3b8d5f19c518fd4d328c5baccca35797187f35acd787a1e9068d3490",
+        "afterSha256": "57621f834ded9cc32e7b9e041ed92d7f3e72a093fc54d6e72fac4610d928ec56",
+        "evidenceStateSha256": "2a2e2bfd7560c80745a0ad1440782f4c6ee8fcb806318c89878b03a5adc6b6f0"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "57621f834ded9cc32e7b9e041ed92d7f3e72a093fc54d6e72fac4610d928ec56",
+    "seedAssignmentVersion": 1
+  }
+}

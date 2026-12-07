@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0070",
+  "seedId": "S0112",
+  "codes": [
+    "2-4",
+    "4-1",
+    "6-2",
+    "11-2"
+  ],
+  "batch": "G0049-G0072",
+  "sourcePath": "content/events-v1/G/G0049-G0072/G0070.md",
+  "planningSourcePath": "content/events-v1/G/G0049-G0072/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5aca913919a75b7fcb03c5ee9fc0d5f9fe77177c5e9389b13e6f45b2b179e858",
+      "checkedAt": "2026-11-27T03:26:38.690Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "在自己的課內，讓大家各自解釋一輪。",
+            "action": "導師已在自己合法授課時段補一輪各自解釋。",
+            "tradeoff": "可看理解但占課時。"
+          },
+          {
+            "id": 2,
+            "text": "把副歌改成不出聲的節奏提示，想用的人再用。",
+            "action": "導師已把副歌改成無聲節奏提示供自選。",
+            "tradeoff": "少干擾但效果不同。"
+          },
+          {
+            "id": 3,
+            "text": "在自己的課內只合唱一輪，之後改寫例題。",
+            "action": "導師已保留一輪合唱上限，之後轉書面例題。",
+            "tradeoff": "有收束但熱度中斷。"
+          },
+          {
+            "id": 4,
+            "text": "問編歌者願不願意，只說一個詞對應的概念。",
+            "action": "導師已請編唱者自願說明一個詞對應的概念。",
+            "tradeoff": "承認創作但不逼全教。"
+          },
+          {
+            "id": 5,
+            "text": "向下一堂老師說明干擾已停止，不要求他沿用。",
+            "action": "導師已與下一堂教師交接干擾已停止，不要求對方沿用。",
+            "tradeoff": "場景界線清楚但需聯絡。"
+          },
+          {
+            "id": 6,
+            "text": "請同學把記得的詞配回題目，不再重唱。",
+            "action": "導師已請同學將記得的詞配回題目，不再重唱。",
+            "tradeoff": "診斷具體但教師需看。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "停住自己也在哼的副歌，示意今天老師也要學著收尾。",
+          "action": "導師已把自己嘴邊也在哼的副歌停掉，示意今天你也得練收尾。",
+          "tradeoff": "承認上癮但少了熱鬧。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3146981698
+        },
+        "selectedIds": [
+          6,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 6,
+          "D": 2
+        },
+        "optionsDigest": "9f10683a191e0c0a750a4067668bce76d2ae901a55b8bb110b4eb0017545265d"
+      },
+      "consequenceDirections": {
+        "A": "學生可能笑著停；仍須確認理解。",
+        "B": "旋律可保留；學生未必都懂。",
+        "C": "可找到只記笑點處；需要補教。",
+        "D": "學生可安靜使用；需重新練習。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:26:38.689Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "7fd985c5665a701f4b343d5ce1edbd4f763f1aba9af6c147dcf72192d9194d2d",
+      "checkedAt": "2026-11-29T10:59:12.169Z",
+      "resultCausality": {
+        "R1": "導師及學生停止下節前的重唱，編歌者改指課本回應；理解效果留待導師自己的課內檢查。",
+        "R2": "在合法授課時段完成逐人理解核對，發現歌詞對概念的簡化並修正；部分課程延後。",
+        "R3": "學生將歌詞對應到題目並找出誤解處，部分同學需後續補練；不再重唱干擾下堂。",
+        "R4": "無聲節奏提示改為個別自選，降低下堂干擾；學生需重新熟悉且效果因人而異。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-2": "編歌學生停止跟著同儕反覆唱副歌，轉向確認內容是否真的被理解。",
+        "R2:student_a:4-1": "學生由重複演唱轉向對照題目解釋並主動修正歌詞，增加實際學習投入。",
+        "R3:student_a:4-1": "學生實際以題目驗證記憶效果並修正不精確歌詞，增加學習上的主動性。",
+        "R4:student_a:4-1": "發現無聲節奏版自己也會忘記某句後，主動將新提示寫在頁角並準備先自己試熟，把方法練到可用的動機提升。",
+        "R1:student_a:2-4": "學生被告知不能繼續唱到別堂課且不能用笑點代替理解後，感到有些失落。",
+        "R1:teacher:6-2": "導師自己也差點跟著哼起來卻及時停住，不隨班上合唱氣氛起鬨而影響下節課。",
+        "R1:teacher:4-1": "導師強調不能用笑點代替理解，並把問題留到自己的課內處理，重視紮實學習成效。",
+        "R2:student_a:2-4": "編歌學生原本興奮舉手，解釋時卻發現漏了限制條件且被後排嘲笑而臉紅，愉悅感下降。",
+        "R2:teacher:11-2": "逐人解釋花掉不少課時，導致原本準備的最後一題只得改下次做，時間餘裕減少。",
+        "R2:teacher:4-1": "導師不讓學生只靠齊唱過關，要求各自解釋並對齊題目限制條件以達成真正理解。",
+        "R3:student_a:6-2": "學生看清大家只記得好笑押韻而未真懂後，不再盲從原本唱法，表示下次要先拿題目測試再決定唱哪段。",
+        "R3:teacher:11-2": "下課鐘響時仍有幾人未完成確認，課堂時間餘裕不足。",
+        "R3:teacher:4-1": "導師逐句將歌詞配回題目並補上原有條件，且不因時間到就宣稱全部學會，嚴格把關成效。",
+        "R4:student_a:6-2": "學生沒有要求同學都跟著自己敲拍子，尊重他人直接看筆記或默念的選擇，自己先記下提示待熟練後再分享。",
+        "R4:teacher:6-2": "導師不要求全班統一齊唱或統一敲節奏，改採自願使用的無聲節奏提示。",
+        "R4:teacher:4-1": "導師在不干擾下節課的前提下調整記憶輔助方式，並務實面對並非所有人都立刻記對的現況。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fd823573d469a7f8e22d98b4b2beaf6683858b3f5eb91f2307599245cae9da96",
+      "checkedAt": "2026-12-04T23:05:12.587Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "33a4fcf03713c971a1902210cd6fad47f071be51616a61f5901ac2d9322dd411",
+        "beforeSha256": "20455ea81622363d18640b24afed8bb740dbecf80744e1d374cce754b1450cbd",
+        "beforeEvidenceSha256": "94e9795ee6abbefbae568068165e8627b2e156703fea29f5398f547619e18d4b",
+        "afterSha256": "fd823573d469a7f8e22d98b4b2beaf6683858b3f5eb91f2307599245cae9da96",
+        "evidenceStateSha256": "8480023b7789f1e9ac74b1e6de99ce9390c8b947382135fb44a2c0e5327b6a86"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fd823573d469a7f8e22d98b4b2beaf6683858b3f5eb91f2307599245cae9da96",
+    "seedAssignmentVersion": 1
+  }
+}

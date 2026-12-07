@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0592",
+  "seedId": "S0905",
+  "codes": [
+    "2-4",
+    "3-3",
+    "8-3",
+    "9-4"
+  ],
+  "batch": "G0577-G0600",
+  "sourcePath": "content/events-v1/G/G0577-G0600/G0592.md",
+  "planningSourcePath": "content/events-v1/G/G0577-G0600/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G09",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f88deca70f519e1c645b8fb04570d0e61ad64a93c458e0ad1a63a8180e30124a",
+      "checkedAt": "2026-11-27T08:46:53.301Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "在完整權利確認後，只評估保留無誤導的製作片頭。",
+            "action": "導師已提出限用途片頭評估與意願詢問，尚未重新公開或取得新授權。",
+            "tradeoff": "成片變短，也可能無法分乾淨"
+          },
+          {
+            "id": 2,
+            "text": "這次不採影片，正常課內只看已確認的文字與實作紀錄。",
+            "action": "導師已取消自身非必要影片展示，改用已核實可用資料，不刪必要證據。",
+            "tradeoff": "少了幽默成片"
+          },
+          {
+            "id": 3,
+            "text": "邀作者在核准條件內自願示範模型實測過什麼。",
+            "action": "導師已提出限安全核定條件的模型示範邀請，尚未同意或安排實測。",
+            "tradeoff": "要留課內時間"
+          },
+          {
+            "id": 4,
+            "text": "我用自有圖說明尺度與載重不能直接放大，不再操作現物。",
+            "action": "導師已在授課範圍以自製可用圖提供尺度說明，不進行人體或不安全試載。",
+            "tradeoff": "少了動手觀察"
+          },
+          {
+            "id": 5,
+            "text": "作者願意的話，另寫一段只談實測條件的作品說明，先只給自己用。",
+            "action": "導師已發出不評罰的有限自願作品說明邀請，未將新稿當必要更正的替代。",
+            "tradeoff": "多一小段整理，也可拒絕"
+          },
+          {
+            "id": 6,
+            "text": "下次正常班務討論影像怎麼讓人誤以為真，不播放這個人的片。",
+            "action": "導師已安排無指認的一般影像判讀延伸，不使用未授權片段。",
+            "tradeoff": "用掉班務時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想搭，回去拿自己的紙做個擺件，承不了就讓它歪著。",
+          "action": "導師已以自有安全紙材製作無承載用途的私人小橋擺件，不作人體試載或公開安全主張。",
+          "tradeoff": "花私人材料與空檔，也可能馬上垮"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3999202611
+        },
+        "selectedIds": [
+          3,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 4,
+          "D": 3
+        },
+        "optionsDigest": "32b7cc0d28aada892b352253f7993c1a346e40797609d24fc976b190e47d6ebe"
+      },
+      "consequenceDirections": {
+        "A": "教師能玩結構，不把擺件拿來向學生誇承重。",
+        "B": "能保留真正做成的事，不要求再拍片自證。",
+        "C": "可學推論邊界，圖不取代原必要事實更正。",
+        "D": "能看見小尺度限制，不能把示範推向更大荷載。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "209499842ff9328678a56f07159b12edbb3ea320f6cbba26a4c9b0b6da28bfe7",
+      "checkedAt": "2026-12-02T01:54:40.982Z",
+      "resultCausality": {
+        "R1": "教師完成自有安全紙橋擺件且未人體試載；學生維持已停止誤導傳播的安全判斷。",
+        "R2": "導師提出自願新說明邀請、未獲補稿同意；本人另核對原影片與測試敘述，排除無據人體承載說法，模型仍只限核定安全條件。",
+        "R3": "教師完成尺度與載重圖說而未操作危險現物；學生更正模型與人體安全的錯誤類推。",
+        "R4": "安全條件示範僅邀請、未獲同意或安排實測；師生實際核對原影片僅有模型受力畫面，不採無據人體承載說法。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:8-3": "學生不再採信模型可放大承載人的誤導資訊",
+        "R1:student_a:9-4": "學生維持並實際說明試載安全限制",
+        "R1:teacher:2-4": "教師完成私人創作而愉快",
+        "R2:student_a:8-3": "學生不再以縮小模型結果推定人體安全",
+        "R2:student_a:9-4": "學生正確辨識並實際說明危險試載不可行",
+        "R2:teacher:8-3": "導師本人逐句對照原影片畫面與所稱試驗，劃去沒有支持的人體承載說法，減少未查證就採信的傾向；不是借學生的修正算給教師",
+        "R2:teacher:9-4": "教師確實維持安全示範與原處置邊界",
+        "R3:student_a:8-3": "學生修正錯把模型成功視作人體安全的採信",
+        "R3:student_a:9-4": "學生主動確認不進行危險試載",
+        "R3:teacher:3-3": "教師實際製作可用的尺度比較圖說",
+        "R3:teacher:9-4": "教師以合規圖說取代不安全操作",
+        "R4:student_a:8-3": "學生不再將小比例試驗推論為人體可走",
+        "R4:student_a:9-4": "學生明確拒絕人體試載並指出實際限制",
+        "R4:teacher:8-3": "導師本人親自核對暫停畫面只顯示小模型受力，排除未曾有證據的人體承載說法，未查證採信傾向下降；與要求安全核定9-4不同",
+        "R4:teacher:9-4": "教師限定必須核准安全條件才能示範",
+        "R1:teacher:3-3": "導師本人用自有紙材完成一件無承載用途的小橋擺件，真實執行完成私人製作任務；不將單純未做人體試載重算安全意識增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f44b23e7450a91f893237c76af1feffd2742645790918a7993a5e390f59df0b9",
+      "checkedAt": "2026-12-04T16:19:43.633Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "fe5881cb4494d4cff020b8d623f04bbfefb93407ed09c8f30a48bcb349d158a0",
+        "beforeSha256": "5b557771d5ba616106463c2cb8f3f51f7b52dba789b65d39208090a46b3ca45e",
+        "beforeEvidenceSha256": "53ff75a6e0afe289a77b763bf131fc616e43b3b67ec66d5f587d19e399bc6e80",
+        "afterSha256": "f44b23e7450a91f893237c76af1feffd2742645790918a7993a5e390f59df0b9",
+        "evidenceStateSha256": "539e47437c9f64c03ae5dc47ca266a6c9b266f85d3a798498eb348e2e7a492aa"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f44b23e7450a91f893237c76af1feffd2742645790918a7993a5e390f59df0b9",
+    "seedAssignmentVersion": 1
+  }
+}

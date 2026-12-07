@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0447",
+  "seedId": "S0630",
+  "codes": [
+    "2-3",
+    "5-2",
+    "11-1",
+    "12-3"
+  ],
+  "batch": "G0433-G0456",
+  "sourcePath": "content/events-v1/G/G0433-G0456/G0447.md",
+  "planningSourcePath": "content/events-v1/G/G0433-G0456/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d1594bff0b8831c4210464bddbf7d58b2cf2898788c0f1ba0cdd98054d8057bd",
+      "checkedAt": "2026-11-28T13:29:23.474Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只替這位明確請託的同事與我自己下單，各自確認餐點與費用。",
+            "action": "導師已只替明確請託的這位同事與本人下單，各自確認餐點與費用，未代其他人點餐。",
+            "tradeoff": "範圍小，但仍要等他作出選擇"
+          },
+          {
+            "id": 2,
+            "text": "今天不合訂，我們各自找自己的晚餐。",
+            "action": "導師已決定今天不合訂，各自找自己的晚餐。",
+            "tradeoff": "不用當總召，也少了可能共攤的運費"
+          },
+          {
+            "id": 3,
+            "text": "貼出一次菜單與截止時間，只收主動確認的人，不替沒回覆者點。",
+            "action": "導師已貼出一次菜單與截止時間，只收主動確認的人，不替沒回覆者點。",
+            "tradeoff": "可保留合訂，也增加我的整理負擔"
+          },
+          {
+            "id": 4,
+            "text": "把店家聯絡方式交給同事，由他決定是否自己發起合訂。",
+            "action": "導師已把店家聯絡方式交給同事，由他決定是否自己發起合訂。",
+            "tradeoff": "我退出代辦，但他未必還有精神接"
+          },
+          {
+            "id": 5,
+            "text": "我先買自己的，再問他是否願意自己跟店家加一份。",
+            "action": "導師已先買自己的，再問他是否願意自己跟店家加一份。",
+            "tradeoff": "不必替他猜菜色，也不保證店家來得及合併"
+          },
+          {
+            "id": 6,
+            "text": "若雙方都願意，離開辦公室到正常營業的店各點各的。",
+            "action": "導師已提議若雙方都願意，離開辦公室到正常營業的店各點各的。",
+            "tradeoff": "暫時放下工作，也要多花走路與用餐時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我現在只想吃，拿自己原本備著的食物先開，不接今天這單。",
+          "action": "導師已吃自有安全適合食物並退出尚未成立的私人代訂，不拿公費、不替其他人取消已確認訂單。",
+          "tradeoff": "放棄想吃的便當，也可能讓他覺得被丟下"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3731536434
+        },
+        "selectedIds": [
+          4,
+          3,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 3,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "5a756ffcad2636f6101f2d7a69bb6d7f0603fc5b520128a74843194575fbc68e"
+      },
+      "consequenceDirections": {
+        "A": "不用當總召也不必等湊單，但少了可能共攤的運費。",
+        "B": "貼出一次菜單與截止時間可保留合訂，但增加整理負擔。",
+        "C": "若他不接，其他人只能各自處理，不能強迫他服務。",
+        "D": "教師先處理自己的飢餓，同事的晚餐仍由本人決定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:29:23.469Z",
+          "reason": "B4定向修正：修正ord1「明確委託的兩人」與開場僅一位同事直接請託不符，改為只替該位明確請託的同事與本人下單；順手修飾ord2/ord6語病，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "只替明確委託的兩人下單，各自確認餐點與費用。",
+                "action": "導師已只替明確委託的兩人下單，各自確認餐點與費用。",
+                "tradeoff": "範圍小，但仍要等他作出選擇"
+              },
+              {
+                "id": 2,
+                "text": "今天不合訂，我們各自找自己的晚餐。",
+                "action": "導師已今天不合訂，我們各自找自己的晚餐。",
+                "tradeoff": "不用當總召，也少了可能共攤的運費"
+              },
+              {
+                "id": 3,
+                "text": "貼出一次菜單與截止時間，只收主動確認的人，不替沒回覆者點。",
+                "action": "導師已貼出一次菜單與截止時間，只收主動確認的人，不替沒回覆者點。",
+                "tradeoff": "可保留合訂，也增加我的整理負擔"
+              },
+              {
+                "id": 4,
+                "text": "把店家聯絡方式交給同事，由他決定是否自己發起合訂。",
+                "action": "導師已把店家聯絡方式交給同事，由他決定是否自己發起合訂。",
+                "tradeoff": "我退出代辦，但他未必還有精神接"
+              },
+              {
+                "id": 5,
+                "text": "我先買自己的，再問他是否願意自己跟店家加一份。",
+                "action": "導師已先買自己的，再問他是否願意自己跟店家加一份。",
+                "tradeoff": "不必替他猜菜色，也不保證店家來得及合併"
+              },
+              {
+                "id": 6,
+                "text": "若雙方都願意，離開辦公室到正常營業的店各點各的。",
+                "action": "導師已若雙方都願意，離開辦公室到正常營業的店各點各的。",
+                "tradeoff": "暫時放下工作，也要多花走路與用餐時間"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我現在只想吃，拿自己原本備著的食物先開，不接今天這單。",
+              "action": "導師已吃自有安全適合食物並退出尚未成立的私人代訂，不拿公費、不替其他人取消已確認訂單。",
+              "tradeoff": "放棄想吃的便當，也可能讓他覺得被丟下"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3059709827
+            },
+            "selectedIds": [
+              1,
+              4,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 4,
+              "B": 6,
+              "C": "emotional",
+              "D": 1
+            },
+            "optionsDigest": "f4bdb6f71f194c053b8f9e2e60a44435dff9c1d33ce1011fba49c8617b7d02e3"
+          },
+          "previousConsequenceDirections": {
+            "A": "若他不接，其他人只能各自處理，不能強迫他服務。",
+            "B": "晚餐不再等訊息湊單，仍須各自承擔未完工作安排。",
+            "C": "教師先處理自己的飢餓，同事的晚餐仍由本人決定",
+            "D": "其他人不被自動算入，兩人的訂單照正常條件處理。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b84871190940e45c46bfe7b55b78b7aa8266bf82174587f9518d21faa19b3eca",
+      "checkedAt": "2026-11-30T11:43:12.656Z",
+      "resultCausality": {
+        "R1": "當日沒有形成集體訂單，相關同事各自決定並取得晚餐；導師未承接代訂責任。",
+        "R2": "已按自願確認名單完成一次合訂，未替未回覆者下單；導師增加一次私人訂餐整理與分餐工作。",
+        "R3": "導師已交還店家資訊並退出代訂；同事自行訂購個人餐點，未成立辦公室合訂。",
+        "R4": "導師已食用自備食物並退出尚未成立的代訂；同事自行完成個人訂餐，雙方當晚互動變少。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G021",
+          "values": [
+            -1,
+            -2,
+            1,
+            0
+          ],
+          "key": "-1,-2,1,0"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:12-3": "同事停止替整辦公室決定餐點並自行選擇自己的晚餐",
+        "R1:teacher_a:5-2": "同事最後理解導師不合訂的界線，仍願意親近交流",
+        "R1:teacher:2-3": "導師不再需處理整辦公室訂餐，也吃到自己的晚餐，當次疲累小幅減輕",
+        "R2:teacher_a:12-3": "同事不再主張替所有辦公室成員選同一餐，改自己回覆需求",
+        "R2:teacher_a:5-2": "同事吃到自行確認的餐點並主動關心導師不該總被拉來代訂",
+        "R2:teacher:11-1": "導師實際整理名單、下單及核對分餐，承接一次私人協調任務負荷",
+        "R3:teacher_a:12-3": "同事放棄代整辦公室發起訂餐，改按本人需求下單",
+        "R3:teacher_a:5-2": "同事與導師仍有親切的互動，不再把拒代訂視為疏遠",
+        "R3:teacher:2-3": "導師自行買好並吃完晚餐，實際短暫坐下休息後疲累稍緩；不把未承接集體代訂本身當疲勞下降",
+        "R4:teacher_a:5-2": "同事因導師不再代訂而當晚減少親近互動，略有疏離",
+        "R4:teacher_a:12-3": "同事停止要求導師替辦公室所有人決定餐點",
+        "R4:teacher:2-3": "導師及時吃自己的食物且不再處理訂單，疲勞有所緩解"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B19 24篇96R獨立語意核讀及29R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "470309c222dd5e9263aebf00adc06c4ee0458b017c1331a77c178e9509922c93",
+      "checkedAt": "2026-12-04T16:19:39.166Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1a26e2a1d30a80e17c5f10ea217a08974e690fa5edfd32527d3da98c01548587",
+        "beforeSha256": "5e533fb3cead1dddaf0a096addcf83e151c4b894bac9bd0576491ef31587fe7d",
+        "beforeEvidenceSha256": "a0d1beaefd545096fd8436e6e5ae11042a813d1e4d9eeaa21ff2686a0fa2f1dd",
+        "afterSha256": "470309c222dd5e9263aebf00adc06c4ee0458b017c1331a77c178e9509922c93",
+        "evidenceStateSha256": "1a9805983d18764093ddb7a4e61b2122730dba4d194802d06369910d9fdc4860"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "470309c222dd5e9263aebf00adc06c4ee0458b017c1331a77c178e9509922c93",
+    "seedAssignmentVersion": 1
+  }
+}

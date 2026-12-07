@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1123",
+  "seedId": "S1726",
+  "codes": [
+    "1-1",
+    "4-3",
+    "7-1",
+    "9-2"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1123.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G02",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "28d75641e5a8a69897f8b9477a713e5d0a165571ca1f14eb70d7b568ab1df900",
+      "checkedAt": "2026-11-27T17:26:48.407Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "今天不加新活動，讓各自依合宜計畫學習。",
+            "action": "不新增教師額外活動，在必要任務與支持下維持合理自主安排。",
+            "tradeoff": "教師少掌握即時進度。"
+          },
+          {
+            "id": 2,
+            "text": "提供一張自願使用的空白時間規畫卡。",
+            "action": "自製一般學習工具，不要求上交或審查私人讀書計畫。",
+            "tradeoff": "花備課，可能不用。"
+          },
+          {
+            "id": 3,
+            "text": "另邀學生自願分享一個安排時間的方法。",
+            "action": "提出不比較成績的一般經驗交流，不讓完成者變強制助教。",
+            "tradeoff": "占班務，可能冷場。"
+          },
+          {
+            "id": 4,
+            "text": "詢問科任有哪些合法延伸閱讀可自選。",
+            "action": "查詢既有資源資訊，不代取得教材或派新增必做作業。",
+            "tradeoff": "可能沒有。"
+          },
+          {
+            "id": 5,
+            "text": "提議保留一小段自願提問時間，其餘自己安排。",
+            "action": "提出不妨礙合理自主的教師額外答疑邀請，未強迫所有人參與。",
+            "tradeoff": "自己增加回應時間。"
+          },
+          {
+            "id": 6,
+            "text": "我另整理一個不記名的公共推薦架，供想找材料的人。",
+            "action": "在權限與合法來源範圍內自願整理既有可用材料，不保證每人有適合文本。",
+            "tradeoff": "占整理時間，空間有限。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "他那張表排得比我漂亮，我有點不服，想拿自己的空白計畫跟他一起填一次，但不要求他照我的。",
+          "action": "提出教師本人自願參與的一般規畫交流，不展示他人個資或代學生決定。",
+          "tradeoff": "花休息，自己的混亂會露餡。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 206845054
+        },
+        "selectedIds": [
+          5,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "9c7a051e9e47e3a86cb419f4e9af9f5472f1401ac2bcc5a89d2cb216b3b30a6e"
+      },
+      "consequenceDirections": {
+        "A": "學生可拒絕，教師不以互動證明自己時間管理較好。",
+        "B": "學生可拒，不能延後其必要休息作分享。",
+        "C": "不用不影響自主權，工具不保證效率。",
+        "D": "學生可不提問，不能以提問換自主資格。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c719ff96d8402a29fb943a03a64c229409375fc85bcd2238f92dc6945da129a6",
+      "checkedAt": "2026-12-04T23:42:22.338Z",
+      "resultCausality": {
+        "R1": "師生完成自願一般規畫交流，各自修正空白計畫；學生維持合理自主預習。",
+        "R2": "完成小組自願時間管理經驗交流，未公布成績或指派學生擔任助教。",
+        "R3": "教師製作並提供自願空白規畫卡，主角學生雖不用卡片但在自有筆記本實際試用分欄方法；未變成強制填報。",
+        "R4": "教師實際提供自願提問時間並維持合理自主學習；學生依需求參與，未以考試全對設特權。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "教師親自重新安排自己的工作表而非堅持學生照教師模板，提升本人自主規畫需求。",
+        "R1:student_a:4-3": "學生實際保有並調整已完成必要任務後的自主讀書安排，自主需求獲得具體實踐。",
+        "R1:student_a:9-2": "學生自願配合教師提出的共同規畫交流，對具體邀請的配合程度提升。",
+        "R2:teacher:1-1": "教師明確保留未完成者的必要支持與完成者的學習權益，提升自身課務責任實踐。",
+        "R2:student_a:4-3": "學生自選分享範圍與方法，當次自主安排需求更獲實踐。",
+        "R2:student_a:9-2": "學生在自主同意的範圍內實際配合教師小組交流安排，安排配合度增加。",
+        "R3:teacher:1-1": "教師實際製作不侵犯學生私人讀書安排的支持工具，當次課務責任落實增加。",
+        "R3:student_a:4-3": "學生明確選擇繼續使用自己的筆記本而非被迫採新卡，自主需求獲具體表達。",
+        "R3:student_a:9-2": "學生雖未採用新卡，仍實際依教師提出的必做與自選分欄方式在自己的筆記本試畫一格，對具體自願安排的配合增加。",
+        "R4:teacher:1-1": "教師親自回答學生實際提出的問題並兼顧自主學習界線，課務責任落實增加。",
+        "R4:student_a:4-3": "學生在已完成必要任務後確實自主選擇預習內容，自主需求得到實踐。",
+        "R4:student_a:1-1": "學生在得知可不參與答疑後仍自行打開下週雜誌按原計畫預習，實際履行自己的學習安排；不重算開場已完成的訂正作業。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c719ff96d8402a29fb943a03a64c229409375fc85bcd2238f92dc6945da129a6",
+      "checkedAt": "2026-12-04T23:42:22.341Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "dca30fe929d1f58cf89610b04e63ad92368a3824245ddb116919d49e940a875c",
+        "beforeSha256": "fb974f59e128055a05a3ff6c5ddb215143542f9baf69d29495fd76efe8a9dd12",
+        "beforeEvidenceSha256": "3f41dcebf57960a6003ad5ceec6e14ac35242d488424ddb7324e02a084a156b3",
+        "afterSha256": "ace10cd1a535580dc1072283d54b825e1dc3926a20bab6a2d3d2f12c36d5b4dc",
+        "evidenceStateSha256": "3ef1819e6af5c1e01a8ee5d7f1d5e76f75d6e43fddfc8c5b62b71070607cbbb3"
+      },
+      "lastDialoguePolish": {
+        "plan": "612361fd2a22ac3aa7b3499e1dd1a6b984802fbf7322de77bc4196f6cbe709bc",
+        "beforeSource": "ace10cd1a535580dc1072283d54b825e1dc3926a20bab6a2d3d2f12c36d5b4dc",
+        "beforeEvidence": "8c6b777f117ba7b5a7f3adbcc300f4dcdcf369bba6af14443421a485a432ffc3",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "revoice",
+            "why": "把小組分享寫成學生自己的口吻，不替未標定的提問者掛立繪。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c719ff96d8402a29fb943a03a64c229409375fc85bcd2238f92dc6945da129a6",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0870",
+  "seedId": "S1330",
+  "codes": [
+    "2-4",
+    "5-2",
+    "6-3",
+    "12-2"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0870.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "49a84979db9a80c701b596099ca7169c1a0e848c1329835444a712a410fc3040",
+      "checkedAt": "2026-11-27T15:03:31.118Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只回一句謝謝關心，不談醫療細節。",
+            "action": "導師已作本人有限一般性致謝，不揭私人醫療資訊。",
+            "tradeoff": "他可能覺得被擋"
+          },
+          {
+            "id": 2,
+            "text": "今天停止桌邊額外閒聊，照原班務走。",
+            "action": "導師已停止本人本次非必要桌邊寒暄，維持原正常聯繫。",
+            "tradeoff": "親近感暫時少"
+          },
+          {
+            "id": 3,
+            "text": "用教師自編無識別例子，在原班務時間談看到與猜測。",
+            "action": "導師已安排有限虛構資訊辨認活動，不公開原醫療內容。",
+            "tradeoff": "用掉短段時間"
+          },
+          {
+            "id": 4,
+            "text": "邀他自願說明自己希望怎麼表達關心，不再追牙醫。",
+            "action": "導師已提出有限自願關心方式詢問，未取得參與或新關係承諾。",
+            "tradeoff": "可能只說不知道"
+          },
+          {
+            "id": 5,
+            "text": "回應一般上課安排，今天不加個人近況分享。",
+            "action": "導師已提供原可公開的有限當日課務資訊，不揭私人近況。",
+            "tradeoff": "沒有他想聽的新消息"
+          },
+          {
+            "id": 6,
+            "text": "收回本人原桌邊容易看見的私票據，另作自己的遮存方式。",
+            "action": "導師已調整本人私票據的後續保管方式，不蒐查學生資料或重用已公開資訊。",
+            "tradeoff": "自己要多整理"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我其實也捨不得他以後什麼都不問，乾脆讓他問一個我願意回答的普通小問題，答不答由我，不讓他替我播全班預告。",
+          "action": "導師已提出限本人同意範圍的自願單題一般交流，未取得提問或透露醫療資訊。",
+          "tradeoff": "可能還會被誤傳，我也得自己守界線"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2071497552
+        },
+        "selectedIds": [
+          3,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 3,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "739c3914285d0957098376c70ea47fe392578c8cde426b0fd299cea66aed22ed"
+      },
+      "consequenceDirections": {
+        "A": "可保私人界線，不把關心一概當錯。",
+        "B": "可教界線，不重演原收據。",
+        "C": "教師提出一次本人可拒答的有限私人寒暄，不給醫療查問權或學生傳訊任務。",
+        "D": "可給可預期教學，不用日程證明自己沒脾氣。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "137ec76fcab8b36231d6c7f1916ef531052c57a149cd9e1417484a4713684070",
+      "checkedAt": "2026-12-01T15:42:28.768Z",
+      "resultCausality": {
+        "R1": "導師有限致謝而未公開醫療資訊；學生停止以收據內容推測並對同儕轉述，仍願與導師正常交談。",
+        "R2": "完成原班務時間內無識別資訊辨認活動；學生主動澄清先前對教師情緒的猜測，未公開醫療細節。",
+        "R3": "學生自願改問一般班務問題並向同儕分享可公開的作業分類；教師未透露看診資訊。",
+        "R4": "教師僅確認當日正常課務；學生收回自己寫的猜測紙條並向近旁同學澄清，未公開私人醫療資訊。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師看到學生停止傳播且仍願好好說話，當下情緒稍緩",
+        "R1:student_a:6-3": "學生主動停止轉傳收據話題，減少未經確認的對外談話",
+        "R2:teacher:6-3": "教師主動在原班務短段發起無識別的共同討論、邀學生提出不同看法，當次主動互動增加；不是以溝通清楚或能力提升解釋6-3。",
+        "R2:student_a:6-3": "學生實際向先前聽到傳言的同學澄清猜測，不再單向廣播",
+        "R2:student_a:12-2": "學生明言不再拿表哥與診所的連結追索教師生活細節",
+        "R3:teacher:2-4": "教師聽到學生把話題轉到正常班務，當下感到較愉快",
+        "R3:student_a:6-3": "學生自願把新話題帶回同儕間繼續分享，當次主動交流增加；內容合宜是界線，不直接等於能力加分。",
+        "R3:student_a:12-2": "學生放下追問教師診療的念頭，將注意轉回可公開課務",
+        "R4:student_a:6-3": "學生主動收回並澄清原先的猜測紙條，調整對外表達",
+        "R4:student_a:2-4": "學生看見自己嚇到同學後不再只覺得好玩，當下開心程度略降",
+        "R1:student_a:5-2": "學生經有限回應後仍主動回來徵求是否可聊天，得知拒答不等於疏遠後更自在地靠近導師，親近感略增；不能把尊重私事界線當關係變疏。",
+        "R4:teacher:2-4": "教師雖把正常課務交代清楚，對原本輕鬆的聊天變成彼此防備感到失落，當次愉悅下降；完成課務說明不是社交主動性增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3b18b2d0c82cea437b6bbc8cbc41ec0b91a3c92dcb73ce7a2e93f96048b27571",
+      "checkedAt": "2026-12-04T16:19:54.732Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "011c39bc5b57e3cfe088e5395a9954b98c9ec327309dad0842cf7faa474416d5",
+        "beforeSha256": "aa1ada031f063f5b16fca01f740ba2a55c45930e7575454071b0f5ed2ed5f99c",
+        "beforeEvidenceSha256": "7ea2e82b6d3ddc55cca6c3db9d1d5627c1807b141a4253912db4bb1ab588c316",
+        "afterSha256": "3b18b2d0c82cea437b6bbc8cbc41ec0b91a3c92dcb73ce7a2e93f96048b27571",
+        "evidenceStateSha256": "f6d38c6908294318da4c60aec38586ef070c04b2dbbf3ef33135121a4992b3c5"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3b18b2d0c82cea437b6bbc8cbc41ec0b91a3c92dcb73ce7a2e93f96048b27571",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0914",
+  "seedId": "S1406",
+  "codes": [
+    "2-2",
+    "4-2",
+    "7-1",
+    "8-4"
+  ],
+  "batch": "G0913-G0936",
+  "sourcePath": "content/events-v1/G/G0913-G0936/G0914.md",
+  "planningSourcePath": "content/events-v1/G/G0913-G0936/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e4913ebca45a1d6e467cc31a51b7b92302609f95ef0ec77eed0b986052605ef7",
+      "checkedAt": "2026-11-27T15:22:49.792Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "依已核實程序與本人可行條件辦本次安檢。",
+            "action": "玩家已向原權責提出本人可配合的合法安檢安排，未完成檢查或取得結果。",
+            "tradeoff": "要花原休息時間"
+          },
+          {
+            "id": 2,
+            "text": "詢問正式改約條件，今天不臨時開門。",
+            "action": "玩家已提出原合法安檢改約需求，未取得日期或免除必要義務。",
+            "tradeoff": "可能要另排時間"
+          },
+          {
+            "id": 3,
+            "text": "向管理者查現有可公開預告方式，不再由我猜身分。",
+            "action": "玩家已提出既有安檢通知方式確認，不取得新管理制度。",
+            "tradeoff": "下次仍可能來不及看"
+          },
+          {
+            "id": 4,
+            "text": "只回覆總幹事本人已知部分，不再在群聊評論廠商。",
+            "action": "玩家已停止本人非必要廠商公開推論，維持原必要事實說明。",
+            "tradeoff": "大家可能仍追問"
+          },
+          {
+            "id": 5,
+            "text": "請原管理者在允許範圍確認現場接續，我不介入盤查。",
+            "action": "玩家已提出限原管理職權的有限現場聯繫需求，未取得人力或警政結果。",
+            "tradeoff": "像少做一點"
+          },
+          {
+            "id": 6,
+            "text": "和家人自願確認今後門鈴核實分工，不替全社區定規則。",
+            "action": "玩家已提出有限家庭自願聯繫協作邀請，未取得同意或更改社區程序。",
+            "tradeoff": "家人也要花時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我還是怕，也不想裝自己很勇敢，這次請家人若方便陪我依原核實方式一起接待；不把確認過了當自己不能怕。",
+          "action": "玩家已提出需家人自願、原程序允許的有限當次陪同邀請，未取得答應、入門或安檢完成。",
+          "tradeoff": "要承認膽小，也可能沒人能陪"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3192182944
+        },
+        "selectedIds": [
+          3,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 3,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "de76d5b6be369330472e33d8918b280fb7e47edf2905eb1084c20b17e0fe0c56"
+      },
+      "consequenceDirections": {
+        "A": "可處理必要事項，不等已檢查通過。",
+        "B": "可改善資訊，查詢不是公告已變。",
+        "C": "可減擴散，不撤必要更正。",
+        "D": "玩家提出當次實際私人陪伴請求，與一般未來分工不同，不強迫家人或以陪伴代專業身分確認。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "56318cacb797475ecaf2562f6427aaa6418ef3d6ae547e6f99d25eab4f46472c",
+      "checkedAt": "2026-12-02T02:57:59.862Z",
+      "resultCausality": {
+        "R1": "完成本戶當次安檢並查看紀錄，晚餐延後。",
+        "R2": "查到現有公告位置並將查詢方式傳給鄰居，本戶本次尚未查檢。",
+        "R3": "已私下限於親見事實回覆管理方，對群聊沒有追加評論，當次未完成安檢。",
+        "R4": "家人同意電話陪同，經既有核對完成本戶安檢，未約定長期陪同。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-2": "核對身分後親見安檢完成，門內等待時的焦慮緩和。",
+        "R1:teacher:4-2": "看見對方願意先逐項說明再動手，更重視保有看清楚才同意進門的條件。",
+        "R2:teacher:8-4": "取得可核對的通知位置後主動轉給同樣沒看到的鄰居。",
+        "R2:teacher:2-2": "確認舊通知仍可能漏接，要自己再找空檔，對下次來訪仍焦慮。",
+        "R3:teacher:8-4": "選擇收回原本準備公開回擊的文字，主動對群組發訊的傾向降低。",
+        "R3:teacher:2-2": "有人追問住戶位置，教師離開玄關等待，仍因注意力轉到自家而更加不安。",
+        "R4:teacher:7-1": "原本不能到場的家人實際挪出睡前時間陪通話，教師得到當次家庭支援。",
+        "R4:teacher:2-2": "開門時有熟悉聲音陪伴並完成核對及檢查，當次焦慮稍減。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "a8abf87db2d39d13d5d6f36d3283da9621399386f060f701e0d63782c275433f",
+      "checkedAt": "2026-12-04T16:19:56.318Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "11c06a692ea755b5dc477f24e5a98ed666cb494d0002ca7665df1ef85b9bb784",
+        "beforeSha256": "7b0dedc1220aa46790f0f3295afff92a546520cabdc3af5de4ec86852e46b8ea",
+        "beforeEvidenceSha256": "aa5efdd20b708cde4cccdf85f2e9317c287ef8ef4c287b544edf14cd08c72713",
+        "afterSha256": "a8abf87db2d39d13d5d6f36d3283da9621399386f060f701e0d63782c275433f",
+        "evidenceStateSha256": "ddc3fd5efeccf9456e42dcb53d1ba11e1f2b6e4bd3b52c7ac64dfb914784f8a3"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "a8abf87db2d39d13d5d6f36d3283da9621399386f060f701e0d63782c275433f",
+    "seedAssignmentVersion": 1
+  }
+}

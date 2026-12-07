@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0724",
+  "seedId": "S1121",
+  "codes": [
+    "7-3",
+    "8-4",
+    "9-4",
+    "10-4"
+  ],
+  "batch": "G0721-G0744",
+  "sourcePath": "content/events-v1/G/G0721-G0744/G0724.md",
+  "planningSourcePath": "content/events-v1/G/G0721-G0744/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "04a6818fe67e1f39e367dd115da4c14f3048270dceb742d8e34a6669d4b4400a",
+      "checkedAt": "2026-11-27T13:36:30.138Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "改成無臉的正確帽位剪影，不再辨得出車主。",
+            "action": "導師已提出需作者同意的無臉剪影方案，未取得改作同意或更動原件。",
+            "tradeoff": "失去最逗的表情"
+          },
+          {
+            "id": 2,
+            "text": "這次不展示原畫，只給作者個別方法回饋。",
+            "action": "導師已婉拒本次本人可決定的肖像展示，保留正常個別回饋。",
+            "tradeoff": "少一次被看見的機會"
+          },
+          {
+            "id": 3,
+            "text": "問車主和作者是否願意保留真實帽位，限這次靜態說明。",
+            "action": "導師已提出限定單次正確帽位展示的雙方意願詢問，未取得授權或公開。",
+            "tradeoff": "可能談不成"
+          },
+          {
+            "id": 4,
+            "text": "只調整非安全部位的誇張表情，帽位不動，先問雙方。",
+            "action": "導師已提出保留正確帽位的非安全圖像修改建議，尚未同意或修改。",
+            "tradeoff": "還是可能不喜歡"
+          },
+          {
+            "id": 5,
+            "text": "我用自有的通用圖說帽位，不用這張漫畫。",
+            "action": "導師已選用本人有權使用的通用正確帽位圖作有限教學，不複製學生肖像。",
+            "tradeoff": "教師要另備圖"
+          },
+          {
+            "id": 6,
+            "text": "請作者自願只談立架怎麼站穩，不出示人臉。",
+            "action": "導師已提出限結構方法的自願短分享邀請，未取得答應或公開原畫。",
+            "tradeoff": "少了人物討論"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也有大額頭，想畫就先問我，我自願當下一張的對象，不讓他一個人扛笑點。",
+          "action": "導師已提出以本人自願肖像另作圖的可拒絕邀請，尚未完成畫作或取得新使用授權。",
+          "tradeoff": "得挨畫，也可能像搶戲"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3652977677
+        },
+        "selectedIds": [
+          3,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 3,
+          "D": 1
+        },
+        "optionsDigest": "a0b0d04288a12e86da55713781445536c2765847d7d2b6df3fd30d68d135d1cf"
+      },
+      "consequenceDirections": {
+        "A": "教學不靠特定同學的臉，原作不被判成沒用。",
+        "B": "車主能退開，作者仍可不畫，安全帽位置不能因老師頭大就亂改。",
+        "C": "雙方可以拒絕，不能用安全教育逼交肖像。",
+        "D": "可以談戴法，去識別不等於原作者自動同意改作。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "9c81c787085024334de8e0eaf2c46e4631076be34f0393ea308ad531fbb37479",
+      "checkedAt": "2026-12-04T23:42:22.672Z",
+      "resultCausality": {
+        "R1": "教師使用自有正確帽位圖；學生另記安全差異、未公開原肖像。 教師以通用圖核對帽位、學生區分漫畫表情可誇張而安全位置不可照笑點修改，再協商同組核對。",
+        "R2": "導師同意使用本人肖像但作者未接新作；作者向同組補充正確帽位提醒。",
+        "R3": "車主拒絕公開肖像；作者留個人筆記，未取得雙方展示授權。 作者以為修正帽位即可展示、車主說明仍不願公開及教師分清兩人授權，作者才轉向安全要點。",
+        "R4": "作者拒絕直接改原件，自行另畫無臉草稿；正式展示未核可。 作者擔心原件被直接剪改、教師停在提案並等待其自行另起草稿的過程，未擅改原作品或公開新稿。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "教師重新具體講清安全帽帶位置，而非使用具辨識性的漫畫，安全意識增強。",
+        "R1:student_a:8-4": "學生向同組新指出原畫與正確帽帶間的差異，訊息主動告知增加。",
+        "R1:student_a:10-4": "學生主動與同組商量用不涉及車主肖像的圖核對，協調合作增加。",
+        "R2:teacher:8-4": "教師向全組明確告知自己的肖像同意僅為可拒絕邀請，非已完成畫作，訊息表達增加。",
+        "R2:student_a:8-4": "畫者主動向同組說明換成教師肖像仍須遵守的帽位，新增明確告知，非借用車主台詞。",
+        "R2:student_a:9-4": "畫者以原漫畫重新核對帽沿高度，指出不能為露額頭推高，安全辨識增加；未借用A分支的通用圖。",
+        "R3:teacher:8-4": "教師親自分別確認兩名權利人的意願，並清楚告知不得公開的範圍，資訊傳達增加。",
+        "R3:student_a:8-4": "學生主動向同組說明不展示車主肖像的新限制，訊息告知增加。",
+        "R3:student_a:10-4": "學生與同組重新商量安全說明要點而不強推原畫，協調合作增加。",
+        "R4:student_a:9-4": "學生主動將帽帶比例畫成無臉草稿，再次核對靜態安全位置，安全意識增強。",
+        "R4:student_a:10-4": "學生就自有新草稿與同組核對比例，具體合作增加，但未承諾公開。",
+        "R4:teacher:8-4": "導師主動向同組告知新稿仍是試稿、不供展示，資訊傳達增加；不把著作權同意當校園安全意識。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9c81c787085024334de8e0eaf2c46e4631076be34f0393ea308ad531fbb37479",
+      "checkedAt": "2026-12-04T23:42:22.674Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "2cf19cd965069a6294a971aa2fc1ece1d155b0d84060bbc6ad9368af91715e75",
+        "beforeSha256": "8d9de5494887b349e5cde7ceb8c8f446525276ef7c6521103cde33ad50f16ab9",
+        "beforeEvidenceSha256": "07d5724335660e84248acb0b4b3f6a6cd188d5fecf623b52d195205504413670",
+        "afterSha256": "407d14f3ef9fda7ccfe731846621f5f9a6ec52b686f60f905031240ef9d42c68",
+        "evidenceStateSha256": "9455f2af6c937c65c0842eab995c80ba62b3c3490323757209bd28e8941c5d3d"
+      },
+      "lastDialoguePolish": {
+        "plan": "637ab0833ae81e67644ec3804a5a83fe5c66d442e44484e494fe4abe23403f58",
+        "beforeSource": "407d14f3ef9fda7ccfe731846621f5f9a6ec52b686f60f905031240ef9d42c68",
+        "beforeEvidence": "b8a4950a0634673d03a36d2a4a01cbbeaf2cb6fd0f0b4e4316f950c4c385b3c5",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "保留教師比剪影、學生按圖與重新確認去臉仍須同意的原問句。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9c81c787085024334de8e0eaf2c46e4631076be34f0393ea308ad531fbb37479",
+    "seedAssignmentVersion": 1
+  }
+}

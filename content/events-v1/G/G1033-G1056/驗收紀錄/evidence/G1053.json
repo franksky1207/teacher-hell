@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1053",
+  "seedId": "S1623",
+  "codes": [
+    "3-3",
+    "6-2",
+    "8-1",
+    "9-4"
+  ],
+  "batch": "G1033-G1056",
+  "sourcePath": "content/events-v1/G/G1033-G1056/G1053.md",
+  "planningSourcePath": "content/events-v1/G/G1033-G1056/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5d9d07d9074fc36b5a6fb3ed69c32e4a639882b85b1a7f4265dd1e9ca95cc033",
+      "checkedAt": "2026-11-27T16:42:35.285Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "向主管提議修繕訊息可同步給巡查端。",
+            "action": "提出未來跨單位資訊銜接建議，未改制度。",
+            "tradeoff": "需協調，可能不採。"
+          },
+          {
+            "id": 2,
+            "text": "製作本人班務用的非敏感動線備註。",
+            "action": "額外整理本人可知的臨時動線資訊，不代安全核定。",
+            "tradeoff": "需更新，可能過期。"
+          },
+          {
+            "id": 3,
+            "text": "我不再加一份表，照既有正式通知維持。",
+            "action": "婉拒自建額外管理表，維持原必要資訊與支持。",
+            "tradeoff": "省工作，職員可能仍內疚。"
+          },
+          {
+            "id": 4,
+            "text": "邀職員另談怎樣的協作最不會讓他一人扛。",
+            "action": "提出成人自願工作需求短談，不派學生替代修繕。",
+            "tradeoff": "花空檔，可能無解。"
+          },
+          {
+            "id": 5,
+            "text": "提供合法公開的設施反映管道給學生。",
+            "action": "額外提供現有通報資訊，不要求學生自行檢修或查責任人。",
+            "tradeoff": "可能多訊息，需說明。"
+          },
+          {
+            "id": 6,
+            "text": "提議用非個案例子在班會談修繕不等於破壞。",
+            "action": "安排一般設施維護資訊討論，不點名指責巡查人。",
+            "tradeoff": "占班會，可能無趣。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想他只記得害班上扣分，願意另寫一段具體感謝送主管。",
+          "action": "以本人可核實的協助事實提出額外具名感謝，不淡化未對接的問題。",
+          "tradeoff": "花時間，可能被說護航。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3171879816
+        },
+        "selectedIds": [
+          5,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 5,
+          "D": 6
+        },
+        "optionsDigest": "4ac95ad738db0a5e9e2137b99f67dfd30d02707da32666f4c3a01b78ec5157a4"
+      },
+      "consequenceDirections": {
+        "A": "職員可能欣慰或尷尬，主管不一定回應；感謝不換修繕或更正優先。",
+        "B": "職員可拒談或指出人力不足，教師不保證能調派人。",
+        "C": "學生可不用，成人仍負必要巡查，不把學生當安全保證人。",
+        "D": "學生可能理解或仍只在意扣分，教師不拿討論代替更正。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "379707f270cc04612f217d3c2c312d309e5dfabddfb4b7de8029e08a9b39aabe",
+      "checkedAt": "2026-12-02T06:56:48.880Z",
+      "resultCausality": {
+        "R1": "A（寫具體感謝送主管）：以可核實事實具名向總務主任說明職員先拆隱患之舉；主管僅簡覆收到，補條與銷分仍待後續。",
+        "R2": "B（邀談如何不一人扛）：職員婉拒深談並坦言總務僅兩人難以增援，僅口頭約定日後拆修在門口留紙條告知。",
+        "R3": "C（提供報修管道）：向學生提供公開報修分機與網路入口並維持成人巡查；學生對報修速度存疑，使用意願低。",
+        "R4": "D（班會談非個案例子）：以假設地磚鬆動討論修繕與破壞之別，未指責巡查人；部分學生理解，衛生股長仍掛心競賽分數。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:6-2": "看見導師沒有隨便敷衍過去，更願意堅持不走表面門面的現場處理態度。",
+        "R1:staff_a:8-1": "導師替自己具名澄清還寫感謝送主管，對導師帶班與處事的專業肯定提高。",
+        "R1:teacher:3-3": "迅速將可核實的現場協助事實整理成書面送交主管。",
+        "R2:staff_a:3-3": "與導師口頭約定日後拆修順手留紙條通知，微調現場執行細節。",
+        "R2:staff_a:8-1": "導師願意體諒總務人手不足而非一味責怪，對導師的專業肯定度提升。",
+        "R2:teacher:6-2": "不跟風推給公文往返，務實尋找跨處室能落地的小做法。",
+        "R3:staff_a:8-1": "得知導師在班上講明報修分工而未把錯推給總務，對導師專業更認可。",
+        "R3:staff_a:9-4": "知道班級有了明確危險通報入口，對校園防跌安全銜接更放心。",
+        "R3:teacher:9-4": "向學生講清通報不代拆與成人巡查責任，強化校園安全規範界線。",
+        "R4:staff_a:3-3": "聽聞導師在班會釐清拆除不等於破壞，後續現場排除危險更放得開。",
+        "R4:staff_a:9-4": "看到班級開始討論安全先於分數，對校園安全意識推廣更有信心。",
+        "R4:teacher:6-2": "不從眾只看整潔競賽分數，用非個案例子帶學生看真實安全。",
+        "R4:teacher:9-4": "帶全班辨識隱患拆除與公物損壞的區別，提升校園安全意識。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b44_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "089a2025d668a6a43f2e5b9fdce948c0471fc713aae460500d827ccc164b1fb1",
+      "checkedAt": "2026-12-04T16:20:00.482Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4b1e58f0f35932d7386c5c02b233160538f6de962b90bb3d7c1c3c35c20cf344",
+        "beforeSha256": "b59d0aed9f59bc2ad6895093d5861079c7aa96546201bcdf0a839239bd9b6f7a",
+        "beforeEvidenceSha256": "cde98408fdd1c47280beff9707d2f88eaf7dcbac62eb2f26e6470709bd1e44f4",
+        "afterSha256": "089a2025d668a6a43f2e5b9fdce948c0471fc713aae460500d827ccc164b1fb1",
+        "evidenceStateSha256": "07852d623641d70f0e039f50a64bb8150f68c2be324f18fd91d028fd935c8466"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "089a2025d668a6a43f2e5b9fdce948c0471fc713aae460500d827ccc164b1fb1",
+    "seedAssignmentVersion": 1
+  }
+}

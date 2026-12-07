@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0931",
+  "seedId": "S1433",
+  "codes": [
+    "5-3",
+    "6-1",
+    "7-4",
+    "11-3"
+  ],
+  "batch": "G0913-G0936",
+  "sourcePath": "content/events-v1/G/G0913-G0936/G0931.md",
+  "planningSourcePath": "content/events-v1/G/G0913-G0936/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "a952f84ac33e4384dae1c96a8a7aa8e8edaec1cc797d1fa4cd5dd787a687ccee",
+      "checkedAt": "2026-11-27T15:22:49.807Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "按原程序提供本人可核的經過，不代認施工合格。",
+            "action": "導師已提交限必要知情的本人事實說明，不核定施工品質或責任。",
+            "tradeoff": "家長可能覺得你切割"
+          },
+          {
+            "id": 2,
+            "text": "請原總務依職權決定是否需要家長自願補充材料。",
+            "action": "導師已提出原工程權責的有限補充資訊需求，未取得資料或驗收。",
+            "tradeoff": "要等"
+          },
+          {
+            "id": 3,
+            "text": "向原窗口查合法志工或維修合作途徑，未核不再約。",
+            "action": "導師已查詢既有合法協作途徑，不取得資格或新施工許可。",
+            "tradeoff": "沒那麼方便"
+          },
+          {
+            "id": 4,
+            "text": "本次不再接受家長額外材料，原物按原權屬處理。",
+            "action": "導師已停止本人新增非必要私料需求，依原物權及管理程序接續，不宣稱返還完成。",
+            "tradeoff": "他覺得好意退回"
+          },
+          {
+            "id": 5,
+            "text": "只向家長私下謝實際出力，不開官方證明或公開學生資料。",
+            "action": "導師已作本人有限真實私人致謝，不核發工程或服務資格。",
+            "tradeoff": "少了正式肯定"
+          },
+          {
+            "id": 6,
+            "text": "後續聯繫改由原總務與本人必要工作窗口接，不在家長群再找工具人。",
+            "action": "導師已停止本人非必要群組維修動員，提出原正式聯繫接續，不取得新承接。",
+            "tradeoff": "少了熟人快捷"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不想讓他一個人被問誰叫你來，自己向總務說清我當時知道多少、漏了哪一步，具名留下，不把不確定寫成全是家長擅作主張。",
+          "action": "導師已提交本人具名的有限真實知情及缺口陳述，不核定責任或免工程安全程序。",
+          "tradeoff": "自己的疏漏也要被看，家長未必領情"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3687406072
+        },
+        "selectedIds": [
+          5,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 3,
+          "D": 6
+        },
+        "optionsDigest": "5ed63b5f025f86afee9d1823d040226cdc40ba220cf1fc732a45663d3f55f938"
+      },
+      "consequenceDirections": {
+        "A": "可有人情，不拿謝意當驗收。",
+        "B": "教師承擔本人真實知情及管理缺口，不虛認未有授權、不為施工合格背書。",
+        "C": "可保善意，不把介紹當正式錄用。",
+        "D": "可保程序，不妨必要通知。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "201b498d22a73086f5b06210d2d8f3efa4ce6d0d387302f0e13bf7cd358470b2",
+      "checkedAt": "2026-12-02T02:57:59.986Z",
+      "resultCausality": {
+        "R1": "完成私下致謝，家長勸退再次帶工具，導師向原兩位說清後續分工。",
+        "R2": "教師留下具名限知情陳述，各家長分別提供親見事項，責任仍待權責釐清。",
+        "R3": "查得既有協作路徑，志工有自願填報，既無新施工資格也未再次邀修。",
+        "R4": "總務接續並核老五金外盒，原志願者刪掉工具任務，無新修繕。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G050",
+          "values": [
+            1,
+            0,
+            -2,
+            -1
+          ],
+          "key": "1,0,-2,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-1": "導師接著對兩位說明由總務檢查，兩人依說明停止再跑一趟。",
+        "R1:guardian_a:6-1": "主動通知兩位同伴別再動員，兩人撤掉借梯子的準備。",
+        "R1:guardian_a:11-3": "致謝後選擇把自己的工具留店，不再準備重做。",
+        "R2:teacher:6-1": "導師釐清限本人親見的分際，兩位在場家長採用同一方式各自陳述。",
+        "R2:guardian_a:5-3": "明見導師也願留下自己沒做到的一步，回以自己坦承行為的做法。",
+        "R2:guardian_a:6-1": "請原同行者不替自己作保，把其他人的陳述帶回個人所見。",
+        "R3:teacher:6-1": "導師澄清兩條路徑後，原三家按說明轉查既有登記，不再照原維修邀約。",
+        "R3:guardian_a:6-1": "把同伴帶到一般志工的自主登記，停止原擬組隊修繕。",
+        "R3:guardian_a:11-3": "依實際可配合的非修繕項目填報本人時段。",
+        "R4:teacher:6-1": "對原志願者的說明促使他們實際撤掉工具任務。",
+        "R4:guardian_a:11-3": "依承接者要求僅交外盒資料，放下再赴校出力的準備。",
+        "R4:guardian_a:6-1": "說服原兩位同行者留在各自工作處，不為轉接到校。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "fc7483af93af7c85d71f9c9c63f6241c3ecba71f0ffe43b4a494469994dd5302",
+      "checkedAt": "2026-12-04T16:19:56.651Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "41d34441dee4848812428d00f124e5912c5c83ab155030d1abb172b14e5f24e6",
+        "beforeSha256": "e4bf3ba5e860652a7d990945a56126b32a5ecfdfb9c662f4a9b393a6f974c7f7",
+        "beforeEvidenceSha256": "02db1a3d129b20078627de24a2e2b0b5cf5e9ba1560af274574a7bd7d78686d3",
+        "afterSha256": "fc7483af93af7c85d71f9c9c63f6241c3ecba71f0ffe43b4a494469994dd5302",
+        "evidenceStateSha256": "9f7e7e26a39cc787abc84412d5bee5ac0f65485adf5fc74521f9ec67a96fd465"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "fc7483af93af7c85d71f9c9c63f6241c3ecba71f0ffe43b4a494469994dd5302",
+    "seedAssignmentVersion": 1
+  }
+}

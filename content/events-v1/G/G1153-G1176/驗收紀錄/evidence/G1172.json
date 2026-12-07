@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1172",
+  "seedId": "S1797",
+  "codes": [
+    "2-1",
+    "3-3",
+    "5-3",
+    "6-3"
+  ],
+  "batch": "G1153-G1176",
+  "sourcePath": "content/events-v1/G/G1153-G1176/G1172.md",
+  "planningSourcePath": "content/events-v1/G/G1153-G1176/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "09c9df24c0377c5799dd798ddb3bc37a488ca862404886971629a597f06aadae",
+      "checkedAt": "2026-11-27T17:44:26.135Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "另邀兩位成人談下次跨班事件怎麼接手。",
+            "action": "提出自願一般任務協調，不代裁定處分或要求學生出席。",
+            "tradeoff": "可能更僵。"
+          },
+          {
+            "id": 2,
+            "text": "我願整理僅含已知事實的跨班流程提問草稿。",
+            "action": "額外製作去識別一般問題，不另蒐學生證詞或取代必要紀錄。",
+            "tradeoff": "占備課。"
+          },
+          {
+            "id": 3,
+            "text": "邀衛生股長自願說希望後續哪種支持。",
+            "action": "提出額外一般需求交流，不逼再次敘述受辱。",
+            "tradeoff": "花課間，可能拒。"
+          },
+          {
+            "id": 4,
+            "text": "提供既有校內正當管教與申訴資訊給成人。",
+            "action": "額外提供合法公開資料，不代評定對方違法。",
+            "tradeoff": "可能被認為說教。"
+          },
+          {
+            "id": 5,
+            "text": "不另外私辦和解會，維持原權責處理。",
+            "action": "拒絕非必要私人調解，不拒必要真實說明與支持。",
+            "tradeoff": "雙方可能失望。"
+          },
+          {
+            "id": 6,
+            "text": "提議用虛構事件作日後成人情境討論。",
+            "action": "提出新去識別一般研討邀請，未取得安排或同意。",
+            "tradeoff": "要準備。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "被說替我出頭我其實不想領，願意當面拒絕這份人情，說我不會替任何一邊換處分，也不再私下陪罵外班。",
+          "action": "拒絕本人非必要私人站隊與陪同抱怨邀請，維持正當支持、事實與法定程序，不否認對方合理制止。",
+          "tradeoff": "可能傷同事情誼。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3042469935
+        },
+        "selectedIds": [
+          4,
+          2,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 3,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "64e56db67cf878dbfaf3263c74d17c9b5c461b3aacc70960b08c3fa53290aed5"
+      },
+      "consequenceDirections": {
+        "A": "草稿不等事件已裁決。",
+        "B": "拒談仍有必要支持。",
+        "C": "資訊不等正式處理結果。",
+        "D": "對方可覺得不領情，教師不因此對學生偏袒或少提供必要協作。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5f1660d38d52a517f6bbcc99fbd6d8decba88b51eee3e05badad6d5a29af9bbf",
+      "checkedAt": "2026-12-02T12:03:20.721Z",
+      "resultCausality": {
+        "R1": "教師完成未送出的去識別流程提問草稿；同事自行修正措辭並發起同事交流，尚未成會或獲流程裁定。",
+        "R2": "學生自願表達不再重述的需求並返回班級；同事轉向成人發起銜接，必要調查不因額外交流取消。",
+        "R3": "教師提供並共同閱讀既有合法資訊；同事辨識制止與後續處置的差別，並未平息怒氣或完成申訴。",
+        "R4": "教師維持正當支持但拒絕私人站隊，另向兩位成人送出未定交流時間供本人確認；同事明說減少私人交流，未撤銷既有交接或合理制止。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          0,
+          -1
+        ],
+        "R3": [
+          -1,
+          -2,
+          -1,
+          2
+        ],
+        "R4": [
+          -1,
+          -1,
+          -2,
+          2
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "教師完成具體草稿並區隔已知事實與評斷，執行略增。",
+        "R1:staff_a:5-3": "同事見導師不在問題中攻擊另一人，敬重其不護短原則。",
+        "R1:staff_a:6-3": "同事自行向外班導師發起成人交流邀約。",
+        "R2:teacher:6-3": "教師主動發起自願需求交流並協助向成人表達。",
+        "R2:staff_a:5-3": "同事看到導師尊重學生不重述的選擇，對為人原則敬重增加。",
+        "R2:staff_a:6-3": "同事改向外班導師主動詢問聯絡銜接。",
+        "R3:teacher:3-3": "教師完成公開資料提供與段落查讀，不將提供當成正式裁定。",
+        "R3:staff_a:3-3": "同事依段落完成自己的處置交接核對順序，將辨識落實成可用步驟，非只讀懂文字便加執行。",
+        "R3:staff_a:5-3": "同事認為導師過度公文化而缺少人情，對其行事原則敬重略降。",
+        "R4:teacher:3-3": "教師完成額外成人交流時間的分別確認訊息，執行略增；不重算開場既已完成的必要交接。",
+        "R4:staff_a:5-3": "同事把拒絕領人情解讀為冷淡，對導師為人敬重略降。",
+        "R4:staff_a:6-3": "同事明說不再主動找導師聊走廊事情，社交主動降低。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer Agent /root/b49_independent_reviewer（B49，分離上下文與工作樹，未參與作者製作）",
+      "state58Reasons": {
+        "R1": "額外整理雙方措辭耗精神與備課熱忱；情緒未明顯變，能區分未送草稿與事實使掌控略升。",
+        "R2": "課間協助表達需求耗精神，看到可行支持使熱忱略升；情緒無明顯變，後續成人談話未定使掌控下降。",
+        "R3": "陪讀資料耗精神，被視為說教削弱熱忱與情緒；自己釐清制止與後續處置範圍使掌控上升。",
+        "R4": "拒絕人情與分別確認耗精神與熱忱，同事情誼受挫使情緒下降；守住自己站隊與聯絡範圍使掌控上升。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2f9a58629c49ed74725358591c7ef96f1fd2d9f6b2c09d5026d8e9477ae71e06",
+      "checkedAt": "2026-12-04T16:20:06.492Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "24561c3583f779453e1bc78f937ea63da7ee7d43475875240440fe65271626ba",
+        "beforeSha256": "22dfbecb49d5aaac3a0aafa468eb247bf394246b89dd9ea02986a607c4526172",
+        "beforeEvidenceSha256": "af21ea9f97467b181d0e9a1abf7464621e65cb16cc83114bb359dbcced01b7bc",
+        "afterSha256": "2f9a58629c49ed74725358591c7ef96f1fd2d9f6b2c09d5026d8e9477ae71e06",
+        "evidenceStateSha256": "652831212389608f975e5763508871f0e792208aeef92c9f70fc67c178e47274"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2f9a58629c49ed74725358591c7ef96f1fd2d9f6b2c09d5026d8e9477ae71e06",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0026",
+  "seedId": "S0048",
+  "codes": [
+    "2-3",
+    "3-2",
+    "8-4",
+    "12-1"
+  ],
+  "batch": "G0025-G0048",
+  "sourcePath": "content/events-v1/G/G0025-G0048/G0026.md",
+  "planningSourcePath": "content/events-v1/G/G0025-G0048/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "cae6e2ce97d512e2678d02a67d7c8e171880e14b2193cb712ae559114af101f7",
+      "checkedAt": "2026-11-27T03:23:31.993Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "由你接著介紹平常怎麼上課。",
+            "action": "導師已由你接續介紹平日課堂。",
+            "tradeoff": "保護學生但成人多說。"
+          },
+          {
+            "id": 2,
+            "text": "問誰自願說，只接受自己舉手的人。",
+            "action": "導師已詢問是否有自願者，只接受主動回應。",
+            "tradeoff": "保留學生聲音但可能無人。"
+          },
+          {
+            "id": 3,
+            "text": "請接待同事帶去原先排好的下一站。",
+            "action": "導師已請接待同事帶往下一個核准參訪點。",
+            "tradeoff": "結束尷尬但少看本班。"
+          },
+          {
+            "id": 4,
+            "text": "改看教室裡現有的作品，不請學生現場演。",
+            "action": "導師已轉為靜態觀察既有作品，不要求現場演出。",
+            "tradeoff": "保留內容但互動減少。"
+          },
+          {
+            "id": 5,
+            "text": "讓來賓先向老師提問。",
+            "action": "導師已先留時間由來訪者向教師提問。",
+            "tradeoff": "能交流但休息空間受影響。"
+          },
+          {
+            "id": 6,
+            "text": "和同事說好，下次接待前先問誰願意參加。",
+            "action": "導師已與同事約定往後接待前確認自願名單。",
+            "tradeoff": "改善流程但今天仍需收束。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "承認自己以前也靠學生撐場，今天不再催，讓場面先空著。",
+          "action": "導師已承認自己也曾想靠學生熱情撐場，今天讓冷場留給成人。",
+          "tradeoff": "放下面子但現場安靜。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1870314099
+        },
+        "selectedIds": [
+          1,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 1,
+          "C": 5,
+          "D": "emotional"
+        },
+        "optionsDigest": "8d6bd3a98638b581dab385f8340cdf50ae537977abf0983bc0bb2b5ff91a98f6"
+      },
+      "consequenceDirections": {
+        "A": "同事需調整動線；學生可休息。",
+        "B": "參訪可繼續；同事可能難堪。",
+        "C": "問題可被回應；須控制音量及時長。",
+        "D": "學生可能感到被尊重；接待期待需調整。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "openingPolishNote": "跨批輕量觀察後，以現場動作及口語替換開場中抽象的合法／權責說明；原規劃、必要安全與同意前提、選項客觀行動及抽選映射不變。",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:23:31.991Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "469a5957e35f80dd8743d5588c1e5ac1d1e855a4bb1e8b5136c33b9e6d79865a",
+      "checkedAt": "2026-11-29T10:56:30.003Z",
+      "resultCausality": {
+        "R1": "接待依已核准下一站移動，本班參觀縮短、學生休息未被打斷；同事承擔動線與時間調整，仍感難堪。",
+        "R2": "由導師完成平日課堂介紹，學生不被迫表演，同事配合提示時長但有尷尬；參訪繼續並提出重核分工需求。",
+        "R3": "教師問答使交流繼續但影響休息，同事實際移近問答範圍、控制時長並要求下次預告提問地點；未公開學生個別狀況。",
+        "R4": "導師讓冷場成立，學生未被催演，接待同事自行銜接教材觀察並向導師表達尷尬；成人接待方式未自動取得共識。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:staff_a:8-4": "主動對接搭檔與下一站，向導師說明時間調整與尷尬。",
+        "R2:staff_a:8-4": "配合提示參訪時長並主動提出重核接待分工。",
+        "R3:staff_a:12-1": "問答影響休息後，具體要求下次預先說明提問地點。",
+        "R4:staff_a:8-4": "不再只掛笑臉，直接向導師說出冷場使自己難以銜接。",
+        "R1:teacher:3-2": "導師判斷不打斷學生休息，並決定晚點再與同事討論銜接方式以避免現場衝突。",
+        "R1:staff_a:3-2": "接待同事臨場翻出下一站並與搭檔對方向，未再點任何學生而順利帶離來賓。",
+        "R2:teacher:8-4": "導師主動打開教案向來賓介紹平日練習與可書寫部分，如實傳達課堂資訊。",
+        "R2:staff_a:12-1": "同事在參訪後主動提出待會重核接待分工的程序調整需求。",
+        "R3:teacher:3-2": "導師判斷只回答可介紹的教學內容，不拿休息學生的個別狀況當例子。",
+        "R3:staff_a:8-4": "同事主動引導來賓靠近教師側一次一題，並向追問者說明下一站後由窗口收問題。",
+        "R4:teacher:3-2": "導師判斷不迎合冷場催學生表演，並在來賓移動後合上教案傾聽同事表達難處。",
+        "R4:staff_a:3-2": "面對冷場與家長追問，同事臨場判斷改請大家觀察教室平常教材以銜接參訪。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f614e649c38ceb551a4316c319a42f751533986f36596c66275712d75594feb1",
+      "checkedAt": "2026-12-04T11:32:33.522Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f24bdf01c235b42b45a9c64eac9e5e6c875cd382f1cf22d9441dcafe1e9639ce",
+        "beforeSha256": "28ee2e3ffc4482faf73e9c238ebae1340b019092655104481a497de9e2181055",
+        "beforeEvidenceSha256": "2fc070bfb8582b6d346af0ed605590ddf7df1adfd9a1e3afe3d150b25dbec91f",
+        "afterSha256": "f614e649c38ceb551a4316c319a42f751533986f36596c66275712d75594feb1",
+        "evidenceStateSha256": "ae41aa55e9b7330af190b4824b74f8d61df769d0f47f8384ef5488f8ede706ba"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f614e649c38ceb551a4316c319a42f751533986f36596c66275712d75594feb1",
+    "seedAssignmentVersion": 1
+  }
+}

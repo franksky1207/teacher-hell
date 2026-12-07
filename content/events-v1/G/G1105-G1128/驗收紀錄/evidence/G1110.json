@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1110",
+  "seedId": "S1705",
+  "codes": [
+    "2-1",
+    "6-2",
+    "7-3",
+    "8-3"
+  ],
+  "batch": "G1105-G1128",
+  "sourcePath": "content/events-v1/G/G1105-G1128/G1110.md",
+  "planningSourcePath": "content/events-v1/G/G1105-G1128/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G10",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "99376f49621c1def437211e3a3fdf8fa4816bb21f8aaaf99d075b2e7aa091e3f",
+      "checkedAt": "2026-11-27T17:26:48.384Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先問清楚檢查費、保固依據與報價，不立即同意。",
+            "action": "詢問正式售後條件，未授權付費維修或承認個人耗損。",
+            "tradeoff": "花時間，可能仍推託。"
+          },
+          {
+            "id": 2,
+            "text": "循既有消費爭議管道提出具體申訴。",
+            "action": "就可知交易事實正式提出消費申訴，不保證退換。",
+            "tradeoff": "需準備，可能耗時。"
+          },
+          {
+            "id": 3,
+            "text": "詢問其他合格維修端的檢查條件。",
+            "action": "查詢合法專業檢測資訊，不拆機或取得故障結論。",
+            "tradeoff": "可能另收費。"
+          },
+          {
+            "id": 4,
+            "text": "暫不買新機，先用家裡既有安全通風方式。",
+            "action": "停止新增購物決定，在不影響健康必要措施下採既有可行居家安排。",
+            "tradeoff": "舒適度可能下降。"
+          },
+          {
+            "id": 5,
+            "text": "找一個有經驗的成人朋友，請他陪看保固條款。",
+            "action": "提出私人自願條款閱讀邀請，不代朋友承諾專業責任。",
+            "tradeoff": "可能丟臉，也花對方時間。"
+          },
+          {
+            "id": 6,
+            "text": "整理真實使用紀錄，寫一篇標明未查明原因的心得。",
+            "action": "撰寫可核實私人消費體驗，不宣稱推薦文必為公關或揭客服個資。",
+            "tradeoff": "花時間，可能被爭辯。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不甘心就這樣丟著，願意提出有費用上限的原廠送檢委託，先要書面條件，不急著換新。",
+          "action": "提出以本人預算負擔、有上限及書面條件的專業送檢委託請求，未獲承接、付款或得到檢測結論。",
+          "tradeoff": "若成立會多花一筆，可能仍修不好。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1752120424
+        },
+        "selectedIds": [
+          2,
+          6,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 2,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "7f21290e42d80aeebd27b53b959f108c0663c3063fad496126ba8bf03a33cda9"
+      },
+      "consequenceDirections": {
+        "A": "讀者可不認同，心得不使廠商依法必退。",
+        "B": "受理不等勝訴或退款，不捏造使用情況。",
+        "C": "廠商可拒絕條件，未委託前不送修；私人付費不放棄法定權益。",
+        "D": "朋友可拒，意見不代法律或檢測結論。"
+      },
+      "semanticReviewed": true,
+      "selectionRevisionHistory": [
+        {
+          "reason": "原情緒不新購與普通4近同，改為自願承擔送檢成本與條件委託，不冒稱已檢出結果。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先問清楚檢查費、保固依據與報價，不立即同意。",
+                "action": "詢問正式售後條件，未授權付費維修或承認個人耗損。",
+                "tradeoff": "花時間，可能仍推託。"
+              },
+              {
+                "id": 2,
+                "text": "循既有消費爭議管道提出具體申訴。",
+                "action": "就可知交易事實正式提出消費申訴，不保證退換。",
+                "tradeoff": "需準備，可能耗時。"
+              },
+              {
+                "id": 3,
+                "text": "詢問其他合格維修端的檢查條件。",
+                "action": "查詢合法專業檢測資訊，不拆機或取得故障結論。",
+                "tradeoff": "可能另收費。"
+              },
+              {
+                "id": 4,
+                "text": "暫不買新機，先用家裡既有安全通風方式。",
+                "action": "停止新增購物決定，在不影響健康必要措施下採既有可行居家安排。",
+                "tradeoff": "舒適度可能下降。"
+              },
+              {
+                "id": 5,
+                "text": "找一個有經驗的成人朋友，請他陪看保固條款。",
+                "action": "提出私人自願條款閱讀邀請，不代朋友承諾專業責任。",
+                "tradeoff": "可能丟臉，也花對方時間。"
+              },
+              {
+                "id": 6,
+                "text": "整理真實使用紀錄，寫一篇標明未查明原因的心得。",
+                "action": "撰寫可核實私人消費體驗，不宣稱推薦文必為公關或揭客服個資。",
+                "tradeoff": "花時間，可能被爭辯。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我偏不想再花錢證明自己眼光差，今晚把購物網站關掉，原本換機的預算先留著，忍住找下一個冷門神牌。",
+              "action": "決定當晚不新增購買、保留私人預算，必要故障處理與合法權益不撤。",
+              "tradeoff": "繼續沒有機器可用，也得忍住不甘心。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 2319271998
+            },
+            "selectedIds": [
+              1,
+              2,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 6,
+              "B": "emotional",
+              "C": 2,
+              "D": 1
+            },
+            "optionsDigest": "a762e82ad3fabf42e5174f99695e2fb32ead5106f7244d9b041ae7dfa6bde7c5"
+          },
+          "previousConsequenceDirections": {
+            "A": "讀者可不認同，心得不使廠商依法必退。",
+            "B": "之後仍可能需要設備，不將不買當故障已解決。",
+            "C": "受理不等勝訴或退款，不捏造使用情況。",
+            "D": "報價可不接受，必要證據與權益仍保留。"
+          }
+        }
+      ],
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "88fe4dcda69a001c9385609fda7966f3638c17dc3cd778844ab211a4f77e8ad2",
+      "checkedAt": "2026-12-02T11:01:51.476Z",
+      "resultCausality": {
+        "R1": "教師完成可核實的私人使用心得並保護個資；故障成因與退換結果仍未確定。",
+        "R2": "完成正式消費申訴並取得受理編號；未收到退款、換貨或故障鑑定。",
+        "R3": "提出有上限的書面送檢條件請求；未獲承接、未付款、未查明故障原因。",
+        "R4": "完成朋友自願陪讀保固條款並列出疑問；未取得專業鑑定或退換承諾。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          1,
+          -1,
+          0
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-3": "導師自行查核交易紀錄並明確區分體驗與未證實的業配推測，降低輕信不明評論的傾向。",
+        "R1:teacher:2-1": "寫下具體事實而非與網友吵架，使本人怒氣略為減輕。",
+        "R2:teacher:8-3": "導師改按交易證據和正式管道求證，不再直接採信原推薦或客服單方面說法。",
+        "R2:teacher:2-1": "完成可行申訴步驟，減少部分無處發洩的怒氣。",
+        "R3:teacher:8-3": "教師不再依未驗證的評測推斷產品狀態，而要求可核對的原廠書面條件，降低輕信。",
+        "R3:teacher:2-1": "逐項問清送檢限制後，對無法處置故障的惱怒稍有緩和。",
+        "R4:teacher:8-3": "導師對照保固條款與客服說法，降低對單一網路評論的依賴。",
+        "R4:teacher:2-1": "願意把尷尬告訴朋友並釐清問題，使當次怒氣稍降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0c030db1c03fa673cf6c712de8f78aac6fdf4f080b312486d0e874eb1efb1bd6",
+      "checkedAt": "2026-12-04T16:20:04.718Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b5c6ed054c5b03c856453e8835d4fa17190b711e78402023aa6a855551e1b782",
+        "beforeSha256": "850cd31231dc1f5d7b0eb597e637e51f3db2d0e9ef351016fca17d7ef6d7a981",
+        "beforeEvidenceSha256": "c0cdeafe5d22442a33c333b9953ee61eeb9bb7d3f68127056e6f4876f3878592",
+        "afterSha256": "0c030db1c03fa673cf6c712de8f78aac6fdf4f080b312486d0e874eb1efb1bd6",
+        "evidenceStateSha256": "0535cb6cffb8f8f399055f529f0458cbb56a50536ef5ae85755835298c7c827f"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0c030db1c03fa673cf6c712de8f78aac6fdf4f080b312486d0e874eb1efb1bd6",
+    "seedAssignmentVersion": 1
+  }
+}

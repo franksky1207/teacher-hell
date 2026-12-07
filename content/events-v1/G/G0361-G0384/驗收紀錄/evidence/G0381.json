@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0381",
+  "seedId": "S0543",
+  "codes": [
+    "2-3",
+    "4-2",
+    "7-3",
+    "9-2"
+  ],
+  "batch": "G0361-G0384",
+  "sourcePath": "content/events-v1/G/G0361-G0384/G0381.md",
+  "planningSourcePath": "content/events-v1/G/G0361-G0384/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "bb5713e6fd6f10175eef708f6d00c42b4cf9c8da9de7a6f2a2afbc1468649603",
+      "checkedAt": "2026-11-27T06:02:48.997Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "讓他安靜休息，不把候車算學習義務",
+            "action": "導師已讓他安靜休息，不把候車算學習義務",
+            "tradeoff": "今天少一段額外練習，仍須留意必要聯繫"
+          },
+          {
+            "id": 2,
+            "text": "若本人真願意，只給可隨車到就停的小練習",
+            "action": "導師已若本人真願意，只給可隨車到就停的小練習",
+            "tradeoff": "要守時間與健康條件，不以完成換離校"
+          },
+          {
+            "id": 3,
+            "text": "和承辦確認往後固定候車位置與可用時段",
+            "action": "導師已和承辦確認往後固定候車位置與可用時段",
+            "tradeoff": "要協調，也不能保證每次同一座位"
+          },
+          {
+            "id": 4,
+            "text": "與家庭核對是否有其他實際可負擔的交通支持",
+            "action": "導師已與家庭核對是否有其他實際可負擔的交通支持",
+            "tradeoff": "可能沒有新方案，也不代家庭承諾支出"
+          },
+          {
+            "id": 5,
+            "text": "讓本人選一個符合規定且不妨礙他人的到車提醒",
+            "action": "導師已讓本人選一個符合規定且不妨礙他人的到車提醒",
+            "tradeoff": "需先確認規則，也不能全把照護責任推給疲倦者"
+          },
+          {
+            "id": 6,
+            "text": "明確撤回你額外要求的候車加練，不讓其他人再催他交",
+            "action": "導師已明確撤回你額外要求的候車加練，不讓其他人再催他交",
+            "tradeoff": "你要承擔原先安排不妥，仍保留正常課業"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也很想準時下班，向原當值老師完成必要交接，結束自己非當值的額外陪等",
+          "action": "導師已於本人非當值且原有合格照看持續的前提完成資訊交接後離開，不代改離校安排、不拒絕必要急迫協助",
+          "tradeoff": "得真正確認接續，不是把學生放著就走"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2209761203
+        },
+        "selectedIds": [
+          1,
+          4,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 1,
+          "D": 5
+        },
+        "optionsDigest": "8c7da049a8f5e0952415492eb9580f1aaa1da51913bc1315a422f6e8b9b27211"
+      },
+      "consequenceDirections": {
+        "A": "他仍有人照看，你保住私人時間，卻可能被覺得不夠貼心，仍須清楚說明聯繫方式。",
+        "B": "等待限制能被看見，但不能把找過資訊當作從此都能早回。",
+        "C": "等待可用來緩一點疲勞，教師不能因他沒寫題就說不配合。",
+        "D": "他能少一點盯時刻表的緊繃，當值成人仍須正常照看。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5164d329388c28af4380ba2b2d3c7cf1ac8c603229d0e9b40836abf936d65007",
+      "checkedAt": "2026-11-30T08:50:56.023Z",
+      "resultCausality": {
+        "R1": "教師已完成合格交接並離開非當值額外陪等；學生仍受合法照看，交通未變。",
+        "R2": "家庭已核對交通支持但未取得可行替代方案，原候車與照看維持，無加練義務。",
+        "R3": "學生於合規候車區休息且未加練，仍由當值者確認班次；課務不變。",
+        "R4": "學生已選合規非干擾提醒並保留成人照看，未改原班車及必要課務。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-3": "學生不再被候車時段加派練習，已有疲勞負擔減少",
+        "R1:student_a:4-2": "正式合格成人接續照看，學生對等待無人照護的迫切保障需求緩和",
+        "R1:teacher:2-3": "導師停止非當值額外陪等，近期精神疲勞負擔下降",
+        "R2:student_a:2-3": "學生確定不因候車被加派學習，額外精神疲勞可減",
+        "R2:student_a:4-2": "替代班車仍不可負擔，學生對穩定可負擔交通保障的需求更迫切",
+        "R2:teacher:2-3": "導師增加與家庭逐項比對交通支出的實際溝通工作，近期疲勞略增",
+        "R3:student_a:2-3": "候車時間可實際休息，學生近期疲勞稍緩",
+        "R3:student_a:4-2": "合適成人照看與班次確認仍持續，學生對候車安全保障的迫切需求下降",
+        "R4:student_a:2-3": "學生不必以盯著老師抽題替代候車資訊，疲勞負擔微減",
+        "R4:student_a:4-2": "學生有正常提醒及成人必要確認，對候車無人照看的保障需求稍緩",
+        "R3:teacher:2-3": "導師為確認休息未取代應有照看，實際和當值成人多作一輪交接，近期疲勞微增",
+        "R4:teacher:2-3": "導師當場和當值成人核對提醒顯示及變更通知流程，增加少量精神疲勞"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B16一次完整獨立語意驗收及15R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "f9f4eb362a565f684018ae16b87b5e17a86d41aafe7d9b5c12a9c6b136477d82",
+      "checkedAt": "2026-12-04T16:19:37.092Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "14e040ecd364fb5d6c392422b0eb07b6f5abac3291f60d162883339d6aeb45f8",
+        "beforeSha256": "8123535b9200350f692c9ce1941edfe6a2a1dcaebecbe9aa2bb2c866082e678d",
+        "beforeEvidenceSha256": "078faccdb9b1c172bbcb4073b3e226723e951b357d5b4af1dfa3cd81e87121ac",
+        "afterSha256": "f9f4eb362a565f684018ae16b87b5e17a86d41aafe7d9b5c12a9c6b136477d82",
+        "evidenceStateSha256": "ab36aa612c31659bf7ad9034b55b02eb0843a8a999663ca8a5a1e9ce780ff169"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "f9f4eb362a565f684018ae16b87b5e17a86d41aafe7d9b5c12a9c6b136477d82",
+    "seedAssignmentVersion": 1
+  }
+}

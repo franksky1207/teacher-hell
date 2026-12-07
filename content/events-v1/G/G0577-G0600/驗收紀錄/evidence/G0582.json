@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0582",
+  "seedId": "S0893",
+  "codes": [
+    "2-3",
+    "4-2",
+    "6-3",
+    "8-2"
+  ],
+  "batch": "G0577-G0600",
+  "sourcePath": "content/events-v1/G/G0577-G0600/G0582.md",
+  "planningSourcePath": "content/events-v1/G/G0577-G0600/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3e0be68b35c2e5aa256970bc563a37ec73442d12e92736a37895397fa0394eb7",
+      "checkedAt": "2026-11-27T08:46:53.292Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "各人只做一題，教師看關鍵步驟再接新內容。",
+            "action": "導師已於授課範圍安排限定單題回饋，必要個別協助照常。",
+            "tradeoff": "進度放慢"
+          },
+          {
+            "id": 2,
+            "text": "自願匿名交一句最不確定的地方，成人再分辨共同問題。",
+            "action": "導師已提供不含姓名的自願短疑問方式，不將未交視為已懂。",
+            "tradeoff": "看不到每人的完整狀況"
+          },
+          {
+            "id": 3,
+            "text": "先停新增教材，回到已教步驟做有限練習。",
+            "action": "導師已在本人可調整課程中暫停新內容，安排有限原目標練習。",
+            "tradeoff": "新進度延後"
+          },
+          {
+            "id": 4,
+            "text": "讓兩人自願互說一個理由，兩位教師分頭聽。",
+            "action": "導師已在協同分工允許下安排有限互說與成人巡看，不指定學生裁判。",
+            "tradeoff": "現場較分散"
+          },
+          {
+            "id": 5,
+            "text": "把必要重點畫成自有簡圖，請學生指出一個接不上的地方。",
+            "action": "導師已以自製可用簡圖提供同目標回饋方式，不拿學生作品未經同意示範。",
+            "tradeoff": "教師多一段準備"
+          },
+          {
+            "id": 6,
+            "text": "邀同事只接一小段回饋，我完成其他原工作。",
+            "action": "導師已提出協同者有限分工邀請，尚未獲同意，不擅離必要授課。",
+            "tradeoff": "要確認對方餘裕"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "這張之外我也想挑戰一題，私人空檔自己做，不偷看提示。",
+          "action": "導師已於自身可用時間獨立試作另一自有題，不替代課內必要核實或要求同事提示。",
+          "tradeoff": "花自己的時間，也可能卡很久"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1931128654
+        },
+        "selectedIds": [
+          2,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 3,
+          "C": 2,
+          "D": "emotional"
+        },
+        "optionsDigest": "129e10829eebca78e41c8481477a1e0b4144a3a82c8a93f09646de6c559e4be5"
+      },
+      "consequenceDirections": {
+        "A": "可看出具體缺口，不以一題概括所有目標。",
+        "B": "學生有重接機會，不能因重做就加倍題量。",
+        "C": "共通盲點可浮出，仍需保留個別求助。",
+        "D": "教師可承擔好勝，不把私試當正式教案查核。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "013c85c42f58a1fb3acfd86d2544527797744e644b74f988bcf02a650c22a44d",
+      "checkedAt": "2026-12-02T01:54:40.927Z",
+      "resultCausality": {
+        "R1": "教師安排限定單題回饋並實際查閱步驟；任課同事得到本次具體理解線索，未概括全班能力。",
+        "R2": "教師暫停本人新教材、安排既有步驟練習；同事取得具體回饋線索，正式課程責任不變。",
+        "R3": "已提供自願匿名疑問途徑並辨識部分共同問題；未將缺席回覆者判為理解完成。",
+        "R4": "導師完成自有題獨立試作並圈出卡點；同事另發出有限共同看作答的邀請，未約成，也未以教師自試代替學生證據。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:8-2": "同事對用安靜代替理解的專業疑慮得到部分可核對回應",
+        "R2:teacher_a:8-2": "同事質疑無法判斷學生理解的狀況獲部分改善",
+        "R3:teacher_a:8-2": "同事對沉默推論理解的疑慮因實際疑問可見而降低",
+        "R3:teacher:6-3": "教師主動建立自願詢問的課堂互動方式",
+        "R4:teacher_a:8-2": "同事對拿安靜或他人作答推論全班能力的疑慮得到明確處置",
+        "R1:teacher_a:4-2": "同事實際看到本次單題步驟，不再只能靠安靜猜理解，對眼前教學可預期保障的急迫需求稍緩，非確定感加分",
+        "R2:teacher_a:4-2": "同事實際看到學生兩種做法與需補步驟，部分回應其缺乏明確教學訊號的擔憂，保障需求微降",
+        "R3:teacher_a:4-2": "同事從自願紙條取得部分真實疑問作依據，對完全摸不清理解的保障需求稍緩；未將沒交者判作已懂",
+        "R1:teacher:6-3": "導師主動請學生呈現關鍵步驟並與同事逐項互談回饋，實際發起課堂互動；不是把得到判斷資料算保障需求上升",
+        "R2:teacher:6-3": "導師主動與同事就學生已寫出的兩種做法交換需補步驟，增加本人教學互動；不是將暫停新教材算確定感加分",
+        "R4:teacher_a:6-3": "同事本人新發出一起看學生實際作答的有限邀請，實際主動聯繫增加，未假稱會談已約成；維持核實界線本身不表示保障需求上升",
+        "R4:teacher:2-3": "導師在本人空檔獨立試作、卡在第二步並回看圈錯，實際耗用自己心力，疲勞微增；取得自身卡點不等保障需求增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "7c7184e610f3281c7cefa49e2aca73bdb7c506fb",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "04aa7b904fa7a4134aae29908d05c93bccb0878652fb95e59cb3b68f4c9936aa",
+            "checkedAt": "2026-11-30T21:52:07.151Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R2"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "1cb18129f83153b27995728596b6416334ee7b66ed97c3d4728b78ffdf004333",
+      "checkedAt": "2026-12-04T16:19:43.472Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "bbb154a75de45fb8228efdf833aae1107c7a157bdcb66b75e2c0565f2e56ef52",
+        "beforeSha256": "b5446438c64a2b1a2a4ab867756b6915aa82ba4db6df58bd334b942b951cef5d",
+        "beforeEvidenceSha256": "7c2971821f3d1fd7f7bb2a1c7cc61d0c6f79809dc4421c7d203f85dca41d239b",
+        "afterSha256": "1cb18129f83153b27995728596b6416334ee7b66ed97c3d4728b78ffdf004333",
+        "evidenceStateSha256": "28fba5c4090572809f5570fb81ff8f687fd4e545edd0f25234f3a5b727be4195"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "1cb18129f83153b27995728596b6416334ee7b66ed97c3d4728b78ffdf004333",
+    "seedAssignmentVersion": 1
+  }
+}

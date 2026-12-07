@@ -1,3 +1,4 @@
+import {pAllowsTG} from './p-career-state.js';
 import {validateStoryMusic} from './story-music.js';
 import {PACKAGE4_SAMPLES} from './story-samples-package4.js';
 import {PILOT_18B2_CAUSAL_STORIES} from './story-samples-18b2.js';
@@ -205,4 +206,4 @@ export function storyDigest(c){let hash=14695981039346656037n;for(const char of 
 
 /** A completed challenge has no new failure window. Keep pending duty stories
  * and their due dates intact; resume only after the next actual opening. */
-export function permitsStoryFollowup(w,event){if(event.participantIds.some(id=>entranceAbsentFromHistory(w,id)))return false;return !event.definitionId.startsWith('homeroom:')||event.definitionId===PLACEMENT_STORY.definitionId||!w.extensions['teacher-hell/world'].history.some(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear);}
+export function permitsStoryFollowup(w,event){if(!pAllowsTG(w))return false;if(event.participantIds.some(id=>entranceAbsentFromHistory(w,id)))return false;return !event.definitionId.startsWith('homeroom:')||event.definitionId===PLACEMENT_STORY.definitionId||!w.extensions['teacher-hell/world'].history.some(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear);}

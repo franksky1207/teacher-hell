@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0136",
+  "seedId": "S0216",
+  "codes": [
+    "2-2",
+    "5-1",
+    "6-4",
+    "9-4"
+  ],
+  "batch": "G0121-G0144",
+  "sourcePath": "content/events-v1/G/G0121-G0144/G0136.md",
+  "planningSourcePath": "content/events-v1/G/G0121-G0144/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "e460a2d7e42534612096ac0d3dc3d892f01d63e5f1163d628a9e5a6f594561ae",
+      "checkedAt": "2026-11-27T03:57:12.285Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "用不指人的說法向全班交代漏液和清理。",
+            "action": "導師已用不指人的說法向全班交代漏液和清理。",
+            "tradeoff": "資訊必要；他仍怕被猜。"
+          },
+          {
+            "id": 2,
+            "text": "私下問他願不願意只描述差點滑的地方。",
+            "action": "導師已私下問他願不願意只描述差點滑的地方。",
+            "tradeoff": "保有主導；他可以拒絕。"
+          },
+          {
+            "id": 3,
+            "text": "由任課老師示範安全通報，不用學生重演。",
+            "action": "導師已由任課老師示範安全通報，不用學生重演。",
+            "tradeoff": "有教學作用；多占課時。"
+          },
+          {
+            "id": 4,
+            "text": "安排本人先休息，實作部分由任課另訂完成方式。",
+            "action": "導師已安排本人先休息，實作部分由任課另訂完成方式。",
+            "tradeoff": "保護狀態；可能錯過當節。"
+          },
+          {
+            "id": 5,
+            "text": "和他說好下次怎麼私下叫老師，別等空檔才開口。",
+            "action": "導師已和他說好下次怎麼私下叫老師，別等空檔才開口。",
+            "tradeoff": "降低求助難度；須本人願意。"
+          },
+          {
+            "id": 6,
+            "text": "請任課確認清理後復用條件，你協助班上改做不需該區的內容。",
+            "action": "導師已請任課確認清理後復用條件，你協助班上改做不需該區的內容。",
+            "tradeoff": "不中斷整班；教師多調度。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "今天不想把一隻襪子開成全班檢討，直接終止追問誰脫的。",
+          "action": "導師已制止對襪子及當事人的猜問，明說只談漏液處置，不要求學生公開陳述；必要安全資訊仍照實提供。",
+          "tradeoff": "護住當事人；愛問者可能不滿。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2398252089
+        },
+        "selectedIds": [
+          4,
+          6,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 1,
+          "C": 4,
+          "D": 6
+        },
+        "optionsDigest": "9375261a50f98e3fb606dfea9a3190b23fd5e024a78024b13af64dc8c9b8ab74"
+      },
+      "consequenceDirections": {
+        "A": "學生不用公開解釋鞋襪，安全資訊仍由任課說明；教師承受被問偏心的可能。",
+        "B": "同學知道停課原因而不用找誰弄濕，學生可能安心些；不能保證沒人聯想。",
+        "C": "學生可不勉強回桌，任課需補學習安排；不把休息算偷懶。",
+        "D": "安全由有權人判斷，同學可繼續學；當事人的尷尬仍待個別照顧。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "5f0e0e883afdd43bd21b42bf0ff7d9944d6feabcda1ad9402c754ad6e2649f0b",
+      "checkedAt": "2026-11-29T11:07:40.521Z",
+      "resultCausality": {
+        "R1": "制止身分猜問並保留必要安全通報，學生安全換鞋襪回座，濕區未擅自復用。",
+        "R2": "全班獲得不指名的漏液安全資訊，學生未被公開，復用待任課確認。",
+        "R3": "學生於安全處休息，未完成實作由任課另排，補做時間尚未確定。",
+        "R4": "全班轉至安全區完成部分實作，原區復用仍待任課確認；學生安全觀察並提問。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:5-1": "學生親見導師守住不公開身分的承諾，主動再詢問隱私界線，信任增加。",
+        "R2:student_a:5-1": "導師確實未揭露學生身分，學生親見承諾被遵守，對其可靠度信任略升。",
+        "R3:student_a:2-2": "學生因錯過當節實作反覆詢問補做、明說怕落後，當次學習進度的不確定加重焦慮；安全安置由成人完成，不將成人判斷記成學生9-4提升。",
+        "R4:student_a:5-1": "學生親見導師未公開鞋襪隱私並協助安排安全觀察，隨後願向成人提問，當次信任稍升；鞋襪及觀察區是成人確認，不能據此另加學生9-4。",
+        "R1:student_a:9-4": "學生配合安全指引於安全處換妥鞋襪回座，且避開隔離中的濕滑區域。",
+        "R1:teacher:9-4": "導師制止身分猜問並確實將必要安全資訊通報任課、隔離濕區，落實安全管理。",
+        "R2:student_a:2-2": "學生雖未被點名，仍緊握濕襪袋且不願談及差點滑倒一事，緊張焦慮仍在。",
+        "R2:teacher:9-4": "導師向全班宣導液體雖無害仍會滑倒的安全觀念，並嚴格維持隔離區管制。",
+        "R3:student_a:9-4": "學生配合留在安全處坐穩並記錄待問問題，未為趕進度而踏入濕滑區。",
+        "R3:teacher:9-4": "導師以安全為先，安排學生於安全處休息並協調另期補做，避免二次滑倒風險。",
+        "R4:student_a:9-4": "學生確認鞋襪安全後留在乾燥區觀察提問，遵守安全動線規範。",
+        "R4:teacher:9-4": "導師要求確認原區復用條件並協助轉移至乾燥區教學，維護全班操作安全。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent（獨立於Chat製作端）：已逐篇核讀B06原第1～5區、階段一後果方向及全部96R；逐筆核對固定四碼合法持有人、本人知情／自主行動、代碼定義方向幅度、玩家58庫情節因果，修後完整複核並確認G0124-R3全無例外；原CLI與相關測試實際通過。未宣稱另有第三位審查者。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "5b3a05e8b5362f2c85d7af62afb51fa61d9a6175c3e20ff0923b698b0b98f9ee",
+      "checkedAt": "2026-12-04T16:19:27.485Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "5ffbb75f0faf623aa315102d38d85604ddc8597714e4431096eb59794065956d",
+        "beforeSha256": "88b92bf38c1fa382ef67c9efc33281b3ea7cb91acf7e9483598826429120f8e5",
+        "beforeEvidenceSha256": "a2c760e168482ed3ff4fda24365589a96905967efed2977f162b735f746ed034",
+        "afterSha256": "5b3a05e8b5362f2c85d7af62afb51fa61d9a6175c3e20ff0923b698b0b98f9ee",
+        "evidenceStateSha256": "bed269ab62ef86dd8a2714c04b0137f0ac3438ffa4f54f36813184fd4c29a4f4"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "5b3a05e8b5362f2c85d7af62afb51fa61d9a6175c3e20ff0923b698b0b98f9ee",
+    "seedAssignmentVersion": 1
+  }
+}

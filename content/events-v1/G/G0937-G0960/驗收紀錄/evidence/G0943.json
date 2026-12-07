@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0943",
+  "seedId": "S1452",
+  "codes": [
+    "1-2",
+    "5-4",
+    "7-3",
+    "10-1"
+  ],
+  "batch": "G0937-G0960",
+  "sourcePath": "content/events-v1/G/G0937-G0960/G0943.md",
+  "planningSourcePath": "content/events-v1/G/G0937-G0960/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "aeaf7b43ec83f55ec10d816fef5666681e5d1bc29b3a67f9324acadda2c6c7fb",
+      "checkedAt": "2026-11-27T15:37:19.071Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只用原合法課內資料看學習，不將外測納入正式評量。",
+            "action": "導師已維持原正式評量資料範圍，不採未核適用的外測結論。",
+            "tradeoff": "他可能覺得錢白花"
+          },
+          {
+            "id": 2,
+            "text": "提供正式學習進度的可公開資訊，不比外校排名。",
+            "action": "導師已提供本人可核的有限課程資訊，不推論外校或錄取。",
+            "tradeoff": "不像一張落點圖直觀"
+          },
+          {
+            "id": 3,
+            "text": "請家長自願只提一項孩子真正卡點，不交整份報告當命令。",
+            "action": "導師已提出有限自願學習疑問詢問，未取得資料或結論。",
+            "tradeoff": "話題縮小"
+          },
+          {
+            "id": 4,
+            "text": "告知原正常消費異議與資料刪除詢問管道，不代辦退費。",
+            "action": "導師已提供既有合法消費與資料權利資訊，不取得處理結果。",
+            "tradeoff": "還要自己走"
+          },
+          {
+            "id": 5,
+            "text": "向原資訊或輔導權責詢問可公開的工具識讀資訊。",
+            "action": "導師已提出既有一般工具資訊需求，未取得服務或結論。",
+            "tradeoff": "要等"
+          },
+          {
+            "id": 6,
+            "text": "必要問題答完，本次不再群聊辯排名，原個案走正常管道。",
+            "action": "導師已停止本人非必要公開排名攻防，維持必要支持。",
+            "tradeoff": "他可能繼續不滿"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想為了證明我沒落後又逼全班做測驗，直接拒絕任何以這張外測加派全班任務的非必要提案，把我本人這個不接說明給他。",
+          "action": "導師已明示本人不採此外測作非必要全班加碼依據，未更改原合法課程或正式標準。",
+          "tradeoff": "家長可能更覺得老師不改，自己少了討好的方便"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 722846899
+        },
+        "selectedIds": [
+          6,
+          4,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": "emotional",
+          "C": 1,
+          "D": 4
+        },
+        "optionsDigest": "c3434e0a3727d95ad77d0f997bcbe3731179eab26fa80992679ed5751ad899df"
+      },
+      "consequenceDirections": {
+        "A": "可減擴散，不拒合法具體求助。",
+        "B": "教師明確拒新而未定的額外全班測驗要求，不虛構原已派活動或放棄必要學習查核。",
+        "C": "可保判準，不一概否定孩子外部學習。",
+        "D": "可有權益資訊，不把管道當已刪或退。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b345bb70fe4d39fabfc656b6698bee02eef9391ba82e75519612329a922d0d27",
+      "checkedAt": "2026-12-04T23:42:22.390Z",
+      "resultCausality": {
+        "R1": "教師結束群聊排名攻防，當事人轉個別核對並刪除待發圖片草稿。",
+        "R2": "明確拒絕以外測追加班級任務，家長縮為個別詢問，課程不變。",
+        "R3": "依原課內資料辨識本人卡點，家長願試原讀書計畫，正式評量範圍不變。",
+        "R4": "提供消費與資料權利資訊，家長自行停續訂並詢問資料，無退費或刪除結果。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G038",
+          "values": [
+            0,
+            -1,
+            -2,
+            1
+          ],
+          "key": "0,-1,-2,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-2": "忍住當場回擊排名提問，改用可釐清本人問題的聯絡方式。",
+        "R1:guardian_a:1-2": "家長自行刪掉還未發出的截圖草稿。",
+        "R1:guardian_a:5-4": "明確表達對回覆速度和處理方式仍有不滿。",
+        "R2:teacher:1-2": "收回原擬拿全班材料立即自證的反應。",
+        "R2:guardian_a:1-2": "打消直接轉發全班測驗提議而先問個別做法。",
+        "R2:guardian_a:5-4": "將導師拒絕加派解讀為不積極，明說不滿。",
+        "R3:teacher:1-2": "先查課內作品再回答個別問題，沒有立即用外測反推學生或全班。",
+        "R3:guardian_a:10-1": "把行動改成試導師原主張的讀書計畫。",
+        "R3:guardian_a:1-2": "先核對實際作業才決定使用什麼資訊。",
+        "R4:teacher:1-2": "不因對方催促立刻承諾代跑退款，只給能核實的管道。",
+        "R4:guardian_a:1-2": "先看訂閱紀錄再聯絡客服，暫緩衝動公開指責。",
+        "R4:guardian_a:5-4": "對教師婉拒代辦明顯不滿。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b345bb70fe4d39fabfc656b6698bee02eef9391ba82e75519612329a922d0d27",
+      "checkedAt": "2026-12-04T23:42:22.392Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "1a21d803d1bce01c3b0b8d013ca133064e9af0c141f7e82da2a3395cde225dfb",
+        "beforeSha256": "a3853cca4e0b22a3d212ee765dd3b882e8253734813532ad00bb45a00532eef0",
+        "beforeEvidenceSha256": "b4a8ce45ea709ce510fd32fc5ee74713749c3589df75201fe4a85d4eb9155b78",
+        "afterSha256": "5d9f1919bed5d036eba49611ab4ba62c9afac07d1f3c254de955746eb3e58282",
+        "evidenceStateSha256": "935623f19faaa07851fda7dcca61952f67c38c3e40f6b0205379ed20111a7a6b"
+      },
+      "lastDialoguePolish": {
+        "plan": "67017436fcca40a8db06f11cbdc35fbf30e9630ce2716b5b0ba7f67c89e9bca9",
+        "beforeSource": "5d9f1919bed5d036eba49611ab4ba62c9afac07d1f3c254de955746eb3e58282",
+        "beforeEvidence": "9dbca1e1914f190dacac3d6cbb4a8a63193455944c6b823b642dc08da0214bd6",
+        "routes": [
+          {
+            "r": "R4",
+            "mode": "revoice",
+            "why": "退款還由既有管道；教師不為家長追討。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b345bb70fe4d39fabfc656b6698bee02eef9391ba82e75519612329a922d0d27",
+    "seedAssignmentVersion": 1
+  }
+}

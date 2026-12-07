@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0263",
+  "seedId": "S0384",
+  "codes": [
+    "2-4",
+    "4-4",
+    "6-3",
+    "12-3"
+  ],
+  "batch": "G0241-G0264",
+  "sourcePath": "content/events-v1/G/G0241-G0264/G0263.md",
+  "planningSourcePath": "content/events-v1/G/G0241-G0264/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "b9e437ecf882208fb5a4edc2811271ab14f1e9f0a83add12fd1bf042fc90bbe3",
+      "checkedAt": "2026-11-27T04:57:56.093Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請他把提議送回小組，由大家依原方式決定主持",
+            "action": "導師已請他把提議送回小組，由大家依原方式決定主持",
+            "tradeoff": "未必輪得到他，也要接受其他人的準備"
+          },
+          {
+            "id": 2,
+            "text": "讓他在自願且安排許可下示範一小段，不承諾主持",
+            "action": "導師已讓他在自願且安排許可下示範一小段，不承諾主持",
+            "tradeoff": "舞台較小，得清楚區分試演與正式任命"
+          },
+          {
+            "id": 3,
+            "text": "直接拒絕私下推薦，說明你不替未討論的人選背書",
+            "action": "導師已直接拒絕私下推薦，說明你不替未討論的人選背書",
+            "tradeoff": "可能傷到他的興頭，合作氣氛變僵"
+          },
+          {
+            "id": 4,
+            "text": "請他先聽其他同仁的提案，再自選願意合作的部分",
+            "action": "導師已請他先聽其他同仁的提案，再自選願意合作的部分",
+            "tradeoff": "需要讓出說話時間，也可能找不到合意搭檔"
+          },
+          {
+            "id": 5,
+            "text": "和他私下談這次稱讚中真正做好的事，不急著安排下一個頭銜",
+            "action": "導師已和他私下談這次稱讚中真正做好的事，不急著安排下一個頭銜",
+            "tradeoff": "今天得不到新舞台，也要聽他對落空的反應"
+          },
+          {
+            "id": 6,
+            "text": "請承辦說明下一次角色需求與徵詢時間，讓有意者都能提出",
+            "action": "導師已請承辦說明下一次角色需求與徵詢時間，讓有意者都能提出",
+            "tradeoff": "要等待資訊，可能有人更符合需求"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也被他的高興感染，提議兩人下班自願練一段雙人開場，只當私人玩票，不拿去逼小組排你們",
+          "action": "導師已提出雙方自願的私人短演邀約，不占教學勤務、不承諾正式主持或替小組安排工作",
+          "tradeoff": "用掉私人時間，也可能兩人都演得很尷尬"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 594542538
+        },
+        "selectedIds": [
+          2,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 3,
+          "D": 2
+        },
+        "optionsDigest": "7be0e35d43e917cf49491ac4fef59e4249a80b94c66020e15f04f64f679ae651"
+      },
+      "consequenceDirections": {
+        "A": "表揚有具體內容，卻不再每次都靠新的任務維持高興。",
+        "B": "他的興致能有不靠職位的出口，你則可能發現自己也很想搶麥克風，不能把合玩又當正式任用。",
+        "C": "小組不會收到你代答應的壓力，同事卻可能覺得被熟人潑冷水。",
+        "D": "稿子能有實際回饋，他卻可能仍把大家笑聲當成已被選中。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f44f90cc9e4f882217a9bb6a7a56e159240d50800e1060605f8fdee355eda47b",
+      "checkedAt": "2026-11-30T02:08:31.744Z",
+      "resultCausality": {
+        "R1": "同事獲得具體私下回饋，下一場主持仍由小組正式安排。",
+        "R2": "雙方完成私人自願短演，未形成正式主持任用或校務要求。",
+        "R3": "導師未私下推薦特定主持人，同事可循正式程序表達意願。",
+        "R4": "同事完成合法自願示範並收回饋，正式主持人選仍未決定。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:6-3": "導師主動與同事進行具體專業回饋",
+        "R1:teacher_a:4-4": "同事稍減對立即獲得下一個稱讚的依賴",
+        "R1:teacher_a:12-3": "同事停止透過導師私下影響主持分配",
+        "R2:teacher:2-4": "導師在自願短演中實際增加私人樂趣",
+        "R2:teacher_a:2-4": "同事因完成私人試演而感到愉快",
+        "R2:teacher_a:4-4": "同事得到非正式演出機會而較不依賴職務肯定",
+        "R3:teacher:6-3": "導師主動向同事說明拒絕私下說情的理由",
+        "R3:teacher_a:12-3": "同事撤回要求導師介入小組主持決策",
+        "R3:teacher_a:4-4": "同事因未得到熟人背書而暫時更在意認可",
+        "R4:teacher:6-3": "導師主動促成合規的短時交流與回饋",
+        "R4:teacher_a:2-4": "同事因實際示範與交流獲得樂趣",
+        "R4:teacher_a:12-3": "同事不再要求導師直接決定主持名額"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B11獨立完整核讀一次、集中定向修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "1c0b4a3f2d440a447f273333b7d5ed9ae66ee514a6430b84f7bc311456572288",
+      "checkedAt": "2026-12-04T16:19:31.328Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b9b3023e57633365697c782e3fbac2133b05e0b68e7c197db1dc6f59300ba8f6",
+        "beforeSha256": "e76c3a42fb1265f88f76c4a331db2b6359a74d4b5f86dc3f8fc13c0d291eb084",
+        "beforeEvidenceSha256": "9a4453a688105a260e5ec317b529c6d6ebe402dec33dd3c37016fd5842ab5aab",
+        "afterSha256": "1c0b4a3f2d440a447f273333b7d5ed9ae66ee514a6430b84f7bc311456572288",
+        "evidenceStateSha256": "5d1e6bcc9d5772ed1bc5fbe8ff6e5a1c81d49a0a3e4c4a8bf70f926d48f55248"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "1c0b4a3f2d440a447f273333b7d5ed9ae66ee514a6430b84f7bc311456572288",
+    "seedAssignmentVersion": 1
+  }
+}

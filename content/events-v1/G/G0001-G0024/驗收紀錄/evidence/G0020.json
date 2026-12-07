@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0020",
+  "seedId": "S0037",
+  "codes": [
+    "2-4",
+    "7-1",
+    "8-4",
+    "9-2"
+  ],
+  "batch": "G0001-G0024",
+  "sourcePath": "content/events-v1/G/G0001-G0024/G0020.md",
+  "planningSourcePath": "content/events-v1/G/G0001-G0024/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f0139dd7df0b473f5e2caf36d9d9a15f31fa2e642524943ef4874f403fd1cd08",
+      "checkedAt": "2026-11-28T12:55:13.506Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "放學仍開放自願提問，另外讓學生交書面問題。",
+            "action": "導師已加開書面提問入口，維持自願課後詢問。",
+            "tradeoff": "可近性增加，但教師回覆量增加。"
+          },
+          {
+            "id": 2,
+            "text": "在自己的課裡挪一小段，講大家都卡住的問題。",
+            "action": "導師已挪本科合法授課時間的一小段處理共通問題。",
+            "tradeoff": "人人可用，但進度壓縮。"
+          },
+          {
+            "id": 3,
+            "text": "需要當面示範的，先請家長和孩子挑幾個能配合的時段來約。",
+            "action": "導師已提議將需示範的問題另約時段，待家長與孩子回覆可配合的時間後排定。",
+            "tradeoff": "符合需求，但須等雙方回覆且協調費時。"
+          },
+          {
+            "id": 4,
+            "text": "把問答整理成不寫名字的筆記，給全班看。",
+            "action": "導師已把問答整理成不具名共通筆記供全班使用。",
+            "tradeoff": "可重用，但教師需編寫。"
+          },
+          {
+            "id": 5,
+            "text": "問問孩子願不願意，挑最急的一題在課間先問。",
+            "action": "導師已請家長轉問孩子意願，若本人願意再於課間先解最急一題。",
+            "tradeoff": "若本人點頭能及時處理，但問題量受限且須先確認意願。"
+          },
+          {
+            "id": 6,
+            "text": "說清楚晚留不代表比較努力，請各家只說自己能配合的時間。",
+            "action": "導師已更正努力與晚留的連結，請各家只回報自己的時間限制。",
+            "tradeoff": "資訊更真實，但安排變複雜。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "承認自己貪方便想一次講完，刪掉訊息裡那句努力的評語。",
+          "action": "導師已承認自己貪圖放學一次講完，先刪掉那句努力的評語。",
+          "tradeoff": "修復暗示，但需重做安排。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2125360855
+        },
+        "selectedIds": [
+          4,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 1,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "6e9daa88ca08bc6b29841946567c86481b884b1bac84ab9d0412c31e12784ab4"
+      },
+      "consequenceDirections": {
+        "A": "需離校者也能聽見；個別題仍待處理。",
+        "B": "保留課後詢問並加開書面入口，家庭負擔較低但教師回覆量增。",
+        "C": "家長可能放心，教師仍須提供可用替代入口。",
+        "D": "整理成不具名筆記可重複使用，教師需額外編寫。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:20:44.963Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：修正ord3未取得實際時段卻寫成「已約妥」，以及ord5未詢問孩子卻寫成「已徵得同意」，改為提出方案待確認，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "放學仍開放自願提問，另外讓學生交書面問題。",
+                "action": "導師已加開書面提問入口，維持自願課後詢問。",
+                "tradeoff": "可近性增加，但教師回覆量增加。"
+              },
+              {
+                "id": 2,
+                "text": "在自己的課裡挪一小段，講大家都卡住的問題。",
+                "action": "導師已挪本科合法授課時間的一小段處理共通問題。",
+                "tradeoff": "人人可用，但進度壓縮。"
+              },
+              {
+                "id": 3,
+                "text": "需要當面示範的，另約雙方能配合的時間。",
+                "action": "導師已將需示範問題另約雙方可用時段。",
+                "tradeoff": "符合需求，但協調費時。"
+              },
+              {
+                "id": 4,
+                "text": "把問答整理成不寫名字的筆記，給全班看。",
+                "action": "導師已把問答整理成不具名共通筆記供全班使用。",
+                "tradeoff": "可重用，但教師需編寫。"
+              },
+              {
+                "id": 5,
+                "text": "孩子願意的話，幫他挑最急的一題在課間問。",
+                "action": "導師已徵得孩子同意，協助他先選最急的一題於課間問。",
+                "tradeoff": "能及時處理，但問題量受限。"
+              },
+              {
+                "id": 6,
+                "text": "說清楚晚留不代表比較努力，請各家只說自己能配合的時間。",
+                "action": "導師已更正努力與晚留的連結，請各家只回報自己的時間限制。",
+                "tradeoff": "資訊更真實，但安排變複雜。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "承認自己貪方便想一次講完，刪掉訊息裡那句努力的評語。",
+              "action": "導師已承認自己貪圖放學一次講完，先刪掉那句努力的評語。",
+              "tradeoff": "修復暗示，但需重做安排。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3625064855
+            },
+            "selectedIds": [
+              2,
+              3,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": 2,
+              "B": 3,
+              "C": "emotional",
+              "D": 5
+            },
+            "optionsDigest": "fe7c4a34f8ba8a177185c75a0276dfd48f94910fa8c25730a1d995da8cddd7c5"
+          },
+          "previousConsequenceDirections": {
+            "A": "需離校者也能聽見；個別題仍待處理。",
+            "B": "家長可能配合改約；不能保證立即排到。",
+            "C": "家長可能放心，教師仍須提供可用替代入口。",
+            "D": "學生可解眼前卡點；不能把所有課間都占滿。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ef7515c456401cbf2d0d171e0c4762c3b8f4233162f6870e04c83fd9cf2d2287",
+      "checkedAt": "2026-11-29T10:53:45.466Z",
+      "resultCausality": {
+        "R1": "需準時離校者在合法本科課取得共通說明，家長確認可用；個別題仍未解且原教學進度壓縮，家庭支援未被假設增加。",
+        "R2": "課後自願詢問與書面入口並行，學生準時離校且交件可追蹤；導師另約可行回覆時段，家長配合而不公開家庭原因。",
+        "R3": "撤回努力評語並收下個別問題，學生自由離校；家長要求明確替代時間，具體回覆安排仍待確認，未以道歉冒充完成支援。",
+        "R4": "不具名共通筆記完成並使用，家長配合帶回具體缺漏、導師補足；不揭家庭原因，教師編寫負擔增加。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:9-2": "收到課內共通說明後願意配合後續個別題安排，但不承諾課後改時。",
+        "R2:guardian_a:9-2": "配合書面入口與可行回覆時段，答應提醒孩子查看而不要求晚留。",
+        "R3:guardian_a:8-4": "收到撤回評語後仍主動追問替代交件地點與具體時間，清楚傳達需求。",
+        "R4:guardian_a:9-2": "實際使用不具名筆記，帶回孩子的具體缺漏並配合再看補充。",
+        "R1:teacher:8-4": "導師主動挪出本科課時間講解共通卡點，並清楚說明個別題目仍需另行處理。",
+        "R1:guardian_a:8-4": "家長晚上主動回覆孩子的正面回饋，並表達下次願意先傳達問題且重申放學需準時走。",
+        "R2:teacher:8-4": "導師在紙角寫明可行的回覆時段並確實向家長傳達，不空口保證。",
+        "R2:guardian_a:8-4": "家長主動確認交件、詢問回覆時間，並明確告知不需公開家庭原因。",
+        "R3:teacher:8-4": "導師刪評語並坦承貪方便，同時告知替代方案尚在確認並私下收下題目。",
+        "R3:guardian_a:9-2": "家長不再為孩子辯解態度，願意配合等待導師補出明確的回覆時間。",
+        "R4:teacher:8-4": "導師整理並發出不具名共通筆記，發現遺漏中間步驟後主動補上說明。",
+        "R4:guardian_a:8-4": "家長核對隱私後拍回孩子圈出的疑問處，具體傳達需再說明的段落。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／S2-01 B01施工者：逐篇核讀原1～4區、後果方向與四R全文；承接行動、人物自主、客觀差異及數值因果複核；非獨立審查"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "ffa853534a0f048a7108002600ed0a3aa5dfc38ca5f7ee31bc6aa6810a8991f5",
+      "checkedAt": "2026-12-04T11:23:32.903Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3b41ca01035bd6abeacbcd270446b67d3451b7d75ad10825c121103ea25b0b86",
+        "beforeSha256": "900d9a9667d81ae5c5db1ab876958054d62f6055c6e7f9ff7209180e5f4fa1a7",
+        "beforeEvidenceSha256": "f6019b9f0ff4b2dc248d51785b6793e5a7a8ab1af775948f3f810710aec9d6db",
+        "afterSha256": "ffa853534a0f048a7108002600ed0a3aa5dfc38ca5f7ee31bc6aa6810a8991f5",
+        "evidenceStateSha256": "24d21683f17c0f1bc8592d3005710966c26ea0aa1c161906db60e5c6c9772c16"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "ffa853534a0f048a7108002600ed0a3aa5dfc38ca5f7ee31bc6aa6810a8991f5",
+    "seedAssignmentVersion": 1
+  }
+}

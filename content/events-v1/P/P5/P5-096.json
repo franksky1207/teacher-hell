@@ -1,0 +1,111 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-096",
+  "classification": {
+    "groupId": "christmas",
+    "topicId": "2028:autumn:christmas:123"
+  },
+  "title": "三年來最難回答的聖誕問題",
+  "trigger": {
+    "poolRef": "2028:autumn:christmas:123",
+    "slots": [
+      "private"
+    ],
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-020",
+      "label": "坐在老師左邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-020",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-037",
+      "label": "坐在老師右邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-037",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 3,
+    "情緒": 4,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "聖誕晚會換節目時，坐我左邊的同學問：",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      },
+      "light": "night",
+      "background": "school-auditorium",
+      "variant": "christmas"
+    },
+    {
+      "text": "「老師，我們三年的聖誕晚會，你只能留一場的話，要留哪一年？」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "我才想問為什麼只能留一場，他已經自己先答："
+    },
+    {
+      "text": "「我可能選高一。那時候在禮堂一坐下來，連等一下燈會從哪裡亮都想看。」\n\n",
+      "speaker": "a",
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "右邊那位說他選今年。",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「現在坐在一起，有人小小聲笑一下，我不用問也大概知道他在笑什麼。」\n\n",
+      "speaker": "b",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "左邊的想了想，說這點他也喜歡，可是高一那種什麼都沒看過的感覺又不一樣。兩個人講了一會兒，才一起轉頭等我選。\n\n",
+      "expression": {
+        "a": "calm",
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「非得選一場嗎？」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "右邊那位笑了。",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "「對齁。我們三次都來了。幹嘛還要丟掉兩場？」",
+      "speaker": "b"
+    }
+  ]
+}

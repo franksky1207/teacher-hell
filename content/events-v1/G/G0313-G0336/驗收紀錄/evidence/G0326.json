@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0326",
+  "seedId": "S0473",
+  "codes": [
+    "7-4",
+    "8-3",
+    "9-3",
+    "11-2"
+  ],
+  "batch": "G0313-G0336",
+  "sourcePath": "content/events-v1/G/G0313-G0336/G0326.md",
+  "planningSourcePath": "content/events-v1/G/G0313-G0336/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5ce199721e71d3cc2f9cb9ad38bfe5ea101e260562058d0f87ffe44b11f411b4",
+      "checkedAt": "2026-11-27T05:20:42.393Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "今天只完成必要安全整理，其餘依可用時間另排",
+            "action": "導師已今天只完成必要安全整理，其餘依可用時間另排",
+            "tradeoff": "借閱完整度下降，也要清楚說哪些還不能用"
+          },
+          {
+            "id": 2,
+            "text": "保留本輪暫停借閱，給明確恢復條件與回覆",
+            "action": "導師已保留本輪暫停借閱，給明確恢復條件與回覆",
+            "tradeoff": "同學今天借不到，也不能無限期停著"
+          },
+          {
+            "id": 3,
+            "text": "以後由實際到場者確認交接，不把聽說有人當成立",
+            "action": "導師已以後由實際到場者確認交接，不把聽說有人當成立",
+            "tradeoff": "多一道確認，也仍須保障基本用餐"
+          },
+          {
+            "id": 4,
+            "text": "核對本次真正被交代的範圍與時間，再依事實處理",
+            "action": "導師已核對本次真正被交代的範圍與時間，再依事實處理",
+            "tradeoff": "要聽多方說法，不能只看飯盒就判偷懶"
+          },
+          {
+            "id": 5,
+            "text": "請自願且有條件的同學分一小項，原學生只做自己可承擔部分",
+            "action": "導師已請自願且有條件的同學分一小項，原學生只做自己可承擔部分",
+            "tradeoff": "需重新教分工，也可能沒人願意"
+          },
+          {
+            "id": 6,
+            "text": "刪去非必要的重複排序，先讓書角依基本方式運作",
+            "action": "導師已刪去非必要的重複排序，先讓書角依基本方式運作",
+            "tradeoff": "美觀與找書便利下降，必要借閱紀錄仍保留"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也不想再聽空想的替班，今天自己當面接下書角交接，讓他去把飯吃完",
+          "action": "導師已在必要職務與安全安排容許下明確接續本輪書角管理，學生保有正常用餐，不以傳聞人手維持現場",
+          "tradeoff": "花你的時間，也不能把接手變成每天替所有人收尾"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3613151117
+        },
+        "selectedIds": [
+          6,
+          3,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 6,
+          "D": 4
+        },
+        "optionsDigest": "3a829f17bbb629d72e1b03421412be10581725ad56ec068195a8ab1379617e99"
+      },
+      "consequenceDirections": {
+        "A": "班務不會靠未核實人手運作，若沒人到場仍需成人另排。",
+        "B": "學生知道真正有人接上，不必邊吃邊回頭；你則要面對接手後剩下多少實際工作。",
+        "C": "班務不再為教師細密偏好增加，學生卻可能不習慣新排法。",
+        "D": "責任有具體依據，也可能發現原工作本來就超出空檔。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "2b9736eaebf45de0e819d2e257b737b7c0053b0ca3773b261d738b2b8bd45915",
+      "checkedAt": "2026-11-30T05:39:38.065Z",
+      "resultCausality": {
+        "R1": "書角交接改由實到者確認，本輪空窗已記明且學生用餐保留，教師需後續查核。",
+        "R2": "導師實際承接本輪必要書角管理，學生完成正常用餐；往後值班仍須重新協調。",
+        "R3": "取消非必要重排，借閱紀錄與安全保留；學生取回一段午間自由時間。",
+        "R4": "確認本次未有正式替班承諾，學生同意以實到為交接準則；導師續辦空窗說明。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:11-2": "學生不再被傳聞中的替手綁住用餐時段，自行安排時間的餘裕增加",
+        "R1:student_a:8-3": "實際落空後學生不再輕信無人核實的替班傳聞，訊息採信傾向降低",
+        "R1:teacher:11-2": "導師新增實到確認與空窗核對，個人時間餘裕下降",
+        "R2:student_a:11-2": "學生獲得不被書角工作打斷的正常用餐時間，時間餘裕提高",
+        "R2:student_a:8-3": "學生親見導師實到接手，減少以口頭傳聞判斷有無替班的傾向",
+        "R2:teacher:11-2": "導師親自承接本輪借閱與安全照看，原可自行安排的時間減少",
+        "R3:student_a:11-2": "重複排序實際減少，學生得以用餐和自行安排午休",
+        "R3:teacher:11-2": "導師需交代新必要工作範圍及確認後續值班，時間餘裕微降",
+        "R4:student_a:8-3": "學生承認原先依傳聞推定有人接班，往後採信未核實消息傾向下降",
+        "R4:student_a:11-2": "導師接著查其他人的交代，學生實際回座吃完、不必再耗本輪午休逐人詢問，時間餘裕微增；不是只因將來準則清楚便已多出空檔。",
+        "R4:teacher:11-2": "導師需核對多方口頭交代並補記空窗，短期時間餘裕減少",
+        "R1:teacher:9-3": "導師親自建立實到確認、補記本輪交接空窗，班務參與提高",
+        "R2:teacher:9-3": "導師實際承接本輪書角安全及借閱管理，班務參與增加",
+        "R3:teacher:9-3": "導師重新界定書角必要排序並向值日者說明範圍，班務參與提高",
+        "R4:teacher:9-3": "導師逐方核對值日交接並補作班務紀錄，班務參與增加",
+        "R3:student_a:9-3": "學生按簡化後的範圍留妥基本借閱登記、向來借的人指出存放處，實際完成本輪書角交接，班務參與微增；不是翻自己的書就算班務。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B14 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "13575e6cdf2bfb9ee694105fe434e37028c874c6bc3ba58fd7bd9f0aa39c7fd2",
+      "checkedAt": "2026-12-04T16:19:33.417Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "dbd599368421fa583e96dd0437f4494a84c45bd1a2095b64c7a1d77a0a75916b",
+        "beforeSha256": "a3f0acc81271a6c162b5c4780be11c3f121bb13ba915a6e452554bebf1f3e4d5",
+        "beforeEvidenceSha256": "9fd459da4c7cc6b6f74d40ad74e62dd43b0268d98ba6618424cd4045941e4a74",
+        "afterSha256": "13575e6cdf2bfb9ee694105fe434e37028c874c6bc3ba58fd7bd9f0aa39c7fd2",
+        "evidenceStateSha256": "1389ff6a29aba468a4b972f1c4b725c52eb1b9e441dbeb1680f3685584c96325"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "13575e6cdf2bfb9ee694105fe434e37028c874c6bc3ba58fd7bd9f0aa39c7fd2",
+    "seedAssignmentVersion": 1
+  }
+}

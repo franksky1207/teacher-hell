@@ -1,0 +1,389 @@
+{
+  "reviewer": "GPT-6｜2026-11-23 故事與 AVG 語意審查",
+  "verdict": "approved",
+  "storyAndRoles": "T3-018「英文科任可給短回饋」是英文歌曲準備中的特定師生矛盾，常駐槽位student_a實際知情並合法在籍，不預設外部隨機事件。",
+  "fourCodes": "固定種子S0493與四碼1-3、3-1、5-4、8-3均依SOP保持，單次只對本人合法四碼增減。",
+  "fourChoices": "從六種實際普通教師行動選出三項，加一情緒回應；A～D為A：請學生尊重任課老師當堂安排；B：先詢問科任是否願意提供短時回饋；C：先理解學生希望多一點練習支持；D：確認不占用正式課務的練習方式，各行動具有不同當下處理及取捨。",
+  "eightResults": "八個結果為R1「老師說只方便看兩句」、R2「明明是英文歌，怎麼不能用課」、R3「大家真正困難的只有三個字」、R4「有人在群組宣布老師同意了」、R5「自己的班級時間其實也能用」、R6「老師只給一段書面建議」、R7「同學把這事當成英文考試」、R8「有限的協助反而更有用」，相互為不同學生後續可能，正文與AVG相符。",
+  "causal32": "依四項教師動作及八種後續的實際支持程度重判32格，使用合法1／2／4權重並逐格列出教師行動與後果，可見證據如下。",
+  "timeAndLaw": "五個合法前池日2027-11-12、2027-11-15、2027-11-16、2027-11-17、2027-11-18均可成立，不預告11/19比賽成績，也不替任課教師及校方做超越職權的承諾。",
+  "duplicates": "「英文科任可給短回饋」的核心屬此故事特有的外語意義及學生意願爭論，與同池其他主題有不同起因、老師取捨及結局。",
+  "characterAudit": "本篇核心人物student_a必須符合真實在籍與知情，兩學生槽位必須不同人，家長如有僅以已授權遠端媒介參與；情境人物無固定四碼。",
+  "npcDeltaAudit": "各結局數值實際為student_a:5-4:+2；student_a:8-3:-1；student_a:5-4:+1；student_a:8-3:-1；student_a:1-3:+1；student_a:3-1:+1；student_a:5-4:-1；student_a:8-3:+1；沒有越界四碼、非法角色或單次超過±8的增減。",
+  "npcWarningReviews": [
+    {
+      "id": "npc_single_actor",
+      "decision": "retain",
+      "evidence": "T3-018的警示npc_single_actor經檢視故事角色及八個後果：未引動原碼不憑空強制增減，單一主角故事也不需為通過數值表而增加另一持碼角色。"
+    }
+  ],
+  "ordinaryChoiceSelection": {
+    "ordinaryCandidates": [
+      {
+        "id": 1,
+        "short": "先詢問科任是否願意提供短時回饋",
+        "action": "已向任課教師詢問是否願意在合適時間給少量回饋，沒有把詢問當作已取得同意",
+        "tradeoff": "提供可執行的第一步，但需尊重本班學生和相關教師的個別安排"
+      },
+      {
+        "id": 2,
+        "short": "停止班群宣稱整節英文課已改排練",
+        "action": "已停止班群宣稱整節英文課已改排練，並記錄現階段合法可行的後續查核事項",
+        "tradeoff": "提供可執行的第一步，但需尊重本班學生和相關教師的個別安排"
+      },
+      {
+        "id": 3,
+        "short": "請學生列出最急需核對的歌詞",
+        "action": "已請學生列出最急需核對的歌詞，並記錄現階段合法可行的後續查核事項",
+        "tradeoff": "提供可執行的第一步，但需尊重本班學生和相關教師的個別安排"
+      },
+      {
+        "id": 4,
+        "short": "確認不占用正式課務的練習方式",
+        "action": "已確認可在不占用正式課程下自願練習的方式，沒有宣布科任須額外出席",
+        "tradeoff": "提供可執行的第一步，但需尊重本班學生和相關教師的個別安排"
+      },
+      {
+        "id": 5,
+        "short": "把科任可協助和不能承諾的範圍寫明",
+        "action": "已把科任可協助和不能承諾的範圍寫明，並記錄現階段合法可行的後續查核事項",
+        "tradeoff": "提供可執行的第一步，但需尊重本班學生和相關教師的個別安排"
+      },
+      {
+        "id": 6,
+        "short": "請學生尊重任課老師當堂安排",
+        "action": "已要求學生尊重英文科任的原課務安排，沒有將活動練唱擅自改成正式上課內容",
+        "tradeoff": "提供可執行的第一步，但需尊重本班學生和相關教師的個別安排"
+      }
+    ],
+    "selectedIds": [
+      6,
+      1,
+      4
+    ],
+    "finalChoiceMap": {
+      "A": 6,
+      "B": 1,
+      "C": "emotional",
+      "D": 4
+    }
+  },
+  "causal32Evidence": [
+    {
+      "choice": "A",
+      "result": "R1",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "尊重科任當堂安排，仍可能由教師自行同意只回覆兩句而不改課。",
+      "actionPreserved": "已完成「已要求學生尊重英文科任的原課務安排，沒有將活動練唱擅自改成正式上課內容」，R1沒有追溯否定這件事。"
+    },
+    {
+      "choice": "A",
+      "result": "R2",
+      "weight": 4,
+      "compatibility": "可共存",
+      "causalDirection": "促進",
+      "reason": "不能擅改課程使學生失望，較容易引出『英文歌為何不能用英文課』的抱怨。",
+      "actionPreserved": "已完成「已要求學生尊重英文科任的原課務安排，沒有將活動練唱擅自改成正式上課內容」，R2沒有追溯否定這件事。"
+    },
+    {
+      "choice": "A",
+      "result": "R3",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "確認科任課務不等於知道全班只卡三個字，仍需另外蒐集。",
+      "actionPreserved": "已完成「已要求學生尊重英文科任的原課務安排，沒有將活動練唱擅自改成正式上課內容」，R3沒有追溯否定這件事。"
+    },
+    {
+      "choice": "A",
+      "result": "R4",
+      "weight": 1,
+      "compatibility": "可共存",
+      "causalDirection": "抑制",
+      "reason": "教師已強調科任排課自主，降低學生把『再看看』宣稱為確定改課的機會。",
+      "actionPreserved": "已完成「已要求學生尊重英文科任的原課務安排，沒有將活動練唱擅自改成正式上課內容」，R4沒有追溯否定這件事。"
+    },
+    {
+      "choice": "A",
+      "result": "R5",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "已尊重科任課務，但班級是否能找出自己的合法練唱時段仍須幹部另外查核，兩者並不互相排除。",
+      "actionPreserved": "已完成「已要求學生尊重英文科任的原課務安排，沒有將活動練唱擅自改成正式上課內容」，R5沒有追溯否定這件事。"
+    },
+    {
+      "choice": "A",
+      "result": "R6",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "科任可以在不改課前提下回覆一段書面建議，與此處置並不矛盾。",
+      "actionPreserved": "已完成「已要求學生尊重英文科任的原課務安排，沒有將活動練唱擅自改成正式上課內容」，R6沒有追溯否定這件事。"
+    },
+    {
+      "choice": "A",
+      "result": "R7",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "科任協助是否被誤讀成考試，仍由同學自行理解與詢問。",
+      "actionPreserved": "已完成「已要求學生尊重英文科任的原課務安排，沒有將活動練唱擅自改成正式上課內容」，R7沒有追溯否定這件事。"
+    },
+    {
+      "choice": "A",
+      "result": "R8",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "守住正式課務後，較可能把有限回饋與班級準備分開安排。",
+      "actionPreserved": "已完成「已要求學生尊重英文科任的原課務安排，沒有將活動練唱擅自改成正式上課內容」，R8沒有追溯否定這件事。"
+    },
+    {
+      "choice": "B",
+      "result": "R1",
+      "weight": 4,
+      "compatibility": "可共存",
+      "causalDirection": "促進",
+      "reason": "已向科任詢問可否有限回饋，老師更有機會明確表示只方便看兩句。",
+      "actionPreserved": "已完成「已向任課教師詢問是否願意在合適時間給少量回饋，沒有把詢問當作已取得同意」，R1沒有追溯否定這件事。"
+    },
+    {
+      "choice": "B",
+      "result": "R2",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "提出有限請求不代表學生不再對課程不能挪用而失望。",
+      "actionPreserved": "已完成「已向任課教師詢問是否願意在合適時間給少量回饋，沒有把詢問當作已取得同意」，R2沒有追溯否定這件事。"
+    },
+    {
+      "choice": "B",
+      "result": "R3",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "詢問科任前仍需學生整理真正不懂哪些字，不能直接得知三個難點。",
+      "actionPreserved": "已完成「已向任課教師詢問是否願意在合適時間給少量回饋，沒有把詢問當作已取得同意」，R3沒有追溯否定這件事。"
+    },
+    {
+      "choice": "B",
+      "result": "R4",
+      "weight": 1,
+      "compatibility": "可共存",
+      "causalDirection": "抑制",
+      "reason": "教師已將詢問表述成未確定，降低群組擅自宣布科任同意的正當性。",
+      "actionPreserved": "已完成「已向任課教師詢問是否願意在合適時間給少量回饋，沒有把詢問當作已取得同意」，R4沒有追溯否定這件事。"
+    },
+    {
+      "choice": "B",
+      "result": "R5",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "短回饋有可能讓班級自行安排其餘練習，但時間仍需另查。",
+      "actionPreserved": "已完成「已向任課教師詢問是否願意在合適時間給少量回饋，沒有把詢問當作已取得同意」，R5沒有追溯否定這件事。"
+    },
+    {
+      "choice": "B",
+      "result": "R6",
+      "weight": 4,
+      "compatibility": "可共存",
+      "causalDirection": "促進",
+      "reason": "老師若自願回覆一段建議，正好符合已提出的有限請求。",
+      "actionPreserved": "已完成「已向任課教師詢問是否願意在合適時間給少量回饋，沒有把詢問當作已取得同意」，R6沒有追溯否定這件事。"
+    },
+    {
+      "choice": "B",
+      "result": "R7",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "即使不是正式評量，仍可能有人擔心科任參與就是英文考試。",
+      "actionPreserved": "已完成「已向任課教師詢問是否願意在合適時間給少量回饋，沒有把詢問當作已取得同意」，R7沒有追溯否定這件事。"
+    },
+    {
+      "choice": "B",
+      "result": "R8",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "已限定回饋範圍，學生更可能只列三個關鍵問題而非要求整節課。",
+      "actionPreserved": "已完成「已向任課教師詢問是否願意在合適時間給少量回饋，沒有把詢問當作已取得同意」，R8沒有追溯否定這件事。"
+    },
+    {
+      "choice": "C",
+      "result": "R1",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "教師理解想獲得練唱支援的心情，不會替科任答應兩句回覆。",
+      "actionPreserved": "已完成「已理解學生想獲得更多英文歌練習支援的心情，沒有替科任允諾整節課時間」，R1沒有追溯否定這件事。"
+    },
+    {
+      "choice": "C",
+      "result": "R2",
+      "weight": 4,
+      "compatibility": "可共存",
+      "causalDirection": "促進",
+      "reason": "需求被肯定後，學生較敢說出覺得老師不支持的失望。",
+      "actionPreserved": "已完成「已理解學生想獲得更多英文歌練習支援的心情，沒有替科任允諾整節課時間」，R2沒有追溯否定這件事。"
+    },
+    {
+      "choice": "C",
+      "result": "R3",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "同理不能代替整理字句，仍需班級自己找出真正難點。",
+      "actionPreserved": "已完成「已理解學生想獲得更多英文歌練習支援的心情，沒有替科任允諾整節課時間」，R3沒有追溯否定這件事。"
+    },
+    {
+      "choice": "C",
+      "result": "R4",
+      "weight": 1,
+      "compatibility": "可共存",
+      "causalDirection": "抑制",
+      "reason": "已明說需尊重課務，降低把教師『再看看』當同意改課的可能。",
+      "actionPreserved": "已完成「已理解學生想獲得更多英文歌練習支援的心情，沒有替科任允諾整節課時間」，R4沒有追溯否定這件事。"
+    },
+    {
+      "choice": "C",
+      "result": "R5",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "情緒支持不會直接產生合法自願練唱時間，仍待協調。",
+      "actionPreserved": "已完成「已理解學生想獲得更多英文歌練習支援的心情，沒有替科任允諾整節課時間」，R5沒有追溯否定這件事。"
+    },
+    {
+      "choice": "C",
+      "result": "R6",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "任課教師是否願回覆書面建議仍有自主決定權。",
+      "actionPreserved": "已完成「已理解學生想獲得更多英文歌練習支援的心情，沒有替科任允諾整節課時間」，R6沒有追溯否定這件事。"
+    },
+    {
+      "choice": "C",
+      "result": "R7",
+      "weight": 4,
+      "compatibility": "可共存",
+      "causalDirection": "促進",
+      "reason": "學生焦慮被看見後，可能更願意坦白把科任協助誤當考試的害怕。",
+      "actionPreserved": "已完成「已理解學生想獲得更多英文歌練習支援的心情，沒有替科任允諾整節課時間」，R7沒有追溯否定這件事。"
+    },
+    {
+      "choice": "C",
+      "result": "R8",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "理解學生需要協助，不等於已縮減請求，仍要提出可行清單。",
+      "actionPreserved": "已完成「已理解學生想獲得更多英文歌練習支援的心情，沒有替科任允諾整節課時間」，R8沒有追溯否定這件事。"
+    },
+    {
+      "choice": "D",
+      "result": "R1",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "確認不占正式課務的方式，不會自動讓科任願意批改兩句。",
+      "actionPreserved": "已完成「已確認可在不占用正式課程下自願練習的方式，沒有宣布科任須額外出席」，R1沒有追溯否定這件事。"
+    },
+    {
+      "choice": "D",
+      "result": "R2",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "已有別的練習安排，降低把英文課當唯一時間來源的壓力。",
+      "actionPreserved": "已完成「已確認可在不占用正式課程下自願練習的方式，沒有宣布科任須額外出席」，R2沒有追溯否定這件事。"
+    },
+    {
+      "choice": "D",
+      "result": "R3",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "練習先自行整理，仍需同學指出真正須專業回饋的三個字。",
+      "actionPreserved": "已完成「已確認可在不占用正式課程下自願練習的方式，沒有宣布科任須額外出席」，R3沒有追溯否定這件事。"
+    },
+    {
+      "choice": "D",
+      "result": "R4",
+      "weight": 1,
+      "compatibility": "可共存",
+      "causalDirection": "抑制",
+      "reason": "已避免占用科任時間，降低擅自發布改課消息的可能。",
+      "actionPreserved": "已完成「已確認可在不占用正式課程下自願練習的方式，沒有宣布科任須額外出席」，R4沒有追溯否定這件事。"
+    },
+    {
+      "choice": "D",
+      "result": "R5",
+      "weight": 4,
+      "compatibility": "可共存",
+      "causalDirection": "促進",
+      "reason": "班級合法時段被整理出來，更有機會自行練起拍與走位。",
+      "actionPreserved": "已完成「已確認可在不占用正式課程下自願練習的方式，沒有宣布科任須額外出席」，R5沒有追溯否定這件事。"
+    },
+    {
+      "choice": "D",
+      "result": "R6",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "即使已安排自願練習，科任若願意仍可只回覆一段重音意見。",
+      "actionPreserved": "已完成「已確認可在不占用正式課程下自願練習的方式，沒有宣布科任須額外出席」，R6沒有追溯否定這件事。"
+    },
+    {
+      "choice": "D",
+      "result": "R7",
+      "weight": 2,
+      "compatibility": "可共存",
+      "causalDirection": "中性",
+      "reason": "自願練習不會創設英文成績，但學生可能自行擔心。",
+      "actionPreserved": "已完成「已確認可在不占用正式課程下自願練習的方式，沒有宣布科任須額外出席」，R7沒有追溯否定這件事。"
+    },
+    {
+      "choice": "D",
+      "result": "R8",
+      "weight": 4,
+      "compatibility": "可共存",
+      "causalDirection": "促進",
+      "reason": "班級能自行處理的部分先完成，有限專業協助因此更有用。",
+      "actionPreserved": "已完成「已確認可在不占用正式課程下自願練習的方式，沒有宣布科任須額外出席」，R8沒有追溯否定這件事。"
+    }
+  ],
+  "sharedPoolDateReview": [
+    {
+      "date": "2027-11-12",
+      "eligible": true,
+      "reason": "比賽未開始，標題、P、四選項、八R及AVG可在同池不同日期演出"
+    },
+    {
+      "date": "2027-11-15",
+      "eligible": true,
+      "reason": "比賽未開始，標題、P、四選項、八R及AVG可在同池不同日期演出"
+    },
+    {
+      "date": "2027-11-16",
+      "eligible": true,
+      "reason": "比賽未開始，標題、P、四選項、八R及AVG可在同池不同日期演出"
+    },
+    {
+      "date": "2027-11-17",
+      "eligible": true,
+      "reason": "比賽未開始，標題、P、四選項、八R及AVG可在同池不同日期演出"
+    },
+    {
+      "date": "2027-11-18",
+      "eligible": true,
+      "reason": "比賽未開始，標題、P、四選項、八R及AVG可在同池不同日期演出"
+    }
+  ],
+  "avgParity": true
+}

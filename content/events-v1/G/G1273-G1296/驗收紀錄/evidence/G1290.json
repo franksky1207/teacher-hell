@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1290",
+  "seedId": "S1920",
+  "codes": [
+    "2-4",
+    "3-3",
+    "7-2",
+    "11-2"
+  ],
+  "batch": "G1273-G1296",
+  "sourcePath": "content/events-v1/G/G1273-G1296/G1290.md",
+  "planningSourcePath": "content/events-v1/G/G1273-G1296/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d22204570c490dd437a025c1b38cf322701cfafe355890853d7b85039d44f55a",
+      "checkedAt": "2026-11-27T19:07:48.420Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先去配螺絲，問到合規尺寸就買，組裝留飯後。",
+            "action": "先向朋友說明購物繞路，前往五金行確認規格並購買可用件，不當場承諾有貨。",
+            "tradeoff": "可能短暫遲到且買不到，仍保留飯後家務。"
+          },
+          {
+            "id": 2,
+            "text": "安全收起零件，直接赴約，今晚不再碰書架。",
+            "action": "暫停組裝，整理安全後出門與友人吃飯。",
+            "tradeoff": "多付收整時間，日後還要補件。"
+          },
+          {
+            "id": 3,
+            "text": "先致電店家問能否留貨，飯後或下次依其規則領。",
+            "action": "提出規格及保留商品查詢，不主張店家延後打烊。",
+            "tradeoff": "花通話時間，未必有貨或可留。"
+          },
+          {
+            "id": 4,
+            "text": "問朋友能不能稍晚，我想今晚先把架子做完。",
+            "action": "誠實提出改晚赴約的請求，只有對方同意才安排購物返家組裝，不保證半小時能完成。",
+            "tradeoff": "可能讓老友失望或被拒，自己要放下準時原計畫。"
+          },
+          {
+            "id": 5,
+            "text": "聯絡賣家補件，今晚仍按原約吃飯。",
+            "action": "提出缺件補寄需求，未取得承諾不假定免費或及時送達，安全收納後赴約。",
+            "tradeoff": "可能等數日，賣家可能不願負擔運費。"
+          },
+          {
+            "id": 6,
+            "text": "詢問合法配送或代購，自己先赴約，不強求今夜到。",
+            "action": "查詢可核規格的合規服務與費用，未報價同意前不委託。",
+            "tradeoff": "若成立增加私人費用，可能比螺絲本身貴。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想讓這兩顆螺絲贏我，邀朋友飯後一起來看，但先說不保證能裝完。",
+          "action": "提出自願飯後共同檢視缺件的邀約，材料未到不硬組、不用交情逼做工。",
+          "tradeoff": "讓私人晚間被家務占用，朋友可能拒絕或覺得被拐來修東西。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3193775058
+        },
+        "selectedIds": [
+          4,
+          1,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 6,
+          "D": 1
+        },
+        "optionsDigest": "4f31f9e020367afb586fd5ebcedaa667789982c743c63b9aea2e370bba27e70e"
+      },
+      "consequenceDirections": {
+        "A": "開朗動手與私人社交的取捨可發展。",
+        "B": "開朗與執行力能否接受社交改成共同動手且未有成果可發展。",
+        "C": "精打細算與省時的衝突可發展，不寫成已付費。",
+        "D": "精算與執行力是否能接受分段完成可發展。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十一輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "semanticReviewed": true,
+      "reviewer": "Codex／B54全新分離上下文獨立Reviewer；實讀24篇96R、本人因果與四態，集中修正後僅複核受影響R",
+      "sourceVersion": "b9f45fd0a6d2c086aa637e298aa252e8a4841dd8cd0280fdd12f1b9bff6c2337",
+      "checkedAt": "2026-12-02T14:03:26.292Z",
+      "resultCausality": {
+        "R1": "導師誠實詢問改晚赴約未獲友人同意，依約未硬行延遲而先將未完成書架安全平放後準時赴約；書架仍待日後補購合規螺絲再行組裝，原訂今晚一次完工的計畫未能實現。",
+        "R2": "導師安全放置書架後先赴約用餐，友人婉拒飯後登門檢視組裝，僅飯後順道陪看店家已打烊；書架未硬行組裝亦未強求友人動工，缺件待週末另購。",
+        "R3": "導師查詢配送與代購費用後，因運費遠高於零件本身而未委託亦未付費，隨即安全收納書架赴約；既省下額外開銷，書架缺件則留待日後自行購買。",
+        "R4": "導師已先告知友人繞路購物並於五金行確認規格，因店家缺貨且拒絕不合規替代螺絲而空手離開，未發生購買與硬鎖；隨後遲到赴約，書架仍安全放置待日後補件。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ]
+        },
+        "R2": {
+          "stateProfileId": "G022",
+          "values": [
+            -1,
+            -2,
+            2,
+            -1
+          ]
+        },
+        "R3": {
+          "stateProfileId": "G035",
+          "values": [
+            0,
+            -2,
+            -1,
+            1
+          ]
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ]
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "興致勃勃想今晚組完書架卻被現實打斷，愉悅感略降。",
+        "R1:teacher:3-3": "原訂一口氣完成的組裝計畫被迫中斷延後。",
+        "R1:teacher:11-2": "當晚未收掉家務，日後還需另挪時間購買螺絲。",
+        "R2:teacher:2-4": "與老友開玩笑互動愉快，未因缺件壞了整晚心情。",
+        "R2:teacher:3-3": "當晚未能完成書架組裝。",
+        "R2:teacher:7-2": "雖留著未完家務，但心情輕鬆未感到生活負擔加重。",
+        "R3:teacher:2-4": "被高昂急送運費打斷動手興致，愉悅感略降。",
+        "R3:teacher:7-2": "精打細算放棄委託後，仍留著日後得自己跑一趟的生活瑣事負擔。",
+        "R3:teacher:11-2": "未能解決缺件，須另擠出日後時間採買。",
+        "R4:teacher:2-4": "趕在打烊前衝去五金行卻撲空又遲到，原本好心情明顯消退。",
+        "R4:teacher:3-3": "堅持拒絕不合規替代螺絲硬鎖，維持安全執行原則。",
+        "R4:teacher:11-2": "白跑一趟耗掉時間又遲到，且書架家務仍未解決。"
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8039fa1a20334f38cdd3c18eab5cb1dd1e9394a8180ed4141d07dba9813079ef",
+      "checkedAt": "2026-12-04T16:20:10.264Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "ee0d97866c333cd1b9718cfd589177955fbd09c8a50e69a4883b6a4bf1c1778e",
+        "beforeSha256": "98b5068c66a08326dc2d7d0740732aa14df3eee8683237bf9b0c903280e88a13",
+        "beforeEvidenceSha256": "5e24a11845674cc9a4f1378dc71583fb912142ef911e10376d15c1a91b7f9ce8",
+        "afterSha256": "8039fa1a20334f38cdd3c18eab5cb1dd1e9394a8180ed4141d07dba9813079ef",
+        "evidenceStateSha256": "5832d9be85b5a1b067945a3e23e1846d458f6b7eff5f469cabad3595ad6bddc3"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8039fa1a20334f38cdd3c18eab5cb1dd1e9394a8180ed4141d07dba9813079ef",
+    "seedAssignmentVersion": 1
+  }
+}

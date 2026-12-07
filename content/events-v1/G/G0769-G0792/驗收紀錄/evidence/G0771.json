@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0771",
+  "seedId": "S1195",
+  "codes": [
+    "1-4",
+    "4-4",
+    "7-1",
+    "9-3"
+  ],
+  "batch": "G0769-G0792",
+  "sourcePath": "content/events-v1/G/G0769-G0792/G0771.md",
+  "planningSourcePath": "content/events-v1/G/G0769-G0792/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0e4923952f791938de98ff387d5c8eb64f85e2445e180f9b2b2fdbaedeabd103",
+      "checkedAt": "2026-11-27T14:07:59.130Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "問留言人和他是否同意，把背面另存，正面不再用。",
+            "action": "導師已提出需相關人同意的背面保存方案，未複製或公開。",
+            "tradeoff": "要逐一確認"
+          },
+          {
+            "id": 2,
+            "text": "這次整塊牌交回原保管人，不再加工。",
+            "action": "導師已停止本人額外改造，按原權屬交接整牌，不擅銷毀。",
+            "tradeoff": "那些感謝暫時看不見"
+          },
+          {
+            "id": 3,
+            "text": "用現有空白牌只列書名與借法，不放推薦或留言。",
+            "action": "導師已使用班級可用材料製作無暴雷的必要借閱標示，不轉用原留言。",
+            "tradeoff": "看起來比較冷清"
+          },
+          {
+            "id": 4,
+            "text": "讓他自願選一句只給自己留，其他先原封不動。",
+            "action": "導師已提出有限私人留存建議，未取得同意、抄存或處分其餘文字。",
+            "tradeoff": "可能覺得選不出來"
+          },
+          {
+            "id": 5,
+            "text": "圖書角照原編號運作，本次不放新牌。",
+            "action": "導師已暫不增加非必要新牌，維持原可用分類借閱方式。",
+            "tradeoff": "同學找書較不方便"
+          },
+          {
+            "id": 6,
+            "text": "他願意的話，讓他說明新牌怎麼設計，其他人自願幫做。",
+            "action": "導師已發出限原班務的自願設計協作邀請，未取得參與或新牌成品。",
+            "tradeoff": "會占整理時間"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想被寫一句，乾脆拿自己的空白便條先認領「只收謝謝、不寫結局」的小角落，願意的人再留給想謝的人。",
+          "action": "導師已設置有限自願私人致謝便條方式並表達本人期待，未保證有人留言或授權公開。",
+          "tradeoff": "可能一張都收不到，也會搶掉股長的焦點"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1010555595
+        },
+        "selectedIds": [
+          1,
+          6,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 6,
+          "D": 4
+        },
+        "optionsDigest": "8d80046438fdd3222a6804bd03217001d798d97dfb60325f75b96f2251475d3c"
+      },
+      "consequenceDirections": {
+        "A": "可留情感，不把留言當當然公開素材。",
+        "B": "教師發起另一次自願直接致謝，不挪用原牌、不評誰收得多。",
+        "C": "可由股長決定實用內容，不強迫他先說感謝。",
+        "D": "可以縮小公開壓力，選句仍需留言者相關用途同意。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "39307d74cea59ecbbc13e107d86ef39f4cc97811b6c6b9a4ad956072348c2106",
+      "checkedAt": "2026-12-02T02:29:49.980Z",
+      "resultCausality": {
+        "R1": "完成有限留言意願確認，未公開或複製未授權文字，暴雷正面仍停用。",
+        "R2": "自願私人致謝角落已設置，僅一張便條交給受謝者，未公開原牌留言。",
+        "R3": "股長成立有限新牌分工，兩人各自願查一格，原暴雷正面仍停用。",
+        "R4": "股長私人保留原牌背，未抄存或公開留言，圖書角照常借還。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師堅持未經留言人同意不公開文字，原則性提高。",
+        "R1:teacher:9-3": "教師實際協助分辨已確認及待確認的圖書角留言，班務參與增加。",
+        "R1:student_a:4-4": "股長理解私人致謝已能肯定自己，減少依賴公開認可。",
+        "R1:student_a:9-3": "股長親自整理原牌並照顧借閱資訊。",
+        "R2:teacher:4-4": "教師未收期待的稱謝，對他人肯定的依賴降低。",
+        "R2:teacher:9-3": "教師實際設置不影響圖書借還的小角落，增加班務參與。",
+        "R2:student_a:4-4": "股長未獲本次新稱讚，開始調整對外界認可的期待。",
+        "R2:student_a:9-3": "股長主動把唯一便條交給受謝同學，執行圖書角工作。",
+        "R3:teacher:1-4": "教師守住協作必須自願、不強派工作給同學的原則。",
+        "R3:teacher:9-3": "教師確認圖書借還與新牌工作不互相占用，班務參與提高。",
+        "R3:student_a:1-4": "股長堅持不再公開書籍結局，原則性提高。",
+        "R3:student_a:9-3": "股長親自列集數並安排兩格可核對的工作，班務參與增加。",
+        "R4:teacher:1-4": "教師拒絕替留言人決定授權方式，原則性提高。",
+        "R4:teacher:9-3": "教師確認正常借還繼續且原牌妥善收回，班務參與增加。",
+        "R4:student_a:4-4": "股長接受不必對外展示謝謝才能感到被肯定，認同依賴降低。",
+        "R4:student_a:9-3": "股長自行收好原牌並完成借還整理，班務參與增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "ec009936be25298f7d141ac73e19da0e181c522108357d41ac6278113c105b50",
+      "checkedAt": "2026-12-04T22:54:37.161Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c115f0cacb444487cd667e665df52fc58680d270395537cb770cdc9cff877af7",
+        "beforeSha256": "e5871d4b274dab95d1f82a7184c01ec69bcf65b34b2cbeec39c287100a5b3017",
+        "beforeEvidenceSha256": "54c40884e5770c9169569c7da8c349f82baa90f287fb0994746e06a59c988d26",
+        "afterSha256": "ec009936be25298f7d141ac73e19da0e181c522108357d41ac6278113c105b50",
+        "evidenceStateSha256": "066688dbecf2aab5c28e95166ec7243fa858387d27b1a7fcd680f6668021851d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "ec009936be25298f7d141ac73e19da0e181c522108357d41ac6278113c105b50",
+    "seedAssignmentVersion": 1
+  }
+}

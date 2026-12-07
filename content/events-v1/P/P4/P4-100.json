@@ -1,0 +1,75 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-100",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "mock-subject"
+  },
+  "title": "教室裡不同的準備方向",
+  "trigger": {
+    "poolRef": "mock-subject",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "main": {
+      "ref": "student-034",
+      "label": "以分科為主的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-034",
+        "wear": "uniform-winter"
+      }
+    },
+    "mixed": {
+      "ref": "student-013",
+      "label": "兼顧其他管道的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-013",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 2,
+    "情緒": 0,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "分科模考還沒開始，你在教室聽到兩個有參加這場模考的學生聊最近怎麼讀。一個把要複習的內容寫成一份長單子，另一個的筆記裡，分科只占幾頁。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "main",
+        "mixed"
+      ],
+      "expression": {
+        "main": "calm",
+        "mixed": "calm"
+      }
+    },
+    {
+      "text": "我最近大部分時間都拿來準備分科。做完今天這場，才知道後面那份清單要先看哪一段。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "main"
+    },
+    {
+      "text": "我還留了一些時間準備別的管道。今天有報的我也有讀，只是不能把每天都排給分科。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "mixed"
+    },
+    {
+      "text": "你看了一眼手上這次的應考名單，班上沒報這場的同學不在上面。眼前這兩個都報了，攤在桌上的準備卻也不太一樣。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

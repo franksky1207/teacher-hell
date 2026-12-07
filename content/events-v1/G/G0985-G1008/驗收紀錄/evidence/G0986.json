@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0986",
+  "seedId": "S1517",
+  "codes": [
+    "1-2",
+    "2-2",
+    "7-4",
+    "9-1"
+  ],
+  "batch": "G0985-G1008",
+  "sourcePath": "content/events-v1/G/G0985-G1008/G0986.md",
+  "planningSourcePath": "content/events-v1/G/G0985-G1008/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "411ed750154da71d64fd1f218692c2d45407fde29197cafc998177ccebd14191",
+      "checkedAt": "2026-11-27T16:20:58.367Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "問孩子願不願意另跟家長講講被誤會的感受。",
+            "action": "提出自願親子短談邀請，不要求原諒或代替更正。",
+            "tradeoff": "可能解開誤會，佔時間且孩子可拒。"
+          },
+          {
+            "id": 2,
+            "text": "提議保管袋加一層減震墊，先問校方是否適合。",
+            "action": "向權責者提出保管設備減震建議，未改裝或取得核准。",
+            "tradeoff": "或可減少聲響，需費用且不能解決來電原因。"
+          },
+          {
+            "id": 3,
+            "text": "邀全班在下次班會練一次校內求助管道。",
+            "action": "安排不含本案隱私的聯絡管道情境討論。",
+            "tradeoff": "能熟悉方法，佔班會且有人嫌重複。"
+          },
+          {
+            "id": 4,
+            "text": "我今天不再加談，讓親子先自己休息。",
+            "action": "婉拒額外親子協調，保留必要聯絡與支持。",
+            "tradeoff": "保住工作時間，家長可能仍自責。"
+          },
+          {
+            "id": 5,
+            "text": "把這次保管與記錄的落差，另向任課團隊提討論。",
+            "action": "提出未來集中保管情境的處理方式討論，非僅本次記錄更正。",
+            "tradeoff": "可減少重演，需協調且可能意見不一。"
+          },
+          {
+            "id": 6,
+            "text": "問家長願不願意和家人先排一份非緊急備援聯絡表。",
+            "action": "建議家庭自願自行整理成人備援聯絡，不收集全部親友個資。",
+            "tradeoff": "多一個備案，增加家務且未必可行。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也被嗡嗡聲弄得焦躁，這段空堂先關掉自己的群組通知。",
+          "action": "將本人非緊急群組通知暫停，用空堂安靜處理工作，保留緊急電話。",
+          "tradeoff": "減少干擾，需稍後回覆累積訊息。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2891361937
+        },
+        "selectedIds": [
+          5,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 5,
+          "D": 1
+        },
+        "optionsDigest": "b6b964ba3e560b4b67c2f06122ff99b30a868bbc1a2208d79b8563d7cd244f1e"
+      },
+      "consequenceDirections": {
+        "A": "家長可能等不到即時閒談而不安，導師須按約處理必要回覆；不拿安靜換掉緊急聯繫。",
+        "B": "學生可能問出新問題，家長仍需自行使用成人管道；不點名這戶家庭。",
+        "C": "科任可能認同或覺得被挑戰；學生本次權益仍依法處理，不待制度結論。",
+        "D": "孩子可能願談或不想理家長，導師須尊重；必要記錄處理不等談完。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "6fb63adb18db5b4b704b53f5e84eb1aa6b760fe8da427359bea9d6bbc94c23f3",
+      "checkedAt": "2026-12-02T04:53:10.202Z",
+      "resultCausality": {
+        "R1": "導師暫停非緊急通知並按約回覆；家長改留訊息，必要記錄與緊急電話處理持續。",
+        "R2": "完成不含本案隱私的班會情境討論；家長知悉內容後表示改用成人聯絡管道。",
+        "R3": "已提出未來保管與記錄討論，未定新規；家長陳述持續送交，本案核對不等制度結論。",
+        "R4": "孩子拒絕短談且未被強迫；家長暫停要求當下通話，本案記錄處理不以和解為條件。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R4": [
+          -2,
+          -1,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:1-2": "接受回覆時間後改留兩則訊息，未再衝動連撥。",
+        "R1:parent_a:2-2": "等待期間仍擔心孩子生氣並反覆留言，新增親子關係的不安。",
+        "R1:teacher:1-2": "幾次想立刻查看訊息仍收手，實際抑制非必要即時回應。",
+        "R2:parent_a:2-2": "獲知未曝光自家事件及有成人聯絡方式，當下焦慮稍降。",
+        "R2:parent_a:9-1": "在了解備援方式後重新肯定集中保管規範，不再要求孩子隨時接聽。",
+        "R2:teacher:2-2": "須額外處理家長對隱私曝光的擔心，增加自身對信任受損的不安。",
+        "R3:parent_a:1-2": "得知處理範圍後願意等事實核對，未以連撥催促即刻定案。",
+        "R3:parent_a:9-1": "不要求取消集中保管，將訴求聚焦是否誤認操作，維持並加強對規範的理解。",
+        "R3:teacher:2-2": "遭同事質疑偏顧家長後擔心專業合作，仍需承擔未定討論。",
+        "R4:parent_a:1-2": "原要求立刻再遞電話，聽完拒絕後選擇先不打擾，抑制即時追問。",
+        "R4:parent_a:2-2": "孩子不願通話而仍追問明天是否能再試，親子關係焦慮增加。",
+        "R4:teacher:2-2": "短談遭拒後擔心家長歸咎自己，新增對兩方信任的焦慮。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b42_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "527e03919245cad6d73e768594fafb0102d38426f89fbd32e577751369f0f89b",
+      "checkedAt": "2026-12-04T16:19:58.651Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "70d6465d90ca649adfd3708df4703a0503bf2e2d83b4f301abf347600ef79706",
+        "beforeSha256": "2e8d836ac9e4e3653a2c9492e6771b01376b38ddb755d61d8584c9ef917695d1",
+        "beforeEvidenceSha256": "9854461c3ebf38aeef2ca18d7b4cbba6cf7b3fae986fe1836fdda5c4c768967e",
+        "afterSha256": "527e03919245cad6d73e768594fafb0102d38426f89fbd32e577751369f0f89b",
+        "evidenceStateSha256": "2fbf9ea9c69392b4bafc67fc34d49db28b4e8476bb132cd26965eacf2fbe4464"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "527e03919245cad6d73e768594fafb0102d38426f89fbd32e577751369f0f89b",
+    "seedAssignmentVersion": 1
+  }
+}

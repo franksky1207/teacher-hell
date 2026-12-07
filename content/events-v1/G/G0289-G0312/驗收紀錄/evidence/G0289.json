@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0289",
+  "seedId": "S0418",
+  "codes": [
+    "4-4",
+    "6-4",
+    "7-3",
+    "12-2"
+  ],
+  "batch": "G0289-G0312",
+  "sourcePath": "content/events-v1/G/G0289-G0312/G0289.md",
+  "planningSourcePath": "content/events-v1/G/G0289-G0312/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d3a27ee3124aac17ce2faa302cfb7b82f6bc0964bffe328ee8d4fbd3a5a53af2",
+      "checkedAt": "2026-11-27T05:13:30.053Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "為剛才刻薄的說法道歉，不再替他的穿著打分",
+            "action": "導師已為剛才刻薄的說法道歉，不再替他的穿著打分",
+            "tradeoff": "可能突然安靜，他也不一定想立刻接受"
+          },
+          {
+            "id": 2,
+            "text": "只談各自真喜歡的一個穿搭細節，不做整體好看排名",
+            "action": "導師已只談各自真喜歡的一個穿搭細節，不做整體好看排名",
+            "tradeoff": "要真誠，也可能發現喜好完全不同"
+          },
+          {
+            "id": 3,
+            "text": "問他還想不想一起進場，讓他保留分開看的選擇",
+            "action": "導師已問他還想不想一起進場，讓他保留分開看的選擇",
+            "tradeoff": "今晚邀約可能改變，也須各自處理票規"
+          },
+          {
+            "id": 4,
+            "text": "先停止衣服話題，照雙方都願意的方式看展",
+            "action": "導師已先停止衣服話題，照雙方都願意的方式看展",
+            "tradeoff": "受傷感受未必消失，也不能裝作沒講過"
+          },
+          {
+            "id": 5,
+            "text": "請他自己說想保留哪種穿法，你只聽不提改造建議",
+            "action": "導師已請他自己說想保留哪種穿法，你只聽不提改造建議",
+            "tradeoff": "他可能不想說，你也得忍住補一句"
+          },
+          {
+            "id": 6,
+            "text": "坦白你也常穿得不合期待，讓他決定要不要交換失敗經驗",
+            "action": "導師已坦白你也常穿得不合期待，讓他決定要不要交換失敗經驗",
+            "tradeoff": "可能只有你在講，也不能拿自嘲要求他笑"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你有點想扳回自己的口快，邀他在展內替你選一張最不懂的作品，由你承認看不懂",
+          "action": "導師已邀同事於合法參觀範圍自願挑選公開作品供本人說出疑惑，不評同事外貌、不強迫解說或要求和解",
+          "tradeoff": "可能輪到你掛不住面子，也要對方真願意"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1449829907
+        },
+        "selectedIds": [
+          1,
+          5,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": "emotional",
+          "C": 5,
+          "D": 2
+        },
+        "optionsDigest": "f06c4e3ef2b1e8935b0229d85c9fe3e729f0dbb863fa1d5c4f5dd0be265f2bda"
+      },
+      "consequenceDirections": {
+        "A": "衣服不必靠教師一票決定好壞，兩人仍要處理那句話留下的不舒服。",
+        "B": "兩人可從衣著評鑑轉為一次你當新手的觀看，他卻可能根本不想陪你玩這套，須接受拒絕。",
+        "C": "他有自己的品味位置，卻不代表從此不會再在意你的眼光。",
+        "D": "共同興趣能談回具體部分，但不能把交換稱讚變成被迫安撫。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "ecdaedf17563816123e96e0e9b6284949c2ce1919de923b2be9390da17b02a93",
+      "checkedAt": "2026-11-30T04:34:33.541Z",
+      "resultCausality": {
+        "R1": "導師已道歉並停止外貌評分；同事暫不談衣服，也未明確表示原諒。",
+        "R2": "導師已自願承認看不懂展品；同事自願挑選作品並說明喜好，但仍記得先前失言。",
+        "R3": "同事清楚說出自己喜歡的衣著細節；導師沒有追加改造建議。",
+        "R4": "雙方各自說明喜歡的衣著細節，沒有進行排名或要求改裝。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-4": "同事不再急著藉模仿取得肯定，對被認同的需求稍降",
+        "R1:teacher_a:6-4": "同事不再只說沒事，而是直接說挑很久、怕被笑，並明說不想整晚講衣服，衝突迴避微減；6-4不是排斥不同品味。",
+        "R2:teacher_a:4-4": "同事不再等導師評衣服才敢談個人品味，認同需求減少",
+        "R2:teacher_a:6-4": "同事仍當面指出制服那句很傷，同時願談自己的觀感，較不迴避眼前不舒服的分歧；不是接受不同審美就算減少排斥。",
+        "R2:teacher:4-4": "導師能承認自己的不懂而不求對方稱讚，對立即被認同的需求稍降",
+        "R3:teacher_a:4-4": "同事說出自主喜好後不再把導師讚許當成唯一依據",
+        "R3:teacher_a:6-4": "同事直接說不想每次都過別人的審美考試，把原來藏著的難受說清，衝突迴避微減。",
+        "R4:teacher_a:4-4": "同事保留自己喜歡的穿法，減少仰賴導師認可",
+        "R4:teacher_a:6-4": "同事坦承模仿是怕喜好太普通，並明說下次想照自己習慣穿，不再只用沒事帶過差異，衝突迴避微減。",
+        "R4:teacher:4-4": "導師不再以對方是否採納自己的品味衡量關係，認同需求稍降",
+        "R1:teacher:6-4": "導師主動承認刻薄並容許同事直說受傷，沒有用再評好看來轉開不舒服的責任，面對衝突的迴避微減；不因道歉未獲原諒就硬推認同依賴增加。",
+        "R3:teacher:6-4": "導師主動問並聽同事對審美壓力的抱怨，忍住以大家不會這樣想把分歧蓋過，衝突迴避微減；正文不足推定自己更需要被認可。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B13完整96R獨立核讀一次、集中修正及受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "047caa8046d228274e87011d9d42a00860d1235ffbdc51fb4083447cb8a7d7e7",
+      "checkedAt": "2026-12-04T16:19:32.440Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "dea27b98ffb09e52509c28d0723d8e8e017ea3bcb3f82b43871edbaec31187e5",
+        "beforeSha256": "eeddc80f843b453859f8bfb597b7b18bd82d5f4b6f04d9620240c3078cc31fde",
+        "beforeEvidenceSha256": "b52fb1a9e7bcc84782a3466bb61cf8369100bc3420a79775c66f9f27b331acdd",
+        "afterSha256": "047caa8046d228274e87011d9d42a00860d1235ffbdc51fb4083447cb8a7d7e7",
+        "evidenceStateSha256": "e3aba4c6ca9c3910b04d88daa2ecf401ad23496c7105beaf5ab7c0160fdd20fc"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "047caa8046d228274e87011d9d42a00860d1235ffbdc51fb4083447cb8a7d7e7",
+    "seedAssignmentVersion": 1
+  }
+}

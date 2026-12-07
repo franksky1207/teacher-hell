@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1071",
+  "seedId": "S1653",
+  "codes": [
+    "5-2",
+    "7-2",
+    "8-2",
+    "9-1"
+  ],
+  "batch": "G1057-G1080",
+  "sourcePath": "content/events-v1/G/G1057-G1080/G1071.md",
+  "planningSourcePath": "content/events-v1/G/G1057-G1080/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "b412fa951ebb1706ec8d1ca2c6ba0585ff695335a55a4f3f35c46d63db0bb32d",
+      "checkedAt": "2026-11-27T16:56:08.346Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "提出一個合適用餐空間的正式改善建議。",
+            "action": "向權責者提出不妨礙到校與衛生的用餐空間建議，未獲核准。",
+            "tradeoff": "需協調，可能無空間。"
+          },
+          {
+            "id": 2,
+            "text": "邀家庭說說最卡的接送時段，不收全家行程。",
+            "action": "提出自願一般時段討論，不以交代家務換支持。",
+            "tradeoff": "占聯絡時間。"
+          },
+          {
+            "id": 3,
+            "text": "我彙整不揭戶別的實際矛盾送主管。",
+            "action": "額外整理可核實的準時與用餐衝突資訊，不公開家庭隱私。",
+            "tradeoff": "多文書，可能被說找麻煩。"
+          },
+          {
+            "id": 4,
+            "text": "提供已確認可用的校內餐飲資訊給她比較。",
+            "action": "提供合適公開資訊，不強迫購買或認定人人付得起。",
+            "tradeoff": "可能不合口味與時間。"
+          },
+          {
+            "id": 5,
+            "text": "不加私人生活規劃，照既有權責處理必要問題。",
+            "action": "婉拒額外替家庭排早餐，維持必要規則與權益協助。",
+            "tradeoff": "保住班務，家長可能失望。"
+          },
+          {
+            "id": 6,
+            "text": "邀孩子自願談一般早餐偏好，不讓大人代選。",
+            "action": "提出不含健康診斷的自願生活偏好交流。",
+            "tradeoff": "需要時間，未必有解。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也常沒時間吃，願意以自己的早晨經驗具名提意見，不叫這戶當反對代表。",
+          "action": "另以教師本人可核實經驗提交用餐制度意見，不代家長或全班表態。",
+          "tradeoff": "暴露自己的狼狽，可能得罪主管。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 914359306
+        },
+        "selectedIds": [
+          6,
+          5,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 6,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "631b526d01ea2bf6b6892189ec2e9d6000aa114257435c4e55c746ab9b894f81"
+      },
+      "consequenceDirections": {
+        "A": "她可另向上反映，教師不能因親近就要求私下忍耐。",
+        "B": "孩子可拒談或有不同偏好，教師不能以偏好否定基本需要。",
+        "C": "主管可不採用，教師不得以無回覆停必要支持。",
+        "D": "家長可能覺得有人懂或仍著急，教師不把具名當規則已改。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "29f1b0c62dd0c44c550274627c924ebcc1e5bd0f81b9bfa2828e934444ba3358",
+      "checkedAt": "2026-12-02T07:27:44.243Z",
+      "resultCausality": {
+        "R1": "婉拒私人早餐規劃且維持必要支持，家長自行反映並減少私聊；教師按時完成本人家庭採買。",
+        "R2": "完成自願偏好交流並經孩子同意轉告家長；未以偏好代替必要支持，制度問題仍在。",
+        "R3": "已匿名彙整並提交矛盾資訊，主管未核准變更；家長補充可核實時間且仍不耐等待。",
+        "R4": "教師以本人經驗具名提交意見，未代家長表態或宣稱規則已改；家長恢復私人關心但仍急需實際安排。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R3": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "R4": [
+          -1,
+          -1,
+          1,
+          -1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:parent_a:5-2": "覺得私交沒有帶來額外協助，收起平常閒聊。",
+        "R1:parent_a:8-2": "家長直接質疑導師僅交代承辦入口是否足以處理本次困難，對導師處理方式的專業疑慮增加；不是把對全校早餐規則的不滿算在導師身上。",
+        "R1:teacher:7-2": "沒有額外承接他戶規劃，實際按時完成自己的家庭採買，當次家庭事務壓力略減。",
+        "R2:parent_a:5-2": "願意接著與導師談孩子在家未說的偏好，私人交流靠近。",
+        "R2:parent_a:8-2": "見教師先聽孩子並清楚區分制度與偏好，對其處理專業的疑慮略減。",
+        "R2:teacher:7-2": "延後回覆本人家庭採買訊息，實際需重協調取餐時間。",
+        "R3:parent_a:5-2": "確認教師未揭戶別後，願意再私下提供補充資訊。",
+        "R3:parent_a:8-2": "家長具體質疑導師只送一頁資訊、未先查可用空間的處理方式；對象是導師本次工作判斷，不借主管未核准代替導師專業質疑。",
+        "R3:teacher:7-2": "額外整理與補件延後本人家庭採買分工，當次負擔增加。",
+        "R4:parent_a:5-2": "知悉教師也坦露自己的困窘，恢復平常私人關心。",
+        "R4:parent_a:8-2": "家長明確認可導師把當日必要支持與未決意見分開處理，對其處理可行性的疑慮小幅下降；私人親近另由5-2結算。",
+        "R4:teacher:7-2": "額外說明造成本人家庭早晨分工需重約，家庭事務負擔略增。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent / b45_independent_review（實際 /root/b45_independent_review）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "d2bb46f384737558c470744a3b8a635e20cdef61805ed14f7dd483654e2f6b0c",
+      "checkedAt": "2026-12-04T16:20:01.143Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "5b17d8b1bca95ecfc619393b7b8f6742eb9a3ef9634ac0a72c19d4e77250a251",
+        "beforeSha256": "1f3f288e348e725908f2ce346c5270ffc310fc3d6199813ff0bf52d148eeb62b",
+        "beforeEvidenceSha256": "85d97bd3fc6ac6c3a75db52fd2435a76129d5152bd2295af2c33d54f1a641849",
+        "afterSha256": "d2bb46f384737558c470744a3b8a635e20cdef61805ed14f7dd483654e2f6b0c",
+        "evidenceStateSha256": "b5c366b555c1a851bfaed8f4b983fa2b560bd1a7f9ba35aa15b5380849d198de"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "d2bb46f384737558c470744a3b8a635e20cdef61805ed14f7dd483654e2f6b0c",
+    "seedAssignmentVersion": 1
+  }
+}

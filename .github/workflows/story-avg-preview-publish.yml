@@ -1,0 +1,24 @@
+name: Verify AVG story workbench (no publication)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-avg:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Focused AVG checks only
+        run: |
+          node --check web/game.js
+          node --check web/story-performance-preview.js
+          node --check web/story-preview-picker.js
+          node --test test/story-preview-catalog-playback.test.js test/story-preview-picker.test.js test/story-preview-multipage.test.js test/story-preview-t1-006-010.test.js test/p-career-view.test.js

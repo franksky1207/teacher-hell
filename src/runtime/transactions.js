@@ -1,3 +1,4 @@
+import {guardPCareerTime,pAdoptRecord,pDrawRecord,pPageRecord,pCompletion,pAllowsTG,pCareerConsumesSlot} from './p-career-state.js';
 import { captureStoryNumeric } from './story-history-view.js';
 import { storyDigest } from './story-content.js';
 import { validateRetryPair } from './retry-checkpoint.js';
@@ -76,6 +77,26 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
   if(!aftercareAdoption(world)){const adoption=adoptionData(world);if(adoption)history(world,command,'aftercare-adoption',null,null,[],adoption);}
   ensure(storyInternal||npcInternal||['story','institution-tick'].includes(op.type)||!r.history.some(h=>h.type==='homeroom-result'&&h.data.effectiveAt),'YEAR_FAILED','No ordinary actions after effective interruption');
   ensure(!pendingSemesterReview(world)||['read-semester-review','institution-tick'].includes(op.type),'REVIEW_PENDING','Read the saved semester review before continuing');
+  if(['finish-slot','advance-time','school-action','campus'].includes(op.type))guardPCareerTime(world);
+  if(['draw-events','admit-event','story'].includes(op.type))ensure(pAllowsTG(world),'P_DATE_OWNERSHIP','P 日期不能執行 T/G 正式故事');
+  if(['p-adopt','p-draw','p-page','p-complete'].includes(op.type)){
+    guardCalendarOperation(world,command,op);
+    ensure(command.operations.length===1&&command.actorId===world.identity.playerId&&(command.calendarContext?.kind??'formal-event')==='formal-event','P_CAREER','P 事件必須由教師發出獨立正式操作');
+    let data;
+    if(op.type==='p-adopt'){assertShape(op,['type']);data=pAdoptRecord(world);}
+    else if(op.type==='p-draw'){assertShape(op,['type']);data=pDrawRecord(world);}
+    else if(op.type==='p-page')data=pPageRecord(world,op);
+    else {
+      const compiled=pCompletion(world,op);data=compiled.data;
+      if(compiled.numericOperation){
+        naturalAt(world,numericSession,world.position);
+        numericSession.settle({attemptId:world.identity.attemptId,id:data.receiptId,sequence:numericSession.cursor().nextSequence,date:world.position.date,operation:compiled.numericOperation});
+        receipt.numericReceiptIds.push(data.receiptId);
+      }
+    }
+    history(world,command,'p-career-'+op.type.slice(2),null,null,[],data);
+    return numericSession;
+  }
   if(op.type==='institution-tick'){
     assertShape(op,['type']);syncNumeric(world,numericSession);const tick=tickOperation(world);if(!tick)return numericSession;
     for(const child of [{type:'open-event',event:tick.event},tick.fact,tick.operation])numericSession=execute(world,command,child,numericSession,receipt,false,false,true);
@@ -124,6 +145,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       for(const child of children)numericSession=execute(world,command,child,numericSession,receipt,false,false,true);
     }
   } else if(op.type==='campus'){
+    ensure(!pCareerConsumesSlot(world)||formalSlot(world).slot.protected||formalSlot(world).slot.teachingAutomatic||['exam','assembly','class-meeting'].includes(formalSlot(world).slot.kind)||['lunch','noon','dinner'].includes(world.position.slotId),'P_SLOT_CONSUMED','P 已經涵蓋這個時段，不能再獲取自由活動結果');
     assertShape(op,['type','activity']);syncNumeric(world,numericSession);const data=compileCampus(world,op.activity);
     for(const child of data.operations)numericSession=execute(world,command,child,numericSession,receipt,false,false,true);
     world.random.campus=data.randomAfter;history(world,command,'campus',null,null,[],data);
@@ -332,7 +354,9 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
   } else if(op.type==='plan-vacation') {
     const panel=deriveWorldPanel(numericSession.world());planVacation(world,op,Object.fromEntries(STATE_NAMES.map(k=>[k,panel[k]])));history(world,command,'vacation-plan',null,null,[],{id:op.id,direction:op.direction,weeks:op.weeks});
   } else if(op.type==='finish-slot') {
-    if(schoolEnabled(world)&&!aftercareActive(world)&&!schoolEventOccupied(world)&&!r.history.some(h=>h.type==='campus'&&h.cursor===r.plan.cursor)){
+    const activeSlot=formalSlot(world).slot;
+    const consumed=pCareerConsumesSlot(world)&&!activeSlot.protected&&!activeSlot.teachingAutomatic&&!['exam','assembly','class-meeting'].includes(activeSlot.kind)&&!['lunch','noon','dinner'].includes(world.position.slotId);
+    if(schoolEnabled(world)&&!consumed&&!aftercareActive(world)&&!schoolEventOccupied(world)&&!r.history.some(h=>h.type==='campus'&&h.cursor===r.plan.cursor)){
       const activity=r.plan.vacation?.direction??(schoolActions(world).includes('automatic')?'automatic':null);
       ensure(activity,'SCHOOL_ACTION','Choose the legal routine activity before completing this slot');
       numericSession=execute(world,command,{type:'campus',activity},numericSession,receipt);
@@ -444,7 +468,7 @@ function prepareDraft(world,request,ownedNumeric=null) {
     // as ordered sequences. Input/output validation still replays independently.
     const academicOwner=command.operations[0].type==='aftercare-week'||command.operations[0].type==='settle-school-year'&&planMode(r.plan)===THREE_YEAR&&world.position.serviceYear===3;
     if(academicOwner&&!ownedNumeric)withAcademicProjection(world,perform);else perform();
-    const readingOnly=['read-semester-review','settle-school-year','transition-school-year'].includes(command.operations[0].type);
+    const readingOnly=['read-semester-review','settle-school-year','transition-school-year','p-adopt','p-draw','p-page','p-complete'].includes(command.operations[0].type);
     if(!readingOnly)numerical=execute(world,command,{type:'institution-tick'},numerical,receipt);
     const arrangement=readingOnly?null:arrangeReplenishment(world,command,numerical);
     if(arrangement){history(world,command,'school',null,null,[arrangement.data.basisFactId],arrangement.data);numerical=createSettlementSession(arrangement.snapshot);}
@@ -456,8 +480,9 @@ function prepareDraft(world,request,ownedNumeric=null) {
       const allGraduated=count===0&&command.operations.some(op=>op.type==='school'&&op.change.type==='school-graduate')&&school.registry.enrollments.filter(e=>e.classId===school.classroom.id).every(e=>e.until!==null);
       ensure(count>=38||allGraduated,'ENROLLMENT','Sub-38 exceptional rule is undecided');
     }
-    if(world.extensions[HOMEROOM_KEY]&&!r.history.some(h=>h.type==='crisis-observation'&&h.at.date===world.position.date)&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
-    const failure=compileFailure(world);if(failure)history(world,command,'annual-failure',null,null,failure.factIds,failure);
+    const pPresentation=['p-adopt','p-draw','p-page'].includes(command.operations[0].type)||(command.operations[0].type==='p-complete'&&!receipt.numericReceiptIds.length);
+    if(!pPresentation&&world.extensions[HOMEROOM_KEY]&&!r.history.some(h=>h.type==='crisis-observation'&&h.at.date===world.position.date)&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
+    const failure=pPresentation?null:compileFailure(world);if(failure)history(world,command,'annual-failure',null,null,failure.factIds,failure);
     syncReferences(world);r.revision++;
     receipt.historyIds=r.history.slice(offset).map(h=>h.id);r.commits.push(receipt);
     return {world,receipt:clone(receipt),duplicate:false,numerical};

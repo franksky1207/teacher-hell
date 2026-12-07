@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0466",
+  "seedId": "S0668",
+  "codes": [
+    "2-4",
+    "5-1",
+    "9-4",
+    "12-3"
+  ],
+  "batch": "G0457-G0480",
+  "sourcePath": "content/events-v1/G/G0457-G0480/G0466.md",
+  "planningSourcePath": "content/events-v1/G/G0457-G0480/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "fef022993fc7ee29ac59009a43f5f33434d81eb0985eafd331746ceeabae1289",
+      "checkedAt": "2026-11-27T06:41:18.672Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請體育老師依全班需求分配可用安全區，不替熟悉的一組先保留。",
+            "action": "導師已請體育老師依全班需求分配可用安全區，不替熟悉的一組先保留。",
+            "tradeoff": "分配有依據，也可能這組輪不到理想位置"
+          },
+          {
+            "id": 2,
+            "text": "在授課老師同意下縮小玩法，只用目前已准許的範圍。",
+            "action": "導師已在授課老師同意下縮小玩法，只用目前已准許的範圍。",
+            "tradeoff": "保留遊戲，動作與人數需調整"
+          },
+          {
+            "id": 3,
+            "text": "改成低速的基本動作練習，由授課老師確認能否進行。",
+            "action": "導師已改成低速的基本動作練習，由授課老師確認能否進行。",
+            "tradeoff": "降低對空間的需求，也少了原玩法的刺激"
+          },
+          {
+            "id": 4,
+            "text": "讓各組依正式分配輪替，不由這名學生代表全班排順序。",
+            "action": "導師已讓各組依正式分配輪替，不由這名學生代表全班排順序。",
+            "tradeoff": "可共享有限場地，但有等待時間"
+          },
+          {
+            "id": 5,
+            "text": "請學生先說哪些規則能改、哪些一定需要大空間，再交授課老師判斷。",
+            "action": "導師已請學生先說哪些規則能改、哪些一定需要大空間，再交授課老師判斷。",
+            "tradeoff": "保留設計參與，也可能發現本玩法當下不可行"
+          },
+          {
+            "id": 6,
+            "text": "若沒有適合空間，這次先改做課程內其他允許活動。",
+            "action": "導師已若沒有適合空間，這次先改做課程內其他允許活動。",
+            "tradeoff": "不為承諾硬擠場地，也會讓原本期待落空"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想玩那個規則，先在紙上排一局，等有空地再決定，不搶今天場地。",
+          "action": "導師已於自身可用時間用紙面自行推演玩法，不進入施工區、不安排未准許實測、不替任何組預約優先使用。",
+          "tradeoff": "只能想像過乾癮，也可能發現設計根本跑不起來"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 71839499
+        },
+        "selectedIds": [
+          5,
+          6,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 6,
+          "D": 1
+        },
+        "optionsDigest": "a3d30a3b3789a9095cb2df3d25498210726445728ec7e122988ea3cfebf1a387"
+      },
+      "consequenceDirections": {
+        "A": "教師可保留自己的好奇，學生不需陪著試或額外留校",
+        "B": "學生會看到規則改動的實際成本，而不是只換地點。",
+        "C": "教師須交代替代內容，不能把暫停說成學生不乖受罰。",
+        "D": "學生須按實際場地改玩法，而非以先開口取得優先。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "318e70e4af09f1568618ee2286c4e764aa93dbe5c44e92e19557cf39364c043d",
+      "checkedAt": "2026-12-02T01:11:17.549Z",
+      "resultCausality": {
+        "R1": "導師僅完成紙上玩法推演，發現路線衝突；未占用或預約未准用場地。 補出指尖紙上試走與兩組路線交會，即使提議先等仍會卡住的具體推演。",
+        "R2": "授課老師依安全區核准縮小版試玩；未開放施工區或預留某組專用空地。",
+        "R3": "經授課權責確認原玩法無適合空間，當節已改合法替代活動；未核准原場地使用。 補出學生詢問下回是否可照稿玩、確認設計不等於核准後參加替代活動的情緒轉折。",
+        "R4": "場地由體育老師依全班需求合法分配；學生按分配區域調整活動，施工區仍封閉。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R2": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-4": "學生理解兩組轉向可能碰撞，對場地安全注意提高",
+        "R1:student_a:12-3": "學生停止自行要求替同組優先移動到未核准空地",
+        "R1:teacher:9-4": "導師在紙上推演時辨識碰撞風險，提升安全判斷注意",
+        "R2:student_a:9-4": "學生辨認空間限制後主動按合法界線行動",
+        "R2:student_a:5-1": "學生看到導師守住可提供合法替代玩法的說明，信任稍增",
+        "R2:teacher:9-4": "導師依權責轉交場地評估並維持既定安全界線",
+        "R3:student_a:2-4": "原期待玩法取消使學生愉悅降低",
+        "R3:student_a:9-4": "學生仍依安全界線參加替代活動，不再靠近施工區",
+        "R3:teacher:9-4": "導師堅持授課者確認的場地安全前提",
+        "R4:student_a:12-3": "學生不再要求導師替本組優先取得場地",
+        "R4:student_a:9-4": "學生主動提醒組員不越過施工界線",
+        "R4:teacher:9-4": "導師將場地決定交還授課權責並維持公平安全配置"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "8db4893872ddecf2df23464471a5e96ca18bd0ea",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "34d73aa61312bfdd8cc45d82529109883be6e7611b2b64e7ea72cdaaa4d624d3",
+            "checkedAt": "2026-12-01T23:25:14.200Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex／≤120字定向整修：實讀目標R、必要開場固定選項、同篇R差異及Stage2相依因果；修後核讀目標文字、合法增減理由與四直接狀態；保留原核准歷史與單篇例外。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R2"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2d7d964f5f2576d286b8a5bc6651a764c3d7e6bf49cfa5e55e4b00457afef65b",
+      "checkedAt": "2026-12-04T16:19:39.812Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "84d9a4eeb86ba7a933a88fcf3b301cae7dbb597153b3145740758bf8b85edd61",
+        "beforeSha256": "7ff8bdfb938633fca6b94060eb8544f2585bc67a635ae4698a35c906b72a8f37",
+        "beforeEvidenceSha256": "85244e48d017f7658279d2e32521f1cfd3a5b027f50faa23ba9e4974961a28c6",
+        "afterSha256": "2d7d964f5f2576d286b8a5bc6651a764c3d7e6bf49cfa5e55e4b00457afef65b",
+        "evidenceStateSha256": "d9221ede08994261029ebe5276ef1b6c44a26fa5dbf3ee1ffee80b02773b4fc9"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2d7d964f5f2576d286b8a5bc6651a764c3d7e6bf49cfa5e55e4b00457afef65b",
+    "seedAssignmentVersion": 1
+  }
+}

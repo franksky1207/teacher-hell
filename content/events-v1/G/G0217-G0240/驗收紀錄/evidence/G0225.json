@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0225",
+  "seedId": "S0341",
+  "codes": [
+    "6-4",
+    "8-4",
+    "11-1",
+    "12-3"
+  ],
+  "batch": "G0217-G0240",
+  "sourcePath": "content/events-v1/G/G0217-G0240/G0225.md",
+  "planningSourcePath": "content/events-v1/G/G0217-G0240/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "9809c1bd65c759d0e304d5ee0226d3153991200fcd2e802c04133ee76114465e",
+      "checkedAt": "2026-11-27T04:34:20.589Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "請正式學籍與編班窗口核實名額及權限後直接回覆，不給口頭保證",
+            "action": "導師已請正式學籍與編班窗口核實名額及權限後直接回覆，不給口頭保證",
+            "tradeoff": "家長要等待，可能不滿不能立即得到班別"
+          },
+          {
+            "id": 2,
+            "text": "陪同事共同向有權主管確認實際說過什麼，不由他一人承擔追問",
+            "action": "導師已陪同事共同向有權主管確認實際說過什麼，不由他一人承擔追問",
+            "tradeoff": "要占雙方時間，也可能面對主管的不悅"
+          },
+          {
+            "id": 3,
+            "text": "把來電原話與尚待核實事項做正常交班，交下一位合格承辦接續",
+            "action": "導師已把來電原話與尚待核實事項做正常交班，交下一位合格承辦接續",
+            "tradeoff": "同事無法立刻結案，也須寫清楚沒有同意調班"
+          },
+          {
+            "id": 4,
+            "text": "由你向家長說明導師沒有選人換班的權限，後續仍交正式窗口",
+            "action": "導師已由你向家長說明導師沒有選人換班的權限，後續仍交正式窗口",
+            "tradeoff": "你得承受眼前質問，也不能替其他單位保證結果"
+          },
+          {
+            "id": 5,
+            "text": "請同事先依核可方式送出受理確認與回覆窗口，不等於承諾名額",
+            "action": "導師已請同事先依核可方式送出受理確認與回覆窗口，不等於承諾名額",
+            "tradeoff": "多一道必要說明，家長仍可能持續追問"
+          },
+          {
+            "id": 6,
+            "text": "向承辦主管提出統一說明調班詢問程序的需求，避免每通電話臨時求人",
+            "action": "導師已向承辦主管提出統一說明調班詢問程序的需求，避免每通電話臨時求人",
+            "tradeoff": "改善未必當天生效，也要整理具體困難"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你不想再被拉去當人情名單的最後一手，請同事把要你選人這項要求如實寫入交辦紀錄，交主管正式答覆",
+          "action": "導師已要求如實記錄收到的越權選人要求並提交主管確認，不記無關個資、不自行調班或承諾名額",
+          "tradeoff": "會讓彼此的尷尬留下紀錄，也可能被認為太較真"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3587998545
+        },
+        "selectedIds": [
+          2,
+          3,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "66925baf8db7e1cadffd14288529280026ee3c709e640e1249b9727d1660d7bc"
+      },
+      "consequenceDirections": {
+        "A": "口頭壓力變成可核對的交辦問題，你不必偷偷找一個學生犧牲，但仍要配合合法的資料說明。",
+        "B": "案件不會因換班消失，家長卻可能介意要再聽一次確認流程。",
+        "C": "傳聞有機會被更正，但不能因主管一句隨口話就跳過正式規則。",
+        "D": "來電不會懸在誰都以為別人答應的位置，但正式答覆仍需核實。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "6c85f7ccd3ea4543d9800c12366c9c2eed712f25fa00d9ef8ac3c799dd771b88",
+      "checkedAt": "2026-11-29T23:53:55.886Z",
+      "resultCausality": {
+        "R1": "越權要求已記錄交主管查證，未選學生、未核定調班或承諾名額。",
+        "R2": "交班完成且主管承諾仍待查證，無學生被擅自調班。",
+        "R3": "同事已向有權主管正式查核來電說法，未形成任何調班決定。",
+        "R4": "家長收到正式受理窗口與後續程序，未獲得熱門班名額承諾。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:8-4": "導師將正式交辦資訊送交適當窗口",
+        "R1:staff_a:6-4": "同事不再迴避向主管揭露原越權要求",
+        "R1:staff_a:12-3": "同事停止要求導師介入不合法的調班決策",
+        "R2:teacher:8-4": "導師完成尚待核實來電資訊的正式傳達",
+        "R2:staff_a:8-4": "同事補足並交出可核實的原始來電內容",
+        "R2:staff_a:11-1": "同事完成本次交班後減少即時承接的工作負荷",
+        "R3:teacher:8-4": "導師陪同完成正式向主管提出問題的聯繫",
+        "R3:staff_a:6-4": "同事實際面對原本迴避的正式詢問",
+        "R3:staff_a:12-3": "同事撤回讓導師代選學生的越權介入",
+        "R4:teacher:8-4": "導師協助確認正式通知資訊沒有越權承諾",
+        "R4:staff_a:8-4": "同事親自完成合法受理訊息傳達",
+        "R4:staff_a:12-3": "同事停止用未核實名額介入導師學生安排"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "9d345472236bf821758c1f7a06cc0cb4f2967353be2ba760a0217e9a4d2b9a81",
+      "checkedAt": "2026-12-04T16:19:30.449Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d4140a587979cb70fe73e7f47a991974ca30f8e6bb0ab110329be70f70686d4f",
+        "beforeSha256": "5b137ecde534021bb4946b6cda88470db09fefa94a9e5835facdd2831b1a32fe",
+        "beforeEvidenceSha256": "61fe934082520208e0ff0d1a95925f9b5386282fe38736751d7ad119be419ac4",
+        "afterSha256": "9d345472236bf821758c1f7a06cc0cb4f2967353be2ba760a0217e9a4d2b9a81",
+        "evidenceStateSha256": "db38c9a6de87ec041ad904d7f2f5aeca57a6680aac1ccf78a9662df50c6fa7f4"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "9d345472236bf821758c1f7a06cc0cb4f2967353be2ba760a0217e9a4d2b9a81",
+    "seedAssignmentVersion": 1
+  }
+}

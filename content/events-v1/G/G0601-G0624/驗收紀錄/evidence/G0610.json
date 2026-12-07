@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0610",
+  "seedId": "S0936",
+  "codes": [
+    "1-4",
+    "2-2",
+    "10-1",
+    "11-1"
+  ],
+  "batch": "G0601-G0624",
+  "sourcePath": "content/events-v1/G/G0601-G0624/G0610.md",
+  "planningSourcePath": "content/events-v1/G/G0601-G0624/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "7f68f30f89f81c93e3a45c8674ebb18a86f8be6993c3114c6f3f1b4823f7b534",
+      "checkedAt": "2026-11-28T13:41:33.965Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只交現有真實成果，不另補漂亮畫面。",
+            "action": "導師已整理既有可用成果作有限展示，不新增重演或誤導說明。",
+            "tradeoff": "資料不豐富"
+          },
+          {
+            "id": 2,
+            "text": "在空白欄位直接補上幾句實情說明為何不重演過程，連同真實照片一起交。",
+            "action": "導師已於既有紀錄頁空白處補上不重演之教學實情說明並附上真實照片，確保主管能看清實際執行經過。",
+            "tradeoff": "頁面不像漂亮展示那麼滿，但事實和理由一次寫清楚。"
+          },
+          {
+            "id": 3,
+            "text": "我另做概念圖，清楚標成教師說明而非學生實作。",
+            "action": "導師已製作自有概念圖並標明性質，不重建虛假學生過程。",
+            "tradeoff": "教師多花備課時間"
+          },
+          {
+            "id": 4,
+            "text": "請承辦允許縮短這次展示篇幅。",
+            "action": "導師已向正式承辦提出限縮非必要展示篇幅的申請，尚未獲同意。",
+            "tradeoff": "可能不獲准"
+          },
+          {
+            "id": 5,
+            "text": "今天對主管的正式過程文字說明由我來寫，讓同事先回去收他自己的課務。",
+            "action": "導師已親自接手撰寫正式過程文字說明與紀錄彙整，免除同事加班補頁負擔同時確保對主管說明完整。",
+            "tradeoff": "老師自己多寫一段文字，卻不用拖著忙碌的同事一起乾等。"
+          },
+          {
+            "id": 6,
+            "text": "邀同事以自願成人短談回看這次工作量，不再討論展示畫面。",
+            "action": "導師已發出限定工作量回顧的成人邀請，未約成或調整正式課務。",
+            "tradeoff": "要另找工作時段"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也怕被說偷懶，私人時間找一位信得過的同事吐槽一下，不把學生照片傳過去。",
+          "action": "導師已向適當成人發出不含個資的私人傾談邀請，未獲答應或轉傳工作證據。",
+          "tradeoff": "得承受對方未必站我這邊"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 220108836
+        },
+        "selectedIds": [
+          1,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 2,
+          "D": 1
+        },
+        "optionsDigest": "3a79e6671fc0d276069d29ef6237c2d68009ed39cfdaa270b8870c69476d0d70"
+      },
+      "consequenceDirections": {
+        "A": "教師私下找信得過的同事吐槽不傳學生照片，正式紀錄與主管說明仍按實情提交。",
+        "B": "導師親自接手正式文字說明，減輕同事課務負荷同時確保主管說明完整。",
+        "C": "在空白處如實說明未重演原因並附真實照片，正式紀錄與主管說明不遺漏。",
+        "D": "只交現有真實成果並附必要事實說明，不把空白補成未發生過程。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:41:33.961Z",
+          "reason": "B4定向修正：移除ord2「撤額外展示」與ord5「接回非必要版面美化」等無開場前提內容，改為ord2在真實照片旁補一段簡短說明為何不重演過程、ord5由導師自己寫正式文字紀錄讓同事專心收完課務，所有分支皆確保正式紀錄與主管說明不遺漏，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "只交現有真實成果，不另補漂亮畫面。",
+                "action": "導師已整理既有可用成果作有限展示，不新增重演或誤導說明。",
+                "tradeoff": "資料不豐富"
+              },
+              {
+                "id": 2,
+                "text": "撤掉這次額外展示，必要工作紀錄照交。",
+                "action": "導師已撤回本人可取消的非必要展示，不免除共同必要紀錄及回覆。",
+                "tradeoff": "少了一次曝光"
+              },
+              {
+                "id": 3,
+                "text": "我另做概念圖，清楚標成教師說明而非學生實作。",
+                "action": "導師已製作自有概念圖並標明性質，不重建虛假學生過程。",
+                "tradeoff": "教師多花備課時間"
+              },
+              {
+                "id": 4,
+                "text": "請承辦允許縮短這次展示篇幅。",
+                "action": "導師已向正式承辦提出限縮非必要展示篇幅的申請，尚未獲同意。",
+                "tradeoff": "可能不獲准"
+              },
+              {
+                "id": 5,
+                "text": "把我自己的非必要版面美化接回，不讓同事兼做。",
+                "action": "導師已接回本人額外版面美化工作並告知不再請同事處理，未增加學生任務。",
+                "tradeoff": "占用自己的工作空檔"
+              },
+              {
+                "id": 6,
+                "text": "邀同事以自願成人短談回看這次工作量，不再討論展示畫面。",
+                "action": "導師已發出限定工作量回顧的成人邀請，未約成或調整正式課務。",
+                "tradeoff": "要另找工作時段"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我也怕被說偷懶，私人時間找一位信得過的同事吐槽一下，不把學生照片傳過去。",
+              "action": "導師已向適當成人發出不含個資的私人傾談邀請，未獲答應或轉傳工作證據。",
+              "tradeoff": "得承受對方未必站我這邊"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 4007723210
+            },
+            "selectedIds": [
+              5,
+              1,
+              6
+            ],
+            "finalChoiceMap": {
+              "A": 6,
+              "B": 5,
+              "C": "emotional",
+              "D": 1
+            },
+            "optionsDigest": "ab682cf5425f22b8cb689bd0e4e6e152b2cdf560d3fdf2d6e99832440d69bc5a"
+          },
+          "previousConsequenceDirections": {
+            "A": "可辨認未來負擔，不能把談過當主管已減量。",
+            "B": "能減少同事負擔，不把邀他看稿當已分工。",
+            "C": "有情緒出口，必要對主管說明仍按實情。",
+            "D": "主管可看見真實範圍，不能把空白補成未發生過程。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "d8cfe04a6c441a3d1014c53cdb810ef01e0fcbc0ed86c73bea501211fac0fc03",
+      "checkedAt": "2026-12-02T01:57:17.200Z",
+      "resultCausality": {
+        "R1": "私人傾談邀請未被答應、未轉傳學生照片；必要說明照實提交，同事仍保留真實照片並擔心主管追問，私聊不代替正式證據。",
+        "R2": "導師親自寫正式過程文字並核對照片，原同事已免於補頁、回去處理自己的課務；不宣稱主管已接受或考核已改。",
+        "R3": "原頁已補寫不重演的實情並附真實照片；同事認可這樣可交代經過、收起重複辯解，課務仍在，沒有再招學生重演。",
+        "R4": "僅真實成果與必要事實說明已提交，沒有補演畫面；同事仍皺眉擔心追問，並未因此減少既有課務或取得主管回覆。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:1-4": "同事雖怕考核仍把真實照片留在正式位置，不拿私下抱怨補成工作證據，實際堅持如實記錄的原則。",
+        "R1:teacher_a:2-2": "看到留白仍未有新增正式補件、同事追問主管會否知悉實況，對被誤認未備課的當次焦慮上升。",
+        "R1:teacher:2-2": "導師因自己也怕被說偷懶而發出私人傾談邀請，對他人未必支持及正式交代仍未解的焦慮增加；不把同事的焦慮算給自己。",
+        "R2:teacher_a:10-1": "同事看見導師實際接手正式文字後明確支持這份承擔，支持針對新處理方式，而不重算開場同意取消重演。",
+        "R2:teacher_a:11-1": "原由同事需補的頁面已由導師接手，同事確實離開去做自己課務，原有一項補頁負荷減少。",
+        "R2:teacher:1-4": "導師逐項核對文字與真實照片、保留沒有重演的空白，實際在自己製作紀錄時堅守真實，不是假設主管已認同。",
+        "R3:teacher_a:10-1": "同事具體指出文字能交代留白，支持導師新增的實情說明方式，非只再說一次支持取消重演。",
+        "R3:teacher_a:2-2": "同事看到考核頁能說清做過什麼而收起重複辯解，原先被當偷懶的焦慮稍降；不等於主管已給好評。",
+        "R3:teacher:1-4": "導師直接在不漂亮的頁面記實情而不補假畫面，為自己提交的正式紀錄落實誠實原則。",
+        "R4:teacher_a:1-4": "同事雖覺頁面像少做一半仍支持不用重演照片填滿，願承擔不漂亮的呈現而維持真實原則。",
+        "R4:teacher_a:2-2": "同事面對已提交而留白仍在的頁面，明說怕主管追問、皺眉，當次考核焦慮增加，不能記成工作量已減。",
+        "R4:teacher:1-4": "導師在同事焦慮下仍只交核實成果、不替學生補演，自己的如實紀錄原則實際受考驗並維持。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "7c7184e610f3281c7cefa49e2aca73bdb7c506fb",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "9f16ec75a54d70f2a2b28eec88807b78d4b5f4557ee0605d2f4400fe24175211",
+            "checkedAt": "2026-11-30T22:44:27.547Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B26依現行SOP與暫行V3完整獨立核讀24篇96R及原Evidence一次，集中修正後僅複核受影響R；逐碼本人因果、方向、k門檻、58庫、固定行動映射、來源保全已核對，原CLI、Node17項與npm check實測通過"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R2"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "8a9c50317c8196ec643da386d8aac5b19ab9ba7ef40ae5d6bd350ed13c83f69c",
+      "checkedAt": "2026-12-04T16:19:44.291Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "8f3ae0a3ce5aa039e893912ef49f92f7bdae876dd822373330c80f8e2bdea1d0",
+        "beforeSha256": "99c403d02af22962ad4e8e9da0ff10ffedcf2c3f86deb60f1ac29ad229c579a8",
+        "beforeEvidenceSha256": "ba55378fce5bb0a2c5a43fcda1284a5a044baecc21be716e49082e0bb695daf1",
+        "afterSha256": "8a9c50317c8196ec643da386d8aac5b19ab9ba7ef40ae5d6bd350ed13c83f69c",
+        "evidenceStateSha256": "8e41e9f62330b9d0b4bd70fd6af33e9119e4d8bff1571b363c0aec19d0be58bf"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "8a9c50317c8196ec643da386d8aac5b19ab9ba7ef40ae5d6bd350ed13c83f69c",
+    "seedAssignmentVersion": 1
+  }
+}

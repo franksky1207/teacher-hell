@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0030",
+  "seedId": "S0054",
+  "codes": [
+    "2-3",
+    "4-1",
+    "6-1",
+    "11-1"
+  ],
+  "batch": "G0025-G0048",
+  "sourcePath": "content/events-v1/G/G0025-G0048/G0030.md",
+  "planningSourcePath": "content/events-v1/G/G0025-G0048/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "ec95b853d66036d24ccd0587665d94ece0d1f47d832f7a5dd49f4918075819e4",
+      "checkedAt": "2026-11-28T12:57:35.371Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先只看他真正卡住的一題。",
+            "action": "導師已只回饋加練中真正卡住的一題。",
+            "tradeoff": "肯定學習但不計頁數。"
+          },
+          {
+            "id": 2,
+            "text": "一起列出各科期限，問任課老師哪些能調整。",
+            "action": "導師已協助列出各科期限，請本科確認可調整處。",
+            "tradeoff": "看總負荷但協調費時。"
+          },
+          {
+            "id": 3,
+            "text": "用自己課內的一段示範，幫他挑出哪些自練題目可以不用寫。",
+            "action": "導師已改以課內限時示範，協助學生從自行加練中刪減重複題目。",
+            "tradeoff": "降低耗損並教會取捨，但練習量減少且占課時。"
+          },
+          {
+            "id": 4,
+            "text": "私下問作息哪裡卡住，只問需要知道的部分。",
+            "action": "導師已私下詢問作息困難，只收最少必要資訊。",
+            "tradeoff": "保護隱私但不即時解題。"
+          },
+          {
+            "id": 5,
+            "text": "問他願不願意分享有效的方法，不報熬夜時數。",
+            "action": "導師已請帶頭者自願分享一項有效策略，不報時數。",
+            "tradeoff": "能改同儕焦點但需他願意。"
+          },
+          {
+            "id": 6,
+            "text": "告訴他學校哪裡能問學習安排和身體、作息的問題。",
+            "action": "導師已提供校內學習與健康支持入口。",
+            "tradeoff": "有資源但使用需意願。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "承認自己以前也誇過熬夜用功，今天不再稱讚誰睡最少。",
+          "action": "導師已坦白自己也曾把熬夜當努力，今天不再稱讚誰最晚睡。",
+          "tradeoff": "撤回舊暗示但可能尷尬。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1159654206
+        },
+        "selectedIds": [
+          5,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 4,
+          "D": 1
+        },
+        "optionsDigest": "f1f149ed368fa5206311562686afcddd216440a9bf27f5284f8e78fbb0ce339b"
+      },
+      "consequenceDirections": {
+        "A": "同學可能仿效方法；不能逼當示範。",
+        "B": "學生可能鬆口氣；教師須用新回饋承接。",
+        "C": "私下釐清作息困難，保護隱私但不即時解題。",
+        "D": "學生可先解真正卡點，但多寫的頁數未獲逐題肯定。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:23:31.999Z"
+      },
+      "selectionRevisionHistory": [
+        {
+          "reason": "B4定向修正：移除ord3虛構「取代你額外要求的加練」的錯誤教師歸因，改為協助學生從自行加練中刪減重複題目，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "先只看他真正卡住的一題。",
+                "action": "導師已只回饋加練中真正卡住的一題。",
+                "tradeoff": "肯定學習但不計頁數。"
+              },
+              {
+                "id": 2,
+                "text": "一起列出各科期限，問任課老師哪些能調整。",
+                "action": "導師已協助列出各科期限，請本科確認可調整處。",
+                "tradeoff": "看總負荷但協調費時。"
+              },
+              {
+                "id": 3,
+                "text": "用自己課內的一段示範，取代你另外加給他的練習。",
+                "action": "導師已以課內限時示範取代你額外要求的加練。",
+                "tradeoff": "降低耗損但練習量減少。"
+              },
+              {
+                "id": 4,
+                "text": "私下問作息哪裡卡住，只問需要知道的部分。",
+                "action": "導師已私下詢問作息困難，只收最少必要資訊。",
+                "tradeoff": "保護隱私但不即時解題。"
+              },
+              {
+                "id": 5,
+                "text": "問他願不願意分享有效的方法，不報熬夜時數。",
+                "action": "導師已請帶頭者自願分享一項有效策略，不報時數。",
+                "tradeoff": "能改同儕焦點但需他願意。"
+              },
+              {
+                "id": 6,
+                "text": "告訴他學校哪裡能問學習安排和身體、作息的問題。",
+                "action": "導師已提供校內學習與健康支持入口。",
+                "tradeoff": "有資源但使用需意願。"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "承認自己以前也誇過熬夜用功，今天不再稱讚誰睡最少。",
+              "action": "導師已坦白自己也曾把熬夜當努力，今天不再稱讚誰最晚睡。",
+              "tradeoff": "撤回舊暗示但可能尷尬。"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 131992810
+            },
+            "selectedIds": [
+              6,
+              5,
+              3
+            ],
+            "finalChoiceMap": {
+              "A": 3,
+              "B": 5,
+              "C": "emotional",
+              "D": 6
+            },
+            "optionsDigest": "9635d1ddb7c70b70fc53b69ce5e2277d4f601a0074c2296d6b6c14a37fc406be"
+          },
+          "previousConsequenceDirections": {
+            "A": "學生可學取捨；仍有其他科負擔。",
+            "B": "同學可能仿效方法；不能逼當示範。",
+            "C": "學生可能鬆口氣；教師須用新回饋承接。",
+            "D": "學生可另求協助；教師需跟進必要事項。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "769445c331e22069e4bd875df1a57893fd611fda5afeb968786dbb27908f52c9",
+      "checkedAt": "2026-11-29T15:01:23.501Z",
+      "resultCausality": {
+        "R1": "學生自願示範具體策略並阻止時數頁數比較，全班實際試做；未強迫其繼續表演，疲勞與多科負荷未被誤寫為已消失。",
+        "R2": "導師撤回熬夜稱讚後承接實際學習回饋，學生停止帶動比較並釐清本科必要部分；未擅減他科或宣稱立即補足睡眠。",
+        "R3": "私談辨識多科與自加任務的時間壓力，學生自行延後一項未到期任務，減少今晚必做負荷；保護隱私而未立即處理錯題。",
+        "R4": "限於一題的回饋讓學生修正重複卡點，形成下次從此詢問的書籤；加寫頁數未獲逐題肯定，耗損仍在但比較焦點改變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-1": "實際引同學看策略、阻止頁數時數比較，帶動全班試做。",
+        "R3:student_a:11-1": "自願把一項未到期任務移出今晚必做，具體減少眼前負荷。",
+        "R4:student_a:4-1": "改以完成卡點與書籤續問追求理解，不只爭取頁數肯定。",
+        "R2:student_a:6-1": "皺眉制止同學繼續報出更晚睡覺時間並蓋住多寫頁數，將群體帶動轉為收斂熬夜比較。",
+        "R1:teacher:6-1": "導師搖頭制止談論幾點睡，留時間讓全班實作一小步，將班級焦點引導回學習策略。",
+        "R1:teacher:11-1": "導師於課堂留時間讓全班試做並即時回應不同同學的卡點，增加課堂指導負荷。",
+        "R1:student_a:2-3": "學生承認後面太累時連自己也看漏，並靠在椅背上，疲勞耗損仍在。",
+        "R2:teacher:6-1": "導師明確表態不再稱讚少睡，抑制班上繼續比較熬夜時數的風氣。",
+        "R2:teacher:11-1": "導師額外承接看完段落並與學生共同標出今日必要部分的個別學習回饋負荷。",
+        "R2:student_a:2-3": "學生離開講台時仍打呵欠，熬夜造成的疲勞仍在。",
+        "R3:teacher:11-1": "導師額外花時間與學生私下核對作息與待辦，並留下後續可再談的時間。",
+        "R3:student_a:4-1": "學生因怕停下來就落後且仍將想看的錯題夾在書籤處，維持對學習進度的成就動機。",
+        "R4:teacher:6-1": "導師聚焦卡點的回饋改變了學生在同儕間的回應焦點，不再向同學報到凌晨幾點。",
+        "R4:teacher:11-1": "導師只看真正卡住的地方、不逐頁蓋章，控制並減輕不必要的批改負荷。",
+        "R4:student_a:6-1": "學生面對同學詢問評語時把本子闔好，只說這一步弄懂了，不再帶頭比熬夜。",
+        "R3:teacher:4-1": "導師主動私下核對學生各科待辦，找出一項尚未到期的任務並協助排出今晚真正必要部分，面對學習改善問題的成就投入略增；不表示其他科已減量。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "ChatGPT（2026-11-29 B01～B06 數值調整後定向語意核讀；保留原階段二審查證據）",
+      "numericReconciliation": {
+        "originalReviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）",
+        "previousSourceVersion": "5dd64767f6ba58d271f6009ac88ea8dc0316cc5aaebb668f9e072ccaf8872690",
+        "scope": "Only result-specific numeric causality notes; G0124 removes obsolete objective consequence asserting no bottom-layer deltas",
+        "reviewedKeys": [
+          "R3:teacher:4-1"
+        ],
+        "newReviewer": "ChatGPT",
+        "reason": "Recheck after 2026-11-29 numeric pass. Prior stage2 story/choice reviews remain historically preserved."
+      }
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "91d66accee9fa4257d5acb39e7d3be9326b7fc63325fd35280de7c13e86040d2",
+      "checkedAt": "2026-12-04T11:32:33.872Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "74668de7b0807b23ccfa5ac59faa4519300da898c6e3e03831e498c9ced11ed3",
+        "beforeSha256": "d4bf49de70414f26fafc266c31e1da32d1c7ee78ff2d0bdeb133538b31b29526",
+        "beforeEvidenceSha256": "8aae2a87cc0d8e810b2fd4cd7e9b821a23ab45b4e4d04922da9501e348fd0d39",
+        "afterSha256": "91d66accee9fa4257d5acb39e7d3be9326b7fc63325fd35280de7c13e86040d2",
+        "evidenceStateSha256": "89248818b184ffe6f2892797da6c9ee8f3527799dc91826b7bcc021a322b94ad"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "91d66accee9fa4257d5acb39e7d3be9326b7fc63325fd35280de7c13e86040d2",
+    "seedAssignmentVersion": 1
+  }
+}

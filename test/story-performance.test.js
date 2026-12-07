@@ -1,10 +1,12 @@
+import {readStoryMetadata} from '../scripts/story-catalog.js';
+import {parseReaderStory} from '../scripts/export-story-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DEMO_STORY,validateStory} from '../src/runtime/story-content.js';
 import {replayStoryPerformance} from '../src/runtime/story-performance.js';
 import {compileStoryPreview,storyPreviewSlots} from '../src/runtime/story-preview-content.js';
-import {AVG_DEMO_ID,loadAvgDemo,renderStoryPerformancePreview,storyPreviewProjection} from '../web/story-performance-preview.js';
+import {AVG_DEMO_ID,loadAvgDemo,preparePreview,renderStoryPerformancePreview,storyPreviewProjection} from '../web/story-performance-preview.js';
 import {renderStoryView} from '../web/story-view.js';
 
 const roles=new Map([['student_a','student'],['staff_a','staff'],['guardian_a','guardian']]);
@@ -182,5 +184,37 @@ test('isolated full demo displays the approved actors and backgrounds, with eigh
  }
  assert.equal(demo.detail.results.length,8);
  assert.deepEqual(at(0).view,storyPreviewProjection(loadAvgDemo(),state).view);
- assert.match(renderStoryPerformancePreview({storyId:AVG_DEMO_ID,index:[],indexError:'',indexLoading:true},'').html,/value="avg-demo" selected>完整演出示範/);
+ // The formal index stays clean; the built-in demonstration moved to AVG Settings.
+ const shell=readFileSync(new URL('../web/game.js',import.meta.url),'utf8');
+ assert.match(shell,/button\('完整演出示範（合成）','avg-demo'\)/);
+ assert.match(shell,/storyId:AVG_DEMO_ID,preview:loadAvgDemo\(\),pStory:null/);
+ const game=renderStoryPerformancePreview({...state,storyId:AVG_DEMO_ID,preview:demo,index:[]});
+ assert.match(game.html,/完整演出示範/);
+ assert.match(game.html,/data-action="avg-settings"/);
+});
+
+
+test('main representative formal T and G preserve four choices, eight-versus-four results and distinct matrix contracts',()=>{
+ const sources=[
+  ['T1-006','T/T1-高一上/T1-1-首次進班與建班/單一池/T1-006.md',8],
+  ['G0001','G/G0001-G0024/G0001.md',4]
+ ];
+ for(const [id,path,n] of sources){
+  const url=new URL('../content/events-v1/'+path,import.meta.url);
+  const text=readFileSync(url,'utf8');
+  const detail=parseReaderStory(text,readStoryMetadata(text,id,url.pathname));
+  const preview=preparePreview(detail);
+  assert.equal(detail.sourceMarkdown,text);
+  assert.deepEqual(detail.options.map(option=>option.id),[...'ABCD']);
+  assert.equal(preview.resultPages.length,n);
+  if(n===4)assert.equal(detail.matrix,null);
+  else assert.equal(Object.values(detail.matrix).flat().length,32);
+  const final=storyPreviewProjection(preview,{...state,page:preview.pages.length-1});
+  assert.equal(final.view.choices.length,4);
+  for(let i=1;i<=n;i++){
+   const result=storyPreviewProjection(preview,{...state,showingResult:true,resultId:'R'+i});
+   assert.ok(result.view.page.text.trim());
+   assert.equal(result.view.choices.length,0);
+  }
+ }
 });

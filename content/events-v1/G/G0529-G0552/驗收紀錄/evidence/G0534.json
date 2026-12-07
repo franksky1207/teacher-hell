@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0534",
+  "seedId": "S0782",
+  "codes": [
+    "2-3",
+    "7-1",
+    "8-2",
+    "11-4"
+  ],
+  "batch": "G0529-G0552",
+  "sourcePath": "content/events-v1/G/G0529-G0552/G0534.md",
+  "planningSourcePath": "content/events-v1/G/G0529-G0552/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6777778a51cbe38c284692081c6929dbfa946d51b0f29debc06cf980a41a23a0",
+      "checkedAt": "2026-11-27T07:50:12.948Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "這一段先只用單色，減少同時出現的線。",
+            "action": "導師已在本人授課範圍改用單色精簡板書，仍確認必要可讀性。",
+            "tradeoff": "少了顏色提示"
+          },
+          {
+            "id": 2,
+            "text": "把一板拆成幾次擦寫，每次只留當下需要的部分。",
+            "action": "導師已分段呈現自有板書內容，提供必要接續資訊，不刪學習目標。",
+            "tradeoff": "要回接前文，速度較慢"
+          },
+          {
+            "id": 3,
+            "text": "請他先留著粉筆，今天不接受額外提供。",
+            "action": "導師已婉拒本次額外粉筆，使用原校內可用工具，不轉作私人禮物。",
+            "tradeoff": "少一盒方便材料"
+          },
+          {
+            "id": 4,
+            "text": "在原授權範圍把粉筆留給另一個確需顏色的課段，不加在本板。",
+            "action": "導師已徵得提供者同意，將可收受粉筆限用於明確課務段落，未挪作私用。",
+            "tradeoff": "要另安排保管"
+          },
+          {
+            "id": 5,
+            "text": "請同事在可用工作時間幫看一小段版面，我自己重排。",
+            "action": "導師已發出限定版面回饋邀請，尚未獲應允或要求代改。",
+            "tradeoff": "要承受具體批評，也需對方有空"
+          },
+          {
+            "id": 6,
+            "text": "提供必要內容的清楚紙本或既有檔案，黑板只留提問。",
+            "action": "導師已在授課權限內提供可取得的清楚資料並精簡板面，不要求學生加購。",
+            "tradeoff": "要準備材料"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我喜歡那幾個顏色，自己買一小盒畫私人小圖，不再硬塞上課。",
+          "action": "導師已自費購用安全粉筆於准許私人創作處自畫，不取用公物或同事課務贈品。",
+          "tradeoff": "花自己的小錢與空檔"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1860279789
+        },
+        "selectedIds": [
+          5,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 2,
+          "D": 5
+        },
+        "optionsDigest": "8164550ce9a472dec8dc8ab9b844e9e4d6e284a2b5af9244531165205cc3b22e"
+      },
+      "consequenceDirections": {
+        "A": "教師可保留偏愛，同事提供物不被順手拿去私畫。",
+        "B": "工具有合適用途，不代表現在的畫法被支持。",
+        "C": "學生能逐段看，教師需提供可回看重點。",
+        "D": "回饋可落在可改處，不變成請他代備全課。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "12d553c2817b63c66f139e802ba3660f392fad57421e8626f69fb7e4932e2b84",
+      "checkedAt": "2026-11-30T15:02:01.170Z",
+      "resultCausality": {
+        "R1": "導師完成自費私人粉筆小圖，不使用同事贈品；同事在原可休息空檔實際坐下歇息，未新增供應，正式教材未改。",
+        "R2": "同事同意將有限粉筆用於指定課段，導師完成保管與登記；未承諾後續持續提供。",
+        "R3": "導師完成分段板書並放大一處文字；後排學生確認箭頭可讀，原學習目標保留。",
+        "R4": "同事未約成正式版面回饋，僅自願提供提醒及看過局部版面照後的一項可讀性回覆；導師自行完成部分版面修正，未要求代改。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G031",
+          "values": [
+            -1,
+            1,
+            0,
+            -2
+          ],
+          "key": "-1,1,0,-2"
+        },
+        "R3": {
+          "stateProfileId": "G004",
+          "values": [
+            -2,
+            -1,
+            -1,
+            2
+          ],
+          "key": "-2,-1,-1,2"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:2-3": "同事回辦公室後暫闔教案、在本人原可用空檔實際坐下休息，既有疲勞微緩；不以沒有新增供應推算疲勞下降",
+        "R1:teacher_a:8-2": "同事見導師親自辨識彩色過密問題，對板書判斷的疑慮稍減",
+        "R1:teacher:2-3": "導師在私人空檔畫圖、擦改數次，當次耗神增加",
+        "R2:teacher_a:8-2": "同事看到導師將顏色限定於真正需要的課段，專業疑慮下降",
+        "R2:teacher_a:11-4": "同事明確同意提供有限的一盒粉筆供指定合法課段使用",
+        "R2:teacher:2-3": "導師實際增加保管登記及可讀性核查的工作，當次疲勞增加",
+        "R3:teacher_a:8-2": "同事實際看到導師調整後排可讀性，對其教學呈現疑慮下降",
+        "R3:teacher:2-3": "導師分段擦寫並多次確認接續，較原一板講法耗費心力",
+        "R4:teacher_a:8-2": "同事實際看見導師回傳分段後的版面，肯定線條已能分開，對這一項呈現的專業疑慮微降；不是在未知情時代算改善",
+        "R4:teacher:2-3": "導師自己核對後排並重排版面，增加當次工作心力",
+        "R3:teacher_a:2-3": "原已疲憊的同事仍站在側邊看兩輪板書，辨認字太小並提出具體修正，額外觀察與回饋耗用本人心力，疲勞微增；不是未再補講就已恢復",
+        "R4:teacher_a:2-3": "同事完成原課務之外又看導師傳回的無學生資料版面照，提供一則有限可讀性回覆，多用本人心力，疲勞微增；未代改整份教案"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent B23 independent 24-story / 96R semantic review under provisional V3 section 8; targeted corrections and affected-R review completed; G0546 excluded pending lawful resolution"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "e410efb6c6486f7cd012e349ee9e514f917d8824d6fd28cf90d95d83e9aed477",
+      "checkedAt": "2026-12-04T16:19:41.994Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "2e0c96d21b38518ac57745d54fe45e8b217becc732efd22287d617f13801c852",
+        "beforeSha256": "8cc76135ecf7f3fce5b3dfa2e622fc37bce31f3b4ce49d0383f8aa9899b611ba",
+        "beforeEvidenceSha256": "b7f7db7549108e8419eddb9f95bc7ecf439418189b6b39b859e13cabd3adbe5c",
+        "afterSha256": "e410efb6c6486f7cd012e349ee9e514f917d8824d6fd28cf90d95d83e9aed477",
+        "evidenceStateSha256": "ad6c6c0f334d011432c71ec100c2babd3d3ae9e67ad244cc1fe1d04f8ceea6ca"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "e410efb6c6486f7cd012e349ee9e514f917d8824d6fd28cf90d95d83e9aed477",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-002",
+  "category": "P1",
+  "classification": {
+    "groupId": "g1",
+    "topicId": "01"
+  },
+  "title": "兩格信箱中間",
+  "trigger": {
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "neighbor": {
+      "ref": "temporary:p1-002-neighbor",
+      "label": "女鄰居",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-senior-female-01"
+      }
+    }
+  },
+  "pages": [
+    {
+      "background": "home-apartment-lobby",
+      "light": "day",
+      "text": "平常經過門廳，看一眼信箱就能上樓。今天有人把紙袋橫著塞進去，手指伸得進去，袋子卻出不來。"
+    },
+    {
+      "enter": [
+        "neighbor"
+      ],
+      "text": "你正想換隻手試試，隔壁那格的女鄰居提著布袋來了。"
+    },
+    {
+      "presentation": "dialogue",
+      "speaker": "neighbor",
+      "text": "你先拿，兩扇一起開會撞到。"
+    },
+    {
+      "text": "你捏住袋口往裡折，總算把它抽出來，趕緊要把門關上讓她拿信，偏偏門扣怎麼都扣不進去。"
+    },
+    {
+      "presentation": "dialogue",
+      "speaker": "neighbor",
+      "text": "往上抬一點看看。我那扇也會這樣。",
+      "pose": {
+        "neighbor": "gesture"
+      }
+    },
+    {
+      "text": "果然喀一聲就關好了。你往旁邊讓，她這才開了自己那格，拿了張廣告單就走了。",
+      "pose": {
+        "neighbor": "side"
+      }
+    },
+    {
+      "exit": [
+        "neighbor"
+      ],
+      "text": "大門在她身後闔上，你還站在信箱前，把自己的廣告翻了兩面，沒什麼想看，就丟進回收箱。兩封信跟那個紙袋，你都帶上樓慢慢拆。"
+    }
+  ]
+}

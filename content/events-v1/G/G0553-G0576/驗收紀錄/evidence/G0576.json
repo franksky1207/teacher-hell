@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0576",
+  "seedId": "S0884",
+  "codes": [
+    "3-3",
+    "7-2",
+    "9-3",
+    "11-4"
+  ],
+  "batch": "G0553-G0576",
+  "sourcePath": "content/events-v1/G/G0553-G0576/G0576.md",
+  "planningSourcePath": "content/events-v1/G/G0553-G0576/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "fb03b3da827e8c60d094fd07ad9374f043346e2324adc19fc44e6362f10b14b3",
+      "checkedAt": "2026-11-27T08:11:20.199Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "邀作者另存可共同校對的副本，原檔由本人保留。",
+            "action": "導師已提出限用途副本校對邀請，尚未取得或複製原檔。",
+            "tradeoff": "需再確認權限，也可能不願"
+          },
+          {
+            "id": 2,
+            "text": "若本人願意，先主持一輪已核實費用字句的抄寫核對。",
+            "action": "導師已發出限定公開字句、非財務審核的自願短校邀請，未要求核查家庭帳務。",
+            "tradeoff": "範圍很小，也占原班務時間"
+          },
+          {
+            "id": 3,
+            "text": "按已確認必要事實的現版本出刊，承受不影響意思的小錯字。",
+            "action": "導師已在本人權限與各作者原同意內採用現稿，僅保留非實質小瑕疵，不擅改正式經費資料。",
+            "tradeoff": "外觀不完美"
+          },
+          {
+            "id": 4,
+            "text": "暫停這次非必要班刊出版，正常作品回饋照做。",
+            "action": "導師已取消自身可自主取消的當次出版徵詢，必要回饋與權利保存照常。",
+            "tradeoff": "少了一次成品機會"
+          },
+          {
+            "id": 5,
+            "text": "若需基本班級資訊，改由我自製簡單版，不取用他的版面。",
+            "action": "導師已以自身可使用資料製作限必要內容的簡版，不挪用作者排版或冒稱共同作品。",
+            "tradeoff": "教師多工作，也失去原設計"
+          },
+          {
+            "id": 6,
+            "text": "先不追著拿原檔，另約他談怎麼把後續工作交回小組。",
+            "action": "導師已發出正常工作時段的有限分工短談邀請，未索取私人帳務或預設全組接手。",
+            "tradeoff": "出版決定會慢"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也不愛人碰稿，先把自己一篇私人短文送同事挑錯，不拿大道理逼他。",
+          "action": "導師已將本人有權分享且無他人私事的短文交適當同事自願回饋，未要求其立即批改或公開。",
+          "tradeoff": "可能被改得很不舒服，也占自己的時間"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3887778322
+        },
+        "selectedIds": [
+          4,
+          2,
+          5
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 5,
+          "C": "emotional",
+          "D": 2
+        },
+        "optionsDigest": "c1337213b86f565dc2ece4a5ac793b66b6f4c84c46741ebaf7282cd1b6b9e6b3"
+      },
+      "consequenceDirections": {
+        "A": "作者不必用控制唯一稿守住所有工作，停刊不當懲罰。",
+        "B": "必要資訊能接上，學生原作仍屬本人。",
+        "C": "教師能承受自己的開放，不以此換學生交檔。",
+        "D": "能保留主導感，實際帳務仍由成人負責。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "fe14f04c705dda8bcb28f3982e1ee2311c4c67fef344002b3b79466d1908ca31",
+      "checkedAt": "2026-11-30T15:52:40.490Z",
+      "resultCausality": {
+        "R1": "當次非必要印製取消，學生明確暫不提供原檔、保留自己的作品；正常回饋照常，家中原有對帳負擔未被宣稱解除。",
+        "R2": "導師製作合法基本資訊簡版；學生保留其獨立原稿，未被要求交出編輯權。",
+        "R3": "教師已送出私人短文但尚未取得回饋；學生保留編輯權，導師完成班內作品確認。",
+        "R4": "學生自願主持限定公開字句校對並完成一次漏字訂正；原稿編輯權及印製決定未變。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:9-3": "學生仍自願提交原作品接受正常班級回饋，班務參與得到實踐",
+        "R1:teacher:9-3": "導師親自完成停印後的原作品回饋與保存安排，班務參與增加",
+        "R2:student_a:11-4": "學生當次決定不提供可供任意修改的原始編輯檔，對他人資源提供意願降低",
+        "R2:teacher:9-3": "導師親自整理本班合法基本資料並完成簡版，班務參與增加",
+        "R3:student_a:9-3": "學生自行標記校樣待改處並參與正常作品回饋，班務參與增加",
+        "R3:student_a:11-4": "學生本人主動交出一頁已標待改字的校樣供導師核對，實際新增有限可用資源，未開放原檔任意編輯；不假稱僅在自己稿上標記就已提供",
+        "R3:teacher:9-3": "導師確實確認學生原稿及可分享範圍，投入正常班刊作品回饋的班務工作",
+        "R4:student_a:9-3": "學生實際主持有限班刊校對並核對公開數字，班務參與增加",
+        "R4:student_a:11-4": "學生自願提供已核實的可公開字句作校對資源，有限資源提供意願提高",
+        "R4:teacher:9-3": "導師實際核對班刊公開資料與修改範圍，班務參與增加",
+        "R1:student_a:11-4": "學生本R明確暫不向學校提供原檔使用，有限資源提供範圍縮小；不把未印頁數從未新增的核價工作算家庭負擔下降",
+        "R2:student_a:9-3": "本次基本資訊簡版由導師取代學生版面完成，原交學生接續的出版工作不再交他，實際班刊分工範圍下降；保留原創作權不等班務參與增加"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B24依正式SOP及暫行V3獨立完整核讀24篇96R一次、逐人本人因果與58庫審查，集中定向修正且只複核受影響R；原CLI、Stage2測試與工程檢查已通過"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "e644b687c06d70ef28364ab013007bfabaa6285fea299f469ca555ffa8906132",
+      "checkedAt": "2026-12-04T16:19:42.998Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "c8d2c064a08a2a3ca6124737d30b3bd06b33f458801b65408ad2b1748bec750a",
+        "beforeSha256": "3b965d8778f191028718ce7027d90b186ad25451ec4fc325e45c51e1a7b1d965",
+        "beforeEvidenceSha256": "014f0d419b9a2195a44328193641b24ada78c47d26b9b338640932f96bf3a014",
+        "afterSha256": "e644b687c06d70ef28364ab013007bfabaa6285fea299f469ca555ffa8906132",
+        "evidenceStateSha256": "5a02d4855652c0648a482e0719b53a52ba204627946159fbf0670589cff989ca"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "e644b687c06d70ef28364ab013007bfabaa6285fea299f469ca555ffa8906132",
+    "seedAssignmentVersion": 1
+  }
+}

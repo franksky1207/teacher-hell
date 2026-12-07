@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0339",
+  "seedId": "S0491",
+  "codes": [
+    "2-4",
+    "7-4",
+    "10-4",
+    "12-3"
+  ],
+  "batch": "G0337-G0360",
+  "sourcePath": "content/events-v1/G/G0337-G0360/G0339.md",
+  "planningSourcePath": "content/events-v1/G/G0337-G0360/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "bce908c303f3c9e7597b87918785ec3c57d7eb6790eca4cdfe4efbddbda4f215",
+      "checkedAt": "2026-11-27T05:31:26.492Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "拒絕固定保留他人的位置，三人每天找當時可用的地方",
+            "action": "導師已拒絕固定保留他人的位置，三人每天找當時可用的地方",
+            "tradeoff": "少了熟悉感，也可能一時無法同桌"
+          },
+          {
+            "id": 2,
+            "text": "問原位同學是否願意共同用餐，不把詢問當默認答應",
+            "action": "導師已問原位同學是否願意共同用餐，不把詢問當默認答應",
+            "tradeoff": "對方可拒絕，也可能覺得有壓力"
+          },
+          {
+            "id": 3,
+            "text": "只約早餐時間，不承諾固定哪張桌",
+            "action": "導師已只約早餐時間，不承諾固定哪張桌",
+            "tradeoff": "要每天重新確認，也可能有人改變安排"
+          },
+          {
+            "id": 4,
+            "text": "向學校確認合法可用的共同用餐位置，再由自願者參加",
+            "action": "導師已向學校確認合法可用的共同用餐位置，再由自願者參加",
+            "tradeoff": "未必有專用空間，也須依現有規則使用"
+          },
+          {
+            "id": 5,
+            "text": "請三人各說自己真正想保留什麼，不由帶頭者替大家定",
+            "action": "導師已請三人各說自己真正想保留什麼，不由帶頭者替大家定",
+            "tradeoff": "可能有人只想偶爾吃，熱情會降下來"
+          },
+          {
+            "id": 6,
+            "text": "今天先依原座位用餐，後續另談，不讓等待壓縮必要吃飯",
+            "action": "導師已今天先依原座位用餐，後續另談，不讓等待壓縮必要吃飯",
+            "tradeoff": "氣氛可能有點散，也得安排真的回覆"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你也突然想坐下吃自己的早餐，找一個獲准的空位自用，不再站著替三人當訂位服務",
+          "action": "導師已於合法用餐且不妨礙必要勤務的空位吃本人餐點，明確不接受私人訂位任務，既有座位協調仍正常承接",
+          "tradeoff": "不能占他人座位，也要維持本人必要照看"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2581075585
+        },
+        "selectedIds": [
+          6,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": 1,
+          "C": 6,
+          "D": "emotional"
+        },
+        "optionsDigest": "36c7211ba9cea9c7edc0a48c9b17c2740cabc9f9ce4da346c28b28c0ae6dc94d"
+      },
+      "consequenceDirections": {
+        "A": "早餐不擠進未同意的座位，教師卻不能保證永遠三人一起。",
+        "B": "同伴仍能約時間，卻不能用收乾淨交換占他人的座位。",
+        "C": "眼前不必在肚子餓時搶位置，原期待卻仍待處理。",
+        "D": "學生知道教師不會靠好心替他們保留別人的位子，你則得接受有人失望，不再用自己忙完再說拖著。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "a939a5683f26b5dc87cc08f59459c08e6596584bdfec05b3a2d8769552923d82",
+      "checkedAt": "2026-11-30T07:29:03.006Z",
+      "resultCausality": {
+        "R1": "已確認合法用餐範圍，不成立專用保留席，學生仍可在當時空位自願共餐。",
+        "R2": "原座位權益已保留，三人今日各自找合法座位；學生對無法固定共餐仍失落。",
+        "R3": "本次依原座位完成用餐，合規共餐方式另待回覆，未形成固定訂位。",
+        "R4": "導師在合法空位用餐並拒絕私人訂位，學生維持各自合法座位。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:10-4": "學生不只接受空位限制，主動與導師核對可用位置、再由三人自行找位，新增有限實際協同，不將單純遵規當合作。",
+        "R2:student_a:2-4": "原本期待固定早餐聚會落空，當下愉悅下降",
+        "R3:student_a:2-4": "期待的三人共桌未實現，學生失落而愉悅下降",
+        "R3:student_a:10-4": "學生願改為先詢問可用座位並協調朋友，合作度提升",
+        "R4:student_a:2-4": "學生看到用餐可不必變爭位事件，當下心情略輕鬆",
+        "R4:student_a:10-4": "學生親自與導師確認不可挪用原位，再將朋友挪出的椅子歸還，對本次座位協調的有限實際參與微增。",
+        "R1:student_a:2-4": "學生原先笑得得意、期待固定三人桌，本R得知無法保留而捨不得、仍有失落，愉悅微減；還能吃飯不等於比開場更快樂。",
+        "R2:student_a:12-3": "本人在固定原位被拒後，轉而要求導師指定另一張固定桌，嘗試影響教師具體安排的介入微增；沒有因此取得同意，也不因不搬書包就算協同提高。",
+        "R1:teacher:2-4": "導師被朋友才剛開張就得搬桌的抱怨逗笑，當次本人愉悅微增；不是一次座位安排就生活節奏變穩。",
+        "R2:teacher:2-4": "導師面對三份早餐散開、學生仍不接受解釋，原先跟著笑的心情轉沉，愉悅微減；沒有把學生家庭作息算到自己。",
+        "R3:teacher:2-4": "導師在協調中見聚餐散開、自己的早餐也未拆，當下覺得悶，愉悅微減；不是依原座登記就增加本人生活穩定。",
+        "R4:teacher:2-4": "導師吃自己的早餐時，接學生老師也要排位置的玩笑，自己也笑出來，當下本人愉悅微增；不把學生家庭節奏或長期生活改善借給本人。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent｜B15 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "32e40e338c9240a2e9390d2a859ccd9136a2aa09029af3b81c1c9e964674bce8",
+      "checkedAt": "2026-12-04T23:05:13.474Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e1651fa47497ea0d61bb7debadc3b8e891f90e7d84d637630fa8ea6359201593",
+        "beforeSha256": "1111cfd0d2ae073597c3d5d68afbc8415256502901db6c7df43218b1866fd1c6",
+        "beforeEvidenceSha256": "725de33f02771b3a0058049fa3b50d102e20e2380c9624c2cb225690d183df36",
+        "afterSha256": "32e40e338c9240a2e9390d2a859ccd9136a2aa09029af3b81c1c9e964674bce8",
+        "evidenceStateSha256": "5aaea572d1c214759eee9fd4c63a48f206aff3a45511cf05f8abb7d2f2c61150"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "32e40e338c9240a2e9390d2a859ccd9136a2aa09029af3b81c1c9e964674bce8",
+    "seedAssignmentVersion": 1
+  }
+}

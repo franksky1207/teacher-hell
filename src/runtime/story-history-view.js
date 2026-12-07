@@ -1,8 +1,9 @@
+import {validatePTeacherOffset} from '../player/p-state.js';
 import { projectIssues, readIssue } from './issues.js';
-import { assertShape,identifier,derivePanel,PANEL_SOURCES } from '../player/panel.js';
+import { assertShape,identifier,derivePanel,PANEL_SOURCES,STATE_NAMES } from '../player/panel.js';
 import { directedKey } from '../world/relationships.js';
 import { resolveWorldEvaluations } from '../world/evaluations.js';
-import { numericValue,applyDelta } from '../numeric/math.js';
+import { numericValue,applyDelta,clamp } from '../numeric/math.js';
 import { fieldDefinition } from '../numeric/dictionary.js';
 import { targetRecord } from '../changes/targets.js';
 import { canonicalData } from '../changes/settlement.js';
@@ -70,7 +71,7 @@ export function captureStoryNumeric(world,op,{operationId,beforeOrder,contentDig
  };
  const has=(target,code)=>{const present=Object.hasOwn(targetRecord(numericWorld,target),code);if(present)fields.set(canonicalData([target,code]),{target:structuredClone(target),code});return present;};
  return {read,has,
-  finish:()=>({version:2,attemptId:world.identity.attemptId,cursor:world.extensions[key].plan.cursor,eventId:op.eventId,operationId,beforeOrder,contentDigest,trust:'captured-input-v1',reads:[...reads.values()],fields:[...fields.values()],panel:op.action==='confirm'?compactPanelSources(numericWorld):null})};
+  finish:()=>({version:2,attemptId:world.identity.attemptId,cursor:world.extensions[key].plan.cursor,eventId:op.eventId,operationId,beforeOrder,contentDigest,trust:'captured-input-v1',reads:[...reads.values()],fields:[...fields.values()],panel:op.action==='confirm'?compactPanelSources(numericWorld):null,...(op.action==='confirm'&&numericWorld.pTeacherState?{pOffset:structuredClone(numericWorld.pTeacherState.offset)}:{})})};
 }
 export function replayStoryNumeric(witness){
  const reads=new Map(),used=new Set(),fields=new Set(),usedFields=new Set();
@@ -94,7 +95,9 @@ export function compactStoryPanelDelta(witness,observed,playerId){
   const holder=row.target.kind.slice(7),record=holder==='outlook'?after.outlook.values:after[holder];
   if(record&&Object.hasOwn(record,row.code)){need(record[row.code]===row.before,'panel input differs from effect observation');record[row.code]=row.after;}
  }
- const panel=derivePanel(after);return Object.fromEntries(Object.keys(before).map(name=>[name,panel[name]-before[name]]));
+ const panel=derivePanel(after);
+ if(witness.pOffset)for(const name of STATE_NAMES){before[name]=clamp(before[name]+witness.pOffset[name]);panel[name]=clamp(panel[name]+witness.pOffset[name]);}
+ return Object.fromEntries(Object.keys(before).map(name=>[name,panel[name]-before[name]]));
 }
 
 /** Source checks are deliberately distinct from replay consistency. A bounded,
@@ -103,13 +106,21 @@ export function compactStoryPanelDelta(witness,observed,playerId){
  * writers and another attempt prevent that proof. Such inputs remain captured
  * boundary data, NOT independently reconstructed historical truth.
  */
+export function pOffsetBeforeStory(world,beforeOrder){
+ const runtime=world.extensions[key],end=beforeOrder??runtime.history.length+1;
+ const pResult=runtime.history.findLast(x=>x.order<end&&x.type==='p-career-complete'&&x.data.receiptId);
+ return pResult?(pResult.attemptId===world.numeric.attemptId?world.numeric.receipts:runtime.numericArchives.find(a=>a.attemptId===pResult.attemptId)?.receipts??[]).find(q=>q.id===pResult.data.receiptId)?.pTeacherState?.offset??null:null;
+}
 export function auditStoryNumericWitness(world,h){
  const r=world.extensions[key],w=h.data.numericWitness;
- assertShape(w,['version','attemptId','cursor','eventId','operationId','beforeOrder','contentDigest','trust','reads','fields','panel']);
+ assertShape(w,['version','attemptId','cursor','eventId','operationId','beforeOrder','contentDigest','trust','reads','fields','panel',...(Object.hasOwn(w,'pOffset')?['pOffset']:[])]);
  need(w.version===2&&w.trust==='captured-input-v1','unsupported numeric witness version/trust');
  need(w.attemptId===h.attemptId&&w.cursor===h.cursor&&w.eventId===h.eventId&&w.operationId===h.operationId&&w.beforeOrder===h.data.beforeOrder&&w.contentDigest===h.data.state.contentDigest,'numeric witness belongs to another historical context');
  need(Array.isArray(w.reads)&&Array.isArray(w.fields),'numeric reads/fields required');replayStoryNumeric(w);
  need((h.data.action.action==='confirm')===(w.panel!==null),'panel input only on confirmation');
+ const pOffset=w.panel?pOffsetBeforeStory(world,w.beforeOrder):null;
+ need(canonicalData(w.pOffset??null)===canonicalData(w.panel?pOffset??null:null),'P 狀態補正與此前有效收據不符');
+ if(w.pOffset)validatePTeacherOffset(w.pOffset);
  if(w.panel){need(w.panel.playerId===world.identity.playerId&&w.panel.schoolId===world.identity.schoolId,'panel input identity differs');derivePanel(w.panel);}
  const rows=[...w.reads];
  if(w.panel)for(const holder of ['person','life','work','outlook'])for(const [code,value] of Object.entries(holder==='outlook'?w.panel.outlook.values:w.panel[holder]))rows.push({target:{kind:'player-'+holder,id:w.panel.playerId},code,value});

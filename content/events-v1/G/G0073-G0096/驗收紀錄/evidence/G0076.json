@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0076",
+  "seedId": "S0125",
+  "codes": [
+    "2-4",
+    "3-2",
+    "4-1",
+    "8-1"
+  ],
+  "batch": "G0073-G0096",
+  "sourcePath": "content/events-v1/G/G0073-G0096/G0076.md",
+  "planningSourcePath": "content/events-v1/G/G0073-G0096/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "47790c570052e598fa4c1d318a39f6f750cc5c1d03353f52818387d2fd1e864c",
+      "checkedAt": "2026-11-27T03:29:59.111Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "由你重演自己的錯法，不讓人認出是哪組。",
+            "action": "導師已由教師重演自己的錯誤，不辨識小組。",
+            "tradeoff": "普及反例但少學生聲音。"
+          },
+          {
+            "id": 2,
+            "text": "逐一問過同意，再讓願意的學生分享。",
+            "action": "導師已徵得各人同意後由自願者分享。",
+            "tradeoff": "尊重意願但不是全組出場。"
+          },
+          {
+            "id": 3,
+            "text": "把反例留到下次課內練習。",
+            "action": "導師已把反例留到下一次合法練習。",
+            "tradeoff": "有準備時間但即時熱度下降。"
+          },
+          {
+            "id": 4,
+            "text": "先讓全班各寫矛盾在哪，不公布誰先發現。",
+            "action": "導師已請全班先各寫矛盾，不先公布發現者。",
+            "tradeoff": "多人可想但需讀答。"
+          },
+          {
+            "id": 5,
+            "text": "換一道結構相同的新例題，看看是不是真的懂。",
+            "action": "導師已用同結構新例題驗證是否真懂。",
+            "tradeoff": "可遷移但另需教材。"
+          },
+          {
+            "id": 6,
+            "text": "只在小組裡口頭回饋，不把發現公開。",
+            "action": "導師已只向小組作口頭回饋，保留其私人發現。",
+            "tradeoff": "保護參與但其他人未受益。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "乾脆在黑板寫「老師的爛猜法」，讓大家看你，不看小組。",
+          "action": "導師已乾脆在黑板署上「老師的爛猜法」，把被看的位置留給自己。",
+          "tradeoff": "放下面子但易搶走學生功勞。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2413076250
+        },
+        "selectedIds": [
+          5,
+          2,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 2,
+          "B": 1,
+          "C": "emotional",
+          "D": 5
+        },
+        "optionsDigest": "8b4af92e4b21d251986c032578814e883ab028363d0cf2117f7f160911eec418"
+      },
+      "consequenceDirections": {
+        "A": "學生可拒絕；功勞需如實說明。",
+        "B": "同學可拆解；教師承擔笑點。",
+        "C": "可保護小組；仍需肯定其推理而不曝光。",
+        "D": "學生可能發現限制；不能只記笑話。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:29:59.110Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "0bedd042f5c38a5d80a180dc87e44445adce70df191a6dc5a6f286eaba8a7070",
+      "checkedAt": "2026-11-29T11:01:52.388Z",
+      "resultCausality": {
+        "R1": "只有自願者具名發表，其餘組員由本人選擇是否提供內容。",
+        "R2": "教師匿名重演錯法並說明學生貢獻，未指認拒絕公開者。",
+        "R3": "教師公開署名自身錯法帶動討論，但自願學生分享時間被壓縮。",
+        "R4": "用同結構而條件不同的新例題辨別是否能遷移推理，未公開拒絕分享的小組。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R2": {
+          "stateProfileId": "G017",
+          "values": [
+            -2,
+            2,
+            -1,
+            -1
+          ],
+          "key": "-2,2,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:8-1": "肯定導師逐一確認意願並讓自願者發表的帶班處理，配合在黑板圈好正確條件並替小組標出貢獻。",
+        "R2:teacher_a:8-1": "順著導師匿名重演錯法的節奏補上驗證步驟，認可此舉在保護學生意願下仍讓全班學會重算。",
+        "R3:teacher_a:8-1": "看見導師寫「老師的爛猜法」搶走焦點導致自願學生分享時間被壓縮，對導師收束時機的專業肯定略降。",
+        "R4:teacher_a:3-2": "透過同結構新例題引導學生說明差異，辨識出「會抓錯例但未學會檢查全部條件」的真實學習落差。",
+        "R4:teacher_a:8-1": "肯定導師以換題驗證遷移理解的教學設計。",
+        "R1:teacher:3-2": "導師未圖省事指定代言人，而是逐一確認學生意願讓自願者具名發表。",
+        "R1:teacher_a:3-2": "任課教師在黑板圈出正確條件並提醒全班反例源自小組討論，精準引導判斷。",
+        "R2:teacher:3-2": "導師匿名重演自身錯法並說明學生貢獻，兼顧隱私界線與教學釐清。",
+        "R2:teacher_a:3-2": "任課教師補上驗證步驟，讓全班能跟著重算並驗證條件。",
+        "R3:teacher:3-2": "導師又急著把焦點攬回自己身上，壓縮到自願學生完整分享推理的時間。",
+        "R3:teacher_a:2-4": "任課教師試圖讓學生補一句卻遇鐘響中斷，未能完整展示而感到掃興。",
+        "R4:teacher:3-2": "導師設計同結構但條件不同的新例題，有效檢驗學生是否能遷移推理且未曝光原組。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "29b2ba219a6aeb1724ff02a1038ae335e6a36048484f73dba4b8ca1f12758901",
+      "checkedAt": "2026-12-04T23:26:07.952Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3f62ae57b55cf42966f56b3a53048c6cf13bcb9b5f9fee448b45c95eccb07768",
+        "beforeSha256": "7352dc8d145ae4c5f40a6da49bde638d7ed6f9441cde71766f4def7d3d987a79",
+        "beforeEvidenceSha256": "01da5e76e2d60a2eabf9d21ef522b8da2771ebc8ee23238ce367e0bbe1db7a5b",
+        "afterSha256": "6baee08d45f4e7aeb8e72ec60b41f5196382ff50403099862e1897247abf0566",
+        "evidenceStateSha256": "d8365a92c82a843ae69d15a9523652ef0f99d64bda3ad74d8d5fab05b0cfcf76"
+      },
+      "lastDialoguePolish": {
+        "plan": "520fc7821acc18039823955f227c650e3459120959ad442aa840f736ed8c17e5",
+        "beforeSource": "6baee08d45f4e7aeb8e72ec60b41f5196382ff50403099862e1897247abf0566",
+        "beforeEvidence": "0326ab73c188e7c5c24621372346e25377497e21433b323a824bc1484d908c1d",
+        "routes": [
+          {
+            "r": "R2",
+            "mode": "staging",
+            "why": "原話是現場匿名學生的提問。只掛無數值情境學生，原字、任課老師及後續不點名均保留。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "29b2ba219a6aeb1724ff02a1038ae335e6a36048484f73dba4b8ca1f12758901",
+    "seedAssignmentVersion": 1
+  }
+}

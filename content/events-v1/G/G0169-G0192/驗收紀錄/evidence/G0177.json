@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0177",
+  "seedId": "S0277",
+  "codes": [
+    "1-2",
+    "3-3",
+    "7-4",
+    "10-1"
+  ],
+  "batch": "G0169-G0192",
+  "sourcePath": "content/events-v1/G/G0169-G0192/G0177.md",
+  "planningSourcePath": "content/events-v1/G/G0169-G0192/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08",
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "f506ff7892cb081a1188c5deb361547dd11e1e6193d9237baf39f44bcc05e163",
+      "checkedAt": "2026-11-27T04:18:14.698Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先取得他同意，只把可核對的工時另抄成正式資料，不沿用玩笑措辭",
+            "action": "導師已先取得他同意，只把可核對的工時另抄成正式資料，不沿用玩笑措辭",
+            "tradeoff": "要重新整理，原作的幽默也會消失"
+          },
+          {
+            "id": 2,
+            "text": "問他是否願意署名共同提出，讓他先確認每一句話",
+            "action": "導師已問他是否願意署名共同提出，讓他先確認每一句話",
+            "tradeoff": "他可能拒絕，也須承擔被詢問估算依據的時間"
+          },
+          {
+            "id": 3,
+            "text": "把原紙留在店裡，自己依親身工作經驗另寫需求",
+            "action": "導師已把原紙留在店裡，自己依親身工作經驗另寫需求",
+            "tradeoff": "你得自己負責全部說法，不能借他的名字加重份量"
+          },
+          {
+            "id": 4,
+            "text": "暫不送任何資料，先請他說哪些估算只是好笑、哪些真的做過",
+            "action": "導師已暫不送任何資料，先請他說哪些估算只是好笑、哪些真的做過",
+            "tradeoff": "今天談不成正式建議，也可能發現數字需大改"
+          },
+          {
+            "id": 5,
+            "text": "先向有權責窗口約一段工作分配討論，只說問題不附這張報價單",
+            "action": "導師已先向有權責窗口約一段工作分配討論，只說問題不附這張報價單",
+            "tradeoff": "少了具體文件支撐，可能需要再補資料"
+          },
+          {
+            "id": 6,
+            "text": "在他同意後，把不涉及個人與校務秘密的一小段改成匿名例子，先徵詢同事對工作量的實際意見",
+            "action": "導師已在他同意後，把不涉及個人與校務秘密的一小段改成匿名例子，先徵詢同事對工作量的實際意見",
+            "tradeoff": "匿名未必猜不出來源，使用範圍須先說清楚"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你今天只想笑，不想把每張餐巾紙都變成提案，請他准你留下私人收藏，今晚不再談公事",
+          "action": "導師已徵詢原作者同意保留私人副本並停止今晚非必要公務討論，未擅自流通或撤銷必要工作處理",
+          "tradeoff": "眼前加碼工作沒有因此減少，他也可能覺得心力暫時白費"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3780962975
+        },
+        "selectedIds": [
+          5,
+          4,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 5,
+          "D": 6
+        },
+        "optionsDigest": "5ad7b61c1fadf2acd1822da8a4de516b5036832957e67b37b27900bafd819e61"
+      },
+      "consequenceDirections": {
+        "A": "玩笑與事實有機會分清，但急著處理的工作仍繼續增加。",
+        "B": "兩人能保住一次純粹的下班聊天，但你之後仍得自己處理原本抱怨的事。",
+        "C": "你能先確認討論管道，同事的原作不會在沒有準備下被展示。",
+        "D": "能知道是否是共同困擾，但也可能使私下玩笑開始流傳。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "bef5129a9a37d0473aaae1703312d71de3afc3f90b72ea5fbb3c0552d35679dc",
+      "checkedAt": "2026-12-02T00:25:40.925Z",
+      "resultCausality": {
+        "R1": "已區分玩笑與實際估算，帶名報價單未外傳。",
+        "R2": "經作者同意留下私人副本，當晚未流通或討論正式提案。",
+        "R3": "工作分配討論已提出邀約，原報價單未提交，是否提供估算未定。",
+        "R4": "取得作者同意並使用匿名例子徵詢意見，工作量資料仍待核對。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        },
+        "R4": {
+          "stateProfileId": "G029",
+          "values": [
+            -1,
+            1,
+            -2,
+            0
+          ],
+          "key": "-1,1,-2,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:3-3": "導師整理實際工時與戲謔項目的差別",
+        "R1:teacher_a:3-3": "同事確認哪些工作估算能被具體說明",
+        "R1:teacher_a:10-1": "同事支持按真實工時討論工作分配",
+        "R2:teacher:7-4": "導師保住與同事下班閒聊的生活節奏",
+        "R2:teacher_a:7-4": "同事延續原有私下坐坐與聊天習慣",
+        "R2:teacher_a:10-1": "同事支持導師不把私人玩笑直接變成公務資料",
+        "R3:teacher:3-3": "導師把工作量問題轉為可具體討論的正式議題",
+        "R3:teacher_a:3-3": "同事準備區分可核實數字與玩笑",
+        "R3:teacher_a:10-1": "同事認同先談真實負擔而非直接交出戲謔原稿",
+        "R4:teacher:3-3": "導師實際整理匿名且可討論的工作量資料",
+        "R4:teacher_a:3-3": "同事依回饋進一步核對估算差異",
+        "R4:teacher_a:10-1": "同事支持以匿名且自願的方式討論負擔"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
+      "narrativeLengthReviewHistory": [
+        {
+          "baselineCommit": "f4a5fb686ca1e10b64adf2e0ff9848bcecc9b2ca",
+          "previousApproval": {
+            "status": "passed",
+            "sourceVersion": "fa6661e2068b8a6d47b192f02ebaefdf92d87a7795b4c2e23bd4f30694fc5053",
+            "checkedAt": "2026-11-29T22:41:32.686Z",
+            "semanticReviewed": true,
+            "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
+          },
+          "scope": "第二輪＜140字定向補強；排除前輪完整338R，只複核受影響R與相依因果，原後果數值理由及58庫成立。",
+          "resultIds": [
+            "R4"
+          ]
+        }
+      ]
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "58e9b2393be91eb28b8864d12ce5ed9e7d9d6e1bd1af084799baabd5fd62e95c",
+      "checkedAt": "2026-12-04T16:19:28.918Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "d83818e223ceb5c45d022950fa34982343419684f0620f2510a2bada85dc4b59",
+        "beforeSha256": "e00fdbf270f946ca3a1d7b7404893cbc2d71e3b416687cc8c2e2046a274982ea",
+        "beforeEvidenceSha256": "8fcab02474bdc3de865fefa194227af41682b939b0cd1ce6caacd0a89735ddc7",
+        "afterSha256": "58e9b2393be91eb28b8864d12ce5ed9e7d9d6e1bd1af084799baabd5fd62e95c",
+        "evidenceStateSha256": "523fcdd00815805829ef07e110ac917d6bcc9d1e56068935c73787507041dd90"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "58e9b2393be91eb28b8864d12ce5ed9e7d9d6e1bd1af084799baabd5fd62e95c",
+    "seedAssignmentVersion": 1
+  }
+}

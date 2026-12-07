@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0774",
+  "seedId": "S1198",
+  "codes": [
+    "4-3",
+    "7-3",
+    "9-1",
+    "11-3"
+  ],
+  "batch": "G0769-G0792",
+  "sourcePath": "content/events-v1/G/G0769-G0792/G0774.md",
+  "planningSourcePath": "content/events-v1/G/G0769-G0792/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3e31d0a6c1d168025ddedf7f973da8d96af3a4a31a19b3442fdebafd74169572",
+      "checkedAt": "2026-11-27T14:07:59.133Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "維持雙方自願邀約，請他另選目前願意的球友。",
+            "action": "導師已確認不干預雙方自願配對，提供其餘合法場位選擇。",
+            "tradeoff": "他可能覺得自己又剩下"
+          },
+          {
+            "id": 2,
+            "text": "問三人是否願意短輪替，先說清每段長度。",
+            "action": "導師已提出有限自願輪替方案，未取得共同同意或開始輪換。",
+            "tradeoff": "每個人連續練習變短"
+          },
+          {
+            "id": 3,
+            "text": "提供原場可行的個人控球練習，讓他這輪自行選做。",
+            "action": "導師已提供原核准區域的有限自主個人練習，不強迫參加。",
+            "tradeoff": "不會和心儀對手打"
+          },
+          {
+            "id": 4,
+            "text": "他若願意，這輪只看別人開球，下一輪再邀。",
+            "action": "導師已允許本輪非必要參與改為場外安全觀察，不預約他人。",
+            "tradeoff": "當下少動一輪"
+          },
+          {
+            "id": 5,
+            "text": "請有空位的另一組自行確認是否願加一人，不替他保證。",
+            "action": "導師已向既有可安全容納的另一組提出可拒絕邀請，未完成配對。",
+            "tradeoff": "要離開自己原選半場"
+          },
+          {
+            "id": 6,
+            "text": "問新同學是否願意先和他練一小段開球，再各自邀人。",
+            "action": "導師已提出限雙方自願的短開球練習建議，未取得同意或啟動。",
+            "tradeoff": "會改原本想立即對打的節奏"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我看他嘴硬也有點酸，拿自己的球問他們願不願改雙打，我也下去；先說我反手很爛。",
+          "action": "導師已在原安全範圍提出本人參與的自願雙打邀請，未取得全員同意或開始比賽。",
+          "tradeoff": "可能拖累搭檔，自己也得放掉休息"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2143894415
+        },
+        "selectedIds": [
+          5,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": "emotional",
+          "C": 3,
+          "D": 6
+        },
+        "optionsDigest": "2ac28353e5bac3cf6fdb2b0f75f2dbdf2e95f54019b1685490b9ff1581ee2563"
+      },
+      "consequenceDirections": {
+        "A": "可以擴大邀約，不將接納變成別組義務。",
+        "B": "教師親自成為需自願配對的一員，不奪原場或保證他得到指定搭檔。",
+        "C": "可有不依靠配對的練法，不暗示落單者較差。",
+        "D": "可保練習回應，不能要求回報教球人情。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c7f6376f65cf8e312682ca9b6651e5377bb26d2f03f976cc6b33ad9b80f5fea9",
+      "checkedAt": "2026-12-02T02:29:49.997Z",
+      "resultCausality": {
+        "R1": "另一組拒絕加入，未強制配對；學生自行改選安全空場邊練球。 教師不拿教新人換配對、學生收起期待後自行詢問練球位置，讓被拒與自主轉向之間有過程。",
+        "R2": "雙打邀請未獲全員同意，未開賽，原自主配對與安全界線不變。",
+        "R3": "學生自願完成有限個人控球練習，其他人正常邀約不受干擾。",
+        "R4": "雙方自願完成三球開球練習，後續邀約自由，未形成固定配對。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-3": "教師在對方拒絕後尊重原安全人數與自主配對界線。",
+        "R1:student_a:4-3": "學生自行選擇新的合法練球位置。",
+        "R1:student_a:9-1": "學生接受不能依技術或老師好意強制選人的原規則。",
+        "R1:student_a:11-3": "學生這輪未能投入原本期待的共同練球支援，暫停提供額外教球。",
+        "R2:teacher:4-3": "教師主動提出邀請後仍尊重每個人的拒絕權，自主判斷增加。",
+        "R2:student_a:4-3": "學生接受自己須重新選擇活動，而非靠老師搶回對手。",
+        "R2:student_a:9-1": "學生不強迫新同學因被教過而陪自己打球，維持規範。",
+        "R2:student_a:11-3": "學生此輪暫停向新球友繼續提供額外練球支援。",
+        "R3:teacher:4-3": "教師提供可拒絕的安全獨練選擇，而非替學生強制安排對手。",
+        "R3:student_a:4-3": "學生自主決定練球節奏及位置。",
+        "R3:student_a:9-1": "學生接受原規則不因技術高低強制配對。",
+        "R3:student_a:11-3": "學生這輪改為專心自己練習，停止追加教球支援。",
+        "R4:teacher:4-3": "教師維持雙方自主邀約，不將短練擴成長期配對義務。",
+        "R4:student_a:4-3": "學生自行接受短練後各自邀人的安排。",
+        "R4:student_a:9-1": "學生尊重新人不因受教就欠他固定陪練的規則。",
+        "R4:student_a:11-3": "學生實際提供備用球和短時教學，也明說願意再教新人。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "53d8124fe931e5c201068ae85c10a7f2489c5e3482d1fe7f5ccb841237b3fd72",
+      "checkedAt": "2026-12-04T22:54:37.190Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "4ded21dc1f2ad70294f8c690accf2fecec79e718061f258b8390d70547e855c9",
+        "beforeSha256": "916fac0e69f63b03510dbb2c784fa84c285a4d8029bbb1a29b8a4ac0fec97a63",
+        "beforeEvidenceSha256": "4cac25de8ebf46f6662e2b23b49c81910f686537c41b18e21860e8c528eaaade",
+        "afterSha256": "53d8124fe931e5c201068ae85c10a7f2489c5e3482d1fe7f5ccb841237b3fd72",
+        "evidenceStateSha256": "b74e17f2faf6783426c403da30376bf8a6dce5d168e3ff59e18a1d756683054b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "53d8124fe931e5c201068ae85c10a7f2489c5e3482d1fe7f5ccb841237b3fd72",
+    "seedAssignmentVersion": 1
+  }
+}

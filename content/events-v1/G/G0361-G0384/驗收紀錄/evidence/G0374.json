@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0374",
+  "seedId": "S0535",
+  "codes": [
+    "2-3",
+    "4-1",
+    "7-4",
+    "9-3"
+  ],
+  "batch": "G0361-G0384",
+  "sourcePath": "content/events-v1/G/G0361-G0384/G0374.md",
+  "planningSourcePath": "content/events-v1/G/G0361-G0384/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "fc3d83573691a85960892d39fddc867c47bff429120c0bfc9b179ead7488d1b6",
+      "checkedAt": "2026-11-27T06:02:48.993Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "停掉非必要頁面，保留已能用的內容",
+            "action": "導師已停掉非必要頁面，保留已能用的內容",
+            "tradeoff": "全冊不完整，也要向參與者說明縮減"
+          },
+          {
+            "id": 2,
+            "text": "先收目前成品，不再以全做完才承認投入",
+            "action": "導師已先收目前成品，不再以全做完才承認投入",
+            "tradeoff": "後續呈現要重排，也不能說收了就全部達標"
+          },
+          {
+            "id": 3,
+            "text": "在課內限時讓各組自願補一張，時間到便停",
+            "action": "導師已在課內限時讓各組自願補一張，時間到便停",
+            "tradeoff": "要有正式可用時段，也不能強迫他繼續主編"
+          },
+          {
+            "id": 4,
+            "text": "請他把原主編範圍交回成人，必要班務另排",
+            "action": "導師已請他把原主編範圍交回成人，必要班務另排",
+            "tradeoff": "教師工作增加，他也可能不甘心放手"
+          },
+          {
+            "id": 5,
+            "text": "提供可自願使用的睡眠與家庭支持資訊，不把噪音全算他能控制",
+            "action": "導師已提供可自願使用的睡眠與家庭支持資訊，不把噪音全算他能控制",
+            "tradeoff": "需要合適窗口，未必立即解決住處問題"
+          },
+          {
+            "id": 6,
+            "text": "讓作者選擇是否只保留單張分享，不做成冊",
+            "action": "導師已讓作者選擇是否只保留單張分享，不做成冊",
+            "tradeoff": "少了完整作品感，也須尊重共同素材使用權"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你自己也很想有一本，先徵求授權，只自費印一份現有版本留作私人紀念，不再逼他補齊",
+          "action": "導師已提出本人自費、取得全部必要授權且不涉學生隱私的單份私人留存請求，不公開出版、不要求補頁或代付印費",
+          "tradeoff": "你花自己的錢，也要接受缺頁與不整齊，不能要求未同意者出現"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1482634041
+        },
+        "selectedIds": [
+          2,
+          3,
+          6
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 2,
+          "D": 6
+        },
+        "optionsDigest": "f47a44fc7a8ecc328b88554bd38f659bae46613a5a8d9bbd72ff4630223cbde3"
+      },
+      "consequenceDirections": {
+        "A": "學生可能因現版被珍惜而放鬆，也可能不想把疲倦作品留下；你須接受拒絕，不拿收藏當新任務。",
+        "B": "工作有機會分散，但不保證風格一致或全數補齊。",
+        "C": "已完成的努力能留下，學生仍可能想私下把缺頁補完。",
+        "D": "小成果能被看見，卻不能因此要求每人再做另一套版面。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "7ab235f1970b5df404dd3d3d491734f77eaedf84f0bb6004ad6f0e53e4299b56",
+      "checkedAt": "2026-11-30T08:50:56.012Z",
+      "resultCausality": {
+        "R1": "教師已提出自費私人留存請求，未完成必要授權前不印製，學生暫停趕稿。",
+        "R2": "各組在有限課內時段自願補稿後準時停止，仍有缺頁；學生保留休息安排。",
+        "R3": "已收當前完成頁面並記明缺項，學生不被要求無限補稿，必要學習標準仍有效。",
+        "R4": "作者選擇保留單張可能性，對外展示仍須確認共同素材同意；不要求全冊趕工。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:2-3": "學生不必繼續熬夜填缺頁，近期疲勞負擔可緩",
+        "R1:student_a:9-3": "作者先退出非必要後續班刊加班，當次班務投入減少",
+        "R1:teacher:2-3": "導師仍需逐項查私人印製的授權限制，近期疲勞微增",
+        "R2:student_a:2-3": "有限時段停止追稿使學生近期疲勞負擔下降",
+        "R2:student_a:9-3": "學生仍自願負責課內必要頁碼整理由衝動熬夜轉為有界線參與",
+        "R2:teacher:9-3": "導師實際整理補稿材料與按時收存，班務參與提高",
+        "R3:student_a:2-3": "學生停止非必要夜間追稿，近期疲勞可減",
+        "R3:student_a:9-3": "當次班刊額外製作已停止，原本超量投入程度下降",
+        "R3:teacher:9-3": "導師親自核對收件與必要課務分工，班務參與增加",
+        "R4:student_a:2-3": "學生不再為全冊通宵追稿，疲勞可緩解",
+        "R4:student_a:9-3": "學生暫停非必要班刊統整，班務投入範圍縮小",
+        "R4:teacher:9-3": "導師須接續處理單張版權與原成冊班務分配，班務參與小增",
+        "R1:teacher:9-3": "教師為私人留存先行核對哪些共同作品還需授權、並整理班務素材範圍，班務參與微增",
+        "R2:teacher:2-3": "教師實際督導各組課內限時補頁與準時收存，增加當期心力疲勞",
+        "R3:teacher:4-1": "導師主動接受目前成品不一定完整，不再以全冊完美作為自己要達成的成果目標，對成就要求略緩",
+        "R4:teacher:4-1": "教師接受作者只保留單張而未必成冊，對全冊完整表現的追求暫時降低"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B16一次完整獨立語意驗收及15R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "74f6683eced5c69bde15af44ef9dff4017218edebe4c6f54d10d22c92350f19d",
+      "checkedAt": "2026-12-04T23:05:14.215Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "5f58adfeb416462a1209d6ade3d284c4822fe70756a4f03263cf792c9cdcbdc7",
+        "beforeSha256": "def242f19ce99baab594ef8a4614c48191050e25d5f4bf730d6ec5eb58dd6502",
+        "beforeEvidenceSha256": "50fc39d1263eb6bdd8a717b0680282a878277d314b4b2cbdc889d8773914e4b9",
+        "afterSha256": "74f6683eced5c69bde15af44ef9dff4017218edebe4c6f54d10d22c92350f19d",
+        "evidenceStateSha256": "88e2a5faa73b1e196f9dcdc60cbd1441c8b32a2485286659c0d25259df8fccc0"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "74f6683eced5c69bde15af44ef9dff4017218edebe4c6f54d10d22c92350f19d",
+    "seedAssignmentVersion": 1
+  }
+}

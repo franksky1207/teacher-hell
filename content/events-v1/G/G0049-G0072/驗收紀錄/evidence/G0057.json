@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0057",
+  "seedId": "S0095",
+  "codes": [
+    "1-2",
+    "2-2",
+    "8-4",
+    "12-3"
+  ],
+  "batch": "G0049-G0072",
+  "sourcePath": "content/events-v1/G/G0049-G0072/G0057.md",
+  "planningSourcePath": "content/events-v1/G/G0049-G0072/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G10"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5771773440d5874f55304a97e575d3b5e29d8db445468cecf43e2eaa8c78587e",
+      "checkedAt": "2026-11-27T03:26:38.672Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "私下向本科查孩子本人的事項，再回家長。",
+            "action": "導師已向本科個別查核本人事項，再私下回家長。",
+            "tradeoff": "權限清楚但需等候。"
+          },
+          {
+            "id": 2,
+            "text": "請家長向收到截圖的人說明，事情還沒查清。",
+            "action": "導師已請家長自行向已收者更正尚未核實。",
+            "tradeoff": "修復傳播但可能難堪。"
+          },
+          {
+            "id": 3,
+            "text": "由學校原管道說明怎麼查詢，不帶任何姓名。",
+            "action": "導師已由學校既有渠道說明無姓名的查詢程序。",
+            "tradeoff": "通則可用但不回答個案。"
+          },
+          {
+            "id": 4,
+            "text": "孩子願意的話，幫他核對自己的交件紀錄。",
+            "action": "導師已協助孩子自願核對自己的交件痕跡。",
+            "tradeoff": "保留本人聲音但需時間。"
+          },
+          {
+            "id": 5,
+            "text": "請本科老師用原本允許的方式回覆。",
+            "action": "導師已請本科按原授權回覆渠道處理。",
+            "tradeoff": "責任一致但導師較少即時掌握。"
+          },
+          {
+            "id": 6,
+            "text": "和家長說好，以後傳截圖先確認誰有需要、有權知道。",
+            "action": "導師已與家長確認往後截圖先限縮收件範圍。",
+            "tradeoff": "預防再傳但需改習慣。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "直接說不能拿別人的紀錄讓他安心，停止這類追問。",
+          "action": "導師已直接說今天不能拿別人的紀錄安撫你，暫停越界追問。",
+          "tradeoff": "守住界線但可能激怒家長。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2924040201
+        },
+        "selectedIds": [
+          3,
+          5,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 5,
+          "C": "emotional",
+          "D": 4
+        },
+        "optionsDigest": "4cbe6762ef4ed5cf8c30dab82e034a43549773c0f1827eb46143e46d390dbf44"
+      },
+      "consequenceDirections": {
+        "A": "群組可能降溫；家長仍須個別查。",
+        "B": "家長知道找誰；等待可能延長。",
+        "C": "家長可能不滿；合法個案查核仍持續。",
+        "D": "可找到資料；不能逼交私人對話。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:26:38.668Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "b78159572f070d7ae1b514e8c943e7754e63fca53c5d18a09a8e8e7a1b111cf2",
+      "checkedAt": "2026-11-29T10:59:12.103Z",
+      "resultCausality": {
+        "R1": "無姓名查詢程序已提供；家長停止將片段截圖當成確定個案資訊，個別結果尚待合法查核。",
+        "R2": "本科教師接手合法交件查詢，家長仍需等候查核；導師未洩漏其他學生資料。",
+        "R3": "導師拒絕以他人紀錄安撫家長，合法個案查核持續；家長不滿，既有截圖傳播仍需處理。",
+        "R4": "學生自願提供本人交件痕跡供核查，家長僅見授權範圍；本科確認結果尚待回覆。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:1-2": "家長停止將片段截圖直接轉傳為確定事實，降低未核實便傳話的衝動。",
+        "R4:guardian_a:1-2": "家長改由孩子同意展示的本人紀錄查證，不再急著轉傳不明截圖給其他家長。",
+        "R2:guardian_a:12-3": "雖對等候感到煩躁，但已知道改由本科授權窗口查詢並停止追問其他同學紀錄，對導師跨權代決的干預減少。",
+        "R3:guardian_a:2-2": "被拒絕以他人紀錄安撫後擔憂未解，仍不情願地追問能否至少回一句「不是自家孩子」，焦慮感略升。",
+        "R1:guardian_a:8-4": "家長回頭在群組主動告訴幾位熟人先前傳的截圖不能當證據，避免錯誤資訊繼續擴散。",
+        "R1:teacher:1-2": "導師面對家長急切追問未衝動發布名單或新通報，克制地依既有程序處理。",
+        "R1:teacher:8-4": "導師經由學校既有管道主動說明無姓名查詢程序與權限邊界。",
+        "R2:guardian_a:2-2": "家長在兩節課後傳訊息表示等得很煩，因等候本科查核而焦慮上升。",
+        "R2:teacher:1-2": "導師沒有替本科催出未查核的答案，也沒有急著替任何人宣告沒交。",
+        "R2:teacher:8-4": "導師向家長清楚說明授權查詢管道，並將截圖另記錄為待釐清問題。",
+        "R3:guardian_a:12-3": "家長反問為何不能只回一句不是自家孩子，試圖要求導師在權限外給出變通回覆。",
+        "R3:teacher:1-2": "面對家長反問「怎麼變成我不對」，導師沒有跟著吵，克制情緒重申依法查核。",
+        "R4:guardian_a:2-2": "家長看到孩子同意展示的送件畫面與可查起點後，焦慮有所緩解。",
+        "R4:teacher:1-2": "導師先徵詢孩子意願，未要求交出全部對話或逕行認定。",
+        "R4:teacher:8-4": "導師陪學生記好時間和檔名並轉交有權核對的人員確認，建立有效查詢資訊。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2719305a941a5996a624443fcf82b062228d43fed8805b8169cc8335b427238b",
+      "checkedAt": "2026-12-04T16:19:24.526Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "8711e85bd66d670705cee6dcf6d11835658c92c0ffcde6afe5c9908ab25b13ff",
+        "beforeSha256": "620414f74421e70fdd27293a548463779910920b74439353ca21fc2dc3a17c9e",
+        "beforeEvidenceSha256": "0f235d6ff4e5d7b2b1b8efeb1683bcd938d9c9dc014c167ef76d623b48035850",
+        "afterSha256": "2719305a941a5996a624443fcf82b062228d43fed8805b8169cc8335b427238b",
+        "evidenceStateSha256": "ca9d04384af899ab0f5f8edf7584bf231694854c69af7bdd951e0f4789689140"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2719305a941a5996a624443fcf82b062228d43fed8805b8169cc8335b427238b",
+    "seedAssignmentVersion": 1
+  }
+}

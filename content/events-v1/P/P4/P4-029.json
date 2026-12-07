@@ -1,0 +1,87 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-029",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "final-exam"
+  },
+  "title": "考完要先睡多久",
+  "trigger": {
+    "poolRef": "final-exam",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "sleep": {
+      "ref": "student-022",
+      "label": "想補眠的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-022",
+        "wear": "uniform-winter"
+      }
+    },
+    "ball": {
+      "ref": "student-014",
+      "label": "想打球的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-014",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "期末考的兩科中間，教室裡有兩個學生在談放假第一天要幹嘛。下一科都還沒開始，兩個人就已經把那天安排得比考程還仔細。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "sleep",
+        "ball"
+      ],
+      "expression": {
+        "sleep": "calm",
+        "ball": "calm"
+      }
+    },
+    {
+      "text": "我先睡飽。早餐直接省了，我打算一路睡到午餐。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "sleep"
+    },
+    {
+      "text": "那你要吃飯就來球場啊。我早上打到中午，剛好也要吃。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "ball"
+    },
+    {
+      "text": "我要是真的睡到下午呢？",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "sleep"
+    },
+    {
+      "text": "那就改吃晚餐。我打完下午那場也行。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "ball"
+    },
+    {
+      "text": "你聽了半天，一個人打算什麼都不做，另一個人竟然已經排了兩場球。午餐到最後都還沒說定，放假倒是好像已經放了一整天。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
 import { createRandom } from '../src/numeric/random.js';
 import { createCandidate,confirmCandidate } from '../src/player/creation.js';
-import { derivePanel,ABILITY_NAMES } from '../src/player/panel.js';
+import { derivePanel } from '../src/player/panel.js';
 import { createWorld } from '../src/world/world.js';
-import { naturalDelta,annualGrowthRate,dailyStability } from '../src/evolution/model.js';
-import { proposeRecord,commitRecord,coupledChanges } from '../src/evolution/step.js';
+import { naturalDelta,dailyStability } from '../src/evolution/model.js';
+import { commitRecord,coupledChanges } from '../src/evolution/step.js';
 import { startEvolution,advanceDay,nextGameDate,restoreEvolution } from '../src/evolution/time.js';
 
 function summary(values) {
@@ -17,7 +17,6 @@ function correlation(a,b) {
   const x=summary(a),y=summary(b);
   return a.reduce((sum,value,i)=>sum+(value-x.mean)*(b[i]-y.mean),0)/a.length/x.sd/y.sd;
 }
-const factorCodes=['3-1','3-2','3-3','3-4','1-3','6-1','1-4','1-2'];
 
 test('25,000 draws per class: slow traits, skill variability, fast tails and symmetric tenure damping',t=>{
   const stats={};
@@ -37,10 +36,10 @@ test('25,000 draws per class: slow traits, skill variability, fast tails and sym
   for(let i=0;i<25000;i++) {
     const raw=naturalDelta(50,'2-1',rng);
     rookie.push(commitRecord({'2-1':50},{'2-1':raw},{isPlayer:true,year:1})['2-1']-50);
-    veteran.push(commitRecord({'2-1':50},{'2-1':raw},{isPlayer:true,year:30})['2-1']-50);
+    veteran.push(commitRecord({'2-1':50},{'2-1':raw},{isPlayer:true,year:20})['2-1']-50);
   }
   const ratio=summary(veteran).sd/summary(rookie).sd;
-  assert.ok(Math.abs(ratio-dailyStability(30))<1e-12);
+  assert.ok(Math.abs(ratio-dailyStability(20))<1e-12);
   const left=createRandom(98),right=createRandom(712),rawA=[],rawB=[],coupledA=[],coupledB=[];
   const holder={id:'correlation',kind:'person',isPlayer:false,schoolExposure:0};
   for(let i=0;i<25000;i++) {
@@ -54,73 +53,11 @@ test('25,000 draws per class: slow traits, skill variability, fast tails and sym
   t.diagnostic(JSON.stringify({drawsPerClass:25000,stats,stabilityRatio:ratio,rawCorrelation,coupledCorrelation}));
 });
 
-test('24 teacher factor trajectories over 30 nominal years: gradual growth, annual declines and retained diversity',t=>{
-  const started=performance.now(),first=[],last=[],annualChanges=[],cohorts=Array.from({length:30},()=>[]);
-  let declines=0,increases=0,allAnnualDeclines=0,saturation=0,total=0,example,topChanges=0;
-  for(let i=0;i<24;i++) {
-    const candidate=createCandidate({seed:i+1,playerId:`teacher-${i}`,schoolId:'school'}).candidate;
-    let record=Object.fromEntries(factorCodes.map(code=>[code,i===0?0:i===1?100:candidate.person[code]]));
-    const panel=()=>derivePanel({...candidate,person:{...candidate.person,...record}});
-    let prior=ABILITY_NAMES.map(name=>panel()[name]);first.push(...prior);
-    const firstTop=prior.indexOf(Math.max(...prior));
-    const root=createRandom(0x12340000+i);
-    for(let year=1;year<=30;year++) {
-      const holder={id:`factor-pressure-${i}`,kind:'player-person',record,isPlayer:true,year};
-      for(let day=0;day<365;day++) {
-        holder.record=record;record=commitRecord(record,proposeRecord(holder,root.nextUint32()),holder);
-        for(const value of Object.values(record)) assert.ok(Number.isFinite(value)&&value>=0&&value<=100);
-      }
-      const current=ABILITY_NAMES.map(name=>panel()[name]);
-      let falling=0;
-      current.forEach((value,j)=>{
-        const change=value-prior[j];annualChanges.push(change);
-        if(change<0) {declines++;falling++;example??={trajectory:i,year,ability:ABILITY_NAMES[j],change};}else if(change>0) increases++;
-        saturation+=Number(value<1||value>99);total++;
-      });
-      if(falling===6) allAnnualDeclines++;
-      cohorts[year-1].push(...current);prior=current;
-    }
-    last.push(...prior);topChanges+=Number(firstTop!==prior.indexOf(Math.max(...prior)));
-    if(i===0) assert.ok(Math.max(...prior)<60); // low factors do not automatically catch high factors
-    if(i===1) assert.ok(Math.min(...prior)>70); // high ability is not normalized back to 50
-  }
-  const firstStats=summary(first),lastStats=summary(last);
-  assert.ok(lastStats.mean>firstStats.mean+3&&lastStats.mean<80);
-  const startEndCorrelation=correlation(first,last);
-  assert.ok(startEndCorrelation>.7&&topChanges>0);
-  assert.ok(lastStats.sd>15);assert.ok(declines>500&&increases>declines);
-  assert.ok(saturation/total<.1);
-  assert.ok(last.some((value,i)=>value<first[i]));
-  assert.ok(cohorts[0].some(value=>value>90)&&cohorts[29].some(value=>value<10));
-  t.diagnostic(JSON.stringify({trajectories:24,days:24*30*365,factorUpdates:24*30*365*8,first:firstStats,last:lastStats,annualChange:summary(annualChanges),startEndCorrelation,topChanges,declines,increases,allAnnualDeclines,saturationFraction:saturation/total,example,yearMeans:cohorts.map(row=>summary(row).mean),rates:[1,2,5,10,20,30].map(year=>[year,annualGrowthRate(year)]),elapsedMs:performance.now()-started}));
-});
-
-test('128 extreme/ordinary NPC processes over 30 years do not collapse to 50 or accumulate boundary atoms',t=>{
-  const stats={},started=performance.now();
-  for(const code of ['1-1','3-1','2-1','11-1']) {
-    const values=[],changes=[];let stagnant=0,boundary=0;
-    for(let i=0;i<128;i++) {
-      const rng=createRandom(7000+i),initial=i%2?5:95;let value=initial;
-      for(let day=0;day<30*365;day++) {
-        const delta=naturalDelta(value,code,rng);value+=delta;
-        assert.ok(Number.isFinite(value)&&value>=0&&value<=100);
-        stagnant+=Number(delta===0);boundary+=Number(value===0||value===100);
-      }
-      values.push(value);changes.push(value-initial);
-    }
-    stats[code]={...summary(values),change:summary(changes),unchangedDays:stagnant,boundaryDays:boundary};
-    assert.ok(stats[code].sd>20);assert.ok(boundary<10);
-    if(code==='1-1') {assert.ok(values.filter(v=>v<10).length>50);assert.ok(values.filter(v=>v>90).length>50);}
-    else assert.ok(values.some(v=>v<10)&&values.some(v=>v>90));
-  }
-  t.diagnostic(JSON.stringify({trajectoriesPerCode:128,daysPerTrajectory:10950,stats,elapsedMs:performance.now()-started}));
-});
-
 test('four full worlds evolve 90 consecutive days, including experienced/extreme baselines and reload replay',t=>{
   const rows=[];
   for(let i=0;i<4;i++) {
     const player=confirmCandidate(createCandidate({seed:i+21,playerId:'teacher',schoolId:'school'}));
-    const world=structuredClone(createWorld({seed:i,player}));world.player.year=[1,2,10,30][i];
+    const world=structuredClone(createWorld({seed:i,player}));world.player.year=[1,2,10,20][i];
     if(i===2) for(const code of ['2-1','2-2','2-3']) world.player.current.person[code]=100;
     if(i===3) for(const code of ['2-1','2-2','2-3']) world.player.current.person[code]=0;
     const year=world.player.year,schoolYearId=`pressure-${year}`,openingId=`opening-${year}`;

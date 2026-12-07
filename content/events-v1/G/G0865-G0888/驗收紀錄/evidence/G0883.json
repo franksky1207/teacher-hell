@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0883",
+  "seedId": "S1350",
+  "codes": [
+    "1-3",
+    "3-2",
+    "4-4",
+    "7-3"
+  ],
+  "batch": "G0865-G0888",
+  "sourcePath": "content/events-v1/G/G0865-G0888/G0883.md",
+  "planningSourcePath": "content/events-v1/G/G0865-G0888/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "81b1296372555bea73b5b0ba4efcfc9ea0ea33e4de28f0f457e9736283ba5239",
+      "checkedAt": "2026-11-27T15:03:31.129Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "詢問工作人員是否有合法空位可換。",
+            "action": "玩家已提出有限換位需求，未取得座位或驅離他人。",
+            "tradeoff": "可能更遠或沒有位"
+          },
+          {
+            "id": 2,
+            "text": "依場規留原位，非必要閒聊不再接。",
+            "action": "玩家已停止本人非必要鄰座互動，依原場規留場，不承諾安靜結果。",
+            "tradeoff": "還可能受聲音影響"
+          },
+          {
+            "id": 3,
+            "text": "本次提早離場，不再跟對方談交情。",
+            "action": "玩家已結束本人當次自願觀演並安全離場，不索無據賠償。",
+            "tradeoff": "票錢與後面曲目放掉"
+          },
+          {
+            "id": 4,
+            "text": "向原客服詢問可行補救條件，不先說一定能退。",
+            "action": "玩家已查詢原消費事實下的服務補救條件，未取得補償。",
+            "tradeoff": "要花時間"
+          },
+          {
+            "id": 5,
+            "text": "對方若願意，簡短說明自己想安靜聽這一首，不邀整晚聊天。",
+            "action": "玩家已提出限不影響演出及自願的有限安靜聆聽偏好，不取得對方配合保證。",
+            "tradeoff": "他可能覺得掃興"
+          },
+          {
+            "id": 6,
+            "text": "演後依正常管道反映實際干擾，不在現場加對峙。",
+            "action": "玩家已選定原正式服務反映途徑並整理本人有限非敏感事實，不宣稱已受理。",
+            "tradeoff": "整晚心情仍受影響"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我連這份票錢都不想再拿，提出自願把原價退給他；票照原約是他的，不換道歉、不叫他走。",
+          "action": "玩家已提出限本人可支配金錢的自願退還原讓票價款邀請，不撤對方原有效入場權，未取得收受、完成付款或要求道歉離場。",
+          "tradeoff": "自己多損失一張票的錢，對方還可能覺得被羞辱"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3361943995
+        },
+        "selectedIds": [
+          1,
+          5,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 1,
+          "C": 3,
+          "D": "emotional"
+        },
+        "optionsDigest": "c1b7a02c0ab71b61e54769cd83de91a83a0810ebca017f802156ca8c466c5e4e"
+      },
+      "consequenceDirections": {
+        "A": "可表達偏好，不用語氣換安全權利。",
+        "B": "可保剩餘聆聽，不把請求當已換成。",
+        "C": "可結束耗損，不要求對方另賠整晚。",
+        "D": "玩家以真實金錢取捨切開私人欠情期待，與一般停止聊天或換位不同；邀請可拒，不以給錢要求對方放棄場內正當權利。"
+      },
+      "semanticReviewed": true,
+      "selectionRevisionHistory": [
+        {
+          "reason": "原情緒說不交朋友後不回話，實質仍與普通2停止非必要互動過近，安可只是附帶動作；改為自願退還讓票價款的不同私人取捨。 依原工具真實重抽洗牌一次，保存完整舊證據，不挑組合。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "詢問工作人員是否有合法空位可換。",
+                "action": "玩家已提出有限換位需求，未取得座位或驅離他人。",
+                "tradeoff": "可能更遠或沒有位"
+              },
+              {
+                "id": 2,
+                "text": "依場規留原位，非必要閒聊不再接。",
+                "action": "玩家已停止本人非必要鄰座互動，依原場規留場，不承諾安靜結果。",
+                "tradeoff": "還可能受聲音影響"
+              },
+              {
+                "id": 3,
+                "text": "本次提早離場，不再跟對方談交情。",
+                "action": "玩家已結束本人當次自願觀演並安全離場，不索無據賠償。",
+                "tradeoff": "票錢與後面曲目放掉"
+              },
+              {
+                "id": 4,
+                "text": "向原客服詢問可行補救條件，不先說一定能退。",
+                "action": "玩家已查詢原消費事實下的服務補救條件，未取得補償。",
+                "tradeoff": "要花時間"
+              },
+              {
+                "id": 5,
+                "text": "對方若願意，簡短說明自己想安靜聽這一首，不邀整晚聊天。",
+                "action": "玩家已提出限不影響演出及自願的有限安靜聆聽偏好，不取得對方配合保證。",
+                "tradeoff": "他可能覺得掃興"
+              },
+              {
+                "id": 6,
+                "text": "演後依正常管道反映實際干擾，不在現場加對峙。",
+                "action": "玩家已選定原正式服務反映途徑並整理本人有限非敏感事實，不宣稱已受理。",
+                "tradeoff": "整晚心情仍受影響"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我現在真不想再演熱心朋友，直說讓票不代表要一起玩；這首若還能安全聽，就只對台上喊安可，不再回他。",
+              "action": "玩家已明確撤回本人非必要交友互動並依場規參與演出，不限制他人合法歌唱或取得安靜保證。",
+              "tradeoff": "對方可能覺得翻臉，自己也失去被感謝的好人樣子"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 3567537647
+            },
+            "selectedIds": [
+              2,
+              4,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": "emotional",
+              "B": 4,
+              "C": 5,
+              "D": 2
+            },
+            "optionsDigest": "e5cf984498d863488326ec91a0ac59386d9e094ea94c85a207b43afbe4199711"
+          },
+          "previousConsequenceDirections": {
+            "A": "玩家撤回非必要私人交友意願、保留正常觀演，必要拒觸和場規仍共同維持，不用聲浪報復。",
+            "B": "可查權益，不把詢問當退款或補場。",
+            "C": "可表達偏好，不用語氣換安全權利。",
+            "D": "可守本人空間，必要界線與求助仍共同維持。"
+          }
+        }
+      ],
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3ec08ddac8e901405ca9689f1dbd1e0523ec4c160c94dcfb8ea1ac304467f706",
+      "checkedAt": "2026-12-01T15:42:28.790Z",
+      "resultCausality": {
+        "R1": "本人表達有限安靜聆聽偏好，對方減少貼耳搭話但仍自由合法欣賞演出；原場規與座位權利不變。",
+        "R2": "已向場館正式詢問換位，當次無合法可換位置；原票位與必要現場保護維持，未驅離他人。",
+        "R3": "本人安全提早離場，後半場未觀看；未索取無據退費、撤回對方票權或新增事件。",
+        "R4": "本人提出自願退還票價但對方拒收，未付款或更動票權；雙方仍依場規各自觀演。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-3": "教師願先理解對方熱情非惡意，再清楚說明自己的聆聽需求",
+        "R1:teacher:3-2": "教師辨認不需要因讓票而勉強整晚陪聊，做出較合適的邊界判斷",
+        "R2:teacher:3-2": "教師實際確認看似空位不等於可換位，改善對場館座位規則的判斷",
+        "R2:teacher:4-4": "教師在換位未成後仍放下想被旁人視為夠義氣的肯定需求，不因怕被說掃興而繼續討好，認同依賴降低；不以沒有取得特別待遇當認同本身。",
+        "R3:teacher:3-2": "教師在確認合法出場方式後，選擇不再勉強忍受不適，作出自主判斷",
+        "R4:teacher:3-2": "教師原想用退款說明不以讓票索人情，卻在當次錯估對方對金錢提議的理解、造成反向誤解，判斷失準；不是將一般判斷信心或後悔直接當能力。",
+        "R4:teacher:4-4": "教師在對方誤解後更急著證明自己不是壞心，怕原好意被看成羞辱，當次更依賴對方認可；不是因未完成退款憑空加資源損失。",
+        "R3:teacher:4-4": "教師安全離場後明確認為今晚與誰感謝自己無關，不再靠留在場內維持好心樂迷形象，認同依賴降低；票款已在開場支付，未看完不構成本R新增資源支出。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "0ddce859ffd10a65191e3e874d4d09089426538b4adfd4f2cfd413423fa89a9b",
+      "checkedAt": "2026-12-04T16:19:54.997Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "9ae0bdeb93f1e5511ebf08d11c549e8f00868c14dc79e8de5f31a9cef45b2127",
+        "beforeSha256": "281fe0e4c6857b458f581454bd1196db377a59484a3da0013e01ab53132edded",
+        "beforeEvidenceSha256": "87aba21e08831fde04efdf498f580a1c1fead4ee87ed00c264e4f7fd29a5d972",
+        "afterSha256": "0ddce859ffd10a65191e3e874d4d09089426538b4adfd4f2cfd413423fa89a9b",
+        "evidenceStateSha256": "d16ea63ff0c43457d0429a5b262514d63b3347ad029f4895e3fc7dbde2ab58fa"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "0ddce859ffd10a65191e3e874d4d09089426538b4adfd4f2cfd413423fa89a9b",
+    "seedAssignmentVersion": 1
+  }
+}

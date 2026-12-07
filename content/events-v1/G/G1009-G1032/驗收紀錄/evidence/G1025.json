@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1025",
+  "seedId": "S1583",
+  "codes": [
+    "2-3",
+    "4-3",
+    "5-1",
+    "12-4"
+  ],
+  "batch": "G1009-G1032",
+  "sourcePath": "content/events-v1/G/G1009-G1032/G1025.md",
+  "planningSourcePath": "content/events-v1/G/G1009-G1032/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "998536ec564c2b980cf81d51d89f86984b0e62d2064b13238254c8dd04bacc1d",
+      "checkedAt": "2026-11-27T16:30:48.645Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "我願額外幫他整理可協調的空間時段。",
+            "action": "自願整理本人合法可查的時段資訊供課務評估，未核定換課。",
+            "tradeoff": "占自己空堂，未必有用。"
+          },
+          {
+            "id": 2,
+            "text": "邀他向課務共同提出後續調度須提前通知的建議。",
+            "action": "提出成人聯合制度建議邀請，未替對方聯名。",
+            "tradeoff": "多正式溝通，可能傷行政關係。"
+          },
+          {
+            "id": 3,
+            "text": "不加接補課安排，讓權責者與他直接協調。",
+            "action": "婉拒額外補課媒合，維持必要班級資訊與聯絡。",
+            "tradeoff": "保住時間，可能顯得冷。"
+          },
+          {
+            "id": 4,
+            "text": "邀他一起想一份不需追加學生課外時間的複習方法。",
+            "action": "提出成人自願教學討論，不代其更改課程。",
+            "tradeoff": "耗備課，未必適用。"
+          },
+          {
+            "id": 5,
+            "text": "我調整本人可調的非必要班務，留較完整的自主閱讀段。",
+            "action": "縮減本人非必要班務活動，保留合法自主閱讀，不代同事上課。",
+            "tradeoff": "少一次班務活動。"
+          },
+          {
+            "id": 6,
+            "text": "詢問既有課程支援是否有可用材料。",
+            "action": "查詢合法支援資料，不保證找到或代其採用。",
+            "tradeoff": "需時間，可能不適合。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "被先怪一輪我很不爽，另約他私下把那句責怪說開。",
+          "action": "提出成人關係對話邀請，表達被誤責感受，不要求免受真實批評。",
+          "tradeoff": "可能起爭執，耗休息。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2167815255
+        },
+        "selectedIds": [
+          5,
+          6,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 6,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "27cae0d0e1e76ded504835929330e067ca915d572232399e48b5382f31c4840a"
+      },
+      "consequenceDirections": {
+        "A": "學生可能需要引導，同事可能覺得不能取代進度；不得假報為其授課。",
+        "B": "同事可不用，教師不將查資料當已補完課程。",
+        "C": "同事可能感謝或認為還不夠，承辦仍可不同意安排。",
+        "D": "同事可拒談或仍不認為自己語氣有錯，教師須承擔心結未解。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第九輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "2e3274be15897ac8a7ee54c70a4d571c5daa703e8ae482084acb1665e05636d5",
+      "checkedAt": "2026-12-02T05:38:46.428Z",
+      "resultCausality": {
+        "R1": "縮減本人非必要班務以保留合法自主閱讀，未代同事授課；同事停止對導師問責，但本科進度壓力未消除。",
+        "R2": "查詢並提供既有合法課程支援資料，未保證適用或代其採用；同事未採用該材料，仍須自行補足授課進度。",
+        "R3": "自願整理可協調時段資訊供課務評估，未核定換課；同事感謝協助但調課仍未確定，導師空堂工作延後。",
+        "R4": "完成成人私下對話並釐清誤責感受，未要求對方免於真實課務壓力；雙方表面誤會消除，日常互動轉趨客套。"
+      },
+      "state58Combination": {
+        "R1": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R2": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "R3": [
+          -2,
+          1,
+          -1,
+          0
+        ],
+        "R4": [
+          -1,
+          -2,
+          0,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher_a:4-3": "正課被佔且自主閱讀無法完全取代進度，對授課節奏掌握度受挫。",
+        "R1:teacher_a:5-1": "看到導師拿出誠意調班務協助而非敷衍，信任微幅回穩。",
+        "R1:teacher_a:12-4": "核實公文與調整後停止繼續追究導師責任。",
+        "R1:teacher:4-3": "自主縮減非必要班務，維持不代課的處理分際。",
+        "R2:teacher_a:2-3": "補充材料不適用仍得自己補錄，連日疲勞加劇。",
+        "R2:teacher_a:12-4": "確認導師確實有幫忙查詢資源，不再繼續問責。",
+        "R2:teacher:2-3": "額外花空堂翻找與整理教學支援資料，增加疲憊。",
+        "R3:teacher_a:2-3": "有人分擔時段整理，緊繃疲憊稍微緩口氣。",
+        "R3:teacher_a:5-1": "感受到導師願意撥空幫忙查表，重新確認彼此信任。",
+        "R3:teacher:2-3": "犧牲原本批改聯絡簿的空堂整理時段，疲勞上升。",
+        "R4:teacher_a:5-1": "雖理虧道歉但仍覺委屈，兩人原本無隔閡的信任出現裂痕。",
+        "R4:teacher_a:12-4": "被點出誤責後收起對導師的問責態度。",
+        "R4:teacher:4-3": "主動約談表達自身底線，拒絕替行政調度背黑鍋。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Independent Review Agent / b43_independent_review"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "3af056ca366f7b505bddce6117f7c20ed4a0f0a18856876892b118264ffdcf19",
+      "checkedAt": "2026-12-04T16:19:59.620Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f07666dd20c3cf5b84317807d815f6189d877628ecb6d102332aadba14556af0",
+        "beforeSha256": "90b700f1db6a194604205f3e123140b07b7f664727c790566e0369edc5ed1edb",
+        "beforeEvidenceSha256": "6586c6e3883792509989bbbdba842c1f62151a9601eea523ff8795a9ba2f2889",
+        "afterSha256": "3af056ca366f7b505bddce6117f7c20ed4a0f0a18856876892b118264ffdcf19",
+        "evidenceStateSha256": "73c7918fb9dfca147d4afaa599f63699dd511353186428fccc383902a2887fd7"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "3af056ca366f7b505bddce6117f7c20ed4a0f0a18856876892b118264ffdcf19",
+    "seedAssignmentVersion": 1
+  }
+}

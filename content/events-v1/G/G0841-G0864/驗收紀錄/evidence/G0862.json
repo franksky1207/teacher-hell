@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0862",
+  "seedId": "S1315",
+  "codes": [
+    "1-4",
+    "2-4",
+    "5-1",
+    "12-1"
+  ],
+  "batch": "G0841-G0864",
+  "sourcePath": "content/events-v1/G/G0841-G0864/G0862.md",
+  "planningSourcePath": "content/events-v1/G/G0841-G0864/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01",
+    "G07",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "77014f408d769a7ec2bdbb26eaeb545183fffd72934ddbe9186973dd180d3b04",
+      "checkedAt": "2026-11-27T14:55:21.602Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "維持原必要紙本，這次不加聊書活動。",
+            "action": "導師已維持原正式閱讀交件，停止本人非必要新增活動需求。",
+            "tradeoff": "館員會失望"
+          },
+          {
+            "id": 2,
+            "text": "向原權責提出口頭與精簡紀錄並行的方案。",
+            "action": "導師已提出有限閱讀方式調整申請，未獲准或取消原繳交。",
+            "tradeoff": "仍要留紙本，也可能不准"
+          },
+          {
+            "id": 3,
+            "text": "原可調短段只讀，不另收額外心得。",
+            "action": "導師已在本人可調範圍安排有限自由閱讀，不取消正式交件。",
+            "tradeoff": "看不到口頭熱鬧"
+          },
+          {
+            "id": 4,
+            "text": "請館員自願推薦一小份書目，原班務不改。",
+            "action": "導師已提出限原職權的自願書目推薦邀請，未取得書單或新增借閱義務。",
+            "tradeoff": "只是書單"
+          },
+          {
+            "id": 5,
+            "text": "詢問原教務是否可用已合法完成的原閱讀記錄，免再抄另一份。",
+            "action": "導師已提出既有材料替代重複記錄的有限可行性詢問，未核准或完成認定。",
+            "tradeoff": "可能不被接受"
+          },
+          {
+            "id": 6,
+            "text": "讓願意者先在原允許的借閱空檔私下口頭推薦，不改全班週程序。",
+            "action": "導師已提出原合法借閱時段的有限自願推薦方式，未取得參與或更動課表。",
+            "tradeoff": "參與人少"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也捨不得新書只進一張表，自己先借一本合法可借的新書，在原可調短段只講一句我真想讀的地方，讓他們也能不講。",
+          "action": "導師已提出本人正常借閱需求及原課內有限自願推薦安排，未取得書籍或學生參與。",
+          "tradeoff": "少了我原備課一小段，還可能沒人想接"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3510659326
+        },
+        "selectedIds": [
+          1,
+          6,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 6,
+          "B": 2,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "6bffe6378abdd86acdd480fc19c4339b4ae22d4271b3cae610ee2deb319208d0"
+      },
+      "consequenceDirections": {
+        "A": "可試交流，不強迫學生公開口味或索買書。",
+        "B": "可有正式彈性，不先宣布廢單。",
+        "C": "可保現有安排，不把閱讀理想當不務正業。",
+        "D": "教師本人實際參與閱讀推薦而非請學生完成新任務，借閱仍按原規，未借到不假稱有書。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "1be299d336b86198d2ae744ebc801500fdc5e4d968f5aed09aed04437306979d",
+      "checkedAt": "2026-12-02T00:07:12.454Z",
+      "resultCausality": {
+        "R1": "已提出限借閱空檔的自願推薦方式，未免紙本或要求學生公開私人心得。 館員擔心參與太少、教師維持自願後改談有限交流空間的反應，保留未實際參與與原紙本。",
+        "R2": "已提出閱讀雙軌調整申請，未核准或停止原紙本繳交。",
+        "R3": "正式閱讀單繳交維持，未新增非必要聊書活動。",
+        "R4": "提出本人正常借閱需求及自願口頭推薦安排，尚未取得書或學生參與。 教師說出自己的閱讀好奇、館員接住分享意圖但提醒仍待借閱的互動，保留未取得書與未參與。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "教師保留原正式閱讀責任，守原則提高。",
+        "R1:staff_a:2-4": "館員看到有合法交流可能，愉悅增加。",
+        "R1:staff_a:5-1": "教師尊重館員推廣意圖，館員對教師信任提高。",
+        "R1:staff_a:12-1": "館員暫不再要求立即廢除全部紙本，改變要求下降。",
+        "R2:teacher:1-4": "教師先保持原必交規定，守原則提高。",
+        "R2:staff_a:5-1": "館員相信教師會如實反映，信任增加。",
+        "R3:teacher:1-4": "教師按原權責維持必要繳交，守原則提高。",
+        "R3:staff_a:2-4": "館員期待落空，愉悅下降。",
+        "R3:staff_a:12-1": "館員在本次未採活動後，進一步要求日後正式回應減少制式表格的提議，對教師制度變更要求加強；不以原本仍有推廣理念自動計增加。",
+        "R4:teacher:2-4": "教師對分享自身閱讀興趣感到愉快，愉悅增加。",
+        "R4:staff_a:2-4": "館員看到有自然分享可能，愉悅增加。",
+        "R4:staff_a:5-1": "館員感到教師認真聽自己的想法，信任提高。",
+        "R4:staff_a:12-1": "館員接受不立即廢除原紙本規定，改變要求下降。",
+        "R2:staff_a:12-1": "館員不再要求教師當場宣布月底免紙本，願等待原權責評估，對教師立即變更的要求降低；仍希望日後改善不等於本次要求增加。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字第四段續作：實讀目標R修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "36d38417f132d3d4262beae2662579c3fc63cba9948c49d5f8e2c34a8fa864ec",
+      "checkedAt": "2026-12-04T16:19:54.146Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "826f5b2e5709c774563c7f71c001528b6aed7acd53d716bad2391827feb48490",
+        "beforeSha256": "fcd8d32049073ee3fabb9344616198e4d571854025eaf0c480f5f0d24c1a6ddd",
+        "beforeEvidenceSha256": "af222ab6ec2bb7572ba3b6e38529f6eb50f797d79c97e6953b8fa1ab7c75e5c8",
+        "afterSha256": "36d38417f132d3d4262beae2662579c3fc63cba9948c49d5f8e2c34a8fa864ec",
+        "evidenceStateSha256": "af8deb44e7dee3f49dd2b8f10c614e98926ee88928fa5bad811577c6de8d945a"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "36d38417f132d3d4262beae2662579c3fc63cba9948c49d5f8e2c34a8fa864ec",
+    "seedAssignmentVersion": 1
+  }
+}

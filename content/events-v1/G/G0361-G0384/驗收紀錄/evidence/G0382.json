@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0382",
+  "seedId": "S0544",
+  "codes": [
+    "5-4",
+    "7-2",
+    "8-3",
+    "10-3"
+  ],
+  "batch": "G0361-G0384",
+  "sourcePath": "content/events-v1/G/G0361-G0384/G0382.md",
+  "planningSourcePath": "content/events-v1/G/G0361-G0384/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G05",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "fa9c63e3dedb94badf2dbae016a02b834ef94521cf96f05eef2d7b22c0bb2e71",
+      "checkedAt": "2026-11-27T06:02:48.998Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "把本次安排與費用範圍寫清楚，讓她可直接核對",
+            "action": "導師已把本次安排與費用範圍寫清楚，讓她可直接核對",
+            "tradeoff": "要整理準確資訊，不能延伸保證外部課程"
+          },
+          {
+            "id": 2,
+            "text": "讓家庭自己決定支出範圍，不把多買說成才有心",
+            "action": "導師已讓家庭自己決定支出範圍，不把多買說成才有心",
+            "tradeoff": "可能無法參加所有課外選項"
+          },
+          {
+            "id": 3,
+            "text": "提供不需額外購買的現有練習方式",
+            "action": "導師已提供不需額外購買的現有練習方式",
+            "tradeoff": "資源有限，也未必有外部課程同樣便利"
+          },
+          {
+            "id": 4,
+            "text": "若本人與安排都容許，先試一小段校內示範，再判斷需要",
+            "action": "導師已若本人與安排都容許，先試一小段校內示範，再判斷需要",
+            "tradeoff": "要遵守參與與場地規則，不等於答應後續付費"
+          },
+          {
+            "id": 5,
+            "text": "請家長把原收到說法交你核對，只更正必要範圍",
+            "action": "導師已請家長把原收到說法交你核對，只更正必要範圍",
+            "tradeoff": "可能找不到所有轉述者，也不公開家計"
+          },
+          {
+            "id": 6,
+            "text": "先聽孩子最想學的是什麼，再比較家中可行選擇",
+            "action": "導師已先聽孩子最想學的是什麼，再比較家中可行選擇",
+            "tradeoff": "要另留時間，不由成人替他表達全部"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你很不服被當推銷，請主管就本次費用與授課安排直接回覆，不再只有你來回解釋",
+          "action": "導師已向主管提出依事實直接說明本次校內活動費用與安排的請求，不外洩家庭私事、不要求處分家長或替外部商品背書",
+          "tradeoff": "多一道正常聯繫，也可能被認為太認真"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1244416232
+        },
+        "selectedIds": [
+          5,
+          6,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 5,
+          "B": 6,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "4b92bc199a21a9542c7e5d02cf41ca99f7d095ba477357c69f1d93265429120f"
+      },
+      "consequenceDirections": {
+        "A": "錯訊有機會停下，教師不能藉此要求其他家長公開認錯。",
+        "B": "預算與興趣能同時存在，卻不保證每個想學的都辦得到。",
+        "C": "家庭不用靠傳話猜，但家長仍可能對先前誤會有點尷尬。",
+        "D": "家長有另一個可核實來源，你卻不能拿主管回覆逼她承認自己多麼委屈，必要親師回應仍要做。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "4777f2db388fe8c11409576f02d52a12772e45c46cc8a007b63ca64a9bea8991",
+      "checkedAt": "2026-11-30T08:50:56.024Z",
+      "resultCausality": {
+        "R1": "已核對轉述缺乏正式收費依據，家長轉用原公告查證，校內活動不另收費。",
+        "R2": "已聽取母子本人需求，導師刪除未查證的家庭學習態度轉述；家長暫不增加外部付費承諾，校內示範仍依原通知。",
+        "R3": "本次校內活動費用已書面釐清，外部付費安排不由導師保證或強制。",
+        "R4": "主管已依原公告釐清本次費用，未核准新政策或外部課程；家長提出改善通知的要求。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:8-3": "家長發現原訊息只有轉述而非正式公告，對無據傳聞的採信下降",
+        "R1:guardian_a:5-4": "教師如實交代範圍且不追究家計，家長不滿稍緩",
+        "R1:teacher:8-3": "導師核實原轉述沒有正式來源後，不再根據家長催問猜測校內真的增加收費，輕信下降",
+        "R2:guardian_a:10-3": "家長從立刻取消或續買轉為先看本人需求，協商彈性增加",
+        "R2:teacher:8-3": "導師先前未核實便採信另一位家長對這個家庭學習態度的轉述，這次直接向母子核對並刪除錯誤紀錄，對未查證消息的採信傾向微降",
+        "R3:guardian_a:8-3": "家長依書面資料修正錯誤轉述，不再輕信新增付費的說法",
+        "R3:guardian_a:5-4": "教師耐心說清沒有新增費用，家長對被推銷的不滿減少",
+        "R3:teacher:8-3": "導師核對原通知與轉述差異後，對未查消息的採信傾向下降",
+        "R4:guardian_a:10-3": "家長願改以正式程序提出通知改善訴求，協商彈性提高",
+        "R4:guardian_a:5-4": "校方未以私人繳費為題責備家長，其對導師的不滿小降",
+        "R4:teacher:8-3": "導師核實原校內費用而未把外部傳聞當正式指令，資訊採信下降",
+        "R2:guardian_a:8-3": "家長對照原轉傳與校內正式通知，發現屬不同課程而停止直接採信未查證付費傳聞"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B16一次完整獨立語意驗收及15R定向複核（2026-11-30）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "cea8a70dcb0613cb0ff33cf9d5b59b1e08864c08e475a117a54d92c9067923b7",
+      "checkedAt": "2026-12-04T16:19:37.105Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "66a646e22b1be87b15c86f7f5cda18a115d3294e00d8488c243a191f12dc80eb",
+        "beforeSha256": "f9ef6ab232857d150c7874166a38d67a76bcd6444dae84145cd11435250ad81b",
+        "beforeEvidenceSha256": "de8ad271a6f90e9e3b38a873f6b9ebac5b19f830ddb6085a14cd50fb1b7f3074",
+        "afterSha256": "cea8a70dcb0613cb0ff33cf9d5b59b1e08864c08e475a117a54d92c9067923b7",
+        "evidenceStateSha256": "e35f6edab8945396c14937100b2cafd3ff8cbf48eb30b00a7f4625c899cd248d"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "cea8a70dcb0613cb0ff33cf9d5b59b1e08864c08e475a117a54d92c9067923b7",
+    "seedAssignmentVersion": 1
+  }
+}

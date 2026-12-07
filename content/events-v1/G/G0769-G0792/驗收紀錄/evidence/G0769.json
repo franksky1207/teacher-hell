@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0769",
+  "seedId": "S1193",
+  "codes": [
+    "2-4",
+    "8-1",
+    "9-1",
+    "12-4"
+  ],
+  "batch": "G0769-G0792",
+  "sourcePath": "content/events-v1/G/G0769-G0792/G0769.md",
+  "planningSourcePath": "content/events-v1/G/G0769-G0792/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G01"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d5cc82d42085fbe97887f1b6691dc92f3e30670cde8fc13906cfcddb0e767168",
+      "checkedAt": "2026-11-28T13:50:23.635Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "把這張換成另兩張中他同意的一張，講真實錯法。",
+            "action": "導師已提出更換匿名例題的具體方案，未擅換或取得新授權。",
+            "tradeoff": "要重接講評"
+          },
+          {
+            "id": 2,
+            "text": "保留猜出的答案，只由我示範如何檢查它。",
+            "action": "導師已以本人教學示範檢驗該答案，明示並非重建作者推理。",
+            "tradeoff": "看不到原本解題歷程"
+          },
+          {
+            "id": 3,
+            "text": "讓全班各自寫一個可能得到這答案的算法，不猜作者。",
+            "action": "導師已安排原課內有限算法練習，明示是新建路徑而非作者原意。",
+            "tradeoff": "可能離原進度很遠"
+          },
+          {
+            "id": 4,
+            "text": "這張不再投，回到原課本例題。",
+            "action": "導師已停止本人可決定的非必要投影，改用原可用例題教學。",
+            "tradeoff": "少了學生作品互動"
+          },
+          {
+            "id": 5,
+            "text": "他若願意，只請他說當時怎麼決定用猜的，不要補算法。",
+            "action": "導師已提出可拒絕的猜答經驗分享邀請，未取得答應或公開身份。",
+            "tradeoff": "可能只有一句沒想法"
+          },
+          {
+            "id": 6,
+            "text": "把猜出的數代回原題條件，請大家各自驗算看看它究竟合不合理、有沒有哪裡對上或衝突。",
+            "action": "導師已引導全班將該猜測結果代回原題條件進行雙向檢驗（不預設必然有錯），同時維持作者匿名權。",
+            "tradeoff": "萬一真的碰巧代對了還得順便解釋「對的結果不等於有對的算法」，多花一點說明工夫。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我偏想知道自己的直覺有多準，先把原備課講評收起來，當著大家說我本來也差點替它編理由。",
+          "action": "導師已停止原推測性講評並作本人有限非敏感備課揭露，不將猜答羞辱化。",
+          "tradeoff": "老師的專業形象會鬆一下，也少講一段"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3350813580
+        },
+        "selectedIds": [
+          5,
+          2,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 5,
+          "C": 4,
+          "D": 2
+        },
+        "optionsDigest": "96fb709fe07afed64fb10a4542cf18af64c223b6ef0c50a4a04c7ec387401770"
+      },
+      "consequenceDirections": {
+        "A": "教師公開自己差點編理由的判讀失誤，不公開作者或逼他配合笑。",
+        "B": "他若願意只請說當時怎麼決定用猜的，不逼作者替教案編理由。",
+        "C": "這張不再投、回到原課本例題，避免替作者編理由。",
+        "D": "保留猜出答案只由教師示範如何檢查，不冒認學生思路。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／B4定向修正與語意複核",
+      "selectionRevisionHistory": [
+        {
+          "revisedAt": "2026-11-28T13:50:23.629Z",
+          "reason": "B4定向修正：依B2/B3複核，修正ord6預設亂猜必然違反條件之問題，改為請各人把猜出的數代回原題條件驗算看看究竟合不合理、有沒有哪裡碰巧對上或衝突，依SOP重抽保存證據。",
+          "previousSelection": {
+            "ordinaryCandidates": [
+              {
+                "id": 1,
+                "text": "把這張換成另兩張中他同意的一張，講真實錯法。",
+                "action": "導師已提出更換匿名例題的具體方案，未擅換或取得新授權。",
+                "tradeoff": "要重接講評"
+              },
+              {
+                "id": 2,
+                "text": "保留猜出的答案，只由我示範如何檢查它。",
+                "action": "導師已以本人教學示範檢驗該答案，明示並非重建作者推理。",
+                "tradeoff": "看不到原本解題歷程"
+              },
+              {
+                "id": 3,
+                "text": "讓全班各自寫一個可能得到這答案的算法，不猜作者。",
+                "action": "導師已安排原課內有限算法練習，明示是新建路徑而非作者原意。",
+                "tradeoff": "可能離原進度很遠"
+              },
+              {
+                "id": 4,
+                "text": "這張不再投，回到原課本例題。",
+                "action": "導師已停止本人可決定的非必要投影，改用原可用例題教學。",
+                "tradeoff": "少了學生作品互動"
+              },
+              {
+                "id": 5,
+                "text": "他若願意，只請他說當時怎麼決定用猜的，不要補算法。",
+                "action": "導師已提出可拒絕的猜答經驗分享邀請，未取得答應或公開身份。",
+                "tradeoff": "可能只有一句沒想法"
+              },
+              {
+                "id": 6,
+                "text": "把猜出的數和原題條件並排，請各人圈出一處不合。",
+                "action": "導師已安排有限條件核對，不以局部找錯取代原教學。",
+                "tradeoff": "只看得到局部問題"
+              }
+            ],
+            "emotionalCandidate": {
+              "text": "我偏想知道自己的直覺有多準，先把原備課講評收起來，當著大家說我本來也差點替它編理由。",
+              "action": "導師已停止原推測性講評並作本人有限非敏感備課揭露，不將猜答羞辱化。",
+              "tradeoff": "老師的專業形象會鬆一下，也少講一段"
+            },
+            "rng": {
+              "algorithm": "mulberry32",
+              "version": 1,
+              "seed": 60749001
+            },
+            "selectedIds": [
+              2,
+              6,
+              5
+            ],
+            "finalChoiceMap": {
+              "A": 5,
+              "B": 6,
+              "C": 2,
+              "D": "emotional"
+            },
+            "optionsDigest": "2e191dac0af786d7ebad4778d2a7499c4b2fe540d1d4af0bdfccd8673d8256ca"
+          },
+          "previousConsequenceDirections": {
+            "A": "可聽真正決策，不逼作者替教案編理由。",
+            "B": "可以練回題意，仍需教師提供完整正確回饋。",
+            "C": "檢驗結果不同於猜出理由，不冒認學生思路。",
+            "D": "教師公開自己的判讀失誤，不公開作者或逼他配合笑。"
+          }
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "96adfcf2c46da82516c7da3a4028bc7c51f8e12b1d9982bfa72652dc5d8cd95e",
+      "checkedAt": "2026-12-02T00:01:52.337Z",
+      "resultCausality": {
+        "R1": "教師承認不能重建猜答者推理，已回到正確解法；學生匿名不變。",
+        "R2": "作者自願簡述猜答原因，教師承認選稿限制，原題正解及匿名權利維持。 教師等待、作者自願限定自己的說法並拒絕被補算法，維持匿名與既有猜答說明。",
+        "R3": "非必要作品投影停止，教師完成原例題教學；學生保有未來自願供稿可能。",
+        "R4": "教師完成猜答驗算及正解說明，未冒認作者推理或公開作者。 依條件驗算時先碰巧符合再遇不合的反應，讓部分猜中與真正證明的差異有事件過程。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G015",
+          "values": [
+            -2,
+            1,
+            1,
+            -2
+          ],
+          "key": "-2,1,1,-2"
+        },
+        "R2": {
+          "stateProfileId": "G028",
+          "values": [
+            -1,
+            0,
+            1,
+            -2
+          ],
+          "key": "-1,0,1,-2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師坦白失誤後看到同學理解差別，實際感到開心。",
+        "R1:student_a:2-4": "學生不必假裝有算法而笑著鬆口氣。",
+        "R1:student_a:8-1": "學生看見教師如實說明誤判且補上正解，更肯定其教學專業。",
+        "R1:student_a:12-4": "學生得知選稿原因後不再追問。",
+        "R2:teacher:2-4": "教師期待的趣味錯解解析沒能展開，當下愉悅稍減。",
+        "R2:student_a:2-4": "學生原期待的有趣展示因沒有算法而落空。",
+        "R2:student_a:8-1": "學生見教師沒有硬編答案路徑，對其專業尊重增加。",
+        "R2:student_a:12-4": "學生取得選稿說明後停止反覆追問。",
+        "R3:teacher:2-4": "教師放棄原本期待的作品互動，當下愉悅減少。",
+        "R3:student_a:2-4": "學生失去這次被展示作品的興奮感。",
+        "R3:student_a:9-1": "學生接受自願分享可以撤回且不保證投影的規範。",
+        "R3:student_a:12-4": "學生理解停止投影的理由，不再追問。",
+        "R4:teacher:2-4": "教師因部分巧合引出真實討論而感到愉悅。",
+        "R4:student_a:2-4": "學生看見自己猜中部分條件而笑出聲。",
+        "R4:student_a:8-1": "學生肯定教師能把猜測轉為合法驗算而不冒編推理。",
+        "R4:student_a:12-4": "學生不再糾結教師為何挑到這張。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字第四段續作：實讀目標R與修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c1234415942f3e44fb979af3943ab5ddaf5a4bce93d0b053bc4e648d96b81199",
+      "checkedAt": "2026-12-04T22:54:37.136Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "269956d29074abeb58c5c148bc3ee78a370b4b807b8d18d3f1d2da588bbfcc1a",
+        "beforeSha256": "e59d683fc984988c79be2ab3d3c2c9f2110164c92978abd3aa2a591f5e09bb3f",
+        "beforeEvidenceSha256": "841cedd3493fb619873b307266c66c851f1c364776170dddc40918675db04170",
+        "afterSha256": "c1234415942f3e44fb979af3943ab5ddaf5a4bce93d0b053bc4e648d96b81199",
+        "evidenceStateSha256": "e1450c1a2c08e691554bb546030cfa26a1afa7fe85e6baade4d20b249468fa91"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c1234415942f3e44fb979af3943ab5ddaf5a4bce93d0b053bc4e648d96b81199",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0242",
+  "seedId": "S0361",
+  "codes": [
+    "3-3",
+    "4-4",
+    "9-4",
+    "12-2"
+  ],
+  "batch": "G0241-G0264",
+  "sourcePath": "content/events-v1/G/G0241-G0264/G0242.md",
+  "planningSourcePath": "content/events-v1/G/G0241-G0264/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "3abc7df3353f0ddad7554af9cc6bef07504fd5571d217213d38c99298ffcd057",
+      "checkedAt": "2026-11-27T04:57:56.071Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "找安全且不擋路的位置，請自願同學持機拍一張",
+            "action": "導師已找安全且不擋路的位置，請自願同學持機拍一張",
+            "tradeoff": "要取得所有入鏡者同意，成品不會和原構圖一樣"
+          },
+          {
+            "id": 2,
+            "text": "今天不拍，清楚告訴他你不想把路過變成拍照安排",
+            "action": "導師已今天不拍，清楚告訴他你不想把路過變成拍照安排",
+            "tradeoff": "他可能失落，你也須接受氣氛冷下來"
+          },
+          {
+            "id": 3,
+            "text": "問他最想記住今天哪件事，先聽完再談要不要拍",
+            "action": "導師已問他最想記住今天哪件事，先聽完再談要不要拍",
+            "tradeoff": "多花短暫空檔，不能保證最後有照片"
+          },
+          {
+            "id": 4,
+            "text": "若雙方願意，改約獲准的空檔與場地拍攝",
+            "action": "導師已若雙方願意，改約獲准的空檔與場地拍攝",
+            "tradeoff": "要再約一次，不能無限期只說改天"
+          },
+          {
+            "id": 5,
+            "text": "讓他選擇保留不含他人的場景照，不再要求你入鏡",
+            "action": "導師已讓他選擇保留不含他人的場景照，不再要求你入鏡",
+            "tradeoff": "少了合照的意味，也要符合場地拍攝規定"
+          },
+          {
+            "id": 6,
+            "text": "只合意拍一張後結束，不逐次重擺與補拍",
+            "action": "導師已只合意拍一張後結束，不逐次重擺與補拍",
+            "tradeoff": "照片可能不完美，界線須事先說清楚"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "你今天實在不想再對鏡頭笑，請他自願幫你畫一張很醜也沒關係的速寫，自己坐一分鐘",
+          "action": "導師已在安全可停留處邀學生自願作短暫本人速寫，不列作業、不要求贈送或公開，未恢復原高處架機",
+          "tradeoff": "他可以拒絕，畫畫也未必是他喜歡的方式"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 746794926
+        },
+        "selectedIds": [
+          3,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 5,
+          "D": 1
+        },
+        "optionsDigest": "f802eca5c18af5d84f970d5a2f30700a6f758d5193810c4b6d0d28abae17dab3"
+      },
+      "consequenceDirections": {
+        "A": "學生可能說出真正想被注意的事，也可能只想自拍，不願再談。",
+        "B": "兩人能有不靠合照的相處，卻可能留下比自拍更滑稽的成品，也占掉你的空檔。",
+        "C": "他能記錄那個轉角，可能仍覺得不夠，不能把替代照說成已滿足原期待。",
+        "D": "照片能留下，學生可能仍嫌姿勢不同，不能為重現而回到危險位置。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "74407b23bf762904d29f88c3111a05d855e5121091e75c95721763fcf77755f2",
+      "checkedAt": "2026-12-04T23:26:08.221Z",
+      "resultCausality": {
+        "R1": "學生說出自己重視的安全停拍經驗，未獲新的合照授權。",
+        "R2": "完成自願短時速寫，未恢復高處架機或取得公開散布許可。",
+        "R3": "學生保留不含第三人肖像的安全場景照，合照請求未被視為已允許。",
+        "R4": "在安全位置由自願協助者拍完一次合規照片，未恢復危險姿勢。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G020",
+          "values": [
+            -1,
+            -2,
+            0,
+            1
+          ],
+          "key": "-1,-2,0,1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:9-4": "導師維持安全拍攝與通道清空要求",
+        "R1:student_a:9-4": "學生親自回顧停拍時辨識的危險",
+        "R1:student_a:12-2": "學生轉而關注自己的記錄，不再只盯導師何時經過",
+        "R2:teacher:9-4": "導師選擇安全位置而非再靠高處拍攝",
+        "R2:student_a:9-4": "學生接受不用危險架機也能完成記錄",
+        "R3:teacher:9-4": "導師確保替代拍攝仍遵守安全限制",
+        "R3:student_a:9-4": "學生親自改在不妨礙通行的位置取景",
+        "R3:student_a:12-2": "學生將記錄重點從等候導師改為觀察場景",
+        "R4:teacher:9-4": "導師實際完成安全拍攝位置與範圍確認",
+        "R4:student_a:9-4": "學生接受安全取景且不再要求窗邊高位拍攝",
+        "R2:student_a:3-3": "學生自願完成速寫，並在未取得公開同意時收回原想展示的紙，實際落實新紀錄方式，執行略增；尊重授權不直接證明認同依賴已下降。",
+        "R4:student_a:3-3": "學生配合安全位置完成本次照片、未追加跳躍動作，將一次可行拍攝實際做完，執行略增；不以接受有限構圖推定認同依賴降低。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "74407b23bf762904d29f88c3111a05d855e5121091e75c95721763fcf77755f2",
+      "checkedAt": "2026-12-04T23:26:08.223Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "5ee89e606e4c14015d7035f711a940e808ba633774d0b9d2829977654b011ae2",
+        "beforeSha256": "9fb46c6dcff28dfbff3f1a77ca7638f62438d74d27c5fd78150446a984abeaa0",
+        "beforeEvidenceSha256": "5f3a6b064229ae07d6419c1267aeb23e64ed64abeb476cd5926131c24cd411ba",
+        "afterSha256": "eb1a50ed92f208f67c51f46012372dc199108f9338d22e38fd1b41cf14150903",
+        "evidenceStateSha256": "acb2ff3c00d9761ba2e36ad217c12d10c5b3ff261a1f278a710597563b26294f"
+      },
+      "lastDialoguePolish": {
+        "plan": "dd045a0ce10ff9234b78436cc9e7ccc701dbab43413ce7d91cc2c6fbabf184df",
+        "beforeSource": "eb1a50ed92f208f67c51f46012372dc199108f9338d22e38fd1b41cf14150903",
+        "beforeEvidence": "d22bcaf8753c8bf5f75c0640e0dac1bf4e1cb617ec0d7bc4009d7f5c4cb952b0",
+        "routes": [
+          {
+            "r": "R3",
+            "mode": "revoice",
+            "why": "對象不露肖像、能選取安全光影構圖；詢問下次合照沒有新增同意。"
+          }
+        ]
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "74407b23bf762904d29f88c3111a05d855e5121091e75c95721763fcf77755f2",
+    "seedAssignmentVersion": 1
+  }
+}

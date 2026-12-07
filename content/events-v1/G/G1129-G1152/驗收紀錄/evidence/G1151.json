@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1151",
+  "seedId": "S1767",
+  "codes": [
+    "2-4",
+    "4-1",
+    "6-1",
+    "11-4"
+  ],
+  "batch": "G1129-G1152",
+  "sourcePath": "content/events-v1/G/G1129-G1152/G1151.md",
+  "planningSourcePath": "content/events-v1/G/G1129-G1152/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G06"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "6e6ed5b6f8d008b0f3e2a78199ae8d5fa5b4fc1ed172cb2b2b3d5b140b67467f",
+      "checkedAt": "2026-11-27T17:35:17.214Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "讓有意願家庭自行另約校外，教師不代揪全班。",
+            "action": "提供合法私人自主原則並拒絕教師額外組團，不代同意或背書場地。",
+            "tradeoff": "少了班級一起慶祝。"
+          },
+          {
+            "id": 2,
+            "text": "查詢未來合規班級慶祝的申請條件。",
+            "action": "詢問正式活動規範，未准留校或取得餐點。",
+            "tradeoff": "可能過了興頭。"
+          },
+          {
+            "id": 3,
+            "text": "提議改成隔日自願的一句比賽心得分享。",
+            "action": "提出有權時段內新自願交流，不宣稱全班參賽或強迫發言。",
+            "tradeoff": "少熱鬧，需安排。"
+          },
+          {
+            "id": 4,
+            "text": "邀學生自願做一張原創團隊紀念圖，不排名。",
+            "action": "提出新原創視覺紀念合作，未取得影像或作者同意。",
+            "tradeoff": "要創作，可能沒人做。"
+          },
+          {
+            "id": 5,
+            "text": "詢問物主是否願意依規把剩餘禮物留作日後自願交流。",
+            "action": "提出合法自願資源保管與用途協商，未移交或變校產。",
+            "tradeoff": "需保管，可能被拒。"
+          },
+          {
+            "id": 6,
+            "text": "我不另主持慶功，但提供已知公開賽事資訊給家庭保存。",
+            "action": "婉拒額外主持，提供真實合法公開資料，不替家長製作宣傳。",
+            "tradeoff": "家長可能失望。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我其實也餓得想吃，願意下班後另問店家能不能按一般條件自費買一小份帶走，別讓全班替我的饞留下。",
+          "action": "提出本人私人正常購買詢問，不占學生資源或代學生訂餐，不將校內留校變私人活動。",
+          "tradeoff": "花自己的錢，可能等很久。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3156142161
+        },
+        "selectedIds": [
+          2,
+          5,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 2,
+          "C": 1,
+          "D": 5
+        },
+        "optionsDigest": "207fdbd6e486b7ce2ed047b4d1cb59ad8b0857e2402471fa78c5f3a237e62b62"
+      },
+      "consequenceDirections": {
+        "A": "店家可無貨，私人消費不改必要返程與校規。",
+        "B": "未准不得先訂再逼核准。",
+        "C": "家庭可不參與，學生權益不受影響。",
+        "D": "不把贈品當參與或贏球獎勵權利。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／第十輪施工者逐篇核讀開場、七候選與代價、人物時段、共同責任、候選ID至A～D及後果；非獨立審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "f5915884d89c3181019e815602b9bd1c36aefb67ff452c54f115ce71a3ae5061",
+      "checkedAt": "2026-12-02T11:34:25.204Z",
+      "resultCausality": {
+        "R1": "取得私人小份餐點詢問回覆，未下單付款；家長自行退出未成立訂單，無校內聚餐。",
+        "R2": "取得未來活動一般條件，未核准或收受未來物資；家長表明日後合法供應意願。",
+        "R3": "教師拒絕代揪全班；家長只取得一戶日後聯絡意願，無場地確認或聚餐執行。",
+        "R4": "物主拒絕本次保管協商並帶走未移交物品；未形成校產或日後發放承諾。"
+      },
+      "state58Combination": {
+        "R1": [
+          -2,
+          -1,
+          1,
+          0
+        ],
+        "R2": [
+          -2,
+          0,
+          -1,
+          1
+        ],
+        "R3": [
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "R4": [
+          0,
+          -2,
+          -1,
+          1
+        ]
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-4": "教師以私人購餐自嘲並與家長說笑，當下愉快略升。",
+        "R1:parent_a:4-1": "家長接受勝利慶祝不必立刻擴大，爭勝後展示榮耀的迫切程度略降。",
+        "R1:parent_a:2-4": "家長放下現場慶功構想，贏球亢奮有所回落。",
+        "R2:teacher:2-4": "教師在慶功散去後仍需整理繁複條件，當下愉悅略減。",
+        "R2:parent_a:2-4": "家長因不能即時慶功，贏球亢奮明顯回落。",
+        "R2:parent_a:11-4": "家長明確提出日後依規再提供密封飲料的資源意願。",
+        "R3:teacher:2-4": "教師放下共同吃一口的期待、獨自收尾，當下愉悅下降。",
+        "R3:parent_a:6-1": "家長現場邀約僅一戶回應，這次號召影響略減。",
+        "R3:parent_a:2-4": "未形成熱鬧大團，家長亢奮回落。",
+        "R4:teacher:2-4": "教師對自願禮物用途未談成感到可惜，愉悅略降。",
+        "R4:parent_a:11-4": "家長拒絕留下物資，本次對導師資源提供意願略減。",
+        "R4:parent_a:4-1": "家長轉而看比賽照片，不再急於以大規模請客延續勝利展示。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex independent Reviewer Agent /root/independent_reviewer（B48，分離上下文與工作樹，未參與作者製作）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "ffb079843fbd6e7b722dfd4a56130738c9bd01d29ad1b9145a41ec9abd16fbc4",
+      "checkedAt": "2026-12-04T16:20:05.788Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "f1181edadc51360fdbc5936c7f8763f65404c7689df55c1ca0047dd72d51ee46",
+        "beforeSha256": "f287606cb5296b127220f9f1ebd41c60e9d45f8584e040216b06f72eab05e425",
+        "beforeEvidenceSha256": "4383e325c0c19727d71a8964abc2d70c8b788b1a2871ba2400c475eb95716509",
+        "afterSha256": "ffb079843fbd6e7b722dfd4a56130738c9bd01d29ad1b9145a41ec9abd16fbc4",
+        "evidenceStateSha256": "c6a5583aeaa8d60848d04a70b0f84d5e028f0d0c99a408af9047718e9c612576"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "ffb079843fbd6e7b722dfd4a56130738c9bd01d29ad1b9145a41ec9abd16fbc4",
+    "seedAssignmentVersion": 1
+  }
+}

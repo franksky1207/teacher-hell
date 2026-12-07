@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0834",
+  "seedId": "S1279",
+  "codes": [
+    "4-2",
+    "7-3",
+    "11-3",
+    "12-3"
+  ],
+  "batch": "G0817-G0840",
+  "sourcePath": "content/events-v1/G/G0817-G0840/G0834.md",
+  "planningSourcePath": "content/events-v1/G/G0817-G0840/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G09"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "631fc941dde8cc5eb82be30b319fcd07d3c6fa0013e09b47a6978b804b63ea65",
+      "checkedAt": "2026-11-27T14:27:47.343Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "維持校方已確認的現行安全安排，不接受私改集合點。",
+            "action": "導師已維持原已確認安全接續，婉拒本人越權改點。",
+            "tradeoff": "家長會覺得沒被採用"
+          },
+          {
+            "id": 2,
+            "text": "把家長建議交原交通權責作正式評估。",
+            "action": "導師已提出限原程序的替代點建議，未獲核准或取得店家場地。",
+            "tradeoff": "可能不准也要等"
+          },
+          {
+            "id": 3,
+            "text": "請承辦確認學校需不需要這批裝備，沒准以前先不收、不用。",
+            "action": "導師已提出原受贈及用途需求確認，未取得物件或部署許可。",
+            "tradeoff": "家長花錢可能白等"
+          },
+          {
+            "id": 4,
+            "text": "告知原合法志工申請方式，由原權責評估其能做的工作。",
+            "action": "導師已提供現有合法志工申請資訊，未取得錄用、訓練或交通權。",
+            "tradeoff": "不是立刻能站崗"
+          },
+          {
+            "id": 5,
+            "text": "請校方提供可公開的施工期間接送說明，我依原窗口轉交。",
+            "action": "導師已提出限可公開的原交通資訊需求，未完成新公告或路線核准。",
+            "tradeoff": "資訊未必如他要的快"
+          },
+          {
+            "id": 6,
+            "text": "本次不接私人裝備，依原權屬安全返還。",
+            "action": "導師已婉拒本人本次非必要物資收受並提出返還安排，不阻正式安全建議。",
+            "tradeoff": "他可能覺得好意被退"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也想讓他知道不是嫌麻煩，申請自己找個安全位置看一次實際接送，再提意見；不陪他站車道吹哨。",
+          "action": "導師已提出本人在原校方安全允許範圍作有限觀察的申請，未獲准、實施或取得交通指揮權。",
+          "tradeoff": "要花自己時間，也可能看不出新方法"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1161691271
+        },
+        "selectedIds": [
+          2,
+          1,
+          3
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": 2,
+          "C": 1,
+          "D": "emotional"
+        },
+        "optionsDigest": "942c2d1b2f55707aedf73698e4651badc03e381d8d90d5a86e10ad0ba3530f50"
+      },
+      "consequenceDirections": {
+        "A": "可分物資與決策，不用收物換私改。",
+        "B": "可保參與，不把申請當超商已同意。",
+        "C": "可保職權，不以現行就一定沒風險免必要追蹤。",
+        "D": "教師承擔有限觀察工作，需校方核可且不取代已需完成的專業風險確認，不保證改點。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "debb1e3a34b58ec996e3ed282847d356dd29f1e306bdcc9dd2651909c3d1e6ac",
+      "checkedAt": "2026-12-01T13:44:38.246Z",
+      "resultCausality": {
+        "R1": "家長獲知原安全裝備與既定安排已存在，安全顧慮略降；教師提出原受贈及用途需求確認；承辦表示現有安全安排已有裝備，物品未收受、未部署，家長改等正式結果。",
+        "R2": "教師提出替代集合點正式評估；需再確認人行空間、店家同意與交通權責，未核准改點或家長站崗。",
+        "R3": "家長撤回原裝備提供意願並表示將依指示取回，尚未交付或捐贈；導師維持校方已確認的集合點及安全安排；家長撤回當次裝備提供與站崗要求，物品未受贈或使用。",
+        "R4": "教師經校方同意完成一次安全位置觀察並提交資料；未取得交通指揮權、未改集合點或使用家長裝備。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:4-2": "承辦確認現有安全安排已有必要裝備，教師對裝備缺口的安全顧慮下降。",
+        "R1:guardian_a:12-3": "家長停止要求導師立即改集合點，直接介入決策的程度下降。",
+        "R2:teacher:4-2": "替代點尚未完成風險評估，教師對放學動線安全的需求提高。",
+        "R2:guardian_a:11-3": "家長表示願提供施工照片並等待下一步，投入協助的意願增加。",
+        "R3:teacher:4-2": "教師確認原核定動線持續執行，安全安排沒有被私下改動，安全顧慮下降。",
+        "R3:guardian_a:12-3": "家長停止要求導師採用超商集合點，決策介入程度下降。",
+        "R3:guardian_a:11-3": "家長撤回當次到校站崗意願，人力投入下降。",
+        "R4:teacher:4-2": "實際觀察後發現轉角視線遮蔽，教師對動線風險更敏感。",
+        "R4:guardian_a:12-3": "家長接受教師把資料交回權責單位，不再要求當場改點。",
+        "R4:guardian_a:11-3": "家長提供施工時段資訊並願意配合後續查核，投入意願提高。",
+        "R1:guardian_a:4-2": "家長確認學校已有安全裝備與既定接送安排，對原本擔心防護不足的安全需求略降。",
+        "R2:guardian_a:12-3": "家長接受指定地點須正式評估、目前不改點，從要求今日就改退為提供照片供審，對教師的即刻決策介入下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex Agent／B35 全24篇96R獨立語意驗收（2026-12-01）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "b1b246795d017b3fe9a18925c8bb002c787c1fe72934e2d6c321e3d7820e52fd",
+      "checkedAt": "2026-12-04T16:19:53.347Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "3182abc73e023e10bd2167261c28e7585d3c24b97b97cf270381bd5384b2ac10",
+        "beforeSha256": "83ea74dee3a5952b3a9dcf39124a78021039abcb9cbd8aa9edf518a0fa03a8f8",
+        "beforeEvidenceSha256": "41e6a3c3cca3f7289cb12dfa6b2c2cae0f8930489df09f7e58a8c38e35122de4",
+        "afterSha256": "b1b246795d017b3fe9a18925c8bb002c787c1fe72934e2d6c321e3d7820e52fd",
+        "evidenceStateSha256": "80c7c6db0182d635f6c666dcd949ed0ed918f465fbe86cb76c35b9be57b44d33"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "b1b246795d017b3fe9a18925c8bb002c787c1fe72934e2d6c321e3d7820e52fd",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0430",
+  "seedId": "S0605",
+  "codes": [
+    "1-1",
+    "2-2",
+    "9-1",
+    "11-4"
+  ],
+  "batch": "G0409-G0432",
+  "sourcePath": "content/events-v1/G/G0409-G0432/G0430.md",
+  "planningSourcePath": "content/events-v1/G/G0409-G0432/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G06",
+    "G08"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "507dd13d4cfeb3a23f0eccd56a37b3ca82447260516aa1964ecae3c5cad5563b",
+      "checkedAt": "2026-11-27T06:23:07.099Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "依原已核准的方式離校，不替任何人臨時湊車。",
+            "action": "導師已依原已核准的方式離校，不替任何人臨時湊車。",
+            "tradeoff": "責任清楚，部分家庭仍須等待原接送"
+          },
+          {
+            "id": 2,
+            "text": "請值勤窗口聯繫有需要的家庭，確認各自原有安排。",
+            "action": "導師已請值勤窗口聯繫有需要的家庭，確認各自原有安排。",
+            "tradeoff": "由真正負責者協調，也可能要多等一段"
+          },
+          {
+            "id": 3,
+            "text": "先問家長願借的數量與歸還方式，只在確有需要時借出。",
+            "action": "導師已先問家長願借的數量與歸還方式，只在確有需要時借出。",
+            "tradeoff": "使用實際資源，也增加借還整理"
+          },
+          {
+            "id": 4,
+            "text": "若校內有公用雨具，先請值勤方依原規定提供。",
+            "action": "導師已若校內有公用雨具，先請值勤方依原規定提供。",
+            "tradeoff": "不先動用私人備品，但可能數量不足"
+          },
+          {
+            "id": 5,
+            "text": "替家長向在場詢問者說明只借雨具、不提供接駁，不透露其他家庭資訊。",
+            "action": "導師已替家長向在場詢問者說明只借雨具、不提供接駁，不透露其他家庭資訊。",
+            "tradeoff": "避免他重複拒絕，也可能讓現場氣氛尷尬"
+          },
+          {
+            "id": 6,
+            "text": "讓家長照約接走自己的孩子，剩下的需求交回值勤方。",
+            "action": "導師已讓家長照約接走自己的孩子，剩下的需求交回值勤方。",
+            "tradeoff": "不因熱心扣住人，現場也少一份私人資源"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我自己的傘也借出去，自己等雨小一點再走。",
+          "action": "導師已自願提供安全可用的自有雨傘，確認學生原合法離校方式不變；在自身無後續必要職務且能安全等候下延後私人離開時間。",
+          "tradeoff": "可能多等很久，也不一定能準時照原計畫回家"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3236191374
+        },
+        "selectedIds": [
+          6,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 3,
+          "C": 6,
+          "D": 1
+        },
+        "optionsDigest": "65318625f6ecb7d5c01ddef0884a0cd901574d9181377a48100219b3a1b27a99"
+      },
+      "consequenceDirections": {
+        "A": "學生的借傘照規定登記，教師須自己安排安全返程",
+        "B": "雨具能減少淋雨，不代表原離校條件自動改變。",
+        "C": "學校得依現有能力接續，不能把離開當不合作。",
+        "D": "雨勢與等候會帶來不便，但不由提供雨具者承擔運送。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "c86e68632ac2651e76ca28add55a98909f0a03daaf3c557d5d6c57847e5156b2",
+      "checkedAt": "2026-12-01T23:22:54.013Z",
+      "resultCausality": {
+        "R1": "導師自願借出本人雨傘並延後自己的返程，家長依原約接走自己的孩子；未新增搭車人員。",
+        "R2": "家長自願借出兩件雨具並確認歸還方式，接送車輛未被改作公共搭載，其他學生按現有安全措施等候。",
+        "R3": "原家長只接走自家孩子，其他學生由合法值勤安排接續，未發生未授權共乘。",
+        "R4": "導師與家長均按原合法離校方式進行，未新增共乘或私人借用義務，等待學生獲正式指引。 補出旁人以空位再要求共乘、家長等待導師回應及按原約接孩子的反應。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G025",
+          "values": [
+            -1,
+            -1,
+            1,
+            -1
+          ],
+          "key": "-1,-1,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R3": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:guardian_a:2-2": "家長聽見不要求臨時載人後對責任風險的焦慮減輕",
+        "R1:guardian_a:1-1": "家長按原約接走自家孩子，履行原承諾",
+        "R1:teacher:1-1": "導師自行借傘而未把接送責任轉嫁家長",
+        "R2:guardian_a:11-4": "家長實際自願借出兩件雨具並說清歸還條件",
+        "R2:guardian_a:2-2": "借車責任與雨具借用被分清，家長對額外載客焦慮下降",
+        "R2:teacher:1-1": "導師實際遵守由家長自主決定借用數量的約定",
+        "R3:guardian_a:1-1": "家長按原定接送安排履行既有承諾",
+        "R3:guardian_a:2-2": "導師明確拒絕未授權共乘，家長不再擔心被要求載人",
+        "R3:teacher:1-1": "導師將其他學生安全接送交回有權值勤窗口",
+        "R4:guardian_a:2-2": "家長已確定毋須新增未授權共乘而放下疑慮",
+        "R4:guardian_a:9-1": "家長見既有學校離校規範被尊重而更認同該規範",
+        "R4:teacher:1-1": "導師遵守原已核准離校與值勤安排"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／≤120字定向整修：實讀目標R、必要開場固定選項、同篇R差異及Stage2相依因果；修後核讀目標文字、合法增減理由與四直接狀態；保留原核准歷史與單篇例外。"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "2a690b5c575f0d4849136e9f5ec168c99576e49965ade367ad412bf8fe05937e",
+      "checkedAt": "2026-12-04T16:19:38.533Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "06ff7159e5dc81aaa0dc2cef1c78caee6c0dfcf2df710abd8caf34c8f2b4e6e4",
+        "beforeSha256": "a6e03430444b72b7eae067efebb3028ea885b00c1aea07d69b04a0bef33452ad",
+        "beforeEvidenceSha256": "93f396a934ae48dd36035a4ae0f033c77a82cca53b8983e5b83a3ee9134ba620",
+        "afterSha256": "2a690b5c575f0d4849136e9f5ec168c99576e49965ade367ad412bf8fe05937e",
+        "evidenceStateSha256": "3e640334054abdaf218eb49d0583f040ac08f80631f89e3359dd37087e1752f4"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "2a690b5c575f0d4849136e9f5ec168c99576e49965ade367ad412bf8fe05937e",
+    "seedAssignmentVersion": 1
+  }
+}

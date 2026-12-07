@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0842",
+  "seedId": "S1288",
+  "codes": [
+    "2-1",
+    "3-4",
+    "6-1",
+    "7-2"
+  ],
+  "batch": "G0841-G0864",
+  "sourcePath": "content/events-v1/G/G0841-G0864/G0842.md",
+  "planningSourcePath": "content/events-v1/G/G0841-G0864/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "0908faba74841b28688dbac378a01a552ae6d253bb12e429e1b5190630bad542",
+      "checkedAt": "2026-11-27T14:55:21.586Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "先陪長輩依院方指示接叫號，事件交現場人員。",
+            "action": "玩家已接回本人必要陪診安排，停止非必要現場爭辯，保留正式後續管道。",
+            "tradeoff": "自己的委屈沒說完"
+          },
+          {
+            "id": 2,
+            "text": "在不耽誤陪診下，只補充一個可核實的時間點。",
+            "action": "玩家已向院方提供本人所見的有限時間資訊，不接觸他人卡片或醫療資料。",
+            "tradeoff": "仍可能被當吵架的人"
+          },
+          {
+            "id": 3,
+            "text": "請院方告知正式反映方式，陪診後再按程序處理。",
+            "action": "玩家已查詢既有正式反映管道，未提交完成或取得結果。",
+            "tradeoff": "要另花時間"
+          },
+          {
+            "id": 4,
+            "text": "詢問是否有可用成人接續陪診幾分鐘，未有人同意就不離開。",
+            "action": "玩家已提出需本人信任且合法適任者同意的有限陪診接續請求，未取得協助。",
+            "tradeoff": "可能找不到"
+          },
+          {
+            "id": 5,
+            "text": "這次不追究那人意圖，只向護理師說自己喊大聲的部分。",
+            "action": "玩家已作本人有限聲量行為說明，不替他人確認動機或撤必要事實。",
+            "tradeoff": "可能覺得吞了黑鍋"
+          },
+          {
+            "id": 6,
+            "text": "回座位把自己見聞簡記，先不發群組。",
+            "action": "玩家已在陪診可行情況記錄本人非敏感見聞，不發布或建立他人病歷。",
+            "tradeoff": "沒有人替自己叫好"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我不想再當整排的班長，直說「剛才我帶頭喊，這段我負責；後面的話別再跟著我」，不替那人判有罪。",
+          "action": "玩家已對原在場者作有限退回群體主導的聲明，不號召對質、公開個資或免除陪診責任。",
+          "tradeoff": "承認自己煽起聲量，可能兩邊都不討好"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3699021100
+        },
+        "selectedIds": [
+          3,
+          1,
+          2
+        ],
+        "finalChoiceMap": {
+          "A": 3,
+          "B": "emotional",
+          "C": 2,
+          "D": 1
+        },
+        "optionsDigest": "047fa04a6c29ed26bbbb43df5db9f7885c8fefc7a34da83797d72ff775212493"
+      },
+      "consequenceDirections": {
+        "A": "可延後非急爭議，不假稱已受理。",
+        "B": "玩家向原在場者退出群體帶頭角色並承擔本人行為，不要求對方道歉換收手。",
+        "C": "可有有限事實，不替其他家屬作證。",
+        "D": "可保照護，不因離開就說誤會已清。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "e6be78752562317916c7cad3ca6078a1456cde726a34a121fdf903f1c5362c12",
+      "checkedAt": "2026-12-02T02:51:21.511Z",
+      "resultCausality": {
+        "R1": "教師取得正式反映資訊但尚未提交申訴；陪診照院方叫號繼續，未替他人判定插隊。",
+        "R2": "教師已當面停止號召群體抱怨並承擔自身發言，院方獨立核實候診順序，未變更叫號。",
+        "R3": "教師向院方補充本人所見時間資訊，未取得判定結果或病患個資；長輩陪診照常。 教師先顧陪診、把動機推測收回為有限所見時間的過程，讓怒氣轉事實不只是一句結論。",
+        "R4": "教師依院方指示完成必要陪診接續；放下非必要爭辯，未取得插隊判定或特別順位。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R2": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        },
+        "R3": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R4": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:2-1": "教師停止現場爭執並轉向正式反映，怒氣略降。",
+        "R1:teacher:3-4": "教師當場詢得並理解先前不熟悉的正式反映方式，把後續整理與陪診分開安排，對本次院方程序的適應略增；不是重算第一階段已學會的報到頁面。",
+        "R1:teacher:6-1": "教師不再帶領候診者群體抗議，群體影響行動下降。",
+        "R2:teacher:2-1": "教師承認並停止帶頭指責，憤怒逐步緩和。",
+        "R2:teacher:6-1": "教師明確撤回號召，群體帶動傾向下降。",
+        "R3:teacher:2-1": "教師把怒氣轉成有限事實回報，憤怒下降。",
+        "R3:teacher:6-1": "教師停止帶頭號召，其他人也不再依其喊聲加入抗議。",
+        "R4:teacher:2-1": "教師不再與現場人員爭辯，怒氣降低。",
+        "R4:teacher:6-1": "教師不再帶領候診者抗議，群體動員下降。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "80230a929d13185551c9115f944a1359c2934f7c22a8fa624dd2ada0ce9b83ea",
+      "checkedAt": "2026-12-04T16:19:53.808Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "99fdded930edf64b8a205d622c11d864b8b2f1de3158d3ebd9307f352c3a223d",
+        "beforeSha256": "bd90893a1e9fccb27fc1797bdb06246a9a506ad41f30c585f2d0e22d6907bfc5",
+        "beforeEvidenceSha256": "f4c61f732762105d4443ac10de1b5cb6d7664ce3cae27c063098cb073cd2dfb4",
+        "afterSha256": "80230a929d13185551c9115f944a1359c2934f7c22a8fa624dd2ada0ce9b83ea",
+        "evidenceStateSha256": "e3eea0290d5d3b58c18f6ef20bf65e6765f77121a9d2a70b59fc42c259082c7c"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "80230a929d13185551c9115f944a1359c2934f7c22a8fa624dd2ada0ce9b83ea",
+    "seedAssignmentVersion": 1
+  }
+}

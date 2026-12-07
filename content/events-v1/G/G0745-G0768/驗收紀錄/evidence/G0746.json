@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0746",
+  "seedId": "S1157",
+  "codes": [
+    "6-2",
+    "7-3",
+    "11-2",
+    "12-3"
+  ],
+  "batch": "G0745-G0768",
+  "sourcePath": "content/events-v1/G/G0745-G0768/G0746.md",
+  "planningSourcePath": "content/events-v1/G/G0745-G0768/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G03",
+    "G04"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "d34d06364e9bbd8304eda4a40f7caa8cef8f92479409474e5520ef863b423bdb",
+      "checkedAt": "2026-11-27T13:59:04.226Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "只展示作者自選一張，不列完成數或作畫速度。",
+            "action": "導師已提出限單張的展示詢問，未取得新同意或投影。",
+            "tradeoff": "其他準備的看不到"
+          },
+          {
+            "id": 2,
+            "text": "只在原同意範圍看一小段作畫方法，不展示完整人像。",
+            "action": "導師已提出需作者及相關權利同意的方法展示邀請，未開檔或錄製。",
+            "tradeoff": "少了成品效果"
+          },
+          {
+            "id": 3,
+            "text": "問他要不要只給一位自己選且願意的同伴看，不作全班投影。",
+            "action": "導師已發出限雙方自願的私人閱覽建議，未取得同意或轉交。",
+            "tradeoff": "公開掌聲變少"
+          },
+          {
+            "id": 4,
+            "text": "接受這次撤展，作品原樣還由本人掌握。",
+            "action": "導師已取消本次本人可決定的作品投影，不扣留檔案或剝奪原正常權益。",
+            "tradeoff": "失去原期待的亮相"
+          },
+          {
+            "id": 5,
+            "text": "這次不展人像，問他願不願意只用無人物草稿說構圖。",
+            "action": "導師已提出限既有無人像稿的可拒絕用途詢問，未取得資料或授權。",
+            "tradeoff": "少了最拿手的臉"
+          },
+          {
+            "id": 6,
+            "text": "讓他自選一個已同意的作品題名，放在原展示名單，不附張數。",
+            "action": "導師已提出限題名與本人同意的紀錄方式，未公開或設定產量要求。",
+            "tradeoff": "看不到圖也少了話題"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我也捨不得整場空掉，乾脆投我那張醜自畫像，這輪意見衝老師來，他的先收好。",
+          "action": "導師已撤下學生本次待展內容並在原合規短段展示本人自有測試頭像，評論自願，不要求學生回應。",
+          "tradeoff": "自己的臉和畫技，還可能讓他覺得被搶舞台"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 2593923596
+        },
+        "selectedIds": [
+          4,
+          3,
+          1
+        ],
+        "finalChoiceMap": {
+          "A": "emotional",
+          "B": 4,
+          "C": 1,
+          "D": 3
+        },
+        "optionsDigest": "103c976067e201253037f26ea7408d9fa470232d31cd408cf2253432ad83ca66"
+      },
+      "consequenceDirections": {
+        "A": "教師提供真實替代成品，不把學生撤展說成害老師補位。",
+        "B": "撤回不抹掉成果，也不代表以后永不展示。",
+        "C": "可以有有限亮相，作品與被畫者仍各自同意。",
+        "D": "讀者可以小，不能因邀一人就暗示其應替全班看。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "0081c3ced385161206077495e026e04c777227d94e34fa5a787914da9b2749ac",
+      "checkedAt": "2026-12-02T02:25:42.460Z",
+      "resultCausality": {
+        "R1": "學生作品未投影；教師展示自有頭像，學生收回額外委畫承諾。",
+        "R2": "當次投影取消；學生保留作品及後續自主提展的可能，縮減未履行的接稿。",
+        "R3": "教師提出單張展示邀請但未獲新同意；沒有投影，學生拒絕催稿。 學生擔心單張展出被當接稿承諾、明確拒絕與教師額外整理未定名單的過程。",
+        "R4": "學生自行提出私人閱覽詢問但未獲同意；作品沒有轉交或公開。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G010",
+          "values": [
+            -2,
+            0,
+            1,
+            -1
+          ],
+          "key": "-2,0,1,-1"
+        },
+        "R2": {
+          "stateProfileId": "G048",
+          "values": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "key": "1,-1,-1,-1"
+        },
+        "R3": {
+          "stateProfileId": "G030",
+          "values": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "key": "-1,1,-1,-1"
+        },
+        "R4": {
+          "stateProfileId": "G027",
+          "values": [
+            -1,
+            0,
+            -2,
+            1
+          ],
+          "key": "-1,0,-2,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:11-2": "教師以原可休息午休展示自有作品，時間餘裕下降。",
+        "R1:student_a:6-2": "學生當面拒絕跟風接下整排委畫，從眾減少。",
+        "R1:student_a:12-3": "學生不再要求導師代替決定展示名單，決策介入減少。",
+        "R2:teacher:11-2": "教師停止追加投影調整並實際恢復原休息，時間餘裕增加。",
+        "R2:student_a:6-2": "學生不再隨同儕起鬨答應整排委畫，從眾下降。",
+        "R2:student_a:11-2": "學生減少額外接稿，保有更多能自主安排的午休時間。",
+        "R3:teacher:11-2": "教師額外整理未定名單及用途限制，減少本人午休時間。",
+        "R3:student_a:6-2": "學生拒絕同儕用張數施壓，從眾下降。",
+        "R3:student_a:12-3": "學生改由自己決定是否展示，不再要求教師立即替他改定。",
+        "R4:teacher:11-2": "教師完成當次不展示的補記及說明，消耗部分休息時間。",
+        "R4:student_a:6-2": "學生未因同儕壓力強行公開作品，從眾減少。",
+        "R4:student_a:12-3": "學生自行徵詢讀者，不再透過導師介入替他決定展示。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "c528d3aebb4d5531166398128103770c7253fd6c60b657456bae019e058fc9c1",
+      "checkedAt": "2026-12-04T22:54:37.058Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "b6d3e45c34ed90e70549a811d51d27bcf3479b0ba1d0d03bc669bb6f259fed5c",
+        "beforeSha256": "b231dea067c17b430c982a6f6e250497ba57e546869a74321ed480000156d326",
+        "beforeEvidenceSha256": "89140d9de432a35d7041f503a54c2ed929c5b9dc5fb240fd5efd736613043998",
+        "afterSha256": "c528d3aebb4d5531166398128103770c7253fd6c60b657456bae019e058fc9c1",
+        "evidenceStateSha256": "c2e8f02c0fa157587e58cc94a48cd65652f632c5ad16ba4b846dafe6e9932d6b"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "c528d3aebb4d5531166398128103770c7253fd6c60b657456bae019e058fc9c1",
+    "seedAssignmentVersion": 1
+  }
+}

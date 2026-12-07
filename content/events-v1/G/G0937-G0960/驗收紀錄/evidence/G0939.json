@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0939",
+  "seedId": "S1445",
+  "codes": [
+    "1-4",
+    "2-2",
+    "3-3",
+    "6-4"
+  ],
+  "batch": "G0937-G0960",
+  "sourcePath": "content/events-v1/G/G0937-G0960/G0939.md",
+  "planningSourcePath": "content/events-v1/G/G0937-G0960/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G11"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "5b740d0f1b9099fdaa72f4f1f6af0d9a4ee0b4d3e5b1dc883a0b680a26b6ca1b",
+      "checkedAt": "2026-11-27T15:37:19.066Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "如實回覆已收到機器但缺線，提出原約內補件需求。",
+            "action": "玩家已向賣方提出有限欠件補救需求，未取得線材或承諾。",
+            "tradeoff": "還要等"
+          },
+          {
+            "id": 2,
+            "text": "查原補線訂單取消條件，未取消成功前不重下第二筆。",
+            "action": "玩家已查詢本人已下單補線的取消條件，未取得取消或款項。",
+            "tradeoff": "可能來不及"
+          },
+          {
+            "id": 3,
+            "text": "自己保留原補線訂單，原差額依正當途徑另提協商。",
+            "action": "玩家已維持本人現有訂單並提出限事實的差額協商需求，未取得款項或新線。",
+            "tradeoff": "可能付雙重等待成本"
+          },
+          {
+            "id": 4,
+            "text": "向平台依真實交易提出正式反映，不公開對方私人聯繫。",
+            "action": "玩家已提交本人有限交易事實反映，未取得裁定或補償。",
+            "tradeoff": "需要整理證據"
+          },
+          {
+            "id": 5,
+            "text": "請適任專業者確認原型號的正確線材條件，不自己猜。",
+            "action": "玩家已提出有限線材適配評估需求，未取得結果、物件或通電許可。",
+            "tradeoff": "可能要花費"
+          },
+          {
+            "id": 6,
+            "text": "今天停止非急來回聊天，保留原必要交易處理。",
+            "action": "玩家已停止本人當晚非急交易閒聊，維持原正式補救與安全接續。",
+            "tradeoff": "越想越虧可能還在"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "我就是不想再裝大方，直接說那句沒關係不是我多買一條也開心，提出要把原欠件補齊；我願把自己的新單按規申請取消，不再默默吞。",
+          "action": "玩家已提出原交易欠件履行請求並依本人訂單程序申請取消，未取得補件、取消或退款。",
+          "tradeoff": "得正面面對對方，也可能兩邊都卡"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 1432649692
+        },
+        "selectedIds": [
+          5,
+          3,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 4,
+          "B": "emotional",
+          "C": 3,
+          "D": 5
+        },
+        "optionsDigest": "325503f3ca208bb5529f5cef160a177e9373e2f895f5e7175d0b43fad96c5ae9"
+      },
+      "consequenceDirections": {
+        "A": "可有程序，不保證站我這邊。",
+        "B": "玩家正式提出原欠件履行及本人訂單取消需求，不把提出當兩者均成，不用怒氣要求無據補償。",
+        "C": "可分急用與原約，不私定賣方必付金額。",
+        "D": "可保安全，詢問不等已檢驗。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／本輪逐篇開場、候選行動差異、合法時段與持碼、固定映射及後果可行性語意審查"
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "3cd322a1e31b26d2829e129a5f183d3b8c70b2d39ff1e666cb4a9c6d71909c68",
+      "checkedAt": "2026-12-02T03:03:05.325Z",
+      "resultCausality": {
+        "R1": "補交真實交易資料，未公開私人聯繫，平台未裁定。",
+        "R2": "另購訂單已取消、退款待入帳，原賣家未補件或同意期限。",
+        "R3": "自購補線已出貨，原賣家提出金額，差額未議定或支付。",
+        "R4": "取得適任者初步型號核對，已詢問另購店家，線材尚未確認且未通電。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G005",
+          "values": [
+            -2,
+            -1,
+            0,
+            1
+          ],
+          "key": "-2,-1,0,1"
+        },
+        "R2": {
+          "stateProfileId": "G023",
+          "values": [
+            -1,
+            -1,
+            -2,
+            2
+          ],
+          "key": "-1,-1,-2,2"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G006",
+          "values": [
+            -2,
+            -1,
+            1,
+            0
+          ],
+          "key": "-2,-1,1,0"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:teacher:1-4": "把對自己不利的回覆也照實保留。",
+        "R1:teacher:3-3": "完成分開整理原交易及另購證明。",
+        "R2:teacher:6-4": "向原賣家直接表明有異議，沒有把爭點留給自己吞。",
+        "R2:teacher:2-2": "取消已成但原物仍不確定，對何時能使用更焦急。",
+        "R3:teacher:1-4": "協商時仍分清實付運費與原交易欠件，不臨時改寫原價。",
+        "R3:teacher:2-2": "出貨確定後仍面對差額未解，不安轉到雙重支出。",
+        "R4:teacher:3-3": "辨認到尾碼後立即向店家提出具體規格查詢。",
+        "R4:teacher:2-2": "知道問題卡在可查型號條件，減少猜能否插用的不安。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "434894d0a35746373ae71202927240dc1578f805d383955fc315b3ae98b098d1",
+      "checkedAt": "2026-12-04T16:19:57.132Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "e4a19a9de48225d5cb81749a55bf9de35914d2418aa0a0107832eaa3f54dbe00",
+        "beforeSha256": "5d64dff5cb8a1dbfc7c46e2718255e56ecb0cd6d1fea59610d66158c78ebad6a",
+        "beforeEvidenceSha256": "d4e8d0c8f822ff89b8b01978aae64eb111c5f84e208d6c0c8f4d89e9f09449b3",
+        "afterSha256": "434894d0a35746373ae71202927240dc1578f805d383955fc315b3ae98b098d1",
+        "evidenceStateSha256": "0a875bf5b08ee36e35f0e7762a9b7caee54167b3e2801179af8fabe58442c4b4"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "434894d0a35746373ae71202927240dc1578f805d383955fc315b3ae98b098d1",
+    "seedAssignmentVersion": 1
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0033",
+  "seedId": "S0057",
+  "codes": [
+    "2-2",
+    "6-4",
+    "7-4",
+    "9-3"
+  ],
+  "batch": "G0025-G0048",
+  "sourcePath": "content/events-v1/G/G0025-G0048/G0033.md",
+  "planningSourcePath": "content/events-v1/G/G0025-G0048/故事主題與摘要規劃.md",
+  "plannedTags": [
+    "G02",
+    "G05"
+  ],
+  "status": "stage3-passed",
+  "stages": {
+    "stage1": {
+      "status": "passed",
+      "sourceVersion": "c947007366f5368068d6ce77393afc3bbdc95bcebb4f3610c18080ee315cb794",
+      "checkedAt": "2026-11-27T03:23:32.006Z",
+      "ordinaryChoiceSelection": {
+        "ordinaryCandidates": [
+          {
+            "id": 1,
+            "text": "保留他原來那天，重新問誰自願換班。",
+            "action": "導師已重新開放自願交換，保留本人原班。",
+            "tradeoff": "尊重限制但需找人。"
+          },
+          {
+            "id": 2,
+            "text": "在班內原可用的時間，重新拆分受影響的工作。",
+            "action": "導師已在合法班內時段重新拆分受影響工作。",
+            "tradeoff": "不超時但占用班務時間。"
+          },
+          {
+            "id": 3,
+            "text": "請班務小組只問能配合的時段，再排一次。",
+            "action": "導師已請班務小組只收可用時段重排。",
+            "tradeoff": "不露原因但增加行政量。"
+          },
+          {
+            "id": 4,
+            "text": "先照原輪值，取消沒問本人就排上的交換。",
+            "action": "導師已維持既有輪值，撤回未經確認的交換。",
+            "tradeoff": "規則明確但別人便利落空。"
+          },
+          {
+            "id": 5,
+            "text": "找相關同學私下說好，下次交換怎麼確認。",
+            "action": "導師已邀相關者私下談一次交換確認方式。",
+            "tradeoff": "修復默契但協調費時。"
+          },
+          {
+            "id": 6,
+            "text": "讓學生能私下回報哪些時段不能換。",
+            "action": "導師已提供學生自行回報不可交換時段的私密入口。",
+            "tradeoff": "可預防但教師需維護。"
+          }
+        ],
+        "emotionalCandidate": {
+          "text": "今天不想再聽人逼他解釋，重排的工作由你接下。",
+          "action": "導師已直接把重排工作接到自己手上，今天不想再聽誰逼他解釋。",
+          "tradeoff": "護住隱私但導師多做。"
+        },
+        "rng": {
+          "algorithm": "mulberry32",
+          "version": 1,
+          "seed": 3811534890
+        },
+        "selectedIds": [
+          6,
+          1,
+          4
+        ],
+        "finalChoiceMap": {
+          "A": 1,
+          "B": 6,
+          "C": 4,
+          "D": "emotional"
+        },
+        "optionsDigest": "4ffb8efe54afa9dd7fc4a55d7239e4bd3d6534acd093560ac6b4b3f8d2837f26"
+      },
+      "consequenceDirections": {
+        "A": "同學可拒絕；排班可能較慢。",
+        "B": "本人較敢拒絕；不能視作永久限制。",
+        "C": "同學可能不滿；不由本人背責。",
+        "D": "學生可能感到支持；需防止依賴教師救排班。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Codex／2026-11-27自然語言品質修正：逐篇核讀、修稿及語意複核（非獨立審查者）",
+      "languageRevision": {
+        "baseline": "141d253f624ae83d27a383367789e9c0c55e9c64",
+        "scope": "自然語言完整核讀；開場敘事與候選顯示文字定向潤飾，實質行動及原抽選維持，另有實質修正時記於抽選歷史。",
+        "reviewer": "Codex／本輪完整核讀開場、人物對話、七候選及最終四選項，對照原客觀行動、知情與代價作語意複核",
+        "reviewedAt": "2026-11-27T03:23:32.005Z"
+      }
+    },
+    "stage2": {
+      "status": "passed",
+      "sourceVersion": "65d991d4bbf2a8f71052b2b1bf3a7dd34e6932fda3b9ea6d26be527801b40080",
+      "checkedAt": "2026-11-29T10:56:30.033Z",
+      "resultCausality": {
+        "R1": "保留本人原輪值、重開自願交換但尚未全排妥；學生直接守住不可換限制並願做原班務，無須揭露家庭通知。",
+        "R2": "學生使用私密入口提供本輪兩項限制，約定有變再更新並自行拒答原因；教師增加維護與比對，未將限制視為永久。",
+        "R3": "未經本人確認的交換撤回、全班回原輪值，部分同學既有便利失效而不滿；學生不以公開家事換取同意，教師承擔規則說明。",
+        "R4": "導師實際承擔重排與逐項核對，學生不需交家庭通知；額外工時與學生依賴教師排班的風險可見，尚未全排妥。"
+      },
+      "state58Combination": {
+        "R1": {
+          "stateProfileId": "G013",
+          "values": [
+            -2,
+            1,
+            -1,
+            0
+          ],
+          "key": "-2,1,-1,0"
+        },
+        "R2": {
+          "stateProfileId": "G014",
+          "values": [
+            -2,
+            1,
+            0,
+            -1
+          ],
+          "key": "-2,1,0,-1"
+        },
+        "R3": {
+          "stateProfileId": "G024",
+          "values": [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "key": "-1,-1,-1,1"
+        },
+        "R4": {
+          "stateProfileId": "G009",
+          "values": [
+            -2,
+            0,
+            -1,
+            1
+          ],
+          "key": "-2,0,-1,1"
+        }
+      },
+      "nonZeroDeltaReasons": {
+        "R1:student_a:6-4": "面對排班未滿仍直接說只能原班次，不再為怕反悔指責交出家庭通知。",
+        "R2:student_a:6-4": "使用私密回報並自行拒答原因，不再以低頭不接話逃避表達限制。",
+        "R3:student_a:6-4": "聽到同學抱怨仍明確說自己未答應，按原班領回工作。",
+        "R4:student_a:2-2": "確認不需交出家庭輪班通知且保留原班務時段後，放下緊繃焦慮並點頭去拿掃具。",
+        "R1:student_a:9-3": "學生直接守住不可換限制後，主動拿起原班次工作表並詢問那天先做哪一件，投入原班務。",
+        "R1:teacher:2-2": "黑板沒立刻補滿、拿筆同學不耐且位置尚未全排妥，增加教師調度焦慮。",
+        "R1:teacher:9-3": "教師重開自願交換並協調班上輪值安排，維持班務運作。",
+        "R2:student_a:2-2": "學生透過私密入口回報限制後，不必每次被問就壓緊課本自證，焦慮下降並去拿掃具。",
+        "R2:teacher:6-4": "教師不在黑板旁公開理由，守住私密界線不迎合旁人追問。",
+        "R2:teacher:9-3": "教師將回報收在不公開位置並逐項核對他人限制，承擔班務輪值維護。",
+        "R3:student_a:9-3": "學生把輪班通知留在課本裡，按原日領回班務並參與工具分配。",
+        "R3:teacher:6-4": "教師主動撤回未經確認的交換並向全班重申規則，不讓學生獨自承受抱怨。",
+        "R3:teacher:9-3": "教師將原表重新貼正並在旁等學生把工具分清楚，維持班務秩序。",
+        "R4:student_a:9-3": "學生點頭確認只需提供可做時段後，直接去拿掃具執行班務。",
+        "R4:teacher:2-2": "教師接手重排並逐項核對多重衝突，且表上仍有兩個格子沒對完，工作壓力與焦慮上升。",
+        "R4:teacher:9-3": "教師實際接過筆承擔全班輪值重排與核對。"
+      },
+      "semanticReviewed": true,
+      "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
+    },
+    "stage3": {
+      "status": "passed",
+      "sourceVersion": "7c4c48cf613746daa54387a1cc654a2fc4ea0e5624d34c666a2c858f0369f508",
+      "checkedAt": "2026-12-04T11:34:43.415Z",
+      "avgValidated": true,
+      "semanticApproved": true,
+      "reviewer": "小馮（使用者正式核准；依階段三既有驗收紀錄及五大批預覽）",
+      "approvedAt": "2026-12-05T00:52:23.101Z",
+      "lastRepair": {
+        "planSha256": "32ad916ed7ff493a4e690618f82c49c052731a4ff89102921a03950f2d14a113",
+        "beforeSha256": "2d0d734fc9c59409e6cfb73f4f9d0b4fe7bae4f0048fa03bdcb61029b01d087e",
+        "beforeEvidenceSha256": "6ce53e167a4b4ae912e2ed77c9e16b1c024e722a6ce28e15337c8f0e671b741e",
+        "afterSha256": "7c4c48cf613746daa54387a1cc654a2fc4ea0e5624d34c666a2c858f0369f508",
+        "evidenceStateSha256": "233a76170a25c765276206877143aeabad3a3da27a3df011ab6381109f5018a6"
+      }
+    }
+  },
+  "sourceVersion": {
+    "draftSha256": "7c4c48cf613746daa54387a1cc654a2fc4ea0e5624d34c666a2c858f0369f508",
+    "seedAssignmentVersion": 1
+  }
+}

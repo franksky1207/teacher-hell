@@ -1,0 +1,69 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-073",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "問完才知道問題在哪",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-001",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-001",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 2,
+    "情緒": 0,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "週六自習的空檔，一個學生在教室拿著你教的那一科的練習來問。草稿上有兩句話，他說每次讀到題目，都不知道要留下哪一句。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "先不急著選。你念一下題目最後一句，它到底要你回答什麼？",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "他低頭看了一會兒，手原本要去劃掉其中一行，又停住。題目不是要判斷哪一句對，是要說明事情怎麼發生。兩句能接起來，根本不用挑一個丟掉。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "喔，我一直當成選答案在讀。難怪刪掉哪一句，後面都接不下去。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "他把剛想劃掉的那行留下，換成把兩句中間要補的地方先寫在草稿上。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

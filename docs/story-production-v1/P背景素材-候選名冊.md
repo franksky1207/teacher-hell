@@ -123,6 +123,6 @@
 | 66 | `graduation` 畢業旅行 | 動物餵食體驗區 | `graduation-animal-feeding` | `graduation:animal-feeding` | `day` | `graduation-animal-feeding-day.webp` | P5-G12／畢旅D3-C |
 | 67 | `school` 校園 | 禮堂－畢業典禮 | `school-auditorium-graduation` | `school:auditorium-graduation` | `day` | `school-auditorium-graduation-day.webp` | 高三下2029-06-01畢典候選A／B／C |
 
-**正式存放路徑（兩方向同名）**：`web/assets/backgrounds/desktop/{檔名}` 為 1920×1080，`web/assets/backgrounds/mobile/{檔名}` 為 1080×1920；兩者皆不透明 RGB WebP。製圖階段只在 `art/p-backgrounds` 保存候選圖片與各組技術證據；`work/p-events-pilot-20261205` 只保存規劃、名冊、預覽組裝／驗證邏輯，不存 WebP 二進位檔。完成、驗收、使用者美術核准、預覽發布與 `main` 正式接入均是不同階段，各階段另依原流程授權。
+**正式存放路徑（兩方向同名）**：`web/assets/backgrounds/desktop/{檔名}` 為 1920×1080，`web/assets/backgrounds/mobile/{檔名}` 為 1080×1920；兩者皆不透明 RGB WebP。製圖階段只在 `art/p-backgrounds` 保存候選圖片與各組技術證據；`content/events-production-v1` 只保存規劃、名冊、預覽組裝／驗證邏輯，不保存未核准的候選 WebP；固定正式素材版本仍由 V1 共用。完成、驗收、使用者美術核准、預覽發布與 `main` 正式接入均是不同階段，各階段另依原流程授權。
 
 **場景互相關係**：第 51、52 組同一學校操場但不同擺攤主體；第 53、54、67 組與 `school-auditorium-shared` 是同一所學校禮堂不同活動佈置；第 57、58 組為同一山城不同位置；第 62、63 組為同一海洋生物館不同展區；第 64 組是船上甲板，不得借用 `travel-ferry-terminal-day.webp` 港口碼頭。第 17 組（本表第 67 列）明確供畢典 A/B/C 三篇共用，場景依各篇高三下學期摘要為準。

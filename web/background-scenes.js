@@ -1,5 +1,113 @@
-// 15-C 背景素材清單；正式劇情 sceneKey 映射另屬 15-D。
-export const BACKGROUND_GROUPS=Object.freeze([{"id":"school","label":"校內","scenes":[{"id":"school-classroom","label":"一般教室","variants":["day","dusk","night"]},{"id":"school-teachers-office","label":"教師辦公室","variants":["day","night"]},{"id":"school-corridor","label":"教學大樓走廊","variants":["day","dusk","night"]},{"id":"school-counseling","label":"輔導室／晤談室","variants":["shared"]},{"id":"school-administration","label":"行政辦公室","variants":["shared"]},{"id":"school-gate","label":"校門口","variants":["day","dusk","night"]},{"id":"school-courtyard","label":"校園中庭／穿堂","variants":["day","dusk","night"]},{"id":"school-field","label":"操場／司令台","variants":["day"]},{"id":"school-stairwell","label":"樓梯間","variants":["day","night"]},{"id":"school-auditorium","label":"禮堂","variants":["shared","christmas"]},{"id":"school-health-room","label":"健康中心／保健室","variants":["shared"]},{"id":"school-meeting-room","label":"會議室","variants":["shared"]}]},{"id":"home","label":"私人","scenes":[{"id":"home-living-room","label":"客廳","variants":["day","night"]},{"id":"home-bedroom","label":"房間","variants":["day","night"]},{"id":"home-kitchen","label":"廚房","variants":["shared"]},{"id":"home-apartment-lobby","label":"住宅大樓門廳","variants":["shared"]},{"id":"home-guest-living-room","label":"親友住家客廳","variants":["shared"]}]},{"id":"outside","label":"一般校外","scenes":[{"id":"outside-street","label":"都市街道","variants":["day","night"]},{"id":"outside-cafe","label":"餐廳／咖啡店","variants":["shared"]},{"id":"outside-hospital","label":"醫院候診區","variants":["shared"]},{"id":"outside-neutral","label":"中性校外背景","variants":["shared"]},{"id":"outside-restaurant","label":"一般餐廳","variants":["shared"]},{"id":"outside-breakfast-shop","label":"早餐店","variants":["day"]},{"id":"outside-local-eatery","label":"小吃店","variants":["shared"]},{"id":"outside-convenience-store","label":"便利商店","variants":["shared"]},{"id":"outside-supermarket","label":"超市／賣場","variants":["shared"]},{"id":"outside-traditional-market","label":"傳統市場","variants":["day"]},{"id":"outside-shopping-mall","label":"百貨商場","variants":["shared"]},{"id":"outside-night-market","label":"夜市","variants":["night"]}]},{"id":"leisure","label":"休閒與娛樂","scenes":[{"id":"leisure-park-path","label":"公園步道","variants":["day"]},{"id":"leisure-coast","label":"海邊／海岸","variants":["day"]},{"id":"leisure-forest-trail","label":"山林步道","variants":["day"]},{"id":"leisure-bookstore","label":"書店","variants":["shared"]},{"id":"leisure-cinema","label":"電影院","variants":["shared"]},{"id":"leisure-gym","label":"健身房","variants":["shared"]},{"id":"leisure-art-gallery","label":"藝文展覽空間","variants":["shared"]}]},{"id":"travel","label":"交通與國內旅遊","scenes":[{"id":"travel-railway-station","label":"車站","variants":["shared"]},{"id":"travel-train-interior","label":"大眾運輸車廂","variants":["shared"]},{"id":"travel-hotel-room","label":"旅館房間","variants":["shared"]},{"id":"travel-airport","label":"機場","variants":["shared"]},{"id":"travel-tourist-district","label":"國內觀光街區","variants":["day"]}]},{"id":"overseas","label":"海外旅遊","scenes":[{"id":"overseas-japan-city","label":"日本城市街道","variants":["day"]},{"id":"overseas-japan-traditional","label":"日本傳統街道","variants":["day"]},{"id":"overseas-korea-city","label":"韓國城市街道","variants":["day"]},{"id":"overseas-southeast-asia-city","label":"東南亞城市街道","variants":["day"]},{"id":"overseas-europe-city","label":"歐洲城市街道","variants":["day"]},{"id":"overseas-natural-landscape","label":"海外自然景觀","variants":["day"]},{"id":"overseas-outdoor-restaurant","label":"海外露天／景觀餐廳","variants":["day"]},{"id":"overseas-shopping-arcade","label":"海外觀光商圈／購物街","variants":["shared"]},{"id":"overseas-tourist-square","label":"海外景點廣場","variants":["day"]}]},{"id":"fieldtrip","label":"校外教學","scenes":[{"id":"fieldtrip-grade1-fall","label":"高一上｜科學博物館","variants":["day"]},{"id":"fieldtrip-grade1-spring","label":"高一下｜自然生態園區","variants":["day"]},{"id":"fieldtrip-grade2-fall","label":"高二上｜歷史文化園區","variants":["day"]}]},{"id":"graduation","label":"畢業旅行","scenes":[{"id":"graduation-rest-stop","label":"休息站戶外廣場","variants":["day"]},{"id":"graduation-creative-park","label":"文創／文化景點","variants":["day"]},{"id":"graduation-hotel-lounge","label":"飯店公共交誼空間","variants":["night"]},{"id":"graduation-amusement-park","label":"遊樂園","variants":["day"]},{"id":"graduation-old-street","label":"觀光老街","variants":["day"]},{"id":"graduation-evening-party","label":"畢旅晚會場地","variants":["night"]}]}]);
-export const BACKGROUND_VARIANT_LABELS=Object.freeze({"day":"白天","dusk":"傍晚","night":"夜晚","shared":"共用","christmas":"聖誕晚會"});
-export const BACKGROUND_ENTRIES=Object.freeze(BACKGROUND_GROUPS.flatMap(g=>g.scenes.flatMap(s=>s.variants.map(variant=>Object.freeze({group:g.id,groupLabel:g.label,scene:s.id,sceneLabel:s.label,variant,filename:s.id+'-'+variant+'.webp'})))));
+// 正式背景清單，桌機與手機共用相同場景 ID 及檔名。
+export const BACKGROUND_GROUPS=Object.freeze([
+ {id:"school",label:"校內",scenes:[
+  {"id":"school-classroom","label":"一般教室","variants":["day","dusk","night"]},
+  {"id":"school-teachers-office","label":"教師辦公室","variants":["day","night"]},
+  {"id":"school-corridor","label":"教學大樓走廊","variants":["day","dusk","night"]},
+  {"id":"school-counseling","label":"輔導室／晤談室","variants":["shared"]},
+  {"id":"school-administration","label":"行政辦公室","variants":["shared"]},
+  {"id":"school-gate","label":"校門口","variants":["day","dusk","night"]},
+  {"id":"school-courtyard","label":"校園中庭／穿堂","variants":["day","dusk","night"]},
+  {"id":"school-field","label":"操場／司令台","variants":["day"]},
+  {"id":"school-stairwell","label":"樓梯間","variants":["day","night"]},
+  {"id":"school-auditorium","label":"禮堂","variants":["shared","christmas"]},
+  {"id":"school-health-room","label":"健康中心／保健室","variants":["shared"]},
+  {"id":"school-meeting-room","label":"會議室","variants":["shared"]},
+  {"id":"school-anniversary-stalls","label":"校慶－班級擺攤區","variants":["day"]},
+  {"id":"school-spring-fair-stalls","label":"春季園遊會－商家攤位區","variants":["day"]},
+  {"id":"school-auditorium-university-fair","label":"禮堂－大學博覽會","variants":["day"]},
+  {"id":"school-auditorium-competition","label":"禮堂－正式比賽","variants":["day"]},
+  {"id":"school-auditorium-graduation","label":"禮堂－畢業典禮","variants":["day"]}
+ ]},
+ {id:"home",label:"私人居家",scenes:[
+  {"id":"home-living-room","label":"客廳","variants":["day","night"]},
+  {"id":"home-bedroom","label":"房間","variants":["day","night"]},
+  {"id":"home-kitchen","label":"廚房","variants":["shared"]},
+  {"id":"home-apartment-lobby","label":"住宅大樓門廳","variants":["shared"]},
+  {"id":"home-guest-living-room","label":"親友住家客廳","variants":["shared"]}
+ ]},
+ {id:"outside",label:"一般校外",scenes:[
+  {"id":"outside-street","label":"都市街道","variants":["day","night"]},
+  {"id":"outside-cafe","label":"餐廳／咖啡店","variants":["shared"]},
+  {"id":"outside-hospital","label":"醫院候診區","variants":["shared"]},
+  {"id":"outside-neutral","label":"中性校外背景","variants":["shared"]},
+  {"id":"outside-restaurant","label":"一般餐廳","variants":["shared"]},
+  {"id":"outside-breakfast-shop","label":"早餐店","variants":["day"]},
+  {"id":"outside-local-eatery","label":"小吃店","variants":["shared"]},
+  {"id":"outside-convenience-store","label":"便利商店","variants":["shared"]},
+  {"id":"outside-supermarket","label":"超市／賣場","variants":["shared"]},
+  {"id":"outside-traditional-market","label":"傳統市場","variants":["day"]},
+  {"id":"outside-shopping-mall","label":"百貨商場","variants":["shared"]},
+  {"id":"outside-night-market","label":"夜市","variants":["night"]},
+  {"id":"outside-exam-venue-entrance","label":"校外考場入口","variants":["day"]},
+  {"id":"outside-exam-candidate-lounge","label":"考生服務休息區","variants":["day"]}
+ ]},
+ {id:"leisure",label:"休閒與娛樂",scenes:[
+  {"id":"leisure-park-path","label":"公園步道","variants":["day","winter","night"],"seasonal":true},
+  {"id":"leisure-coast","label":"海邊／海岸","variants":["day","winter"],"seasonal":true},
+  {"id":"leisure-forest-trail","label":"山林步道","variants":["day","winter"],"seasonal":true},
+  {"id":"leisure-bookstore","label":"書店","variants":["shared"]},
+  {"id":"leisure-cinema","label":"電影院","variants":["shared"]},
+  {"id":"leisure-gym","label":"健身房","variants":["shared"]},
+  {"id":"leisure-art-gallery","label":"藝文展覽空間","variants":["shared"]},
+  {"id":"leisure-water-park","label":"臺灣親水公園戲水區","variants":["day"]},
+  {"id":"leisure-hot-spring","label":"通用溫泉浴場","variants":["shared"]},
+  {"id":"leisure-tropical-beach","label":"熱帶沙灘／海島海灘","variants":["day"]},
+  {"id":"leisure-outdoor-barbecue","label":"戶外烤肉場所","variants":["day","night"]},
+  {"id":"leisure-riverside-path","label":"河濱步道","variants":["day","night"]},
+  {"id":"leisure-taiwanese-temple","label":"臺灣傳統廟宇","variants":["day"]},
+  {"id":"leisure-public-event-plaza","label":"公共活動廣場","variants":["day"]}
+ ]},
+ {id:"travel",label:"交通與國內旅遊",scenes:[
+  {"id":"travel-railway-station","label":"車站","variants":["shared"]},
+  {"id":"travel-train-interior","label":"大眾運輸車廂","variants":["shared"]},
+  {"id":"travel-hotel-room","label":"旅館房間","variants":["shared"]},
+  {"id":"travel-airport","label":"機場","variants":["shared"]},
+  {"id":"travel-tourist-district","label":"國內觀光街區","variants":["day"]},
+  {"id":"travel-hotel-terrace","label":"旅館景觀露台","variants":["day"]},
+  {"id":"travel-ferry-terminal","label":"港口／渡輪碼頭","variants":["day"]}
+ ]},
+ {id:"overseas",label:"海外旅遊",scenes:[
+  {"id":"overseas-japan-city","label":"日本城市街道","variants":["day"]},
+  {"id":"overseas-japan-traditional","label":"日本傳統街道","variants":["day"]},
+  {"id":"overseas-korea-city","label":"韓國城市街道","variants":["day"]},
+  {"id":"overseas-southeast-asia-city","label":"東南亞城市街道","variants":["day"]},
+  {"id":"overseas-europe-city","label":"歐洲城市街道","variants":["day"]},
+  {"id":"overseas-natural-landscape","label":"海外自然景觀","variants":["day"]},
+  {"id":"overseas-outdoor-restaurant","label":"海外露天／景觀餐廳","variants":["day"]},
+  {"id":"overseas-shopping-arcade","label":"海外觀光商圈／購物街","variants":["shared"]},
+  {"id":"overseas-tourist-square","label":"海外景點廣場","variants":["day"]},
+  {"id":"overseas-indoor-restaurant","label":"海外特色室內餐廳","variants":["shared"]}
+ ]},
+ {id:"fieldtrip",label:"校外教學",scenes:[
+  {"id":"fieldtrip-grade1-fall","label":"高一上｜科學博物館","variants":["day"]},
+  {"id":"fieldtrip-grade1-spring","label":"高一下｜自然生態園區","variants":["day"]},
+  {"id":"fieldtrip-grade2-fall","label":"高二上｜歷史文化園區","variants":["day"]}
+ ]},
+ {id:"graduation",label:"畢業旅行",scenes:[
+  {"id":"graduation-rest-stop","label":"休息站戶外廣場","variants":["day"]},
+  {"id":"graduation-creative-park","label":"文創／文化景點","variants":["day"]},
+  {"id":"graduation-hotel-lounge","label":"飯店公共交誼空間","variants":["night"]},
+  {"id":"graduation-amusement-park","label":"遊樂園","variants":["day"]},
+  {"id":"graduation-old-street","label":"觀光老街","variants":["day"]},
+  {"id":"graduation-evening-party","label":"畢旅晚會場地","variants":["night"]},
+  {"id":"graduation-immersive-light-gallery","label":"沉浸式光影體驗館","variants":["day"]},
+  {"id":"graduation-retro-arcade","label":"復古遊戲館","variants":["day"]},
+  {"id":"graduation-mountain-village","label":"山城觀光聚落","variants":["day"]},
+  {"id":"graduation-mountain-viewpoint","label":"山城高處觀景平台","variants":["day"]},
+  {"id":"graduation-go-kart-track","label":"卡丁車體驗場","variants":["day"]},
+  {"id":"graduation-high-ropes-course","label":"高空繩索冒險區","variants":["day"]},
+  {"id":"graduation-paintball-field","label":"戶外漆彈活動場","variants":["day"]},
+  {"id":"graduation-aquarium-exhibit","label":"海洋生物館大型展區","variants":["day"]},
+  {"id":"graduation-aquarium-tunnel","label":"海底隧道","variants":["day"]},
+  {"id":"graduation-ferry-deck","label":"渡輪戶外甲板","variants":["day"]},
+  {"id":"graduation-wildlife-viewing","label":"野生動物觀賞區","variants":["day"]},
+  {"id":"graduation-animal-feeding","label":"動物餵食體驗區","variants":["day"]}
+ ]}
+]);
+export const BACKGROUND_VARIANT_LABELS=Object.freeze({day:'白天',dusk:'傍晚',night:'夜晚',shared:'共用',christmas:'聖誕晚會',winter:'冬季'});
+export const BACKGROUND_ENTRIES=Object.freeze(BACKGROUND_GROUPS.flatMap(g=>g.scenes.flatMap(s=>s.variants.map(variant=>Object.freeze({
+ group:g.id,groupLabel:g.label,scene:s.id,sceneLabel:s.label,variant,filename:s.id+'-'+variant+'.webp',seasonal:s.seasonal===true
+})))));
+export const backgroundVariantLabel=entry=>entry.seasonal&&entry.variant==='day'?'夏季':BACKGROUND_VARIANT_LABELS[entry.variant]??entry.variant;
 export function backgroundUrl(entry,orientation,baseUrl){return new URL('./web/assets/backgrounds/'+(orientation==='mobile'?'mobile':'desktop')+'/'+entry.filename,baseUrl).href;}

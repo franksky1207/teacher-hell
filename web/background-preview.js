@@ -1,4 +1,4 @@
-import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,BACKGROUND_VARIANT_LABELS,backgroundUrl} from './background-scenes.js';
+import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,backgroundVariantLabel,backgroundUrl} from './background-scenes.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderBackgroundPreview(){
  return `<section class="background-preview" aria-label="背景圖預覽">
@@ -18,7 +18,7 @@ export function renderBackgroundPreview(){
       <div class="background-cast" data-bg-cast hidden aria-hidden="true"></div>
      </div>
     </div>
-    <div class="background-nav-step"><button type="button" data-bg-prev>‹ 上一張</button><span data-bg-index>1／41</span><button type="button" data-bg-next>下一張 ›</button></div>
+    <div class="background-nav-step"><button type="button" data-bg-prev>‹ 上一張</button><span data-bg-index>1／${BACKGROUND_ENTRIES.length}</span><button type="button" data-bg-next>下一張 ›</button></div>
     <div class="background-tools"><label>畫面遮擋測試 <select data-bg-cast-choice><option value="none">純背景</option><option value="one">單人＋對話框</option><option value="two">雙人＋對話框</option></select></label><button type="button" data-bg-expand>放大檢視</button></div>
     <p class="background-status" data-bg-status role="status"></p>
     <p class="background-help">手機與桌機都能切換兩種圖片方向。缺少正式圖片時會顯示提示，不會用另一方向代替。</p>
@@ -43,7 +43,7 @@ export function mountBackgroundPreview(root){
  };
  const renderVariants=()=>{
   const e=selected(),scene=BACKGROUND_GROUPS.find(g=>g.id===e.group).scenes.find(s=>s.id===e.scene);
-  variants.innerHTML=scene.variants.map(v=>'<button type="button" data-bg-variant="'+esc(v)+'" aria-pressed="'+(e.variant===v)+'">'+BACKGROUND_VARIANT_LABELS[v]+'</button>').join('');
+  variants.innerHTML=scene.variants.map(v=>'<button type="button" data-bg-variant="'+esc(v)+'" aria-pressed="'+(e.variant===v)+'">'+esc(backgroundVariantLabel({variant:v,seasonal:e.seasonal}))+'</button>').join('');
  };
  const drawCast=()=>{
   const type=choice.value;
@@ -59,13 +59,13 @@ export function mountBackgroundPreview(root){
   prev.disabled=index===0;next.disabled=index===BACKGROUND_ENTRIES.length-1;
   indexLabel.textContent=(index+1)+'／'+BACKGROUND_ENTRIES.length;
   image.hidden=true;image.removeAttribute('src');missing.hidden=false;missing.textContent='正在檢查背景…';
-  status.textContent=e.groupLabel+'／'+e.sceneLabel+'／'+BACKGROUND_VARIANT_LABELS[e.variant]+'｜'+(direction==='desktop'?'橫式':'直式');
+  status.textContent=e.groupLabel+'／'+e.sceneLabel+'／'+backgroundVariantLabel(e)+'｜'+(direction==='desktop'?'橫式':'直式');
   const url=backgroundUrl(e,direction,document.baseURI),candidate=new Image();
   candidate.onload=()=>{
    if(token!==request||!root.isConnected)return;
    const ratio=direction==='desktop'?16/9:9/16;
    if(Math.abs(candidate.naturalWidth/candidate.naturalHeight-ratio)>.015){missing.textContent='圖片比例不符（預期 '+(direction==='desktop'?'16:9':'9:16')+'）';return;}
-   image.alt=e.sceneLabel+'／'+BACKGROUND_VARIANT_LABELS[e.variant]+'／'+(direction==='desktop'?'橫式':'直式');
+   image.alt=e.sceneLabel+'／'+backgroundVariantLabel(e)+'／'+(direction==='desktop'?'橫式':'直式');
    image.src=url;image.hidden=false;missing.hidden=true;
   };
   candidate.onerror=()=>{if(token===request&&root.isConnected){missing.textContent=(direction==='desktop'?'橫式':'直式')+'背景尚未製作或載入失敗：'+e.filename;}};

@@ -1,0 +1,72 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-067",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "parents"
+  },
+  "title": "這幾年家長日的提問變了",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      3
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "parent": {
+      "label": "家長",
+      "ref": "person:p4-grade3-parent-67",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-03"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "上午的會談剛結束，一位家長在走廊上跟你說，孩子剛上高中時，自己最常拿出來看的是那張作息表。現在走出教室，又看到手上的問題，才發現已經不太問幾點上課了。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "parent"
+      ],
+      "pose": {
+        "parent": "neutral"
+      }
+    },
+    {
+      "text": "以前是我先把時間看好，才提醒他。現在我比較想知道，他有好幾件事要準備的時候，自己會先做哪一件。",
+      "background": "school-corridor",
+      "light": "day",
+      "pose": {
+        "parent": "gesture"
+      },
+      "speaker": "parent"
+    },
+    {
+      "text": "這次他已經有先把要處理的寫下來。可以先讓他講講，他打算從哪裡開始；你們再看哪邊需要幫忙。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "家長把資料收好，沒再回頭問作息。剛入學時想弄懂的是學校怎麼排，這一次想聽的，倒是孩子自己怎麼排。",
+      "background": "school-corridor",
+      "light": "day",
+      "pose": {
+        "parent": "side"
+      }
+    }
+  ]
+}

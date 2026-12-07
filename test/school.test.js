@@ -6,9 +6,8 @@ import { prepareWorldOperation } from '../src/runtime/transactions.js';
 import { restoreWorldState,runtimeOf } from '../src/runtime/model.js';
 import { readPlayerView } from '../src/runtime/views.js';
 import { createSave,encodeSave,restoreSave } from '../src/storage/format.js';
-import { CLASS_NAMES,schoolClassId,readSchoolCandidates,enrollmentEligibility,homeroomMovementBudget,schoolCatalogue,dailySchoolPeople } from '../src/world/registry.js';
+import { CLASS_NAMES,schoolClassId,readSchoolCandidates,enrollmentEligibility,homeroomMovementBudget,dailySchoolPeople } from '../src/world/registry.js';
 import { createRandom } from '../src/numeric/random.js';
-import { generateTimetable,SUBJECT_LOAD } from '../src/calendar/timetable.js';
 import { validateWorld } from '../src/world/validation.js';
 import { evolutionHolders,evolveWorldSnapshot } from '../src/evolution/step.js';
 import { calendarDay,yearData,positionFor,gradeAt,careerRange } from '../src/calendar/calendar.js';
@@ -86,9 +85,6 @@ test('school: three-year engineering baseline retains the graduating cohort, hou
   w=year(w,academicYear);
   assert.deepEqual(n(w).classroom.studentIds,ids);
  }
- const catalogue=schoolCatalogue(n(w),Object.keys(SUBJECT_LOAD));assert.equal(catalogue.length,30);
- const table=generateTimetable({subject:'國文',semesterId:'2028:autumn',academicYear:2028,classes:catalogue,homeClassId:n(w).classroom.id,random:createRandom(31).snapshot()});
- assert.equal(table.table.lessons.length,18);
  w=baseline(w,'2029-06-05');
  w=change(w,'graduate-first-cohort',[{type:'school-graduate',personIds:ids,reason:'synthetic documented academic qualification'}]);
  assert.equal(n(w).classroom.studentIds.length,0);
@@ -112,7 +108,7 @@ test('school: calendar 2026–2029 dates, initial reference migration and operat
 test('school: official bootstrap supplies real timetable classes and a recoverable opening snapshot',async()=>{
  const {foundationScenario}=await import('./support/scenarios.js');const {startSchoolCareer}=await import('../src/runtime/transactions.js');
  const f=foundationScenario();f.events=[];f.enrollments=[];const w=startSchoolCareer(f,{startYear:2026,subject:'國文',seed:31,career:{version:2,mode:'three-year',difficulty:'hard',backgroundSeed:(31^0x54325032)>>>0}}),r=n(w).registry;
- assert.ok(runtimeOf(w).plan.tables[0].classes.every(c=>r.classes[c.id]));assert.equal(runtimeOf(w).revision,1);
+ assert.ok(r.classes[r.homeClassId]);assert.equal(runtimeOf(w).revision,1);
  assert.deepEqual(restoreSave(encodeSave(createSave(w,w))).world,w);
  const {readSchoolRoster}=await import('../src/runtime/views.js');const roster=readSchoolRoster(w);assert.equal(roster.students.length,40);assert.ok(CLASS_NAMES.includes(roster.className));assert.ok(!JSON.stringify(roster).includes('values'));
 });

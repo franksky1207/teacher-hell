@@ -14,9 +14,6 @@ import { foundationScenario } from './support/scenarios.js';
 import { startThreeYearSchoolCareer,startFailureSchoolCareer } from '../src/runtime/transactions.js';
 import { teacherTenure,validateFormalPlan } from '../src/runtime/schedule.js';
 import { THREE_YEAR,newThreeYearStart,planMode,positionFor,cursorFor,careerRange,DIFFICULTY_TENURE } from '../src/calendar/calendar.js';
-import { generateTimetable } from '../src/calendar/timetable.js';
-import { schoolCatalogue } from '../src/world/registry.js';
-import { SUBJECT_LOAD } from '../src/calendar/timetable.js';
 function t1Foundation(){const f=foundationScenario(74);f.events=[];f.enrollments=[];return f;}
 function t1World(difficulty='easy',taipeiDate='2026-11-05'){
  return startThreeYearSchoolCareer(t1Foundation(),{taipeiDate,difficulty,subject:'國文',seed:75});
@@ -36,12 +33,9 @@ test('calendar-integration T1: all difficulties start play year one without comp
 test('calendar-integration T1: year two/three tenure derives from legal autumn opening without synthetic successes',()=>{
  for(const difficulty of Object.keys(DIFFICULTY_TENURE))for(const year of [2,3]){
   const w=t1World(difficulty),p=runtimeOf(w).plan,registry=w.numeric.evolution.world.registry;
-  // Scheduling-only fixture: use the persisted school catalogue and generate consecutive legal tables.
-  let random=w.random.schedule;
+  // Date-isolated tenure fixture; no annual records are manufactured.
   for(let index=1;index<year*2-1;index++){
    const academicYear=p.startYear+Math.floor(index/2),semesterId=`${p.startYear+Math.ceil(index/2)}:${index%2?'spring':'autumn'}`;
-   const generated=generateTimetable({subject:p.subject,academicYear,semesterId,previous:p.tables.at(-1),classes:schoolCatalogue({...w.numeric.evolution.world,registry:{...registry,academicYear}},Object.keys(SUBJECT_LOAD)),homeClassId:registry.homeClassId,random});
-   p.tables.push(generated.table);random=generated.random;
   }
   const date=yearData(p.startYear+year-1).autumnStart,before=addDays(date,-1);
   assert.equal(positionFor(before,calendarDay(before,year).slots[0].id,p.startYear,THREE_YEAR).serviceYear,year-1);
@@ -52,12 +46,12 @@ test('calendar-integration T1: year two/three tenure derives from legal autumn o
  }
 });
 
-test('calendar-integration T1: creation dates keep the fixed 2026 opening and timetable/slot checks',()=>{
+test('calendar-integration T1: creation dates keep the fixed 2026 opening and legal position checks',()=>{
  for(const startYear of [2026,2040,2062]){
   const w=t1World('normal',`${startYear}-11-05`),p=runtimeOf(w).plan;assert.equal(p.startYear,2026);assert.equal(w.position.date,yearData(2026).summerCamp);assert.equal(teacherTenure(w),10);
   assert.deepEqual(restoreSave(JSON.stringify(createSave(w,w))).world,w);
   assert.equal(prepareWorldOperation(w,advanceRequest(w,'late-'+startYear)).world.position.slotId,'p1');
-  for(const mutate of [p=>p.tables[0].lessons.pop(),p=>p.cursor++,p=>p.tables[0].semesterId='2026:spring']){const bad=structuredClone(w);mutate(runtimeOf(bad).plan);assert.throws(()=>restoreWorldState(bad));}
+  for(const mutate of [p=>p.tables=[],p=>p.cursor++,p=>p.subject='無效科目']){const bad=structuredClone(w);mutate(runtimeOf(bad).plan);assert.throws(()=>restoreWorldState(bad));}
  }
  assert.equal(runtimeOf(t1World('easy','2063-11-05')).plan.startYear,2026);assert.throws(()=>t1World('unknown'));assert.throws(()=>t1World('toString'));
  const end=careerRange(2026,THREE_YEAR).end;assert.equal(positionFor(end,calendarDay(end,3).slots.at(-1).id,2026,THREE_YEAR).serviceYear,3);assert.throws(()=>positionFor(addDays(end,1),'vacation-day',2026,THREE_YEAR));assert.throws(()=>careerRange(2062,THREE_YEAR));
@@ -83,7 +77,7 @@ import { derivePanel,ABILITY_NAMES,STATE_NAMES } from '../src/player/panel.js';
 import { directedKey,contactKey } from '../src/world/relationships.js';
 import { schoolResponsibilities } from '../src/world/registry.js';
 import { validateWorld } from '../src/world/validation.js';
-test('calendar-integration T2: real seeded openings preserve novice contracts, streams, roster and teaching load',()=>{
+test('calendar-integration T2: real seeded openings preserve novice contracts, streams, roster and teaching subject',()=>{
  const hard=experiencedOpening('hard'),ordinary=hard.numeric.evolution.world;
  const baseline=t1World('hard');assert.deepEqual(hard.numeric,baseline.numeric);
  for(const [difficulty,tenure] of [['easy',20],['normal',10],['hard',1]]){
@@ -92,7 +86,7 @@ test('calendar-integration T2: real seeded openings preserve novice contracts, s
   assert.equal(r.history.length,1);assert.equal(r.history[0].type,'school');assert.equal(w.events.length,0);assert.equal(w.numeric.receipts.length,0);assert.equal(r.numericArchives.length,0);
   assert.equal(n.classroom.studentIds.length,40);assert.equal(n.registry.cohorts.length,1);assert.deepEqual(n.people,ordinary.people);assert.deepEqual(n.families,ordinary.families);assert.deepEqual(n.careLinks,ordinary.careLinks);assert.deepEqual(n.registry.enrollments,ordinary.registry.enrollments);
   assert.deepEqual(n.random,ordinary.random);assert.deepEqual(w.random,hard.random);assert.deepEqual(w.numeric.random,hard.numeric.random);assert.deepEqual(w.numeric.evolution.random,hard.numeric.evolution.random);assert.deepEqual(n.player.random,ordinary.player.random);
-  const table=r.plan.tables[0];assert.equal(table.lessons.length,18);assert.ok(table.lessons.some(l=>l.classId===table.homeClassId));assert.deepEqual(table,runtimeOf(hard).plan.tables[0]);
+  assert.ok(!Object.hasOwn(r.plan,'tables'));assert.equal(r.plan.subject,runtimeOf(hard).plan.subject);
   assert.deepEqual(n.registry.assignments,ordinary.registry.assignments);validateWorld(n,{stage:'runtime'});
   if(difficulty==='hard'){assert.equal(n.player.version,1);assert.equal(n.background,undefined);assert.deepEqual(STATE_NAMES.map(k=>p[k]),[100,100,100,100]);assert.equal(ABILITY_NAMES.reduce((s,k)=>s+p[k],0),240);}
   else{
@@ -109,7 +103,7 @@ test('calendar-integration T2: responsibilities have bounded school provenance a
  for(let seed=0;seed<12&&(!withDuty||!withoutDuty);seed++){const w=experiencedOpening('easy',seed);if(schoolResponsibilities(w.numeric.evolution.world).length)withDuty=w;else withoutDuty=w;}
  assert.ok(withDuty&&withoutDuty);
  const n=withDuty.numeric.evolution.world,[duty]=schoolResponsibilities(n);assert.equal(duty.personId,withDuty.identity.playerId);assert.equal(duty.scope,n.school.id);assert.ok(n.registry.assignments.some(a=>a.personId===duty.appointedBy&&a.roleId===1));assert.equal(duty.authority,'coordination-only');assert.equal(duty.subject,duty.title==='subject-convenor'?runtimeOf(withDuty).plan.subject:null);assert.ok(duty.responsibilities.length>=2);assert.ok(n.background.episodes.some(e=>e.id===duty.sourceId&&e.type==='school-service'));
- assert.equal(n.registry.assignments.filter(a=>a.personId===withDuty.identity.playerId&&a.roleId===9&&a.until===null).length,1);assert.equal(n.people[withDuty.identity.playerId],undefined);assert.equal(runtimeOf(withDuty).plan.tables[0].lessons.length,18);
+ assert.equal(n.registry.assignments.filter(a=>a.personId===withDuty.identity.playerId&&a.roleId===9&&a.until===null).length,1);assert.equal(n.people[withDuty.identity.playerId],undefined);assert.equal(runtimeOf(withDuty).plan.subject,'國文');
  duty.title='principal';assert.notEqual(schoolResponsibilities(n)[0].title,'principal');
  assert.deepEqual(schoolResponsibilities(experiencedOpening('hard').numeric.evolution.world),[]);
 });

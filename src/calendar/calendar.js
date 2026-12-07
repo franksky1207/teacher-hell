@@ -2,7 +2,6 @@
 import { THREE_YEAR_SENIOR_CALENDAR as SENIOR_CALENDAR } from './three-year-senior.js';
 import { THREE_YEAR_FIXED_CALENDAR } from './three-year-calendar.js';
 import { addDays,dayNumber,weekday,weekMonday,requireCalendar as need,freezeData } from './civil.js';
-import { validateTimetable } from './timetable.js';
 export const CALENDAR=freezeData(THREE_YEAR_FIXED_CALENDAR);
 export const THREE_YEAR_CALENDAR=CALENDAR;
 export const seniorCalendar=freezeData(SENIOR_CALENDAR);
@@ -101,11 +100,6 @@ export function mockPhaseSummary(date,grade,slotId,version=CALENDAR_VERSION){
  const node=day.activities.find(a=>a.kind.startsWith('mock-')&&slot.activityIds.includes(a.id));
  return node?{nodeId:node.id,phase:slotId,family:node.family,countsTowardSemester:false,resultScope:node.resultScope,eligibilityContract:node.eligibilityContract,individualResults:null}:null;
 }
-export function slotOccupancy(date,grade,slotId,table=null,version=CALENDAR_VERSION){
- const day=calendarDay(date,grade,version),slot=day.slots.find(s=>s.id===slotId);need(slot,'SLOT',`Unknown ${date} grade ${grade} slot ${slotId}`);
- let lesson=null;if(table){validateTimetable(table);need(day.courseSemesterId===table.semesterId,'TIMETABLE','Wrong semester timetable');if(!slot.protected&&!day.exam&&['school','summer-camp','winter-camp'].includes(day.kind)&&slot.period)lesson=table.lessons.find(l=>l.weekday===day.weekday&&l.period===slot.period)??null;}
- return {...slot,lesson,teachingAutomatic:lesson!==null};
-}
 export const THREE_YEAR='three-year';
 export const DIFFICULTY_TENURE=Object.freeze({easy:20,normal:10,hard:1});
 /** Only an explicit three-year career identity is accepted; legacy 30-year plans are retired. */
@@ -132,7 +126,7 @@ export function positionFor(date,slotId,startYear,mode=THREE_YEAR,version=SENIOR
  const range=careerRange(startYear,mode);need(date>=range.start&&date<=range.end,'RANGE',`Date outside supported ${careerYears(mode)}-year career`);const y=Number(date.slice(0,4)),meta=yearData(y),lastOpening=date>=meta.autumnStart?y:y-1;
  const serviceYear=Math.max(1,lastOpening-startYear+1),openingDate=serviceYear===1?range.start:yearData(startYear+serviceYear-1).autumnStart;
  const stats=date>meta.springFinal?`${y}:autumn`:date>meta.winterFinal?`${y}:spring`:`${y-1}:autumn`;
- slotOccupancy(date,gradeAt(date,startYear),slotId,null,version);
+ need(calendarDay(date,gradeAt(date,startYear),version).slots.some(s=>s.id===slotId),'SLOT','Unknown calendar slot');
  return {date,slotId,schoolYearId:`challenge:${startYear}:${serviceYear}`,openingId:`opening:${openingDate}`,serviceYear,statisticsPeriodId:stats};
 }
 export const cursorFor=(date,slotId,startYear,version=CALENDAR_VERSION)=>{const slots=calendarDay(date,gradeAt(date,startYear),version).slots,index=slots.findIndex(s=>s.id===slotId);need(index>=0,'SLOT','Unknown slot');return dayNumber(date)*32+index;};

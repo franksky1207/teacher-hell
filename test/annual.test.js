@@ -92,7 +92,7 @@ test('annual: import cannot erase retired attempts by stripping both derived lin
  const w=runtimeScenario(),options=tag=>({attemptId:id('attempt',tag),seeds:{settlement:33,streams:{events:44}}});
  const first=forkWorldAttempt(w,options('annual-first')),second=forkWorldAttempt(w,options('annual-second'),first);
  const bad=structuredClone(second);delete bad.extensions[ATTEMPT_LINEAGE_KEY];delete runtimeOf(bad).history.at(-1).data.attemptIds;
- assert.throws(()=>restoreSave({kind:'teacher-hell-save',version:2,world:bad,opening:w}),/lineage is missing/);
+ assert.throws(()=>restoreSave({kind:'teacher-hell-save',version:3,world:bad,opening:w}),/lineage is missing/);
 });
 
 test('annual: real choices in the same admitted story create different official snapshot evidence',()=>{

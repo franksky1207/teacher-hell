@@ -22,7 +22,7 @@ export async function schoolStorage(testId){
  await a.execute(q);const after=await db.read(1);check(after.payload.world.numeric.evolution.world.classroom.studentIds.length===38,'School transfer roster');
  check((await a.execute(q)).duplicate,'School resend generated a person twice');check(equal(after,await db.read(1)),'Duplicate changed stored school');
  const text=await a.export(),b=await createStoredSession(db,2);await b.import(text,{expectedToken:null});check(equal(b.snapshot().payload,a.snapshot().payload),'School export/import lost identity/history');
- const c=await createStoredSession(db,3);await c.initialize(w);await c.retry({attemptId:createId('attempt',['school-browser-retry']),seeds:{settlement:81,streams:{events:82,schedule:83}}});
+ const c=await createStoredSession(db,3);await c.initialize(w);await c.retry({attemptId:createId('attempt',['school-browser-retry']),seeds:{settlement:81,streams:{events:82}}});
  check(equal(c.snapshot().payload.world.numeric.evolution.world.registry,w.numeric.evolution.world.registry),'Retry regenerated school people');
  let fourth=false;try{await db.read(4);}catch{fourth=true;}check(fourth,'Fourth career slot accepted');
  await db.close();const reopened=createIndexedDBStorage({factory:globalThis.indexedDB,namespace:'test',testId:name}),restored=await createStoredSession(reopened,1);

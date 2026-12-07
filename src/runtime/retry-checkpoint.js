@@ -23,7 +23,7 @@ export function validateRetryCheckpoint(w){
  const entries=r.history.filter(h=>h.cursor===r.plan.cursor);
  if(date===y.summerCamp){
   need(p.slotId===day.slots[0].id&&entries.some(h=>h.type==='time')&&entries.every(h=>h.operationId===last?.id),'Capture summer on entry before its first action');
-  need(w.numeric.evolution.world.registry.academicYear===Number(date.slice(0,4))&&r.plan.tables.at(-1).semesterId===`${date.slice(0,4)}:autumn`,'Summer requires promoted affiliations and prepared timetable');
+  need(w.numeric.evolution.world.registry.academicYear===Number(date.slice(0,4)),'Summer requires promoted affiliations');
   return;
  }
  need(date===y.winterFinal&&p.slotId===day.slots.at(-1).id&&entries.some(h=>h.type==='slot-complete'),'Winter checkpoint follows the completed final slot');

@@ -11,7 +11,7 @@ import { prepareWorldOperation,forkWorldAttempt } from '../src/runtime/transacti
 import { restoreWorldState,runtimeOf } from '../src/runtime/model.js';
 import { failureResult } from '../src/runtime/homeroom.js';
 import { yearData,calendarDay,gradeAt,positionFor,cursorFor,planMode,nextPosition } from '../src/calendar/calendar.js';
-import { schoolCatalogue,applySchoolOperation } from '../src/world/registry.js';
+import { applySchoolOperation } from '../src/world/registry.js';
 import { createSave,restoreSave,encodeSave,sameToken,saveToken } from '../src/storage/format.js';
 import { createStoredSession } from '../src/storage/session.js';
 import { packStoredText,unpackStoredText,createIndexedDBStorage } from '../src/storage/indexeddb.js';
@@ -33,7 +33,6 @@ function summer(year){
  for(let y=2027;y<=year;y++)n=applySchoolOperation(n,{type:'school-year',academicYear:y},before);
  w.numeric.evolution.world=n;w=restoreWorldState(w);
  w.extensions[REVIEW_KEY]=clone(summer(2026).extensions[REVIEW_KEY]);
- w=apply(w,[{type:'prepare-semester',semesterId:`${year}:autumn`,classes:schoolCatalogue(n,['國文']),homeClassId:n.registry.homeClassId}]);
  return apply(w,[{type:'finish-slot',completedActivityIds:[]},{type:'advance-time',planId:runtimeOf(w).plan.id,steps:1}]);
 }
 function winter(year){
@@ -72,7 +71,6 @@ test('group 2: three winter confirmations, atomic capture, next original slot an
   const next=apply(cp,[{type:'advance-time',planId:runtimeOf(cp).plan.id,steps:1}]);assert.deepEqual(next.position,nextPosition(cp.position,2026,'three-year',runtimeOf(cp).plan.calendarVersion));
   const beforeCamp=new Date(Date.parse(yearData(year).winterCamp)-86400000).toISOString().slice(0,10);
    let prepared=relocate(next,beforeCamp,calendarDay(beforeCamp,gradeAt(beforeCamp,2026)).slots.at(-1).id);
-  prepared=apply(prepared,[{type:'prepare-semester',semesterId:`${year}:spring`,classes:schoolCatalogue(prepared.numeric.evolution.world,['國文']),homeClassId:prepared.numeric.evolution.world.registry.homeClassId}]);
   const spring=relocate(prepared,yearData(year).springStart,'early');const retry=forkWorldAttempt(cp,options(spring,'winter-'+year),spring);assert.deepEqual(retry.position,cp.position);
   const resumed=apply(retry,[{type:'advance-time',planId:runtimeOf(retry).plan.id,steps:1}]);assert.deepEqual(resumed.position,next.position);
   assert.equal(runtimeOf(resumed).history.filter(h=>h.type==='slot-complete'&&h.at.date===cp.position.date).length,1);
@@ -111,11 +109,11 @@ test('group 4: prior semester evidence retained, no extra annual or career settl
  for(const file of ['src/runtime/annual.js','src/runtime/career.js','src/runtime/homeroom.js','src/calendar/three-year-calendar.js'])assert.ok(readFileSync(new URL('../'+file,import.meta.url)).length);
 });
 
-test('group 5: v2 roundtrip, gzip, three slots, CAS/failed-write atomicity and single save capacity',async t=>{
+test('group 5: v3 roundtrip, gzip, three slots, CAS/failed-write atomicity and single save capacity',async t=>{
  const engineering=runtimeScenario();assert.deepEqual(restoreSave(encodeSave(createSave(engineering,engineering))).world,engineering);
  const {upper,finished,read,checkpoint:cp}=winter(2027),db=memory();await db.write(1,createSave(finished,upper),null);const s=await createStoredSession(db,1),before=s.snapshot();
  db.fail();await assert.rejects(s.execute(read),/quota/);assert.deepEqual(s.snapshot(),before);assert.deepEqual(await db.read(1),before);
- await s.execute(read);const text=await s.export();assert.equal(JSON.parse(text).version,2);const packed=await packStoredText(text);assert.equal(packed.metadata.codec,'gzip');assert.equal(await unpackStoredText(packed.metadata,packed.pages),text);
+ await s.execute(read);const text=await s.export();assert.equal(JSON.parse(text).version,3);const packed=await packStoredText(text);assert.equal(packed.metadata.codec,'gzip');assert.equal(await unpackStoredText(packed.metadata,packed.pages),text);
  const copy=await createStoredSession(db,2);await copy.import(text,{expectedToken:null});assert.deepEqual(copy.snapshot().payload,createSave(cp,cp));assert.equal((await db.read(3)).payload,null);
  await assert.rejects(s.import(text,{expectedToken:before.token,confirmed:true}),{code:'STALE'});
  assert.throws(()=>restoreSave({...JSON.parse(text),version:1}),{code:'VERSION'});

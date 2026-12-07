@@ -46,9 +46,9 @@ test('academics: transfer/suspension preserves person baseline and enrollment pr
  assess(s,{termId:'t',round:1,activeIds:['p']},rng);const progressed=structuredClone(s.students.p);applyAcademic(s,{...input,action:'sync',roster:[{id:'returned',personId:'p',classId:'home'},{id:'transfer',personId:'q',classId:'home'}]},rng);assert.deepEqual(s.students.p,progressed);assert.deepEqual(Object.fromEntries(Object.entries(s.students.p.subjects).map(([k,v])=>[k,v.baseline])),Object.fromEntries(Object.entries(baseline.subjects).map(([k,v])=>[k,v.baseline])));assert.equal(s.terms.t.rows[0].enrollmentId,'returned');
  for(const round of [2,3,0])assess(s,{termId:'t',round,activeIds:['q']},rng);closeTerm(s,{termId:'t'});assert.equal(s.terms.t.results.length,0); // neither has a complete set; never invent prior-school marks
 });
-test('campus: lunch has no activity menu and normal teaching preserves the eighteen-lesson table',async()=>{
- let w=academicWorld(74,'2026-07-20','lunch');assert.deepEqual(schoolActions(w),['automatic']);assert.equal(runtimeOf(w).plan.tables[0].lessons.length,18);assert.throws(()=>applySchool(w,[{type:'school-action',activity:'rest'}]),/legal/);
- w=applySchool(w,[{type:'school-action',activity:'automatic'}]);assert.equal(w.position.slotId,'noon');assert.equal(runtimeOf(w).plan.tables[0].lessons.length,18);
+test('campus: lunch remains automatic independently of class scheduling',async()=>{
+ let w=academicWorld(74,'2026-07-20','lunch');assert.deepEqual(schoolActions(w),['automatic']);assert.ok(!Object.hasOwn(runtimeOf(w).plan,'tables'));assert.throws(()=>applySchool(w,[{type:'school-action',activity:'rest'}]),/legal/);
+ w=applySchool(w,[{type:'school-action',activity:'automatic'}]);assert.equal(w.position.slotId,'noon');assert.ok(!Object.hasOwn(runtimeOf(w).plan,'tables'));
 });
 test('academics: publishing a real transcript grants only teacher/student knowledge and restores identically',()=>{
  let w=completeAcademic(74),personId=w.numeric.evolution.world.classroom.studentIds[0];w=applySchool(w,[{type:'academic',action:'publish',termId:'2026:autumn',personId}]);const report=runtimeOf(w).facts.find(f=>f.data.type==='academic-report');assert.ok(report);const knowers=runtimeOf(w).knowledge.filter(k=>k.factId===report.id).map(k=>k.actorId);assert.deepEqual(new Set(knowers),new Set([w.identity.playerId,personId]));assert.deepEqual(restoreWorldState(JSON.stringify(w)),w);assert.throws(()=>applySchool(w,[{type:'academic',action:'publish',termId:'2026:autumn',personId}]),/already/);
@@ -150,11 +150,11 @@ test('A1 qualification: six recorded semesters never override an unexpired study
 });
 
 test('A1 compatibility: v1 academic journal in a current three-year save restores byte-exact and retry retains its policy',async()=>{
- const {createHash}=await import('node:crypto'),{restoreRandom}=await import('../src/numeric/random.js'),{applyAcademic,academicVersion}=await import('../src/runtime/academics.js');
+ const {restoreRandom}=await import('../src/numeric/random.js'),{applyAcademic,academicVersion}=await import('../src/runtime/academics.js');
  let w=academicWorld(74),d=runtimeOf(w).history.find(h=>h.type==='academic').data;d.version=1;
  const rng=restoreRandom(d.randomBefore);d.result=applyAcademic(emptyAcademics(1),structuredClone(d.input),rng,1);d.randomAfter=rng.snapshot();w.random.academics=rng.snapshot();w=restoreWorldState(w);
  for(const round of [1,2,3,0])w=assessAcademicRound(w,round);w=applySchool(w,[{type:'academic',action:'close',termId:'2026:autumn'}]);
- const text=encodeSave(createSave(w));assert.equal(createHash('sha256').update(text).digest('hex'),'21814842724f16284394acb942f81e638cfd502272ea2305a12160a4da754f7e','Pinned three-year save with the v1 academic journal');assert.equal(encodeSave(restoreSave(text)),text);
+ const text=encodeSave(createSave(w));assert.equal(JSON.parse(text).version,3);assert.deepEqual(academicState(restoreSave(text).world),academicState(w));assert.equal(encodeSave(restoreSave(text)),text);
  const initial=eventWorld(74),retried=forkWorldAttempt(initial,{attemptId:createId('attempt',['a1-old-policy-retry']),seeds:{settlement:9,streams:Object.fromEntries(Object.keys(initial.random).map((k,i)=>[k,i+10]))}},w);
  assert.equal(academicVersion(retried),1);const resumed=applySchool(retried,[{type:'academic',action:'open',termId:'2026:autumn'}]);assert.equal(runtimeOf(resumed).history.find(h=>h.type==='academic').data.version,1);assert.deepEqual(restoreSave(encodeSave(createSave(resumed))).world,resumed);
  const tampered=structuredClone(retried);runtimeOf(tampered).history.findLast(h=>h.type==='retry').data.academicPolicy=2;assert.throws(()=>restoreWorldState(tampered),/policy/);

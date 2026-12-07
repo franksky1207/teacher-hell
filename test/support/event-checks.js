@@ -26,7 +26,7 @@ export async function eventStorageChecks(t){
  let rejected=false;try{await failed.execute(admit);}catch{rejected=true;}check(rejected&&same(await t.db.read(1),disk),'Admission failure left half event');check(same(failed.snapshot().payload.world.random.events,original),'Failure advanced RNG');await faulty.close();
  await t.session.execute(admit);check(t.session.snapshot().payload.world.events[0].id===s.eventId,'Locked identity changed on admit');
  const text=await t.session.export(),two=await createStoredSession(t.db,2);await two.import(text,{expectedToken:null});check(same(two.snapshot().payload,t.session.snapshot().payload),'Export/import lost event history');
- const three=await createStoredSession(t.db,3);await three.initialize(eventWorld());await three.retry({attemptId:createId('attempt',['event-browser-retry']),seeds:{settlement:1,streams:{events:2,schedule:3}}});
+ const three=await createStoredSession(t.db,3);await three.initialize(eventWorld());await three.retry({attemptId:createId('attempt',['event-browser-retry']),seeds:{settlement:1,streams:{events:2}}});
  check(!runtimeOf(three.snapshot().payload.world).history.some(h=>h.type==='event-selection'),'Retry introduced ghost event');
  check(same((await t.db.read(2)).payload,t.session.snapshot().payload),'Other slots modified events');
  const signature=JSON.stringify(await t.db.read(1));await t.db.close();const reopened=createIndexedDBStorage(t.options),saved=await reopened.read(1);check(JSON.stringify(saved)===signature,'DB reopen changed selection');await reopened.close();

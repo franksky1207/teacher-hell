@@ -23,13 +23,11 @@ import { createRelationship, createReputation, directedKey, contactKey } from '.
 import { compileNpcUpdate, checkNpcGroup, compileNpcClarification } from './autonomy.js';
 import { compileStory, guardStoryOperation, storyContent } from './story.js';
 import { registerEventCatalogue, selectWorldEvents, admissionEvent, lifecycleChange, eventExposure, guardSelectedProgress, selectedEvent } from './event-selection.js';
-import { initializeRegistry, schoolCatalogue } from '../world/registry.js';
 import { careerRange } from '../calendar/calendar.js';
-import { SUBJECT_LOAD } from '../calendar/timetable.js';
 import { executeSchool, arrangeReplenishment, dueTransfers } from './school.js';
 import { deriveWorldPanel } from '../social/reputation.js';
 import { STATE_NAMES } from '../player/panel.js';
-import { isCampOpeningPosition,isFormal, planPosition, planVacation, createCalendarBaseline, guardCalendarOperation, calendarAdmission, finishCalendarSlot, advanceFormalSlot, prepareSemester } from './schedule.js';
+import { isCampOpeningPosition,isFormal, planPosition, planVacation, createCalendarBaseline, guardCalendarOperation, calendarAdmission, finishCalendarSlot, advanceFormalSlot } from './schedule.js';
 import { createId, validateId, validateEventEnvelope, restoreFoundationEnvelope, schoolEnrollmentReferences } from '../contracts/foundation.js';
 import { canonicalData, createSettlementSession, startSettlement } from '../changes/settlement.js';
 import { targetRecord } from '../changes/targets.js';
@@ -145,13 +143,15 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       for(const child of children)numericSession=execute(world,command,child,numericSession,receipt,false,false,true);
     }
   } else if(op.type==='campus'){
-    ensure(!pCareerConsumesSlot(world)||formalSlot(world).slot.protected||formalSlot(world).slot.teachingAutomatic||['exam','assembly','class-meeting'].includes(formalSlot(world).slot.kind)||['lunch','noon','dinner'].includes(world.position.slotId),'P_SLOT_CONSUMED','P 已經涵蓋這個時段，不能再獲取自由活動結果');
+    ensure(!pCareerConsumesSlot(world)||formalSlot(world).slot.protected||['exam','assembly','class-meeting'].includes(formalSlot(world).slot.kind)||['lunch','noon','dinner'].includes(world.position.slotId),'P_SLOT_CONSUMED','P 已經涵蓋這個時段，不能再獲取自由活動結果');
     assertShape(op,['type','activity']);syncNumeric(world,numericSession);const data=compileCampus(world,op.activity);
     for(const child of data.operations)numericSession=execute(world,command,child,numericSession,receipt,false,false,true);
     world.random.campus=data.randomAfter;history(world,command,'campus',null,null,[],data);
   } else if(op.type==='school-action'){
     assertShape(op,['type','activity']);ensure(schoolEnabled(world),'SCHOOL','Open academic term before school actions');
-    numericSession=execute(world,command,{type:'campus',activity:op.activity},numericSession,receipt);
+    if(formalSlot(world).slot.kind==='period'){
+      ensure(op.activity==='automatic'&&schoolActions(world).includes('automatic'),'SCHOOL_ACTION','A pending event or unavailable routine blocks this period');
+    }else numericSession=execute(world,command,{type:'campus',activity:op.activity},numericSession,receipt);
     numericSession=execute(world,command,{type:'finish-slot',completedActivityIds:formalSlot(world).slot.activityIds},numericSession,receipt);
     if(pendingSemesterReview(world))return numericSession;
     return execute(world,command,{type:'advance-time',planId:r.plan.id,steps:1},numericSession,receipt);
@@ -338,7 +338,6 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       const complete=r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor);
       if(!complete){
         const day=runtimeCalendarDay(world);
-        if(formalSlot(world).slot.teachingAutomatic&&!r.history.some(h=>h.type==='campus'&&h.cursor===r.plan.cursor)&&!schoolEventOccupied(world))numericSession=execute(world,command,{type:'campus',activity:'automatic'},numericSession,receipt);
         if(day.slots.at(-1).id===world.position.slotId&&!r.history.some(h=>h.type==='campus'&&h.cursor===r.plan.cursor)&&!schoolEventOccupied(world))numericSession=execute(world,command,{type:'campus',activity:world.position.date===task.startDate?'aftercare-admin':'rest'},numericSession,receipt);
         numericSession=execute(world,command,{type:'finish-slot',completedActivityIds:[]},numericSession,receipt);
       }
@@ -355,8 +354,8 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     const panel=deriveWorldPanel(numericSession.world());planVacation(world,op,Object.fromEntries(STATE_NAMES.map(k=>[k,panel[k]])));history(world,command,'vacation-plan',null,null,[],{id:op.id,direction:op.direction,weeks:op.weeks});
   } else if(op.type==='finish-slot') {
     const activeSlot=formalSlot(world).slot;
-    const consumed=pCareerConsumesSlot(world)&&!activeSlot.protected&&!activeSlot.teachingAutomatic&&!['exam','assembly','class-meeting'].includes(activeSlot.kind)&&!['lunch','noon','dinner'].includes(world.position.slotId);
-    if(schoolEnabled(world)&&!consumed&&!aftercareActive(world)&&!schoolEventOccupied(world)&&!r.history.some(h=>h.type==='campus'&&h.cursor===r.plan.cursor)){
+    const consumed=pCareerConsumesSlot(world)&&!activeSlot.protected&&!['exam','assembly','class-meeting'].includes(activeSlot.kind)&&!['lunch','noon','dinner'].includes(world.position.slotId);
+    if(schoolEnabled(world)&&activeSlot.kind!=='period'&&!consumed&&!aftercareActive(world)&&!schoolEventOccupied(world)&&!r.history.some(h=>h.type==='campus'&&h.cursor===r.plan.cursor)){
       const activity=r.plan.vacation?.direction??(schoolActions(world).includes('automatic')?'automatic':null);
       ensure(activity,'SCHOOL_ACTION','Choose the legal routine activity before completing this slot');
       numericSession=execute(world,command,{type:'campus',activity},numericSession,receipt);
@@ -381,8 +380,6 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     }}
     if(schoolEnabled(world)&&entranceCalendarEnabled(world)&&formalSlot(world).day.slots.at(-1).id===world.position.slotId)for(const entrance of nextEntranceOperations(world,academicState(world)))numericSession=execute(world,command,entrance,numericSession,receipt,false,false,true);
     const review=semesterReviewData(world);if(review)history(world,command,'semester-review',null,null,[],review);
-  } else if(op.type==='prepare-semester') {
-    prepareSemester(world,op);history(world,command,'timetable',null,null,[],{semesterId:op.semesterId});
   } else if(op.type==='advance-time') {
     ensure(!pendingSemesterReview(world),'REVIEW_PENDING','Read the saved semester review before advancing');
     if(world.extensions[ANNUAL_KEY]&&calendarMilestones(world).annualSettlementReady)ensure(annualResult(world),'ANNUAL_PENDING','Settle the academic year before continuing');
@@ -571,9 +568,7 @@ export function startCalendarWorld(foundation,options){const adopted=createCalen
 export function startSchoolCareer(foundation,{startYear,subject,seed,career=null}){
  ensure(foundation.enrollments.length===0,'MIGRATION','Reference-only affiliations need explicit migration');
  ensure(career!==null,'MODE','A three-year career identity is required');
- const preview=clone(foundation.numeric.evolution.world),mode=planMode({validation:'fixed-calendar-v2',career});
- initializeRegistry(preview,{academicYear:startYear,date:careerRange(startYear,mode).start});
- const baseline=startCalendarWorld(foundation,{startYear,subject,seed,career,classes:schoolCatalogue(preview,Object.keys(SUBJECT_LOAD)),homeClassId:preview.classroom.id});
+ const baseline=startCalendarWorld(foundation,{startYear,subject,seed,career});
  return prepareWorldOperation(baseline,{id:createId('operation',[baseline.identity.careerId,'initialize-three-year-school',String(startYear),career.difficulty,...(career.version===2?['background-v1',String(career.backgroundSeed)]:[])]),attemptId:baseline.identity.attemptId,expectedRevision:0,actorId:baseline.identity.playerId,preconditions:[],calendarContext:{kind:'procedure'},operations:[{type:'school',basisFactId:null,change:{type:'school-initialize',academicYear:startYear}}]}).world;
 }
 

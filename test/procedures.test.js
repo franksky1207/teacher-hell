@@ -17,7 +17,7 @@ test('procedures: different official periods, frozen future versions and holiday
 });
 test('procedures: sourced parallel cases immediately protect/report without drawing formal events',()=>{
  let w=procedureWorld(),out=openProcedure(w,'bullying','bullying',{childProtection:true});w=out.world;w=openProcedure(w,'gender').world;w=openProcedure(w,'self-harm','risk',{suicideBehavior:false,emergency:true}).world;
- const s=institutionState(w);assert.equal(s.cases.length,3);assert.equal(s.cases[0].finding,null);assert.ok(s.cases[0].obligations.filter(o=>o.automatic).every(o=>o.completedAt));assert.ok(!s.cases[2].obligations.some(o=>o.id==='suicide-report'));assert.ok(s.cases[2].obligations.some(o=>o.id==='emergency-response'&&o.completedAt));assert.equal(runtimeOf(w).history.filter(h=>h.type==='event-selection').length,0);assert.equal(runtimeOf(w).plan.tables[0].lessons.length,18);assert.deepEqual(restoreWorldState(JSON.stringify(w)),w);
+ const s=institutionState(w);assert.equal(s.cases.length,3);assert.equal(s.cases[0].finding,null);assert.ok(s.cases[0].obligations.filter(o=>o.automatic).every(o=>o.completedAt));assert.ok(!s.cases[2].obligations.some(o=>o.id==='suicide-report'));assert.ok(s.cases[2].obligations.some(o=>o.id==='emergency-response'&&o.completedAt));assert.equal(runtimeOf(w).history.filter(h=>h.type==='event-selection').length,0);assert.equal(runtimeOf(w).plan.subject,'國文');assert.deepEqual(restoreWorldState(JSON.stringify(w)),w);
 });
 test('procedures: exact source authorization, forged classification, authority, atomic rollback and dedup',()=>{
  let w=procedureWorld();const out=openProcedure(w);w=out.world;assert.equal(prepareWorldOperation(w,out.request).duplicate,true);assert.throws(()=>executeProcedure(w,{...out.operation.change,id:'another'},offices(w,8)[0]),/source|authority|handler/);
@@ -27,7 +27,7 @@ test('procedures: exact source authorization, forged classification, authority, 
 test('procedures: duties accept/refuse/negotiate, finite tenure, handover and no timetable/numeric duplication',()=>{
  let w=procedureWorld();const player=w.identity.playerId,offer=id=>({action:'duty-offer',id,personId:player,kind:'project',description:'跨學期整理校務資料',until:'2028-06-30',endCondition:'計畫驗收或撤銷',mandatory:false});
  for(const [i,response] of ['accept','refuse','negotiate'].entries()){w=executeProcedure(w,offer('duty:'+i)).world;w=executeProcedure(w,{action:'duty-response',id:'duty:'+i,response},player).world;}
- const s=institutionState(w);assert.deepEqual(s.duties.map(d=>d.status),['active','declined','pending-resolution']);const holderId=offices(w,8)[0];w=executeProcedure(w,{action:'duty-change',id:'duty:0',mode:'handover',holderId,until:'2028-06-30'}).world;assert.equal(institutionState(w).duties[0].holderId,holderId);assert.equal(runtimeOf(w).plan.tables[0].lessons.length,18);assert.equal(w.numeric.receipts.length,0);assert.deepEqual(restoreSave(encodeSave(createSave(w))).world,w);
+ const s=institutionState(w);assert.deepEqual(s.duties.map(d=>d.status),['active','declined','pending-resolution']);const holderId=offices(w,8)[0];w=executeProcedure(w,{action:'duty-change',id:'duty:0',mode:'handover',holderId,until:'2028-06-30'}).world;assert.equal(institutionState(w).duties[0].holderId,holderId);assert.equal(runtimeOf(w).plan.subject,'國文');assert.equal(w.numeric.receipts.length,0);assert.deepEqual(restoreSave(encodeSave(createSave(w))).world,w);
 });
 test('procedures: evidence provenance/custody/contradiction persists; accusation never establishes finding',()=>{
  let out=openProcedure(procedureWorld(),'teacher-conduct'),w=addEvidence(out.world,out.caseId,out.originFactId);w=addEvidence(w,out.caseId,out.originFactId,'contradiction','partial',['evidence:one']);const c=institutionState(w).cases[0];assert.equal(c.finding,null);assert.equal(institutionState(w).evidence[1].integrity,'partial');assert.throws(()=>caseStep(w,out.caseId,'decide'),/investigation/);
@@ -45,7 +45,7 @@ test('procedures: case state is a qualification in original candidate pool witho
 test('procedures: 06→07 duty choices preserve secondary confirmation, once-only institution outcome and emotional protest',async()=>{
  const {dutyStoryRoute}=await import('./support/procedure-scenario.js');
  for(const [response,status] of [['accept','active'],['refuse','declined'],['negotiate','pending-resolution'],['protest','pending-resolution']]){
-  const out=await dutyStoryRoute(74,response);assert.equal(institutionState(out.pending).duties[0].status,'offered');assert.equal(institutionState(out.world).duties[0].status,status);assert.equal(prepareWorldOperation(out.world,out.request).duplicate,true);assert.deepEqual(restoreWorldState(JSON.stringify(out.world)),out.world);assert.equal(runtimeOf(out.world).plan.tables[0].lessons.length,18);
+  const out=await dutyStoryRoute(74,response);assert.equal(institutionState(out.pending).duties[0].status,'offered');assert.equal(institutionState(out.world).duties[0].status,status);assert.equal(prepareWorldOperation(out.world,out.request).duplicate,true);assert.deepEqual(restoreWorldState(JSON.stringify(out.world)),out.world);assert.equal(runtimeOf(out.world).plan.subject,'國文');
  }
 });
 

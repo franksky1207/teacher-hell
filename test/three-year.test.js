@@ -31,16 +31,16 @@ test('T4 A: source cardinality and missing evidence fail explicitly; no zeros, a
  const duplicated=fixture(3);duplicated.records.get('year:3').completionRef='completion:2';assert.throws(()=>score(duplicated));
 });
 
-test('T4 A: world projection scales actual teaching to three sources and quality to first two endpoints; prior background and annual grades do not score',()=>{
+test('T4 A: world projection does not promote old teaching evidence and retains two earlier quality endpoints; prior background and annual grades do not score',()=>{
  const w=completionContract({years:3});
  for(const h of runtimeOf(w).history.filter(h=>h.type==='annual-success')){
   const row=h.data.evidence.records.find(r=>r.kind==='handling');row.significant=false;
   h.data.evidence.sources.find(s=>s.id===row.id).criterion='assigned-lessons-with-confirmed-domain-results';
  }
- const e=careerEvidence(w,{years:3}),s=e.sources.find(s=>s.criterion==='three-year-confirmed-teaching-responsibility');
- assert.equal(s.outcomeRefs.length,3);assert.equal(e.sources.filter(s=>s.criterion==='historical-six-state-endpoint').length,2);
+ const e=careerEvidence(w,{years:3});
+ assert.ok(!e.sources.some(s=>s.criterion==='three-year-confirmed-teaching-responsibility'));assert.equal(e.sources.filter(s=>s.criterion==='historical-six-state-endpoint').length,2);
  const rate=x=>{const e=careerEvidence(x,{years:3});return rateThreeYearCareer({yearRefs:e.yearRefs,cohortRefs:e.cohortRefs},e.source);};
- const before=rate(w);assert.equal(before.status,'rated');
+ const before=rate(w);assert.equal(before.status,'insufficient');assert.ok(before.missing.some(x=>x.reason==='missing-handling-outcomes'));
  w.numeric.evolution.world.background={inventedPastAnnualGrades:Array(19).fill('SS')};
  for(const h of runtimeOf(w).history.filter(h=>h.type==='annual-success'))h.data.evidence.rating={score:0,grade:'F'};
  assert.deepEqual(rate(w),before);assert.throws(()=>restoreWorldState(w)); // Explicit contract double, never a production source.

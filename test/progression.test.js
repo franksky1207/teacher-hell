@@ -56,11 +56,11 @@ test('H5 notebook lists semesters chronologically and defaults to senior autumn,
  assert.deepEqual(d.terms.map(t=>t.id),['2026:autumn','2027:spring','2027:autumn','2028:spring','2028:autumn']);assert.equal(d.selectedTerm,'2028:autumn');assert.equal(d.terms[1].label,'2026學年度下學期');assert.equal(d.terms.at(-1).label,'2028學年度上學期');
 });
 
-test('H5 frozen senior summer mock is a legal first-slot transition and future timetable boundary',()=>{
+test('H5 frozen senior summer mock is a legal first-slot transition and school-year boundary',()=>{
  let w=eventWorld(74,null,null,{version:1,mode:THREE_YEAR,difficulty:'hard'});for(const date of ['2027-02-19','2027-09-01','2028-02-21'])w=academicAt(w,date);const mock=academicAt(w,'2028-07-27','morning');assert.equal(formalSlot(mock).slot.protected,true);w=academicAt(w,'2028-07-24','early');w=academicAt(w,'2028-07-23',calendarDay('2028-07-23',2,w.extensions['teacher-hell/world'].plan.calendarVersion).slots.at(-1).id);const c=progressionContext(w),p=c.plan;
  assert.equal(isCampOpeningPosition(p,{date:'2028-07-24',slotId:'morning'}),false);assert.equal(isCampOpeningPosition(p,{date:'2028-07-24',slotId:'early'}),true);assert.equal(isCampOpeningPosition(p,{date:'2028-07-24',slotId:'afternoon'}),false);
  assert.equal(isCampOpeningPosition({...p,calendarVersion:CALENDAR_VERSION},{date:'2028-07-24',slotId:'early'}),true);
- assert.equal(p.tables.length,5);assert.throws(()=>academicAt(w,'2028-07-22'),/future semester|TIMETABLE/);
+ assert.ok(!Object.hasOwn(p,'tables'));
  const ready={...c,schoolEnabled:true,annualSettled:true,academicYear:2027,dayDrawn:true,slotComplete:true,catalogueIds:['entrance:guidance-v1']};assert.equal(planProgression(ready).request.operations[0].type,'transition-school-year');
 });
 

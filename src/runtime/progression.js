@@ -3,9 +3,7 @@ import {rejectedIssueReservation} from './issue-candidates.js';
 import {isCampOpeningPosition} from './schedule.js';
 /** One read-only controller over existing transactions; no clock, scores or results. */
 import { createId } from '../contracts/foundation.js';
-import { calendarDay,gradeAt,nextPosition,teachingTerm,yearData,planMode } from '../calendar/calendar.js';
-import { schoolCatalogue } from '../world/registry.js';
-import { SUBJECT_LOAD } from '../calendar/timetable.js';
+import { calendarDay,gradeAt,nextPosition,yearData,planMode } from '../calendar/calendar.js';
 import { schoolActions,schoolEnabled } from './campus.js';
 import { pendingSemesterReview } from './reviews.js';
 import { annualResult } from './annual.js';
@@ -17,7 +15,7 @@ import { aftercareWindow,aftercareAdoption,retiredAftercareReservation } from '.
 import { aftercareCatalogue } from './story-content.js';
 export function progressionContext(w,{enablePCareer=false}={}){
  const r=w.extensions['teacher-hell/world'],n=w.numeric.evolution.world,selected=r.history.filter(h=>h.type==='event-selection').flatMap(h=>h.data.selected),selectedIds=new Set(selected.map(s=>s.eventId)),states=new Map(r.history.filter(h=>h.type==='story').map(h=>[h.eventId,h.data.state]));
- return {identity:{...w.identity},position:{...w.position},revision:r.revision,plan:structuredClone(r.plan),actions:schoolActions(w),pendingReview:pendingSemesterReview(w)?.id??null,failed:!!failureResult(w),completed:!!careerResult(w),annualSettled:!!annualResult(w),schoolEnabled:schoolEnabled(w),academicYear:n.registry?.academicYear??null,homeClassId:n.registry?.homeClassId??null,classes:n.registry?schoolCatalogue(n,Object.keys(SUBJECT_LOAD)):[],catalogueIds:r.history.filter(h=>h.type==='event-catalogue').map(h=>h.data.catalogueId),
+ return {identity:{...w.identity},position:{...w.position},revision:r.revision,plan:structuredClone(r.plan),actions:schoolActions(w),pendingReview:pendingSemesterReview(w)?.id??null,failed:!!failureResult(w),completed:!!careerResult(w),annualSettled:!!annualResult(w),schoolEnabled:schoolEnabled(w),academicYear:n.registry?.academicYear??null,homeClassId:n.registry?.homeClassId??null,catalogueIds:r.history.filter(h=>h.type==='event-catalogue').map(h=>h.data.catalogueId),
  pStory:currentPCareerStory(w),pAction:((a)=>a?.type==='p-adopt'&&!enablePCareer?null:a)(pCareerAction(w)),pConsumes:pCareerConsumesSlot(w),dayDrawn:r.history.some(h=>h.type==='event-selection'&&h.at.date===w.position.date),slotComplete:r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor),reserved:selected.filter(s=>s.date===w.position.date&&s.slotId===w.position.slotId&&!retiredAftercareReservation(w,s.eventId)&&!rejectedIssueReservation(w,s.eventId)&&!w.events.some(e=>e.id===s.eventId)).map(s=>structuredClone(s)),stories:w.events.filter(e=>selectedIds.has(e.id)&&storyContent(w,e.id)&&states.get(e.id)?.mode!=='ended').map(e=>structuredClone(readStory(w,e.id))),aftercare:aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate?{...nextAftercareOperation(w),activeWeek:!!activeAftercareWeek(w),adopted:!!aftercareAdoption(w)}:null};
 }
 export function planProgression(c,{activity=null}={}){
@@ -41,15 +39,14 @@ export function planProgression(c,{activity=null}={}){
   if(c.aftercare.status==='advance')return {status:'action',request:c.aftercare.request,label:c.aftercare.activeWeek?'繼續本週善後':'推進一週善後',weekly:true};
   return {status:'attention-required',label:'請先處理待辦事件'};
  }
- const next=nextPosition(c.position,c.plan.startYear,planMode(c.plan),c.plan.calendarVersion),term=teachingTerm(next.date);
+ const next=nextPosition(c.position,c.plan.startYear,planMode(c.plan),c.plan.calendarVersion);
  if(next.date===yearData(Number(next.date.slice(0,4))).summerCamp&&isCampOpeningPosition(c.plan,next)&&c.academicYear<Number(next.date.slice(0,4))){
   if(!c.slotComplete)return {...request([{type:'campus',activity:'rest'},{type:'finish-slot',completedActivityIds:[]}]),label:'完成今日活動'};
   return {...request([{type:'transition-school-year'}]),label:'接續下一學年'};
  }
- if(term&&!c.plan.tables.some(t=>t.semesterId===term.id))return {...request([{type:'prepare-semester',semesterId:term.id,classes:c.classes,homeClassId:c.homeClassId}]),label:'確認新學期課表'};
  if(c.slotComplete)return {...request([{type:'advance-time',planId:c.plan.id,steps:1}]),label:'繼續日程'};
  const slot=day.slots.find(s=>s.id===c.position.slotId);
- if(c.pConsumes&&!slot.protected&&!slot.teachingAutomatic&&!['exam','assembly','class-meeting'].includes(slot.kind)&&!['lunch','noon','dinner'].includes(c.position.slotId))return {...request([{type:'finish-slot',completedActivityIds:slot.activityIds}]),label:'結束本時段'};
+ if(c.pConsumes&&!slot.protected&&!['exam','assembly','class-meeting'].includes(slot.kind)&&!['lunch','noon','dinner'].includes(c.position.slotId))return {...request([{type:'finish-slot',completedActivityIds:slot.activityIds}]),label:'結束本時段'};
  if(activity!==null&&!c.actions.includes(activity))throw new RangeError('Unavailable routine activity');
  const chosen=activity??['automatic','rest','routine','supervise','class-talk','prepare','private-life'].find(a=>c.actions.includes(a));
  if(!chosen)return {status:'attention-required',label:'請先處理待辦'};

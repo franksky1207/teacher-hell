@@ -1,3 +1,4 @@
+import { acceptsMissingHandling } from './annual.js';
 import { institutionState } from './procedures.js';
 import { planMode,THREE_YEAR } from '../calendar/calendar.js';
 import { yearData } from '../calendar/calendar.js';
@@ -8,7 +9,7 @@ import { academicState,readAcademicQualification } from './academics.js';
 /** Read-only N7 bridge. The validated world journal remains the sole authority.
  * No saved parallel world, fabricated annual successes, or implicit host clock. */
 import { rateThreeYearCareer } from '../assessment/career.js';
-import { mean,development,outcomeScore,CAREER_LIMITS } from '../assessment/grading.js';
+import { mean,development,CAREER_LIMITS } from '../assessment/grading.js';
 import { canonicalData } from '../changes/settlement.js';
 import { ABILITY_NAMES } from '../player/panel.js';
 
@@ -79,18 +80,6 @@ export function careerEvidence(w,{years:span=3}={}){
   // Never mutate the archived annual summary or its rating.
   records.set(summary.id,{...summary,evidenceRefs:[...summary.evidenceRefs,id]});sources.push({id,factId,annualId:h.id,...source});
  }
- // Sustained assigned teaching is a single career-scale responsibility outcome,
- // not a count of separate incidents. Reuse its measured N7 quality, never volume or tenure.
- // Committee findings stay independent; annual significance/grades are untouched.
- if(reports.length===span){
-  const deliverySources=[...new Map(sources.filter(s=>s.criterion==='assigned-lessons-with-confirmed-domain-results').map(s=>[s.id,s])).values()],delivery=deliverySources.map(s=>records.get(s.id));
-  const reader=sourceReader({provenance:'formal',resolve:id=>records.get(id)});yearRefs.forEach(ref=>loadYear(reader,ref));
-  if(delivery.length===span&&new Set(delivery.map(row=>row.year)).size===span&&delivery.every(row=>row.kind==='handling')&&!reader.missing.length){
-   observe(reports[span-1],'handling','sustained-teaching',outcomeScore(delivery),{criterion:'three-year-confirmed-teaching-responsibility',outcomeRefs:delivery.map(row=>row.id)} ,true);
-   const routineIds=new Set(delivery.map(row=>row.id));
-   for(const ref of yearRefs){const summary=records.get(ref);records.set(ref,{...summary,evidenceRefs:summary.evidenceRefs.filter(id=>!routineIds.has(id))});}
-  }
- }
  for(const h of reports){
   if(h.data.year<span)observe(h,'quality','historical-quality',mean(Object.values(h.data.end.states)),{criterion:'historical-six-state-endpoint',snapshotRef:h.data.end.id});
   observe(h,'continuity','legal-coverage',100*h.data.coverage.completed/h.data.coverage.slots,{criterion:'validated-legal-slot-coverage',coverageRef:h.id});
@@ -150,7 +139,7 @@ function compileCompletion(w){
  need(planMode(r.plan)===THREE_YEAR,'three-year career mode required');
  need(!r.history.some(h=>h.type==='annual-failure'&&h.data.year===span),'failed final year');
  const evidence=careerEvidence(w),rating=rateThreeYearCareer({yearRefs:evidence.yearRefs,cohortRefs:evidence.cohortRefs},evidence.source);
- need(rating.status==='rated','formal N7 evidence is insufficient');
+ need(acceptsMissingHandling(rating),'formal N7 evidence is insufficient');
  const first=reports[0].data.evidence.records.find(x=>x.id===evidence.records.get(evidence.yearRefs[0]).startRef),end=reports[span-1].data.end;
  const known=new Set(r.disclosures.filter(d=>d.actorId===w.identity.playerId).map(d=>d.factId));
  const visible=f=>known.has(f.id)||f.witnessIds.includes(w.identity.playerId);
@@ -186,9 +175,9 @@ function compileCompletion(w){
   need(registry.academicYear===r.plan.startYear+2&&registry.assignments.some(a=>a.personId===w.identity.playerId&&a.roleId===9&&a.classId===first.classroom.id&&a.until===w.position.date),'three-year duty must end on its real completion date');
   need(!registry.enrollments.some(e=>e.classId===first.classroom.id&&e.until===null),'original class still contains active enrollments');
   const graduated=archive.data.outcomes.filter(o=>o.qualification.eligible).length,delayed=archive.data.outcomes.length-graduated;
-  ending.fragments.push({layer:'objective',text:archive.data.outcomes.some(o=>o.qualification.version===2)?`本屆實際結屆學生中，${graduated}人符合畢業資格，${archive.data.outcomes.filter(o=>o.qualification.certificateEligible).length}人符合修業證明資格，${archive.data.outcomes.filter(o=>!o.qualification.eligible&&!o.qualification.certificateEligible).length}人尚未完成證書資格；未自動判定為延修。`:`本屆實際結屆學生中，${graduated}人符合畢業資格，${delayed}人依學籍制度延修。`,refs:[archive.id]},{layer:'objective',text:`三年正式總評為${rating.grade}，原始總分${rating.score}。`,refs:reports.map(h=>h.id)});
+  ending.fragments.push({layer:'objective',text:archive.data.outcomes.some(o=>o.qualification.version===2)?`本屆實際結屆學生中，${graduated}人符合畢業資格，${archive.data.outcomes.filter(o=>o.qualification.certificateEligible).length}人符合修業證明資格，${archive.data.outcomes.filter(o=>!o.qualification.eligible&&!o.qualification.certificateEligible).length}人尚未完成證書資格；未自動判定為延修。`:`本屆實際結屆學生中，${graduated}人符合畢業資格，${delayed}人依學籍制度延修。`,refs:[archive.id]},{layer:'objective',text:rating.status==='rated'?`三年正式總評為${rating.grade}，原始總分${rating.score}。`:'已完成三年任期；處理表現證據不足，未計總評。',refs:reports.map(h=>h.id)});
   ending.text=ending.fragments.map(f=>f.text).join('\n');
-  rating.details.scale={years:3,cohorts:1,teachingYears:3,qualityObservations:2,weights:{...CAREER_LIMITS}};
+  if(rating.details)rating.details.scale={years:3,cohorts:1,qualityObservations:2,weights:{...CAREER_LIMITS}};
  }
  return {version:1,careerId:w.identity.careerId,years:span,...(span===3?{mode:THREE_YEAR}:{}),at:structuredClone(w.position),annualIds:reports.map(h=>h.id),rating,
   cohorts:evidence.cohortRefs.map(id=>{const c=evidence.records.get(id),years=reports.filter(h=>c.years.includes(h.data.year)),archive=r.history.find(h=>h.type==='cohort-completion'&&h.data.classId===years[0].data.end.classroom.id);return {id,years:c.years,students:c.studentIds.length,classId:years[0].data.end.classroom.id,annualIds:years.map(h=>h.id),qualificationRef:archive?.id??null,qualification:cohortQualification(w,c.studentIds,archive,academic,years.at(-1).id)};}),

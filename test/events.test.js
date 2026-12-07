@@ -112,7 +112,7 @@ test('events: draft failure rolls back RNG and selection; discarded session tick
 });
 test('events: restore rejects corrupt reservation/lifecycle; retry from opening has no ghost draws',()=>{
  const {w,next}=positiveWorld(),bad=structuredClone(next);selection(bad).selected[0].eventId=createId('event',['forged']);assert.throws(()=>restoreWorldState(bad));
- const retry=forkWorldAttempt(w,{attemptId:createId('attempt',['events-retry']),seeds:{settlement:81,streams:{events:82,schedule:83}}});assert.equal(eventIndex(retry).records.length,0);
+ const retry=forkWorldAttempt(w,{attemptId:createId('attempt',['events-retry']),seeds:{settlement:81,streams:{events:82}}});assert.equal(eventIndex(retry).records.length,0);
  assert.equal(runtimeOf(retry).history.filter(h=>h.type==='event-selection').length,0);
 });
 test('events: player view never exposes pool, weight, hidden values or reserved motives',()=>{

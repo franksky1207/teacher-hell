@@ -43,7 +43,6 @@ export function runAnnual(w,{option='listen',stopDate=null,stopBeforeSettlement=
   const next=nextPosition(c.position,c.plan.startYear,planMode(c.plan),c.plan.calendarVersion),term=teachingTerm(next.date);
   if(stopBeforeOpening&&next.serviceYear>c.position.serviceYear){if(stopBeforeOpening==='uncompleted')return null;if(c.slotComplete)return null;return request([{type:'campus',activity:'rest'},{type:'finish-slot',completedActivityIds:[]}]);}
   if(next.date===yearData(Number(next.date.slice(0,4))).summerCamp&&isCampOpeningPosition(c.plan,next)&&c.academicYear<Number(next.date.slice(0,4))){if(!c.slotComplete)return request([{type:'campus',activity:'rest'},{type:'finish-slot',completedActivityIds:[]}]);if(stopBeforeTransition)return null;return request([{type:'transition-school-year'}]);}
-  if(term&&!c.plan.tables.some(t=>t.semesterId===term.id))return request([{type:'prepare-semester',semesterId:term.id,classes:c.classes,homeClassId:c.homeClassId}]);
   if(c.slotComplete)return request([{type:'advance-time',planId:c.plan.id,steps:1}]);
   const activity=['automatic','class-talk','prepare','supervise','rest','routine'].find(a=>c.actions.includes(a));
   if(!activity)throw Error('No legal routine at '+JSON.stringify(c.position));

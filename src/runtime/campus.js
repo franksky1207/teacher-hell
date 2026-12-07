@@ -11,7 +11,6 @@ import { restoreRandom } from '../numeric/random.js';
 import { canonicalData } from '../changes/settlement.js';
 import { assertShape } from '../player/panel.js';
 import { formalSlot,isFormal } from './schedule.js';
-import { academicState } from './academics.js';
 const r=w=>w.extensions['teacher-hell/world'];
 const need=(ok,message)=>{if(!ok)throw new RangeError(`CAMPUS: ${message}`);};
 export function schoolEnabled(w){return r(w).history.some(h=>h.type==='academic');}
@@ -20,20 +19,20 @@ export function readSchoolTodos(w){return w.events.filter(e=>e.type==='cumulativ
 export function schoolEventOccupied(w){return r(w).history.some(h=>h.cursor===r(w).plan.cursor&&h.eventId&&w.events.some(e=>e.id===h.eventId&&!/^(procedure:|activity:)/.test(e.definitionId)));}
 export function schoolActions(w){
  need(isFormal(r(w).plan),'formal calendar required');const {day,slot}=formalSlot(w),id=w.position.slotId;
- if(aftercareActive(w))return pendingSchoolEvent(w)?[]:slot.teachingAutomatic?['automatic']:['aftercare-admin','rest','private-life','todo'];
+ if(aftercareActive(w))return pendingSchoolEvent(w)?[]:['aftercare-admin','rest','private-life','todo'];
  if(!slot.protected&&(pendingSchoolEvent(w)||schoolEventOccupied(w)))return [];
- if(slot.protected||slot.teachingAutomatic||['exam','assembly','class-meeting'].includes(slot.kind)||['lunch','noon','dinner'].includes(id))return ['automatic'];
+ if(slot.protected||['exam','assembly','class-meeting'].includes(slot.kind)||['lunch','noon','dinner'].includes(id))return ['automatic'];
  if(pendingSchoolEvent(w))return [];
  if(id==='early')return ['routine','classwork','class-talk'];
- if(slot.period)return ['prepare','interact','rest','todo'];
+ if(slot.kind==='period')return ['automatic'];
  if(id.startsWith('study')||day.kind==='grade3-saturday'&&id!=='private')return ['supervise','todo'];
  if(id==='vacation-day'||id==='festival-day')return ['rest','private-life'];
  return ['rest','private-life','todo'];
 }
 export function compileCampus(w,activity){
- const {day,slot}=formalSlot(w),state=r(w);need(!state.history.some(h=>h.type==='campus'&&h.cursor===state.plan.cursor),'slot already has a school outcome');
+ const {day,slot}=formalSlot(w),state=r(w);need(slot.kind!=='period','ordinary calendar period does not generate a campus result');need(!state.history.some(h=>h.type==='campus'&&h.cursor===state.plan.cursor),'slot already has a school outcome');
  need(schoolActions(w).includes(activity)&&activity!=='todo','choose a legal free action; real todos use their story continuation');
- // Teaching/activity still occurs when a formal event occupies this slot; no free benefit.
+ // Fixed activity still occurs when a formal event occupies this slot; no free benefit.
  if(pendingSchoolEvent(w))need(activity==='automatic','formal event has priority');
  const graduation=graduationSummary(w);
  const mock=mockPhaseSummary(w.position.date,day.grade,w.position.slotId,state.plan.calendarVersion);
@@ -47,14 +46,14 @@ export function compileCampus(w,activity){
  if(participant)subjects.push(participant);
  if(graduation)for(const p of graduation.representatives)if(!subjects.includes(p.personId))subjects.push(p.personId);
  const event={schemaVersion:1,id:eventId,definitionId:'procedure:campus',contentVersion:'school-v1',type:'direct',participantIds:subjects,stageId,facts:[],knowledge:[],results:[],choice:null};
- operations.push({type:'open-event',event},{type:'fact',id:factId,eventId,stageId,subjectIds:subjects,witnessIds:subjects,description:graduation?graduation.description:mock?`${mock.family==='gsat'?'學測':'分科'}模考${w.position.slotId==='morning'?'上午':'下午'}階段已完成；本次模考不計入校內學期成績。`:protectedActivity?'校園活動依當日進展留下正常成果。':slot.teachingAutomatic?(aftercareActive(w)?'依原課表完成未畢業年級的教學／考務責任。':'依固定課表完成授課。'):activity==='aftercare-admin'?'依既有紀錄整理班級資料、行政交接與個別學生待辦。':'依當前合法時段完成日常活動。',data:{type:'campus-outcome',activity,activityIds:slot.activityIds,lesson:slot.lesson,...(mock?{mockSummary:mock}:{}),...(graduation?{graduationSummary:graduation}:{})},categoryCodes:[],causeIds:[]});
+ operations.push({type:'open-event',event},{type:'fact',id:factId,eventId,stageId,subjectIds:subjects,witnessIds:subjects,description:graduation?graduation.description:mock?`${mock.family==='gsat'?'學測':'分科'}模考${w.position.slotId==='morning'?'上午':'下午'}階段已完成；本次模考不計入校內學期成績。`:protectedActivity?'校園活動依當日進展留下正常成果。':activity==='aftercare-admin'?'依既有紀錄整理班級資料、行政交接與個別學生待辦。':'依當前合法時段完成日常活動。',data:{type:'campus-outcome',activity,activityIds:slot.activityIds,...(mock?{mockSummary:mock}:{}),...(graduation?{graduationSummary:graduation}:{})},categoryCodes:[],causeIds:[]});
  let operation;
  if(['rest','private-life'].includes(activity)){
   const long=['vacation-day','festival-day'].includes(w.position.slotId),index=day.slots.findIndex(s=>s.id===w.position.slotId),startHour=long?0:w.position.slotId==='private'||w.position.slotId==='evening'?19:w.position.slotId==='morning'?8:w.position.slotId==='afternoon'?13:6+index*.6;
   const hours=long?8:['private','evening','morning','afternoon'].includes(w.position.slotId)?3:.5;
   operation={type:'recovery',context:{kind:activity==='rest'?'rest':'hobby',periodId:`${w.position.date}:${w.position.slotId}`,startHour,hours,availableHours:hours,resources:activity==='rest'?1:.9,permitted:true}};
  }else{
-  const work=slot.teachingAutomatic||activity==='prepare'||activity==='classwork'||activity==='supervise'||activity==='aftercare-admin'||protectedActivity;
+  const work=activity==='prepare'||activity==='classwork'||activity==='supervise'||activity==='aftercare-admin'||protectedActivity;
   const changes=[{target:{kind:'player-person',id:w.identity.playerId},code:'2-3',delta:work?(protectedActivity?(day.activities.some(a=>a.kind.includes('trip'))?.6:day.activities.some(a=>a.kind==='sports')?.8:.2):activity==='prepare'?.2:.3):-.05},{target:{kind:'player-person',id:w.identity.playerId},code:'2-4',delta:sign*.15}];
   if(work)changes.push({target:{kind:'player-work',id:w.identity.playerId},code:'11-1',delta:activity==='prepare'?-sign*.1:.05});
   if(graduation)for(const p of graduation.representatives){const edge=directedKey(w.identity.playerId,p.personId);if(n.relationships[edge])changes.push({target:{kind:'relationship',id:edge},code:'5-1',delta:p.trust>=60?.1:p.trust<40?-.05:0});}
@@ -63,11 +62,6 @@ export function compileCampus(w,activity){
   operation={type:'direct',changes};
  }
  operations.push({type:'result',id:make('result'),eventId,stageId,factId,subjectId:w.identity.playerId,facet:'campus-slot',effects:[{id:make('effect'),operation}]});
- // A rotating learner in the taught homeroom receives a tiny, persistent subject update.
- if(slot.lesson?.classId===n.classroom.id&&students.length){
-  const personId=students[state.plan.cursor%students.length],academics=academicState(w),s=academics.students[personId];let subject=slot.lesson.subject??state.plan.subject;if(subject==='數學'){const current=Object.values(academics.terms).at(-1)?.rows.find(row=>row.id===personId);subject=current?.courses.find(c=>['數學','數學A','數學B'].includes(c.subject))?.subject??subject;}
-  if(s?.subjects[subject]&&!Object.values(academics.terms).some(t=>t.review?.outcomes.some(o=>o.personId===personId))){const f=make('fact','learning'),change={personId,subject,delta:sign*.1};operations.push({type:'fact',id:f,eventId,stageId,subjectIds:[personId],witnessIds:[w.identity.playerId,personId],description:'當次授課的概括學習成果。',data:{type:'academic-influence',change},categoryCodes:[],causeIds:[factId]},{type:'academic',action:'influence',...change,basisFactId:f});}
- }
  return {version:1,inputs,activity,day:day.date,slot:structuredClone(slot),randomBefore,randomAfter:rng.snapshot(),operations};
 }
 export function validateCampusHistory(w){

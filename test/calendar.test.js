@@ -1,10 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CALENDAR,CALENDAR_VERSION,SENIOR_CALENDAR_VERSION,THREE_YEAR,calendarDay,yearData,semester,examSchedule,careerRange,newCareerStart,newThreeYearStart,gradeAt,positionFor,positionAt,cursorFor,nextPosition,slotOccupancy} from '../src/calendar/calendar.js';
+import {CALENDAR,CALENDAR_VERSION,SENIOR_CALENDAR_VERSION,THREE_YEAR,calendarDay,yearData,semester,examSchedule,careerRange,newCareerStart,newThreeYearStart,gradeAt,positionFor,positionAt,cursorFor,nextPosition} from '../src/calendar/calendar.js';
 import {addDays,weekday} from '../src/calendar/civil.js';
-import {SUBJECT_LOAD,generateTimetable,validateTimetable} from '../src/calendar/timetable.js';
-import {createRandom} from '../src/numeric/random.js';
-import {catalogue} from './support/calendar.js';
 
 test('calendar: only the fixed 2026–2029 cohort and six semesters exist',()=>{
  assert.deepEqual(CALENDAR.range,['2026-07-20','2029-06-29']);
@@ -84,28 +81,11 @@ test('calendar: daily slots and vacations do not create phantom school periods',
  const vacation=calendarDay('2027-07-05',1);assert.equal(vacation.kind,'long-vacation');assert.equal(vacation.segment.quota,1);
  const festival=calendarDay('2029-02-12',1);assert.equal(festival.kind,'spring-festival');assert.equal(festival.segment.quota,1);
 });
-test('calendar: nine timetable subjects preserve legal 18-lesson distributions in the six semesters',()=>{
- let count=0;
- for(const subject of Object.keys(SUBJECT_LOAD)){
-  for(const [i,id] of CALENDAR.years.flatMap(y=>y.terms).map(t=>t.id).entries()){
-   const academicYear=2026+Math.floor(i/2),classes=catalogue(academicYear),homeClassId=classes[0].id;
-   const result=generateTimetable({subject,academicYear,semesterId:id,classes,homeClassId,random:createRandom(37).snapshot()});
-   validateTimetable(result.table);assert.equal(result.table.lessons.length,18);
-   for(let day=1;day<=5;day++)assert.ok([3,4].includes(result.table.lessons.filter(l=>l.weekday===day).length));
-   count++;
-  }
- }
- assert.equal(count,Object.keys(SUBJECT_LOAD).length*6);
-});
-test('calendar: protected activities override lessons without modifying the timetable',()=>{
- const classes=catalogue(2026),table=generateTimetable({subject:'國文',semesterId:'2026:autumn',academicYear:2026,classes,homeClassId:classes[0].id,random:createRandom(71).snapshot()}).table;
- const before=JSON.stringify(table);
- for(const date of ['2026-10-05','2026-12-04']){
-  for(const slot of calendarDay(date,1).slots.filter(s=>s.period)){
-   if(calendarDay(date,1).exam||slot.protected)assert.equal(slotOccupancy(date,1,slot.id,table).lesson,null);
-  }
- }
- assert.equal(JSON.stringify(table),before);
+test('calendar: exams and activities retain their legal slot types',()=>{
+ const exam=calendarDay('2026-10-05',1);
+ assert.ok(exam.exam&&exam.slots.some(s=>s.kind==='exam'));
+ const trip=calendarDay('2026-12-04',1);
+ assert.ok(trip.activities.some(a=>a.kind==='field-trip')&&trip.slots.some(s=>s.protected));
 });
 test('calendar: fixed three-year cursor roundtrip and post-completion boundary',()=>{
  const range=careerRange(2026,THREE_YEAR);

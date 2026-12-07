@@ -5,7 +5,7 @@ import { entranceInput } from './entrance.js';
 import { seniorRosterAt } from './academic-roster.js';
 import { SENIOR_ASSESSMENT_POLICY,isSeniorTerm,assessmentPolicy } from '../academics/policy.js';
 import { datesBetween,weekday } from '../calendar/civil.js';
-import { SUBJECT_LOAD } from '../calendar/timetable.js';
+import { curriculumTeachingInput } from '../academics/rules.js';
 /** Academic adapter: journal is the sole authority; reads rebuild detached projections. */
 import { assertShape } from '../player/panel.js';
 import { restoreRandom } from '../numeric/random.js';
@@ -62,7 +62,7 @@ export function academicInput(w,op){
   input.year=meta.academicYear;input.grade=grade;
   if(action==='open'){const policy=assessmentCalendar(termId,grade,r.plan.calendarVersion);if(policy.assessmentPolicy){input.assessmentPolicy=policy.assessmentPolicy;input.assessmentWindow=policy;}}input.roster=roster.map(e=>({id:e.id,personId:e.personId,classId:e.classId}));
   input.classes=Object.values(registry.classes).filter(c=>c.cohortStart===registry.classes[registry.homeClassId].cohortStart).map(c=>({id:c.id,size:state.sizes?.[c.id]??40}));
-  input.offered=op.offered??null;input.teaching=r.plan.subject?{subject:r.plan.subject,periods:SUBJECT_LOAD[r.plan.subject][1]}:null;
+  input.offered=op.offered??null;input.teaching=curriculumTeachingInput(r.plan.subject);
   if(op.offered){const source=r.facts.find(f=>f.id===op.basisFactId);need(source?.data.type==='school-offerings'&&source.subjectIds.includes(w.identity.playerId)&&equal(source.data.offered,op.offered),'nondefault offerings require school authority');input.sourceOrder=source.order;}
  }
  if(action==='adopt-senior-policy'){need(t&&!t.closed&&!t.assessmentPolicy,'unversioned open senior term required');const policy=assessmentCalendar(termId,t.grade,r.plan.calendarVersion);need(policy.assessmentPolicy&&!t.assessments.some(a=>[0,3].includes(a.round)),'incompatible legacy assessments');input.assessmentPolicy=policy.assessmentPolicy;input.assessmentWindow=policy;}
@@ -232,7 +232,7 @@ export function validateAcademicHistory(w){
    if(i.action==='size')need(f.data.type==='school-sizes'&&equal(f.data.classSizes,i.classSizes),'population changed its source');
    if(i.offered)need(f.data.type==='school-offerings'&&equal(f.data.offered,i.offered),'offerings changed their source');
   }
-  if(d.input.action==='open'||d.input.action==='sync'){const meta=semester(d.input.termId),registry=w.numeric.evolution.world.registry,home=registry.classes[d.input.roster[0]?.classId];need(d.input.teaching===null||equal(d.input.teaching,{subject:r.plan.subject,periods:SUBJECT_LOAD[r.plan.subject][1]}),'academic teaching load differs from timetable');need(meta.academicYear===d.input.year&&home&&d.input.grade===d.input.year-home.cohortStart+1,'academic year/grade metadata');need(new Set(d.input.classes.map(c=>c.id)).size===d.input.classes.length&&d.input.classes.every(c=>registry.classes[c.id]?.cohortStart===home.cohortStart&&Number.isInteger(c.size)&&c.size>=0&&c.size<=100),'academic grade class catalogue');}
+  if(d.input.action==='open'||d.input.action==='sync'){const meta=semester(d.input.termId),registry=w.numeric.evolution.world.registry,home=registry.classes[d.input.roster[0]?.classId];need(d.input.teaching===null||equal(d.input.teaching,curriculumTeachingInput(r.plan.subject)),'academic teaching load differs from timetable');need(meta.academicYear===d.input.year&&home&&d.input.grade===d.input.year-home.cohortStart+1,'academic year/grade metadata');need(new Set(d.input.classes.map(c=>c.id)).size===d.input.classes.length&&d.input.classes.every(c=>registry.classes[c.id]?.cohortStart===home.cohortStart&&Number.isInteger(c.size)&&c.size>=0&&c.size<=100),'academic grade class catalogue');}
   if(d.input.roster)for(const e of d.input.roster)need(w.numeric.evolution.world.registry.enrollments.some(x=>x.id===e.id&&x.personId===e.personId&&x.classId===e.classId&&x.from<=h.at.date&&(x.until===null||x.until>=h.at.date)),'academic enrollment identity');
  }
  if(random&&r.history.findLast(h=>h.type==='academic')?.attemptId===w.identity.attemptId)need(equal(random,w.random.academics),'academic random head');

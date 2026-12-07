@@ -5,10 +5,11 @@ import { isFormal } from '../runtime/schedule.js';
 import { validateWorldState, runtimeOf, ensure, same } from '../runtime/model.js';
 import { canonicalData } from '../changes/settlement.js';
 import { ANNUAL_KEY } from '../runtime/annual.js';
+export const SAVE_VERSION=3;
 export const SAVE_KIND='teacher-hell-save';
 function checkedSave(input,detach) {
   const value=typeof input==='string'?JSON.parse(input):input;
-  ensure(value&&value.kind===SAVE_KIND&&value.version===2,'VERSION','Unsupported save format/version');
+  ensure(value&&value.kind===SAVE_KIND&&value.version===SAVE_VERSION,'VERSION','Unsupported save format/version');
   ensure(Object.keys(value).sort().join(',')==='kind,opening,version,world','SCHEMA','Unexpected save fields');
   const world=value.world,opening=value.opening;
   validateWorldState(world);
@@ -25,10 +26,10 @@ function checkedSave(input,detach) {
     ensure(runtimeOf(opening).revision<=runtimeOf(world).revision,'SNAPSHOT','Opening is newer than world');
     for(const field of ['commits','history'])ensure(runtimeOf(opening)[field].every((entry,index)=>same(entry,runtimeOf(world)[field][index])),'SNAPSHOT','Opening history is not a prefix of this world');
   }
-  return {kind:SAVE_KIND,version:2,world:detach?structuredClone(world):world,opening:opening===null?null:detach?structuredClone(opening):opening};
+  return {kind:SAVE_KIND,version:SAVE_VERSION,world:detach?structuredClone(world):world,opening:opening===null?null:detach?structuredClone(opening):opening};
 }
 export const restoreSave=input=>checkedSave(input,true);
-export const createSave=(world,opening=null)=>restoreSave({kind:SAVE_KIND,version:2,world,opening});
+export const createSave=(world,opening=null)=>restoreSave({kind:SAVE_KIND,version:SAVE_VERSION,world,opening});
 export function saveToken(record) {
   if(record===undefined)return null;
   ensure(Number.isSafeInteger(record.generation)&&record.generation>0,'VERSION','Invalid storage generation');

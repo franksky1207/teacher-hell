@@ -6,14 +6,11 @@ import {runtimeOf,restoreWorldState} from '../../src/runtime/model.js';
 import {prepareWorldOperation,prepareWorldSequence} from '../../src/runtime/transactions.js';
 import {academicState} from '../../src/runtime/academics.js';
 import {calendarDay,gradeAt,positionFor,cursorFor,latestPreparedSemester,semester,examSchedule,assessmentCalendar,THREE_YEAR} from '../../src/calendar/calendar.js';
-import {generateTimetable} from '../../src/calendar/timetable.js';
-import {schoolCatalogue,applySchoolOperation} from '../../src/world/registry.js';
+import {applySchoolOperation} from '../../src/world/registry.js';
 export function academicApply(w,ops,tag='h2'){return prepareWorldOperation(w,{...request(w,tag+'-'+runtimeOf(w).revision,ops),calendarContext:{kind:'routine'}}).world;}
 export function academicAt(w,date,slot=null){
  w=structuredClone(w);const p=runtimeOf(w).plan,n=w.numeric.evolution.world,latest=latestPreparedSemester(date);
  for(let y=n.registry.academicYear+1;y<=latest.academicYear;y++)applySchoolOperation(n,{type:'school-year',academicYear:y},`${y}-07-23`);
- const count=(latest.academicYear-2026)*2+(latest.id.endsWith('spring')?2:1);
- while(p.tables.length<count){const i=p.tables.length,academicYear=2026+Math.floor(i/2),semesterId=`${2026+Math.ceil(i/2)}:${i%2?'spring':'autumn'}`,generated=generateTimetable({subject:p.subject,academicYear,semesterId,classes:schoolCatalogue(n,['國文']),homeClassId:n.registry.homeClassId,previous:p.tables.at(-1),random:w.random.schedule});p.tables.push(generated.table);w.random.schedule=generated.random;}
  const day=calendarDay(date,gradeAt(date,p.startYear),p.calendarVersion);w.position=positionFor(date,slot??day.slots[0].id,p.startYear,THREE_YEAR,p.calendarVersion);p.cursor=cursorFor(date,w.position.slotId,p.startYear,p.calendarVersion);n.player.year=w.position.serviceYear;
  Object.assign(w.numeric.evolution.clock,{date,lastNaturalDate:null,schoolYearId:w.position.schoolYearId,openingId:w.position.openingId});return restoreWorldState(w);
 }

@@ -10,14 +10,14 @@ import { runtimeOf } from '../src/runtime/model.js';
 import { careerResult } from '../src/runtime/career.js';
 import { teacherTenure } from '../src/runtime/schedule.js';
 import { request } from '../test/support/runtime.js';
-import { encodeSave,restoreSave,SAVE_KIND } from '../src/storage/format.js';
+import { encodeSave,restoreSave,SAVE_KIND,SAVE_VERSION } from '../src/storage/format.js';
 import { sourceFact } from '../test/support/procedure-scenario.js';
 const difficulty=process.argv.find(a=>a.startsWith('--difficulty='))?.split('=')[1]??'normal';
 assert.ok(['easy','normal','hard'].includes(difficulty));
 const shellQuote=value=>"'"+value.replaceAll("'","'\\''")+"'";
 const reproductionCommand=['node','--max-old-space-size=6144','--expose-gc','scripts/three-year-demo.js',...process.argv.slice(2)].map(shellQuote).join(' ');
 const root=`work/three-year-${difficulty}`,sha=bytes=>createHash('sha256').update(bytes).digest('hex');await mkdir(root,{recursive:true});
-const manifest={kind:'T4-continuous-production-source',difficulty,seed:{foundation:74,events:1,schedule:75,background:(75^0x54325032)>>>0},sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),driver:'scripts/three-year-demo.js',driverSha256:sha(await readFile('scripts/three-year-demo.js')),command:reproductionCommand,node:process.version,arguments:process.argv.slice(2),runId:process.env.GITHUB_RUN_ID??null,files:{},years:[],status:'running'};
+const manifest={kind:'T4-continuous-production-source',difficulty,seed:{foundation:74,events:1,background:(75^0x54325032)>>>0},sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),driver:'scripts/three-year-demo.js',driverSha256:sha(await readFile('scripts/three-year-demo.js')),command:reproductionCommand,node:process.version,arguments:process.argv.slice(2),runId:process.env.GITHUB_RUN_ID??null,files:{},years:[],status:'running'};
 const saveManifest=()=>writeFile(`${root}/manifest.json`,JSON.stringify(manifest,null,2)+'\n');
 async function persist(name,bytes){await writeFile(`${root}/${name}.partial`,bytes);await rename(`${root}/${name}.partial`,`${root}/${name}`);manifest.files[name]={bytes:Buffer.byteLength(bytes),sha256:sha(bytes)};await saveManifest();}
 let opening,w,lastLogged=null;const started=performance.now();
@@ -42,7 +42,7 @@ try{
   const year=w.position.serviceYear;
   assert.equal(teacherTenure(w),({easy:20,normal:10,hard:1})[difficulty]+year-1);
   w=runAnnual(w,{stopBeforeSettlement:true,onDate}).world;
-  if(year===3)await persist('before-completion.json',encodeSave({kind:SAVE_KIND,version:2,world:w,opening}));
+  if(year===3)await persist('before-completion.json',encodeSave({kind:SAVE_KIND,version:SAVE_VERSION,world:w,opening}));
   const q={...request(w,`T4-complete-${year}`,[{type:'settle-school-year'}]),calendarContext:{kind:'routine'}};
   const result=prepareWorldOperation(w,q);w=result.world;
   const annual=runtimeOf(w).history.find(h=>h.type==='annual-success'&&h.data.year===year);assert.ok(annual);
@@ -51,8 +51,8 @@ try{
    const completion=careerResult(w),archive=runtimeOf(w).history.find(h=>h.type==='cohort-completion');
    assert.equal(completion.data.years,3);assert.equal(completion.operationId,annual.operationId);assert.equal(archive.operationId,annual.operationId);assert.ok(annual.order<archive.order&&archive.order<completion.order);
    assert.equal(w.numeric.evolution.world.classroom.studentIds.length,0);assert.equal(w.numeric.evolution.world.registry.cohorts.length,1);
-   const payload=encodeSave({kind:SAVE_KIND,version:2,world:w,opening});await persist('completed.json',payload);
-   // Write the original raw subdocument bytes as well as the complete v2 envelope.
+   const payload=encodeSave({kind:SAVE_KIND,version:SAVE_VERSION,world:w,opening});await persist('completed.json',payload);
+   // Write the original raw subdocument bytes as well as the current save envelope.
    await persist('world.json',JSON.stringify(w));await persist('opening.json',JSON.stringify(opening));
    const restored=restoreSave(payload);assert.deepEqual(careerResult(restored.world),completion);
    assert.equal(prepareWorldOperation(w,q).duplicate,true);
@@ -62,7 +62,7 @@ try{
   assert.equal(careerResult(w),null);
   w=runAnnual(w,{continueAfterSuccess:true,stopAtOpening:true,onDate}).world;opening=w;
   assert.equal(w.position.serviceYear,year+1);
-  await persist('latest-opening.json',encodeSave({kind:SAVE_KIND,version:2,world:w,opening}));
+  await persist('latest-opening.json',encodeSave({kind:SAVE_KIND,version:SAVE_VERSION,world:w,opening}));
  }
  manifest.status='passed';manifest.elapsedMs=performance.now()-started;await saveManifest();console.log(JSON.stringify(manifest));
 }catch(error){manifest.status='failed';manifest.error={message:error.message,stack:error.stack};manifest.elapsedMs=performance.now()-started;await saveManifest();throw error;}

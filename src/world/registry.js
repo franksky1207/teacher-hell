@@ -220,7 +220,6 @@ export function readSchoolCandidates(w){
  const b=homeroomMovementBudget(w),allowed=b.joined<2;
  return {academicYear:r.academicYear,cohortId:r.classes[r.homeClassId].cohortId,classId:r.homeClassId,studentIds:[...w.classroom.studentIds],reunionIds:[...former],transfer:{eligible:count>0&&count<42&&allowed,needsRecentArrival:count===38&&allowed,pending:r.transfers.filter(t=>t.classId===r.homeClassId&&t.status==='scheduled').map(t=>t.id)}};
 }
-export function schoolCatalogue(w,subjects){need(w.registry,'School registry required');return Object.values(w.registry.classes).filter(c=>[0,1,2].includes(w.registry.academicYear-c.cohortStart)).map(c=>({id:c.id,cohortStart:c.cohortStart,subjects:[...subjects]}));}
 
 /** Strict validation of affiliation provenance; historical classes cannot authorize new contact. */
 export function historicalSchoolBasis(w,relation){

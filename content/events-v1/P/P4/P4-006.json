@@ -1,0 +1,75 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-006",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "regular-exam"
+  },
+  "title": "考完一科就先放下",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "next": {
+      "ref": "student-026",
+      "label": "準備下一科的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-026",
+        "wear": "uniform-summer"
+      }
+    },
+    "check": {
+      "ref": "student-008",
+      "label": "想對答案的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "上一科剛考完，你從走廊經過，一個學生已經在問旁邊的同學最後一題選什麼。對方本來張嘴要回，想了想，反而把下一科的複習單攤開。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "check",
+        "next"
+      ],
+      "expression": {
+        "check": "calm",
+        "next": "calm"
+      }
+    },
+    {
+      "text": "等下再對啦。我現在只要聽到跟我不一樣，就會整節都在想那一題。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "next"
+    },
+    {
+      "text": "可是我不問，也會想那一題啊。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "check"
+    },
+    {
+      "text": "你站在原地聽了兩句。兩個人都說得通，只是大概沒辦法互相說服。想對答案的那個人終於沒再追問，卻還是忍不住在自己的筆記角落寫下一個題號，留著晚一點再想。",
+      "background": "school-corridor",
+      "light": "day"
+    }
+  ]
+}

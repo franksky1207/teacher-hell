@@ -1,0 +1,87 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-007",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "regular-exam"
+  },
+  "title": "午餐桌上的倒數",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      1
+    ],
+    "slots": [
+      "lunch"
+    ]
+  },
+  "participants": {
+    "three": {
+      "ref": "student-014",
+      "label": "看考程的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-014",
+        "wear": "uniform-summer"
+      }
+    },
+    "two": {
+      "ref": "student-020",
+      "label": "隔壁座位的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-020",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "午餐吃到一半，有個學生望著黑板旁的考程，一科一科往下數，忍不住說下午也考太多科了吧。隔壁座位的同學順著他的手指看過去，說他多算了一科。你聽見他們在講，也往黑板看了一眼。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "two",
+        "three"
+      ],
+      "expression": {
+        "three": "calm",
+        "two": "calm"
+      }
+    },
+    {
+      "text": "你看，這科不是也要算嗎？",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "three"
+    },
+    {
+      "text": "你指的這科，考卷不是早上就交了嗎？",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "two"
+    },
+    {
+      "text": "附近幾個本來在吃飯的學生都笑出來。看考程的學生愣了一下，盯著那一欄又看了一遍，自己也笑了。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "three": "happy"
+      }
+    },
+    {
+      "text": "喔，那科已經考掉了。難怪我剛剛看了覺得午餐吃完還要考好久。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "three"
+    }
+  ]
+}

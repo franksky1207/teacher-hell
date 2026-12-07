@@ -1,0 +1,67 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-009",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "regular-exam"
+  },
+  "title": "考場規矩記得比公式熟",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-015",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-015",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "兩科中間的休息時間，你在走廊上遇到一個學生。他才剛走出教室，就把開考前教室裡念過的提醒又背了一次，還背得很順。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "手機要關機收好，桌上不能留資料，收卷的時候先別離開座位。老師你看，我剛才連順序都記得。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "你還在想他怎麼突然考起自己，他已經低下頭，拿手指在掌心比了兩下。原本還很流利，這下倒停了好一會兒。",
+      "background": "school-corridor",
+      "light": "day",
+      "expression": {
+        "student": "embarrassed"
+      }
+    },
+    {
+      "text": "可是那個公式中間到底是加還是減？我剛在考卷上想半天。要是有一題考桌上能放什麼，我就有把握了。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    }
+  ]
+}

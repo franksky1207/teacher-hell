@@ -1,0 +1,84 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-004",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "regular-exam"
+  },
+  "title": "原來不是每節都由導師監考",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "asker": {
+      "ref": "student-013",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-013",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "考前的走廊上，幾位老師各自往排定的考場走。一個學生站在教室門口，看了兩眼才叫住你。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "asker"
+      ],
+      "expression": {
+        "asker": "calm"
+      }
+    },
+    {
+      "text": "老師，剛剛那位是隔壁班的導師吧？他怎麼往我們這邊走？",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "asker"
+    },
+    {
+      "text": "監考看學校排的表，不是各班導師整天顧自己的班。你等一下看到別的老師進來，照平常的考試規矩就好。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "喔，我剛還以為他走錯，不知道要不要叫住他。",
+      "background": "school-corridor",
+      "light": "day",
+      "expression": {
+        "asker": "embarrassed"
+      },
+      "speaker": "asker"
+    },
+    {
+      "text": "你差點笑出聲。難怪他剛才站在門邊，一副想開口又不知道怎麼開口的樣子。他這下放心了，跟你點個頭，轉身往教室裡走。",
+      "background": "school-corridor",
+      "light": "day",
+      "expression": {
+        "asker": "calm"
+      }
+    },
+    {
+      "text": "他已經回教室準備了。你還站在走廊上想，那位老師大概不知道，自己剛才差點被學生指回隔壁班。",
+      "background": "school-corridor",
+      "light": "day",
+      "exit": [
+        "asker"
+      ]
+    }
+  ]
+}

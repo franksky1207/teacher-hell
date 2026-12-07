@@ -1,0 +1,75 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-042",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "final-exam"
+  },
+  "title": "期末考之後還有一段路",
+  "trigger": {
+    "poolRef": "final-exam",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "rest": {
+      "ref": "student-005",
+      "label": "期待考完的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-005",
+        "wear": "uniform-winter"
+      }
+    },
+    "gsat": {
+      "ref": "student-024",
+      "label": "還在準備學測的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-024",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": -1,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "今天的考程告一段落，兩個學生在教室裡休息。你聽見其中一個說，這次期末考都考完就想先放一天，另一個連頭都還沒抬，就問他是哪一種放假。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "rest",
+        "gsat"
+      ],
+      "expression": {
+        "rest": "calm",
+        "gsat": "calm"
+      }
+    },
+    {
+      "text": "就是不用再為了期末考換著看書啦。我考完想先空一天，什麼都不要排。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "rest"
+    },
+    {
+      "text": "這個我也想啊。可是學測還沒考，我現在就算放一天，也不太敢把書整疊收起來。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "gsat"
+    },
+    {
+      "text": "先開口的學生想了一下，說那一天還是要休息，只是不叫它放假了。你本來以為兩人在講同一件事，這才聽懂：一個想的是期末考後能休息一天，另一個等的是可以真的放下書的時候。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-043",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "final-exam"
+  },
+  "title": "只有高三正在考期末",
+  "trigger": {
+    "poolRef": "final-exam",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "peer": {
+      "label": "同事",
+      "ref": "person:p4-h3-final-colleague",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 0,
+    "情緒": -1,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "準備考務時，辦公室的同事一邊拿上課資料，一邊看你桌上那份高三考程。他問考試是不是等一下就開始。你回了個「對」，才想起他手上那疊，明明就是平常去上課才會拿的。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "enter": [
+        "peer"
+      ],
+      "pose": {
+        "peer": "side"
+      }
+    },
+    {
+      "text": "我等下照常上課啊，高一、高二還沒期末考。剛才看到你桌上這張，我還差點順手把自己的課表收起來。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "peer": "gesture"
+      },
+      "speaker": "peer"
+    },
+    {
+      "text": "兩個人坐得這麼近，今天要用的時間表卻不是同一張。你重新看了一眼高三考程旁的分工，確認自己原先被安排的事，把要用的那張表留在手邊。",
+      "background": "school-teachers-office",
+      "light": "day"
+    },
+    {
+      "text": "你的課表先別收。今天是我那邊在考，不是全校換作息。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "teacher"
+    }
+  ]
+}

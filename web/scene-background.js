@@ -46,7 +46,7 @@ function update(target,item){
  target.dataset.sceneAsset='loading';
  if(item.simulateMissing){fail();return;}
  const orientation=query.matches?'mobile':'desktop';
- const proof=item.entry.p2Proof?.[orientation] ?? item.entry.p3Proof?.[orientation];
+ const proof=item.entry.p2Proof?.[orientation] ?? item.entry.p3Proof?.[orientation] ?? item.entry.p4Proof?.[orientation];
  const base=proof?new URL('../preview-p/',document.baseURI):document.baseURI;
  const urls=sceneImageUrls(item.entry,base);
  if(!urls?.[orientation]){fail();return;}

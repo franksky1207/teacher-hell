@@ -17,7 +17,7 @@ export const P2_PREVIEW_BACKGROUNDS = Object.freeze(rows.map(([group,groupLabel,
   p2Proof:Object.freeze({desktop,mobile})})));
 const seasonal = new Set(P2_PREVIEW_BACKGROUNDS.filter(entry=>entry.variant==='winter').map(entry=>entry.scene));
 
-/** All approved P2 windows occur in Nov–Mar (winter) or Apr–Oct (summer).
+/** All approved P2 windows occur in Dec–Mar (winter) or Apr–Nov (summer).
  * Here the previously validated season substitutes for a live calendar date; no game date advances. */
 export function p2SeasonalVariant(story, scene, light) {
  if(story.category!=='P2'||!seasonal.has(scene)||light!=='day')return null;

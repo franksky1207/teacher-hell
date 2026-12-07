@@ -29,7 +29,7 @@ export function p3IsolatedEntries(story, p2Candidates) {
     })
   ];
 }
-/** Every actual NEW YEAR and SPRING FESTIVAL date is in Nov–Mar.
+/** The fixed NEW YEAR and SPRING FESTIVAL dates are in January or February (winter).
  * Mid-Autumn (Sep/Oct), Teacher's Day (Sep) and Dragon Boat (May/Jun)
  * are all outside that interval; no live game date is advanced by the QA harness.
  */

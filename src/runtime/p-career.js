@@ -1,6 +1,7 @@
 /** Fixed-cohort P scheduling and selection, separate from the T/G story seeds and UI. */
 import { assessmentCalendar, calendarDay, careerRange, examSchedule, gradeAt, SENIOR_CALENDAR_VERSION, THREE_YEAR } from '../calendar/calendar.js';
 import { addDays, dayNumber, freezeData } from '../calendar/civil.js';
+import { seasonForDate } from '../calendar/season.js';
 import { restoreRandom } from '../numeric/random.js';
 
 const START_YEAR = 2026;
@@ -28,7 +29,6 @@ export function p4CalendarPool(day,grade) {
   return day.kind==='grade3-saturday' && !day.activities.length ? 'grade3-saturday' : null;
 }
 
-const seasonOf = date => [11,12,1,2,3].includes(Number(date.slice(5,7)))?'winter':'summer';
 function buildWindows() {
   const ranges=[];
   let active=null;
@@ -40,8 +40,8 @@ function buildWindows() {
     active.push(date);
   }
   return freezeData(ranges.flatMap(range=>Array.from({length:Math.ceil(range.length/7)},(_,i)=>{
-    const days=range.slice(i*7,i*7+7),first=days[0],last=days.at(-1),season=seasonOf(first);
-    if (days.some(d=>seasonOf(d)!==season)) throw new RangeError('P2 window spans seasonal pools: '+first);
+    const days=range.slice(i*7,i*7+7),first=days[0],last=days.at(-1),season=seasonForDate(first);
+    if (days.some(d=>seasonForDate(d)!==season)) throw new RangeError('P2 window spans seasonal pools: '+first);
     return {id:'vacation:'+range[0]+':'+range.at(-1)+':'+i,first,last,length:days.length,season};
   })));
 }

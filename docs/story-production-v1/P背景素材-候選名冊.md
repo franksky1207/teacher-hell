@@ -60,7 +60,7 @@
 | 40 | 交通與國內旅遊 | 港口／渡輪碼頭 | `travel-ferry-terminal` | `travel:ferry-terminal` | `day` | `travel-ferry-terminal-day.webp` | P2；P3 視情節 |
 | 41 | 海外旅遊 | 海外特色室內餐廳 | `overseas-indoor-restaurant` | `overseas:indoor-restaurant` | `shared` | `overseas-indoor-restaurant-shared.webp` | P2 |
 
-**季節版本兼容**：36～38 共用原場所 ID 與 AVG 代碼，既有 `-day.webp` 不更名、不重新繪製；新增 `-winter.webp`。只有這三個場所的**預覽選項**將現有 `day` 顯示為「夏季」，`winter` 顯示為「冬季」，其他場所的「白天／夜晚／共用」保持原樣。季節界線以 V1 `main/web/story-art-context.js` 的服裝判定為準：**11 月 1 日～隔年 3 月 31 日為冬季，4 月 1 日～10 月 31 日為夏季**。這是背景接線的正式規格，UI 文案與 V1 服裝判定皆不代表背景自動切換已完成；正式 AVG 仍須檢查故事日期、時段與圖檔可用性。
+**季節版本兼容**：36～38 共用原場所 ID 與 AVG 代碼，既有 `-day.webp` 不更名、不重新繪製；新增 `-winter.webp`。只有這三個場所的**預覽選項**將現有 `day` 顯示為「夏季」，`winter` 顯示為「冬季」，其他場所的「白天／夜晚／共用」保持原樣。季節界線以 V1 `main/web/story-art-context.js` 的服裝判定為準：**12 月 1 日～隔年 3 月 31 日為冬季，4 月 1 日～11 月 30 日為夏季**。這是背景接線的正式規格，UI 文案與 V1 服裝判定皆不代表背景自動切換已完成；正式 AVG 仍須檢查故事日期、時段與圖檔可用性。
 
 **露台時間**：35 僅白天版本，P2 的 9 篇露台故事已統一改為早晨／上午／下午，不作傍晚、夜間演出。冬季圖為臺灣冬季景象，不添加不合理雪景。
 

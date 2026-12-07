@@ -1,16 +1,13 @@
 /** 15-D display-only wardrobe and adult art assignment. No save-schema changes. */
 import {calendarDay,gradeAt} from '../src/calendar/calendar.js';
+import {seasonForDate} from '../src/calendar/season.js';
 import {FULL_SHEET_CASUAL_SCENES} from './full-sheet-preview.js';
 import {STORY_ADULT_POSES} from '../src/runtime/story-performance.js';
 import {NPC_SILHOUETTE_IDS} from './npc-silhouette-preview.js';
 const casual=new Set(FULL_SHEET_CASUAL_SCENES.map(([id])=>id));
-const winterMonths=new Set([12,1,2,3]);
 const sportswearDays=new Set([2,4]);
 const schoolCostumeDays=new Set(['school','summer-camp','winter-camp']);
-export function storySeasonForDate(date){
- const month=Number(String(date??'').slice(5,7));
- return winterMonths.has(month)?'winter':'summer';
-}
+export {seasonForDate as storySeasonForDate};
 const activeActivities=(day,slotId)=>{
  const slot=day.slots.find(s=>s.id===slotId);
  const ids=new Set(slot?.activityIds??[]);
@@ -34,7 +31,7 @@ export function storyCostume(world){
  const trip=kind.map(k=>casualActivity(k,grade,termId)).find(Boolean);
  // Casual sheet cells are six APPROVED ACTIVITY OUTFITS, not expressions.
  if(trip)return {wear:'casual',cell:trip,reason:'calendar-activity'};
- const season=storySeasonForDate(position.date);
+ const season=seasonForDate(position.date);
  if(kind.some(k=>['sports','fair'].includes(k)))return {wear:'sports-'+season,cell:null,reason:'school-activity'};
  if(schoolCostumeDays.has(day.kind)&&sportswearDays.has(day.weekday))return {wear:'sports-'+season,cell:null,reason:'school-calendar'};
  return {wear:'uniform-'+season,cell:null,reason:'school-calendar'};

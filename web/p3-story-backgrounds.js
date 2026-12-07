@@ -20,7 +20,7 @@ export const P3_PREVIEW_BACKGROUNDS = Object.freeze(rows.map(([code,scene,sceneL
 const domestic = new Set(['leisure-hot-spring','leisure-coast','leisure-park-path','leisure-forest-trail','travel-ferry-terminal']);
 const seasonal = new Set(['leisure-coast','leisure-park-path','leisure-forest-trail']);
 const p2Suitable=(row,story)=>domestic.has(row.scene)&&(row.scene!=='travel-ferry-terminal'||['P3-060','P3-074'].includes(story?.id)||!story);
-/** Every actual NEW YEAR and SPRING FESTIVAL date is in Nov–Mar.
+/** The fixed NEW YEAR and SPRING FESTIVAL dates are in January or February (winter).
  * Mid-Autumn (Sep/Oct), Teacher's Day (Sep) and Dragon Boat (May/Jun)
  * are all outside that interval; no live game date is advanced by these trial pages.
  */

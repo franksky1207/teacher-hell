@@ -32,5 +32,5 @@ let blocked=false;try{transact('blocked',[{type:'advance-time',planId:runtimeOf(
 const prior=JSON.stringify({position:w.position,numeric:w.numeric,random:w.random});
 transact('read',[{type:'read-semester-review',reviewId:report.id}]);
 if(prior!==JSON.stringify({position:w.position,numeric:w.numeric,random:w.random}))throw Error('Reading mutated time/numeric/random');
-const result={provenance:'explicit exam-date boundary fixture; skipped lessons/dates are NOT completed semester gameplay',completedYears:0,completedCareer:false,report:readSemesterReviewHistory(w)[0],unreadBlockedTime:blocked,saveBytes:Buffer.byteLength(saved),worldBytes:Buffer.byteLength(JSON.stringify(w)),restoreMs,finalActionMs,memory:process.memoryUsage()};
+const result={provenance:'explicit exam-date boundary fixture; skipped slots/dates are NOT completed semester gameplay',completedYears:0,completedCareer:false,report:readSemesterReviewHistory(w)[0],unreadBlockedTime:blocked,saveBytes:Buffer.byteLength(saved),worldBytes:Buffer.byteLength(JSON.stringify(w)),restoreMs,finalActionMs,memory:process.memoryUsage()};
 await mkdir('work/reviews',{recursive:true});await writeFile('work/reviews/world.json',encodeSave(createSave(w,opening)));await writeFile('work/reviews/report.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

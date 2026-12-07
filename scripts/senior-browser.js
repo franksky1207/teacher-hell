@@ -99,7 +99,7 @@ try {
     }
     if(name==='mock-gsat'||name==='mock-subject'){
       const family=name==='mock-gsat'?'學測':'分科';await includes(family+'模考・上午（不計入學期成績）');checks++;
-      await click('timetable');assert.equal(await evaluate(`document.querySelectorAll('.table button').length`),40);await includes(family+'模考');await click('close');checks++;
+      await click('calendar');await wait('.career-calendar__grid');await includes(family+'模考');await click('close');checks++;
       console.log('PASS H5 Chromium '+name);continue;
     }
     if(name==='ceremony'){
@@ -111,7 +111,7 @@ try {
     }
     if(extra&&['2028-07-24','2028-12-01'].includes(payload.world.position.date)){
       await includes('學測模考・上午（不計入學期成績）');checks++;
-      await click('timetable');assert.equal(await evaluate(`document.querySelectorAll('.table button').length`),40);await includes('學測模考');await click('close');checks++;
+      await click('calendar');await wait('.career-calendar__grid');await includes('學測模考');await click('close');checks++;
     }
     if(extra&&!completed&&payload.world.position.date==='2029-06-29'){
       // The source is an actual continuous save before the original report gate.
@@ -197,9 +197,7 @@ try {
       if(name==='terminal'){await includes('完成三年任期結算');checks++;}
       if(name==='after'){
         assert.equal(await evaluate(`document.querySelector('.top').innerText.includes('第 1 節')`),false);checks++;
-        await click('timetable');await wait('.table');
-        const cells=await evaluate(`Array.from(document.querySelectorAll('.table button'),b=>b.textContent)`);
-        assert.equal(cells.length,40);assert.ok(!cells.includes('教師善後'));assert.ok(cells.some(s=>s===''));checks++;
+        await click('calendar');await wait('.career-calendar__grid');await includes('六月教師善後');checks++;
         await click('close');
         const revision=await evaluate(`document.querySelector('.game').dataset.revision`);
         await evaluate('window.h5Ticks=0;window.h5Timer=setInterval(()=>h5Ticks++,20)');

@@ -19,7 +19,7 @@ export async function procedureScenario(name,seed=74){
   const routes=[];for(const response of ['accept','refuse','negotiate','protest']){const out=await dutyStoryRoute(seed,response);routes.push({response,duty:institutionState(out.world).duties[0],receipt:out.receipt});if(response==='accept')w=out.world;}
   // Finish/advance the consumed story slot before later institutional work.
   const out=executeProcedure(w,{action:'duty-change',id:'duty:story',mode:'handover',holderId:offices(w,8)[0],until:'2028-06-30'});w=out.world;
-  w=executeProcedure(w,{action:'duty-change',id:'duty:story',mode:'end',holderId:offices(w,8)[0],until:null}).world;notes={routes,lessons:runtimeOf(w).plan.tables[0].lessons.length};
+  w=executeProcedure(w,{action:'duty-change',id:'duty:story',mode:'end',holderId:offices(w,8)[0],until:null}).world;notes={routes};
  }else if(name==='B'){
   const out=openProcedure(procedureWorld(seed),'gender','report',{childProtection:true,emergency:true});w=out.world;notes={eventSelections:runtimeOf(w).history.filter(h=>h.type==='event-selection').length,measures:institutionState(w).cases[0].obligations};
  }else if(name==='C'){

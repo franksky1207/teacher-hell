@@ -20,7 +20,7 @@ for(const name of scenario==='all'?['A','B','C','D','E','F']:[scenario]){
  if(name==='A'){
   let w=academicWorld(seed),start=w.position,actions=[];
   while(w.position.date===start.date){const choices=schoolActions(w),activity=choices.includes('automatic')?'automatic':choices.includes('routine')?'routine':choices.includes('prepare')?'prepare':choices.includes('supervise')?'supervise':'rest';actions.push({at:w.position,activity});w=applySchool(w,[{type:'school-action',activity}]);}
-  await save(name,w,{actions,lessonCount:runtimeOf(w).history.filter(h=>h.type==='campus'&&h.data.slot.lesson).length,numericReceipts:w.numeric.receipts.length});
+  await save(name,w,{actions,numericReceipts:w.numeric.receipts.length});
  }else if(name==='B'||name==='D'||name==='F'){
   let w=completeAcademic(seed),state=academicState(w),term=state.terms['2026:autumn'];
   if(name==='D'){
@@ -36,7 +36,7 @@ for(const name of scenario==='all'?['A','B','C','D','E','F']:[scenario]){
   for(const option of ['listen','angry']){const route=await academicStoryRoute(seed,option);let w=route.world;personId=route.personId;const basis=runtimeOf(w).history.findLast(h=>h.type==='academic'&&h.data.operation.action==='influence');w=academicBaseline(w,meta.exams[0].at(-1));w=applySchool(w,[{type:'academic',action:'assess',termId:meta.id,round:1}]);outputs.push({option,eventId:route.eventId,basisFactId:basis.data.input.basisFactId,grade:readGrades(w,personId,meta.id).assessments,state:academicState(w).students[personId].subjects.國文.state});await writeFile(`work/school-C-${option}.json`,encodeSave(createSave(w)));}
   reports.scenarios.C={personId,outputs};
  }else if(name==='E'){
-  let w=academicWorld(seed,'2026-09-05','morning');w=applySchool(w,[{type:'school-action',activity:'automatic'}]);const outcomes=runtimeOf(w).history.filter(h=>h.type==='campus');await save(name,w,{outcomes:outcomes.map(h=>({at:h.at,activityIds:h.data.slot.activityIds,lesson:h.data.slot.lesson})),formalAdmissions:runtimeOf(w).history.filter(h=>h.data.calendarAdmission).length});
+  let w=academicWorld(seed,'2026-09-05','morning');w=applySchool(w,[{type:'school-action',activity:'automatic'}]);const outcomes=runtimeOf(w).history.filter(h=>h.type==='campus');await save(name,w,{outcomes:outcomes.map(h=>({at:h.at,activityIds:h.data.slot.activityIds})),formalAdmissions:runtimeOf(w).history.filter(h=>h.data.calendarAdmission).length});
  }
  reports.scenarios[name].elapsedMs=performance.now()-begin;
  console.log('Scenario',name,JSON.stringify(reports.scenarios[name]));

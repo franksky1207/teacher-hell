@@ -62,7 +62,7 @@ try {
   await click('new:1');await click('difficulty:hard');await enterTeacherName();await click('teacher');await wait('[data-action="reroll"]');
   const before=await evaluate('document.querySelector(".bars").innerText');await click('reroll');await wait('[data-action="reroll"]');
   const after=await evaluate('document.querySelector(".bars").innerText');if(before===after)throw Error('Reroll did not change abilities');
-  await click('subjects');await click('subject:英文');await click('review');await wait('[data-action="create"]');await click('create');await wait('[data-action="timetable"]');await includes('任教第 1 年');await includes('暑輔第 1 週');
+  await click('subjects');await click('subject:英文');await click('review');await wait('[data-action="create"]');await click('create');await wait('[data-action="calendar"]');await includes('任教第 1 年');await includes('暑輔第 1 週');
   const firstNames=await evaluate(`(async()=>{
    const {readNameMemory}=await import('./src/storage/name-memory.js');
    const {surnameOf}=await import('./src/world/name-catalog.js');
@@ -148,18 +148,14 @@ try {
   })()`);
   if(notebookBefore!==notebookAfter)throw Error('Notebook browsing unexpectedly changed save world');
   console.log('PASS Phase 14-F notebook browser open, three sections, category navigation, close, read-only save');
-  await click('timetable');await wait('.table');
-  if(await evaluate('document.querySelectorAll(".table button").length')!==40)throw Error('Expected 40 cells');
-  const expected=await evaluate(`(async()=>{const {createIndexedDBStorage}=await import('./src/storage/indexeddb.js');const s=createIndexedDBStorage({factory:indexedDB,namespace:'development'});const w=(await s.read(1)).payload.world;const p=w.extensions['teacher-hell/world'].plan,t=p.tables[0],reg=w.numeric.evolution.world.registry;await s.close();return t.classes.map(c=>'高'+'一二三'[t.academicYear-c.cohortStart]+reg.classes[c.id].name);})()`);
-  const displayed=await evaluate(`Array.from(document.querySelectorAll('.table button'),x=>x.textContent)`);
-  if(!expected.every(name=>displayed.includes(name)))throw Error('Actual class names missing from timetable '+JSON.stringify({expected,displayed}));
-  await includes('實際當週');
-  if(!await evaluate(`document.querySelector('[data-action="week:odd"]').disabled && document.querySelector('[data-action="week:even"]').disabled`))throw Error('Camp must not invent semester parity');
+  await click('calendar');await wait('.career-calendar__grid');
+  await includes('遊戲今天');await includes('2026-07-20');
+  if(!await evaluate('!!document.querySelector("[data-calendar-date][aria-current=date]")'))throw Error('Missing current game date');
   await click('close');
-  await call('Page.reload',{},sessionId);await wait('[data-action="continue"]');await click('continue');await wait('[data-action="timetable"]');await includes('任教第 1 年');
-  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true},sessionId);await click('timetable');await wait('.table');
-  const layout=await evaluate(`(()=>{const t=document.querySelector('.table'),r=t.getBoundingClientRect();return {width:r.width,scroll:t.scrollWidth,client:t.clientWidth,count:t.querySelectorAll('button').length};})()`);
-  if(layout.scroll>layout.client||layout.count!==40)throw Error('Mobile table overflow '+JSON.stringify(layout));
+  await call('Page.reload',{},sessionId);await wait('[data-action="continue"]');await click('continue');await wait('[data-action="calendar"]');await includes('任教第 1 年');
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true},sessionId);await click('calendar');await wait('.career-calendar__grid');
+  const layout=await evaluate(`(()=>{const t=document.querySelector('.career-calendar__grid'),r=t.getBoundingClientRect();return {width:r.width,scroll:t.scrollWidth,client:t.clientWidth,count:getComputedStyle(t).gridTemplateColumns.split(' ').length};})()`);
+  if(layout.scroll>layout.client||layout.count!==7)throw Error('Mobile calendar overflow '+JSON.stringify(layout));
   await click('close');await click('menu');await click('slots');await wait('[data-action="new:2"]');
   await click('export:1');let exported;
   for(let i=0;i<200;i++){exported=(await readdir(temporary)).find(n=>n.endsWith('.json'));if(exported)break;await new Promise(r=>setTimeout(r,100));}
@@ -179,7 +175,7 @@ try {
   if(rememberedAfterDeletion<firstNames.length)throw Error('Deleting a slot cleared shared name memory');
 
   for(const [number,mode,year] of [[2,'easy','20'],[3,'normal','10']]){
-    await click(`new:${number}`);await click(`difficulty:${mode}`);await enterTeacherName();await click('teacher');await wait('[data-action="subjects"]');await click('subjects');await click('review');await wait('[data-action="create"]');await click('create');await wait('[data-action="timetable"]');await includes(`任教第 ${year} 年`);
+    await click(`new:${number}`);await click(`difficulty:${mode}`);await enterTeacherName();await click('teacher');await wait('[data-action="subjects"]');await click('subjects');await click('review');await wait('[data-action="create"]');await click('create');await wait('[data-action="calendar"]');await includes(`任教第 ${year} 年`);
     const laterNames=await evaluate(`(async()=>{
       const {createIndexedDBStorage}=await import('./src/storage/indexeddb.js');
       const {surnameOf}=await import('./src/world/name-catalog.js');
@@ -191,9 +187,9 @@ try {
     await click('menu');await click('slots');await wait('[data-action="new:1"]');
   }
   await includes('任教第 1 年');await includes('任教第 20 年');await includes('任教第 10 年');
-  await click('new:2');await click('difficulty:hard');await enterTeacherName();await click('teacher');await wait('[data-action="subjects"]');await click('subjects');await click('review');await wait('[data-action="create"]');await click('create');await wait('[data-action="timetable"]');await includes('任教第 1 年');
+  await click('new:2');await click('difficulty:hard');await enterTeacherName();await click('teacher');await wait('[data-action="subjects"]');await click('subjects');await click('review');await wait('[data-action="create"]');await click('create');await wait('[data-action="calendar"]');await includes('任教第 1 年');
   await click('menu');await click('slots');await wait('[data-action="delete:3"]');await includes('任教第 10 年');
-  await click('delete:3');for(let i=0;i<200&&!await evaluate('document.body.innerText.includes("空存檔")');i++)await new Promise(r=>setTimeout(r,100));await includes('空存檔');await click('load:1');await wait('[data-action="timetable"]');await includes('任教第 1 年');
+  await click('delete:3');for(let i=0;i<200&&!await evaluate('document.body.innerText.includes("空存檔")');i++)await new Promise(r=>setTimeout(r,100));await includes('空存檔');await click('load:1');await wait('[data-action="calendar"]');await includes('任教第 1 年');
   // Phase 13-G: disposable DOM only; never persist a test event in a player slot.
   for(const [width,height,expected] of [[390,844,2],[1280,800,4]]){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<650},sessionId);
@@ -231,7 +227,7 @@ try {
       throw Error('Phase 13 responsive layout failure '+JSON.stringify({width,height,layout}));
     console.log('PASS Phase 13 responsive '+width+'x'+height+' '+JSON.stringify(layout));
   }
-  console.log('PASS Chromium: desktop create, reroll, subject, save/reload, timetable 40 cells and week switch; mobile five-column layout without horizontal overflow.');
+  console.log('PASS Chromium: desktop create, reroll, subject, save/reload, calendar date selection; mobile seven-column layout without horizontal overflow.');
   await call('Browser.close');
 } finally {
   socket?.close();

@@ -136,7 +136,7 @@ try {
   const phaseSaved=await evalIn('JSON.stringify(pt.s.snapshot())');await evalIn('pt.db.close()');
   await call('Page.navigate',{url:'about:blank'},sessionId);await call('Page.navigate',{url},sessionId);await passed();await evalIn(phaseSetup(false));
   if(await evalIn('JSON.stringify(pt.s.snapshot())')!==phaseSaved)throw Error('Actual phase reload changed calendar/table/history/PRNG');
-  console.log('PASS phase 01–04 actual page navigation restores exact formal world and fixed timetable');
+  console.log('PASS phase 01–04 actual page navigation restores exact formal world and calendar position');
   }else console.log('NOT EXECUTED: phase 01–04 calendar scenario (--storage-only explicitly selected)');
   const schoolSaved=await evalIn(`(async()=>{const module=await import('./test/support/school-checks.js');return module.schoolStorage(${JSON.stringify(testId)});})()`);
   console.log('PASS phase 05 school: real IndexedDB rollback/replay/import/reopen/retry/three slots',JSON.stringify(schoolSaved.report));

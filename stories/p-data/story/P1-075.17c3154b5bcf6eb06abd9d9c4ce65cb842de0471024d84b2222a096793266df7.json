@@ -1,0 +1,64 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-075",
+  "category": "P1",
+  "classification": {
+    "groupId": "g2",
+    "topicId": "06"
+  },
+  "title": "水邊不要靠過去",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "你沿著步道走到護欄旁。靠海還有一道比較低的舊平台，看起來離水頗遠。一名男巡護員從同一條步道走來，在護欄內側停下。",
+      "background": "leisure-coast",
+      "light": "day",
+      "enter": [
+        "ranger"
+      ]
+    },
+    {
+      "text": "下面那層先別過去喔。順著這條走，上面有個觀景台，在那裡看就好。",
+      "speaker": "ranger",
+      "presentation": "dialogue",
+      "pose": {
+        "ranger": "gesture"
+      }
+    },
+    {
+      "text": "好，我走上面。從這邊看還以為浪打不到耶。",
+      "speaker": "teacher",
+      "presentation": "dialogue",
+      "pose": {
+        "ranger": "neutral"
+      }
+    },
+    {
+      "text": "你站在欄內，還能看到巡護員沿步道往另一頭走。他到了轉角的告示牌前，抬手把捲起來的一角按回去。",
+      "pose": {
+        "ranger": "side"
+      }
+    },
+    {
+      "text": "上了觀景台，轉角那塊告示牌旁已經空了。你才往下看，一道浪就從斜面上衝，直接翻過你剛才盯著的低台。水落到背面，從這裡看得清清楚楚。",
+      "exit": [
+        "ranger"
+      ]
+    }
+  ],
+  "participants": {
+    "ranger": {
+      "ref": "temporary:p1-075-ranger",
+      "label": "巡護員",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P3-082",
+  "category": "P3",
+  "classification": {
+    "groupId": "spring-festival",
+    "topicId": "spring-festival"
+  },
+  "title": "一起去看場電影",
+  "trigger": {
+    "poolRef": "spring-festival",
+    "slots": [
+      "festival-day"
+    ],
+    "festivalDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "participants": {
+    "friend": {
+      "ref": "temporary:p3-082-friend",
+      "label": "朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-03"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 3,
+    "熱忱": 1,
+    "情緒": 3,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "春節下午，你跟朋友挑了還有兩個位子的電影。進場前你們看著海報猜，都以為那是一部講兩個人和好的片。結果快兩個鐘頭過去，兩個角色還隔著一扇公寓門，誰也沒把話講完。",
+      "background": "leisure-cinema",
+      "light": "day",
+      "enter": [
+        "friend"
+      ]
+    },
+    {
+      "text": "散場回到大廳，朋友說結尾很漂亮。你以為他在說畫面，點了頭。直到往外走時，他又說他最喜歡女主角最後把鑰匙留在門邊，乾脆得很。",
+      "background": "leisure-cinema",
+      "light": "day"
+    },
+    {
+      "text": "乾脆？我以為她是留給人家來找她的。",
+      "background": "leisure-cinema",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "那我們等一下吃飯再講。我很想知道我們到底看了哪兩部。",
+      "background": "leisure-cinema",
+      "light": "day",
+      "speaker": "friend"
+    },
+    {
+      "text": "天黑後在餐廳坐下，你們從那把鑰匙聊回電影開頭。你記得女主角臨走前刻意把門留了一道縫，朋友卻記得她以前也常關不好門，根本沒把這件事當暗示。講到菜都上了，你才發現朋友一直在意的是女主角總算有地方可去，你在等的卻是屋裡那個人走出來。",
+      "background": "outside-restaurant",
+      "light": "night"
+    },
+    {
+      "text": "不然下次看完先各寫一份心得，免得又互相改答案？",
+      "background": "outside-restaurant",
+      "light": "night",
+      "speaker": "friend"
+    },
+    {
+      "text": "不要。這樣吃飯要聊什麼？",
+      "background": "outside-restaurant",
+      "light": "night",
+      "speaker": "teacher"
+    },
+    {
+      "text": "你們沒有把結局講成同一種，倒是一起把快涼掉的菜吃完了。",
+      "background": "outside-restaurant",
+      "light": "night"
+    }
+  ]
+}

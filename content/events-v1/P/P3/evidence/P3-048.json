@@ -3,10 +3,10 @@
   "version": 1,
   "mode": "production",
   "storyId": "P3-048",
-  "storySha256": "4e6b9bbe4cf0a7dc5cf2f9b98eed098eab1cb037368c54ae6176066e3564e96c",
+  "storySha256": "d9082ec04e638c4b82a94202eb8dd8af994cfd9bfe20381d9bb7f55def7188f8",
   "reviews": [
     {
-      "reviewerId": "dot:p123-repair-independent-a1-p3-20261207",
+      "reviewerId": "dot:/root/qa_p3a:20261207:pose-micro-tuning-A1",
       "method": "independent-prose-read",
       "identities": {
         "card_friend": {
@@ -15,7 +15,7 @@
             "id": "adult-female-01",
             "kind": "silhouette"
           },
-          "reason": "客廳牌局中先對主角喊七拍三開玩笑的拿牌朋友。"
+          "reason": "正文獨立核對之「拿牌的朋友」，為故事中的親友或成人臨時人物，不以學生立繪替代。"
         },
         "other_friend": {
           "ref": "temporary:p3-048-other-friend",
@@ -23,7 +23,7 @@
             "id": "adult-male-01",
             "kind": "silhouette"
           },
-          "reason": "另一位同桌，第三頁笑到沒收回手被主角補拍，並回嘴的朋友。"
+          "reason": "正文獨立核對之「另一位朋友」，為故事中的親友或成人臨時人物，不以學生立繪替代。"
         }
       },
       "pages": [
@@ -42,11 +42,14 @@
             "other_friend"
           ],
           "exit": [],
-          "silent": [],
+          "silent": [
+            "card_friend",
+            "other_friend"
+          ],
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "兩位朋友同桌並說明心臟病規則。",
+          "reason": "客廳兩個朋友實際同桌說規則與翻牌，非只提及。",
           "assessment": "confirmed"
         },
         {
@@ -67,7 +70,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "拿牌的朋友吐槽差四；另一位沒有離場。",
+          "reason": "拿牌的朋友吐槽，另一位仍同桌等待下一輪。",
           "assessment": "confirmed"
         },
         {
@@ -89,7 +92,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "兩位朋友均在桌邊，另一位笑著沒收手被補拍；這頁未明示其口頭發言，喊數字是主角。",
+          "reason": "翻牌時又疊兩隻手，另一朋友笑到沒縮手；兩位都在。",
           "assessment": "confirmed"
         },
         {
@@ -110,7 +113,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "補拍到的朋友當面回嘴，拿牌的朋友仍同桌。",
+          "reason": "另一朋友回應被補拍，拿牌友仍在等接著翻。",
           "assessment": "confirmed"
         },
         {
@@ -132,30 +135,30 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "兩位朋友都拉起袖口，也都在主角翻牌後搶拍。",
+          "reason": "兩位捲袖後都拍錯且收牌，沒有對彼此抬掌的演出。",
           "assessment": "confirmed"
         }
       ]
     },
     {
-      "reviewerId": "dot:p123-repair-independent-a2-p3-20261207",
       "method": "independent-prose-read",
+      "reviewerId": "dot:scoped-player-prose-a2-20261207",
       "identities": {
         "card_friend": {
           "ref": "temporary:p3-048-card-friend",
           "art": {
-            "id": "adult-female-01",
-            "kind": "silhouette"
+            "kind": "silhouette",
+            "id": "adult-female-01"
           },
-          "reason": "一起玩心臟病且先揶揄主角拍錯的朋友。"
+          "reason": "第一個開口嘲笑還差四的牌友"
         },
         "other_friend": {
           "ref": "temporary:p3-048-other-friend",
           "art": {
-            "id": "adult-male-01",
-            "kind": "silhouette"
+            "kind": "silhouette",
+            "id": "adult-male-01"
           },
-          "reason": "一起玩心臟病、笑到手留在桌面並說不用拍兩次的另一位朋友。"
+          "reason": "笑到手留牌上並叫不用拍第二次的另一名牌友"
         }
       },
       "pages": [
@@ -174,11 +177,14 @@
             "other_friend"
           ],
           "exit": [],
-          "silent": [],
+          "silent": [
+            "card_friend",
+            "other_friend"
+          ],
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "兩名朋友在客廳解釋牌桌規則。",
+          "reason": "兩個朋友都明寫在客廳牌桌玩，沒第三位 NPC",
           "assessment": "confirmed"
         },
         {
@@ -199,7 +205,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "其中拿牌的朋友笑主角出手太早，另一位仍同桌。",
+          "reason": "拿牌朋友對主角講數字差四，另位同桌但不說",
           "assessment": "confirmed"
         },
         {
@@ -221,7 +227,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "兩人仍在同桌玩同一局；明寫喊數字的是主角，另一位只有笑和手沒收，兩種都不是NPC語句。",
+          "reason": "兩位仍同玩，另一位笑到手沒收，拿牌者未離",
           "assessment": "confirmed"
         },
         {
@@ -242,7 +248,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "另一位朋友回話說不用拍第二次。",
+          "reason": "另外一位吐槽不必再拍，拿牌者繼續在桌",
           "assessment": "confirmed"
         },
         {
@@ -264,7 +270,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "明寫兩位朋友拉袖子、一起拍錯，無人離場。",
+          "reason": "正文寫「他們兩個」先拍錯，兩人同在到頁尾",
           "assessment": "confirmed"
         }
       ]
@@ -391,7 +397,7 @@
           },
           "position": "right",
           "expression": "calm",
-          "pose": "gesture",
+          "pose": "neutral",
           "wear": null,
           "cell": null
         }
@@ -460,7 +466,7 @@
           },
           "position": "left",
           "expression": "calm",
-          "pose": "gesture",
+          "pose": "neutral",
           "wear": null,
           "cell": null
         },
@@ -473,7 +479,7 @@
           },
           "position": "right",
           "expression": "calm",
-          "pose": "gesture",
+          "pose": "neutral",
           "wear": null,
           "cell": null
         }

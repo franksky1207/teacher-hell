@@ -3,10 +3,10 @@
   "version": 1,
   "mode": "production",
   "storyId": "P3-036",
-  "storySha256": "bc1b61640cc2228a6b305a5c2782167344c1dcab0ba3b9e9df456db8eb312fb0",
+  "storySha256": "f3a823b4c6a8b2b52b782ced407994728737ac2ac39d20dfbfb6324ade3cb27d",
   "reviews": [
     {
-      "reviewerId": "dot:p123-repair-independent-a1-p3-20261207",
+      "reviewerId": "dot:/root/qa_p3a:20261207:pose-micro-tuning-A1",
       "method": "independent-prose-read",
       "identities": {
         "host": {
@@ -15,7 +15,7 @@
             "id": "adult-male-02",
             "kind": "silhouette"
           },
-          "reason": "較早就在家與主角一起搬折疊桌，開飯端湯，並打趣橘子的作東朋友。"
+          "reason": "正文獨立核對之「主人」，為故事中的親友或成人臨時人物，不以學生立繪替代。"
         },
         "orange_friend": {
           "ref": "temporary:p3-036-orange-friend",
@@ -23,7 +23,7 @@
             "id": "adult-female-02",
             "kind": "silhouette"
           },
-          "reason": "第二頁按門鈴、帶橘子，席間聊抽到整箱餅乾的另一位朋友。"
+          "reason": "正文獨立核對之「帶橘子的朋友」，為故事中的親友或成人臨時人物，不以學生立繪替代。"
         }
       },
       "pages": [
@@ -46,7 +46,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "主角與在家的朋友搬桌、墊桌腳；另一人尚未抵達。",
+          "reason": "初到家中只有主人和玩家一起搬桌、墊桌腳；另一位朋友尚未到。",
           "assessment": "confirmed"
         },
         {
@@ -70,7 +70,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "另一位朋友按鈴到場並帶橘子，主人仍在一起籌備。",
+          "reason": "門鈴後帶橘子的朋友到家中；主人未離，三人一起洗橘。",
           "assessment": "confirmed"
         },
         {
@@ -86,12 +86,13 @@
           "enter": [],
           "exit": [],
           "silent": [
-            "host"
+            "host",
+            "orange_friend"
           ],
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "主人端湯，帶橘子的朋友聊從前抽中餅乾。",
+          "reason": "主人端鍋、帶橘友講去年超市事；兩位現場，放鍋不等於對人抬掌。【兩審裁決：去超市抽中餅乾、搬到車站是一位眼前那位帶橘友自身舊事，沒新增被提及的人。】",
           "assessment": "confirmed"
         },
         {
@@ -112,7 +113,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "帶橘子的朋友自嘲，主人仍同桌。",
+          "reason": "帶橘友接續故事，主人同席。",
           "assessment": "confirmed"
         },
         {
@@ -133,7 +134,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "主人回應橘子與餅乾，帶橘子的朋友仍在。",
+          "reason": "主人回應帶橘友，後者同席。",
           "assessment": "confirmed"
         },
         {
@@ -155,30 +156,30 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "三人邊笑邊吃完；笑不是台詞。兩位朋友均在場，「朋友把它搬上來」未區分是哪一位搬橘子。",
+          "reason": "「三個人」吃到收盤茶，橘子搬回桌後兩位都沒出場景。",
           "assessment": "confirmed"
         }
       ]
     },
     {
-      "reviewerId": "dot:p123-repair-independent-a2-p3-20261207",
       "method": "independent-prose-read",
+      "reviewerId": "dot:scoped-player-prose-a2-20261207",
       "identities": {
         "host": {
           "ref": "temporary:p3-036-host",
           "art": {
-            "id": "adult-male-02",
-            "kind": "silhouette"
+            "kind": "silhouette",
+            "id": "adult-male-02"
           },
-          "reason": "在家先跟主角移桌，晚餐端湯、回應橘子的主人。"
+          "reason": "客廳主人，先在家跟主角挪桌與放湯鍋，之後回答餅乾笑話"
         },
         "orange_friend": {
           "ref": "temporary:p3-036-orange-friend",
           "art": {
-            "id": "adult-female-02",
-            "kind": "silhouette"
+            "kind": "silhouette",
+            "id": "adult-female-02"
           },
-          "reason": "第二個到場，抱橘子進門並分享超市中獎經驗的朋友。"
+          "reason": "第二頁抱一袋橘子到來並講去超市抽到餅乾一箱的朋友"
         }
       },
       "pages": [
@@ -201,7 +202,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "在家的朋友和主角一起搬桌、墊桌腳。",
+          "reason": "屋主人和主角實際在客廳挪桌墊腳，另一位朋友沒到",
           "assessment": "confirmed"
         },
         {
@@ -225,7 +226,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "帶橘子的另一人按了門鈴加入；原主人也在，大家處理橘子。",
+          "reason": "第二位帶橘子的朋友按門鈴而來，主人不離，三人整理水果",
           "assessment": "confirmed"
         },
         {
@@ -241,12 +242,13 @@
           "enter": [],
           "exit": [],
           "silent": [
-            "host"
+            "host",
+            "orange_friend"
           ],
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "開飯時主人端湯，帶橘子的朋友說起超市抽獎。",
+          "reason": "主人在桌邊放湯鍋，帶橘子的另一人談舊事；兩個朋友都在【兩審裁決：去超市抽中餅乾、搬到車站是一位眼前那位帶橘友自身舊事，沒新增被提及的人。】",
           "assessment": "confirmed"
         },
         {
@@ -267,7 +269,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "帶橘子的朋友接著談自己現在經過貨架的反應。",
+          "reason": "帶橘子的朋友面前述不敢再遇餅乾抽獎，屋主人無話仍同桌",
           "assessment": "confirmed"
         },
         {
@@ -288,7 +290,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "主人回應幸好帶來的是橘子；另一位朋友同桌。",
+          "reason": "主人接著回應今日帶的是橘子，另一人聽",
           "assessment": "confirmed"
         },
         {
@@ -310,7 +312,7 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "三個人笑著吃完並繼續同桌，沒有具體口語；搬橘子的朋友未指定是哪位，不宜替正文決定。",
+          "reason": "明說三人都吃到收桌；有一位把袋從桌底搬來但不需要把動作強指給另位",
           "assessment": "confirmed"
         }
       ]
@@ -412,7 +414,7 @@
           },
           "position": "left",
           "expression": "calm",
-          "pose": "gesture",
+          "pose": "neutral",
           "wear": null,
           "cell": null
         },

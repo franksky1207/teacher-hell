@@ -3,62 +3,64 @@
   "version": 1,
   "mode": "production",
   "storyId": "P3-008",
-  "storySha256": "8bf34204961c3df1b74837d06ecca824973a934fcf5a415a94813d87fc5ca01f",
+  "storySha256": "3812f663e59ae1b40392bf2a4901a6d500cfba46672b5b4f8c153415faf39ae9",
   "reviews": [
     {
-      "reviewerId": "dot:/root/p3_a1:b01",
+      "reviewerId": "dot:/root/qa_p3a:20261207:pose-micro-tuning-A1",
       "method": "independent-prose-read",
       "identities": {
         "friend": {
           "ref": "temporary:p3-008-friend",
           "art": {
-            "kind": "silhouette",
-            "id": "adult-female-02"
+            "id": "adult-female-02",
+            "kind": "silhouette"
           },
-          "reason": "獨立讀稿判定「朋友」為本篇人物；保留正式人物綁定 朋友，不改在場、通訊或出入場判定。"
+          "reason": "正文獨立核對之「朋友」，為故事中的親友或成人臨時人物，不以學生立繪替代。"
         }
       },
       "pages": [
         {
           "page": 1,
           "textSha256": "329c0fbebc510ac6cb1284ce4e1983acbf029f5bcf26ab53371617f7fff91985",
-          "dayOffset": 0,
           "background": "home-living-room",
           "light": "day",
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
-          "remote": [],
-          "mentioned": [
-            "朋友"
+          "remote": [
+            "friend"
           ],
+          "mentioned": [],
           "crowds": [],
-          "reason": "「手機顯示一則中秋快樂」讓讀者讀得到具體問候語，且下句指出是久未聯絡的朋友發來；但整頁仍是旁白敘述，沒有單獨呈現署名為朋友的發言頁。依獨立可演出的訊息發話定義，列為旁白提及，不掛遠端發話。",
+          "reason": "手機上顯示朋友的中秋祝賀，只有主角出現在家中。",
           "assessment": "confirmed"
         },
         {
           "page": 2,
           "textSha256": "5e742ad1980a4f62e5fc6b60982eaa77abe88fea0a34d158b55d412e0040c2fb",
-          "dayOffset": 0,
           "background": "home-living-room",
           "light": "day",
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
-          "remote": [],
+          "remote": [
+            "friend"
+          ],
           "mentioned": [],
           "crowds": [],
-          "reason": "本頁這封是主角的回訊，說舊店變洗衣店；朋友只是收件者。",
+          "reason": "主角回覆尚未碰面的朋友。",
           "assessment": "confirmed"
         },
         {
           "page": 3,
           "textSha256": "e21470564393dba56bf449f371966c39e2e3876db508275dfc9e6be9deb1ae2d",
-          "dayOffset": 0,
           "background": "home-living-room",
           "light": "day",
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
@@ -67,36 +69,18 @@
             "friend"
           ],
           "mentioned": [
-            "洗衣店詢問辦會員的人"
+            "先前詢問辦會員的人"
           ],
           "crowds": [],
-          "reason": "朋友回訊描述之前繞到洗衣店的經驗；詢問辦會員的人只出現在過去的轉述裡。",
+          "reason": "朋友以訊息回憶洗衣店被問會員，不是店員或朋友在家中現場。【兩審裁決：「人家問我要不要辦會員」只確認有人曾詢問，無必要推定確切職務。】",
           "assessment": "confirmed"
         },
         {
           "page": 4,
           "textSha256": "df3878d5dead6b82b0d34d86681a92e673138cbea99445b1b922c1f774c2c844",
-          "dayOffset": 0,
           "background": "home-living-room",
           "light": "day",
-          "present": [],
-          "enter": [],
-          "exit": [],
-          "silent": [],
-          "remote": [],
-          "mentioned": [
-            "朋友"
-          ],
-          "crowds": [],
-          "reason": "旁白概述兩人早先聊過朋友的新通勤路線，再寫手機重新亮起；當頁沒有顯出新訊息內容，朋友實際的邀約文字在下一頁。",
-          "assessment": "confirmed"
-        },
-        {
-          "page": 5,
-          "textSha256": "d506013df55476662235c83f4e46e26f5f1734262e24b31907131eb5bf7487da",
           "dayOffset": 0,
-          "background": "home-living-room",
-          "light": "day",
           "present": [],
           "enter": [],
           "exit": [],
@@ -106,15 +90,33 @@
           ],
           "mentioned": [],
           "crowds": [],
-          "reason": "朋友透過手機發來邀約，約的是今晚；發訊時刻依場景上下文為下午。",
+          "reason": "兩人在訊息聊通勤，手機稍停再亮；沒有換成當面聊天。",
+          "assessment": "confirmed"
+        },
+        {
+          "page": 5,
+          "textSha256": "d506013df55476662235c83f4e46e26f5f1734262e24b31907131eb5bf7487da",
+          "background": "home-living-room",
+          "light": "day",
+          "dayOffset": 0,
+          "present": [],
+          "enter": [],
+          "exit": [],
+          "silent": [],
+          "remote": [
+            "friend"
+          ],
+          "mentioned": [],
+          "crowds": [],
+          "reason": "透過訊息約晚上見面。",
           "assessment": "confirmed"
         },
         {
           "page": 6,
           "textSha256": "cb516d8341e5659cfa2de71e5a9246fbd77da9981cdb6526491a36024f3cd7f4",
-          "dayOffset": 0,
           "background": "outside-restaurant",
           "light": "night",
+          "dayOffset": 0,
           "present": [
             "friend"
           ],
@@ -128,15 +130,15 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "主角晚上推開餐廳門，朋友已在靠門座位招手，從遠端訊息情境轉為實體首次同場；旁白寫聽見對面開口，但本頁未呈現朋友台詞，實際台詞到下一頁才顯示。",
+          "reason": "晚上餐廳門一開，朋友已入座並招手，首次在同一空間。",
           "assessment": "confirmed"
         },
         {
           "page": 7,
           "textSha256": "b2cbb0eeb6b9b9286f5df69fd5a8d10035e191f2c7dfaa65e759868119eb197a",
-          "dayOffset": 0,
           "background": "outside-restaurant",
           "light": "night",
+          "dayOffset": 0,
           "present": [
             "friend"
           ],
@@ -144,34 +146,38 @@
           "exit": [],
           "silent": [],
           "remote": [],
-          "mentioned": [],
+          "mentioned": [
+            "先前電話接聽者"
+          ],
           "crowds": [],
-          "reason": "朋友對桌開口，說來前曾電話確認店家營業；這裡不是通話中的台詞。",
+          "reason": "朋友說來前已打過電話，仍坐在桌前面向對話，不是新一次遠端聯絡。【兩審裁決：已經打過電話證明來之前曾有遠端詢問，但此頁僅轉述且正在餐桌上，不會把接聽者標當頁連線。】",
           "assessment": "confirmed"
         },
         {
           "page": 8,
           "textSha256": "1b8e194f0943ad1fadeb0db3946630f03b166d261635f08781830035eb80e311",
-          "dayOffset": 0,
           "background": "outside-restaurant",
           "light": "night",
+          "dayOffset": 0,
           "present": [
             "friend"
           ],
           "enter": [],
           "exit": [],
-          "silent": [],
+          "silent": [
+            "friend"
+          ],
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "朋友當面補充新通勤路線，兩人拿同一支手機看地圖並爭哪條路少淋雨。",
+          "reason": "兩人點餐後接著聊，新路線與手機指圖的動作有明確分工。",
           "assessment": "confirmed"
         }
       ]
     },
     {
-      "reviewerId": "dot:/root/p3_a2:b01",
       "method": "independent-prose-read",
+      "reviewerId": "dot:scoped-player-prose-a2-20261207",
       "identities": {
         "friend": {
           "ref": "temporary:p3-008-friend",
@@ -179,50 +185,52 @@
             "kind": "silhouette",
             "id": "adult-female-02"
           },
-          "reason": "獨立讀稿判定「朋友」為本篇人物；保留正式人物綁定 朋友，不改在場、通訊或出入場判定。"
+          "reason": "先傳中秋訊息，後在餐廳預留兩杯水與主角談路線的舊友"
         }
       },
       "pages": [
         {
           "page": 1,
           "textSha256": "329c0fbebc510ac6cb1284ce4e1983acbf029f5bcf26ab53371617f7fff91985",
-          "dayOffset": 0,
           "background": "home-living-room",
           "light": "day",
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
-          "remote": [],
-          "mentioned": [
-            "朋友"
+          "remote": [
+            "friend"
           ],
+          "mentioned": [],
           "crowds": [],
-          "reason": "旁白「手機顯示一則中秋快樂。是很久沒聯絡的朋友」在敘述訊息與來源；雖含問候用語，但此頁沒有獨立的朋友來訊台詞。翻看上次聊天也是回述。（自然情境資料補定為下午客廳）",
+          "reason": "住家手機上顯示舊友傳訊，並未登門",
           "assessment": "confirmed"
         },
         {
           "page": 2,
           "textSha256": "5e742ad1980a4f62e5fc6b60982eaa77abe88fea0a34d158b55d412e0040c2fb",
-          "dayOffset": 0,
           "background": "home-living-room",
           "light": "day",
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
           "silent": [],
-          "remote": [],
+          "remote": [
+            "friend"
+          ],
           "mentioned": [],
           "crowds": [],
-          "reason": "主角回問舊店，延續手機聊天；當頁發訊的是主角，沒有朋友的當頁來訊。（自然情境資料補定為下午客廳）",
+          "reason": "主角用訊息回覆，朋友未在客廳",
           "assessment": "confirmed"
         },
         {
           "page": 3,
           "textSha256": "e21470564393dba56bf449f371966c39e2e3876db508275dfc9e6be9deb1ae2d",
-          "dayOffset": 0,
           "background": "home-living-room",
           "light": "day",
+          "dayOffset": 0,
           "present": [],
           "enter": [],
           "exit": [],
@@ -231,36 +239,18 @@
             "friend"
           ],
           "mentioned": [
-            "洗衣店詢問辦會員的人"
+            "先前詢問辦會員的人"
           ],
           "crowds": [],
-          "reason": "朋友回訊息，提到過去繞去吃飯、被問要不要辦會員；「人家」是過去場景的未具名人士，並不在場。（自然情境資料補定為下午客廳）",
+          "reason": "朋友在線上提到過去去錯店，現在沒入鏡【兩審裁決：「人家問我要不要辦會員」只確認有人曾詢問，無必要推定確切職務。】",
           "assessment": "confirmed"
         },
         {
           "page": 4,
           "textSha256": "df3878d5dead6b82b0d34d86681a92e673138cbea99445b1b922c1f774c2c844",
-          "dayOffset": 0,
           "background": "home-living-room",
           "light": "day",
-          "present": [],
-          "enter": [],
-          "exit": [],
-          "silent": [],
-          "remote": [],
-          "mentioned": [
-            "朋友"
-          ],
-          "crowds": [],
-          "reason": "旁白概述兩人聊到朋友換通勤路線；「手機又亮起來」尚未展示由朋友發出的台詞，該則新訊息在下頁。（自然情境資料補定為下午客廳）",
-          "assessment": "confirmed"
-        },
-        {
-          "page": 5,
-          "textSha256": "d506013df55476662235c83f4e46e26f5f1734262e24b31907131eb5bf7487da",
           "dayOffset": 0,
-          "background": "home-living-room",
-          "light": "day",
           "present": [],
           "enter": [],
           "exit": [],
@@ -270,15 +260,33 @@
           ],
           "mentioned": [],
           "crowds": [],
-          "reason": "「你今晚有空嗎？」是承接手機亮起的朋友邀約，仍是遠端訊息，問今晚不證明發訊時確切光線。（自然情境資料補定為下午客廳）",
+          "reason": "兩人續以訊息聊通勤，客廳仍沒有朋友本人",
+          "assessment": "confirmed"
+        },
+        {
+          "page": 5,
+          "textSha256": "d506013df55476662235c83f4e46e26f5f1734262e24b31907131eb5bf7487da",
+          "background": "home-living-room",
+          "light": "day",
+          "dayOffset": 0,
+          "present": [],
+          "enter": [],
+          "exit": [],
+          "silent": [],
+          "remote": [
+            "friend"
+          ],
+          "mentioned": [],
+          "crowds": [],
+          "reason": "朋友發訊邀晚餐；直到換場才會見面",
           "assessment": "confirmed"
         },
         {
           "page": 6,
           "textSha256": "cb516d8341e5659cfa2de71e5a9246fbd77da9981cdb6526491a36024f3cd7f4",
-          "dayOffset": 0,
           "background": "outside-restaurant",
           "light": "night",
+          "dayOffset": 0,
           "present": [
             "friend"
           ],
@@ -292,15 +300,15 @@
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "「晚上你才推開餐廳門」，朋友已在靠門座位招手，第一次實體同場；先前何時入店未寫。結尾敘述主角聽見朋友開口，但這頁沒有展示其台詞，實際台詞自第 7 頁起。",
+          "reason": "晚間主角到餐廳才真正看到朋友從靠門座招手",
           "assessment": "confirmed"
         },
         {
           "page": 7,
           "textSha256": "b2cbb0eeb6b9b9286f5df69fd5a8d10035e191f2c7dfaa65e759868119eb197a",
-          "dayOffset": 0,
           "background": "outside-restaurant",
           "light": "night",
+          "dayOffset": 0,
           "present": [
             "friend"
           ],
@@ -308,27 +316,31 @@
           "exit": [],
           "silent": [],
           "remote": [],
-          "mentioned": [],
+          "mentioned": [
+            "先前電話接聽者"
+          ],
           "crowds": [],
-          "reason": "朋友當面說有先打電話；電話是過去動作，沒有當場遠端說話者。",
+          "reason": "朋友在桌旁當面告知先打過電話；那通電話的接聽者不在現場【兩審裁決：已經打過電話證明來之前曾有遠端詢問，但此頁僅轉述且正在餐桌上，不會把接聽者標當頁連線。】",
           "assessment": "confirmed"
         },
         {
           "page": 8,
           "textSha256": "1b8e194f0943ad1fadeb0db3946630f03b166d261635f08781830035eb80e311",
-          "dayOffset": 0,
           "background": "outside-restaurant",
           "light": "night",
+          "dayOffset": 0,
           "present": [
             "friend"
           ],
           "enter": [],
           "exit": [],
-          "silent": [],
+          "silent": [
+            "friend"
+          ],
           "remote": [],
           "mentioned": [],
           "crowds": [],
-          "reason": "朋友講下雨要走沒騎樓的路，兩人一起看地圖、爭哪條好走；湯上桌未直接寫店員人物。",
+          "reason": "朋友和主角同看地圖商量路線，點餐與端湯未獨立描寫哪位店員",
           "assessment": "confirmed"
         }
       ]
@@ -457,7 +469,7 @@
           },
           "position": "center",
           "expression": "calm",
-          "pose": "side",
+          "pose": "neutral",
           "wear": null,
           "cell": null
         }

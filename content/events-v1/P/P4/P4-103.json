@@ -1,0 +1,72 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-103",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "formal-gsat-day1"
+  },
+  "title": "考場入口的第一聲招呼",
+  "trigger": {
+    "poolRef": "formal-gsat-day1",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-010",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-010",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "學測第一天，你依學校排好的安排，站在校外考場開放停留的入口旁。班上一位今天要考的學生還沒入場，看到你時，先收起手上查動線用的手機。",
+      "background": "outside-exam-venue-entrance",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "老師早。我剛看過了，是沿那塊指引牌走吧？換了地點，我看到入口還想再對一次。",
+      "background": "outside-exam-venue-entrance",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "早。對，就跟著你剛看的公開標示走。方向沒錯。",
+      "background": "outside-exam-venue-entrance",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "他又望了一眼指引牌，朝你點個頭，轉身往入口走。",
+      "background": "outside-exam-venue-entrance",
+      "light": "day"
+    },
+    {
+      "text": "他已經沿指引進去了，你還站在入口外。剛才那聲早，跟平常在校門口打招呼差不多，只是今天你不能跟著走進去。",
+      "background": "outside-exam-venue-entrance",
+      "light": "day",
+      "exit": [
+        "student"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0087",
+  "sourceSha256": "83fffa951cf688199c281eb00c569d1b6dfd4b6a377ce9df98d22edfa93e7a4a",
+  "evidenceSha256": "eb8dc569c373fc0ccd8ad740c1c7ffc5c9496cbac572cc132ceb1c4db0826020",
+  "reviewedBy": "Dot（B04 橫向語意補修設計）",
+  "reason": "開場分學生不會及自承無法全跳兩句；R1雙路徑、R2鐘響、R3匿名紙條而非說話、R4私談後回教室依原時序處理。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "presentation": "dialogue",
+          "end": 17,
+          "speaker": "student_a"
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ],
+      "from": 1
+    }
+  ]
+}

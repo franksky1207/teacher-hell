@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1077",
+  "sourceSha256": "be001b7b2a5d83db006f7249916ceebabdf41b6df7cf3b155a9d1e4611d23310",
+  "evidenceSha256": "55c8ba2676455408301b55c7513eb9a91a41075cdda6bb529449ac0c5c047f04",
+  "reviewedBy": "Dot（B45 橫向語意補修設計）",
+  "reason": "班上同桌及其他發問者不替主角猜病情；空椅案例不拿真實學生當教材，私下問話在散開後。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 60,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_desk"
+          ]
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_reading"
+          ],
+          "exit": [
+            "context_desk"
+          ]
+        },
+        {
+          "end": 207,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_reading"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_speaker"
+          ]
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_speaker"
+          ]
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_guess"
+          ]
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_water"
+          ],
+          "exit": [
+            "context_guess"
+          ]
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_nearby"
+          ],
+          "exit": [
+            "context_water"
+          ]
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_nearby"
+          ]
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_desk": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "R1",
+        "text": "直到同桌問起第二題"
+      }
+    },
+    "context_reading": {
+      "kind": "student",
+      "label": "有人讀不懂",
+      "source": {
+        "section": "R1",
+        "text": "有人讀不懂，你照常走過去說明"
+      }
+    },
+    "context_speaker": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R2",
+        "text": "學生聲音小得後排聽不見"
+      }
+    },
+    "context_guess": {
+      "kind": "student",
+      "label": "有人猜",
+      "source": {
+        "section": "R4",
+        "text": "有人猜是請假"
+      }
+    },
+    "context_water": {
+      "kind": "student",
+      "label": "也有人",
+      "source": {
+        "section": "R4",
+        "text": "也有人說可能只是去裝水"
+      }
+    },
+    "context_nearby": {
+      "kind": "student",
+      "label": "旁邊一人",
+      "source": {
+        "section": "R4",
+        "text": "旁邊一人說這不就像早上的事"
+      }
+    }
+  }
+}

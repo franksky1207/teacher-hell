@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1076",
+  "sourceSha256": "ee9aa542bfcbd0a849f600bdc321debef1b56cfa2bffa98e98e6d74ffd84936f",
+  "evidenceSha256": "11989b12af1e2039cc950720f12cd9ea61e4fc6971d437594696aa26523d6018",
+  "reviewedBy": "Dot（B45 橫向語意補修設計）",
+  "reason": "安全隔離不重演；班級兩種解讀與職員請教分焦，非急約談跨時段。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 80,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_arrow"
+          ]
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "context_arrow"
+          ]
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_comment"
+          ],
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_comment"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_arrow": {
+      "kind": "student",
+      "label": "一個學生",
+      "source": {
+        "section": "R2",
+        "text": "一個學生認為箭頭是入口"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "另一個",
+      "source": {
+        "section": "R2",
+        "text": "另一個卻說那像叫人往回走"
+      }
+    },
+    "context_comment": {
+      "kind": "student",
+      "label": "有同學",
+      "source": {
+        "section": "R2",
+        "text": "有同學開始評誰比較笨"
+      }
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1263",
+  "sourceSha256": "739b105f4c77b8feea21e6a989b7243d8b934eb5ecdbea27722b5d65f318b7ef",
+  "evidenceSha256": "67157234dfa0adacbbb80d88d952fbde6e6602d875474dd85299452d27bbddca",
+  "reviewedBy": "Dot（B53 橫向語意補修設計）",
+  "reason": "家長與孩子實際同席；勘路時孩子先上課，入口與辦公室不混。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 9,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "parent_a"
+          ],
+          "pose": {
+            "parent_a": "neutral"
+          }
+        },
+        {
+          "end": 79,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 101,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 125,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 11,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a",
+            "context_child"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R1",
+        "text": "孩子卻說想先練前晚把書包收好"
+      }
+    }
+  }
+}

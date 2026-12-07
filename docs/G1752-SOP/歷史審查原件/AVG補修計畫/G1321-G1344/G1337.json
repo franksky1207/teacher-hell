@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1337",
+  "sourceSha256": "85f96289977a35605564b378c0e0053dc95a11599e8d5dcfec70f3333a0c97bd",
+  "evidenceSha256": "e0d3e3a7627de2dafbd2cfd97a1271b96dc6d55264e0d86805d0435a722ea44b",
+  "reviewedBy": "Dot（B56 橫向語意補修設計）",
+  "reason": "門口箱件、家長訊息／實際來電與 R4 內線同時有家長在場分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 54,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 87,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 108,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        },
+        {
+          "end": 111,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 8,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 58,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

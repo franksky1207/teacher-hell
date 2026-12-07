@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1369",
+  "sourceSha256": "fa2118133589701358585b3b2cae1ec1d9dc0cd8eea8ce89abafd313e6cbd2a5",
+  "evidenceSha256": "02020ae2834bdacfdd079ed4e46faced33a4eba9b74ab1c7903ea76f11274f86",
+  "reviewedBy": "Dot（B58 橫向語意補修設計）",
+  "reason": "昨天生活圈只在回憶；任課教師當前原話，會談室和學生領卡分開。；獨立覆核：回顧用現場科任自己的聲音而不重演店裡別人；補實際追問及到辦公室遞卡的同學。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 8,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 16,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 35,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 45,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 67,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 80,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 96,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_class"
+          ]
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room"
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "兩名平時較熟的學生",
+      "source": {
+        "section": "R4",
+        "text": "最後只有兩名平時較熟的學生跑來道謝遞卡"
+      }
+    },
+    "context_class": {
+      "kind": "student",
+      "label": "幾名學生",
+      "source": {
+        "section": "R1",
+        "text": "幾名學生聽完眼睛一亮"
+      }
+    }
+  }
+}

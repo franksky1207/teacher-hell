@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1357",
+  "sourceSha256": "a2740c4a96cda6006a8978345960837993472d93d21841b9bb2785817cd0b491",
+  "evidenceSha256": "d6d859100df3dfb814ebe3ed0dea97a4edfd515bbd7f9e04c089627b3f896f3c",
+  "reviewedBy": "Dot（B57 橫向語意補修設計）",
+  "reason": "本班在籍組長沿用原合法數值槽 student_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。在籍組長與其他組員分開，遵守原稿校車及試講安排。 R2／R3 兩立繪上限以原組長和一組員為焦點，其餘組員由敘述保存；R4 科任時組長不在場，教師返回才恢復。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 53,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 83,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 95,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 106,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": []
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": []
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": []
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_child"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_teacher"
+          ],
+          "exit": [
+            "context_peer",
+            "student_a"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_teacher"
+          ],
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "後面五個人",
+      "source": {
+        "section": "opening",
+        "text": "又拿給後面五個人看"
+      }
+    },
+    "context_child": {
+      "kind": "student",
+      "label": "兩位不必趕車的同學",
+      "source": {
+        "section": "R2",
+        "text": "兩位不必趕車的同學湊在走廊邊畫邊改"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "另外兩人",
+      "source": {
+        "section": "R2",
+        "text": "另外兩人只探頭確認自己的站位"
+      }
+    },
+    "context_teacher": {
+      "kind": "staff",
+      "label": "任課老師",
+      "source": {
+        "section": "R4",
+        "text": "任課老師皺眉說評量進度很緊"
+      }
+    }
+  }
+}

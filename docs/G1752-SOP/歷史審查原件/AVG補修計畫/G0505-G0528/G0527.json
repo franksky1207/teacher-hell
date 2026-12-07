@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0527",
+  "sourceSha256": "e79b5046bfa06f34248be29c9ea5e4b4757db8d328f518919fff1adfc9dfeb5e",
+  "evidenceSha256": "133c34b6beb326fd77f8e2387cad1eb71c6f01e85fd4b5416e48e7bb0c703b78",
+  "reviewedBy": "Dot（B22 橫向語意補修設計）",
+  "reason": "將持碼陪練者與同桌本人分開，開場錄音未按；R2教師練說及原兩人在另一場，R3只陪到門外，R4本人自己開口。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a",
+            "context_student"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_student"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_student"
+          ],
+          "enter": [
+            "context_staff"
+          ],
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ],
+          "enter": [
+            "student_a",
+            "context_student"
+          ],
+          "scene": "school:classroom"
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "opening",
+        "text": "同桌卻問能不能直接錄這場交出去"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "同事",
+      "source": {
+        "section": "R2",
+        "text": "同事沒有幫你替學生寫台詞"
+      }
+    }
+  }
+}

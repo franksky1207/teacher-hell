@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1228",
+  "sourceSha256": "bd26d06847ceed40315448d2a797db19a57ebe337badc9196c034c257c191aa3",
+  "evidenceSha256": "e45745abca2068b1e6b484cc9ff34ec722dfd8b8b11e48546d63e4d9493c69dc",
+  "reviewedBy": "Dot（B52 橫向語意補修設計）",
+  "reason": "家長早上文字，R2真正電話，R3辦公窗口面談；無未來費用保證、無索撤回家計。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 9,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 94,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 115,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 136,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 62,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 93,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "parent_a",
+            "context_cashier"
+          ]
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_cashier"
+          ]
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 7,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 26,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 104,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_cashier": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "R3",
+        "text": "承辦把現行項目"
+      }
+    }
+  }
+}

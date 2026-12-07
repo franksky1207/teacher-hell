@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1514",
+  "sourceSha256": "298b3dbbe7f1d5982dbc3b5f12d5902c04067358c1f0a3918dc9fe567c190711",
+  "evidenceSha256": "d1eb7fb0a783e1548ea89d10c14a41ebe85b06ef9445cfbd3b846e8b63a8721e",
+  "reviewedBy": "Dot（B64 橫向語意補修設計）",
+  "reason": "私下代喬的實體職員與電話承辦、主責主管不同；限時支援不等於週五實到。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 71,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 84,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 239,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 239,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_staff"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 90,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 103,
+          "presentation": "phone",
+          "speaker": "context_teacher"
+        },
+        {
+          "end": 104,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 232,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 252,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 153,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 240,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "有權主管",
+      "source": {
+        "section": "R2",
+        "text": "直接請有權主管依校務優先順序裁定"
+      }
+    },
+    "context_teacher": {
+      "kind": "staff",
+      "label": "教務承辦",
+      "source": {
+        "section": "R3",
+        "text": "當場拿起話筒撥給教務承辦"
+      }
+    }
+  }
+}

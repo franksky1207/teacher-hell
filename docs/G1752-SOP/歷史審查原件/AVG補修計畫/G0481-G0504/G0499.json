@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0499",
+  "sourceSha256": "2078c6bbaf86fe152b7df592430f1830151d892ece7e4beea7665bd92c1169eb",
+  "evidenceSha256": "dc3befe58811a8d77384a211812f18ca3561dbe8126b1bce47cd3551338a0c30",
+  "reviewedBy": "Dot（B21 橫向語意補修設計）",
+  "reason": "電話已接通才用電話旁白，不把窗口塑造成現場立繪；私人試器材與隔天家長分場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "guardian_a"
+          ],
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 29,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 96,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 142,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ],
+          "scene": "home:living-room"
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "guardian_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 61,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 52,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ],
+          "scene": "school:classroom"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0935",
+  "sourceSha256": "f78afdfd5d91d36d8b3b38337b8dc3fc694a219fe11ba59d7b3a26dfd41c6da3",
+  "evidenceSha256": "5c651af657e66e051eae62f31b26e1e04e9496b4523d43a732da729036924f0b",
+  "reviewedBy": "Dot（B39 橫向語意補修設計）",
+  "reason": "當堂使用範圍與設備外借分開；同學提問只在現場，沒寫進議程的字不當作已發出的規則。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 9,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "happy"
+          },
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student",
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 7,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 231,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_borrow"
+          ]
+        },
+        {
+          "end": 105,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_borrow"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_note"
+          ]
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_note"
+          ]
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "旁邊同學",
+      "source": {
+        "section": "R1",
+        "text": "旁邊同學問要不要給老師寫一張心得"
+      }
+    },
+    "context_borrow": {
+      "kind": "student",
+      "label": "隔壁同學",
+      "source": {
+        "section": "R3",
+        "text": "隔壁同學聽見也想借"
+      }
+    },
+    "context_note": {
+      "kind": "student",
+      "label": "旁邊有人",
+      "source": {
+        "section": "R4",
+        "text": "旁邊有人要加"
+      }
+    }
+  }
+}

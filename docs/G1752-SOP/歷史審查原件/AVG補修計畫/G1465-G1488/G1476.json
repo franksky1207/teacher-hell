@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1476",
+  "sourceSha256": "3d471b3a51131fac343536562be46e3c465cba7c6a7e76a688a6a54fbbbf0dc1",
+  "evidenceSha256": "fdc4e6aa6ba4d2e00d1bb13a2670d215c214d01a4df65e465575f0b6ba200811",
+  "reviewedBy": "Dot（B62 橫向語意補修設計）",
+  "reason": "個別合法管教、兩師權責與主管會談分開；各回課堂時不帶主管。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 31,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 104,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "weight-shift"
+          }
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room",
+          "enter": [
+            "context_lead"
+          ]
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "teacher_a",
+            "context_lead"
+          ]
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_lead": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R4",
+        "text": "有權主管共同釐清"
+      }
+    }
+  }
+}

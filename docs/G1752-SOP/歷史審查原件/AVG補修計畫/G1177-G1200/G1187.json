@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1187",
+  "sourceSha256": "3a98b86efd67b1f8003ecf02c8d5ccefe800fb289b810e091457710d00ffb9dd",
+  "evidenceSha256": "d2b18fc754c412f020d521be45dfb4a2058ac50fbec8a84551b91ab4279d3055",
+  "reviewedBy": "Dot（B50 橫向語意補修設計）",
+  "reason": "科任原話與學生一般分組回饋分開；R1科任離開，R3自願者才在教室，不用代班抵必要更正。；獨立覆核：兩種需要分別由現場的兩個學生提出；切回辦公室時不讓任何學生留在成人談話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 7,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5,
+        6,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "gesture"
+          }
+        },
+        {
+          "end": 223,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        null,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "gesture"
+          }
+        },
+        {
+          "end": 59,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 219,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        null,
+        null,
+        4,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ],
+          "enter": [
+            "context_second"
+          ]
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_second"
+          ],
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 217,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "gesture"
+          }
+        },
+        {
+          "end": 57,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "有個學生",
+      "source": {
+        "section": "R3",
+        "text": "有個學生只說每次換組"
+      }
+    },
+    "context_second": {
+      "kind": "student",
+      "label": "另一人",
+      "source": {
+        "section": "R3",
+        "text": "另一人補充原名單上的職務字太小"
+      }
+    }
+  }
+}

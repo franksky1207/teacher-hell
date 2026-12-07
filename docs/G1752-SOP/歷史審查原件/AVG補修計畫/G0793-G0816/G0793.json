@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0793",
+  "sourceSha256": "5cce72f30b95452d280d3bb4e3b119fc7882024100821ad205ec9cd8c3236078",
+  "evidenceSha256": "04ae02a7f9bc894a02524316aba480eb340658ff63958ebf3c22ccd078f228e3",
+  "reviewedBy": "Dot（B34 橫向語意補修設計）",
+  "reason": "跳電後父親與孩子分流，R3搬運與紙面重作是先後兩件；R4未出口的插話保持旁白，無重新試機。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 2,
+      "discardCues": [
+        1,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 16,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "guardian_a"
+          ],
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 32,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        5,
+        6,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 63,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 90,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 43,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 69,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ],
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 7,
+      "cueMap": [
+        1,
+        2,
+        null,
+        3,
+        3,
+        4,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R1",
+        "text": "問孩子願不願意試做一家"
+      }
+    }
+  }
+}

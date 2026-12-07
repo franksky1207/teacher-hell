@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0641",
+  "sourceSha256": "ac34a45d0cb86b6dd62e38b35083d684685917b2daff6acdc185a34ea0b99bd7",
+  "evidenceSha256": "99b01c0020ac01d3cffbf4acfda8edbd2bb2030f93d0cd0ad3208976b4fe0c12",
+  "reviewedBy": "Dot（B27 橫向語意補修設計）",
+  "reason": "學生只在進教室後入場，先到的原文訊息其本人遠端發送，桌邊讀訊另標情境人物；R4前排質疑與主學生分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 11,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 24,
+          "presentation": "chat",
+          "speaker": "student_a"
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_deskmate"
+          ]
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 142,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 90,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_deskmate"
+          ],
+          "enter": [
+            "context_frontrow"
+          ]
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_frontrow"
+          ]
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_deskmate": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "opening",
+        "text": "同桌把手機內容讀給你聽"
+      }
+    },
+    "context_frontrow": {
+      "kind": "student",
+      "label": "前排有人",
+      "source": {
+        "section": "R4",
+        "text": "前排有人嘀咕說"
+      }
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1522",
+  "sourceSha256": "7a59d79216151de1129c32b41bf2d857a3dbcf386ee4a3933d3c101f596e0e28",
+  "evidenceSha256": "9197fd4e662b11eaf7c4aba07919cd77669959b6963d19ab8748cebc5585cc4f",
+  "reviewedBy": "Dot（B64 橫向語意補修設計）",
+  "reason": "管理員與實際發話學生不同；未解除停用不入場，管理員陪回班的結果只在離開後退出。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:stairwell",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 73,
+          "presentation": "dialogue",
+          "speaker": "context_peer",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:stairwell"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 251,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:stairwell"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 236,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:stairwell"
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 252,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:stairwell"
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 217,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R1",
+        "text": "而底下的學生一聽要留課後"
+      }
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1259",
+  "sourceSha256": "cb6f09eea743e75e15f87145047a0f7e9a558b34162ebef5047a306754ede799",
+  "evidenceSha256": "5b272dbeeb27cb74ebf4a6b45dd98c5baf77711555abb7d36257e09d1ba59238",
+  "reviewedBy": "Dot（B53 橫向語意補修設計）",
+  "reason": "窗側、門側是不同人；線上向家長報告不能當本人在教室，校內觀察才進場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 87,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 104,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 122,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_peer",
+            "context_other"
+          ]
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_peer",
+            "context_other"
+          ]
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_peer",
+            "context_other"
+          ]
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer",
+            "context_other"
+          ]
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "靠窗學生",
+      "source": {
+        "section": "opening",
+        "text": "靠窗學生瞇眼"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "靠門",
+      "source": {
+        "section": "opening",
+        "text": "靠門有人問為什麼關了又這麼暗"
+      }
+    }
+  }
+}

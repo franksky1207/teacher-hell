@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1273",
+  "sourceSha256": "7f3d576b015edfba774a0e431f62c1d9fc9c5ace6bf2e1fffb3808dfec326d83",
+  "evidenceSha256": "9eb3e9db35d31a1f7e81442e14cb5c2aec4b961eed8923866a0a73ccd0b03911",
+  "reviewedBy": "Dot（B54 橫向語意補修設計）",
+  "reason": "已查明結構與網路剪輯不混；家長遠端，技工說明與電話後的學生分開。；獨立覆核：吊扇與講台／座位在教室，前後排及換位鄰座不是求助學生。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 8,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 67,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom"
+        },
+        {
+          "end": 75,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom"
+        },
+        {
+          "end": 107,
+          "presentation": "dialogue",
+          "speaker": "teacher",
+          "scene": "school:classroom"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_peer",
+            "student_a"
+          ]
+        },
+        {
+          "end": 128,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_back"
+          ]
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_neighbor"
+          ]
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "後排有人",
+      "source": {
+        "section": "opening",
+        "text": "後排有人說沒風很熱"
+      }
+    },
+    "context_back": {
+      "kind": "student",
+      "label": "靠窗幾個男生",
+      "source": {
+        "section": "R3",
+        "text": "後排靠窗幾個男生就開始拿課本當扇子搧"
+      }
+    },
+    "context_neighbor": {
+      "kind": "student",
+      "label": "鄰座",
+      "source": {
+        "section": "R4",
+        "text": "鄰座好奇問是不是前面那台電扇真的快掉下來"
+      }
+    }
+  }
+}

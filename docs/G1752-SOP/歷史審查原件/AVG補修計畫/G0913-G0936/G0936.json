@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0936",
+  "sourceSha256": "c2ed756a66a4009292dbe5d393dee218e5171f46dba72c2c326a09aef854d7a6",
+  "evidenceSha256": "d148f5006827b0c980a1426371d7fc757ae67d6c31e27f975e42a70ecdb87797",
+  "reviewedBy": "Dot（B39 橫向語意補修設計）",
+  "reason": "股長與值班成人分工，夜間看一次、次日開門明確換時；只保留電話與書面實際來源。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 201,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 7,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_staff"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 197,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_manager"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_manager"
+          ]
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 76,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "值班成人",
+      "source": {
+        "section": "R2",
+        "text": "值班成人指給你看已整理的位置"
+      }
+    },
+    "context_manager": {
+      "kind": "staff",
+      "label": "管理教室借用的同仁",
+      "source": {
+        "section": "R3",
+        "text": "你去問管理教室借用的同仁"
+      }
+    }
+  }
+}

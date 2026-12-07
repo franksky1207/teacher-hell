@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0318",
+  "sourceSha256": "99c58a3f6225fe048132fdeb2a72c884fb76798f4051c9fb0cf9a0e95ed82fcd",
+  "evidenceSha256": "a78e603d314d28e86fddb2262c9a50814c02c2adca724fa90df467f19b36becd",
+  "reviewedBy": "Dot（B14 橫向語意補修設計）",
+  "reason": "原話屬主學生；同桌群體保持旁白，老闆僅原文在場時呈現。R3路口及R4回程不帶攤位人物。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "outside:neutral",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_vendor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_vendor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_vendor"
+          ],
+          "scene": "outside:street"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_vendor": {
+      "kind": "staff",
+      "label": "老闆",
+      "source": {
+        "section": "opening",
+        "text": "老闆手裡那碗已經照你原來的單做好"
+      }
+    }
+  }
+}

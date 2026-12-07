@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0198",
+  "sourceSha256": "8e33ae80e44ace085552a5c9a73e4ce9d00590e3129c7540bc3bff5c9efeb493",
+  "evidenceSha256": "2603bba25a8cf5fac52e742993aa23156ea6f00d082d1d33969d4025150cb3f4",
+  "reviewedBy": "Dot（B09 橫向語意補修設計）",
+  "reason": "目擊者與當事人分別陳述，R2不將未說明地點硬設共站辦公桌前；原稿未朗讀，R4回頭問完才退出。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 45,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        5,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 60,
+          "presentation": "dialogue",
+          "speaker": "context_friend",
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ],
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 127,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 45,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "student",
+      "label": "朋友",
+      "source": {
+        "section": "R2",
+        "text": "朋友得知自己的話不會再被拿到台前念，先問：「那底下笑我的人呢？」"
+      }
+    }
+  }
+}

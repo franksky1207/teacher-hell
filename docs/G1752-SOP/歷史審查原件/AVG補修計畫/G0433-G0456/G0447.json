@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0447",
+  "sourceSha256": "5e533fb3cead1dddaf0a096addcf83e151c4b894bac9bd0576491ef31587fe7d",
+  "evidenceSha256": "a0d1beaefd545096fd8436e6e5ae11042a813d1e4d9eeaa21ff2686a0fa2f1dd",
+  "reviewedBy": "Dot（B19 橫向語意補修設計）",
+  "reason": "只將R1/R3明示送回的逐字引語以聊天呈現；群組選餐、另一人不參加、導師簡短回覆和稍晚告知餐到皆按原稿旁白，不替未指認者定身分或臆定媒介。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 14,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_colleague"
+          ]
+        },
+        {
+          "end": 84,
+          "presentation": "dialogue",
+          "speaker": "context_colleague"
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 71,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_colleague"
+          ]
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 134,
+          "presentation": "chat",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_colleague"
+          ]
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a",
+            "context_colleague"
+          ]
+        },
+        {
+          "end": 150,
+          "presentation": "chat",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 57,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a",
+            "context_colleague"
+          ]
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_colleague": {
+      "kind": "staff",
+      "label": "同事",
+      "source": {
+        "section": "R1",
+        "text": "剛才說有帶便當的同事"
+      }
+    }
+  }
+}

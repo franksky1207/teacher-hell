@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1615",
+  "sourceSha256": "8f98455ca1953ca4f5c067a8f9a9b769b0fbad248a2654a04f092a5cedfdbb88",
+  "evidenceSha256": "5c610bcac45b5deffc1ee8d81b4b29b74cc37400e047355e12a4f27177687f88",
+  "reviewedBy": "Dot（B68 橫向語意補修設計）",
+  "reason": "私下優先序、次日公開和各科教師的不同回應。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 115,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 131,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 228,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_class"
+          ]
+        },
+        {
+          "end": 152,
+          "presentation": "dialogue",
+          "speaker": "context_class"
+        },
+        {
+          "end": 232,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_class"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 223,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_math"
+          ]
+        },
+        {
+          "end": 145,
+          "presentation": "dialogue",
+          "speaker": "context_math"
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_eng"
+          ],
+          "exit": [
+            "context_math"
+          ]
+        },
+        {
+          "end": 225,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_eng"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_class": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R2",
+        "text": "後排幾個同學就立刻轉頭"
+      }
+    },
+    "context_math": {
+      "kind": "staff",
+      "label": "數學老師",
+      "source": {
+        "section": "R4",
+        "text": "數學老師唸了兩句"
+      }
+    },
+    "context_eng": {
+      "kind": "staff",
+      "label": "英文老師",
+      "source": {
+        "section": "R4",
+        "text": "英文老師卻直接按遲交扣分"
+      }
+    }
+  }
+}

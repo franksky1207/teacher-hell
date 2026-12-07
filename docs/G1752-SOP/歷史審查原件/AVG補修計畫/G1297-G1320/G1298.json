@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1298",
+  "sourceSha256": "5a22a34f91853c1b6f5ac67bc2887e1fcc1e9b7842bd06d570ce31ded9834285",
+  "evidenceSha256": "b95c6b4263a041a2b9b6d7d7a668288b7024044c5f88c993b015ae9c852d1458",
+  "reviewedBy": "Dot（B55 橫向語意補修設計）",
+  "reason": "總務設備維護職員沿用原合法數值槽 staff_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。總務留在正式公告之外；隔天、跨棟與班群照原演出，班群未知作者不指派職員。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 8,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 39,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 54,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 63,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 69,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 98,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:stairwell",
+          "exit": [
+            "staff_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        }
+      ]
+    }
+  ]
+}

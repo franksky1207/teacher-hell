@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0233",
+  "sourceSha256": "a39a1deff6c28d579482383ef9600c88d229960e8e9c4a5cc62b5b06f07bcb88",
+  "evidenceSha256": "d177e8373206d512293401b874e76a8779467a92b4ff56dd88eec6c880778a0b",
+  "reviewedBy": "Dot（B10 橫向語意補修設計）",
+  "reason": "借用學生與任課停用指示分開；只有R3在原文同意且成人確認後呈現交付，兩位學生不視為擁有核可權。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a",
+            "context_instructor"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 64,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 89,
+          "presentation": "dialogue",
+          "speaker": "context_instructor"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_instructor"
+          ],
+          "enter": [
+            "context_borrower"
+          ]
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_instructor": {
+      "kind": "staff",
+      "label": "任課老師",
+      "source": {
+        "section": "opening",
+        "text": "任課老師先讓大家放下工具：「尺寸不對，先不要做。」"
+      }
+    },
+    "context_borrower": {
+      "kind": "student",
+      "label": "需要的人",
+      "source": {
+        "section": "R3",
+        "text": "學生把未拆的備用手套交給需要的人，並確認本次使用後怎麼清潔歸還。"
+      }
+    }
+  }
+}

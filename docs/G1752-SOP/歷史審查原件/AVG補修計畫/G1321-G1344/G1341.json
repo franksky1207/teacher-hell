@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1341",
+  "sourceSha256": "ab13f8a2ebc04a04c653ff65387b48c8ebc8d301517c3aa383d23a809090d456",
+  "evidenceSha256": "187fa7dc849e46b5481b8003c4efdaad6cf71f7b0bdb9599d9e98aba3774e66c",
+  "reviewedBy": "Dot（B56 橫向語意補修設計）",
+  "reason": "本班現任衛生股長沿用原合法數值槽 student_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。同班副手另有本人，流程引文不是股長新臺詞。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 49,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 75,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_sign"
+          ]
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_sign"
+          ]
+        },
+        {
+          "end": 136,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 59,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_helper"
+          ]
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 50,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_sign": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R1",
+        "text": "兩個同學急著趕校車"
+      }
+    },
+    "context_helper": {
+      "kind": "student",
+      "label": "有位同學",
+      "source": {
+        "section": "R3",
+        "text": "有位同學舉手"
+      }
+    }
+  }
+}

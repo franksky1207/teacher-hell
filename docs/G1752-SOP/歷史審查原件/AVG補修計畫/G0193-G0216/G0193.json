@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0193",
+  "sourceSha256": "173bad733cf8cb2499645060764265b0aea70a55a687f3bfb09ea1353acaa0b4",
+  "evidenceSha256": "7bd3a2637e1d8c6a73f1a3f7fdd76fa86c3c1c0d2302e465d5cd5f6d402ef016",
+  "reviewedBy": "Dot（B09 橫向語意補修設計）",
+  "reason": "招生承辦、在場主管與接待來客分身份；兩名學生仍上課，姓名及分數不拿來演出。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 16,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "gesture"
+          }
+        },
+        {
+          "end": 53,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        3,
+        4,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_supervisor"
+          ]
+        },
+        {
+          "end": 45,
+          "presentation": "dialogue",
+          "speaker": "context_supervisor"
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 32,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        4,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_visitor"
+          ]
+        },
+        {
+          "end": 62,
+          "presentation": "dialogue",
+          "speaker": "context_visitor"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 217,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_visitor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_supervisor": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R1",
+        "text": "主管聽你問接待範圍，先翻出原核定的流程，指給承辦看："
+      }
+    },
+    "context_visitor": {
+      "kind": "guardian",
+      "label": "家長",
+      "source": {
+        "section": "R3",
+        "text": "家長拿著宣傳資料問：「那你能說有多少學生進步嗎？」"
+      }
+    }
+  }
+}

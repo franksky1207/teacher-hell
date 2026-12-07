@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1033",
+  "sourceSha256": "7e159e4e845b08066d5a47dd003c8bf0f34ff4583314b27b9cb1c02288e91002",
+  "evidenceSha256": "529fb9e1d673602da9e32c9d78feff8249a18fdb667ab4c5ef4ff740ed57ca8a",
+  "reviewedBy": "Dot（B44 橫向語意補修設計）",
+  "reason": "科任與班群家長區分；考前調整不借課，課間展示非評量。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 71,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "chat",
+          "speaker": "context_parent"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "pose": {
+            "teacher_a": "gesture"
+          }
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 213,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_parent": {
+      "kind": "guardian",
+      "label": "家長",
+      "source": {
+        "section": "opening",
+        "text": "班群剛好跳出家長問"
+      }
+    }
+  }
+}

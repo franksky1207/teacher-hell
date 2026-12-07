@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0150",
+  "sourceSha256": "86580828421c8b31e79b169f4f25f07bbd609f58b9bf29861d34fa7287004782",
+  "evidenceSha256": "2843d52e86457b2cd631a8fcbcdb4500cfac557298d5579d9e8bbbe76730ddd3",
+  "reviewedBy": "Dot（B07 橫向語意補修設計）",
+  "reason": "前任只在R1確有在場回話時加入，保持無數值；等車與真正上車分開，家庭晚餐和電話仍只可作轉述。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 51,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_ex"
+          ]
+        },
+        {
+          "end": 59,
+          "presentation": "dialogue",
+          "speaker": "context_ex"
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_ex"
+          ]
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 69,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_ex": {
+      "kind": "student",
+      "label": "前任",
+      "source": {
+        "section": "R1",
+        "text": "前任卻搖頭：「我現在不想再談分手。」"
+      }
+    }
+  }
+}

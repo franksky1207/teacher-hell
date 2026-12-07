@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1416",
+  "sourceSha256": "6a59c61569f8d67c5bbbad53ac5978bf797c49977f4e3f87bc1d1d15473f7d8e",
+  "evidenceSha256": "5142a07a9d081c697a2c1873625b47220ae7927d1bc77307e1824774e1212546",
+  "reviewedBy": "Dot（B59 橫向語意補修設計）",
+  "reason": "遠端、校外交接及現場協調分離，物損不臆斷。；獨立覆核：開場及 R2 都未先掛電話；行政備品回覆在聯絡過程中取得，不硬切到實地處室。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 64,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 85,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 107,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 136,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 7,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 65,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 94,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 219,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 55,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 125,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 190,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 222,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street",
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room",
+          "enter": [
+            "context_window",
+            "parent_a"
+          ],
+          "exit": []
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 223,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_window": {
+      "kind": "staff",
+      "label": "窗口",
+      "source": {
+        "section": "R4",
+        "text": "窗口說明界線"
+      }
+    }
+  }
+}

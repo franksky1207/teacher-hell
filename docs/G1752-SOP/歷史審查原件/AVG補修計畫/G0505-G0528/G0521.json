@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0521",
+  "sourceSha256": "366e44937b1874b1cadb78c3f85eac883c6167f400b99484a626e7925c24febc",
+  "evidenceSha256": "77e3a7b668ba4a0628d74c7df324aa15a79c369e7f40a18c453e747ca1b34b63",
+  "reviewedBy": "Dot（B22 橫向語意補修設計）",
+  "reason": "場地變化與拒絕重演均是學生當下原話，體育老師在實際場地管理時在場；外部詢問只轉述，不冒充已到課。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 36,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 143,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 65,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "student_a",
+            "context_staff"
+          ]
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field",
+          "enter": [
+            "student_a",
+            "context_staff"
+          ]
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 59,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ],
+          "enter": [
+            "context_student"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "體育老師",
+      "source": {
+        "section": "opening",
+        "text": "體育老師已接回場地處理"
+      }
+    },
+    "context_student": {
+      "kind": "student",
+      "label": "另一個學生",
+      "source": {
+        "section": "R4",
+        "text": "另一個學生提出不同視角"
+      }
+    }
+  }
+}

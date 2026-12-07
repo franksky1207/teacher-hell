@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1103",
+  "sourceSha256": "86b5d4604c20f4e41c0112c8d0f60c63d83b9b572627f22e20ce0441b4e31635",
+  "evidenceSha256": "2a5d3945801346782de2b017b2cd98731918e2ed08df8d94b0f8ce5dbf464587",
+  "reviewedBy": "Dot（B46 橫向語意補修設計）",
+  "reason": "稽核股長與採買者不同，店家憑證不讓學生補寫；R1正式窗口後才回班，R4辦公室再接成人。；獨立覆核：R2當場問手寫單據的同學與原採買者分焦，後者只在原文核實當場和課後發問。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 117,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_auditor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        null,
+        2,
+        null,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "student_a",
+            "context_auditor"
+          ],
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_staff"
+          ],
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_auditor"
+          ]
+        },
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_question"
+          ]
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_question"
+          ]
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 220,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a",
+            "context_auditor"
+          ]
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_auditor": {
+      "kind": "student",
+      "label": "稽核股長",
+      "source": {
+        "section": "opening",
+        "text": "稽核股長站在旁邊"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "採購窗口",
+      "source": {
+        "section": "R1",
+        "text": "你另外詢問校內既有採購窗口"
+      }
+    },
+    "context_question": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R2",
+        "text": "有人問是不是手寫就一定不能核銷"
+      }
+    }
+  }
+}

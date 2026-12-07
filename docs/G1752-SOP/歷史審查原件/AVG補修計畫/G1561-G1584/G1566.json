@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1566",
+  "sourceSha256": "7640a00b90c543a7a8aea4bb3200db8e9d9ae26b0aa2952050b54c53696a3061",
+  "evidenceSha256": "1a7710a960d6233b8004675da2e45ed887b6cd9a5cdd38dd043a0de4ecd8993c",
+  "reviewedBy": "Dot（B66 橫向語意補修設計）",
+  "reason": "由家長通話轉介權責窗口，截圖不當檢驗；實際取回與次日回訊分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 32,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 100,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 133,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 63,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 114,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 8,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 104,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 158,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "總務處人員",
+      "source": {
+        "section": "R2",
+        "text": "我拿去向總務處人員確認後"
+      }
+    }
+  }
+}

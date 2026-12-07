@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1717",
+  "sourceSha256": "6ccb69592b7a1e278a6cac8af0b033599474ad0b0a21724f862ec8f0be00f17d",
+  "evidenceSha256": "dcb4793ff632b56484782ac3865e0d3665df1c0ad3748af4b930ef495cfb329f",
+  "reviewedBy": "Dot（B72 橫向語意補修設計）",
+  "reason": "公共休息區及辦公室門口是不同時空；告示為書面，借板不等於替教師擋人。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 166,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 151,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 242,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 228,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 61,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 244,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "另一名同學",
+      "source": {
+        "section": "R3",
+        "text": "另一名同學抱著整張待改紙走來"
+      }
+    }
+  }
+}

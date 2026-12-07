@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0920",
+  "sourceSha256": "a9e616d4d51f83e9ae7b53a9fed8a74e76b8f395abba9ae760fe6c292b790cc5",
+  "evidenceSha256": "e7e95162fab9ba9b9c3b643411d1e90b411a1273bab602026cf554eaa0375f30",
+  "reviewedBy": "Dot（B39 橫向語意補修設計）",
+  "reason": "家中集合透過通訊核實；群組回覆、本人短訊、課內分工與學生各自的姓名不建立額外身分。 這段只可確定師生遠端互傳，學生提及家中電視並非教師也在客廳；沿用遠端通訊的非特定校外背景。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "chat",
+          "speaker": "student_a",
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "chat",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "chat",
+          "speaker": "student_a"
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 61,
+          "presentation": "dialogue",
+          "speaker": "context_student"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_file"
+          ],
+          "exit": [
+            "context_student"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 57,
+          "presentation": "chat",
+          "speaker": "student_a"
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 76,
+          "presentation": "chat",
+          "speaker": "context_group"
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "chat",
+          "speaker": "student_a"
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R2",
+        "text": "有人把椅子轉回去"
+      }
+    },
+    "context_file": {
+      "kind": "student",
+      "label": "一組有人",
+      "source": {
+        "section": "R2",
+        "text": "一組有人說檔案在另一個同學手上"
+      }
+    },
+    "context_group": {
+      "kind": "student",
+      "label": "有人回",
+      "source": {
+        "section": "R4",
+        "text": "有人回他「你不是都知道」"
+      }
+    }
+  }
+}

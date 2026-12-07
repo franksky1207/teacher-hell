@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1516",
+  "sourceSha256": "9b21112100ca978505be4c31a27dd4722794078ae0ec7ee77c267cd9c299e55b",
+  "evidenceSha256": "751782c9f03f68cd13a3c89ac9f5cf80e28b82ac15a95092c599a0f608ba0449",
+  "reviewedBy": "Dot（B64 橫向語意補修設計）",
+  "reason": "計算與最後等待者是不同同學；實地排隊、處室詢問與同桌代表按原時序。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 17,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "context_peer",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 65,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 50,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 237,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 226,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "student_a",
+            "context_peer"
+          ]
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_admin"
+          ]
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_admin"
+          ]
+        },
+        {
+          "end": 209,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 238,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 237,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "最後一桌代表",
+      "source": {
+        "section": "R4",
+        "text": "輪到最後一桌代表發言"
+      }
+    },
+    "context_admin": {
+      "kind": "staff",
+      "label": "承辦人員",
+      "source": {
+        "section": "R3",
+        "text": "承辦人員聽完說明後"
+      }
+    }
+  }
+}

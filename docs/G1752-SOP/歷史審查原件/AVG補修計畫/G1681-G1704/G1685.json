@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1685",
+  "sourceSha256": "918e4fb9a6018c3ef693ea9ddf6a77c99edd15ab54a1ac640ef0bb1a110f33ce",
+  "evidenceSha256": "3f49e63c4fcaac2de2b3cf7e65096e8759fc9ac994553489b7484e4c87fae0b4",
+  "reviewedBy": "Dot（B71 橫向語意補修設計）",
+  "reason": "私人回饋不冒作組稿；紙上各自札記不是口頭台詞。；獨立覆核：學生在辦公室當面問尚未傳閱和短評用途，不把引號混成書面私評內容。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 141,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 207,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 228,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_peer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 233,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_peer"
+          ],
+          "exit": []
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 252,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_other"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        1,
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_peer"
+          ],
+          "exit": []
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 246,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "R4",
+        "text": "原來幫忙收尾的同桌"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "組員",
+      "source": {
+        "section": "R2",
+        "text": "另一名組員反倒說"
+      }
+    }
+  }
+}

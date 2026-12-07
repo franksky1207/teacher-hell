@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0892",
+  "sourceSha256": "d0bd960b067600b48b23690097ca91a5c27f3abe7d886d30f2e00d80cbcd05c0",
+  "evidenceSha256": "73564b9c25640e693bad83e202e09fb4b83328701644f6a2760e38922d8f4e50",
+  "reviewedBy": "Dot（B38 橫向語意補修設計）",
+  "reason": "開場傳訊與未送出草稿區分；R1親戚來電，R3堂妹來電，R4表弟來電，掛斷後家人送芭樂不是同一位通話者。；獨立覆核：R4表弟自行處理與實際掛電話分頁，後續家人切芭樂屬同場，不把群組或親戚投到客廳。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 103,
+          "presentation": "chat",
+          "speaker": "context_relative"
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 5,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 16,
+          "presentation": "phone",
+          "speaker": "context_relative"
+        },
+        {
+          "end": 56,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 78,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 100,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_family"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_aunt"
+          ]
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 25,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 57,
+          "presentation": "phone",
+          "speaker": "context_cousin"
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 63,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 68,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "phone",
+          "speaker": "context_male_cousin"
+        },
+        {
+          "end": 114,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_family"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_relative": {
+      "kind": "guardian",
+      "label": "親戚",
+      "source": {
+        "section": "opening",
+        "text": "親戚又傳"
+      }
+    },
+    "context_cousin": {
+      "kind": "guardian",
+      "label": "堂妹",
+      "source": {
+        "section": "R3",
+        "text": "堂妹打來時"
+      }
+    },
+    "context_male_cousin": {
+      "kind": "guardian",
+      "label": "表弟",
+      "source": {
+        "section": "R4",
+        "text": "表弟咕噥"
+      }
+    },
+    "context_family": {
+      "kind": "guardian",
+      "label": "家人",
+      "source": {
+        "section": "R4",
+        "text": "家人帶來一小碟切好的芭樂"
+      }
+    },
+    "context_aunt": {
+      "kind": "guardian",
+      "label": "阿姨",
+      "source": {
+        "section": "R2",
+        "text": "最後是阿姨自己拍手起頭"
+      }
+    }
+  }
+}

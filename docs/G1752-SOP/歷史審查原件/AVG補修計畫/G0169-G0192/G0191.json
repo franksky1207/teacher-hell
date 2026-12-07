@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0191",
+  "sourceSha256": "9dc881a99067ed9e65f03ad8bea5d8eb7d2e75568024997d7a218ee43fc6c00e",
+  "evidenceSha256": "16600513421cfc3325c14361d6f9a88872a84eac6ce2a394bf04313d854f1d5a",
+  "reviewedBy": "Dot（B08 橫向語意補修設計）",
+  "reason": "分開原輪值學生和當日替補，保留原話與負荷限制；次日恢復仍待確認。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 17,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 33,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_substitute"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 50,
+          "presentation": "dialogue",
+          "speaker": "context_substitute"
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_substitute": {
+      "kind": "student",
+      "label": "替補同學",
+      "source": {
+        "section": "opening",
+        "text": "替補同學也站在旁邊，還不知道自己到底要不要開始。"
+      }
+    }
+  }
+}

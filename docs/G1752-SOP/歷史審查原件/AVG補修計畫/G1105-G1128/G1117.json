@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1117",
+  "sourceSha256": "52699a218e12885093363b1492c569f06d58a668c7093a8a5a2a15701844b2df",
+  "evidenceSha256": "3f5b1a0a9c3fe03b71391de0b6ee7454cc1f7edef2adeae1cb36b2e51d26a212",
+  "reviewedBy": "Dot（B47 橫向語意補修設計）",
+  "reason": "晉級不等於獲獎，家長與孩子有各自意願；R4孩子是回訊，不以家長同場邀約就現身。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "dialogue",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "parent_a"
+          ],
+          "pose": {
+            "parent_a": "neutral"
+          }
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 96,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 71,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "chat",
+          "speaker": "context_child"
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R4",
+        "text": "孩子回了句「等我練完再說」"
+      }
+    }
+  }
+}

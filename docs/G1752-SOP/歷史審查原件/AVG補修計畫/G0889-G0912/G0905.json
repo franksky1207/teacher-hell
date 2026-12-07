@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0905",
+  "sourceSha256": "436e8065be7735dee09fdedf4fc2bb67fc0628bf79710e8a021e16f22d10410f",
+  "evidenceSha256": "aebd5b8cda1fefba3bc7af11ee06e25131791fd0bfc4f7821cb6c052d44b53d5",
+  "reviewedBy": "Dot（B38 橫向語意補修設計）",
+  "reason": "姊姊借器材與遲到訊息不等於當場在班會；R3/R4離校到聚餐才見家人，學生原來的提議／順序與家庭互動分開。；獨立覆核：R1班會交換、R2下課追問、R4後排反光均呈現同場的其他學生；散會與聚餐之間清台，不把姊姊留在學校。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 86,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 162,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_tail"
+          ]
+        },
+        {
+          "end": 48,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_tail"
+          ]
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 74,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_groups"
+          ]
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_groups"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 64,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_sister"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 40,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_rear"
+          ]
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_sister"
+          ],
+          "exit": [
+            "context_rear"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_sister": {
+      "kind": "guardian",
+      "label": "姊姊",
+      "source": {
+        "section": "R4",
+        "text": "趕去聚餐把計時器還給姊姊"
+      }
+    },
+    "context_tail": {
+      "kind": "student",
+      "label": "有一組",
+      "source": {
+        "section": "R1",
+        "text": "班會上有一組提出收尾需要多一點時間"
+      }
+    },
+    "context_groups": {
+      "kind": "student",
+      "label": "另外兩組",
+      "source": {
+        "section": "R2",
+        "text": "另外兩組下課也圍到桌邊問"
+      }
+    },
+    "context_rear": {
+      "kind": "student",
+      "label": "後排兩組",
+      "source": {
+        "section": "R4",
+        "text": "後排兩組同時喊螢幕反光看不見"
+      }
+    }
+  }
+}

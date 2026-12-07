@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1379",
+  "sourceSha256": "7daa9a90c592a37ea6889037eef0b83b382ad3db60746d152e961022d505cb42",
+  "evidenceSha256": "48555df05476c4c6bc7300ac42d9430cde99de701e686a2e00dd5a72cbe2d305",
+  "reviewedBy": "Dot（B58 橫向語意補修設計）",
+  "reason": "賽前表情符號、語音留言與實際約定分開；朋友未現場，家人是回述。；獨立覆核：回語音仍是收到的語音訊息，不升格來電；看對話笑出聲的家人實際在場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 52,
+          "presentation": "chat",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 64,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "chat",
+          "speaker": "context_friend"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 8,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 35,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 7,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 43,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "chat",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "guardian",
+      "label": "老友"
+    },
+    "context_peer": {
+      "kind": "staff",
+      "label": "家人",
+      "source": {
+        "section": "R1",
+        "text": "我把對話拿給家人看，家人笑說你們倆打起來才好看"
+      }
+    }
+  }
+}

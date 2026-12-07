@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1549",
+  "sourceSha256": "0fc4af8a67915581cbc4019f97f9c2c6aac43bca20edb2a7ae75c8ab8cb53e82",
+  "evidenceSha256": "a73ee6b35b5336dfc7b0c30077482cc3fc02ab6508df5834f39b26815892f4df",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "舊表查證、窗口內線、同桌午休和正式送建議分開；沒有新表或已核減量。；獨立覆核：實際收件的教務窗口為另一人，回辦公室才再見原同事。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 123,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "teacher_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "exit": [
+            "context_staff"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "教務窗口",
+      "source": {
+        "section": "R4",
+        "text": "教務窗口點頭收下建議"
+      }
+    }
+  }
+}

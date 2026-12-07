@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1440",
+  "sourceSha256": "abf1100735f0b01bd6c018bb89d347f1e23ecd845069b853457eaa81a5384d4f",
+  "evidenceSha256": "8de31362a00ceae77bd19d88af7333f16ce9cad340fffa9a52b088d8b44c1c69",
+  "reviewedBy": "Dot（B60 橫向語意補修設計）",
+  "reason": "返校學生、科任與行政窗口分開；家長聯絡不確定媒介就不設，且從未實際補測。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 110,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 136,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 130,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 245,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "pose": {
+            "teacher_a": "gesture"
+          }
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 235,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 239,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 245,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "病假返校學生",
+      "source": {
+        "section": "R1",
+        "text": "那名病假返校學生"
+      }
+    }
+  }
+}

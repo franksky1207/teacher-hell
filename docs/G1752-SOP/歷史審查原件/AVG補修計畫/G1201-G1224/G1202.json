@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1202",
+  "sourceSha256": "e207f25e5d681429693b1115807bd555df2e9efc211ada5f5c760e81dceb2d12",
+  "evidenceSha256": "f9cddc444c488c67b0a4883d9cb37ce4c7a8d484dc676203e95d5885393a1f9f",
+  "reviewedBy": "Dot（B51 橫向語意補修設計）",
+  "reason": "電話親師別於孩子現身；寄稿、回傳表格、通話、申請與隔日練習不共場。 隔天教室練習後的晚間詢問不沿用學生上課現場；確定的約談以電話而非同場對話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 9,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 111,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 131,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 152,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 146,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "opening",
+        "text": "學生抱來一疊彩印表格"
+      }
+    }
+  }
+}

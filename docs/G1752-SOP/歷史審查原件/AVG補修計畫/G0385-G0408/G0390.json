@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0390",
+  "sourceSha256": "2edc247ed3096ccc1d34091d830edf05a526867b4cb4279b2035a08ae1e701fa",
+  "evidenceSha256": "75b1107aafa15c2ed6cf66ec8afa24958523d99de5d02e2411e6cad7190ff8a8",
+  "reviewedBy": "Dot（B17 橫向語意補修設計）",
+  "reason": "自願募物與承辦接收分開；R2另一學生有明確發言但無逐字引述。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 143,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_intake"
+          ]
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_intake"
+          ]
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 73,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_intake"
+          ]
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_intake"
+          ]
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_intake": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "R1",
+        "text": "承辦只請他整理本次真正交到的那幾件"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R2",
+        "text": "一名平常沉默的同學卻說"
+      }
+    }
+  }
+}

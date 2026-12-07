@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1101",
+  "sourceSha256": "89dd8b680ce3fca3025f7c2fade474af97e8466e536db25bc56c55b272d41a63",
+  "evidenceSha256": "3cf9ec308979001b4c3e11147ffe7bb79f264d2ebf8fa13a04f02a7bc2c8739a",
+  "reviewedBy": "Dot（B46 橫向語意補修設計）",
+  "reason": "實際來電不讓家長現身，個人短句測錄不代表全平台故障，教室匿名回報與科任再核分場。；獨立覆核：R1登入失敗與反覆要求重念是不同學生；整理後另接續遠端家長，R3科任不留在家長回覆段。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 120,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 130,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_login"
+          ]
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_repeat"
+          ],
+          "exit": [
+            "context_login"
+          ]
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_repeat"
+          ]
+        },
+        {
+          "end": 242,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 47,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 173,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 217,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 7,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        null,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 79,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 234,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "staff",
+      "label": "科任",
+      "source": {
+        "section": "R3",
+        "text": "科任指出送出前的權限提示"
+      }
+    },
+    "context_login": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R1",
+        "text": "有人說重新登入三次才成功"
+      }
+    },
+    "context_repeat": {
+      "kind": "student",
+      "label": "也有人",
+      "source": {
+        "section": "R1",
+        "text": "也有人表示登入正常"
+      }
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1304",
+  "sourceSha256": "080a953a9f3dd5409a1108ab6957d31867441da4c89261b638d99a2e0e2ed99e",
+  "evidenceSha256": "2f1e759c5fd2afee73b7f36b62cc4d3386f134b26dab3409acad13f63edbc519",
+  "reviewedBy": "Dot（B55 橫向語意補修設計）",
+  "reason": "雨中活動中心、長輩同意、公交或計程車與回家分頁；旁白不冒為長輩發話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 37,
+          "presentation": "dialogue",
+          "speaker": "context_elder",
+          "enter": [
+            "context_elder"
+          ]
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 65,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street",
+          "exit": [
+            "context_elder"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_elder"
+          ]
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_elder"
+          ]
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 9,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 29,
+          "presentation": "dialogue",
+          "speaker": "context_elder"
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_elder"
+          ]
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_elder": {
+      "kind": "guardian",
+      "label": "長輩",
+      "source": {
+        "section": "opening",
+        "text": "長輩按了兩次傘柄"
+      }
+    }
+  }
+}

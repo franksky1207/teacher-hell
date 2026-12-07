@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0532",
+  "sourceSha256": "2f67e15a8f445329092bd341a691681e133f5783b7bc27029db02c8bfe220958",
+  "evidenceSha256": "de617a72d986c1a1e563d713627ae33fc92f0e87883d92f97ee0b974ed7dad8e",
+  "reviewedBy": "Dot（B23 橫向語意補修設計）",
+  "reason": "同事、主管與承辦不共用話者；R3自費試作時獨自，路過才帶入同事。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 40,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 110,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ],
+          "scene": "school:administration"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a"
+          ],
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ]
+    }
+  ]
+}

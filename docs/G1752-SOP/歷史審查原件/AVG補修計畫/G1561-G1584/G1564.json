@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1564",
+  "sourceSha256": "3610d1920d2b24075b1cb4f6a1a917e0f0f9735deeb73e33462d4dc7e65d0b0f",
+  "evidenceSha256": "6cae4480f36b1ef8efa56bbe309a95166336961e52d0c51d3cafe9168b66939a",
+  "reviewedBy": "Dot（B66 橫向語意補修設計）",
+  "reason": "聲響不是新災害演出；先確認走廊再到教室，在隔班門框的角色與那名學生不同。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 131,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 17,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 69,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ],
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 11,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "隔壁班幾個人",
+      "source": {
+        "section": "opening",
+        "text": "隔壁班幾個人扒在門框上"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "班長",
+      "source": {
+        "section": "R3",
+        "text": "只請班長"
+      }
+    }
+  }
+}

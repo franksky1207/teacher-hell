@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1124",
+  "sourceSha256": "ed814aeda2060c6cbbd6d09fb671499d18556bcb94927640a864c076412b61c2",
+  "evidenceSha256": "44de07ec69f8915f3ae9e8c81be022be69b3890b444d065f5517cfcd6718915d",
+  "reviewedBy": "Dot（B47 橫向語意補修設計）",
+  "reason": "開場依話筒證據改電話不留家長立繪；R1未說一定夠，R3父母和孩子確有一起發言才進場。 R2回家與孩子討論起切回家中，不讓導師或先前電話留在家庭段。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 80,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 168,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 7,
+      "cueMap": [
+        1,
+        null,
+        2,
+        3,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "parent_a",
+            "context_child"
+          ]
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R3",
+        "text": "孩子卻說自己其實怕的是"
+      }
+    }
+  }
+}

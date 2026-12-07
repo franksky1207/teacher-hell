@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1302",
+  "sourceSha256": "76887ed88b285320230d5ebef7362526d06904d4ac301a945879154b4d3ce016",
+  "evidenceSha256": "f80c4c5095a06e11b9d744e55f8584cf53776bc7067bf258ad3ac5cfc14ad485",
+  "reviewedBy": "Dot（B55 橫向語意補修設計）",
+  "reason": "搬桌當堂教師與另一位科任不混；班會、雙向觀課、走廊及備課跨日。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_monitor"
+          ]
+        },
+        {
+          "end": 50,
+          "presentation": "dialogue",
+          "speaker": "context_monitor"
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_monitor"
+          ]
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 120,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 133,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "teacher_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 154,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 138,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        2,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "teacher_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_monitor": {
+      "kind": "student",
+      "label": "班長",
+      "source": {
+        "section": "opening",
+        "text": "班長指著白板旁那排"
+      }
+    }
+  }
+}

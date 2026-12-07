@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0993",
+  "sourceSha256": "bd0c7f5c6f2ecda6a92ae51ad851d806661c7fcf8ca179a3106f77532b2cf42f",
+  "evidenceSha256": "2a83dd885dbf40156a5a2e42a02e7b828eeba4bdb1e534011f29cdd1c56d6edf",
+  "reviewedBy": "Dot（B42 橫向語意補修設計）",
+  "reason": "球友邀約在球場，安全返程後看群與草稿都不是現場；R3球友回場不代表導師恢復運動。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 8,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 57,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 119,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 136,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 7,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_partner"
+          ]
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend",
+            "context_partner"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 94,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "guardian",
+      "label": "球友",
+      "source": {
+        "section": "opening",
+        "text": "球友把球袋放到旁邊"
+      }
+    },
+    "context_partner": {
+      "kind": "guardian",
+      "label": "旁邊的人",
+      "source": {
+        "section": "R2",
+        "text": "很快問旁邊的人願不願意搭"
+      }
+    }
+  }
+}

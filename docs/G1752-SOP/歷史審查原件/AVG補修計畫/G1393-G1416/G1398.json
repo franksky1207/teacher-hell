@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1398",
+  "sourceSha256": "743972007d6678355843d44871e03517e476e02557fb015cd3cd1be1093d0559",
+  "evidenceSha256": "26c5287dd4da9ea8d749fdf3231b0e45823aefb6ac685b52f2f09cd7a4570aa1",
+  "reviewedBy": "Dot（B59 橫向語意補修設計）",
+  "reason": "校門親子和組員核對，家長未進班；學生課後再現身，家長離校才有回訊。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 8,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ],
+          "pose": {
+            "parent_a": "neutral"
+          }
+        },
+        {
+          "end": 63,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 79,
+          "presentation": "dialogue",
+          "speaker": "context_child",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 96,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [],
+          "exit": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_team"
+          ]
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "parent_a"
+          ],
+          "exit": [
+            "context_team"
+          ]
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 242,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 235,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 243,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 243,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "opening",
+        "text": "孩子把紙板模型抱得更緊"
+      }
+    },
+    "context_team": {
+      "kind": "student",
+      "label": "組員",
+      "source": {
+        "section": "R1",
+        "text": "一名組員說紙板底部真的會倒"
+      }
+    }
+  }
+}

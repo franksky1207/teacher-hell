@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0546",
+  "sourceSha256": "399fa6ce108e826de0b8d3eb1c2c4b6c084bab8575a1f31e2f92d5278a7b6fa9",
+  "evidenceSha256": "7d6414a7fa5483c5714b3313545d4b9b0e3862beda34ec430713d45172dcc26f",
+  "reviewedBy": "Dot（B23 橫向語意補修設計）",
+  "reason": "今次到校的家長和導師接送自己的孩子不是一人事；R2送走後才實際打電話，另外三支按校內及校外交接切開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a"
+          ],
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 85,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 67,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 94,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 160,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        3,
+        4,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 77,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a",
+            "context_child"
+          ]
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 90,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R1",
+        "text": "拍拍孩子肩膀說了聲辛苦"
+      }
+    }
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0908",
+  "sourceSha256": "77922234c414fa9889d418e3b7593cc49dec5aab19faccd757c7e98f5458b31c",
+  "evidenceSha256": "e7092bfaaffa2defe1d513905224f4ab0c52c278201b73feda692edd5d11c186",
+  "reviewedBy": "Dot（B38 橫向語意補修設計）",
+  "reason": "後排學生、合格代看同事與觀摩者不混；R1先交接再休息再回班，沒有讓學生代班。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 111,
+          "presentation": "dialogue",
+          "speaker": "context_student",
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ],
+          "enter": [
+            "context_substitute"
+          ]
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 79,
+          "presentation": "dialogue",
+          "speaker": "context_substitute"
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_substitute"
+          ]
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_substitute"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_paper_student"
+          ]
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_paper_student"
+          ]
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_observer"
+          ]
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_observer"
+          ]
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_display_student"
+          ]
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_display_student"
+          ]
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "後排有人",
+      "source": {
+        "section": "opening",
+        "text": "後排有人小聲問"
+      }
+    },
+    "context_substitute": {
+      "kind": "staff",
+      "label": "同事",
+      "source": {
+        "section": "R1",
+        "text": "值班主管找到符合資格的同事"
+      }
+    },
+    "context_paper_student": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R2",
+        "text": "學生以為還有一面要補"
+      }
+    },
+    "context_observer": {
+      "kind": "staff",
+      "label": "一位老師",
+      "source": {
+        "section": "R3",
+        "text": "一位老師問是不是膠掉了"
+      }
+    },
+    "context_display_student": {
+      "kind": "student",
+      "label": "學生問",
+      "source": {
+        "section": "R4",
+        "text": "學生問有沒有完成版"
+      }
+    }
+  }
+}

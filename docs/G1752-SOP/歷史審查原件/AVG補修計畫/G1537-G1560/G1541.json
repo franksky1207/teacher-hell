@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1541",
+  "sourceSha256": "55f078a3fcdfbc52bb3fdb0f5a9686aaf78fc70a3d3b83523f8b49f927bb8146",
+  "evidenceSha256": "9505e4be0953ce48c4832cfbc866eb9c3f397a28827094a9fbd97d075cd1625f",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "撤銷零分早已落實；班內道歉、個別學生自願與私下討論分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 31,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 85,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 103,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "pose": {
+            "teacher_a": "gesture"
+          }
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_class"
+          ]
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "teacher_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_visitors",
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_visitors"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_class": {
+      "kind": "student",
+      "label": "受影響的同學",
+      "source": {
+        "section": "R2",
+        "text": "幾個受影響的同學立刻回頭瞄我"
+      }
+    },
+    "context_visitors": {
+      "kind": "student",
+      "label": "願意來的同學",
+      "source": {
+        "section": "R4",
+        "text": "另外兩位願意來的同學"
+      }
+    }
+  }
+}

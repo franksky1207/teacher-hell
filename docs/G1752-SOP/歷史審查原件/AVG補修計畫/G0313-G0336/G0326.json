@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0326",
+  "sourceSha256": "a3f0acc81271a6c162b5c4780be11c3f121bb13ba915a6e452554bebf1f3e4d5",
+  "evidenceSha256": "9fd459da4c7cc6b6f74d40ad74e62dd43b0268d98ba6618424cd4045941e4a74",
+  "reviewedBy": "Dot（B14 橫向語意補修設計）",
+  "reason": "學生原話及R2確實在場的傳話同學分開；吃飯後返場另拍，其餘結果不把據說的接替者當作已接交。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 35,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_reporter"
+          ]
+        },
+        {
+          "end": 107,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_reporter"
+          ]
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_reporter": {
+      "kind": "student",
+      "label": "傳話的同學",
+      "source": {
+        "section": "R2",
+        "text": "還回頭向傳話的同學說"
+      }
+    }
+  }
+}

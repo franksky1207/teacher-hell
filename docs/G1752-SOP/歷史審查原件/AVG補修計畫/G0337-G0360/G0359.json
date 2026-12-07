@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0359",
+  "sourceSha256": "a166ebd8fcf3d480f827e021f635992508362feb69de608255445fd50e338108",
+  "evidenceSha256": "e0acef769289f7942fd83f2f16658f327e23f370e3f7d7ecf35417165e2a42fe",
+  "reviewedBy": "Dot（B15 橫向語意補修設計）",
+  "reason": "值日生兩句原話獨立；R2分別談，兩位學生不被併在同一畫面；R3各自掃到歸位才確有同場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        4,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 212,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ],
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_friend"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "student",
+      "label": "好友",
+      "source": {
+        "section": "opening",
+        "text": "好友尚未被問要怎樣配合"
+      }
+    }
+  }
+}

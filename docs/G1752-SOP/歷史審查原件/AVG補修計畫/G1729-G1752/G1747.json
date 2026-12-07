@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1747",
+  "sourceSha256": "bcc9caaffb09ba064b7622cac7b7aaddc474706ad25a12da262a0a29ec45b10a",
+  "evidenceSha256": "f0cb88379fecb27e0a93bf24c0bc538573171571ef440b31ccca71d2362abbd3",
+  "reviewedBy": "Dot（B73 橫向語意補修設計）",
+  "reason": "同學原需要單頁，舊紙與夾子不等於公共財；共同誤判的好友只在實際加入善後出現。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 106,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 252,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 182,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 253,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 238,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 258,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "第一排同學",
+      "source": {
+        "section": "opening",
+        "text": "結果第一排同學才抽了一張"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "好友",
+      "source": {
+        "section": "R4",
+        "text": "一起誤會要印整疊的好友"
+      }
+    }
+  }
+}

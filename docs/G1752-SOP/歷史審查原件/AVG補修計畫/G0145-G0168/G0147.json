@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0147",
+  "sourceSha256": "2d5d3c9b9b27bb68ac8ae1386f7fa6440947fd29941edb203f496f1e39fee413",
+  "evidenceSha256": "51f9869d67b32604257bc2f6c1bdb34223bb9a4285d5e46697fae4f3711f28cb",
+  "reviewedBy": "Dot（B07 橫向語意補修設計）",
+  "reason": "區分任課老師與兩條結局中各有原句來源的發問者；未知群體不硬指為單一人。保留任課老師檢看、改圖、指條件時的姿勢。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "gesture"
+          }
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other_route"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "context_other_route"
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_other_route"
+          ]
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_condition"
+          ]
+        },
+        {
+          "end": 49,
+          "presentation": "dialogue",
+          "speaker": "context_condition"
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_condition"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 12,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_other_route": {
+      "kind": "student",
+      "label": "隔壁一人",
+      "source": {
+        "section": "R1",
+        "text": "隔壁一人指著自己的草稿說：「我沒轉這邊，也算嗎？」"
+      }
+    },
+    "context_condition": {
+      "kind": "student",
+      "label": "一個學生",
+      "source": {
+        "section": "R3",
+        "text": "一個學生指著另一題問：「少了這個條件，還能照畫嗎？」"
+      }
+    }
+  }
+}

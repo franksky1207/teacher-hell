@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1419",
+  "sourceSha256": "e3cb3acb112802f59c398bd89fe01508728f05e6266a5412894c7b098c25e014",
+  "evidenceSha256": "a734c0c8157df8c871257a0b767674e912b37931e2e2ffb7befac8d0fd78fcc9",
+  "reviewedBy": "Dot（B60 橫向語意補修設計）",
+  "reason": "玩家導師在家，舊紙條和自己先前已發的邀約不是新台詞；分開實際店家、鄰人及家人訊息。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "chat",
+          "speaker": "context_family"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_neighbor"
+          ]
+        },
+        {
+          "end": 227,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 231,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_neighbor"
+          ],
+          "scene": "outside:street"
+        },
+        {
+          "end": 279,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 230,
+          "presentation": "chat",
+          "speaker": "context_family"
+        },
+        {
+          "end": 273,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 226,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 274,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "chat",
+          "speaker": "context_shop"
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "chat",
+          "speaker": "context_neighbor"
+        },
+        {
+          "end": 236,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 276,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_family": {
+      "kind": "guardian",
+      "label": "家人",
+      "source": {
+        "section": "R2",
+        "text": "家人回了一句"
+      }
+    },
+    "context_neighbor": {
+      "kind": "staff",
+      "label": "鄰居",
+      "source": {
+        "section": "R1",
+        "text": "鄰居接過便當"
+      }
+    },
+    "context_shop": {
+      "kind": "staff",
+      "label": "小吃店老闆",
+      "source": {
+        "section": "R4",
+        "text": "小吃店老闆很快回"
+      }
+    }
+  }
+}

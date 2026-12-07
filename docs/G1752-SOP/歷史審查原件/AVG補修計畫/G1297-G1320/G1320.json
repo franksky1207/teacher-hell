@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1320",
+  "sourceSha256": "44c4eda2e2af96fa859db2e14762b47f08ee71bf60eaad15aec1239473992f32",
+  "evidenceSha256": "d78711d48efe52225e4079b1038cdfc212f39f20c8a02d59c049f4886e9b9f21",
+  "reviewedBy": "Dot（B55 橫向語意補修設計）",
+  "reason": "電話家長隱私、到輔導室查名額與孩子教室短談分開；不將探詢當已資助。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 47,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 77,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 100,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 133,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 156,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 58,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:counseling"
+        },
+        {
+          "end": 163,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 97,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 94,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "那名孩子",
+      "source": {
+        "section": "R2",
+        "text": "在教室遇到那名孩子"
+      }
+    }
+  }
+}

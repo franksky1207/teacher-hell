@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1724",
+  "sourceSha256": "9590ab145b84a46aa83fad6753db6524829196a2f5058282dfe5b5dbdf66f173",
+  "evidenceSha256": "e3b8125a22db0e0a64f30d457830bcefe8b54d3790206b44d77f93eef606ec50",
+  "reviewedBy": "Dot（B72 橫向語意補修設計）",
+  "reason": "搶答者與被帶偏同桌分開；截圖是學生展示而非通訊，離開後未道歉。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 198,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 241,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 246,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 242,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 247,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 237,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "opening",
+        "text": "最可惜的是他同桌"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "反應快的學生",
+      "source": {
+        "section": "R1",
+        "text": "幾位平常反應快的學生"
+      }
+    }
+  }
+}

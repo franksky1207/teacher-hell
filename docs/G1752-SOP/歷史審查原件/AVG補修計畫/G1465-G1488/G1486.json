@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1486",
+  "sourceSha256": "3ce5f9c1e331ffaa6d6bfef4e7f6c89328954b1c6571d1cfddc4c7912b2925fd",
+  "evidenceSha256": "683b24e5720246cb9344564934caf70b67a3e3ddad2f78d1069589f89987b42e",
+  "reviewedBy": "Dot（B62 橫向語意補修設計）",
+  "reason": "初段訊息、家長會面區回應、接送區與教師辦公室擇時切換。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "chat",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 119,
+          "presentation": "dialogue",
+          "speaker": "parent_a",
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 246,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 234,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "parent_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "dialogue",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 224,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "parent_a"
+          ]
+        }
+      ]
+    }
+  ]
+}

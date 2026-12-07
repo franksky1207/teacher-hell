@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1022",
+  "sourceSha256": "74dbbf67db78eb059dbb75bc5c7dd8d982ed65de9a5925d53a01c3d7f1f079f2",
+  "evidenceSha256": "9f965a25158b73366c46f9d3fd24d9251fab78ec45d3a246ce0e42c7d6745cb8",
+  "reviewedBy": "Dot（B43 橫向語意補修設計）",
+  "reason": "房東電話、草稿訊息與自費到共享空間是真實不同媒介；不把週六會面先上演。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 79,
+          "presentation": "phone",
+          "speaker": "context_landlord"
+        },
+        {
+          "end": 129,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 86,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 119,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_landlord": {
+      "kind": "guardian",
+      "label": "房東",
+      "source": {
+        "section": "opening",
+        "text": "房東電話就來了"
+      }
+    }
+  }
+}

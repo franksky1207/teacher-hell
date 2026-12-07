@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0623",
+  "sourceSha256": "7741e2b4a798d8fe02debc67fd75f07417422d82d0535c20e45e08c43145a0c0",
+  "evidenceSha256": "62e116e8717e2f75840673b42bfa26436a5074d28e9464b1abbef44fb10a2178",
+  "reviewedBy": "Dot（B26 橫向語意補修設計）",
+  "reason": "共同相簿和各自付款分開；R1回家貼照片同事不在；R2店員在詢價才出場，導師選厚封面的原話非同事。；獨立覆核：開場店員去接其他客人時可見，轉向他人後退出前景；R1回家時同事不在場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 35,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 46,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 65,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 136,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 220,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 276,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 127,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 256,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "店員",
+      "source": {
+        "section": "R2",
+        "text": "請店員仍按小本的價格讓他看"
+      }
+    }
+  }
+}

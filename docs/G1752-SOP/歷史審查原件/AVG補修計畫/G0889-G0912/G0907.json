@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0907",
+  "sourceSha256": "ec4de6f482e5c3a57e06721d387b06e2c746f54b43da18f261c7cd89dd7efc58",
+  "evidenceSha256": "03c0fec28359b65009bc630ec6d522992154a02d01e337015057e252af7834e8",
+  "reviewedBy": "Dot（B38 橫向語意補修設計）",
+  "reason": "生輔主責交通、班級事實由導師；R2分工後實際來電，R3為下班前生輔回報不是家長口語，R4實地雨傘視角。；獨立覆核：R1班上實際有人提問；R2同一次實際來電包含分工轉達與回覆；R3生輔原話仍是當面轉述，不把家長捏成當場發話者。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 46,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "staff_a": "gesture"
+          }
+        },
+        {
+          "end": 118,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ],
+          "enter": [
+            "context_questions"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_questions"
+          ]
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 76,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 100,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 132,
+          "presentation": "phone",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 75,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_questions": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R1",
+        "text": "有人舉手問若開車的人不肯繞怎麼辦"
+      }
+    }
+  }
+}

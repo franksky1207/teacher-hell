@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0836",
+  "sourceSha256": "765933d9dff91ef71e0115f329a60f0d96ef3fce9943a37795d0128df87e9cb5",
+  "evidenceSha256": "d2f595d93d7623024615313aca21b14e176ddc92c94f96a828100cf1b0925461",
+  "reviewedBy": "Dot（B35 橫向語意補修設計）",
+  "reason": "影廳現場、工作人員接手、櫃台與出口分焦；鄰座講電話不演成導師端電話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_seat"
+          ]
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_staff"
+          ],
+          "exit": [
+            "context_seat"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_seat"
+          ]
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_seat"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_seat"
+          ]
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_seat",
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_seat": {
+      "kind": "guardian",
+      "label": "鄰座",
+      "source": {
+        "section": "R2",
+        "text": "不再直接與鄰座對嗆"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "人員",
+      "source": {
+        "section": "opening",
+        "text": "人員問你想怎麼處理"
+      }
+    }
+  }
+}

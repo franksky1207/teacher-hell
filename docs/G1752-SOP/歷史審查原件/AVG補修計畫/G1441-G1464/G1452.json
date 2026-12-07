@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1452",
+  "sourceSha256": "26ad1c83f91e2417466f51555505240b296e0c2a17aaf8de8d58f3a90734d6f1",
+  "evidenceSha256": "6eac9a1f59b5119c1d6b9092d309a6b07d0f42daae973144de742958509bb4b5",
+  "reviewedBy": "Dot（B61 橫向語意補修設計）",
+  "reason": "過敏與退費原則先在遠端電話核對；R2 另約後確有會談及承辦回覆，店家不提前出現，舊事不移場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 61,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 96,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 127,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 148,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 142,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 205,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 277,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 107,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room",
+          "enter": [
+            "parent_a",
+            "context_meal"
+          ]
+        },
+        {
+          "end": 230,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 275,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 116,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 226,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 285,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 132,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 187,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 256,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 288,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_meal": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "R2",
+        "text": "相關餐食承辦窗口"
+      }
+    }
+  }
+}

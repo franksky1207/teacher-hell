@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0367",
+  "sourceSha256": "2834121151ae5a7324268d2c84bda5241898241aa3729d6bbac0254928db8127",
+  "evidenceSha256": "b6f4abfe397c59bc237429285c61534c217c22e7579ade42c3af4e4a3b97584c",
+  "reviewedBy": "Dot（B16 橫向語意補修設計）",
+  "reason": "開場催約與接通分離；沿用兩條結果的電話媒介，R3並無已延長通話，R4孩子確實聽見才同場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 51,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R4",
+        "text": "學生聽見後表示可以先談作業"
+      }
+    }
+  }
+}

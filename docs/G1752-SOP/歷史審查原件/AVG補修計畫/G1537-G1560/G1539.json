@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1539",
+  "sourceSha256": "0a2c09dc819f5518a435b7a32e3dff2d0f069ecf2451fe9eb16ddc7becfef8c5",
+  "evidenceSha256": "40eac05bbc27cc27c6379baf634cc86e17781313290078a74c77cd4cc6f4f8b2",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "保留安靜玩法，不把申請變成已開放；單談的憂懼不向群組曝光。；獨立覆核：質疑全面禁玩的人與原發文者是兩個角色，第一句不能由同一位學生講；各結果留場依法分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "dialogue",
+          "speaker": "context_players",
+          "scene": "school:classroom",
+          "enter": [
+            "context_players"
+          ]
+        },
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 72,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 93,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": []
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "student_a",
+            "context_players"
+          ],
+          "enter": []
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_players"
+          ]
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_players"
+          ]
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_players"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_players"
+          ]
+        },
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_players": {
+      "kind": "student",
+      "label": "愛玩紙牌的同學",
+      "source": {
+        "section": "R1",
+        "text": "兩位愛玩紙牌的同學"
+      }
+    }
+  }
+}

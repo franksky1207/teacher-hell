@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1547",
+  "sourceSha256": "a98f485f946fb22809ed5a3a0154004842d874ef47c678e0bbf912b3d6530eba",
+  "evidenceSha256": "5ef09e62864fef7a6629ae7b1c0819ede96c203ecdb77aef93e4491f52917666",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "公司家長遠端、警衛合法交接、正式孩子意願與可能週五陪車分開。；獨立覆核：開場母線仍在通話中，家長的另一通電話不等於本通中斷；放學接人前的報價反應亦在電話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 6,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office",
+          "enter": [],
+          "expression": {},
+          "pose": {}
+        },
+        {
+          "end": 17,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "enter": [],
+          "pose": {},
+          "expression": {}
+        },
+        {
+          "end": 66,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 83,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "enter": [],
+          "pose": {},
+          "expression": {}
+        },
+        {
+          "end": 110,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 99,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 175,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "parent_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        3,
+        5,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 89,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 119,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "context_relative"
+          ]
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_relative"
+          ]
+        },
+        {
+          "end": 196,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_child"
+          ],
+          "exit": []
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 222,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 168,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 189,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 205,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 246,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_relative": {
+      "kind": "guardian",
+      "label": "親戚",
+      "source": {
+        "section": "R2",
+        "text": "家長委託的一位親戚才趕來簽領"
+      }
+    },
+    "context_child": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R3",
+        "text": "中午我把學生叫到辦公室旁"
+      }
+    }
+  }
+}

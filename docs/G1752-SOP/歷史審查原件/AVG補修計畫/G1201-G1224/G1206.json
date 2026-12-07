@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1206",
+  "sourceSha256": "c8a218438e0874ad72a7799f29e23e38398c0bd0ab86edab500ccfc6a9617b97",
+  "evidenceSha256": "f68c4b67571f99e33faa9186b897097de14b7939cc9ff544fcd921c44caf24f1",
+  "reviewedBy": "Dot（B51 橫向語意補修設計）",
+  "reason": "職員與外掃學生分開；備用掛架仍用、儲藏室鎖著、修繕未排。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 63,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 82,
+          "presentation": "dialogue",
+          "speaker": "context_sweeper",
+          "enter": [
+            "context_sweeper"
+          ]
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [],
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a",
+            "context_sweeper"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [],
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a",
+            "context_sweeper"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [],
+          "exit": [
+            "context_sweeper"
+          ]
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_sweeper"
+          ]
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_sweeper"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [],
+          "exit": [
+            "context_sweeper"
+          ]
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_sweeper"
+          ],
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_sweeper"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_sweeper": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "opening",
+        "text": "學生把掃把掛上去"
+      }
+    }
+  }
+}

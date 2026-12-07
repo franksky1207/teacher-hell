@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1319",
+  "sourceSha256": "4c7b8e59141ac144e7d74d9a7a5fe7a0c932b41e78e9c78c2e9cc48ee229050b",
+  "evidenceSha256": "c05a644666d06b7596f1c00afa43655be3475bd512791f3dc23b59c927d4974a",
+  "reviewedBy": "Dot（B55 橫向語意補修設計）",
+  "reason": "通報學生不與嘲諷者同框畫面暗示身分；嘉獎尚未申請，合規受理與教室分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 16,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 36,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 110,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "student_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_clerk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "student_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "student_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_clerk": {
+      "kind": "staff",
+      "label": "承辦老師",
+      "source": {
+        "section": "R2",
+        "text": "承辦老師查完規定說"
+      }
+    }
+  }
+}

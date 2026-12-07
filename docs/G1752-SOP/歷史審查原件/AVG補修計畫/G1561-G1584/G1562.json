@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1562",
+  "sourceSha256": "358af9207d68ea345cfa25aa2247f8dcc6d6fb3bf50173964cd970892918e9d7",
+  "evidenceSha256": "54ff44bebccab2f020318020560f20045828bbc10dbaa21fb5a69a743bc510b0",
+  "reviewedBy": "Dot（B66 橫向語意補修設計）",
+  "reason": "堅持按籤的學生與負責登記、另有意願的幹部不同；外掃實際發生才換。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 89,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 168,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field",
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "班長",
+      "source": {
+        "section": "opening",
+        "text": "班長站在中間"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "衛生股長",
+      "source": {
+        "section": "R4",
+        "text": "只當場請衛生股長"
+      }
+    }
+  }
+}

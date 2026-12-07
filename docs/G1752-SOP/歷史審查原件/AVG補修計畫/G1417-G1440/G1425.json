@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1425",
+  "sourceSha256": "e10381b08e62e24d434d947526b58ba287ee825d9aa71be46c76fe3a7b164a56",
+  "evidenceSha256": "53774e10bad98be9cbc2fce997c84af8d292f085b9ea043baa3dad0c6fa9959e",
+  "reviewedBy": "Dot（B60 橫向語意補修設計）",
+  "reason": "玩家老師回想捷運口喊話時不演成現話；桌邊朋友不同、私下和離席場面分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        },
+        {
+          "end": 48,
+          "presentation": "dialogue",
+          "speaker": "context_friend",
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe"
+        },
+        {
+          "end": 97,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "exit": [
+            "context_friend"
+          ],
+          "enter": [
+            "context_closest"
+          ]
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "dialogue",
+          "speaker": "context_closest"
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe"
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street",
+          "exit": [
+            "context_friend"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 110,
+          "presentation": "dialogue",
+          "speaker": "context_other"
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "staff",
+      "label": "大學同學",
+      "source": {
+        "section": "opening",
+        "text": "捷運口一遇見大學同學"
+      }
+    },
+    "context_other": {
+      "kind": "staff",
+      "label": "另一位",
+      "source": {
+        "section": "R4",
+        "text": "另一位卻笑著調侃"
+      }
+    },
+    "context_closest": {
+      "kind": "staff",
+      "label": "最熟那位同學",
+      "source": {
+        "section": "R1",
+        "text": "最熟那位同學"
+      }
+    }
+  }
+}

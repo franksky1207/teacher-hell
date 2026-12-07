@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1402",
+  "sourceSha256": "36345d3b901962a83a3f585098e6c890f937f92d61d2ad0ec9ea4bba99418044",
+  "evidenceSha256": "e8f9092d1399e2125e367a58f29ce031b221ce802839348c90d37df9488cc7bf",
+  "reviewedBy": "Dot（B59 橫向語意補修設計）",
+  "reason": "不公開學生處理；等在門口的同儕不在個別商討室，下次班務公開一般規則。；獨立覆核：門口兩人是催問壓力來源，不把單獨來詢問的學生與旁觀者混在一起。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 8,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_waiting"
+          ]
+        },
+        {
+          "end": 95,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 111,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": [
+            "context_waiting"
+          ]
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": [
+            "context_waiting"
+          ]
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a",
+            "context_peer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "student_a",
+            "context_waiting"
+          ],
+          "enter": []
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": [
+            "context_waiting"
+          ]
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "門口同學",
+      "source": {
+        "section": "R4",
+        "text": "向門口同學說一般界線"
+      }
+    },
+    "context_waiting": {
+      "kind": "student",
+      "label": "那兩個等他的同學",
+      "source": {
+        "section": "opening",
+        "text": "眼睛卻不時看門口那兩個等他的同學"
+      }
+    }
+  }
+}

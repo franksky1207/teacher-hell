@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1301",
+  "sourceSha256": "4c26bb5b0684d61c2c7582c32983727a0511834cc8d28727df1e86aba89ff8fd",
+  "evidenceSha256": "0bd8001416d057388e0ee42dcc268faae2bf53c1010c81f96985621aee28ec16",
+  "reviewedBy": "Dot（B55 橫向語意補修設計）",
+  "reason": "先撤未同意人名，實際回班、走廊協商與校內送件不合併；技能協助不等於代參賽。 R4 當面對隊員誇口的原句獨立呈現；敘述誰聽不混入臺詞。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 42,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 67,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_deputy"
+          ],
+          "exit": []
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 44,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        4,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 58,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 136,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_deputy": {
+      "kind": "student",
+      "label": "副班長",
+      "source": {
+        "section": "R2",
+        "text": "平時愛畫畫的副班長"
+      }
+    }
+  }
+}

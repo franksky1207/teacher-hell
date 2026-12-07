@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1165",
+  "sourceSha256": "366555bf72933ecf8faefa0d092bffa1fcb0a6d896e1634ea7d5ccbb575756f5",
+  "evidenceSha256": "460a5b82d50e10f5105b6f2894fcb3024755a8f93123df03db860673b0ac4c48",
+  "reviewedBy": "Dot（B49 橫向語意補修設計）",
+  "reason": "家庭來電與本人現場、主管會議有別。依第3區恢復正式 staff_a；明確原話才加說話者，不使用替身。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "end": 82
+        },
+        {
+          "end": 102,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "end": 48
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 77
+        },
+        {
+          "end": 95,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "end": 47
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_head"
+          ]
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "end": 136
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_head"
+          ]
+        },
+        {
+          "end": 235,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room"
+        },
+        {
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "end": 39
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 81
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_head"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_head"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_head": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R3",
+        "text": "主管收到你的支援評估建議"
+      }
+    }
+  }
+}

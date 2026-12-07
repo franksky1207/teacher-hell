@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0383",
+  "sourceSha256": "13a292b4f2ea26a0cc1b269c1968eaebdbacc26fd2c89ed062a8899cbf6b4d38",
+  "evidenceSha256": "43da74d294bef685d3de8dd3e35d9e13e3ed5369121f8b00ee9787f2c52348c2",
+  "reviewedBy": "Dot（B16 橫向語意補修設計）",
+  "reason": "保留同事問話及會議節奏；R1確實回頭的受肯定教師與R4卡片收件者按來源各自定位，不把不表態當不支持。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:meeting-room",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 130,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_recognized_teacher"
+          ]
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_recipient"
+          ]
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_recognized_teacher": {
+      "kind": "staff",
+      "label": "教師",
+      "source": {
+        "section": "R1",
+        "text": "原本已拿包準備離開的教師回頭"
+      }
+    },
+    "context_recipient": {
+      "kind": "staff",
+      "label": "收件同事",
+      "source": {
+        "section": "R4",
+        "text": "只提收件同事確實完成的一件工作"
+      }
+    }
+  }
+}

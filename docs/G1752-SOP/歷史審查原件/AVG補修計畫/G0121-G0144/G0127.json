@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0127",
+  "sourceSha256": "bd883a64b651cb1e79defdd1e1e44b529e6a8c98c68fc50d2e1dc0954b2ab8b0",
+  "evidenceSha256": "dbe09191bdbbd7a8944d2fee8ed0247f3f340560b49f0cb714d49561272fa65a",
+  "reviewedBy": "Dot（B06 橫向語意補修設計）",
+  "reason": "分開主學生與落單同學，校門合法等候為基準，已發訊息按原稿間接敘述；不補群組對話、不把道別當約定成立。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 102,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_friend"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 67,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 86,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_friend"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 57,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 103,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "student",
+      "label": "最後那個同學",
+      "source": {
+        "section": "opening",
+        "text": "最後那個同學終於出來，還在找人。"
+      }
+    }
+  }
+}

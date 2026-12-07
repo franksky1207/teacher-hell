@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1493",
+  "sourceSha256": "53cf7e75a76473a89392dddb9f5627f9c6ab1ea26a2029829a911b195ebbb98e",
+  "evidenceSha256": "88262d9d4e69e186c219226236f93ef26f3fa087402b8be06bdb1e10387fad6b",
+  "reviewedBy": "Dot（B63 橫向語意補修設計）",
+  "reason": "本校常駐生輔職員沿用原合法數值槽 staff_a，使用既有角色剪影。腳本只恢復本人出入及可確定實際話者，不用別名或情境替身。走廊巡查、移位後短談與隔日窗口致意按實際在場還原，學生詞不重派。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 9,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 75,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 99,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_peer"
+          ],
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_peer",
+            "staff_a"
+          ]
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 151,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_peer"
+          ],
+          "enter": [
+            "staff_a"
+          ],
+          "expression": {
+            "staff_a": "calm"
+          }
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "opening",
+        "text": "學生指著貼牆排好的書包"
+      }
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1602",
+  "sourceSha256": "dfe2e73d9c43d353630f04e0e83256dc0f87363d8dd15432f8d1c0d37fa054d7",
+  "evidenceSha256": "9c59d3685a6320d5afb9b35f3d3ca9ae83e18ddd3c4628764e7e8585fd136ef0",
+  "reviewedBy": "Dot（B67 橫向語意補修設計）",
+  "reason": "幹部與等待用餐者不同。吃飯後才開始下午個別交流；代領便當的副班長從別處短入。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 111,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 83,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 215,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 87,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "一排人",
+      "source": {
+        "section": "opening",
+        "text": "後方書櫃前卻還整整齊齊站著一排人沒動"
+      }
+    },
+    "context_child": {
+      "kind": "student",
+      "label": "副班長",
+      "source": {
+        "section": "R4",
+        "text": "我立刻請副班長先幫這組"
+      }
+    }
+  }
+}

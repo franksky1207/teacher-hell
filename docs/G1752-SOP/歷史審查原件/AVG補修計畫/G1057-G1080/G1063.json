@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1063",
+  "sourceSha256": "ae6e3c5cfc2f359e4832ab5fbabacb6ab2cda864605fdcdaf4d8b77ed673a3d1",
+  "evidenceSha256": "4e6fd2eebadc81f42d6141fd35f47c47dd09ebbe3e7e0fdb37b98b36799e3546",
+  "reviewedBy": "Dot（B45 橫向語意補修設計）",
+  "reason": "體育老師、組長與主管分開；收回私人物有明確時間，送件與課內回班不代替器材核准。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_chief"
+          ]
+        },
+        {
+          "end": 65,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 44,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_chief"
+          ],
+          "scene": "school:gate"
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 17,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "teacher_a",
+            "context_chief"
+          ]
+        },
+        {
+          "end": 31,
+          "presentation": "chat",
+          "speaker": "context_chief"
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "teacher_a",
+            "context_chief"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "teacher_a",
+            "context_chief"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_chief"
+          ]
+        },
+        {
+          "end": 53,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_chief"
+          ],
+          "scene": "school:gate"
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_chief"
+          ],
+          "exit": [
+            "teacher_a"
+          ],
+          "scene": "school:gate"
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_class"
+          ],
+          "exit": [
+            "context_chief"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_chief": {
+      "kind": "staff",
+      "label": "組長",
+      "source": {
+        "section": "opening",
+        "text": "組長卻指著校產編號"
+      }
+    },
+    "context_class": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R4",
+        "text": "並更正原先還以為有墊子的同學"
+      }
+    }
+  }
+}

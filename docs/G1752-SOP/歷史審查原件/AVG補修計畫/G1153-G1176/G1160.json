@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1160",
+  "sourceSha256": "bf6eab45b5f0ad02349d8c416b8034aedccc307ea5b73910c4f1f3991e6a07ec",
+  "evidenceSha256": "cec4bd8c01c749a53a9c95c0bbd5ef7d9d0e24baeb4871c1082e124387f615bb",
+  "reviewedBy": "Dot（B49 橫向語意補修設計）",
+  "reason": "原聚會、到店和返家分段，朋友說話不誤作店員；群組未有逐字話時保持轉述。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "dialogue",
+          "speaker": "context_friend",
+          "scene": "outside:cafe",
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 95,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street",
+          "exit": [
+            "context_friend"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe"
+        },
+        {
+          "end": 53,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 102,
+          "presentation": "chat",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "enter": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street",
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe"
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "guardian",
+      "label": "朋友",
+      "source": {
+        "section": "R2",
+        "text": "你向一位朋友提白天散步"
+      }
+    },
+    "context_clerk": {
+      "kind": "staff",
+      "label": "店員",
+      "source": {
+        "section": "R1",
+        "text": "店員確認一般低消和座位"
+      }
+    }
+  }
+}

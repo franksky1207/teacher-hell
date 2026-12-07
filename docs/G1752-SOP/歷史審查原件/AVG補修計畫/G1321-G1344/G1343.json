@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1343",
+  "sourceSha256": "a3087c321b0cb30872fa14655e44ff70f08a1c465763f5a0a57f178577af5796",
+  "evidenceSha256": "a56f92c0ebd9e901c68230c30023b7c68f767cf554b80469a580fd2b7073c99d",
+  "reviewedBy": "Dot（B56 橫向語意補修設計）",
+  "reason": "支援職員依法送損，不讓他替代主管或總務；保留成人姿勢及教室往返。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 8,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 48,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 78,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 8,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 35,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_lead"
+          ]
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_lead"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 48,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_desk"
+          ],
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_desk"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 66,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_lead": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R1",
+        "text": "主管接過單子"
+      }
+    },
+    "context_desk": {
+      "kind": "staff",
+      "label": "窗口",
+      "source": {
+        "section": "R2",
+        "text": "窗口收件後"
+      }
+    }
+  }
+}

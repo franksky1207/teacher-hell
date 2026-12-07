@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1557",
+  "sourceSha256": "b6a3fa853d3169f77f0570c6aca784b1d95a2d951634163bf4b01c04c289e4a0",
+  "evidenceSha256": "2f504b21f40f7f6808f239e469838ba2e9323ceb3acc3d10e9f65157701075a9",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "合規暫存不重新占走廊，學生自購與職員安全不同。；獨立覆核：環安職員進門丈量與明說可用範圍，兩句確切的真對話由該員發聲。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 8,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 28,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 69,
+          "presentation": "dialogue",
+          "speaker": "context_student",
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 77,
+          "presentation": "dialogue",
+          "speaker": "context_student"
+        },
+        {
+          "end": 100,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 195,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 211,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 229,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_window"
+          ],
+          "exit": [
+            "context_student",
+            "staff_a"
+          ]
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "exit": [
+            "context_window"
+          ]
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 213,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_student",
+            "staff_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 195,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 226,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [],
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 228,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R1",
+        "text": "有需要的同學自願舉手"
+      }
+    },
+    "context_window": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "R2",
+        "text": "承辦翻了庫存清冊半天"
+      }
+    }
+  }
+}

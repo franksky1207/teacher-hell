@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0894",
+  "sourceSha256": "607f444ec66a2dd3c1637f3b0207e24a1b0c4054aede9c1b88303373d45bd2ac",
+  "evidenceSha256": "5b591dfef7deb0bf0d302f64fbca02865c27c241c85e010989d05e7dc0d27ffe",
+  "reviewedBy": "Dot（B38 橫向語意補修設計）",
+  "reason": "真名與測試假資料分開，R1說先走後門口回話才退焦；R4教師自行開系統，學生不在教師權限畫面。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 117,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        4,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 36,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 88,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 57,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 63,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 144,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 87,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ]
+}

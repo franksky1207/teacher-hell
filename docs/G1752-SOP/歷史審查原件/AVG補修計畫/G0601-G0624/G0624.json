@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0624",
+  "sourceSha256": "99e4f2390e72cfd7e032e44abf2fe99de121c07675f76467cf6e1622f5d25da1",
+  "evidenceSha256": "4bd4a5b298ebc26e2511b3554e8dac1b32f389e95d45c3dad67708cd73ad36f7",
+  "reviewedBy": "Dot（B26 橫向語意補修設計）",
+  "reason": "發起和同桌兩個人分開回答；R2另一人尚未表意不讓他提前在場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 24,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 61,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 229,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 207,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "opening",
+        "text": "同桌原本不敢問能不能補練"
+      }
+    }
+  }
+}

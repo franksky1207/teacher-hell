@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1332",
+  "sourceSha256": "5bc5344d607fe5b8c89bbb5e8716be986208f3c4e79ca070efa5d6ca04a56aaf",
+  "evidenceSha256": "951d0cd834abb1deb15c08c28b28dc678125952336051fc8c112c697cd16e878",
+  "reviewedBy": "Dot（B56 橫向語意補修設計）",
+  "reason": "第3通電話、已錄語音與主管現場擴音非同種；家長只在遠端，體育老師僅真正被詢問時在場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 54,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 92,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 105,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 92,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 153,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 144,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 97,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 116,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_sport"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 2,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 34,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 35,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_lead"
+          ]
+        },
+        {
+          "end": 172,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 188,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_sport": {
+      "kind": "staff",
+      "label": "體育老師",
+      "source": {
+        "section": "R3",
+        "text": "去拜託體育老師"
+      }
+    },
+    "context_lead": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R4",
+        "text": "主管確認空檔"
+      }
+    }
+  }
+}

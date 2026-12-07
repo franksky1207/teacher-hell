@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0675",
+  "sourceSha256": "2ecd72754307d4a1ff988f56e168fe00c3c443cc475b9a3690a5abf80b2db0eb",
+  "evidenceSha256": "1ddd6f87c0283ba6f4d168637d1b34e7a9447f071402c3e0d3025b0406e2c4f1",
+  "reviewedBy": "Dot（B29 橫向語意補修設計）",
+  "reason": "開場別組走來求代改、持碼女生回問；R3別組抱怨獨立話者，R4填框者自行畫下去。；獨立覆核：R4自行試填者不是開場拜託改稿者的已知身分，先顯示試填與拿回，再回到她自己的作業。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "dialogue",
+          "speaker": "context_peer",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a",
+            "context_peer"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 213,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "sad"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 42,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 222,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 34,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_peer"
+          ],
+          "enter": [
+            "context_try"
+          ]
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_try"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "別組",
+      "source": {
+        "section": "opening",
+        "text": "別組把稿一放"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "另一組",
+      "source": {
+        "section": "R2",
+        "text": "改為問另一組卡在哪兩個端點"
+      }
+    },
+    "context_try": {
+      "kind": "student",
+      "label": "一名學生",
+      "source": {
+        "section": "R4",
+        "text": "一名學生試著填完第一格"
+      }
+    }
+  }
+}

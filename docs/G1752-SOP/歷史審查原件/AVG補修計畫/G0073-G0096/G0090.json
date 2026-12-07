@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0090",
+  "sourceSha256": "1235a172709494965f41e6ae9f24f3086784f7eff55fb0e78c3bad43ae841090",
+  "evidenceSha256": "ba95a74a46a23cf1186a05aebfaf1dc44b5582177981f1fd1e518e17d8ff6ea6",
+  "reviewedBy": "Dot（B04 橫向語意補修設計）",
+  "reason": "開場走廊保留教務同事的三段原話與互相分流，R1進行政處提案不假作批准，R2辦公桌轉景，R3道歉在原地後兩人再核對名單。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "scene": "school:corridor",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "hand-on-hip"
+          },
+          "presentation": "narration",
+          "end": 35,
+          "speaker": null
+        },
+        {
+          "end": 48,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 111,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "staff_a": "weight-shift"
+          }
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 62,
+          "presentation": "dialogue",
+          "speaker": "staff_a",
+          "pose": {
+            "staff_a": "hand-on-hip"
+          }
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    }
+  ]
+}

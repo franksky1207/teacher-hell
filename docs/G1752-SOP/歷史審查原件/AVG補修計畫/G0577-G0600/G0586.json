@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0586",
+  "sourceSha256": "3d6adc45a38389044263948633b7f8067378e9386bbfd32fddec9f675ef1488e",
+  "evidenceSha256": "fda3f0a7cf851d14e08c1bbaff25455f3052ed3823795386cdc96d1ccaefc313",
+  "reviewedBy": "Dot（B25 橫向語意補修設計）",
+  "reason": "安全小件與成人搬重物不混；R3真正精確的家庭回訊屬手機，不讓家人入鏡；R4教師接回名單未把學生變成工作管制者。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 229,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 98,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 128,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 210,
+          "presentation": "chat",
+          "speaker": "context_family"
+        },
+        {
+          "end": 249,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_family": {
+      "kind": "guardian",
+      "label": "家人",
+      "source": {
+        "section": "R3",
+        "text": "家人回覆「今天先休息，不用為卡片多接」"
+      }
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0926",
+  "sourceSha256": "39e5149e71a25c6775960f76b532b807c6443497e9b36937cf4ff8665ecc4573",
+  "evidenceSha256": "eed7f041d3aada5e8dcd4af2309711a42fc75342098e8c5af2ddf534b186748e",
+  "reviewedBy": "Dot（B39 橫向語意補修設計）",
+  "reason": "場地停用不得自行查，職員只在線上；同伴與原角色分開，換到核可室內才做無球腳步。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:field",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 8,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field"
+        },
+        {
+          "end": 53,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:field"
+        },
+        {
+          "end": 52,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a",
+            "context_partner"
+          ]
+        },
+        {
+          "end": 70,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_partner"
+          ]
+        },
+        {
+          "end": 141,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "正要拿球的同伴",
+      "source": {
+        "section": "R1",
+        "text": "正要拿球的同伴別往那塊區域去"
+      }
+    },
+    "context_partner": {
+      "kind": "student",
+      "label": "同伴",
+      "source": {
+        "section": "R4",
+        "text": "學生帶同伴練到第二輪"
+      }
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0552",
+  "sourceSha256": "1ec891b69f96a5c1c5d30fe8e005e76de40b2a2134d3b13eab3c4d465ddd714a",
+  "evidenceSha256": "b9e5f3b18172282cb85a2277b47919968f02f1cf5cf889051d5f85d97d5bcf0a",
+  "reviewedBy": "Dot（B23 橫向語意補修設計）",
+  "reason": "母親在等候交接處，不出現在孩子有權照看下的私下練習；R3到交接點才兩人同場。；獨立覆核：以校內教室作練習場投影、等候角落作交接投影，分開孩子練習與家長在門外等候，不追加可見的私人對話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:counselling-corner",
+          "enter": [
+            "guardian_a"
+          ],
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 40,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ],
+          "enter": [
+            "context_child"
+          ],
+          "scene": "school:classroom"
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a"
+          ],
+          "exit": [
+            "context_child"
+          ],
+          "scene": "school:counselling-corner"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ],
+          "enter": [
+            "context_child"
+          ],
+          "scene": "school:classroom"
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "guardian_a"
+          ],
+          "scene": "school:counselling-corner"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R3",
+        "text": "你按約把孩子帶到交接處"
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0611",
+  "sourceSha256": "9524113394eb5f1f1d91ebbaff23ef39b04bf58f7b2f9940db778eb4984b030d",
+  "evidenceSha256": "a574382361eaf62a77cf8ddf7d4266083a7bb49128f3a5e3bb422071780003f3",
+  "reviewedBy": "Dot（B26 橫向語意補修設計）",
+  "reason": "競速撤除不等於清潔結束；R4學生當面收回原提議，R2私人飲料不成學生任務。；獨立覆核：自行買冰茶與學生掛回抹布分拍、不把學生帶進購買場景，也不指定未說明的店。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 61,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 78,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 87,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ]
+}

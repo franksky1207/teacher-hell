@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1281",
+  "sourceSha256": "f0380b64636b8f5e102e6f7d29ba97991fa5a2ddec15e2f0687555e269720505",
+  "evidenceSha256": "4b232599e34984d8404ddce3ee6be8837db030eee154ff775ceb08629cd25baa",
+  "reviewedBy": "Dot（B54 橫向語意補修設計）",
+  "reason": "家長電話、發給老師的草稿與未確認發給孩子的訊息分別處理；翌日孩子才到辦公室。；獨立覆核：家長原訊息與兩個電話結果的實際席位對齊，留給孩子的草稿仍不當已送達。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 49,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 64,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 79,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 98,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 131,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 148,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 172,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 219,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 105,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 209,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 205,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 249,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        null,
+        null,
+        3,
+        4,
+        5,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 212,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 230,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 237,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 246,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R4",
+        "text": "隔天課間你問學生願不願意來辦公室"
+      }
+    }
+  }
+}

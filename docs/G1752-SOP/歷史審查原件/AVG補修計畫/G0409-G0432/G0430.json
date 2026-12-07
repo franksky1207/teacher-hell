@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0430",
+  "sourceSha256": "a6e03430444b72b7eae067efebb3028ea885b00c1aea07d69b04a0bef33452ad",
+  "evidenceSha256": "93f396a934ae48dd36035a4ae0f033c77a82cca53b8983e5b83a3ee9134ba620",
+  "reviewedBy": "Dot（B18 橫向語意補修設計）",
+  "reason": "雨中原話屬接自己孩子的家長，開場另有詢問搭車的家長，僅同場於首拍；允許借雨具不等於有額外載客授權，R3離場後才確認值勤接手。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "guardian_a",
+            "context_otherparent"
+          ],
+          "pose": {
+            "guardian_a": "neutral"
+          }
+        },
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 73,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 115,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_otherparent"
+          ]
+        },
+        {
+          "end": 133,
+          "presentation": "dialogue",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "guardian_a"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_otherparent": {
+      "kind": "guardian",
+      "label": "另一位家長",
+      "source": {
+        "section": "opening",
+        "text": "卻被另一位家長問能不能順便載幾個孩子"
+      }
+    }
+  }
+}

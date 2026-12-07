@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1545",
+  "sourceSha256": "0138799c0e3cdd814f0300577ceb9fb0a2be72bc27c60d1ec87eb07968128acf",
+  "evidenceSha256": "6719fb5f36a7155f56e00884464e984afbe8900649324e17716fbfe50758f342",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "現有環保決議、下午重新談與私下走廊不混。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 58,
+          "presentation": "dialogue",
+          "speaker": "context_paper",
+          "enter": [
+            "context_paper"
+          ]
+        },
+        {
+          "end": 73,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_paper"
+          ]
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_paper"
+          ]
+        },
+        {
+          "end": 226,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_paper"
+          ]
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_paper"
+          ]
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 213,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_paper",
+            "student_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 222,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_paper": {
+      "kind": "student",
+      "label": "剪回收紙的同學",
+      "source": {
+        "section": "opening",
+        "text": "原本剪回收紙的同學"
+      }
+    }
+  }
+}

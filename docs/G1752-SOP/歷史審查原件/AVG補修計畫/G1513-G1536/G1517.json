@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1517",
+  "sourceSha256": "c610d39aab5fe57afb3bc61aafb15ec40ade9763be13adc1287f617d843e4567",
+  "evidenceSha256": "5eb81b4d309392ea889edcbc112585dc0d167a91fd8b3c23a98f82f869f37a7f",
+  "reviewedBy": "Dot（B64 橫向語意補修設計）",
+  "reason": "原開場實為家長電話，移除其立繪；班務問題不公開個案，另約尚未發生。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office",
+          "enter": [],
+          "expression": {}
+        },
+        {
+          "end": 72,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 93,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 123,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 68,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "dialogue",
+          "speaker": "context_peer",
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 235,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 81,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 105,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 142,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 228,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 72,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 101,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 182,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 226,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 61,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 118,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 189,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 199,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 235,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R1",
+        "text": "也有人直接反問"
+      }
+    }
+  }
+}

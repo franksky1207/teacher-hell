@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0726",
+  "sourceSha256": "da281ead50b42a70110e0156487f976f945801656c585a5193331192a533adb6",
+  "evidenceSha256": "914f6106c5937aee19c4bb87a9d90262b70a50efc13e1f432ef06d904a51589d",
+  "reviewedBy": "Dot（B31 橫向語意補修設計）",
+  "reason": "開場同事承認學生另一讀法；R2留教室不用跑，R3同事留原處、教師回到確認位置才重見，R4視情境聚焦提出疑問的學生。R3保留轉角學生的原句並與留在原處的同事分開，R4讓自願指出指涉的學生先出現。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "side"
+          }
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 142,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 61,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 7,
+      "cueMap": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_corner"
+          ]
+        },
+        {
+          "end": 42,
+          "presentation": "dialogue",
+          "speaker": "context_corner"
+        },
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 151,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_corner"
+          ]
+        },
+        {
+          "end": 221,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_question"
+          ]
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_question"
+          ]
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "有學生",
+      "source": {
+        "section": "R1",
+        "text": "有學生指著轉角問是不是得改回原答案"
+      }
+    },
+    "context_corner": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R3",
+        "text": "學生看你停在轉角猶豫，笑說「老師也會看錯方向」。"
+      }
+    },
+    "context_question": {
+      "kind": "student",
+      "label": "自願指出",
+      "source": {
+        "section": "R4",
+        "text": "有人自願指出那個轉角的『他』究竟指誰"
+      }
+    }
+  }
+}

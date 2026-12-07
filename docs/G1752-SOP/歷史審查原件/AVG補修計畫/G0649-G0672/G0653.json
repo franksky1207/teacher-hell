@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0653",
+  "sourceSha256": "bbc997de7bec3c638557746583da0e0922a4a47b5dc2171f90d1a6155643c1d7",
+  "evidenceSha256": "dba6b939d1ccf11a9173241158aaf630e9aa07211ef4ce2d756513eb5748054b",
+  "reviewedBy": "Dot（B28 橫向語意補修設計）",
+  "reason": "開場兩段原話是持碼學生先質問後澄清；R1被誤指者先私下說、主學生後來道歉，R3/R4草稿不表現成送出。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 14,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 16,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 31,
+          "presentation": "dialogue",
+          "speaker": "context_student"
+        },
+        {
+          "end": 61,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 44,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 57,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          }
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "被誤指的學生",
+      "source": {
+        "section": "R1",
+        "text": "你私下去找被誤指的學生"
+      }
+    }
+  }
+}

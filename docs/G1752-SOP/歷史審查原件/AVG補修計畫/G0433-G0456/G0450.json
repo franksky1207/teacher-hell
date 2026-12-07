@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0450",
+  "sourceSha256": "48914a166738a55b909c91c125b8e37909f52bb3a66cf6f1b11a1c66814a50b5",
+  "evidenceSha256": "3b0a06371adc1974839195d7619eda9a9fad6bb881cc102d9fed64dc5d83bd32",
+  "reviewedBy": "Dot（B19 橫向語意補修設計）",
+  "reason": "起鬨者和被叫者分開；私下詢問轉回起鬨者，約定回談不讓選擇缺席的人入畫。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 121,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ],
+          "enter": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          },
+          "exit": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 88,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ],
+          "scene": "school:corridor"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "被叫綽號的學生",
+      "source": {
+        "section": "opening",
+        "text": "原本被叫綽號的學生仍低頭整理桌面"
+      }
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1538",
+  "sourceSha256": "3f6a07e3212bce113699562ceec8cfda280662efd67e4feb98b543cf91a09c51",
+  "evidenceSha256": "d0b99f9865425c6ce3522bc8d42d46e610d01910f2f7dcfb34f1fad7160681af",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "舊公告、實際遠端取消或詢報價、赴校動線分開；未發草稿不演。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 4,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 16,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 42,
+          "presentation": "chat",
+          "speaker": "context_worker"
+        },
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 180,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 184,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 38,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 79,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 131,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "chat",
+          "speaker": "context_neighbor"
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 207,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_worker": {
+      "kind": "staff",
+      "label": "師傅",
+      "source": {
+        "section": "R1",
+        "text": "我趕緊撥通電話向師傅道歉"
+      }
+    },
+    "context_neighbor": {
+      "kind": "staff",
+      "label": "鄰居",
+      "source": {
+        "section": "R4",
+        "text": "原轉傳的鄰居連忙回"
+      }
+    }
+  }
+}

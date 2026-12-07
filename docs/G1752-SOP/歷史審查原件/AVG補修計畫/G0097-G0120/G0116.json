@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0116",
+  "sourceSha256": "200d376861eaea3f73ce0da3f25b85ea6b90415b1d1a07853adc88616c9c182d",
+  "evidenceSha256": "ac97403b3f8c9837c774ddce408a6700f4828b6fe13682ed531d08aaf4aa7fe5",
+  "reviewedBy": "Dot（B05 橫向語意補修設計）",
+  "reason": "開場把家長遠端提議和孩子在教室的反對分開；R1來電與後續撤回、訊息分頁，R2/R3用確有依據的通話，R4回訊保留間接敘述，不另編回覆。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 57,
+          "presentation": "dialogue",
+          "speaker": "context_child",
+          "expression": {
+            "context_child": "angry"
+          }
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 138,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "context_child": "calm"
+          }
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 96,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 114,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "context_child": "calm"
+          }
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "context_child": "angry"
+          }
+        }
+      ],
+      "from": 1
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "自己的孩子",
+      "source": {
+        "section": "opening",
+        "text": "自己的孩子卻喊：「我不是招領人！」"
+      }
+    }
+  }
+}

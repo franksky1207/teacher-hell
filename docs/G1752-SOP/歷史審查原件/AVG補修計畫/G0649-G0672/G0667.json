@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0667",
+  "sourceSha256": "fa08d1f085b9d47c3c27fc9db5be92b13223774bd2daa6e04c2a710cfcc48cb2",
+  "evidenceSha256": "7a57e2b0df3b681080e057f21e1f2963ec332dde249a88e6ff0aa5e49e1fd4a3",
+  "reviewedBy": "Dot（B28 橫向語意補修設計）",
+  "reason": "包容尚在繪畫的人，兩段原話；R1/R4臨時在場者按來源，R2展示由教師，R3美術教師未應允。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_student"
+          ],
+          "enter": [
+            "context_painter"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_helper"
+          ]
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R1",
+        "text": "有同學問是不是得把還沒畫完的旗面翻出來"
+      }
+    },
+    "context_helper": {
+      "kind": "student",
+      "label": "一名願意幫忙的同學",
+      "source": {
+        "section": "R4",
+        "text": "和一名願意幫忙的同學說清楚各收哪疊"
+      }
+    },
+    "context_painter": {
+      "kind": "student",
+      "label": "願意繪畫的同學",
+      "source": {
+        "section": "R1",
+        "text": "另一位願意繪畫的同學仍可繼續畫"
+      }
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1221",
+  "sourceSha256": "8025886e73f623b603a8178f6d83869138676c92db60f3314a9d1975851b9c4b",
+  "evidenceSha256": "a72063d07dba779f8375cd3e2da9fd4fe18f54cf82b1d92871a15a88228ffb0d",
+  "reviewedBy": "Dot（B51 橫向語意補修設計）",
+  "reason": "校安遠端來電不放現場立繪，抵達後實體接手；門禁權責不轉移。依第3區恢復正式 staff_a；明確原話才加說話者，不使用替身。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 9,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "presentation": "phone",
+          "speaker": "staff_a",
+          "end": 68
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 135,
+          "presentation": "phone",
+          "speaker": "staff_a"
+        },
+        {
+          "presentation": "phone",
+          "speaker": null,
+          "end": 169
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 114,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:gate",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 141,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 109,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 60,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 117,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "presentation": "phone",
+          "speaker": null,
+          "end": 189
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        4,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:gate",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "presentation": "narration",
+          "speaker": null,
+          "end": 130
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ]
+}

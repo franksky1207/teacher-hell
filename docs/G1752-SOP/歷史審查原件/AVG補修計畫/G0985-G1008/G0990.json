@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0990",
+  "sourceSha256": "917d0a5963b7e2a5f4317eb853300c47ed8cb8f6bfed2bf5143fdcfb7bb4f28f",
+  "evidenceSha256": "916a5881d078ca92c1f343926a5ad3a86555604b1308583f58fb1e1267813154",
+  "reviewedBy": "Dot（B42 橫向語意補修設計）",
+  "reason": "課務職員與另詢問互換的同事分開；R3分段經核定後真正進班，成人接班後才回桌。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "staff_a"
+          ],
+          "pose": {
+            "staff_a": "neutral"
+          }
+        },
+        {
+          "end": 73,
+          "presentation": "dialogue",
+          "speaker": "staff_a"
+        },
+        {
+          "end": 95,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "staff_a"
+          ],
+          "enter": [
+            "context_relief"
+          ]
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_relief"
+          ],
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "staff_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "staff_a"
+          ],
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ],
+          "enter": [
+            "staff_a"
+          ]
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_relief": {
+      "kind": "staff",
+      "label": "接手老師",
+      "source": {
+        "section": "R3",
+        "text": "接手老師到了也沒立刻離開"
+      }
+    },
+    "context_peer": {
+      "kind": "staff",
+      "label": "同事",
+      "source": {
+        "section": "R4",
+        "text": "找同事問能不能按正式程序互換監考"
+      }
+    }
+  }
+}

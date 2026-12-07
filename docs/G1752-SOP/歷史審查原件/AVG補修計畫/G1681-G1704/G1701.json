@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1701",
+  "sourceSha256": "54320b67c87fdd38f8bfa8ecaa6f3e812c987139f146d0e470c6d7d5982dfdab",
+  "evidenceSha256": "1876e0f9a6b3786839f465cfbb9b181b24d81a5890fd978ca57bdfcc4e1e0e59",
+  "reviewedBy": "Dot（B71 橫向語意補修設計）",
+  "reason": "单人耳機與核可喇叭、前兩位作者和該生依序分開。；獨立覆核：原有起鬨話者已正確；聽到起鬨而收耳機的兩位作者也需出現，R4直接接續原在場作者。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 89,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 122,
+          "presentation": "dialogue",
+          "speaker": "context_peer",
+          "expression": {
+            "student_a": "happy"
+          }
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ],
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 197,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 242,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 239,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 249,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        null,
+        1,
+        2,
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 184,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 254,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R1",
+        "text": "請圍著講桌喊『聽完啦』的同學"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "作者",
+      "source": {
+        "section": "R4",
+        "text": "前兩位被略過的作者"
+      }
+    }
+  }
+}

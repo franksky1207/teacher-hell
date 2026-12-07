@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1605",
+  "sourceSha256": "e47904b1c85b6efd0d0e60c1d387d6a780c80794efd2495f87d3ebe415ce59f6",
+  "evidenceSha256": "9500386259d024537e368ea3ab06ac5f2f89cc9180552515ac86e9deda7a9fff",
+  "reviewedBy": "Dot（B67 橫向語意補修設計）",
+  "reason": "管理員與兩個改行程的鄰居是三個遠端訊息來源；交給管理員限實際收件畫面，不演已確認日期。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 72,
+          "presentation": "chat",
+          "speaker": "context_staff"
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "chat",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "chat",
+          "speaker": "context_child"
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 182,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 215,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_staff"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "chat",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 196,
+          "presentation": "chat",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 222,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "chat",
+          "speaker": "context_staff"
+        },
+        {
+          "end": 221,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "chat",
+          "speaker": "context_child"
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 217,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "管理員",
+      "source": {
+        "section": "opening",
+        "text": "管理員的紅字提醒就卡在最下面"
+      }
+    },
+    "context_peer": {
+      "kind": "staff",
+      "label": "鄰居A",
+      "source": {
+        "section": "opening",
+        "text": "鄰居A：蛤？我剛照老師做的那張漂亮時段圖"
+      }
+    },
+    "context_child": {
+      "kind": "staff",
+      "label": "鄰居B",
+      "source": {
+        "section": "opening",
+        "text": "鄰居B：我也取消週二水電了！"
+      }
+    }
+  }
+}

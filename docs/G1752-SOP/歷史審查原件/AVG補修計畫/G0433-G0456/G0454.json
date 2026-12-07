@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0454",
+  "sourceSha256": "9a186d6d96e871448aaad02d695c05d8c20e90172ea97db8f9c3c3c2b9ca2a31",
+  "evidenceSha256": "2ff012b5af3f6f6b68866f5e88d4c160d47f1f539cd19273d597397328e78e2d",
+  "reviewedBy": "Dot（B19 橫向語意補修設計）",
+  "reason": "學生模仿原話不是教師命令；兩名同學必要時保持群像，另一位老師與學生只在來源支持時同場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 4,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 10,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 14,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_colleague"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 32,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_colleague"
+          ],
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          },
+          "exit": [
+            "context_colleague"
+          ]
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          },
+          "exit": [
+            "context_colleague"
+          ]
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "happy"
+          },
+          "exit": [
+            "context_colleague"
+          ]
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_colleague": {
+      "kind": "staff",
+      "label": "老師",
+      "source": {
+        "section": "opening",
+        "text": "連另一位老師都抬手叫學生靠過來"
+      }
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0832",
+  "sourceSha256": "7809f264ceef872ac60aa85e00675c5c1dc26179b6057cef682b47173ba04458",
+  "evidenceSha256": "74a9f656376976d246557185837a586d1922b9087582de8d085af03c9dbe8606",
+  "reviewedBy": "Dot（B35 橫向語意補修設計）",
+  "reason": "同一住處區分現場師傅、有權屋主及只聽說明的長輩；完成範圍與未委託分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "context_vendor"
+          ]
+        },
+        {
+          "end": 72,
+          "presentation": "dialogue",
+          "speaker": "context_vendor"
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "context_owner"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_vendor",
+            "context_owner"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_elder"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 110,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_elder"
+          ]
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_vendor"
+          ]
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_elder"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_vendor": {
+      "kind": "staff",
+      "label": "師傅",
+      "source": {
+        "section": "opening",
+        "text": "師傅把工具袋拉上"
+      }
+    },
+    "context_owner": {
+      "kind": "guardian",
+      "label": "屋主",
+      "source": {
+        "section": "R1",
+        "text": "屋主先指著清單問"
+      }
+    },
+    "context_elder": {
+      "kind": "guardian",
+      "label": "長輩",
+      "source": {
+        "section": "R2",
+        "text": "長輩聽完說至少不用再猜"
+      }
+    }
+  }
+}

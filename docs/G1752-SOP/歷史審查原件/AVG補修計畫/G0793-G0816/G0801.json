@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0801",
+  "sourceSha256": "3eed16ccf1dcd422642895d7c25c71e76d22475bf23554cb1e91c6ef0fadf1ca",
+  "evidenceSha256": "0924b451d6952e574533168fc99080fa0139726e264c377dcb81a75a8aec1e6d",
+  "reviewedBy": "Dot（B34 橫向語意補修設計）",
+  "reason": "私訊和群組實際引文各自標媒介；未定試算不抵核定，家長全篇不因此在辦公室現身。；獨立覆核：R2群組實際回覆兩段呈訊、維持R3私訊及其餘未提供原句的轉述，不增寫訊息、不假定兩段同一發言者。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 27,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 229,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 69,
+          "presentation": "chat",
+          "speaker": "context_public_one"
+        },
+        {
+          "end": 80,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "chat",
+          "speaker": "context_public_two"
+        },
+        {
+          "end": 215,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 245,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 7,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "chat",
+          "speaker": "context_group_guardian"
+        },
+        {
+          "end": 230,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 39,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 242,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_group_guardian": {
+      "kind": "guardian",
+      "label": "家長",
+      "source": {
+        "section": "R3",
+        "text": "有家長私訊問"
+      }
+    },
+    "context_public_one": {
+      "kind": "guardian",
+      "label": "群裡有人",
+      "source": {
+        "section": "R2",
+        "text": "群裡有人回『原來不是她亂講』"
+      }
+    },
+    "context_public_two": {
+      "kind": "guardian",
+      "label": "有人回",
+      "source": {
+        "section": "R2",
+        "text": "群裡有人回『所以老師也有責任啊』"
+      }
+    }
+  }
+}

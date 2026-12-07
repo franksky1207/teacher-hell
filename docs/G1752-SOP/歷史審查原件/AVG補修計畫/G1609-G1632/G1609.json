@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1609",
+  "sourceSha256": "2fa4125cf68da6240045cd131b43d3ef58694850718999b1fe4639ff7c4218d3",
+  "evidenceSha256": "6cb1ce3c9e4c4565ab831671ef850c96860ec46e6d48355fccd37d4ada282d15",
+  "reviewedBy": "Dot（B68 橫向語意補修設計）",
+  "reason": "切開辦公處室、已傳訊息及通話，不把流程解說當成查件。；獨立覆核：開場三頁為實際收到的訊息；R3同一通電話不在引言間斷開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 53,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 64,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 102,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 116,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_clerk"
+          ],
+          "exit": []
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "context_clerk"
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 246,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 236,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 84,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 101,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 139,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 241,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 99,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 222,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_clerk": {
+      "kind": "staff",
+      "label": "承辦人員",
+      "source": {
+        "section": "R1",
+        "text": "承辦人員見我又來問進度"
+      }
+    }
+  }
+}

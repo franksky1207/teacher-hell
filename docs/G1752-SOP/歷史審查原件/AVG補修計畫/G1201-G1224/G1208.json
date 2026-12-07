@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1208",
+  "sourceSha256": "5b663eb5109ff65422ce2b032c9c87b18d73364da649fbabea3a4c8d4e1cff7a",
+  "evidenceSha256": "da045120480e8f96098dd312074a7a57a0a5c08ae3a3bde41aa1d19a14120361",
+  "reviewedBy": "Dot（B51 橫向語意補修設計）",
+  "reason": "家人當面聲援、店員電話遠端，草稿及送出頁不扮聊天；玩家本人非立繪。 家人在家陪教師通話，店內背景聲不切回店裡；通話中已在旁，不等掛斷才入場。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 8,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "context_family"
+          ]
+        },
+        {
+          "end": 66,
+          "presentation": "dialogue",
+          "speaker": "context_family"
+        },
+        {
+          "end": 84,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "context_family"
+        },
+        {
+          "end": 152,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [],
+          "enter": [],
+          "scene": "home:living-room"
+        },
+        {
+          "end": 71,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": []
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 8,
+      "cueMap": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 55,
+          "presentation": "dialogue",
+          "speaker": "context_family"
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 51,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 7,
+      "cueMap": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 81,
+          "presentation": "dialogue",
+          "speaker": "context_family"
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_family": {
+      "kind": "guardian",
+      "label": "家人",
+      "source": {
+        "section": "opening",
+        "text": "家人本來在洗杯子"
+      }
+    }
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1310",
+  "sourceSha256": "74fa9f743f204043e58ba42ee6d74672692b58fc0bf80ed724ddf30be101385e",
+  "evidenceSha256": "26f47f8eef02c013be6de4af52b037ff645b24dd9782195e7ab939680b99f098",
+  "reviewedBy": "Dot（B55 橫向語意補修設計）",
+  "reason": "洗衣店與巷口飲料、折返等候；腦內想說句不是現場原話，玩家只發出半句。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 46,
+          "presentation": "dialogue",
+          "speaker": "context_customer",
+          "enter": [
+            "context_customer"
+          ]
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_customer"
+          ],
+          "enter": []
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_customer"
+          ]
+        },
+        {
+          "end": 220,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_customer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_customer"
+          ],
+          "enter": []
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_customer"
+          ]
+        },
+        {
+          "end": 224,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_customer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_customer"
+          ],
+          "enter": []
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_customer"
+          ]
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 224,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_customer"
+          ],
+          "enter": []
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street"
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_customer": {
+      "kind": "staff",
+      "label": "那名男子",
+      "source": {
+        "section": "R2",
+        "text": "那名男子中途拿著咖啡出去講電話"
+      }
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1023",
+  "sourceSha256": "b5a21ae28689d8edfb9735d2c4d0e311e54598396e7f8f2e0c63433b07bcd26d",
+  "evidenceSha256": "2679bf70afff647ed7db03f8b172c81cfac38b789790861f403d04cf64264449",
+  "reviewedBy": "Dot（B43 橫向語意補修設計）",
+  "reason": "乾燥區、安全隔離、總務與衛生權責逐場區別；不拿收拾及補評抵安全，等待核定。 開場另一名同學反諷，帶頭者把笑收住；四結果以原稿的尷尬、受挫或皺眉替代通用笑容，R3到走廊邊才見學生聽到結果。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 73,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_classmate"
+          ]
+        },
+        {
+          "end": 122,
+          "presentation": "dialogue",
+          "speaker": "context_classmate"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_classmate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "sad"
+          }
+        },
+        {
+          "end": 142,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_hygiene"
+          ]
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "sad"
+          },
+          "scene": "school:corridor"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_facilities"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "angry"
+          }
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_hygiene": {
+      "kind": "staff",
+      "label": "衛生承辦",
+      "source": {
+        "section": "R3",
+        "text": "你如實向衛生承辦回報"
+      }
+    },
+    "context_facilities": {
+      "kind": "staff",
+      "label": "總務人員",
+      "source": {
+        "section": "R4",
+        "text": "總務人員檢修完插座準備收工具"
+      }
+    },
+    "context_classmate": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "opening",
+        "text": "有人看著走廊上錯過整潔評分的表"
+      }
+    }
+  }
+}

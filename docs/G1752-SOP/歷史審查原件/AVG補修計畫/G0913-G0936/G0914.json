@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0914",
+  "sourceSha256": "7b0dedc1220aa46790f0f3295afff92a546520cabdc3af5de4ec86852e46b8ea",
+  "evidenceSha256": "aa5efdd20b708cde4cccdf85f2e9317c287ef8ef4c287b544edf14cd08c72713",
+  "reviewedBy": "Dot（B39 橫向語意補修設計）",
+  "reason": "家門與一樓公告分場；總幹事陪同、師傅本人說明、家人擴音只在線。草稿及無字轉述不當聊天。 門內設備檢查、洗碗與擴音陪同皆在自宅；一樓公告仍獨立，未送草稿及刪除動作同頁。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_manager"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "context_vendor"
+          ]
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_manager"
+          ]
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 189,
+          "presentation": "dialogue",
+          "speaker": "context_vendor"
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_vendor"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral"
+        },
+        {
+          "end": 45,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 107,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "context_manager"
+          ]
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 57,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "context_manager"
+          ]
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 217,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 7,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "context_manager"
+          ]
+        },
+        {
+          "end": 95,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_vendor"
+          ]
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_vendor"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_vendor": {
+      "kind": "staff",
+      "label": "師傅",
+      "source": {
+        "section": "R1",
+        "text": "你核對完師傅的證件"
+      }
+    },
+    "context_manager": {
+      "kind": "staff",
+      "label": "總幹事",
+      "source": {
+        "section": "opening",
+        "text": "門鈴又響，總幹事問你"
+      }
+    }
+  }
+}

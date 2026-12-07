@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1054",
+  "sourceSha256": "804a629ba2a18aeafb25fccb28b10b136142bd79f4d0d6da8b908b983711cd91",
+  "evidenceSha256": "ac83954bd34e3bc669f67cd5197afb104b0d1d252c6f61972de99b31b75d0c93",
+  "reviewedBy": "Dot（B44 橫向語意補修設計）",
+  "reason": "家長全在電話或回訊端。R3掛線才問孩子，翌日回訊不重留學生。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 14,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 47,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 116,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 103,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 162,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 18,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 92,
+          "presentation": "chat",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 123,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ],
+          "scene": "school:classroom"
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 176,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R3",
+        "text": "還沒離開教室的孩子"
+      }
+    }
+  }
+}

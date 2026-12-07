@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0795",
+  "sourceSha256": "7f4215a143e3a7fa51a46027ff3e9be56f3500b4b73f2e0aba97be6456b5ef6f",
+  "evidenceSha256": "580614ecf5fcf60a12efa5820b1a7017da25dfa8666ee64eddfc848ea08d8122",
+  "reviewedBy": "Dot（B34 橫向語意補修設計）",
+  "reason": "梯間相鄰住戶當面與身後回音分開；R1已回住處，管理員遠端只轉述紀錄未有可直接引用的訊息文字。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 12,
+          "presentation": "dialogue",
+          "speaker": "context_neighbor",
+          "scene": "outside:neutral",
+          "enter": [
+            "context_neighbor"
+          ],
+          "pose": {
+            "context_neighbor": "neutral"
+          }
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 115,
+          "presentation": "dialogue",
+          "speaker": "context_neighbor"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_neighbor"
+          ]
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        4,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 8,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 24,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 39,
+          "presentation": "dialogue",
+          "speaker": "context_neighbor"
+        },
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_neighbor"
+          ]
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 8,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 25,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_neighbor"
+          ]
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 39,
+          "presentation": "dialogue",
+          "speaker": "context_neighbor"
+        },
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 155,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_neighbor"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_neighbor": {
+      "kind": "guardian",
+      "label": "鄰居",
+      "source": {
+        "section": "opening",
+        "text": "鄰居把紙箱往梯間推"
+      }
+    }
+  }
+}

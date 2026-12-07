@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1656",
+  "sourceSha256": "43de9732350c9bc25e9e24e7a60418983933572fe24cff3760c788e39c61f684",
+  "evidenceSha256": "2367627a6cad2fcb9c560d3414f6f29c64d93f3df7a939df4887452b788c6e9d",
+  "reviewedBy": "Dot（B69 橫向語意補修設計）",
+  "reason": "作文、朋友措辭與親自家庭照護分開；不把學生作文裡的醫院當實際發生。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 175,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 14,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 43,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 161,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 237,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 258,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 7,
+      "parts": [
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 260,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 177,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "context_other",
+            "student_a"
+          ]
+        },
+        {
+          "end": 235,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 263,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 6,
+      "parts": [
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 218,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "context_peer"
+          ],
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 262,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "guardian",
+      "label": "家人",
+      "source": {
+        "section": "R2",
+        "text": "家人聽完主動表示"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "R3",
+        "text": "同學想加一個悲情結尾"
+      }
+    },
+    "context_staff": {
+      "kind": "guardian",
+      "label": "長輩",
+      "source": {
+        "section": "R1",
+        "text": "當晚由我實際陪長輩回診"
+      }
+    }
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0673",
+  "sourceSha256": "3485ca1ce0b2d36cbb35280ccd59e0a611992c4248a7755e90e79da40d8d8919",
+  "evidenceSha256": "8b701ee30037bddc83821abaaab576988f9dac791a749bbe19d43c966d3d0c63",
+  "reviewedBy": "Dot（B29 橫向語意補修設計）",
+  "reason": "任課同事不代替門口提問者；R2事後傳來的準確原句作聊天，離校後沒有同事立繪跟隊。；獨立覆核：R4願說、拒公開兩者各有來源與畫面，依兩NPC限制在真正動作時換焦；R2同事事後傳來則保留原句聊天。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 89,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 10,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_visitor"
+          ]
+        },
+        {
+          "end": 31,
+          "presentation": "dialogue",
+          "speaker": "context_visitor"
+        },
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_visitor"
+          ]
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 111,
+          "presentation": "chat",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_operator"
+          ]
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_operator"
+          ]
+        },
+        {
+          "end": 196,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 50,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_other"
+          ],
+          "enter": [
+            "context_decliner"
+          ]
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_decliner"
+          ],
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 175,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_other"
+          ],
+          "enter": [
+            "context_decliner"
+          ]
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_decliner"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_visitor": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R1",
+        "text": "有人從門口回頭問"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R1",
+        "text": "一名原本不敢舉手的學生"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "願意說的學生",
+      "source": {
+        "section": "R4",
+        "text": "你請那位願意說的學生"
+      }
+    },
+    "context_operator": {
+      "kind": "student",
+      "label": "有人想再按",
+      "source": {
+        "section": "R3",
+        "text": "學生有人想再按最後一次"
+      }
+    },
+    "context_decliner": {
+      "kind": "student",
+      "label": "另一位",
+      "source": {
+        "section": "R4",
+        "text": "另一位搖頭不願公開說"
+      }
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0591",
+  "sourceSha256": "8ad0179117deed3dae4e403c112871caa2d33ccebcfe420edc5529447984c892",
+  "evidenceSha256": "1689b71af4c9a6ce516bf3812831e6039c07817c515ab6737fe61e374b685af2",
+  "reviewedBy": "Dot（B25 橫向語意補修設計）",
+  "reason": "兩句原話與R1真實群發精確更正文；R3前句是先交代買點心（非教師已在店裡），實際短聊只有學生及自願同伴。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "chat",
+          "speaker": "student_a"
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 69,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 214,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 82,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_companion"
+          ]
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 108,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_listener"
+          ]
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "R2",
+        "text": "有人搖頭，自己把卡放回桌邊"
+      }
+    },
+    "context_listener": {
+      "kind": "student",
+      "label": "一人",
+      "source": {
+        "section": "R4",
+        "text": "一人坐下後說只想聽"
+      }
+    },
+    "context_companion": {
+      "kind": "student",
+      "label": "願意的人",
+      "source": {
+        "section": "R3",
+        "text": "只和願意的人短聊幾句"
+      }
+    }
+  }
+}

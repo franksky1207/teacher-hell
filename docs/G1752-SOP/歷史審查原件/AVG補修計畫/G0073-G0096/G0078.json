@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0078",
+  "sourceSha256": "123e165a751fb56082db1e6f0a076eb8f4c743be9f82a13b0eb6ba86f87ca48e",
+  "evidenceSha256": "71bcec4a81bdc8bea6d61e1375e43ec0d3868761b644223965315e0e894fec43",
+  "reviewedBy": "Dot（B04 橫向語意補修設計）",
+  "reason": "試琴同事與導師各自原話分隔；R1/R3/R4分開現場散場和居家，於轉入居家前撤除同事。R2備忘錄字句非即時對話；不生造師傅的訊息文字。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "scene": "outside:neutral",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "gesture"
+          },
+          "presentation": "narration",
+          "end": 18,
+          "speaker": null
+        },
+        {
+          "end": 43,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 117,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 157,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 36,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "pose": {
+            "teacher_a": "hand-on-hip"
+          }
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 172,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ],
+          "scene": "home:bedroom"
+        },
+        {
+          "end": 186,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 40,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 58,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "pose": {
+            "teacher_a": "side"
+          }
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 124,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:bedroom"
+        }
+      ],
+      "from": 1
+    }
+  ]
+}

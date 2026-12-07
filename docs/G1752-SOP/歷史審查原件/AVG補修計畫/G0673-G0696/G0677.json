@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0677",
+  "sourceSha256": "fdb64065f6a089557ffafb1beba3e9dff1f2445b79b2bd258db58bb5aa013256",
+  "evidenceSha256": "6f631951591def399ae0d0367d5ef1bb8620eb89333dcf110b421dc1981618cc",
+  "reviewedBy": "Dot（B29 橫向語意補修設計）",
+  "reason": "拿起掃把反問的是另一名值日生；股長只做當值，R3照原表分開做而非再演。；獨立覆核：R4原有清掃被誤算者與同意各掃的人分開表現，不沿用R3換序對象。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 49,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 78,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "angry"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 50,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 209,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_corrected"
+          ]
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_corrected"
+          ],
+          "enter": [
+            "context_agrees"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "一人",
+      "source": {
+        "section": "opening",
+        "text": "現在一人真的拿起掃把"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "值日生",
+      "source": {
+        "section": "R3",
+        "text": "直接詢問另一名值日生"
+      }
+    },
+    "context_corrected": {
+      "kind": "student",
+      "label": "一個同學",
+      "source": {
+        "section": "R4",
+        "text": "一個同學才發現自己擦過的部分被算成未完成"
+      }
+    },
+    "context_agrees": {
+      "kind": "student",
+      "label": "另一人",
+      "source": {
+        "section": "R4",
+        "text": "另一人同意各自那部分"
+      }
+    }
+  }
+}

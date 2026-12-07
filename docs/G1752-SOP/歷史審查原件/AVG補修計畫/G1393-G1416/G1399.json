@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1399",
+  "sourceSha256": "a276a8b5a0146833fd057be08117e0671b4b96d96b0e7c20d45b8e22f998aa37",
+  "evidenceSha256": "1045bd3eac4d1658e1297b483806ecb653e9003139874425f2952f72fc477d03",
+  "reviewedBy": "Dot（B59 橫向語意補修設計）",
+  "reason": "集資不收；實際學生事務諮詢、退費訊息及教師單獨去店分開。；獨立覆核：店內答覆者為店員，學生只在其遠端回覆中，不讓店員跟進後續訊息段落。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 74,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 112,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 136,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 93,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 30,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "exit": [
+            "student_a"
+          ],
+          "enter": []
+        },
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 58,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_clerk"
+          ]
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "context_clerk"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        null,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [],
+          "exit": []
+        },
+        {
+          "end": 81,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "exit": [
+            "student_a"
+          ],
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 132,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 144,
+          "presentation": "chat",
+          "speaker": "student_a"
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_clerk": {
+      "kind": "staff",
+      "label": "承辦",
+      "source": {
+        "section": "R3",
+        "text": "承辦讓他照自己核對的名單逐人詢問"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "店員",
+      "source": {
+        "section": "R4",
+        "text": "店員說不行"
+      }
+    }
+  }
+}

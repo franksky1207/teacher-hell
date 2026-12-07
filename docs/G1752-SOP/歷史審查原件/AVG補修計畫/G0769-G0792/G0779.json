@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0779",
+  "sourceSha256": "d514847709008cc946c8a7b71348ea8048c6466f2484656165c72fbd97974362",
+  "evidenceSha256": "08c12ca1ddf30be91a28fd137f1409ceca2ca836dfe97f35e2dbf01e620530ee",
+  "reviewedBy": "Dot（B33 橫向語意補修設計）",
+  "reason": "課卡首尾與即時提問分別處理。課上有黑板與學生，回饋並不冒認查清。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_reader"
+          ]
+        },
+        {
+          "end": 55,
+          "presentation": "dialogue",
+          "speaker": "context_reader"
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_reader"
+          ]
+        },
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_questioner"
+          ]
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 123,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 7,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 90,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 138,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_questioner"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 114,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_questioner"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        3,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null,
+          "pose": {
+            "teacher_a": "gesture"
+          }
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_questioner"
+          ]
+        },
+        {
+          "end": 188,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 7,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 24,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 51,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_questioner"
+          ],
+          "enter": [
+            "context_respondent"
+          ]
+        },
+        {
+          "end": 69,
+          "presentation": "dialogue",
+          "speaker": "context_respondent"
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 193,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_respondent"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_questioner": {
+      "kind": "student",
+      "label": "後排",
+      "source": {
+        "section": "opening",
+        "text": "後排反而有人舉手"
+      }
+    },
+    "context_reader": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "opening",
+        "text": "學生翻到第一張"
+      }
+    },
+    "context_respondent": {
+      "kind": "student",
+      "label": "一個學生",
+      "source": {
+        "section": "R4",
+        "text": "一個學生搖頭"
+      }
+    }
+  }
+}

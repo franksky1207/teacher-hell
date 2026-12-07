@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1013",
+  "sourceSha256": "5305804e33281855ee6bb45b460c978e28b4ca0096eaa875fca88eeb04fb2c8a",
+  "evidenceSha256": "ee66e9be91cc6f96421e42867dbf59e787eadf081db21a67616a1a798cf72a3f",
+  "reviewedBy": "Dot（B43 橫向語意補修設計）",
+  "reason": "野餐朋友與親屬攤主分開，不重演未證實食品診斷；R1離席換地點，R3拒談後不被迫修補。 R1當場取笑是另一位野餐者，親戚好友沒有接話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 46,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 120,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 144,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        1,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 68,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:street",
+          "exit": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_friend"
+          ]
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_picnic"
+          ]
+        },
+        {
+          "end": 115,
+          "presentation": "dialogue",
+          "speaker": "context_picnic"
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_picnic"
+          ]
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 145,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 185,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_friend"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        1,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 82,
+          "presentation": "dialogue",
+          "speaker": "context_friend"
+        },
+        {
+          "end": 121,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_friend": {
+      "kind": "guardian",
+      "label": "朋友",
+      "source": {
+        "section": "opening",
+        "text": "剛回來的朋友就停在野餐墊邊"
+      }
+    },
+    "context_picnic": {
+      "kind": "guardian",
+      "label": "有人",
+      "source": {
+        "section": "R1",
+        "text": "有人笑著虧你「老師果然比較講究衛生」"
+      }
+    }
+  }
+}

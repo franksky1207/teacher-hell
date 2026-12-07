@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0601",
+  "sourceSha256": "636fbf7e8c2a121976b3a4707370bb29983dd2abfaf5e0b063db127ac1b9c20f",
+  "evidenceSha256": "de8c75466dd6ced803aa0341aed748fd1b7cb72abe972ee9d7165542a43b97ea",
+  "reviewedBy": "Dot（B26 橫向語意補修設計）",
+  "reason": "追問回程者與製圖者不同；先收舊圖，回程是否可用仍由權責者確認。；獨立覆核：開場看圖、R2提醒回程、R3等候展示提問分成各自的原文錨點，不認定同一人。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 11,
+          "presentation": "dialogue",
+          "speaker": "context_peer",
+          "scene": "school:corridor",
+          "enter": [
+            "student_a",
+            "context_peer"
+          ],
+          "expression": {
+            "student_a": "embarrassed"
+          }
+        },
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 50,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 117,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 146,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 181,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 91,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_reminder"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 60,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_waiter"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "embarrassed"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 59,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "同學",
+      "source": {
+        "section": "opening",
+        "text": "同學拿著路線圖轉了半圈"
+      }
+    },
+    "context_reminder": {
+      "kind": "student",
+      "label": "旁邊有人",
+      "source": {
+        "section": "R2",
+        "text": "旁邊有人提醒返程原本就走不通"
+      }
+    },
+    "context_waiter": {
+      "kind": "student",
+      "label": "等著看展示的學生",
+      "source": {
+        "section": "R3",
+        "text": "一位等著看展示的學生問何時能開始"
+      }
+    }
+  }
+}

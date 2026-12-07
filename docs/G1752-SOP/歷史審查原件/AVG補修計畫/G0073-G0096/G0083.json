@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0083",
+  "sourceSha256": "dbc9cd9ee7c1218b2fc32bc86bf1f49807553d64db81083fc957e4372f5cbfd2",
+  "evidenceSha256": "5707d30d40d4e9118788c4b94591b01906a3695bb9540df9dacda48f072ad600",
+  "reviewedBy": "Dot（B04 橫向語意補修設計）",
+  "reason": "分車站同事原話、實際分開及餐廳。R1完整回訊由chat呈現，R2貼圖和R4轉述不造對話；回憶的模仿非當前原話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "scene": "outside:street",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "arms-open"
+          },
+          "presentation": "narration",
+          "end": 24,
+          "speaker": null
+        },
+        {
+          "end": 44,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 152,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 7,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 19,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ],
+          "scene": "outside:cafe"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 136,
+          "presentation": "chat",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 66,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "pose": {
+            "teacher_a": "weight-shift"
+          }
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 178,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 195,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe"
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 95,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 149,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "pose": {
+            "teacher_a": "arms-open"
+          }
+        },
+        {
+          "end": 206,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 91,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:cafe",
+          "exit": [
+            "teacher_a"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    }
+  ]
+}

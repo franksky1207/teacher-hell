@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1081",
+  "sourceSha256": "b3159ff2cabb8c258d92c15f59d537949f577e44fcfa0477807e9cf41a0d18d2",
+  "evidenceSha256": "ff51695a02f2de9f3c68758c173105f18ed2529c6356bfc79a3d5c3c00bedae8",
+  "reviewedBy": "Dot（B46 橫向語意補修設計）",
+  "reason": "未預約的候診者、櫃檯助理和診療醫師分清，轉述的不滿不是再次發話。；獨立覆核：助理只留在櫃檯互動；先保留結帳時的回應再切返家，也不讓助理跟著走出診所。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital"
+        },
+        {
+          "end": 41,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_visitor"
+          ]
+        },
+        {
+          "end": 56,
+          "presentation": "dialogue",
+          "speaker": "context_visitor"
+        },
+        {
+          "end": 65,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_visitor"
+          ],
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 77,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 86,
+          "presentation": "dialogue",
+          "speaker": "context_staff"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 164,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 54,
+          "presentation": "dialogue",
+          "speaker": "context_staff"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 72,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ],
+          "enter": [
+            "context_doctor"
+          ]
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_doctor"
+          ],
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 109,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 208,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "exit": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 36,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 70,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 203,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_staff"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:hospital"
+        },
+        {
+          "end": 78,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_pat"
+          ]
+        },
+        {
+          "end": 120,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_pat"
+          ],
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 149,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_visitor": {
+      "kind": "guardian",
+      "label": "沒預約的男人",
+      "source": {
+        "section": "opening",
+        "text": "一個沒預約的男人靠著櫃檯笑"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "助理",
+      "source": {
+        "section": "opening",
+        "text": "助理竟叫他先進去"
+      }
+    },
+    "context_doctor": {
+      "kind": "staff",
+      "label": "醫師",
+      "source": {
+        "section": "R2",
+        "text": "醫師照常完成清潔"
+      }
+    },
+    "context_pat": {
+      "kind": "guardian",
+      "label": "隔壁候診者",
+      "source": {
+        "section": "R4",
+        "text": "隔壁候診者見你一直翻同一頁"
+      }
+    }
+  }
+}

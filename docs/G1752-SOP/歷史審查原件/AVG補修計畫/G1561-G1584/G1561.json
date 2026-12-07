@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1561",
+  "sourceSha256": "1c21f89da5fb08920a178cb1c29ae93cf9988b9340b8a0767049640a555f1c81",
+  "evidenceSha256": "309b7f93c22a2282b931ad58a09345b7e80129cbaf508a36100654b3a13e5211",
+  "reviewedBy": "Dot（B66 橫向語意補修設計）",
+  "reason": "家長電話與低聲說視力的學生分開，於核准傍晚校門登記後才顯示家長。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 85,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 162,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 15,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 59,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 173,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 241,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_staff"
+          ],
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "context_child"
+          ],
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 226,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 14,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 76,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "parent_a"
+          ]
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 160,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 201,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 3,
+      "parts": [
+        {
+          "end": 71,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 92,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 145,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 187,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "當事學生",
+      "source": {
+        "section": "opening",
+        "text": "當事學生就站在辦公桌角"
+      }
+    },
+    "context_staff": {
+      "kind": "staff",
+      "label": "任課教師",
+      "source": {
+        "section": "R2",
+        "text": "三門主科的任課教師"
+      }
+    }
+  }
+}

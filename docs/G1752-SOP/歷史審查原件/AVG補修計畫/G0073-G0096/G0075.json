@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0075",
+  "sourceSha256": "74c6cbe27656e8b698ee4bc3215ad722178df21a595dd425cba675fa8aa78e09",
+  "evidenceSha256": "b933d871e51621a5e282f4ae100bbef8067908a54e4d391ccca427f0b0ca0d14",
+  "reviewedBy": "Dot（B04 橫向語意補修設計）",
+  "reason": "辦公室開場同事三句直接發話獨立；將「裝睡」留在轉述。R2/R3同事實際離開方退場；R4走廊學生與辦公室同事分角色、分景，不把道歉視為補課。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "parts": [
+        {
+          "scene": "school:teachers-office",
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "hand-on-hip"
+          },
+          "presentation": "narration",
+          "end": 12,
+          "speaker": null
+        },
+        {
+          "end": 23,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 114,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 86,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 135,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 171,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "pose": {
+            "teacher_a": "side"
+          }
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 46,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 137,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "pose": {
+            "teacher_a": "weight-shift"
+          }
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 179,
+          "presentation": "dialogue",
+          "speaker": "teacher_a",
+          "pose": {
+            "teacher_a": "neutral"
+          }
+        },
+        {
+          "end": 199,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "teacher_a"
+          ]
+        }
+      ],
+      "from": 1
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "parts": [
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "teacher_a"
+          ],
+          "enter": [
+            "context_student"
+          ]
+        },
+        {
+          "end": 75,
+          "presentation": "dialogue",
+          "speaker": "context_student"
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 147,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_student"
+          ],
+          "enter": [
+            "teacher_a"
+          ],
+          "pose": {
+            "teacher_a": "gesture"
+          }
+        },
+        {
+          "end": 163,
+          "presentation": "dialogue",
+          "speaker": "teacher_a"
+        },
+        {
+          "end": 217,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "from": 1
+    }
+  ],
+  "visualActors": {
+    "context_student": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R4",
+        "text": "學生先愣住，接著問："
+      }
+    }
+  }
+}

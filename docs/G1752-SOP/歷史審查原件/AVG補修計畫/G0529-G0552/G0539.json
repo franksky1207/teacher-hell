@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0539",
+  "sourceSha256": "18fdd06eec55b069cc4924903b3d7aab6ab9ed5c6551bf103a81f4df618e96cf",
+  "evidenceSha256": "f85e6fcd8ba1e7d66f733b11bad622608b267f19fcd5c3fa9b727cad1c09adb7",
+  "reviewedBy": "Dot（B23 橫向語意補修設計）",
+  "reason": "同學的追問不掛在主角；家人接送更正只有轉述，不做逐字聊天，R4私人夜間及隔日課堂分開。；獨立覆核：放學後直播未開不可留同學，隔天問步驟只有持碼者；晚上讀小說未交代校外地點。；開場旁人、R1同桌與R2提問同學各需自己的原文錨點，不假定同一人。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 92,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 99,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 110,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 136,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        null,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 47,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 100,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_deskmate"
+          ]
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_questioner"
+          ]
+        },
+        {
+          "end": 179,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_questioner"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 101,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 174,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        3,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 14,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "surprised"
+          }
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a",
+            "context_peer"
+          ]
+        },
+        {
+          "end": 111,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "scene": "school:classroom"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "有人",
+      "source": {
+        "section": "opening",
+        "text": "旁邊卻有人問"
+      }
+    },
+    "context_deskmate": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "R1",
+        "text": "同桌把那張已取消的時間表指給他看"
+      }
+    },
+    "context_questioner": {
+      "kind": "student",
+      "label": "另一位同學",
+      "source": {
+        "section": "R2",
+        "text": "另一位同學說還有一題不懂"
+      }
+    }
+  }
+}

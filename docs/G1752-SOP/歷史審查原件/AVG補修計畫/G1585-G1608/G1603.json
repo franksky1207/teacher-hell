@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1603",
+  "sourceSha256": "d6b6570e755aafa66f63499fb9a7c0477e4b7b67d85b44e1115a21af617b8eca",
+  "evidenceSha256": "95f5b443bf69be4421ef1ae0121b399bee6527db9598246d454d1460fcb4ea87",
+  "reviewedBy": "Dot（B67 橫向語意補修設計）",
+  "reason": "辦公室轉正式健康中心，不讓家長無故入鏡；R3 問好友時原學生不在，也不代答他人健康。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 43,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 108,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ],
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 14,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 128,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 170,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 198,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 227,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 251,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 63,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "student_a",
+            "context_staff"
+          ]
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        },
+        {
+          "end": 133,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 144,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 241,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "student_a"
+          ],
+          "exit": [
+            "context_peer"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "from": 1,
+      "to": 4,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 96,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 116,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 148,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "dialogue",
+          "speaker": "context_child"
+        },
+        {
+          "end": 205,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 234,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "from": 1,
+      "to": 5,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 45,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 87,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 133,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 189,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 223,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "student_a"
+          ]
+        }
+      ],
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "校護",
+      "source": {
+        "section": "R1",
+        "text": "立刻帶他去健康中心由校護量脈搏與評估"
+      }
+    },
+    "context_peer": {
+      "kind": "student",
+      "label": "台下",
+      "source": {
+        "section": "R2",
+        "text": "台下立刻響起幾聲"
+      }
+    },
+    "context_child": {
+      "kind": "student",
+      "label": "其中一個男生",
+      "source": {
+        "section": "R3",
+        "text": "其中一個男生起初還笑說"
+      }
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1277",
+  "sourceSha256": "9ba6d17b10696ac875f341eac33477cfb04c775ecf5e498cf09fab9b7089f182",
+  "evidenceSha256": "64c7f6da67f71a4f0b2b12c75a0a14194d3eac8cfe615ded4fd1eece6e5f1915",
+  "reviewedBy": "Dot（B54 橫向語意補修設計）",
+  "reason": "外縣市舊聞與當地資料不同；家長遠端、不因三方需求當作已同場。；獨立覆核：午休親子仍在掛線前，孩子在場不把遠端家長放入立繪；其餘真實來電維持至掛線。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 44,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 105,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 125,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 159,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 55,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 102,
+          "presentation": "phone",
+          "speaker": null,
+          "enter": [
+            "context_child"
+          ]
+        },
+        {
+          "end": 169,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 192,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "context_child"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 62,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 117,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 156,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 177,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 84,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 102,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 118,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 183,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 72,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 132,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 190,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R1",
+        "text": "孩子其實只覺得最近風大跑步容易喉嚨乾"
+      }
+    }
+  }
+}

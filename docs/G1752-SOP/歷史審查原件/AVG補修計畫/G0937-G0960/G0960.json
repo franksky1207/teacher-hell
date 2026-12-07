@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0960",
+  "sourceSha256": "efc1972a210d0722776ab4f011e69d7faf9acb90a93eb2d1e39ef5cddd1f03ff",
+  "evidenceSha256": "aab3bd8081f8b6f4a384ec65ab6f9b13edb919beed709a2b161bd8e3a98b7b01",
+  "reviewedBy": "Dot（B40 橫向語意補修設計）",
+  "reason": "來電家長不在場；R1亮處合法成人交接後才回電話，R3隔日真正訊息與前晚乘車分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 4,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 28,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 67,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 110,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate",
+          "enter": [
+            "context_child",
+            "context_aide"
+          ]
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 166,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 202,
+          "presentation": "phone",
+          "speaker": null,
+          "exit": [
+            "context_child",
+            "context_aide"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 60,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 140,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 168,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        5,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 19,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:gate"
+        },
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 65,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 165,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 194,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration"
+        },
+        {
+          "end": 47,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 191,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_child": {
+      "kind": "student",
+      "label": "學生",
+      "source": {
+        "section": "R1",
+        "text": "你和學生走到那段亮著的騎樓"
+      }
+    },
+    "context_aide": {
+      "kind": "staff",
+      "label": "接人的成人",
+      "source": {
+        "section": "R1",
+        "text": "接人的成人按原約先到"
+      }
+    }
+  }
+}

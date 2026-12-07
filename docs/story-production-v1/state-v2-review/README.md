@@ -1,6 +1,6 @@
 # 教師四狀態 V2｜第二批逐篇審查進度（未結案）
 
-> 歷史紀錄。當時的路徑與操作保留供追溯，現行流程見[故事製作目錄](https://github.com/franksky1207/teacher-hell/tree/content/events-production-v1/content/events-v1)。
+> 歷史紀錄。當時的路徑與操作保留供追溯，現行流程見[故事製作目錄](https://github.com/franksky1207/teacher-hell/tree/main/content/events-v1)。
 
 30篇均已讀全文、原審查與32格因果；14篇完成同ID V2修訂，16篇保留V1原稿並記錄因果衝突。**不是30篇全部通過，第二批尚未完成。**
 

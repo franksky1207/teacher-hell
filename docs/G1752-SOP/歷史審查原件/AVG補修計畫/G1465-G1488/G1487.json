@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1487",
+  "sourceSha256": "2bacd28d8aa654ab6a38dfd929f2c4baf39749911af4c1f68e2c766432405942",
+  "evidenceSha256": "45ac8085ea6340f86fffcae753c8aa24a8c43b501d9ba7694abd30b63060a7cd",
+  "reviewedBy": "Dot（B62 橫向語意補修設計）",
+  "reason": "不回應私人猜測；教師現場自嘲與走廊再次碰面分開。；獨立覆核：後排實際說出的猜測由旁聽同學發言，不冒充帶頭提問者。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "dialogue",
+          "speaker": "student_a",
+          "scene": "school:corridor",
+          "enter": [
+            "student_a"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 75,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 98,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 113,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 143,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 63,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 237,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 26,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 78,
+          "presentation": "dialogue",
+          "speaker": "teacher"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 216,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 85,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [],
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 230,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 58,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "exit": [
+            "student_a",
+            "context_peer"
+          ],
+          "enter": []
+        },
+        {
+          "end": 131,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "enter": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 187,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 206,
+          "presentation": "dialogue",
+          "speaker": "context_whisper",
+          "enter": [
+            "context_whisper"
+          ]
+        },
+        {
+          "end": 213,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 244,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_whisper"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "幾個同學",
+      "source": {
+        "section": "opening",
+        "text": "幾個同學立刻湊過來"
+      }
+    },
+    "context_whisper": {
+      "kind": "student",
+      "label": "後排",
+      "source": {
+        "section": "R4",
+        "text": "下課時我仍能聽見後排傳來「老師真的什麼都沒講，反而更像有大事」"
+      }
+    }
+  }
+}

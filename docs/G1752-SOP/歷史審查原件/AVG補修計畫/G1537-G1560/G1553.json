@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1553",
+  "sourceSha256": "cd92b29f713184ab17ff2643ada98af278aeb5f88e6c4495275e8d207fb52444",
+  "evidenceSha256": "97fe9bb042fb891ae67faaa4ea524d9176c828a7f170252cec5385775d7b39d8",
+  "reviewedBy": "Dot（B65 橫向語意補修設計）",
+  "reason": "家長電話附帶評分條件拒絕；公開資料庫詢問與實際需求分開。；獨立覆核：來電說明中想到下課後去備料的計畫不切成已離線，直到家長結束通話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 6,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office",
+          "enter": [],
+          "expression": {},
+          "pose": {}
+        },
+        {
+          "end": 41,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 67,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 84,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "enter": [],
+          "pose": {},
+          "expression": {}
+        },
+        {
+          "end": 93,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 114,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 70,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 144,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 204,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 34,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 81,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 151,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 210,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 21,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 83,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor"
+        },
+        {
+          "end": 127,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:administration",
+          "enter": [
+            "context_window"
+          ]
+        },
+        {
+          "end": 212,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_window"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 104,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 227,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_window": {
+      "kind": "staff",
+      "label": "承辦人員",
+      "source": {
+        "section": "R3",
+        "text": "承辦人員替我查了幾套現有帳號"
+      }
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0694",
+  "sourceSha256": "d719a7f7379b10de35aa53dabbbb3cedf7b2c2762ae271b9ac23a3eda79fa045",
+  "evidenceSha256": "8a33d0694fc12ac3c0df0abdadce988b2773182526f8bfb842798d76afb477b9",
+  "reviewedBy": "Dot（B29 橫向語意補修設計）",
+  "reason": "朋友與示警學生是兩位；R1實際發給朋友的原句作聊天，收件者不因此在場。；獨立覆核：R1回去後的確切私訊保留聊天，但寄出後不讓學生立繪在原走廊重新現身。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 6,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:corridor",
+          "enter": [
+            "student_a",
+            "context_peer"
+          ],
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 16,
+          "presentation": "dialogue",
+          "speaker": "context_peer"
+        },
+        {
+          "end": 119,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 84,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 97,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 114,
+          "presentation": "chat",
+          "speaker": "student_a",
+          "exit": [
+            "student_a"
+          ]
+        },
+        {
+          "end": 165,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 74,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 105,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_other"
+          ]
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_other"
+          ],
+          "enter": [
+            "context_peer"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 33,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          }
+        },
+        {
+          "end": 44,
+          "presentation": "dialogue",
+          "speaker": "student_a"
+        },
+        {
+          "end": 139,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 161,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        null,
+        2
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 102,
+          "presentation": "narration",
+          "speaker": null,
+          "expression": {
+            "student_a": "calm"
+          },
+          "exit": [
+            "context_peer"
+          ]
+        },
+        {
+          "end": 126,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 163,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:classroom"
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_peer": {
+      "kind": "student",
+      "label": "朋友",
+      "source": {
+        "section": "opening",
+        "text": "朋友回頭一句"
+      }
+    },
+    "context_other": {
+      "kind": "student",
+      "label": "同桌",
+      "source": {
+        "section": "R2",
+        "text": "他有些失落，卻自己向同桌"
+      }
+    }
+  }
+}

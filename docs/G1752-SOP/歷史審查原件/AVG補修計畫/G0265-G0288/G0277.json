@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0277",
+  "sourceSha256": "9af87fe2d40c4fa005edf4102903b5b1372bb55b1c6a15689d18b8dab7aa6d3b",
+  "evidenceSha256": "db606337b43b15aa560a40a3318cd1b416789914ae3a1cd30c721109e07934ed",
+  "reviewedBy": "Dot（B12 橫向語意補修設計）",
+  "reason": "來電兩句是遠端家長而非現場人物；以電話處理明示接通的R1、R2，R3真正送更正訊息，R4保留遠端說明但不補寫家長回覆。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 1,
+      "discardCues": [
+        1
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 13,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 42,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 119,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 150,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 2,
+      "cueMap": [
+        1,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 48,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 80,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 146,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 159,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 2,
+      "cueMap": [
+        1,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 35,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 68,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 95,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 2,
+      "cueMap": [
+        1,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 31,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 63,
+          "presentation": "chat",
+          "speaker": "teacher"
+        },
+        {
+          "end": 73,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 162,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 2,
+      "cueMap": [
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 44,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 88,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 114,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 153,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ]
+}

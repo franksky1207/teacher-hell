@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0929",
+  "sourceSha256": "6eaf51e5c41c47ae900509f21e2487c1b07a72fdd44fabfdb0c1eff2ffa0b3f1",
+  "evidenceSha256": "0770980f2435c7fe49bc807831a46b079e2693d0baf7b9c3b8c9710b0b22d039",
+  "reviewedBy": "Dot（B39 橫向語意補修設計）",
+  "reason": "電話家長不在辦公室入鏡；刪掉的家庭群草稿及正式費用異議、父母收到的實際回訊分開。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 3,
+      "discardCues": [
+        1,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 16,
+          "presentation": "phone",
+          "speaker": "guardian_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 57,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 106,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 116,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 129,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 83,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 86,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 112,
+          "presentation": "phone",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 130,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 167,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 5,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 20,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 54,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_staff"
+          ]
+        },
+        {
+          "end": 61,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 122,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 158,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 42,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "enter": [
+            "context_supervisor"
+          ]
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_supervisor"
+          ]
+        },
+        {
+          "end": 138,
+          "presentation": "chat",
+          "speaker": "guardian_a"
+        },
+        {
+          "end": 156,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 4,
+      "cueMap": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 64,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 94,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room",
+          "enter": [
+            "context_student",
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 151,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [
+            "context_student",
+            "guardian_a"
+          ]
+        },
+        {
+          "end": 180,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_staff": {
+      "kind": "staff",
+      "label": "辦公室有人",
+      "source": {
+        "section": "R2",
+        "text": "辦公室有人勸你照幾個班"
+      }
+    },
+    "context_supervisor": {
+      "kind": "staff",
+      "label": "主管",
+      "source": {
+        "section": "R3",
+        "text": "主管收到你的具名異議"
+      }
+    },
+    "context_student": {
+      "kind": "student",
+      "label": "孩子",
+      "source": {
+        "section": "R4",
+        "text": "孩子回家告訴他"
+      }
+    }
+  }
+}

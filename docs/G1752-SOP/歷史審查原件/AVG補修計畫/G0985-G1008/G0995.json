@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G0995",
+  "sourceSha256": "df9d258edf525a84a3dbf3df3da630436c3657f8c9cf7818094e8bb2a2716cce",
+  "evidenceSha256": "7db4e62c37bdeacdf329fdd5c7ba3b53f332af61126fb1f1ba0c7fab57e18041",
+  "reviewedBy": "Dot（B42 橫向語意補修設計）",
+  "reason": "社群留言、店家訊息與R4實際到店三者分開，意向不是訂單，不把不確定留言硬給同一鄰居。；獨立覆核：實際線上問匯款、店家回應及貼文短回覆使用聊天，不把相同位置的居家畫面誤演成到店或已開團。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 7,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 37,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "home:living-room"
+        },
+        {
+          "end": 54,
+          "presentation": "chat",
+          "speaker": "context_buyer"
+        },
+        {
+          "end": 103,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 130,
+          "presentation": "chat",
+          "speaker": "context_store"
+        },
+        {
+          "end": 154,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 27,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 77,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 113,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 134,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 7,
+      "cueMap": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 23,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 62,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 106,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 125,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 197,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 6,
+      "cueMap": [
+        1,
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 34,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 40,
+          "presentation": "chat",
+          "speaker": "context_reply"
+        },
+        {
+          "end": 52,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 71,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 98,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 200,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 5,
+      "cueMap": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 25,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 56,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "outside:neutral",
+          "enter": [
+            "context_shop",
+            "context_neighbor"
+          ]
+        },
+        {
+          "end": 88,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 118,
+          "presentation": "narration",
+          "speaker": null
+        },
+        {
+          "end": 141,
+          "presentation": "narration",
+          "speaker": null,
+          "exit": [
+            "context_shop"
+          ]
+        },
+        {
+          "end": 202,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_shop": {
+      "kind": "guardian",
+      "label": "老闆",
+      "source": {
+        "section": "R4",
+        "text": "老闆指著貨架說"
+      }
+    },
+    "context_neighbor": {
+      "kind": "guardian",
+      "label": "鄰居",
+      "source": {
+        "section": "R4",
+        "text": "鄰居立刻說那先不買"
+      }
+    },
+    "context_buyer": {
+      "kind": "guardian",
+      "label": "大家",
+      "source": {
+        "section": "opening",
+        "text": "住這裡多年，大家反而更放心"
+      }
+    },
+    "context_store": {
+      "kind": "staff",
+      "label": "老店",
+      "source": {
+        "section": "opening",
+        "text": "你原本只是想替巷口老店寫幾句"
+      }
+    },
+    "context_reply": {
+      "kind": "guardian",
+      "label": "有人",
+      "source": {
+        "section": "R3",
+        "text": "有人回一句「早說嘛」"
+      }
+    }
+  }
+}

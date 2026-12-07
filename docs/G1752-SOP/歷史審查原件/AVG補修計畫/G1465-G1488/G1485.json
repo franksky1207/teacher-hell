@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "storyId": "G1485",
+  "sourceSha256": "f00ed5c5904e3fce654e90af71dbc2ee3293dc364859528c38cb272921186af1",
+  "evidenceSha256": "758aa23bfbd5b449a0162ff4136c7aca41e36fb5ca56ce08205bf3d252cc6c93",
+  "reviewedBy": "Dot（B62 橫向語意補修設計）",
+  "reason": "捐物未決，家長電話非到場；實際到健康中心只轉達預約。；獨立覆核：家長開場與 R1 第二通私下確認在遠端，書面規則引用不當成現場發話。",
+  "operations": [
+    {
+      "type": "repage",
+      "group": "opening",
+      "to": 5,
+      "discardCues": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 29,
+          "presentation": "phone",
+          "speaker": "parent_a",
+          "scene": "school:teachers-office"
+        },
+        {
+          "end": 59,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 88,
+          "presentation": "phone",
+          "speaker": "teacher"
+        },
+        {
+          "end": 105,
+          "presentation": "phone",
+          "speaker": "parent_a"
+        },
+        {
+          "end": 130,
+          "presentation": "phone",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R1",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 22,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 32,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 138,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 218,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 252,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R2",
+      "to": 4,
+      "cueMap": [
+        null,
+        2,
+        3,
+        4
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 67,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 146,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 220,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 247,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R3",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 98,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 170,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 225,
+          "presentation": "narration",
+          "speaker": null
+        }
+      ]
+    },
+    {
+      "type": "restoreResult",
+      "group": "R4",
+      "to": 3,
+      "cueMap": [
+        null,
+        2,
+        3
+      ],
+      "from": 1,
+      "parts": [
+        {
+          "end": 82,
+          "presentation": "phone",
+          "speaker": null,
+          "scene": "school:teachers-office",
+          "exit": [],
+          "enter": []
+        },
+        {
+          "end": 150,
+          "presentation": "phone",
+          "speaker": null
+        },
+        {
+          "end": 173,
+          "presentation": "narration",
+          "speaker": null,
+          "scene": "school:health-room"
+        },
+        {
+          "end": 213,
+          "presentation": "narration",
+          "speaker": null,
+          "enter": [
+            "context_nurse"
+          ]
+        }
+      ]
+    }
+  ],
+  "visualActors": {
+    "context_nurse": {
+      "kind": "staff",
+      "label": "校護",
+      "source": {
+        "section": "R4",
+        "text": "校護正忙著處理傷病學生"
+      }
+    }
+  }
+}

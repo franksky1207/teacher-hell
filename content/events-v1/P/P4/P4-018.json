@@ -1,0 +1,70 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-018",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "regular-exam"
+  },
+  "title": "一張被雨淋濕的考程表",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-013",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-013",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "兩科中間休息時，有個學生在走廊上拿著一張濕掉的考程表，本來想問你下一科幾點。紙上那一欄糊得最厲害，連他自己都忍不住笑。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "happy"
+      }
+    },
+    {
+      "text": "看起來像被雨淋過對不對？是我水壺漏了。其他紙都沒怎樣，就這張。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "教室裡有貼公告，進去看那張比較準。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "你跟他一起回到教室。他對著公告找到下一科，把開考時間另記在一本乾的筆記本上。那張皺掉的表還拿在手裡，他看一眼，又笑了。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "我本來還想，這張很重要，要放在書包最好拿的地方。結果離水壺最近。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "student"
+    }
+  ]
+}

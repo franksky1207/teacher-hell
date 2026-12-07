@@ -1,0 +1,88 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-014",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "regular-exam"
+  },
+  "title": "每一科都有難改的地方",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "language": {
+      "label": "教國文的同事",
+      "ref": "person:p4-h2-language",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-02"
+      }
+    },
+    "science": {
+      "label": "教理科的同事",
+      "ref": "person:p4-h2-science",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "考務交接已經結束，你在辦公室聽兩位同事聊起以前改考卷的事。一位教國文，一位教理科。原本以為兩人要聊哪一種答案比較好給分，結果他們最常卡住的地方完全不一樣。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "enter": [
+        "language",
+        "science"
+      ],
+      "pose": {
+        "language": "neutral",
+        "science": "neutral"
+      }
+    },
+    {
+      "text": "我有時候不是看不懂句子，是他一整段都在寫「他」。我改到最後還在猜，那個「他」到底是誰。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "language": "gesture"
+      },
+      "speaker": "language"
+    },
+    {
+      "text": "我這邊有的是從頭到尾算給我看，可是只留數字。算到第三行，我反而不知道他現在算的是什麼。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "science": "gesture"
+      },
+      "speaker": "science"
+    },
+    {
+      "text": "教國文的同事還想接話，停了一下又笑了。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "language": "side"
+      }
+    },
+    {
+      "text": "好啦，聽起來我至少知道那個「他」是個人。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "language"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-019",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "regular-exam"
+  },
+  "title": "監考老師也有記號",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "tick": {
+      "label": "打勾的同事",
+      "ref": "person:p4-h2-tick",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-03"
+      }
+    },
+    "circle": {
+      "label": "畫圈的同事",
+      "ref": "person:p4-h2-circle",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-03"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "交接考務時，你在辦公室看到一位同事拿出自己的監考備忘，在剛完成的那格旁邊打勾。另一位同事剛好看見，說他監考完會畫圈，不是打勾。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "enter": [
+        "tick",
+        "circle"
+      ],
+      "pose": {
+        "tick": "side",
+        "circle": "neutral"
+      }
+    },
+    {
+      "text": "打勾是做完啊。那你還沒做的怎麼記？",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "tick": "gesture"
+      },
+      "speaker": "tick"
+    },
+    {
+      "text": "還沒輪到就空著啊。要出門了我才打勾，等監考完回來，再把那個勾圈起來。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "circle": "gesture"
+      },
+      "speaker": "circle"
+    },
+    {
+      "text": "原來同一個勾，一個表示做完了，另一個卻是準備要去。打勾的同事把自己的備忘收起來，朝對方笑了一下。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "tick": "side"
+      }
+    },
+    {
+      "text": "還好我們各看各的。哪天要是拿到你的，我大概以為那幾節都監完了。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "tick"
+    }
+  ]
+}

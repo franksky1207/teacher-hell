@@ -1,0 +1,87 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-016",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "regular-exam"
+  },
+  "title": "早就知道他會這樣準備",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "backup": {
+      "ref": "student-020",
+      "label": "準備文具的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-020",
+        "wear": "uniform-summer"
+      }
+    },
+    "observer": {
+      "ref": "student-031",
+      "label": "旁邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-031",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "高二段考開考前，一個學生把鉛筆盒裡的東西放到桌上，拿起平常那支筆試了一下。旁邊的同學看他又在翻鉛筆盒，就先開口了。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "backup",
+        "observer"
+      ],
+      "expression": {
+        "backup": "calm",
+        "observer": "calm"
+      }
+    },
+    {
+      "text": "等一下喔，你還有一支備用的要拿。你每次都說怕這支寫到一半沒水。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "observer"
+    },
+    {
+      "text": "你有發現我都拿哪一支喔？",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "backup": "surprised"
+      },
+      "speaker": "backup"
+    },
+    {
+      "text": "旁邊的同學指了指桌上那支筆。他們沒多說什麼，準備文具的學生從盒子裡拿出的，果然是和桌上同款的另一支。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "backup": "calm"
+      }
+    },
+    {
+      "text": "有啊，你上次備用的比本來那支還新。我就想說，你怎麼不直接用那支。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "observer"
+    }
+  ]
+}

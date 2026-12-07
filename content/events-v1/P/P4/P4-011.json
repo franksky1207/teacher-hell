@@ -1,0 +1,75 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-011",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "regular-exam"
+  },
+  "title": "今天誰先看懂題目",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "condition": {
+      "ref": "student-018",
+      "label": "從題目推的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-018",
+        "wear": "uniform-summer"
+      }
+    },
+    "options": {
+      "ref": "student-035",
+      "label": "從選項試的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-035",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 2,
+    "情緒": 0,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "兩科中間的休息時間，你在教室裡聽見兩個學生聊同一題。一個說是從題目給的條件往下推，另一個卻是從選項往回試；兩人差點以為記錯了題。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "condition",
+        "options"
+      ],
+      "expression": {
+        "condition": "calm",
+        "options": "calm"
+      }
+    },
+    {
+      "text": "我先看最後那個條件啊。前面寫那麼多，少看那一句才真的會走錯。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "condition"
+    },
+    {
+      "text": "欸，我就是拿那一句去對選項的。我還以為你從頭算到尾。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "options"
+    },
+    {
+      "text": "剛才明明是在互相問「你怎麼做的」，現在反過來替對方把後面那一步說完。你原本以為得幫他們確認是不是同一題，聽到這裡才知道不用插話。那個很容易看漏的地方，兩個人都有看到。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

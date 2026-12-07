@@ -1,0 +1,136 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-004",
+  "category": "P5",
+  "classification": {
+    "groupId": "halloween",
+    "topicId": "2026:autumn:halloween:123"
+  },
+  "title": "誰寫的鬼故事最可怕？",
+  "trigger": {
+    "poolRef": "2026:autumn:halloween:123",
+    "slots": [
+      "p6",
+      "p7"
+    ],
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-003",
+      "label": "講桌前的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-022",
+      "label": "接著講的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-022",
+        "wear": "uniform-summer"
+      }
+    },
+    "c": {
+      "ref": "student-027",
+      "label": "寡言的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-027",
+        "wear": "uniform-summer"
+      }
+    },
+    "d": {
+      "ref": "student-006",
+      "label": "後排同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "萬聖節講鬼故事，第一位同學在講桌前憋了好久，才壓著嗓子說：",
+      "enter": [
+        "a"
+      ],
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "「放學後，他以為教室沒人。背後卻有個聲音說……同學，冷氣記得關。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "底下有人笑到拍桌。那位同學一回座，另一位就從自己的位子接下去：",
+      "enter": [
+        "b"
+      ]
+    },
+    {
+      "text": "「他真的關了。那聲音又問，那我可以出來了嗎？」",
+      "speaker": "b",
+      "exit": [
+        "a"
+      ]
+    },
+    {
+      "text": "講完自己笑了一聲，沒再接下去。\n\n",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "平常很少講話的同學等笑聲停了，才抬頭：",
+      "exit": [
+        "b"
+      ],
+      "enter": [
+        "c"
+      ]
+    },
+    {
+      "text": "「他跑到一樓，背後又傳來一句：『欸，拉鍊夾到我頭髮了。』」",
+      "speaker": "c"
+    },
+    {
+      "text": "說完又低下頭。\n\n"
+    },
+    {
+      "text": "教室一下安靜下來。我也忍不住低頭看了眼腳邊的包包。\n\n",
+      "exit": [
+        "c"
+      ]
+    },
+    {
+      "text": "後排一個同學猛地把書包推遠，又一把撈回來：",
+      "enter": [
+        "d"
+      ],
+      "expression": {
+        "d": "surprised"
+      }
+    },
+    {
+      "text": "「等一下，我便當盒還在裡面欸！」",
+      "speaker": "d"
+    },
+    {
+      "text": "那位同學還緊抱著書包。剛才沒敢笑的，這下全笑了。"
+    }
+  ]
+}

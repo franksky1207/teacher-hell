@@ -1,0 +1,152 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-046",
+  "classification": {
+    "groupId": "english-song",
+    "topicId": "2027:autumn:english-song:2"
+  },
+  "title": "差點跟錯隊伍！",
+  "trigger": {
+    "poolRef": "2027:autumn:english-song:2",
+    "slots": [
+      "p6",
+      "p7"
+    ],
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-016",
+      "label": "差點跟錯隊伍的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-016",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-028",
+      "label": "在走道叫住他的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-028",
+        "wear": "uniform-winter"
+      }
+    },
+    "c": {
+      "ref": "student-014",
+      "label": "核對班級標示的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-014",
+        "wear": "uniform-winter"
+      }
+    },
+    "d": {
+      "ref": "student-037",
+      "label": "在集合處等著的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-037",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "英文歌曲比賽輪到本班準備，禮堂裡的工作人員示意我們先集合。",
+      "light": "day",
+      "background": "school-auditorium-competition"
+    },
+    {
+      "text": "前面那列人一動，班上有個同學順腳就跟了上去。",
+      "light": "day",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "身後另一位趕緊叫住他：",
+      "light": "day",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「欸，回來！那是隔壁班，你跟著走幹嘛？」\n\n",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "跟錯的那位一回頭，才看見旁邊全不是自己班的，自己先笑了。",
+      "light": "day",
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "叫住他的同學讓開走道，往後頭和先集合的同學站在一起。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "「動之前先看清楚我們在哪裡集合。」",
+      "light": "day",
+      "speaker": "teacher",
+      "exit": [
+        "b"
+      ]
+    },
+    {
+      "text": "我才說完，另一位同學剛核對完班級標示，從前頭走回來，指給我們看本班要等的位置。",
+      "light": "day",
+      "enter": [
+        "c"
+      ],
+      "expression": {
+        "c": "calm"
+      }
+    },
+    {
+      "text": "跟錯的那位這回等人指完，才往那邊走。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "唱完回到禮堂座位上，早先走錯的同學剛走到位子前，剛才一直在集合處等著的同學就朝他笑了。",
+      "light": "day",
+      "enter": [
+        "d"
+      ],
+      "exit": [
+        "c"
+      ],
+      "expression": {
+        "d": "happy"
+      }
+    },
+    {
+      "text": "原來人家全看見了，這時還很隆重地往空位比了比：",
+      "light": "day"
+    },
+    {
+      "text": "「歡迎神祕嘉賓。還好你今天只有替我們班唱。」",
+      "light": "day",
+      "speaker": "d"
+    }
+  ]
+}

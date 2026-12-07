@@ -3,10 +3,10 @@
   "version": 1,
   "mode": "production",
   "storyId": "P1-133",
-  "storySha256": "82b71a429a0a1e82449fa48bbab0b8c3340bbdcd260317d35c3c736cca613091",
+  "storySha256": "7d302ecb11b35c7e96378911eceacb42eed719f022a0bf208c51af1a9694d16a",
   "reviews": [
     {
-      "reviewerId": "dot:pfull4-independent-person-1:p1-11",
+      "reviewerId": "dot:precisep1-qa-p1a-fresh-prose-20261207",
       "method": "independent-prose-read",
       "identities": {
         "departing": {
@@ -15,7 +15,7 @@
             "kind": "silhouette",
             "id": "adult-male-02"
           },
-          "reason": "先坐靠牆、說到箭頭中途起身並從街角離開的朋友。"
+          "reason": "牆邊先到，因時間先走的男性朋友，用原成人剪影"
         },
         "staying": {
           "ref": "temporary:p1-133-staying",
@@ -23,7 +23,7 @@
             "kind": "silhouette",
             "id": "adult-female-01"
           },
-          "reason": "第二位到咖啡店桌旁，留場換椅並講完箭頭笑點的朋友。"
+          "reason": "稍後到桌旁且仍在店內的女性朋友，用其成人剪影"
         }
       },
       "pages": [
@@ -33,8 +33,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "咖啡店靠牆坐的先走朋友此時已到，開口提路牌並拉開空椅；另一位尚未到。",
-          "assessment": "confirmed",
           "present": [
             "departing"
           ],
@@ -42,10 +40,14 @@
             "departing"
           ],
           "exit": [],
-          "silent": [],
+          "silent": [
+            "departing"
+          ],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "先到的男友人坐靠牆、拉外側空椅；第三個位置無人。",
+          "assessment": "confirmed"
         },
         {
           "page": 2,
@@ -53,8 +55,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "留下的朋友走到桌邊、轉椅坐下，先走朋友遞第三杯水，兩人同場但均未說話。",
-          "assessment": "confirmed",
           "present": [
             "departing",
             "staying"
@@ -69,7 +69,9 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "女友人才來到桌邊坐好，牆邊朋友遞第三杯水。",
+          "assessment": "confirmed"
         },
         {
           "page": 3,
@@ -77,8 +79,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "先走朋友接著說路牌，內容說到一半自己表示得走；留下朋友仍在原桌聽。",
-          "assessment": "confirmed",
           "present": [
             "departing",
             "staying"
@@ -90,7 +90,9 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "男友人重提箭頭做到一半想到時間；女友人仍坐旁。",
+          "assessment": "confirmed"
         },
         {
           "page": 4,
@@ -98,8 +100,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "先走朋友起身帶外套越過玻璃門、在街角轉彎才消失，本頁仍需他的離去動作；留下朋友仍在桌邊，後頁接續未另進場。",
-          "assessment": "confirmed",
           "present": [
             "departing",
             "staying"
@@ -112,7 +112,9 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "男友人出玻璃門再轉入街角，女友人留在原桌。",
+          "assessment": "confirmed"
         },
         {
           "page": 5,
@@ -120,8 +122,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "「等門外已經看不到他」確認先走朋友退場但仍被代詞指到；留下朋友移坐靠牆並挪杯，始終在場。",
-          "assessment": "confirmed",
           "present": [
             "staying"
           ],
@@ -133,10 +133,10 @@
             "staying"
           ],
           "remote": [],
-          "mentioned": [
-            "他"
-          ],
-          "crowds": []
+          "mentioned": [],
+          "crowds": [],
+          "reason": "男友人已看不見；只有女友人推回椅、換到牆邊。",
+          "assessment": "confirmed"
         },
         {
           "page": 6,
@@ -144,8 +144,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "留下朋友當面接完箭頭朝下的話題；講的是原先那塊牌，沒有把先走朋友再帶回。",
-          "assessment": "confirmed",
           "present": [
             "staying"
           ],
@@ -154,7 +152,9 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "留下的女友人接上箭頭朝下的話題。",
+          "assessment": "confirmed"
         },
         {
           "page": 7,
@@ -162,8 +162,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "主角低頭看留下朋友剛推回的椅腳；她在同一次聚會繼續坐著，未再說話或離開。",
-          "assessment": "confirmed",
           "present": [
             "staying"
           ],
@@ -174,13 +172,15 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "看到剛才被女友人移回去的椅腳，並無她已離座的文字。",
+          "assessment": "confirmed"
         }
       ]
     },
     {
-      "reviewerId": "dot:pfull4-independent-person-2:p1-11",
       "method": "independent-prose-read",
+      "reviewerId": "dot:scoped-player-prose-a2-20261207",
       "identities": {
         "departing": {
           "ref": "temporary:p1-133-departing",
@@ -188,7 +188,7 @@
             "kind": "silhouette",
             "id": "adult-male-02"
           },
-          "reason": "先到選靠牆椅、提到指示牌後中途離開咖啡店的朋友。"
+          "reason": "最早到咖啡桌且看時間後到街角轉出的男性"
         },
         "staying": {
           "ref": "temporary:p1-133-staying",
@@ -196,7 +196,7 @@
             "kind": "silhouette",
             "id": "adult-female-01"
           },
-          "reason": "稍後到坐外側，另一友人出畫後換到靠牆座位繼續說箭頭笑點的朋友。"
+          "reason": "第二位到桌邊，等前者離開才換坐並接完箭頭故事的女性"
         }
       },
       "pages": [
@@ -206,8 +206,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "靠牆朋友早到與主角同桌，已「提起」路上牌子的事；拉開外側空椅不代表另一位已到場。",
-          "assessment": "confirmed",
           "present": [
             "departing"
           ],
@@ -215,10 +213,14 @@
             "departing"
           ],
           "exit": [],
-          "silent": [],
+          "silent": [
+            "departing"
+          ],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "先走的男朋友實際坐靠牆，另位不在且外椅仍空",
+          "assessment": "confirmed"
         },
         {
           "page": 2,
@@ -226,8 +228,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "另一位女朋友實際走到桌邊、坐主角旁，靠牆朋友把第三杯交她；這頁沒有台詞。",
-          "assessment": "confirmed",
           "present": [
             "departing",
             "staying"
@@ -242,7 +242,9 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "女朋友到桌邊自己轉椅、坐下，男朋友仍在遞水",
+          "assessment": "confirmed"
         },
         {
           "page": 3,
@@ -250,8 +252,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "靠牆朋友當面繼續說牌子並告知要走；外側朋友仍坐著聽，沒說話。",
-          "assessment": "confirmed",
           "present": [
             "departing",
             "staying"
@@ -263,7 +263,9 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "男朋友續談箭頭又想到要走，女朋友原位無台詞",
+          "assessment": "confirmed"
         },
         {
           "page": 4,
@@ -271,8 +273,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "靠牆朋友拿外套並在門外走到街角才消失，這頁仍演出最後動作；觀察位置仍在咖啡店，留下的朋友沒有離席或發話。",
-          "assessment": "confirmed",
           "present": [
             "departing",
             "staying"
@@ -285,7 +285,9 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "男朋友從杯邊拿外套起身，過門走到街角才消失，女朋友沒有跟走",
+          "assessment": "confirmed"
         },
         {
           "page": 5,
@@ -293,8 +295,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "開頁確定再也看不到離去者，以「他」回指；留下的朋友換到靠牆椅、挪杯，未說話。",
-          "assessment": "confirmed",
           "present": [
             "staying"
           ],
@@ -306,10 +306,10 @@
             "staying"
           ],
           "remote": [],
-          "mentioned": [
-            "他"
-          ],
-          "crowds": []
+          "mentioned": [],
+          "crowds": [],
+          "reason": "門外已看不到他，女朋友才挪椅與杯到面前",
+          "assessment": "confirmed"
         },
         {
           "page": 6,
@@ -317,8 +317,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "留下的朋友當面說出箭頭朝下，並提她也走過那裡；路牌只是話題，沒閃回重演，先走者不在。",
-          "assessment": "confirmed",
           "present": [
             "staying"
           ],
@@ -327,7 +325,9 @@
           "silent": [],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "女朋友獨自接完箭頭句，男朋友不會因故事被接完而回到桌邊",
+          "assessment": "confirmed"
         },
         {
           "page": 7,
@@ -335,8 +335,6 @@
           "background": "outside-cafe",
           "light": "day",
           "dayOffset": 0,
-          "reason": "主角低頭認出剛被她推回的椅腳，喝水前先笑；留下的朋友仍坐靠牆，沒說話或退出。",
-          "assessment": "confirmed",
           "present": [
             "staying"
           ],
@@ -347,7 +345,9 @@
           ],
           "remote": [],
           "mentioned": [],
-          "crowds": []
+          "crowds": [],
+          "reason": "女朋友方才挪過椅腳還在眼前，她未離開",
+          "assessment": "confirmed"
         }
       ]
     }
@@ -407,7 +407,7 @@
           },
           "position": "left",
           "expression": "calm",
-          "pose": "neutral",
+          "pose": "gesture",
           "wear": null,
           "cell": null
         },
@@ -489,7 +489,7 @@
           },
           "position": "left",
           "expression": "calm",
-          "pose": "neutral",
+          "pose": "side",
           "wear": null,
           "cell": null
         },

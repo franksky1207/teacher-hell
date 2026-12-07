@@ -1,0 +1,80 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-062",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "parents"
+  },
+  "title": "會談空檔的同事",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      2
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "peer": {
+      "label": "同事",
+      "ref": "person:p4-h2-parent-62-peer",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "家長日上午，兩場會談之間有一點空檔。你在走廊上遇到隔壁教室的導師。他靠著自己教室的門邊，手上還拿著剛才翻開的那份資料。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "peer"
+      ],
+      "pose": {
+        "peer": "side"
+      }
+    },
+    {
+      "text": "我這邊今天好幾個在問，小組作業都是怎麼分的。我剛想把資料闔起來，才想說等一下搞不好又用得到。",
+      "background": "school-corridor",
+      "light": "day",
+      "pose": {
+        "peer": "gesture"
+      },
+      "speaker": "peer"
+    },
+    {
+      "text": "我這邊倒是一直被問放學後的作息。沒想到我們兩邊的家長，先想到的問題還真不一樣。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "同事把資料留在手上，跟你點個頭，轉身往自己的教室走。",
+      "background": "school-corridor",
+      "light": "day",
+      "pose": {
+        "peer": "side"
+      }
+    },
+    {
+      "text": "同事已經走進隔壁教室，門邊空了。你走到自己班的門口，先翻開常被問到的那幾頁，準備接著談。",
+      "background": "school-corridor",
+      "light": "day",
+      "exit": [
+        "peer"
+      ]
+    }
+  ]
+}

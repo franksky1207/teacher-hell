@@ -1,0 +1,72 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-060",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "parents"
+  },
+  "title": "在家不說話，在學校不一樣",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      2
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "parent": {
+      "label": "家長",
+      "ref": "person:p4-h2-parent-60",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 2,
+    "情緒": 0,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "家長日上午，一位家長在教室問你，孩子在學校也很少開口嗎？家長說，回家問一句，有時候只回兩三個字，想多聽一點也不知道怎麼接。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "parent"
+      ],
+      "pose": {
+        "parent": "neutral"
+      }
+    },
+    {
+      "text": "我看過他跟小組同學分事情。他先聽，等到有一項沒人接，才開口問那項要怎麼分。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "原來他不是完全不講喔。我回家老是先問「今天怎麼樣」，那一句好像也很難答。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "gesture"
+      },
+      "speaker": "parent"
+    },
+    {
+      "text": "家長又小聲念了一次「今天怎麼樣」，念完停了一下。你也沒接著替孩子找原因。剛才說的，是你在小組分工時確實看過的樣子。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "side"
+      }
+    }
+  ]
+}

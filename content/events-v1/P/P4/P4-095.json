@@ -1,0 +1,75 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-095",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "mock-gsat"
+  },
+  "title": "看起來很難的那一頁",
+  "trigger": {
+    "poolRef": "mock-gsat",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "shocked": {
+      "ref": "student-009",
+      "label": "被版面嚇到的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-009",
+        "wear": "uniform-summer"
+      }
+    },
+    "listener": {
+      "ref": "student-014",
+      "label": "在旁聽的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-014",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "模考兩科中間，兩個學生還在教室裡。你聽見其中一個說，他剛才翻到某一頁，看到字一路排到底，還沒開始看，就覺得這一頁應該很難。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "shocked",
+        "listener"
+      ],
+      "expression": {
+        "shocked": "calm",
+        "listener": "calm"
+      }
+    },
+    {
+      "text": "我第一眼只想說，怎麼那麼滿。真的讀下去才知道，不是每一段都要拿來答。做完再看，跟剛翻過去的感覺差好多。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "shocked"
+    },
+    {
+      "text": "我比較怕那種空空的。看起來沒幾個字，反而不知道自己漏了什麼。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "listener"
+    },
+    {
+      "text": "兩個人說的都不是題目內容。你聽了才發現，同樣是還沒讀懂就先被嚇到，一個怕字太多，另一個卻怕給得太少。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-096",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "mock-gsat"
+  },
+  "title": "交接時再數一次",
+  "trigger": {
+    "poolRef": "mock-gsat",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "admin": {
+      "label": "行政同事",
+      "ref": "person:p4-gsat-mock-docs-admin",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-03"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 0,
+    "情緒": -1,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "今天的模考分工排你送考務資料。到行政辦公室，你把資料放到收件的同事面前，依原來的程序跟他對份數。你照交接單先點了一遍，再把那疊資料轉給同事，由他也點一次。",
+      "background": "school-administration",
+      "light": "day",
+      "enter": [
+        "admin"
+      ],
+      "pose": {
+        "admin": "side"
+      }
+    },
+    {
+      "text": "好，我這邊點完了，跟交接單上的份數一樣。你那邊也是這個數字嗎？",
+      "background": "school-administration",
+      "light": "day",
+      "pose": {
+        "admin": "gesture"
+      },
+      "speaker": "admin"
+    },
+    {
+      "text": "一樣。我剛才點到的也是這個數。",
+      "background": "school-administration",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "你才把交接單往同事那邊推。兩邊都核過，同事把資料收下，你手上空了，這一段考務也就交完了。",
+      "background": "school-administration",
+      "light": "day",
+      "pose": {
+        "admin": "side"
+      }
+    }
+  ]
+}

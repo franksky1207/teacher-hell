@@ -1,0 +1,58 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-097",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "mock-gsat"
+  },
+  "title": "兩天模考之間的疲勞",
+  "trigger": {
+    "poolRef": "mock-gsat",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-010",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-010",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": -1,
+    "情緒": -1,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "同一場學測模考進到第二天，早上還沒開考，你在教室遇到一個學生。他把複習資料放在桌上，翻開第一頁，又先去拿水壺。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "昨天考完回去，本來想再做一點題目。吃完飯坐到桌前，連拿筆的力氣都沒有，我乾脆先洗澡睡覺。今天起來比較有精神，只是還沒進到考試的感覺。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "他喝了幾口水，把水壺放回桌邊。資料還在剛才翻開的那一頁，他從最熟的那幾行開始，手指沿著字慢慢往下移。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

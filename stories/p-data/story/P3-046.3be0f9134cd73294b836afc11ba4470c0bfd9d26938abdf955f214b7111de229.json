@@ -1,0 +1,89 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P3-046",
+  "category": "P3",
+  "classification": {
+    "groupId": "spring-festival",
+    "topicId": "spring-festival"
+  },
+  "title": "到親友家拜個年",
+  "trigger": {
+    "poolRef": "spring-festival",
+    "slots": [
+      "festival-day"
+    ],
+    "festivalDays": [
+      2
+    ]
+  },
+  "participants": {
+    "friend": {
+      "ref": "temporary:p3-046-friend",
+      "label": "朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-02"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 3,
+    "熱忱": 1,
+    "情緒": 3,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "初二下午你提著一盒蛋捲到朋友家。進了客廳，茶已經泡好，桌上還有一碟瓜子。朋友接過盒子，本來想放到櫃上等晚點拆，才聽到你說有一根可能在路上折了，又把盒子拿回桌上。",
+      "background": "home-guest-living-room",
+      "light": "day",
+      "enter": [
+        "friend"
+      ],
+      "pose": {
+        "friend": "gesture"
+      }
+    },
+    {
+      "text": "那先吃那根。要不然打開來才看見餅乾屑，還以為是我沒拿穩。",
+      "background": "home-guest-living-room",
+      "light": "day",
+      "speaker": "friend",
+      "pose": {
+        "friend": "neutral"
+      }
+    },
+    {
+      "text": "你們拆開一看，真的有一根斷成兩截，剛好一人拿半根。朋友邊倒茶邊說，最近不必那麼早出門了，反而還是每天照原來的時間醒。以前早餐吃到一半就要出門，現在有時間把吐司烤酥，第一個星期卻每天都烤焦。",
+      "background": "home-guest-living-room",
+      "light": "day",
+      "pose": {
+        "friend": "gesture"
+      }
+    },
+    {
+      "text": "你以前不是都烤到聽見跳起來，就直接拿走？",
+      "background": "home-guest-living-room",
+      "light": "day",
+      "speaker": "teacher",
+      "pose": {
+        "friend": "neutral"
+      }
+    },
+    {
+      "text": "對啊，現在有時間等，就想試著把旋鈕轉高一格。我以為只是比較酥，沒想到邊邊先黑了。",
+      "background": "home-guest-living-room",
+      "light": "day",
+      "speaker": "friend"
+    },
+    {
+      "text": "聊到天黑，朋友把晚餐端上客廳的桌子，你才知道下午那盤瓜子根本沒吃多少。飯後看見盒裡還剩幾根完整的蛋捲，本來要把盒蓋蓋回去，朋友倒了一點茶，問要不要等把這杯喝完再走。你坐回去，順手又把盒子推到兩人中間。",
+      "background": "home-guest-living-room",
+      "light": "night",
+      "pose": {
+        "friend": "gesture"
+      }
+    }
+  ]
+}

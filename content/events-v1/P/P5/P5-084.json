@@ -1,0 +1,101 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-084",
+  "classification": {
+    "groupId": "teachers-day",
+    "topicId": "2028:autumn:teachers-day:123"
+  },
+  "title": "老師，你還記得這句話嗎？",
+  "trigger": {
+    "poolRef": "2028:autumn:teachers-day:123",
+    "grades": [
+      3
+    ],
+    "slots": [
+      "p6",
+      "p7"
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-017",
+      "label": "靠走道、記得椅子提醒大意的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-017",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-028",
+      "label": "坐隔壁、說自己記得完整版本的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-028",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 3,
+    "情緒": 3,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "教師節活動時，教室裡兩個同學聊到高一剛進班那幾天。靠走道的那位忽然問我：",
+      "light": "day",
+      "background": "school-classroom",
+      "enter": [
+        "a",
+        "b"
+      ],
+      "expression": {
+        "a": "calm",
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「老師，你那時是不是有說，離開教室前記得把椅子推好？」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "隔壁那位馬上搖頭："
+    },
+    {
+      "text": "「前面還有一句。我記得是，走之前回頭看一下，不要人都到門口了，椅子還站在走道上。」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "「你這個太長了。我記得老師講完就走了。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "「就是走到門口才回頭補的啊。」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "兩個人說完一起看我。我笑著說："
+    },
+    {
+      "text": "「我只知道後來大概又提醒過好幾次。頭一次到底怎麼講，我真的不記得了。」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "隔壁那位笑了：",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "「老師一天講那麼多話，哪句都記住才奇怪。可是我們有時偏偏就記得這種。」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "靠走道的同學也沒再堅持，反而問旁邊那位還記不記得，以前開窗時，是不是老得先把夾在窗縫裡的窗簾拉出來。"
+    }
+  ]
+}

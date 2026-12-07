@@ -1,0 +1,57 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-187",
+  "category": "P1",
+  "classification": {
+    "groupId": "g6",
+    "topicId": "17"
+  },
+  "title": "後面兩個字沒在價牌上",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "你走回咖啡店，想問剛才留在桌上的袋子能不能拿。櫃檯後的女子剛抬起頭，你就瞄到餐牌下夾著一張紙，只露出「暫停」兩字。話都到嘴邊了，又先收回來。",
+      "background": "outside-cafe",
+      "enter": [
+        "clerk"
+      ]
+    },
+    {
+      "text": "不好意思，你們今天先不接單了嗎？",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "沒有啦，是暫停外送，店裡照常。那兩個字折到後面了，廚房外那張有寫完整。",
+      "speaker": "clerk",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "她伸手把牌子轉正，再把窄紙拉出來一點。你往廚房外看一眼，另一張果然把四個字排在同一行，不像這裡寫到一半就沒了。",
+      "pose": {
+        "clerk": "gesture"
+      }
+    },
+    {
+      "text": "你指了指桌上的袋子，說剛才忘了拿，不用點單。她還在櫃檯邊把那張紙壓平。這一回，「外送」兩字總算露在外面。",
+      "pose": {
+        "clerk": "neutral"
+      }
+    }
+  ],
+  "participants": {
+    "clerk": {
+      "ref": "temporary:p1-187-clerk",
+      "label": "櫃檯女子",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-03"
+      }
+    }
+  }
+}

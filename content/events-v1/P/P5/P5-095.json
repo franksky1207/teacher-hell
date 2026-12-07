@@ -1,0 +1,104 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-095",
+  "classification": {
+    "groupId": "christmas",
+    "topicId": "2028:autumn:christmas:123"
+  },
+  "title": "最後一次聖誕晚會的座位爭奪戰",
+  "trigger": {
+    "poolRef": "2028:autumn:christmas:123",
+    "slots": [
+      "private"
+    ],
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-016",
+      "label": "坐在走道邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-016",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-033",
+      "label": "坐在裡側的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-033",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 4,
+    "情緒": 2,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "最後一次聖誕晚會還沒開演，坐走道邊的同學就回頭叫我看：",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      },
+      "light": "night",
+      "background": "school-auditorium",
+      "variant": "christmas"
+    },
+    {
+      "text": "「老師，從我這裡往台上看，剛好不會被前排擋到。這邊比較好吧？」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "坐裡側那位沒打算動。",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「你那邊離音響比較近。剛才試音我在這裡聽就剛好。」",
+      "speaker": "b"
+    },
+    {
+      "text": "兩個人都想叫我判，我還來不及看清楚差在哪，台上就亮了。\n\n"
+    },
+    {
+      "text": "表演到一半，我一抬眼，走道邊那位正把手放在膝上，悄悄跟著打拍子。坐裡側的那位身子往前靠，台上忽然停了一拍，他也跟著沒動。\n\n",
+      "expression": {
+        "b": "surprised"
+      }
+    },
+    {
+      "text": "鼓掌完，走道邊的回頭說：",
+      "expression": {
+        "a": "happy",
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「喔，剛才忘了問你有沒有被擋到。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "「我哪有空想那個？」裡側那位揉揉手掌，「我只記得他們停那一下，我還想說怎麼不繼續。」",
+      "speaker": "b",
+      "expression": {
+        "b": "happy"
+      }
+    }
+  ]
+}

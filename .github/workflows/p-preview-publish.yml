@@ -1,0 +1,28 @@
+name: Publish isolated P preview (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: teacher-hell-preview-publication
+  cancel-in-progress: false
+jobs:
+  publish-p:
+    if: github.ref == 'refs/heads/work/p-events-pilot-20261205'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Publish P preview (main official art + optional art branch candidates)
+        run: bash scripts/deploy-p-preview.sh
+      - name: Confirm both previews remain available in Pages tree
+        run: |
+          git fetch origin gh-pages
+          git cat-file -e 'origin/gh-pages:preview/index.html'
+          git cat-file -e 'origin/gh-pages:preview-p/index.html'
+          git cat-file -e 'origin/gh-pages:preview-p/p-preview-background-source.json'

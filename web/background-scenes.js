@@ -3,3 +3,7 @@ export const BACKGROUND_GROUPS=Object.freeze([{"id":"school","label":"校內","s
 export const BACKGROUND_VARIANT_LABELS=Object.freeze({"day":"白天","dusk":"傍晚","night":"夜晚","shared":"共用","christmas":"聖誕晚會"});
 export const BACKGROUND_ENTRIES=Object.freeze(BACKGROUND_GROUPS.flatMap(g=>g.scenes.flatMap(s=>s.variants.map(variant=>Object.freeze({group:g.id,groupLabel:g.label,scene:s.id,sceneLabel:s.label,variant,filename:s.id+'-'+variant+'.webp'})))));
 export function backgroundUrl(entry,orientation,baseUrl){return new URL('./web/assets/backgrounds/'+(orientation==='mobile'?'mobile':'desktop')+'/'+entry.filename,baseUrl).href;}
+
+// P development preview only; the published /preview-p/ replaces this with a
+// generated map marking complete art-branch pairs as unapproved candidates.
+export const BACKGROUND_PREVIEW_STATES=Object.freeze({});

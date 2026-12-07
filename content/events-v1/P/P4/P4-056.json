@@ -1,0 +1,88 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-056",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "parents"
+  },
+  "title": "看不清楚的小字",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      1
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "reader": {
+      "label": "看不清小字的家長",
+      "ref": "person:p4-h1-parent-56-reader",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-03"
+      }
+    },
+    "neighbor": {
+      "label": "鄰座家長",
+      "ref": "person:p4-h1-parent-56-neighbor",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": -1,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "上午在教室做班級說明，座位上坐著好幾位家長。你看見其中一位把資料拿遠了一點，又往前湊回來。那行字印在段落最下面，用手指跟著找還比較看得見。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "reader"
+      ],
+      "pose": {
+        "reader": "side"
+      }
+    },
+    {
+      "text": "這邊寫的是去哪裡看班上的公告嗎？我看得出前面幾個字，後面太小了。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "reader"
+    },
+    {
+      "text": "對，在這裡。下面這一行才是提醒要看公告日期，你看我指這邊。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "neighbor"
+      ],
+      "pose": {
+        "neighbor": "gesture"
+      },
+      "speaker": "neighbor"
+    },
+    {
+      "text": "你聽見了，就在說明進行到這一項時，把查詢位置和怎麼看日期再慢一點說清楚，不用請人全程盯著那行小字。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "neighbor": "neutral"
+      }
+    },
+    {
+      "text": "剛才拿遠又拿近的那張紙放回桌面。家長在那行旁邊畫了個記號，沒再費力湊過去看。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

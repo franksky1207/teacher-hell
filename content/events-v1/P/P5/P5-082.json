@@ -1,0 +1,118 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-082",
+  "classification": {
+    "groupId": "teachers-day",
+    "topicId": "2028:autumn:teachers-day:123"
+  },
+  "title": "老師，我們已經摸透你了！",
+  "trigger": {
+    "poolRef": "2028:autumn:teachers-day:123",
+    "grades": [
+      3
+    ],
+    "slots": [
+      "p6",
+      "p7"
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-006",
+      "label": "前排先開口、猜老師下一句的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-031",
+      "label": "敲桌模仿導師提醒作業的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-031",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "教師節活動時，教室前排的同學忽然轉過來：",
+      "light": "day",
+      "background": "school-classroom",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "「老師，相處兩年多，我們已經知道你下一句要講什麼了。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "旁邊那位把聲音放平，指節在桌上敲了兩下：",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「作業哪天交我都還沒說，你們不要先幫我改日期。」",
+      "speaker": "b"
+    },
+    {
+      "text": "連最後幾個字的停頓都學得有點像。\n\n"
+    },
+    {
+      "text": "先開口的那位笑完，信心滿滿地說："
+    },
+    {
+      "text": "「現在你一定要叫我們安靜。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "我等兩個人都看過來，才說："
+    },
+    {
+      "text": "「先不要安靜。我還沒學會你們模仿我的樣子。」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "他們愣了一下。",
+      "expression": {
+        "a": "surprised",
+        "b": "surprised"
+      }
+    },
+    {
+      "text": "剛才在敲桌子的那位手都舉到一半，又忍不住笑：",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "「不行啦，老師。你是聽完才故意不照平常那樣講的。」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "我說："
+    },
+    {
+      "text": "「對啊。你們把我原本那句搶走了，我總得換一句吧。」",
+      "speaker": "teacher"
+    }
+  ]
+}

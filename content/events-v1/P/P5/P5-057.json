@@ -1,0 +1,198 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-057",
+  "classification": {
+    "groupId": "anniversary",
+    "topicId": "2027:autumn:anniversary:12"
+  },
+  "title": "校慶攤位的防風大作戰",
+  "trigger": {
+    "poolRef": "2027:autumn:anniversary:12",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-012",
+      "label": "最初按住告示的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-012",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-035",
+      "label": "上午研究固定、貼膠帶的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-035",
+        "wear": "uniform-winter"
+      }
+    },
+    "c": {
+      "ref": "student-040",
+      "label": "下午換班檢查告示的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-040",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 2,
+    "掌控": 3
+  },
+  "pages": [
+    {
+      "text": "上午風從操場走道吹過來，本班攤位前那張手寫告示跟著斜了一角。最先發現的同學按住左下角，才發現按住這邊，右邊還是掀得起來，從走道上看只剩半行字。\n\n",
+      "light": "day",
+      "background": "school-anniversary-stalls",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "旁邊那位原本在桌邊忙，聽見招呼才走過來。他沒急著在原來的位置再黏一條膠帶，先把紙翻回來看。",
+      "light": "day",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「上面其實還黏著。風從下面灌進來，你按這裡，另一邊當然會翹。」\n\n",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "按紙的同學一聽，立刻換成兩手按，還低聲宣布這是本班今天的重大工程。",
+      "light": "day"
+    },
+    {
+      "text": "「老師，你等一下經過，麻煩看我們有沒有把字貼斜。這個一貼下去就不能重來了。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "我說膠帶又不是水泥，真歪了可以撕。",
+      "light": "day"
+    },
+    {
+      "text": "研究怎麼固定的那位笑著抽了兩小條膠帶，在底下兩角各補了一條。",
+      "light": "day",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "等按紙的人慢慢鬆手，紙只鼓了一下，就貼回原處。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "中午我再經過本班攤位，上午那兩位剛好都在。最先叫住我的同學要我看看告示。",
+      "light": "day"
+    },
+    {
+      "text": "我從走道望過去，字完全看得到，還真沒有歪。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "「上午差點要請老師監工，」",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "負責貼膠帶的那位說，",
+      "light": "day"
+    },
+    {
+      "text": "「現在想想，我們用的材料也就多兩小條而已。」\n\n",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "「你不要小看兩小條。」",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "原先按紙的同學用手比了一下長短，",
+      "light": "day"
+    },
+    {
+      "text": "「左邊貼短一點，右邊長一點。我可是連兩邊不一樣都知道。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "我問那要不要替工程立個牌。",
+      "light": "day"
+    },
+    {
+      "text": "兩個人笑出聲。負責固定的那位看看眼前那張紙，說已經有一塊了，千萬不要再做一張讓他貼。\n\n",
+      "light": "day",
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "下午風又起來時，我正好走回桌邊。上午負責貼膠帶的那位已到後面去歇腳，換班的同學一來就沿著告示底下看了看，確認兩個角都服服貼貼。",
+      "light": "day",
+      "enter": [
+        "c"
+      ],
+      "exit": [
+        "a",
+        "b"
+      ],
+      "expression": {
+        "c": "calm"
+      }
+    },
+    {
+      "text": "原先按紙的同學看得很得意：",
+      "light": "day",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "「怎麼樣，工程成功！下午這陣風比早上還大。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "換班的同學抬頭看他：",
+      "light": "day"
+    },
+    {
+      "text": "「很好。那工程結束後，可不可以先把桌邊那張空椅子挪進來？今天要顧的又不只有那張紙。」\n\n",
+      "light": "day",
+      "speaker": "c"
+    },
+    {
+      "text": "我還沒笑出聲，上午那位已經伸手去搬椅子，嘴上卻說得很慎重：",
+      "light": "day"
+    },
+    {
+      "text": "「好。下一個工程，先不用膠帶。」",
+      "light": "day",
+      "speaker": "a"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P3-007",
+  "category": "P3",
+  "classification": {
+    "groupId": "festival",
+    "topicId": "mid-autumn"
+  },
+  "title": "下雨也要吃烤肉",
+  "trigger": {
+    "poolRef": "mid-autumn",
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "participants": {
+    "friend": {
+      "ref": "temporary:p3-007-friend",
+      "label": "朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 2,
+    "熱忱": 1,
+    "情緒": 2,
+    "掌控": 3
+  },
+  "pages": [
+    {
+      "text": "下午那場雨一開始很客氣，落幾滴就停。等你把原本要帶去烤肉的夾子、剪刀都找出來，窗外已經在下那種走到樓下就會濕半身的雨了。你還撐著想，也許有遮雨棚就行，直到看到風把雨往騎樓裡送，才傳訊息說戶外那攤取消。",
+      "background": "home-living-room",
+      "light": "day"
+    },
+    {
+      "text": "那改吃燒肉？我附近有一家剛好有位子。",
+      "background": "home-living-room",
+      "light": "day",
+      "speaker": "friend",
+      "presentation": "chat"
+    },
+    {
+      "text": "可以。幫我看一下時間，我先把烤肉夾放回去。",
+      "background": "home-living-room",
+      "light": "day",
+      "speaker": "teacher",
+      "presentation": "chat"
+    },
+    {
+      "text": "這次要帶的東西剩一把傘。剪刀連洗都還沒洗，就跟夾子一起回到抽屜。",
+      "background": "home-living-room",
+      "light": "day"
+    },
+    {
+      "text": "傘靠在椅邊，你們翻開菜單，才發現還能各點各的，不必硬猜一整盒肉兩個人吃不吃得完。第一盤上桌時，你下意識想找人顧一下火，看到桌上的烤爐已經熱了，往後坐回椅子。",
+      "background": "outside-restaurant",
+      "light": "night",
+      "enter": [
+        "friend"
+      ],
+      "pose": {
+        "friend": "side"
+      }
+    },
+    {
+      "text": "你剛是想站起來找炭嗎？",
+      "background": "outside-restaurant",
+      "light": "night",
+      "speaker": "friend",
+      "pose": {
+        "friend": "neutral"
+      }
+    },
+    {
+      "text": "也可能是準備叫你去買冰塊。",
+      "background": "outside-restaurant",
+      "light": "night",
+      "speaker": "teacher"
+    },
+    {
+      "text": "吃完，窗戶上的雨水還一道一道往下流。你們本來都在椅子上坐著等，不知道等什麼，後來才反應過來：沒有烤網要刷，也不用守到炭火熄掉。穿上外套就能走。",
+      "background": "outside-restaurant",
+      "light": "night",
+      "pose": {
+        "friend": "neutral"
+      }
+    }
+  ]
+}

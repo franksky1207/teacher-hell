@@ -1,18 +1,6 @@
 name: Publish AVG story workbench preview
 on:
-  push:
-    branches: [content/events-production-v1]
-    paths:
-      - '.github/workflows/story-avg-preview-publish.yml'
-      - 'src/runtime/story-preview-content.js'
-      - 'src/runtime/story-performance.js'
-      - 'scripts/deploy-preview.sh'
-      - 'web/game.js'
-      - 'web/story-performance-preview.js'
-      - 'web/story-preview-picker.js'
-      - 'web/story-preview-cast.js'
-      - 'web/story-view.css'
-      - 'test/story-preview-picker.test.js'
+  # Integrating into V1 is not authorization to publish Pages.
   workflow_dispatch:
 
 permissions:

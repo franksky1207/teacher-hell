@@ -1,0 +1,54 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-096",
+  "category": "P1",
+  "classification": {
+    "groupId": "g3",
+    "topicId": "08"
+  },
+  "title": "先別把那張牌翻開",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "你在咖啡店把自帶的小牌盒打開。跟你約好試一局的女玩家拉開椅子，在你對面坐下。第一輪兩疊牌剛放好，你順手就掀了公牌一角。",
+      "background": "outside-cafe",
+      "enter": [
+        "opponent"
+      ]
+    },
+    {
+      "text": "等一下，先別翻。我這張還沒放好。等兩張都蓋在桌上，再翻中間那張。",
+      "speaker": "opponent",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "好，我不碰了。妳放好，我們數到三一起看。",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "等兩張都扣好了，你們一起數到三。她翻開公牌，你剛好抬頭。後來幾輪都這樣翻，沒人先看到。最後一輪打完，她把自己的牌推回桌中央，拿起杯子，起身朝你點個頭。"
+    },
+    {
+      "text": "你把公牌疊好再抬頭，對面的位子已經空了。最上面那張還背朝上。你照剛才的方向把牌一推，整疊剛好滑進盒口。",
+      "exit": [
+        "opponent"
+      ]
+    }
+  ],
+  "participants": {
+    "opponent": {
+      "ref": "temporary:p1-096-opponent",
+      "label": "對桌玩家",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-03"
+      }
+    }
+  }
+}

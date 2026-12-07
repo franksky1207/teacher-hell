@@ -62,9 +62,10 @@ export function sanitizeReaderPreferences(value={}){
   size:Number.isFinite(Number(value.size))?Math.max(15,Math.min(25,Math.round(Number(value.size)))):18
  };
 }
+// This is strictly the legacy T/G index; P uses its versioned shared release.
 const officialGId=/^G(?:000[1-9]|00[1-9]\d|0[1-9]\d{2}|1[0-6]\d{2}|17[0-4]\d|175[0-2])$/;
 export function safeDetailPath(path){
- if(typeof path!=='string'||!/^stories\/(?:T[1-6]-\d+|G(?:000[1-9]|00[1-9]\d|0[1-9]\d{2}|1[0-6]\d{2}|17[0-4]\d|175[0-2])|P[1-6]-\d+)\.json$/.test(path))
+ if(typeof path!=='string'||!/^stories\/(?:T[1-6]-\d+|G(?:000[1-9]|00[1-9]\d|0[1-9]\d{2}|1[0-6]\d{2}|17[0-4]\d|175[0-2]))\.json$/.test(path))
   throw Error('非法故事資料路徑');
  return path;
 }
@@ -73,7 +74,7 @@ export function validateReaderIndex(index){
   throw Error('故事索引格式不符');
  const ids=new Set();
  for(const story of index.stories){
-  if((!officialGId.test(story.storyId??'')&&!/^(?:T[1-6]-\d+|P[1-6]-\d+)$/.test(story.storyId??''))||ids.has(story.storyId))
+  if((!officialGId.test(story.storyId??'')&&!/^(?:T[1-6]-\d+)$/.test(story.storyId??''))||ids.has(story.storyId))
    throw Error('故事索引ID重複或錯誤');
   ids.add(story.storyId);
   if(story.detail!=='stories/'+story.storyId+'.json')throw Error('故事資料路徑與ID不符');

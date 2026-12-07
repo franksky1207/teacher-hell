@@ -1,0 +1,332 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-101",
+  "classification": {
+    "groupId": "graduation",
+    "topicId": "2029:spring:graduation:3"
+  },
+  "title": "老師，畢業紀念冊借我們一下！",
+  "trigger": {
+    "poolRef": "2029:spring:graduation:3",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-024",
+      "label": "先看整齊班級照的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-024",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-032",
+      "label": "翻到後面找留言的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-032",
+        "wear": "uniform-summer"
+      }
+    },
+    "c": {
+      "ref": "student-018",
+      "label": "嫌原留言不夠帥、後來補寫祝福的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-018",
+        "wear": "uniform-summer"
+      }
+    },
+    "d": {
+      "ref": "student-035",
+      "label": "打趣說留言像高中作業的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-035",
+        "wear": "uniform-summer"
+      }
+    },
+    "e": {
+      "ref": "student-016",
+      "label": "原本愛開玩笑、回教室後停筆的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-016",
+        "wear": "uniform-summer"
+      }
+    },
+    "f": {
+      "ref": "student-037",
+      "label": "把紀念冊推給停筆同學的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-037",
+        "wear": "uniform-summer"
+      }
+    },
+    "g": {
+      "ref": "student-040",
+      "label": "單獨請老師留字並道謝的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-040",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": 4,
+    "情緒": 3,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "上午進教室時，前排兩個同學正低頭翻畢業紀念冊。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "a",
+        "b"
+      ],
+      "expression": {
+        "a": "calm",
+        "b": "calm"
+      }
+    },
+    {
+      "text": "一位說班級照還是站得整齊才好看，另一位卻把書翻到後面，說照片可以慢慢看，留言比較急，現在不趕快問清楚，過幾天就想不起來哪句是誰寫的。",
+      "light": "day"
+    },
+    {
+      "text": "兩人一個愛看寫得認真的，一個偏要翻最搞笑的，還問我要不要幫忙猜筆跡。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "我叫他們至少自己要記得寫在哪一頁。",
+      "light": "day"
+    },
+    {
+      "text": "兩人抱著冊子到門邊等集合，",
+      "light": "day"
+    },
+    {
+      "text": "另一對同學這才從走道那頭走到我旁邊。",
+      "light": "day",
+      "exit": [
+        "a",
+        "b"
+      ],
+      "enter": [
+        "c",
+        "d"
+      ],
+      "expression": {
+        "c": "calm",
+        "d": "calm"
+      }
+    },
+    {
+      "text": "拿著筆的那位說，自己留的那句話本來想寫得很帥，昨天再讀一次，卻有點像在交作業。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "同伴笑說：",
+      "light": "day",
+      "expression": {
+        "d": "happy"
+      }
+    },
+    {
+      "text": "「那很好啊。以後一翻就知道這是高中寫的。」\n\n",
+      "light": "day",
+      "speaker": "d"
+    },
+    {
+      "text": "拿筆的人本來又想改，我提醒等一下要進場，筆先收起來，寫不完的回來再寫。",
+      "light": "day"
+    },
+    {
+      "text": "兩個人便把冊子合上，跟到本班集合的位置。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "進了禮堂，學生把紀念冊收好。",
+      "background": "school-auditorium-graduation",
+      "light": "day",
+      "exit": [
+        "c",
+        "d"
+      ]
+    },
+    {
+      "text": "校長致詞時，台下逐漸安靜；輪到代表上台領畢業證書，大家才抬手鼓掌。",
+      "light": "day"
+    },
+    {
+      "text": "那段時間沒有人再來問我哪一句比較帥，原本散在教室各處的那些聲音，好像都先讓給了台上。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "典禮結束後，大家分批回教室。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "有兩位先前沒和我聊過紀念冊的同學一回來，就借了窗邊的桌子互相寫。",
+      "light": "day",
+      "enter": [
+        "e",
+        "f"
+      ],
+      "expression": {
+        "e": "calm",
+        "f": "calm"
+      }
+    },
+    {
+      "text": "平常最會拿留言開玩笑的那位，這次拿著筆停了好久。",
+      "light": "day"
+    },
+    {
+      "text": "同行的同學以為他又在想什麼梗，低頭一看，紙上還空著。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "「我在想，以後可能沒辦法隨時找大家講兩句了。」",
+      "light": "day",
+      "speaker": "e",
+      "expression": {
+        "e": "sad"
+      }
+    },
+    {
+      "text": "他說得很小聲，",
+      "light": "day"
+    },
+    {
+      "text": "「以前桌子拖一下，隔壁就在旁邊。」\n\n",
+      "light": "day",
+      "speaker": "e"
+    },
+    {
+      "text": "另一位握著冊子，也安靜了一下，才把書往他那兒推：",
+      "light": "day"
+    },
+    {
+      "text": "「那就先寫下來啊。以後我要拿這一頁笑你，才有證據。」\n\n",
+      "light": "day",
+      "speaker": "f"
+    },
+    {
+      "text": "拿筆的那位這才笑了一聲，低頭寫完。",
+      "light": "day",
+      "expression": {
+        "e": "happy"
+      }
+    },
+    {
+      "text": "等同伴把冊子闔上，兩個人又先後來到講桌前，請我各留幾句。",
+      "light": "day"
+    },
+    {
+      "text": "我把冊子接過來，想了想，分別留下一點祝福。",
+      "light": "day"
+    },
+    {
+      "text": "兩位收回去後還有別的同學要找，便先往門口去。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "等他們走了，一位到這時才來跟我說話的同學，也拿著自己的冊子走了過來。",
+      "light": "day",
+      "exit": [
+        "e",
+        "f"
+      ],
+      "enter": [
+        "g"
+      ],
+      "expression": {
+        "g": "calm"
+      }
+    },
+    {
+      "text": "對方先問我還有沒有空，才把書翻到留白的地方。",
+      "light": "day"
+    },
+    {
+      "text": "我寫完把冊子推回去，那位同學沒有馬上闔上，低著頭說：",
+      "light": "day"
+    },
+    {
+      "text": "「謝謝老師帶我們三年。這頁我會好好留著啦。」",
+      "light": "day",
+      "speaker": "g"
+    },
+    {
+      "text": "最後那個字帶了點笑，聲音卻比剛來時還輕。",
+      "light": "day",
+      "expression": {
+        "g": "happy"
+      }
+    },
+    {
+      "text": "我等他把冊子收好，才和他道別。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "近中午，早上嫌留言不夠帥的同學和原先打趣的那位又回到桌邊。",
+      "light": "day",
+      "exit": [
+        "g"
+      ],
+      "enter": [
+        "c",
+        "d"
+      ],
+      "expression": {
+        "c": "calm",
+        "d": "calm"
+      }
+    },
+    {
+      "text": "這回他不急著把舊的塗掉，翻到後面補了一段新祝福，推給同伴看。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "同伴讀完，抬頭說：",
+      "light": "day"
+    },
+    {
+      "text": "「好像也沒有比較帥，只是字變多了。」\n\n",
+      "light": "day",
+      "speaker": "d"
+    },
+    {
+      "text": "兩個人笑出了聲。",
+      "light": "day",
+      "expression": {
+        "c": "happy",
+        "d": "happy"
+      }
+    },
+    {
+      "text": "寫字那位這次倒沒有再改，等筆跡乾了便把書闔好，和同伴一前一後走出教室。",
+      "light": "day"
+    },
+    {
+      "text": "還沒走遠，我又聽見兩個人在商量，剛才到底多了幾行。",
+      "light": "day",
+      "exit": [
+        "c",
+        "d"
+      ]
+    }
+  ]
+}

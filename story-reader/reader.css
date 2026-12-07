@@ -129,3 +129,17 @@ body[data-theme="dark"] .delta-negative { color:#ffaaa3; }
 
 #source-preview { white-space: pre-wrap; overflow-wrap: anywhere; }
 #catalog-warnings:empty { display: none; }
+
+/* P library shares the reader shell, without reusing T/G result sections. */
+.reader-mode:not([hidden]),.p-pagination:not([hidden]) { display:flex; align-items:center; gap:6px; }
+.reader-mode button[aria-pressed="true"] { background:var(--accent-lite); border-color:var(--accent); }
+.p-pagination { justify-content:space-between; padding:0 16px 8px; font-size:.8rem; }
+.p-pagination .quiet-button { min-height:32px; padding:5px 8px; }
+body[data-reader-mode="p"] [data-tg-reader], [data-p-reader][hidden] { display:none; }
+#p-story-content { max-width:830px; margin:0 auto; font-size:var(--reading-size,18px); }
+#p-reader-status { color:var(--muted); max-width:830px; margin:35px auto; line-height:1.8; }
+#p-reader-status:empty { display:none; }
+#p-story-prose p { margin:0 0 1.1em; }
+.p-voice { color:var(--accent); }
+.p-delta-list { display:grid; grid-template-columns:max-content 1fr; gap:4px 22px; }
+.p-delta-list dd { margin:0; font-variant-numeric:tabular-nums; }

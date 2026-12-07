@@ -1,0 +1,172 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-006",
+  "category": "P5",
+  "classification": {
+    "groupId": "halloween",
+    "topicId": "2026:autumn:halloween:123"
+  },
+  "title": "萬聖節猜謎王",
+  "trigger": {
+    "poolRef": "2026:autumn:halloween:123",
+    "slots": [
+      "p6",
+      "p7"
+    ],
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-007",
+      "label": "左邊靠窗的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-007",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-028",
+      "label": "左邊的搭檔",
+      "art": {
+        "kind": "student",
+        "id": "student-028",
+        "wear": "uniform-summer"
+      }
+    },
+    "c": {
+      "ref": "student-029",
+      "label": "右邊靠牆的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-029",
+        "wear": "uniform-summer"
+      }
+    },
+    "d": {
+      "ref": "student-011",
+      "label": "右邊的搭檔",
+      "art": {
+        "kind": "student",
+        "id": "student-011",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": 3,
+    "情緒": 2,
+    "掌控": 3
+  },
+  "pages": [
+    {
+      "text": "我在黑板上替左邊那組畫下第三筆。三比零，他們已經開始猜下一題會不會太簡單。\n\n",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "「戴尖帽、騎掃把的是……」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "左邊靠窗的同學手先舉了起來：",
+      "enter": [
+        "a"
+      ]
+    },
+    {
+      "text": "「吸血鬼！」",
+      "speaker": "a"
+    },
+    {
+      "text": "喊完，自己把手降了一半。",
+      "expression": {
+        "a": "embarrassed"
+      }
+    },
+    {
+      "text": "我轉向右邊，靠牆的同學這才舉手：",
+      "exit": [
+        "a"
+      ],
+      "enter": [
+        "c"
+      ]
+    },
+    {
+      "text": "「女巫。」\n\n",
+      "speaker": "c"
+    },
+    {
+      "text": "「那挖空的南瓜裡點蠟燭，叫做……」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "左邊靠窗那位的手還懸在半空，搭檔已經搶著答：",
+      "enter": [
+        "a",
+        "b"
+      ],
+      "expression": {
+        "a": "embarrassed"
+      },
+      "exit": [
+        "c"
+      ]
+    },
+    {
+      "text": "「鬼火！」",
+      "speaker": "b"
+    },
+    {
+      "text": "兩人默默把手收回桌下。\n\n",
+      "expression": {
+        "b": "embarrassed"
+      }
+    },
+    {
+      "text": "我轉向右邊，靠牆那位的搭檔接了句：",
+      "exit": [
+        "a",
+        "b"
+      ],
+      "enter": [
+        "d"
+      ]
+    },
+    {
+      "text": "「南瓜燈。」",
+      "speaker": "d"
+    },
+    {
+      "text": "我在右邊添了一筆。\n\n"
+    },
+    {
+      "text": "「最後一題。什麼東西能貼著牆跑，沒腳，還能突然長出三顆頭？」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "右邊靠牆的同學望了眼窗戶，把兩手握拳舉到耳邊。",
+      "enter": [
+        "c"
+      ]
+    },
+    {
+      "text": "搭檔順著看向牆面："
+    },
+    {
+      "text": "「影子！一顆是真的頭，另外兩顆是手啦！」\n\n",
+      "speaker": "d",
+      "expression": {
+        "d": "happy"
+      }
+    },
+    {
+      "text": "右邊兩人一齊轉頭看黑板。我把右邊也補到三筆。老實說，我出題時想的只是三個人站在一起。"
+    }
+  ]
+}

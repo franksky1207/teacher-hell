@@ -1,0 +1,223 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-010",
+  "category": "P5",
+  "classification": {
+    "groupId": "field-trip",
+    "topicId": "2026:autumn:field-trip:1"
+  },
+  "title": "科學博物館的學習單危機",
+  "trigger": {
+    "poolRef": "2026:autumn:field-trip:1",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-003",
+      "label": "借紫筆的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "sports-winter"
+      }
+    },
+    "b": {
+      "ref": "student-022",
+      "label": "先負責數圈的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-022",
+        "wear": "sports-winter"
+      }
+    },
+    "c": {
+      "ref": "student-027",
+      "label": "拿寫字板的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-027",
+        "wear": "sports-winter"
+      }
+    },
+    "d": {
+      "ref": "student-006",
+      "label": "找到樓層圖的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "sports-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 3,
+    "情緒": 4,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "出發前，我在教室發下學習單。靠窗那組四個人各寫各的名字，其中一個連原子筆都沒帶，跟我借了枝紫筆。他嫌顏色太淡，在名字底下又重重畫了兩條線。\n\n",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "到了科學博物館，四個人擠在齒輪操作臺前。借紫筆的把手上四張學習單交給負責數圈的同學，空出手來轉手把。",
+      "background": "fieldtrip-grade1-fall",
+      "light": "day",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "數圈的盯著末端的小輪，數到一半就喊：",
+      "light": "day"
+    },
+    {
+      "text": "「慢一點啦，我眼睛跟不上！」",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "他們換了位置，這次總算數清楚。",
+      "light": "day"
+    },
+    {
+      "text": "借紫筆的湊到寫字板前，掀開板夾上那張沒打開的樓層圖看了看，才抬頭問我：",
+      "light": "day",
+      "exit": [
+        "b"
+      ]
+    },
+    {
+      "text": "「老師，我們的單子咧？四張都不見了。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "我幫忙看了操作臺底下，只有一顆滾不動的螺絲。",
+      "light": "day"
+    },
+    {
+      "text": "「先別回頭找。最後是誰拿的？」\n\n",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "剛才數圈的同學比了比手勢：",
+      "light": "day",
+      "exit": [
+        "a"
+      ],
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "「他要轉手把，把四張都放我手上。我拿樓層圖墊在下面讓大家簽分工。要去數的時候，我怕手上拿著紙會擋到人，就整疊給拿板子的了。」\n\n",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "拿寫字板的把板夾扳開，翻過底下的參觀路線和展品介紹，還是沒有。",
+      "light": "day",
+      "enter": [
+        "c"
+      ],
+      "expression": {
+        "c": "happy"
+      }
+    },
+    {
+      "text": "「板上這張是我早上拿的備用圖。你給我的那張比較大，我以為是多拿的，就對摺放回那邊了。」",
+      "light": "day",
+      "speaker": "c"
+    },
+    {
+      "text": "數圈的同學已經回到齒輪那頭，拿寫字板的往一旁的資料架指了指。\n\n",
+      "light": "day",
+      "exit": [
+        "b"
+      ]
+    },
+    {
+      "text": "第四個同學順著他指的方向蹲下，從展區資料架上抽出最上面那份有摺痕的圖。",
+      "light": "day",
+      "exit": [
+        "c"
+      ],
+      "enter": [
+        "d"
+      ],
+      "expression": {
+        "d": "happy"
+      }
+    },
+    {
+      "text": "拿寫字板的也湊過來看。",
+      "light": "day",
+      "enter": [
+        "c"
+      ],
+      "expression": {
+        "c": "happy"
+      }
+    },
+    {
+      "text": "圖一攤開，四張紙滑到膝蓋上。",
+      "light": "day"
+    },
+    {
+      "text": "原來那張圖一對摺，剛好把學習單全包住，連一個紙角都沒露。最上頭兩道紫線，遠遠就認得。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "回到教室，各組輪流講今天最好玩的事。數圈的比手勢重演小輪轉得有多快，找到圖的接著說：",
+      "background": "school-classroom",
+      "light": "day",
+      "exit": [
+        "c"
+      ],
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "「差一點下一個拿地圖的人，就要幫我們寫作業了。」",
+      "light": "day",
+      "speaker": "d"
+    },
+    {
+      "text": "借筆的把紫筆放回我桌上，給我看他認真數了兩次才寫下的答案。底下照例畫了兩條線。",
+      "light": "day",
+      "exit": [
+        "b",
+        "d"
+      ],
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "happy"
+      }
+    }
+  ]
+}

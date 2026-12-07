@@ -9,7 +9,7 @@ const neutralMobile='linear-gradient(180deg,#30445b,#131f33)';
 const surfaces=new Map();
 const decoded=new Map();
 const MAX_SCENES=6;
-function imageFor(url){
+function imageFor(url,sha){
  if(decoded.has(url)){const found=decoded.get(url);decoded.delete(url);decoded.set(url,found);return found;}
  const img=new Image();
  const task=new Promise((resolve,reject)=>{
@@ -18,7 +18,16 @@ function imageFor(url){
  });
  decoded.set(url,task);
  while(decoded.size>MAX_SCENES)decoded.delete(decoded.keys().next().value);
- img.src=url;
+ if(!sha)img.src=url;
+ else void (async()=>{
+  const r=await fetch(url,{cache:'force-cache',mode:'same-origin',redirect:'error'});
+  if(!r.ok)throw new Error('Trial background unavailable');
+  const bytes=await r.arrayBuffer();
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+  if(digest!==sha)throw new Error('Trial background differs from approved revision');
+  // Same cache-busted URL was just fetched and verified; CSS uses that URL too.
+  img.src=url;
+ })().catch(()=>img.onerror());
  return task;
 }
 export function clearSceneImageCache(){decoded.clear();}
@@ -37,10 +46,14 @@ function update(target,item){
  target.dataset.sceneAsset='loading';
  if(item.simulateMissing){fail();return;}
  const orientation=query.matches?'mobile':'desktop';
- const urls=sceneImageUrls(item.entry,document.baseURI);
+ const proof=item.entry.p2Proof?.[orientation] ?? item.entry.p3Proof?.[orientation] ?? item.entry.p4Proof?.[orientation];
+ const base=proof?new URL('../preview-p/',document.baseURI):document.baseURI;
+ const urls=sceneImageUrls(item.entry,base);
  if(!urls?.[orientation]){fail();return;}
- const url=urls[orientation];
- imageFor(url).then(img=>{
+ const assetUrl=new URL(urls[orientation]);
+ if(proof)assetUrl.searchParams.set('sha256',proof);
+ const url=assetUrl.href;
+ imageFor(url,proof).then(img=>{
   if(item.revision!==token||!target.isConnected)return;
   const ratio=query.matches?9/16:16/9;
   if(!img.naturalWidth||!img.naturalHeight||Math.abs(img.naturalWidth/img.naturalHeight-ratio)>.015){fail();return;}

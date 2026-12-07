@@ -284,7 +284,8 @@ async function selectStory(id,{keepScroll=false}={}){
   if(seq!==state.request)return;
   presentStory(detail,record);
   save(LAST_KEY,id);
-  history.replaceState(null,'',location.pathname+location.search+'#'+encodeURIComponent(id));
+  if(document.body.dataset.readerMode!=='p')
+   history.replaceState(null,'',location.pathname+location.search+'#'+encodeURIComponent(id));
   mobileClose();
   if(!keepScroll)window.scrollTo({top:0,behavior:'instant'});
  }catch(error){
@@ -352,7 +353,16 @@ $('mobile-list').addEventListener('click',()=>{
  const expanded=$('library').dataset.collapsed==='true';
  $('library').dataset.collapsed=expanded?'false':'true';
  $('mobile-list').setAttribute('aria-expanded',String(expanded));
- if(expanded)$('search').focus();
+ if(expanded)$(document.body.dataset.readerMode==='p'?'p-search':'search').focus();
 });
 if(window.matchMedia('(max-width: 850px)').matches)$('library').dataset.collapsed='true';
+const initialReaderHash=location.hash;
 bootstrap().catch(error=>setStatus('無法載入故事庫：'+error.message,{error:true}));
+
+// Optional, separately versioned P library. Absence does not affect the T/G reader.
+const pReaderURL=new URL('./p-reader.js',import.meta.url);
+pReaderURL.search=new URL(import.meta.url).search;
+import(pReaderURL.href).then(({bootPReader})=>bootPReader({
+ renderText:text=>renderStoryText(text,state.previewSubject),
+ mobileClose, currentTGId:()=>state.selected, initialHash:initialReaderHash
+})).catch(()=>{ /* A T/G-only deployment may omit the P module or manifest. */ });

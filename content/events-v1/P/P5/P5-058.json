@@ -1,0 +1,103 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-058",
+  "classification": {
+    "groupId": "christmas",
+    "topicId": "2027:autumn:christmas:123"
+  },
+  "title": "老師，你猜下一個節目是什麼？",
+  "trigger": {
+    "poolRef": "2027:autumn:christmas:123",
+    "slots": [
+      "private"
+    ],
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-014",
+      "label": "左邊猜跳舞的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-014",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-026",
+      "label": "右邊猜樂器的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-026",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "聖誕晚會在換場。我坐在禮堂裡，看著台上把幾張椅子搬到邊上。左邊的同學說：",
+      "light": "night",
+      "background": "school-auditorium",
+      "variant": "christmas",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「中間空這麼大，下一個應該是跳舞吧。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "右邊那位卻指了指台邊：",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「那邊有人在架譜架欸。老師，你當裁判，如果有人拿樂器出來，就算我猜對。」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "「那有人跳舞，你也不能說他走過去拿樂器。」左邊那位趕快補了一句。\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "主持人一介紹，我們才知道這段是吉他伴奏的舞蹈。我說：",
+      "expression": {
+        "a": "surprised",
+        "b": "surprised"
+      }
+    },
+    {
+      "text": "「兩邊都猜到一半。你們剛才有講平手怎麼算嗎？」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "右邊那位盯著台上看了兩秒，轉過來笑：",
+      "expression": {
+        "b": "happy",
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「沒講。老師，下次你不要當裁判了，直接一起猜。三個人總有一個會記得猜兩種。」",
+      "speaker": "b"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-013",
+  "category": "P5",
+  "classification": {
+    "groupId": "sports",
+    "topicId": "2026:autumn:sports:123"
+  },
+  "title": "全班最熱血的加油團",
+  "trigger": {
+    "poolRef": "2026:autumn:sports:123",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-019",
+      "label": "帶頭加油的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-019",
+        "wear": "sports-winter"
+      }
+    },
+    "b": {
+      "ref": "student-006",
+      "label": "拿水壺的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "sports-winter"
+      }
+    },
+    "c": {
+      "ref": "student-026",
+      "label": "後排試喊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-026",
+        "wear": "sports-winter"
+      }
+    },
+    "d": {
+      "ref": "student-013",
+      "label": "午間模仿的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-013",
+        "wear": "sports-winter"
+      }
+    },
+    "e": {
+      "ref": "student-032",
+      "label": "跑完回來的選手",
+      "art": {
+        "kind": "student",
+        "id": "student-032",
+        "wear": "sports-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 2,
+    "熱忱": 3,
+    "情緒": 2,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "運動會上午跑兩百公尺，我站在操場邊，只聽見我們班零零落落幾聲「加油」。選手才剛進彎道，喊的人就先收了聲。",
+      "background": "school-field",
+      "light": "day"
+    },
+    {
+      "text": "我一轉頭，看見身旁有人把手舉得老高，竟然是平常點名答「有」、坐遠一點就聽不清楚的那位同學。\n\n那位同學朝我們這排喊：",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「還沒過來啦！等我手放下再喊！」",
+      "speaker": "a"
+    },
+    {
+      "text": "等班上的背號一轉過彎，那隻手往下一切："
+    },
+    {
+      "text": "「換誰啦？」",
+      "speaker": "a"
+    },
+    {
+      "text": "旁邊拿水壺的同學立刻回：",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "「換我們啦！」",
+      "speaker": "b"
+    },
+    {
+      "text": "第一遍只有這一聲，第二遍，整排都學會了。\n\n帶頭的同學往下一組比賽的起點張望，拿水壺的也跟過去看。",
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "我留在原地，聽見另一位坐在後排的同學試喊了一聲",
+      "exit": [
+        "a",
+        "b"
+      ],
+      "enter": [
+        "c"
+      ],
+      "expression": {
+        "c": "calm"
+      }
+    },
+    {
+      "text": "「換誰啦」。",
+      "speaker": "c"
+    },
+    {
+      "text": "前排頭都沒回就答了。"
+    },
+    {
+      "text": "那同學頗得意地告訴我：",
+      "expression": {
+        "c": "happy"
+      }
+    },
+    {
+      "text": "「老師，這樣我坐最後面也有得玩。」\n\n",
+      "speaker": "c"
+    },
+    {
+      "text": "中午回教室，我飯才吃一口，就看見走道旁一位同學舉起空手，學早上那一下往下切，連出手前踮起腳尖的小動作都有。以為要聽到「換誰啦」，結果那人壓低聲音問：",
+      "background": "school-classroom",
+      "light": "day",
+      "exit": [
+        "c"
+      ],
+      "enter": [
+        "d"
+      ],
+      "expression": {
+        "d": "calm"
+      }
+    },
+    {
+      "text": "「換誰拿湯啦？」",
+      "speaker": "d"
+    },
+    {
+      "text": "教室裡笑倒一片。模仿的人自己拿了碗去盛，我這才發現，原來大家早上看得那麼仔細。\n\n",
+      "expression": {
+        "d": "happy"
+      }
+    },
+    {
+      "text": "下午接力賽，我隔著半個操場，又看見那隻手高高舉起來。這回不必等第二遍，跑道兩旁的回答剛好接成一句。",
+      "background": "school-field",
+      "light": "day",
+      "exit": [
+        "d"
+      ],
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "跑完回來的一位選手沿著我們班的休息區慢慢走，經過我旁邊時說：",
+      "exit": [
+        "a"
+      ],
+      "enter": [
+        "e"
+      ],
+      "expression": {
+        "e": "calm"
+      }
+    },
+    {
+      "text": "「老師，其實在彎道上根本聽不清楚你們喊什麼。」\n\n",
+      "speaker": "e"
+    },
+    {
+      "text": "「那你還笑那麼開心？」\n\n",
+      "speaker": "teacher",
+      "expression": {
+        "e": "happy"
+      }
+    },
+    {
+      "text": "「因為我看到那隻手了啊！就知道下一聲是喊給我的。」",
+      "speaker": "e"
+    }
+  ]
+}

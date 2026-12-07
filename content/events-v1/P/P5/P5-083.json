@@ -1,0 +1,115 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-083",
+  "classification": {
+    "groupId": "teachers-day",
+    "topicId": "2028:autumn:teachers-day:123"
+  },
+  "title": "教師節限定的反向教學",
+  "trigger": {
+    "poolRef": "2028:autumn:teachers-day:123",
+    "grades": [
+      3
+    ],
+    "slots": [
+      "p6",
+      "p7"
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-012",
+      "label": "從原位站起來扮臨時老師的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-012",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-025",
+      "label": "坐隔壁、不斷舉手的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-025",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": 3,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "教師節活動中，班上有個同學忽然從原位站起來，說想試試看自己當一天老師會怎樣。",
+      "light": "day",
+      "background": "school-classroom",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「第一條規則，有問題先舉手，一次只問一個。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "隔壁的同學立刻舉手：",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「那如果我的問題是，可不可以再問一個問題，這樣算一個還是兩個？」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "臨時老師想了想："
+    },
+    {
+      "text": "「算一個吧。你先把手放下。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "隔壁那位放下又舉起來："
+    },
+    {
+      "text": "「那我現在問第二個：如果有人忘了第一個問題，老師可以幫他想起來嗎？」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "站著的同學笑到一時沒答出來，轉頭向我求救：",
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "「老師，你平常怎麼記得他們第一句問什麼？」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "我問："
+    },
+    {
+      "text": "「還想再當一天老師嗎？」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "那位同學倒沒坐下，只先往旁邊看了一眼："
+    },
+    {
+      "text": "「可以。可是我要先練習。你能不能先不要舉第三次？」",
+      "speaker": "a"
+    }
+  ]
+}

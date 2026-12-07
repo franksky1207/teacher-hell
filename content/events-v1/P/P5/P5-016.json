@@ -1,0 +1,171 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-016",
+  "category": "P5",
+  "classification": {
+    "groupId": "anniversary",
+    "topicId": "2026:autumn:anniversary:12"
+  },
+  "title": "老師，第一筆生意就靠你了！",
+  "trigger": {
+    "poolRef": "2026:autumn:anniversary:12",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-003",
+      "label": "揮手招呼老師的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-006",
+      "label": "拿著牌子、講錯介紹詞的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "uniform-winter"
+      }
+    },
+    "c": {
+      "ref": "student-008",
+      "label": "接手說明牌面的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-winter"
+      }
+    },
+    "d": {
+      "ref": "student-011",
+      "label": "幫忙扶牌的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-011",
+        "wear": "uniform-winter"
+      }
+    },
+    "e": {
+      "ref": "student-013",
+      "label": "下午招呼老師的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-013",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": 4,
+    "情緒": 3,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "操場上的廣播才說校慶開始，我就看見自己班的攤位前，有個同學隔著兩條白線在朝我揮手。\n\n",
+      "background": "school-anniversary-stalls",
+      "light": "day",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "「老師，第一筆生意就靠你了！」我才走近，那位就把聲音抬高了一點，「來喔，錯過要等明年！老師你先不要點頭，你要走過來一點，人家才知道這裡可以停。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "我就真的往前一步。「這樣夠不夠？還是我需要露出很想買的臉？」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "旁邊負責介紹的同學大概沒料到這麼快就輪到自己，捏著桌上的牌子說：",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "embarrassed"
+      }
+    },
+    {
+      "text": "「你好，我們今天有……不好意思，我是第一次當客人。」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "「那太巧了，」我說，「我也是第一次來你們班的攤位。要不要我們兩個先猜猜誰在顧攤？」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "招呼我的那位笑得把頭轉開，順勢走到桌子另一頭把擋在走道的紙箱挪進去。"
+    },
+    {
+      "text": "拿牌子的同學趁這空檔說要喝口水，拎了水壺到後面。",
+      "exit": [
+        "a"
+      ]
+    },
+    {
+      "text": "接手的同學把牌子轉向我：「老師，你看這一排是我們今天有的，旁邊是價錢。看不懂哪裡可以先問，不用先決定。」\n\n",
+      "speaker": "c",
+      "exit": [
+        "b"
+      ],
+      "enter": [
+        "c"
+      ]
+    },
+    {
+      "text": "「對啊，」旁邊幫忙扶牌的同學接了一句，「剛才只是開場白講錯，不是我們今天改成招募客人。」\n\n",
+      "speaker": "d",
+      "expression": {
+        "d": "happy"
+      },
+      "enter": [
+        "d"
+      ]
+    },
+    {
+      "text": "我說我已經很稱職地試當過一輪了。兩個人笑完，把牌子往前挪了挪，退一步看字夠不夠大。我也從桌邊讓開，免得他們剛想通牌子要放哪，我正好把整塊擋住。\n\n",
+      "expression": {
+        "c": "happy"
+      }
+    },
+    {
+      "text": "中午後我再從本班攤位前經過。早上喊我走近的那個，和一開口就說自己是客人的那個，都去休息了。換班的同學站在桌邊，手掌平平地往攤位一比。\n\n",
+      "exit": [
+        "c",
+        "d"
+      ],
+      "enter": [
+        "e"
+      ]
+    },
+    {
+      "text": "「老師，經過可以只看，不用停。」\n\n",
+      "speaker": "e"
+    },
+    {
+      "text": "我停住了。「你們早上還特地叫我走近一點，下午怎麼又叫我不要停？」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "「我沒叫你不要停啊。」那位同學看了看我站的地方，忍不住笑，「而且你這次自己停的。」\n\n",
+      "speaker": "e",
+      "expression": {
+        "e": "happy"
+      }
+    },
+    {
+      "text": "我這才發現，剛好又站在他們上午特地喬好的牌子前面。這次我自己往旁邊挪了一步。"
+    }
+  ]
+}

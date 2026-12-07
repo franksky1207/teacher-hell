@@ -1,0 +1,81 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-093",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "mock-gsat"
+  },
+  "title": "不是所有題目都要硬做",
+  "trigger": {
+    "poolRef": "mock-gsat",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "stuck": {
+      "ref": "student-017",
+      "label": "卡在一題的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-017",
+        "wear": "uniform-summer"
+      }
+    },
+    "peer": {
+      "ref": "student-033",
+      "label": "同班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-033",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": -1,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "模考兩科中間，你在走廊上聽到班上兩個同學在聊剛考完那科。靠窗站的學生說，有一題明明試了好幾種方法，還是空在那裡，他卻一直捨不得往下做。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "stuck",
+        "peer"
+      ],
+      "expression": {
+        "stuck": "calm",
+        "peer": "calm"
+      }
+    },
+    {
+      "text": "我一直想再一下就寫得出來，結果翻下去才發現，後面有我本來會寫的題目。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "stuck"
+    },
+    {
+      "text": "我也會卡。不過我現在會先往下看，至少把想得到的寫完。回頭那題還是不會，就真的先放著。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "peer"
+    },
+    {
+      "text": "靠窗的學生聽完，想了一下。剛才那題已經試了好幾遍，他還是一直停在那裡。",
+      "background": "school-corridor",
+      "light": "day"
+    },
+    {
+      "text": "下次試一下還是沒路，我也先往下好了。一直卡在那題上，時間又不會等我。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "stuck"
+    }
+  ]
+}

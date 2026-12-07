@@ -1,6 +1,8 @@
 import {loadStoryIndex,loadStoryPreview,renderStoryPerformancePreview,adjacentAvgResultId,DEFAULT_G_COSTUME_CONTEXT,resolveGCostumeTrigger,withGPreviewCostumeContext,currentPreviewAppVersion,isIsolatedBatchPreview,loadPreviewReleaseInfo,loadStoryReleaseInfo,detectPreviewUpdate,classifyPreviewLoadError} from './story-performance-preview.js';
 import {choosePreviewCast,renderPreviewCastControls} from './story-preview-cast.js';
-import {renderAvgStoryPicker,pickAvgStories} from './story-preview-picker.js';
+import {renderAvgStoryPicker,pickAvgStories,pickPAvgStories} from './story-preview-picker.js';
+import {allowSyntheticP,loadPRelease,loadPStory} from './p-story-library.js';
+import {assertPPreviewAssetVersion,projectPPage,renderPStoryAvg,pAvgAction} from './p-story-avg.js';
 import {MusicPlayer,MUSIC_TRACKS} from './music-player.js';
 import {contextMusic,gameMusic,slotActivityKinds} from './music-context.js';
 import {nextProgression} from '../src/runtime/progression.js';
@@ -55,14 +57,27 @@ let ui2PreviewState=makeUi2PreviewState();
 let ui4PreviewCase='phone',ui4PreviewPage=0;
 let scenePreviewCase='opening',scenePreviewCast='two',scenePreviewWear='auto';
 const AVG_MODES=[['formal','正式故事演出'],['reader','故事閱讀'],['free','自由演出'],['scene','場景測試']];
-const avgPreview={index:[],base:null,storyId:null,indexSourceCommit:null,isolated:isIsolatedBatchPreview(document.baseURI),updateAvailable:null,indexLoading:false,indexError:'',preview:null,castSelection:{},costumeContext:{...DEFAULT_G_COSTUME_CONTEXT},page:0,resultPage:0,selected:null,showingResult:false,resultId:'R1',loading:false,error:''};
+const avgPreview={index:[],base:null,storyId:null,indexSourceCommit:null,isolated:isIsolatedBatchPreview(document.baseURI),updateAvailable:null,indexLoading:false,indexError:'',preview:null,castSelection:{},costumeContext:{...DEFAULT_G_COSTUME_CONTEXT},page:0,resultPage:0,selected:null,showingResult:false,resultId:'R1',loading:false,error:'',pStory:null,pEnded:false};
 let lastUpdateCheckAt=0;
-const avgPicker={kind:'T',term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'all',event:'all',query:'',page:0};
+const avgPicker={kind:'T',term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'P1',event:'all',pGroup:'all',pTopic:'all',query:'',page:0};
+const pCatalog={release:null,loading:false,error:''};
 // The modal is a transaction: its selected story/cast never alters the stage until confirmed.
 let avgDraft=null;
 const storyReaderUrl=new URL('../stories/',document.baseURI);
 const hostedStoryReaderUrl=new URL('https://franksky1207.github.io/teacher-hell/stories/');
 const localPreview=['127.0.0.1','localhost'].includes(storyReaderUrl.hostname);
+const pTestMode=allowSyntheticP(location);
+async function openPAvgCatalog({force=false}={}){
+ if(pCatalog.loading||(!force&&pCatalog.release))return;
+ pCatalog.loading=true;pCatalog.error='';refreshAvgSettings();
+ try{
+  const release=await loadPRelease(new URL('p-data/',storyReaderUrl),{allowSynthetic:pTestMode});
+  if(release.mode==='production')assertPPreviewAssetVersion(release,await loadPreviewReleaseInfo(document.baseURI));
+  pCatalog.release=release;
+ }
+ catch(error){pCatalog.release=null;pCatalog.error='無法載入 P 故事清單：'+error.message;}
+ finally{pCatalog.loading=false;refreshAvgSettings();}
+}
 function avgModeControl(mode){
  return `<label class="avg-mode-control">AVG 測試模式 <select data-avg-mode>${AVG_MODES.map(([id,label])=>
   `<option value="${id}"${mode===id?' selected':''}>${label}</option>`).join('')}</select></label>`;
@@ -79,7 +94,7 @@ function showUi2Preview(){
 }
 function showFormalPreview(){
  screen='avg-formal';
- const preview=renderStoryPerformancePreview(avgPreview);
+ const preview=avgPreview.pStory?renderPStoryAvg(avgPreview.pStory,{page:avgPreview.page,ended:avgPreview.pEnded}):renderStoryPerformancePreview(avgPreview);
  set(preview.html,preview.music);
  if(preview.entry)mountSceneBackground(app.querySelector('.avg-story-preview'),preview.entry,{
   preview:true,caption:app.querySelector('[data-avg-background-status]')
@@ -103,17 +118,18 @@ function renderGCostumeControls(context={}){
 }
 function avgSettingsContent(){
  const draft=avgDraft;
- const ready=!!draft?.preview&&!draft.loading;
- const active=ready&&avgPreview.preview?.detail.storyId===draft.storyId;
- const title=draft?.preview?.detail.title??avgPreview.index.find(s=>s.storyId===draft?.storyId)?.title??'尚未選擇故事';
+ const ready=!!(draft?.preview||draft?.pStory)&&!draft.loading;
+ const active=ready&&(avgPreview.pStory?.id??avgPreview.preview?.detail.storyId)===draft.storyId;
+ const title=draft?.pStory?.title??draft?.preview?.detail.title??avgPreview.index.find(s=>s.storyId===draft?.storyId)?.title??'尚未選擇故事';
  const showGCostume=isGStoryId(draft?.storyId);
  return '<div class="avg-settings-body">'+
   avgModeControl('formal')+
-  renderAvgStoryPicker(avgPreview.index,avgPicker,draft?.storyId??'')+
+  renderAvgStoryPicker(avgPreview.index,avgPicker,draft?.storyId??'',pCatalog)+
   '<p class="avg-settings-selection" role="status">已選故事：'+esc(draft?.storyId??'尚未選擇')+'｜'+esc(title)+'</p>'+
   (showGCostume?renderGCostumeControls(draft?.costumeContext):'')+
   '<section class="avg-settings-cast"><h3>人物選擇</h3>'+
   (draft?.loading?'<p>正在讀取故事及人物槽位…</p>':
+   draft?.pStory?'<p>P 人物及素材固定採用該篇驗收資料，不替換人物。</p>':
    draft?.preview?renderPreviewCastControls(draft.preview,draft.castSelection):
    '<p>請先選擇故事，再選擇人物。</p>')+
   '</section>'+
@@ -131,7 +147,7 @@ function openAvgSettings(){
  if(screen!=='avg-formal')return;
  if(document.querySelector('.overlay'))return;
  void checkAvgPreviewUpdate();
- avgDraft={storyId:avgPreview.preview?.detail.storyId??null,preview:avgPreview.preview,
+ avgDraft={storyId:avgPreview.pStory?.id??avgPreview.preview?.detail.storyId??null,preview:avgPreview.preview,pStory:avgPreview.pStory,
   castSelection:{...avgPreview.castSelection},costumeContext:{...avgPreview.costumeContext},loading:false,error:''};
  dialog('AVG 試演設定',avgSettingsContent());
 }
@@ -148,8 +164,24 @@ function refreshAvgSettings(focusSelector=null){
 }
 async function chooseAvgDraftStory(id){
  if(!avgDraft||avgDraft.loading||screen!=='avg-formal')return;
+ if(avgPicker.kind==='P'){
+  const release=pCatalog.release,row=release?.stories.find(item=>item.id===id);
+  if(!row)return;
+  const draft=avgDraft;
+  draft.storyId=id;draft.preview=null;draft.pStory=null;draft.castSelection={};draft.error='';draft.loading=true;
+  refreshAvgSettings();
+  try{
+   const story=await loadPStory(release,row);
+   // Reject incompatible data before changing the active story or stage.
+   story.pages.forEach((_,index)=>projectPPage(story,index));
+   draft.pStory=story;
+  }catch(error){draft.error='無法讀取 P 故事：'+error.message;}
+  finally{draft.loading=false;if(avgDraft===draft&&screen==='avg-formal')refreshAvgSettings();}
+  return;
+ }
  if(!avgPreview.index.some(s=>s.storyId===id))return;
  if(avgDraft.storyId===id&&avgDraft.preview)return;
+ avgDraft.pStory=null;
  const draft=avgDraft;
  if(avgPreview.preview?.detail.storyId===id){
   draft.storyId=id;
@@ -172,7 +204,13 @@ async function chooseAvgDraftStory(id){
 }
 function confirmAvgDraft(){
  const draft=avgDraft;
- if(!draft?.preview||draft.loading||screen!=='avg-formal')return;
+ if(!(draft?.preview||draft?.pStory)||draft.loading||screen!=='avg-formal')return;
+ if(draft.pStory){
+  if(avgPreview.pStory?.id!==draft.pStory.id||avgPreview.pStory!==draft.pStory)Object.assign(avgPreview,{page:0,pEnded:false});
+  Object.assign(avgPreview,{pStory:draft.pStory,storyId:draft.storyId,preview:null,showingResult:false,error:''});
+  avgDraft=null;close();showFormalPreview();return;
+ }
+ avgPreview.pStory=null;avgPreview.pEnded=false;
  const same=avgPreview.preview?.detail.storyId===draft.storyId;
  const preservedResult=avgPreview.resultId;
  const nextPreview=isGStoryId(draft.storyId)?withGPreviewCostumeContext(draft.preview,draft.costumeContext):draft.preview;
@@ -197,7 +235,7 @@ function refreshAvgSearchResults(){
  const picker=app.querySelector('.overlay .avg-picker');
  if(!picker)return;
  const container=document.createElement('div');
- container.innerHTML=renderAvgStoryPicker(avgPreview.index,avgPicker,avgPreview.storyId);
+ container.innerHTML=renderAvgStoryPicker(avgPreview.index,avgPicker,avgDraft?.storyId??avgPreview.storyId,pCatalog);
  for(const selector of ['.avg-picker__count','.avg-picker__results','.avg-picker__paging']){
   const original=picker.querySelector(selector),replacement=container.querySelector(selector);
   if(original&&replacement)original.replaceWith(replacement);
@@ -205,12 +243,14 @@ function refreshAvgSearchResults(){
 }
 function updateAvgPicker(key,value){
  if(key==='kind'){
-  Object.assign(avgPicker,{kind:value,term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'all',event:'all',query:'',page:0});
+  Object.assign(avgPicker,{kind:value,term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'P1',event:'all',pGroup:'all',pTopic:'all',query:'',page:0});
+  if(value==='P')void openPAvgCatalog();
  }else{
   avgPicker[key]=value;avgPicker.page=0;
   if(key==='term')avgPicker.topic='all';
   if(key==='majorBatch')avgPicker.batch='all';
-  if(key==='pClass'){avgPicker.event='all';avgPicker.group='all';}
+  if(key==='pClass'){avgPicker.event='all';avgPicker.group='all';avgPicker.pGroup='all';avgPicker.pTopic='all';}
+  if(key==='pGroup')avgPicker.pTopic='all';
   if(key==='event')avgPicker.group='all';
  }
  refreshAvgSettings();
@@ -277,6 +317,7 @@ async function openStoryReader(){
    if(!response?.ok)url=hostedStoryReaderUrl;
   }
  }
+ if(pTestMode&&url.origin===location.origin){url=new URL(url.href);url.searchParams.set('p-test','1');}
  if(screen==='avg-reader')location.assign(url.href);
 }
 function openAvgMode(mode){
@@ -540,7 +581,7 @@ async function act(action,el){if(action==='outside'){if(el.classList.contains('o
  const next=adjacentAvgResultId(avgPreview.preview,avgPreview.resultId,action==='avg-result-next'?1:-1);
  if(next!==avgPreview.resultId){avgPreview.resultId=next;avgPreview.resultPage=0;showFormalPreview();}
  return;
-}if(action==='avg-settings'){openAvgSettings();return;}if(action.startsWith('avg-kind:')){updateAvgPicker('kind',action.slice(9));return;}if(action.startsWith('avg-select-story:')){await chooseAvgDraftStory(action.slice(17));return;}if(action.startsWith('avg-page:')){const total=pickAvgStories(avgPreview.index,avgPicker).length;avgPicker.page=Math.max(0,Math.min(Math.max(0,Math.ceil(total/50)-1),avgPicker.page+(action.endsWith('next')?1:-1)));refreshAvgSettings();return;}if(action==='avg-start'){confirmAvgDraft();return;}if(action==='avg-reload-index'){await loadAvgIndex({force:true});void checkAvgPreviewUpdate({force:true});return;}if(action==='avg-load-latest'){await fetch(new URL('./',location.href).href,{cache:'reload'}).catch(()=>null);location.reload();return;}if(action==='avg-back-opening'){close();avgPreview.showingResult=false;avgPreview.resultPage=0;avgPreview.selected=null;showFormalPreview();return;}if(action==='dev-center'){showDeveloperCenter();return;}if(action==='music-preview'){musicPreviewMood='school';showMusicPreview();return;}if(action.startsWith('music-preview-track:')){const key=action.slice('music-preview-track:'.length);if(MUSIC_TRACKS.some(t=>t.key===key)){musicPreviewMood=key;showMusicPreview();}return;}if(action==='ui4-preview'){ui4PreviewCase='phone';ui4PreviewPage=0;showUi4Preview();return;}if(action==='scene-preview'){scenePreviewCase='opening';scenePreviewCast='two';scenePreviewWear='auto';showScenePreview();return;}if(action==='ui2-preview'){ui2PreviewState=makeUi2PreviewState();showUi2Preview();return;}if(action==='art-preview'){dialog('美術素材預覽',renderArtPreview());mountArtPreview(document.querySelector('.overlay .art-preview'));return;}if(action==='settings'){dialog('設定',`<section class="ui4-info-panel"><h3>顯示與操作</h3><p>遊戲可在手機直式與電腦橫式操作；遊玩資料儲存在本機瀏覽器。</p><h3>版本資訊</h3><p>《教師荒謬地獄》開發預覽版，舊事件量產內容已撤除，目前遊玩流程沒有正式事件抽選。美術及畫面測試中心維持可用；舊版開發存檔並未刪除。</p></section>`);return;}
+}if(action==='avg-settings'){openAvgSettings();return;}if(action==='p-avg-reload'){await openPAvgCatalog({force:true});return;}if(action==='p-avg-replay'&&screen==='avg-formal'&&avgPreview.pStory){avgPreview.page=0;avgPreview.pEnded=false;showFormalPreview();return;}if(action.startsWith('avg-kind:')){updateAvgPicker('kind',action.slice(9));return;}if(action.startsWith('avg-select-story:')){await chooseAvgDraftStory(action.slice(17));return;}if(action.startsWith('avg-page:')){const total=(avgPicker.kind==='P'?pickPAvgStories(pCatalog.release,avgPicker):pickAvgStories(avgPreview.index,avgPicker)).length;avgPicker.page=Math.max(0,Math.min(Math.max(0,Math.ceil(total/50)-1),avgPicker.page+(action.endsWith('next')?1:-1)));refreshAvgSettings();return;}if(action==='avg-start'){confirmAvgDraft();return;}if(action==='avg-reload-index'){await loadAvgIndex({force:true});void checkAvgPreviewUpdate({force:true});return;}if(action==='avg-load-latest'){await fetch(new URL('./',location.href).href,{cache:'reload'}).catch(()=>null);location.reload();return;}if(action==='avg-back-opening'){close();avgPreview.showingResult=false;avgPreview.resultPage=0;avgPreview.selected=null;showFormalPreview();return;}if(action==='dev-center'){showDeveloperCenter();return;}if(action==='music-preview'){musicPreviewMood='school';showMusicPreview();return;}if(action.startsWith('music-preview-track:')){const key=action.slice('music-preview-track:'.length);if(MUSIC_TRACKS.some(t=>t.key===key)){musicPreviewMood=key;showMusicPreview();}return;}if(action==='ui4-preview'){ui4PreviewCase='phone';ui4PreviewPage=0;showUi4Preview();return;}if(action==='scene-preview'){scenePreviewCase='opening';scenePreviewCast='two';scenePreviewWear='auto';showScenePreview();return;}if(action==='ui2-preview'){ui2PreviewState=makeUi2PreviewState();showUi2Preview();return;}if(action==='art-preview'){dialog('美術素材預覽',renderArtPreview());mountArtPreview(document.querySelector('.overlay .art-preview'));return;}if(action==='settings'){dialog('設定',`<section class="ui4-info-panel"><h3>顯示與操作</h3><p>遊戲可在手機直式與電腦橫式操作；遊玩資料儲存在本機瀏覽器。</p><h3>版本資訊</h3><p>《教師荒謬地獄》開發預覽版，舊事件量產內容已撤除，目前遊玩流程沒有正式事件抽選。美術及畫面測試中心維持可用；舊版開發存檔並未刪除。</p></section>`);return;}
 const [cmd,...argParts]=action.split(':');const arg=argParts.join(':');if(screen==='ui4-preview'&&cmd==='notebook-review'){showUi4Preview();return;}if(cmd==='ui4-case'){if(!UI4_CASES.some(([key])=>key===arg))return;ui4PreviewCase=arg;ui4PreviewPage=0;showUi4Preview();return;}if(cmd==='year-result-page'&&screen==='ui4-preview'){ui4PreviewPage=Math.max(0,Math.min(3,Number(arg)||0));showUi4Preview();return;}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg){draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){draft.candidate=rerollCandidate(draft.candidate);proposal=null;await showTeacher();return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData());if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){await act('notebook');await act('notebook-tab:career');return;}if(cmd==='panel'){const p=deriveWorldPanel(gameData().numeric.evolution.world);dialog('教師狀態',`<h3>長期能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>當前狀態</h3>${panelBars(p,STATE_NAMES)}`);return;}if(cmd==='timetable'){viewedWeek=null;showTimetable();return;}if(cmd==='week'){const w=gameData(),p=w.extensions['teacher-hell/world'].plan,weeks=comparableWeeks(w.position.date,gradeAt(w.position.date,p.startYear),p.calendarVersion);if(weeks[arg])viewedWeek=weeks[arg];close();showTimetable();return;}if(cmd==='cell'){alert(el.dataset.detail);return;}if(cmd==='review-open'){document.querySelectorAll('.overlay').forEach(node=>node.remove());showPendingReview();return;}if(cmd==='review-ack'){await acknowledgeReview(arg);return;}
 if(cmd==='year-result'){document.querySelector('.overlay')?.remove();showYearResult();return;}
 if(cmd==='year-result-page'){
@@ -696,6 +737,11 @@ app.addEventListener('click',async event=>{
   const control=event.target.closest('[data-story-action]');
   const surface=event.target.closest('[data-story-advance]');
   const safeSurface=surface&&!event.target.closest('.story-chat,.story-document,.story-phone,button,a,input,select,textarea');
+  if((control||safeSurface)&&avgPreview.pStory&&!app.querySelector('.overlay')){
+   const storyAction=control?.dataset.storyAction??surface.dataset.storyAdvance;
+   const next=pAvgAction({page:avgPreview.page,ended:avgPreview.pEnded},storyAction,avgPreview.pStory.pages.length);
+   avgPreview.page=next.page;avgPreview.pEnded=next.ended;showFormalPreview();return;
+  }
   if((control||safeSurface)&&avgPreview.preview){
    const storyAction=control?.dataset.storyAction??surface.dataset.storyAdvance;
    const optionId=control?.dataset.optionId;

@@ -1,0 +1,171 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-018",
+  "category": "P5",
+  "classification": {
+    "groupId": "anniversary",
+    "topicId": "2026:autumn:anniversary:12"
+  },
+  "title": "校慶限定的老師人氣調查",
+  "trigger": {
+    "poolRef": "2026:autumn:anniversary:12",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-003",
+      "label": "提議猜哪位老師逛得完的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-006",
+      "label": "以鞋尖為例的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "uniform-winter"
+      }
+    },
+    "c": {
+      "ref": "student-008",
+      "label": "以墊桌腳為例的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-winter"
+      }
+    },
+    "d": {
+      "ref": "student-011",
+      "label": "拿老師重複走同一排開玩笑的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-011",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": 3,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "下午我經過本班第一次自己顧的攤位，旁邊擠得要側身才過得去。走到桌角，聽見一個同學跟另一位說：",
+      "background": "school-anniversary-stalls",
+      "light": "day",
+      "enter": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "text": "「我不是問你最喜歡誰。我是問，哪個老師今天最有可能把全校攤位逛完，一攤都沒漏。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "旁邊那位想了一下。「我投平常巡走廊那個老師。上次我站在教室門裡面，只有鞋尖伸出來，那個老師都看得到。怎麼可能漏一攤？」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "我停下來。「鞋尖那次也可以算進去喔？」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "提議的同學這才發現我就站在桌角，還很認真地回：「當然可以啊，老師。那是有效紀錄。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "投鞋尖那票的同學得去接裡面的班，往桌子後面一鑽。"
+    },
+    {
+      "text": "另一個同學輪到休息，剛繞到桌外就聽見我們還在討論，馬上說：「那我投那種每次說『我看一下就好』的老師。上次有老師說看一下我們在幹嘛，後來下課鐘都打了，還在幫忙把歪掉的桌腳墊平。」\n\n",
+      "speaker": "c",
+      "exit": [
+        "b"
+      ],
+      "enter": [
+        "c"
+      ]
+    },
+    {
+      "text": "我本來覺得這理由沒什麼道理，才想到我自己也常說「看一下」。這時正好有幾位老師從旁邊經過，兩個學生一瞬間都不說話，低頭盯著桌角。"
+    },
+    {
+      "text": "人都還沒走遠，提議的那位已經憋不住，先笑了一聲。另一位跟著笑，趁輪休跑去找水喝。",
+      "expression": {
+        "a": "happy",
+        "c": "happy"
+      }
+    },
+    {
+      "text": "提議的人則轉進桌後，把一張快被踩到的紙撿起來。\n\n",
+      "exit": [
+        "c"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "我正要讓開走道，從攤位另一端回來的同學又叫住我：「老師，我投你。」\n\n",
+      "speaker": "d",
+      "exit": [
+        "a"
+      ],
+      "enter": [
+        "d"
+      ]
+    },
+    {
+      "text": "我說我還有好幾排沒去。"
+    },
+    {
+      "text": "「你今天把同一排走了兩次耶。」那位同學指著我剛走過來的方向，「如果把重複的算進去，你應該很有機會。」\n\n",
+      "speaker": "d",
+      "expression": {
+        "d": "happy"
+      }
+    },
+    {
+      "text": "「不行，這叫灌票。」我說。\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "提議的同學剛把紙收好，從桌角探出頭：「那明年辦個排行榜啦。老師每到一攤就蓋章，這樣同一攤只算一次。」\n\n",
+      "speaker": "a",
+      "enter": [
+        "a"
+      ]
+    },
+    {
+      "text": "「先把攤位顧好吧。」我指了指他們兩個身後。「明年的章先不用刻，現在這張牌快被風吹走了。」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "兩個人一起回身去扶牌。",
+      "expression": {
+        "d": "calm"
+      }
+    },
+    {
+      "text": "我等他們把牌扶穩，就沿著那排往前走。"
+    },
+    {
+      "text": "這次真的走另一邊。",
+      "exit": [
+        "a",
+        "d"
+      ]
+    }
+  ]
+}

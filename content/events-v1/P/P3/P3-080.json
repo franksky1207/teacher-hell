@@ -1,0 +1,111 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P3-080",
+  "category": "P3",
+  "classification": {
+    "groupId": "spring-festival",
+    "topicId": "spring-festival"
+  },
+  "title": "過年來場烤肉吧",
+  "trigger": {
+    "poolRef": "spring-festival",
+    "slots": [
+      "festival-day"
+    ],
+    "festivalDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "participants": {
+    "grilling_friend": {
+      "ref": "temporary:p3-080-grilling-friend",
+      "label": "試烤柳丁的朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    },
+    "mushroom_friend": {
+      "ref": "temporary:p3-080-mushroom-friend",
+      "label": "另一個朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-01"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 2,
+    "熱忱": 2,
+    "情緒": 3,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "春節約烤肉，朋友說他會帶鹹豬肉，另一個人準備杏鮑菇，輪到你還沒報菜名。超市一進門就是一箱箱柳丁，你聞到味道，順手裝了幾顆。",
+      "background": "outside-supermarket",
+      "light": "day"
+    },
+    {
+      "text": "大不了吃完肉再剝。誰規定帶去的都要烤？",
+      "background": "outside-supermarket",
+      "light": "day",
+      "speaker": "teacher",
+      "presentation": "monologue"
+    },
+    {
+      "text": "下午到了烤肉區，肉和菇很快就有地方放，柳丁反而被擱在桌角。其中一個朋友看了一眼烤網，問能不能試烤半顆。你切給他，心想只要皮別焦到發苦就好。",
+      "background": "leisure-outdoor-barbecue",
+      "light": "day",
+      "enter": [
+        "grilling_friend",
+        "mushroom_friend"
+      ]
+    },
+    {
+      "text": "要是很難吃，我們還有五顆可以正常吃。",
+      "background": "leisure-outdoor-barbecue",
+      "light": "day",
+      "speaker": "mushroom_friend"
+    },
+    {
+      "text": "切面朝下那顆比肉早起鍋。果肉還很多汁，貼到烤網的地方有一點焦糖味。你嚐了一瓣，回頭把自己的肉夾過來，擠了幾滴汁。",
+      "background": "leisure-outdoor-barbecue",
+      "light": "day"
+    },
+    {
+      "text": "欸，這個比我平常沾的醬還搭。",
+      "background": "leisure-outdoor-barbecue",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "天黑後肉都吃完了，另一位朋友還把最後兩顆柳丁剖了，放上同一張烤網。這回不是配肉，大家只想吃熱的那一面。你本來買了六顆，還打算留兩顆帶回家，收桌時竟然只剩一小堆橘皮。",
+      "background": "leisure-outdoor-barbecue",
+      "light": "night",
+      "pose": {
+        "mushroom_friend": "neutral"
+      }
+    },
+    {
+      "text": "下次你還是買柳丁。這次我沒分到第二顆。",
+      "background": "leisure-outdoor-barbecue",
+      "light": "night",
+      "speaker": "mushroom_friend",
+      "pose": {
+        "mushroom_friend": "neutral"
+      }
+    },
+    {
+      "text": "剛剛說五顆可以正常吃的人是誰？",
+      "background": "leisure-outdoor-barbecue",
+      "light": "night",
+      "speaker": "teacher"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-030",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "final-exam"
+  },
+  "title": "學期最後一張答案卡",
+  "trigger": {
+    "poolRef": "final-exam",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-004",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-004",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "這學期期末考的最後一科，正好排到你監考。結束的鐘聲一響，你按規定請大家停筆，開始收答案卡。走到其中一張桌子旁，一個學生把卡拿到桌邊，小心遞給你。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "老師，這張交出去，這學期的考試就真的都考完了喔。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "你朝他點點頭。他還坐在原位，沒再開口。你沿著走道把其他答案卡也收齊。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "依規定宣布可以離開後，教室很快就空了。你站在講桌旁整理收齊的答案卡，想起那句說得很輕的「真的都考完了」，也跟著鬆了一口氣。",
+      "background": "school-classroom",
+      "light": "day",
+      "exit": [
+        "student"
+      ]
+    }
+  ]
+}

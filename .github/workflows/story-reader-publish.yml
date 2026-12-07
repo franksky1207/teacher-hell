@@ -2,7 +2,8 @@ name: Publish story reader
 on:
   workflow_dispatch:
   push:
-    branches: [content/events-production-v1, main]
+    # V1 integration commits must never publish; preserve the existing main trigger.
+    branches: [main]
     paths:
       - 'content/events-v1/T/**/*.md'
       - 'content/events-v1/G/**/*.md'

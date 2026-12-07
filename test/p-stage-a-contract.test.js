@@ -168,10 +168,14 @@ test('P4 formal IDs match approved pool; all 111 validate and browser accepts ne
  s.id='test:p4:parents';assert.throws(()=>validatePStory(s,ctx),/morning only/);
  s.trigger.slots=['morning'];s.pages[0].light='night';assert.throws(()=>validatePStory(s,ctx),/daytime only/);
 });
-test('narration sidecars excluded, unexpected JSON rejected, actual empty P4 directory readable',async()=>{
+test('narration sidecars excluded, unexpected JSON rejected, all 111 official P4 stories readable',async()=>{
  assert.equal(isPStorySourceFile('P1','零事件旁白.json'),false);
  assert.equal(isPStorySourceFile('P4','零事件旁白.json'),false);
  assert.equal(isPStorySourceFile('P4','P4-111.json'),true);
  assert.throws(()=>isPStorySourceFile('P4','unknown.json'),/unexpected JSON/);
- assert.deepEqual(await inputsFrom(resolve('content/events-v1/P'),'production',['P4']),[]);
+ const inputs=await inputsFrom(resolve('content/events-v1/P'),'production',['P4']);
+ const expected=taxonomy.find(x=>x.category==='P4').groups.flatMap(g=>g.topics.flatMap(t=>t.storyIds)).sort();
+ assert.equal(inputs.length,111);
+ assert.deepEqual(inputs.map(({bytes})=>JSON.parse(bytes).id).sort(),expected);
+ assert.ok(inputs.every(({bytes,evidence})=>evidence.storyId===JSON.parse(bytes).id));
 });

@@ -97,3 +97,32 @@
 
 基準為實際 73 組 main 正式版＋9 組已核准的 P2 美術候選。P3／P4 全數合格並發布後，背景預覽目標為 8 分類、71 場所、91 版本、182 張；本段僅固定名冊，不代表已完成圖檔、正式 AVG 接入或使用者美術核准。公園步道沿用既有 ID 及 AVG 鍵，其餘六個場所為新增。
 
+## P5 新增 17 組背景｜已核准分類、技術命名與存放規劃（2026-12-07）
+
+以下 17 組為使用者確認的 **P5 新增背景需求與命名方案**；場景、分組、檔名及 AVG 鍵已列為後續製作依據。**僅登錄文件，尚未製圖、技術驗收、預覽接入或正式程式接線。** 不更名、重畫或覆蓋既有 P1～P4、T/G 背景。
+
+預覽沿用既有八大分類：第 51～54、67 組屬 `school`（校園），第 55～66 組屬 `graduation`（畢業旅行）。本批新增 17 個場景 ID，全部僅一個 `day` 版本。維持既有 71 場所／91 版本／182 張為已建置的 P3/P4 預覽基準；**P5 17 組完成且合規接入預覽後**才是 8 分類／88 場所／108 版本／216 張，勿把目標當成目前實際數量。
+
+| 續編 | 預覽分類 | 中文顯示名稱 | 場所 ID | AVG 場景鍵 | 版本 | 橫直同名 WebP 檔名 | 用途 |
+|---:|---|---|---|---|---|---|---|
+| 51 | `school` 校園 | 校慶－班級擺攤區 | `school-anniversary-stalls` | `school:anniversary-stalls` | `day` | `school-anniversary-stalls-day.webp` | 校慶高一、高二擺攤；高三可逛其他年級 |
+| 52 | `school` 校園 | 春季園遊會－商家攤位區 | `school-spring-fair-stalls` | `school:spring-fair-stalls` | `day` | `school-spring-fair-stalls-day.webp` | 高一至高三春季園遊會（校外商家設攤） |
+| 53 | `school` 校園 | 禮堂－大學博覽會 | `school-auditorium-university-fair` | `school:auditorium-university-fair` | `day` | `school-auditorium-university-fair-day.webp` | 高一下、高二下大學博覽會 |
+| 54 | `school` 校園 | 禮堂－正式比賽 | `school-auditorium-competition` | `school:auditorium-competition` | `day` | `school-auditorium-competition-day.webp` | 高一下班呼／校歌正式比賽；符合場地條件的其他禮堂比賽 |
+| 55 | `graduation` 畢業旅行 | 沉浸式光影體驗館 | `graduation-immersive-light-gallery` | `graduation:immersive-light-gallery` | `day` | `graduation-immersive-light-gallery-day.webp` | P5-G01／畢旅D1-A |
+| 56 | `graduation` 畢業旅行 | 復古遊戲館 | `graduation-retro-arcade` | `graduation:retro-arcade` | `day` | `graduation-retro-arcade-day.webp` | P5-G02／畢旅D1-B |
+| 57 | `graduation` 畢業旅行 | 山城觀光聚落 | `graduation-mountain-village` | `graduation:mountain-village` | `day` | `graduation-mountain-village-day.webp` | P5-G03／畢旅D1-C |
+| 58 | `graduation` 畢業旅行 | 山城高處觀景平台 | `graduation-mountain-viewpoint` | `graduation:mountain-viewpoint` | `day` | `graduation-mountain-viewpoint-day.webp` | P5-G04／畢旅D1-C |
+| 59 | `graduation` 畢業旅行 | 卡丁車體驗場 | `graduation-go-kart-track` | `graduation:go-kart-track` | `day` | `graduation-go-kart-track-day.webp` | P5-G05／畢旅D2-A |
+| 60 | `graduation` 畢業旅行 | 高空繩索冒險區 | `graduation-high-ropes-course` | `graduation:high-ropes-course` | `day` | `graduation-high-ropes-course-day.webp` | P5-G06／畢旅D2-C |
+| 61 | `graduation` 畢業旅行 | 戶外漆彈活動場 | `graduation-paintball-field` | `graduation:paintball-field` | `day` | `graduation-paintball-field-day.webp` | P5-G07／畢旅D2-C |
+| 62 | `graduation` 畢業旅行 | 海洋生物館大型展區 | `graduation-aquarium-exhibit` | `graduation:aquarium-exhibit` | `day` | `graduation-aquarium-exhibit-day.webp` | P5-G08／畢旅D3-A |
+| 63 | `graduation` 畢業旅行 | 海底隧道 | `graduation-aquarium-tunnel` | `graduation:aquarium-tunnel` | `day` | `graduation-aquarium-tunnel-day.webp` | P5-G09／畢旅D3-A |
+| 64 | `graduation` 畢業旅行 | 渡輪戶外甲板 | `graduation-ferry-deck` | `graduation:ferry-deck` | `day` | `graduation-ferry-deck-day.webp` | P5-G10／畢旅D3-B |
+| 65 | `graduation` 畢業旅行 | 野生動物觀賞區 | `graduation-wildlife-viewing` | `graduation:wildlife-viewing` | `day` | `graduation-wildlife-viewing-day.webp` | P5-G11／畢旅D3-C |
+| 66 | `graduation` 畢業旅行 | 動物餵食體驗區 | `graduation-animal-feeding` | `graduation:animal-feeding` | `day` | `graduation-animal-feeding-day.webp` | P5-G12／畢旅D3-C |
+| 67 | `school` 校園 | 禮堂－畢業典禮 | `school-auditorium-graduation` | `school:auditorium-graduation` | `day` | `school-auditorium-graduation-day.webp` | 高三下2029-06-01畢典候選A／B／C |
+
+**正式存放路徑（兩方向同名）**：`web/assets/backgrounds/desktop/{檔名}` 為 1920×1080，`web/assets/backgrounds/mobile/{檔名}` 為 1080×1920；兩者皆不透明 RGB WebP。製圖階段只在 `art/p-backgrounds` 保存候選圖片與各組技術證據；`work/p-events-pilot-20261205` 只保存規劃、名冊、預覽組裝／驗證邏輯，不存 WebP 二進位檔。完成、驗收、使用者美術核准、預覽發布與 `main` 正式接入均是不同階段，各階段另依原流程授權。
+
+**場景互相關係**：第 51、52 組同一學校操場但不同擺攤主體；第 53、54、67 組與 `school-auditorium-shared` 是同一所學校禮堂不同活動佈置；第 57、58 組為同一山城不同位置；第 62、63 組為同一海洋生物館不同展區；第 64 組是船上甲板，不得借用 `travel-ferry-terminal-day.webp` 港口碼頭。第 17 組（本表第 67 列）明確供畢典 A/B/C 三篇共用，場景依各篇高三下學期摘要為準。

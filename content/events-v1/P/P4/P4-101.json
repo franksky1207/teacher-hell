@@ -1,0 +1,64 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-101",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "mock-subject"
+  },
+  "title": "只考自己需要的科目",
+  "trigger": {
+    "poolRef": "mock-subject",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-010",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-010",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": -1,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "分科模考的考科間休息，你在走廊遇到一個剛考完自己其中一科的學生。他把已確認的報考資料和當天的考程放在一起，先把剛用過的複習本收好，只留下自己還有報的那科要用的資料。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "老師，我接下來看我有報的這一欄就好，對吧？我剛剛順著整張看，差點連排在前面、我沒報的那科也算進去。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "我們再對一下。你報的下一科就是你圈的這格，開考時間看學校公布在這一欄的就好。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "他順著你指的地方確認完，把考程摺到只露出自己圈的那一格。整張紙一下子好讀多了。",
+      "background": "school-corridor",
+      "light": "day"
+    }
+  ]
+}

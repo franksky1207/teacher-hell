@@ -124,3 +124,21 @@ test('T4 B: confirmed three-year stories retain their actual panel sources acros
  const bad=structuredClone(w);runtimeOf(bad).history.find(h=>h.id===confirmed.id).data.state.panelDelta.掌控++;
  assert.throws(()=>restoreWorldState(bad),/illegal story/);
 });
+
+test('T4 targeted: absent handling evidence does not invent a grade or prevent the lawful terminal report',()=>{
+ // Explicit terminal contract double, not a replacement for a natural three-year run.
+ const w=threeYearContract(),r=runtimeOf(w);
+ for(const h of r.history.filter(h=>h.type==='annual-success')){
+  const e=h.data.evidence,handling=new Set(e.records.filter(x=>x.kind==='handling').map(x=>x.id));
+  e.records=e.records.filter(x=>!handling.has(x.id));
+  e.sources=e.sources.filter(x=>!handling.has(x.id));
+  const summary=e.records.find(x=>x.id===e.summaryRef);
+  summary.evidenceRefs=summary.evidenceRefs.filter(id=>!handling.has(id));
+ }
+ const completion=compileThreeYearCareerCompletion(w);
+ assert.equal(completion.rating.status,'insufficient');
+ assert.equal(completion.rating.score,null);assert.equal(completion.rating.grade,null);
+ assert.deepEqual(completion.rating.missing.map(x=>x.reason),['missing-handling-outcomes']);
+ assert.match(completion.ending.text,/已完成三年任期；處理表現證據不足，未計總評/);
+ assert.equal(completion.cohorts[0].qualification.eligible,20);
+});

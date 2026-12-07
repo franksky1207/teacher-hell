@@ -1,0 +1,66 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-050",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "graduation-exam"
+  },
+  "title": "考卷交出去之後",
+  "trigger": {
+    "poolRef": "graduation-exam",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "admin": {
+      "label": "行政同事",
+      "ref": "person:p4-graduation-admin",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-02"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 0,
+    "情緒": -1,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "照今天排定的分工，你把畢業考的考務資料送到行政辦公室，跟負責接收的同事交接。桌上的表是熟悉的格式，你把該填的填完，翻到最後一欄才問了一句。",
+      "background": "school-administration",
+      "light": "day",
+      "enter": [
+        "admin"
+      ],
+      "pose": {
+        "admin": "neutral"
+      }
+    },
+    {
+      "text": "考務交完，我這邊就算好了吧？",
+      "background": "school-administration",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "今天的交接好了。你是問畢業資格的話，那還要照學校的程序確認，不是考卷送來就能回。",
+      "background": "school-administration",
+      "light": "day",
+      "pose": {
+        "admin": "gesture"
+      },
+      "speaker": "admin"
+    },
+    {
+      "text": "你點點頭。畢業考這個名字，聽起來像是最後一件事；手上的表卻算得很清楚，你今天完成的是把該交的資料交齊。其他還沒確認的，現在不用先替任何人答。",
+      "background": "school-administration",
+      "light": "day"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-048",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "graduation-exam"
+  },
+  "title": "老師最後一次提醒交卷",
+  "trigger": {
+    "poolRef": "graduation-exam",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-008",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "畢業考最後一科排到你監考。收卷前，到了校方允許提醒的時間，你照例請學生檢查姓名和座號。這句話，你從這個班還是高一時就說過很多次，幾乎不用想就講得出來。等結束的鐘聲一響，你請大家停筆，再按規定收卷。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "最後一份也收齊了，大家都還坐在位子上，等你說可以離開。你沿著走道回講桌，有個學生在你經過時小聲開了口。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "老師，我以前都覺得你每次都講這個。剛剛聽到才想到，以後搞不好不會再聽你講一次了。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "他說完還坐在那裡。你低頭看著已經收好的考卷，才發現平常說完就忘的那句話，今天有人特地記住了。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

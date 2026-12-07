@@ -79,7 +79,8 @@ export function pSceneAt(story, index, {backgroundEntries=BACKGROUND_ENTRIES, sl
  if (slotId!==undefined && slots?.length && !slots.includes(slotId)) throw new RangeError('試演時段不在故事資格中');
  const light=authoredLight??(dayOffset===0?slotLight(selectedSlot):null);
  if (background===null) return {dayOffset, background,light,variant:null,entry:null,label:'未指定場所',warning:''};
- const versions=p4Entries(p3Entries(p2Entries(backgroundEntries,story),story),story).filter(entry=>entry.scene===background);
+ backgroundEntries=p4Entries(backgroundEntries,story);
+ const versions=p3Entries(p2Entries(backgroundEntries,story),story).filter(entry=>entry.scene===background);
  if (!versions.length) throw new RangeError('未知正式背景場所：'+background);
  const variant=authoredVariant??p2SeasonalVariant(story,background,light)??p3SeasonalVariant(story,background,light);
  const entry=variant?versions.find(entry=>entry.variant===variant)??null:

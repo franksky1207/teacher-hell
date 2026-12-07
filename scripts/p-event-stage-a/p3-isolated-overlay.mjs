@@ -85,7 +85,7 @@ export async function buildP3Isolated({root,repo,pagesSha,mainSha,sourceSha,out,
   const write=async(p,b)=>{const dst=path.join(out,p); await fs.mkdir(path.dirname(dst),{recursive:true});await fs.writeFile(dst,b);};
   for(const [p,b] of files)await write('stories/p-data/'+p,b);
   await write(base+name,await fs.readFile(new URL('./p3-isolated-backgrounds.mjs',import.meta.url)));
-  const modules=new Set(['game.js','story-preview-picker.js','story-view.js','p-story-library.js','p-story-avg.js','p2-story-backgrounds.js','p3-story-backgrounds.js','scene-background.js']);
+  const modules=new Set(['game.js','story-preview-picker.js','story-view.js','p-story-library.js','p-story-avg.js','p2-story-backgrounds.js','p3-story-backgrounds.js','p4-story-backgrounds.js','scene-background.js']);
   const suffix=n=>n.replace(/\.js$/,'-p3-loopback.js');
   for(const n of modules){
     let src=await fs.readFile(path.join(root,'web',n),'utf8');

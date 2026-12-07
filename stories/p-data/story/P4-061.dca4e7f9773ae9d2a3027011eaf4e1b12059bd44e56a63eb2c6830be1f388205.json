@@ -1,0 +1,83 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-061",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "parents"
+  },
+  "title": "先聽別人的問題",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      2
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "aisle": {
+      "label": "靠走道的家長",
+      "ref": "person:p4-h2-parent-61-aisle",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-03"
+      }
+    },
+    "neighbor": {
+      "label": "鄰座家長",
+      "ref": "person:p4-h2-parent-61-neighbor",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-01"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": -1,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "上午的班級說明快到提問時間，教室裡坐著好幾位家長。靠走道有一位拿著筆，在紙上圈住一行字。旁邊的家長也在看手上的資料，兩張紙停在同一頁。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "aisle",
+        "neighbor"
+      ],
+      "pose": {
+        "aisle": "side",
+        "neighbor": "side"
+      }
+    },
+    {
+      "text": "請問孩子帶回來的班級通知，是不是每一張都要家長簽名？",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "neighbor": "neutral"
+      },
+      "speaker": "neighbor"
+    },
+    {
+      "text": "要回覆的通知會寫清楚。像今天這份是給您看的說明，不用簽。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "靠走道的家長本來也把手抬到一半，聽完就放下來，在剛才圈過的地方補了一行字。鄰座的家長也把資料翻到下一頁，你便接著往下說明。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "aisle": "neutral",
+        "neighbor": "side"
+      }
+    }
+  ]
+}

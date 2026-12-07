@@ -1,0 +1,87 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-080",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "一本找不到頁碼的講義",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "finder": {
+      "ref": "student-016",
+      "label": "找題目的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-016",
+        "wear": "uniform-summer"
+      }
+    },
+    "reader": {
+      "ref": "student-019",
+      "label": "翻講義的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-019",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 2,
+    "情緒": 0,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "自習的空檔，你在教室裡聽見一個學生找隔壁同學討論題目，指著講義報了頁碼。隔壁翻到那一頁，兩個人探頭一看，他這本有張車站插圖，隔壁那本卻整頁都是字。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "finder",
+        "reader"
+      ],
+      "expression": {
+        "finder": "calm",
+        "reader": "calm"
+      }
+    },
+    {
+      "text": "你確定是二十六？我這頁都是字，沒有你那張圖耶。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "reader",
+      "expression": {
+        "reader": "surprised"
+      }
+    },
+    {
+      "text": "我這本前面多了兩頁。算了，我念開頭給你聽。「小鎮的車站搬走以後」，有這句嗎？",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "finder",
+      "expression": {
+        "reader": "calm"
+      }
+    },
+    {
+      "text": "隔壁往前翻了兩頁，手指停在那行字上。他沒急著回話，反而把下一句也念給對方聽。這次兩本講義終於接得上了。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "對，就是這題！我想問的是，他為什麼要特別提到舊站前面那條路？",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "finder"
+    }
+  ]
+}

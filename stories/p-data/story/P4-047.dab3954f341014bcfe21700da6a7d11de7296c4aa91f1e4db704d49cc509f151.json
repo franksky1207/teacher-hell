@@ -1,0 +1,64 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-047",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "graduation-exam"
+  },
+  "title": "還是跟以前一樣會緊張",
+  "trigger": {
+    "poolRef": "graduation-exam",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-010",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-010",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": -1,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "畢業考開始前，你在走廊遇到一個學生。他靠著牆休息，手上還拿著複習資料，卻沒急著看。你問他還好嗎，他先慢慢吐了口氣。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "我以為你考到現在，應該沒那麼緊張了。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "還是會啊。高一的時候一緊張，我連休息時間都在翻。現在先站一下，把這口氣吐完。等一下還有哪裡想看，就看那一點就好。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "他把紙先垂在手邊，沒有為了證明自己不慌硬把它翻開。你也沒再催他趕快看完，兩個人就在走廊上安靜了一會兒。",
+      "background": "school-corridor",
+      "light": "day"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-049",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "graduation-exam"
+  },
+  "title": "考完還是要回學校",
+  "trigger": {
+    "poolRef": "graduation-exam",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "bag": {
+      "ref": "student-019",
+      "label": "把書都收起來的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-019",
+        "wear": "uniform-summer"
+      }
+    },
+    "near": {
+      "ref": "student-035",
+      "label": "旁邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-035",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "畢業考最後一科結束後，教室裡有兩個學生把東西收得特別快。一個說以後來學校應該只剩畢業典禮，另一個看他把書全收進包包，才問他是不是打算就這樣全帶回家。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "bag",
+        "near"
+      ],
+      "expression": {
+        "bag": "calm",
+        "near": "calm"
+      }
+    },
+    {
+      "text": "考完是考完，後面還有原定的課。照學校公布的安排來，不是今天一交卷就等典禮。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "我剛還想說終於可以把抽屜清空了。那本上課還要用的，我應該先撈回來。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "bag"
+    },
+    {
+      "text": "他看了看塞得有點滿的包包，旁邊的同學笑著提醒他，書剛才是從最下面塞進去的。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "near": "happy"
+      }
+    }
+  ]
+}

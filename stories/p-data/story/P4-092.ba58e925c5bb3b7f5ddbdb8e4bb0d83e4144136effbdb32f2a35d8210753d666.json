@@ -1,0 +1,64 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-092",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "mock-gsat"
+  },
+  "title": "模考前的作答順序",
+  "trigger": {
+    "poolRef": "mock-gsat",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-002",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-002",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": -1,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "學測模考還沒開始，一個學生在教室跟你說，他平常自己練習都是一路往下寫，最近才試著把比較有把握的題目先找出來。今天要正式計時了，他忽然想確認，到時候是不是也能照這個順序來。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "我不用照題號一題一題寫吧？在家練可以自己翻，在這裡我怕有哪一部分是要先等的。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "先等監考按這場的流程講清楚，聽到可以翻才翻。開始作答以後，哪些部分能自己安排，也照當科說明。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "他點點頭，把自己練習時寫的兩種順序收起來。怎麼開考照流程，等能開始作答了，再按當科的規定想怎麼分配。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

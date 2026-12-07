@@ -1,0 +1,79 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-086",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "老師也會翻參考資料",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-019",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-019",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 2,
+    "情緒": 0,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "週六自習可以來問問題的空檔，有個學生帶著你上課用的講義到辦公室。平常上課沒細講的那張圖，他把每一欄的百分比都加了起來。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "老師，加起來怎麼超過一百？這些不是同一批人嗎？",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "是同一批。等我看一下原來的調查怎麼問，我不記得它是讓人選幾項。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "你從架上拿下備課用的參考書，翻到那張圖的出處。原題寫著「可複選」，你把攤開的書轉給他看。",
+      "background": "school-teachers-office",
+      "light": "day"
+    },
+    {
+      "text": "一個人選兩項，兩欄都會算到他。每欄各算各的比例，不用湊成一百。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "原來你剛剛也要查喔。我還以為你看到那張圖就記得了。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "expression": {
+        "student": "surprised"
+      },
+      "speaker": "student"
+    }
+  ]
+}

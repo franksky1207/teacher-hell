@@ -1,0 +1,79 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-071",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "午餐時間的選擇困難",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "warm": {
+      "ref": "student-030",
+      "label": "想吃熱食的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-030",
+        "wear": "uniform-summer"
+      }
+    },
+    "rice": {
+      "ref": "student-021",
+      "label": "想吃飯糰的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-021",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "週六自習到了午餐時間，教室裡兩個學生在聊中午要吃什麼。一個說想吃熱的，另一個比較想吃飯糰。你本來以為他們要一路比到哪樣最好吃。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "warm",
+        "rice"
+      ],
+      "expression": {
+        "warm": "calm",
+        "rice": "calm"
+      }
+    },
+    {
+      "text": "有熱的當然好。可是吃一碗要花半個午餐時間等，那我連湯都不一定喝得完。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "warm"
+    },
+    {
+      "text": "我想吃飯糰就是覺得快啊。不然你問我想不想慢慢喝湯，我也想。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "rice"
+    },
+    {
+      "text": "聽完這兩句，你才發現他們想吃的雖然不一樣，最不想做的倒是同一件：花一半時間等開飯。兩個人對看一眼，一起笑了。午餐還是各照原本的安排，不用硬湊成同一道菜。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "warm": "happy",
+        "rice": "happy"
+      }
+    }
+  ]
+}

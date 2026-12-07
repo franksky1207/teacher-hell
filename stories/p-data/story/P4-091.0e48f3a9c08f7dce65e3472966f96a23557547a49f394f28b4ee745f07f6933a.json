@@ -1,0 +1,86 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-091",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "最後留下的水壺",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "finder": {
+      "ref": "student-015",
+      "label": "撿筆的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-015",
+        "wear": "uniform-summer"
+      }
+    },
+    "owner": {
+      "ref": "student-010",
+      "label": "前座的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-010",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "週六自習快結束了，教室裡還沒有人走。你看見靠走道的一個學生彎腰撿筆，起身時碰了碰前座的椅背。前座的同學正把椅子往桌邊收，聽見動靜就回過頭。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "finder",
+        "owner"
+      ],
+      "expression": {
+        "finder": "calm",
+        "owner": "calm"
+      }
+    },
+    {
+      "text": "從你站的地方看過去，桌邊只有一截藍色的提帶。前座的同學大概也只看到那一截，順手把自己的書包提起來看。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "不是書包啦，你的水壺還掛在旁邊。我剛剛低頭才看到。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "finder"
+    },
+    {
+      "text": "欸，真的。謝啦，我剛拉拉鍊的時候還以為都裝好了。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "owner": "surprised"
+      },
+      "speaker": "owner"
+    },
+    {
+      "text": "他取下水壺，把它塞進書包側袋。兩個人說話的聲音很輕，還在讀書的人連頭都沒抬。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "owner": "calm"
+      }
+    }
+  ]
+}

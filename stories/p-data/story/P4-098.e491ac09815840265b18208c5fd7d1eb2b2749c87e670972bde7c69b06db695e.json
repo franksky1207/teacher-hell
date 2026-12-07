@@ -1,0 +1,64 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-098",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "mock-gsat"
+  },
+  "title": "模考之後才知道自己漏練什麼",
+  "trigger": {
+    "poolRef": "mock-gsat",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-016",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-016",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 2,
+    "情緒": 0,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "今天的模考考程告一段落，還在校內休息時，你在走廊看見一個學生拿著自己的筆記，想了半天才寫下一行。你問他在記什麼，他把本子轉過來。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "我平常練的，都是資料已經幫我排好了，再拿來比。剛才要先自己從兩份資料找能放在一起比的東西，我光在找就花了好久。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "他沒有記自己覺得考幾分，只寫「先找出能拿來比的資料」。那行字不長，也沒抄任何一道題。",
+      "background": "school-corridor",
+      "light": "day"
+    },
+    {
+      "text": "學測前我想挑幾份沒整理過的練一下。不然一直做排好的，我還會以為自己這一步很熟。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-020",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "regular-exam"
+  },
+  "title": "考試用桌上的鉛筆印",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "first": {
+      "ref": "student-010",
+      "label": "擦桌子的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-010",
+        "wear": "uniform-summer"
+      }
+    },
+    "second": {
+      "ref": "student-016",
+      "label": "旁邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-016",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 0,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "考完後的休息時間，你在教室裡看到一個學生準備攤開筆記來寫，低頭才發現桌上幾道黑線都是鉛筆印。他用橡皮擦順手擦了幾下，旁邊的同學看見，也開始找自己桌上有沒有。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "first",
+        "second"
+      ],
+      "expression": {
+        "first": "calm",
+        "second": "calm"
+      }
+    },
+    {
+      "text": "我這邊也有。剛才考的時候我還以為是桌子刮傷。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "second"
+    },
+    {
+      "text": "你沒開口叫人打掃。兩個人擦掉手邊的印子，撥掉桌上的橡皮擦屑，一個攤開筆記，另一個也把自己的東西放回桌上。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "考試的時候桌面空空的，什麼都不敢多放。現在東西又慢慢擺回來，教室也像回到平常的樣子了。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

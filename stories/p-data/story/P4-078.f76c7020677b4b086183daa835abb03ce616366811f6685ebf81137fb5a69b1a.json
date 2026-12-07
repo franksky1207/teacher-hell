@@ -1,0 +1,75 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-078",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "有人用紙，有人用平板",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "paper": {
+      "ref": "student-003",
+      "label": "拿紙本的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "uniform-summer"
+      }
+    },
+    "tablet": {
+      "ref": "student-035",
+      "label": "用平板的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-035",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 2,
+    "情緒": 0,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "週六自習時，你經過兩個鄰座的學生。一個翻開紙本筆記，左右兩頁各夾了張小紙條；另一個照學校原有的規定，用平板整理自己的筆記。到了排定的休息時間，兩人才互相問起上次那個例子，看誰能先找到。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "paper",
+        "tablet"
+      ],
+      "expression": {
+        "paper": "calm",
+        "tablet": "calm"
+      }
+    },
+    {
+      "text": "我記得是在右邊下面。你看，翻過來就是了。可是你要我講那頁的標題，我真的不知道。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "paper"
+    },
+    {
+      "text": "我倒是只記得那個例子有提到下雨。你看，打「雨」就找到了。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "tablet"
+    },
+    {
+      "text": "你往桌上一看，兩邊找到的是同一個例子。紙本那頁有塊很顯眼的空白，難怪記得位置；平板上連前一章提到雨的另外兩段也一起跑了出來。兩人各自留著要看的那一段，等休息結束就能從那裡接著讀。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-034",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "final-exam"
+  },
+  "title": "考試不等於成績已經出來",
+  "trigger": {
+    "poolRef": "final-exam",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-017",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-017",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": -1,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "期末考後還在校內休息，一個學生在走廊上叫住你。他本來想問成績，大概又覺得現在太早，改口問什麼時候能查。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "考完不等於馬上查得到。要先改卷、登錄，等學校通知開放再去看。還沒開放的話，一直刷也不會先看到。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "喔。我原本想說，既然要等，不然我先把有把握的加一加。可是剛才那題我現在都能想到兩種答案。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "他原本還在掰手指頭算，說到一半就停住了。",
+      "background": "school-corridor",
+      "light": "day"
+    },
+    {
+      "text": "算了，我等查得到再看。不然同一張考卷，我自己可以算出三種分數。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    }
+  ]
+}

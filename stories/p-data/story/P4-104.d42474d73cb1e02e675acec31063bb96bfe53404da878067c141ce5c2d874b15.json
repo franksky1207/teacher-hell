@@ -1,0 +1,89 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-104",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "formal-gsat-day1"
+  },
+  "title": "服務區的備用品",
+  "trigger": {
+    "poolRef": "formal-gsat-day1",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "staff": {
+      "ref": "person:p4-gsat-day1-service-teacher",
+      "label": "同事",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-02"
+      }
+    },
+    "student": {
+      "ref": "student-006",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 0,
+    "情緒": -1,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "學測首日兩科中間，你和同事照學校原有安排，在開放給考生的服務休息區整理桌上的備用品。飲水先排在看得到的地方，桌下那一批原本就是留著補的。",
+      "background": "outside-exam-candidate-lounge",
+      "light": "day",
+      "enter": [
+        "staff"
+      ],
+      "pose": {
+        "staff": "side"
+      }
+    },
+    {
+      "text": "備用的水還在下面。外面這排快拿完再補，桌上不用一次擺滿。",
+      "background": "outside-exam-candidate-lounge",
+      "light": "day",
+      "pose": {
+        "staff": "gesture"
+      },
+      "speaker": "staff"
+    },
+    {
+      "text": "同事還站在桌旁，班上一位今天確實有應考的學生走過來，指了指桌上的水。",
+      "background": "outside-exam-candidate-lounge",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      },
+      "pose": {
+        "staff": "neutral"
+      }
+    },
+    {
+      "text": "老師，這瓶可以拿嗎？剛考完一科，才想起我還沒喝水。",
+      "background": "outside-exam-candidate-lounge",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "你點頭。他拿了一瓶，到桌邊坐著喝。同事還在原位看桌上有多少瓶，你把剩下的往前擺一點。沒有擺滿桌，水也不會被別的東西擋住。",
+      "background": "outside-exam-candidate-lounge",
+      "light": "day"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-074",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "把答案遮住再試一次",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "cover": {
+      "ref": "student-017",
+      "label": "遮答案的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-017",
+        "wear": "uniform-summer"
+      }
+    },
+    "asker": {
+      "ref": "student-035",
+      "label": "詢問的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-035",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "週六自習的休息空檔，你看到學生用一張白紙蓋住練習冊的解答，只露出上面的提示。旁邊的同學以為他在找要寫的空位，靠過來才看到底下其實有答案。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "cover",
+        "asker"
+      ],
+      "expression": {
+        "cover": "calm",
+        "asker": "calm"
+      }
+    },
+    {
+      "text": "我在看自己不偷瞄，還能想出多少。要背詞義的時候，我整排看過去都覺得認得，蓋住才知道哪個沒記起來。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "cover"
+    },
+    {
+      "text": "這個我都拿來試有步驟的題。看解答會覺得我也會，遮起來，就知道下一步到底接不接得上。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "asker"
+    },
+    {
+      "text": "白紙下面明明就有可以抄的答案。那位學生沒急著掀開，先在旁邊寫下自己想起來的那一小段。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

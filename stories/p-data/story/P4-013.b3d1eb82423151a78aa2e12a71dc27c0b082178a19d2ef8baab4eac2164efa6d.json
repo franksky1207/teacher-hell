@@ -1,0 +1,76 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-013",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "regular-exam"
+  },
+  "title": "老師今天沒有考這科",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "student": {
+      "ref": "student-019",
+      "label": "學生",
+      "art": {
+        "kind": "student",
+        "id": "student-019",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "考完一科，走廊上有個學生拿著剛才那科可以帶走的題目紙，一看到你就快步靠過來。他把折起來的那頁翻開，指的位置倒是比他開口還快。",
+      "background": "school-corridor",
+      "light": "day",
+      "enter": [
+        "student"
+      ],
+      "expression": {
+        "student": "calm"
+      }
+    },
+    {
+      "text": "老師，這題你看到的時候有沒有也愣一下？我一直以為自己漏看一行。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student"
+    },
+    {
+      "text": "沒有，我也是你拿過來才第一次看到這題。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "他還把紙朝你這邊轉了一下，才聽懂自己問得有多順口，笑著把題目紙折起來收好。",
+      "background": "school-corridor",
+      "light": "day",
+      "expression": {
+        "student": "happy"
+      }
+    },
+    {
+      "text": "喔對，我剛還差點問你寫到第幾題。先不管這題了，下一科還沒考。",
+      "background": "school-corridor",
+      "light": "day",
+      "speaker": "student",
+      "expression": {
+        "student": "calm"
+      }
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-007",
+  "category": "P5",
+  "classification": {
+    "groupId": "japan-visit",
+    "topicId": "2026:autumn:japan-visit:1"
+  },
+  "title": "翻譯機也救不了的對話",
+  "trigger": {
+    "poolRef": "2026:autumn:japan-visit:1",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-003",
+      "label": "靠窗畫自畫像的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "uniform-winter"
+      }
+    },
+    "j1": {
+      "ref": "temporary:p5:p5-007:j1",
+      "label": "與靠窗畫自畫像的本班同學配對的日本搭檔",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-young-male-01"
+      }
+    },
+    "b": {
+      "ref": "student-006",
+      "label": "中庭樹下拍照的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "uniform-winter"
+      }
+    },
+    "j2": {
+      "ref": "temporary:p5:p5-007:j2",
+      "label": "與中庭樹下拍照的本班同學配對的日本搭檔",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-young-male-02"
+      }
+    },
+    "c": {
+      "ref": "student-008",
+      "label": "回教室在門邊傳照片的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-winter"
+      }
+    },
+    "j3": {
+      "ref": "temporary:p5:p5-007:j3",
+      "label": "與回教室在門邊傳照片的本班同學配對的日本搭檔",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-young-male-03"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 3,
+    "情緒": 3,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "日本學校來訪那天，我才把教室後門打開，就看見我們班靠窗的同學拿筆在畫自己的臉。旁邊的日本搭檔則捧著手機，一臉認真地研究那張畫。\n\n",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "a",
+        "j1"
+      ],
+      "pose": {
+        "j1": "weight-shift"
+      }
+    },
+    {
+      "text": "「老師，我剛剛跟他說，照片裡那個人是我，我不上相。結果你看。」",
+      "speaker": "a",
+      "expression": {
+        "a": "embarrassed"
+      }
+    },
+    {
+      "text": "手機翻回中文，最後四個字變成了「我不合照」。難怪對方立刻收起相機。我們班這位趕緊舉起自畫像，把本來就歪的鼻子又畫歪一點，再指指自己：",
+      "pose": {
+        "j1": "neutral"
+      }
+    },
+    {
+      "text": "「照片，這樣。本人，帥。」",
+      "speaker": "a",
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "搭檔聽懂後，立刻把畫舉在兩人中間。這次兩個人都搶著按快門。\n\n",
+      "pose": {
+        "j1": "gesture"
+      }
+    },
+    {
+      "text": "我跟著參訪隊伍到中庭，樹下另一組正在決定要拍影片還是照片。本班同學想說「拍一張就好」，手機卻在他說完以後，把附近響起的預備鐘也錄了進去，畫面上多出一行「叮咚」。",
+      "background": "school-courtyard",
+      "light": "day",
+      "exit": [
+        "a",
+        "j1"
+      ],
+      "enter": [
+        "b",
+        "j2"
+      ]
+    },
+    {
+      "text": "日本學生以為那也是拍照口令，面對鏡頭，很端正地喊了一聲"
+    },
+    {
+      "text": "「叮咚！」",
+      "speaker": "j2"
+    },
+    {
+      "text": "按快門的手一抖，照片裡只剩樹葉。",
+      "expression": {
+        "b": "surprised"
+      }
+    },
+    {
+      "text": "兩人看完乾脆重拍，這次一起喊，倒是沒人再手抖。\n\n",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "回教室收東西，門邊那組還在傳手機。日本搭檔問能不能把照片傳給他，我們班的孩子回了",
+      "background": "school-classroom",
+      "light": "day",
+      "exit": [
+        "b",
+        "j2"
+      ],
+      "enter": [
+        "c",
+        "j3"
+      ]
+    },
+    {
+      "text": "「可以啊」，",
+      "speaker": "c"
+    },
+    {
+      "text": "對方卻還是一直等。"
+    },
+    {
+      "text": "湊近一看，原來螢幕停在上一句「等一下」，剛才兩個人都忘了按麥克風。",
+      "pose": {
+        "j3": "weight-shift"
+      }
+    },
+    {
+      "text": "孩子索性把照片點開，手指從自己的手機一路「走」到對方手上。對方立刻也打開手機，兩顆腦袋低下去研究怎麼傳。\n\n"
+    },
+    {
+      "text": "我拉上後門前，靠窗那兩個還沒走。日本學生指著早上的合照，學了一個字：",
+      "exit": [
+        "c",
+        "j3"
+      ],
+      "enter": [
+        "a",
+        "j1"
+      ],
+      "pose": {
+        "j1": "gesture"
+      }
+    },
+    {
+      "text": "「帥。」",
+      "speaker": "j1"
+    },
+    {
+      "text": "我們班那位本來都擺好姿勢了，才發現人家的手指指在那張歪鼻子的畫上。",
+      "expression": {
+        "a": "embarrassed"
+      }
+    }
+  ]
+}

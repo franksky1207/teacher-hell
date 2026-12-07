@@ -1,0 +1,205 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-008",
+  "category": "P5",
+  "classification": {
+    "groupId": "japan-visit",
+    "topicId": "2026:autumn:japan-visit:1"
+  },
+  "title": "臺灣午餐文化大挑戰",
+  "trigger": {
+    "poolRef": "2026:autumn:japan-visit:1",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-003",
+      "label": "中庭聊餐桶的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "uniform-winter"
+      }
+    },
+    "j1": {
+      "ref": "temporary:p5:p5-008:j1",
+      "label": "與中庭聊餐桶的本班同學配對的日本搭檔",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-young-male-01"
+      }
+    },
+    "b": {
+      "ref": "student-006",
+      "label": "教室後排午休的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "uniform-winter"
+      }
+    },
+    "j2": {
+      "ref": "temporary:p5:p5-008:j2",
+      "label": "與教室後排午休的本班同學配對的日本搭檔",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-young-male-02"
+      }
+    },
+    "c": {
+      "ref": "student-008",
+      "label": "走廊提水壺的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-winter"
+      }
+    },
+    "j3": {
+      "ref": "temporary:p5:p5-008:j3",
+      "label": "與走廊提水壺的本班同學配對的日本搭檔",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-young-male-03"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 3,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "中午我經過中庭，日本來訪團裡有個學生正看著送往各班的不鏽鋼餐桶，一桶一桶數過去。我們班跟他同組的同學問：",
+      "background": "school-courtyard",
+      "light": "day",
+      "enter": [
+        "a",
+        "j1"
+      ]
+    },
+    {
+      "text": "「你在猜哪一桶是飯嗎？」",
+      "speaker": "a"
+    },
+    {
+      "text": "對方搖頭，把手機上的問題給他看：「這麼多人一起吃，你怎麼知道哪塊肉是你的？」\n\n",
+      "pose": {
+        "j1": "gesture"
+      }
+    },
+    {
+      "text": "我們班這位愣了一下，自己先笑了：",
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "「還在桶子裡的時候，我也不知道哪塊是我的啊！」",
+      "speaker": "a"
+    },
+    {
+      "text": "他伸出一根手指：",
+      "pose": {
+        "j1": "neutral"
+      }
+    },
+    {
+      "text": "「今天的雞腿，一人一隻。青菜可以先拿少一點，喜歡再添。你們呢？」",
+      "speaker": "a"
+    },
+    {
+      "text": "日本學生翻出平常帶去學校的便當照片。盒子剛掀開，飯上就有一塊煎得焦焦的肉。他說那是自己最喜歡的一塊，早上裝盒時就偷偷挑好了。",
+      "expression": {
+        "a": "calm"
+      },
+      "pose": {
+        "j1": "gesture"
+      }
+    },
+    {
+      "text": "兩個人又低頭放大照片，看那塊肉到底焦到什麼程度。\n\n",
+      "pose": {
+        "j1": "weight-shift"
+      }
+    },
+    {
+      "text": "我吃完飯回教室，便當盒已經收得差不多，後排另一對搭檔還坐著。來訪的孩子小聲問是不是要考試，怎麼大家忽然不講話了。",
+      "background": "school-classroom",
+      "light": "day",
+      "exit": [
+        "a",
+        "j1"
+      ],
+      "enter": [
+        "b",
+        "j2"
+      ]
+    },
+    {
+      "text": "本班同學指指時鐘，小聲得幾乎只剩氣音："
+    },
+    {
+      "text": "「沒有啦，午休。你不用硬睡，只要不要吵到人。」",
+      "speaker": "b"
+    },
+    {
+      "text": "對方說在自己學校，吃完還有一點時間可以聊天，聊到一半被鐘聲打斷是常有的事。他看了看桌面，又問："
+    },
+    {
+      "text": "「眼鏡呢？」",
+      "speaker": "j2"
+    },
+    {
+      "text": "本班這位摘下眼鏡收進眼鏡盒，才把臉埋進手臂。對方點點頭，照著收好自己的，還把盒子推遠一點，免得手肘碰掉。\n\n",
+      "pose": {
+        "j2": "weight-shift"
+      }
+    },
+    {
+      "text": "午休過後，我到走廊透氣。從飲水機往回走的那一組一人提著一支水壺，日本學生看看時間，加快了腳步。本班搭檔說：",
+      "background": "school-corridor",
+      "light": "day",
+      "exit": [
+        "b",
+        "j2"
+      ],
+      "enter": [
+        "c",
+        "j3"
+      ],
+      "pose": {
+        "j3": "side"
+      }
+    },
+    {
+      "text": "「不用跑，這個是叫我們起床，還沒上課。」",
+      "speaker": "c"
+    },
+    {
+      "text": "對方鬆了口氣，又把腳步放慢：",
+      "pose": {
+        "j3": "neutral"
+      }
+    },
+    {
+      "text": "「那你們這裡，連睡過頭都有全校叫醒服務喔？」",
+      "speaker": "j3"
+    },
+    {
+      "text": "本班這位回頭望一眼教室，壓低聲音："
+    },
+    {
+      "text": "「有啊。不過你看，也不是每次都有效。」",
+      "speaker": "c",
+      "expression": {
+        "c": "happy"
+      }
+    }
+  ]
+}

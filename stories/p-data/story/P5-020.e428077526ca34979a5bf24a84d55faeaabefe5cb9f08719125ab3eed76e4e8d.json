@@ -1,0 +1,109 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-020",
+  "classification": {
+    "groupId": "christmas",
+    "topicId": "2026:autumn:christmas:123"
+  },
+  "title": "今晚最搶戲的觀眾",
+  "trigger": {
+    "poolRef": "2026:autumn:christmas:123",
+    "slots": [
+      "private"
+    ],
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-008",
+      "label": "跟著哼歌的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-027",
+      "label": "挨著坐的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-027",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 2,
+    "熱忱": 2,
+    "情緒": 4,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "禮堂的舞台上剛開始唱，我就聽見旁邊有人用氣音跟著哼。轉頭一看，是班上平常不太說話的那位，歌詞一個字沒漏，連肩膀也跟著晃。\n\n",
+      "light": "night",
+      "background": "school-auditorium",
+      "variant": "christmas",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "挨著坐的同學歪過頭：",
+      "light": "night",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "surprised"
+      }
+    },
+    {
+      "text": "「你會唱喔？」\n\n",
+      "light": "night",
+      "speaker": "b"
+    },
+    {
+      "text": "「這首我從小就會啊。」",
+      "light": "night",
+      "speaker": "a"
+    },
+    {
+      "text": "說完又正好接上下一句，連拍子都沒丟。\n\n",
+      "light": "night"
+    },
+    {
+      "text": "等唱到最熱鬧那段，附近幾排都拍起手來，我也跟著拍了幾下。歌唱完，剛才問話的同學還把手舉在半空：",
+      "light": "night",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "「老師，你有看到嗎？我旁邊這位比台上還忙欸。」\n\n",
+      "light": "night",
+      "speaker": "b"
+    },
+    {
+      "text": "唱歌那位看著那雙還沒放下來的手：",
+      "light": "night"
+    },
+    {
+      "text": "「你拍那麼大聲，我唱哪一句你聽得見嗎？」\n\n",
+      "light": "night",
+      "speaker": "a"
+    },
+    {
+      "text": "我只好低著頭笑。還好沒問我，因為我也沒聽見。",
+      "light": "night"
+    }
+  ]
+}

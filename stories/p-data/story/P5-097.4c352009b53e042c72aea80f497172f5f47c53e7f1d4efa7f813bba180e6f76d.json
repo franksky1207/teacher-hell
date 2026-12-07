@@ -1,0 +1,183 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-097",
+  "classification": {
+    "groupId": "fair",
+    "topicId": "2029:spring:fair:123"
+  },
+  "title": "老師，我們今天要逛得徹底一點！",
+  "trigger": {
+    "poolRef": "2029:spring:fair:123",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-006",
+      "label": "走前面、說要仔細逛的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-022",
+      "label": "同行、會比划鏡子位置的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-022",
+        "wear": "uniform-summer"
+      }
+    },
+    "c": {
+      "ref": "student-013",
+      "label": "午間提起紙背花樣的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-013",
+        "wear": "uniform-summer"
+      }
+    },
+    "d": {
+      "ref": "student-036",
+      "label": "午後第一次來聊展示的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-036",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "上午，我在操場的校外商家攤位區碰見班上兩個同學。走在前面的那位說：",
+      "light": "day",
+      "background": "school-spring-fair-stalls",
+      "enter": [
+        "a",
+        "b"
+      ],
+      "expression": {
+        "a": "happy",
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「老師，高中最後一次園遊會了。我們今天要逛得徹底一點，不能又只走平常最順的那排。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "結伴的同學往後看了看，問："
+    },
+    {
+      "text": "「難道每一攤都要看？你等一下可不要在第一攤就蹲半天。」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "結果先停下來的還是走前面那位。隔著兩攤有面小鏡子，從走道遠遠看，好像照到了操場另一側。"
+    },
+    {
+      "text": "真的走近才發現，那面鏡子是折成好幾個角度的，畫面拼在一起，已經分不出哪一塊是他們剛走過來的地方。",
+      "expression": {
+        "a": "surprised"
+      }
+    },
+    {
+      "text": "同行的同學原本還在催，後來也跟著左右挪了兩步，看自己從哪個角度會突然出現在鏡子裡。\n\n",
+      "expression": {
+        "b": "surprised"
+      }
+    },
+    {
+      "text": "中午我又沿同一排走回來。早上說要逛仔細的那位已經先去了另一頭看展架，",
+      "exit": [
+        "a"
+      ]
+    },
+    {
+      "text": "同行的同學還站在原處，興奮地向我比劃他們從鏡子裡怎麼找我們天天經過的操場。",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "這時，有位上午沒跟他們一起逛的同學從旁邊走來，說後排還藏著一攤，從外面看只有一疊空白紙，紙翻到反面才看得見不同的花樣。\n\n",
+      "enter": [
+        "c"
+      ],
+      "expression": {
+        "c": "calm"
+      }
+    },
+    {
+      "text": "同行的同學聽完笑了："
+    },
+    {
+      "text": "「我在這個操場走了三年，還以為哪裡一眼看得完。今天結果連一張紙都只看到一半。」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "下午在走道上，又有同學推薦我看看另一頭的展示。這位早上沒和那兩人一起逛，中午也沒來聊過攤位。",
+      "enter": [
+        "d"
+      ],
+      "exit": [
+        "b",
+        "c"
+      ],
+      "expression": {
+        "d": "calm"
+      }
+    },
+    {
+      "text": "有張紙板攤平時很不起眼，沿著原來的折線一拉，才看得出是一棟小房子。"
+    },
+    {
+      "text": "那位同學先去找能看清楚又不擋人的地方。"
+    },
+    {
+      "text": "等我回頭，早上那兩位也沿著走道過來了。\n\n",
+      "enter": [
+        "a",
+        "b"
+      ],
+      "exit": [
+        "d"
+      ],
+      "expression": {
+        "a": "calm",
+        "b": "happy"
+      }
+    },
+    {
+      "text": "一開始說要逛仔細的同學往遠處看，才想起還有一整段沒走到，不甘心地問："
+    },
+    {
+      "text": "「我們明明早上就出發了，怎麼現在還有沒看的？」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "同行那位卻笑："
+    },
+    {
+      "text": "「可是我今天有在鏡子裡看見你站反邊三次欸，哪有白逛。」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "他們還是沒把每一攤走完。走之前兩人又往那面鏡子看了一眼，這次沒算逛到第幾攤，只比誰能先找到我們剛才站的位置。",
+      "expression": {
+        "a": "happy"
+      }
+    }
+  ]
+}

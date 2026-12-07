@@ -1,0 +1,79 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-038",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "final-exam"
+  },
+  "title": "這學期最常用的是哪一本",
+  "trigger": {
+    "poolRef": "final-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "compare": {
+      "ref": "student-001",
+      "label": "比較教材的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-001",
+        "wear": "uniform-winter"
+      }
+    },
+    "near": {
+      "ref": "student-030",
+      "label": "旁邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-030",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "期末考兩科中間，一個學生把幾本教材攤在桌上。他原本以為最難讀的那本一定翻得最舊，可是那本的頁角還整整齊齊，旁邊另一本一放下就自己翻到中間。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "compare"
+      ],
+      "expression": {
+        "compare": "calm"
+      }
+    },
+    {
+      "text": "最難那本我反而都用講義。這本我常常翻回來找例子，難怪一攤開就在這裡。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "compare"
+    },
+    {
+      "text": "我剛好相反。難讀那本我找半天才知道那一頁在哪，頁角都被我捏皺了。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "near"
+      ],
+      "expression": {
+        "near": "calm"
+      },
+      "speaker": "near"
+    },
+    {
+      "text": "你聽他們講完，才發現兩個人說的「常用」也不太一樣。一個是知道例子在哪，所以常翻；另一個是每次都找不到，才翻得那麼勤。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

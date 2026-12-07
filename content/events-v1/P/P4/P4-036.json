@@ -1,0 +1,81 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-036",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "final-exam"
+  },
+  "title": "借來的橡皮擦終於還了",
+  "trigger": {
+    "poolRef": "final-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "borrower": {
+      "ref": "student-012",
+      "label": "借橡皮擦的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-012",
+        "wear": "uniform-winter"
+      }
+    },
+    "lender": {
+      "ref": "student-008",
+      "label": "借出橡皮擦的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "期末考後在教室休息時，一個學生翻開鉛筆盒，摸到一塊切得方方正正的橡皮擦。他沒拿來擦，倒是連盒子都沒蓋，就朝旁邊的同學遞了過去。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "borrower",
+        "lender"
+      ],
+      "expression": {
+        "borrower": "calm",
+        "lender": "calm"
+      }
+    },
+    {
+      "text": "這個你的。我一直放最上面想說這樣會記得還，結果放到看了也不覺得奇怪。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "borrower"
+    },
+    {
+      "text": "是我的喔？我都快忘了。難怪你每次打開我都想說，那塊怎麼跟我的長一樣。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "lender": "surprised"
+      },
+      "speaker": "lender"
+    },
+    {
+      "text": "旁邊的同學接過橡皮擦，翻過來看了一眼，才放回自己的筆袋。把東西還回去的學生也低頭看了看，自己盒子最上面那個位置，這回終於空了。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "lender": "calm"
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { isDeepStrictEqual } from 'node:util';
 import { sha256 } from './contract.mjs';
-import { CAPS } from './taxonomy.mjs';
+import { CAPS, planTaxonomy } from './taxonomy.mjs';
 import { inputsFrom, preparePRelease, isPStorySourceFile } from './release.mjs';
 import { projectPPage } from '../../web/p-story-avg.js';
 import { P2_ART_COMMIT, P2_ART_PAGES_COMMIT, P2_PREVIEW_BACKGROUNDS, p2AssetPath } from '../../web/p2-story-backgrounds.js';
@@ -30,15 +30,19 @@ const reviewed={
  'reader-core.js':'f5cc62442373ee7494b3b3cc330395ec36311afb43a1a0b45a39b634fcbf8007',
  'reader.css':'cca80582157a44783ade5d53a688dc51e276bdea852b1ca75bc86d331579a758',
 };
+export function incrementTaxonomy(old, current, requested) {
+ return current.map(group=>!old||requested.has(group.category)
+  ?group:old.groups.find(section=>section.category===group.category));
+}
 export function validateIncrement(old,next,requested) {
+ for(const group of old?.groups??[])if(!requested.has(group.category))
+  need(isDeepStrictEqual(group,next.groups.find(x=>x.category===group.category)),'unapproved taxonomy update: '+group.category);
  const prior=new Map((old?.stories??[]).map(row=>[row.id,row]));
  const newer=new Map(next.stories.map(row=>[row.id,row]));
  for(const row of prior.values()){
   need(newer.has(row.id),'would remove an already published story: '+row.id);
   if(!requested.has(row.category)){
    need(isDeepStrictEqual(row,newer.get(row.id)),'unapproved update: '+row.id);
-   const t=rows=>rows.find(x=>x.category===row.category);
-   need(isDeepStrictEqual(t(old.groups),t(next.groups)),'unapproved taxonomy update: '+row.category);
   }
  }
  for(const row of newer.values())need(prior.has(row.id)||requested.has(row.category),'unapproved addition: '+row.id);
@@ -197,7 +201,7 @@ async function main(){
   }
   const result=await preparePRelease(inputs,{
    mode:'production',sourceCommit:sourceSHA,backgroundCommit:preview.backgroundRelease.main,assetCommit:pagesSHA,
-   backgroundGroups:BACKGROUND_GROUPS,assets,projectPage:(story,page)=>projectPPage(story,page,{backgroundEntries:BACKGROUND_ENTRIES})});
+   backgroundGroups:BACKGROUND_GROUPS,taxonomy:incrementTaxonomy(old,planTaxonomy(),requested),assets,projectPage:(story,page)=>projectPPage(story,page,{backgroundEntries:BACKGROUND_ENTRIES})});
   validateIncrement(old,result.manifest,requested);
   const writes=new Map();
   const writable=new Set(['preview/index.html','stories/index.html',indexPath]);

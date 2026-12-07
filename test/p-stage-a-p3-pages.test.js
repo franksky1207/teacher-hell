@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {pSceneAt,projectPPage} from '../web/p-story-avg.js';
 import {P3_ART_PAGES_COMMIT,P3_PREVIEW_BACKGROUNDS,p3Catalog,p3AssetPath} from '../web/p3-story-backgrounds.js';
 import {P3_ISOLATED_BACKGROUNDS} from '../scripts/p-event-stage-a/p3-isolated-backgrounds.mjs';
-import {verifyP3PagesAssets} from '../scripts/p-event-stage-a/pages-plan.mjs';
+import {incrementTaxonomy,validateIncrement,verifyP3PagesAssets} from '../scripts/p-event-stage-a/pages-plan.mjs';
 import {auditPStory} from '../scripts/p-event-stage-a/release.mjs';
 import {planTaxonomy} from '../scripts/p-event-stage-a/taxonomy.mjs';
 
@@ -56,4 +56,13 @@ test('P3 fixed art/Pages approvals match 14 real files and fail closed on tamper
  assert.throws(()=>verifyP3PagesAssets(repo,pages,main,p=>p===approved.paths[0]?Buffer.from('tamper'):at(p),new Set()),/file approval mismatch/);
  assert.throws(()=>verifyP3PagesAssets(repo,pages,main,p=>p.endsWith('/manifest.json')?Buffer.from('{}'):at(p),new Set()),/hash proof mismatch/);
  assert.throws(()=>verifyP3PagesAssets(repo,pages,main,at,new Set([approved.paths[0].replace('preview-p/','preview/')])),/duplicates\/replaces/);
+});
+
+test('P3 delta preserves taxonomy of unrequested pools even when they have no published stories',()=>{
+ const current=planTaxonomy();
+ const old={stories:[],groups:current.map(g=>g.category==='P4'?{...g,label:'previous P4 metadata'}:g)};
+ const requested=new Set(['P3']);
+ const groups=incrementTaxonomy(old,current,requested);
+ assert.deepEqual(groups.find(g=>g.category==='P4'),old.groups.find(g=>g.category==='P4'));
+ assert.throws(()=>validateIncrement(old,{groups:current,stories:[]},requested),/unapproved taxonomy update: P4/);
 });

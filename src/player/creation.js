@@ -83,11 +83,25 @@ function validateInitial(sources) {
   for (const name of STATE_NAMES) if (panel[name] !== INITIAL_STATES[name]) throw new RangeError(`Invalid initial state: ${name}`);
 }
 
+// V1 teacher-owned fields absent from the legacy opening. Do not add any
+// directed relationship code (the legacy work/outlook sources remain intact).
+const supplementalPersonalCodes=Object.freeze(['1-1','4-2','4-3','4-4','6-2','6-3','6-4','8-3','8-4','9-4']);
+function withSupplementalTeacherValues(sources,random){
+  // Generate once on the opening draft, using a derived stream. The existing
+  // candidate, career, background and event streams never consume these draws.
+  const rng=createRandom((random.state^0x54474331)>>>0);
+  const sample=()=>50*(rng.next()+rng.next());
+  return freezeTree({...sources,
+    person:{...sources.person,...Object.fromEntries(supplementalPersonalCodes.map(code=>[code,sample()]))},
+    life:{...sources.life,'7-3':sample()},
+  });
+}
+
 /** Persist this returned envelope atomically in a future storage layer; no I/O here. */
 export function createCandidate({ seed, playerId, schoolId }) {
   const rng = createRandom(seed);
-  const candidate = initialFromFactors(sampleAbilityFactors(rng), { playerId, schoolId });
-  return freezeTree({ version:1, phase:'candidate', candidate, random:rng.snapshot() });
+  const base = initialFromFactors(sampleAbilityFactors(rng), { playerId, schoolId }),random=rng.snapshot();
+  return freezeTree({ version:1, phase:'candidate', candidate:withSupplementalTeacherValues(base,random), random });
 }
 
 export function restoreCreation(saved, options = {}) {
@@ -116,8 +130,8 @@ export function rerollCandidate(saved) {
   const state = restoreCreation(saved);
   if (state.phase !== 'candidate') throw new RangeError('Initial configuration is locked');
   const rng = restoreRandom(state.random);
-  const candidate = initialFromFactors(sampleAbilityFactors(rng), state.candidate);
-  return freezeTree({ version:1, phase:'candidate', candidate, random:rng.snapshot() });
+  const base = initialFromFactors(sampleAbilityFactors(rng), state.candidate),random=rng.snapshot();
+  return freezeTree({ version:1, phase:'candidate', candidate:withSupplementalTeacherValues(base,random), random });
 }
 
 export function confirmCandidate(saved) {
@@ -150,7 +164,7 @@ export function experiencedProfile({seed,base,count,staffIds}) {
   const burden=episodes.reduce((sum,e)=>sum-e.outcome*e.intensity,0)/count;
   for(const code of ['2-1','2-2','2-3'])sources.person[code]=bounded(rng.integer(5,55)+burden*.4);
   for(const code of ['2-4','4-1','9-3'])sources.person[code]=rng.integer(35,95);
-  sources.life={'7-1':rng.integer(30,95),'7-2':rng.integer(5,55),'7-4':rng.integer(35,95)};
+  sources.life={...sources.life,'7-1':rng.integer(30,95),'7-2':rng.integer(5,55),'7-4':rng.integer(35,95)};
   sources.work={'11-1':bounded(rng.integer(15,75)+burden*.5),'11-2':rng.integer(30,95),'11-3':rng.integer(35,95)};
   sources.outlook.values['5-4']=rng.integer(5,65);
   const opinions=staffIds.map((id,i)=>{

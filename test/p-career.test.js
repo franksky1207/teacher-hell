@@ -68,7 +68,11 @@ test('complete fixed three-year planner across 32 seeds cannot reroll, duplicate
       picks[d.category]=(picks[d.category]??0)+1;
       assert.ok(!used.includes(d.storyId));
       used.push(d.storyId);
-      assert.ok(day.slotIds.includes(d.startSlot));
+      if(d.interlude) {
+        assert.equal(d.startSlot,'lunch');
+        assert.deepEqual(d.interlude,day.interlude);
+        assert.ok(day.slotIds.includes(d.interlude.beforeSlot));
+      } else assert.ok(day.slotIds.includes(d.startSlot));
       assert.equal(d.startSlot,d.coveredSlots[0]);
       const ids=Object.values(d.roleBindings);
       assert.equal(ids.length,new Set(ids).size);
@@ -161,4 +165,36 @@ test('formal vacation driver pauses for P2 and then resumes stored date/directio
   w=prepareWorldOperation(w,resume.request).world;
   assert.equal(w.position.date,'2026-08-18');
   assert.equal(nextVacationOperation(w).status,'advance');
+});
+
+
+test('P4 Saturday lunch shares the one-event 40% draw and restores all 606 story candidate entrances',()=>{
+  const date='2028-07-29', day=pDay(date);
+  assert.deepEqual(day.slotIds,['morning','afternoon','private']);
+  assert.deepEqual(day.activitySlots,['morning','afternoon']);
+  const legal=pCandidates(day,storyRows,[],rosterIds);
+  for(const [seed,id] of [[68,'P4-071'],[135,'P4-090']]) {
+    assert.deepEqual(legal.find(c=>c.story.id===id)?.slots,['lunch']);
+    const random=createRandom(seed).snapshot(),selected=p(date,{random});
+    assert.equal(selected.storyId,id);
+    assert.deepEqual(selected.interlude,{slotId:'lunch',afterSlot:'morning',beforeSlot:'afternoon'});
+    assert.notEqual(p(date,{random,usedStoryIds:[id]}).storyId,id);
+    assert.notEqual(p(date,{random,legacySaturday:true}).storyId,id);
+  }
+  for(let seed=0;seed<256;seed++) {
+    const rng=createRandom(seed),before=rng.snapshot(),expected=rng.chance(0.40);
+    const planned=p(date,{random:before});
+    assert.equal(planned.status,expected?'selected':'zero');
+    assert.equal(Number(!!planned.storyId),Number(expected));
+  }
+  const parents=pDay('2026-09-05');
+  assert.equal(parents.interlude,undefined);
+  assert.ok(pCandidates(parents,storyRows,[],rosterIds).every(c=>c.slots.every(s=>s==='morning')));
+  const reachable=new Set();
+  for(const date of datesBetween('2026-07-20','2029-06-29')) {
+    const d=pDay(date);
+    if(!d.category.startsWith('P')||d.category==='P2'&&d.window.first!==date) continue;
+    for(const c of pCandidates(d,storyRows,[],rosterIds))reachable.add(c.story.id);
+  }
+  assert.deepEqual([...reachable].sort(),storyRows.map(s=>s.id).sort());
 });

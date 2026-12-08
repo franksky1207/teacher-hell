@@ -14,6 +14,8 @@ import {P_CAREER_STORIES,P_ZERO_POOLS} from './p-career-catalog.generated.js';
 const WORLD_KEY='teacher-hell/world';
 const r=w=>w.extensions[WORLD_KEY];
 const version=1;
+const saturdayDrawVersion=2;
+const entranceSlot=draw=>draw.interlude?.beforeSlot??draw.startSlot;
 const prefix='p-career-';
 const need=(ok,text,code='P_CAREER')=>{if(!ok)throw Object.assign(new RangeError(text),{code});};
 const equal=(a,b)=>canonicalData(a)===canonicalData(b);
@@ -66,7 +68,7 @@ function visibleRecord(draw){
 export const currentPCareerOccurrence=world=>visibleRecord(occurrence(world));
 export function currentPCareerStory(world){
  const record=occurrence(world);
- return record?.status==='selected'&&record.date===world.position.date&&record.startSlot===world.position.slotId?visibleRecord(record):null;
+ return record?.status==='selected'&&record.date===world.position.date&&entranceSlot(record)===world.position.slotId?visibleRecord(record):null;
 }
 export const pCareerHistory=world=>[...pCareerState(world).draws.values()].map(visibleRecord);
 export function pCareerSpringSummary(world){
@@ -90,7 +92,7 @@ export function pAllowsTG(world){
 }
 export function pCareerConsumesSlot(world){
  const record=occurrence(world);
- return record?.completed&&record.date===world.position.date&&record.coveredSlots.includes(world.position.slotId)===true;
+ return record?.completed&&!record.interlude&&record.date===world.position.date&&record.coveredSlots.includes(world.position.slotId)===true;
 }
 function shouldDraw(day){
  return day.category.startsWith('P')&&(day.category!=='P2'||day.date===day.window.first);
@@ -122,17 +124,18 @@ export function pAdoptRecord(world){
  return {version,eligibleFrom:cleanDay?day.date:addDays(day.date,1)};
 }
 const initialRng=(state,attemptId)=>state.attemptId===attemptId?state.random:seedFor(attemptId);
-function drawData(state,date,rosterIds,attemptId){
+function drawData(state,date,rosterIds,attemptId,drawVersion){
  const day=pDay(date),randomBefore=initialRng(state,attemptId);
- const plan=planPDraw({date,storyRows:P_CAREER_STORIES,usedStoryIds:[...state.used],rosterIds,random:randomBefore});
+ const plan=planPDraw({date,storyRows:P_CAREER_STORIES,usedStoryIds:[...state.used],rosterIds,random:randomBefore,legacySaturday:drawVersion===version});
  need(plan.status!=='blocked',plan.message??'找不到合法 P 故事','P_CANDIDATE_UNAVAILABLE');
  need(plan.status==='selected'||plan.status==='zero','這個時段不可抽選 P 事件');
  const zero=plan.status==='zero'?selectPZeroLine({day,resources:P_ZERO_POOLS,state:state.zero}):null;
- return {version,rosterIds,randomBefore,plan,zero:zero?{poolId:zero.poolId,index:zero.index}:null};
+ return {version:drawVersion,rosterIds,randomBefore,plan,zero:zero?{poolId:zero.poolId,index:zero.index}:null};
 }
 export function pDrawRecord(world){
  need(pCareerAction(world)?.type==='p-draw','非合法 P 事件抽選時點，或本期已抽選');
- return drawData(pCareerState(world),world.position.date,pActiveStudents(world),world.identity.attemptId);
+ const {date}=world.position;
+ return drawData(pCareerState(world),date,pActiveStudents(world),world.identity.attemptId,pDay(date).interlude?saturdayDrawVersion:version);
 }
 function active(world,key){
  const current=currentPCareerStory(world);
@@ -189,7 +192,7 @@ export function validatePCareerHistory(world,commits,receipts){
    if(state.adoption&&h.at.date>=state.adoption.eligibleFrom&&h.type==='slot-complete'){
     const day=pDay(h.at.date),draw=state.draws.get(day.occurrenceKey);
     if(shouldDraw(day)&&h.at.slotId===day.firstSlot)need(draw,'已離開未抽選的 P 日期');
-    if(draw?.status==='selected'&&draw.date===h.at.date&&draw.startSlot===h.at.slotId)need(draw.completed,'已離開未完成的 P 事件');
+    if(draw?.status==='selected'&&draw.date===h.at.date&&entranceSlot(draw)===h.at.slotId)need(draw.completed,'已離開未完成的 P 事件');
    }
    if(['event-selection','event-admission-rejection','story','campus','slot-complete'].includes(h.type))blockedBefore.add(h.at.date);
    if(state.adoption&&h.at.date>=state.adoption.eligibleFrom&&h.type==='event-selection')
@@ -200,8 +203,8 @@ export function validatePCareerHistory(world,commits,receipts){
   const commit=commits.get(pCareerReceiptKey(h.attemptId,h.operationId));
   const request=JSON.parse(commit.request),[op]=request.operations??[];
   need(request.operations?.length===1&&request.actorId===world.identity.playerId&&(!request.calendarContext||request.calendarContext.kind==='formal-event'),'P 事件歷史不屬於正式教師操作');
-  const d=h.data;need(d?.version===version,'未知 P 事件歷史版本');
-  const day=pDay(h.at.date);
+  const d=h.data,day=pDay(h.at.date);
+  need(d?.version===version||h.type===prefix+'draw'&&d?.version===saturdayDrawVersion&&day.interlude,'未知 P 事件歷史版本');
   if(h.type===prefix+'adopt'){
    assertShape(d,['version','eligibleFrom']);assertShape(op,['type']);
    const clean=day.firstSlot===h.at.slotId&&!blockedBefore.has(h.at.date);
@@ -211,11 +214,11 @@ export function validatePCareerHistory(world,commits,receipts){
    need(op.type==='p-draw'&&state.adoption&&h.at.date>=state.adoption.eligibleFrom&&shouldDraw(day)&&h.at.slotId===day.firstSlot&&!state.draws.has(day.occurrenceKey)&&alreadyUsedDate!==h.at.date,'P 事件抽選時段、日型或期別不一致');
    need(Array.isArray(d.rosterIds)&&new Set(d.rosterIds).size===d.rosterIds.length&&equal(d.rosterIds,[...d.rosterIds].sort()),'損壞的 P 班級見證');
    need(equal(d.rosterIds,onlyHome())&&d.rosterIds.every(id=>school.people[id]?.kind==='student'),'P 綁定見證與當時本班在籍學生不符');
-   need(equal(d,drawData(state,h.at.date,d.rosterIds,h.attemptId)),'P 抽選、版本、人物綁定或旁白與見證不符');
+   need(equal(d,drawData(state,h.at.date,d.rosterIds,h.attemptId,d.version)),'P 抽選、版本、人物綁定或旁白與見證不符');
    alreadyUsedDate=h.at.date;
   }else{
    const draw=state.draws.get(d.occurrenceKey);
-   need(draw?.status==='selected'&&!draw.completed&&draw.date===h.at.date&&draw.startSlot===h.at.slotId,'P 歷史沒有同場景的未完成選篇');
+   need(draw?.status==='selected'&&!draw.completed&&draw.date===h.at.date&&entranceSlot(draw)===h.at.slotId,'P 歷史沒有同場景的未完成選篇');
    if(h.type===prefix+'page'){
     assertShape(op,['type','direction','occurrenceKey']);assertShape(d,['version','occurrenceKey','page']);
     need(op.type==='p-page'&&op.occurrenceKey===d.occurrenceKey&&['next','previous'].includes(op.direction)&&d.page===draw.page+(op.direction==='next'?1:-1)&&d.page>=0&&d.page<draw.pageCount,'P 翻頁順序不符');

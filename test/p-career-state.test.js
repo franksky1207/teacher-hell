@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pTeacherTransition,validatePTeacherDelta,zeroPOffset} from '../src/player/p-state.js';
-import {pDay} from '../src/runtime/p-career.js';
+import {pDay,planPDraw} from '../src/runtime/p-career.js';
 import {pCareerAction,pCareerHistory,currentPCareerStory,pAllowsTG,pCareerConsumesSlot} from '../src/runtime/p-career-state.js';
 import {prepareWorldOperation,forkWorldAttempt} from '../src/runtime/transactions.js';
 import {createId} from '../src/contracts/foundation.js';
@@ -11,6 +11,7 @@ import {createSave,encodeSave,restoreSave} from '../src/storage/format.js';
 import {eventWorld,draw} from './support/event-fixtures.js';
 import {academicAt} from './support/senior-academic.js';
 import {nextProgression} from '../src/runtime/progression.js';
+import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
 const opening=()=>eventWorld(74,null,null,{version:1,mode:'three-year',difficulty:'hard'});
 const request=(w,op,kind='formal-event')=>({id:createId('operation',['p-career-test',String(runtimeOf(w).revision),op.type]),attemptId:w.identity.attemptId,expectedRevision:runtimeOf(w).revision,actorId:w.identity.playerId,preconditions:[],calendarContext:{kind},operations:[op]});
 const write=(w,op,kind)=>prepareWorldOperation(w,request(w,op,kind)).world;
@@ -102,4 +103,86 @@ test('Formal P5 locks one story and unique active people; saved pages, natural f
  const retry=forkWorldAttempt(o,{attemptId:createId('attempt',['p-career-test','retry']),seeds:{settlement:3,streams:Object.fromEntries(Object.keys(w.random).map(k=>[k,3]))}},w);
  assert.deepEqual(pCareerHistory(retry),[]);assert.equal(retry.numeric.evolution.world.pTeacherState,undefined);
  assert.notEqual(retry.identity.attemptId,w.identity.attemptId);
+});
+
+
+const saturday='2028-07-29';
+const lunchOpening=seed=>{
+ const o=opening();
+ return forkWorldAttempt(o,{attemptId:createId('attempt',['p-lunch',String(seed)]),
+  seeds:{settlement:3,streams:Object.fromEntries(Object.keys(o.random).map(k=>[k,3]))}});
+};
+function saturdayDraw(o){
+ let w=academicAt(o,saturday,'morning');
+ w=write(w,{type:'p-adopt'});
+ const drawRequest=request(w,{type:'p-draw'});
+ return {w:prepareWorldOperation(w,drawRequest).world,drawRequest};
+}
+for(const [seed,id] of [[97,'P4-071'],[27,'P4-090']]){
+ test(id+' is persisted and runs after morning but before routine afternoon, without a new slot',()=>{
+  const o=lunchOpening(seed);
+  let {w,drawRequest}=saturdayDraw(o);
+  const selected=pCareerHistory(w)[0];
+  assert.equal(selected.storyId,id);
+  assert.equal(selected.startSlot,'lunch');
+  assert.equal(currentPCareerStory(w),null);
+  assert.throws(()=>write(w,{type:'p-page',direction:'next',occurrenceKey:selected.occurrenceKey}),/不在本時段/);
+  w=freezeSave(w);
+  assert.deepEqual(pCareerHistory(w),[selected]);
+  assert.equal(prepareWorldOperation(w,drawRequest).duplicate,true);
+  assert.equal(pCareerAction(w),null);
+  const proceed=()=>{const x=nextProgression(w);w=prepareWorldOperation(w,x.request).world;};
+  proceed(); // open the academic term
+  proceed(); // finish actual morning, and advance exactly once to afternoon
+  assert.equal(w.position.date,saturday);
+  assert.equal(w.position.slotId,'afternoon');
+  assert.equal(runtimeOf(w).history.findLast(h=>h.type==='slot-complete').at.slotId,'morning');
+  assert.equal(nextProgression(w).status,'p-story-required');
+  assert.throws(()=>write(w,{type:'finish-slot',completedActivityIds:[]},'routine'),{code:'P_STORY_PENDING'});
+  assert.throws(()=>write(w,{type:'school-action',activity:'supervise'},'routine'),{code:'P_STORY_PENDING'});
+  w=write(w,{type:'p-page',direction:'next',occurrenceKey:selected.occurrenceKey});
+  const cursor=runtimeOf(w).plan.cursor;
+  w=freezeSave(w);
+  const resumed=currentPCareerStory(w);
+  assert.equal(resumed.page,1);
+  assert.deepEqual(resumed.bindings,selected.bindings);
+  assert.equal(resumed.storyId,id);
+  w=play(w,resumed);
+  const complete=request(w,{type:'p-complete',occurrenceKey:selected.occurrenceKey});
+  w=prepareWorldOperation(w,complete).world;
+  assert.equal(prepareWorldOperation(w,complete).duplicate,true);
+  assert.equal(currentPCareerStory(w).completed,true);
+  assert.equal(runtimeOf(w).plan.cursor,cursor);
+  assert.equal(w.position.slotId,'afternoon');
+  assert.equal(pCareerConsumesSlot(w),false);
+  assert.equal(pCareerHistory(w).length,1);
+  proceed(); // actual afternoon behavior is independent
+  assert.equal(w.position.slotId,'private');
+  assert.equal(runtimeOf(w).history.findLast(h=>h.type==='slot-complete').at.slotId,'afternoon');
+  assert.equal(currentPCareerStory(w),null);
+  assert.equal(pCareerAction(w),null);
+  assert.equal(pCareerHistory(freezeSave(w)).length,1);
+ });
+}
+
+test('P4 Saturday without a lunch draw has no extra pause; earlier v1 Saturday locks are still validated',()=>{
+ const o=lunchOpening(97),{w}=saturdayDraw(o);
+ const legacy=structuredClone(w);
+ const row=runtimeOf(legacy).history.find(h=>h.type==='p-career-draw').data;
+ row.version=1;
+ row.plan=planPDraw({date:saturday,storyRows:P_CAREER_STORIES,rosterIds:row.rosterIds,random:row.randomBefore,legacySaturday:true});
+ assert.equal(row.plan.storyId,'P4-075');
+ assert.equal(row.plan.interlude,undefined);
+ assert.deepEqual(pCareerHistory(freezeSave(legacy)),pCareerHistory(legacy));
+ const invalid=structuredClone(legacy);
+ runtimeOf(invalid).history.find(h=>h.type==='p-career-draw').data.version=2;
+ assert.throws(()=>restoreWorldState(invalid),/版本/);
+ const zeroOpening=lunchOpening(0);
+ let zero=saturdayDraw(zeroOpening).w;
+ assert.equal(pCareerHistory(zero)[0].status,'zero');
+ for(let i=0;i<2;i++)zero=prepareWorldOperation(zero,nextProgression(zero).request).world;
+ assert.equal(zero.position.slotId,'afternoon');
+ assert.equal(currentPCareerStory(zero),null);
+ assert.equal(nextProgression(zero).status,'action');
+ assert.equal(pCareerHistory(freezeSave(zero)).length,1);
 });

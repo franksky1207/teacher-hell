@@ -44,7 +44,8 @@ export function projectPCareerStory(world,story,record){
     wear:authored.art.wear??wear,cell:authored.art.wear?authored.art.cell??null:cell};
   }
  };
- return projectPStoryView(story,{page,ended:record.completed===true},options);
+ const projected=projectPStoryView(story,{page,ended:record.completed===true},options);
+ return record.interlude?{...projected,metadata:'<span class="p-day-label" data-p-interlude="lunch">午餐・上午自習後</span>'+projected.metadata}:projected;
 }
 
 export function makePCareerStoryRequest(world,record,action){

@@ -7,6 +7,8 @@ import {readTopicWindows, storyPlaybackWindow, queryTWindowEligibility} from './
 import {validateStoryDraft, seedCodesFromMarkdown} from './story-draft-validator.js';
 import {reviewEvidence, validateCausalEvidence} from './story-review-evidence.js';
 
+import {validateCurrentTReview} from './t-review-technical-lineage.js';
+
 const root=fileURLToPath(new URL('../',import.meta.url));
 const storyRoot=resolve(root,'content/events-v1');
 const tagIds=Array.from({length:11},(_,i)=>'G'+String(i+1).padStart(2,'0'));
@@ -135,9 +137,11 @@ async function main(){
   const targets=story?.type==='G'?[story,...records.filter(row=>row.type==='T')]:story?[story]:records.filter(row=>row.type!=='P');
   if(story?.type==='P')throw Error('P 依獨立日型與 H4 規格驗收');
   const reports=targets.map(row=>{
-   const report=validateStoryDraft(row.markdown,{seeds,topics:new Set(windows.topics.keys()),windows});
+   const rules={seeds,topics:new Set(windows.topics.keys()),windows};
+   const report=validateStoryDraft(row.markdown,rules);
    if(evidence&&row===story){
-    reviewEvidence(evidence,report.details.choiceFlags,report.details.npcAudit,3);
+    if(row.type==='T')validateCurrentTReview(row.storyId,row.markdown,evidence,report,rules);
+    else reviewEvidence(evidence,report.details.choiceFlags,report.details.npcAudit,3);
     validateCausalEvidence(evidence,report.details.matrix);
    }
    return {storyId:row.storyId,...report};

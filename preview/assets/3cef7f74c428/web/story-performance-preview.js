@@ -1,7 +1,7 @@
 import {contextMusic,eventMusic,slotActivityKinds} from './music-context.js';
 import {AVG_DEMO_DETAIL,AVG_DEMO_ID} from './story-performance-demo.js';
 export {AVG_DEMO_ID};
-import {compileStoryPreview,storySlotRows,storyPreviewYouthRoles} from '../src/runtime/story-preview-content.js';
+import {compileStoryPreview,storySlotRows,storyPreviewYouthRoles} from '../src/runtime/story-preview-content.js?v=8e36bb93f9b8524a4a861fb239784e2bbf4f9c13';
 import {calendarDay,CALENDAR_VERSION,gradeAt} from '../src/calendar/calendar.js';
 import {selectScene} from './scene-context.js';
 import {projectStoryScene} from './story-scene.js';

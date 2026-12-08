@@ -1,5 +1,5 @@
 /** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
-import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt} from '../calendar/calendar.js';
+import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt,calendarDay,CALENDAR} from '../calendar/calendar.js';
 import {freezeData} from '../calendar/civil.js';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool} from './tg-qualification-context.js';
 import {pDay} from './p-career.js';
@@ -185,6 +185,17 @@ function hasProof(check,ctx,bindings){
  const {world,rt,academic,facts,before}=ctx;
  const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
  const person=resolved(check.role);
+ if(['home-enrollment-at-activity','former-home-student-at-activity'].includes(check.kind)){
+   if(!person||check.date>=ctx.day.date||check.date<CALENDAR.range[0])return false;
+   const policy=calendarDay(check.date,gradeAt(check.date,rt.plan.startYear),rt.plan.calendarVersion);
+   if(!policy.activities.some(a=>a.id===check.activityId))return false;
+   const prior=ctx.registry.enrollments.filter(e=>e.classId===ctx.registry.homeClassId&&active(e,check.date));
+   if(check.kind==='home-enrollment-at-activity')return prior.some(e=>e.personId===person);
+   const used=new Set(Object.values(bindings));
+   return prior.some(e=>!used.has(e.personId)&&ctx.n.people[e.personId]?.kind==='student'&&
+     e.status==='transferred-out'&&e.until!==null&&e.until<=ctx.day.date&&
+     !ctx.registry.enrollments.some(r=>r.personId===e.personId&&active(r,ctx.day.date)));
+ }
  if(check.kind==='linked-present-child'){
    if(!person)return false;
    const linked=[...new Set(ctx.n.careLinks.filter(r=>r.caregiverId===person&&ctx.home.includes(r.studentId)).map(r=>r.studentId))];

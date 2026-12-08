@@ -5,6 +5,7 @@ import {dirname,join,resolve,relative} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {syncTGCareerCatalog} from './tg-career-catalog.mjs';
 import {inventoryRows} from './tg-qualification-inventory.mjs';
+import {CALENDAR,calendarDay,gradeAt,SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
 import {TG_BASE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {TG_DAY_CONDITIONS,TG_SLOT_CONDITIONS} from '../src/runtime/tg-qualification-context.js';
 import {ACADEMIC_RECORD_QUERIES,ENTRANCE_RECORD_QUERIES} from '../src/runtime/record-qualifications.js';
@@ -80,6 +81,12 @@ function reviewChecks(checks,cast,id){
   }else if(c.kind==='relationship'){
    keys(c,['kind','role','other','relation'],id);
    need(c.relation==='careLink'&&cast.some(r=>r.key===c.role&&r.kind==='caregiver')&&cast.some(r=>r.key===c.other&&r.kind==='student'),id,'unsupported relationship');
+  }else if(['home-enrollment-at-activity','former-home-student-at-activity'].includes(c.kind)){
+   keys(c,['kind','role','date','activityId'],id);
+   need(cast.some(r=>r.key===c.role&&r.kind==='student')&&typeof c.date==='string'&&
+     c.date>=CALENDAR.range[0]&&c.date<=CALENDAR.range[1]&&
+     calendarDay(c.date,gradeAt(c.date,2026),SENIOR_CALENDAR_VERSION).activities.some(a=>a.id===c.activityId),
+     id,'prior homeroom requires a student and a real fixed activity on the exact date');
   }else if(c.kind==='linked-present-child'){
    keys(c,['kind','role'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='caregiver'&&['opening-onsite','opening-contact'].includes(r.mode)),id,'on-site child requires a reviewed caregiver opening');

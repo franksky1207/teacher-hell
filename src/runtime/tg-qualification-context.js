@@ -1,16 +1,21 @@
 /** Authoritative read-only context gates shared by reviewed manuscripts. */
-import {weekday} from '../calendar/civil.js';
+import {addDays,weekday} from '../calendar/civil.js';
+import {CALENDAR,SENIOR_CALENDAR_VERSION,calendarDay} from '../calendar/calendar.js';
 import {TG_CAREER_CATALOG} from './tg-career-catalog.js';
 
-const admissionPrep=new Map();
+const admissionPrep=new Map(),admissionWindows=new Map();
+const admissionPools=new Set(['T5-5:before','T6-1:after','T6-2:after','T6-3:single']);
 for(const story of TG_CAREER_CATALOG){
- if(story.poolId!=='T5-5:before'||!story.window?.phaseConfirmed)continue;
- for(const d of story.window.dates)admissionPrep.set(d,story.window.grade);
+ if(!admissionPools.has(story.poolId)||!story.window)continue;
+ for(const d of story.window.dates){
+  admissionWindows.set(d,story.window.grade);
+  if(story.poolId==='T5-5:before'&&story.window.phaseConfirmed)admissionPrep.set(d,story.window.grade);
+ }
 }
 // calendar.js can emit assembly/class-meeting without its activity flag.
 export const tgSlotReservedForSchool=slot=>slot.protected||['assembly','class-meeting','exam','activity'].includes(slot.kind);
-export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday']);
-export const TG_SLOT_CONDITIONS=Object.freeze(['end-of-night-study','before-class-meeting']);
+export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day']);
+export const TG_SLOT_CONDITIONS=Object.freeze(['end-of-night-study','before-class-meeting','immediately-after-class-meeting','before-this-weeks-class-meeting']);
 function regularNightStudy(day){
  return day.kind==='school'&&['study1','study2','study3'].every(id=>day.slots.some(s=>s.id===id&&s.kind===id&&!tgSlotReservedForSchool(s)));
 }
@@ -19,6 +24,15 @@ export function allowsTgReviewDay(day,requirements=[]){
   if(r==='outside-admissions-exam-prep')return admissionPrep.get(day.date)!==day.grade;
   if(r==='school-night-study')return regularNightStudy(day);
   if(r==='school-monday')return day.kind==='school'&&weekday(day.date)===1;
+  if(r==='school-wednesday')return day.kind==='school'&&weekday(day.date)===3;
+  if(r==='outside-t-admissions-windows')return admissionWindows.get(day.date)!==day.grade;
+  if(r==='yesterday-instruction-day'){
+   const date=addDays(day.date,-1);
+   if(day.kind!=='school'||date<CALENDAR.range[0])return false;
+   const prior=calendarDay(date,day.grade,SENIOR_CALENDAR_VERSION);
+   return prior.kind==='school'&&!prior.exam&&!prior.holiday.length&&
+      prior.slots.some(s=>s.kind==='period'&&!tgSlotReservedForSchool(s));
+  }
   return false;
  });
 }
@@ -29,6 +43,19 @@ export function allowsTgReviewSlot(day,slot,requirements=[]){
   if(day.kind!=='school'||i<0)return false;
   if(r==='end-of-night-study')return slot.id==='study3'&&regularNightStudy(day);
   if(r==='before-class-meeting')return day.slots.slice(i+1).some(s=>s.kind==='class-meeting');
+  if(r==='immediately-after-class-meeting')return slot.kind==='period'&&day.slots[i-1]?.kind==='class-meeting';
+  if(r==='before-this-weeks-class-meeting'){
+   if(day.slots.slice(i+1).some(s=>s.kind==='class-meeting'))return true;
+   // Consult only the legal Friday in this civil week. The calendar may
+   // cancel/reclassify the meeting; do not infer it from parity alone.
+   const offset=5-weekday(day.date);
+   if(offset<=0)return false;
+   const friday=addDays(day.date,offset);
+   if(friday>CALENDAR.range[1])return false;
+   const official=calendarDay(friday,day.grade,SENIOR_CALENDAR_VERSION);
+   return official.kind==='school'&&!official.exam&&!official.holiday.length&&
+     official.slots.some(s=>s.kind==='class-meeting');
+  }
   return false;
  });
 }

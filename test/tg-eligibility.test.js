@@ -420,3 +420,80 @@ test('G0811 uses a real school Monday early slot with a remote caregiver and the
  assert.equal(run('2026-09-07','early',false).length,0);
  assert.equal(run('2026-07-20').length,0); // Monday, but summer camp.
 });
+
+test('official meeting guards allow only adjacent after-meeting and same-week upcoming cases',()=>{
+ const go=(id,date,slot='noon')=>buildTgCareerEligibility(world(date,slot),[tgCareerStory(id)]).candidates;
+ assert.deepEqual(go('G0823','2026-09-04')[0].slotIds,['p8']);
+ assert.equal(go('G0823','2026-09-11').length,0);
+ assert.equal(go('G0823','2026-09-04','private').length,0);
+ assert.deepEqual(go('G1414','2026-09-01')[0].slotIds,['noon']);
+ assert.equal(go('G1414','2026-09-08').length,0);
+ assert.equal(go('G1414','2026-09-04','p8').length,0);
+});
+
+test('Wednesday off-campus colleagues require active homeroom assignment and private slot',()=>{
+ const go=(date)=>{
+  const w=world(date);
+  w.numeric.evolution.world.registry.assignments=[
+   {personId:'home-teacher',roleId:8,classId:'home',from:'2026-07-20',until:null},
+   {personId:'other-teacher',roleId:8,classId:'other',from:'2026-07-20',until:null},
+  ];
+  return buildTgCareerEligibility(w,[tgCareerStory('G0160')]).candidates;
+ };
+ assert.deepEqual(go('2026-09-02')[0].bindingsBySlot,{private:[{teacher_a:'home-teacher'}]});
+ assert.equal(go('2026-09-01').length,0);
+});
+
+test('G1464 excludes authoritative T admission windows without excluding an unrelated T theme',()=>{
+ const go=d=>buildTgCareerEligibility(world(d,'noon'),[tgCareerStory('G1464')]).candidates;
+ assert.equal(go('2029-05-14').length,0); // T6-3 interview
+ assert.equal(go('2028-12-29').length,0); // T5-5 GSAT prep
+ assert.equal(go('2029-05-28').length,1); // T6-5 is graduation, not admission
+});
+
+test('T3 prior anniversary gate rejects students who joined this class after the real previous festival',()=>{
+ const date='2027-12-06',w=world(date,'noon'),r=w.numeric.evolution.world.registry;
+ r.enrollments[1].classId='home';r.enrollments[1].from='2027-08-01';
+ const id=tgCareerStory('T3-046');
+ const go=()=>buildTgCareerEligibility(w,[id]).candidates;
+ assert.equal(go().length,0);
+ r.enrollments[1].from='2026-08-01';
+ assert.ok(go()[0].bindingsBySlot.noon.some(b=>b.student_a==='a'&&b.student_b==='b'));
+ r.enrollments[1].from='2026-12-13';
+ // Prior attendance in another class does not support a personal memory of
+ // this specific homeroom's stall; no participation record is invented.
+ r.enrollments.push({personId:'b',classId:'other',from:'2026-08-01',until:'2026-12-13',status:'change-class'});
+ assert.equal(go().length,0);
+});
+
+test('G0853 insists on yesterday’s actual instructional day and maternal care link',()=>{
+ const go=(date,familyRole='mother')=>{
+  const w=world(date,'noon');w.numeric.evolution.world.registry.profiles={care:{familyRole,primaryContact:true}};
+  return buildTgCareerEligibility(w,[tgCareerStory('G0853')]).candidates;
+ };
+ assert.deepEqual(go('2026-09-08')[0].bindingsBySlot.noon,[{guardian_a:'care'}]);
+ assert.equal(go('2026-09-07').length,0);
+ assert.equal(go('2026-09-08','father').length,0);
+});
+
+test('T3-056 requires a real former pupil who was in this homeroom at the prior anniversary',()=>{
+ const w=world('2027-12-06','noon'),r=w.numeric.evolution.world.registry;
+ const e={personId:'old',classId:'home',from:'2026-07-20',until:'2027-07-15',status:'transferred-out'};
+ r.enrollments[2]=e;
+ const go=()=>buildTgCareerEligibility(w,[tgCareerStory('T3-056')]).candidates;
+ assert.deepEqual(go()[0].bindingsBySlot.noon,[{student_a:'a'}]);
+ e.status='change-class';assert.equal(go().length,0);
+ e.status='transferred-out';
+ r.enrollments.push({...e,classId:'other',from:'2027-09-01',until:null,status:'enrolled'});
+ assert.equal(go().length,0);
+});
+
+test('T3-065 remains out of the draw: the story needs an in-session homeroom meeting absent from every T20 date',()=>{
+ const story=tgCareerStory('T3-065');
+ assert.equal(story.window.dates.length,4);
+ for(const date of story.window.dates){
+  const day=world(date);
+  assert.equal(tgCareerDay(day).slots.some(s=>s.kind==='class-meeting'),false,date);
+  assert.equal(buildTgCareerEligibility(day,[story]).candidates.length,0,date);
+ }
+});

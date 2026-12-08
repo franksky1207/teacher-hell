@@ -2,11 +2,11 @@
   "summary": {
     "total": 2400,
     "baseline": 194,
-    "added": 1248,
-    "executable": 1442,
-    "engineering": 653,
+    "added": 1331,
+    "executable": 1525,
+    "engineering": 689,
     "conflicts": 2,
-    "pending": 303
+    "pending": 184
   },
   "next": [
     "T1-004",
@@ -136,26 +136,6 @@
     "T2-039",
     "T2-041",
     "T2-042",
-    "T6-026",
-    "T6-027",
-    "T6-028",
-    "T6-030",
-    "T6-031",
-    "T6-032",
-    "T6-033",
-    "T6-034",
-    "T6-035",
-    "T6-036",
-    "T6-037",
-    "T6-039",
-    "T6-040",
-    "T6-041",
-    "T6-042",
-    "T6-044",
-    "T6-045",
-    "T6-046",
-    "T6-047",
-    "T6-048",
     "T6-049",
     "T6-050",
     "T6-051",
@@ -212,106 +192,7 @@
     "T6-147",
     "T6-148",
     "T6-149",
-    "T6-150",
-    "G0148",
-    "G0150",
-    "G0151",
-    "G0152",
-    "G0154",
-    "G0157",
-    "G0158",
-    "G1133",
-    "G1134",
-    "G1135",
-    "G1136",
-    "G1137",
-    "G1138",
-    "G1139",
-    "G1140",
-    "G1141",
-    "G1142",
-    "G1143",
-    "G1144",
-    "G1145",
-    "G1146",
-    "G1147",
-    "G1148",
-    "G1149",
-    "G1150",
-    "G1151",
-    "G1152",
-    "G1153",
-    "G1154",
-    "G1155",
-    "G1156",
-    "G1157",
-    "G1158",
-    "G1159",
-    "G1160",
-    "G1161",
-    "G1162",
-    "G1163",
-    "G1164",
-    "G1165",
-    "G1166",
-    "G1167",
-    "G1168",
-    "G1169",
-    "G1170",
-    "G1171",
-    "G1172",
-    "G1173",
-    "G1174",
-    "G1175",
-    "G1176",
-    "G1177",
-    "G1178",
-    "G1179",
-    "G1180",
-    "G1181",
-    "G1182",
-    "G1183",
-    "G1184",
-    "G1185",
-    "G1186",
-    "G1187",
-    "G1188",
-    "G1189",
-    "G1190",
-    "G1191",
-    "G1192",
-    "G1193",
-    "G1194",
-    "G1195",
-    "G1196",
-    "G1197",
-    "G1198",
-    "G1199",
-    "G1200",
-    "G1729",
-    "G1730",
-    "G1731",
-    "G1732",
-    "G1733",
-    "G1734",
-    "G1735",
-    "G1736",
-    "G1737",
-    "G1738",
-    "G1739",
-    "G1740",
-    "G1741",
-    "G1742",
-    "G1743",
-    "G1744",
-    "G1745",
-    "G1746",
-    "G1747",
-    "G1748",
-    "G1749",
-    "G1750",
-    "G1751",
-    "G1752"
+    "T6-150"
   ],
   "engineering": {
     "G0001": {
@@ -880,6 +761,15 @@
         "sha256": "5db6e22c9deaa30b0e0773f3815a44b026c2d7fb37e189e460ea36f36b0cc247"
       },
       "reason": "需合法校內收班承載及確認不與值勤／代課衝突；分支提及核對可用空堂，不可透過舊課表給出假值或讓玩家離校的私人時段承載。"
+    },
+    "G0150": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 2,
+      "evidence": {
+        "path": "content/events-v1/G/G0145-G0168/驗收紀錄/evidence/G0150.json",
+        "sha256": "88b216260ff7de11958f7439eebe6d270a0c89f11e850ef9e7b9d5051e0242c8"
+      },
+      "reason": "目前欠放學離校及實際候車的合法校園承載；不得替換 p8 正課或夜間私人時段。"
     },
     "G0153": {
       "packet": "scripts/tg-qualification-reviews/20261208-g01.jsonl",
@@ -4193,15 +4083,6 @@
       },
       "reason": "需接週三本班合法聯絡及結局的當日校內電話窗；不得將非同步訊息當成同日通話時段證明。"
     },
-    "G1113": {
-      "packet": "scripts/tg-qualification-reviews/20261208-n-g02.jsonl",
-      "line": 14,
-      "evidence": {
-        "path": "content/events-v1/G/G1105-G1128/驗收紀錄/evidence/G1113.json",
-        "sha256": "d1df47526fd691eb47dec971dd781106ef0059e8ba28a30acea2a808f6a749df"
-      },
-      "reason": "現有照顧者綁定尚未能驗其孩子於上一正式學期的本班學籍；不能讓第一學期新生或僅當期轉入者承擔上學期的已述情境。"
-    },
     "G1117": {
       "packet": "scripts/tg-qualification-reviews/20261208-n-g02.jsonl",
       "line": 18,
@@ -4273,6 +4154,276 @@
         "sha256": "c54988d7a35fff0f7de0d6a33c6aa6d642302cc92f656195d966c214efffb8f2"
       },
       "reason": "登記 primaryContact 或只記一位法律照顧者不等於可證明單親家庭；不能直接用任意父母或監護人。若需正式退費期還要依校內權威流程，不自造期限。"
+    },
+    "G1136": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 11,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1136.json",
+        "sha256": "ed5d21adae275881b3f303d7520cadfa3b9e6f9e34d447dbd564588cd286b0f8"
+      },
+      "reason": "現行正式各年級一般留校表不含週三；R1～R4 都未核准週三變更，故不列正式衝突。但開場及 R4 需實際既有留校／放學接送與後續可合法會面，不能以任意校內午休或校外夜間承接；仍待精確合法接點。"
+    },
+    "G1138": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 13,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1138.json",
+        "sha256": "b7da7ed5052023994a85be353549c436eee32ec003b9ebb7004e1505c87ab71e"
+      },
+      "reason": "尚不能辨識整潔股長職務；泛用班級幹部不可代換。若不綁未具名值日生也不可把股長裁定為正式懲處權。"
+    },
+    "G1139": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 14,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1139.json",
+        "sha256": "8ff355fbeb6dd9733edaeadc38823843b00e33277cf46d9d828c3501b1448b33"
+      },
+      "reason": "現行資格未接本校選修加退選正式截止，不能用招生報名／申請截止或任意日期代替。"
+    },
+    "G1142": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 17,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1142.json",
+        "sha256": "da088bdb3d311cdd32beef0ceabd4c058d924d56100d522b5309bc85c36b450d"
+      },
+      "reason": "家庭關係、主要照顧者或缺少第二名聯絡人均不能證明單親；另須合法電話與前日生涯承載。"
+    },
+    "G1143": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 18,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1143.json",
+        "sha256": "8801579a148bd31f47ea371b665fb125b9914cf05a63eaa028a3f42223c44f98"
+      },
+      "reason": "前兩日精確與班會活動權責都需落實，不得將班會換成任意一般節次，亦不復活導師個人課表。"
+    },
+    "G1144": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 19,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1144.json",
+        "sha256": "38025d6719c8d7a76b695eb4e1b227e9b02d410a8e68b46f1799008b1e8584c2"
+      },
+      "reason": "目前通用幹部與學生都不能驗證具名總務股長任命，不用一般班務工代為放行。"
+    },
+    "G1145": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 20,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1145.json",
+        "sha256": "3d1422ee66b70b1d1527ac8e016c1b49f2eb0de80f51dd7d0fa744d74dd14d04"
+      },
+      "reason": "須有可核對的正式打掃後承載和具名衛生股長，不以泛用幹部、早自習或普通任意節次替代。"
+    },
+    "G1149": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 24,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1149.json",
+        "sha256": "c3553d1a94dad1e84a4bafd70b0b50af7ce363abd5ffb977774c75da12ac7062"
+      },
+      "reason": "需可核對學藝幹部職務及合法放學前接點，泛用職務或私下晚間不能替代。"
+    },
+    "G1151": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 26,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1151.json",
+        "sha256": "59748843619631d5b14087c3bf42665251c23568e2d6338b239d36f07a349077"
+      },
+      "reason": "欠正常放學後且確有連續校園活動和接送家長的可核實承載；普通私人與晚自習不是社團賽。"
+    },
+    "G1152": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 27,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1152.json",
+        "sha256": "61fa4fb964c6af184be2cb5bfcf765ea73fa2909a4d724e22f37e58d47681550"
+      },
+      "reason": "可保留合法清晨接點及故事內降雨，但尚缺工友清潔職務與當次合法交接的權威條件；通用校園支援角色不單獨證明。"
+    },
+    "G1155": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 30,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1155.json",
+        "sha256": "ed1cb9593a087d53b8dc06ab4c32aac5e3ffa45cf171b16289f55915dc284781"
+      },
+      "reason": "目前角色可證明確有本班有效科任，不能驗證原稿明定資深年資；不可將任命年起算任教歷史，亦不可推定精確門檻。"
+    },
+    "G1156": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 31,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1156.json",
+        "sha256": "1ee6034eb7c49cdf6d67f1bdad5ffa721c47b8b1e08d75846abca5fc415e6f48"
+      },
+      "reason": "無可查具名風紀職務任命；泛用幹部或任一學生不能代替。"
+    },
+    "G1159": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 1,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1159.json",
+        "sha256": "746ac1a4f128485100c27814285519b2377b47ef51d1fad3483979110060c400"
+      },
+      "reason": "課間辦公室現場需可驗登記家長到校與學生同時實際到場；不能移至午休、將校內對話轉成遠端，或僅因在籍關係就視為有接待窗口。"
+    },
+    "G1161": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 3,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1161.json",
+        "sha256": "e1fee4ae5d9866c7cf28b931dd84bc74d39f940e3fddbe672f1908c2466cee45"
+      },
+      "reason": "正式本班科任任命現不細分國文與社會，因此任何任課教師不足以入池，不恢復玩家個人課表。"
+    },
+    "G1165": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 7,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1165.json",
+        "sha256": "35e1eb1341b84f3099f51594c94dc74c014d3f720e8b548999b1f8b4965fd85b"
+      },
+      "reason": "缺下課離校仍可合法校門互動的承載；16:00 p8 尚未放學、私時已不在校，不用值夜或普通課節代替。"
+    },
+    "G1168": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 10,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1168.json",
+        "sha256": "addb672a3f3d53693825884819b8340771dd35c94ecbc5f63c89c99ba97ef07b"
+      },
+      "reason": "沒有早自習前的獨立可用接點，也不能用九科職種身分證明現任本班授課權限。"
+    },
+    "G1169": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 11,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1169.json",
+        "sha256": "197a4c9deef4d9ffb3f1c511e5c604f0874fb831bfb5bdeec1cfc339f6d6b724"
+      },
+      "reason": "要求到校後、早自習正式開始前，沒有可適配確定接點；不把早自習當作它之前或改至課間。"
+    },
+    "G1170": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 12,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1170.json",
+        "sha256": "f2df73a30ecef1a9d7b140536607608e6ee046214c49c56f938de5ea162b3b2d"
+      },
+      "reason": "正式角色 14 是通用班級幹部，不能證明環保股長職名及任期；不得使任一學生承擔這個職務。"
+    },
+    "G1171": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 13,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1171.json",
+        "sha256": "f2bc701f1a2ed8963732c8dfc7a701561a1f4d9a700bdda73bb23937d5f45da0"
+      },
+      "reason": "前置校內接待窗口不能用 early 正式開始後替換；健康敏感角色並不要求建永久病歷。"
+    },
+    "G1172": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 14,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1172.json",
+        "sha256": "78e5867757c2b7f5883cf72fb014879100f7100f7ba13a5f7454a2aa541f99b0"
+      },
+      "reason": "現行無專屬衛生股長任命可查，也需限定非本班且外班合法學籍與現任導師，不能用通用角色 14 或任意同事代換。"
+    },
+    "G1173": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 15,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1173.json",
+        "sha256": "c11b15b10eb38b40ed4ca2aa55196f1f24f910552cd401dd7d1a99a260f2308f"
+      },
+      "reason": "可用正式姓名資料發展共姓守衛，但尚無合法傍晚的校內辦公室承載；19–22 私人時段不是校內值勤，早間與午休也不是傍晚。"
+    },
+    "G1176": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 18,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1176.json",
+        "sha256": "f190489067f4d08a7231f71c3501419ac48cf69789d9bfcf8e102f5e701498a6"
+      },
+      "reason": "實際學藝股長任命及午休後開課前接觸邊界應另接；不能把角色14的任意幹部或其他普通學生當作該職。"
+    },
+    "G1178": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 20,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1178.json",
+        "sha256": "1d02a75ca29e98ae52cb43909f13a007bb769ead0acfd570482ca276ef063d6f"
+      },
+      "reason": "桌面整理明在正式午休以前，不能以整個 noon 或通用午餐冒充 12:30 前轉場；缺正式相鄰邊界或既有承載授權。"
+    },
+    "G1182": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 24,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1182.json",
+        "sha256": "ac703397d35501a7e228e3534699944a4c0d1ef4c9f2d3a5642e40d22a47e30e"
+      },
+      "reason": "需查清指定成人／交接權限與學校接待位置，不把任意校安或登記照顧者替換，不自行增加光源操作。"
+    },
+    "G1184": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 26,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1184.json",
+        "sha256": "60f39ef90e9ba4dd879c2a75cd15c88ec4a434f31002b56df3439ca768724c07"
+      },
+      "reason": "無 06:30 的普通校外時段觸發：早自習時已不在早餐店，不可機械轉成午休或晚間。"
+    },
+    "G1189": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 31,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1189.json",
+        "sha256": "64bfafc65d082429372b9a813b080471f50d1edb3516d9afe11a4f29e53f975e"
+      },
+      "reason": "必須查明實際衛生股長，不可用角色14泛代；課間可沿用正式前一普通節次，但角色暫不能合法精確判別。"
+    },
+    "G1193": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 2,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1193.json",
+        "sha256": "a94805b7dd7c14441784906d75548a7a94084a859cd4fa5011d7de5048a8fbd7"
+      },
+      "reason": "須當日真實副班長（泛幹部非職位）及午休結束前確切五分鐘承載；不能把任意在籍學生或任意午休當成合適。"
+    },
+    "G1195": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 4,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1195.json",
+        "sha256": "affb32059a6772280ef5672eef8f7ecd698015f188d4dd863754e44aab00e19e"
+      },
+      "reason": "需要教室與校門巷口正式放學接點、合法本班家長及學生安全動線；約16:55的觀察不等於隨機 p8 或 21時私人段。"
+    },
+    "G1198": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 7,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1198.json",
+        "sha256": "64ad62837e5dcc9e25a16943382e8989f11e5103862bd899323420d263743280"
+      },
+      "reason": "本篇在任輔導或學務職員必須於原處室已合法可讀特定高關懷預警資料，不能只用處室名或把所有職員泛許個案權限；尚缺正式範圍核對。"
+    },
+    "G1199": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 8,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1199.json",
+        "sha256": "e697dd55163e9faa6eddcd3c8258128193d2ccd9902e66e152cb7f89e50e0970"
+      },
+      "reason": "§1 明訂早自習前教室而 early 已進早自習；需要正式開校後鐘前、有教師可接觸之時計入口，不推定所有早自習均可。"
     },
     "G1202": {
       "packet": "scripts/tg-qualification-reviews/20261208-g03.jsonl",
@@ -5966,6 +6117,33 @@
       },
       "reason": "§1 與P01距放學僅十來分鐘，須末鐘前在教室，R1–R4都即時守住離校時間；不可用 p8 整節、晚自習或私事時段假代。"
     },
+    "G1741": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 22,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1741.json",
+        "sha256": "adcf355164b423ccf1a6f0e747310ad909f301f3ca6607e43b3ce022001d7061"
+      },
+      "reason": "P01 具體外語、§1 玩家任教相符語文及實際放學前保留通勤；現有通用國文／英文規則不足，尚須精確科目與合法收尾承載，不能選任意外語科或課間。"
+    },
+    "G1745": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 26,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1745.json",
+        "sha256": "36c55cba55bcfac9e69269368df11e348dd11ee9be33d551992190543bb04459"
+      },
+      "reason": "多個結果以該生已有正式核准且仍有效的練習時間彈性及原紀錄為底；不能讓任何在籍學生假裝有此學業支持或自行生成核准，尚缺針對該正式安排的守衛。"
+    },
+    "G1752": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 33,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1752.json",
+        "sha256": "7a1f50cece9570b910ffa1e160a45a61d8da6f125b247b8eb6063c99a4592872"
+      },
+      "reason": "原稿須唯一正式照顧者與本班學生、個別親師會談與正式課堂兩種分離之承載；持碼家長只在回憶中會面、今場是孩子到場，現有開場遠端或現場家長模式均不適用，且不能要求預存昨天談話。"
+    },
     "T1-001": {
       "packet": "scripts/tg-qualification-reviews/20261208-t01.jsonl",
       "line": 1,
@@ -6190,6 +6368,33 @@
         "sha256": "dd50bef8ecadbc968cf58b9908273a06c1042dca6930599b13c6934a2661cb12"
       },
       "reason": "現有校內科任條件不區分實際科目，故不能證明有合法數學科任可接觸；需要可驗證的科目與職責 guard，而不是用任何合法科任或假定玩家選數學。"
+    },
+    "T6-026": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 1,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-026.json",
+        "sha256": "defe54cd698948392101aa534eb416301cf9781ae306eefb82b87dbc9756c85b"
+      },
+      "reason": "student_a 沒有在開場進場或發話，只在 R2 選擇後用訊息，既有模式不能把這個家長之合法子女綁定為未接觸的後續遠端角色；不得將後續台詞提早、假設已接觸或把孩子放在現場。"
+    },
+    "T6-041": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 14,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-041.json",
+        "sha256": "a2071e23e367550f13e0fcbbb0ce3448a18c9e41953fc259fef5584fb77349bf"
+      },
+      "reason": "guardian_a 並非本次開場主動接觸或到場者；須合法後續接觸槽與外撥管道，不能假造先前通話或把未決授權視為已授權。"
+    },
+    "T6-042": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 15,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-042.json",
+        "sha256": "347aef5739ce5318912760ea6de54c607e2e511876505225f276df4d1181c478"
+      },
+      "reason": "現有開場接觸模式不涵蓋未在開場發言或登場的 student_a；另需以真實登記關係證實二家孩子不同，不能只驗證兩個家長 ID 各異。"
     }
   },
   "conflicts": {
@@ -6699,6 +6904,54 @@
       "evidence": {
         "path": "content/events-v1/G/G0145-G0168/驗收紀錄/evidence/G0147.json",
         "sha256": "645e3f94fac065511f667b013bbf3018dc8727190586d5d0bdbbe1a99d9745b9"
+      }
+    },
+    "G0148": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 1,
+      "evidence": {
+        "path": "content/events-v1/G/G0145-G0168/驗收紀錄/evidence/G0148.json",
+        "sha256": "7ca16a27589c38a0b1686f87b3737444d96820082332bdb66d16f68bd63b248f"
+      }
+    },
+    "G0151": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 3,
+      "evidence": {
+        "path": "content/events-v1/G/G0145-G0168/驗收紀錄/evidence/G0151.json",
+        "sha256": "9e097ef6c6e7491855f1acd041c42f64d9c49b4eda74a561d50f30487b6829ce"
+      }
+    },
+    "G0152": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 4,
+      "evidence": {
+        "path": "content/events-v1/G/G0145-G0168/驗收紀錄/evidence/G0152.json",
+        "sha256": "bb08e42a4ff5c90f083d80f9db0cc66338a4f86caadfc918ddd0f578cd9f4509"
+      }
+    },
+    "G0154": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 5,
+      "evidence": {
+        "path": "content/events-v1/G/G0145-G0168/驗收紀錄/evidence/G0154.json",
+        "sha256": "64b812e5408b3bf62a7afb93ba9ad0035146d206ea2cf4bcbc69a694c7ec655e"
+      }
+    },
+    "G0157": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 6,
+      "evidence": {
+        "path": "content/events-v1/G/G0145-G0168/驗收紀錄/evidence/G0157.json",
+        "sha256": "68cd26bdc188abbd2e838ac6368d306a132c4d7ac8652406e2c5e7fdf77e52f3"
+      }
+    },
+    "G0158": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 7,
+      "evidence": {
+        "path": "content/events-v1/G/G0145-G0168/驗收紀錄/evidence/G0158.json",
+        "sha256": "2ae7efcc4bbfd706edb518d14e3861db31aa6381cae3c5af2f0a13367bb8a0f6"
       }
     },
     "G0159": {
@@ -11325,6 +11578,14 @@
         "sha256": "cd74be3f75ac4a82ccbb72b55d8b7ae4373c6ea8cd464d7a62bc8298bb912584"
       }
     },
+    "G1113": {
+      "packet": "scripts/tg-qualification-reviews/20261208-n-g02.jsonl",
+      "line": 14,
+      "evidence": {
+        "path": "content/events-v1/G/G1105-G1128/驗收紀錄/evidence/G1113.json",
+        "sha256": "d1df47526fd691eb47dec971dd781106ef0059e8ba28a30acea2a808f6a749df"
+      }
+    },
     "G1114": {
       "packet": "scripts/tg-qualification-reviews/20261208-n-g02.jsonl",
       "line": 15,
@@ -11403,6 +11664,310 @@
       "evidence": {
         "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1131.json",
         "sha256": "5a0afe3751c39975fa5c0aeee581156de868123dae0a4cc1f4f1f4114f184273"
+      }
+    },
+    "G1133": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 8,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1133.json",
+        "sha256": "208253cc521d3e3fa55e60fa409dafe82cf67eefa740f03c9d99bd952b9b83d4"
+      }
+    },
+    "G1134": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 9,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1134.json",
+        "sha256": "89ef2d211bc0b9b099df2836317a390954e566cc6304f9a0d79acf635a4b50b8"
+      }
+    },
+    "G1135": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 10,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1135.json",
+        "sha256": "9a8eded49ff08cd9d63d957511c6ad1a603b6e2887f257daecf7ba550edd2c62"
+      }
+    },
+    "G1137": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 12,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1137.json",
+        "sha256": "87ee14b26adce6d05f26e7c743df894fe4b54ac0c66a496a89e612667d5ee99d"
+      }
+    },
+    "G1140": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 15,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1140.json",
+        "sha256": "6bd94efd8a73ec74058a5bfb85fa381d7f8dee824a32da9bc4e0505d6c8a220b"
+      }
+    },
+    "G1141": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 16,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1141.json",
+        "sha256": "a8c7d2f25f8ba08cefef43bed647148b39a6882f3f54a4aafab3622c2a03fb98"
+      }
+    },
+    "G1146": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 21,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1146.json",
+        "sha256": "c63da01a428eb8485933bf6b4540ea31e0faac9a7eabdcf6ae0a55ebee128f07"
+      }
+    },
+    "G1147": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 22,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1147.json",
+        "sha256": "115a7e0483e84a7faa85e193ba9b15343e2d2406f42acea03eaec7def26d44a8"
+      }
+    },
+    "G1148": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 23,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1148.json",
+        "sha256": "dffccbc24fbecf30acb8fa9c95e41483d7ecf5e5d369a66d225b7a58eac8899e"
+      }
+    },
+    "G1150": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 25,
+      "evidence": {
+        "path": "content/events-v1/G/G1129-G1152/驗收紀錄/evidence/G1150.json",
+        "sha256": "82bb1488c70cdb78c432c6da079c436bb87f53b58012465b4ef2ef970ef4033c"
+      }
+    },
+    "G1153": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 28,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1153.json",
+        "sha256": "f5cd97d2c3a0b606891ac088a7f879601423af8f2cf8f3510ac1d05f3ba7458f"
+      }
+    },
+    "G1154": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 29,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1154.json",
+        "sha256": "4701a4d1b7ebd796e4510d83cf8bd38f0c04f41f784493171dde7879e28586a6"
+      }
+    },
+    "G1157": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 32,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1157.json",
+        "sha256": "8be86c96edd3d2b8cfceb5535131b3d5849dc5083baba54477e3dc9ca618463c"
+      }
+    },
+    "G1158": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g01.jsonl",
+      "line": 33,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1158.json",
+        "sha256": "6ff412ac24ee3d8933f288f7f58362233e81deb21adab384039998370c083f12"
+      }
+    },
+    "G1160": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 2,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1160.json",
+        "sha256": "5f6882539042960efc9fe23c0ddd2522805e3bbea199b2a98fe9d777af3455dd"
+      }
+    },
+    "G1162": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 4,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1162.json",
+        "sha256": "554aff7eb013ca86faf9b3685147020b68bed3fc4aa80011dc662ae768079857"
+      }
+    },
+    "G1163": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 5,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1163.json",
+        "sha256": "fbea942356fc0c0aad6df61a0bd33d286f6f8f2f027c197e777cdfd2bee7b80a"
+      }
+    },
+    "G1164": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 6,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1164.json",
+        "sha256": "7a0a7b2556836075bcd4cb246c91caa1b61cfa6155c6710905f8852a14f24f2f"
+      }
+    },
+    "G1166": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 8,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1166.json",
+        "sha256": "d103718ddb2acbe69b6ba731a3184513a80d38d1d3054aa4e8cbaae464dbae15"
+      }
+    },
+    "G1167": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 9,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1167.json",
+        "sha256": "9879896c3f101c25899d6b5bfd0cdff325bc184935da8b5dc8113f37e641fa6f"
+      }
+    },
+    "G1174": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 16,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1174.json",
+        "sha256": "31259c1bc0389e04fda672e3411a88d22e47236d78fa456b12de79621e674cbb"
+      }
+    },
+    "G1175": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 17,
+      "evidence": {
+        "path": "content/events-v1/G/G1153-G1176/驗收紀錄/evidence/G1175.json",
+        "sha256": "7ca57ec11cf45a060e025e59d68e22a7840e4ad8027833f2e9e9ad3dace5045c"
+      }
+    },
+    "G1177": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 19,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1177.json",
+        "sha256": "1a3df6c0bbbcfc7071598025bcb4f3755e2ca572aa55b1798747a300fa39414d"
+      }
+    },
+    "G1179": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 21,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1179.json",
+        "sha256": "11d7fedd5c1d72552bc79c72ee08f41502def01695d43a1b1c6fa8dc3b1defb9"
+      }
+    },
+    "G1180": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 22,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1180.json",
+        "sha256": "8be46d83cb439f24858415696cbe80666598c436f7770d6e7fb7189ae572f6a1"
+      }
+    },
+    "G1181": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 23,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1181.json",
+        "sha256": "973fc42789c7a0d46a80a5405f0bd192009497e29e5002f47a4d32bdd88dba1d"
+      }
+    },
+    "G1183": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 25,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1183.json",
+        "sha256": "780c9a2482bc818372ccb1e9937135fd77f1a187e4a5655ce7de39d6becaded4"
+      }
+    },
+    "G1185": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 27,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1185.json",
+        "sha256": "e1466ce595d4f1d2e6587014df27abfa1be442e27eddc36e8514b487ace5b99e"
+      }
+    },
+    "G1186": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 28,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1186.json",
+        "sha256": "538083046263afc0900a6484951261e1c287f1b2f826c9ed00299e9dcbbfaa07"
+      }
+    },
+    "G1187": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 29,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1187.json",
+        "sha256": "b081a3fc5fe15df1f842b3e1cdafe5365114a6a1c6365982b3079caeca6642e5"
+      }
+    },
+    "G1188": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 30,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1188.json",
+        "sha256": "596ac391aea42a319c201c2c2aba7b07bfd5b9dcd8ddbf43fde0f03bfaae7c3d"
+      }
+    },
+    "G1190": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 32,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1190.json",
+        "sha256": "52709c3ae858c397e3e04d1ce52bfc9d422b3ebd2652a8ddac4181f3f9cffccf"
+      }
+    },
+    "G1191": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g02.jsonl",
+      "line": 33,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1191.json",
+        "sha256": "efbfa24690456cf065ddfe41a391974fc7a7d4ff6c06d13fc482749b7325ffa7"
+      }
+    },
+    "G1192": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 1,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1192.json",
+        "sha256": "efad4412ff511008be537244c0d62b561f1aefc96613026488093fadc8c2c8a3"
+      }
+    },
+    "G1194": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 3,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1194.json",
+        "sha256": "dae10b2110d44ca0287429665ee8d87f073ba589a76de2d85ca0e270b2bbb575"
+      }
+    },
+    "G1196": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 5,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1196.json",
+        "sha256": "0efb7694ab9f56a4fd4d5ba6447b708233df55c1d84e031d7452fb8e5734dd23"
+      }
+    },
+    "G1197": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 6,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1197.json",
+        "sha256": "1b09baded1e6bd0051708641737210b0cd4115e97cada6bd52fa77febfcc769f"
+      }
+    },
+    "G1200": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 9,
+      "evidence": {
+        "path": "content/events-v1/G/G1177-G1200/驗收紀錄/evidence/G1200.json",
+        "sha256": "f8c46d8fff78f40eaf7d315ccb813e2dc4d6d1504b49ddf4f3b378b13ca1d82f"
       }
     },
     "G1201": {
@@ -14077,6 +14642,174 @@
         "sha256": "933645546902b20e7d68978d57990a22161eaa682619d0a9d1bf4b6535d2585e"
       }
     },
+    "G1729": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 10,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1729.json",
+        "sha256": "fbff19cf03515024fbf83d677bcceab96f56afa861c62c52d9d0bd5268c50417"
+      }
+    },
+    "G1730": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 11,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1730.json",
+        "sha256": "bacd08794b65906ea38d98d44994753a06109703f87211b2515e493a716e3b9f"
+      }
+    },
+    "G1731": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 12,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1731.json",
+        "sha256": "8e6fc62aaf6daf09f46f93b53c2b511429289e356ce50489d6e3edd9d58a892c"
+      }
+    },
+    "G1732": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 13,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1732.json",
+        "sha256": "916ec9b94e542573b6e5f28c65e2bfbf4a3e2cb57523c0251d4bccdc726e663d"
+      }
+    },
+    "G1733": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 14,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1733.json",
+        "sha256": "95a357f6d3dc8330880a43e09e57463baafe7c048145c3af6ddd3232be22737f"
+      }
+    },
+    "G1734": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 15,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1734.json",
+        "sha256": "98862dd15457ceb29e8f448e5cd71a7a44abc96824b3f33813a2b024c4666205"
+      }
+    },
+    "G1735": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 16,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1735.json",
+        "sha256": "67442ac49abd03f59a0b51d28e262308f32e528745759a98e564fe1d232e2d3e"
+      }
+    },
+    "G1736": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 17,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1736.json",
+        "sha256": "33b4d19b21e313f9e143eb694cbae88cbe2391809b56a6cda9fbafbb4196fd34"
+      }
+    },
+    "G1737": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 18,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1737.json",
+        "sha256": "55635cae58ff028102c2f8478b8c7f925bcc9c0ff5af5b20a9320032003da644"
+      }
+    },
+    "G1738": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 19,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1738.json",
+        "sha256": "b098759e6c36008bb2f6d0f0ef713aed3cbed9e5fff5eed890a56fcadae88879"
+      }
+    },
+    "G1739": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 20,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1739.json",
+        "sha256": "02420c693eda8aae4d3511653c4153ab8083e6023c334ba79a4a7132ac107ee3"
+      }
+    },
+    "G1740": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 21,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1740.json",
+        "sha256": "029aedb9f20d5b6081fa07b94e515013321212b0a1433d6483d8c3b614d07aea"
+      }
+    },
+    "G1742": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 23,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1742.json",
+        "sha256": "d9d3b3ec199043ecbb81c2e3a49f075fd193908e30f09cc6778b41ece8986569"
+      }
+    },
+    "G1743": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 24,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1743.json",
+        "sha256": "0f21e64c4b1da3dca499e16d2434b12df48a38ca675f523e5cae35574b8f2f9a"
+      }
+    },
+    "G1744": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 25,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1744.json",
+        "sha256": "a3cbcdf081590503972abab088a29e8feb26f2b2de36fb820a2f8fa1dea20646"
+      }
+    },
+    "G1746": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 27,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1746.json",
+        "sha256": "cf5fee8c29ad08433f0d651e207cac3663fde27522203e1b5f75d1c5b671d025"
+      }
+    },
+    "G1747": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 28,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1747.json",
+        "sha256": "477b5a040a798be1c01c25091481112abad3c60893c386a762ed69051590d36e"
+      }
+    },
+    "G1748": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 29,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1748.json",
+        "sha256": "bf7c2fde240ce3b4181c7d6942975b90f728b7b3d33219469cb437036cf23095"
+      }
+    },
+    "G1749": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 30,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1749.json",
+        "sha256": "c51a4ed1186e3fe556a117a2c919739475dfc748322a117f945bca2ee3eb628d"
+      }
+    },
+    "G1750": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 31,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1750.json",
+        "sha256": "4baf87f6d45815c4d0555250a4158b248677013529c7526bcd4b9d52201f4da7"
+      }
+    },
+    "G1751": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-g03.jsonl",
+      "line": 32,
+      "evidence": {
+        "path": "content/events-v1/G/G1729-G1752/驗收紀錄/evidence/G1751.json",
+        "sha256": "b452a608aaa15c3df8175ff81cd7673ac66f39d44bd762d3127bb3f472dd2ba9"
+      }
+    },
     "T1-003": {
       "packet": "scripts/tg-qualification-reviews/20261208-t01.jsonl",
       "line": 2,
@@ -16203,6 +16936,142 @@
       "evidence": {
         "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-023.json",
         "sha256": "1ce4bb4d6e408b3f867ac10e83beba12239b6cdf57555a543c211bcf56148151"
+      }
+    },
+    "T6-027": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 2,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-027.json",
+        "sha256": "9e925f424994066c86c8d915f3a8f8e1c2c04a20232f90251cc891220d522236"
+      }
+    },
+    "T6-028": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 3,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-028.json",
+        "sha256": "293dfd8e0c307ebb71bd1b9337318fc2d5f4616bef2087c0c7a5d82a88dc3782"
+      }
+    },
+    "T6-030": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 4,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-030.json",
+        "sha256": "70e4f59ff7e2c6d9aba65c74404cc5df23fdbd3ebe919c62106fc79f3b97d1eb"
+      }
+    },
+    "T6-031": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 5,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-031.json",
+        "sha256": "318685523bdc07a4fff56d44a3d4ac8710ac5197d24484f7c1a795a759b7ed3a"
+      }
+    },
+    "T6-032": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 6,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-032.json",
+        "sha256": "2ad013b15a4a97295fd0b975de7f6b327cd754ad172887cf2b9eac5d67cea898"
+      }
+    },
+    "T6-033": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 7,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-033.json",
+        "sha256": "fdcfb9d6d63b766f4c392c85b1d994fb98c7b754c51b5e5a79c86e13effbb7f0"
+      }
+    },
+    "T6-034": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 8,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-034.json",
+        "sha256": "7736e082a746ddf7a17c281f6f3694b1fe7a7fd285af5324768b99308ead5689"
+      }
+    },
+    "T6-035": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 9,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-035.json",
+        "sha256": "897de4c901716ca9435bd75dd840929df8ffc8cd1fa8cc43d60f03639d170014"
+      }
+    },
+    "T6-036": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 10,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-036.json",
+        "sha256": "f1733676c93dc51c5dd944587d51d2a280d081c3b85577256ed53cc5f248868d"
+      }
+    },
+    "T6-037": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 11,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-037.json",
+        "sha256": "457525dd29d85aa8aa0b9a0f82a408b6cb8316d3f4f7bd58d5df56fd38fd349c"
+      }
+    },
+    "T6-039": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 12,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-039.json",
+        "sha256": "693b8db0c1eed79481de541676b87833588e8e83c1dcd2d5e80bcac4992e1d6c"
+      }
+    },
+    "T6-040": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 13,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-040.json",
+        "sha256": "e0d8fc5448aabec0a49a2769d71927d49ce3d470232d1b8c49e9c52f280b2e67"
+      }
+    },
+    "T6-044": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 16,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-044.json",
+        "sha256": "536066dac09c27466623c0d0a7ac9e7e89ae37815147f9fde552d09c31a6a3f7"
+      }
+    },
+    "T6-045": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 17,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-045.json",
+        "sha256": "5ea9d39c0b13c43e06357f9b034fdc7a79260c246640d3f4809a1d32df6a5c2d"
+      }
+    },
+    "T6-046": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 18,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-046.json",
+        "sha256": "57a1e8e39acf443c862836ca98b13a5da6459c2f6ed5acc49bd66d2dc254c413"
+      }
+    },
+    "T6-047": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 19,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-047.json",
+        "sha256": "5e21dc8158fdb6b56d6b3e0831d2b14288f4cd9a2fbc2187f5ed781af2025c09"
+      }
+    },
+    "T6-048": {
+      "packet": "scripts/tg-qualification-reviews/20261208-o-t01.jsonl",
+      "line": 20,
+      "evidence": {
+        "path": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-048.json",
+        "sha256": "ec706354c78f39e6d47d5187049cce87c63bd9a71f74c6c1a4f8f66940ed5a1e"
       }
     }
   }

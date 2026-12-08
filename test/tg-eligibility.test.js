@@ -1036,3 +1036,41 @@ test('on-site safety staff does not replace two distinct present homeroom pupils
  n.registry.assignments[0].until=w.position.date;
  assert.equal(go(),undefined);
 });
+
+test('noon handoff requires an intact noon-to-p5 pair, not lunch, evening or a protected slot',async()=>{
+ const {allowsTgReviewSlot}=await import('../src/runtime/tg-qualification-context.js');
+ const orig={...calendarDay('2026-09-02',1),grade:1};
+ const noon=orig.slots.find(s=>s.id==='noon'),p5=orig.slots.find(s=>s.id==='p5');
+ const allow=(day,slot=p5)=>allowsTgReviewSlot(day,slot,['immediately-after-noon']);
+ assert.equal(allow(orig),true);
+ assert.equal(allow(orig,noon),false);
+ assert.equal(allow({...orig,slots:orig.slots.filter(s=>s.id!=='noon')}),false);
+ for(const s of [noon,p5]){
+  const protectedSlot={...s,protected:true};
+  assert.equal(allow({...orig,slots:orig.slots.map(a=>a===s?protectedSlot:a)},s===p5?protectedSlot:p5),false);
+ }
+});
+
+test('G1113 uses the registered son and continuous real enrollment across two formal semesters, not a stored cleaning duty',()=>{
+ const w=world('2027-02-22','early'),n=w.numeric.evolution.world,s=tgCareerStory('G1113');
+ n.registry.profiles={a:{gender:'male'},care:{primaryContact:true}};
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot;
+ assert.deepEqual(go(),{early:[{parent_a:'care'}]});
+ n.registry.enrollments[0].from='2026-08-25'; // Missed previous term opening.
+ assert.equal(go(),undefined);
+ n.registry.enrollments[0].from='2026-08-24';
+ n.registry.profiles.a.gender='female';assert.equal(go(),undefined);
+ delete n.registry.profiles.a.gender;assert.equal(go(),undefined);
+ n.registry.profiles.a.gender='male';
+ w.position.date='2026-09-02';assert.equal(go(),undefined);
+ w.position.date='2027-02-22';w.position.slotId='p1';assert.equal(go(),undefined);
+});
+
+test('G1160 checks literal civil month end without making up a range or allowing holidays',()=>{
+ const s=tgCareerStory('G1160');
+ const go=date=>buildTgCareerEligibility(world(date,'private'),[s]).candidates[0]?.bindingsBySlot;
+ assert.deepEqual(go('2026-09-30'),{private:[{teacher_self:'player'}]});
+ assert.equal(go('2026-09-29'),undefined);
+ assert.equal(go('2026-10-31'),undefined);
+ assert.deepEqual(go('2028-02-29'),{private:[{teacher_self:'player'}]});
+});

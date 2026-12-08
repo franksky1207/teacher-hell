@@ -158,6 +158,10 @@ function reviewChecks(checks,cast,id){
   }else if(c.kind==='linked-present-child'){
    keys(c,['kind','role'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='caregiver'&&['opening-onsite','opening-contact'].includes(r.mode)),id,'on-site child requires a reviewed caregiver opening');
+  }else if(c.kind==='linked-child-previous-term'){
+   keys(c,['kind','role','gender'],id);
+   need(cast.some(r=>r.key===c.role&&r.kind==='caregiver'&&r.mode==='opening-onsite')&&
+     (c.gender===undefined||['male','female'].includes(c.gender)),id,'a previous-term child requires actual onsite caregiver and supported student identity');
   }else if(c.kind==='new-home-teacher-this-academic-year'){
    keys(c,['kind','role'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='staff'&&r.mode==='onsite'&&r.teachesHome===true),id,'new homeroom teacher requires an on-site appointment');

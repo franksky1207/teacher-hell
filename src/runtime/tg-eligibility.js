@@ -77,6 +77,9 @@ export const TG_BASE_QUALIFICATIONS=freezeData({
 
 export const TG_REVIEWED_QUALIFICATIONS=freezeData({...TG_BASE_QUALIFICATIONS,...TG_REVIEW_PACKETS});
 
+// One shared lookup of formal semester boundaries; camp dates are not semesters.
+const chronologicalTerms=CALENDAR.years.flatMap(y=>y.terms).sort((a,b)=>a.start.localeCompare(b.start));
+const previousTermFor=new Map(chronologicalTerms.slice(1).map((term,i)=>[term.id,chronologicalTerms[i]]));
 const runtime=w=>w.extensions?.['teacher-hell/world'];
 const active=(r,date)=>r.from<=date&&(r.until===null||date<r.until);
 const night=id=>/^study[123]$/.test(id);
@@ -220,10 +223,17 @@ function hasProof(check,ctx,bindings){
    return !!person&&ctx.presentStudent.get(person)===true&&ctx.n.people[person]?.roleIds?.includes(14)===true&&
      ctx.registry.assignments.some(a=>a.personId===person&&a.classId===ctx.registry.homeClassId&&
        a.roleId===14&&active(a,ctx.day.date));
- if(check.kind==='linked-present-child'){
+ if(['linked-present-child','linked-child-previous-term'].includes(check.kind)){
    if(!person)return false;
    const linked=[...new Set(ctx.n.careLinks.filter(r=>r.caregiverId===person&&ctx.home.includes(r.studentId)).map(r=>r.studentId))];
-   return linked.length===1&&ctx.presentStudent.get(linked[0])===true;
+   if(linked.length!==1||ctx.presentStudent.get(linked[0])!==true)return false;
+   if(check.kind==='linked-present-child')return true;
+   if(check.gender!==undefined&&(!['male','female'].includes(check.gender)||
+     ctx.registry.profiles?.[linked[0]]?.gender!==check.gender))return false;
+   const current=teachingTerm(ctx.day.date,rt.plan.calendarVersion);
+   const previous=ctx.day.kind==='school'&&!current?.camp&&previousTermFor.get(current?.id);
+   return !!previous&&ctx.registry.enrollments.some(e=>e.personId===linked[0]&&e.classId===ctx.registry.homeClassId&&
+     e.status==='enrolled'&&e.from<=previous.start&&active(e,ctx.day.date));
  }
  if(check.kind==='new-home-teacher-this-academic-year'){
    if(!person)return false;

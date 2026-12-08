@@ -17,10 +17,10 @@ for(const story of TG_CAREER_CATALOG){
 }
 // calendar.js can emit assembly/class-meeting without its activity flag.
 export const tgSlotReservedForSchool=slot=>slot.protected||['assembly','class-meeting','exam','activity'].includes(slot.kind);
-export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','two-days-ago-instruction-day','tomorrow-instruction-day','school-without-night-study','school-grade-2','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term','after-regular-exam-publication-in-term','before-field-trip-in-term','before-friday-field-trip-in-term','tomorrow-class-meeting','school-friday']);
+export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','two-days-ago-instruction-day','tomorrow-instruction-day','school-without-night-study','school-grade-2','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term','after-regular-exam-publication-in-term','before-field-trip-in-term','before-friday-field-trip-in-term','tomorrow-class-meeting','school-friday','school-month-end']);
 // Keep the same cardinality contract at compile time and at run time (42 roster slots, one bound).
 export const isTgPeerMinimum=n=>Number.isInteger(n)&&n>=1&&n<=41;
-export const TG_SLOT_CONDITIONS=Object.freeze(['end-of-night-study','before-class-meeting','immediately-after-class-meeting','immediately-after-ordinary-period','before-this-weeks-class-meeting','immediately-after-morning-study']);
+export const TG_SLOT_CONDITIONS=Object.freeze(['end-of-night-study','before-class-meeting','immediately-after-class-meeting','immediately-after-ordinary-period','before-this-weeks-class-meeting','immediately-after-morning-study','immediately-after-noon']);
 function regularNightStudy(day){
  return day.kind==='school'&&['study1','study2','study3'].every(id=>day.slots.some(s=>s.id===id&&s.kind===id&&!tgSlotReservedForSchool(s)));
 }
@@ -33,6 +33,7 @@ export function allowsTgReviewDay(day,requirements=[]){
   if(r==='school-monday')return day.kind==='school'&&weekday(day.date)===1;
   if(r==='school-wednesday')return day.kind==='school'&&weekday(day.date)===3;
   if(r==='school-friday')return day.kind==='school'&&weekday(day.date)===5;
+  if(r==='school-month-end')return day.kind==='school'&&addDays(day.date,1).endsWith('-01');
   if(r==='outside-t-admissions-windows')return admissionWindows.get(day.date)!==day.grade;
   if(r==='outside-t-theme-windows')return !tThemeDates.has(day.date+':'+day.grade);
   if(['week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term'].includes(r)){
@@ -88,9 +89,11 @@ export function allowsTgReviewSlot(day,slot,requirements=[]){
  return requirements.every(r=>{
   if(day.kind!=='school'||i<0)return false;
   if(r==='end-of-night-study')return slot.id==='study3'&&regularNightStudy(day);
-  if(r==='immediately-after-morning-study'){
-   const prior=day.slots[i-1];
-   return slot.id==='p1'&&slot.kind==='period'&&prior?.id==='early'&&prior.kind==='early'&&!tgSlotReservedForSchool(prior);
+  if(['immediately-after-morning-study','immediately-after-noon'].includes(r)){
+   const prior=day.slots[i-1], noon=r==='immediately-after-noon';
+   const expectedPrior=noon?'noon':'early';
+   return slot.id===(noon?'p5':'p1')&&slot.kind==='period'&&!tgSlotReservedForSchool(slot)&&
+     prior?.id===expectedPrior&&prior.kind===expectedPrior&&!tgSlotReservedForSchool(prior);
   }
   if(r==='before-class-meeting')return day.slots.slice(i+1).some(s=>s.kind==='class-meeting');
   if(r==='immediately-after-class-meeting')return slot.kind==='period'&&day.slots[i-1]?.kind==='class-meeting';

@@ -50,10 +50,15 @@ async function evidenceFor(root,story,review){
  const file=review.evidencePath??expected;
  const normalized=relative(root,resolve(root,file));
  const scope=story.sourcePath.split('/').slice(0,4).join('/')+'/';
- const md=story.type==='T'&&dirname(file)===join(dirname(story.sourcePath),'驗收紀錄')&&/^T[1-6]-\d{3}-\d{3}-獨立驗收報告-\d{8}\.md$/.test(basename(file));
+ // One archived signed report intentionally covers both adjacent topics;
+ // only its pinned bytes and exact T5-3:before rows may cross directories.
+ const crossTopic=story.type==='T'&&story.poolId==='T5-3:before'&&
+   file==='content/events-v1/T/T5-高三上/T5-2-最後一次運動會/活動前/驗收紀錄/T5-013-042-獨立驗收報告-20261124.md';
+ const md=story.type==='T'&&(dirname(file)===join(dirname(story.sourcePath),'驗收紀錄')||crossTopic)&&/^T[1-6]-\d{3}-\d{3}-獨立驗收報告-\d{8}\.md$/.test(basename(file));
  need(normalized===file&&file.startsWith(scope)&&file.includes('/驗收紀錄/')&&(file.endsWith('.json')||md),story.id,'out of scope evidence path');
  const raw=await readFile(join(root,file),'utf8').catch(e=>{if(e.code==='ENOENT')throw Error(`19-B ${story.id}: add a scoped evidencePath; no evidence at ${file}`);throw e;});
  if(md){
+  if(crossTopic)need(hash(raw)==='c48818e3f3912b80f8a2bc7441d481bcd2a844b182bc743ea9ba1457b5dec32d',story.id,'T cross-topic approved report digest mismatch');
   const [_,n1,n2]=basename(file).match(/^T[1-6]-(\d{3})-(\d{3})-/);
   const n=Number(story.id.slice(3));
   const section=raw.split(/^## 四、[^\r\n]*逐篇驗收結果[^\r\n]*$/m);
@@ -73,8 +78,20 @@ async function evidenceFor(root,story,review){
   need(file===expected&&data.storyId===story.id&&data.seedId===story.seedId&&data.status==='stage3-passed'&&
    data.stages?.stage3?.sourceVersion===story.sha256&&data.stages.stage3.semanticApproved===true&&data.stages.stage3.avgValidated===true,story.id,'G evidence mismatch');
  }else{
+  // This archived independent approval used an ID map at the topic root.
+  // Its recorded Git blobs are historical; current bytes are pinned and
+  // sections are revalidated by the per-story packet, never silently equated.
+  const t55='content/events-v1/T/T5-高三上/T5-5-學測前最後階段特殊安排/驗收紀錄/T5-049-138-Codex獨立驗收證據.json';
+  if(file===t55){
+   const rec=Object.hasOwn(data.stories??{},story.id)?data.stories[story.id]:null;
+   need(hash(raw)==='68f87e6dae2a0ed602f2adb9077534beda1f03fe3dc65296816ef828be177798'&&
+     story.poolId==='T5-5:before'&&data.window===story.poolId&&
+     Array.isArray(data.legalDates)&&data.legalDates.join('|')===story.window?.dates.join('|')&&
+     data.storyCount===Object.keys(data.stories??{}).length&&rec?.storyId===story.id&&
+     rec.verdict==='approved'&&/^[a-f0-9]{40}$/.test(rec.sourceBlobSha),
+     story.id,'T archived ID map must approve the exact story and official window');
   // Some T evidence is signed for a small batch instead of a per-story filename.
-  if(Array.isArray(data.records)){
+  }else if(Array.isArray(data.records)){
    const records=data.records.filter(r=>r.story_id===story.id);
    need(records.length===1&&records[0].review?.verdict==='approved',story.id,'T aggregate evidence must approve this exact ID');
   }else{
@@ -126,7 +143,8 @@ function reviewChecks(checks,cast,id){
    keys(c,['kind','role'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='staff'&&r.mode==='onsite'&&r.teachesHome===true),id,'new homeroom teacher requires an on-site appointment');
   }else if(c.kind==='other-present-home-student'){
-   keys(c,['kind','role'],id);
+   keys(c,['kind','role','minimum'],id);
+   need(c.minimum===undefined||[1,2].includes(c.minimum),id,'peer minimum must be one or two reviewed students');
    const reporting=cast.find(r=>r.key===c.role);
    need(reporting?.kind==='student'&&reporting.mode==='onsite'||
      reporting?.kind==='caregiver'&&reporting.mode==='opening-onsite'&&checks.some(x=>x.kind==='linked-present-child'&&x.role===c.role),

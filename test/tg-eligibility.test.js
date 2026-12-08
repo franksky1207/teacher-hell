@@ -662,3 +662,22 @@ test('G0402 requires the present linked child and a distinct present pupil, with
  n.registry.enrollments[0].until='2026-08-30';
  assert.equal(go(),undefined);
 });
+
+test('G0454 excludes the bound and duplicate pupil from its required two distinct witnesses',()=>{
+ const s=tgCareerStory('G0454'),w=world('2026-09-01','noon'),n=w.numeric.evolution.world;
+ n.registry.enrollments[1].classId='home';
+ n.registry.enrollments.push({...n.registry.enrollments[1]});
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot.noon;
+ assert.equal(go(),undefined);
+ n.people.c={kind:'student'};
+ n.registry.enrollments.push({...n.registry.enrollments[1],personId:'c'});
+ assert.deepEqual(go(),[{student_a:'a'},{student_a:'b'},{student_a:'c'}]);
+});
+
+test('G1581 requires a completed regular exam of its own grade and term',()=>{
+ const s=tgCareerStory('G1581');
+ const go=date=>buildTgCareerEligibility(world(date,'noon'),[s]).candidates[0]?.bindingsBySlot;
+ assert.equal(go('2026-09-29'),undefined);
+ assert.equal(go('2026-10-05'),undefined);
+ assert.deepEqual(go('2026-10-12'),{noon:[{student_a:'a'}]});
+});

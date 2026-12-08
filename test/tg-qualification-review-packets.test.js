@@ -69,3 +69,27 @@ test('T independent Markdown ledger needs an exact scoped row, not just a whole-
  }
  await assert.rejects(compileReviewRecord(root,s,{...row,evidencePath:evidencePath.replace('/驗收紀錄/','/')}),/out of scope/);
 });
+
+test('the pinned T5 combined approval covers the named sibling topic only',async()=>{
+ const story=tgCareerStory('T5-031');
+ const sections=reviewSections(await readFile(join(root,story.sourcePath),'utf8'));
+ const evidencePath='content/events-v1/T/T5-高三上/T5-2-最後一次運動會/活動前/驗收紀錄/T5-013-042-獨立驗收報告-20261124.md';
+ const row={id:story.id,sha256:story.sha256,evidencePath,state:'engineering',reason:'僅驗證跨主題核准原件',
+   local:'同行段落可見開場',external:'只採合法本池日期和角色',
+   quotes:Object.fromEntries(Object.entries(sections).map(([k,v])=>[k,v.trim().split('\n')[0]]))};
+ assert.equal((await compileReviewRecord(root,story,row)).evidence.sha256,'c48818e3f3912b80f8a2bc7441d481bcd2a844b182bc743ea9ba1457b5dec32d');
+ await assert.rejects(compileReviewRecord(root,{...story,poolId:'T5-3:after'},row),/out of scope/);
+ const another=evidencePath.replace('20261124','20261125');
+ await assert.rejects(compileReviewRecord(root,story,{...row,evidencePath:another}),/out of scope/);
+});
+
+test('the pinned T5-5 archive must approve the original ID and all official dates',async()=>{
+ const s=tgCareerStory('T5-051');
+ const sections=reviewSections(await readFile(join(root,s.sourcePath),'utf8'));
+ const evidencePath='content/events-v1/T/T5-高三上/T5-5-學測前最後階段特殊安排/驗收紀錄/T5-049-138-Codex獨立驗收證據.json';
+ const row={id:s.id,sha256:s.sha256,evidencePath,state:'engineering',reason:'僅確認逐篇核准記錄',
+   local:'現版可見原文已覆核',external:'仍須既有正式考前窗口',
+   quotes:Object.fromEntries(Object.entries(sections).map(([k,v])=>[k,v.trim().split('\n')[0]]))};
+ assert.equal((await compileReviewRecord(root,s,row)).evidence.path,evidencePath);
+ await assert.rejects(compileReviewRecord(root,{...s,window:{...s.window,dates:s.window.dates.slice(1)}},row),/exact story and official window/);
+});

@@ -223,7 +223,8 @@ function hasProof(check,ctx,bindings){
    // satisfy the independent on-site student required by the manuscript.
    if(ctx.n.people[person]?.kind==='caregiver')
      for(const link of ctx.n.careLinks)if(link.caregiverId===person)used.add(link.studentId);
-   return ctx.home.some(id=>!used.has(id)&&ctx.presentStudent.get(id)===true);
+   const minimum=check.minimum??1;
+   return [1,2].includes(minimum)&&ctx.home.filter(id=>!used.has(id)&&ctx.presentStudent.get(id)===true).length>=minimum;
  }
  if(check.kind==='other-present-transfer'){
    if(!person||![1,2,3].includes(check.maxEntryGrade))return false;

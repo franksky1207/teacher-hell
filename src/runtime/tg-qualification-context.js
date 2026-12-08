@@ -15,7 +15,7 @@ for(const story of TG_CAREER_CATALOG){
 }
 // calendar.js can emit assembly/class-meeting without its activity flag.
 export const tgSlotReservedForSchool=slot=>slot.protected||['assembly','class-meeting','exam','activity'].includes(slot.kind);
-export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','school-friday']);
+export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term','school-friday']);
 export const TG_SLOT_CONDITIONS=Object.freeze(['end-of-night-study','before-class-meeting','immediately-after-class-meeting','immediately-after-ordinary-period','before-this-weeks-class-meeting','immediately-after-morning-study']);
 function regularNightStudy(day){
  return day.kind==='school'&&['study1','study2','study3'].every(id=>day.slots.some(s=>s.id===id&&s.kind===id&&!tgSlotReservedForSchool(s)));
@@ -29,7 +29,7 @@ export function allowsTgReviewDay(day,requirements=[]){
   if(r==='school-friday')return day.kind==='school'&&weekday(day.date)===5;
   if(r==='outside-t-admissions-windows')return admissionWindows.get(day.date)!==day.grade;
   if(r==='outside-t-theme-windows')return !tThemeDates.has(day.date+':'+day.grade);
-  if(['week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term'].includes(r)){
+  if(['week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term'].includes(r)){
    if(day.kind!=='school')return false;
    const term=teachingTerm(day.date,SENIOR_CALENDAR_VERSION);
    if(!term||term.camp)return false;
@@ -37,6 +37,7 @@ export function allowsTgReviewDay(day,requirements=[]){
    const nextSunday=addDays(nextMonday,r==='two-weeks-before-regular-exam'?13:6);
    return examSchedule(term.id,day.grade,SENIOR_CALENDAR_VERSION).some(round=>
       round.kind==='term-exam'&&(r==='before-regular-exam-in-term'?round.dates[0]>day.date:
+        r==='after-regular-exam-in-term'?round.dates.at(-1)<day.date:
         round.dates[0]>=nextMonday&&round.dates[0]<=nextSunday));
   }
   if(r==='yesterday-instruction-day'){

@@ -1,3 +1,4 @@
+import {validateTgCareerHistory} from './tg-career-state.js';
 import {validatePCareerHistory} from './p-career-state.js';
 import { projectIssues } from './issues.js';
 import { validateAftercareHistory } from './aftercare.js';
@@ -269,6 +270,7 @@ export function validateWorldState(world) {
     for(const id of result.effectIds)ensure(effects.get(id)?.resultId===result.id,'LEDGER','Missing numerical effect receipt');
   }
   unique(resultKeys,k=>k,'semantic result keys');
+  validateTgCareerHistory(world,commits);
   const pReceipts=validatePCareerHistory(world,commits,receipts);
   for(const commit of r.commits)for(const id of commit.numericReceiptIds)ensure(effectReceipts.has(key(commit.attemptId,id))||pReceipts.has(key(commit.attemptId,id)),'LEDGER','Commit references missing effect');
   validateSemesterReviews(world);

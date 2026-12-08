@@ -1,3 +1,4 @@
+import {tgCareerProgress} from './tg-career-state.js';
 import {currentPCareerStory,pCareerAction,pCareerConsumesSlot} from './p-career-state.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
 import {isCampOpeningPosition} from './schedule.js';
@@ -13,10 +14,10 @@ import { readStory,storyContent } from './story.js';
 import { nextAftercareOperation,activeAftercareWeek } from './aftercare.js';
 import { aftercareWindow,aftercareAdoption,retiredAftercareReservation } from './aftercare-calendar.js';
 import { aftercareCatalogue } from './story-content.js';
-export function progressionContext(w,{enablePCareer=false}={}){
+export function progressionContext(w,{enablePCareer=false,enableTGCareer=false}={}){
  const r=w.extensions['teacher-hell/world'],n=w.numeric.evolution.world,selected=r.history.filter(h=>h.type==='event-selection').flatMap(h=>h.data.selected),selectedIds=new Set(selected.map(s=>s.eventId)),states=new Map(r.history.filter(h=>h.type==='story').map(h=>[h.eventId,h.data.state]));
  return {identity:{...w.identity},position:{...w.position},revision:r.revision,plan:structuredClone(r.plan),actions:schoolActions(w),pendingReview:pendingSemesterReview(w)?.id??null,failed:!!failureResult(w),completed:!!careerResult(w),annualSettled:!!annualResult(w),schoolEnabled:schoolEnabled(w),academicYear:n.registry?.academicYear??null,homeClassId:n.registry?.homeClassId??null,catalogueIds:r.history.filter(h=>h.type==='event-catalogue').map(h=>h.data.catalogueId),
- pStory:currentPCareerStory(w),pAction:((a)=>a?.type==='p-adopt'&&!enablePCareer?null:a)(pCareerAction(w)),pConsumes:pCareerConsumesSlot(w),dayDrawn:r.history.some(h=>h.type==='event-selection'&&h.at.date===w.position.date),slotComplete:r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor),reserved:selected.filter(s=>s.date===w.position.date&&s.slotId===w.position.slotId&&!retiredAftercareReservation(w,s.eventId)&&!rejectedIssueReservation(w,s.eventId)&&!w.events.some(e=>e.id===s.eventId)).map(s=>structuredClone(s)),stories:w.events.filter(e=>selectedIds.has(e.id)&&storyContent(w,e.id)&&states.get(e.id)?.mode!=='ended').map(e=>structuredClone(readStory(w,e.id))),aftercare:aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate?{...nextAftercareOperation(w),activeWeek:!!activeAftercareWeek(w),adopted:!!aftercareAdoption(w)}:null};
+ tg:tgCareerProgress(w,enableTGCareer),pStory:currentPCareerStory(w),pAction:((a)=>a?.type==='p-adopt'&&!enablePCareer?null:a)(pCareerAction(w)),pConsumes:pCareerConsumesSlot(w),dayDrawn:r.history.some(h=>h.type==='event-selection'&&h.at.date===w.position.date),slotComplete:r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor),reserved:selected.filter(s=>s.date===w.position.date&&s.slotId===w.position.slotId&&!retiredAftercareReservation(w,s.eventId)&&!rejectedIssueReservation(w,s.eventId)&&!w.events.some(e=>e.id===s.eventId)).map(s=>structuredClone(s)),stories:w.events.filter(e=>selectedIds.has(e.id)&&storyContent(w,e.id)&&states.get(e.id)?.mode!=='ended').map(e=>structuredClone(readStory(w,e.id))),aftercare:aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate?{...nextAftercareOperation(w),activeWeek:!!activeAftercareWeek(w),adopted:!!aftercareAdoption(w)}:null};
 }
 export function planProgression(c,{activity=null}={}){
  const request=(operations,kind='routine')=>({status:'action',request:{id:createId('operation',[c.identity.attemptId,'progression',String(c.revision)]),attemptId:c.identity.attemptId,expectedRevision:c.revision,actorId:c.identity.playerId,preconditions:[],calendarContext:{kind},operations}});
@@ -47,6 +48,8 @@ export function planProgression(c,{activity=null}={}){
  if(c.slotComplete)return {...request([{type:'advance-time',planId:c.plan.id,steps:1}]),label:'繼續日程'};
  const slot=day.slots.find(s=>s.id===c.position.slotId);
  if(c.pConsumes&&!slot.protected&&!['exam','assembly','class-meeting'].includes(slot.kind)&&!['lunch','noon','dinner'].includes(c.position.slotId))return {...request([{type:'finish-slot',completedActivityIds:slot.activityIds}]),label:'結束本時段'};
+ if(c.tg?.action)return {...request([c.tg.action],'formal-event'),automaticTG:true,label:'準備今日課程與校務'};
+ if(c.tg?.blocked)return {status:'tg-presentation-pending',label:'這個時段的正式事件已保存。生涯 AVG 尚未接線，暫不能播放或結算。'};
  if(activity!==null&&!c.actions.includes(activity))throw new RangeError('Unavailable routine activity');
  const chosen=activity??['automatic','rest','routine','supervise','class-talk','prepare','private-life'].find(a=>c.actions.includes(a));
  if(!chosen)return {status:'attention-required',label:'請先處理待辦'};

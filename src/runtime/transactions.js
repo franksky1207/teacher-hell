@@ -1,3 +1,4 @@
+import {guardTgCareerTime,tgDrawRecord} from './tg-career-state.js';
 import {guardPCareerTime,pAdoptRecord,pDrawRecord,pPageRecord,pCompletion,pAllowsTG,pCareerConsumesSlot} from './p-career-state.js';
 import { captureStoryNumeric } from './story-history-view.js';
 import { storyDigest } from './story-content.js';
@@ -75,8 +76,14 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
   if(!aftercareAdoption(world)){const adoption=adoptionData(world);if(adoption)history(world,command,'aftercare-adoption',null,null,[],adoption);}
   ensure(storyInternal||npcInternal||['story','institution-tick'].includes(op.type)||!r.history.some(h=>h.type==='homeroom-result'&&h.data.effectiveAt),'YEAR_FAILED','No ordinary actions after effective interruption');
   ensure(!pendingSemesterReview(world)||['read-semester-review','institution-tick'].includes(op.type),'REVIEW_PENDING','Read the saved semester review before continuing');
-  if(['finish-slot','advance-time','school-action','campus'].includes(op.type))guardPCareerTime(world);
+  if(['finish-slot','advance-time','school-action','campus'].includes(op.type)){guardPCareerTime(world);guardTgCareerTime(world);}
   if(['draw-events','admit-event','story'].includes(op.type))ensure(pAllowsTG(world),'P_DATE_OWNERSHIP','P 日期不能執行 T/G 正式故事');
+  if(op.type==='tg-career-draw'){
+    assertShape(op,['type']);guardCalendarOperation(world,command,op);
+    ensure(command.operations.length===1&&command.actorId===world.identity.playerId&&command.calendarContext?.kind==='formal-event','TG_CAREER','正式抽選必須是教師的獨立交易');
+    history(world,command,'tg-career-draw',null,null,[],tgDrawRecord(world));
+    return numericSession;
+  }
   if(['p-adopt','p-draw','p-page','p-complete'].includes(op.type)){
     guardCalendarOperation(world,command,op);
     ensure(command.operations.length===1&&command.actorId===world.identity.playerId&&(command.calendarContext?.kind??'formal-event')==='formal-event','P_CAREER','P 事件必須由教師發出獨立正式操作');
@@ -465,7 +472,7 @@ function prepareDraft(world,request,ownedNumeric=null) {
     // as ordered sequences. Input/output validation still replays independently.
     const academicOwner=command.operations[0].type==='aftercare-week'||command.operations[0].type==='settle-school-year'&&planMode(r.plan)===THREE_YEAR&&world.position.serviceYear===3;
     if(academicOwner&&!ownedNumeric)withAcademicProjection(world,perform);else perform();
-    const readingOnly=['read-semester-review','settle-school-year','transition-school-year','p-adopt','p-draw','p-page','p-complete'].includes(command.operations[0].type);
+    const readingOnly=['read-semester-review','settle-school-year','transition-school-year','tg-career-draw','p-adopt','p-draw','p-page','p-complete'].includes(command.operations[0].type);
     if(!readingOnly)numerical=execute(world,command,{type:'institution-tick'},numerical,receipt);
     const arrangement=readingOnly?null:arrangeReplenishment(world,command,numerical);
     if(arrangement){history(world,command,'school',null,null,[arrangement.data.basisFactId],arrangement.data);numerical=createSettlementSession(arrangement.snapshot);}
@@ -477,7 +484,7 @@ function prepareDraft(world,request,ownedNumeric=null) {
       const allGraduated=count===0&&command.operations.some(op=>op.type==='school'&&op.change.type==='school-graduate')&&school.registry.enrollments.filter(e=>e.classId===school.classroom.id).every(e=>e.until!==null);
       ensure(count>=38||allGraduated,'ENROLLMENT','Sub-38 exceptional rule is undecided');
     }
-    const pPresentation=['p-adopt','p-draw','p-page'].includes(command.operations[0].type)||(command.operations[0].type==='p-complete'&&!receipt.numericReceiptIds.length);
+    const pPresentation=['tg-career-draw','p-adopt','p-draw','p-page'].includes(command.operations[0].type)||(command.operations[0].type==='p-complete'&&!receipt.numericReceiptIds.length);
     if(!pPresentation&&world.extensions[HOMEROOM_KEY]&&!r.history.some(h=>h.type==='crisis-observation'&&h.at.date===world.position.date)&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
     const failure=pPresentation?null:compileFailure(world);if(failure)history(world,command,'annual-failure',null,null,failure.factIds,failure);
     syncReferences(world);r.revision++;

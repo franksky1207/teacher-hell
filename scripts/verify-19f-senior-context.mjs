@@ -6,8 +6,8 @@ import {pathToFileURL} from 'node:url';
 import {calendarDay,examSchedule,yearData} from '../src/calendar/calendar.js';
 import {admissionCalendar} from '../src/calendar/admissions.js';
 import {runtimeOf} from '../src/runtime/model.js';
-import {nextProgression} from '../src/runtime/progression.js';
-import {prepareWorldOperation} from '../src/runtime/transactions.js';
+import {planProgression} from '../src/runtime/progression.js';
+import {prepareWorldSequence} from '../src/runtime/transactions.js';
 import {readAdmissions} from '../src/runtime/academics.js';
 import {eventWorld} from '../test/support/event-fixtures.js';
 import {academicAt} from '../test/support/senior-academic.js';
@@ -29,14 +29,14 @@ export function seniorQualificationWorld(start,until,{onDay=()=>{}}={}){
   const day=calendarDay(date,3,runtimeOf(w).plan.calendarVersion);
   const at=wholeDay?day.slots[0]:day.slots.at(-1);
   w=academicAt(w,date,at.id);
-  for(let steps=0;steps<2*day.slots.length+7;steps++){
-   if(w.position.date!==date)break;
-   const tail=runtimeOf(w).history.at(-1);
-   if(w.position.slotId===day.slots.at(-1).id&&runtimeOf(w).history.some(h=>h.type==='slot-complete'&&h.at.date===date&&h.at.slotId===w.position.slotId))break;
-   const next=nextProgression(w);
-   assert.equal(next.status,'action',JSON.stringify({date,slot:w.position.slotId,status:next.status,latest:tail?.type}));
-   w=prepareWorldOperation(w,next.request).world;
-  }
+  // The existing sequence owner executes and records every same-day command
+  // with normal guards, but only validates the full immutable world at the ends.
+  w=prepareWorldSequence(w,c=>{
+   if(c.position.date!==date||c.position.slotId===day.slots.at(-1).id&&c.slotComplete)return null;
+   const next=planProgression(c);
+   assert.equal(next.status,'action',JSON.stringify({date,slot:c.position.slotId,status:next.status}));
+   return next.request;
+  },{limit:2*day.slots.length+7}).world;
   assert.ok(runtimeOf(w).history.some(h=>h.type==='slot-complete'&&h.at.date===date&&h.at.slotId===day.slots.at(-1).id),'Did not finish needed school date '+date);
   onDay(w,date);
  }

@@ -100,7 +100,7 @@ export function readerTechnicalTables(results=[],fourCodes=[]){
   let valid=raw===''||raw==='無';
   if(raw&&raw!=='無'){
    valid=true;
-   for(const piece of raw.split(';').map(x=>x.trim()).filter(Boolean)){
+   for(const piece of raw.split(/[;；]/).map(x=>x.trim()).filter(Boolean)){
     const match=piece.match(/^([a-z][a-z0-9_]*):(\d{1,2}-[1-4]):([+-]?\d+)$/);
     if(!match){valid=false;continue}
     const [,actor,code,d]=match,amount=Number(d);

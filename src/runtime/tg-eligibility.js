@@ -1,8 +1,10 @@
 /** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
 import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode} from '../calendar/calendar.js';
 import {freezeData} from '../calendar/civil.js';
+import {allowsTgReviewDay,allowsTgReviewSlot} from './tg-qualification-context.js';
 import {pDay} from './p-career.js';
 import {TG_REVIEWED_T} from './tg-reviewed-t.js';
+import {TG_REVIEW_PACKETS} from './tg-qualification-reviews.generated.js';
 import {TG_COMPILED_G} from './tg-compiled-g.generated.js';
 import {TG_COMPILED_T} from './tg-compiled-t.generated.js';
 import {TG_REVIEWED_T63,interviewContextCompatible} from './tg-reviewed-t63.js';
@@ -22,7 +24,7 @@ const localStudent=(sha256,slotIds,evidence)=>({
  * establish their own immediate dialogue; they require no prior story,
  * relationship, consent, or disclosure in the save.
  */
-export const TG_REVIEWED_QUALIFICATIONS=freezeData({
+export const TG_BASE_QUALIFICATIONS=freezeData({
  ...TG_COMPILED_G,
  ...TG_COMPILED_T,
  ...TG_REVIEWED_T,
@@ -73,6 +75,8 @@ export const TG_REVIEWED_QUALIFICATIONS=freezeData({
    '§1 午休、不強迫閉眼；§3、P01–P06 當場發現不適並撤回嘲弄，四結果均維持安靜休息及必要協助。')
 });
 
+export const TG_REVIEWED_QUALIFICATIONS=freezeData({...TG_BASE_QUALIFICATIONS,...TG_REVIEW_PACKETS});
+
 const runtime=w=>w.extensions?.['teacher-hell/world'];
 const active=(r,date)=>r.from<=date&&(r.until===null||date<r.until);
 const night=id=>/^study[123]$/.test(id);
@@ -109,7 +113,7 @@ function temporalRule(story,day,qualification){
  }
  if(!qualification||qualification.sha256!==story.sha256)return 'unverified-story-conditions';
  if(!qualification.dayKinds.includes(day.kind))return 'outside-story-day-kind';
- if(qualification.dates&&!qualification.dates.includes(day.date))return 'outside-story-date';
+ if(qualification.dates&&!qualification.dates.includes(day.date)||!allowsTgReviewDay(day,qualification.dayRequirements))return 'outside-story-date';
  return null;
 }
 
@@ -144,20 +148,24 @@ function rolesFor(ctx,role){
  const {world,home,staff,n,registry,presentStudent,facts,day}=ctx;
  const contacted=id=>facts.some(f=>f.data?.type==='contact'&&f.occurredAt.date===day.date&&f.subjectIds.includes(id)&&
    f.subjectIds.includes(world.identity.playerId)&&f.witnessIds.includes(world.identity.playerId));
+ if(role.kind==='player')return role.mode==='onsite'?[world.identity.playerId]:[];
  if(role.kind==='student')return home.filter(id=>{
+   if(role.completedTransfer&&!registry.transfers?.some(t=>t.personId===id&&t.classId===registry.homeClassId&&
+    t.status==='completed'&&t.completedAt<=day.date&&registry.enrollments.some(e=>e.personId===id&&
+     e.classId===t.classId&&e.from===t.completedAt&&e.status==='enrolled'&&active(e,day.date))))return false;
    if(role.mode==='onsite')return presentStudent.get(id);
    // Valid only when this exact manuscript shows the student initiating a
    // permissible conversation. An on-campus absence isn't a remote-contact ban.
    if(role.mode==='opening-contact')return true;
    return role.mode==='contact'&&contacted(id);
  });
- if(role.kind==='caregiver'&&['contact','opening-contact'].includes(role.mode)){
+ if(role.kind==='caregiver'&&['contact','opening-contact','opening-onsite'].includes(role.mode)){
    const links=n.careLinks.filter(l=>home.includes(l.studentId)&&n.people[l.caregiverId]?.kind==='caregiver');
-   const ids=[...new Set(links.map(l=>l.caregiverId))].sort();
+   const ids=[...new Set(links.map(l=>l.caregiverId))].filter(id=>!role.familyRole||registry.profiles?.[id]?.familyRole===role.familyRole).sort();
    if(role.mode==='contact')return ids.filter(contacted);
    // Only for a reviewed opening where the registered caregiver initiates
    // contact, not as a substitute for a story's prior consent/disclosures.
-   return ids.filter(id=>registry.profiles?.[id]?.primaryContact===true&&
+   return ids.filter(id=>(role.familyRole||registry.profiles?.[id]?.primaryContact===true)&&
       new Set(links.filter(l=>l.caregiverId===id).map(l=>l.studentId)).size===1);
  }
  if(role.kind==='staff'){
@@ -233,7 +241,7 @@ export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservat
    const qualification=Object.hasOwn(qualifications,story.id)?qualifications[story.id]:null;
    let reason=used.has(story.id)?'already-used':temporalRule(story,day,qualification);
    const slotIds=reason||current<0?[]:day.slots.filter(s=>
-     !s.protected&&qualification.slotIds.includes(s.id)&&activeSlot(day,current,s.id)&&
+     !s.protected&&qualification.slotIds.includes(s.id)&&allowsTgReviewSlot(day,s,qualification.slotRequirements)&&activeSlot(day,current,s.id)&&
      !ctx.occupied.has(s.id)&&(!night(s.id)||![...ctx.occupied].some(night))).map(s=>s.id);
    if(!reason&&!slotIds.length)reason='no-legal-slot';
    const bindings=reason?[]:compileBindings(story,qualification,ctx);

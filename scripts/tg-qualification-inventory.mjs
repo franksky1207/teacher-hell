@@ -2,9 +2,10 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
+import {allowsTgReviewDay,allowsTgReviewSlot} from '../src/runtime/tg-qualification-context.js';
 import {addDays} from '../src/calendar/civil.js';
 import {SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
-import {tgCareerDay,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
+import {tgCareerDay,TG_BASE_QUALIFICATIONS,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {syncTGCareerCatalog} from './tg-career-catalog.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -18,7 +19,7 @@ const pendingReasons={
  'G0839':'§4 指定父親與導師原有的特定聯絡，不能用任一主要照顧者代替。',
  'G0960':'§1 要求當天合法晚自習、退出及夜間交通校務界線；只有晚間時段不足以證明。',
 };
-const modes={student:['onsite','contact','opening-contact'],caregiver:['contact','opening-contact'],staff:['onsite','contact','opening-contact']};
+const modes={player:['onsite'],student:['onsite','contact','opening-contact'],caregiver:['contact','opening-contact','opening-onsite'],staff:['onsite','contact','opening-contact']};
 function need(v,id,m){if(!v)throw Error(`T/G qualification ${id}: ${m}`);}
 const days=[];
 for(let date='2026-07-20';date<='2029-06-29';date=addDays(date,1)){
@@ -51,16 +52,16 @@ export function inventoryRows(catalog,rules=TG_REVIEWED_QUALIFICATIONS){
      if(s.window.prerequisites.includes('results-published'))need(rule.checks?.some(c=>['entrance','publication'].includes(c.kind)),id,'missing publication guard');
      if(s.window.prerequisites.includes('participant-informed'))need(rule.participantInformedByOpening===true||rule.checks?.some(c=>c.kind==='known-fact'),id,'missing knowledge evidence');
    }
-   const temporal=days.filter(d=>rule.dayKinds.includes(d.kind)&&(!rule.dates||rule.dates.includes(d.date))&&
+   const temporal=days.filter(d=>allowsTgReviewDay(d,rule.dayRequirements)&&rule.dayKinds.includes(d.kind)&&(!rule.dates||rule.dates.includes(d.date))&&
      (s.type==='G'||d.grade===s.window.grade&&s.window.dates.includes(d.date))&&
-     d.slots.some(x=>!x.protected&&rule.slotIds.includes(x.id)));
+     d.slots.some(x=>!x.protected&&rule.slotIds.includes(x.id)&&allowsTgReviewSlot(d,x,rule.slotRequirements)));
    need(temporal.length,id,'no legal static date/slot');
    const {sha256,evidence,...external}=rule;
    return {...source,state:'executable',temporalDays:temporal.length,external,evidence};
  });
 }
 export async function syncQualificationInventory({check=true,repoRoot=root}={}){
- const rows=inventoryRows(await syncTGCareerCatalog({repoRoot,check:true}));
+ const rows=inventoryRows(await syncTGCareerCatalog({repoRoot,check:true}),TG_BASE_QUALIFICATIONS);
  for(const type of ['T','G']){
   const file=resolve(repoRoot,'docs',names[type]);
   const result=rows.filter(r=>r.id.startsWith(type)).map(r=>JSON.stringify(r)).join('\n')+'\n';

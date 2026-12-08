@@ -37,12 +37,16 @@ async function drawFixture(key){
 
 test('formal draw is atomic; failed write, reopened page and competing writes cannot reroll',async()=>{
  const {w,proposal,db,tab}=await drawFixture(2);
- assert.deepEqual(proposal.selected.map(s=>[s.storyId,s.slotId]),[['T1-013','p1'],['T1-029','p6']]);
+ assert.ok(proposal.selected.length>=2,'fixture must lock multiple authentic candidates');
+ const first=proposal.selected[0];
+ assert.notEqual(first.slotId,w.position.slotId,'fixture must start before its first due story');
  const other=await createStoredSession(db,1),token=tab.snapshot().token;
  const next=nextProgression(w,options);
  assert.equal(next.automaticTG,true);
  assert.deepEqual(next.request.operations,[{type:'tg-career-draw'}]);
- assert.doesNotMatch(JSON.stringify(progressionContext(w,options)),/T1-013|T1-029|randomBefore|target/);
+ const beforeDraw=JSON.stringify(progressionContext(w,options));
+ assert.doesNotMatch(beforeDraw,/randomBefore|target/);
+ for(const story of proposal.selected)assert.ok(!beforeDraw.includes(story.storyId));
  db.failNext();
  await assert.rejects(tab.execute(next.request,{expectedToken:token}),/quota/);
  assert.deepEqual(tab.snapshot(),await db.read(1));assert.equal(record(tab.snapshot().payload.world),undefined);
@@ -56,13 +60,13 @@ test('formal draw is atomic; failed write, reopened page and competing writes ca
  assert.equal(tgCurrentCareerReservation(restored),null);
  assert.throws(()=>prepareWorldOperation(restored,command(restored,'invalid-redraw',[{type:'tg-career-draw'}])),/不重新抽選/);
  let due=restored;
- for(let i=0;i<4&&due.position.slotId==='early';i++){
+ for(let i=0;i<12&&due.position.slotId!==first.slotId;i++){
   await fresh.execute(nextProgression(due,options).request);due=fresh.snapshot().payload.world;
  }
- assert.equal(due.position.slotId,'p1');
+ assert.equal(due.position.slotId,first.slotId);
  assert.equal(nextProgression(due,options).status,'tg-presentation-pending');
  const dueStory=tgCurrentCareerReservation(due);
- assert.equal(dueStory.storyId,'T1-013');assert.deepEqual(dueStory.bindings,proposal.selected[0].bindings);
+ assert.equal(dueStory.storyId,first.storyId);assert.deepEqual(dueStory.bindings,first.bindings);
  assert.throws(()=>prepareWorldOperation(due,command(due,'invalid-skip',[{type:'finish-slot',completedActivityIds:[]}],'routine')),{code:'TG_PRESENTATION_PENDING'});
  assert.deepEqual(record(fresh.snapshot().payload.world),proposal);
  // The policy version changes new plans, not the world save version or

@@ -232,3 +232,64 @@ test('an explicit cross-event required history is not satisfied by an unrelated 
  rt(w).history.push({type:'event-exposure',id:'required-history',data:{participantIds:['a']}});
  assert.equal(run().length,1);
 });
+
+test('reusable reviewed cast scopes preserve player identity, caregiver relation and completed transfer authority',()=>{
+ const w=world('2026-09-01','noon'),n=w.numeric.evolution.world;
+ n.registry.profiles={care:{primaryContact:true,familyRole:'father'}};
+ const s={...synthetic,roleSlots:[{key:'teacher_a'},{key:'guardian_a'},{key:'student_a'}]};
+ const qualifications=sandboxRule({slotIds:['noon'],roles:[
+  {key:'teacher_a',kind:'player',mode:'onsite'},
+  {key:'guardian_a',kind:'caregiver',mode:'opening-onsite',familyRole:'father'},
+  {key:'student_a',kind:'student',mode:'onsite',completedTransfer:true},
+ ],checks:[{kind:'relationship',role:'guardian_a',other:'student_a',relation:'careLink'}]});
+ const candidates=()=>buildTgCareerEligibility(w,[s],{qualifications}).candidates;
+ const from=n.registry.enrollments[0].from;
+ n.registry.transfers=[{personId:'a',classId:'home',status:'scheduled',completedAt:null}];
+ assert.equal(candidates().length,0);
+ n.registry.transfers[0]={...n.registry.transfers[0],status:'completed',completedAt:from};
+ assert.deepEqual(candidates()[0].bindingsBySlot.noon,[{teacher_a:'player',guardian_a:'care',student_a:'a'}]);
+ n.registry.profiles.care.familyRole='mother';
+ assert.equal(candidates().length,0);
+});
+
+test('G0030 uses T20 preparatory dates, not a student sleep record or blanket senior exclusion',()=>{
+ const s=tgCareerStory('G0030'),can=date=>buildTgCareerEligibility(world(date),[s]).candidates.length;
+ assert.equal(can('2026-09-01'),1);
+ assert.equal(can('2028-09-01'),1);
+ assert.equal(can('2028-12-28'),0);
+ assert.equal(can('2029-01-05'),0);
+ assert.equal(can('2026-10-05'),0);
+});
+
+test('G0839 casts an actual linked father, not any primary caregiver',()=>{
+ const w=world('2026-09-01','noon'),s=tgCareerStory('G0839'),n=w.numeric.evolution.world;
+ const can=()=>buildTgCareerEligibility(w,[s]).candidates;
+ n.registry.profiles={care:{primaryContact:true,familyRole:'mother'}};
+ assert.equal(can().length,0);
+ n.registry.profiles.care={primaryContact:false,familyRole:'father'};
+ assert.deepEqual(can()[0].bindingsBySlot.noon,[{guardian_a:'care'}]);
+ n.careLinks.length=0;
+ assert.equal(can().length,0);
+});
+
+test('G0960 is a single reservation during actual third evening study, never generic night',()=>{
+ const s=tgCareerStory('G0960'),w=(date,slot)=>{
+  const result=world(date,slot);
+  result.numeric.evolution.world.registry.profiles={care:{primaryContact:true}};
+  return result;
+ };
+ const day=w('2026-09-03','early'),r=buildTgCareerEligibility(day,[s]);
+ assert.deepEqual(r.candidates[0].slotIds,['study3']);
+ assert.equal(buildTgCareerEligibility(w('2026-09-02','early'),[s]).candidates.length,0);
+ assert.equal(buildTgCareerEligibility(w('2026-09-03','private'),[s]).candidates.length,0);
+ assert.equal(buildTgCareerEligibility(day,[s],{reservations:[{date:day.position.date,slotId:'study1',storyId:'G0002'}]}).candidates.length,0);
+});
+
+test('school phone engineering gap does not silently turn any noon or private slot into G0825',()=>{
+ const s=tgCareerStory('G0825');
+ for(const slot of ['noon','private']){
+  const day=world('2026-09-01',slot);
+  day.numeric.evolution.world.registry.profiles={care:{primaryContact:true}};
+  assert.equal(buildTgCareerEligibility(day,[s]).candidates.length,0);
+ }
+});

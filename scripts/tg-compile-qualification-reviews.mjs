@@ -1,0 +1,196 @@
+/** Repeatable 19-B review packets: only explicit source-reviewed profiles become eligible. */
+import {readFile,readdir,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {dirname,join,resolve,relative} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {syncTGCareerCatalog} from './tg-career-catalog.mjs';
+import {inventoryRows} from './tg-qualification-inventory.mjs';
+import {TG_BASE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
+import {TG_DAY_CONDITIONS,TG_SLOT_CONDITIONS} from '../src/runtime/tg-qualification-context.js';
+import {ACADEMIC_RECORD_QUERIES,ENTRANCE_RECORD_QUERIES} from '../src/runtime/record-qualifications.js';
+
+const repo=fileURLToPath(new URL('../',import.meta.url));
+const input='scripts/tg-qualification-reviews';
+const generated='src/runtime/tg-qualification-reviews.generated.js';
+const progress='docs/19-B-資格續工進度.json';
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const order=(a,b)=>a<b?-1:a>b?1:0;
+const need=(ok,label,msg)=>{if(!ok)throw Error(`19-B ${label}: ${msg}`);};
+const str=(s,min=3)=>typeof s==='string'&&s.trim().length>=min;
+const distinct=a=>Array.isArray(a)&&a.length>0&&new Set(a).size===a.length;
+const keys=(o,allowed,label)=>need(o&&Object.getPrototypeOf(o)===Object.prototype&&Object.keys(o).every(k=>allowed.includes(k)),label,'unexpected fields');
+const ts=['school','summer-camp','winter-camp'];
+// Presets are shorthand for a reviewer's explicit decision, never derived
+// from T/G, tags, titles or manuscript keywords.
+const timePresets={
+ 'school-noon':{dayKinds:['school'],slotIds:['noon']},
+ 'school-lunch':{dayKinds:['school'],slotIds:['lunch']},
+ 'school-private':{dayKinds:['school'],slotIds:['private']},
+ 'school-early':{dayKinds:['school'],slotIds:['early']},
+ 'camp-noon':{dayKinds:['summer-camp','winter-camp'],slotIds:['noon']},
+};
+const roles={player:['onsite'],student:['onsite','opening-contact','contact'],staff:['onsite','opening-contact','contact'],caregiver:['opening-contact','contact','opening-onsite']};
+const spec={
+ 'on-campus':cast=>cast.some(r=>['onsite','opening-onsite'].includes(r.mode)),
+ 'off-campus':cast=>cast.some(r=>r.mode==='onsite'),
+ 'opening-contact':cast=>cast.some(r=>r.mode==='opening-contact'),
+};
+export function reviewSections(raw){
+ const section=n=>raw.split(new RegExp('^## '+n+'｜[^\\r\\n]*$','m'))[1]??'';
+ return {
+  condition:section(1).split(/^## 2｜/m)[0],
+  cast:section(3).split(/^## 4｜/m)[0],
+  opening:(section(4).split(/^### 四個最終教師選項/m)[0].split(/^## 5｜/m)[0]).replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm,'')
+ };
+}
+async function evidenceFor(root,story,review){
+ const expected=join(dirname(story.sourcePath),'驗收紀錄','evidence',story.id+'.json');
+ const file=review.evidencePath??expected;
+ const normalized=relative(root,resolve(root,file));
+ const scope=story.sourcePath.split('/').slice(0,4).join('/')+'/';
+ need(normalized===file&&file.startsWith(scope)&&file.includes('/驗收紀錄/')&&file.endsWith('.json'),story.id,'out of scope evidence path');
+ const raw=await readFile(join(root,file),'utf8').catch(e=>{if(e.code==='ENOENT')throw Error(`19-B ${story.id}: add a scoped evidencePath; no evidence at ${file}`);throw e;});
+ const data=JSON.parse(raw);
+ if(story.type==='G'){
+  need(file===expected&&data.storyId===story.id&&data.seedId===story.seedId&&data.status==='stage3-passed'&&
+   data.stages?.stage3?.sourceVersion===story.sha256&&data.stages.stage3.semanticApproved===true&&data.stages.stage3.avgValidated===true,story.id,'G evidence mismatch');
+ }else{
+  // Some T evidence is signed for a small batch instead of a per-story filename.
+  if(Array.isArray(data.records)){
+   const records=data.records.filter(r=>r.story_id===story.id);
+   need(records.length===1&&records[0].review?.verdict==='approved',story.id,'T aggregate evidence must approve this exact ID');
+  }else need(file===expected&&data.verdict==='approved',story.id,'T per-story evidence is not approved');
+ }
+ return {path:file,sha256:hash(raw)};
+}
+function reviewChecks(checks,cast,id){
+ need(Array.isArray(checks),id,'checks must be an array');
+ const actors=new Set(['teacher',...cast.map(r=>r.key)]);
+ for(const c of checks){
+  need(c&&typeof c==='object',id,'invalid check');
+  if(c.role!==undefined)need(actors.has(c.role),id,'check actor not in cast');
+  if(c.subjectRoles!==undefined)need(distinct(c.subjectRoles)&&c.subjectRoles.every(r=>actors.has(r)),id,'unknown evidence subject');
+  if(c.kind==='entrance'||c.kind==='academic'){
+   keys(c,['kind','role','query'],id);need(actors.has(c.role)&&!!c.query,id,'missing academic/admissions subject');
+   if(c.kind==='entrance'&&c.query.kind==='gsat-published'){keys(c.query,['kind'],id);continue;}
+   keys(c.query,['kind','query','subject'],id);
+   const queries=c.kind==='entrance'?ENTRANCE_RECORD_QUERIES:ACADEMIC_RECORD_QUERIES;
+   need(c.query.kind==='record-v1'&&queries.includes(c.query.query)&&['participant','caregiver-student'].includes(c.query.subject),id,'unsupported record query');
+  }else if(c.kind==='relationship'){
+   keys(c,['kind','role','other','relation'],id);
+   need(c.relation==='careLink'&&cast.some(r=>r.key===c.role&&r.kind==='caregiver')&&cast.some(r=>r.key===c.other&&r.kind==='student'),id,'unsupported relationship');
+  }else if(c.kind==='history'){
+   keys(c,['kind','historyType','historyId','subjectRoles'],id);
+   need(str(c.historyType)&&str(c.historyId)&&distinct(c.subjectRoles),id,'history requires an exact instance and scoped participants');
+  }else if(c.kind==='known-fact'||c.kind==='publication'){
+   keys(c,['kind','role','factType','subjectRoles','dataKey','dataValue'],id);
+   need(str(c.factType)&&distinct(c.subjectRoles)&&str(c.dataKey)&&Object.hasOwn(c,'dataValue')&&
+      (c.kind==='publication'||actors.has(c.role)),id,'fact needs a scoped witness and discriminator');
+  }else throw Error(`19-B ${id}: unsupported qualifier ${c.kind}`);
+ }
+}
+export async function compileReviewRecord(root,story,entry){
+ const id=story?.id??entry?.id;
+ keys(entry,['id','sha256','profile','slots','dayKinds','timeProfile','dayRequirements','slotRequirements','cast','checks','participantInformedByOpening','quotes','local','external','state','reason','evidencePath','conflict'],id);
+ need(story&&entry.id===id&&entry.sha256===story.sha256,id,'unrecognized ID or pinned source mismatch');
+ const raw=await readFile(join(root,story.sourcePath),'utf8');
+ need(hash(raw)===entry.sha256,id,'source bytes changed');
+ const sections=reviewSections(raw);
+ keys(entry.quotes,Object.keys(sections),id);
+ for(const [k,s] of Object.entries(sections))need(str(entry.quotes[k])&&s.includes(entry.quotes[k]),id,`quote is not in the approved ${k} section`);
+ need(str(entry.local,6)&&str(entry.external,6),id,'separate opening and external reasoning required');
+ const evidence=await evidenceFor(root,story,entry);
+ if(entry.state==='engineering'||entry.state==='conflict'){
+  need(str(entry.reason,6)&&!['profile','slots','dayKinds','timeProfile','dayRequirements','slotRequirements','cast','checks','participantInformedByOpening'].some(k=>Object.hasOwn(entry,k)),id,'unresolved entry cannot emit a rule');
+  if(entry.state==='conflict'){
+   keys(entry.conflict,['path','quote'],id);
+   const file=entry.conflict.path;
+   need(typeof file==='string'&&file.startsWith('docs/')&&relative(root,resolve(root,file))===file&&str(entry.conflict.quote,6),id,'a contradiction needs an exact formal rule source');
+   const policy=await readFile(join(root,file),'utf8');
+   need(policy.includes(entry.conflict.quote),id,'conflict authority quote not verified');
+  }else need(entry.conflict===undefined,id,'engineering is not a formal conflict');
+  return {evidence,unresolved:entry.state,reason:entry.reason,...(entry.conflict?{conflict:entry.conflict}:{})};
+ }
+ need(entry.state===undefined&&entry.reason===undefined&&entry.conflict===undefined&&Object.hasOwn(spec,entry.profile),id,'missing approved profile');
+ const time=entry.timeProfile===undefined?{dayKinds:entry.dayKinds,slotIds:entry.slots}:
+  Object.hasOwn(timePresets,entry.timeProfile)?timePresets[entry.timeProfile]:null;
+ need(entry.timeProfile===undefined||entry.dayKinds===undefined&&entry.slots===undefined,id,'do not combine preset and explicit time');
+ need(time&&distinct(time.dayKinds)&&time.dayKinds.every(x=>ts.includes(x))&&distinct(time.slotIds),id,'explicit calendar and slots required');
+ if(entry.profile==='off-campus')need(time.dayKinds.length===1&&time.dayKinds[0]==='school'&&time.slotIds.length===1&&time.slotIds[0]==='private',id,'off-campus profile requires a legal private slot');
+ need(Array.isArray(entry.cast)&&entry.cast.map(r=>r.key).sort().join('|')===story.roleSlots.map(r=>r.key).sort().join('|'),id,'cast keys differ from the original');
+ for(const r of entry.cast){
+  keys(r,['key','kind','mode','roleId','teachesHome','completedTransfer','familyRole'],id);
+  need(roles[r.kind]?.includes(r.mode),id,'unknown cast kind or interaction mode');
+  if(r.kind==='player')need(/^teacher_/.test(r.key),id,'only the original teacher slot can represent the player');
+  if(r.completedTransfer!==undefined)need(r.kind==='student'&&r.completedTransfer===true,id,'invalid transfer guard');
+  if(r.familyRole!==undefined)need(r.kind==='caregiver'&&['father','mother','guardian'].includes(r.familyRole),id,'invalid caregiver family role');
+  if(r.kind==='staff')need((Number.isInteger(r.roleId)&&r.roleId>=1&&r.roleId<=10)||r.teachesHome===true,id,'staff position must be assigned');
+  else need(r.roleId===undefined&&r.teachesHome===undefined,id,'staff fields on a non-staff role');
+ }
+ need(spec[entry.profile](entry.cast),id,'cast does not support profile');
+ if(entry.participantInformedByOpening!==undefined)need(entry.participantInformedByOpening===true&&story.window?.prerequisites.includes('participant-informed'),id,'incorrect opening-knowledge override');
+ for(const [list,allowed] of [[entry.dayRequirements,TG_DAY_CONDITIONS],[entry.slotRequirements,TG_SLOT_CONDITIONS]])
+  if(list!==undefined)need(distinct(list)&&list.every(x=>allowed.includes(x)),id,'unknown time context requirement');
+ reviewChecks(entry.checks??[],entry.cast,id);
+ return {evidence,rule:{sha256:entry.sha256,...time,roles:entry.cast,
+  ...(entry.dayRequirements?{dayRequirements:entry.dayRequirements}:{}),
+  ...(entry.slotRequirements?{slotRequirements:entry.slotRequirements}:{}),
+  ...(entry.checks?.length?{checks:entry.checks}:{}),
+  ...(entry.participantInformedByOpening?{participantInformedByOpening:true}:{}),
+  evidence:`§1／§3／§4 已查核；開場：${entry.local}；外部：${entry.external}`}};
+}
+export async function compileQualificationReviews(root=repo){
+ const catalogue=await syncTGCareerCatalog({repoRoot:root});
+ const byId=new Map(catalogue.map(s=>[s.id,s]));
+ const files=(await readdir(join(root,input))).filter(f=>f.endsWith('.jsonl')).sort(order);
+ need(files.length>0,'packets','no review packets');
+ const accepted={},engineering={},conflicts={},checked={};
+ for(const file of files){
+  const path=join(input,file),lines=(await readFile(join(root,path),'utf8')).split(/\r?\n/);
+  for(const [i,line] of lines.entries()){
+   if(!line.trim())continue;
+   const row=JSON.parse(line);
+   need(!Object.hasOwn(TG_BASE_QUALIFICATIONS,row.id)&&!Object.hasOwn(checked,row.id),`${path}:${i+1}`,`duplicate or already accepted ID ${row.id}`);
+   const result=await compileReviewRecord(root,byId.get(row.id),row);
+   checked[row.id]={packet:path,line:i+1,evidence:result.evidence};
+   if(result.rule)accepted[row.id]=result.rule;
+   else (result.unresolved==='conflict'?conflicts:engineering)[row.id]={...checked[row.id],reason:result.reason,...(result.conflict?{conflict:result.conflict}:{})};
+  }
+ }
+ inventoryRows(catalogue,{...TG_BASE_QUALIFICATIONS,...accepted});
+ const sorted=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>order(a,b)));
+ const pending=catalogue.map(s=>s.id).filter(id=>!Object.hasOwn(checked,id)&&!Object.hasOwn(TG_BASE_QUALIFICATIONS,id));
+ const summary={total:catalogue.length,baseline:Object.keys(TG_BASE_QUALIFICATIONS).length,added:Object.keys(accepted).length,
+  executable:Object.keys(TG_BASE_QUALIFICATIONS).length+Object.keys(accepted).length,engineering:Object.keys(engineering).length,conflicts:Object.keys(conflicts).length,pending:pending.length};
+ return {summary,next:pending,engineering:sorted(engineering),conflicts:sorted(conflicts),
+  reviewed:sorted(Object.fromEntries(Object.keys(accepted).map(id=>[id,checked[id]]))),rules:sorted(accepted),byId};
+}
+export async function syncReviewPackets({root=repo,check=true}={}){
+ const {rules,byId,...manifest}=await compileQualificationReviews(root);
+ const module='/* Generated by scripts/tg-compile-qualification-reviews.mjs. */\nexport const TG_REVIEW_PACKETS={\n'+
+  Object.entries(rules).map(([id,r])=>' '+JSON.stringify(id)+':'+JSON.stringify(r)).join(',\n')+'\n};\n';
+ for(const [path,s] of [[generated,module],[progress,JSON.stringify(manifest,null,2)+'\n']]){
+  const target=join(root,path);
+  if(check)need(await readFile(target,'utf8')===s,path,'stale generated data; use --write');
+  else await writeFile(target,s);
+ }
+ return manifest;
+}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+ const args=process.argv.slice(2),next=args.find(a=>a.startsWith('--next')||a.startsWith('--engineering')),inspect=args.find(a=>a.startsWith('--inspect='));
+ if(next||inspect){
+  const r=await compileQualificationReviews();
+  if(next){
+   const prefix=next.split('=')[1]??'';
+   need(['','T','G'].includes(prefix),'--next','use --next=T or --next=G');
+   const limit=Number(args.find(a=>a.startsWith('--limit='))?.split('=')[1]??24);
+   need(Number.isSafeInteger(limit)&&limit>0,'--limit','positive integer required');
+   console.log((next.startsWith('--engineering')?Object.keys(r.engineering):r.next).filter(id=>id.startsWith(prefix)).slice(0,limit).map(id=>JSON.stringify({...r.byId.get(id),...(r.engineering[id]?{engineering:r.engineering[id]}:{})})).join('\n'));
+  }else{
+   const s=r.byId.get(inspect.slice(10));
+   need(s,'--inspect','unknown story ID');
+   console.log(JSON.stringify({story:s,sections:reviewSections(await readFile(join(repo,s.sourcePath),'utf8')),
+    adjacentEvidence:join(dirname(s.sourcePath),'驗收紀錄','evidence',s.id+'.json')},null,2));
+  }
+ }else console.log(JSON.stringify((await syncReviewPackets({check:!args.includes('--write')})).summary));
+}

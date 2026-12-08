@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {syncQualificationInventory,inventoryRows} from '../scripts/tg-qualification-inventory.mjs';
 import {TG_CAREER_CATALOG,tgCareerStory} from '../src/runtime/tg-career-catalog.js';
-import {TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
+import {TG_BASE_QUALIFICATIONS,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 
 test('all 2400 official IDs have a traceable manifest row without mistaking inventory for executable rules',async()=>{
  const rows=await syncQualificationInventory();
@@ -10,7 +10,7 @@ test('all 2400 official IDs have a traceable manifest row without mistaking inve
  assert.equal(new Set(rows.map(x=>x.id)).size,2400);
  assert.equal(rows.filter(x=>x.id.startsWith('T')).length,648);
  assert.equal(rows.filter(x=>x.id.startsWith('G')).length,1752);
- assert.equal(rows.filter(x=>x.state==='executable').length,Object.keys(TG_REVIEWED_QUALIFICATIONS).length);
+ assert.equal(rows.filter(x=>x.state==='executable').length,Object.keys(TG_BASE_QUALIFICATIONS).length);
  for(const row of rows){
   const story=tgCareerStory(row.id);
   assert.equal(row.source,story.sourcePath);

@@ -7,6 +7,7 @@ parser.add_argument('--queue',type=pathlib.Path,required=True)
 parser.add_argument('--fingerprint')
 parser.add_argument('--plan-only',action='store_true')
 parser.add_argument('--phase',choices=['all','p','tg'],default='all')
+parser.add_argument('--retry-known-first',action='store_true')
 options=parser.parse_args()
 project=pathlib.Path(__file__).resolve().parents[1]
 root=options.evidence.resolve()
@@ -46,6 +47,7 @@ for x in rows(sorted(root.glob('*witness.ndjson'))):
 def chunks(data,n):
  return [data[i:i+n] for i in range(0,len(data),n)]
 groups=[]
+priority=[]
 for k,n,size in [('P1',243,20),('P2',63,12),('P3',87,16),('P4',111,20),('P5',102,16)]:
  ids=[f'{k}-{i:03d}' for i in range(1,n+1) if proven.get((f'{k}-{i:03d}','linear'),{}).get('status')!='pass']
  groups.append([(k,g) for g in chunks(ids,size)])
@@ -54,10 +56,13 @@ for kind,size in [('T',16),('G',32)]:
  for id,w in witness.items():
   if not id.startswith(kind): continue
   if all(proven.get((id,'R'+str(i)),{}).get('status')=='pass' for i in range(1,(9 if kind=='T' else 5))):continue
+  if options.retry_known_first and any(proven.get((id,'R'+str(i)),{}).get('status')=='fail' for i in range(1,9 if kind=='T' else 5)):
+   priority.append((kind+'補驗',[id]))
+   continue
   (qualified if w.get('context') else ordinary).append(id)
  groups.append([(kind,g) for g in chunks(ordinary,size)])
  groups.append([(kind+'資格',g) for g in chunks(qualified,3 if kind=='T' else 12)])
-plan=[b for row in itertools.zip_longest(*groups) for b in row if b and
+plan=[b for b in priority+[b for row in itertools.zip_longest(*groups) for b in row if b] if
  (options.phase=='all' or b[0].startswith('P')==(options.phase=='p'))]
 iteration=str(int(time.time()))
 j=(queue/f'plan-{iteration}.json')

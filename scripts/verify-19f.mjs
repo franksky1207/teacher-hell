@@ -346,22 +346,48 @@ if(args.includes('--tg-discover')){
  console.log(JSON.stringify({dateScope:[from,until],processed:days,legalCandidates:legal.size,witnesses:found.size,meaning:'Forecast only; formal re-execution still required.'}));
 }
 
-function tgFixtureFromWitness(witness,eventSeed){
+function tgWorldForWitness(witness,eventSeed){
  const fork=tgFork(witness.date,witness.k,eventSeed,witness.academicSeed);
  const prepared=witness.context==='senior'?seniorQualificationWorld(fork,witness.date):
   ['transfer','former'].includes(witness.context)?transferQualificationWorld(fork,witness.context):
   witness.context==='rank'?rankingQualificationWorld(fork).w:fork;
- const at=academicAt(prepared,witness.date,pDay(witness.date).firstSlot);
+ return academicAt(prepared,witness.date,pDay(witness.date).firstSlot);
+}
+function tgFixtureFromWitness(witness,eventSeed){
+ let actual=witness,at=tgWorldForWitness(actual,eventSeed);
+ let proposed=tgDrawRecord(at),fallback=false;
+ assert.deepEqual(proposed.randomBefore,actual.randomBefore,'authoritative seed differs from read-only forecast');
+ if(!proposed.selected.some(s=>s.storyId===actual.id)){
+  // A fresh fixture may initialize its academic stream from its event seed.
+  // Re-scout against those actual rehearsed records. This loop is read-only:
+  // the selected address must still be independently rebuilt and committed.
+  const {day,hasTWindow,candidates}=buildTgCareerEligibility(at,TG_CAREER_CATALOG);
+  assert.ok(candidates.some(row=>row.storyId===actual.id),'case absent from qualified pool for this rehearsal seed');
+  const casting=tgCastingContext(at);
+  let retry=null;
+  for(let k=0;k<768&&!retry;k++){
+   if(k===actual.k)continue;
+   const rng=tgForecastRandom(tgAttempt(actual.date,k)),randomBefore=rng.snapshot();
+   const found=planTgDraw(rng,{hasTWindow,candidates,slots:day.slots,casting}).selected.find(s=>s.storyId===actual.id);
+   if(found)retry={...actual,k,randomBefore,slot:found.slotId};
+  }
+  assert.ok(retry,'no alternate lawful draw within 768 addresses for this rehearsal seed');
+  actual=retry;at=tgWorldForWitness(actual,eventSeed);proposed=tgDrawRecord(at);fallback=true;
+  assert.deepEqual(proposed.randomBefore,actual.randomBefore,'rebuilt alternate seed differs from probe');
+ }
+ const predicted=proposed.selected.find(s=>s.storyId===actual.id);
+ assert.ok(predicted,'rebuilt official draw did not reproduce the legal candidate');
+ if(fallback)assert.equal(predicted.slotId,actual.slot,'rebuilt alternate draw changed its reserved slot');
  const drawn=apply(at,{type:'tg-career-draw'});
  const lock=runtimeOf(drawn).history.findLast(h=>h.type==='tg-career-draw').data;
- assert.deepEqual(lock.randomBefore,witness.randomBefore,'authoritative seed differs from read-only forecast');
- const picked=lock.selected.find(s=>s.storyId===witness.id);
- assert.ok(picked,'official draw did not reproduce the legal candidate');
- assert.equal(picked.slotId,witness.slot);
- const w=academicAt(drawn,witness.date,picked.slotId),r=tgCurrentCareerReservation(w);
- assert.equal(r?.storyId,witness.id,'cannot reopen the persisted legal reservation');
- return {c:null,w,r};
+ assert.deepEqual(lock.randomBefore,actual.randomBefore,'committed seed differs from verified probe');
+ const picked=lock.selected.find(s=>s.storyId===actual.id);
+ assert.deepEqual(picked,predicted,'committed draw differs from verified probe');
+ const w=academicAt(drawn,actual.date,picked.slotId),r=tgCurrentCareerReservation(w);
+ assert.equal(r?.storyId,actual.id,'cannot reopen the persisted legal reservation');
+ return {c:null,w,r,drawSeed:actual.k};
 }
+
 if(args.includes('--tg-from-witness')){
  const input=option('--tg-from-witness'),kind=args.includes('--kind')?option('--kind'):null;
  const max=args.includes('--limit')?Number(option('--limit')):Infinity;
@@ -401,7 +427,7 @@ if(args.includes('--tg-from-witness')){
      evidence={id:row.id,sha:row.sha256,result,status:'unexecuted',reason:'No legal source-matrix RNG result witness'};
     }else{
      if(!fixtures.has(p.seed))fixtures.set(p.seed,tgFixtureFromWitness(witness,p.seed));
-     evidence={...await playTgCareer(fixtures.get(p.seed),preloaded,p.optionId,result),seed:p.seed,drawSeed:witness.k};
+     evidence={...await playTgCareer(fixtures.get(p.seed),preloaded,p.optionId,result),seed:p.seed,drawSeed:fixtures.get(p.seed).drawSeed};
     }
    }catch(error){evidence={id:row.id,sha:row.sha256,result,status:'fail',reason:error.message,stack:error.stack?.split('\n').slice(0,5)};}
    if(evidence.status==='pass')checked++;else if(evidence.status==='fail')failed++;else unexecuted++;

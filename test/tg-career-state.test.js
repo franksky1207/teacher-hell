@@ -53,7 +53,7 @@ test('formal draw is atomic; failed write, reopened page and competing writes ca
  await assert.rejects(tab.execute(next.request,{expectedToken:token}),/quota/);
  assert.deepEqual(tab.snapshot(),await db.read(1));assert.equal(record(tab.snapshot().payload.world),undefined);
  const ok=await tab.execute(next.request,{expectedToken:token});assert.equal(ok.committed,true);
- const saved=restoreSave(await tab.export());assert.equal(saved.version,3);assert.equal(record(saved.world).version,4);assert.deepEqual(record(saved.world),proposal);
+ const saved=restoreSave(await tab.export());assert.equal(saved.version,3);assert.equal(record(saved.world).version,5);assert.deepEqual(record(saved.world),proposal);
  assert.deepEqual(saved.world.random,w.random);assert.deepEqual(saved.world.numeric,w.numeric);
  assert.equal((await other.execute(next.request,{expectedToken:token})).duplicate,true);
  await assert.rejects(other.execute(command(w,'stale-different',[{type:'tg-career-draw'}]),{expectedToken:token}),{code:'STALE'});
@@ -73,13 +73,9 @@ test('formal draw is atomic; failed write, reopened page and competing writes ca
  assert.equal(dueStory.storyId,first.storyId);assert.deepEqual(dueStory.bindings,first.bindings);
  assert.throws(()=>prepareWorldOperation(due,command(due,'invalid-skip',[{type:'finish-slot',completedActivityIds:[]}],'routine')),{code:'TG_PRESENTATION_PENDING'});
  assert.deepEqual(record(fresh.snapshot().payload.world),proposal);
- // The policy version changes new plans, not the world save version or
- // replay of already locked journal data.
- const legacy=structuredClone(saved);
- for(const version of [1,2,3]){
-  record(legacy.world).version=version;
-  assert.deepEqual(record(restoreSave(legacy).world),{...proposal,version});
- }
+ const retired=structuredClone(saved);
+ record(retired.world).version=4;
+ assert.throws(()=>restoreSave(retired),/日鎖格式錯誤/);
  const tampered=structuredClone(saved);
  record(tampered.world).randomAfter.state^=1;
  assert.throws(()=>restoreSave(tampered),/亂數狀態不一致/);
@@ -102,7 +98,7 @@ test('fixed zero-target draw persists no event or result, and routine time is st
 });
 
 test('a contextual NPC is a pinned scene slot through a v3 reload, never a new person or numerical input',async()=>{
- const {w,proposal,db,tab}=await drawFixture(7);
+ const {w,proposal,db,tab}=await drawFixture(4);
  const event=proposal.selected.find(row=>Object.values(row.bindings).some(id=>id.startsWith('tg-local:')));
  assert.ok(event,'fixture must lock an official story with a contextual NPC');
  const [key,local]=Object.entries(event.bindings).find(([,id])=>id.startsWith('tg-local:'));
@@ -129,4 +125,53 @@ test('a contextual NPC is a pinned scene slot through a v3 reload, never a new p
  assert.equal(due.position.slotId,event.slotId);
  assert.deepEqual(tgCurrentCareerReservation(due)?.bindings,event.bindings);
  assert.equal(nextProgression(due,options).status,'tg-presentation-pending');
+});
+
+test('reservation alone never counts; the approved substantive interaction contract deduplicates and disallows invented students',async()=>{
+ const {tgFormalExposureCounts,tgFormalDirection}=await import('../src/runtime/tg-career-casting.js');
+ const {TG_INTERACTION_FACT}=await import('../src/runtime/student-exposure.js');
+ const {tgCareerStory}=await import('../src/runtime/tg-career-catalog.js');
+ const {w,tab}=await drawFixture(6);
+ await tab.execute(nextProgression(w,options).request);
+ const world=structuredClone(tab.snapshot().payload.world);
+ const history=runtimeOf(world).history,lock=history.find(h=>h.type==='tg-career-draw');
+ const booking=lock.data.selected.find(s=>s.storyId==='T1-001'),id=booking.bindings.student_a;
+ assert.equal(tgFormalExposureCounts(world).size,0);
+ const n=world.numeric.evolution.world;
+ const expected=(n.relationships[JSON.stringify([id,world.identity.playerId])].values['5-1']+50+50+50)/4;
+ assert.equal(tgFormalDirection(world,tgCareerStory('T1-001'),id),expected);
+ assert.equal(tgFormalDirection(world,tgCareerStory('G0001'),id),50);
+ const eventId='formal-event-fixture';
+ world.events.push({id:eventId,definitionId:'formal-tg:T1-001',participantIds:[id,world.identity.playerId]});
+ const fact={eventId,order:lock.order+1,occurredAt:{date:lock.at.date,slotId:booking.slotId},
+  subjectIds:[id],witnessIds:[world.identity.playerId],
+  data:{type:TG_INTERACTION_FACT,storyId:booking.storyId,sourceSha256:booking.sourceSha256,students:[id]}};
+ const facts=runtimeOf(world).facts;
+ facts.push({...fact,data:{...fact.data,type:'name-mention'}});
+ assert.equal(tgFormalExposureCounts(world).size,0);
+ facts.push(fact,{...fact,order:fact.order+1});
+ assert.equal(tgFormalExposureCounts(world).get(id),1);
+ const other=n.classroom.studentIds.find(person=>person!==id);
+ facts.push({...fact,data:{...fact.data,students:[other]}});
+ assert.throws(()=>tgFormalExposureCounts(world),/Illegal formal T\/G substantive interaction/);
+});
+
+test('formal day planner applies senior priority to real roster and actual G IDs without selecting anyone twice',()=>{
+ const base=open('19B-fixed-2');
+ const recordFor=date=>tgDrawRecord({...base,position:{...base.position,date,serviceYear:3}});
+ const fall=recordFor('2028-09-04'),spring=recordFor('2029-03-05');
+ assert.ok(fall.selected.some(row=>row.priorityChecked&&!row.priorityStudent),'fixed 50% miss');
+ assert.ok(fall.selected.some(row=>row.priorityChecked&&row.priorityStudent),'fixed 50% hit');
+ const reserved=new Set();
+ for(const row of fall.selected){
+  if(row.priorityStudent){
+   assert.ok(base.numeric.evolution.world.classroom.studentIds.includes(row.priorityStudent));
+   assert.ok(!reserved.has(row.priorityStudent));
+   assert.ok(Object.values(row.bindings).includes(row.priorityStudent));
+  }
+  for(const id of Object.values(row.bindings))reserved.add(id);
+ }
+ assert.ok(spring.selected.some(row=>row.priorityStudent));
+ assert.ok(spring.selected.every(row=>!row.priorityChecked||row.priorityStudent),'fixed 100%');
+ assert.throws(()=>recordFor('2029-06-02'),/非正式 T\/G 日期/);
 });

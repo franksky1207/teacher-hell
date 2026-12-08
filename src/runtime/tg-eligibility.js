@@ -492,7 +492,7 @@ export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservat
    const bindings=reason?[]:compileBindings(story,qualification,ctx);
    if(!reason&&!bindings.length)reason='no-legal-bindings';
    if(reason){rejected.push({storyId:story.id,reason});continue;}
-   candidates.push({storyId:story.id,type:story.type,slotIds,bindingsBySlot:Object.fromEntries(slotIds.map(slot=>[slot,bindings]))});
+   candidates.push({storyId:story.id,type:story.type,slotIds,studentSlots:qualification.roles.filter(r=>r.kind==='student'&&r.mode!=='story-participant').map(r=>r.key),bindingsBySlot:Object.fromEntries(slotIds.map(slot=>[slot,bindings]))});
  }
  return {day,hasTWindow,candidates,rejected};
 }

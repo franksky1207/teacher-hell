@@ -61,3 +61,31 @@ export function tgZeroExposureCandidates(stories,excludedIds,getExposureCount){
  }
  return available;
 }
+
+/** Replayable compact receipt; stores the chosen interval, not the full
+ * candidate list or anyone's hidden four-code values. */
+export function tgDrawWeighted(rng,options,weightFor,receipts){
+ if(!options.length)throw new RangeError('No formal T/G options for a weighted draw');
+ if(options.length===1)return {value:options[0],index:0};
+ const weights=options.map(weightFor);
+ if(weights.some(w=>!Number.isFinite(w)||w<=0))throw new RangeError('Invalid formal T/G exposure weight');
+ const total=weights.reduce((sum,w)=>sum+w,0);
+ if(!Number.isFinite(total))throw new RangeError('Overflowing formal T/G exposure weight');
+ const needle=rng.next()*total;
+ let lower=0;
+ for(const [index,weight] of weights.entries()){
+  const upper=lower+weight;
+  if(needle<upper&&(upper>lower)){
+   receipts.push({total,lower,upper});
+   return {value:options[index],index};
+  }
+  lower=upper;
+ }
+ throw new RangeError('Formal T/G draw outside the recorded interval');
+}
+
+export function tgVerifyWeighted(rng,{total,lower,upper}){
+ if(![total,lower,upper].every(Number.isFinite)||!(0<=lower&&lower<upper&&upper<=total))return false;
+ const needle=rng.next()*total;
+ return lower<=needle&&needle<upper;
+}

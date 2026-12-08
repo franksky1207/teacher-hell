@@ -5,15 +5,17 @@ import {assertShape} from '../player/panel.js';
 import {createRandom,restoreRandom} from '../numeric/random.js';
 import {canonicalData} from '../changes/settlement.js';
 import {TG_CAREER_CATALOG,TG_CAREER_CATALOG_VERSION,tgCareerStory} from './tg-career-catalog.js';
-import {buildTgCareerEligibility,tgCareerDay,validateTgCareerReservation,TG_REVIEWED_QUALIFICATIONS} from './tg-eligibility.js';
+import {buildTgCareerEligibility,tgCareerDay,validateTgCareerReservation,TG_ACTIVE_QUALIFICATIONS} from './tg-eligibility.js';
 import {P_ZERO_POOLS} from './p-career-catalog.generated.js';
 import {drawTgTarget,drawTgCategories,planTgDraw,tgSlotOrder} from './tg-draw.js';
+import {tgCastingContext,tgFormalExposureCounts} from './tg-career-casting.js';
+import {tgVerifyWeighted,tgZeroExposureChance} from './tg-exposure-selection.js';
 
 const get=w=>w.extensions['teacher-hell/world'];
 const entryType='tg-career-draw';
 // Qualification policy changes the candidates of new draws, not the save
 // format, journal RNG facts, used IDs or originally pinned binding strings.
-const qualificationDrawVersion=4;
+const qualificationDrawVersion=5;
 const need=(value,msg,code='TG_CAREER')=>{
  if(!value)throw Object.assign(new RangeError(msg),{code});
 };
@@ -41,7 +43,7 @@ export function tgDrawRecord(w){
  const {day,hasTWindow,candidates}=buildTgCareerEligibility(w,TG_CAREER_CATALOG,{usedStoryIds:[...state.used]});
  need(day.eligible,'非正式 T/G 日期');
  const randomBefore=state.latest?.attemptId===w.identity.attemptId?state.latest.data.randomAfter:initialRandom(w.identity.attemptId);
- const rng=restoreRandom(randomBefore),plan=planTgDraw(rng,{hasTWindow,candidates,slots:day.slots});
+ const rng=restoreRandom(randomBefore),plan=planTgDraw(rng,{hasTWindow,candidates,slots:day.slots,casting:tgCastingContext(w)});
  return {version:qualificationDrawVersion,catalogueVersion:TG_CAREER_CATALOG_VERSION,date,hasTWindow,randomBefore,randomAfter:rng.snapshot(),...plan,
   selected:plan.selected.map(s=>({...s,sourceSha256:tgCareerStory(s.storyId).sha256})),
   zero:plan.selected.length===0?state.zeroIndex:null};
@@ -53,12 +55,7 @@ export function tgCurrentCareerReservation(w,lock=journal(w).dates.get(w.positio
  const {storyId,sourceSha256,slotId,bindings,type}=row,story=tgCareerStory(storyId);
  const reservation={date:lock.date,slotId,storyId,type,sourceSha256,bindings};
  if(story?.sha256!==sourceSha256)return null;
- // A corrected story can have a scene-local actor instead of the old named
- // registry actor. Honor a prior lock by its original qualification, without
- // allowing the historical rules to create any new corrected-story draws.
- const legacy={qualifications:TG_REVIEWED_QUALIFICATIONS};
- if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation)&&
-    !(lock.version<=3&&validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation,legacy)))return null;
+ if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation))return null;
  return structuredClone({...reservation,catalogueVersion:lock.catalogueVersion});
 }
 /** Only the current slot can reveal a reservation. Future reservations stay journal-only. */
@@ -69,7 +66,7 @@ export function tgCareerProgress(w,enabled){
  const lock=journal(w).dates.get(w.position.date);
  if(!lock)return {action:{type:'tg-career-draw'},blocked:false,zeroLine:null};
  const current=lock.selected.find(s=>s.slotId===w.position.slotId);
- return {action:null,blocked:!!current&&(tgCareerStory(current.storyId)?.sha256!==current.sourceSha256||!!tgCurrentCareerReservation(w,lock)),
+ return {action:null,blocked:!!current,
   zeroLine:lock.zero!==null&&day.slots.at(-1)?.id===w.position.slotId?zeroPool.lines[lock.zero]:null};
 }
 export function guardTgCareerTime(w){
@@ -86,11 +83,12 @@ export function validateTgCareerHistory(w,commits){
   if(h.type!==entryType)continue;
   const d=h.data;assertShape(d,['version','catalogueVersion','date','hasTWindow','randomBefore','randomAfter','target','categories','selected','zero']);
   const owner=commits.get(JSON.stringify([h.attemptId,h.operationId]));
+  need(owner,'T/G 日鎖缺少交易擁有者');
   const request=JSON.parse(owner.request);
   need(h.eventId===null&&h.stageId===null&&h.factIds.length===0&&owner.numericReceiptIds.length===0&&owner.draws.length===0,'T/G 日鎖不得帶入故事結算或其他亂數');
   need(compare(request.operations,[{type:entryType}])&&request.calendarContext?.kind==='formal-event'&&request.actorId===w.identity.playerId&&!owners.has(h.operationId),'未受交易擁有的 T/G 抽選');
   owners.add(h.operationId);
-  need([1,2,3,qualificationDrawVersion].includes(d.version)&&typeof d.hasTWindow==='boolean'&&/^[0-9a-f]{64}$/.test(d.catalogueVersion)&&d.date===h.at.date&&!dates.has(d.date),'T/G 日鎖格式錯誤或重複');
+  need(d.version===qualificationDrawVersion&&typeof d.hasTWindow==='boolean'&&/^[0-9a-f]{64}$/.test(d.catalogueVersion)&&d.date===h.at.date&&!dates.has(d.date),'T/G 日鎖格式錯誤或重複');
   dates.add(d.date);
   const day=tgCareerDay({...w,position:{...w.position,...h.at}});
   need(day.eligible,'T/G 抽選日期不合法');
@@ -101,12 +99,32 @@ export function validateTgCareerHistory(w,commits){
   const slots=tgSlotOrder(day.slots);let order=-1,next=slots.findIndex(s=>s.id===h.at.slotId),night=false;
   need(next>=0,'T/G 日鎖所在時段不合法');
   for(const s of d.selected){
-   assertShape(s,['position','type','storyId','slotId','poolSize','storyIndex','bindingCount','bindingIndex','bindings','sourceSha256']);
+   assertShape(s,['position','type','storyId','slotId','priorityChecked','priorityStudent','weightedReceipts','bindings','sourceSha256']);
    const index=slots.findIndex(x=>x.id===s.slotId);
    need(Number.isInteger(s.position)&&s.position>order&&categories[s.position]===s.type&&index>=next&&!slots[index].protected&&!(night&&slots[index].nightStudy),'T/G 排程與時段額度不符');
    need((s.type==='T'?/^T[1-6]-\d{3}$/:/^G\d{4}$/).test(s.storyId)&&!used.has(s.storyId)&&/^[0-9a-f]{64}$/.test(s.sourceSha256),'T/G 故事 ID 或來源不合法');
-   need(Number.isSafeInteger(s.poolSize)&&s.poolSize>=1&&s.poolSize<=2400&&s.storyIndex===rng.integer(0,s.poolSize-1),'T/G 故事與等機率亂數不符');
-   need(Number.isSafeInteger(s.bindingCount)&&s.bindingCount>=1&&s.bindingIndex===(s.bindingCount===1?0:rng.integer(0,s.bindingCount-1))&&s.bindings&&Object.getPrototypeOf(s.bindings)===Object.prototype&&Object.values(s.bindings).every(id=>typeof id==='string'&&id.length>0)&&new Set(Object.values(s.bindings)).size===Object.keys(s.bindings).length,'T/G 綁定格式或亂數不符');
+   need(s.bindings&&Object.getPrototypeOf(s.bindings)===Object.prototype&&
+    Object.values(s.bindings).every(id=>typeof id==='string'&&id.length>0)&&
+    new Set(Object.values(s.bindings)).size===Object.keys(s.bindings).length,'T/G 綁定格式不符');
+   const chance=tgZeroExposureChance(d.date);
+   need(typeof s.priorityChecked==='boolean'&&(!s.priorityChecked||chance>0)&&
+    Array.isArray(s.weightedReceipts)&&s.weightedReceipts.length<=2+Object.keys(s.bindings).length,
+    'T/G 曝光抽選收據不合法');
+   const priority=s.priorityChecked&&rng.chance(chance);
+   const roles=TG_ACTIVE_QUALIFICATIONS[s.storyId]?.roles??[];
+   const people=w.numeric.evolution.world.people;
+   need(roles.length===Object.keys(s.bindings).length&&roles.every(r=>{
+    const id=s.bindings[r.key];
+    if(r.kind==='npc')return id===`tg-local:${s.storyId}:${r.key}`;
+    if(r.kind==='player')return id===w.identity.playerId;
+    return people[id]?.kind===r.kind;
+   }),'T/G 日鎖角色不符正式身分');
+   need(priority?(typeof s.priorityStudent==='string'&&roles.some(r=>r.kind==='student'&&r.mode!=='story-participant'&&s.bindings[r.key]===s.priorityStudent)):s.priorityStudent===null,
+    'T/G 優先學生沒有鎖入合法角色');
+   for(const receipt of s.weightedReceipts){
+    assertShape(receipt,['total','lower','upper']);
+    need(tgVerifyWeighted(rng,receipt),'T/G 加權亂數區間不一致');
+   }
    if(d.catalogueVersion===TG_CAREER_CATALOG_VERSION)need(tgCareerStory(s.storyId)?.sha256===s.sourceSha256,'T/G 正式原稿版本與日鎖不符');
    used.add(s.storyId);order=s.position;next=index+1;night||=!!slots[index].nightStudy;
   }
@@ -114,5 +132,5 @@ export function validateTgCareerHistory(w,commits){
   need(d.zero===(d.selected.length?null:zeroIndex),'T/G 零件旁白序號不一致');
   if(d.zero!==null)zeroIndex=(zeroIndex+1)%zeroPool.lineCount;
   latest=h;
- }
+ } tgFormalExposureCounts(w); // Also rejects invalid substantive exposure evidence on reload.
 }

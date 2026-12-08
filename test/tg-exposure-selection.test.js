@@ -43,3 +43,15 @@ test('19-C zero-exposure tier obeys fixed calendar boundaries',()=>{
   ['2029-01-22',1],['2029-05-31',1],['2029-06-01',0],['2029-06-02',0]
  ]) assert.equal(tgZeroExposureChance(day),chance,day);
 });
+
+test('19-C weighted selection consumes one replayable draw, none for a sole candidate',async()=>{
+ const {tgDrawWeighted,tgVerifyWeighted}=await import('../src/runtime/tg-exposure-selection.js');
+ const tape=[];
+ assert.deepEqual(tgDrawWeighted({next:()=>.3333},['once','twice'],(id,i)=>i+1,tape),{value:'once',index:0});
+ assert.deepEqual(tgDrawWeighted({next:()=>1/3},['once','twice'],(id,i)=>i+1,tape),{value:'twice',index:1});
+ assert.equal(tgVerifyWeighted({next:()=>.9},tape[1]),true);
+ assert.equal(tgVerifyWeighted({next:()=>.2},tape[1]),false);
+ assert.equal(tgVerifyWeighted({next:()=>0},{lower:0,upper:2,total:1}),false);
+ assert.deepEqual(tgDrawWeighted({next(){throw Error('consumed RNG');}},['forced'],()=>1,tape),{value:'forced',index:0});
+ assert.equal(tape.length,2);
+});

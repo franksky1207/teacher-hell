@@ -1,3 +1,4 @@
+import {TG_INTERACTION_FACT} from './student-exposure.js';
 import {guardTgCareerTime,tgDrawRecord} from './tg-career-state.js';
 import {guardPCareerTime,pAdoptRecord,pDrawRecord,pPageRecord,pCompletion,pAllowsTG,pCareerConsumesSlot} from './p-career-state.js';
 import { captureStoryNumeric } from './story-history-view.js';
@@ -193,6 +194,8 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
   } else if(op.type==='register-event-catalogue'){
     history(world,command,'event-catalogue',null,null,[],registerEventCatalogue(world,op));
   } else if(op.type==='draw-events'){
+    ensure(!r.history.some(h=>h.type==='tg-career-draw'&&h.at.date===world.position.date),
+      'TG_CAREER','正式 T/G 日鎖不接受舊代表事件的抽選');
     syncNumeric(world,numericSession);
     const data=selectWorldEvents(world,op,command,receipt);
     history(world,command,'event-selection',null,null,[],data);
@@ -237,6 +240,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     const h=history(world,command,'stage',op.event.id,op.event.stageId,[],{definitionId:op.event.definitionId,...(admission?{calendarAdmission:admission}:{})});
     r.stages.push({id:op.event.stageId,eventId:op.event.id,order:h.order});
   } else if(op.type==='fact') {
+    ensure(op.data?.type!==TG_INTERACTION_FACT||storyInternal,'TG_CAREER','Formal exposure facts require an actual story transaction');
     assertShape(op,['type','id','eventId','stageId','subjectIds','witnessIds','description','data','categoryCodes','causeIds']);
     const event=atCurrentStage(world,op.eventId,op.stageId);validateId(op.id,'fact');identifier(op.description);
     ensure(!r.facts.some(f=>f.id===op.id),'DUPLICATE','Objective fact already exists');

@@ -183,7 +183,7 @@ test('T6-3 all exact approved cast slots can enter the same nine-day pool with n
   if(!allowed.includes(date))continue;
   for(const id of ['T6-073','T6-099','T6-106','T6-107']){
    const c=f.candidates.find(row=>row.storyId===id);
-   const plan=planTgDraw(createRandom(8),{hasTWindow:f.hasTWindow,candidates:[c],slots:f.day.slots});
+   const plan=planTgDraw(createRandom(8),{hasTWindow:f.hasTWindow,candidates:[c],slots:f.day.slots,casting:{reservedStudentIds:[],priorityChance:0,count:()=>0,factor:()=>1,roleWeight:()=>1}});
    assert.equal(plan.selected[0]?.storyId,id);
   }
  }

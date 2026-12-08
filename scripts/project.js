@@ -68,6 +68,9 @@ export async function buildProject() {
     const pathname = `content/events-v1/P/${category}/零事件旁白.json`;
     await cp(resolve(root, pathname), resolve(destination, pathname));
   }
+  // Pin approved T/G originals for the career adapter without publishing Evidence.
+  const { copyTGCareerOriginals } = await import('./tg-career-catalog.mjs');
+  await copyTGCareerOriginals(destination);
   // Engineering preview only. Synthetic test data never enters a player save store.
   const { foundationScenario } = await import('../test/support/scenarios.js');
   await writeFile(resolve(destination,'health-fixture.json'),JSON.stringify(foundationScenario(11))+'\n');

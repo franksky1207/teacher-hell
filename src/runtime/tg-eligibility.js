@@ -1,0 +1,222 @@
+/** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
+import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode} from '../calendar/calendar.js';
+import {freezeData} from '../calendar/civil.js';
+import {pDay} from './p-career.js';
+import {TG_REVIEWED_T} from './tg-reviewed-t.js';
+import {runtimeCalendarDay,retiredAftercareReservation} from './aftercare-calendar.js';
+import {rejectedIssueReservation} from './issue-candidates.js';
+import {academicState,academicEligible} from './academics.js';
+import {entranceAbsent,entranceCondition} from './entrance.js';
+
+const localStudent=(sha256,slotIds,evidence)=>({
+ sha256,dayKinds:['school'],slotIds,roles:[{key:'student_a',kind:'student',mode:'onsite'}],evidence
+});
+
+/**
+ * Each rule is a reviewed interpretation tied to one original's SHA, not a
+ * default interpretation of Chinese prose or of G tags. These openings
+ * establish their own immediate dialogue; they require no prior story,
+ * relationship, consent, or disclosure in the save.
+ */
+export const TG_REVIEWED_QUALIFICATIONS=freezeData({
+ ...TG_REVIEWED_T,
+ 'T1-002': {
+   sha256:'333311563d3288fdae6de8247d0c26252f153cde7d8a788629fc8dbf42173e09',
+   dayKinds:['summer-camp'],slotIds:['early'],roles:[{key:'student_a',kind:'student',mode:'onsite'}],
+   evidence:'§1 暑輔首週、當日在場與身分已核實；§3 當前本班學生；§4 導師於進班前核對教室及名單。'
+ },
+ // An encountered event may supply a new local object or a voluntary
+ // conversation in its opening; it may not manufacture a preexisting
+ // assignment, prior story, personal relationship, official authorization,
+ // or a result. Review links back to the exact Stage 3 source digest.
+ 'G0011': {
+   sha256:'282d790accd32b3893a4d7bcd517aafc59a1d097350fb792e8b3c0df68ef427b',
+   dayKinds:['school'],slotIds:['private'],roles:[{key:'guardian_a',kind:'caregiver',mode:'opening-contact'}],
+   evidence:'§1 一般上課日課後，親師自願聯絡；§3 只用建檔照顧者；P01–P07 由當局家長來電，關閉擴音、核對立即安全，不假定孩子同意或共同通話。'
+ },
+ 'G0004':localStudent('0b28c68833b62148d129d9d35a896495171bf03aa6ea4b8c0f4c6cfdf99bda50',['noon'],
+   '§1 普通課間、班務而非競賽；§3、P01–P07 當事人當場計時、展示原紀錄，器材齊全且不計分。'),
+ 'G0008':localStudent('346913067440fba5702f0e97d40e85f84b8b12827b417b58056d821c78f3aa1b',['noon'],
+   '§1 普通上課日午休；§3 當前本班學生，親見及本人資訊；P01、P05 當場發生並檢查食物，不推定家庭失職。'),
+ 'G0023':localStudent('4196d896e4c2dee6bc884ed7784eb1c59c57581f8f510f7162cfc1f456d6797e',['noon'],
+   '§1 稿件仍為校內可控制的草稿；§3、P01–P03 本人當面看見傳給自己的整理稿，當場停止引用、不保證消除副本。'),
+ 'G0047':localStudent('91dbd6deffabcb3f81df6096a094ceced25cbec2dcba63b890f76b5b8fb1b7e0',['noon'],
+   '§1 安全移置且不打開私物；§3、P01–P06 水瓶已找兩節，午休已經過至少兩節；現場由移物者說明、物主認領。'),
+ 'G0051':localStudent('0ee42eda6c983351ab6a9ef69ff498fcab2e5d9b466d60b810eba2f13ca221ee',['noon'],
+   '§1、§3、P01–P06 課外閱讀平台，當事人自願出示本人所收訊息，導師當場辨識自己未轉寄。不讀取無授權的寄件紀錄。'),
+ 'G0067':localStudent('85e3512a87ffa73b090818b5e0dccaaec4af9de8a554464235334dd38837e356',['p2','p3','p4','p5','p6','p7'],
+   '§1 普通節次內的非競賽練習；§3、P01–P08 開場建立當次示範者本人意願與材料接觸，沒授權同學計速。'),
+ 'G0068':localStudent('4f6777783817d3ea79629cc337918737388e0140472e2cd91747fdef8ba916e1',['noon'],
+   '§1 校內移動；§3、P01–P06 現場為帶頭的本班學生，先中止危險並確認無傷，不推定其他事故。'),
+ 'G0099':localStudent('2205fa988fb6eb1935d48cfff32675b2a2ae140f6e4d4cb392a72015b774fcdf',['noon'],
+   '§1 依餐食及安全規定；§3、P01–P05 午餐後收拾者當場發起提案、說明家人允許提供的用品，導師先處理眼前餐食；不預設分享角已成立。'),
+ 'G0119':localStudent('7a4fc253834d974dbec04e42b98772d09e23cb320f6fba7c0f6f41d9582d0881',['lunch'],
+   '§1 正常午餐；§3、P01–P06 當次整理午餐的本班學生發起排隊重試，非既定永久幹部職務；閱過全四結果的正常用餐／自願界線。'),
+ 'G0121':localStudent('c0e7dec5917c00f4c4e3ebc019c0166089511af7f9ebe1e3d864a70633760e6c',['noon'],
+   '§1 午休先隔離風險；§3、P01–P08 當事人親見櫃體，成年權責依原流程；四結果不讓學生移動櫃體。'),
+ 'G0215':localStudent('e1119b5bd7573615d90fa79dcdee339a54fb0189d8675bee9bdff1051be9457f',['noon'],
+   '§1 午休；§3、P01–P05 目擊者本人在場，成人已疏開通道，無需特殊角色、交易或先前事件。'),
+ 'G0244':localStudent('783726051a0b12d4e8be57c2e9e3c611030140e791d392e725faa7be72d124a9',['noon'],
+   '§1 例行課間非固定活動；§3、P01–P06 本次非正式慶生布置，學生活動開始前自行拒拍，未假定公開同意。'),
+ 'G0284':localStudent('3ea29fd32b2c661e1215e0e457f6e7287241b20d1fa3ccef644e8a29d3196783',['noon'],
+   '§1 合法課間空間；§3、P01–P04 當事學生自行邀約，故事現場先離梯與停拍，不假設影片已錄。'),
+ 'G0412':localStudent('78d7e33907328ff7ffa302cb2854b0bc790effa1c5244654f915dac9d541ac0d',['noon'],
+   '§1 午休；§3、P01–P06 當場註明窗扣合用、阻止追紙，分支依合法教室操作與休息需求。'),
+ 'G0485':localStudent('f4d0e4859a30502394895b83f0929dbadeb05066636114890f6d6b1f33268764',['noon'],
+   '§1 午休、不強迫閉眼；§3、P01–P06 當場發現不適並撤回嘲弄，四結果均維持安靜休息及必要協助。')
+});
+
+const runtime=w=>w.extensions?.['teacher-hell/world'];
+const active=(r,date)=>r.from<=date&&(r.until===null||date<r.until);
+const night=id=>/^study[123]$/.test(id);
+const activeSlot=(day,current,id)=>day.slots.findIndex(s=>s.id===id)>=current;
+const sameBindings=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.entries(a).every(([key,value])=>Object.hasOwn(b,key)&&b[key]===value);
+
+export function tgCareerDay(world){
+ const {date}=world.position,plan=runtime(world)?.plan;
+ if(plan?.validation!=='fixed-calendar-v2'||plan.startYear!==2026||
+    plan.calendarVersion!==SENIOR_CALENDAR_VERSION||planMode(plan)!==THREE_YEAR)return {date,grade:null,kind:null,eligible:false,slots:[]};
+ const fixed=pDay(date);
+ const calendar=runtimeCalendarDay(world);
+ const eligible=fixed.category==='TG'&&['school','summer-camp','winter-camp'].includes(calendar.kind)&&
+   !calendar.exam&&!calendar.holiday.length&&!calendar.activities.length;
+ return {date,grade:fixed.grade,kind:calendar.kind,eligible,slots:eligible?calendar.slots:[]};
+}
+
+/** B1 projects this from storyPlaybackWindow() against the single T20 source. */
+function inTWindow(story,day){
+ const w=story.window;
+ return story.type==='T'&&w?.dates.includes(day.date)&&w.grade===day.grade;
+}
+function temporalRule(story,day,qualification){
+ if(!['T','G'].includes(story.type))return 'invalid-type';
+ if(story.type==='T'){
+   if(!inTWindow(story,day))return 'outside-t-window';
+   if(!story.window.phaseConfirmed&&!qualification?.phaseReviewed)return 'phase-boundary-review';
+   if(story.window.prerequisites.some(p=>!['results-published','participant-informed'].includes(p)))return 'unverified-window-prerequisite';
+   if(story.window.prerequisites.includes('results-published')&&
+      !qualification?.checks?.some(c=>c.kind==='entrance')&&
+      !qualification?.checks?.some(c=>c.kind==='publication'))return 'results-publication-unverified';
+   if(story.window.prerequisites.includes('participant-informed')&&
+      !qualification?.checks?.some(c=>c.kind==='known-fact'))return 'participant-knowledge-unverified';
+ }
+ if(!qualification||qualification.sha256!==story.sha256)return 'unverified-story-conditions';
+ if(!qualification.dayKinds.includes(day.kind))return 'outside-story-day-kind';
+ if(qualification.dates&&!qualification.dates.includes(day.date))return 'outside-story-date';
+ return null;
+}
+
+function buildContext(world,day,reservations,omitted){
+ const rt=runtime(world),n=world.numeric.evolution.world,registry=n.registry;
+ const occupied=new Set(rt.history.filter(h=>h.type==='event-selection').flatMap(h=>h.data.selected)
+  .filter(r=>r.date===day.date&&!retiredAftercareReservation(world,r.eventId)&&!rejectedIssueReservation(world,r.eventId)).map(r=>r.slotId));
+ for(const r of reservations)
+   if(r.date===day.date&&r!==omitted&&r.storyId!==omitted?.storyId)occupied.add(r.slotId);
+ for(const h of rt.history)if(h.type==='slot-complete'&&h.at.date===day.date)occupied.add(h.at.slotId);
+ const home=[...new Set(registry.enrollments.filter(e=>e.classId===registry.homeClassId&&e.status==='enrolled'&&active(e,day.date)&&n.people[e.personId]?.kind==='student').map(e=>e.personId))].sort();
+ let academics;
+ const academic=()=>academics??=academicState(world);
+ // The deployed world models admissions absences, not a separate daily
+ // attendance ledger. Ordinary on-campus interactions can establish presence
+ // in their opening unless the authoritative admissions records exclude it.
+ const presentStudent=new Map(home.map(id=>[id,day.grade!==3||!entranceAbsent(world,academic(),id)]));
+ const staff=registry.assignments.filter(a=>a.personId!==world.identity.playerId&&active(a,day.date));
+ const before=rt.history.length+1;
+ const current=day.slots.findIndex(s=>s.id===world.position.slotId);
+ const facts=rt.facts.filter(f=>{
+   if(f.order>=before)return false;
+   if(f.occurredAt.date!==day.date)return f.occurredAt.date<day.date;
+   const actual=day.slots.findIndex(s=>s.id===f.occurredAt.slotId);
+   return actual>=0&&actual<=current;
+ });
+ return {rt,n,registry,home,presentStudent,staff,academic,occupied,facts,before,world,day};
+}
+
+function rolesFor(ctx,role){
+ const {world,home,staff,n,registry,presentStudent,facts,day}=ctx;
+ const contacted=id=>facts.some(f=>f.data?.type==='contact'&&f.occurredAt.date===day.date&&f.subjectIds.includes(id)&&
+   f.subjectIds.includes(world.identity.playerId)&&f.witnessIds.includes(world.identity.playerId));
+ if(role.kind==='student')return home.filter(id=>role.mode==='onsite'?presentStudent.get(id):role.mode==='contact'&&contacted(id));
+ if(role.kind==='caregiver'&&['contact','opening-contact'].includes(role.mode)){
+   const links=n.careLinks.filter(l=>home.includes(l.studentId)&&n.people[l.caregiverId]?.kind==='caregiver');
+   const ids=[...new Set(links.map(l=>l.caregiverId))].sort();
+   if(role.mode==='contact')return ids.filter(contacted);
+   // Only for a reviewed opening where the registered caregiver initiates
+   // contact, not as a substitute for a story's prior consent/disclosures.
+   return ids.filter(id=>registry.profiles?.[id]?.primaryContact===true&&
+      new Set(links.filter(l=>l.caregiverId===id).map(l=>l.studentId)).size===1);
+ }
+ if(role.kind==='staff'){
+   if(!['onsite','contact'].includes(role.mode)||role.roleId===undefined&&!role.teachesHome)return [];
+   const idSet=new Set(staff.filter(a=>(role.roleId===undefined||a.roleId===role.roleId)&&
+     (!role.teachesHome||a.classId===registry.homeClassId&&a.roleId===8)&&
+     (role.mode==='onsite'||contacted(a.personId))).map(a=>a.personId));
+   return [...idSet].sort();
+ }
+ return [];
+}
+function hasProof(check,ctx,bindings){
+ const {world,rt,academic,facts,before}=ctx;
+ const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
+ const person=resolved(check.role);
+ if(check.kind==='entrance')return !!person&&entranceCondition(academic(),person,check.query,world);
+ if(check.kind==='academic')return !!person&&academicEligible(world,person,check.query,academic());
+ if(check.kind==='relationship'){
+   const other=resolved(check.other);
+   if(!person||!other)return false;
+   return check.relation==='careLink'&&ctx.n.careLinks.some(l=>l.caregiverId===person&&l.studentId===other);
+ }
+ const people=(check.subjectRoles??[]).map(resolved);
+ if(people.some(id=>!id))return false;
+ if(check.kind==='history'){
+   if(!check.historyType)return false;
+   return rt.history.some(h=>h.type===check.historyType&&people.every(id=>h.data.participantIds?.includes(id))&&
+     (check.historyId===undefined||h.id===check.historyId));
+ }
+ if(!['known-fact','publication'].includes(check.kind)||!check.factType||check.kind==='known-fact'&&!person)return false;
+ return facts.some(f=>f.data?.type===check.factType&&people.every(id=>f.subjectIds.includes(id))&&
+   (check.dataKey===undefined||Object.hasOwn(f.data,check.dataKey)&&f.data[check.dataKey]===check.dataValue)&&
+   (check.kind==='publication'||rt.disclosures.some(d=>d.actorId===person&&d.factId===f.id&&d.order<before)||
+     rt.knowledge.some(k=>k.actorId===person&&k.factId===f.id&&k.belief==='believed'&&k.order<before)));
+}
+function compileBindings(story,qualification,ctx){
+ const required=story.roleSlots.map(x=>x.key).sort();
+ if(required.join('|')!==qualification.roles.map(x=>x.key).sort().join('|'))return [];
+ let rows=[{}];
+ for(const role of qualification.roles){
+   const people=rolesFor(ctx,role);
+   rows=rows.flatMap(row=>people.filter(id=>!Object.values(row).includes(id)).map(id=>({...row,[role.key]:id})));
+ }
+ return rows.filter(row=>(qualification.checks??[]).every(c=>hasProof(c,ctx,row)));
+}
+
+export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservations=[],qualifications=TG_REVIEWED_QUALIFICATIONS,omitReservation=null}={}){
+ const day=tgCareerDay(world),rejected=[],candidates=[];
+ let hasTWindow=day.eligible&&catalog.some(s=>inTWindow(s,day)&&s.window.phaseConfirmed);
+ if(!day.eligible)return {day,hasTWindow,candidates,rejected};
+ const ctx=buildContext(world,day,reservations,omitReservation),used=new Set(usedStoryIds);
+ const current=day.slots.findIndex(s=>s.id===world.position.slotId);
+ for(const story of catalog){
+   const qualification=Object.hasOwn(qualifications,story.id)?qualifications[story.id]:null;
+   let reason=used.has(story.id)?'already-used':temporalRule(story,day,qualification);
+   const slotIds=reason||current<0?[]:day.slots.filter(s=>
+     !s.protected&&qualification.slotIds.includes(s.id)&&activeSlot(day,current,s.id)&&
+     !ctx.occupied.has(s.id)&&(!night(s.id)||![...ctx.occupied].some(night))).map(s=>s.id);
+   if(!reason&&!slotIds.length)reason='no-legal-slot';
+   const bindings=reason?[]:compileBindings(story,qualification,ctx);
+   if(!reason&&!bindings.length)reason='no-legal-bindings';
+   if(reason){rejected.push({storyId:story.id,reason});continue;}
+   // An unresolved theme cannot take a priority position away from G.
+   if(story.type==='T'&&qualification.phaseReviewed)hasTWindow=true;
+   candidates.push({storyId:story.id,type:story.type,slotIds,bindingsBySlot:Object.fromEntries(slotIds.map(slot=>[slot,bindings]))});
+ }
+ return {day,hasTWindow,candidates,rejected};
+}
+
+export function validateTgCareerReservation(world,catalog,reservation,{reservations=[],qualifications=TG_REVIEWED_QUALIFICATIONS}={}){
+ if(world.position.date!==reservation.date||world.position.slotId!==reservation.slotId)return false;
+ const story=catalog.find(x=>x.id===reservation.storyId);
+ if(!story)return false;
+ const result=buildTgCareerEligibility(world,[story],{reservations,qualifications,omitReservation:reservation});
+ return result.candidates[0]?.bindingsBySlot[reservation.slotId]?.some(b=>sameBindings(b,reservation.bindings))??false;
+}

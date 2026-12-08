@@ -47,13 +47,17 @@ export function executeSchool(world,op,numericSession){
  if(priorFormal)delete numeric.formalStoryValues;
  numeric=applySchoolOperation(numeric,change,at);
  // New families receive the existing N3 priors, never a second numeric formula.
- const pairs=[];
+ const pairs=[], activeStudents=new Set(numeric.classroom.studentIds);
+ const formalStoryEnabled=priorFormal||change.type==='school-initialize'&&plan.validation==='fixed-calendar-v2'&&Number.isFinite(numeric.player.initial.person['9-4']);
  for(const link of numeric.careLinks){
   if(!originalPeople.has(link.studentId))pairs.push([link.studentId,link.caregiverId],[link.caregiverId,link.studentId]);
+  // The directed edge already has a lawful care-assignment basis. Formal
+  // T/G effects need a real 5-* holder before the first family story.
+  if(formalStoryEnabled&&activeStudents.has(link.studentId))pairs.push([link.caregiverId,world.identity.playerId]);
  }
  for(const id of numeric.classroom.studentIds)pairs.push([id,world.identity.playerId],[world.identity.playerId,id]);
  numeric=ensureRelationships(numeric,pairs);
- if(priorFormal||change.type==='school-initialize'&&plan.validation==='fixed-calendar-v2'&&Number.isFinite(numeric.player.initial.person['9-4'])){
+ if(formalStoryEnabled){
   if(priorFormal)numeric.formalStoryValues=priorFormal;
   numeric.formalStoryValues=extendFormalStoryValues(numeric,world.identity.careerId);
  }

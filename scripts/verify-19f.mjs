@@ -11,7 +11,7 @@ import {createCareerOpening} from '../src/runtime/opening.js';
 import {createSave,encodeSave,restoreSave} from '../src/storage/format.js';
 import {runtimeOf} from '../src/runtime/model.js';
 import {prepareWorldOperation,forkWorldAttempt} from '../src/runtime/transactions.js';
-import {careerRange} from '../src/calendar/calendar.js';
+import {careerRange,yearData} from '../src/calendar/calendar.js';
 import {addDays} from '../src/calendar/civil.js';
 import {pCandidates,pDay,pActiveStudents} from '../src/runtime/p-career.js';
 import {pDrawRecord,currentPCareerStory} from '../src/runtime/p-career-state.js';
@@ -34,7 +34,9 @@ import {pendingPanelSettlement} from '../src/runtime/panel-settlement.js';
 
 const base=new URL('../',import.meta.url),{start,end}=careerRange(2026);
 const args=process.argv.slice(2),option=name=>args[args.indexOf(name)+1];
-const root=()=>eventWorld(74,null,null,{version:1,mode:'three-year',difficulty:'hard'});
+let baselineFixture;
+// All consumers pass this immutable fixture to an API that copies it.
+const root=()=>baselineFixture??=eventWorld(74,null,null,{version:1,mode:'three-year',difficulty:'hard'});
 const opening=(careerKey,seed=75)=>createCareerOpening({candidate:createCandidate({seed:74,playerId:'teacher',schoolId:'school'}),
  seed,taipeiDate:'2026-11-06',difficulty:'normal',subject:'國文',careerKey});
 const fetcher=async url=>{url=new URL(url);url.search='';return new Response(await readFile(url));};
@@ -64,7 +66,8 @@ export function inventory(){
  return {out,reach,missingQualification};
 }
 
-const early=(date)=>date<'2027-07-20';
+// The real first-autumn retry checkpoint cannot back a date-isolated spring case.
+const early=(date)=>date<=yearData(2027).winterFinal;
 function seedCase(date,number){
  const key='19F-P:'+number;
  return early(date)?createId('attempt',[key,'1']):createId('attempt',['19F-P',String(number)]);
@@ -343,7 +346,11 @@ if(args.includes('--tg-from-witness')){
  const meta=new Map(TG_CAREER_CATALOG.map(row=>[row.id,row]));
  const rows=(await readFile(input,'utf8')).split('\n').filter(Boolean).map(line=>JSON.parse(line))
   .filter(row=>row.fingerprint===fingerprint&&meta.has(row.id)&&(!kind||kind===meta.get(row.id).type)&&(!startId||row.id===startId));
- const byId=new Map(rows.map(row=>[row.id,row])),done=new Set();
+ const allRows=new Map(rows.map(row=>[row.id,row])),done=new Set();
+ const shards=args.includes('--shard')?option('--shard').split('/').map(Number):[0,1];
+ assert.ok(shards.length===2&&Number.isInteger(shards[0])&&Number.isInteger(shards[1])&&shards[0]>=0&&shards[1]>shards[0]);
+ const [part,parts]=shards;
+ const byId=new Map([...allRows].filter(([id])=>[...id].reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,0)%parts===part));
  if(save){try{
   for(const row of (await readFile(save,'utf8')).split('\n').filter(Boolean).map(line=>JSON.parse(line)))
    if(row.fingerprint===fingerprint&&row.status==='pass'&&row.sha===meta.get(row.id)?.sha256)done.add(row.id+'|'+row.result);

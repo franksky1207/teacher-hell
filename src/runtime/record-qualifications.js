@@ -4,10 +4,10 @@
 import {assertShape} from '../player/panel.js';
 import {creditIdentity} from '../academics/rules.js';
 import {isSeniorTerm} from '../academics/policy.js';
-import {calendarDay} from '../calendar/calendar.js';
+import {calendarDay,seniorCalendar} from '../calendar/calendar.js';
 import {addDays} from '../calendar/civil.js';
 export const ACADEMIC_RECORD_QUERIES=Object.freeze(['required-credit-deficit','credit-deficit','makeup-failed','makeup-one-point-short','makeup-due-today','makeup-due-tomorrow','remedial-credit-yesterday']);
-export const ENTRANCE_RECORD_QUERIES=Object.freeze(['stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected']);
+export const ENTRANCE_RECORD_QUERIES=Object.freeze(['stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected','latest-gsat-mock-improved']);
 export function validateRecordCondition(c,queries){
  assertShape(c,['kind','query','subject']);
  if(c.kind!=='record-v1'||!queries.includes(c.query)||!['participant','caregiver-student'].includes(c.subject))throw new RangeError('RECORD_QUALIFICATION: unknown version/query/subject');
@@ -53,6 +53,19 @@ export function entranceRecordEligible(s,personId,condition,w){
  const id=qualificationStudent(w,personId,condition.subject),p=s.entrance?.students[id],date=w?.position.date;
  if(!id||!p)return false;
  const completed=node=>s.entrance.completed.some(n=>n.id===node&&occurred(n.date,date));
+ if(condition.query==='latest-gsat-mock-improved'){
+  const completion=s.entrance.completed;
+  const valid=seniorCalendar.nodes.filter(n=>n.kind==='mock-gsat'&&n.academicYear===s.entrance.cohort+2&&
+    (n.dates?.at(-1)??n.date)<date).sort((a,b)=>b.sequence-a.sequence).slice(0,2);
+  if(valid.length!==2||valid[0].sequence!==valid[1].sequence+1)return false;
+  const scores=valid.map(n=>{
+   const rows=(p.mocks??[]).filter(m=>m.nodeId===n.id&&m.family==='gsat'&&m.countsTowardSemester===false&&
+      typeof m.date==='string'&&m.date<date&&(n.dates??[n.date]).includes(m.date)&&
+      completion.some(c=>c.id===n.id&&c.date===m.date)&&Number.isFinite(m.score)&&m.score>=0&&m.score<=100);
+   return rows.length===1?rows[0].score:null;
+  });
+  return scores.every(score=>score!==null)&&scores[0]>scores[1];
+ }
  const offers=(p.offers??[]).filter(o=>occurred(o.publishedAt,date));
  if(condition.query==='stars-admitted')return p.stars?.status==='admitted'&&offers.some(o=>['stars','stars8'].includes(o.route)&&o.programmeId===p.stars.programmeId&&o.publishedStatus==='regular'&&['regular','confirmed'].includes(o.status));
  if(condition.query==='application-screened')return completed('application-screen')&&(p.applications??[]).some(a=>a.status==='screened'&&occurred(a.screenedAt,date));

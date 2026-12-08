@@ -7,7 +7,7 @@ import {syncTGCareerCatalog} from './tg-career-catalog.mjs';
 import {inventoryRows} from './tg-qualification-inventory.mjs';
 import {CALENDAR,calendarDay,gradeAt,SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
 import {TG_BASE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
-import {TG_DAY_CONDITIONS,TG_SLOT_CONDITIONS} from '../src/runtime/tg-qualification-context.js';
+import {TG_DAY_CONDITIONS,TG_SLOT_CONDITIONS,isTgPeerMinimum} from '../src/runtime/tg-qualification-context.js';
 import {ACADEMIC_RECORD_QUERIES,ENTRANCE_RECORD_QUERIES} from '../src/runtime/record-qualifications.js';
 
 const repo=fileURLToPath(new URL('../',import.meta.url));
@@ -144,7 +144,7 @@ function reviewChecks(checks,cast,id){
    need(cast.some(r=>r.key===c.role&&r.kind==='staff'&&r.mode==='onsite'&&r.teachesHome===true),id,'new homeroom teacher requires an on-site appointment');
   }else if(c.kind==='other-present-home-student'){
    keys(c,['kind','role','minimum'],id);
-   need(c.minimum===undefined||[1,2].includes(c.minimum),id,'peer minimum must be one or two reviewed students');
+   need(c.minimum===undefined||isTgPeerMinimum(c.minimum),id,'peer minimum must be an integer between one and 41');
    const reporting=cast.find(r=>r.key===c.role);
    need(reporting?.kind==='student'&&reporting.mode==='onsite'||
      reporting?.kind==='caregiver'&&reporting.mode==='opening-onsite'&&checks.some(x=>x.kind==='linked-present-child'&&x.role===c.role),

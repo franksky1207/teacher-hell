@@ -1,8 +1,10 @@
 /** Authoritative read-only context gates shared by reviewed manuscripts. */
 import {addDays,weekday,weekMonday} from '../calendar/civil.js';
-import {CALENDAR,SENIOR_CALENDAR_VERSION,calendarDay,examSchedule,teachingTerm} from '../calendar/calendar.js';
+import {CALENDAR,SENIOR_CALENDAR_VERSION,calendarDay,examSchedule,assessmentCalendar,teachingTerm} from '../calendar/calendar.js';
 import {TG_CAREER_CATALOG} from './tg-career-catalog.js';
 
+const fieldTripDates=Object.freeze(CALENDAR.years.flatMap(y=>y.activities)
+ .filter(a=>a.kind==='field-trip').map(a=>a.date));
 const admissionPrep=new Map(),admissionWindows=new Map(),tThemeDates=new Set();
 const admissionPools=new Set(['T5-5:before','T6-1:after','T6-2:after','T6-3:single']);
 for(const story of TG_CAREER_CATALOG){
@@ -15,7 +17,9 @@ for(const story of TG_CAREER_CATALOG){
 }
 // calendar.js can emit assembly/class-meeting without its activity flag.
 export const tgSlotReservedForSchool=slot=>slot.protected||['assembly','class-meeting','exam','activity'].includes(slot.kind);
-export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term','school-friday']);
+export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term','after-regular-exam-publication-in-term','before-field-trip-in-term','tomorrow-class-meeting','school-friday']);
+// Keep the same cardinality contract at compile time and at run time (42 roster slots, one bound).
+export const isTgPeerMinimum=n=>Number.isInteger(n)&&n>=1&&n<=41;
 export const TG_SLOT_CONDITIONS=Object.freeze(['end-of-night-study','before-class-meeting','immediately-after-class-meeting','immediately-after-ordinary-period','before-this-weeks-class-meeting','immediately-after-morning-study']);
 function regularNightStudy(day){
  return day.kind==='school'&&['study1','study2','study3'].every(id=>day.slots.some(s=>s.id===id&&s.kind===id&&!tgSlotReservedForSchool(s)));
@@ -39,6 +43,32 @@ export function allowsTgReviewDay(day,requirements=[]){
       round.kind==='term-exam'&&(r==='before-regular-exam-in-term'?round.dates[0]>day.date:
         r==='after-regular-exam-in-term'?round.dates.at(-1)<day.date:
         round.dates[0]>=nextMonday&&round.dates[0]<=nextSunday));
+  }
+  if(r==='tomorrow-class-meeting'){
+   if(day.kind!=='school')return false;
+   const tomorrow=addDays(day.date,1);
+   if(tomorrow>CALENDAR.range[1]||teachingTerm(tomorrow,SENIOR_CALENDAR_VERSION)?.id!==
+     teachingTerm(day.date,SENIOR_CALENDAR_VERSION)?.id)return false;
+   const next=calendarDay(tomorrow,day.grade,SENIOR_CALENDAR_VERSION);
+   return next.kind==='school'&&!next.exam&&!next.holiday.length&&
+     next.slots.some(s=>s.kind==='class-meeting');
+  }
+  if(r==='before-field-trip-in-term'){
+   if(day.kind!=='school')return false;
+   const term=teachingTerm(day.date,SENIOR_CALENDAR_VERSION);
+   if(!term||term.camp)return false;
+   return fieldTripDates.some(date=>date>day.date&&teachingTerm(date,SENIOR_CALENDAR_VERSION)?.id===term.id&&
+      calendarDay(date,day.grade,SENIOR_CALENDAR_VERSION).activities.some(a=>a.kind==='field-trip'));
+  }
+  if(r==='after-regular-exam-publication-in-term'){
+   if(day.kind!=='school')return false;
+   const term=teachingTerm(day.date,SENIOR_CALENDAR_VERSION);
+   if(!term||term.camp)return false;
+   const policy=assessmentCalendar(term.id,day.grade,SENIOR_CALENDAR_VERSION);
+   // Only an earlier civil date is unambiguously after publication: the
+   // formal calendar does not expose the hour when grades are released.
+   return policy.exams.some(round=>round.kind==='term-exam'&&
+      policy.examPublications.some(p=>p.round===round.round&&p.date<day.date));
   }
   if(r==='yesterday-instruction-day'){
    const date=addDays(day.date,-1);

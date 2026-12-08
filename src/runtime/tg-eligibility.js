@@ -1,7 +1,7 @@
 /** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
 import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt,calendarDay,CALENDAR,teachingTerm,yearData} from '../calendar/calendar.js';
 import {freezeData} from '../calendar/civil.js';
-import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool} from './tg-qualification-context.js';
+import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,isTgPeerMinimum} from './tg-qualification-context.js';
 import {pDay} from './p-career.js';
 import {TG_REVIEWED_T} from './tg-reviewed-t.js';
 import {TG_REVIEW_PACKETS} from './tg-qualification-reviews.generated.js';
@@ -224,7 +224,7 @@ function hasProof(check,ctx,bindings){
    if(ctx.n.people[person]?.kind==='caregiver')
      for(const link of ctx.n.careLinks)if(link.caregiverId===person)used.add(link.studentId);
    const minimum=check.minimum??1;
-   return [1,2].includes(minimum)&&ctx.home.filter(id=>!used.has(id)&&ctx.presentStudent.get(id)===true).length>=minimum;
+   return isTgPeerMinimum(minimum)&&ctx.home.filter(id=>!used.has(id)&&ctx.presentStudent.get(id)===true).length>=minimum;
  }
  if(check.kind==='other-present-transfer'){
    if(!person||![1,2,3].includes(check.maxEntryGrade))return false;

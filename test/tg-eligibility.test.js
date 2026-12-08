@@ -681,3 +681,95 @@ test('G1581 requires a completed regular exam of its own grade and term',()=>{
  assert.equal(go('2026-10-05'),undefined);
  assert.deepEqual(go('2026-10-12'),{noon:[{student_a:'a'}]});
 });
+
+test('G0904 waits past the grade’s actual publication date rather than treating exam completion as disclosure',()=>{
+ const s=tgCareerStory('G0904');
+ const go=date=>buildTgCareerEligibility(world(date,'noon'),[s]).candidates[0]?.bindingsBySlot;
+ assert.equal(go('2026-10-06'),undefined);
+ assert.equal(go('2026-10-07'),undefined);
+ assert.deepEqual(go('2026-10-08'),{noon:[{student_a:'a'}]});
+ assert.equal(go('2027-03-03'),undefined);
+});
+
+test('peer count supports larger reviewed groups without adding extra bindings or counting duplicate records',()=>{
+ const s={...synthetic,roleSlots:[{key:'student_a'}]};
+ const permits=minimum=>sandboxRule({slotIds:['noon'],roles:[{key:'student_a',kind:'student',mode:'onsite'}],
+  checks:[{kind:'other-present-home-student',role:'student_a',minimum}]});
+ const w=world('2026-09-01','noon'),n=w.numeric.evolution.world;
+ const go=(min=8)=>buildTgCareerEligibility(w,[s],{qualifications:permits(min)}).candidates[0]?.bindingsBySlot.noon;
+ for(let i=1;i<=7;i++){
+   n.people['peer'+i]={kind:'student'};
+   n.registry.enrollments.push({...n.registry.enrollments[0],personId:'peer'+i});
+ }
+ n.registry.enrollments.push({...n.registry.enrollments.at(-1)});
+ assert.equal(go(),undefined);
+ n.registry.enrollments[1].classId='home';
+ assert.equal(go().length,9);
+ assert.ok(go().every(b=>Object.keys(b).join()==='student_a'));
+ for(const min of [0,1.5,42,'8'])assert.equal(go(min),undefined);
+});
+
+test('field-trip precondition is grade-matched, uses the current term and excludes a graduation trip',async()=>{
+ const {allowsTgReviewDay}=await import('../src/runtime/tg-qualification-context.js');
+ const go=(date,grade)=>allowsTgReviewDay({...calendarDay(date,grade),grade},['before-field-trip-in-term']);
+ assert.equal(go('2026-12-03',1),true);
+ assert.equal(go('2026-12-03',2),false);
+ assert.equal(go('2026-12-04',1),false);
+ assert.equal(go('2026-12-07',1),false);
+ assert.equal(go('2027-05-03',1),true);
+ assert.equal(go('2027-05-03',2),false);
+ assert.equal(go('2026-08-03',1),false);
+});
+
+test('G0502 checks the next civil day is a real class meeting but uses only today’s ordinary slot',()=>{
+ const s=tgCareerStory('G0502');
+ const go=date=>buildTgCareerEligibility(world(date,'noon'),[s]).candidates[0]?.bindingsBySlot;
+ assert.equal(go('2026-09-02'),undefined);
+ assert.deepEqual(go('2026-09-03'),{noon:[{student_a:'a'}]});
+ assert.equal(go('2026-09-04'),undefined);
+ assert.equal(go('2026-09-10'),undefined);
+});
+
+test('G1019 lets a registered caregiver initiate the request before the trip without pre-granting consent',()=>{
+ const s=tgCareerStory('G1019'),w=world('2026-12-01','noon'),n=w.numeric.evolution.world;
+ n.registry.profiles={care:{primaryContact:true}};
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot;
+ assert.deepEqual(go(),{noon:[{parent_a:'care'}]});
+ assert.equal(rt(w).facts.length,0);
+ n.careLinks[0].studentId='b';
+ assert.equal(go(),undefined);
+ n.careLinks[0].studentId='a';
+ w.position.date='2026-12-04';
+ assert.equal(go(),undefined);
+ w.position.date='2026-12-08';
+ assert.equal(go(),undefined);
+});
+
+test('T5-064 checks the bound student’s latest consecutive official GSAT mocks without recording new facts',async()=>{
+ const {entranceRecordEligible}=await import('../src/runtime/record-qualifications.js');
+ const {seniorCalendar}=await import('../src/calendar/calendar.js');
+ const w=world('2028-12-28','noon');
+ const nodes=seniorCalendar.nodes.filter(n=>n.kind==='mock-gsat');
+ const [n2,n3,n4]=nodes.slice(-3);
+ const mark=(n,score)=>({nodeId:n.id,family:'gsat',date:n.date,score,countsTowardSemester:false});
+ const mocks=[mark(n2,50),mark(n3,70),mark(n4,75)];
+ const entrance={cohort:2026,completed:nodes.map(n=>({id:n.id,date:n.date})),students:{a:{mocks}}};
+ const testRule=TG_REVIEWED_QUALIFICATIONS['T5-064'].checks[0].query;
+ const go=(id='a')=>entranceRecordEligible({entrance},id,testRule,w);
+ assert.equal(go(),true);
+ assert.equal(go('b'),false);
+ mocks[2].score=65;
+ assert.equal(go(),false); // an earlier increase does not excuse a latest decline
+ mocks[2].score=75;
+ entrance.completed.pop();
+ assert.equal(go(),false);
+ entrance.completed.push({id:n4.id,date:n4.date});
+ mocks[2].family='subject';
+ assert.equal(go(),false);
+ mocks[2].family='gsat';
+ mocks.push({...mocks[2]});
+ assert.equal(go(),false);
+ mocks.pop();
+ w.position.date=n4.dates.at(-1);
+ assert.equal(go(),true); // latest ended rounds are now n2 and n3 only
+});

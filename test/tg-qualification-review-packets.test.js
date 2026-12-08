@@ -93,3 +93,12 @@ test('the pinned T5-5 archive must approve the original ID and all official date
  assert.equal((await compileReviewRecord(root,s,row)).evidence.path,evidencePath);
  await assert.rejects(compileReviewRecord(root,{...s,window:{...s.window,dates:s.window.dates.slice(1)}},row),/exact story and official window/);
 });
+
+test('review compiler shares the bounded cardinality contract for unbound group participants',async()=>{
+ const m=JSON.parse(await readFile(join(root,'docs/19-B-資格續工進度.json')));
+ const s=tgCareerStory('G0454'),p=m.reviewed[s.id];
+ const source=JSON.parse((await readFile(join(root,p.packet),'utf8')).split('\n')[p.line-1]);
+ const rule=minimum=>({...source,checks:[{kind:'other-present-home-student',role:'student_a',minimum}]});
+ assert.equal((await compileReviewRecord(root,s,rule(8))).rule.checks[0].minimum,8);
+ for(const n of [0,1.5,42,'8'])await assert.rejects(compileReviewRecord(root,s,rule(n)),/integer between one and 41/);
+});

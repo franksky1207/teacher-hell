@@ -1,0 +1,77 @@
+/** Project only reviewed, source-pinned B8 packets. The draft inventory alone
+ * does not qualify a story. All rules are detached from precise timetable slots. */
+import {createHash} from 'node:crypto';
+import {readFile,readdir,writeFile} from 'node:fs/promises';
+import {dirname,join,resolve} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
+import {TG_BROAD_PILOT} from '../src/runtime/tg-broad-pilot.js';
+import {TG_STORY_PERIODS,TG_DAY_CONDITIONS,allowsTgStoryPeriod,allowsTgReviewDay} from '../src/runtime/tg-qualification-context.js';
+import {tgCareerDay} from '../src/runtime/tg-eligibility.js';
+import {addDays} from '../src/calendar/civil.js';
+import {SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const sha=s=>createHash('sha256').update(s).digest('hex');
+const map=new Map(TG_CAREER_CATALOG.map(s=>[s.id,s]));
+const validChecks=new Set(['entrance','academic','interview-compatible','relationship','household-contacts','linked-present-child','other-present-home-student','shared-first-stage-pass','other-present-home-first-stage-pass-shared','other-present-transfer','linked-child-previous-term','home-enrollment-at-activity','former-home-student-at-activity','registered-caregiver-for-opening']);
+const retiredDays=new Set(['tomorrow-class-meeting','school-night-study','school-without-night-study']);
+const validRoles={
+ player:['onsite'],student:['onsite','opening-contact'],
+ caregiver:['opening-contact','opening-onsite','opening-child-relay','opening-record'],npc:['onsite'],
+};
+const days=['school','summer-camp','winter-camp'];
+function need(ok,id,message){if(!ok)throw Error(`19-B8 ${id}: ${message}`);}
+const distinct=(a,f)=>Array.isArray(a)&&a.length>0&&new Set(a).size===a.length&&a.every(f);
+const published='src/runtime/tg-broad-promoted.generated.js';
+
+export async function compileB8Promotions(repo=root,{check=true}={}){
+ const path=join(repo,'scripts/tg-b8-reviewed'), files=(await readdir(path)).filter(f=>/^[A-D][1-9]\d*\.jsonl$/.test(f)).sort();
+ const active={},seen=new Set(Object.keys(TG_BROAD_PILOT)),batches={};
+ const calendar=[];
+ for(let date='2026-07-20';date<='2029-06-29';date=addDays(date,1)){
+  const d=tgCareerDay({position:{date},extensions:{'teacher-hell/world':{history:[],plan:{validation:'fixed-calendar-v2',startYear:2026,calendarVersion:SENIOR_CALENDAR_VERSION,career:{mode:'three-year',version:2,difficulty:'normal',backgroundSeed:0}}}}});
+  if(d.eligible)calendar.push(d);
+ }
+ need(calendar.length===550,'calendar','official 550 T/G dates changed');
+ for(const f of files){
+  const batch=JSON.parse('['+(await readFile(join(path,f),'utf8')).trim().split('\n').filter(Boolean).join(',')+']');
+  batches[f]=batch.length;
+  for(const {id,rule,evidence} of batch){
+   const story=map.get(id);
+   need(story&&!seen.has(id),id,'unknown or duplicate ID');
+   seen.add(id);
+   need(rule?.sha256===story.sha256&&sha(await readFile(join(repo,story.sourcePath)))===story.sha256,id,'source hash mismatch');
+   const pref=story.sourcePath.split('/').slice(0,3).join('/')+'/';
+   const safe=evidence?.path&&!evidence.path.startsWith('/')&&!evidence.path.split('/').includes('..')&&
+     (evidence.path.startsWith(pref)&&evidence.path.includes('/驗收紀錄/')||
+      story.type==='T'&&evidence.path==='docs/t648-owner-acceptance-20261129.json');
+   need(safe&&sha(await readFile(join(repo,evidence.path)))===evidence.sha256&&evidence.basis?.length>12,id,'evidence invalid or drifted');
+   need(Object.keys(rule).every(k=>['sha256','dayKinds','periods','roles','grades','dates','dayRequirements','checks','phaseReviewed','participantInformedByOpening'].includes(k)),id,'retired or unknown rule');
+   need(distinct(rule.dayKinds,x=>days.includes(x))&&distinct(rule.periods,x=>TG_STORY_PERIODS.includes(x)),id,'invalid broad band/day');
+   need(!rule.grades||distinct(rule.grades,g=>[1,2,3].includes(g)),id,'invalid grade');
+   need(!rule.dates||distinct(rule.dates,date=>/^20\d\d-\d\d-\d\d$/.test(date)&&(!story.window||story.window.dates.includes(date))),id,'invalid story dates');
+   need(!rule.dayRequirements||distinct(rule.dayRequirements,x=>TG_DAY_CONDITIONS.includes(x)&&!retiredDays.has(x)),id,'invalid or retired day guard');
+   need(Array.isArray(rule.roles)&&rule.roles.map(r=>r.key).sort().join('|')===story.roleSlots.map(r=>r.key).sort().join('|'),id,'role keys differ');
+   need(rule.roles.every(r=>validRoles[r.kind]?.includes(r.mode)&&Object.keys(r).every(k=>['key','kind','mode','label','familyRole','completedTransfer','contactPriority','gender'].includes(k))&&
+     (r.familyRole===undefined||r.kind==='caregiver'&&['father','mother','guardian'].includes(r.familyRole))&&
+     (r.gender===undefined||r.kind==='student'&&['male','female'].includes(r.gender))),id,'retired or invalid role');
+   const keys=new Set(rule.roles.map(r=>r.key));
+   need(!rule.checks||Array.isArray(rule.checks)&&rule.checks.every(c=>validChecks.has(c.kind)&&(!c.role||keys.has(c.role))&&(!c.other||keys.has(c.other))),id,'retired or invalid proof');
+   need(!story.window?.prerequisites.includes('results-published')||rule.checks?.some(c=>c.kind==='entrance'),id,'formal release not guarded');
+   need(!story.window?.prerequisites.includes('participant-informed')||rule.participantInformedByOpening===true,id,'missing source knowledge');
+   need(!story.window||story.window.phaseConfirmed||rule.phaseReviewed===true,id,'unresolved T phase');
+   need(calendar.some(d=>rule.dayKinds.includes(d.kind)&&(!rule.grades||rule.grades.includes(d.grade))&&(!rule.dates||rule.dates.includes(d.date))&&
+    (!story.window||story.window.grade===d.grade&&story.window.dates.includes(d.date))&&
+    allowsTgReviewDay(d,rule.dayRequirements)&&d.slots.some(s=>allowsTgStoryPeriod(s,rule.periods))),id,'no lawful date/band');
+   active[id]=rule;
+  }
+ }
+ const lines=Object.entries(active).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>' '+JSON.stringify(k)+':'+JSON.stringify(v));
+ const generated='/* Generated only from individually reviewed 19-B8 packets. */\nexport const TG_BROAD_PROMOTED={\n'+lines.join(',\n')+'\n};\n';
+ if(check)need(await readFile(join(repo,published),'utf8')===generated,'generated','stale; regenerate with --write');
+ else await writeFile(join(repo,published),generated);
+ return {revised:seen.size,batches};
+}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url)
+ console.log(JSON.stringify(await compileB8Promotions(root,{check:!process.argv.includes('--write')})));

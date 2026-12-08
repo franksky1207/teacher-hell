@@ -4,6 +4,7 @@ import {freezeData,dayNumber} from '../calendar/civil.js';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,allowsTgStoryPeriod,isTgPeerMinimum} from './tg-qualification-context.js';
 import {pDay} from './p-career.js';
 import {TG_BROAD_PILOT} from './tg-broad-pilot.js';
+import {TG_BROAD_PROMOTED} from './tg-broad-promoted.generated.js';
 import {TG_REVIEWED_T} from './tg-reviewed-t.js';
 import {TG_REVIEW_PACKETS} from './tg-qualification-reviews.generated.js';
 import {TG_COMPILED_G} from './tg-compiled-g.generated.js';
@@ -80,7 +81,7 @@ export const TG_BASE_QUALIFICATIONS=freezeData({
 export const TG_REVIEWED_QUALIFICATIONS=freezeData({...TG_BASE_QUALIFICATIONS,...TG_REVIEW_PACKETS});
 // The historical review remains evidence. Corrected rows take priority as
 // each batch passes; this temporary migration overlay is not the final corpus.
-export const TG_ACTIVE_QUALIFICATIONS=freezeData({...TG_REVIEWED_QUALIFICATIONS,...TG_BROAD_PILOT});
+export const TG_ACTIVE_QUALIFICATIONS=freezeData({...TG_REVIEWED_QUALIFICATIONS,...TG_BROAD_PILOT,...TG_BROAD_PROMOTED});
 
 // One shared lookup of formal semester boundaries; camp dates are not semesters.
 const chronologicalTerms=CALENDAR.years.flatMap(y=>y.terms).sort((a,b)=>a.start.localeCompare(b.start));

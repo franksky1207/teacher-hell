@@ -6,7 +6,7 @@ import {planTgDraw} from '../src/runtime/tg-draw.js';
 import {createRandom} from '../src/numeric/random.js';
 import {addDays} from '../src/calendar/civil.js';
 import {tgCareerStory,TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
-import {buildTgCareerEligibility,tgCareerDay,validateTgCareerReservation,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
+import {buildTgCareerEligibility as currentEligibility,tgCareerDay,validateTgCareerReservation,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 
 function world(date,slotId='early'){
  return {identity:{playerId:'player'},position:{date,slotId},numeric:{evolution:{world:{
@@ -24,6 +24,11 @@ function world(date,slotId='early'){
  }}};
 }
 const rt=w=>w.extensions['teacher-hell/world'];
+// Pre-migration fixtures validate the historical qualified reservations and
+// exact retained rule data. New behavior is covered separately on currentEligibility.
+const buildTgCareerEligibility=(world,catalog,options={})=>currentEligibility(world,catalog,
+ {qualifications:TG_REVIEWED_QUALIFICATIONS,...options});
+
 const gstory=tgCareerStory('G0008');
 const tstory=tgCareerStory('T1-002');
 const synthetic={id:'G9001',type:'G',tags:['G11'],sha256:'f'.repeat(64),roleSlots:[]};
@@ -496,16 +501,16 @@ test('T3-065 and T3-087 use their T20 school days without requiring a scheduled 
    const w=world(date,'noon');
    const d=tgCareerDay(w);
    assert.equal(d.slots.some(s=>s.kind==='class-meeting'),false,date);
-   const c=buildTgCareerEligibility(w,[story]).candidates[0];
+   const c=currentEligibility(w,[story]).candidates[0];
    assert.deepEqual(c.bindingsBySlot.noon,[{student_a:'a'}]);
    assert.ok(c.slotIds.every(id=>!['private','study1','study2','study3','dinner'].includes(id)));
    const entry={storyId:id,date,slotId:'noon',bindings:{student_a:'a'}};
    assert.equal(validateTgCareerReservation(w,[story],entry),true);
    assert.equal(validateTgCareerReservation(w,[story],{...entry,bindings:{student_a:'old'}}),false);
-   assert.equal(buildTgCareerEligibility(w,[story],{usedStoryIds:[id]}).candidates.length,0);
+   assert.equal(currentEligibility(w,[story],{usedStoryIds:[id]}).candidates.length,0);
   }
   for(const date of ['2027-12-11','2027-12-22','2026-12-08'])
-   assert.equal(buildTgCareerEligibility(world(date,'noon'),[story]).candidates.length,0,date);
+   assert.equal(currentEligibility(world(date,'noon'),[story]).candidates.length,0,date);
  }
 });
 
@@ -1324,7 +1329,7 @@ test('scenario-local staff need no appointment: their binding belongs only to th
 });
 
 test('corrected G staff cases use scene actors, retaining the formal exam-week exception',()=>{
- const go=(id,date,slot='noon')=>buildTgCareerEligibility(world(date,slot),[tgCareerStory(id)]).candidates[0];
+ const go=(id,date,slot='noon')=>currentEligibility(world(date,slot),[tgCareerStory(id)]).candidates[0];
  for(const id of ['G0237','G0890','G0812','G1092']){
   const row=go(id,'2026-09-01');
   const key=tgCareerStory(id).roleSlots[0].key;
@@ -1348,4 +1353,24 @@ test('the new staff rule does not rewrite a prior journal lock or allow an unpin
  assert.equal(tgCurrentCareerReservation(w,{...lock,version:3}),null);
  assert.equal(tgCurrentCareerReservation(w,{...lock,version:3,selected:[{...row,bindings:{staff_a:'tg-local:G0237:staff_a'}}]})?.bindings.staff_a,'tg-local:G0237:staff_a');
  assert.equal(JSON.stringify(w),before);
+});
+
+test('broad caregiver visits retain the registered child and parent identity while freeing ordinary carriers',()=>{
+ const w=world('2026-09-01','early'),n=w.numeric.evolution.world;
+ const s=tgCareerStory('G0028'),child=tgCareerStory('G0037');
+ n.registry.profiles={care:{familyRole:'father',primaryContact:true}};
+ assert.ok(currentEligibility(w,[s]).candidates[0]?.slotIds.includes('p4'));
+ assert.ok(currentEligibility(w,[s]).candidates[0]?.slotIds.includes('noon'));
+ n.registry.profiles.care.familyRole='mother';
+ assert.equal(currentEligibility(w,[s]).candidates.length,0);
+ assert.ok(currentEligibility(w,[child]).candidates.length);
+ n.registry.enrollments[0].until='2026-09-01';
+ assert.equal(currentEligibility(w,[child]).candidates.length,0);
+});
+
+test('published B8 promotion manifest regenerates and is disjoint from pilot',async()=>{
+ const {compileB8Promotions}=await import('../scripts/tg-promote-b8.mjs');
+ const result=await compileB8Promotions();
+ assert.ok(result.revised>=157);
+ assert.ok(result.revised<=2400);
 });

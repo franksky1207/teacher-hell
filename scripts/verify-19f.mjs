@@ -625,9 +625,9 @@ function tgWorldForWitness(witness,eventSeed){
   witness.context==='rank'?rankingQualificationWorld(fork).w:fork;
  return academicAt(prepared,witness.date,pDay(witness.date).firstSlot);
 }
-function tgFixtureFromWitness(witness,eventSeed){
- let actual=witness,at=tgWorldForWitness(actual,eventSeed);
- let proposed=tgDrawRecord(at),fallback=false;
+function tgFixtureFromWitness(witness,eventSeed,prepared=null){
+ let actual=witness,at=prepared?.world??tgWorldForWitness(actual,eventSeed);
+ let proposed=prepared?.proposal??tgDrawRecord(at),fallback=false;
  assert.deepEqual(proposed.randomBefore,actual.randomBefore,'authoritative seed differs from read-only forecast');
  if(!proposed.selected.some(s=>s.storyId===actual.id)){
   // A fresh fixture may initialize its academic stream from its event seed.
@@ -775,4 +775,44 @@ if(args.includes('--coverage')){
  }
  console.log(JSON.stringify({fingerprint,categories}));
  if(args.includes('--strict')&&Object.values(categories).some(c=>c.fail||c.unexecuted))process.exitCode=1;
+}
+
+// Scoped evidence recovery from the committed old ledger. A success is
+// always a new, complete formal transaction; no guessed fixture can be
+// used as an assertion about the original archived world.
+if(args.includes('--rebuild-evidence')){
+ const input=JSON.parse(await readFile(option('--rebuild-evidence'),'utf8'));
+ const output=option('--out'), ct=args.includes('--context')?option('--context'):'ordinary';
+ const [part,parts]=(args.includes('--shard')?option('--shard'):'0/1').split('/').map(Number);
+ const keys=(v)=>v.id+'|'+v.result;
+ const done=new Set();
+ try{for(const l of (await readFile(output,'utf8')).trim().split('\n').filter(Boolean)){const q=JSON.parse(l);if(q.status==='pass')done.add(keys(q));}}catch(e){if(e.code!=='ENOENT')throw e;}
+ const catalog=new Map(TG_CAREER_CATALOG.map(x=>[x.id,x])), sources=new Map();
+ const preferIds=new Set(args.includes('--focus-ids')?option('--focus-ids').split(','):[]);
+ const lookup=v=>[v.date,String(v.seed).padStart(4,'0'),String(v.drawSeed).padStart(4,'0')].join('|');
+ const rows=input.replayNeeded.filter(v=>Number.isInteger(v.seed)&&Number.isInteger(v.drawSeed)
+   && (!preferIds.size||preferIds.has(v.id))
+   && createHash('sha256').update(v.id).digest().readUInt32BE(0)%parts===part && !done.has(keys(v))).sort((a,b)=>lookup(a).localeCompare(lookup(b)));
+ let success=0, tried=0, preparedKey=null, prepared=null;
+ for(const v of rows){
+  const date=v.date,k=v.drawSeed;
+  try{
+   const context=ct==='ordinary'?null:ct;
+   const witness={id:v.id,date,k,slot:v.slot,context,
+    ...(args.includes('--academic-seed')?{academicSeed:Number(option('--academic-seed'))}:{}),
+    randomBefore:tgForecastRandom(tgAttempt(date,k)).snapshot()};
+   const rank=lookup(v);
+   if(preparedKey!==rank){const world=tgWorldForWitness(witness,v.seed);prepared={world,proposal:tgDrawRecord(world)};preparedKey=rank;}
+   const proposed=prepared.proposal;
+   const picked=proposed.selected.find(p=>p.storyId===v.id&&p.sourceSha256===v.sha);
+   if(!picked)continue;
+   let source=sources.get(v.id);
+   if(!source){source=await loadTgCareerResultSource({storyId:v.id,type:catalog.get(v.id).type,sourceSha256:v.sha},path=>readFile(new URL(path,base)));sources.set(v.id,source);if(sources.size>18)sources.delete(sources.keys().next().value);}
+   const f=tgFixtureFromWitness(witness,v.seed,prepared);
+   const e=await playTgCareer(f,source,v.optionId,v.result);
+   await appendFile(output,JSON.stringify({fingerprint,...e,seed:v.seed,drawSeed:f.drawSeed,reconstructedContext:ct})+'\n');success++;
+  }catch(error){await appendFile(output+'.errors',JSON.stringify({id:v.id,result:v.result,context:ct,reason:error.message})+'\n');}
+  finally {if(++tried%10===0)console.log(JSON.stringify({context:ct,part,tried,success,total:rows.length}));}
+ }
+ console.log(JSON.stringify({context:ct,part,tried,success,total:rows.length,done:true}));
 }

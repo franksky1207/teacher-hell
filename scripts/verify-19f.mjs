@@ -4,6 +4,7 @@
  * A date-isolated legal fixture is not a claimed continuous career. */
 import assert from 'node:assert/strict';
 import {readFile,appendFile,readdir} from 'node:fs/promises';
+import {appendFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createId} from '../src/contracts/foundation.js';
 import {createCandidate} from '../src/player/creation.js';
@@ -27,6 +28,9 @@ import {createRandom} from '../src/numeric/random.js';
 import {planTgDraw} from '../src/runtime/tg-draw.js';
 import {TG_ACTIVE_QUALIFICATIONS,buildTgCareerEligibility} from '../src/runtime/tg-eligibility.js';
 import {academicAt} from '../test/support/senior-academic.js';
+import {seniorQualificationWorld} from './verify-19f-senior-context.mjs';
+import {transferQualificationWorld,TRANSFER_FROM,FORMER_FROM} from './verify-19f-transfer-context.mjs';
+import {rankingQualificationWorld} from './verify-19f-exam-context.mjs';
 import {eventWorld} from '../test/support/event-fixtures.js';
 import {loadPCareerStory,projectPCareerStory,makePCareerStoryRequest} from '../web/p-career-view.js';
 import {renderStoryView} from '../web/story-view.js';
@@ -292,21 +296,32 @@ function tgForecastRandom(attemptId){
  for(const c of 'TG-career-v1:'+attemptId)seed=Math.imul(seed^c.codePointAt(0),0x01000193);
  return createRandom(seed>>>0);
 }
+function tgFork(date,k,eventSeed,academicSeed=75){
+ const o=root(),attemptId=tgAttempt(date,k);
+ return forkWorldAttempt(o,{attemptId,seeds:{settlement:75,streams:Object.fromEntries(Object.keys(o.random).map(key=>[key,key==='events'?eventSeed:key==='academics'?academicSeed:75]))}});
+}
 if(args.includes('--tg-discover')){
  const limit=args.includes('--seed-limit')?Number(option('--seed-limit')):32;
- const from=args.includes('--from')?option('--from'):start,until=args.includes('--until')?option('--until'):end;
+ const senior=args.includes('--tg-senior'),transfer=args.includes('--tg-transfer'),former=args.includes('--tg-former'),rank=args.includes('--tg-rank');
+ const context=senior?'senior':transfer?'transfer':former?'former':rank?'rank':null;
+ const academicSeed=args.includes('--academic-seed')?Number(option('--academic-seed')):75;
+ assert.ok([senior,transfer,former,rank].filter(Boolean).length<=1);
+ const ranked=rank?rankingQualificationWorld(tgFork(start,0,75,academicSeed)):null;
+ const from=args.includes('--from')?option('--from'):senior?'2028-07-24':transfer?TRANSFER_FROM:former?FORMER_FROM:rank?ranked.date:start;
+ const until=args.includes('--until')?option('--until'):senior?'2029-05-29':transfer?addDays(TRANSFER_FROM,35):former?addDays(FORMER_FROM,35):rank?addDays(ranked.date,35):end;
  const found=new Set(),legal=new Set();
  const save=args.includes('--out')?option('--out'):null;
  if(save){try{for(const line of (await readFile(save,'utf8')).split('\n').filter(Boolean)){
   const row=JSON.parse(line);if(row.fingerprint===fingerprint&&row.id)found.add(row.id);
  }}catch(error){if(error.code!=='ENOENT')throw error;}}
- const baseline=root();let days=0;
- for(let date=from;date<=until;date=addDays(date,1)){
-  if(pDay(date).category!=='TG')continue;
-  const world=academicAt(baseline,date,pDay(date).firstSlot);
+ const initial=context?tgFork(from,0,75):root(),baseline=transfer||former?transferQualificationWorld(initial,context):rank?ranked.w:initial;
+ let days=0;
+ function scan(date,anchor){
+  if(pDay(date).category!=='TG')return;
+  const world=academicAt(anchor,date,pDay(date).firstSlot);
   const {day,hasTWindow,candidates}=buildTgCareerEligibility(world,TG_CAREER_CATALOG);
   for(const row of candidates)legal.add(row.storyId);
-  if(!candidates.some(x=>!found.has(x.storyId)))continue;
+  if(!candidates.some(x=>!found.has(x.storyId)))return;
   const casting=tgCastingContext(world);
   for(let k=0;k<limit;k++){
    const rng=tgForecastRandom(tgAttempt(date,k)),randomBefore=rng.snapshot();
@@ -314,20 +329,29 @@ if(args.includes('--tg-discover')){
    for(const picked of draw.selected){
     if(found.has(picked.storyId))continue;
     found.add(picked.storyId);
-    const record=JSON.stringify({fingerprint,id:picked.storyId,date,slot:picked.slotId,k,randomBefore});
-    if(save)await appendFile(save,record+'\n');
+    const record=JSON.stringify({fingerprint,id:picked.storyId,date,slot:picked.slotId,k,randomBefore,...(context?{context}:{}),...(rank?{academicSeed}:{})});
+    if(save)appendFileSync(save,record+'\n');
     console.log(record);
    }
   }
   if(++days%10===0)console.log(JSON.stringify({processed:days,date,legalCandidates:legal.size,witnesses:found.size,meaning:'Forecast only; formal re-execution still required.'}));
  }
+ let date=from,anchor=baseline;
+ if(senior)seniorQualificationWorld(baseline,until,{onDay:(w,completed)=>{
+  // Scan before the day's closing transaction, not with tomorrow's records.
+  for(;date<=completed&&date<=until;date=addDays(date,1))scan(date,anchor);
+  anchor=w;
+ }});
+ for(;date<=until;date=addDays(date,1))scan(date,anchor);
  console.log(JSON.stringify({dateScope:[from,until],processed:days,legalCandidates:legal.size,witnesses:found.size,meaning:'Forecast only; formal re-execution still required.'}));
 }
 
 function tgFixtureFromWitness(witness,eventSeed){
- const o=root(),attemptId=tgAttempt(witness.date,witness.k);
- const fork=forkWorldAttempt(o,{attemptId,seeds:{settlement:75,streams:Object.fromEntries(Object.keys(o.random).map(k=>[k,k==='events'?eventSeed:75]))}});
- const at=academicAt(fork,witness.date,pDay(witness.date).firstSlot);
+ const fork=tgFork(witness.date,witness.k,eventSeed,witness.academicSeed);
+ const prepared=witness.context==='senior'?seniorQualificationWorld(fork,witness.date):
+  ['transfer','former'].includes(witness.context)?transferQualificationWorld(fork,witness.context):
+  witness.context==='rank'?rankingQualificationWorld(fork).w:fork;
+ const at=academicAt(prepared,witness.date,pDay(witness.date).firstSlot);
  const drawn=apply(at,{type:'tg-career-draw'});
  const lock=runtimeOf(drawn).history.findLast(h=>h.type==='tg-career-draw').data;
  assert.deepEqual(lock.randomBefore,witness.randomBefore,'authoritative seed differs from read-only forecast');

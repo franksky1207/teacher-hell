@@ -379,3 +379,44 @@ test('G1372 and G1376 use distinct approved school visit slots without assuming 
  day.position.slotId='p1';
  assert.equal(eligible('G1372',day).length,0);
 });
+
+test('independent approved caregiver meetings require the caregiver’s own current, present pupil',()=>{
+ for(const id of ['G0037','G0060','G0089','G0651']){
+  const w=world('2026-09-01','noon'),n=w.numeric.evolution.world,r=n.registry;
+  const run=()=>buildTgCareerEligibility(w,[tgCareerStory(id)]).candidates;
+  assert.equal(run().length,0,id);
+  r.profiles={care:{primaryContact:true}};
+  assert.deepEqual(run()[0].bindingsBySlot.noon,[{guardian_a:'care'}],id);
+  assert.equal(buildTgCareerEligibility(w,[tgCareerStory(id)],{reservations:[{date:w.position.date,slotId:'noon',storyId:'G0999'}]}).candidates.length,0,id);
+  r.enrollments[0].classId='other';
+  assert.equal(run().length,0,id);
+ }
+});
+
+test('G1404 permits an active non-homeroom teaching colleague, not a player or other office staff',()=>{
+ const w=world('2026-09-01','noon'),n=w.numeric.evolution.world;
+ n.registry.assignments=[
+  {personId:'player',roleId:8,classId:'home',from:'2026-07-20',until:null},
+  {personId:'teacher',roleId:8,classId:null,from:'2026-07-20',until:null},
+  {personId:'office',roleId:2,classId:null,from:'2026-07-20',until:null},
+  {personId:'retired',roleId:8,classId:'home',from:'2026-07-20',until:'2026-08-31'},
+ ];
+ const run=()=>buildTgCareerEligibility(w,[tgCareerStory('G1404')]).candidates;
+ assert.deepEqual(run()[0].bindingsBySlot.noon,[{staff_a:'teacher'}]);
+ n.registry.assignments[1].until='2026-09-01';
+ assert.equal(run().length,0);
+});
+
+test('G0811 uses a real school Monday early slot with a remote caregiver and their present homeroom pupil',()=>{
+ const run=(date,slot='early',home=true)=>{
+  const w=world(date,slot),n=w.numeric.evolution.world;
+  n.registry.profiles={care:{primaryContact:true}};
+  if(!home)n.registry.enrollments[0].classId='other';
+  return buildTgCareerEligibility(w,[tgCareerStory('G0811')]).candidates;
+ };
+ assert.deepEqual(run('2026-09-07')[0].bindingsBySlot.early,[{guardian_a:'care'}]);
+ assert.equal(run('2026-09-08').length,0);
+ assert.equal(run('2026-09-07','p1').length,0);
+ assert.equal(run('2026-09-07','early',false).length,0);
+ assert.equal(run('2026-07-20').length,0); // Monday, but summer camp.
+});

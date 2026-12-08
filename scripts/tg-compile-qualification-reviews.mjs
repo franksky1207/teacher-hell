@@ -82,7 +82,7 @@ function reviewChecks(checks,cast,id){
    need(c.relation==='careLink'&&cast.some(r=>r.key===c.role&&r.kind==='caregiver')&&cast.some(r=>r.key===c.other&&r.kind==='student'),id,'unsupported relationship');
   }else if(c.kind==='linked-present-child'){
    keys(c,['kind','role'],id);
-   need(cast.some(r=>r.key===c.role&&r.kind==='caregiver'&&r.mode==='opening-onsite'),id,'on-site child requires an on-site caregiver role');
+   need(cast.some(r=>r.key===c.role&&r.kind==='caregiver'&&['opening-onsite','opening-contact'].includes(r.mode)),id,'on-site child requires a reviewed caregiver opening');
   }else if(c.kind==='other-present-transfer'){
    keys(c,['kind','role','maxEntryGrade'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='student')&&[1,2,3].includes(c.maxEntryGrade),id,'transfer peer requires an actual student role and bounded entry grade');

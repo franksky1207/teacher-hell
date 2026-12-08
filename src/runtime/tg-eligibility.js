@@ -1,8 +1,9 @@
 /** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
 import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt,calendarDay,CALENDAR,teachingTerm,yearData} from '../calendar/calendar.js';
 import {freezeData,dayNumber} from '../calendar/civil.js';
-import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,isTgPeerMinimum} from './tg-qualification-context.js';
+import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,allowsTgStoryPeriod,isTgPeerMinimum} from './tg-qualification-context.js';
 import {pDay} from './p-career.js';
+import {TG_BROAD_PILOT} from './tg-broad-pilot.js';
 import {TG_REVIEWED_T} from './tg-reviewed-t.js';
 import {TG_REVIEW_PACKETS} from './tg-qualification-reviews.generated.js';
 import {TG_COMPILED_G} from './tg-compiled-g.generated.js';
@@ -77,6 +78,9 @@ export const TG_BASE_QUALIFICATIONS=freezeData({
 });
 
 export const TG_REVIEWED_QUALIFICATIONS=freezeData({...TG_BASE_QUALIFICATIONS,...TG_REVIEW_PACKETS});
+// The historical review remains evidence. Corrected rows take priority as
+// each batch passes; this temporary migration overlay is not the final corpus.
+export const TG_ACTIVE_QUALIFICATIONS=freezeData({...TG_REVIEWED_QUALIFICATIONS,...TG_BROAD_PILOT});
 
 // One shared lookup of formal semester boundaries; camp dates are not semesters.
 const chronologicalTerms=CALENDAR.years.flatMap(y=>y.terms).sort((a,b)=>a.start.localeCompare(b.start));
@@ -381,7 +385,7 @@ function compileBindings(story,qualification,ctx){
  return result;
 }
 
-export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservations=[],qualifications=TG_REVIEWED_QUALIFICATIONS,omitReservation=null}={}){
+export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservations=[],qualifications=TG_ACTIVE_QUALIFICATIONS,omitReservation=null}={}){
  const day=tgCareerDay(world),rejected=[],candidates=[];
  const hasTWindow=day.eligible&&catalog.some(s=>{
    if(!inTWindow(s,day))return false;
@@ -397,7 +401,8 @@ export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservat
    const qualification=Object.hasOwn(qualifications,story.id)?qualifications[story.id]:null;
    let reason=used.has(story.id)?'already-used':temporalRule(story,day,qualification);
    const slotIds=reason||current<0?[]:day.slots.filter(s=>
-     !tgSlotReservedForSchool(s)&&qualification.slotIds.includes(s.id)&&allowsTgReviewSlot(day,s,qualification.slotRequirements)&&activeSlot(day,current,s.id)&&
+     (qualification.periods?allowsTgStoryPeriod(s,qualification.periods):
+       !tgSlotReservedForSchool(s)&&qualification.slotIds.includes(s.id)&&allowsTgReviewSlot(day,s,qualification.slotRequirements))&&activeSlot(day,current,s.id)&&
      !ctx.occupied.has(s.id)&&(!night(s.id)||![...ctx.occupied].some(night))).map(s=>s.id);
    if(!reason&&!slotIds.length)reason='no-legal-slot';
    const bindings=reason?[]:compileBindings(story,qualification,ctx);
@@ -408,7 +413,7 @@ export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservat
  return {day,hasTWindow,candidates,rejected};
 }
 
-export function validateTgCareerReservation(world,catalog,reservation,{reservations=[],qualifications=TG_REVIEWED_QUALIFICATIONS}={}){
+export function validateTgCareerReservation(world,catalog,reservation,{reservations=[],qualifications=TG_ACTIVE_QUALIFICATIONS}={}){
  if(world.position.date!==reservation.date||world.position.slotId!==reservation.slotId)return false;
  const story=catalog.find(x=>x.id===reservation.storyId);
  if(!story)return false;

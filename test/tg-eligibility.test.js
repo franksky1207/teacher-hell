@@ -488,13 +488,24 @@ test('T3-056 requires a real former pupil who was in this homeroom at the prior 
  assert.equal(go().length,0);
 });
 
-test('T3-065 remains out of the draw: the story needs an in-session homeroom meeting absent from every T20 date',()=>{
- const story=tgCareerStory('T3-065');
- assert.equal(story.window.dates.length,4);
- for(const date of story.window.dates){
-  const day=world(date);
-  assert.equal(tgCareerDay(day).slots.some(s=>s.kind==='class-meeting'),false,date);
-  assert.equal(buildTgCareerEligibility(day,[story]).candidates.length,0,date);
+test('T3-065 and T3-087 use their T20 school days without requiring a scheduled class meeting',()=>{
+ for(const id of ['T3-065','T3-087']){
+  const story=tgCareerStory(id);
+  assert.equal(story.window.dates.length,4);
+  for(const date of story.window.dates){
+   const w=world(date,'noon');
+   const d=tgCareerDay(w);
+   assert.equal(d.slots.some(s=>s.kind==='class-meeting'),false,date);
+   const c=buildTgCareerEligibility(w,[story]).candidates[0];
+   assert.deepEqual(c.bindingsBySlot.noon,[{student_a:'a'}]);
+   assert.ok(c.slotIds.every(id=>!['private','study1','study2','study3','dinner'].includes(id)));
+   const entry={storyId:id,date,slotId:'noon',bindings:{student_a:'a'}};
+   assert.equal(validateTgCareerReservation(w,[story],entry),true);
+   assert.equal(validateTgCareerReservation(w,[story],{...entry,bindings:{student_a:'old'}}),false);
+   assert.equal(buildTgCareerEligibility(w,[story],{usedStoryIds:[id]}).candidates.length,0);
+  }
+  for(const date of ['2027-12-11','2027-12-22','2026-12-08'])
+   assert.equal(buildTgCareerEligibility(world(date,'noon'),[story]).candidates.length,0,date);
  }
 });
 
@@ -541,16 +552,6 @@ test('G1481 requires a second present homeroom student without adding a role bin
  assert.equal(go('2026-09-01','other').length,0);
  assert.deepEqual(go('2026-09-01','home')[0].bindingsBySlot.noon,[{student_a:'a'},{student_a:'b'}]);
  assert.equal(go('2026-09-03','home').length,0);
-});
-
-test('T3-087 remains out of the draw even on the odd-cycle Friday in its after-event window',()=>{
- const story=tgCareerStory('T3-087');
- assert.ok(story.window.dates.includes('2027-12-17'));
- for(const date of story.window.dates){
-  const w=world(date);
-  assert.equal(tgCareerDay(w).slots.some(s=>s.kind==='class-meeting'),false,date);
-  assert.equal(buildTgCareerEligibility(w,[story]).candidates.length,0,date);
- }
 });
 
 test('public off-campus caregiver meetings are private-slot only and retain the enrolled child link',()=>{

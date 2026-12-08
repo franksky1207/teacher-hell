@@ -19,6 +19,26 @@ for(const story of TG_CAREER_CATALOG){
 }
 // calendar.js can emit assembly/class-meeting without its activity flag.
 export const tgSlotReservedForSchool=slot=>slot.protected||['assembly','class-meeting','exam','activity'].includes(slot.kind);
+
+// A period is a story eligibility category, not a new calendar slot. Preserve the
+// authoritative cursor, reservation identity, occupied slots and quotas; projection
+// never asks which class, subject, break or meeting is being held right now.
+export const TG_STORY_PERIODS=Object.freeze(['morning','afternoon','evening']);
+const storyPeriodByCarrier=Object.freeze({
+ morning:'morning',early:'morning',p1:'morning',p2:'morning',p3:'morning',p4:'morning',
+ afternoon:'afternoon',lunch:'afternoon',noon:'afternoon',p5:'afternoon',p6:'afternoon',p7:'afternoon',p8:'afternoon',
+ evening:'evening',dinner:'evening',study1:'evening',study2:'evening',study3:'evening',private:'evening',
+});
+export function tgStoryPeriodForSlot(slotOrId){
+ const id=typeof slotOrId==='string'?slotOrId:slotOrId?.id;
+ return Object.hasOwn(storyPeriodByCarrier,id)?storyPeriodByCarrier[id]:null;
+}
+export function allowsTgStoryPeriod(slot,periods){
+ if(!slot||typeof slot!=='object'||!Array.isArray(periods)||tgSlotReservedForSchool(slot))return false;
+ const period=tgStoryPeriodForSlot(slot);
+ return period!==null&&periods.includes(period);
+}
+
 export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','two-days-ago-instruction-day','tomorrow-instruction-day','school-without-night-study','school-grade-2','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term','after-regular-exam-publication-in-term','before-field-trip-in-term','before-friday-field-trip-in-term','tomorrow-class-meeting','school-friday','school-month-end','tomorrow-first-summer-instruction','portfolio-early-secondary-term']);
 // Keep the same cardinality contract at compile time and at run time (42 roster slots, one bound).
 export const isTgPeerMinimum=n=>Number.isInteger(n)&&n>=1&&n<=41;

@@ -805,7 +805,7 @@ if(args.includes('--rebuild-evidence')){
    if(preparedKey!==rank){const world=tgWorldForWitness(witness,v.seed);prepared={world,proposal:tgDrawRecord(world)};preparedKey=rank;}
    const proposed=prepared.proposal;
    const picked=proposed.selected.find(p=>p.storyId===v.id&&p.sourceSha256===v.sha);
-   if(!picked)continue;
+   if(!picked&&!args.includes('--alternate-address'))continue;
    let source=sources.get(v.id);
    if(!source){source=await loadTgCareerResultSource({storyId:v.id,type:catalog.get(v.id).type,sourceSha256:v.sha},path=>readFile(new URL(path,base)));sources.set(v.id,source);if(sources.size>18)sources.delete(sources.keys().next().value);}
    const f=tgFixtureFromWitness(witness,v.seed,prepared);

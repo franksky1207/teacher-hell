@@ -6,6 +6,7 @@ parser.add_argument('--evidence',type=pathlib.Path,required=True)
 parser.add_argument('--queue',type=pathlib.Path,required=True)
 parser.add_argument('--fingerprint')
 parser.add_argument('--plan-only',action='store_true')
+parser.add_argument('--phase',choices=['all','p','tg'],default='all')
 options=parser.parse_args()
 project=pathlib.Path(__file__).resolve().parents[1]
 root=options.evidence.resolve()
@@ -56,7 +57,8 @@ for kind,size in [('T',16),('G',32)]:
   (qualified if w.get('context') else ordinary).append(id)
  groups.append([(kind,g) for g in chunks(ordinary,size)])
  groups.append([(kind+'資格',g) for g in chunks(qualified,3 if kind=='T' else 12)])
-plan=[b for row in itertools.zip_longest(*groups) for b in row if b]
+plan=[b for row in itertools.zip_longest(*groups) for b in row if b and
+ (options.phase=='all' or b[0].startswith('P')==(options.phase=='p'))]
 iteration=str(int(time.time()))
 j=(queue/f'plan-{iteration}.json')
 j.write_text(json.dumps([dict(name=f'{iteration}-{i+1:03d}',kind=k,ids=g) for i,(k,g) in enumerate(plan)],ensure_ascii=False,indent=2))

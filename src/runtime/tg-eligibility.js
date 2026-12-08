@@ -8,7 +8,7 @@ import {TG_REVIEW_PACKETS} from './tg-qualification-reviews.generated.js';
 import {TG_COMPILED_G} from './tg-compiled-g.generated.js';
 import {TG_COMPILED_T} from './tg-compiled-t.generated.js';
 import {TG_REVIEWED_T63,interviewContextCompatible} from './tg-reviewed-t63.js';
-import {qualificationStudent} from './record-qualifications.js';
+import {qualificationStudent,GSAT_REGISTRATION_QUERIES} from './record-qualifications.js';
 import {runtimeCalendarDay,retiredAftercareReservation} from './aftercare-calendar.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
 import {academicState,academicEligible} from './academics.js';
@@ -177,9 +177,10 @@ function rolesFor(ctx,role){
       new Set(links.filter(l=>l.caregiverId===id).map(l=>l.studentId)).size===1);
  }
  if(role.kind==='staff'){
-   if(!['onsite','contact','opening-contact'].includes(role.mode)||role.roleId===undefined&&!role.teachesHome&&!role.teachesSameGrade)return [];
+   if(!['onsite','contact','opening-contact'].includes(role.mode)||role.roleId===undefined&&!role.administrativeOffice&&!role.teachesHome&&!role.teachesSameGrade)return [];
    const term=role.teachesSameGrade?teachingTerm(day.date,ctx.rt.plan.calendarVersion):null;
    const idSet=new Set(staff.filter(a=>(role.roleId===undefined||a.roleId===role.roleId)&&
+     (!role.administrativeOffice||a.classId===null&&[2,3,4,5,6,7].includes(a.roleId))&&
      (!role.teachesHome||a.classId===registry.homeClassId&&a.roleId===8)&&
      (!role.teachesSameGrade||term&&a.roleId===8&&
        registry.classes?.[a.classId]?.cohortStart===term.academicYear-day.grade+1)&&
@@ -224,7 +225,9 @@ function hasProof(check,ctx,bindings){
    if(ctx.n.people[person]?.kind==='caregiver')
      for(const link of ctx.n.careLinks)if(link.caregiverId===person)used.add(link.studentId);
    const minimum=check.minimum??1;
-   return isTgPeerMinimum(minimum)&&ctx.home.filter(id=>!used.has(id)&&ctx.presentStudent.get(id)===true).length>=minimum;
+   if(check.entranceQuery!==undefined&&!GSAT_REGISTRATION_QUERIES.includes(check.entranceQuery))return false;
+   return isTgPeerMinimum(minimum)&&ctx.home.filter(id=>!used.has(id)&&ctx.presentStudent.get(id)===true&&
+     (check.entranceQuery===undefined||entranceCondition(academic(),id,{kind:'record-v1',query:check.entranceQuery,subject:'participant'},world))).length>=minimum;
  }
  if(check.kind==='other-present-transfer'){
    if(!person||![1,2,3].includes(check.maxEntryGrade))return false;

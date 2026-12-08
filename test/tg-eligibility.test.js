@@ -773,3 +773,81 @@ test('T5-064 checks the bound student’s latest consecutive official GSAT mocks
  w.position.date=n4.dates.at(-1);
  assert.equal(go(),true); // latest ended rounds are now n2 and n3 only
 });
+
+test('G1525 uses an actual administrative office appointment, not a casual teacher or expired assignment',()=>{
+ const s=tgCareerStory('G1525'),w=world('2026-09-01','p2'),n=w.numeric.evolution.world;
+ const a={from:'2026-07-20',until:null,classId:null};
+ n.registry.assignments=[
+  {...a,roleId:2,personId:'officeA'},
+  {...a,roleId:5,personId:'officeB'},
+  {...a,roleId:6,personId:'expired',until:'2026-08-25'},
+  {...a,roleId:2,personId:'not-office',classId:'home'},
+  {...a,roleId:8,personId:'teacher'},
+  {...a,roleId:10,personId:'helper'}
+ ];
+ assert.deepEqual(buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot.p2,[{staff_a:'officeA'},{staff_a:'officeB'}]);
+ w.position.slotId='lunch';
+ assert.equal(buildTgCareerEligibility(w,[s]).candidates.length,0);
+});
+
+test('G1004 is restricted to a grade-two upcoming ordinary Friday field trip and registered parent',()=>{
+ const s=tgCareerStory('G1004');
+ const go=date=>{
+  const w=world(date,'noon');w.numeric.evolution.world.registry.profiles={care:{primaryContact:true}};
+  return buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot;
+ };
+ assert.deepEqual(go('2027-11-24'),{noon:[{parent_a:'care'}]});
+ assert.equal(go('2027-12-03'),undefined);
+ assert.equal(go('2027-12-06'),undefined);
+ assert.equal(go('2026-12-01'),undefined);
+ assert.equal(go('2028-05-04'),undefined);
+});
+
+test('GSAT registration requires the canonical completed node; missing or recently joined profiles prove neither status',async()=>{
+ const {entranceRecordEligible}=await import('../src/runtime/record-qualifications.js');
+ const {admissionCalendar}=await import('../src/calendar/admissions.js');
+ const node=admissionCalendar(2026,SENIOR_CALENDAR_VERSION).find(n=>n.kind==='gsat-register');
+ const w=world('2028-12-28','noon'),student={joinedAt:'2028-07-24'};
+ const entrance={cohort:2026,completed:[{id:node.id,kind:node.kind,date:node.date}],students:{a:student}};
+ const go=(query,id='a')=>entranceRecordEligible({entrance},id,{kind:'record-v1',subject:'participant',query},w);
+ assert.equal(go('gsat-not-registered'),true);assert.equal(go('gsat-registered'),false);
+ student.gsat={registered:true};
+ assert.equal(go('gsat-not-registered'),false);assert.equal(go('gsat-registered'),true);
+ assert.equal(go('gsat-not-registered','b'),false);
+ student.joinedAt=addDays(node.date,1);
+ assert.equal(go('gsat-registered'),false);
+ student.joinedAt='2028-07-24';
+ delete student.gsat;
+ entrance.completed[0].date=addDays(node.date,-1);
+ assert.equal(go('gsat-not-registered'),false);
+ entrance.completed[0].date=node.date;
+ w.position.date=node.date;
+ assert.equal(go('gsat-not-registered'),false);
+});
+
+test('two days ago is a real instruction day and private remote windows exclude actual late study',async()=>{
+ const {allowsTgReviewDay}=await import('../src/runtime/tg-qualification-context.js');
+ const go=(date,key)=>allowsTgReviewDay({...calendarDay(date,1),grade:1},[key]);
+ assert.equal(go('2026-09-02','two-days-ago-instruction-day'),true);
+ assert.equal(go('2026-09-01','two-days-ago-instruction-day'),false);
+ assert.equal(go('2026-09-02','school-without-night-study'),true);
+ assert.equal(go('2026-09-03','school-without-night-study'),false);
+});
+
+test('G0539 checks the exact next school day and a distinct present student, never the next available day',()=>{
+ const s=tgCareerStory('G0539'),w=world('2026-09-03','p2'),n=w.numeric.evolution.world;
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot;
+ assert.equal(go(),undefined);
+ n.registry.enrollments[1].classId='home';
+ assert.ok(go()?.p2);
+ w.position.date='2026-09-04';
+ assert.equal(go(),undefined);
+});
+
+test('G1066 is available only through the ordinary private slot without scheduled night study',()=>{
+ const s=tgCareerStory('G1066');
+ const go=(date,slot)=>buildTgCareerEligibility(world(date,slot),[s]).candidates[0]?.bindingsBySlot;
+ assert.deepEqual(go('2026-09-02','private'),{private:[{student_a:'a'}]});
+ assert.equal(go('2026-09-03','private'),undefined);
+ assert.equal(go('2026-09-05','private'),undefined);
+});

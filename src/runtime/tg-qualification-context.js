@@ -17,7 +17,7 @@ for(const story of TG_CAREER_CATALOG){
 }
 // calendar.js can emit assembly/class-meeting without its activity flag.
 export const tgSlotReservedForSchool=slot=>slot.protected||['assembly','class-meeting','exam','activity'].includes(slot.kind);
-export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term','after-regular-exam-publication-in-term','before-field-trip-in-term','tomorrow-class-meeting','school-friday']);
+export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','two-days-ago-instruction-day','tomorrow-instruction-day','school-without-night-study','school-grade-2','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term','after-regular-exam-publication-in-term','before-field-trip-in-term','before-friday-field-trip-in-term','tomorrow-class-meeting','school-friday']);
 // Keep the same cardinality contract at compile time and at run time (42 roster slots, one bound).
 export const isTgPeerMinimum=n=>Number.isInteger(n)&&n>=1&&n<=41;
 export const TG_SLOT_CONDITIONS=Object.freeze(['end-of-night-study','before-class-meeting','immediately-after-class-meeting','immediately-after-ordinary-period','before-this-weeks-class-meeting','immediately-after-morning-study']);
@@ -28,6 +28,8 @@ export function allowsTgReviewDay(day,requirements=[]){
  return requirements.every(r=>{
   if(r==='outside-admissions-exam-prep')return admissionPrep.get(day.date)!==day.grade;
   if(r==='school-night-study')return regularNightStudy(day);
+  if(r==='school-without-night-study')return day.kind==='school'&&!day.slots.some(s=>/^study[123]$/.test(s.id));
+  if(r==='school-grade-2')return day.kind==='school'&&day.grade===2;
   if(r==='school-monday')return day.kind==='school'&&weekday(day.date)===1;
   if(r==='school-wednesday')return day.kind==='school'&&weekday(day.date)===3;
   if(r==='school-friday')return day.kind==='school'&&weekday(day.date)===5;
@@ -53,11 +55,11 @@ export function allowsTgReviewDay(day,requirements=[]){
    return next.kind==='school'&&!next.exam&&!next.holiday.length&&
      next.slots.some(s=>s.kind==='class-meeting');
   }
-  if(r==='before-field-trip-in-term'){
+  if(['before-field-trip-in-term','before-friday-field-trip-in-term'].includes(r)){
    if(day.kind!=='school')return false;
    const term=teachingTerm(day.date,SENIOR_CALENDAR_VERSION);
    if(!term||term.camp)return false;
-   return fieldTripDates.some(date=>date>day.date&&teachingTerm(date,SENIOR_CALENDAR_VERSION)?.id===term.id&&
+   return fieldTripDates.some(date=>date>day.date&&(r!=='before-friday-field-trip-in-term'||weekday(date)===5)&&teachingTerm(date,SENIOR_CALENDAR_VERSION)?.id===term.id&&
       calendarDay(date,day.grade,SENIOR_CALENDAR_VERSION).activities.some(a=>a.kind==='field-trip'));
   }
   if(r==='after-regular-exam-publication-in-term'){
@@ -70,9 +72,9 @@ export function allowsTgReviewDay(day,requirements=[]){
    return policy.exams.some(round=>round.kind==='term-exam'&&
       policy.examPublications.some(p=>p.round===round.round&&p.date<day.date));
   }
-  if(r==='yesterday-instruction-day'){
-   const date=addDays(day.date,-1);
-   if(day.kind!=='school'||date<CALENDAR.range[0])return false;
+  if(['yesterday-instruction-day','two-days-ago-instruction-day','tomorrow-instruction-day'].includes(r)){
+   const date=addDays(day.date,r==='tomorrow-instruction-day'?1:r==='yesterday-instruction-day'?-1:-2);
+   if(day.kind!=='school'||date<CALENDAR.range[0]||date>CALENDAR.range[1])return false;
    const prior=calendarDay(date,day.grade,SENIOR_CALENDAR_VERSION);
    return prior.kind==='school'&&!prior.exam&&!prior.holiday.length&&
       prior.slots.some(s=>s.kind==='period'&&!tgSlotReservedForSchool(s));

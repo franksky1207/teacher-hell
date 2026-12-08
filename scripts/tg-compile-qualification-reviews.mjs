@@ -8,7 +8,7 @@ import {inventoryRows} from './tg-qualification-inventory.mjs';
 import {CALENDAR,calendarDay,gradeAt,SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
 import {TG_BASE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {TG_DAY_CONDITIONS,TG_SLOT_CONDITIONS,isTgPeerMinimum} from '../src/runtime/tg-qualification-context.js';
-import {ACADEMIC_RECORD_QUERIES,ENTRANCE_RECORD_QUERIES} from '../src/runtime/record-qualifications.js';
+import {ACADEMIC_RECORD_QUERIES,ENTRANCE_RECORD_QUERIES,GSAT_REGISTRATION_QUERIES} from '../src/runtime/record-qualifications.js';
 
 const repo=fileURLToPath(new URL('../',import.meta.url));
 const input='scripts/tg-qualification-reviews';
@@ -143,9 +143,11 @@ function reviewChecks(checks,cast,id){
    keys(c,['kind','role'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='staff'&&r.mode==='onsite'&&r.teachesHome===true),id,'new homeroom teacher requires an on-site appointment');
   }else if(c.kind==='other-present-home-student'){
-   keys(c,['kind','role','minimum'],id);
+   keys(c,['kind','role','minimum','entranceQuery'],id);
    need(c.minimum===undefined||isTgPeerMinimum(c.minimum),id,'peer minimum must be an integer between one and 41');
    const reporting=cast.find(r=>r.key===c.role);
+   need(c.entranceQuery===undefined||reporting?.kind==='student'&&GSAT_REGISTRATION_QUERIES.includes(c.entranceQuery),
+     id,'unbound registration check needs a reviewed on-site student and approved query');
    need(reporting?.kind==='student'&&reporting.mode==='onsite'||
      reporting?.kind==='caregiver'&&reporting.mode==='opening-onsite'&&checks.some(x=>x.kind==='linked-present-child'&&x.role===c.role),
      id,'an unbound peer requires an on-site student or the present child of an on-site caregiver');
@@ -192,15 +194,17 @@ export async function compileReviewRecord(root,story,entry){
  if(entry.profile==='off-campus')need(time.dayKinds.length===1&&time.dayKinds[0]==='school'&&time.slotIds.length===1&&time.slotIds[0]==='private',id,'off-campus profile requires a legal private slot');
  need(Array.isArray(entry.cast)&&entry.cast.map(r=>r.key).sort().join('|')===story.roleSlots.map(r=>r.key).sort().join('|'),id,'cast keys differ from the original');
  for(const r of entry.cast){
-  keys(r,['key','kind','mode','roleId','teachesHome','teachesSameGrade','completedTransfer','familyRole'],id);
+  keys(r,['key','kind','mode','roleId','teachesHome','teachesSameGrade','administrativeOffice','completedTransfer','familyRole'],id);
   need(roles[r.kind]?.includes(r.mode),id,'unknown cast kind or interaction mode');
   if(r.kind==='player')need(/^teacher_/.test(r.key)||r.key==='player'&&story.roleSlots.some(s=>s.key==='player'&&s.qualification.includes('玩家導師本人')),id,'only the original player role can represent the player');
   if(r.completedTransfer!==undefined)need(r.kind==='student'&&r.completedTransfer===true,id,'invalid transfer guard');
   if(r.familyRole!==undefined)need(r.kind==='caregiver'&&['father','mother','guardian'].includes(r.familyRole),id,'invalid caregiver family role');
   if(r.kind==='staff'){
+   if(r.administrativeOffice!==undefined)need(r.administrativeOffice===true&&r.mode==='onsite'&&
+     r.roleId===undefined&&r.teachesHome===undefined&&r.teachesSameGrade===undefined,id,'administrative office needs an explicit on-site office appointment');
    if(r.teachesSameGrade!==undefined)need(r.teachesSameGrade===true&&r.teachesHome===undefined&&(r.roleId===undefined||r.roleId===8),id,'same-grade instructor needs a subject-teacher appointment');
-   need((Number.isInteger(r.roleId)&&r.roleId>=1&&r.roleId<=10)||r.teachesHome===true||r.teachesSameGrade===true,id,'staff position must be assigned');
-  }else need(r.roleId===undefined&&r.teachesHome===undefined&&r.teachesSameGrade===undefined,id,'staff fields on a non-staff role');
+   need((Number.isInteger(r.roleId)&&r.roleId>=1&&r.roleId<=10)||r.teachesHome===true||r.teachesSameGrade===true||r.administrativeOffice===true,id,'staff position must be assigned');
+  }else need(r.roleId===undefined&&r.teachesHome===undefined&&r.teachesSameGrade===undefined&&r.administrativeOffice===undefined,id,'staff fields on a non-staff role');
  }
  need(spec[entry.profile](entry.cast),id,'cast does not support profile');
  if(entry.participantInformedByOpening!==undefined)need(entry.participantInformedByOpening===true&&story.window?.prerequisites.includes('participant-informed'),id,'incorrect opening-knowledge override');

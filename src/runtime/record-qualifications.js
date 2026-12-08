@@ -4,10 +4,12 @@
 import {assertShape} from '../player/panel.js';
 import {creditIdentity} from '../academics/rules.js';
 import {isSeniorTerm} from '../academics/policy.js';
-import {calendarDay,seniorCalendar} from '../calendar/calendar.js';
+import {calendarDay,seniorCalendar,SENIOR_CALENDAR_VERSION} from '../calendar/calendar.js';
+import {admissionCalendar} from '../calendar/admissions.js';
 import {addDays} from '../calendar/civil.js';
 export const ACADEMIC_RECORD_QUERIES=Object.freeze(['required-credit-deficit','credit-deficit','makeup-failed','makeup-one-point-short','makeup-due-today','makeup-due-tomorrow','remedial-credit-yesterday']);
-export const ENTRANCE_RECORD_QUERIES=Object.freeze(['stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected','latest-gsat-mock-improved']);
+export const GSAT_REGISTRATION_QUERIES=Object.freeze(['gsat-registered','gsat-not-registered']);
+export const ENTRANCE_RECORD_QUERIES=Object.freeze(['stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected','latest-gsat-mock-improved',...GSAT_REGISTRATION_QUERIES]);
 export function validateRecordCondition(c,queries){
  assertShape(c,['kind','query','subject']);
  if(c.kind!=='record-v1'||!queries.includes(c.query)||!['participant','caregiver-student'].includes(c.subject))throw new RangeError('RECORD_QUALIFICATION: unknown version/query/subject');
@@ -52,6 +54,13 @@ export function entranceRecordEligible(s,personId,condition,w){
  validateRecordCondition(condition,ENTRANCE_RECORD_QUERIES);
  const id=qualificationStudent(w,personId,condition.subject),p=s.entrance?.students[id],date=w?.position.date;
  if(!id||!p)return false;
+ if(GSAT_REGISTRATION_QUERIES.includes(condition.query)){
+  const node=admissionCalendar(s.entrance.cohort,SENIOR_CALENDAR_VERSION).find(n=>n.kind==='gsat-register');
+  if(!node||node.date>=date||!s.entrance.completed.some(c=>c.id===node.id&&c.kind===node.kind&&c.date===node.date))return false;
+  if(p.joinedAt>node.date||typeof p.joinedAt!=='string')return false;
+  if(condition.query==='gsat-registered')return p.gsat?.registered===true;
+  return p.gsat===null||p.gsat===undefined||p.gsat.registered===false;
+ }
  const completed=node=>s.entrance.completed.some(n=>n.id===node&&occurred(n.date,date));
  if(condition.query==='latest-gsat-mock-improved'){
   const completion=s.entrance.completed;

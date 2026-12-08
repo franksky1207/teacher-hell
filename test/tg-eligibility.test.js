@@ -6,6 +6,7 @@ import {planTgDraw} from '../src/runtime/tg-draw.js';
 import {createRandom} from '../src/numeric/random.js';
 import {addDays} from '../src/calendar/civil.js';
 import {tgCareerStory,TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
+import {tgStoryPeriodForSlot} from '../src/runtime/tg-qualification-context.js';
 import {buildTgCareerEligibility as currentEligibility,tgCareerDay,validateTgCareerReservation,TG_ACTIVE_QUALIFICATIONS,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 
 function world(date,slotId='early'){
@@ -1389,7 +1390,7 @@ test('new rules preserve the official grade and the exact regular-exam eve estab
 
 test('current draws never silently fall back to retired fixed-time rules for unpromoted stories',()=>{
  assert.ok(Object.values(TG_ACTIVE_QUALIFICATIONS).every(rule=>rule.periods.length>0&&!rule.slotIds&&!rule.slotRequirements));
- const s=tgCareerStory('G1510');
+ const s=tgCareerStory('G0032');
  const actual=currentEligibility(world('2026-10-08'),[s]);
  assert.deepEqual(actual.candidates,[]);
  assert.equal(actual.rejected[0].reason,'unverified-story-conditions');
@@ -1476,4 +1477,29 @@ test('the authoritative similar-score subset never compares incomplete, sealed o
  b.published=true;b.subjects.數學B=14;assert.equal(samePublishedGsatLevels(a,b),false);
  b.subjects.數學B=15;delete b.subjects.自然;
  assert.equal(samePublishedGsatLevels(a,b),false);
+});
+
+test('the seven owner-approved situations are narration, never new global records',()=>{
+ const cases={G0842:['2026-09-01'],G1262:['2026-09-01'],G1510:['2026-09-01'],
+  G1068:['2026-09-01'],G1355:['2026-09-01'],'T2-034':['2027-04-12','2027-04-13'],'T6-109':['2029-05-17']};
+ for(const [id,dates] of Object.entries(cases)){
+  const story=tgCareerStory(id);
+  for(const date of dates){
+   const w=world(date);
+   w.numeric.evolution.world.registry.enrollments[1].classId='home';
+   const before=JSON.stringify(w);
+   const actual=currentEligibility(w,[story]).candidates[0];
+   assert.equal(actual?.storyId,id,date);
+   assert.equal(JSON.stringify(w),before);
+   assert.equal(currentEligibility(w,[story],{usedStoryIds:[id]}).candidates.length,0,id);
+   if(id==='T6-109')assert.ok(Object.values(actual.bindingsBySlot).flat().every(b=>b.student_a!==b.student_b&&b.student_a!=='old'&&b.student_b!=='old'));
+   if(['G0842','G1510','G1355'].includes(id))assert.ok(tgCareerDay(w).slots
+    .filter(s=>actual.slotIds.includes(s.id)).every(s=>tgStoryPeriodForSlot(s)===(id==='G0842'?'morning':'afternoon')));
+  }
+  assert.equal(currentEligibility(world('2026-12-24'),[story]).candidates.length,0,id);
+ }
+ for(const [id,date] of [['T2-034','2027-04-14'],['T6-109','2029-05-16']])
+  assert.equal(currentEligibility(world(date),[tgCareerStory(id)]).candidates.length,0,id);
+ const w=world('2029-05-17');
+ assert.equal(currentEligibility(w,[tgCareerStory('T6-109')]).candidates.length,0,'cannot reuse the only enrolled student for both roles');
 });

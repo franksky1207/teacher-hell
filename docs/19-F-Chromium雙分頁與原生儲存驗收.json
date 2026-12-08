@@ -1,0 +1,36 @@
+{
+  "engine": "Chromium native IndexedDB",
+  "story": "T1-023",
+  "results": [
+    {
+      "case": "two tabs competing confirmation and equivalent completion",
+      "passed": true,
+      "winner": "A",
+      "branch": "R3",
+      "staleTab": true,
+      "numeric": 2,
+      "exposure": [
+        [
+          "world:school:cohort:1:student:26",
+          1
+        ]
+      ]
+    },
+    {
+      "case": "quota",
+      "passed": true
+    },
+    {
+      "case": "denied",
+      "passed": true
+    },
+    {
+      "case": "abort",
+      "passed": true
+    },
+    {
+      "case": "lost-response",
+      "passed": true
+    }
+  ]
+}

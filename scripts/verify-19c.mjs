@@ -15,4 +15,10 @@ for(const story of TG_CAREER_CATALOG){
 }
 assert.deepEqual(counts,{T:648,G:1752});
 run('scripts/tg-cast-directions.mjs','--verify');
-run('--test','test/tg-career-catalog.test.js','test/tg-draw.test.js','test/tg-eligibility.test.js','test/tg-career-state.test.js','test/tg-exposure-selection.test.js','test/p-career.test.js','test/p4-calendar.test.js','test/semester-retry.test.js');
+// Semester-retry's full saves and gzip cases have high transient heap
+// peaks. Run non-overlapping groups in separate processes without changing
+// any test, or filtering it out of the combined milestone.
+run('--test','--test-concurrency=1','test/tg-career-catalog.test.js','test/tg-draw.test.js','test/tg-eligibility.test.js','test/tg-career-state.test.js','test/tg-exposure-selection.test.js','test/p-career.test.js','test/p4-calendar.test.js');
+for(let group=1;group<=5;group++)run('--test','--test-name-pattern=^group '+group+':','test/semester-retry.test.js');
+// Keep the two existing cross-year prerequisite skips explicit.
+run('--test','--test-name-pattern=^supplemental:','test/semester-retry.test.js');

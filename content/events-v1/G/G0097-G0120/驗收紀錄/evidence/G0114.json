@@ -224,19 +224,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:4-4": "同事選擇自行說明困難而非等待他人認可的漂亮說法，對外在肯定的依賴略降。",
-        "R4:teacher_a:8-2": "同事看見導師事前經其確認並依本人原意更正會議紀錄，對導師處理會議資訊的專業疑慮稍降。",
-        "R2:teacher_a:4-4": "同事坦承原先怕全場安靜才讓導師接話，這次指定第一段由自己說並練習完整表達，減少依賴別人代言以取得肯定。",
-        "R3:teacher_a:11-3": "同事在導師接回照看後實際結束本次額外支援、按原安排返家，本段提供的人力投入減少；不推定他從此不願合作，也不把導師想證明關係的心理套給他。",
-        "R1:teacher_a:8-2": "導師未代寫官樣文章而是協助釐清困難與需求，使同事降低對導師處事方式的疑慮並著手自寫。",
         "R1:teacher:4-4": "導師拒絕為討好權責方而代同事潤飾成漂亮官樣文章，減少迎合式做法。",
-        "R2:teacher_a:8-2": "雙方會前明確核對發言與補充範圍，同事不再需要猜測導師會中接話意圖。",
         "R2:teacher:4-4": "導師未搶著答應全面代為解釋或救場，放手讓同事自行表達。",
-        "R3:teacher_a:4-4": "同事不再把留下幫忙當成維持同事情誼的必要條件，降低對他人認同的依賴。",
-        "R3:teacher_a:7-4": "同事得以按原定安排先返家，維持個人下班生活作息。",
         "R3:teacher:4-4": "導師明確表示不必靠同事留下加班來證明雙方沒鬧翻，不以人情綁定關係。",
         "R3:teacher:7-4": "導師接回已授權的照看工作而多花了自己的下班時間。",
-        "R4:teacher_a:4-4": "同事堅持保留會讓主管不舒服的真實用詞「教不下去」，不再為迎合而妥協。",
         "R4:teacher:4-4": "導師依同事修正保留原意，未為避諱主管不悅而擅自刪改內容。"
       },
       "semanticReviewed": true,
@@ -260,7 +251,105 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a29094f279934b31f586e36d80828f4fb4cfb6f1ed12b3466d48adc34ebd7289",
+    "draftSha256": "80a487d41d59ff444a86aeb517b4d85aa2c3e3a1a28fe26edf2baab3ef2c2976",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0114",
+    "sourcePath": "content/events-v1/G/G0097-G0120/G0114.md",
+    "beforeSHA256": "a29094f279934b31f586e36d80828f4fb4cfb6f1ed12b3466d48adc34ebd7289",
+    "afterSHA256": "80a487d41d59ff444a86aeb517b4d85aa2c3e3a1a28fe26edf2baab3ef2c2976",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 220,
+        "before": "teacher_a:4-4:-1; teacher_a:8-2:-1; teacher:4-4:-1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 227,
+        "before": "teacher_a:4-4:-1; teacher_a:8-2:-1; teacher:4-4:-1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 234,
+        "before": "teacher_a:11-3:-1; teacher_a:4-4:-1; teacher_a:7-4:+1; teacher:4-4:-1; teacher:7-4:-1",
+        "after": "teacher:4-4:-1; teacher:7-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 241,
+        "before": "teacher_a:8-2:-1; teacher_a:4-4:-1; teacher:4-4:-1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "d06a49c132608125f902395a83638a5316711bfcac265476bfa6e425b514bc7c",
+    "previousDraftSHA256": "a29094f279934b31f586e36d80828f4fb4cfb6f1ed12b3466d48adc34ebd7289",
+    "removedReasonKeys": [
+      "R1:teacher_a:4-4",
+      "R4:teacher_a:8-2",
+      "R2:teacher_a:4-4",
+      "R3:teacher_a:11-3",
+      "R1:teacher_a:8-2",
+      "R2:teacher_a:8-2",
+      "R3:teacher_a:4-4",
+      "R3:teacher_a:7-4",
+      "R4:teacher_a:4-4"
+    ]
   }
 }

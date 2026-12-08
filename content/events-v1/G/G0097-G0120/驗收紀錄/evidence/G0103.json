@@ -152,19 +152,11 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:9-4": "值勤職員在家長催促下仍按安全程序分流，實際遵守安全原則。",
-        "R2:staff_a:9-4": "同事以現場動線檢視決定合法集合點，實際落實校園安全判斷。",
-        "R4:staff_a:9-4": "值勤人員面對催促仍按安全程序執行，並就動線標示提出具體改進需求。",
-        "R3:staff_a:3-1": "值勤同事由差點隔空喊罵轉為依導師說明配合清楚手勢，引導隊伍照次序移動，當次傳達方式更清楚。",
-        "R1:staff_a:3-1": "值勤同事見導師未點頭後，立刻改用手勢清楚引導大家留在等待區，現場溝通明確。",
         "R1:teacher:9-4": "導師堅持既有安全程序分批離校，不因家長喊話就點頭放行插隊。",
-        "R2:staff_a:3-1": "同事指著公告區向家長耐心說明新集結點，並主動與導師互相確認原集合點狀況，溝通清晰。",
         "R2:teacher:9-4": "導師依值勤方確認將本班帶往合法等待區，避開人車交錯風險。",
         "R2:teacher:4-2": "隊伍不再和車流於原處交錯，現場安全條件獲得實質保障。",
-        "R3:staff_a:9-4": "同事面對家長不耐煩時沒有反擊，優先確認學生都站在正確區域並依序引導離校。",
         "R3:teacher:3-1": "導師吞下想回嗆的話，向家長清楚說明必須等車流分開，避免現場隔空叫罵。",
         "R3:teacher:9-4": "導師守住合法等候處與車流分開原則，維護放學安全。",
-        "R4:staff_a:3-1": "同事承認現場需更清楚說明、記下易誤解標示並請有權窗口補充公告，展現改善溝通的能力。",
         "R4:teacher:3-1": "導師向家長說清集合位置更動不等於先接走孩子，並替同事分擔回答家長疑問。",
         "R4:teacher:9-4": "導師與同事共同守住不破例讓學生穿過車流的底線。"
       },
@@ -189,7 +181,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ce23d4b37b1548fcfcc92240c570b0c457cfc4185e11e0a6454a8a04ac8359f3",
+    "draftSha256": "545230ae88e180a86ea1ff263c5fca6197d8eec163f9285fac24595392d5ecb1",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0103",
+    "sourcePath": "content/events-v1/G/G0097-G0120/G0103.md",
+    "beforeSHA256": "ce23d4b37b1548fcfcc92240c570b0c457cfc4185e11e0a6454a8a04ac8359f3",
+    "afterSHA256": "545230ae88e180a86ea1ff263c5fca6197d8eec163f9285fac24595392d5ecb1",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 218,
+        "before": "staff_a:9-4:+1; staff_a:3-1:+1; teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 225,
+        "before": "staff_a:9-4:+1; staff_a:3-1:+1; teacher:9-4:+1; teacher:4-2:+1",
+        "after": "teacher:9-4:+1; teacher:4-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 232,
+        "before": "staff_a:3-1:+1; staff_a:9-4:+1; teacher:3-1:+1; teacher:9-4:+1",
+        "after": "teacher:3-1:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 239,
+        "before": "staff_a:9-4:+1; staff_a:3-1:+1; teacher:3-1:+1; teacher:9-4:+1",
+        "after": "teacher:3-1:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "c9f5362629a0ae0d26f3579276471ec466211f6169740025f438c25753eee0a5",
+    "previousDraftSHA256": "ce23d4b37b1548fcfcc92240c570b0c457cfc4185e11e0a6454a8a04ac8359f3",
+    "removedReasonKeys": [
+      "R1:staff_a:9-4",
+      "R2:staff_a:9-4",
+      "R4:staff_a:9-4",
+      "R3:staff_a:3-1",
+      "R1:staff_a:3-1",
+      "R2:staff_a:3-1",
+      "R3:staff_a:9-4",
+      "R4:staff_a:3-1"
+    ]
   }
 }

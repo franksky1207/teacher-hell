@@ -145,17 +145,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:6-4": "教師主動說明節奏建議而不迴避同事在意的插話問題，衝突迴避下降。",
-        "R1:teacher_a:3-4": "同事以新方式重新標記停頓，技巧適應提高。",
-        "R1:teacher_a:10-3": "同事願把比好笑轉成只討論一個節奏點，協商彈性增加。",
         "R2:teacher:2-4": "教師放棄原本期待的雙人好笑互動，當次愉悅略降。",
-        "R2:teacher_a:2-4": "同事本來享受這輪練習，提早結束使當下趣味略減。",
-        "R2:teacher_a:10-3": "同事願意把繼續爭笑點改成此回各自返家，對安排的協商彈性增加。",
         "R3:teacher:2-4": "教師完整聽見同事原笑點而真心發笑，當次愉悅增加。",
-        "R3:teacher_a:2-4": "同事能照原節奏說完包袱並得到自然反應，愉悅增加。",
-        "R3:teacher_a:3-4": "同事從本次獨立試說觀察到何處須慢下來，技巧適應提高。",
-        "R4:teacher:6-4": "教師直接坦承想接話並接受可能被拒絕的答案，衝突迴避下降。",
-        "R4:teacher_a:6-4": "同事當面說出目前不願加人的原因，不再含糊避開競爭，衝突迴避下降。",
-        "R4:teacher_a:10-3": "同事未否決未來所有合作，而提出先排順單人版的有限條件，協商彈性增加。"
+        "R4:teacher:6-4": "教師直接坦承想接話並接受可能被拒絕的答案，衝突迴避下降。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／≤120字第三段續作：實讀目標R、必要開場固定選項、同篇差異及原Stage2證據；修後核對本人合法增減、非零理由與四直接狀態，保留原核准歷史與單篇例外。"
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "55a933cc5c0213180c0bb982729838b557ebd34b2290d6bc1d85f389729b12af",
+    "draftSha256": "8d3448eadd660ca86917630d2b0b9df3072f8bafbef6888eb471d84b753df950",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0732",
+    "sourcePath": "content/events-v1/G/G0721-G0744/G0732.md",
+    "beforeSHA256": "55a933cc5c0213180c0bb982729838b557ebd34b2290d6bc1d85f389729b12af",
+    "afterSHA256": "8d3448eadd660ca86917630d2b0b9df3072f8bafbef6888eb471d84b753df950",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 261,
+        "before": "teacher:6-4:-1;teacher_a:3-4:+1;teacher_a:10-3:+1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 268,
+        "before": "teacher:2-4:-1;teacher_a:2-4:-1;teacher_a:10-3:+1",
+        "after": "teacher:2-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 275,
+        "before": "teacher:2-4:+1;teacher_a:2-4:+1;teacher_a:3-4:+1",
+        "after": "teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 282,
+        "before": "teacher:6-4:-1;teacher_a:6-4:-1;teacher_a:10-3:+1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "7b21e3cdd1f0a90a275142c298d17ea08b80305282690d2e8e743f5852acaf96",
+    "previousDraftSHA256": "55a933cc5c0213180c0bb982729838b557ebd34b2290d6bc1d85f389729b12af",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-4",
+      "R1:teacher_a:10-3",
+      "R2:teacher_a:2-4",
+      "R2:teacher_a:10-3",
+      "R3:teacher_a:2-4",
+      "R3:teacher_a:3-4",
+      "R4:teacher_a:6-4",
+      "R4:teacher_a:10-3"
+    ]
   }
 }

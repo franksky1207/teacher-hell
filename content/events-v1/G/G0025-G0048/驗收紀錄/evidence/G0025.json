@@ -224,18 +224,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:11-4": "實際拿出自有零件組成可用替代示範，不再要求拆原作品。",
-        "R3:teacher_a:2-1": "當節借用被直接擋下，同事拉扯拉鍊、抱怨並不待談完就離開，怒氣加重。",
-        "R4:teacher_a:1-4": "將作者限制記進清單，接受先詢問核准且今日原件不動。",
-        "R2:teacher_a:1-4": "雖對替代教具看不到內部感到遺憾，仍依借用程序行事、調整當節講解範圍並提醒準時歸還。",
         "R1:teacher:1-4": "導師守住原作未拆的原則，未因同事急用而動用學生作品，僅協助固定替代件鬆處。",
-        "R1:teacher_a:1-4": "同事接受不拆原作的界線，改以自有零件組成替代示範。",
         "R2:teacher:1-4": "導師依程序借用合法替代教具、保留原作並誠實核對限制，同時記錄歸還時間。",
-        "R2:teacher_a:8-1": "同事與導師核好借用方式、坦承教具無法呈現內部並互相提醒歸還時間。",
         "R3:teacher:1-4": "導師明確擋下當節未獲授權的借用，堅持先釐清共用櫃借用範圍。",
-        "R3:teacher_a:8-1": "同事未等導師把話講完便離開，雙方對共用櫃借用認知存在落差。",
-        "R4:teacher:1-4": "未獲校方同意與作者具體授權前不在班上宣布交流，並鎖好櫃門保留原作。",
-        "R4:teacher_a:8-1": "同事將作者顧慮記進材料清單，請導師向校方詢問可用時段以對齊後續安排。"
+        "R4:teacher:1-4": "未獲校方同意與作者具體授權前不在班上宣布交流，並鎖好櫃門保留原作。"
       },
       "semanticReviewed": true,
       "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
@@ -258,7 +250,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2910ffd5267006606715234f7112861a06ece42c3ed54256d98916eb0fd68221",
+    "draftSha256": "76ef2f208cf10d06b286188f9fa90b1109a9cc29ae66ee8703cf184a69ae8474",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0025",
+    "sourcePath": "content/events-v1/G/G0025-G0048/G0025.md",
+    "beforeSHA256": "2910ffd5267006606715234f7112861a06ece42c3ed54256d98916eb0fd68221",
+    "afterSHA256": "76ef2f208cf10d06b286188f9fa90b1109a9cc29ae66ee8703cf184a69ae8474",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 301,
+        "before": "teacher:1-4:+1; teacher_a:1-4:+1; teacher_a:11-4:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 308,
+        "before": "teacher:1-4:+1; teacher_a:1-4:+1; teacher_a:8-1:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 315,
+        "before": "teacher:1-4:+1; teacher_a:2-1:+2; teacher_a:8-1:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 322,
+        "before": "teacher:1-4:+1; teacher_a:1-4:+1; teacher_a:8-1:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "232f426aba9918d872162038b1a256f55c6d6d5bbd369d982edba71bdce1a295",
+    "previousDraftSHA256": "2910ffd5267006606715234f7112861a06ece42c3ed54256d98916eb0fd68221",
+    "removedReasonKeys": [
+      "R1:teacher_a:11-4",
+      "R3:teacher_a:2-1",
+      "R4:teacher_a:1-4",
+      "R2:teacher_a:1-4",
+      "R1:teacher_a:1-4",
+      "R2:teacher_a:8-1",
+      "R3:teacher_a:8-1",
+      "R4:teacher_a:8-1"
+    ]
   }
 }

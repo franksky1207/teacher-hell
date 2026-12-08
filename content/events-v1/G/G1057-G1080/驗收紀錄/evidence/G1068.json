@@ -130,17 +130,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-1": "被反覆用他班進度比較，當次憤怒增加。",
-        "R1:staff_a:2-1": "即時帶按被拒且仍見待確認，怒意未解反增。",
-        "R1:staff_a:10-2": "收到可核實進度後把下一次催問延至翌日，催促頻率下降。",
         "R2:teacher:3-4": "對照公開內容與系統提示，學會區分兩種項目的說明入口。",
-        "R2:staff_a:3-4": "實際查閱提示差異並找到正確入口，增加系統例外辨識。",
-        "R2:staff_a:2-1": "看見學生卡在內容而非拒按，原先怒氣略緩。",
         "R3:teacher:2-1": "紀錄被質疑為爭輸贏，雖克制仍感惱怒。",
-        "R3:staff_a:2-1": "看到操作確實快但意願確認有來回，怒氣小幅緩和。",
-        "R3:staff_a:10-2": "由要求立即按完改為詢問確認障礙，催迫程度下降。",
-        "R4:teacher:3-4": "將後台單一狀態轉成兩類例子並依回饋改寫，增加流程適應經驗。",
-        "R4:staff_a:3-4": "實際嘗試區分兩類待辦，辨識現有後台資訊不足。",
-        "R4:staff_a:10-2": "停止要求通話在線直到操作完成，即時催迫減少。"
+        "R4:teacher:3-4": "將後台單一狀態轉成兩類例子並依回饋改寫，增加流程適應經驗。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent / b45_independent_review（實際 /root/b45_independent_review）",
@@ -169,7 +161,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "67a4f8551657bfc32b315b412adf4c6440efca2480b2e5dcfa349150cfea7c87",
+    "draftSha256": "962cd9d252a81c8c34ce21ed30943b433d28eaf0e7399e36b9d54ca3ce3b8f71",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1068",
+    "sourcePath": "content/events-v1/G/G1057-G1080/G1068.md",
+    "beforeSHA256": "67a4f8551657bfc32b315b412adf4c6440efca2480b2e5dcfa349150cfea7c87",
+    "afterSHA256": "962cd9d252a81c8c34ce21ed30943b433d28eaf0e7399e36b9d54ca3ce3b8f71",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 286,
+        "before": "teacher:2-1:+1；staff_a:2-1:+1；staff_a:10-2:-1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 293,
+        "before": "teacher:3-4:+1；staff_a:3-4:+1；staff_a:2-1:-1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 300,
+        "before": "teacher:2-1:+1；staff_a:2-1:-1；staff_a:10-2:-1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 307,
+        "before": "teacher:3-4:+1；staff_a:3-4:+1；staff_a:10-2:-1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "071b41ed489cf9712c81af587bf6edb9fa5ec50e340d74d0f5a79311928d5efd",
+    "previousDraftSHA256": "67a4f8551657bfc32b315b412adf4c6440efca2480b2e5dcfa349150cfea7c87",
+    "removedReasonKeys": [
+      "R1:staff_a:2-1",
+      "R1:staff_a:10-2",
+      "R2:staff_a:3-4",
+      "R2:staff_a:2-1",
+      "R3:staff_a:2-1",
+      "R3:staff_a:10-2",
+      "R4:staff_a:3-4",
+      "R4:staff_a:10-2"
+    ]
   }
 }

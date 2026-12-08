@@ -146,18 +146,10 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-3": "逐項查核需求後依正式確認帶班轉場，將可行決定落實。",
-        "R1:staff_a:2-3": "追加查設備與更正通知、解釋異動使原有疲勞略增。",
-        "R1:staff_a:12-3": "撤回不可用替代建議，改依主管核定而不再替導師決定讓步。",
         "R2:teacher:6-4": "面對職員冷淡仍具名提出界線並逐欄回覆，減少迴避衝突。",
-        "R2:staff_a:12-3": "不再代勾接受而將需求交主管，減少對導師決策的擅自介入。",
         "R3:teacher:3-3": "在課程權責內完成練習替換並重整展示次序，將臨時方案落地。",
         "R3:teacher:2-3": "重備練習與評量順序造成本人新增疲勞。",
-        "R3:staff_a:3-3": "看見實際重備需求後逐項核對新時段設備，執行更完整。",
-        "R3:staff_a:12-3": "改依正式重排及教師需求核對，不再逼導師接受普通教室作正式展示。",
-        "R4:teacher:6-4": "當面提出紀錄、要求說明並維持界線，不以避衝突接受損失。",
-        "R4:staff_a:6-4": "在主管面前承認未詢問並親自去確認設備，略減以閃避代替處理。",
-        "R4:staff_a:12-3": "接受依原核准處理，停止擅自改變導師教學安排。",
-        "R2:staff_a:2-3": "原已連日排班，這次又登記需求、送主管並提出確認流程草案，新增實際工作使近期疲勞小增；不把語氣冷淡直接算作衝突迴避增加。"
+        "R4:teacher:6-4": "當面提出紀錄、要求說明並維持界線，不以避衝突接受損失。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex independent Reviewer /root/b59_independent_reviewer"
@@ -180,7 +172,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2118949e1c8630dd4f85313c5dc195ae5e087e2a9e266d7a3884922a83f589ab",
+    "draftSha256": "da3f01427f79fc2c93d59b8107e86a998184c2fde7c5debac8b4349d5baa6834",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1394",
+    "sourcePath": "content/events-v1/G/G1393-G1416/G1394.md",
+    "beforeSHA256": "2118949e1c8630dd4f85313c5dc195ae5e087e2a9e266d7a3884922a83f589ab",
+    "afterSHA256": "da3f01427f79fc2c93d59b8107e86a998184c2fde7c5debac8b4349d5baa6834",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 291,
+        "before": "teacher:3-3:+1; staff_a:2-3:+1; staff_a:12-3:-2",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 298,
+        "before": "teacher:6-4:-1; staff_a:2-3:+1; staff_a:12-3:-2",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 305,
+        "before": "teacher:3-3:+1; teacher:2-3:+1; staff_a:3-3:+1; staff_a:12-3:-1",
+        "after": "teacher:3-3:+1; teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 312,
+        "before": "teacher:6-4:-2; staff_a:6-4:-1; staff_a:12-3:-2",
+        "after": "teacher:6-4:-2",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -2
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "119c504b909fa706cb70cd8339847bd8c7e764b434cc9d36f4de25105fe811d5",
+    "previousDraftSHA256": "2118949e1c8630dd4f85313c5dc195ae5e087e2a9e266d7a3884922a83f589ab",
+    "removedReasonKeys": [
+      "R1:staff_a:2-3",
+      "R1:staff_a:12-3",
+      "R2:staff_a:12-3",
+      "R3:staff_a:3-3",
+      "R3:staff_a:12-3",
+      "R4:staff_a:6-4",
+      "R4:staff_a:12-3",
+      "R2:staff_a:2-3"
+    ]
   }
 }

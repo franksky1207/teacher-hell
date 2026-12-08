@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:6-3": "同事願意向導師主動說出最難改的字句",
-        "R1:teacher_a:10-4": "同事與導師共同檢看文字而仍自行決定寄法",
         "R1:teacher:6-3": "導師主動與同事討論文字而非代替署名",
-        "R2:teacher_a:6-3": "同事願意與導師一起坐下討論各自寫卡的事情",
-        "R2:teacher_a:10-4": "同事願與導師坐下一起斟酌各自卡片的措辭、分享改寫感受，有限私人交流的配合度微增；原卡仍未決定寄出",
         "R2:teacher:6-3": "導師自願買卡並主動參與私人寫作交流",
-        "R3:teacher_a:10-4": "同事接受導師建議並共同確認暫緩寄卡界線",
         "R3:teacher:6-3": "導師主動建議保留本人明天再決定的空間",
-        "R4:teacher_a:6-3": "同事自行確認署名後主動請導師代寄",
-        "R4:teacher_a:10-4": "同事與導師實際協調並完成合法投郵分工",
-        "R4:teacher:6-3": "導師投郵後主動發起私人完成通知，告知同事已投郵的實況；不把單純代辦或被動回答當作社交主動",
-        "R3:teacher_a:6-3": "隔天同事自行發起私訊告知重看卡片後仍想修改，實際增加私人聯繫主動性；未以暫緩寄送冒算已獲休息"
+        "R4:teacher:6-3": "導師投郵後主動發起私人完成通知，告知同事已投郵的實況；不把單純代辦或被動回答當作社交主動"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／≤120字定向整修：實讀目標R、必要開場固定選項、同篇R差異及Stage2相依因果；修後核讀目標文字、合法增減理由與四直接狀態；保留原核准歷史與單篇例外。"
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c297c8975492611e3ed703ef7507aa461c6cacea53c7421f31789f2059c17eaf",
+    "draftSha256": "3a5db89675f18ac34ebb9de165dd6180e033f22abf4f1c3155ad789fcd1eec9a",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0419",
+    "sourcePath": "content/events-v1/G/G0409-G0432/G0419.md",
+    "beforeSHA256": "c297c8975492611e3ed703ef7507aa461c6cacea53c7421f31789f2059c17eaf",
+    "afterSHA256": "3a5db89675f18ac34ebb9de165dd6180e033f22abf4f1c3155ad789fcd1eec9a",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 232,
+        "before": "teacher_a:6-3:+1;teacher_a:10-4:+1;teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 239,
+        "before": "teacher_a:6-3:+1;teacher_a:10-4:+1;teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 246,
+        "before": "teacher_a:6-3:+1;teacher_a:10-4:+1;teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 253,
+        "before": "teacher_a:6-3:+1;teacher_a:10-4:+1;teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "dce15ac0597d90f1e4119587614f44b63e7369caf4519f04ce3b9be8ceacae65",
+    "previousDraftSHA256": "c297c8975492611e3ed703ef7507aa461c6cacea53c7421f31789f2059c17eaf",
+    "removedReasonKeys": [
+      "R1:teacher_a:6-3",
+      "R1:teacher_a:10-4",
+      "R2:teacher_a:6-3",
+      "R2:teacher_a:10-4",
+      "R3:teacher_a:10-4",
+      "R4:teacher_a:6-3",
+      "R4:teacher_a:10-4",
+      "R3:teacher_a:6-3"
+    ]
   }
 }

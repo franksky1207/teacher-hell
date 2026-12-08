@@ -290,17 +290,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:1-2": "同事被要求面對自己先前的承諾，最後忍住再次衝口保證，衝動性下降。",
         "R1:teacher:1-2": "導師面對逼迫時急著把責任明確推回同事，當下衝動回應略增。",
-        "R2:teacher_a:1-2": "同事收起草稿後不再立即以未核准計畫向學生保證，衝動承諾降低。",
-        "R3:teacher_a:1-2": "同事收回要先轉傳短片的衝動，未在授權前再次發送。",
-        "R4:teacher_a:1-2": "同事主動刪除急著發出的未核准通知，衝動行事傾向下降。",
-        "R1:teacher_a:12-3": "同事公開說明後，當場收回要求導師指定挪別班的主張，這次對他人課務的干預要求降低；未核准不代表想完成示範的動機消失。",
-        "R2:teacher_a:12-3": "同事收起未核定草稿、回原課而不再要求導師安排別班讓課，當次干預他人教學時段的要求退下；不是目標受阻就判動機下降。",
         "R2:teacher:1-2": "導師收住隨口補一節的新承諾，先對課表而不再以即興保證安撫同事，當次自己的衝動回應減少；維持正常課本身不等於成就動機提高。",
-        "R3:teacher_a:12-3": "同事把短片留作候選並明說先不要求導師找別班讓課，減少當次對其他班課務的干預；沒有授權不等於成就動機一定降低。",
         "R3:teacher:1-2": "導師本人關掉已開啟的轉傳草稿，沒有在權利者仍確認範圍時搶先送出，當次克制立即處理的衝動；另備說明尚列待辦，不冒稱完成。",
-        "R4:teacher_a:12-3": "同事明確不再要求導師幫忙挪別班課，將確認事項留待各授課者決定，當次干預課務要求減少；列清單不直接證明成就動機升高。",
         "R4:teacher:1-2": "導師實際擦去自己先填的未商定日期、改等同事答覆，當次收住代為排定的衝動，不拿提出試講邀請當自己的動機增加。"
       },
       "semanticReviewed": true,
@@ -336,7 +328,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "16b12263fb672a381ebff798c24cc0845d55a619fd1692dde932599fb8d43a5d",
+    "draftSha256": "940b8e6e266db121d24c2f8fac33ee45b4592da9e1a164713cc9c8120a97bdad",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0643",
+    "sourcePath": "content/events-v1/G/G0625-G0648/G0643.md",
+    "beforeSHA256": "16b12263fb672a381ebff798c24cc0845d55a619fd1692dde932599fb8d43a5d",
+    "afterSHA256": "940b8e6e266db121d24c2f8fac33ee45b4592da9e1a164713cc9c8120a97bdad",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 243,
+        "before": "teacher_a:1-2:-1;teacher_a:12-3:-1;teacher:1-2:+1",
+        "after": "teacher:1-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 250,
+        "before": "teacher_a:1-2:-1;teacher_a:12-3:-1;teacher:1-2:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 257,
+        "before": "teacher_a:1-2:-1;teacher_a:12-3:-1;teacher:1-2:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 264,
+        "before": "teacher_a:1-2:-1;teacher_a:12-3:-1;teacher:1-2:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "cbae05b55b738e4614380dc4cf05d6577bbf6e41a41b1958dc97e5a40fde4917",
+    "previousDraftSHA256": "16b12263fb672a381ebff798c24cc0845d55a619fd1692dde932599fb8d43a5d",
+    "removedReasonKeys": [
+      "R1:teacher_a:1-2",
+      "R2:teacher_a:1-2",
+      "R3:teacher_a:1-2",
+      "R4:teacher_a:1-2",
+      "R1:teacher_a:12-3",
+      "R2:teacher_a:12-3",
+      "R3:teacher_a:12-3",
+      "R4:teacher_a:12-3"
+    ]
   }
 }

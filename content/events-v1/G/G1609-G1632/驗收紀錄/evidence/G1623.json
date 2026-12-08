@@ -295,24 +295,13 @@
         "R1:teacher:2-3": "導師為了陪同事對齊步驟並跑教務遞單，貼進課間休息十分鐘，疲勞略增(+1)。",
         "R1:teacher:3-1": "導師先明確拒絕停考再清晰提出合法微調方案，溝通具建設性(+1)。",
         "R1:teacher:6-2": "導師頂住別棟停考風氣，堅持不盲目跟風全面停考(-1)。",
-        "R1:teacher_a:2-3": "同事獲得合法將其中一張改為隨堂核對或微調補考的空間，不用連兩天改卷淹沒，疲勞微減(-1)。",
-        "R1:teacher_a:6-2": "同事被勸住並轉為依教學進度寫報備單，不再盲從全面停考(-1)。",
-        "R1:teacher_a:12-3": "同事停止遊說導師一起停考，收回對導師帶班決策的介入(-1)。",
         "R2:teacher:2-3": "導師照常發卷並批改關鍵複習卷，維持既有教學工作負荷(+1)。",
         "R2:teacher:6-2": "導師明確拒絕同儕拉攏跟風停考，堅守獨立專業判斷(-2)。",
-        "R2:teacher_a:3-1": "同事被拒絕後話鋒轉僵硬，改為客氣點頭低頭不語，溝通意願下降(-1)。",
-        "R2:teacher_a:6-2": "同事仍傾向比照別棟資深導師自行停考減負(+1)。",
-        "R2:teacher_a:12-3": "同事明確被拒後撤回對導師班務決策的干預，保持距離(-2)。",
         "R3:teacher:2-3": "導師除了本班晨考還陪跑教務並多扛明日考卷送印雜務，過勞負荷明顯增加(+2)。",
         "R3:teacher:3-1": "導師先守住本班小考立場再誠懇提出實質送印與協調支援，溝通順暢(+1)。",
         "R3:teacher:6-2": "導師堅持本班今日小考不停，不跟風放水自習(-1)。",
-        "R3:teacher_a:2-3": "同事少掉明天排隊影印考卷的負擔，精神稍微鬆一口氣(-1)。",
-        "R3:teacher_a:6-2": "同事轉而依循教務正式協調短時支援，不再執著跟風全面停考(-1)。",
-        "R3:teacher_a:12-3": "同事接受導師婉拒並停止要求導師班上停考(-1)。",
         "R4:teacher:2-3": "導師改採課堂對答案不計分，下午省下一小時改卷時間，疲勞減輕(-1)。",
-        "R4:teacher:6-2": "導師雖未停考，但順應減負需求改為不計分對答案，略為向省事風氣靠攏(+1)。",
-        "R4:teacher_a:3-1": "同事見導師仍要監考未解決其需求，皺眉嘆氣不再多談(-1)。",
-        "R4:teacher_a:12-3": "同事發現無法說服導師省掉監考，停止介入並走回自己座位(-1)。"
+        "R4:teacher:6-2": "導師雖未停考，但順應減負需求改為不計分對答案，略為向省事風氣靠攏(+1)。"
       }
     },
     "stage3": {
@@ -333,7 +322,137 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c77871139cfca00261e773521a8b063d7c42446204acbea26d62824ef2379de4",
+    "draftSha256": "48135afe84d79ddb9f4448316ebfe4b10f049599d7c3e5f5d8a3a09fc8f91f43",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1623",
+    "sourcePath": "content/events-v1/G/G1609-G1632/G1623.md",
+    "beforeSHA256": "c77871139cfca00261e773521a8b063d7c42446204acbea26d62824ef2379de4",
+    "afterSHA256": "48135afe84d79ddb9f4448316ebfe4b10f049599d7c3e5f5d8a3a09fc8f91f43",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 281,
+        "before": "teacher:2-3:+1；teacher:3-1:+1；teacher:6-2:-1；teacher_a:2-3:-1；teacher_a:3-1:0；teacher_a:6-2:-1；teacher_a:12-3:-1",
+        "after": "teacher:2-3:+1；teacher:3-1:+1；teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 0
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 288,
+        "before": "teacher:2-3:+1；teacher:6-2:-2；teacher_a:2-3:0；teacher_a:3-1:-1；teacher_a:6-2:+1；teacher_a:12-3:-2",
+        "after": "teacher:2-3:+1；teacher:6-2:-2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": 0
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 295,
+        "before": "teacher:2-3:+2；teacher:3-1:+1；teacher:6-2:-1；teacher_a:2-3:-1；teacher_a:6-2:-1；teacher_a:12-3:-1",
+        "after": "teacher:2-3:+2；teacher:3-1:+1；teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 302,
+        "before": "teacher:2-3:-1；teacher:6-2:+1；teacher_a:2-3:0；teacher_a:3-1:-1；teacher_a:6-2:0；teacher_a:12-3:-1",
+        "after": "teacher:2-3:-1；teacher:6-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": 0
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": 0
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "1fd48400f96703ca578ff95082b86cddeb26d2f366856795b1735494bf386f66",
+    "previousDraftSHA256": "c77871139cfca00261e773521a8b063d7c42446204acbea26d62824ef2379de4",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-3",
+      "R1:teacher_a:6-2",
+      "R1:teacher_a:12-3",
+      "R2:teacher_a:3-1",
+      "R2:teacher_a:6-2",
+      "R2:teacher_a:12-3",
+      "R3:teacher_a:2-3",
+      "R3:teacher_a:6-2",
+      "R3:teacher_a:12-3",
+      "R4:teacher_a:3-1",
+      "R4:teacher_a:12-3"
+    ]
   }
 }

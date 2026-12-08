@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:5-1": "同事見教師尊重作品所有權而更相信其會守約",
         "R1:teacher:3-4": "教師調整由單向收畫為雙方自願交換的方案",
-        "R2:teacher_a:5-1": "同事見教師沒有擅自取得作品而信任增強",
-        "R3:teacher_a:5-1": "同事確認教師尊重作者同意而對其信任提高",
         "R3:teacher:2-4": "教師因完成自己的收藏準備而產生小幅愉悅",
-        "R4:teacher_a:5-1": "同事因教師尊重作品物權而更信其承諾",
         "R4:teacher:3-4": "導師本人依作者指出的鬆框滑動問題，將自己原先的展示構想改畫成底板承托，實際依回饋調整方法；未取得或改裝作者原畫",
-        "R1:teacher_a:2-4": "同事因教師提出真正自有作品交換、尊重雙方意願而當場笑得更開心",
-        "R3:teacher_a:2-4": "同事見教師願自費備框珍惜原畫、又不要求立刻送出，當場笑說之後再談",
-        "R2:teacher_a:11-4": "同事本人明確撤下本次送或借的提供意願，實際收畫自留，資源提供度下降；不把拒借的物權決定冒稱已學到新製作方法",
-        "R2:teacher:2-4": "導師原想掛畫而本次連短借也未成，牆面仍空的期待落差使本人愉悅稍減；接受拒絕不自動算學習適應上升",
-        "R4:teacher_a:11-4": "同事本人決定將畫收回自留、不再提出本次送出，提供資源意願下降；講述先前改裝經驗不是當次又學到新方法"
+        "R2:teacher:2-4": "導師原想掛畫而本次連短借也未成，牆面仍空的期待落差使本人愉悅稍減；接受拒絕不自動算學習適應上升"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent／B25依現行SOP與暫行V3完整獨立核讀24篇96R一次，集中定向修正並只複核受影響R；教師及NPC本人逐碼因果、k門檻、58庫、映射及來源已核對，原CLI與Node17項及npm check實測通過"
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0d3b5567beba8fe5b15dda6deb9a19d458ad0b748106abf49af7ce2156ca5cff",
+    "draftSha256": "236faebc8c17b686ebbe844c581db6ae127806a23c6b0800f34c26b778643530",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0597",
+    "sourcePath": "content/events-v1/G/G0577-G0600/G0597.md",
+    "beforeSHA256": "0d3b5567beba8fe5b15dda6deb9a19d458ad0b748106abf49af7ce2156ca5cff",
+    "afterSHA256": "236faebc8c17b686ebbe844c581db6ae127806a23c6b0800f34c26b778643530",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 193,
+        "before": "teacher_a:5-1:+1;teacher_a:2-4:+1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 200,
+        "before": "teacher_a:5-1:+1;teacher_a:11-4:-1;teacher:2-4:-1",
+        "after": "teacher:2-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 207,
+        "before": "teacher_a:5-1:+1;teacher_a:2-4:+1;teacher:2-4:+1",
+        "after": "teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 214,
+        "before": "teacher_a:5-1:+1;teacher_a:11-4:-1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "362c4a36bb20ba384a5ea4345890e6328a2d5d2c01902a5efa709597713d3774",
+    "previousDraftSHA256": "0d3b5567beba8fe5b15dda6deb9a19d458ad0b748106abf49af7ce2156ca5cff",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-1",
+      "R2:teacher_a:5-1",
+      "R3:teacher_a:5-1",
+      "R4:teacher_a:5-1",
+      "R1:teacher_a:2-4",
+      "R3:teacher_a:2-4",
+      "R2:teacher_a:11-4",
+      "R4:teacher_a:11-4"
+    ]
   }
 }

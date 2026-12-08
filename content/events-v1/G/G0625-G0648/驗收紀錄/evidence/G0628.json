@@ -218,18 +218,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:11-3": "同事親手完成原本願意承擔的兩箱，實際協助投入成立。",
         "R1:teacher:3-2": "導師實際先移開擋門物品並遵守不追加搬運的界線，處理風險的判斷增進。",
-        "R2:teacher_a:3-2": "同事從親自搬運轉為指出專業處理樓梯的風險界線，取捨判斷更審慎。",
-        "R2:teacher_a:11-3": "同事本人當場指出兩個易碎件並貼好標示，新增有限實際協助；不將願意看看先記成已協助。",
         "R2:teacher:3-2": "導師獲得報價後未衝動付款，轉而評估搬運方式與費用風險。",
-        "R3:teacher_a:3-2": "同事辨識不宜疊壓物品而提出具體處理建議，增強搬運風險取捨。",
-        "R3:teacher_a:11-3": "他在未出動小車搬運時仍自願協助指出易損件，形成有限實際投入。",
         "R3:teacher:3-2": "導師依物品性質重新分類並放棄急搬，對實際搬運風險的判斷增加。",
-        "R4:teacher_a:3-2": "同事實際查看箱子安置後的門邊間距，辨明下次推車可直出而不繞角的新路線條件，增加自己的搬運判斷，不是教師停止工作就替他加值。",
-        "R4:teacher_a:5-3": "同事明確表示欣賞導師不催做完的態度，對其尊重有新的具體表現。",
-        "R4:teacher:3-2": "導師選擇先安全安置、停止急搬，對私人處理順序與風險的判斷更穩定。",
-        "R1:teacher_a:5-3": "同事親見導師吞回追加第三箱、實際守住上限後，具體表示敬重這個界線；不重算開場已量過轉彎的判斷。"
+        "R4:teacher:3-2": "導師選擇先安全安置、停止急搬，對私人處理順序與風險的判斷更穩定。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
@@ -252,7 +244,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9b329ffc24bedca346b00cbdbca1a1193c2fabccc9737afd6ceb72fcd49c7d28",
+    "draftSha256": "5f3d09477d5fbaadab8ab26c68d7db7a1477a7348732be0894520a589e97af2d",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0628",
+    "sourcePath": "content/events-v1/G/G0625-G0648/G0628.md",
+    "beforeSHA256": "9b329ffc24bedca346b00cbdbca1a1193c2fabccc9737afd6ceb72fcd49c7d28",
+    "afterSHA256": "5f3d09477d5fbaadab8ab26c68d7db7a1477a7348732be0894520a589e97af2d",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 245,
+        "before": "teacher_a:11-3:+1;teacher_a:5-3:+1;teacher:3-2:+1",
+        "after": "teacher:3-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 252,
+        "before": "teacher_a:3-2:+1;teacher_a:11-3:+1;teacher:3-2:+1",
+        "after": "teacher:3-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 259,
+        "before": "teacher_a:3-2:+1;teacher_a:11-3:+1;teacher:3-2:+1",
+        "after": "teacher:3-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 266,
+        "before": "teacher_a:3-2:+1;teacher_a:5-3:+1;teacher:3-2:+1",
+        "after": "teacher:3-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "467f071fc04471797308a4287d6eddea056dcd50595919e6f2b21238f174f93e",
+    "previousDraftSHA256": "9b329ffc24bedca346b00cbdbca1a1193c2fabccc9737afd6ceb72fcd49c7d28",
+    "removedReasonKeys": [
+      "R1:teacher_a:11-3",
+      "R2:teacher_a:3-2",
+      "R2:teacher_a:11-3",
+      "R3:teacher_a:3-2",
+      "R3:teacher_a:11-3",
+      "R4:teacher_a:3-2",
+      "R4:teacher_a:5-3",
+      "R1:teacher_a:5-3"
+    ]
   }
 }

@@ -151,22 +151,14 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:3-1": "核對事實時承認未等回答，並確認實際已有接看，不再只以家事急切解釋。",
-        "R2:teacher_a:1-2": "明確改用問能否接、核結束與超時方式，不再未確認即轉身。",
-        "R3:teacher_a:11-1": "當次照看由導師正式承接，使任課得以處理眼前家庭聯繫；未擴大成常態減班。",
-        "R4:teacher_a:3-1": "向窗口精確說明需要的時段交接，修正不實的隨時備援期待。",
         "R1:teacher:1-2": "在說明火氣後克制情緒，不留將全班丟著的指控，也不拿紀錄報復或評斷對方家事。",
         "R1:teacher:3-1": "與任課老師共同白紙黑字核對交接事實與時間，並明確溝通紀錄僅作必要工作確認。",
-        "R1:teacher_a:1-2": "原本想立刻補述家裡多急，停了一下後克制衝動，改為承認確實沒等回答。",
         "R2:teacher:3-1": "明確講定應急確認、結束時間與超時處理窗口，並清楚說明自身有空的範圍。",
         "R2:teacher:1-2": "不再用含糊點頭草率答應，務實核清接手條件與校內應急流程界線。",
-        "R2:teacher_a:3-1": "實際練習把所需時間說完整，並把急著出口的「幫我看」改成先問能否接手。",
         "R3:teacher:11-1": "自己留下接看並協調挪後下一項工作，手裡待辦被迫移到後面，增加任務負荷。",
         "R3:teacher:3-1": "與原接看老師及相關人員協調工作，並向任課明確溝通此次僅為另挪、非固定代班。",
-        "R3:teacher_a:7-2": "在確認接手時間後去安頓家中聯繫並表示家裡這段已先處理好，緩解當次家庭負擔。",
         "R4:teacher:3-1": "引導同事向權責窗口僅就時段與交接溝通，並在對方詢問時明確回覆仍須逐次確認。",
-        "R4:teacher:1-2": "面對同事疲憊詢問與備援未定時，穩住立場不鬆口承諾常態支援，各自收回工作。",
-        "R4:teacher_a:1-2": "克制全包式請求，將申請內容務實修改為真的需要的幾項，不再寫隨時都能有人代看。"
+        "R4:teacher:1-2": "面對同事疲憊詢問與備援未定時，穩住立場不鬆口承諾常態支援，各自收回工作。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -201,7 +193,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "15811228201121d4d2c9bce4e1617e2b9b40bdd85639d846da2cec36b01065e4",
+    "draftSha256": "815350a923fa3d9f94f6140e916721f9aa162b38d5dd80ca3205b6e4370fb0da",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0043",
+    "sourcePath": "content/events-v1/G/G0025-G0048/G0043.md",
+    "beforeSHA256": "15811228201121d4d2c9bce4e1617e2b9b40bdd85639d846da2cec36b01065e4",
+    "afterSHA256": "815350a923fa3d9f94f6140e916721f9aa162b38d5dd80ca3205b6e4370fb0da",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 272,
+        "before": "teacher:1-2:-1; teacher:3-1:+1; teacher_a:3-1:+1; teacher_a:1-2:-1",
+        "after": "teacher:1-2:-1; teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 279,
+        "before": "teacher:3-1:+1; teacher:1-2:-1; teacher_a:1-2:-1; teacher_a:3-1:+1",
+        "after": "teacher:3-1:+1; teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 286,
+        "before": "teacher:11-1:+1; teacher:3-1:+1; teacher_a:11-1:-1; teacher_a:7-2:-1",
+        "after": "teacher:11-1:+1; teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 293,
+        "before": "teacher:3-1:+1; teacher:1-2:-1; teacher_a:3-1:+1; teacher_a:1-2:-1",
+        "after": "teacher:3-1:+1; teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "264866d77301b9b3da611fa4337434019cb95b2808f97ae0b92b7e21b009a81a",
+    "previousDraftSHA256": "15811228201121d4d2c9bce4e1617e2b9b40bdd85639d846da2cec36b01065e4",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-1",
+      "R2:teacher_a:1-2",
+      "R3:teacher_a:11-1",
+      "R4:teacher_a:3-1",
+      "R1:teacher_a:1-2",
+      "R2:teacher_a:3-1",
+      "R3:teacher_a:7-2",
+      "R4:teacher_a:1-2"
+    ]
   }
 }

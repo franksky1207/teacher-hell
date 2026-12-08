@@ -217,16 +217,8 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:2-2": "同事聽見同團者可拒絕後接受當日停止，臨場逼迫感減輕。",
-        "R1:teacher_a:11-3": "同事原本願親自補人少聲部，本次聽完自願團員的半句後合譜、不再追加自己的補唱，當次協作投入意願收縮；不是把別人退出算作他的人力資源減少。",
         "R1:teacher:2-2": "導師因留下聆聽及仍需守住不加入的界線，私人放鬆時段緊繃增加。",
-        "R2:teacher_a:2-2": "同事擔心短版失去原和聲且未能當天試完，當下壓力增加。",
-        "R2:teacher_a:11-3": "同事把原想立即補唱的工作收回到下次討論，本次只圈待議處而不再投入補聲，當次合作投入較原續唱打算減少；不把缺少他人支援算給本人。",
-        "R3:teacher_a:2-2": "同事不再要求當日立即完成所有聲部試聽，壓力稍減。",
-        "R3:teacher_a:11-3": "同事自己合譜、停止原願親自補聲的本輪協作，當次合作投入意願降低；未來是否參與尚未決定。",
         "R3:teacher:2-2": "導師花私人時間處理未來可能時段卻仍不能定案，心裡焦躁增加。",
-        "R4:teacher_a:2-2": "同事在團員如期離開後不再承受臨時拖人續唱的壓力，當下緊繃降低。",
-        "R4:teacher_a:11-3": "同事回訊確認自己已收束今晚排練、不再補唱第三遍，本次由原願補聲改為停止投入，當次協作意願降低；不是導師缺席就直接使其能力下降。",
         "R4:teacher:2-2": "導師以私人小段輕鬆自練而非繼續集體等待，自己的壓力下降。",
         "R2:teacher:2-2": "導師的短版建議未獲一致接受，須在關門前確認自己退出不會被當成擅改編排，對如何收束這次私人協作的焦慮增加；尊重選擇本身不等於責任感提高。"
       },
@@ -251,7 +243,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "77d9ea7ac7f1d706a232f9386aabb0b20a875a395ed6fb9061e03595520de14c",
+    "draftSha256": "ca5fcf79b0032ac1a66da88369d90e051ddda9a38c7a19ff8c3889832a6dbf3e",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0693",
+    "sourcePath": "content/events-v1/G/G0673-G0696/G0693.md",
+    "beforeSHA256": "77d9ea7ac7f1d706a232f9386aabb0b20a875a395ed6fb9061e03595520de14c",
+    "afterSHA256": "ca5fcf79b0032ac1a66da88369d90e051ddda9a38c7a19ff8c3889832a6dbf3e",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 253,
+        "before": "teacher_a:2-2:-1;teacher_a:11-3:-1;teacher:2-2:+1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 260,
+        "before": "teacher_a:2-2:+1;teacher_a:11-3:-1;teacher:2-2:+1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 267,
+        "before": "teacher_a:2-2:-1;teacher_a:11-3:-1;teacher:2-2:+1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 274,
+        "before": "teacher_a:2-2:-1;teacher_a:11-3:-1;teacher:2-2:-1",
+        "after": "teacher:2-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "5dbc250cb43de8833b10b1fd1be66d970a2d3f5bf068ecf6e821f69e97077871",
+    "previousDraftSHA256": "77d9ea7ac7f1d706a232f9386aabb0b20a875a395ed6fb9061e03595520de14c",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-2",
+      "R1:teacher_a:11-3",
+      "R2:teacher_a:2-2",
+      "R2:teacher_a:11-3",
+      "R3:teacher_a:2-2",
+      "R3:teacher_a:11-3",
+      "R4:teacher_a:2-2",
+      "R4:teacher_a:11-3"
+    ]
   }
 }

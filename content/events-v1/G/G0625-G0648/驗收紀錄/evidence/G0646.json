@@ -290,18 +290,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:8-1": "同事看過本R新完成的一頁，針對分開條件的說明具體肯定其清楚，新增對這次教學設計的專業認可；不是重算開場對舊方法的肯定。",
-        "R1:teacher_a:9-1": "同事明言即便有公用版也不應強迫購買，支持本班不指定品牌的規範。",
         "R1:teacher:7-3": "導師把原有零散例子實際編成今日可使用的一頁講義，新增了本人可直接支配的教學資源。",
-        "R2:teacher_a:9-1": "同事主動指出不宜暗示學生必須購買，對班級公平規範的認同更加明確。",
         "R2:teacher:7-3": "導師自行完成可合法重複使用的通用例題，增加自己手邊真正可用的教學素材。",
-        "R3:teacher_a:8-1": "同事實際閱讀導師新示範頁、指出普通物品也能交代的步驟而肯定這次設計，增加對新成果的專業認可；並未把願談協教算已接受。",
-        "R3:teacher_a:9-1": "同事願先談不指定教材的做法，對班級不強制採購規範的認同加深。",
         "R3:teacher:7-3": "導師實際做成一張自有示範頁，即使協教未成仍可使用，個人教學資源增加。",
-        "R4:teacher_a:8-1": "同事讀過本R新增的紙片對照例後，具體肯定兩種條件已分開說清楚，新增對這次修訂的專業判斷；不重算原開場肯定。",
-        "R4:teacher_a:9-1": "同事主動將不指定購買原則用在講義「相同一套」的具體誤導語句，要求改為既有普通用品，從口頭認同進一步落實於本次教材，認同加深。",
-        "R4:teacher:7-3": "導師本人完成並保留一個新增、可合法直接使用的紙片對照例，手邊自有教學材料實際增加；沒有拿同事套裝或未回覆公用教材當成自己資源。",
-        "R2:teacher_a:8-1": "同事聽導師坦承一度想直接照抄，明說原以為其已想好說法、對獨立備課的把握減弱；後來完成一題未使當次疑慮立即消失，不硬設所有回應皆肯定。"
+        "R4:teacher:7-3": "導師本人完成並保留一個新增、可合法直接使用的紙片對照例，手邊自有教學材料實際增加；沒有拿同事套裝或未回覆公用教材當成自己資源。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent／B27 V4：獨立完整核讀24篇96R一次，集中定向修正並複核受影響R，依正式SOP核准"
@@ -324,7 +316,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f4c4c98e3f20b69ef4d837def26860115604f1d2d9cf5b6c1dbda443a93b12a0",
+    "draftSha256": "d07403ba92542491218c18155062ab70d1eb374c3099344b7d23f51eda1102ab",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0646",
+    "sourcePath": "content/events-v1/G/G0625-G0648/G0646.md",
+    "beforeSHA256": "f4c4c98e3f20b69ef4d837def26860115604f1d2d9cf5b6c1dbda443a93b12a0",
+    "afterSHA256": "d07403ba92542491218c18155062ab70d1eb374c3099344b7d23f51eda1102ab",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 248,
+        "before": "teacher_a:8-1:+1;teacher_a:9-1:+1;teacher:7-3:+1",
+        "after": "teacher:7-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 255,
+        "before": "teacher_a:8-1:-1;teacher_a:9-1:+1;teacher:7-3:+1",
+        "after": "teacher:7-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 262,
+        "before": "teacher_a:8-1:+1;teacher_a:9-1:+1;teacher:7-3:+1",
+        "after": "teacher:7-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 269,
+        "before": "teacher_a:8-1:+1;teacher_a:9-1:+1;teacher:7-3:+1",
+        "after": "teacher:7-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "b577d8b59005b10463149cccb11e7b40a839eeeed6d8dbeb12f937678e07025b",
+    "previousDraftSHA256": "f4c4c98e3f20b69ef4d837def26860115604f1d2d9cf5b6c1dbda443a93b12a0",
+    "removedReasonKeys": [
+      "R1:teacher_a:8-1",
+      "R1:teacher_a:9-1",
+      "R2:teacher_a:9-1",
+      "R3:teacher_a:8-1",
+      "R3:teacher_a:9-1",
+      "R4:teacher_a:8-1",
+      "R4:teacher_a:9-1",
+      "R2:teacher_a:8-1"
+    ]
   }
 }

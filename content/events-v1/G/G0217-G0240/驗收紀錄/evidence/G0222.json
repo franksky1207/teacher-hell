@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-1": "導師堅持授權清楚才提供個人教材",
-        "R1:teacher_a:5-2": "同事感受到導師願保留彼此共用過的教學記憶",
-        "R1:teacher_a:8-1": "同事因重新討論實際課程用途而肯定導師對教材的專業判斷",
         "R2:teacher:1-1": "導師依既有授權與所有權完成整理",
-        "R2:teacher_a:5-2": "同事因共同教學記憶未被保留而略感疏離",
         "R3:teacher:1-1": "導師依用途與授權範圍提供教材",
-        "R3:teacher_a:5-2": "同事因共同教學經驗獲尊重而更願親近交流",
-        "R3:teacher_a:8-1": "同事重新核對教材仍有合適的專業用途",
-        "R4:teacher:7-4": "導師形成保留少量個人記憶的新整理方式",
-        "R4:teacher_a:5-2": "同事因共同回憶被尊重而願繼續交流",
-        "R4:teacher_a:8-1": "同事主動提議以現行教學專業作下一次交流主題",
-        "R2:teacher_a:1-1": "同事在正式交付前自行抽回屬於自己的便條，對本人資料的去向負起最後處理責任，責任感小幅增加；沒有憑日後再詢問教材便推定生活節奏已改善。"
+        "R4:teacher:7-4": "導師形成保留少量個人記憶的新整理方式"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -191,7 +183,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5627be3c07789382e9889e09ac368289aa5e2324bd24469600eedff218206e24",
+    "draftSha256": "b98ee62fb1f844746a5908fdcfb1e4187192e8b0ab61430be2a737da2c26481e",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0222",
+    "sourcePath": "content/events-v1/G/G0217-G0240/G0222.md",
+    "beforeSHA256": "5627be3c07789382e9889e09ac368289aa5e2324bd24469600eedff218206e24",
+    "afterSHA256": "b98ee62fb1f844746a5908fdcfb1e4187192e8b0ab61430be2a737da2c26481e",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 240,
+        "before": "teacher:1-1:+1;teacher_a:5-2:+1;teacher_a:8-1:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 247,
+        "before": "teacher:1-1:+1;teacher_a:5-2:-1;teacher_a:1-1:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 254,
+        "before": "teacher:1-1:+1;teacher_a:5-2:+1;teacher_a:8-1:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 261,
+        "before": "teacher:7-4:+1;teacher_a:5-2:+1;teacher_a:8-1:+1",
+        "after": "teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "b0c804a454735903c85040e59e23d4e3f562199924897de59e4d5ba365b48801",
+    "previousDraftSHA256": "5627be3c07789382e9889e09ac368289aa5e2324bd24469600eedff218206e24",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-2",
+      "R1:teacher_a:8-1",
+      "R2:teacher_a:5-2",
+      "R3:teacher_a:5-2",
+      "R3:teacher_a:8-1",
+      "R4:teacher_a:5-2",
+      "R4:teacher_a:8-1",
+      "R2:teacher_a:1-1"
+    ]
   }
 }

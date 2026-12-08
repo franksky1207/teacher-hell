@@ -225,17 +225,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:5-2": "雖未一起等車，仍於各自搭車後互傳訊息確認安全並開玩笑互虧，同事間的日常親近感略增。",
-        "R2:teacher_a:8-4": "同意接收校內負荷支持管道資訊，並於到站後主動回傳收到貼圖保持溝通聯繫。",
-        "R3:teacher_a:5-2": "兩人一起笑完下錯站並自然傾聽家中狀況、未把聊天變輔導紀錄，情感親近明顯提升。",
-        "R4:teacher_a:1-2": "分開確認各自路線與下車站並互相提醒別再看到人跑就跟著衝，衝動行事傾向略降。",
-        "R1:teacher_a:8-4": "同事主動傳訊回覆已順利搭上車，向導師報平安。",
         "R1:teacher:8-4": "導師於搭車後主動傳訊關心同事是否順利搭上車。",
-        "R2:teacher_a:5-2": "導師先徵詢同意且不私下代報或通報主管，同事存下訊息並傳貼圖致意，互動友善。",
         "R2:teacher:8-4": "經同事點頭同意後，導師主動寫下並提供校內工作負荷支持窗口與方式。",
-        "R3:teacher_a:8-4": "同事在等車時向導師分享笑話與家人的近況。",
         "R3:teacher:1-2": "導師克制未立即拿出說教話術，改以輕鬆玩笑陪伴度過等車時間。",
-        "R4:teacher_a:8-4": "同事主動回訊告知這回沒有再坐過站。",
         "R4:teacher:1-2": "導師先拿手機核對車次轉乘，並表示下次不會再看到人跑就跟著衝。"
       },
       "semanticReviewed": true,
@@ -259,7 +251,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2384f88e5ca0d0da85c6d36ce3f23bd93c2b4de8a867691da3e121ba6faa2154",
+    "draftSha256": "2601c4192e2f1de4007bc52d84549d6463362b5534160d7d4bc5c941eb3e138e",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0083",
+    "sourcePath": "content/events-v1/G/G0073-G0096/G0083.md",
+    "beforeSHA256": "2384f88e5ca0d0da85c6d36ce3f23bd93c2b4de8a867691da3e121ba6faa2154",
+    "afterSHA256": "2601c4192e2f1de4007bc52d84549d6463362b5534160d7d4bc5c941eb3e138e",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 233,
+        "before": "teacher_a:5-2:+1; teacher_a:8-4:+1; teacher:8-4:+1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 240,
+        "before": "teacher_a:8-4:+1; teacher_a:5-2:+1; teacher:8-4:+1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 247,
+        "before": "teacher_a:5-2:+2; teacher_a:8-4:+1; teacher:1-2:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 254,
+        "before": "teacher_a:1-2:-1; teacher_a:8-4:+1; teacher:1-2:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "6e8ce9c4306adfbeecc170aef0a62babc1636944546dd0b4462a51b0561bf29b",
+    "previousDraftSHA256": "2384f88e5ca0d0da85c6d36ce3f23bd93c2b4de8a867691da3e121ba6faa2154",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-2",
+      "R2:teacher_a:8-4",
+      "R3:teacher_a:5-2",
+      "R4:teacher_a:1-2",
+      "R1:teacher_a:8-4",
+      "R2:teacher_a:5-2",
+      "R3:teacher_a:8-4",
+      "R4:teacher_a:8-4"
+    ]
   }
 }

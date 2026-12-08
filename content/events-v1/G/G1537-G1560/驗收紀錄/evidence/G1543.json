@@ -149,22 +149,13 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:12-4": "看到導師按正式建議補齊更正後，收斂追問並抽掉待追蹤便條，降低問責強度。",
-        "R1:staff_a:3-2": "察覺導師冷靜對照一般做法後，更清楚早上寄副本給主管過急。",
         "R1:teacher:1-2": "先私下請教同事一般做法而非當場回嘴或衝動發信，壓下急躁反應。",
         "R1:teacher:3-2": "透過資深同事提醒掌握補件與個資分寸，處置判斷更穩妥。",
         "R1:teacher:11-2": "多花一節課間向同事請教並對照更正格式，壓縮原本備課空檔。",
-        "R2:staff_a:12-4": "協商後鬆口除非逾期半天否則先訊問，放寬立即發副本問責門檻。",
-        "R2:staff_a:1-2": "被提醒後雖有防衛，仍收斂一逾期就立刻發信的衝動。",
         "R2:teacher:3-2": "抓準辦公室空檔提出具體可行的半天緩衝做法，判斷務實。",
         "R2:teacher:11-2": "占用午休前空檔與組長協商，延後原本桌上作業批改。",
-        "R3:staff_a:11-2": "導師自行整理清楚時間線，組長不必再花時間追查或補寫彙整。",
-        "R3:staff_a:12-4": "確認可核實工作脈絡後，將紅字問責追蹤改回一般黑色紀錄。",
         "R3:teacher:11-2": "額外翻查登記紀錄與整理收件時間線，明顯消耗教師時間餘裕。",
         "R3:teacher:3-2": "以可核實時間線取代口頭爭辯，處置精準。",
-        "R4:staff_a:3-2": "正式會談聽完影響後，承認自己當時只看兩小時就寄副本確實失準。",
-        "R4:staff_a:1-2": "在正式對談後收住急躁脾氣，未再衝動反擊。",
-        "R4:staff_a:12-4": "答應主動向主任補註已確認導師當天即在收齊，降低此次問責力道。",
         "R4:teacher:1-2": "忍住抄送更多人的報復衝動，改以正面會談處理。",
         "R4:teacher:11-2": "放學後額外排定十分鐘正式會談，消耗教師私人整理時間。"
       },
@@ -201,7 +192,105 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cf3b3e558858076e05b9e61409b4012e7a49179e90e1c15ce61044ad283ef534",
+    "draftSha256": "acce8266787a8c447f6232e03d6d58d5681d4c1604ee130bb395b97dacc8b8fe",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1543",
+    "sourcePath": "content/events-v1/G/G1537-G1560/G1543.md",
+    "beforeSHA256": "cf3b3e558858076e05b9e61409b4012e7a49179e90e1c15ce61044ad283ef534",
+    "afterSHA256": "acce8266787a8c447f6232e03d6d58d5681d4c1604ee130bb395b97dacc8b8fe",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 277,
+        "before": "staff_a:12-4:-1; staff_a:3-2:+1; teacher:1-2:-1; teacher:3-2:+1; teacher:11-2:-1",
+        "after": "teacher:1-2:-1; teacher:3-2:+1; teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 284,
+        "before": "staff_a:12-4:-1; staff_a:1-2:-1; teacher:3-2:+1; teacher:11-2:-1",
+        "after": "teacher:3-2:+1; teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "1-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 291,
+        "before": "staff_a:11-2:+1; staff_a:12-4:-1; teacher:11-2:-2; teacher:3-2:+1",
+        "after": "teacher:11-2:-2; teacher:3-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 298,
+        "before": "staff_a:3-2:+1; staff_a:1-2:-1; staff_a:12-4:-1; teacher:1-2:-1; teacher:11-2:-1",
+        "after": "teacher:1-2:-1; teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "534f78de4428068c00ee7081d97537dbc8bd3f2303eaa0e00bfdca4b11618d67",
+    "previousDraftSHA256": "cf3b3e558858076e05b9e61409b4012e7a49179e90e1c15ce61044ad283ef534",
+    "removedReasonKeys": [
+      "R1:staff_a:12-4",
+      "R1:staff_a:3-2",
+      "R2:staff_a:12-4",
+      "R2:staff_a:1-2",
+      "R3:staff_a:11-2",
+      "R3:staff_a:12-4",
+      "R4:staff_a:3-2",
+      "R4:staff_a:1-2",
+      "R4:staff_a:12-4"
+    ]
   }
 }

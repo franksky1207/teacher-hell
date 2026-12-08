@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:6-4": "同事主動談及先前被批評的經驗，較少迴避與人意見不合的情境",
-        "R1:teacher_a:2-4": "同事放下與導師比美的壓力，重新談自己喜歡的作品線條，當次愉悅感上升",
         "R1:teacher:6-4": "導師主動提出可拒絕的敏感談話，不用拍照掩過人際不適，迴避衝突傾向下降",
-        "R2:teacher_a:2-4": "同事因導師真心想嘗試陶藝而愉快分享經驗，當次心情提升",
         "R2:teacher:2-4": "導師因自行構想製作歪杯並查課而感到期待與好笑，愉悅感增加",
-        "R3:teacher_a:2-4": "同事在自選角度下介紹喜歡的杯緣，因作品獲尊重而高興",
-        "R3:teacher_a:9-2": "同事明確同意限定私人拍攝並提出角度限制，對安排的實際配合增加",
         "R3:teacher:6-4": "導師明確與同事協商照片界線及作品差異，不因怕尷尬而避談，衝突迴避傾向下降",
-        "R4:teacher_a:2-4": "同事透過自願速寫重新看見喜歡的杯型，情緒轉為愉快",
-        "R4:teacher_a:6-4": "同事不再避談先前因他人嫌棄而留下的形狀差異，衝突迴避傾向下降",
-        "R4:teacher:6-4": "導師直接問同事為何重視圖中那段形狀，聽其說出想修又留下的過程，不為怕談出不同看法而避開作品差異；未聲稱本R追問了誰批評作品",
-        "R2:teacher_a:6-4": "同事自己說出初次拉坏壓斜杯口的經驗，能坦然談作品失手而不避開話題，當次衝突迴避稍降；不是將未受邀的經驗分享算配合導師新安排"
+        "R4:teacher:6-4": "導師直接問同事為何重視圖中那段形狀，聽其說出想修又留下的過程，不為怕談出不同看法而避開作品差異；未聲稱本R追問了誰批評作品"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent／B24依正式SOP及暫行V3獨立完整核讀24篇96R一次、逐人本人因果與58庫審查，集中定向修正且只複核受影響R；原CLI、Stage2測試與工程檢查已通過"
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5b493985d36277b8018456fc73ef26bf106a991216dd0d322158b47d6045c16d",
+    "draftSha256": "dd884bf0a59012a3684335ac3d0ff62aa68ffe206e359a7ae9c4117be8cbab6d",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0561",
+    "sourcePath": "content/events-v1/G/G0553-G0576/G0561.md",
+    "beforeSHA256": "5b493985d36277b8018456fc73ef26bf106a991216dd0d322158b47d6045c16d",
+    "afterSHA256": "dd884bf0a59012a3684335ac3d0ff62aa68ffe206e359a7ae9c4117be8cbab6d",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 242,
+        "before": "teacher_a:6-4:-1;teacher_a:2-4:+1;teacher:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 249,
+        "before": "teacher_a:2-4:+1;teacher_a:6-4:-1;teacher:2-4:+1",
+        "after": "teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 256,
+        "before": "teacher_a:2-4:+1;teacher_a:9-2:+1;teacher:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 263,
+        "before": "teacher_a:2-4:+1;teacher_a:6-4:-1;teacher:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "fb3286af0dcbfc25cd35f85e8f6a5c817e91bd33486bd01de64834bc99d84c35",
+    "previousDraftSHA256": "5b493985d36277b8018456fc73ef26bf106a991216dd0d322158b47d6045c16d",
+    "removedReasonKeys": [
+      "R1:teacher_a:6-4",
+      "R1:teacher_a:2-4",
+      "R2:teacher_a:2-4",
+      "R3:teacher_a:2-4",
+      "R3:teacher_a:9-2",
+      "R4:teacher_a:2-4",
+      "R4:teacher_a:6-4",
+      "R2:teacher_a:6-4"
+    ]
   }
 }

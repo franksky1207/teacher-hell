@@ -218,24 +218,12 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:subject_teacher:2-3": "科任連堂勞累又撐到最後核對一件標籤，當次疲勞增加。",
-        "R1:subject_teacher:3-3": "科任親自確認教師補標的格式與內容，完成最後驗收，執行力得到實踐。",
-        "R1:subject_teacher:5-4": "教師公開還原整理功勞，科任對導師的不滿降低。",
         "R1:teacher:2-3": "導師額外補標並公開更正，忙碌與疲勞增加。",
         "R1:teacher:3-3": "教師親手按規格補標最後一件並完成交接，執行力提高。",
-        "R2:subject_teacher:2-3": "科任在先前連堂與收件後仍疲憊，當次不適未立刻消除。",
-        "R2:subject_teacher:3-3": "科任隔日親自核對最後標籤後完成歸位，執行力提高。",
-        "R2:subject_teacher:5-4": "教師尊重其疲勞並約定隔日共同確認，對導師不滿稍減。",
         "R2:teacher:2-3": "教師接手保管、隔日再核對兩次處置，疲勞增加。",
         "R2:teacher:3-3": "教師確實暫存、標記禁止領用並隔日完成交接，執行力提高。",
-        "R3:subject_teacher:2-3": "科任連堂後還等導師理解再共同標示，當次疲勞增加。",
-        "R3:subject_teacher:3-3": "科任坐下休息後仍親自參與最後標示和簽收，執行力提高。",
-        "R3:subject_teacher:5-4": "導師正面理解『順手』貶低勞動的問題，科任不滿稍減，尚未完全消除。",
         "R3:teacher:2-3": "教師多花課間聽取不滿與完成標示，疲勞增加。",
         "R3:teacher:3-3": "教師參與最後一件標示與交接，執行工作完成度提高。",
-        "R4:subject_teacher:2-3": "科任連堂疲累仍留下核對最後標籤，當次疲勞增加。",
-        "R4:subject_teacher:3-3": "科任親自核對標示並把材料歸位，執行力提高。",
-        "R4:subject_teacher:5-4": "教師雖以笑話道謝但承認此前說錯，科任不滿略有降低，仍要求正式更正。",
         "R4:teacher:2-3": "教師當面補標與道歉，疲勞增加。",
         "R4:teacher:3-3": "教師按科任格式完成最後一件標籤、數量與存放位置核對，執行力提高。"
       },
@@ -272,7 +260,123 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "726523f0592e753df13e28259410fe3b8fc802854d16f571000f1de7cc98d942",
+    "draftSha256": "c71f4b07cd3b8552ff933acaeffd89bb5d660e2ceb93c22d0c513d9c3c2d7a9b",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1686",
+    "sourcePath": "content/events-v1/G/G1681-G1704/G1686.md",
+    "beforeSHA256": "726523f0592e753df13e28259410fe3b8fc802854d16f571000f1de7cc98d942",
+    "afterSHA256": "c71f4b07cd3b8552ff933acaeffd89bb5d660e2ceb93c22d0c513d9c3c2d7a9b",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 265,
+        "before": "subject_teacher:2-3:+1; subject_teacher:3-3:+1; subject_teacher:5-4:-1; teacher:2-3:+1; teacher:3-3:+1",
+        "after": "teacher:2-3:+1; teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "5-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 272,
+        "before": "subject_teacher:2-3:+1; subject_teacher:3-3:+1; subject_teacher:5-4:-1; teacher:2-3:+1; teacher:3-3:+1",
+        "after": "teacher:2-3:+1; teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "5-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 279,
+        "before": "subject_teacher:2-3:+1; subject_teacher:3-3:+1; subject_teacher:5-4:-1; teacher:2-3:+1; teacher:3-3:+1",
+        "after": "teacher:2-3:+1; teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "5-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 286,
+        "before": "subject_teacher:2-3:+1; subject_teacher:3-3:+1; subject_teacher:5-4:-1; teacher:2-3:+1; teacher:3-3:+1",
+        "after": "teacher:2-3:+1; teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "5-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "40d530db2199812301c7024fb102c92b10d21c2a811fd8d1e147f1bc9839265b",
+    "previousDraftSHA256": "726523f0592e753df13e28259410fe3b8fc802854d16f571000f1de7cc98d942",
+    "removedReasonKeys": [
+      "R1:subject_teacher:2-3",
+      "R1:subject_teacher:3-3",
+      "R1:subject_teacher:5-4",
+      "R2:subject_teacher:2-3",
+      "R2:subject_teacher:3-3",
+      "R2:subject_teacher:5-4",
+      "R3:subject_teacher:2-3",
+      "R3:subject_teacher:3-3",
+      "R3:subject_teacher:5-4",
+      "R4:subject_teacher:2-3",
+      "R4:subject_teacher:3-3",
+      "R4:subject_teacher:5-4"
+    ]
   }
 }

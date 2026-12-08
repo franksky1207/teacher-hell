@@ -220,17 +220,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-2": "導師按實際課程及照看條件評估替代方案",
-        "R1:teacher_a:2-2": "同事仍因課務未確認而焦慮",
-        "R1:teacher_a:11-2": "同事等待安排確認占去原可就醫時段",
         "R2:teacher:3-2": "導師選擇可核對的正式接續方案",
-        "R2:teacher_a:2-2": "同事知道請假與支援正由正式窗口處理而稍安心",
-        "R2:teacher_a:11-2": "同事仍須等待核准才能安排行程",
         "R3:teacher:3-2": "導師按自身資格與課表核對能承接的範圍",
-        "R3:teacher_a:2-2": "同事因具體支援提案而焦慮稍減",
-        "R3:teacher_a:11-2": "同事仍受核定時程壓縮就醫空檔",
         "R4:teacher:3-2": "導師核實醫療可用時間並分清課務核准程序",
-        "R4:teacher_a:2-2": "同事得知實際接診機會而焦慮略緩",
-        "R4:teacher_a:3-2": "同事聽到有診次仍追問下一節誰接，開始把可接診資訊和合法離校條件分開衡量，當次判斷略增；知道可能的時段不等於已多出可自由支配時間。",
         "R1:teacher:11-2": "導師利用午間核對自作練習、照看及課務需求，占去自己一部分可調配的午休空檔；這筆是玩家本人時間，不是同事就醫時間。",
         "R2:teacher:11-2": "導師午間送出申請並須回覆幾通聯繫，耗用本人可支配空檔；同事仍待核准，並非導師替他取得更多時間。",
         "R3:teacher:11-2": "導師核對本人可接時段、原課務和值勤，額外花去本人午間規畫時間，餘裕稍減；僅提出有限支援，沒有假稱已正式代課。",
@@ -273,7 +265,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "422b83751ca03ea83b720de70678ae3ae544e9240db85d41c947fd825cd799b3",
+    "draftSha256": "1a041941efd9a4efea7574bc093398cb489da56152d3240b95d129673912af07",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0183",
+    "sourcePath": "content/events-v1/G/G0169-G0192/G0183.md",
+    "beforeSHA256": "422b83751ca03ea83b720de70678ae3ae544e9240db85d41c947fd825cd799b3",
+    "afterSHA256": "1a041941efd9a4efea7574bc093398cb489da56152d3240b95d129673912af07",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 233,
+        "before": "teacher:3-2:+1;teacher_a:2-2:+1;teacher_a:11-2:-1;teacher:11-2:-1",
+        "after": "teacher:3-2:+1;teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 240,
+        "before": "teacher:3-2:+1;teacher_a:2-2:-1;teacher_a:11-2:-1;teacher:11-2:-1",
+        "after": "teacher:3-2:+1;teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 247,
+        "before": "teacher:3-2:+1;teacher_a:2-2:-1;teacher_a:11-2:-1;teacher:11-2:-1",
+        "after": "teacher:3-2:+1;teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 254,
+        "before": "teacher:3-2:+1;teacher_a:2-2:-1;teacher_a:3-2:+1;teacher:11-2:-1",
+        "after": "teacher:3-2:+1;teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "c51d7ed25a7673b3b9c34f9d094cb3b4016946a4d2620349864e557d9b74208c",
+    "previousDraftSHA256": "422b83751ca03ea83b720de70678ae3ae544e9240db85d41c947fd825cd799b3",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-2",
+      "R1:teacher_a:11-2",
+      "R2:teacher_a:2-2",
+      "R2:teacher_a:11-2",
+      "R3:teacher_a:2-2",
+      "R3:teacher_a:11-2",
+      "R4:teacher_a:2-2",
+      "R4:teacher_a:3-2"
+    ]
   }
 }

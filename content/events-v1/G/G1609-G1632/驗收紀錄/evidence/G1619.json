@@ -221,20 +221,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:8-1": "導師兼顧學生感受與職員面子、溝通圓融，讓職員更肯定導師帶班專業。",
-        "R1:staff_a:9-4": "得知學生在走廊吹風屬正常課間活動，不再對走廊細故過度緊繃警覺。",
-        "R1:staff_a:11-2": "停止每節課間額外多跑一趟盯走廊，白天可自由休息的空檔增加。",
         "R1:teacher:11-2": "花了課間時間向學生解釋又私下與職員溝通，自身課間時間餘裕減少。",
-        "R2:staff_a:9-4": "將安全心力集中到放學前確實檢查窗鎖的具體把關上，校園安全意識維持高檔並更精準。",
-        "R2:staff_a:11-2": "白天大下課不必特地繞來本班走廊盯梢，日間時間餘裕增加。",
         "R2:teacher:9-4": "放學前門窗鎖閉有了固定把關，班級安全防護意識更落實。",
         "R2:teacher:11-2": "放學收尾須配合職員進班檢查窗鎖節奏，離校時間餘裕略減。",
-        "R3:staff_a:8-1": "得知導師直接向主管反映而非只跟自己講，對導師的專業信任度微降。",
-        "R3:staff_a:11-2": "主管分散勤務路線後減少高頻率繞行，日間時間餘裕增加。",
         "R3:teacher:11-2": "額外撥空跑行政處室找主管反映並指導風紀股長，時間餘裕減少。",
-        "R4:staff_a:7-2": "被導師提醒難得家裡有人接手快去休息，長期照護累積的緊繃感稍微鬆動。",
-        "R4:staff_a:8-1": "既被導師親切肯定又未被越權砍勤務，對導師的佩服與好感大幅提升。",
-        "R4:staff_a:11-2": "聽勸去休息室吹冷氣喝茶，真正享受到白天多出來的時間餘裕。",
         "R4:teacher:11-2": "花了一節課間親切安撫職員並回班向學生說明，時間餘裕略減。"
       }
     },
@@ -256,7 +246,111 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5a12e9fd97f485518dcaab3410cb696fb2bb76bc6411d94eebbad082180dc0cd",
+    "draftSha256": "25402d20329b194e714ae5b28a00619e20c218e08ef902ae1e771446639aece1",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1619",
+    "sourcePath": "content/events-v1/G/G1609-G1632/G1619.md",
+    "beforeSHA256": "5a12e9fd97f485518dcaab3410cb696fb2bb76bc6411d94eebbad082180dc0cd",
+    "afterSHA256": "25402d20329b194e714ae5b28a00619e20c218e08ef902ae1e771446639aece1",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 282,
+        "before": "`staff_a:8-1:+1; staff_a:9-4:-1; staff_a:11-2:+1; teacher:11-2:-1`",
+        "after": "`teacher:11-2:-1`",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 289,
+        "before": "`staff_a:9-4:+1; staff_a:11-2:+1; teacher:9-4:+1; teacher:11-2:-1`",
+        "after": "`teacher:9-4:+1; teacher:11-2:-1`",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 296,
+        "before": "`staff_a:8-1:-1; staff_a:11-2:+1; teacher:11-2:-1`",
+        "after": "`teacher:11-2:-1`",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 303,
+        "before": "`staff_a:7-2:-1; staff_a:8-1:+2; staff_a:11-2:+1; teacher:11-2:-1`",
+        "after": "`teacher:11-2:-1`",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "7-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-1",
+            "delta": 2
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "253afb221f9def38ee0b5c46a45b4eb28903cef7543e510851aba6f57b1a80ad",
+    "previousDraftSHA256": "5a12e9fd97f485518dcaab3410cb696fb2bb76bc6411d94eebbad082180dc0cd",
+    "removedReasonKeys": [
+      "R1:staff_a:8-1",
+      "R1:staff_a:9-4",
+      "R1:staff_a:11-2",
+      "R2:staff_a:9-4",
+      "R2:staff_a:11-2",
+      "R3:staff_a:8-1",
+      "R3:staff_a:11-2",
+      "R4:staff_a:7-2",
+      "R4:staff_a:8-1",
+      "R4:staff_a:11-2"
+    ]
   }
 }

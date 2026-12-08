@@ -219,17 +219,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:9-4": "職員親自比對動線與學生補述，明確修正安全情境辨識方式。",
-        "R2:staff_a:9-4": "職員實際辨識視線死角並調整風險判斷。",
-        "R2:staff_a:11-1": "原本兼看兩層樓之外，職員當次還親自陪走、核對轉角並畫下觀察點，增加一項已執行的協調工作；不只以原來負荷仍高作為新增理由。",
-        "R4:staff_a:9-4": "職員親見釐清流程並表明之後會先確認危險與違規事實，安全判斷更細緻。",
-        "R3:staff_a:1-2": "職員收住已無必要的追加喝止，等人群散開才向導師表達不滿，當次由急喊轉為延後說明，衝動反應稍降；「有完整狀況再談」不是已增加追蹤導師動態。",
-        "R1:staff_a:1-2": "職員聽取補充後承認誤判、收回哨子並表示下次先分清狀況，減少衝動吹哨。",
         "R1:teacher:11-1": "導師額外私下向學生查證並轉告職員釐清，增加一趟處理與任務負荷。",
         "R2:teacher:9-4": "導師與職員實地檢視走廊視線死角並確認吹哨叫停判準，強化校園安全意識。",
-        "R3:staff_a:12-2": "職員雖有不快但仍配合導師要求當場停止喝止，未再把學生叫回。",
         "R3:teacher:1-2": "導師及時止住追加喝止且未在現場公開爭論，保持克制。",
-        "R4:staff_a:12-2": "職員認同先停下再釐清的現場流程，並請導師協助向其他值勤人員轉達。",
         "R4:teacher:9-4": "導師向班級明確說明哨音先停與後續釐清機制，強化校園安全應對意識。"
       },
       "semanticReviewed": true,
@@ -253,7 +245,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d74b1c84349c0ee2aaa069b7b86609fdda478fb90d7d672e67a132cc499dd0a5",
+    "draftSha256": "88e316fa66c3564d820381dedcc654ab7f2c0e663f7000adcb672e2dabcede23",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0135",
+    "sourcePath": "content/events-v1/G/G0121-G0144/G0135.md",
+    "beforeSHA256": "d74b1c84349c0ee2aaa069b7b86609fdda478fb90d7d672e67a132cc499dd0a5",
+    "afterSHA256": "88e316fa66c3564d820381dedcc654ab7f2c0e663f7000adcb672e2dabcede23",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 227,
+        "before": "staff_a:9-4:+1;staff_a:1-2:-1;teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "1-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 234,
+        "before": "staff_a:9-4:+1;staff_a:11-1:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 241,
+        "before": "staff_a:1-2:-1;staff_a:12-2:+1;teacher:1-2:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 248,
+        "before": "staff_a:9-4:+1;staff_a:12-2:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "d7e5cdad5598b4977b7b2bf0cb57d85457b3b5255501ea420b289aefa9d73a6f",
+    "previousDraftSHA256": "d74b1c84349c0ee2aaa069b7b86609fdda478fb90d7d672e67a132cc499dd0a5",
+    "removedReasonKeys": [
+      "R1:staff_a:9-4",
+      "R2:staff_a:9-4",
+      "R2:staff_a:11-1",
+      "R4:staff_a:9-4",
+      "R3:staff_a:1-2",
+      "R1:staff_a:1-2",
+      "R3:staff_a:12-2",
+      "R4:staff_a:12-2"
+    ]
   }
 }

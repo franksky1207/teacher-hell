@@ -147,20 +147,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:3-3": "同事逐行核對兩個版本並補回新例，實際執行校稿工作。",
-        "R1:teacher_a:5-3": "教師承認擅刪並重視原創例子，同事對其願認錯的原則更敬重。",
         "R1:teacher:3-3": "導師親自比對與再排講義，執行校稿能力得以實踐。",
-        "R2:teacher_a:3-3": "同事恢復例子並共同刪重複引導，積極落實編輯任務。",
-        "R2:teacher_a:5-3": "教師主動道歉且讓出共編主導，同事敬重其願修正的態度。",
-        "R2:teacher_a:10-2": "導師當面交代上傳延誤並共同送件，同事不必持續催促，督促下降。",
         "R2:teacher:3-3": "導師共同刪改引導並完成新版送件，執行力增加。",
-        "R3:teacher_a:3-3": "同事將原創例另存試講素材且保留署名，確實完成改稿處置。",
-        "R3:teacher_a:5-3": "導師雖解釋版面，仍維持刪掉同事例子如期交件，使其對導師尊重下降。",
-        "R3:teacher_a:12-4": "同事未能理解導師為何先刪其新例並要求今後留下註解，問責要求增加。",
         "R3:teacher:3-3": "導師補建試講素材與啟用修訂註記，落實後續處理。",
-        "R4:teacher_a:3-3": "同事提出等量替換並親自校對新版，展現執行力。",
-        "R4:teacher_a:5-3": "教師聽進新例的教學理由，與同事共同修正，同事對其更敬重。",
-        "R4:teacher_a:10-2": "新版期限前完成上傳，同事對進度追問需求降低。",
         "R4:teacher:3-3": "導師完成等量替換並在期限內送件，執行力獲實踐。"
       }
     },
@@ -182,7 +171,117 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "786247fdcc600e454cdab231c9ce98c99c9d981e29713a0d89b34ef63a44b046",
+    "draftSha256": "31416139029079c697797d0c9580b6206b2630b3030394164d87b66c5c009d00",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1676",
+    "sourcePath": "content/events-v1/G/G1657-G1680/G1676.md",
+    "beforeSHA256": "786247fdcc600e454cdab231c9ce98c99c9d981e29713a0d89b34ef63a44b046",
+    "afterSHA256": "31416139029079c697797d0c9580b6206b2630b3030394164d87b66c5c009d00",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 204,
+        "before": "teacher_a:3-3:+1; teacher_a:5-3:+1; teacher:3-3:+1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 211,
+        "before": "teacher_a:3-3:+1; teacher_a:5-3:+1; teacher_a:10-2:-1; teacher:3-3:+1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 218,
+        "before": "teacher_a:3-3:+1; teacher_a:5-3:-1; teacher_a:12-4:+1; teacher:3-3:+1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 225,
+        "before": "teacher_a:3-3:+1; teacher_a:5-3:+1; teacher_a:10-2:-1; teacher:3-3:+1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "da7bf59cd238592236c10e5f8835eb8eeb7a199972787464d952137518996e4b",
+    "previousDraftSHA256": "786247fdcc600e454cdab231c9ce98c99c9d981e29713a0d89b34ef63a44b046",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-3",
+      "R1:teacher_a:5-3",
+      "R2:teacher_a:3-3",
+      "R2:teacher_a:5-3",
+      "R2:teacher_a:10-2",
+      "R3:teacher_a:3-3",
+      "R3:teacher_a:5-3",
+      "R3:teacher_a:12-4",
+      "R4:teacher_a:3-3",
+      "R4:teacher_a:5-3",
+      "R4:teacher_a:10-2"
+    ]
   }
 }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readFile} from 'node:fs/promises';
+import {numericSourcePins} from '../scripts/tg-numeric-source-pins.mjs';
 import {compileReviewRecord,reviewSections,syncReviewPackets} from '../scripts/tg-compile-qualification-reviews.mjs';
 import {TG_BASE_QUALIFICATIONS,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {TG_REVIEW_PACKETS} from '../src/runtime/tg-qualification-reviews.generated.js';
@@ -145,10 +146,12 @@ test('named school subjects cannot be invented or added to an unassigned cast sl
  const m=JSON.parse(await readFile(join(root,'docs/19-B-資格續工進度.json')));
  const id='G1092',p=m.reviewed[id],story=tgCareerStory(id);
  const row=JSON.parse((await readFile(join(root,p.packet),'utf8')).split('\n')[p.line-1]);
- assert.equal((await compileReviewRecord(root,story,row)).rule.roles[0].teachingSubject,'國文');
- await assert.rejects(compileReviewRecord(root,story,{...row,cast:[{...row.cast[0],teachingSubject:'藝能'}]}),/specific subject/);
- await assert.rejects(compileReviewRecord(root,story,{...row,cast:[{...row.cast[0],teachesHome:false}]}),/specific subject/);
- await assert.rejects(compileReviewRecord(root,story,{...row,checks:[{kind:'has-school-subject-teacher',subject:'健康教育'}]}),/formal school subject/);
+ const cleanup=await numericSourcePins(root)(story);
+ await assert.rejects(compileReviewRecord(root,story,row),/pinned source mismatch/);
+ assert.equal((await compileReviewRecord(root,story,row,cleanup)).rule.roles[0].teachingSubject,'國文');
+ await assert.rejects(compileReviewRecord(root,story,{...row,cast:[{...row.cast[0],teachingSubject:'藝能'}]},cleanup),/specific subject/);
+ await assert.rejects(compileReviewRecord(root,story,{...row,cast:[{...row.cast[0],teachesHome:false}]},cleanup),/specific subject/);
+ await assert.rejects(compileReviewRecord(root,story,{...row,checks:[{kind:'has-school-subject-teacher',subject:'健康教育'}]},cleanup),/formal school subject/);
 });
 
 test('review compiler refuses unattributed records or a same-child handover with unqualified contacts',async()=>{

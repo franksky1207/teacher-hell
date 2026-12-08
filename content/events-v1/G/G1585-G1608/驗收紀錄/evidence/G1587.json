@@ -151,24 +151,13 @@
         "R1:teacher:1-1": "即刻守住教室與全班學生的防火安全責任。",
         "R1:teacher:8-3": "不輕信網傳影片引發的恐慌解法，依科學散熱常識判斷。",
         "R1:teacher:9-4": "高度警覺密閉空間集中存放鋰電池的火災風險。",
-        "R1:staff_a:8-3": "被點破後開始懷疑群組短影音的做法未必可靠。",
-        "R1:staff_a:9-4": "學到密閉集中鋰電池更危險的正確安全觀念。",
-        "R1:staff_a:10-1": "一番挺導師的好意被當場喊停下不了台，支持熱情略微受挫。",
         "R2:teacher:1-1": "主動接下班級正確用電與電池膨脹檢查宣導責任。",
         "R2:teacher:9-4": "不僅擋下錯誤保管，還把正確防災觀念落實到全班學生。",
-        "R2:staff_a:1-1": "見導師確實進班宣導，對安全責任交待感到放心。",
-        "R2:staff_a:8-3": "理解網路恐慌影片不等於正確處置，不再盲信。",
-        "R2:staff_a:9-4": "補上鋰電池散熱與防膨脹的正確安全認知。",
         "R3:teacher:1-1": "謹慎向總務設備專業權責單位查證確認安全規範。",
         "R3:teacher:8-3": "以正式專業指引取代網傳影片恐慌。",
         "R3:teacher:9-4": "確實掌握合規的校園鋰電池防災標準。",
-        "R3:staff_a:8-3": "經總務專業窗口當面澄清，徹底修正對網傳影片的誤信。",
-        "R3:staff_a:9-4": "明確掌握校內正確鋰電池防災規範。",
-        "R3:staff_a:10-1": "導師給足台階並邀他同去確認，更信任與支持導師的處事。",
         "R4:teacher:1-1": "有落實班級書包放置安全提醒，守住不進木櫃的底線。",
-        "R4:teacher:9-4": "為避開當場衝突未向同事澄清錯誤防災觀念，安全溝通留有缺口。",
-        "R4:staff_a:8-3": "仍深信網傳影片的風險，未被導師導正。",
-        "R4:staff_a:10-1": "見導師沒採納集中鎖櫃又沒解釋清楚，對導師處理安全問題的支持度微降。"
+        "R4:teacher:9-4": "為避開當場衝突未向同事澄清錯誤防災觀念，安全溝通留有缺口。"
       }
     },
     "stage3": {
@@ -189,7 +178,117 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0722bbc353694592fac3298617cb3ed94dbb89686898b9f2146a35835008b38b",
+    "draftSha256": "c9febb37ca036251a627b46f3a4c2be25c8c1ea210ff12b535ad687c2321e9ef",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1587",
+    "sourcePath": "content/events-v1/G/G1585-G1608/G1587.md",
+    "beforeSHA256": "0722bbc353694592fac3298617cb3ed94dbb89686898b9f2146a35835008b38b",
+    "afterSHA256": "c9febb37ca036251a627b46f3a4c2be25c8c1ea210ff12b535ad687c2321e9ef",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 278,
+        "before": "teacher:1-1:+1; teacher:8-3:-1; teacher:9-4:+1; staff_a:8-3:-1; staff_a:9-4:+1; staff_a:10-1:-1",
+        "after": "teacher:1-1:+1; teacher:8-3:-1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 285,
+        "before": "teacher:1-1:+1; teacher:9-4:+2; staff_a:1-1:+1; staff_a:8-3:-1; staff_a:9-4:+1",
+        "after": "teacher:1-1:+1; teacher:9-4:+2",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 292,
+        "before": "teacher:1-1:+1; teacher:8-3:-1; teacher:9-4:+1; staff_a:8-3:-2; staff_a:9-4:+2; staff_a:10-1:+1",
+        "after": "teacher:1-1:+1; teacher:8-3:-1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 2
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 299,
+        "before": "teacher:1-1:+1; teacher:9-4:-1; staff_a:8-3:+1; staff_a:10-1:-1",
+        "after": "teacher:1-1:+1; teacher:9-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "b4e5c7d9d1e35a892bd9ad91bf1ff46f7b079ef9decef3f307dacbb67a7771af",
+    "previousDraftSHA256": "0722bbc353694592fac3298617cb3ed94dbb89686898b9f2146a35835008b38b",
+    "removedReasonKeys": [
+      "R1:staff_a:8-3",
+      "R1:staff_a:9-4",
+      "R1:staff_a:10-1",
+      "R2:staff_a:1-1",
+      "R2:staff_a:8-3",
+      "R2:staff_a:9-4",
+      "R3:staff_a:8-3",
+      "R3:staff_a:9-4",
+      "R3:staff_a:10-1",
+      "R4:staff_a:8-3",
+      "R4:staff_a:10-1"
+    ]
   }
 }

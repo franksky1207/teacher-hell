@@ -220,17 +220,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:6-4": "導師沒有迴避失言，直接道歉與更正",
-        "R1:teacher_a:12-4": "同事繼續要求導師向已聽見錯誤說法者交代",
-        "R1:teacher_a:2-1": "導師承認疏漏與更正後，同事當場怒氣稍緩",
         "R2:teacher:6-4": "導師主動更正原失實紀錄而非避談",
-        "R2:teacher_a:12-4": "同事仍要求教師確實交代墊付及費用處理",
-        "R2:teacher_a:2-1": "同事看見墊付事實被正確記錄後怒氣稍緩",
-        "R3:teacher_a:12-4": "同事繼續要求更正先前的零成本說法",
-        "R3:teacher_a:6-4": "同事直接指出原會議說法仍須處理，而非隱忍不提",
         "R4:teacher:6-4": "導師主動面對同事對拒借遭批評的擔心",
-        "R4:teacher_a:6-4": "同事清楚表達拒借權利而非繼續沉默",
-        "R3:teacher:6-4": "導師正面處理私人耗材被算入庫存的衝突、提出正式需求並承認原說法仍須更正，減少迴避；核對學校耗材不是增加導師個人生活資源。",
-        "R4:teacher_a:7-3": "同事將剩餘私人釘書針收回，明確只供原約用量、明天不自動供應，保住本人可支配耗材並減少未來自費消耗；小幅資源保全不等於憑空新增物品，也不把導師心裡知道要更正當成同事已追問。"
+        "R3:teacher:6-4": "導師正面處理私人耗材被算入庫存的衝突、提出正式需求並承認原說法仍須更正，減少迴避；核對學校耗材不是增加導師個人生活資源。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -265,7 +257,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4a386f4a96459cd95ab505a182a2d9cb7e1b411f5e36a4788702dbb4315a608d",
+    "draftSha256": "b39a4735ab13ca8744353f748f23379dab80518df93f185f9aa01f6e3369dccc",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0154",
+    "sourcePath": "content/events-v1/G/G0145-G0168/G0154.md",
+    "beforeSHA256": "4a386f4a96459cd95ab505a182a2d9cb7e1b411f5e36a4788702dbb4315a608d",
+    "afterSHA256": "b39a4735ab13ca8744353f748f23379dab80518df93f185f9aa01f6e3369dccc",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 238,
+        "before": "teacher:6-4:-1;teacher_a:12-4:+1;teacher_a:2-1:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 245,
+        "before": "teacher:6-4:-1;teacher_a:12-4:+1;teacher_a:2-1:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 252,
+        "before": "teacher:6-4:-1;teacher_a:12-4:+1;teacher_a:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 259,
+        "before": "teacher:6-4:-1;teacher_a:6-4:-1;teacher_a:7-3:+1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "64b812e5408b3bf62a7afb93ba9ad0035146d206ea2cf4bcbc69a694c7ec655e",
+    "previousDraftSHA256": "4a386f4a96459cd95ab505a182a2d9cb7e1b411f5e36a4788702dbb4315a608d",
+    "removedReasonKeys": [
+      "R1:teacher_a:12-4",
+      "R1:teacher_a:2-1",
+      "R2:teacher_a:12-4",
+      "R2:teacher_a:2-1",
+      "R3:teacher_a:12-4",
+      "R3:teacher_a:6-4",
+      "R4:teacher_a:6-4",
+      "R4:teacher_a:7-3"
+    ]
   }
 }

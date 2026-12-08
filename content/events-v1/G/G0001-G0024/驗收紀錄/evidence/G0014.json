@@ -152,17 +152,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:2-1": "導師承認硬講後任課仍重放粉筆、直接表達怒意並另談代講界線。",
-        "R2:teacher_a:11-1": "導師分擔板書更正與照看，減少任課一邊講解一邊清錯的即時工作。",
-        "R3:teacher_a:11-1": "短答提供影響證據但新增分類判讀與針對錯法的補救教學。",
-        "R4:teacher_a:10-3": "接受先讓學生講反例，確認推理有效並調整本節教學節奏。",
-        "R1:teacher_a:11-1": "任課老師須接手用模型收束導師講錯的部分，並留下學生反例與溝通代講界線，額外負荷增加。",
         "R1:teacher:11-1": "導師公開承認硬講並須另找時間與任課釐清難堪與代講界線，後續溝通與心理負荷增加。",
-        "R2:teacher_a:10-3": "導師主動改正板書並轉交保留的學生問題，任課老師無須邊教邊擦錯且願於空檔再看，合作度提升。",
         "R2:teacher:11-1": "導師協助改正黑板、巡看後排筆記並整理保留問題交給任課老師，承擔善後照看任務負荷。",
-        "R3:teacher_a:2-1": "看到仍有短答沿用導師錯法且進度被打斷重說，任課老師皺眉並叮囑別再自行判對錯，略顯惱火。",
         "R3:teacher:11-1": "導師須按座位整理兩疊短答、收齊題紙並回應學生對算分的疑問，現場作業負荷增加。",
-        "R4:teacher_a:11-1": "因討論學生反例壓縮原定新進度，任課老師須保留後半折頁另行補課，教學進度負荷增加。",
         "R4:teacher:11-1": "原本預定新段落來不及全上，任課提醒這幾分鐘仍須補回，導師後續協調與補救負荷增加。"
       },
       "semanticReviewed": true,
@@ -186,7 +178,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d993d38aa8a2988af959ab116277d2856b01b864eb8eb52f4316c02460a4f5d2",
+    "draftSha256": "b530e5b956c980ef27dd58669d14797d128bf6c98b8a8e15f2a20a117ea2be07",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0014",
+    "sourcePath": "content/events-v1/G/G0001-G0024/G0014.md",
+    "beforeSHA256": "d993d38aa8a2988af959ab116277d2856b01b864eb8eb52f4316c02460a4f5d2",
+    "afterSHA256": "b530e5b956c980ef27dd58669d14797d128bf6c98b8a8e15f2a20a117ea2be07",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 269,
+        "before": "teacher_a:2-1:+2; teacher_a:11-1:+1; teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 276,
+        "before": "teacher_a:11-1:-1; teacher_a:10-3:+1; teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 283,
+        "before": "teacher_a:11-1:+2; teacher_a:2-1:+1; teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 290,
+        "before": "teacher_a:10-3:+2; teacher_a:11-1:+1; teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "024405e2a7fa46e63a0c02819cc44fb243e3aff65f815ca7397c4c90ebea88e7",
+    "previousDraftSHA256": "d993d38aa8a2988af959ab116277d2856b01b864eb8eb52f4316c02460a4f5d2",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-1",
+      "R2:teacher_a:11-1",
+      "R3:teacher_a:11-1",
+      "R4:teacher_a:10-3",
+      "R1:teacher_a:11-1",
+      "R2:teacher_a:10-3",
+      "R3:teacher_a:2-1",
+      "R4:teacher_a:11-1"
+    ]
   }
 }

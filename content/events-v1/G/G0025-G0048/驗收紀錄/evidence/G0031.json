@@ -224,18 +224,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:11-1": "按實際最小可借時段縮限提案，停下其餘試行準備、回原工作。",
-        "R2:teacher_a:11-1": "從全班縮為一組，只準備一份並等待核准，不再空出整晚。",
-        "R4:teacher_a:11-1": "保留原回饋、停止本週未定試行的反覆挪移，工作不再同步漂移。",
-        "R3:teacher_a:8-1": "因未獲場地核准即提前換班卻被臨時撤下試行，要求下次確認核准再邀，對導師事前組織可靠度的肯定略降。",
-        "R3:teacher_a:11-1": "本週試行正式取消並劃掉試行欄，暫時卸下該週新增的工作負荷。",
         "R1:teacher:6-3": "導師主動與同事按確定可申請範圍重寫提案，並約好回報消息的時間。",
-        "R1:teacher_a:8-1": "同事與導師對齊明確的等待標的與回報時間，並向家裡誠實說明不再先答應新日期。",
         "R2:teacher:11-1": "導師將初試範圍縮為一組、不先行留學生試辦，減少當下協調與試辦負荷。",
-        "R2:teacher_a:8-1": "同事主動提出其他組是否覺得被漏掉的疑慮與導師對齊，並確認核准後再通知家裡。",
         "R3:teacher:11-1": "本週試行正式取消，停止可撤的準備工作，減輕後續執行負荷。",
-        "R4:teacher:11-1": "撤掉未核准試行日期並照原方式回覆，避免原工作繼續漂移增加負荷。",
-        "R4:teacher_a:8-1": "同事明確提出未來場地通知的提前量需求，導師記下並對齊工作節奏。"
+        "R4:teacher:11-1": "撤掉未核准試行日期並照原方式回覆，避免原工作繼續漂移增加負荷。"
       },
       "semanticReviewed": true,
       "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
@@ -258,7 +250,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3e2128d346eb6c3d3a16e55b357bd2dcdfd71754a1de976c32ac104b817b1d7b",
+    "draftSha256": "6d24186759f0b8e21859987cd2478d5bfdd9456b0eb435baea12015f3b239492",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0031",
+    "sourcePath": "content/events-v1/G/G0025-G0048/G0031.md",
+    "beforeSHA256": "3e2128d346eb6c3d3a16e55b357bd2dcdfd71754a1de976c32ac104b817b1d7b",
+    "afterSHA256": "6d24186759f0b8e21859987cd2478d5bfdd9456b0eb435baea12015f3b239492",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 229,
+        "before": "teacher:6-3:+1; teacher_a:8-1:+1; teacher_a:11-1:-1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 236,
+        "before": "teacher:11-1:-1; teacher_a:8-1:+1; teacher_a:11-1:-1",
+        "after": "teacher:11-1:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 243,
+        "before": "teacher:11-1:-1; teacher_a:8-1:-1; teacher_a:11-1:-1",
+        "after": "teacher:11-1:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 250,
+        "before": "teacher:11-1:-1; teacher_a:8-1:+1; teacher_a:11-1:-1",
+        "after": "teacher:11-1:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "1c039dcc786d4087f36227908d02419f3882700159f863fa4c2d8f219b0805c7",
+    "previousDraftSHA256": "3e2128d346eb6c3d3a16e55b357bd2dcdfd71754a1de976c32ac104b817b1d7b",
+    "removedReasonKeys": [
+      "R1:teacher_a:11-1",
+      "R2:teacher_a:11-1",
+      "R4:teacher_a:11-1",
+      "R3:teacher_a:8-1",
+      "R3:teacher_a:11-1",
+      "R1:teacher_a:8-1",
+      "R2:teacher_a:8-1",
+      "R4:teacher_a:8-1"
+    ]
   }
 }

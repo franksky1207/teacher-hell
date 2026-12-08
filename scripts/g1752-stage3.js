@@ -7,6 +7,7 @@ import { basename } from 'node:path';
 import { sha256 } from './g1752-stage1.js';
 import { validateG1752Stage2Story } from './g1752-stage2.js';
 import { readStoryMetadata, officialGStoryIdPattern } from './story-catalog.js';
+import { hasContextualNumericOnlyGApproval } from './tg-contextual-numeric-migration.js';
 import { parseReaderStory } from './export-story-reader.mjs';
 import { compileStoryPreview, storyOpeningPages } from '../src/runtime/story-preview-content.js';
 
@@ -167,10 +168,31 @@ export function validateG1752Stage3Story({
     });
   }
 
-  const staleApproval =
+  const approvedOtherSource =
     stage3Ev.semanticApproved === true &&
-    typeof stage3Ev.sourceVersion === 'string' &&
     stage3Ev.sourceVersion !== currentSha;
+
+  // Use the same reversible, digest-pinned exception as the export catalogue.
+  // It retains the previous semantic review; this check does not authenticate
+  // or claim a fresh semantic approval for the new source.
+  let contextualNumericOnlyRevalidated = false;
+  if (approvedOtherSource && evidence?.contextualNpcNumericMigration) {
+    try {
+      const entry = readStoryMetadata(mdText, storyId, filePath);
+      contextualNumericOnlyRevalidated =
+        evidence.storyId === storyId && evidence.status === 'stage3-passed' &&
+        evidence.seedId === entry.seedId && stage3Ev.status === 'passed' &&
+        stage3Ev.avgValidated === true && Boolean(stage3Ev.reviewer?.trim()) &&
+        Number.isFinite(Date.parse(stage3Ev.approvedAt)) &&
+        hasContextualNumericOnlyGApproval(entry, evidence, currentSha);
+      if (!contextualNumericOnlyRevalidated) {
+        addErr('evidence.stage3.contextualNpcNumericMigration', '情境NPC數值清理沒有可追溯的原始階段三核准及雜湊證明');
+      }
+    } catch (error) {
+      addErr('evidence.stage3.contextualNpcNumericMigration', error.message);
+    }
+  }
+  const staleApproval = approvedOtherSource && !contextualNumericOnlyRevalidated;
 
   let state = 'invalid';
   if (errors.length === 0) {
@@ -187,6 +209,8 @@ export function validateG1752Stage3Story({
     state,
     sourceSha256: currentSha,
     staleApproval,
+    contextualNumericOnlyRevalidated: state === 'stage3-passed' && contextualNumericOnlyRevalidated,
+    originallyApprovedSourceSha256: stage3Ev.sourceVersion ?? null,
     errors,
     summary,
     performanceAudit: compiled ? auditStoryPerformance(detail, compiled) : null,

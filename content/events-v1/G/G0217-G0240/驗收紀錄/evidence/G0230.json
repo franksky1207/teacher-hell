@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:4-1": "導師選擇先把教學效益說清楚再爭取正式評估，將做出適用課材而非買齊樣本作為本次努力目標，成就動機小幅提高；不是完成評估就自動加能力。",
-        "R1:teacher_a:10-3": "同事接受縮小需求範圍",
-        "R1:teacher_a:11-4": "同事撤回原自費提供昂貴材料的意願",
         "R2:teacher:6-4": "導師主動面對原本難開口的待遇問題",
-        "R2:teacher_a:6-4": "同事自行向有權窗口詢問",
-        "R2:teacher_a:10-3": "同事願調整先買材料的要求",
         "R3:teacher:4-1": "導師願把教學想法放進可試做的小步驟、以實際效果檢查，而非停在勸人別買，對推進教學成果的動機略增。",
-        "R3:teacher_a:10-3": "同事依試做結果調整要求",
-        "R3:teacher_a:11-4": "同事停止打算自費購買非必要材料",
-        "R4:teacher:4-1": "導師由只在旁勸說轉為願投入一次共同備課，想把可用教案做出來的意願略增；不是把同事得人力直接算成玩家資源或精神。",
-        "R4:teacher_a:10-3": "同事接受先備課後評估購物",
-        "R4:teacher_a:11-4": "同事暫停自費提供非必要材料"
+        "R4:teacher:4-1": "導師由只在旁勸說轉為願投入一次共同備課，想把可用教案做出來的意願略增；不是把同事得人力直接算成玩家資源或精神。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -191,7 +183,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b4c31020af2eeec6827a7221ffb581b2e627af52228018b15307ae4295c81eed",
+    "draftSha256": "e0d05e16fca0136f9362bc9031ccaf50007cd7462905efd010a5228a3fdc65c3",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0230",
+    "sourcePath": "content/events-v1/G/G0217-G0240/G0230.md",
+    "beforeSHA256": "b4c31020af2eeec6827a7221ffb581b2e627af52228018b15307ae4295c81eed",
+    "afterSHA256": "e0d05e16fca0136f9362bc9031ccaf50007cd7462905efd010a5228a3fdc65c3",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 239,
+        "before": "teacher:4-1:+1;teacher_a:10-3:+1;teacher_a:11-4:-1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 246,
+        "before": "teacher:6-4:-1;teacher_a:6-4:-1;teacher_a:10-3:+1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 253,
+        "before": "teacher:4-1:+1;teacher_a:10-3:+1;teacher_a:11-4:-1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 260,
+        "before": "teacher:4-1:+1;teacher_a:10-3:+1;teacher_a:11-4:-1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "78b1fc2a6caee011eff71d708b81154457ebee93b8d23202b3dbcbddc31b7db1",
+    "previousDraftSHA256": "b4c31020af2eeec6827a7221ffb581b2e627af52228018b15307ae4295c81eed",
+    "removedReasonKeys": [
+      "R1:teacher_a:10-3",
+      "R1:teacher_a:11-4",
+      "R2:teacher_a:6-4",
+      "R2:teacher_a:10-3",
+      "R3:teacher_a:10-3",
+      "R3:teacher_a:11-4",
+      "R4:teacher_a:10-3",
+      "R4:teacher_a:11-4"
+    ]
   }
 }

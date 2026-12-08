@@ -219,19 +219,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-4": "伯伯願意修正做法且沒有責怪教師，教師當下尷尬緩解。",
-        "R1:staff_a:8-3": "伯伯承認先前未向導師確認便相信片面消息，輕信傾向下降。",
-        "R1:staff_a:10-1": "伯伯仍支持導師處理方式，並願意配合先核對需求。",
-        "R1:staff_a:5-2": "教師以尊重方式提出界線，伯伯感到關係仍親近。",
         "R2:teacher:2-4": "返還過程讓教師看見伯伯難堪，當下愉悅感下降。",
-        "R2:staff_a:8-3": "警衛本人拿教師交付的無活動確認對照原借用登記，辨出原用途僅依轉述、缺正式需求，輕信收斂；不只重算開場已聽見沒有義賣。",
-        "R2:staff_a:5-2": "伯伯因需自行向總務及旁人解釋而感到與教師之間有些疏遠。",
         "R3:teacher:2-4": "教師完成自己提出的有限協助，對把尷尬收拾好感到踏實愉快。",
-        "R3:staff_a:5-2": "伯伯看見教師願意親自協助善後，親近感增加。",
-        "R3:staff_a:10-1": "伯伯認同教師在安全及權責內處理返還，決策支持提高。",
-        "R4:teacher:2-4": "外界仍有人詢問義賣，教師未能完全消除尷尬，當下愉悅下降。",
-        "R4:staff_a:5-2": "伯伯感到教師不再願意談這件小事，親近感略降。",
-        "R4:staff_a:10-1": "警衛本人明說不太贊成教師只談返還、不再談來源的處理，對該具體決策支持降低；不以停止對外誇讚教師等同支持降低。",
-        "R3:staff_a:8-3": "警衛本人在原崗位打開正式活動通知，對照日期及借用用途並註明原需求未經確認，實際由傳聞改為查源；非僅重複第一階段已澄清無義賣或口頭承諾。"
+        "R4:teacher:2-4": "外界仍有人詢問義賣，教師未能完全消除尷尬，當下愉悅下降。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
@@ -254,7 +244,111 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d3733345621df3fc5830ce7befc2c6210103261bcda0b2dd565891ea6ce4de89",
+    "draftSha256": "d0d6d2cc766876577f896328e17d92a4d57d9b05c90017be9078c598713dd678",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0821",
+    "sourcePath": "content/events-v1/G/G0817-G0840/G0821.md",
+    "beforeSHA256": "d3733345621df3fc5830ce7befc2c6210103261bcda0b2dd565891ea6ce4de89",
+    "afterSHA256": "d0d6d2cc766876577f896328e17d92a4d57d9b05c90017be9078c598713dd678",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 236,
+        "before": "teacher:2-4:+1;staff_a:8-3:-1;staff_a:10-1:+1;staff_a:5-2:+1",
+        "after": "teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 243,
+        "before": "teacher:2-4:-1;staff_a:8-3:-1;staff_a:5-2:-1",
+        "after": "teacher:2-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 250,
+        "before": "teacher:2-4:+1;staff_a:5-2:+1;staff_a:10-1:+1;staff_a:8-3:-1",
+        "after": "teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 257,
+        "before": "teacher:2-4:-1;staff_a:5-2:-1;staff_a:10-1:-1",
+        "after": "teacher:2-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "0ef2852e940ee74118af2a51f790027b42e175feebd7d25c2659f9cd349e88e4",
+    "previousDraftSHA256": "d3733345621df3fc5830ce7befc2c6210103261bcda0b2dd565891ea6ce4de89",
+    "removedReasonKeys": [
+      "R1:staff_a:8-3",
+      "R1:staff_a:10-1",
+      "R1:staff_a:5-2",
+      "R2:staff_a:8-3",
+      "R2:staff_a:5-2",
+      "R3:staff_a:5-2",
+      "R3:staff_a:10-1",
+      "R4:staff_a:5-2",
+      "R4:staff_a:10-1",
+      "R3:staff_a:8-3"
+    ]
   }
 }

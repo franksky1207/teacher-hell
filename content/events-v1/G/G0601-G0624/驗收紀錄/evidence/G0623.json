@@ -217,17 +217,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:10-3": "同事把原留共同頁的格子改作自選頁，實際接受各自製作的條件變動，協商彈性增加。",
-        "R1:teacher_a:12-2": "同事湊近看教師手機的新街景並問會挑哪張，對導師私人攝影動向的注意有具體增加。",
         "R1:teacher:7-3": "教師實際以自己的舊相簿兩格貼照片，消耗原有可用頁面，個人可用資源小減；不是不買新本就減資源。",
-        "R2:teacher_a:10-3": "同事放下須等共同選妥再買的條件，接受各依預算獨立選購，實際調整協商要求。",
-        "R2:teacher_a:12-2": "同事看教師挑封面並主動問街景要放哪頁，注意的是教師本人的攝影與製冊動向。",
         "R2:teacher:7-3": "教師實際支付厚本差額、收起自己的收據，個人可用預算減少；不扣同事款項，也不算獲得對方照片。",
-        "R3:teacher_a:10-3": "同事明說共同紙頁可以先不做，調整原先合留一張的要求，協商彈性增加；不據此推成電子檔授權。",
-        "R3:teacher_a:12-2": "同事主動確認教師交換後的存檔與公開用途，對導師將如何使用照片的注意增加，非照片已交。",
         "R3:teacher:4-1": "教師在交換未成後仍主動圈出自己三張街景、準備完成第一頁，對本人新攝影成果的追求增強；不是把未收到的照片扣資源。",
-        "R4:teacher_a:10-3": "同事明確改成今天各自選、不等一起選妥，對原共同製作條件有所退讓，不代表同意散步日期。",
-        "R4:teacher_a:12-2": "同事問下雨是否還拍、仍留意教師街景興趣，當次對導師攝影動向的注意增加，不以此推約成。",
         "R4:teacher:4-1": "教師因原想完成的共同頁與邀約皆未定，實際收起草圖、暫停當日製冊進度，對本次製冊目標的急切追求減弱；未虛構任何花費。"
       },
       "semanticReviewed": true,
@@ -263,7 +255,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0c21bd65dd2cc2c82d9bc0245fc2f9d2c2b989b9d0f01a2aa9ecc51c766e4cc3",
+    "draftSha256": "2b9451517d959119ed73b04be46694b1e54306d59d7cf0ec493ba90bdfe4ae53",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0623",
+    "sourcePath": "content/events-v1/G/G0601-G0624/G0623.md",
+    "beforeSHA256": "0c21bd65dd2cc2c82d9bc0245fc2f9d2c2b989b9d0f01a2aa9ecc51c766e4cc3",
+    "afterSHA256": "2b9451517d959119ed73b04be46694b1e54306d59d7cf0ec493ba90bdfe4ae53",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 298,
+        "before": "teacher_a:10-3:+1;teacher_a:12-2:+1;teacher:7-3:-1",
+        "after": "teacher:7-3:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 305,
+        "before": "teacher_a:10-3:+1;teacher_a:12-2:+1;teacher:7-3:-1",
+        "after": "teacher:7-3:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 312,
+        "before": "teacher_a:10-3:+1;teacher_a:12-2:+1;teacher:4-1:+1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 319,
+        "before": "teacher_a:10-3:+1;teacher_a:12-2:+1;teacher:4-1:-1",
+        "after": "teacher:4-1:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "6fcd2ed1a6d427995e79f9187c0935be2cc9e3bca2e50098802d942b427326d5",
+    "previousDraftSHA256": "0c21bd65dd2cc2c82d9bc0245fc2f9d2c2b989b9d0f01a2aa9ecc51c766e4cc3",
+    "removedReasonKeys": [
+      "R1:teacher_a:10-3",
+      "R1:teacher_a:12-2",
+      "R2:teacher_a:10-3",
+      "R2:teacher_a:12-2",
+      "R3:teacher_a:10-3",
+      "R3:teacher_a:12-2",
+      "R4:teacher_a:10-3",
+      "R4:teacher_a:12-2"
+    ]
   }
 }

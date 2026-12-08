@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "依校內病假補測原則與學生健康狀況提出漸進分段方案。",
-        "R1:teacher_a:2-2": "因成績欄尚未能立即結清，對評量稽核的焦慮依然存在並微升。",
-        "R1:teacher_a:10-4": "看見導師願意來回協調分段補測時程，同意先送教務評估而展現合作。",
         "R2:teacher:1-4": "不因私交而破例催考，堅守病假合理補測與健康優先原則。",
-        "R2:teacher_a:5-2": "覺得平常親近的導師不願在急事上通融幫忙，兩人親近度明顯下降。",
-        "R2:teacher_a:2-2": "被婉拒後須自行向教務說明，面對稽核期限的焦慮持續升高。",
         "R3:teacher:2-2": "框出自己喘息時間等待排考，因不知何時能成行而心生掛慮。",
-        "R3:teacher_a:5-2": "感受到導師願意多出監督人力分擔，對老友的親近感略為回溫。",
-        "R3:teacher_a:1-4": "看見導師仍堅持須等學生確實適任才能排定，同時體認到對方的原則。",
-        "R4:teacher:1-4": "如實收集學生體力與作息限制交由有權者排程，依真實原則辦事。",
-        "R4:teacher_a:2-2": "見家長回覆時間擠不進兩天內，擔心稽核來不及而更加焦慮。",
-        "R4:teacher_a:10-4": "抱怨導師一問反而把時程拉長，對這次協調配合的滿意度略降。"
+        "R4:teacher:1-4": "如實收集學生體力與作息限制交由有權者排程，依真實原則辦事。"
       },
       "semanticReviewed": true,
       "reviewer": "Google Agent Independent Reviewer (B60)"
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bbbd2519ee9f4dc7533696c3b186ebc979a379458bc0b7defce8aa919d0e30bb",
+    "draftSha256": "51e93e38ac0ead817cd65bdf051611394a8f18cec177bb90b16211b210028912",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1440",
+    "sourcePath": "content/events-v1/G/G1417-G1440/G1440.md",
+    "beforeSHA256": "bbbd2519ee9f4dc7533696c3b186ebc979a379458bc0b7defce8aa919d0e30bb",
+    "afterSHA256": "51e93e38ac0ead817cd65bdf051611394a8f18cec177bb90b16211b210028912",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 252,
+        "before": "teacher:1-4:+1; teacher_a:2-2:+1; teacher_a:10-4:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 259,
+        "before": "teacher:1-4:+2; teacher_a:5-2:-2; teacher_a:2-2:+1",
+        "after": "teacher:1-4:+2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 266,
+        "before": "teacher:2-2:+1; teacher_a:5-2:+1; teacher_a:1-4:+1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 273,
+        "before": "teacher:1-4:+1; teacher_a:2-2:+1; teacher_a:10-4:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "74243af0b284579f4f2cb6f8f58d83d6d6a91136f1c0b38d9195d94564cd12d3",
+    "previousDraftSHA256": "bbbd2519ee9f4dc7533696c3b186ebc979a379458bc0b7defce8aa919d0e30bb",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-2",
+      "R1:teacher_a:10-4",
+      "R2:teacher_a:5-2",
+      "R2:teacher_a:2-2",
+      "R3:teacher_a:5-2",
+      "R3:teacher_a:1-4",
+      "R4:teacher_a:2-2",
+      "R4:teacher_a:10-4"
+    ]
   }
 }

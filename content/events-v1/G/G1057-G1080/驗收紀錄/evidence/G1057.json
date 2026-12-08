@@ -274,17 +274,9 @@
         ]
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:8-3": "職員開始逐欄要求正式來源，不再將群訊視為整份新表的依據。",
-        "R1:staff_a:10-2": "放棄催整份新表，改為約定時間詢問一項疑問。",
         "R1:teacher:2-3": "整理佔去原核卷空檔，後續核卷需集中補做而增加疲勞。",
-        "R2:staff_a:10-2": "拒做額外新表後仍連傳三則訊息追問上傳，催促增加。",
-        "R2:staff_a:8-3": "核對系統回執後，對必須靠新表防抽查的想法略有鬆動。",
         "R2:teacher:1-1": "承受同儕比較仍將真實正式紀錄完成並核對回執，工作責任落實。",
-        "R3:staff_a:8-3": "實看樣例後改依欄位用途判斷，不再只以傳聞要求全面新增。",
-        "R3:staff_a:10-2": "轉而要求先合併重複欄位，暫停催教師填完整新表。",
         "R3:teacher:2-3": "製作及修改樣例使午餐延後，實際增加疲勞。",
-        "R4:staff_a:8-3": "職員自己區分群組說法與已查明要求，承認未問清楚便採信必抽傳聞；不僅是向主管交代來源。",
-        "R4:staff_a:10-2": "改向主管釐清需求而減少直接催導師填表。",
         "R4:teacher:1-1": "釐清額外要求同時保留正式期限，未藉請示放棄既有工作。",
         "R4:teacher:2-3": "留下說明佔用休息時段，帶來實際疲勞。"
       },
@@ -309,7 +301,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6596a2acf4ee5cb76a4f0cfedbc22e7eafbd163106499fd53ebf90bab4923c9e",
+    "draftSha256": "511d403d8e2a1f9740f3ceb2ee7ecff027afc1abb653527fbf8a0caac1bf1100",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1057",
+    "sourcePath": "content/events-v1/G/G1057-G1080/G1057.md",
+    "beforeSHA256": "6596a2acf4ee5cb76a4f0cfedbc22e7eafbd163106499fd53ebf90bab4923c9e",
+    "afterSHA256": "511d403d8e2a1f9740f3ceb2ee7ecff027afc1abb653527fbf8a0caac1bf1100",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 216,
+        "before": "staff_a:8-3:-2；staff_a:10-2:-1；teacher:2-3:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 223,
+        "before": "staff_a:10-2:+1；staff_a:8-3:-1；teacher:1-1:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 230,
+        "before": "staff_a:8-3:-1；staff_a:10-2:-1；teacher:2-3:+2",
+        "after": "teacher:2-3:+2",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 237,
+        "before": "staff_a:8-3:-2；staff_a:10-2:-1；teacher:1-1:+1；teacher:2-3:+1",
+        "after": "teacher:1-1:+1；teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-3",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "0b548d031d84e5d9a187946c58936defda2d3626cc1f962871593d7f4fc157e0",
+    "previousDraftSHA256": "6596a2acf4ee5cb76a4f0cfedbc22e7eafbd163106499fd53ebf90bab4923c9e",
+    "removedReasonKeys": [
+      "R1:staff_a:8-3",
+      "R1:staff_a:10-2",
+      "R2:staff_a:10-2",
+      "R2:staff_a:8-3",
+      "R3:staff_a:8-3",
+      "R3:staff_a:10-2",
+      "R4:staff_a:8-3",
+      "R4:staff_a:10-2"
+    ]
   }
 }

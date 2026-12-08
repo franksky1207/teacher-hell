@@ -130,17 +130,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:8-4": "主動將分工及未同意範圍具體向主管說明。",
-        "R1:staff_a:5-4": "認為導師使宣傳分工卡住而加深不滿。",
-        "R1:staff_a:10-4": "雖列出製圖項目，卻拒絕協商自願轉發欄，合作意願下降。",
         "R2:teacher:8-4": "主動撰寫並回應家長對公開作品資訊的詢問。",
-        "R2:staff_a:5-4": "對不貼招生圖的範圍仍感不滿。",
-        "R2:staff_a:10-4": "雖不滿仍實際改送較短介紹配合既定範圍。",
         "R3:teacher:2-4": "拒絕後持續承受具體人際緊繃，當下愉悅降低。",
-        "R3:staff_a:5-4": "將連續兩次拒絕視為不配合，反感加深。",
-        "R3:staff_a:10-4": "停止與導師協商此次宣傳，改找其他自願者。",
-        "R4:teacher:8-4": "主動提供清楚的獎項名稱寫法並完成訊息核對回覆。",
-        "R4:staff_a:10-4": "配合校對範圍反覆核對文字，接受另找轉發者。",
-        "R4:staff_a:5-4": "導師實際完成可用校對成果，使其既有反感略緩。"
+        "R4:teacher:8-4": "主動提供清楚的獎項名稱寫法並完成訊息核對回覆。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -175,7 +167,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6bee10df64eb9d9ffab4570cf42a5b2a2fe6faa34be836a1088d03614237721f",
+    "draftSha256": "04453c74cae8f060517cd4cbd9e0743e8fefd16fc35e80c97a632bfdde0485d3",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0972",
+    "sourcePath": "content/events-v1/G/G0961-G0984/G0972.md",
+    "beforeSHA256": "6bee10df64eb9d9ffab4570cf42a5b2a2fe6faa34be836a1088d03614237721f",
+    "afterSHA256": "04453c74cae8f060517cd4cbd9e0743e8fefd16fc35e80c97a632bfdde0485d3",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 318,
+        "before": "teacher:8-4:+1；staff_a:5-4:+1；staff_a:10-4:-1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 325,
+        "before": "teacher:8-4:+1；staff_a:5-4:+1；staff_a:10-4:+1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 332,
+        "before": "teacher:2-4:-1；staff_a:5-4:+2；staff_a:10-4:-2",
+        "after": "teacher:2-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-4",
+            "delta": 2
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 339,
+        "before": "teacher:8-4:+1；staff_a:10-4:+1；staff_a:5-4:-1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "18cc86e72c9a86bade9cd0e592f611c92d528e3bdf2913a909efaad3c4144529",
+    "previousDraftSHA256": "6bee10df64eb9d9ffab4570cf42a5b2a2fe6faa34be836a1088d03614237721f",
+    "removedReasonKeys": [
+      "R1:staff_a:5-4",
+      "R1:staff_a:10-4",
+      "R2:staff_a:5-4",
+      "R2:staff_a:10-4",
+      "R3:staff_a:5-4",
+      "R3:staff_a:10-4",
+      "R4:staff_a:10-4",
+      "R4:staff_a:5-4"
+    ]
   }
 }

@@ -151,21 +151,11 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:3-1": "清楚點出查重與校譽風險，表達立場明確有力。",
         "R1:teacher:6-3": "在辦公室當眾講得太白，後續兩天與該同事幾乎無社交往來。",
-        "R1:teacher_a:3-1": "慣用的圓滑話術當場被戳破，只剩乾笑收場。",
-        "R1:teacher_a:6-3": "面子掛不住，後續兩天停止端茶過來寒暄。",
-        "R1:teacher_a:10-2": "停止對導師班進度的緊迫盯人催交。",
         "R2:teacher:3-1": "既守住底線又兼顧同事面子，溝通分寸得宜。",
         "R2:teacher:6-3": "主動接住對方焦慮並配合口頭宣導，維持職場互動。",
-        "R2:teacher_a:4-1": "最終件數未達標，衝刺全校業績的目標受挫。",
-        "R2:teacher_a:10-2": "截止交件後雖失望但未再繼續催逼導師。",
         "R3:teacher:3-1": "話裡帶刺引起辦公室冷場，溝通方式較衝動。",
         "R3:teacher:6-3": "關係轉為只談公事，減少與該同事日常交流。",
-        "R3:teacher_a:6-3": "當場被嗆到笑不出來，之後連日常招呼都省了。",
-        "R3:teacher_a:10-2": "徹底放棄向導師班催交湊數。",
-        "R4:teacher:3-1": "笑著堅定表達立場，不卑不亢守住原則。",
-        "R4:teacher_a:3-1": "被拒後隔天立刻換擴寫兩百字算新篇的新話術再來遊說。",
-        "R4:teacher_a:4-1": "不肯放棄業績指標，隔天繼續想辦法衝數字。",
-        "R4:teacher_a:10-2": "隔天大下課依舊準時來盯導師班進度。"
+        "R4:teacher:3-1": "笑著堅定表達立場，不卑不亢守住原則。"
       },
       "semanticReviewed": true,
       "reviewer": "Google Agent Independent Reviewer (B66)"
@@ -188,7 +178,111 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1be49545644ff7ac7b97f644e7da7bb3ad5beb7f1269098fe2ce3c1d71eb47ee",
+    "draftSha256": "f3c383a7bea886c1493cea29801abf2b6f51630065d78091a84376589e59d185",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1571",
+    "sourcePath": "content/events-v1/G/G1561-G1584/G1571.md",
+    "beforeSHA256": "1be49545644ff7ac7b97f644e7da7bb3ad5beb7f1269098fe2ce3c1d71eb47ee",
+    "afterSHA256": "f3c383a7bea886c1493cea29801abf2b6f51630065d78091a84376589e59d185",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 277,
+        "before": "teacher:3-1:+1;teacher:6-3:-1;teacher_a:3-1:-1;teacher_a:6-3:-2;teacher_a:10-2:-2",
+        "after": "teacher:3-1:+1;teacher:6-3:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 284,
+        "before": "teacher:3-1:+1;teacher:6-3:+1;teacher_a:4-1:-1;teacher_a:10-2:-1",
+        "after": "teacher:3-1:+1;teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 291,
+        "before": "teacher:3-1:-1;teacher:6-3:-1;teacher_a:6-3:-2;teacher_a:10-2:-2",
+        "after": "teacher:3-1:-1;teacher:6-3:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 298,
+        "before": "teacher:3-1:+1;teacher_a:3-1:+1;teacher_a:4-1:+1;teacher_a:10-2:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "5fea1be5173d1f0214822a3fcf0cc7ff5a16678ddbabfb3d5b6b55eef1af4d15",
+    "previousDraftSHA256": "1be49545644ff7ac7b97f644e7da7bb3ad5beb7f1269098fe2ce3c1d71eb47ee",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-1",
+      "R1:teacher_a:6-3",
+      "R1:teacher_a:10-2",
+      "R2:teacher_a:4-1",
+      "R2:teacher_a:10-2",
+      "R3:teacher_a:6-3",
+      "R3:teacher_a:10-2",
+      "R4:teacher_a:3-1",
+      "R4:teacher_a:4-1",
+      "R4:teacher_a:10-2"
+    ]
   }
 }

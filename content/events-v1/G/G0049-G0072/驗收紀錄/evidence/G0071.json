@@ -224,17 +224,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R2:staff_a:1-3": "同事理解導師疲憊時不需要被追問，願以短暫安靜陪伴取代連續提問。",
-        "R3:staff_a:5-2": "兩人另外約成不談個案的午餐，互說下班疲憊與點餐糗事，增加原有工作支持以外的私人熟悉感。",
-        "R1:staff_a:5-2": "遵守不談公事界線並一起走到校門口聊晚餐排隊與生活日常，彼此情感親近略增。",
-        "R4:staff_a:2-3": "承認自己也在硬撐後放下「留下才算幫忙」的想法，確認交接並提早下班休息，疲勞感得以緩和。",
-        "R1:staff_a:6-3": "同事主動開口問晚餐吃什麼並接續聊排隊話題，想到界線後也主動收住話題改約下次。",
         "R1:teacher:6-3": "導師主動邀同事走到校門口、聊晚餐並在門口主動詢問對方要往哪邊走，花費社交主動性。",
-        "R2:staff_a:5-2": "同事體貼導師疲累給予安靜陪伴，臨走時溫柔提醒下次不想講可直接說，彼此好感度提升。",
         "R2:teacher:2-3": "導師獲得五分鐘不被問話的安靜休息後，離校時聲音總算沒有卡在喉嚨，疲勞稍獲緩解。",
-        "R3:staff_a:6-3": "同事配合不帶工作資料，在短午餐時主動分享自己回家連電視都懶得開的日常狀態。",
         "R3:teacher:6-3": "導師主動另約只聊生活的短午餐並維持非個案交流，展現社交主動性。",
-        "R4:staff_a:5-2": "同事感受到導師的體諒而不必硬撐留下，並主動關心明天會不會比較好，彼此好感增加。",
         "R4:teacher:1-3": "導師察覺同事打哈欠卻不嘲笑，反而溫和提議一起收工早點走，展現同理心。"
       },
       "semanticReviewed": true,
@@ -270,7 +262,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "82713f1ea1181559dc42b0d089c06707eac4e005e28778e506d24085af82e8d3",
+    "draftSha256": "9996362d391a6e794ecb6328ef973b8996296324a836fe407f5058d5c32424c9",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0071",
+    "sourcePath": "content/events-v1/G/G0049-G0072/G0071.md",
+    "beforeSHA256": "82713f1ea1181559dc42b0d089c06707eac4e005e28778e506d24085af82e8d3",
+    "afterSHA256": "9996362d391a6e794ecb6328ef973b8996296324a836fe407f5058d5c32424c9",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 267,
+        "before": "staff_a:5-2:+1; staff_a:6-3:+1; teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 274,
+        "before": "staff_a:1-3:+1; staff_a:5-2:+1; teacher:2-3:-1",
+        "after": "teacher:2-3:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 281,
+        "before": "staff_a:5-2:+1; staff_a:6-3:+1; teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 288,
+        "before": "staff_a:2-3:-1; staff_a:5-2:+1; teacher:1-3:+1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "1b92d53665fd0e4a0bf1a3bd1ae4a6e60947283e074b168669d27346bbf45474",
+    "previousDraftSHA256": "82713f1ea1181559dc42b0d089c06707eac4e005e28778e506d24085af82e8d3",
+    "removedReasonKeys": [
+      "R2:staff_a:1-3",
+      "R3:staff_a:5-2",
+      "R1:staff_a:5-2",
+      "R4:staff_a:2-3",
+      "R1:staff_a:6-3",
+      "R2:staff_a:5-2",
+      "R3:staff_a:6-3",
+      "R4:staff_a:5-2"
+    ]
   }
 }

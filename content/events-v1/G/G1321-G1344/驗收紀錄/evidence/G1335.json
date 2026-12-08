@@ -218,23 +218,11 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:1-1": "在正常聯絡時段主動協助家長釐清撞期細節且不逼當場答應。",
         "R1:teacher:11-2": "課間額外撥打與回覆電話，壓縮了原本的時間餘裕。",
-        "R1:teacher_a:9-1": "看見導師尊重家長意願並積極聯繫，對導師班務程序更認同。",
-        "R1:teacher_a:10-2": "確認其中一家狀況後，下課來催問的急迫感略降。",
-        "R1:teacher_a:11-2": "等候最後一格名單期間，下午原本預留的空堂印製時間被耗去部分。",
         "R2:teacher:1-1": "明確守住未經家長同意不列名單的原則，並承擔約定分裝。",
         "R2:teacher:11-2": "攬下教材分裝工作，大幅壓縮自身備課與行政時間餘裕。",
-        "R2:teacher_a:9-1": "尊重導師劃出的聯絡與不催促界線，配合等待正式名單。",
-        "R2:teacher_a:10-2": "被坦白告知壓力並獲得分裝協助後，停止每節課間的催問監督。",
-        "R2:teacher_a:11-2": "卸下後續分頁裝訂工作，自己的空堂與準備時間餘裕增加。",
         "R3:teacher:1-1": "確實把關已確認與未確認名單，不讓未同意者被列入。",
         "R3:teacher:11-2": "需分兩次核對與補交名單，減少部分時間餘裕。",
-        "R3:teacher_a:1-1": "雖嫌分次麻煩，仍依負責態度先完成已確認名單的印製。",
-        "R3:teacher_a:10-2": "拿到第一批名單先動工後，追問頻率降低。",
-        "R3:teacher_a:11-2": "分兩次印製與等待補交，使時間餘裕略減。",
-        "R4:teacher:1-1": "提出兼顧教材準備與不浪費資源的協調方案。",
-        "R4:teacher_a:1-1": "轉為先精修電子原檔，維持教學準備責任。",
-        "R4:teacher_a:9-1": "願意配合班務等待，調整原本想立刻印完的步調。",
-        "R4:teacher_a:10-2": "有事可做後，不再一直跑來催問名單。"
+        "R4:teacher:1-1": "提出兼顧教材準備與不浪費資源的協調方案。"
       }
     },
     "stage3": {
@@ -255,7 +243,123 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9f1d8b900fc8afcf4b2b22f26306dac3ae41c58e35c6ecf9b55352ff4854d2fb",
+    "draftSha256": "472280cfe3b11e00562ad3e5f508af8bd2f0414b9b6e6eb00d6e7300e8e21cf2",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1335",
+    "sourcePath": "content/events-v1/G/G1321-G1344/G1335.md",
+    "beforeSHA256": "9f1d8b900fc8afcf4b2b22f26306dac3ae41c58e35c6ecf9b55352ff4854d2fb",
+    "afterSHA256": "472280cfe3b11e00562ad3e5f508af8bd2f0414b9b6e6eb00d6e7300e8e21cf2",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 201,
+        "before": "teacher:1-1:+1; teacher:11-2:-1; teacher_a:9-1:+1; teacher_a:10-2:-1; teacher_a:11-2:-1",
+        "after": "teacher:1-1:+1; teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 208,
+        "before": "teacher:1-1:+1; teacher:11-2:-2; teacher_a:9-1:+1; teacher_a:10-2:-2; teacher_a:11-2:+2",
+        "after": "teacher:1-1:+1; teacher:11-2:-2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 215,
+        "before": "teacher:1-1:+1; teacher:11-2:-1; teacher_a:1-1:+1; teacher_a:10-2:-1; teacher_a:11-2:-1",
+        "after": "teacher:1-1:+1; teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 222,
+        "before": "teacher:1-1:+1; teacher_a:1-1:+1; teacher_a:9-1:+1; teacher_a:10-2:-1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "9d3d5bfe230967504a085c5b3175a31219a5b91e02122884905490bf867de6d2",
+    "previousDraftSHA256": "9f1d8b900fc8afcf4b2b22f26306dac3ae41c58e35c6ecf9b55352ff4854d2fb",
+    "removedReasonKeys": [
+      "R1:teacher_a:9-1",
+      "R1:teacher_a:10-2",
+      "R1:teacher_a:11-2",
+      "R2:teacher_a:9-1",
+      "R2:teacher_a:10-2",
+      "R2:teacher_a:11-2",
+      "R3:teacher_a:1-1",
+      "R3:teacher_a:10-2",
+      "R3:teacher_a:11-2",
+      "R4:teacher_a:1-1",
+      "R4:teacher_a:9-1",
+      "R4:teacher_a:10-2"
+    ]
   }
 }

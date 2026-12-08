@@ -131,18 +131,10 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-1": "教師具體說明替代需求及舊書責任，完成清楚交接。",
-        "R1:staff_a:2-4": "精挑新書未被接下，當次分享興奮減退。",
         "R2:teacher:3-1": "教師向館方及學生清楚溝通時段、容量與自願集合方式。",
-        "R2:staff_a:11-4": "除了留館展示，額外整理書目並願提供合法介紹資源。",
-        "R2:staff_a:5-3": "看見教師寧承擔帶隊也不搶館內座位，對其尊重共用原則更敬重。",
         "R3:teacher:3-1": "教師具體說明限量取捨並與學生及館員完成選書交接。",
-        "R3:staff_a:2-4": "原以為會全部退回，實際仍能借出新書而恢復部分愉悅。",
         "R4:teacher:2-4": "教師親讀想看的新書並交流地圖，當次愉悅增加。",
-        "R4:teacher:3-1": "清楚向學生說明現場閱讀及不得外帶的安排。",
-        "R4:staff_a:5-3": "親見導師實際花休息陪讀且親自保管，對其行事更加敬重。",
-        "R1:staff_a:3-1": "館員具體說明熱門書無舊版並逐項查找可借替代，當次向導師溝通可提供內容的清晰度提升。",
-        "R3:staff_a:3-1": "館員重列三本兩週的借閱單，將縮量後書目與期限重新明示，當次交接溝通更清楚。",
-        "R4:staff_a:11-4": "看到教師實際陪讀後，自願追加提供日後合法新書訊的承諾，對教師可提供的資訊資源意願增加，並非以少借書推論意願減少。"
+        "R4:teacher:3-1": "清楚向學生說明現場閱讀及不得外帶的安排。"
       },
       "state58Reasons": {
         "R1": "查核與重排耗精神，改找閱讀吸引力磨損熱忱，讓館員掃興使本人情緒下降；確定借入現況與數量提高掌控。",
@@ -171,7 +163,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "635145abd6f3556014465b25e5c788ad7f28219aee91869e62b97481b1a4f299",
+    "draftSha256": "4eb12b1ab3c58ab85b109370ed4ea6a6a9b0786bed28426254c3a63c27e77939",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1216",
+    "sourcePath": "content/events-v1/G/G1201-G1224/G1216.md",
+    "beforeSHA256": "635145abd6f3556014465b25e5c788ad7f28219aee91869e62b97481b1a4f299",
+    "afterSHA256": "4eb12b1ab3c58ab85b109370ed4ea6a6a9b0786bed28426254c3a63c27e77939",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 257,
+        "before": "teacher:3-1:+1；staff_a:2-4:-1；staff_a:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 264,
+        "before": "teacher:3-1:+1；staff_a:11-4:+1；staff_a:5-3:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 271,
+        "before": "teacher:3-1:+1；staff_a:3-1:+1；staff_a:2-4:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 278,
+        "before": "teacher:2-4:+1；teacher:3-1:+1；staff_a:5-3:+1；staff_a:11-4:+1",
+        "after": "teacher:2-4:+1；teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "79ead844fd068aa760b299541ecb0e3f630797b07c7cd43644362fcec6418042",
+    "previousDraftSHA256": "635145abd6f3556014465b25e5c788ad7f28219aee91869e62b97481b1a4f299",
+    "removedReasonKeys": [
+      "R1:staff_a:2-4",
+      "R2:staff_a:11-4",
+      "R2:staff_a:5-3",
+      "R3:staff_a:2-4",
+      "R4:staff_a:5-3",
+      "R1:staff_a:3-1",
+      "R3:staff_a:3-1",
+      "R4:staff_a:11-4"
+    ]
   }
 }

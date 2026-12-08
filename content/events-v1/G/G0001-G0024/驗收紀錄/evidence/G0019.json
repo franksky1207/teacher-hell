@@ -151,18 +151,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R2:teacher_a:10-4": "明確提出向原聽眾更正的範圍，願意與導師共同決定修補方式。",
-        "R3:teacher_a:6-4": "導師認真聽後，同事直接說出白天最受傷的部分，不再以買茶迴避。",
-        "R4:teacher_a:10-4": "依約改用私訊並指出大家一詞的疑問，願意具體釐清責任而非中斷溝通。",
-        "R1:teacher_a:10-4": "雖維持私人距離、未立即原諒，仍於門口主動確認明日班務討論照原時段進行，維持基本工作協調。",
         "R1:teacher:6-4": "導師明確撤回不當比喻且不發笑話打圓場，正面承接同事暫時不原諒的狀態。",
-        "R1:teacher_a:5-3": "同事排隊時刻意隔開距離、未碰飲料且未表示沒事，維持情感距離。",
         "R2:teacher:6-4": "導師主動詢問更正方式並停下來記錄範圍，未迴避責任或擅自群發搪塞。",
-        "R2:teacher_a:6-4": "同事直接說出不願再被重演比喻的界線，並坦承自己白天也有生氣。",
         "R3:teacher:6-4": "導師承認自己在逃避並認真聽完對方的具體委屈，未以自嘲插話閃躲。",
-        "R3:teacher_a:10-4": "同事說完白天最難受的點後未決裂，願意結束當下談話保留後續互動空間。",
-        "R4:teacher:6-4": "導師按約發送簡短明確的道歉並直接澄清責任全在自己，不附長篇藉口也不催促原諒。",
-        "R4:teacher_a:6-4": "同事針對文字中「大家」的責任歸屬疑問直接提出追問，未含糊帶過。"
+        "R4:teacher:6-4": "導師按約發送簡短明確的道歉並直接澄清責任全在自己，不附長篇藉口也不催促原諒。"
       },
       "semanticReviewed": true,
       "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
@@ -185,7 +177,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cf9b38ef90855397fa69349e25f2f6de072885b1db97b474b7690f18b4f79ce9",
+    "draftSha256": "0d24d1ff656ae1e1b0d89273477c9e6e68af526df62312e705c5f556bd248af2",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0019",
+    "sourcePath": "content/events-v1/G/G0001-G0024/G0019.md",
+    "beforeSHA256": "cf9b38ef90855397fa69349e25f2f6de072885b1db97b474b7690f18b4f79ce9",
+    "afterSHA256": "0d24d1ff656ae1e1b0d89273477c9e6e68af526df62312e705c5f556bd248af2",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 257,
+        "before": "teacher:6-4:-1; teacher_a:10-4:+1; teacher_a:5-3:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 264,
+        "before": "teacher:6-4:-1; teacher_a:10-4:+1; teacher_a:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 271,
+        "before": "teacher:6-4:-2; teacher_a:6-4:-2; teacher_a:10-4:+1",
+        "after": "teacher:6-4:-2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 278,
+        "before": "teacher:6-4:-1; teacher_a:10-4:+1; teacher_a:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "a3efdf221aa9afe9036ffeff2b9ff78adc80a3af5a60dfb46eff47c53a0f7b1d",
+    "previousDraftSHA256": "cf9b38ef90855397fa69349e25f2f6de072885b1db97b474b7690f18b4f79ce9",
+    "removedReasonKeys": [
+      "R2:teacher_a:10-4",
+      "R3:teacher_a:6-4",
+      "R4:teacher_a:10-4",
+      "R1:teacher_a:10-4",
+      "R1:teacher_a:5-3",
+      "R2:teacher_a:6-4",
+      "R3:teacher_a:10-4",
+      "R4:teacher_a:6-4"
+    ]
   }
 }

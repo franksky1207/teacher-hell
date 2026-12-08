@@ -363,21 +363,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:6-3": "導師公開向全班解釋離場並向科任交接，主動處理人際壓力。",
-        "R1:subject_teacher:5-3": "科任看到導師願自行離場承擔觀察缺口，對其行事原則更敬重。",
-        "R1:subject_teacher:6-3": "科任獨自引導各組說話與提問，互動主動性增加。",
-        "R1:subject_teacher:10-3": "科任接受單獨帶班並重回前方主持，實際調整原觀察方式。",
         "R2:teacher:6-3": "導師主動在全班可見處與科任分工整理討論，增加互動。",
-        "R2:subject_teacher:5-3": "科任看到導師願放下旁觀地位共同承擔工作，對其原則更敬重。",
-        "R2:subject_teacher:6-3": "科任回前方邀請各組交換並回答不同意見，主動互動增加。",
-        "R2:subject_teacher:10-3": "科任接受退出後排、改回講台引導的分工，協商彈性提高。",
         "R3:teacher:6-3": "導師主動加入小組並與學生互換想法，增加實際交流。",
-        "R3:subject_teacher:5-3": "科任體會導師為沉默者讓出發言空間的堅持，敬重增加。",
-        "R3:subject_teacher:6-3": "科任親自加入討論並回應組員，社交主動性增加。",
-        "R3:subject_teacher:10-3": "科任發現學生拘謹後主動讓出首輪發言，調整原本的引導方式。",
-        "R4:teacher:6-3": "導師直接邀學生不記名表達意見並向科任共同確認安排，互動主動性提高。",
-        "R4:subject_teacher:5-3": "科任欣賞導師避免公開逼學生表態的做法，對其原則更敬重。",
-        "R4:subject_teacher:10-3": "科任依匿名意見移到前方，實際調整位置與主持方式。",
-        "R4:subject_teacher:9-1": "科任親自維持本班討論規範，支持不記名發言及成人看顧。"
+        "R4:teacher:6-3": "導師直接邀學生不記名表達意見並向科任共同確認安排，互動主動性提高。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Independent Reviewer (B72)"
@@ -400,7 +388,123 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "93e56e49e1594c9398743c72479838d828077be80d991e5d25a2df3e97659eb2",
+    "draftSha256": "fdcdb2443913b69ad33e776e3199ea80e124a65177de8ca0ca9778dbe41f5c51",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1719",
+    "sourcePath": "content/events-v1/G/G1705-G1728/G1719.md",
+    "beforeSHA256": "93e56e49e1594c9398743c72479838d828077be80d991e5d25a2df3e97659eb2",
+    "afterSHA256": "fdcdb2443913b69ad33e776e3199ea80e124a65177de8ca0ca9778dbe41f5c51",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 250,
+        "before": "teacher:6-3:+1；subject_teacher:5-3:+1；subject_teacher:6-3:+1；subject_teacher:10-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 257,
+        "before": "teacher:6-3:+1；subject_teacher:5-3:+1；subject_teacher:6-3:+1；subject_teacher:10-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 264,
+        "before": "teacher:6-3:+1；subject_teacher:5-3:+1；subject_teacher:6-3:+1；subject_teacher:10-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 271,
+        "before": "teacher:6-3:+1；subject_teacher:5-3:+1；subject_teacher:10-3:+1；subject_teacher:9-1:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "33945fa40f0a109b71933c35d9895398f2dcbcabf63e090b42366c845aff0455",
+    "previousDraftSHA256": "93e56e49e1594c9398743c72479838d828077be80d991e5d25a2df3e97659eb2",
+    "removedReasonKeys": [
+      "R1:subject_teacher:5-3",
+      "R1:subject_teacher:6-3",
+      "R1:subject_teacher:10-3",
+      "R2:subject_teacher:5-3",
+      "R2:subject_teacher:6-3",
+      "R2:subject_teacher:10-3",
+      "R3:subject_teacher:5-3",
+      "R3:subject_teacher:6-3",
+      "R3:subject_teacher:10-3",
+      "R4:subject_teacher:5-3",
+      "R4:subject_teacher:10-3",
+      "R4:subject_teacher:9-1"
+    ]
   }
 }

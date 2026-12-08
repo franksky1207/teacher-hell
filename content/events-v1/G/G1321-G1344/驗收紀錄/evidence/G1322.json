@@ -219,21 +219,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:1-1": "在必要安全配置之外自願多留一段協助東側分流，展現高度責任承擔。",
         "R1:teacher:9-4": "親自守住東側人潮動線，強化對校園通道安全的防護意識。",
-        "R1:staff_a:4-2": "看見東側分流順暢，原本緊繃的安全風險焦慮稍獲緩解。",
-        "R1:staff_a:8-4": "事後主動向導師回報技工進場與修復驗收進度，資訊傳達主動性提高。",
-        "R1:staff_a:9-4": "與導師共同維持人潮分流，強化即時管控安全動線的意識。",
         "R2:teacher:4-2": "對同型扶手構件潛在風險高度警覺，主動申請預防性查看。",
         "R2:teacher:8-4": "主動向校安與總務端傳達同型構件疑慮與協助記錄意願。",
-        "R2:staff_a:4-2": "受導師疑慮提醒，對同型設施的防護警戒同步提高。",
-        "R2:staff_a:8-4": "協助將預防性查看申請轉送總務端溝通，主動傳達現場意見。",
         "R3:teacher:4-2": "為縮短學生繞道時間而主動尋求較近合法空教室。",
         "R3:teacher:8-4": "主動向課務與場地權責者詢問替代教室可行性。",
-        "R3:staff_a:4-2": "認為二十分鐘短暫封阻已足夠防護，不認同為此大動干戈換教室。",
-        "R3:staff_a:9-4": "堅持既有實體封阻與人流引導即是最穩妥的校園安全措施。",
         "R4:teacher:1-1": "主動規劃於修復驗收後利用班務時間補強安全動線教育。",
-        "R4:teacher:9-4": "將單次繞路經驗延伸成辨識封阻標示的長期校園安全意識。",
-        "R4:staff_a:8-4": "承諾修復驗收完成後第一時間主動通知導師安排走訪。",
-        "R4:staff_a:9-4": "看見安全標示教育進入班級日常，對校園安全防護更有信心。"
+        "R4:teacher:9-4": "將單次繞路經驗延伸成辨識封阻標示的長期校園安全意識。"
       }
     },
     "stage3": {
@@ -254,7 +245,105 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "675eafcc4080bc006925e548990e68cee41fdf181bb404f9b65995fe9a78c58d",
+    "draftSha256": "6d8076ee6150ccf06904af4912c73d98912c461094b444233e3ca3a578372090",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1322",
+    "sourcePath": "content/events-v1/G/G1321-G1344/G1322.md",
+    "beforeSHA256": "675eafcc4080bc006925e548990e68cee41fdf181bb404f9b65995fe9a78c58d",
+    "afterSHA256": "6d8076ee6150ccf06904af4912c73d98912c461094b444233e3ca3a578372090",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 283,
+        "before": "teacher:1-1:+2；teacher:9-4:+1；staff_a:4-2:-1；staff_a:8-4:+2；staff_a:9-4:+1",
+        "after": "teacher:1-1:+2；teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "4-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": 2
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 290,
+        "before": "teacher:4-2:+2；teacher:8-4:+1；staff_a:4-2:+1；staff_a:8-4:+1",
+        "after": "teacher:4-2:+2；teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "4-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 297,
+        "before": "teacher:4-2:+1；teacher:8-4:+1；staff_a:4-2:-1；staff_a:9-4:+1",
+        "after": "teacher:4-2:+1；teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "4-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 304,
+        "before": "teacher:1-1:+1；teacher:9-4:+2；staff_a:8-4:+1；staff_a:9-4:+2",
+        "after": "teacher:1-1:+1；teacher:9-4:+2",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 2
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "46ea9484f8d677b9ba0698389ac1217da3bff2fe5155aa5647bb9b4464055cfa",
+    "previousDraftSHA256": "675eafcc4080bc006925e548990e68cee41fdf181bb404f9b65995fe9a78c58d",
+    "removedReasonKeys": [
+      "R1:staff_a:4-2",
+      "R1:staff_a:8-4",
+      "R1:staff_a:9-4",
+      "R2:staff_a:4-2",
+      "R2:staff_a:8-4",
+      "R3:staff_a:4-2",
+      "R3:staff_a:9-4",
+      "R4:staff_a:8-4",
+      "R4:staff_a:9-4"
+    ]
   }
 }

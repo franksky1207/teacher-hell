@@ -144,19 +144,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-2": "導師克制被質疑時反駁的衝動，改以班會借光安排自願分享。",
-        "R1:teacher_a:1-2": "在班會聽見幾名學生主動提問後，收起早上的衝動質問。",
-        "R1:teacher_a:8-2": "親見導師未強迫致謝卻仍促成真實交流，對導師引導的專業質疑略減。",
-        "R1:teacher_a:12-1": "獲得被學生看見的機會後，不再堅持更改班級送卡程序。",
         "R2:teacher:1-2": "導師壓住防衛反應，平靜聽完科任批評並記錄具體建議。",
-        "R2:teacher_a:8-2": "在成人對談中更具體說出並維持對導師引導學生回顧節奏的專業疑慮。",
-        "R2:teacher_a:12-1": "說出被認錯的真正失落後，不再把氣出在改變學生交卡程序上。",
         "R3:teacher:1-2": "受同感觸動而坦率表露自己也在意被記住，未經防備地寫下私人致謝。",
-        "R3:teacher_a:1-2": "收到同事真誠便箋後情緒沉澱，收起早上的衝動情緒。",
-        "R3:teacher_a:7-4": "同事情誼承接部分失落，讓他緊繃的日常教職氛圍略為回穩。",
-        "R3:teacher_a:12-1": "將便箋夾進備課本後，不再執著要求修改學生卡片交付方式。",
-        "R4:teacher:1-2": "導師依程序協調自願親交並守住不強迫底線，未衝動迎合或施壓學生。",
-        "R4:teacher_a:8-2": "看見僅兩人親交、部分學生收回卡片後，仍對班級引導深度存疑。",
-        "R4:teacher_a:12-1": "親自體驗程序調整後的實際落差，不再進一步要求強制親交。"
+        "R4:teacher:1-2": "導師依程序協調自願親交並守住不強迫底線，未衝動迎合或施壓學生。"
       }
     },
     "stage3": {
@@ -177,7 +167,111 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f02fb7a82dbdf16f2b4a53ba53f18d5106908b37a0e0f54a720c6e1fa1173852",
+    "draftSha256": "2d4c5300328db92cdf1f423394f83ce4d8cedf67956d01a0160e53f61bbf077e",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1369",
+    "sourcePath": "content/events-v1/G/G1369-G1392/G1369.md",
+    "beforeSHA256": "f02fb7a82dbdf16f2b4a53ba53f18d5106908b37a0e0f54a720c6e1fa1173852",
+    "afterSHA256": "2d4c5300328db92cdf1f423394f83ce4d8cedf67956d01a0160e53f61bbf077e",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 245,
+        "before": "teacher:1-2:-1；teacher_a:1-2:-1；teacher_a:8-2:-1；teacher_a:12-1:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 252,
+        "before": "teacher:1-2:-1；teacher_a:8-2:+1；teacher_a:12-1:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 259,
+        "before": "teacher:1-2:+1；teacher_a:1-2:-1；teacher_a:7-4:+1；teacher_a:12-1:-1",
+        "after": "teacher:1-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 266,
+        "before": "teacher:1-2:-1；teacher_a:8-2:+1；teacher_a:12-1:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "8fc9828ec754c8b7970534b16288e3315bd794cd985a6b4146dd8f7be9df9246",
+    "previousDraftSHA256": "f02fb7a82dbdf16f2b4a53ba53f18d5106908b37a0e0f54a720c6e1fa1173852",
+    "removedReasonKeys": [
+      "R1:teacher_a:1-2",
+      "R1:teacher_a:8-2",
+      "R1:teacher_a:12-1",
+      "R2:teacher_a:8-2",
+      "R2:teacher_a:12-1",
+      "R3:teacher_a:1-2",
+      "R3:teacher_a:7-4",
+      "R3:teacher_a:12-1",
+      "R4:teacher_a:8-2",
+      "R4:teacher_a:12-1"
+    ]
   }
 }

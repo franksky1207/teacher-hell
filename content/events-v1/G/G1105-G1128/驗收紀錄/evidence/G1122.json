@@ -130,17 +130,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:9-4": "教師實際檢視本人備用卡可能造成的權限追溯風險，提高校園門禁安全意識。",
-        "R1:staff_a:8-2": "設備組員看到導師按制度處理卡片，而非私下要求掩蓋紀錄，對其專業作法的質疑稍緩。",
-        "R1:staff_a:9-4": "設備組員進一步分辨不同卡別的合法管理方式，增進門禁安全警覺。",
         "R2:teacher:3-4": "教師學會核對舊卡繳回紀錄而非只憑記憶盤點，增進本人管理資訊的適應能力。",
-        "R2:staff_a:8-2": "設備組員見到導師願按證據修正清單，對其管理專業的疑慮稍緩。",
-        "R2:staff_a:3-4": "設備組員透過比對盤點與收回紀錄，增進本人系統資料核對的操作經驗。",
         "R3:teacher:9-4": "教師辨識持有不必要卡片的風險並提出合規縮權要求，提高安全意識。",
-        "R3:staff_a:9-4": "設備組員核對卡片必要職務後才討論縮權，對門禁權限風險更審慎。",
-        "R3:staff_a:8-2": "設備組員看到導師主動處理可能多餘的權限，對其卡片管理專業質疑稍緩。",
-        "R4:teacher:9-4": "教師明確區分門禁卡號與實際操作者，增進本人對校園安全紀錄的判讀警覺。",
-        "R4:staff_a:8-2": "設備組員承認卡號不能單獨認定操作者，對導師的專業質疑稍緩。",
-        "R4:staff_a:3-4": "設備組員由單憑卡號推人，改接受資料只能顯示某張卡被使用的限制，對門禁資料意義有新的學習適應；不宣稱新學會後台操作。"
+        "R4:teacher:9-4": "教師明確區分門禁卡號與實際操作者，增進本人對校園安全紀錄的判讀警覺。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
@@ -163,7 +155,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4722474da6f0c51de14917ceda6ea8c61f5309e737adb45825c7ddfd43dd0a5b",
+    "draftSha256": "829282e0399e15f5ddfed3710dda99dfb888dcd8699eff2d14cd80d34abc83ae",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1122",
+    "sourcePath": "content/events-v1/G/G1105-G1128/G1122.md",
+    "beforeSHA256": "4722474da6f0c51de14917ceda6ea8c61f5309e737adb45825c7ddfd43dd0a5b",
+    "afterSHA256": "829282e0399e15f5ddfed3710dda99dfb888dcd8699eff2d14cd80d34abc83ae",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 242,
+        "before": "teacher:9-4:+1；staff_a:8-2:-1；staff_a:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 249,
+        "before": "teacher:3-4:+1；staff_a:8-2:-1；staff_a:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 256,
+        "before": "teacher:9-4:+1；staff_a:9-4:+1；staff_a:8-2:-1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 263,
+        "before": "teacher:9-4:+1；staff_a:8-2:-1；staff_a:3-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "1f6aa9e13bd2d9c25705c9d47f097cbcfbff37fde2e6ac04574426324b913458",
+    "previousDraftSHA256": "4722474da6f0c51de14917ceda6ea8c61f5309e737adb45825c7ddfd43dd0a5b",
+    "removedReasonKeys": [
+      "R1:staff_a:8-2",
+      "R1:staff_a:9-4",
+      "R2:staff_a:8-2",
+      "R2:staff_a:3-4",
+      "R3:staff_a:9-4",
+      "R3:staff_a:8-2",
+      "R4:staff_a:8-2",
+      "R4:staff_a:3-4"
+    ]
   }
 }

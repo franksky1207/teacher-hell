@@ -151,18 +151,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:3-4": "近距提醒試行中辨認個別反應，未改善者按窗口升級而不整排處理。",
-        "R2:staff_a:6-4": "停止硬撐後直接指出不確定名單，坦承怕被當無用的壓力而非繼續迴避。",
-        "R3:staff_a:3-4": "聽到被牽連者影響與更正後承認未分清，接受名單不作責任認定。",
-        "R4:staff_a:12-1": "個別核對後再次明確要求提前有人進班，不再等喊到第三次。",
         "R1:teacher:3-4": "接到職員聯繫後依新試行分工接續處理未改善項目，調整並適應低聲近距處理流程。",
-        "R1:staff_a:2-3": "職員改採走近個別提醒並反映得多走幾趟、腳比原來多走一段，步行疲勞負擔增加。",
         "R2:teacher:2-3": "接手今日後續聯繫，桌上新增幾個要另行確認的名字，增加查證與溝通疲勞。",
-        "R2:staff_a:2-3": "教師接手後續聯繫並讓沙啞職員停止繼續說明、按原時間離開，減輕其喉嚨與工作疲勞。",
         "R3:teacher:3-4": "依被牽連學生低曝光要求調整更正說明方式，將說明限縮於必要知情者。",
-        "R3:staff_a:6-4": "職員看過名單後不迴避疏失，直接承認自己沒分清就叫了人。",
-        "R4:teacher:3-4": "個別詢問後將學生說法與職員觀察分開比對，建立區分已確定與待確認的紀錄方式。",
-        "R4:staff_a:3-4": "職員配合教師要求調整做法，將原先圈一半的線停住，不肯再憑印象補滿。"
+        "R4:teacher:3-4": "個別詢問後將學生說法與職員觀察分開比對，建立區分已確定與待確認的紀錄方式。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／S2-01 B02施工者：逐篇讀原1～4區及後果方向、核讀四R可見全文，複核人物自主、行動承接、實際差異與數值；定向修稿後確認，非獨立審查"
@@ -185,7 +177,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9a5348fc163c3db8cff97d6dd89466561794da513b29b868e2b1b197a746f4bf",
+    "draftSha256": "263dde4d6ca328a6ce975a73b25f6d22be55808aa1e15f1f446e00683245412f",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0041",
+    "sourcePath": "content/events-v1/G/G0025-G0048/G0041.md",
+    "beforeSHA256": "9a5348fc163c3db8cff97d6dd89466561794da513b29b868e2b1b197a746f4bf",
+    "afterSHA256": "263dde4d6ca328a6ce975a73b25f6d22be55808aa1e15f1f446e00683245412f",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 268,
+        "before": "teacher:3-4:+1; staff_a:3-4:+2; staff_a:2-3:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 2
+          },
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 275,
+        "before": "teacher:2-3:+1; staff_a:6-4:-1; staff_a:2-3:-1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 282,
+        "before": "teacher:3-4:+1; staff_a:3-4:+1; staff_a:6-4:-1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 289,
+        "before": "teacher:3-4:+1; staff_a:12-1:+1; staff_a:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "6d6508312e6b12e106b41b45e1ebaf5cc8c72eaa0d95f87b9fa10689997bf13a",
+    "previousDraftSHA256": "9a5348fc163c3db8cff97d6dd89466561794da513b29b868e2b1b197a746f4bf",
+    "removedReasonKeys": [
+      "R1:staff_a:3-4",
+      "R2:staff_a:6-4",
+      "R3:staff_a:3-4",
+      "R4:staff_a:12-1",
+      "R1:staff_a:2-3",
+      "R2:staff_a:2-3",
+      "R3:staff_a:6-4",
+      "R4:staff_a:3-4"
+    ]
   }
 }

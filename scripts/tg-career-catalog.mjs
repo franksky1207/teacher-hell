@@ -4,6 +4,7 @@ import {readFile,readdir,writeFile,mkdir} from 'node:fs/promises';
 import {dirname,join,relative,resolve,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {readStoryCatalog,isUnfinishedGStory,tableRows} from './story-catalog.js';
+import {readTContextualNumericMigrations,restorePreCleanupSource} from './tg-contextual-numeric-migration.js';
 import {readTopicWindows,storyPlaybackWindow} from './story-windows.js';
 import {storySlotRows} from '../src/runtime/story-preview-content.js';
 
@@ -21,13 +22,21 @@ const byteOrder=(a,b)=>Buffer.compare(Buffer.from(a),Buffer.from(b));
 function gitObjectHash(type,body){
  return createHash('sha1').update(`${type} ${body.length}\0`).update(body).digest('hex');
 }
-async function gitTreeHash(dir){
+async function gitTreeHash(dir,repoRoot,migrations){
  const entries=await readdir(dir,{withFileTypes:true});
  entries.sort((a,b)=>byteOrder(a.name+(a.isDirectory()?'/':''),b.name+(b.isDirectory()?'/':'')));
  const records=await Promise.all(entries.map(async entry=>{
   if (!entry.isDirectory()&&!entry.isFile()) throw new Error('Unexpected T approval tree entry: '+entry.name);
   const path=join(dir,entry.name);
-  const hash=entry.isDirectory()?await gitTreeHash(path):gitObjectHash('blob',await readFile(path));
+  let hash;
+  if(entry.isDirectory()) hash=await gitTreeHash(path,repoRoot,migrations);
+  else {
+   const key=relative(repoRoot,path).split(sep).join('/');
+   const proof=migrations.get(key);
+   let bytes=await readFile(path);
+   if(proof){bytes=Buffer.from(restorePreCleanupSource(bytes.toString('utf8'),proof)); migrations.delete(key);}
+   hash=gitObjectHash('blob',bytes);
+  }
   return Buffer.concat([Buffer.from(`${entry.isDirectory()?'40000':'100644'} ${entry.name}\0`),Buffer.from(hash,'hex')]);
  }));
  return gitObjectHash('tree',Buffer.concat(records));
@@ -38,9 +47,11 @@ async function verifyOwnerTApproval(repoRoot){
  if(approval.scope!=='T648'||approval.decision!=='approved'||dirs.length!==6||
     !/^[a-f0-9]{40}$/.test(approval.sourceCommit)||dirs.some(([name,sha],i)=>!name.startsWith(`T${i+1}-`)||!/^[a-f0-9]{40}$/.test(sha)))
   throw new Error('Invalid T648 current-version approval record.');
+ const migrations=await readTContextualNumericMigrations(repoRoot);
  for(const [name,sha] of dirs){
-  if(await gitTreeHash(filePath(repoRoot,`${originalDir}/T/${name}`))!==sha) throw new Error('T648 current-version approval does not match: '+name);
+  if(await gitTreeHash(filePath(repoRoot,`${originalDir}/T/${name}`),repoRoot,migrations)!==sha) throw new Error('T648 current-version approval does not match: '+name);
  }
+ if(migrations.size)throw new Error('T648 numeric-only migration includes an unknown file');
 }
 
 function readSeeds(text){

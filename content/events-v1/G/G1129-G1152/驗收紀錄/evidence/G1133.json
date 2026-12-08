@@ -131,20 +131,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:11-2": "教師實際花午休剪貼核對，時間餘裕減少。",
         "R1:teacher:9-4": "教師從職員核對中辨識外觀輕微不等於低風險。",
-        "R1:staff_a:11-2": "職員追加一個空檔補編號，實際可用空檔減少。",
-        "R1:staff_a:9-4": "職員實際區分需求、送辦與安全標示，精確化風險資訊。",
         "R2:teacher:11-2": "教師空堂用於聯繫分類，時間餘裕減少。",
         "R2:teacher:9-4": "教師具體辨識器材與隔離範圍衝突的安全問題。",
-        "R2:staff_a:11-2": "職員實際重畫示意及核尺寸，原有空檔被占用。",
-        "R2:staff_a:9-4": "職員把器材放置與專業隔離需求交叉檢視。",
         "R3:teacher:11-2": "教師另用空堂補列場地與器材需求，時間餘裕下降。",
         "R3:teacher:9-4": "教師確認借室未決也不能撤除必要隔離。",
-        "R3:staff_a:11-2": "職員實際用空檔核對搬運限制與拍攝位置。",
-        "R3:staff_a:9-4": "職員在場地不確定下仍重新辨識並保存隔離風險資訊。",
         "R4:teacher:11-2": "教師實際花十分鐘核對格式，餘裕減少。",
-        "R4:teacher:9-4": "教師辨識送辦與解除隔離不同，改寫易誤認欄位。",
-        "R4:staff_a:11-2": "職員實際往返查單並整理七項狀態，占用空檔。",
-        "R4:staff_a:9-4": "職員以真實工項狀態呈現風險，不以空泛日期掩蓋。"
+        "R4:teacher:9-4": "教師辨識送辦與解除隔離不同，改寫易誤認欄位。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex independent Reviewer Agent /root/independent_reviewer（B48，分離上下文與工作樹，未參與作者製作）"
@@ -167,7 +159,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6b9dfa5fbd3ad5748b9d244c4f78b77076dad65d1d653a71c2ebd5471caaaff1",
+    "draftSha256": "a74602f3a6f8ecdc660d896478fc758dd29b269d5a1a1237210cb3810cb4b4f9",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1133",
+    "sourcePath": "content/events-v1/G/G1129-G1152/G1133.md",
+    "beforeSHA256": "6b9dfa5fbd3ad5748b9d244c4f78b77076dad65d1d653a71c2ebd5471caaaff1",
+    "afterSHA256": "a74602f3a6f8ecdc660d896478fc758dd29b269d5a1a1237210cb3810cb4b4f9",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 265,
+        "before": "teacher:11-2:-2；teacher:9-4:+1；staff_a:11-2:-1；staff_a:9-4:+1",
+        "after": "teacher:11-2:-2；teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 272,
+        "before": "teacher:11-2:-2；teacher:9-4:+1；staff_a:11-2:-2；staff_a:9-4:+1",
+        "after": "teacher:11-2:-2；teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 279,
+        "before": "teacher:11-2:-2；teacher:9-4:+1；staff_a:11-2:-1；staff_a:9-4:+1",
+        "after": "teacher:11-2:-2；teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 286,
+        "before": "teacher:11-2:-1；teacher:9-4:+2；staff_a:11-2:-1；staff_a:9-4:+1",
+        "after": "teacher:11-2:-1；teacher:9-4:+2",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "208253cc521d3e3fa55e60fa409dafe82cf67eefa740f03c9d99bd952b9b83d4",
+    "previousDraftSHA256": "6b9dfa5fbd3ad5748b9d244c4f78b77076dad65d1d653a71c2ebd5471caaaff1",
+    "removedReasonKeys": [
+      "R1:staff_a:11-2",
+      "R1:staff_a:9-4",
+      "R2:staff_a:11-2",
+      "R2:staff_a:9-4",
+      "R3:staff_a:11-2",
+      "R3:staff_a:9-4",
+      "R4:staff_a:11-2",
+      "R4:staff_a:9-4"
+    ]
   }
 }

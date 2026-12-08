@@ -219,17 +219,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:1-4": "同事雖怕考核仍把真實照片留在正式位置，不拿私下抱怨補成工作證據，實際堅持如實記錄的原則。",
-        "R1:teacher_a:2-2": "看到留白仍未有新增正式補件、同事追問主管會否知悉實況，對被誤認未備課的當次焦慮上升。",
         "R1:teacher:2-2": "導師因自己也怕被說偷懶而發出私人傾談邀請，對他人未必支持及正式交代仍未解的焦慮增加；不把同事的焦慮算給自己。",
-        "R2:teacher_a:10-1": "同事看見導師實際接手正式文字後明確支持這份承擔，支持針對新處理方式，而不重算開場同意取消重演。",
-        "R2:teacher_a:11-1": "原由同事需補的頁面已由導師接手，同事確實離開去做自己課務，原有一項補頁負荷減少。",
         "R2:teacher:1-4": "導師逐項核對文字與真實照片、保留沒有重演的空白，實際在自己製作紀錄時堅守真實，不是假設主管已認同。",
-        "R3:teacher_a:10-1": "同事具體指出文字能交代留白，支持導師新增的實情說明方式，非只再說一次支持取消重演。",
-        "R3:teacher_a:2-2": "同事看到考核頁能說清做過什麼而收起重複辯解，原先被當偷懶的焦慮稍降；不等於主管已給好評。",
         "R3:teacher:1-4": "導師直接在不漂亮的頁面記實情而不補假畫面，為自己提交的正式紀錄落實誠實原則。",
-        "R4:teacher_a:1-4": "同事雖覺頁面像少做一半仍支持不用重演照片填滿，願承擔不漂亮的呈現而維持真實原則。",
-        "R4:teacher_a:2-2": "同事面對已提交而留白仍在的頁面，明說怕主管追問、皺眉，當次考核焦慮增加，不能記成工作量已減。",
         "R4:teacher:1-4": "導師在同事焦慮下仍只交核實成果、不替學生補演，自己的如實紀錄原則實際受考驗並維持。"
       },
       "semanticReviewed": true,
@@ -269,7 +261,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "8a9c50317c8196ec643da386d8aac5b19ab9ba7ef40ae5d6bd350ed13c83f69c",
+    "draftSha256": "8721d43249a2e59e5304c2da27bf5d5f9a01b57f44876447d105cbf6610f3070",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0610",
+    "sourcePath": "content/events-v1/G/G0601-G0624/G0610.md",
+    "beforeSHA256": "8a9c50317c8196ec643da386d8aac5b19ab9ba7ef40ae5d6bd350ed13c83f69c",
+    "afterSHA256": "8721d43249a2e59e5304c2da27bf5d5f9a01b57f44876447d105cbf6610f3070",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 206,
+        "before": "teacher_a:1-4:+1;teacher_a:2-2:+1;teacher:2-2:+1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 213,
+        "before": "teacher_a:10-1:+1;teacher_a:11-1:-1;teacher:1-4:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 220,
+        "before": "teacher_a:10-1:+1;teacher_a:2-2:-1;teacher:1-4:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 227,
+        "before": "teacher_a:1-4:+1;teacher_a:2-2:+1;teacher:1-4:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "43403baea10825e396bb4f4733c725577b6f50848fce5bd350dc4abff526dfd9",
+    "previousDraftSHA256": "8a9c50317c8196ec643da386d8aac5b19ab9ba7ef40ae5d6bd350ed13c83f69c",
+    "removedReasonKeys": [
+      "R1:teacher_a:1-4",
+      "R1:teacher_a:2-2",
+      "R2:teacher_a:10-1",
+      "R2:teacher_a:11-1",
+      "R3:teacher_a:10-1",
+      "R3:teacher_a:2-2",
+      "R4:teacher_a:1-4",
+      "R4:teacher_a:2-2"
+    ]
   }
 }

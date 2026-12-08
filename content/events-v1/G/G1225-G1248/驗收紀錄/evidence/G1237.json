@@ -204,17 +204,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:9-4": "教師實際將身形差異納入安全任務核對，提高對適配風險的警覺。",
-        "R1:staff_a:9-4": "職員停止將局部合身照片當全班標準，增強適配風險辨識。",
-        "R1:staff_a:11-4": "職員主動提供不合身數量並查可調撥庫存，增加合法資源支援。",
         "R2:teacher:9-4": "教師按實際風險整理整批適用性回饋，不以局部合身掩蓋限制。",
-        "R2:staff_a:5-1": "職員因預期示範落空而說不敢再先送本班，對教師配合後續處理的信心降低。",
-        "R2:staff_a:11-4": "職員明言下次減少優先向本班提供備品的意願。",
         "R3:teacher:9-4": "教師具體核對肩寬等適配條件，提高對裝備安全差異的注意。",
-        "R3:staff_a:9-4": "職員由只補小件改查肩寬適配，深化對均碼安全限制的認識。",
-        "R3:staff_a:11-4": "職員提供備品目錄及可詢價款式，增加可用資源資訊支援。",
-        "R4:teacher:9-4": "教師將實際適配風險轉為全校備品檢查建議，增加主動安全審視。",
-        "R4:staff_a:5-1": "職員認為建議否定其安全工作且回覆疏離，對教師妥善處理同事情境的信任下降。",
-        "R4:staff_a:11-4": "雖有異議仍提供原品規格，增加供教師送審的合法資料支援。"
+        "R4:teacher:9-4": "教師將實際適配風險轉為全校備品檢查建議，增加主動安全審視。"
       },
       "state58Reasons": {
         "R1": "逐人改輪值耗精神；被區分的抱怨使情緒下降，已核定當日分工使掌控增加，熱忱無明顯變化。",
@@ -243,7 +235,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5fb0d38f21c299bf26f92cb913b7c008ea432d4665607651080217c169ddf2c6",
+    "draftSha256": "5c26f23258f210444a39ae86159d72870fbfce8b7f30247b69a93a075118f590",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1237",
+    "sourcePath": "content/events-v1/G/G1225-G1248/G1237.md",
+    "beforeSHA256": "5fb0d38f21c299bf26f92cb913b7c008ea432d4665607651080217c169ddf2c6",
+    "afterSHA256": "5c26f23258f210444a39ae86159d72870fbfce8b7f30247b69a93a075118f590",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 350,
+        "before": "teacher:9-4:+1；staff_a:9-4:+1；staff_a:11-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 357,
+        "before": "teacher:9-4:+1；staff_a:5-1:-1；staff_a:11-4:-1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 364,
+        "before": "teacher:9-4:+1；staff_a:9-4:+2；staff_a:11-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 2
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 371,
+        "before": "teacher:9-4:+2；staff_a:5-1:-1；staff_a:11-4:+1",
+        "after": "teacher:9-4:+2",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "3be6f97c75adb4715b52ce6dab796f65f39d2237f0dfbad06e5f575ac54980af",
+    "previousDraftSHA256": "5fb0d38f21c299bf26f92cb913b7c008ea432d4665607651080217c169ddf2c6",
+    "removedReasonKeys": [
+      "R1:staff_a:9-4",
+      "R1:staff_a:11-4",
+      "R2:staff_a:5-1",
+      "R2:staff_a:11-4",
+      "R3:staff_a:9-4",
+      "R3:staff_a:11-4",
+      "R4:staff_a:5-1",
+      "R4:staff_a:11-4"
+    ]
   }
 }

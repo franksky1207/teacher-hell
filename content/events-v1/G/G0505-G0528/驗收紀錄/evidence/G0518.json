@@ -217,19 +217,11 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:5-2": "同事聽見導師坦率解釋私人外食原因，笑著接受並維持親近",
-        "R1:teacher_a:11-4": "同事將原供分享的湯留給自己食用，當次可提供給導師的資源減少",
         "R1:teacher:3-1": "導師完整說明個人選擇並讓同事理解不是否定心意，溝通清楚",
-        "R2:teacher_a:11-4": "同事確認自身足夠後實際提供半碗可食用湯品",
-        "R2:teacher_a:5-2": "同事與導師笑談吃兩樣的私心，情感親近增加",
         "R2:teacher:3-1": "導師明確詢問能否只分享少量而未擅取，說清個人需求",
         "R2:teacher:2-3": "導師為兩份食物在短午休內匆忙用餐與收拾，精神疲勞略增",
-        "R3:teacher_a:5-2": "同事原本只想分給導師，聽到轉詢建議後明顯失望，當次親近感略降",
-        "R3:teacher_a:11-4": "同事決定收回保溫罐留作自己食用，不再提供本次湯品",
         "R3:teacher:3-1": "導師直接說明自己不想接受而非擅替同事找接受者，清楚表達界線",
-        "R4:teacher_a:5-2": "同事理解邀約不是補償，主動表示未來可以先互問，親近感增加",
-        "R4:teacher:3-1": "導師清楚解釋未來交流完全自願、非今天的欠債，改善私人溝通",
-        "R4:teacher_a:11-4": "同事將今天的湯收回留自己喝，本次不再供給導師；改天有多再問只是新意願，尚不計資源供給增加"
+        "R4:teacher:3-1": "導師清楚解釋未來交流完全自願、非今天的欠債，改善私人溝通"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
@@ -252,7 +244,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b38719100e1c29285403e277b264d05b8dff14662ef5ab1ef68e94768450a660",
+    "draftSha256": "c63f05910490575c825e4ea56fac7fed0659c0de88a71f97d498d2ad1a9ac3fc",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0518",
+    "sourcePath": "content/events-v1/G/G0505-G0528/G0518.md",
+    "beforeSHA256": "b38719100e1c29285403e277b264d05b8dff14662ef5ab1ef68e94768450a660",
+    "afterSHA256": "c63f05910490575c825e4ea56fac7fed0659c0de88a71f97d498d2ad1a9ac3fc",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 225,
+        "before": "teacher_a:5-2:+1;teacher_a:11-4:-1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 232,
+        "before": "teacher_a:11-4:+1;teacher_a:5-2:+1;teacher:3-1:+1;teacher:2-3:+1",
+        "after": "teacher:3-1:+1;teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 239,
+        "before": "teacher_a:5-2:-1;teacher_a:11-4:-1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 246,
+        "before": "teacher_a:5-2:+1;teacher_a:11-4:-1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "680d9ab2d4887e2c06e9569b1a8a8e09282593746844293223e62081b5becc4b",
+    "previousDraftSHA256": "b38719100e1c29285403e277b264d05b8dff14662ef5ab1ef68e94768450a660",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-2",
+      "R1:teacher_a:11-4",
+      "R2:teacher_a:11-4",
+      "R2:teacher_a:5-2",
+      "R3:teacher_a:5-2",
+      "R3:teacher_a:11-4",
+      "R4:teacher_a:5-2",
+      "R4:teacher_a:11-4"
+    ]
   }
 }

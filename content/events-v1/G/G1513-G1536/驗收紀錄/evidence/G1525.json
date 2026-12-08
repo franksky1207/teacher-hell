@@ -147,21 +147,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:6-4": "見匿名界線被尊重、不必當面攤牌，更維持以間接管道避開正面衝突的習慣。",
-        "R1:staff_a:8-2": "看到導師透過正式窗口列出改善實況並認真致謝，對導師安全安排的專業質疑下降。",
-        "R1:staff_a:12-1": "既有穿堂動線已依建議調整並正式回覆，暫無再提程序變更的需求。",
         "R1:teacher:9-4": "經正式窗口整理並核對安全動線改善實況，強化校園安全檢核意識。",
-        "R2:staff_a:6-4": "見導師坦然檢討自身失準而非追查作者，對正面談安全議題的迴避傾向略降。",
-        "R2:staff_a:8-2": "看見導師在正式工作場合清楚拆解盲點並落實修正，對其專業判斷的質疑明顯減少。",
-        "R2:staff_a:9-4": "於協調會中順勢補充放學時段走廊淨空提醒，維持並強化校園安全警覺。",
         "R2:teacher:6-4": "忍住不追問卻選擇當眾承認判斷失準，降低迴避衝突與掩飾面子的傾向。",
         "R2:teacher:9-4": "主動檢討自己原本忽略的視線死角，提升校園安全風險辨識。",
-        "R3:staff_a:6-4": "只留書面簡短附註便先行離開，繼續迴避與導師當面討論。",
-        "R3:staff_a:9-4": "認同定期檢視共通動線的方向，持續關注校園安全。",
-        "R3:staff_a:12-1": "原本單次建議延伸成待議的定期程序檢視提案，對制度調整的關注提高。",
         "R3:teacher:9-4": "主動提出跨班共通動線定期檢視建議，強化預防性安全意識。",
-        "R4:staff_a:6-4": "面對導師當面邀約一起看現場，仍立刻以急件推辭，迴避面對面互動的傾向更明顯。",
-        "R4:staff_a:8-2": "見導師主動徵詢對其他班出入的影響，對導師只顧自己班的疑慮略減。",
         "R4:teacher:6-4": "主動開口邀約同事討論後續使用需求，降低迴避尷尬互動的傾向。",
         "R4:teacher:9-4": "實際從樓梯轉台確認新動線未阻礙他班出入，維持安全檢核意識。"
       }
@@ -184,7 +173,117 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "c0e3631b0cfb545a0fd6ccf86c58494cc621ae65d09fdd5e27d7e315f47e2763",
+    "draftSha256": "1282f8d8db1b4b1a96bc92ea0a35b9ae5c3f511b5808453eb40dbf215f383af4",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1525",
+    "sourcePath": "content/events-v1/G/G1513-G1536/G1525.md",
+    "beforeSHA256": "c0e3631b0cfb545a0fd6ccf86c58494cc621ae65d09fdd5e27d7e315f47e2763",
+    "afterSHA256": "1282f8d8db1b4b1a96bc92ea0a35b9ae5c3f511b5808453eb40dbf215f383af4",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 193,
+        "before": "staff_a:6-4:+1; staff_a:8-2:-1; staff_a:12-1:-1; teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 200,
+        "before": "staff_a:6-4:-1; staff_a:8-2:-2; staff_a:9-4:+1; teacher:6-4:-1; teacher:9-4:+1",
+        "after": "teacher:6-4:-1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 207,
+        "before": "staff_a:6-4:+1; staff_a:9-4:+1; staff_a:12-1:+1; teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 214,
+        "before": "staff_a:6-4:+2; staff_a:8-2:-1; teacher:6-4:-1; teacher:9-4:+1",
+        "after": "teacher:6-4:-1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": 2
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "4c4ea109753b62729a21227cb2c215aa997704d4969db52997362e21448c08f0",
+    "previousDraftSHA256": "c0e3631b0cfb545a0fd6ccf86c58494cc621ae65d09fdd5e27d7e315f47e2763",
+    "removedReasonKeys": [
+      "R1:staff_a:6-4",
+      "R1:staff_a:8-2",
+      "R1:staff_a:12-1",
+      "R2:staff_a:6-4",
+      "R2:staff_a:8-2",
+      "R2:staff_a:9-4",
+      "R3:staff_a:6-4",
+      "R3:staff_a:9-4",
+      "R3:staff_a:12-1",
+      "R4:staff_a:6-4",
+      "R4:staff_a:8-2"
+    ]
   }
 }

@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:6-4": "坦白自己的窘事與怕被當檢討的顧慮，實際開啟原本害怕的直接交流。",
-        "R1:teacher_a:6-4": "不再靠卡片暗示，當面說出連續抄寫後的觀察。",
-        "R1:teacher_a:12-2": "主動從既有記錄挑出導師可接續理解的具體課堂片段，對導師回應更留心。",
         "R2:teacher:3-3": "當場核對提示用途及學生可不交的界線，把邀請推進至可檢閱草稿。",
-        "R2:teacher_a:3-3": "親手修改原稿完成一張具體提示草稿。",
-        "R2:teacher_a:6-4": "直接說明重印負擔並提出今天停止的界線，不再只以客氣話避談。",
         "R3:teacher:6-4": "直接追問當時是否有回應，沒有為避免成人尷尬略過資訊空白。",
-        "R3:teacher_a:6-4": "願意當面承認沒注意的部分並修正自己說法。",
-        "R3:teacher_a:12-2": "留意導師如何記錄與追問，主動針對其筆記刪除臆測。",
-        "R4:teacher:6-4": "承受同事失落仍明說不採用及理由，未以含糊收下逃避拒絕。",
-        "R4:teacher_a:3-3": "當面完成私人卡片糖果整理收回，沒有把退回事項擱置。",
-        "R4:teacher_a:6-4": "直接提出別閒談送卡者的要求，並表明以後先詢問交流。"
+        "R4:teacher:6-4": "承受同事失落仍明說不採用及理由，未以含糊收下逃避拒絕。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -196,7 +188,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b65fd6fc29cb534a88732b483aa3d4c4077c2b6266bf01ae94949e7f7c99266e",
+    "draftSha256": "6f8dc77a7576ede867fa27f2a500cff18b511f8d56b53cad31495fbfb7c5c3d5",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1003",
+    "sourcePath": "content/events-v1/G/G0985-G1008/G1003.md",
+    "beforeSHA256": "b65fd6fc29cb534a88732b483aa3d4c4077c2b6266bf01ae94949e7f7c99266e",
+    "afterSHA256": "6f8dc77a7576ede867fa27f2a500cff18b511f8d56b53cad31495fbfb7c5c3d5",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 267,
+        "before": "teacher:6-4:-1；teacher_a:6-4:-1；teacher_a:12-2:+1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 274,
+        "before": "teacher:3-3:+1；teacher_a:3-3:+1；teacher_a:6-4:-1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 281,
+        "before": "teacher:6-4:-1；teacher_a:6-4:-1；teacher_a:12-2:+1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 288,
+        "before": "teacher:6-4:-1；teacher_a:3-3:+1；teacher_a:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "65d0ed4326994b75c551e70d163bc424867119b768d13a18ccabcafb95cbb514",
+    "previousDraftSHA256": "b65fd6fc29cb534a88732b483aa3d4c4077c2b6266bf01ae94949e7f7c99266e",
+    "removedReasonKeys": [
+      "R1:teacher_a:6-4",
+      "R1:teacher_a:12-2",
+      "R2:teacher_a:3-3",
+      "R2:teacher_a:6-4",
+      "R3:teacher_a:6-4",
+      "R3:teacher_a:12-2",
+      "R4:teacher_a:3-3",
+      "R4:teacher_a:6-4"
+    ]
   }
 }

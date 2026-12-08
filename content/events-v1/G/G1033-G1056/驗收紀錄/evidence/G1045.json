@@ -146,20 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-2": "親眼看見部分學生自檢卡住且進度調整效果未明，導師對課程節奏與升學壓力的擔憂略增。",
-        "R1:teacher_a:2-2": "沒能借到課多練基礎卷，同事對本班學測進度的焦慮持續上升。",
-        "R1:teacher_a:8-2": "見導師自己也暫停一次互評，同事更懷疑原本每週互評的實效。",
-        "R1:teacher_a:5-2": "好友私下勸退卻未獲借課讓步，親近感因立場拉開而略降。",
         "R2:teacher:2-2": "面對同事拋出的段考與家長壓力預警，導師雖守住原則仍對後續成果浮現擔憂。",
-        "R2:teacher_a:2-2": "勸退不成又無法加練測驗卷，同事對首次帶升學班的考試表現更加焦慮。",
-        "R2:teacher_a:5-2": "自認出於交情直言卻被直接婉拒，同事私下親近感降低、互動暫轉為公事。",
-        "R2:teacher_a:8-2": "認為導師固守原本做法而不願驗證，同事對互評成效的質疑未消反增。",
         "R3:teacher:2-2": "直面自己筆記的盲點與同事的直接批評，把抽象心虛化為具體可修之處，焦慮略降。",
-        "R3:teacher_a:5-2": "見好友真的放下身段接受自己的挑剔，同事對導師的親近感略為回升。",
-        "R3:teacher_a:8-2": "雖仍不保證學生端有用，但看到導師願意檢視互評設計盲點，專業質疑略降。",
-        "R3:teacher_a:2-2": "對話從單向催促轉成實質討論，同事的緊張焦慮感稍緩。",
-        "R4:teacher:2-2": "觀課未排成且對方預告會照實挑剔，懸而未決的壓力讓導師擔憂略增。",
-        "R4:teacher_a:8-2": "在忙於命題下對觀課意願不高，仍認為看一場互評未必能消除對進度浪費的疑慮。",
-        "R4:teacher_a:2-2": "進度與命題壓力雙重擠壓，同事對本班升學準備的焦慮增加。"
+        "R4:teacher:2-2": "觀課未排成且對方預告會照實挑剔，懸而未決的壓力讓導師擔憂略增。"
       },
       "semanticReviewed": true,
       "reviewer": "Antigravity Independent Review Agent / b44_independent_review"
@@ -182,7 +171,117 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "7f52cecf52304b422a698c33cbfdf78d28898db7114b15c665a6ee67e9c147f8",
+    "draftSha256": "013be310d0b8d28b7f7285ae907a0c6263f2f73f261def97908c6f41057be81e",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1045",
+    "sourcePath": "content/events-v1/G/G1033-G1056/G1045.md",
+    "beforeSHA256": "7f52cecf52304b422a698c33cbfdf78d28898db7114b15c665a6ee67e9c147f8",
+    "afterSHA256": "013be310d0b8d28b7f7285ae907a0c6263f2f73f261def97908c6f41057be81e",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 244,
+        "before": "teacher:2-2:+1; teacher_a:2-2:+1; teacher_a:8-2:+1; teacher_a:5-2:-1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 251,
+        "before": "teacher:2-2:+1; teacher_a:2-2:+2; teacher_a:5-2:-1; teacher_a:8-2:+1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 258,
+        "before": "teacher:2-2:-1; teacher_a:5-2:+1; teacher_a:8-2:-1; teacher_a:2-2:-1",
+        "after": "teacher:2-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 265,
+        "before": "teacher:2-2:+1; teacher_a:8-2:+1; teacher_a:2-2:+1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "7ff839579fba1a4f64274a30b85e39a19b84e3182c5b7bc75ac713a6ce28414c",
+    "previousDraftSHA256": "7f52cecf52304b422a698c33cbfdf78d28898db7114b15c665a6ee67e9c147f8",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-2",
+      "R1:teacher_a:8-2",
+      "R1:teacher_a:5-2",
+      "R2:teacher_a:2-2",
+      "R2:teacher_a:5-2",
+      "R2:teacher_a:8-2",
+      "R3:teacher_a:5-2",
+      "R3:teacher_a:8-2",
+      "R3:teacher_a:2-2",
+      "R4:teacher_a:8-2",
+      "R4:teacher_a:2-2"
+    ]
   }
 }

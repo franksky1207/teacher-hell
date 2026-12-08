@@ -145,18 +145,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:5-2": "科任感到好意遭婉拒，與導師的親近感短暫下降。",
-        "R2:teacher_a:1-3": "科任更能理解學生與導師兩方的實際立場。",
-        "R2:teacher_a:10-1": "同事明確收回對社團前收作業這項決策的立即背書，從一口贊成改為保留判斷，對導師該決策的支持下降；非僅停止公開勸學生體諒。",
-        "R3:teacher_a:1-3": "科任理解學生所受壓力，對學生立場的同理增加。",
-        "R3:teacher_a:10-1": "同事本人表明不再因導師身分就先贊成管教決定，改為保留判斷，無條件支持程度下降；與是否替教師說話分開判定。",
-        "R4:teacher_a:1-3": "科任看見導師親自承擔負荷陳述，對導師困境理解加深。",
         "R1:teacher:1-3": "教師具體理解同事善意與學生受壓感受，對不同立場的同理提高。",
         "R2:teacher:1-3": "教師願意先聽見學生不想被情緒要求的立場，同理能力提高。",
         "R3:teacher:1-3": "教師在私下對談中具體理解科任教學與親子角色兩難，同理能力提高。",
-        "R4:teacher:1-3": "教師理解學生不該承擔教師私人工作壓力，對學生處境的同理提高。",
-        "R1:teacher_a:1-3": "同事明確反省學生會把幫腔聽成不准提問，開始顧及學生處境，同理增加；停止代言不等於撤回對導師決策的支持。",
-        "R4:teacher_a:10-1": "同事明確贊成導師將工作調整向主管申請的具體決策，支持增加；停止向學生求體諒不另當作支持下降，主管仍未核准。"
+        "R4:teacher:1-3": "教師理解學生不該承擔教師私人工作壓力，對學生處境的同理提高。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -191,7 +183,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "855f38ea38478a9262a2eed6899f272429562547738d3f528e86f740dcd09ff0",
+    "draftSha256": "e71d238fb71f779a8684c1bc1daf114e138fa1db59b4295cf08f3a74b3e659ef",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0812",
+    "sourcePath": "content/events-v1/G/G0793-G0816/G0812.md",
+    "beforeSHA256": "855f38ea38478a9262a2eed6899f272429562547738d3f528e86f740dcd09ff0",
+    "afterSHA256": "e71d238fb71f779a8684c1bc1daf114e138fa1db59b4295cf08f3a74b3e659ef",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 280,
+        "before": "teacher:1-3:+1;teacher_a:1-3:+1;teacher_a:5-2:-1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 287,
+        "before": "teacher:1-3:+1;teacher_a:1-3:+1;teacher_a:10-1:-1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 294,
+        "before": "teacher:1-3:+1;teacher_a:1-3:+1;teacher_a:10-1:-1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 301,
+        "before": "teacher:1-3:+1;teacher_a:1-3:+1;teacher_a:10-1:+1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "7cc9f403c2b2d04655c61dd18f8863e9ca090f38d2fc3d825c92e78c7011acd8",
+    "previousDraftSHA256": "855f38ea38478a9262a2eed6899f272429562547738d3f528e86f740dcd09ff0",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-2",
+      "R2:teacher_a:1-3",
+      "R2:teacher_a:10-1",
+      "R3:teacher_a:1-3",
+      "R3:teacher_a:10-1",
+      "R4:teacher_a:1-3",
+      "R1:teacher_a:1-3",
+      "R4:teacher_a:10-1"
+    ]
   }
 }

@@ -146,17 +146,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:8-2": "任課教師親見導師守住不計分承諾並讓學生實際比較操作，對導師現場處理的專業疑慮稍減。",
-        "R2:teacher_a:8-2": "任課教師聽見導師公開解釋原不計分規則並自揭試錯，對其教學處置的疑慮降低。",
-        "R3:teacher_a:8-2": "任課教師見導師尊重不計分承諾且具體整理錯誤型態，對其專業處理疑慮稍降。",
-        "R4:teacher_a:8-2": "任課教師在導師維持原非計分安排並提供具體示範後，口頭撤回部分專業疑慮。",
-        "R1:teacher_a:3-1": "任課教師即時提醒學生聲音已壓過隔壁組討論並請大家收斂音量，引導兩人比對材料。",
         "R1:teacher:1-4": "面對教務同事詢問能否留下成果照片，導師堅持按原約定處理，不臨時將個人試錯變成評分證明。",
-        "R2:teacher_a:3-1": "任課教師主動向大家補充說明自己的材料若換個角度也容易卡住的操作盲點。",
         "R2:teacher:1-4": "導師講明不拿學生漂亮作品應付觀課，並堅持按原不計分方式留存未完成紀錄。",
-        "R3:teacher_a:3-1": "任課教師明確引導試做空白的學生可以寫「還沒找到原因」，協助其如實表達學習狀態。",
         "R3:teacher:1-4": "面對教務同事詢問共通困難，導師堅持只展示去識別整理而不交出個人試錯單。",
-        "R4:teacher_a:3-1": "任課教師透過故意放反接頭的示範引導學生觀察修正步驟，並直接向導師確認計分原則。",
         "R4:teacher:1-4": "導師重申開場已說清的不計分原則，未因觀課而臨時改變評量方式。"
       },
       "semanticReviewed": true,
@@ -180,7 +172,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0bb79be89f2d0b12acd7fde4a2a8a60b7129dfb61a4612ca7c513e13d9ab50bb",
+    "draftSha256": "3b22dfe0ee6dcd995c85826e19539b6b9ab8416774fd80041a8eeefcb4f65e75",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0128",
+    "sourcePath": "content/events-v1/G/G0121-G0144/G0128.md",
+    "beforeSHA256": "0bb79be89f2d0b12acd7fde4a2a8a60b7129dfb61a4612ca7c513e13d9ab50bb",
+    "afterSHA256": "3b22dfe0ee6dcd995c85826e19539b6b9ab8416774fd80041a8eeefcb4f65e75",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 225,
+        "before": "teacher_a:8-2:-1;teacher_a:3-1:+1;teacher:1-4:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 232,
+        "before": "teacher_a:8-2:-1;teacher_a:3-1:+1;teacher:1-4:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 239,
+        "before": "teacher_a:8-2:-1;teacher_a:3-1:+1;teacher:1-4:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 246,
+        "before": "teacher_a:8-2:-1;teacher_a:3-1:+1;teacher:1-4:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "416eeff9e5e1627f7696f48ec2fe146bb5e44a47b09136ea6adb2c0a0dd2eb81",
+    "previousDraftSHA256": "0bb79be89f2d0b12acd7fde4a2a8a60b7129dfb61a4612ca7c513e13d9ab50bb",
+    "removedReasonKeys": [
+      "R1:teacher_a:8-2",
+      "R2:teacher_a:8-2",
+      "R3:teacher_a:8-2",
+      "R4:teacher_a:8-2",
+      "R1:teacher_a:3-1",
+      "R2:teacher_a:3-1",
+      "R3:teacher_a:3-1",
+      "R4:teacher_a:3-1"
+    ]
   }
 }

@@ -144,19 +144,10 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "頂住同事要求站隊的壓力，堅持導師支持學生與不背書評分的雙重原則。",
-        "R1:teacher_a:1-4": "被直白拒絕背書後，更加固守自己考場零交談扣五分的原則。",
-        "R1:teacher_a:5-1": "原以為導師會站在同一陣線卻遭劃清界線，對導師的信任明顯下降。",
-        "R1:teacher_a:9-1": "開始懷疑導師班實際執行考場紀律時是否真與自己一致。",
         "R2:teacher:1-4": "主持中立會談不偏袒也不交換改分，守住程序與同理並重的原則。",
-        "R2:teacher_a:5-1": "見導師沒有逼自己讓步改分而是讓雙方把話說開，對導師的信任增加。",
-        "R2:teacher_a:7-4": "面對乖巧學生落淚與原則的拉扯，原本安穩平靜的教職心情受到擾動。",
         "R3:teacher:1-4": "堅持讓全班都有一致可依循的公開借物程序，維護規則透明原則。",
-        "R3:teacher_a:5-1": "覺得導師繞去問教學窗口是在質疑他沒講清楚，對導師信任略降。",
-        "R3:teacher_a:7-4": "原本在熟悉的班級安穩照規矩評量，因教學窗口介入而感到日常節奏被攪動。",
         "R4:teacher:1-4": "守住只提供支持與申復資訊、不代學生向同事求情的職責原則。",
-        "R4:teacher:7-4": "不額外承攬代理協調工作，維持自身原有課務與辦公節奏穩定。",
-        "R4:teacher_a:5-1": "看見導師尊重本科評量權且未代學生施壓，對導師的信任加深。",
-        "R4:teacher_a:9-1": "認為導師以行動支持考場規範獨立運作，對班級規範一致性的認同提升。"
+        "R4:teacher:7-4": "不額外承攬代理協調工作，維持自身原有課務與辦公節奏穩定。"
       }
     },
     "stage3": {
@@ -177,7 +168,105 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "404f58e234e5d398d966a9c072b33b0e2d32310ded6f85122449f5d15005b337",
+    "draftSha256": "d8425e9f4b3f600d1920199ec3d6c422b3db842e4672a0e1f5c8ed22cdb873d1",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1374",
+    "sourcePath": "content/events-v1/G/G1369-G1392/G1374.md",
+    "beforeSHA256": "404f58e234e5d398d966a9c072b33b0e2d32310ded6f85122449f5d15005b337",
+    "afterSHA256": "d8425e9f4b3f600d1920199ec3d6c422b3db842e4672a0e1f5c8ed22cdb873d1",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 257,
+        "before": "teacher:1-4:+1；teacher_a:1-4:+1；teacher_a:5-1:-1；teacher_a:9-1:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 264,
+        "before": "teacher:1-4:+1；teacher_a:5-1:+1；teacher_a:7-4:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 271,
+        "before": "teacher:1-4:+1；teacher_a:5-1:-1；teacher_a:7-4:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 278,
+        "before": "teacher:1-4:+1；teacher:7-4:+1；teacher_a:5-1:+1；teacher_a:9-1:+1",
+        "after": "teacher:1-4:+1；teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "2f5d937b8ba6c8a51b6832b49996c02d1521d57bb39d30467cdf5eb7da98bd1b",
+    "previousDraftSHA256": "404f58e234e5d398d966a9c072b33b0e2d32310ded6f85122449f5d15005b337",
+    "removedReasonKeys": [
+      "R1:teacher_a:1-4",
+      "R1:teacher_a:5-1",
+      "R1:teacher_a:9-1",
+      "R2:teacher_a:5-1",
+      "R2:teacher_a:7-4",
+      "R3:teacher_a:5-1",
+      "R3:teacher_a:7-4",
+      "R4:teacher_a:5-1",
+      "R4:teacher_a:9-1"
+    ]
   }
 }

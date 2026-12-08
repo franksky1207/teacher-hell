@@ -146,22 +146,11 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:1-1": "負起責任安排家長實測走查，確保報名流程不遺漏人。",
         "R1:teacher:3-4": "透過觀察長輩操作過程，學會從非技術使用者角度檢視系統介面。",
-        "R1:staff_a:1-1": "看見實測卡點後正視表單可用性責任，當場記下待調整細節。",
-        "R1:staff_a:3-4": "從真實家長卡點中體會跨齡介面設計的盲點與適應需求。",
-        "R1:staff_a:11-3": "願意接下走查回饋並納入後續介面調整協助範圍。",
         "R2:teacher:1-1": "依正式行政程序申請客服支援，不私下消耗同事休息時間。",
-        "R2:staff_a:3-4": "體認到善意幫忙仍須透過正式工時與制度承接的職場現實。",
-        "R2:staff_a:7-4": "不必再賠上午休趕工支援，維持原本安穩的工作節奏。",
-        "R2:staff_a:11-3": "業務回歸正式申請流程，當下額外個人支援的投入減少。",
         "R3:teacher:1-1": "兼顧資安規範與家長報名權益，正式提出改版評估案。",
         "R3:teacher:3-4": "協調行政、資安與雙軌備援流程，累積處理數位落差的經驗。",
-        "R3:staff_a:1-1": "雖感心血受挫，仍基於職務責任接下替代方案的試算評估。",
-        "R3:staff_a:3-4": "開始嘗試從純資安最高標準調整為兼顧使用者門檻。",
-        "R3:staff_a:11-3": "心血被退回評估後，對主動額外支援的熱情略降。",
         "R4:teacher:1-1": "如實整理並呈報已發生的工作負荷，負起釐清權責的責任。",
-        "R4:teacher:7-4": "與同室同仁因分工爭議氣氛轉僵，日常辦公環境安穩度略降。",
-        "R4:staff_a:7-4": "原本安穩的職場氛圍因被呈報工時明細而產生波動。",
-        "R4:staff_a:11-3": "覺得好心幫忙反被拿去向主管告狀，後續支援導師的意願大幅下降。"
+        "R4:teacher:7-4": "與同室同仁因分工爭議氣氛轉僵，日常辦公環境安穩度略降。"
       }
     },
     "stage3": {
@@ -182,7 +171,117 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e014c84396c294be9cbec39c12b666ef6321a5b5f18745e97ed16f130f4b7622",
+    "draftSha256": "bb8cbbe4605013f8a3959f942422ba87a50f7d729859894f6492e496d7e5786a",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1334",
+    "sourcePath": "content/events-v1/G/G1321-G1344/G1334.md",
+    "beforeSHA256": "e014c84396c294be9cbec39c12b666ef6321a5b5f18745e97ed16f130f4b7622",
+    "afterSHA256": "bb8cbbe4605013f8a3959f942422ba87a50f7d729859894f6492e496d7e5786a",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 265,
+        "before": "teacher:1-1:+1; teacher:3-4:+1; staff_a:1-1:+1; staff_a:3-4:+2; staff_a:11-3:+1",
+        "after": "teacher:1-1:+1; teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 2
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 272,
+        "before": "teacher:1-1:+1; staff_a:3-4:+1; staff_a:7-4:+1; staff_a:11-3:-1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "7-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 279,
+        "before": "teacher:1-1:+2; teacher:3-4:+1; staff_a:1-1:+1; staff_a:3-4:+1; staff_a:11-3:-1",
+        "after": "teacher:1-1:+2; teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 286,
+        "before": "teacher:1-1:+1; teacher:7-4:-1; staff_a:7-4:-1; staff_a:11-3:-3",
+        "after": "teacher:1-1:+1; teacher:7-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "7-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -3
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "7570fbcfee3a4ae3b920ac9d35d1c6c6c2a03921ff860b64d4c59f133a729d2b",
+    "previousDraftSHA256": "e014c84396c294be9cbec39c12b666ef6321a5b5f18745e97ed16f130f4b7622",
+    "removedReasonKeys": [
+      "R1:staff_a:1-1",
+      "R1:staff_a:3-4",
+      "R1:staff_a:11-3",
+      "R2:staff_a:3-4",
+      "R2:staff_a:7-4",
+      "R2:staff_a:11-3",
+      "R3:staff_a:1-1",
+      "R3:staff_a:3-4",
+      "R3:staff_a:11-3",
+      "R4:staff_a:7-4",
+      "R4:staff_a:11-3"
+    ]
   }
 }

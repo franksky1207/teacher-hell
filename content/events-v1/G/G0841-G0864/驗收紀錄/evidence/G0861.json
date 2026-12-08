@@ -146,19 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-1": "教師清楚提出文件與硬體分開的範圍，溝通提高。",
-        "R1:teacher_a:3-1": "科任解釋公開文件和私用權限差別，溝通增加。",
-        "R1:teacher_a:4-3": "科任在文件邀請後進一步要求連示範順序都須由自己決定，對自主安排的需求加強；非只因原本想掌握教學就計增加。",
-        "R1:teacher_a:11-4": "科任本人明說暫收回原一個月出借意願、等資料與權限釐清再議，當次資源提供意願降低；未獲校方核准本身不等於本人不願。",
         "R2:teacher:3-1": "教師將試用限制向權責說明清楚，溝通提高。",
-        "R2:teacher_a:3-1": "科任願提供流程資料以供評估，溝通增加。",
-        "R2:teacher_a:11-4": "科任願意正式提供自己準備的試用資源，資源提供意願增加。",
         "R3:teacher:3-1": "教師說清小規模及可及替代條件，溝通提高。",
-        "R3:teacher_a:3-1": "科任願整理短段內容與教師討論，溝通增加。",
-        "R3:teacher_a:11-4": "科任願將自有流程與平板納入正式小段評估，資源提供意願增加。",
-        "R4:teacher:3-1": "教師主動說明可用示例和自願學習範圍，溝通提高。",
-        "R4:teacher_a:3-1": "科任開始討論教師本人如何操作，溝通增加。",
-        "R4:teacher_a:4-3": "科任明說可由教師挑問題、不必全照自己原先步驟，放下部分自主主導需求；不是接受有個人願試就必然下降。",
-        "R4:teacher_a:11-4": "科任本人願提供自己有權分享的去帳號示例圖供教師挑問題，新增這項合法資源提供意願；未承諾硬體或排定教學時間，不以未出借硬體當意願下降。"
+        "R4:teacher:3-1": "教師主動說明可用示例和自願學習範圍，溝通提高。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -193,7 +183,111 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "444dc4f122c2547d62ecc7439ccffa22f5335b8ed5074f0535394d29718ea919",
+    "draftSha256": "46f9061a7765662e4935ba11a70a18c45cc59bdeb9bf44fb2316eac1ed8f0544",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0861",
+    "sourcePath": "content/events-v1/G/G0841-G0864/G0861.md",
+    "beforeSHA256": "444dc4f122c2547d62ecc7439ccffa22f5335b8ed5074f0535394d29718ea919",
+    "afterSHA256": "46f9061a7765662e4935ba11a70a18c45cc59bdeb9bf44fb2316eac1ed8f0544",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 236,
+        "before": "teacher:3-1:+1;teacher_a:3-1:+1;teacher_a:4-3:+1;teacher_a:11-4:-1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 243,
+        "before": "teacher:3-1:+1;teacher_a:3-1:+1;teacher_a:11-4:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 250,
+        "before": "teacher:3-1:+1;teacher_a:3-1:+1;teacher_a:11-4:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 257,
+        "before": "teacher:3-1:+1;teacher_a:3-1:+1;teacher_a:4-3:-1;teacher_a:11-4:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "9b67cdcfe810a096d75e43f5ab0ef556a0a41ca6b623dc5f0ada8a88aca65eca",
+    "previousDraftSHA256": "444dc4f122c2547d62ecc7439ccffa22f5335b8ed5074f0535394d29718ea919",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-1",
+      "R1:teacher_a:4-3",
+      "R1:teacher_a:11-4",
+      "R2:teacher_a:3-1",
+      "R2:teacher_a:11-4",
+      "R3:teacher_a:3-1",
+      "R3:teacher_a:11-4",
+      "R4:teacher_a:3-1",
+      "R4:teacher_a:4-3",
+      "R4:teacher_a:11-4"
+    ]
   }
 }

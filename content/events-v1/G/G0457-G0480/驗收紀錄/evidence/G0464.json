@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:12-3": "同事停止試圖替導師決定固定散步日程",
-        "R1:teacher_a:5-3": "同事尊重導師明白說出休息需要的態度",
         "R1:teacher:7-4": "導師實際按原定作息休息，未再插入固定運動活動",
-        "R2:teacher_a:12-3": "同事不再堅持導師固定加入散步或跑步",
-        "R2:teacher_a:5-3": "同事理解導師願維持友誼但不願運動的界線",
         "R2:teacher:7-4": "導師按自己可接受的時段完成短碰面並準時維持原睡眠節奏",
-        "R3:teacher_a:12-3": "同事未再替導師排運動或要求補約",
         "R3:teacher:7-4": "導師實際按自身原作息入睡，休息節奏恢復",
-        "R4:teacher_a:12-3": "同事停止對導師介入固定運動時間安排",
-        "R4:teacher_a:5-3": "同事接受不必排班也可維持友誼的往來",
-        "R4:teacher:7-4": "導師確實維持自己的休息行程，沒有每週外加運動任務",
-        "R3:teacher_a:11-4": "同事將未借出的備用水壺收回自用，本次原提出的資源供給撤回；不把友誼疏離誤記成行事尊重下降"
+        "R4:teacher:7-4": "導師確實維持自己的休息行程，沒有每週外加運動任務"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／≤120字定向整修：實讀目標R、必要開場固定選項、同篇R差異及Stage2相依因果；修後核讀目標文字、合法增減理由與四直接狀態；保留原核准歷史與單篇例外。"
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a19e40018ad1b62a1b6aacec89ec1d094c90d248b59c4ae8ba517b1edcc797f1",
+    "draftSha256": "9c212fcd26193d59e2150b15f9658dd363e0684607617a4e7dcfbbe1e943449f",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0464",
+    "sourcePath": "content/events-v1/G/G0457-G0480/G0464.md",
+    "beforeSHA256": "a19e40018ad1b62a1b6aacec89ec1d094c90d248b59c4ae8ba517b1edcc797f1",
+    "afterSHA256": "9c212fcd26193d59e2150b15f9658dd363e0684607617a4e7dcfbbe1e943449f",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 232,
+        "before": "teacher_a:12-3:-1;teacher_a:5-3:+1;teacher:7-4:+1",
+        "after": "teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 239,
+        "before": "teacher_a:12-3:-1;teacher_a:5-3:+1;teacher:7-4:+1",
+        "after": "teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 246,
+        "before": "teacher_a:12-3:-1;teacher_a:11-4:-1;teacher:7-4:+1",
+        "after": "teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 253,
+        "before": "teacher_a:12-3:-1;teacher_a:5-3:+1;teacher:7-4:+1",
+        "after": "teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "744b0ae3fdf98e6e6132c46d467640d48db03780443002c877a6b773a6fdca2c",
+    "previousDraftSHA256": "a19e40018ad1b62a1b6aacec89ec1d094c90d248b59c4ae8ba517b1edcc797f1",
+    "removedReasonKeys": [
+      "R1:teacher_a:12-3",
+      "R1:teacher_a:5-3",
+      "R2:teacher_a:12-3",
+      "R2:teacher_a:5-3",
+      "R3:teacher_a:12-3",
+      "R4:teacher_a:12-3",
+      "R4:teacher_a:5-3",
+      "R3:teacher_a:11-4"
+    ]
   }
 }

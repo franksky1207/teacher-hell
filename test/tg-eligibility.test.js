@@ -6,6 +6,8 @@ import {planTgDraw} from '../src/runtime/tg-draw.js';
 import {createRandom} from '../src/numeric/random.js';
 import {addDays} from '../src/calendar/civil.js';
 import {tgCareerStory,TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
+import {fileURLToPath} from 'node:url';
+import {numericSourcePins} from '../scripts/tg-numeric-source-pins.mjs';
 import {tgStoryPeriodForSlot} from '../src/runtime/tg-qualification-context.js';
 import {buildTgCareerEligibility as currentEligibility,tgCareerDay,validateTgCareerReservation,TG_ACTIVE_QUALIFICATIONS,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 
@@ -27,7 +29,20 @@ function world(date,slotId='early'){
 const rt=w=>w.extensions['teacher-hell/world'];
 // Pre-migration fixtures validate the historical qualified reservations and
 // exact retained rule data. New behavior is covered separately on currentEligibility.
-const buildTgCareerEligibility=(world,catalog,options={})=>currentEligibility(world,catalog,
+// Exercise the historical guard against its authentic historical digest.
+// The current active rules are tested separately against current snapshots.
+const readNumericPin=numericSourcePins(fileURLToPath(new URL('../',import.meta.url)));
+const historicalSources=new Map();
+for(const story of TG_CAREER_CATALOG){
+ const rule=TG_REVIEWED_QUALIFICATIONS[story.id];
+ if(!rule||rule.sha256===story.sha256)continue;
+ const cleanup=await readNumericPin(story);
+ assert.equal(cleanup?.beforeSHA256,rule.sha256,story.id);
+ historicalSources.set(story.id,{...story,sha256:cleanup.beforeSHA256});
+}
+const historicalStory=story=>story&&story.sha256===tgCareerStory(story.id)?.sha256?
+ historicalSources.get(story.id)??story:story;
+const buildTgCareerEligibility=(world,catalog,options={})=>currentEligibility(world,catalog.map(historicalStory),
  {qualifications:TG_REVIEWED_QUALIFICATIONS,...options});
 
 const gstory=tgCareerStory('G0008');
@@ -126,9 +141,9 @@ test('reviewed G catalogue classifications open only in the reviewed school slot
  assert.equal(buildTgCareerEligibility(world('2026-07-20'),approved).candidates.length,0);
 });
 
-test('every reviewed T rule matches the formal original, role keys, and at least one canonical date/slot',()=>{
+test('every historical reviewed T rule matches its signed original, role keys, and at least one canonical date/slot',()=>{
  for(const [id,rule] of Object.entries(TG_REVIEWED_QUALIFICATIONS).filter(([id])=>id.startsWith('T'))){
-  const s=tgCareerStory(id);
+  const s=historicalStory(tgCareerStory(id));
   assert.equal(s.sha256,rule.sha256,id);
   assert.deepEqual(s.roleSlots.map(x=>x.key).sort(),rule.roles.map(x=>x.key).sort(),id);
   assert.ok(s.window.phaseConfirmed||rule.phaseReviewed===true,id);
@@ -1317,16 +1332,16 @@ test('scenario-local staff need no appointment: their binding belongs only to th
   sha256:s.sha256,dayKinds:['school'],grades:[1],periods:['afternoon'],roles:[{key:'staff_a',kind:'npc',mode:'onsite'}]
  }]));
  const before=JSON.stringify(w);
- const got=buildTgCareerEligibility(w,originals,{qualifications:rules});
+ const got=currentEligibility(w,originals,{qualifications:rules});
  assert.deepEqual(got.candidates.map(s=>s.bindingsBySlot.noon),[
   [{staff_a:'tg-local:G0237:staff_a'}],[{staff_a:'tg-local:G0890:staff_a'}]
  ]);
  assert.equal(JSON.stringify(w),before);
  assert.equal(validateTgCareerReservation(w,originals,{date:w.position.date,slotId:'noon',storyId:'G0237',
   bindings:{staff_a:'tg-local:G0890:staff_a'}},{qualifications:rules}),false);
- w.position.slotId='private';assert.equal(buildTgCareerEligibility(w,originals,{qualifications:rules}).candidates.length,0);
+ w.position.slotId='private';assert.equal(currentEligibility(w,originals,{qualifications:rules}).candidates.length,0);
  w.position.slotId='noon';w.position.date='2027-09-01';
- assert.equal(buildTgCareerEligibility(w,originals,{qualifications:rules}).candidates.length,0);
+ assert.equal(currentEligibility(w,originals,{qualifications:rules}).candidates.length,0);
 });
 
 test('corrected G staff cases use scene actors, retaining the formal exam-week exception',()=>{
@@ -1343,17 +1358,18 @@ test('corrected G staff cases use scene actors, retaining the formal exam-week e
  assert.equal(go('G0817','2026-10-05'),undefined);
 });
 
-test('the new staff rule does not rewrite a prior journal lock or allow an unpinned adult substitute',async()=>{
+test('an older manuscript lock stays untouched; the current manuscript accepts only its scoped scene role',async()=>{
  const {tgCurrentCareerReservation}=await import('../src/runtime/tg-career-state.js');
  const story=tgCareerStory('G0237'),w=world('2026-09-01','noon');
  w.numeric.evolution.world.registry.assignments.push({personId:'office',roleId:2,classId:null,from:'2026-07-20',until:null});
- const row={storyId:story.id,sourceSha256:story.sha256,slotId:'noon',bindings:{staff_a:'office'},type:'G'};
+ const row={storyId:story.id,sourceSha256:historicalStory(story).sha256,slotId:'noon',bindings:{staff_a:'office'},type:'G'};
+ assert.notEqual(row.sourceSha256,story.sha256);
  const lock={version:2,date:w.position.date,catalogueVersion:'fixture',selected:[row]};
- const before=JSON.stringify(w);
- assert.deepEqual(tgCurrentCareerReservation(w,lock)?.bindings,{staff_a:'office'});
+ const before=JSON.stringify({w,lock});
+ assert.equal(tgCurrentCareerReservation(w,lock),null);
  assert.equal(tgCurrentCareerReservation(w,{...lock,version:4}),null);
- assert.equal(tgCurrentCareerReservation(w,{...lock,version:4,selected:[{...row,bindings:{staff_a:'tg-local:G0237:staff_a'}}]})?.bindings.staff_a,'tg-local:G0237:staff_a');
- assert.equal(JSON.stringify(w),before);
+ assert.equal(tgCurrentCareerReservation(w,{...lock,version:4,selected:[{...row,sourceSha256:story.sha256,bindings:{staff_a:'tg-local:G0237:staff_a'}}]})?.bindings.staff_a,'tg-local:G0237:staff_a');
+ assert.equal(JSON.stringify({w,lock}),before);
 });
 
 test('broad caregiver visits retain the registered child and parent identity while freeing ordinary carriers',()=>{

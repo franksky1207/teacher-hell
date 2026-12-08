@@ -145,14 +145,6 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:9-4": "職員實際依樓梯推擠風險調整照看範圍，重視安全。",
-        "R1:staff_a:12-3": "職員在導師說明權責後未再直接替導師指定學生隊位，決策介入減少。",
-        "R2:staff_a:12-3": "職員親手撤銷越過職權的指定站位提議，當次介入決策降低。",
-        "R2:staff_a:9-4": "職員轉而依已查風險位置留存安全紀錄。",
-        "R3:staff_a:12-3": "職員聽見兩人不同意願後不再直接指定一人去隊尾。",
-        "R3:staff_a:10-2": "職員再次明確詢問後續正式安排何時確認，進度督促增加。",
-        "R4:staff_a:10-2": "職員在紀錄送交後當面追問導師何時能確認窗口回覆，向導師提出具體進度要求，而非把對第三方窗口的詢問記給導師。",
-        "R4:staff_a:9-4": "職員親自補全推擠位置等安全風險資訊。",
         "R1:teacher:9-4": "教師協調在易觀察位置增派成人視線照看，維護學生通過樓梯的安全。",
         "R2:teacher:1-2": "教師退回依感情傳聞指定站位的草率提議，堅持只收集可查的推擠與侵擾行為。",
         "R3:teacher:1-2": "教師不憑兩句偏好立刻衝動公告改隊形，先釐清可執行的安全安排。",
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a13bcc146f62d768f9c237113803f0fdfa4a97e2ec13edc6b2026f447e280a55",
+    "draftSha256": "b9af773649dac19ed177f2a28cf32b0991ac27e4f7a37bb8bafba0337659a280",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0139",
+    "sourcePath": "content/events-v1/G/G0121-G0144/G0139.md",
+    "beforeSHA256": "a13bcc146f62d768f9c237113803f0fdfa4a97e2ec13edc6b2026f447e280a55",
+    "afterSHA256": "b9af773649dac19ed177f2a28cf32b0991ac27e4f7a37bb8bafba0337659a280",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 223,
+        "before": "teacher:9-4:+1;staff_a:9-4:+1;staff_a:12-3:-1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 230,
+        "before": "teacher:1-2:-1;staff_a:12-3:-1;staff_a:9-4:+1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 237,
+        "before": "teacher:1-2:-1;staff_a:12-3:-1;staff_a:10-2:+1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 244,
+        "before": "teacher:9-4:+1;staff_a:10-2:+1;staff_a:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "f8da0ebe4732e0444d4d2ca7189224b5b63a8112c7973ff6d28c0ff432cded82",
+    "previousDraftSHA256": "a13bcc146f62d768f9c237113803f0fdfa4a97e2ec13edc6b2026f447e280a55",
+    "removedReasonKeys": [
+      "R1:staff_a:9-4",
+      "R1:staff_a:12-3",
+      "R2:staff_a:12-3",
+      "R2:staff_a:9-4",
+      "R3:staff_a:12-3",
+      "R3:staff_a:10-2",
+      "R4:staff_a:10-2",
+      "R4:staff_a:9-4"
+    ]
   }
 }

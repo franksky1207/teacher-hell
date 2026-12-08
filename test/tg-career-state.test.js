@@ -100,3 +100,33 @@ test('fixed zero-target draw persists no event or result, and routine time is st
  assert.deepEqual(read.position,current.position);assert.deepEqual(record(read),record(current));
  assert.equal(runtimeOf(read).history.filter(h=>h.type==='tg-career-draw').length,1);
 });
+
+test('a contextual NPC is a pinned scene slot through a v3 reload, never a new person or numerical input',async()=>{
+ const {w,proposal,db,tab}=await drawFixture(7);
+ const event=proposal.selected.find(row=>Object.values(row.bindings).some(id=>id.startsWith('tg-local:')));
+ assert.ok(event,'fixture must lock an official story with a contextual NPC');
+ const [key,local]=Object.entries(event.bindings).find(([,id])=>id.startsWith('tg-local:'));
+ assert.equal(local,`tg-local:${event.storyId}:${key}`);
+ assert.ok(Object.values(event.bindings).some(id=>w.numeric.evolution.world.people[id]?.kind==='student'));
+ assert.equal(Object.hasOwn(w.numeric.evolution.world.people,local),false);
+ await tab.execute(nextProgression(w,options).request);
+ const roundTrip=restoreSave(await tab.export()).world;
+ const fresh=await createStoredSession(db,1);
+ const reopened=fresh.snapshot().payload.world;
+ assert.deepEqual(record(roundTrip),proposal);
+ assert.deepEqual(record(reopened),proposal);
+ for(const saved of [roundTrip,reopened]){
+  assert.deepEqual(saved.numeric,w.numeric);
+  assert.deepEqual(saved.random,w.random);
+  for(const field of ['facts','knowledge','disclosures'])assert.deepEqual(runtimeOf(saved)[field],runtimeOf(w)[field]);
+  assert.equal(Object.hasOwn(saved.numeric.evolution.world.people,local),false);
+ }
+ let due=reopened;
+ for(let i=0;i<12&&due.position.slotId!==event.slotId;i++){
+  await fresh.execute(nextProgression(due,options).request);
+  due=fresh.snapshot().payload.world;
+ }
+ assert.equal(due.position.slotId,event.slotId);
+ assert.deepEqual(tgCurrentCareerReservation(due)?.bindings,event.bindings);
+ assert.equal(nextProgression(due,options).status,'tg-presentation-pending');
+});

@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:9-4": "導師在本R具體辨識解釋、拍攝停留與通行引導的不同位置或交接責任，對如何避免再把學生拉回鏡頭的安全意識可微增；不是開場已做的拒拍再記一次。",
-        "R1:staff_a:9-4": "值勤同仁看到本R將家長說明與通行位置分開、交接責任說清，對此類拍攝爭議會如何再影響學生動線的辨識預期更細，安全意識微增；不是正常站崗本身又加值。",
-        "R1:staff_a:10-1": "同仁原已支持拒拍，本R見到具體談話位置或正式窗口安排確能讓引導繼續，對這項處理立場的支持可微強化；不宣稱第一次開始支持，也不是額外人力。",
         "R2:teacher:9-4": "導師在本R具體辨識解釋、拍攝停留與通行引導的不同位置或交接責任，對如何避免再把學生拉回鏡頭的安全意識可微增；不是開場已做的拒拍再記一次。",
-        "R2:staff_a:9-4": "值勤同仁看到本R將家長說明與通行位置分開、交接責任說清，對此類拍攝爭議會如何再影響學生動線的辨識預期更細，安全意識微增；不是正常站崗本身又加值。",
-        "R2:staff_a:10-1": "同仁原已支持拒拍，本R見到具體談話位置或正式窗口安排確能讓引導繼續，對這項處理立場的支持可微強化；不宣稱第一次開始支持，也不是額外人力。",
         "R3:teacher:9-4": "導師在本R具體辨識解釋、拍攝停留與通行引導的不同位置或交接責任，對如何避免再把學生拉回鏡頭的安全意識可微增；不是開場已做的拒拍再記一次。",
-        "R3:staff_a:9-4": "值勤同仁看到本R將家長說明與通行位置分開、交接責任說清，對此類拍攝爭議會如何再影響學生動線的辨識預期更細，安全意識微增；不是正常站崗本身又加值。",
-        "R4:teacher:9-4": "導師在本R具體辨識解釋、拍攝停留與通行引導的不同位置或交接責任，對如何避免再把學生拉回鏡頭的安全意識可微增；不是開場已做的拒拍再記一次。",
-        "R4:staff_a:9-4": "值勤同仁看到本R將家長說明與通行位置分開、交接責任說清，對此類拍攝爭議會如何再影響學生動線的辨識預期更細，安全意識微增；不是正常站崗本身又加值。",
-        "R4:staff_a:10-1": "同仁原已支持拒拍，本R見到具體談話位置或正式窗口安排確能讓引導繼續，對這項處理立場的支持可微強化；不宣稱第一次開始支持，也不是額外人力。",
-        "R3:staff_a:10-1": "同仁看到導師實際完成合格交接、自己承接後續說明，不把拒拍後的爭議丟給值勤者，原支持立場可微強化；未曾答應額外陪談，不得記人力減少。"
+        "R4:teacher:9-4": "導師在本R具體辨識解釋、拍攝停留與通行引導的不同位置或交接責任，對如何避免再把學生拉回鏡頭的安全意識可微增；不是開場已做的拒拍再記一次。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b0b82e6ab27b4d50ad4b434eb944c2d14b62aff05d107cd6aca9b2e56427cf60",
+    "draftSha256": "eb9faf7107d864ff93634815cdc34ac50ecbb5bdc69619a67e7046be4e41c1f8",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0280",
+    "sourcePath": "content/events-v1/G/G0265-G0288/G0280.md",
+    "beforeSHA256": "b0b82e6ab27b4d50ad4b434eb944c2d14b62aff05d107cd6aca9b2e56427cf60",
+    "afterSHA256": "eb9faf7107d864ff93634815cdc34ac50ecbb5bdc69619a67e7046be4e41c1f8",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 244,
+        "before": "teacher:9-4:+1;staff_a:9-4:+1;staff_a:10-1:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 251,
+        "before": "teacher:9-4:+1;staff_a:9-4:+1;staff_a:10-1:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 258,
+        "before": "teacher:9-4:+1;staff_a:9-4:+1;staff_a:10-1:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 265,
+        "before": "teacher:9-4:+1;staff_a:9-4:+1;staff_a:10-1:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "64675cc0759dd5d8f0d13849ca3fe7562fd47bf91facaeebc423259391e4a651",
+    "previousDraftSHA256": "b0b82e6ab27b4d50ad4b434eb944c2d14b62aff05d107cd6aca9b2e56427cf60",
+    "removedReasonKeys": [
+      "R1:staff_a:9-4",
+      "R1:staff_a:10-1",
+      "R2:staff_a:9-4",
+      "R2:staff_a:10-1",
+      "R3:staff_a:9-4",
+      "R4:staff_a:9-4",
+      "R4:staff_a:10-1",
+      "R3:staff_a:10-1"
+    ]
   }
 }

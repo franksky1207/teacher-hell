@@ -222,19 +222,11 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:4-4": "忍住不當一口救整箱的救星，降低靠被崇拜換認可的依賴。",
         "R1:teacher:11-1": "用掉一節空堂協助整併發還，自身工作負荷增加。",
-        "R1:teacher_a:8-1": "看到導師務實分界且真幫上忙，對導師專業肯定維持正向。",
-        "R1:teacher_a:11-1": "免去本班已改部分的整理發還雜務，當下負荷略減。",
         "R2:teacher:6-2": "主動打破辦公室單一模仿風氣，更不隨從眾標準。",
         "R2:teacher:11-1": "花課間居中聯絡與陪同交流，自身事務負荷略增。",
-        "R2:teacher_a:4-4": "聽完前輩做法後反而擔心減字會被家長嫌棄，對外部認同的焦慮略升。",
-        "R2:teacher_a:6-2": "親眼看到同科前輩也有簡要批改的做法，對必須寫滿紅字的從眾執念鬆動。",
         "R3:teacher:6-2": "以實際教學需要取代盲目跟風趕完，更不從眾。",
         "R3:teacher:11-1": "陪他對照課表擬定分批發還而延後自己週記，自身負荷增加。",
-        "R3:teacher_a:4-4": "擔心分批發還被質疑效率，對家長與同儕認同的依賴焦慮上升。",
-        "R3:teacher_a:11-1": "停止連夜硬趕兩箱的做法，當晚實際批改負荷明顯下降。",
-        "R4:teacher:4-4": "在被期待當救星時守住專業資格界線，不為討好而越權。",
-        "R4:teacher_a:8-1": "原本期待導師專業能幫上忙卻因規定無解，對導師的專業依靠感略降。",
-        "R4:teacher_a:11-1": "無人能即時分擔，眼前兩箱的負荷感更為沉重。"
+        "R4:teacher:4-4": "在被期待當救星時守住專業資格界線，不為討好而越權。"
       }
     },
     "stage3": {
@@ -267,7 +259,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b9779db90c8bc2af29e68df3551cc938be745bf046537dc13c200371a3a65ddc",
+    "draftSha256": "55a4e5e3d5f035f341ec36e58789a92c4e4b96d2cf0ee693427a1ba69d8ce977",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1554",
+    "sourcePath": "content/events-v1/G/G1537-G1560/G1554.md",
+    "beforeSHA256": "b9779db90c8bc2af29e68df3551cc938be745bf046537dc13c200371a3a65ddc",
+    "afterSHA256": "55a4e5e3d5f035f341ec36e58789a92c4e4b96d2cf0ee693427a1ba69d8ce977",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 231,
+        "before": "teacher:4-4:-1；teacher:11-1:+1；teacher_a:8-1:+1；teacher_a:11-1:-1",
+        "after": "teacher:4-4:-1；teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 238,
+        "before": "teacher:6-2:-1；teacher:11-1:+1；teacher_a:4-4:+1；teacher_a:6-2:-1",
+        "after": "teacher:6-2:-1；teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 245,
+        "before": "teacher:6-2:-1；teacher:11-1:+1；teacher_a:4-4:+1；teacher_a:11-1:-2",
+        "after": "teacher:6-2:-1；teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 252,
+        "before": "teacher:4-4:-1；teacher_a:8-1:-1；teacher_a:11-1:+1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "57912cf2853c0dee8be68c9058b92b3a3e98644132a96130ed27690669125d53",
+    "previousDraftSHA256": "b9779db90c8bc2af29e68df3551cc938be745bf046537dc13c200371a3a65ddc",
+    "removedReasonKeys": [
+      "R1:teacher_a:8-1",
+      "R1:teacher_a:11-1",
+      "R2:teacher_a:4-4",
+      "R2:teacher_a:6-2",
+      "R3:teacher_a:4-4",
+      "R3:teacher_a:11-1",
+      "R4:teacher_a:8-1",
+      "R4:teacher_a:11-1"
+    ]
   }
 }

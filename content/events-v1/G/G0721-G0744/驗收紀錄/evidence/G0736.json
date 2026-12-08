@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:11-1": "教師親自新增十八份截止日及分工申請整理工作，本人工作負荷提高。",
-        "R1:teacher_a:12-4": "同事看到新的正式分工申請有實際18份與期限可查，不再追究導師是否私下亂派；只就新安排提出先告知條件，非重算開場更正。",
-        "R1:teacher_a:10-3": "同事從只願接熟悉十份，改為可先提供份數核對的有限協助，調整合作內容，彈性增加。",
         "R2:teacher:11-1": "教師原本須自行完成十八份的工作中，正式確認十份有限協助後，當批本人負荷降低。",
-        "R2:teacher_a:11-1": "同事自願增加實際十份批閱，原三班工作之外的本人負荷提高。",
-        "R2:teacher_a:10-3": "同事主動將原本爭執的份數改成逐份交接核對方式，協商彈性增加。",
         "R3:teacher:11-1": "教師在正式期限仍有效時增加一份依急迫性排程核對，當次工作負荷增加。",
-        "R3:teacher_a:12-4": "同事已獲完整十八份計數說明，不再持續要求釐清原二十的來源，問責要求減少。",
-        "R3:teacher_a:10-3": "同事自願在正式答覆前協助辨認重交資料，協商意願增加但未代批。",
-        "R4:teacher:11-1": "教師接回原來試圖委外的整批十八份並排定本人批閱，工作負荷提高。",
-        "R4:teacher_a:12-4": "導師實際撤回代閱邀請並接回原稿後，同事不再追問接任範圍；不捏造他已被簽入名單。",
-        "R4:teacher_a:10-3": "同事自願有限協助核對交回的十八份份數，不再要求代他處理其他批閱，協商彈性增加。"
+        "R4:teacher:11-1": "教師接回原來試圖委外的整批十八份並排定本人批閱，工作負荷提高。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bd6d98824137df731e4ce8959b31129d14ba495cab5d494967d61444593ee3d1",
+    "draftSha256": "16a7cca4b2295850fe20b7942e4184ac1a864182d196aedf98748eecfa434712",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0736",
+    "sourcePath": "content/events-v1/G/G0721-G0744/G0736.md",
+    "beforeSHA256": "bd6d98824137df731e4ce8959b31129d14ba495cab5d494967d61444593ee3d1",
+    "afterSHA256": "16a7cca4b2295850fe20b7942e4184ac1a864182d196aedf98748eecfa434712",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 248,
+        "before": "teacher:11-1:+1;teacher_a:12-4:-1;teacher_a:10-3:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 255,
+        "before": "teacher:11-1:-1;teacher_a:11-1:+1;teacher_a:10-3:+1",
+        "after": "teacher:11-1:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 262,
+        "before": "teacher:11-1:+1;teacher_a:12-4:-1;teacher_a:10-3:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 269,
+        "before": "teacher:11-1:+1;teacher_a:12-4:-1;teacher_a:10-3:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "068dfd9b647e78ec17a46b3963e5e7325cee9ab099de5b2485f00e6e66d6d7fb",
+    "previousDraftSHA256": "bd6d98824137df731e4ce8959b31129d14ba495cab5d494967d61444593ee3d1",
+    "removedReasonKeys": [
+      "R1:teacher_a:12-4",
+      "R1:teacher_a:10-3",
+      "R2:teacher_a:11-1",
+      "R2:teacher_a:10-3",
+      "R3:teacher_a:12-4",
+      "R3:teacher_a:10-3",
+      "R4:teacher_a:12-4",
+      "R4:teacher_a:10-3"
+    ]
   }
 }

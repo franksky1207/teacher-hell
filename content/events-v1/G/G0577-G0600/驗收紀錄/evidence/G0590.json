@@ -219,17 +219,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:10-1": "同事仍明確支持本次有限補救安排",
-        "R1:teacher_a:12-3": "同事繼續嘗試影響未來排課決策的界線",
         "R1:teacher:11-1": "教師實際停止原先自行安排的額外補充進度工作",
-        "R2:teacher_a:10-1": "同事支持教師正式釐清一次性支援界線",
-        "R2:teacher_a:12-3": "同事明確要求未來排課不可擅自擴編",
         "R2:teacher:11-1": "教師實際負擔追加的教務確認與紀錄作業",
-        "R3:teacher_a:10-1": "同事支持向主管釐清一次性協助的處理",
-        "R3:teacher_a:12-3": "同事積極要求重新決定未經同意的常態排課",
         "R3:teacher:11-1": "教師確實新增正式溝通與後續紀錄工作",
-        "R4:teacher_a:10-1": "同事支持教師以合法教材支援而非額外人力的立場",
-        "R4:teacher_a:12-3": "同事本R把自己只接受最有把握一科的具體排課要求寫入意見欄、請導師轉交主管，進一步嘗試影響分配決策；未稱已改排或有權指定",
         "R4:teacher:11-1": "教師實際準備、交付及說明教材，當次工作負荷增加"
       },
       "semanticReviewed": true,
@@ -253,7 +245,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "170bd0e4eafc5cf9c71dcf6db803ffbce3194bffba269fbb283d3344f1aa193f",
+    "draftSha256": "c0688851c617947b41a592ae288bc8278b53d767b4c948d6eda44768ea8ea281",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0590",
+    "sourcePath": "content/events-v1/G/G0577-G0600/G0590.md",
+    "beforeSHA256": "170bd0e4eafc5cf9c71dcf6db803ffbce3194bffba269fbb283d3344f1aa193f",
+    "afterSHA256": "c0688851c617947b41a592ae288bc8278b53d767b4c948d6eda44768ea8ea281",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 229,
+        "before": "teacher_a:10-1:+1;teacher_a:12-3:+1;teacher:11-1:-1",
+        "after": "teacher:11-1:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 236,
+        "before": "teacher_a:10-1:+1;teacher_a:12-3:+1;teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 243,
+        "before": "teacher_a:10-1:+1;teacher_a:12-3:+1;teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 250,
+        "before": "teacher_a:10-1:+1;teacher_a:12-3:+1;teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "b4102878408150b0ee6d37556be2c5bd2ae2a9b1b2bcfaf366a441ea53e4fa6a",
+    "previousDraftSHA256": "170bd0e4eafc5cf9c71dcf6db803ffbce3194bffba269fbb283d3344f1aa193f",
+    "removedReasonKeys": [
+      "R1:teacher_a:10-1",
+      "R1:teacher_a:12-3",
+      "R2:teacher_a:10-1",
+      "R2:teacher_a:12-3",
+      "R3:teacher_a:10-1",
+      "R3:teacher_a:12-3",
+      "R4:teacher_a:10-1",
+      "R4:teacher_a:12-3"
+    ]
   }
 }

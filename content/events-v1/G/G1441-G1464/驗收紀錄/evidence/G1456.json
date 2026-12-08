@@ -148,23 +148,11 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:4-2": "婉拒替他堂課背書，守住不替他科承擔家長投訴風險的安全邊界。",
-        "R1:teacher_a:4-2": "未取得班群公告護身符，對家長投訴的風險擔憂上升。",
-        "R1:teacher_a:7-4": "考慮退回紙本小考，維持原本安穩保守的教職步調。",
-        "R1:teacher_a:10-4": "背書請求被拒，對跨師協調推進新測驗的意願略降。",
         "R2:teacher:4-2": "當場談清問題分工窗口，降低日後下意識全扛的風險。",
         "R2:teacher:7-4": "建立明確分工約定，有助維持長期穩定的教職工作界線。",
-        "R2:teacher_a:4-2": "確認各自回覆範圍後，對風險孤立無援的焦慮略降。",
-        "R2:teacher_a:9-1": "在規範框架內獲得實際分工支持，對班級規範運作認同度上升。",
-        "R2:teacher_a:10-4": "雙方坦白達成具體分工約定，協調合作度明顯提升。",
         "R3:teacher:7-4": "預支空堂時間準備觀課回饋，打亂原本穩定的備課步調。",
-        "R3:teacher_a:4-2": "有同儕願意旁觀給予現場回饋，風險不安感略降。",
-        "R3:teacher_a:9-1": "同意在合規觀課下推進數位測驗，對規範接軌認同度微升。",
-        "R3:teacher_a:10-4": "接受同儕有限觀課協作提議，協調合作度上升。",
         "R4:teacher:4-2": "代發預告後隨即被家長標記追問，自身風險暴露感上升。",
-        "R4:teacher:7-4": "後續解釋壓力拉回導師身上，原有工作步調穩定度受干擾。",
-        "R4:teacher_a:4-2": "導師代發預告並標明窗口，大幅緩解其事前風險保障焦慮。",
-        "R4:teacher_a:9-1": "順利將測驗排入班級規範下的行事曆，規範接受度微升。",
-        "R4:teacher_a:10-4": "獲得導師實際轉發協助，對雙師協調合作度明顯提升。"
+        "R4:teacher:7-4": "後續解釋壓力拉回導師身上，原有工作步調穩定度受干擾。"
       }
     },
     "stage3": {
@@ -185,7 +173,123 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b6cb7245888374a0b76647e10989fe265a28d8e90fcc29b3ac744169c6e3b2f6",
+    "draftSha256": "4a448fc1b438b23544be7a9ede050c0a207d4c40a289009457799bd73362f6f9",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1456",
+    "sourcePath": "content/events-v1/G/G1441-G1464/G1456.md",
+    "beforeSHA256": "b6cb7245888374a0b76647e10989fe265a28d8e90fcc29b3ac744169c6e3b2f6",
+    "afterSHA256": "4a448fc1b438b23544be7a9ede050c0a207d4c40a289009457799bd73362f6f9",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 237,
+        "before": "teacher:4-2:+1; teacher_a:4-2:+1; teacher_a:7-4:+1; teacher_a:10-4:-1",
+        "after": "teacher:4-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 244,
+        "before": "teacher:4-2:+1; teacher:7-4:+1; teacher_a:4-2:-1; teacher_a:9-1:+1; teacher_a:10-4:+2",
+        "after": "teacher:4-2:+1; teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 251,
+        "before": "teacher:7-4:-1; teacher_a:4-2:-1; teacher_a:9-1:+1; teacher_a:10-4:+1",
+        "after": "teacher:7-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 258,
+        "before": "teacher:4-2:-1; teacher:7-4:-1; teacher_a:4-2:-2; teacher_a:9-1:+1; teacher_a:10-4:+2",
+        "after": "teacher:4-2:-1; teacher:7-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-2",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 2
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "379074cbc6ae68ff9f1d156225103b061ae65df3e90f238eaaf7262697528cfb",
+    "previousDraftSHA256": "b6cb7245888374a0b76647e10989fe265a28d8e90fcc29b3ac744169c6e3b2f6",
+    "removedReasonKeys": [
+      "R1:teacher_a:4-2",
+      "R1:teacher_a:7-4",
+      "R1:teacher_a:10-4",
+      "R2:teacher_a:4-2",
+      "R2:teacher_a:9-1",
+      "R2:teacher_a:10-4",
+      "R3:teacher_a:4-2",
+      "R3:teacher_a:9-1",
+      "R3:teacher_a:10-4",
+      "R4:teacher_a:4-2",
+      "R4:teacher_a:9-1",
+      "R4:teacher_a:10-4"
+    ]
   }
 }

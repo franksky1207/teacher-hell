@@ -138,18 +138,10 @@
         ]
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:2-1": "自覺替班上管秩序卻被拒借早自習，當場動怒。",
-        "R1:teacher_a:11-3": "丟下「下次誰還想管」的氣話，後續額外投入走廊雜務的意願下降。",
         "R1:teacher:2-1": "被同事反將一軍時心裡壓著一股悶火。",
         "R1:teacher:6-2": "不跟風辦公室隨意私借早自習的習慣，維持原合法排課安排。",
-        "R2:teacher_a:2-1": "聽聞導師帶班上正視回收問題，對走廊亂象的火氣略微下降。",
-        "R2:teacher_a:11-3": "看到班級開始整理回收方式，願意維持對公共環境的投入。",
         "R2:teacher:3-1": "及時把快失控的互怪導回具體標示做法討論，避免變相連坐處罰。",
-        "R3:teacher_a:2-1": "認為導師建議等人員來不及等於變相放任，聽完有些動氣。",
-        "R3:teacher_a:3-1": "條理分明地說明現場急迫性，清楚表達自己的實務立場。",
         "R3:teacher:3-1": "清楚提出成人分工建議並保留立即滑倒危險例外。",
-        "R4:teacher_a:2-1": "被當面質疑衝動善後，覺得受委屈而當場動怒。",
-        "R4:teacher_a:3-1": "情緒上來後直接起身離開，沒能把溝通談下去。",
         "R4:teacher:2-1": "不滿同事理直氣壯要求善後而動火，放學直接約談攤牌。",
         "R4:teacher:3-1": "具體把合作界線與被迫善後的感受說出口，且未向學生轉嫁衝突。"
       },
@@ -174,7 +166,139 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "396ce970c0d50f2a4a52c1e2628139dca706804424ebeab4bbf476dafe549aea",
+    "draftSha256": "2e0a63ece251503a868c3b0c0864a142e69e264ebe3c58f078a0d30ba62eea15",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1056",
+    "sourcePath": "content/events-v1/G/G1033-G1056/G1056.md",
+    "beforeSHA256": "396ce970c0d50f2a4a52c1e2628139dca706804424ebeab4bbf476dafe549aea",
+    "afterSHA256": "2e0a63ece251503a868c3b0c0864a142e69e264ebe3c58f078a0d30ba62eea15",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 267,
+        "before": "teacher_a:2-1:+2；teacher_a:3-1:0；teacher_a:6-2:0；teacher_a:11-3:-1；teacher:2-1:+1；teacher:3-1:0；teacher:6-2:+1",
+        "after": "teacher:2-1:+1；teacher:3-1:0；teacher:6-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 0
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": 0
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 274,
+        "before": "teacher_a:2-1:-1；teacher_a:3-1:0；teacher_a:6-2:0；teacher_a:11-3:+1；teacher:2-1:0；teacher:3-1:+1；teacher:6-2:0",
+        "after": "teacher:2-1:0；teacher:3-1:+1；teacher:6-2:0",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 0
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": 0
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 281,
+        "before": "teacher_a:2-1:+1；teacher_a:3-1:+1；teacher_a:6-2:0；teacher_a:11-3:0；teacher:2-1:0；teacher:3-1:+1；teacher:6-2:0",
+        "after": "teacher:2-1:0；teacher:3-1:+1；teacher:6-2:0",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": 0
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 0
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 288,
+        "before": "teacher_a:2-1:+2；teacher_a:3-1:-1；teacher_a:6-2:0；teacher_a:11-3:0；teacher:2-1:+2；teacher:3-1:+1；teacher:6-2:0",
+        "after": "teacher:2-1:+2；teacher:3-1:+1；teacher:6-2:0",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": 0
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 0
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "79ba1af8514d2390e001b5a7618371d633864d6ca045de29809f3a712cccde21",
+    "previousDraftSHA256": "396ce970c0d50f2a4a52c1e2628139dca706804424ebeab4bbf476dafe549aea",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-1",
+      "R1:teacher_a:11-3",
+      "R2:teacher_a:2-1",
+      "R2:teacher_a:11-3",
+      "R3:teacher_a:2-1",
+      "R3:teacher_a:3-1",
+      "R4:teacher_a:2-1",
+      "R4:teacher_a:3-1"
+    ]
   }
 }

@@ -220,23 +220,11 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:3-4": "快速示範把主觀擔心轉譯為可驗證的課堂作答事實。",
         "R1:teacher:6-4": "正面陪伴同事處理容易惹議的書面措辭，降低自身迴避傾向。",
-        "R1:teacher_a:3-4": "學會將敏銳觀察轉成具體作答事實而非抽象評語。",
-        "R1:teacher_a:6-4": "確認事實寫法不致像指責偷懶後，對白紙黑字的迴避略降。",
-        "R1:teacher_a:12-1": "同意先在既有表格確認一則紀錄，修改程序的要求略降。",
         "R2:teacher:6-4": "沒有順從同事躲在轉述後面，直接提出共同通話面對親師。",
-        "R2:teacher_a:6-4": "聽見要共同通話立刻退回門邊婉拒，衝突迴避傾向明顯升高。",
-        "R2:teacher_a:10-2": "改回補交簡短數據不再介入電訪排程，對導師進度督促下降。",
-        "R2:teacher_a:12-1": "退回補交既有表單數據，暫時收回改為純口頭對齊的要求。",
         "R3:teacher:3-4": "迅速銜接書面事實與口頭脈絡並轉送格式建議，展現適應協調。",
         "R3:teacher:6-4": "兼顧制度底線與同事焦慮，不再只硬碰硬或單純閃躲。",
-        "R3:teacher_a:3-4": "五分鐘內條理說明學生卡點，對班級學習脈絡掌握更具體。",
-        "R3:teacher_a:10-2": "確認電訪前能先口頭對齊後，停止連日追問撥打時程。",
-        "R3:teacher_a:12-1": "見導師願意代轉格式微調建議給窗口，對調整程序的期待延續。",
         "R4:teacher:3-4": "透過模擬演練整理出未知項目列待查的應對節奏。",
-        "R4:teacher:6-4": "坦白自身不安並演練被追問情境，顯著降低面對衝突的迴避。",
-        "R4:teacher_a:3-4": "實際練習區分已核實與待查項目，親師應對適應度提升。",
-        "R4:teacher_a:6-4": "演練後不再把寫進表格當成必然被圍攻，迴避緊張略降。",
-        "R4:teacher_a:10-2": "把重心轉回核對學生實務問題後，不再催問導師電訪時間。"
+        "R4:teacher:6-4": "坦白自身不安並演練被追問情境，顯著降低面對衝突的迴避。"
       },
       "semanticReviewed": true,
       "reviewer": "Google Agent Independent Reviewer (B60)"
@@ -259,7 +247,123 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b893a84d41f11f801ece54450603c17b7f8a2deb12d9ad29f1057418d8726edf",
+    "draftSha256": "aa1c5c93d4caae9b64f9a04edd7b8138d9ea563eeea6a2ae523d84489e661ab0",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1433",
+    "sourcePath": "content/events-v1/G/G1417-G1440/G1433.md",
+    "beforeSHA256": "b893a84d41f11f801ece54450603c17b7f8a2deb12d9ad29f1057418d8726edf",
+    "afterSHA256": "aa1c5c93d4caae9b64f9a04edd7b8138d9ea563eeea6a2ae523d84489e661ab0",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 211,
+        "before": "teacher:3-4:+1; teacher:6-4:-1; teacher_a:3-4:+1; teacher_a:6-4:-1; teacher_a:12-1:-1",
+        "after": "teacher:3-4:+1; teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 218,
+        "before": "teacher:6-4:-1; teacher_a:6-4:+2; teacher_a:10-2:-1; teacher_a:12-1:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 225,
+        "before": "teacher:3-4:+1; teacher:6-4:-1; teacher_a:3-4:+1; teacher_a:10-2:-1; teacher_a:12-1:+1",
+        "after": "teacher:3-4:+1; teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 232,
+        "before": "teacher:3-4:+1; teacher:6-4:-2; teacher_a:3-4:+1; teacher_a:6-4:-1; teacher_a:10-2:-1",
+        "after": "teacher:3-4:+1; teacher:6-4:-2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "5d57f516d4f35c29c4a974d3678f1cb08a1a180610bb28a08539db1dcbc50664",
+    "previousDraftSHA256": "b893a84d41f11f801ece54450603c17b7f8a2deb12d9ad29f1057418d8726edf",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-4",
+      "R1:teacher_a:6-4",
+      "R1:teacher_a:12-1",
+      "R2:teacher_a:6-4",
+      "R2:teacher_a:10-2",
+      "R2:teacher_a:12-1",
+      "R3:teacher_a:3-4",
+      "R3:teacher_a:10-2",
+      "R3:teacher_a:12-1",
+      "R4:teacher_a:3-4",
+      "R4:teacher_a:6-4",
+      "R4:teacher_a:10-2"
+    ]
   }
 }

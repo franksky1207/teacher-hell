@@ -144,17 +144,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:12-2": "同事實際留意導師所抄歌名並主動追問購買選擇，對導師本人注意增加",
-        "R1:teacher_a:7-4": "店依公告停業後，同事原先固定下班試聽一面的日常實際中斷，數次必須改走別處，生活節奏的可預期性微降；不重算開場得知停業的消息",
         "R1:teacher:2-4": "導師本人聽見熟悉旋律、抄曲目時輕哼並感到短暫愉快；不是借用開場同事認歌的笑",
-        "R2:teacher_a:7-4": "店依公告停業後，同事原先固定下班試聽一面的日常實際中斷，數次必須改走別處，生活節奏的可預期性微降；不重算開場得知停業的消息",
-        "R2:teacher_a:12-2": "同事實際回望並留意導師是否留下聽完",
         "R2:teacher:11-2": "導師多留一段私人時間聽歌，當晚可用休息空檔減少",
-        "R3:teacher_a:7-4": "店依公告停業後，同事原先固定下班試聽一面的日常實際中斷，數次必須改走別處，生活節奏的可預期性微降；不重算開場得知停業的消息",
-        "R3:teacher_a:12-2": "同事注意導師也願按原時間離店而非獨自留下",
         "R3:teacher:11-2": "導師實際用自己的私人空檔陪同事聽到約定離開時刻，可用時間微減；按時離開、未再追加停留不等於增加時間",
-        "R4:teacher_a:12-2": "同事注意導師在場但尊重各自不必公開的理由",
-        "R4:teacher_a:7-4": "店依公告停業後，同事原先固定下班試聽一面的日常實際中斷，數次必須改走別處，生活節奏的可預期性微降；不重算開場得知停業的消息",
         "R4:teacher:11-2": "導師實際用自己的私人空檔在旁等候同事向店員道謝，可用時間微減；按時離開、未再追加停留不等於增加時間"
       },
       "semanticReviewed": true,
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b2b2e93e7bfa99eea7a9b988c26e05890f39fd44292139bbd4c9489c901ef9d5",
+    "draftSha256": "b6e630aaf030844c7757c262dd71bcea7337aced5e23a8be3d41970738bab637",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0468",
+    "sourcePath": "content/events-v1/G/G0457-G0480/G0468.md",
+    "beforeSHA256": "b2b2e93e7bfa99eea7a9b988c26e05890f39fd44292139bbd4c9489c901ef9d5",
+    "afterSHA256": "b6e630aaf030844c7757c262dd71bcea7337aced5e23a8be3d41970738bab637",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 277,
+        "before": "teacher_a:12-2:+1;teacher_a:7-4:-1;teacher:2-4:+1",
+        "after": "teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 284,
+        "before": "teacher_a:7-4:-1;teacher_a:12-2:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 291,
+        "before": "teacher_a:7-4:-1;teacher_a:12-2:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 298,
+        "before": "teacher_a:12-2:+1;teacher_a:7-4:-1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "cece294016a45573f8c5d9ba1e2875513a5fcf80618d6b73e8a4ba6f4d22aa7a",
+    "previousDraftSHA256": "b2b2e93e7bfa99eea7a9b988c26e05890f39fd44292139bbd4c9489c901ef9d5",
+    "removedReasonKeys": [
+      "R1:teacher_a:12-2",
+      "R1:teacher_a:7-4",
+      "R2:teacher_a:7-4",
+      "R2:teacher_a:12-2",
+      "R3:teacher_a:7-4",
+      "R3:teacher_a:12-2",
+      "R4:teacher_a:12-2",
+      "R4:teacher_a:7-4"
+    ]
   }
 }

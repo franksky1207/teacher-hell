@@ -145,22 +145,11 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:2-3": "原已疲憊還要中斷健檢文書處理立即補填領用單，疲勞感增加。",
-        "R1:staff_a:5-2": "認為好友堅持照規矩抱下樓不願通融，彼此親近感略降。",
-        "R1:staff_a:11-4": "正式補簽撥發欄並完成補充包撥給班級，合法提供物資。",
         "R1:teacher:2-3": "利用課間抱著補充包往返健康中心，消耗休息體力。",
         "R1:teacher:4-2": "親眼確認醫材領用雙簽合規，強化安全與程序保障感。",
-        "R2:staff_a:5-2": "因好友為了兩行領用單找主管釐清代送範圍，對導師的親近感明顯下降。",
-        "R2:staff_a:11-4": "補充包退回健康中心暫管，今日未完成對班級的物資撥補。",
         "R2:teacher:2-3": "將補充包送回並與主管釐清分工佔用課間，增加疲勞。",
         "R2:teacher:4-2": "透過正式分工釐清與安全暫管，確保自身不受人情代簽風險影響。",
-        "R3:staff_a:2-3": "免去再次爬樓梯送單與取件的體力消耗，疲勞略減。",
-        "R3:staff_a:5-2": "感謝導師在守法前提下代印並跑腿繳單，維持並增進同事親近情誼。",
-        "R3:staff_a:11-4": "順利完成撥發程序並將急救補充包正式交付班級。",
         "R3:teacher:2-3": "整節下課全耗在列印、簽名與上下樓送件，教師疲勞明顯上升。",
-        "R4:staff_a:2-3": "陪導師走去總務詢問電子流程又把盒子鎖回櫃子，疲勞增加。",
-        "R4:staff_a:4-2": "確認校內仍須紙本雙簽，對合規留存憑證的安全意識提高。",
-        "R4:staff_a:11-4": "因無電子流程且當場未補紙本單據，今日未完成補充包撥發。",
         "R4:teacher:2-3": "陪同事跑總務窗口查詢直到上課鐘響，消耗休息時間增加疲勞。",
         "R4:teacher:4-2": "核實正式領用流程並拒絕截圖代單，強化程序安全保障。"
       },
@@ -185,7 +174,117 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "13949b03587879ae64cf29a4386f24cd69d64e3258e9e7968e0edde556638b3f",
+    "draftSha256": "0c7c0b2042fb582ba62e1c0cc0bb16e076b02f3a3d3efc891e0613f1c3e16051",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1383",
+    "sourcePath": "content/events-v1/G/G1369-G1392/G1383.md",
+    "beforeSHA256": "13949b03587879ae64cf29a4386f24cd69d64e3258e9e7968e0edde556638b3f",
+    "afterSHA256": "0c7c0b2042fb582ba62e1c0cc0bb16e076b02f3a3d3efc891e0613f1c3e16051",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 298,
+        "before": "staff_a:2-3:+1; staff_a:5-2:-1; staff_a:11-4:+1; teacher:2-3:+1; teacher:4-2:+1",
+        "after": "teacher:2-3:+1; teacher:4-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 305,
+        "before": "staff_a:5-2:-2; staff_a:11-4:-1; teacher:2-3:+1; teacher:4-2:+1",
+        "after": "teacher:2-3:+1; teacher:4-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 312,
+        "before": "staff_a:2-3:-1; staff_a:5-2:+1; staff_a:11-4:+1; teacher:2-3:+2",
+        "after": "teacher:2-3:+2",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 319,
+        "before": "staff_a:2-3:+1; staff_a:4-2:+1; staff_a:11-4:-1; teacher:2-3:+1; teacher:4-2:+1",
+        "after": "teacher:2-3:+1; teacher:4-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "4-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "b6651ff08b2d9f91fec5ad05a164fc0c174a61472ca331f6f5b6056dd851c053",
+    "previousDraftSHA256": "13949b03587879ae64cf29a4386f24cd69d64e3258e9e7968e0edde556638b3f",
+    "removedReasonKeys": [
+      "R1:staff_a:2-3",
+      "R1:staff_a:5-2",
+      "R1:staff_a:11-4",
+      "R2:staff_a:5-2",
+      "R2:staff_a:11-4",
+      "R3:staff_a:2-3",
+      "R3:staff_a:5-2",
+      "R3:staff_a:11-4",
+      "R4:staff_a:2-3",
+      "R4:staff_a:4-2",
+      "R4:staff_a:11-4"
+    ]
   }
 }

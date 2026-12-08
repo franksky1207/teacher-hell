@@ -150,24 +150,13 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:3-2": "透過盤點真實需求取代硬塞空間，做出務實的班務判斷。",
         "R1:teacher:9-4": "在不退讓走廊淨空的前提下引導班級減量，安全意識提升。",
-        "R1:staff_a:4-4": "看見導師確實帶領學生配合減量，被重視的感覺得到滿足，依賴外在肯定的焦慮略降。",
-        "R1:staff_a:9-4": "看到減量有助降低雨天堆放風險，對安全把關更有信心。",
-        "R1:staff_a:12-1": "班級主動縮小規模後，不再強硬要求照原本整組搬進的改法。",
         "R2:teacher:3-2": "循合法資源管道查核可用物資，未拿到前不亂承諾，判斷務實。",
         "R2:teacher:9-4": "即使資源落空仍堅持維持合規暫存，不偷放回走廊。",
-        "R2:staff_a:4-4": "覺得導師只去問窗口卻沒立刻把問題解決，仍擔心自己的安全要求被敷衍。",
-        "R2:staff_a:12-1": "沒有新收納用品可替換，職員對班級儘速調整雨具擺放程序的要求依然緊繃。",
         "R3:teacher:3-2": "清出空間後仍先交由有權者量測核可，不自行判定安全。",
         "R3:teacher:4-4": "不為表現配合而硬塞，願意先承擔自身不便來換取真實合規。",
         "R3:teacher:9-4": "用實際量測與保留逃生寬度落實安全標準。",
-        "R3:staff_a:4-4": "看見導師連自己的備課箱都親手搬走並請他實地把關，專業被充分尊重。",
-        "R3:staff_a:9-4": "實地量測確認逃生線無虞，安全把握度提高。",
-        "R3:staff_a:12-1": "親自量出替代範圍後，收回原本整組搬進教室的強硬要求。",
         "R4:teacher:3-2": "看穿評比話術背後的溝通盲點，調整成人協作策略。",
-        "R4:teacher:4-4": "不靠順從評比討好對方，改以真實安全理由對話。",
-        "R4:staff_a:3-2": "接受導師建議，區分安全風險本身與評比說詞的溝通效果。",
-        "R4:staff_a:4-4": "安全專業真正被導師理解而非只被當成來找碴，認可焦慮緩解。",
-        "R4:staff_a:12-1": "願意改採共同向學生說明的方式，調整原本單方下令改程序的強硬態度。"
+        "R4:teacher:4-4": "不靠順從評比討好對方，改以真實安全理由對話。"
       }
     },
     "stage3": {
@@ -188,7 +177,117 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "83ccf894e98ea056a27253e657b1dbb94984675d10ba0159f52f8930d7315d35",
+    "draftSha256": "350667f0260ef851f3716bd48fc1aa106e5103ee5b0c4839aa11c71c341ba521",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1557",
+    "sourcePath": "content/events-v1/G/G1537-G1560/G1557.md",
+    "beforeSHA256": "83ccf894e98ea056a27253e657b1dbb94984675d10ba0159f52f8930d7315d35",
+    "afterSHA256": "350667f0260ef851f3716bd48fc1aa106e5103ee5b0c4839aa11c71c341ba521",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 321,
+        "before": "teacher:3-2:+1; teacher:9-4:+1; staff_a:4-4:-1; staff_a:9-4:+1; staff_a:12-1:-1",
+        "after": "teacher:3-2:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 328,
+        "before": "teacher:3-2:+1; teacher:9-4:+1; staff_a:4-4:+1; staff_a:12-1:+1",
+        "after": "teacher:3-2:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "4-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 335,
+        "before": "teacher:3-2:+1; teacher:4-4:-1; teacher:9-4:+1; staff_a:4-4:-2; staff_a:9-4:+1; staff_a:12-1:-2",
+        "after": "teacher:3-2:+1; teacher:4-4:-1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "4-4",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 342,
+        "before": "teacher:3-2:+1; teacher:4-4:-1; staff_a:3-2:+1; staff_a:4-4:-1; staff_a:12-1:-1",
+        "after": "teacher:3-2:+1; teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "c1a9bb817f66e80a909716250e682929e44a50959b801045faf5ec460d7cf63e",
+    "previousDraftSHA256": "83ccf894e98ea056a27253e657b1dbb94984675d10ba0159f52f8930d7315d35",
+    "removedReasonKeys": [
+      "R1:staff_a:4-4",
+      "R1:staff_a:9-4",
+      "R1:staff_a:12-1",
+      "R2:staff_a:4-4",
+      "R2:staff_a:12-1",
+      "R3:staff_a:4-4",
+      "R3:staff_a:9-4",
+      "R3:staff_a:12-1",
+      "R4:staff_a:3-2",
+      "R4:staff_a:4-4",
+      "R4:staff_a:12-1"
+    ]
   }
 }

@@ -220,20 +220,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:11-1": "導師親自分發並逐組追查短條，原班務延後，任務負荷增加。",
-        "R1:subject_teacher:10-3": "科任接受導師分組轉達建議並針對現場新疑問調整說明，協商彈性增加。",
-        "R1:subject_teacher:11-1": "科任不必逐組送件，課前分發工作實際減少。",
         "R2:teacher:11-1": "導師課後整理學生實際追問並向科任交接，新增明確任務。",
-        "R2:subject_teacher:1-4": "科任親自公開承認漏圈並負責更正，維持對教材記號負責的要求。",
-        "R2:subject_teacher:11-1": "科任為下次小練習另行加列兩個例子，備課任務增加。",
-        "R2:subject_teacher:10-3": "科任接受分段勘誤安排，沒有堅持整節重印重教。",
         "R3:teacher:11-1": "導師提醒攜紙且實際補記缺紙待補名單，班務增加。",
-        "R3:subject_teacher:1-4": "科任親自核對各個圈記及條件，對勘誤品質更慎重。",
-        "R3:subject_teacher:2-3": "科任疲倦之下額外花講課時間逐一釐清新誤圈，當次疲勞增加。",
-        "R3:subject_teacher:11-1": "科任新增缺紙補勘與後續釐清任務，工作負荷增加。",
-        "R4:teacher:11-1": "導師先進班轉達正式文字且代交後續兩份問題紙，增加自身工作。",
-        "R4:subject_teacher:2-3": "科任免去疲憊時整份重印，喝茶休息後得以減少當次疲勞。",
-        "R4:subject_teacher:10-3": "科任接受先確認一句正式文字、導師先行轉達的合作方式。",
-        "R4:subject_teacher:11-1": "原本準備全份重印的額外工作實際取消，當次負荷減輕。"
+        "R4:teacher:11-1": "導師先進班轉達正式文字且代交後續兩份問題紙，增加自身工作。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Independent Reviewer (B72)"
@@ -256,7 +245,117 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "f28aa544ac3fa55cd81fde4709be2d9e8d9a98f64b902dc302ca9ed95cc52095",
+    "draftSha256": "052416e0d08d758eebc02eee427e306e13a9bf0fd264fe83344b7b3c040e379b",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1705",
+    "sourcePath": "content/events-v1/G/G1705-G1728/G1705.md",
+    "beforeSHA256": "f28aa544ac3fa55cd81fde4709be2d9e8d9a98f64b902dc302ca9ed95cc52095",
+    "afterSHA256": "052416e0d08d758eebc02eee427e306e13a9bf0fd264fe83344b7b3c040e379b",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 310,
+        "before": "teacher:11-1:+1；subject_teacher:10-3:+1；subject_teacher:11-1:-1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 317,
+        "before": "teacher:11-1:+1；subject_teacher:1-4:+1；subject_teacher:11-1:+1；subject_teacher:10-3:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "11-1",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 324,
+        "before": "teacher:11-1:+1；subject_teacher:1-4:+1；subject_teacher:2-3:+1；subject_teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "11-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 331,
+        "before": "teacher:11-1:+1；subject_teacher:2-3:-1；subject_teacher:10-3:+1；subject_teacher:11-1:-1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "subject_teacher",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "subject_teacher",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "cf644f388005d12f42ca29255b864c5a495716e8191937c78f7b659595eea2fe",
+    "previousDraftSHA256": "f28aa544ac3fa55cd81fde4709be2d9e8d9a98f64b902dc302ca9ed95cc52095",
+    "removedReasonKeys": [
+      "R1:subject_teacher:10-3",
+      "R1:subject_teacher:11-1",
+      "R2:subject_teacher:1-4",
+      "R2:subject_teacher:11-1",
+      "R2:subject_teacher:10-3",
+      "R3:subject_teacher:1-4",
+      "R3:subject_teacher:2-3",
+      "R3:subject_teacher:11-1",
+      "R4:subject_teacher:2-3",
+      "R4:subject_teacher:10-3",
+      "R4:subject_teacher:11-1"
+    ]
   }
 }

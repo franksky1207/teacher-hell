@@ -295,18 +295,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:6-3": "任課老師主動提出下一次可下棋的時段，展現與導師維持社交互動的意願。",
-        "R2:teacher_a:6-3": "同事當場主動問導師是否繼續對弈，並提出剩下的棋改天再下，維持兩人共同活動的社交邀請。",
-        "R3:teacher_a:4-3": "同事當面拒絕旁觀者改動自己的示範，要求由自己完整解說這個局面，當次更明確主張自主安排活動。",
-        "R4:teacher_a:6-3": "任課老師自主接受非對戰的交流方式並再次提出以後的共同活動。",
-        "R1:teacher_a:4-3": "同事尊重對方意願主動收棋，並表示下次會先詢問對方想不想有觀眾，彼此自主界線獲得尊重。",
         "R1:teacher:4-3": "導師拒絕在旁觀者圍觀下開局，成功保留自己的午休吃飯時間與自主選擇。",
         "R1:teacher:2-4": "導師在旁觀同事散去後終於吃上還熱著的飯，心情較為放鬆愉悅。",
-        "R2:teacher_a:4-3": "同事主動制止旁觀者代下，並依約準時蓋好棋盒停局，維護雙方下棋的自主空間。",
         "R2:teacher:4-3": "導師依事先約定指著鐘準時停局，沒有被拖走整個午休，守住時間自主權。",
-        "R3:teacher_a:2-4": "同事獲得一次自己完整解說的機會且表示示範其實也不錯，獲得一定成就與愉悅感。",
         "R3:teacher:4-3": "導師依自己意願只看示範而不開下一局，保有參與界線的自主權。",
-        "R4:teacher_a:4-3": "同事理解導師顧慮後自行收棋、接受今天不是非下不可，尊重彼此意願。",
         "R4:teacher:4-3": "導師坦承怕輸怕被看並選擇散步而非對弈，不勉強自己證明棋藝。",
         "R4:teacher:2-4": "導師繞著操場外側散步放鬆，不必當場應付圍觀壓力，心情轉為輕鬆。"
       },
@@ -331,7 +323,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b04a026fd92c91ec09d9b21b6399d628688841f90464a863dc801f8ce4a5309c",
+    "draftSha256": "880878b6969458604abe08622514a8961ce690e7875440bdcafe81b3b0f2ac9d",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0100",
+    "sourcePath": "content/events-v1/G/G0097-G0120/G0100.md",
+    "beforeSHA256": "b04a026fd92c91ec09d9b21b6399d628688841f90464a863dc801f8ce4a5309c",
+    "afterSHA256": "880878b6969458604abe08622514a8961ce690e7875440bdcafe81b3b0f2ac9d",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 231,
+        "before": "teacher_a:6-3:+1; teacher_a:4-3:+1; teacher:4-3:+1; teacher:2-4:+1",
+        "after": "teacher:4-3:+1; teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 238,
+        "before": "teacher_a:6-3:+1; teacher_a:4-3:+1; teacher:4-3:+1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 245,
+        "before": "teacher_a:4-3:+1; teacher_a:2-4:+1; teacher:4-3:+1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 252,
+        "before": "teacher_a:6-3:+1; teacher_a:4-3:+1; teacher:4-3:+1; teacher:2-4:+1",
+        "after": "teacher:4-3:+1; teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "8bdd2a1c0d920cce0a3d0d76535ceb4ce0b4ae116b572a20c1d4d91e03770749",
+    "previousDraftSHA256": "b04a026fd92c91ec09d9b21b6399d628688841f90464a863dc801f8ce4a5309c",
+    "removedReasonKeys": [
+      "R1:teacher_a:6-3",
+      "R2:teacher_a:6-3",
+      "R3:teacher_a:4-3",
+      "R4:teacher_a:6-3",
+      "R1:teacher_a:4-3",
+      "R2:teacher_a:4-3",
+      "R3:teacher_a:2-4",
+      "R4:teacher_a:4-3"
+    ]
   }
 }

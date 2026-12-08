@@ -224,18 +224,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:8-3": "對照正式借用紀錄後不再把設備標籤視為可直接續借的依據。",
-        "R2:teacher_a:11-4": "主動提供可用備品並完成必要登記，擴充合法替代資源。",
-        "R3:teacher_a:2-3": "搬到安靜座位後聽不見走廊談話、肩膀明顯放鬆，得以專心改完教案，當下疲勞感略減。",
-        "R4:teacher_a:11-4": "依使用規範將自己的私人白噪音設備搬來並調整桌面實際啟用，自有備課資源發揮作用。",
         "R1:teacher:8-3": "導師查明備課空間並明確提醒尚未確認的空間不可先占，不輕信未核實資訊。",
-        "R1:teacher_a:2-3": "同事揉眼睛表示教案今晚仍得修改，最終在走廊吵雜環境下低頭改寫講稿，疲勞感增加。",
         "R2:teacher:8-3": "導師協助將備品規格與可借時段登記清楚，以實際查證取代憑標籤臆測。",
-        "R2:teacher_a:8-3": "同事確認備品規定後收起手機，表示以後至少不用再靠一張轉貼標籤猜測。",
         "R3:teacher:2-3": "導師將安靜座位讓給同事，自己需帶著資料在走廊另覓工作處，增加奔波與疲勞。",
-        "R3:teacher_a:11-4": "同事使用讓出的座位後主動出來關心不願讓導師整晚流浪，雙方清楚約定本次讓用不成為長期權利。",
-        "R4:teacher:8-3": "導師主動查明私人設備於指定場地的音量與用電規定，依核實後的條件處理。",
-        "R4:teacher_a:2-3": "白噪音重新響起後，同事終於能在相對穩定的環境下接續撰寫教案，舒緩先前的噪音干擾與疲勞。"
+        "R4:teacher:8-3": "導師主動查明私人設備於指定場地的音量與用電規定，依核實後的條件處理。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／B03封箱後篇幅與敘事複查",
@@ -274,7 +266,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "db2e0757e9cde58d07e8b9b4f73f7d291a5d7bd4f7fa8134b224762f4f3a1ff0",
+    "draftSha256": "7ed56712eeb58aa5fc37bf504c6ede37552791b61ec8730e4e304be3c3b2eef3",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0049",
+    "sourcePath": "content/events-v1/G/G0049-G0072/G0049.md",
+    "beforeSHA256": "db2e0757e9cde58d07e8b9b4f73f7d291a5d7bd4f7fa8134b224762f4f3a1ff0",
+    "afterSHA256": "7ed56712eeb58aa5fc37bf504c6ede37552791b61ec8730e4e304be3c3b2eef3",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 259,
+        "before": "teacher:8-3:-1; teacher_a:8-3:-1; teacher_a:2-3:+1",
+        "after": "teacher:8-3:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 266,
+        "before": "teacher:8-3:-1; teacher_a:11-4:+1; teacher_a:8-3:-1",
+        "after": "teacher:8-3:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 273,
+        "before": "teacher:2-3:+1; teacher_a:2-3:-1; teacher_a:11-4:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 280,
+        "before": "teacher:8-3:-1; teacher_a:11-4:+1; teacher_a:2-3:-1",
+        "after": "teacher:8-3:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "6ca64aeb4c88029cdf5dc129f07d081152c1a1c5cad9d28954cf345726b9f91d",
+    "previousDraftSHA256": "db2e0757e9cde58d07e8b9b4f73f7d291a5d7bd4f7fa8134b224762f4f3a1ff0",
+    "removedReasonKeys": [
+      "R1:teacher_a:8-3",
+      "R2:teacher_a:11-4",
+      "R3:teacher_a:2-3",
+      "R4:teacher_a:11-4",
+      "R1:teacher_a:2-3",
+      "R2:teacher_a:8-3",
+      "R3:teacher_a:11-4",
+      "R4:teacher_a:2-3"
+    ]
   }
 }

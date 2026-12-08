@@ -150,22 +150,14 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:4-1": "同事試琴時指出反覆出現的低音弦雜音，錄音讓他確定自己的聽覺判斷有根據；雜音成因仍未查明，僅以確認異常聲響支持追查動機小幅增加。",
-        "R2:teacher_a:1-4": "同事受邀試琴後堅持說清已知瑕疵，導師雖說想任性仍設修繕預算上限，資訊不足便不付款；同事沒有隱瞞問題或催促成交，自己的如實告知原則在這次協助中得到落實。",
-        "R3:teacher_a:11-2": "在離自己的課只剩十分鐘下仍陪著試完最後一下才趕去上課，可用時間餘裕進一步壓縮。",
-        "R4:teacher_a:1-4": "確認導師是因不在十分鐘內押未知修理費才放棄購買，堅持把瑕疵講清楚的原則獲得落實。",
         "R1:teacher:1-4": "導師徵得賣家同意才錄音，且依約不要求留琴、不在未知修繕範圍下倉促成交。",
         "R1:teacher:4-1": "導師晚餐前仍主動聯繫師傅約看實物，展現對買琴與彈奏的持續動機。",
-        "R1:teacher_a:11-2": "任課教師陪聽後隨即趕去上課，時間餘裕緊縮。",
         "R2:teacher:1-4": "導師明確寫下修繕費上限並在資訊不足時不付款，還提醒自己勿因沉沒成本硬買。",
         "R2:teacher:7-4": "導師守住預算上限避免承擔不明維修支出，維護財務與生活穩定。",
-        "R2:teacher_a:11-2": "時間一到，任課教師在路口揮手趕去上課，時間餘裕減少。",
         "R3:teacher:4-1": "導師確認條件後買下二手吉他，當晚即開始練簡單曲子並查維修資訊。",
         "R3:teacher:7-4": "導師承擔未知修繕風險與額外支出，生活財務餘裕略微下降。",
-        "R3:teacher_a:1-4": "任課教師坦誠提醒怕導師後悔而非阻止開心，堅持誠實原則。",
         "R4:teacher:1-4": "導師清楚取消交易，睡前雖再看頁面仍守住決定沒有傳訊留琴。",
-        "R4:teacher:7-4": "導師拒絕在十分鐘內押下未知修理費，維持財務穩定。",
-        "R4:teacher_a:11-2": "任課教師幫聽完琴後趕去上音樂課，時間餘裕減少。"
+        "R4:teacher:7-4": "導師拒絕在十分鐘內押下未知修理費，維持財務穩定。"
       },
       "semanticReviewed": true,
       "reviewer": "Antigravity Agent｜B01～B04 NPC底層數值與故事因果專項整修（2026-11-29）"
@@ -188,7 +180,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d39be10493b050cedcacec836ee3e8cd3439700510c19a7a34456c57a0d9c0b8",
+    "draftSha256": "24c008efe472258fe49b9f7dbc03e27ddce681b6cc5f4dfd34b251d372be7023",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0078",
+    "sourcePath": "content/events-v1/G/G0073-G0096/G0078.md",
+    "beforeSHA256": "d39be10493b050cedcacec836ee3e8cd3439700510c19a7a34456c57a0d9c0b8",
+    "afterSHA256": "24c008efe472258fe49b9f7dbc03e27ddce681b6cc5f4dfd34b251d372be7023",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 250,
+        "before": "teacher:1-4:+1; teacher:4-1:+1; teacher_a:4-1:+1; teacher_a:11-2:-1",
+        "after": "teacher:1-4:+1; teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 257,
+        "before": "teacher:1-4:+2; teacher:7-4:+1; teacher_a:1-4:+1; teacher_a:11-2:-1",
+        "after": "teacher:1-4:+2; teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 264,
+        "before": "teacher:4-1:+1; teacher:7-4:-1; teacher_a:11-2:-1; teacher_a:1-4:+1",
+        "after": "teacher:4-1:+1; teacher:7-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 271,
+        "before": "teacher:1-4:+1; teacher:7-4:+1; teacher_a:1-4:+1; teacher_a:11-2:-1",
+        "after": "teacher:1-4:+1; teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "05d7851c4e695776d4df337fe6971d115b76899dc1444aa95addad432abd4093",
+    "previousDraftSHA256": "d39be10493b050cedcacec836ee3e8cd3439700510c19a7a34456c57a0d9c0b8",
+    "removedReasonKeys": [
+      "R1:teacher_a:4-1",
+      "R2:teacher_a:1-4",
+      "R3:teacher_a:11-2",
+      "R4:teacher_a:1-4",
+      "R1:teacher_a:11-2",
+      "R2:teacher_a:11-2",
+      "R3:teacher_a:1-4",
+      "R4:teacher_a:11-2"
+    ]
   }
 }

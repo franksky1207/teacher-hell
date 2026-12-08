@@ -151,20 +151,12 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:11-2": "須用下節外的另段空檔補述經過與銜接個別處理。",
-        "R2:teacher_a:11-2": "依學生選定場合另留課後道歉時間，不能在課間快速結束。",
-        "R3:teacher_a:9-4": "承認未察覺笑聲轉折並配合讓當事人到有人照看的安靜處。",
-        "R4:teacher_a:3-1": "向全班具體分述笑鞋與模仿的先後，並交接可補述目擊內容。",
-        "R1:teacher_a:3-1": "任課老師在門邊主動補述親見順序，並坦承最初自己有跟著笑，清楚提供關鍵事實以利溝通。",
         "R1:teacher:3-1": "教師採分開短談釐清模仿與旁觀笑聲的差異，並留住當事人暫拒集體接觸的要求，溝通處置得宜。",
         "R1:teacher:11-2": "教師面對幾段不一致的說法與未了結的責任釐清，還須另約空檔銜接處理，可用時間餘裕減少。",
-        "R2:teacher_a:3-1": "任課老師聽取學生界線後沒有把道歉塞進門口最後十秒，另約下節課後談話且未強迫學生抬頭看自己，尊重溝通節奏。",
         "R2:teacher:3-1": "教師準確轉達學生不被要求原諒的界線、確認同桌陪伴並協調兩邊可談時間，溝通協調良好。",
         "R2:teacher:9-4": "教師安排辦公室外有人但不圍觀的位置並確認同桌陪同，維護當事人在校園中的安全感。",
-        "R3:teacher_a:11-2": "任課老師在鐘響趕課時仍須留下一張可聯絡的空檔便條以便後續處理，額外占用課間時間餘裕。",
         "R3:teacher:9-4": "教師依安排確認有人陪同當事人前往安靜處，確保受影響學生在校園中的安全照看。",
         "R3:teacher:11-2": "同桌提醒模仿者尚未處理且任課老師只能另約空檔，教師後續個別處理的時間壓力增加，時間餘裕減少。",
-        "R4:teacher_a:9-4": "任課老師公開承擔沒及時察覺有人學同學的責任，提升對課堂秩序與學生安全的警覺。",
         "R4:teacher:3-1": "教師進行全班說明中止取笑合理化，並於課前與任課分清目擊補述與後續另談對象，溝通處理明確。",
         "R4:teacher:9-4": "教師避免讓當事人再站起來當例子，並在察覺其不適時主動詢問是否先離開座位，保護學生心理安全。"
       },
@@ -189,7 +181,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "448e81aff8f7957f99ddb20d3e2729aab093824ebc86cb378d45d02b3146be0a",
+    "draftSha256": "c4006d54ce993d9837c2204aa38129ea64241a6e834e708c9aca7d2e5559b7ff",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0005",
+    "sourcePath": "content/events-v1/G/G0001-G0024/G0005.md",
+    "beforeSHA256": "448e81aff8f7957f99ddb20d3e2729aab093824ebc86cb378d45d02b3146be0a",
+    "afterSHA256": "c4006d54ce993d9837c2204aa38129ea64241a6e834e708c9aca7d2e5559b7ff",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 296,
+        "before": "teacher_a:11-2:-1; teacher_a:3-1:+1; teacher:3-1:+1; teacher:11-2:-1",
+        "after": "teacher:3-1:+1; teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 303,
+        "before": "teacher_a:11-2:-1; teacher_a:3-1:+1; teacher:3-1:+1; teacher:9-4:+1",
+        "after": "teacher:3-1:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 310,
+        "before": "teacher_a:9-4:+1; teacher_a:11-2:-1; teacher:9-4:+1; teacher:11-2:-1",
+        "after": "teacher:9-4:+1; teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 317,
+        "before": "teacher_a:3-1:+1; teacher_a:9-4:+1; teacher:3-1:+1; teacher:9-4:+1",
+        "after": "teacher:3-1:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "c6aabcc9bd707b6d8879d4f61ed49c40344eec2cd95d1df768ecd74ee16d0663",
+    "previousDraftSHA256": "448e81aff8f7957f99ddb20d3e2729aab093824ebc86cb378d45d02b3146be0a",
+    "removedReasonKeys": [
+      "R1:teacher_a:11-2",
+      "R2:teacher_a:11-2",
+      "R3:teacher_a:9-4",
+      "R4:teacher_a:3-1",
+      "R1:teacher_a:3-1",
+      "R2:teacher_a:3-1",
+      "R3:teacher_a:11-2",
+      "R4:teacher_a:9-4"
+    ]
   }
 }

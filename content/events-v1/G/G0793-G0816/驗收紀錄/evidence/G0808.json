@@ -145,18 +145,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:2-2": "職員臨近截稿又須重找素材，評鑑焦慮增加。",
-        "R1:staff_a:10-4": "職員停止與導師協作此批未授權照片。",
-        "R2:staff_a:3-2": "職員從實際裝置資料形成可核對的版面判斷。",
-        "R2:staff_a:10-4": "職員實際與導師協商出尚待審核的非人物展板草案。",
-        "R3:staff_a:3-2": "職員以事實資料判斷時間線較能代表教學歷程。",
-        "R4:staff_a:10-4": "職員與教師協作取得新的合法待審素材選項。",
         "R2:teacher:3-2": "教師親自判讀教學裝置前後差異並排除無證據的說法，分析判斷能力提高。",
         "R3:teacher:3-2": "教師在教學改善時間線中重新判讀證據與猜測，分析判斷能力提高。",
         "R1:teacher:6-2": "職員明示高層偏愛人物照片、缺照片難交差，教師仍不隨評鑑慣例提供學生失敗表情，從眾下降。",
-        "R4:teacher:6-2": "同事質疑公開備課醜樣，教師仍提出本人可授權素材、不跟大家拿學生表情作裝飾，從眾下降。",
-        "R3:staff_a:6-2": "職員知道委員可能不愛文字多的版面，仍依真實時間線及未驗證標示修改草案，不追隨只求亮眼成果的作法，從眾下降。",
-        "R4:staff_a:6-2": "職員在偏好人物亮點的評鑑情境下，自願把教師非敏感備課失誤納入候選，接受不同於罐頭成果版的素材，從眾下降。"
+        "R4:teacher:6-2": "同事質疑公開備課醜樣，教師仍提出本人可授權素材、不跟大家拿學生表情作裝飾，從眾下降。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -191,7 +183,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d2a22482e416d58d514b8dfebf53dcbc6eeaa841ff47e6dc052b0dcc690508b0",
+    "draftSha256": "299278f1d2ab15dbd6721d730c26efa721254005fcca48b7438cd217f1785ddf",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0808",
+    "sourcePath": "content/events-v1/G/G0793-G0816/G0808.md",
+    "beforeSHA256": "d2a22482e416d58d514b8dfebf53dcbc6eeaa841ff47e6dc052b0dcc690508b0",
+    "afterSHA256": "299278f1d2ab15dbd6721d730c26efa721254005fcca48b7438cd217f1785ddf",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 239,
+        "before": "teacher:6-2:-1;staff_a:2-2:+1;staff_a:10-4:-1",
+        "after": "teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 246,
+        "before": "teacher:3-2:+1;staff_a:3-2:+1;staff_a:10-4:+1",
+        "after": "teacher:3-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 253,
+        "before": "teacher:3-2:+1;staff_a:3-2:+1;staff_a:6-2:-1",
+        "after": "teacher:3-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 260,
+        "before": "teacher:6-2:-1;staff_a:10-4:+1;staff_a:6-2:-1",
+        "after": "teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "3f8929cdc59fa0523d20ffcc6184e83e35c41d3338edfd15da4f2b59bc9f999f",
+    "previousDraftSHA256": "d2a22482e416d58d514b8dfebf53dcbc6eeaa841ff47e6dc052b0dcc690508b0",
+    "removedReasonKeys": [
+      "R1:staff_a:2-2",
+      "R1:staff_a:10-4",
+      "R2:staff_a:3-2",
+      "R2:staff_a:10-4",
+      "R3:staff_a:3-2",
+      "R4:staff_a:10-4",
+      "R3:staff_a:6-2",
+      "R4:staff_a:6-2"
+    ]
   }
 }

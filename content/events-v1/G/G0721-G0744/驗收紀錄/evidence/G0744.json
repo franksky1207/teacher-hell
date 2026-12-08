@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:11-1": "教師親自新增自己可用時段與申請範圍核對，當次任務負荷增加，不冒稱已接任。",
-        "R1:teacher_a:2-1": "同事見教師承認不能先把自己列為代班人，對擅自薦人的怒意略減。",
-        "R1:teacher_a:5-3": "同事對教師願先說清個人承接範圍的行事原則重新產生些許敬重。",
         "R2:teacher:2-1": "導師對卷件被推來的動作仍感火大，當面表達派工須明講；怒意來自本次衝突，不虛構因被要求負責而生氣。",
-        "R2:teacher_a:2-1": "同事見教師不再以代批敷衍擅自薦人的問題，對其怒意稍緩。",
-        "R2:teacher_a:5-3": "同事因教師承認公開失言並願自行說明，對其做事原則的敬重提高。",
         "R3:teacher:11-1": "導師新增會議補充紀錄及負荷摘要整理，任務負荷增加；保留開場已完成推薦更正的事實。",
-        "R3:teacher_a:2-1": "同事見教師停止代替他答應，對原來推薦事件的怒意稍緩。",
-        "R3:teacher_a:5-3": "同事因導師實際尊重其是否提供摘要的意願，對行事原則的敬重提高。",
-        "R4:teacher:11-1": "教師親自整理新增的必要性核對清單，當次工作負荷增加，未宣稱主管核准。",
-        "R4:teacher_a:2-1": "同事見教師先問清工作內容而不是再指定誰做，對先前擅薦的怒意略降。",
-        "R4:teacher_a:5-3": "同事對教師不再把所有漂亮格式都推給空堂者的處理原則，敬重略有回升。"
+        "R4:teacher:11-1": "教師親自整理新增的必要性核對清單，當次工作負荷增加，未宣稱主管核准。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -191,7 +183,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3a16b4bcefc6277f0b11b7ebbf2781f109c9e0f300a0ac8643157a5517ceed77",
+    "draftSha256": "01ab724baf1ed3212a218b47dcf400dbdf39aa8a12447eea4e68cab2db7625e4",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0744",
+    "sourcePath": "content/events-v1/G/G0721-G0744/G0744.md",
+    "beforeSHA256": "3a16b4bcefc6277f0b11b7ebbf2781f109c9e0f300a0ac8643157a5517ceed77",
+    "afterSHA256": "01ab724baf1ed3212a218b47dcf400dbdf39aa8a12447eea4e68cab2db7625e4",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 262,
+        "before": "teacher:11-1:+1;teacher_a:2-1:-1;teacher_a:5-3:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 269,
+        "before": "teacher:2-1:+1;teacher_a:2-1:-1;teacher_a:5-3:+1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 276,
+        "before": "teacher:11-1:+1;teacher_a:2-1:-1;teacher_a:5-3:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 283,
+        "before": "teacher:11-1:+1;teacher_a:2-1:-1;teacher_a:5-3:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "7ee84dd6ab3ed885a8f686f4be4fef0d316df72c36ad897d2637c13b5c5b42e8",
+    "previousDraftSHA256": "3a16b4bcefc6277f0b11b7ebbf2781f109c9e0f300a0ac8643157a5517ceed77",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-1",
+      "R1:teacher_a:5-3",
+      "R2:teacher_a:2-1",
+      "R2:teacher_a:5-3",
+      "R3:teacher_a:2-1",
+      "R3:teacher_a:5-3",
+      "R4:teacher_a:2-1",
+      "R4:teacher_a:5-3"
+    ]
   }
 }

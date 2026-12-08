@@ -145,17 +145,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:2-2": "同事看到未借出的部分確實歸還，對資源被耗盡的焦慮下降",
-        "R1:teacher_a:10-4": "同事實際協助核對已用份量與歸還方式，對導師協調合作提高",
         "R1:teacher:3-4": "導師看到退回整盒後有學生鬆一口氣，辨識材料的呈現會被誤讀成作業量，對往後先呈本輪用量的規劃有當次適應經驗微增；非公私界線常識自動成長。",
-        "R2:teacher_a:2-2": "有限試材前已確認借用條件，同事對失控耗材的焦慮降低",
-        "R2:teacher_a:10-4": "同事實際提供有限試材與導師共同確認收返方式，協作提高",
         "R2:teacher:3-4": "導師親自試材後修正新媒材適用情境，學習適應提高",
-        "R3:teacher_a:2-2": "同事確認有實際用量上限，對拖堂與耗材的擔憂緩解",
-        "R3:teacher_a:10-4": "同事自願協助限定試作材料核對，與導師協作增進",
         "R3:teacher:3-4": "導師從小規模試作發現不同媒材的操作限制，適應能力提高",
-        "R4:teacher_a:2-2": "用量與借用期限被明確區分，同事對無限擴用的焦慮下降",
-        "R4:teacher_a:10-4": "同事實際共同核對材料紀錄並願另約需求，協作度提高",
         "R4:teacher:3-4": "導師辨識展示與實用差異，調整未來教材設計的適應能力微增"
       },
       "semanticReviewed": true,
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "301059b1a945ff41870d30261d66076e1446bdc298df333b35aae3989a15f96c",
+    "draftSha256": "5e2de11a986ba42a85a9216485f2795469e8988ba5b69f03004bd91150a48dac",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0348",
+    "sourcePath": "content/events-v1/G/G0337-G0360/G0348.md",
+    "beforeSHA256": "301059b1a945ff41870d30261d66076e1446bdc298df333b35aae3989a15f96c",
+    "afterSHA256": "5e2de11a986ba42a85a9216485f2795469e8988ba5b69f03004bd91150a48dac",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 236,
+        "before": "teacher_a:2-2:-1;teacher_a:10-4:+1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 243,
+        "before": "teacher_a:2-2:-1;teacher_a:10-4:+1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 250,
+        "before": "teacher_a:2-2:-1;teacher_a:10-4:+1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 257,
+        "before": "teacher_a:2-2:-1;teacher_a:10-4:+1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "e806658e40cdef6e637957bb3eb12073344c03478186adab92348fd9ed1c3c3e",
+    "previousDraftSHA256": "301059b1a945ff41870d30261d66076e1446bdc298df333b35aae3989a15f96c",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-2",
+      "R1:teacher_a:10-4",
+      "R2:teacher_a:2-2",
+      "R2:teacher_a:10-4",
+      "R3:teacher_a:2-2",
+      "R3:teacher_a:10-4",
+      "R4:teacher_a:2-2",
+      "R4:teacher_a:10-4"
+    ]
   }
 }

@@ -131,18 +131,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-4": "教師從逐欄試填學會拆分測試，對新表單的學習適應小增。",
-        "R1:teacher_a:3-4": "同事依共用設備情境修改測試流程，學習適應增加。",
-        "R1:teacher_a:8-2": "同事看見教師實際辨識流程問題，對其專業質疑減少。",
-        "R1:teacher_a:10-4": "同事另存待討論稿並主動記下共同測試問題，合作意願增加。",
         "R2:teacher:3-4": "教師從合作碰壁調整後續談工具的次序，學習適應小增。",
-        "R2:teacher_a:5-1": "同事覺得投入未被接住，當次對教師接續合作的可靠期待下降。",
-        "R2:teacher_a:10-4": "同事拒絕續談並帶回說明，當次共同協調意願下降。",
         "R3:teacher:3-4": "教師經示範修正對重複輸入的誤解並實作合併，學習適應增加。",
-        "R3:teacher_a:5-1": "同事見教師在約定範圍確實投入，對其履行有限承諾的信任增加。",
-        "R3:teacher_a:10-4": "同事需另找維護人，明說未來合作受限，共同銜接意願小減。",
-        "R4:teacher:3-4": "教師依實填長度修正版型，學會新的檢查方式。",
-        "R4:teacher_a:8-2": "同事看見紙本實際改善，對教師只守舊不調整的專業疑慮下降。",
-        "R4:teacher_a:10-4": "同事願一起走欄位並協助當頁對稿，共同協調小增。"
+        "R4:teacher:3-4": "教師依實填長度修正版型，學會新的檢查方式。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex B50 independent Reviewer /root/independent_reviewer（遠端15d3de910分離上下文及工作樹；完整24篇96R語意與逐筆本人碼義獨立核讀）"
@@ -165,7 +156,105 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b71c8c93468974e4c42012d93271dec85621783e22488dd1cbbcea882627eab4",
+    "draftSha256": "a8233738f876bdf1be45cfe16b4c57eb9d09963e8288613a66591d91b148a691",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1177",
+    "sourcePath": "content/events-v1/G/G1177-G1200/G1177.md",
+    "beforeSHA256": "b71c8c93468974e4c42012d93271dec85621783e22488dd1cbbcea882627eab4",
+    "afterSHA256": "a8233738f876bdf1be45cfe16b4c57eb9d09963e8288613a66591d91b148a691",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 273,
+        "before": "teacher:3-4:+1；teacher_a:3-4:+1；teacher_a:8-2:-1；teacher_a:10-4:+2",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 280,
+        "before": "teacher:3-4:+1；teacher_a:5-1:-1；teacher_a:10-4:-2",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 287,
+        "before": "teacher:3-4:+1；teacher_a:5-1:+1；teacher_a:10-4:-1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 294,
+        "before": "teacher:3-4:+1；teacher_a:8-2:-1；teacher_a:10-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "1a3df6c0bbbcfc7071598025bcb4f3755e2ca572aa55b1798747a300fa39414d",
+    "previousDraftSHA256": "b71c8c93468974e4c42012d93271dec85621783e22488dd1cbbcea882627eab4",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-4",
+      "R1:teacher_a:8-2",
+      "R1:teacher_a:10-4",
+      "R2:teacher_a:5-1",
+      "R2:teacher_a:10-4",
+      "R3:teacher_a:5-1",
+      "R3:teacher_a:10-4",
+      "R4:teacher_a:8-2",
+      "R4:teacher_a:10-4"
+    ]
   }
 }

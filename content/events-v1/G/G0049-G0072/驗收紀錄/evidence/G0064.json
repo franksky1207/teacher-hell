@@ -152,17 +152,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R2:teacher_a:9-1": "任課教師認同導師區分玩法與共同安全底線的說明，以不能擠壓出口的例子支持並協助更正誤解。",
-        "R3:teacher_a:2-4": "任課教師看到學生願先詢問而非直接套用遊戲規則，對合作課堂安排較感愉快。",
-        "R4:teacher_a:8-2": "任課教師看見導師公開承認過度概括並修正，原先對其分不清活動與常規的疑慮減少。",
-        "R1:teacher_a:2-4": "發現自己設計的活動因條件限制無法直接全班套用而略感失落，當下愉悅感下降。",
-        "R1:teacher_a:9-1": "發起老師配合講清實施條件，並將教案從「全班都適用」改為「可依情況試行」。",
         "R1:teacher:6-3": "導師主動邀請發起老師釐清條件並促成同事交流，同時向學生說明適用範圍。",
-        "R2:teacher_a:6-3": "發起老師主動幫忙舉例，並引導誤解的學生指出出口、重新調整排隊位置。",
         "R2:teacher:6-3": "導師與同事分工合作，將玩法步驟與安全規矩分開寫並共同引導學生。",
-        "R3:teacher_a:9-1": "發起老師體認先問清楚更容易收拾，仍配合花時間向學生答覆當節規則。",
         "R3:teacher:6-3": "導師與各任課老師協調保留各課做法，並在班上設置「進課前問當節規則」的溝通提醒。",
-        "R4:teacher_a:9-1": "同事看完導師設定的規範界線與修改後的提醒後表示「至少這張他願意貼」，配合度提升。",
         "R4:teacher:2-4": "導師幽默承認自己口誤、教室笑了起來，氣氛輕鬆。",
         "R4:teacher:6-3": "導師主動開放學生指出口誤並與同事協調出願意張貼的提醒文字。"
       },
@@ -187,7 +179,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "606f1f7bacc35af8ae4b5391c0a187256d4bc5262d83e3c6ff14bd6cd2e154c4",
+    "draftSha256": "f7017add8049557d7ce14762762e3188c56b19c8c598e0fd2116606c8c250ed5",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0064",
+    "sourcePath": "content/events-v1/G/G0049-G0072/G0064.md",
+    "beforeSHA256": "606f1f7bacc35af8ae4b5391c0a187256d4bc5262d83e3c6ff14bd6cd2e154c4",
+    "afterSHA256": "f7017add8049557d7ce14762762e3188c56b19c8c598e0fd2116606c8c250ed5",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 257,
+        "before": "teacher_a:2-4:-1; teacher_a:9-1:+1; teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 264,
+        "before": "teacher_a:9-1:+1; teacher_a:6-3:+1; teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 271,
+        "before": "teacher_a:2-4:+1; teacher_a:9-1:+1; teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 278,
+        "before": "teacher_a:8-2:-1; teacher_a:9-1:+1; teacher:2-4:+1; teacher:6-3:+1",
+        "after": "teacher:2-4:+1; teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "2fcf09c6269f4976b225d61a45bbbfb2149796934a4f8abd112ea2ea013659b0",
+    "previousDraftSHA256": "606f1f7bacc35af8ae4b5391c0a187256d4bc5262d83e3c6ff14bd6cd2e154c4",
+    "removedReasonKeys": [
+      "R2:teacher_a:9-1",
+      "R3:teacher_a:2-4",
+      "R4:teacher_a:8-2",
+      "R1:teacher_a:2-4",
+      "R1:teacher_a:9-1",
+      "R2:teacher_a:6-3",
+      "R3:teacher_a:9-1",
+      "R4:teacher_a:9-1"
+    ]
   }
 }

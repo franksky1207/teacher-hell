@@ -147,18 +147,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:4-1": "依課程進度審慎選用合適章節而非湊篇幅，維持教學專業標準。",
-        "R1:teacher_a:4-1": "心血結晶僅被局部選用兩個單元，成就期待略受挫。",
-        "R1:teacher_a:11-4": "仍同意授權導師班印製選用合適章節，實際提供部分教學資源。",
         "R2:teacher:4-1": "投入有限備課時間完成整冊專業審讀並寫出具體修改例子。",
-        "R2:teacher_a:2-4": "心血被同事逐頁細讀並給予肯定，面對壓力仍保有一絲樂觀笑意。",
-        "R2:teacher_a:4-1": "畫的觀念圖與編排獲得認真專業回饋，教學成就感略升。",
-        "R2:teacher_a:7-2": "體認專業回饋無法立刻換成評鑑獎金，現實經濟與照護負擔感更為明顯。",
         "R3:teacher:4-1": "完成整套教材難度與授權審閱後公平提供學生自願領用。",
-        "R3:teacher_a:2-4": "看見講桌旁仍剩半疊講義且無法保證績效，樂觀神情微挫。",
-        "R3:teacher_a:11-4": "整套無償印製手冊正式上架提供導師班學生自由取用。",
-        "R4:teacher:4-1": "在嚴守不洩私事與不互掛名原則下協助媒合教學資源。",
-        "R4:teacher_a:4-1": "作品獲得同科教師肯定並邀約洽談局部引用，成就動機受鼓舞。",
-        "R4:teacher_a:11-4": "對他班可能僅改寫局部兩章有所猶豫，全面授權意願略降。"
+        "R4:teacher:4-1": "在嚴守不洩私事與不互掛名原則下協助媒合教學資源。"
       },
       "semanticReviewed": true,
       "reviewer": "Google Agent Independent Reviewer (B60)"
@@ -181,7 +172,105 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3486c21c7c5eca82ddd805e1545b2f8c93d6703baeb60da18784a61e8fcbe7ea",
+    "draftSha256": "3df93bfde3945f18fd142ed3e23a89df8b62796a0f7be7b7cfc7db8f052eee3f",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1418",
+    "sourcePath": "content/events-v1/G/G1417-G1440/G1418.md",
+    "beforeSHA256": "3486c21c7c5eca82ddd805e1545b2f8c93d6703baeb60da18784a61e8fcbe7ea",
+    "afterSHA256": "3df93bfde3945f18fd142ed3e23a89df8b62796a0f7be7b7cfc7db8f052eee3f",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 282,
+        "before": "teacher:4-1:+1; teacher_a:4-1:-1; teacher_a:11-4:+1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 289,
+        "before": "teacher:4-1:+1; teacher_a:2-4:+1; teacher_a:4-1:+1; teacher_a:7-2:+1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 296,
+        "before": "teacher:4-1:+1; teacher_a:2-4:-1; teacher_a:11-4:+2",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 303,
+        "before": "teacher:4-1:+1; teacher_a:4-1:+1; teacher_a:11-4:-1",
+        "after": "teacher:4-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "cb5f1d222e60f876f121fac076ed4e6e15d995a475eb8a0d612ec441fda26f51",
+    "previousDraftSHA256": "3486c21c7c5eca82ddd805e1545b2f8c93d6703baeb60da18784a61e8fcbe7ea",
+    "removedReasonKeys": [
+      "R1:teacher_a:4-1",
+      "R1:teacher_a:11-4",
+      "R2:teacher_a:2-4",
+      "R2:teacher_a:4-1",
+      "R2:teacher_a:7-2",
+      "R3:teacher_a:2-4",
+      "R3:teacher_a:11-4",
+      "R4:teacher_a:4-1",
+      "R4:teacher_a:11-4"
+    ]
   }
 }

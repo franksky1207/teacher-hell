@@ -145,18 +145,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:1-1": "管理員重新核對登記簿並持續追查原件，公物保管責任感增加。",
-        "R2:staff_a:11-4": "管理員收回本次無償提供家用備品的具體安排。",
-        "R3:staff_a:11-4": "管理員本次私有線材無償提供計畫被婉拒。",
-        "R3:staff_a:1-1": "管理員確認原遺失責任沒有以私借帶過，持續追查公物。",
-        "R4:staff_a:10-3": "管理員實際協商可行借期與使用條件。",
-        "R4:staff_a:11-4": "管理員明確確認本次願在合法核准後提供私人備品。",
         "R1:teacher:1-1": "教師主動把原公物借用後續列入本人追蹤責任，責任感增加。",
         "R2:teacher:1-1": "教師沒有因已用紙本上課而放掉本班借物善後，對應負責任感增加。",
         "R3:teacher:1-1": "教師主動保存本班公物遺失的責任追蹤，對本人善後義務的責任感提高。",
-        "R4:teacher:1-1": "教師主動盤點自己在合法私借情況下須履行的保管責任，責任感提高。",
-        "R1:staff_a:10-3": "管理員同意教師先確認正式補件規格，暫不催其接受私有備品，對教師另案的協商彈性增加；非對學生或其他行政人員的關係。",
-        "R2:staff_a:10-3": "管理員接受教師這節用紙本、不借私線的處理，撤回要求歸還日期而持續查原件，對教師調整方案的彈性增加。"
+        "R4:teacher:1-1": "教師主動盤點自己在合法私借情況下須履行的保管責任，責任感提高。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent／B34 全24篇96R獨立語意驗收（2026-12-01）"
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2b21dfb7e4a19abef3ee854637765c2de2895d40a6f39482b96178df9093d5eb",
+    "draftSha256": "d1952875f3e8d080e51b03b4054ee0366cf177f0eabacf6209573d46e849c003",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0802",
+    "sourcePath": "content/events-v1/G/G0793-G0816/G0802.md",
+    "beforeSHA256": "2b21dfb7e4a19abef3ee854637765c2de2895d40a6f39482b96178df9093d5eb",
+    "afterSHA256": "d1952875f3e8d080e51b03b4054ee0366cf177f0eabacf6209573d46e849c003",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 296,
+        "before": "teacher:1-1:+1;staff_a:1-1:+1;staff_a:10-3:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 303,
+        "before": "teacher:1-1:+1;staff_a:11-4:-1;staff_a:10-3:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 310,
+        "before": "teacher:1-1:+1;staff_a:11-4:-1;staff_a:1-1:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 317,
+        "before": "teacher:1-1:+1;staff_a:10-3:+1;staff_a:11-4:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "17f39647697c448116430c4edb069e37a198df36f0dfeb297e19b31a6caf4e75",
+    "previousDraftSHA256": "2b21dfb7e4a19abef3ee854637765c2de2895d40a6f39482b96178df9093d5eb",
+    "removedReasonKeys": [
+      "R1:staff_a:1-1",
+      "R2:staff_a:11-4",
+      "R3:staff_a:11-4",
+      "R3:staff_a:1-1",
+      "R4:staff_a:10-3",
+      "R4:staff_a:11-4",
+      "R1:staff_a:10-3",
+      "R2:staff_a:10-3"
+    ]
   }
 }

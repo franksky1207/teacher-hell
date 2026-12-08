@@ -219,17 +219,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:2-1": "學生不再被引向爭議動線，使職員當下的怒意稍緩。",
-        "R1:staff_a:9-4": "職員主動提醒照片不等於開放路線，對誤用風險的安全警覺更具體。",
         "R1:teacher:9-4": "導師把作品介紹與實地通行明確區分，落實不再私放行的安全界線。",
-        "R2:staff_a:2-1": "職員見教師親自撤離誤導人流的收件點，當下怒氣減輕。",
-        "R2:staff_a:9-4": "職員針對新來學生重新說明核准動線，安全提醒更明確。",
         "R2:teacher:9-4": "導師實際移除誤導通行的因素，對場地安全風險的處置增加。",
-        "R3:staff_a:9-4": "職員指出兩段壅塞情形，對通行風險判斷更細緻。",
         "R3:teacher:9-4": "導師在等待決議時仍遵守原分流並提出改善建議，安全處置增加。",
-        "R4:staff_a:2-1": "職員見導師接受原動線、不再另求個別通融後，仍有怒氣但提醒的語勢緩下來，當次怒氣微減；不是虛構先前曾與導師爭吵。",
-        "R3:staff_a:2-1": "職員聽見導師沒有要求立即放行並接受須另談，實際語氣緩下來，當下怒氣微減；開場已由全禁改等放行，不重算那次協商退讓。",
-        "R4:staff_a:9-4": "職員新辨認剛到學生依紅貼紙猜路的誤讀並攔下指明，當次風險辨識更具體；按原職責分流不是協商要求退讓。",
         "R4:teacher:2-1": "導師聽到又一次責備而握緊門把、不服加重，自己的怒氣上升；克制不吵回去或未發限動不等於怒氣已減。"
       },
       "semanticReviewed": true,
@@ -253,7 +245,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9f7d336107660293a3557da3279e2792493c045f9e8ca6fcd300ac4be033ed38",
+    "draftSha256": "6d1c2e819c194766d976355e2c22bfa6d98b37be11509d98cd1b260285692b2c",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0638",
+    "sourcePath": "content/events-v1/G/G0625-G0648/G0638.md",
+    "beforeSHA256": "9f7d336107660293a3557da3279e2792493c045f9e8ca6fcd300ac4be033ed38",
+    "afterSHA256": "6d1c2e819c194766d976355e2c22bfa6d98b37be11509d98cd1b260285692b2c",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 251,
+        "before": "staff_a:2-1:-1;staff_a:9-4:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 258,
+        "before": "staff_a:2-1:-1;staff_a:9-4:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 265,
+        "before": "staff_a:2-1:-1;staff_a:9-4:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 272,
+        "before": "staff_a:2-1:-1;staff_a:9-4:+1;teacher:2-1:+1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "7733715b5bb44d5f5209654e9f3cb331ee64c1d33a7430d9cd1740b9922d092e",
+    "previousDraftSHA256": "9f7d336107660293a3557da3279e2792493c045f9e8ca6fcd300ac4be033ed38",
+    "removedReasonKeys": [
+      "R1:staff_a:2-1",
+      "R1:staff_a:9-4",
+      "R2:staff_a:2-1",
+      "R2:staff_a:9-4",
+      "R3:staff_a:9-4",
+      "R4:staff_a:2-1",
+      "R3:staff_a:2-1",
+      "R4:staff_a:9-4"
+    ]
   }
 }

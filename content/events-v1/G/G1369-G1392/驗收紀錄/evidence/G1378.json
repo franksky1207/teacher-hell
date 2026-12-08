@@ -147,17 +147,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-4": "導師面對新系統導入壓力時主動核對正式停用授權與資料承接界線，展現穩健的制度適應能力。",
-        "R1:staff_a:10-2": "經導師逐項核對出尚未發正式停用通知後，資訊職員暫停現場催促停交紙本。",
-        "R1:staff_a:12-1": "資訊職員發現停用授權尚未齊全，收回立刻全面改純雲端程序的要求。",
         "R2:teacher:3-4": "導師不把硬體落差歸咎於自己不適應新系統，改以查詢核准設備應對新工具磨合。",
-        "R2:staff_a:8-1": "資訊職員看見舊桌機確實卡頓後，仍認可導師清楚區分設備限制與操作問題的專業度。",
-        "R2:staff_a:10-2": "確認公用設備尚須排程且未借到前，資訊職員停止催促導師立刻停紙本。",
         "R3:teacher:3-4": "導師整理去識別的閃退時序與畫面協助系統除錯，展現處理新系統故障的適應與拆解能力。",
-        "R3:staff_a:10-2": "收到實際閃退證據後，資訊職員從連日催促改為轉報技術窗口，進度督促強度明顯下降。",
-        "R3:staff_a:12-1": "在技術問題未釐清前，資訊職員不再堅持要求立即改成純雲端程序。",
-        "R4:teacher:3-4": "導師主動申請退出搶先試用新系統的示範角色並退回常規核定流程，當下積極適應新制意願略降。",
-        "R4:staff_a:8-1": "被導師直白拒絕「你一定最快」的稱讚與示範期待後，資訊職員的正面專業肯定熱度降溫。",
-        "R4:staff_a:10-2": "導師正式提出停止非必要示範角色的申請後，資訊職員停止再針對示範進度催促。"
+        "R4:teacher:3-4": "導師主動申請退出搶先試用新系統的示範角色並退回常規核定流程，當下積極適應新制意願略降。"
       },
       "semanticReviewed": true,
       "reviewer": "b58-independent-reviewer"
@@ -180,7 +172,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b692d53deb91631ab511e7a66bf78631de64bd6ab4d89616fa61be9b92546f84",
+    "draftSha256": "57ef41646030f5f0bffce263e0b646e0b5787f9d6fd08cf557f58e48f1d424a7",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1378",
+    "sourcePath": "content/events-v1/G/G1369-G1392/G1378.md",
+    "beforeSHA256": "b692d53deb91631ab511e7a66bf78631de64bd6ab4d89616fa61be9b92546f84",
+    "afterSHA256": "57ef41646030f5f0bffce263e0b646e0b5787f9d6fd08cf557f58e48f1d424a7",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 255,
+        "before": "teacher:3-4:+1; staff_a:10-2:-1; staff_a:12-1:-1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 262,
+        "before": "teacher:3-4:+1; staff_a:8-1:+1; staff_a:10-2:-1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 269,
+        "before": "teacher:3-4:+1; staff_a:10-2:-2; staff_a:12-1:-1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 276,
+        "before": "teacher:3-4:-1; staff_a:8-1:-1; staff_a:10-2:-1",
+        "after": "teacher:3-4:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "57b7caa173df7c5acd5661cb3218051d35604038b7782c157f084638bd45eff4",
+    "previousDraftSHA256": "b692d53deb91631ab511e7a66bf78631de64bd6ab4d89616fa61be9b92546f84",
+    "removedReasonKeys": [
+      "R1:staff_a:10-2",
+      "R1:staff_a:12-1",
+      "R2:staff_a:8-1",
+      "R2:staff_a:10-2",
+      "R3:staff_a:10-2",
+      "R3:staff_a:12-1",
+      "R4:staff_a:8-1",
+      "R4:staff_a:10-2"
+    ]
   }
 }

@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:5-2": "同事感受到被真心聆聽，與導師親近感增加",
-        "R1:teacher_a:11-2": "同事自願多演奏一段，私人可用時間略減",
         "R1:teacher:11-2": "導師改搭下一班車，自己的私人時間餘裕下降",
-        "R2:teacher_a:5-2": "導師接受其可拒絕錄音的權利，同事感到關係較自在",
-        "R3:teacher_a:5-2": "同事見導師真心聆聽又不評分，親近感提升",
-        "R4:teacher_a:5-2": "同事感到私人嗜好受到尊重，親近感提高",
         "R2:teacher:11-2": "導師實際花私人等車空檔詢問日後錄音與接受對方回覆，自己的可自由安排時間略減",
         "R3:teacher:11-2": "導師照原約聆聽一段口琴並互動，雖未錯過車班，本次仍耗用少量原可自行安排的時間",
-        "R4:teacher:11-2": "導師實際花休息處的私人空檔核對行程、約定下週四有限聆聽，晚上另回覆照片訊息，當次自由時間微減",
-        "R2:teacher_a:9-2": "同事接受導師提出自願、無交件期限的錄音邀請，回覆有空再試而非被要求當晚補錄，對此有限安排的配合意願微增",
-        "R3:teacher_a:9-2": "同事按與導師約定吹完短句便停，主動讓導師上車，對具體時間安排的配合度微增",
-        "R4:teacher_a:9-2": "同事與導師實際確認下次有限聆聽的時點，願在該範圍配合，未承諾額外錄音或固定演出"
+        "R4:teacher:11-2": "導師實際花休息處的私人空檔核對行程、約定下週四有限聆聽，晚上另回覆照片訊息，當次自由時間微減"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent／B17一次完整獨立語意驗收及30R定向複核（2026-11-30）"
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b3edc8b33941091818fac48bab458e8c786ea77f83e6bd4f409ebb4151019141",
+    "draftSha256": "5e157b3d213129c7b72d4c0c61048fb4d2c0eb0d909bb0ede4b0704dfb8a6613",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0395",
+    "sourcePath": "content/events-v1/G/G0385-G0408/G0395.md",
+    "beforeSHA256": "b3edc8b33941091818fac48bab458e8c786ea77f83e6bd4f409ebb4151019141",
+    "afterSHA256": "5e157b3d213129c7b72d4c0c61048fb4d2c0eb0d909bb0ede4b0704dfb8a6613",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 241,
+        "before": "teacher_a:5-2:+1;teacher_a:11-2:-1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 248,
+        "before": "teacher_a:5-2:+1;teacher_a:9-2:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 255,
+        "before": "teacher_a:5-2:+1;teacher_a:9-2:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 262,
+        "before": "teacher_a:5-2:+1;teacher_a:9-2:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "f6b1e1ea80b699b1d715904805d2fc66807dd1c564200f8420ba62d5968758d6",
+    "previousDraftSHA256": "b3edc8b33941091818fac48bab458e8c786ea77f83e6bd4f409ebb4151019141",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-2",
+      "R1:teacher_a:11-2",
+      "R2:teacher_a:5-2",
+      "R3:teacher_a:5-2",
+      "R4:teacher_a:5-2",
+      "R2:teacher_a:9-2",
+      "R3:teacher_a:9-2",
+      "R4:teacher_a:9-2"
+    ]
   }
 }

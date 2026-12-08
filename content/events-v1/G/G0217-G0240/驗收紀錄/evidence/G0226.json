@@ -220,17 +220,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "導師承擔並改正擅自刪除貢獻署名的決策",
-        "R1:teacher_a:8-2": "同事看到具體來源修正而略減對導師處理能力的質疑",
-        "R1:teacher_a:9-2": "同事願共同進行後續來源核對",
         "R2:teacher:1-4": "導師完成署名與來源分開確認的改正決策",
-        "R2:teacher_a:8-2": "同事因貢獻如實呈現而降低專業處理疑慮",
-        "R2:teacher_a:9-2": "同事願依修正後的資料繼續合作",
         "R3:teacher:3-3": "導師實際完成爭議題的試解與核對",
-        "R3:teacher_a:8-2": "同事看到導師依題目事實檢查而降低專業疑慮",
-        "R3:teacher_a:9-2": "同事接受請合適教師再次核對的安排",
-        "R4:teacher:3-3": "導師實際完成一輪原題庫檢視並把來源、條件問題分開記下，執行略增；並非只提出日後要做。",
-        "R4:teacher_a:9-2": "同事實際交付原始資料配合後續核對",
-        "R4:teacher_a:8-2": "同事看到導師按同一標準檢視雙方題目而略減質疑"
+        "R4:teacher:3-3": "導師實際完成一輪原題庫檢視並把來源、條件問題分開記下，執行略增；並非只提出日後要做。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
@@ -253,7 +245,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fbc404ae87880b9c162052b0a1c6f67cfac6cd675ed60e635bffad4464252a31",
+    "draftSha256": "99d949a5119132ec8764e13dc94e9f66a91de0799d9f048d0ff67ae5b8b27ef5",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0226",
+    "sourcePath": "content/events-v1/G/G0217-G0240/G0226.md",
+    "beforeSHA256": "fbc404ae87880b9c162052b0a1c6f67cfac6cd675ed60e635bffad4464252a31",
+    "afterSHA256": "99d949a5119132ec8764e13dc94e9f66a91de0799d9f048d0ff67ae5b8b27ef5",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 214,
+        "before": "teacher:1-4:+1;teacher_a:8-2:-1;teacher_a:9-2:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 221,
+        "before": "teacher:1-4:+1;teacher_a:8-2:-1;teacher_a:9-2:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 228,
+        "before": "teacher:3-3:+1;teacher_a:8-2:-1;teacher_a:9-2:+1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 235,
+        "before": "teacher:3-3:+1;teacher_a:9-2:+1;teacher_a:8-2:-1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "5f2a829e2b1c7e5cecc37142931dd56e21d517f270de1114f5967e92db019317",
+    "previousDraftSHA256": "fbc404ae87880b9c162052b0a1c6f67cfac6cd675ed60e635bffad4464252a31",
+    "removedReasonKeys": [
+      "R1:teacher_a:8-2",
+      "R1:teacher_a:9-2",
+      "R2:teacher_a:8-2",
+      "R2:teacher_a:9-2",
+      "R3:teacher_a:8-2",
+      "R3:teacher_a:9-2",
+      "R4:teacher_a:9-2",
+      "R4:teacher_a:8-2"
+    ]
   }
 }

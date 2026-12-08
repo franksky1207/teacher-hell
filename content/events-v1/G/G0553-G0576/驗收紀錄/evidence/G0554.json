@@ -144,16 +144,8 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:2-2": "同事自己詢問並找到座位，對走錯方向的焦慮比開場下降",
-        "R1:teacher_a:4-3": "同事沒有跟熟人走，由自己判斷路線並進場，自主性提高",
         "R1:teacher:4-3": "導師按自己的票券路線入場，沒有為陪同事改變私人觀劇安排，自主決定得到實踐",
-        "R2:teacher_a:2-2": "同事理解區排座和入口標示的差別，對走錯位子的擔心降低",
-        "R2:teacher_a:4-3": "同事自行依標示核對自己的票並入場，而非依賴導師帶座",
-        "R3:teacher_a:2-2": "同事在獨立求助後成功入場，對迷路的焦慮比開場減輕",
-        "R3:teacher_a:4-3": "同事沒有因導師購物而停在原地，主動詢問正式人員走出自己的路",
         "R3:teacher:4-3": "導師依自己的喜好自費選購節目冊，不要求同事隨行或協助，落實私人自主選擇",
-        "R4:teacher_a:2-2": "同事自行進出劇場且事後能輕鬆談心得，進場焦慮下降",
-        "R4:teacher_a:4-3": "同事不用依附熟人的散場行程，真正獨立安排整晚活動，自主感增強",
         "R4:teacher:4-3": "導師不加約私人散場行程，照自身原觀劇與回家安排決定時間",
         "R2:teacher:2-2": "導師因額外解說而晚進場，看到觀眾席燈暗時確實擔心錯過開頭，當下焦慮增加"
       },
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d2fbff4b732377c92ef9dc99235358db1b1ff7094d0d3c81b2bc6d142918104e",
+    "draftSha256": "af91b34d0ddc39e8d54712f0c2fae792753f41fa392c3c9e63a43fb5ee38ed29",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0554",
+    "sourcePath": "content/events-v1/G/G0553-G0576/G0554.md",
+    "beforeSHA256": "d2fbff4b732377c92ef9dc99235358db1b1ff7094d0d3c81b2bc6d142918104e",
+    "afterSHA256": "af91b34d0ddc39e8d54712f0c2fae792753f41fa392c3c9e63a43fb5ee38ed29",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 284,
+        "before": "teacher_a:2-2:-1;teacher_a:4-3:+1;teacher:4-3:+1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 291,
+        "before": "teacher_a:2-2:-1;teacher_a:4-3:+1;teacher:2-2:+1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 298,
+        "before": "teacher_a:2-2:-1;teacher_a:4-3:+1;teacher:4-3:+1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 305,
+        "before": "teacher_a:2-2:-1;teacher_a:4-3:+2;teacher:4-3:+1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-3",
+            "delta": 2
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "cd2e5408ca9d92d30d974aefcf0be057066b274bbc959f3824e24b27757722c8",
+    "previousDraftSHA256": "d2fbff4b732377c92ef9dc99235358db1b1ff7094d0d3c81b2bc6d142918104e",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-2",
+      "R1:teacher_a:4-3",
+      "R2:teacher_a:2-2",
+      "R2:teacher_a:4-3",
+      "R3:teacher_a:2-2",
+      "R3:teacher_a:4-3",
+      "R4:teacher_a:2-2",
+      "R4:teacher_a:4-3"
+    ]
   }
 }

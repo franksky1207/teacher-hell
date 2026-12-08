@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:2-2": "同事不再擔心建議被當成指責",
-        "R1:staff_a:6-3": "同事主動分享私人逛街經驗",
-        "R2:staff_a:5-3": "導師先說預算、坦言尚未想好且不把比價變成非買不可的要求，同事能接受並以玩笑回應，預期對坦白且尊重自由決定的處事原則略增敬重；不是同事覺得自己被尊重就直接等於尊重導師。",
-        "R2:staff_a:6-3": "同事願主動協助比較攤位選項",
         "R3:teacher:2-2": "導師解除必須全程同行的社交壓力",
-        "R3:staff_a:2-2": "同事明白分開逛並非否定其建議而較安心",
-        "R4:staff_a:5-3": "同事肯定導師尊重攤商拒絕的處事原則",
-        "R4:staff_a:6-3": "同事願陪同並交流私人議價經驗",
         "R1:teacher:6-3": "導師主動問同事如何詢價、繼續交換私人習慣，社交主動性略增；開場怕多嘴的是同事，不能將同事焦慮下降套給導師。",
         "R2:teacher:6-3": "導師主動邀同事共同逛下一樣物品，先說預算並商量喜好，當次社交主動性略增；不是購物條件清楚就推定本人焦慮原本很高。",
-        "R4:teacher:6-3": "導師主動邀同事陪同並親自向陌生攤商詢價，當次社交主動性略增；自己仍不好意思，不硬說一次詢價便降低既有焦慮。",
-        "R3:staff_a:12-2": "兩人各自去不同攤位，同事不再一路留意導師如何挑價、付錢，當次關注導師購物動態的程度暫減；他離開前仍主動指店，不能說社交主動性降低。"
+        "R4:teacher:6-3": "導師主動邀同事陪同並親自向陌生攤商詢價，當次社交主動性略增；自己仍不好意思，不硬說一次詢價便降低既有焦慮。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent／B08獨立驗收：實際完整核讀24篇原1～5區、96R與對應evidence，逐R核對固定映射、人物知情自主、逐人合法四碼非零門檻及碼義方向幅度、58庫情節因果；定向修正後重讀受影響結果；本機原CLI與回歸檢查通過。獨立於Chat製作端，未宣稱另有第三位審查者。"
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5edb594e31c8343112cb1ea9e415fa0b8551797373a6f159e622c15275a4800c",
+    "draftSha256": "dadc1f2149106b97bcd69c26c6a51905ce3f1496a6805bdc9c19d274a406f22b",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0188",
+    "sourcePath": "content/events-v1/G/G0169-G0192/G0188.md",
+    "beforeSHA256": "5edb594e31c8343112cb1ea9e415fa0b8551797373a6f159e622c15275a4800c",
+    "afterSHA256": "dadc1f2149106b97bcd69c26c6a51905ce3f1496a6805bdc9c19d274a406f22b",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 241,
+        "before": "teacher:6-3:+1;staff_a:2-2:-1;staff_a:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 248,
+        "before": "teacher:6-3:+1;staff_a:5-3:+1;staff_a:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 255,
+        "before": "teacher:2-2:-1;staff_a:2-2:-1;staff_a:12-2:-1",
+        "after": "teacher:2-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 262,
+        "before": "teacher:6-3:+1;staff_a:5-3:+1;staff_a:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "280800e16855c893fb167f92b9b0d64320eed992b5a3b55080fac06c2e156f9e",
+    "previousDraftSHA256": "5edb594e31c8343112cb1ea9e415fa0b8551797373a6f159e622c15275a4800c",
+    "removedReasonKeys": [
+      "R1:staff_a:2-2",
+      "R1:staff_a:6-3",
+      "R2:staff_a:5-3",
+      "R2:staff_a:6-3",
+      "R3:staff_a:2-2",
+      "R4:staff_a:5-3",
+      "R4:staff_a:6-3",
+      "R3:staff_a:12-2"
+    ]
   }
 }

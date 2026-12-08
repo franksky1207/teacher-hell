@@ -220,17 +220,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-3": "導師辦理合格支援與交接需額外花心力",
-        "R1:teacher_a:2-3": "同事實際獲得短暫休息而疲倦略緩",
-        "R1:teacher_a:9-1": "同事見到接續教師照原規則帶默讀、自己仍可接受短休，原來對規則會否因代看而失效的顧慮得到具體回應，對由合格支援共同維持規範的認同可稍增；不是僅照做就增加。",
         "R2:teacher:2-3": "導師須安排合適時段處理同事疲勞與合作問題",
-        "R2:teacher_a:2-3": "同事本R繼續把默讀說明完成到下課，還要在疲倦中確認照看與稍後談話安排，當次有額外心力消耗；不是只有原本疲倦仍在。",
         "R3:teacher:2-3": "導師陪同照看到下課造成工作疲勞",
-        "R3:teacher_a:2-3": "同事停止巡堂而得以休息片刻",
-        "R4:teacher:2-3": "導師處理照看交接而增添當節心力負擔",
-        "R4:teacher_a:2-3": "同事不再硬撐巡堂而稍減疲勞",
-        "R2:teacher_a:4-4": "同事下課又問導師剛才是否覺得自己很糟，對能力評價的肯定需求在等待私談時更明顯，認同依賴略增；不是將仍維持默讀當作新增規範認同。",
-        "R3:teacher_a:4-4": "同事見導師不是請他退場，願意在導師與學生看得到處閉眼喘息，不再以整節巡堂換取能力認可，當次依賴他人肯定來硬撐的傾向稍減；沒有推定長期已不在意評價。",
-        "R4:teacher_a:3-1": "同事用我休息一下規則沒有取消的具體說法澄清學生誤解，當次傳達更明確，溝通略增；遵守原班規不直接等於更認同原班規。"
+        "R4:teacher:2-3": "導師處理照看交接而增添當節心力負擔"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent／B09獨立語意驗收：實際完整核讀24篇原稿1～5區、96R與對應stage2 evidence及既定後果方向，逐人逐R核對持碼、非零門檻、碼義方向幅度與58庫因果；特別複核G0195、G0206、G0210及G0194、G0204、G0214。定向修正後重讀受影響結果及理由，原CLI、本機137項回歸及npm check已通過；獨立於Chat製作端，未冒稱另有第三位審查者。"
@@ -253,7 +245,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "521d81b61eb44c25ef8a9e9667e30394e36fd4a7e06e64589e2880ce89f115d4",
+    "draftSha256": "96694d9e4b3ef7e358cd58ba3a1f5f991b4b44faf121398eaccc195f0c7d5e14",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0203",
+    "sourcePath": "content/events-v1/G/G0193-G0216/G0203.md",
+    "beforeSHA256": "521d81b61eb44c25ef8a9e9667e30394e36fd4a7e06e64589e2880ce89f115d4",
+    "afterSHA256": "96694d9e4b3ef7e358cd58ba3a1f5f991b4b44faf121398eaccc195f0c7d5e14",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 213,
+        "before": "teacher:2-3:+1;teacher_a:2-3:-1;teacher_a:9-1:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 220,
+        "before": "teacher:2-3:+1;teacher_a:2-3:+1;teacher_a:4-4:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 227,
+        "before": "teacher:2-3:+1;teacher_a:2-3:-1;teacher_a:4-4:-1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 234,
+        "before": "teacher:2-3:+1;teacher_a:2-3:-1;teacher_a:3-1:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "99994fd50d6f1be0181065c8cd7fd84213c53af18cadc754803c642a0b3d0268",
+    "previousDraftSHA256": "521d81b61eb44c25ef8a9e9667e30394e36fd4a7e06e64589e2880ce89f115d4",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-3",
+      "R1:teacher_a:9-1",
+      "R2:teacher_a:2-3",
+      "R3:teacher_a:2-3",
+      "R4:teacher_a:2-3",
+      "R2:teacher_a:4-4",
+      "R3:teacher_a:4-4",
+      "R4:teacher_a:3-1"
+    ]
   }
 }

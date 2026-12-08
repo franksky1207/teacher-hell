@@ -221,20 +221,11 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:11-1": "部分走道寬鬆座位改放桌側後，科任不必盯所有咳嗽生起身，負荷略降。",
-        "R1:teacher_a:12-1": "科任親自實測並促成桌側擺放局部試點，推動規定微調。",
-        "R1:teacher_a:4-2": "實測確認近身飲水可行範圍並維持咳嗽隨時起身，安全防護感提升。",
         "R1:teacher:11-1": "導師須逐排確認水壺與桌側空間並承擔滲漏留意責任，負荷略增。",
-        "R2:teacher_a:1-3": "見學生因怕被特殊標記而婉拒換位，科任更能體諒學生處境。",
-        "R2:teacher_a:12-1": "維持後方放置原規定而未放寬桌面擺放，科任對改規推動暫緩。",
         "R2:teacher:1-3": "導師私下徵詢且尊重學生婉拒換位、不公開病況，展現同理心。",
         "R2:teacher:11-1": "導師須協助對調部分座位並兼顧未換位學生的補時照護，工作略增。",
-        "R3:teacher_a:11-1": "見導師願接手查核設備方案，科任緊繃負擔略微舒緩。",
-        "R3:teacher_a:12-1": "導師以走校方程序為前提接下協調，科任停止催促立即改規。",
         "R3:teacher:4-2": "導師記錄不擋動線的規格並向總務處詢核，尋求兼顧飲水與乾燥的防護方案。",
         "R3:teacher:11-1": "導師額外承擔查款式、送總務處詢核與後續追蹤的繁瑣工作。",
-        "R4:teacher_a:11-1": "已過勞的科任多承擔一堂課的取水動線觀察記錄，負荷微升。",
-        "R4:teacher_a:4-2": "透過實地記錄發現第三排轉角繞行阻礙，更重視飲水動線安全。",
         "R4:teacher:11-1": "導師同樣多花一堂課記錄動線並與科任對照彙整，工作量增加。"
       }
     },
@@ -256,7 +247,105 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0aa030e64e453881468a02bd0d1c20e9598c81a9fad425faa889eeb5314f62b4",
+    "draftSha256": "ceef9bcca8f634f637928f5c55b8005236b342ab944ecc099085c71535e465ca",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1315",
+    "sourcePath": "content/events-v1/G/G1297-G1320/G1315.md",
+    "beforeSHA256": "0aa030e64e453881468a02bd0d1c20e9598c81a9fad425faa889eeb5314f62b4",
+    "afterSHA256": "ceef9bcca8f634f637928f5c55b8005236b342ab944ecc099085c71535e465ca",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 207,
+        "before": "teacher_a:11-1:-1; teacher_a:12-1:+1; teacher_a:4-2:+1; teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 214,
+        "before": "teacher_a:1-3:+1; teacher_a:12-1:-1; teacher:1-3:+1; teacher:11-1:+1",
+        "after": "teacher:1-3:+1; teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 221,
+        "before": "teacher_a:11-1:-1; teacher_a:12-1:-1; teacher:4-2:+1; teacher:11-1:+2",
+        "after": "teacher:4-2:+1; teacher:11-1:+2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 228,
+        "before": "teacher_a:11-1:+1; teacher_a:4-2:+1; teacher:11-1:+1",
+        "after": "teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "a703cfec570f2c805b2e812d8bad9b2aed06a65004c8118a2a37e30af3b8b3be",
+    "previousDraftSHA256": "0aa030e64e453881468a02bd0d1c20e9598c81a9fad425faa889eeb5314f62b4",
+    "removedReasonKeys": [
+      "R1:teacher_a:11-1",
+      "R1:teacher_a:12-1",
+      "R1:teacher_a:4-2",
+      "R2:teacher_a:1-3",
+      "R2:teacher_a:12-1",
+      "R3:teacher_a:11-1",
+      "R3:teacher_a:12-1",
+      "R4:teacher_a:11-1",
+      "R4:teacher_a:4-2"
+    ]
   }
 }

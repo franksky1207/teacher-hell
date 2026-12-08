@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:6-2": "導師沒有順從好友躲會的邀約與包裝，守住原訂輪值規定並直白點破動機，從眾傾向下降。",
-        "R1:teacher_a:5-2": "好友被導師當面拆穿小讀書會的放鬆動機後覺得掃興不快，對導師的親近感略降。",
-        "R1:teacher_a:10-2": "導師明確維持週三下午原輪值後，好友停止繼續催促導師即時站邊。",
         "R2:teacher:6-2": "導師拒絕跟著好友在正式研習時段抽身，改提不撞期的合法討論時段，不隨意從眾。",
-        "R2:teacher_a:5-2": "好友懷疑導師只是不敢一同缺席大禮堂才推託，對導師的親近感略降。",
-        "R2:teacher_a:10-2": "導師明確敲定週三不改期後，好友停止再催週三決定，轉為詢問其他成員週五意願。",
         "R3:teacher:6-2": "導師既不私下跟著蹺會，也依正式程序向主辦詢問納入議程，不隨意跟風或妥協。",
-        "R3:teacher_a:6-2": "好友聽聞正式議程須填表審核後，更抗拒配合體制流程而拒絕被收編，從眾傾向下降。",
-        "R3:teacher_a:10-2": "納入正式分組未獲本週核准後，好友放棄繼續催促導師加入本週小讀書會。",
-        "R4:teacher:6-2": "導師頂住好友的激將與反骨邀約，履行與同組的合法輪值約定，不隨好友起鬨。",
-        "R4:teacher_a:5-2": "導師明確婉拒後，好友嫌太乖太無聊並收起咖啡杯墊且不再傳訊，對導師親近感明顯下降。",
-        "R4:teacher_a:10-2": "導師已給出明確拒絕，好友停止傳訊催促。"
+        "R4:teacher:6-2": "導師頂住好友的激將與反骨邀約，履行與同組的合法輪值約定，不隨好友起鬨。"
       },
       "semanticReviewed": true,
       "reviewer": "b58-independent-reviewer"
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "137e8d01c05ca6cb3a4080dafb5740c990c98ce8b3e6760c9cbe28ccc9011e2d",
+    "draftSha256": "c7810b76779fe7a539b3382a7cf9a48316aa46a27f34a913fa332329b3085a40",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1375",
+    "sourcePath": "content/events-v1/G/G1369-G1392/G1375.md",
+    "beforeSHA256": "137e8d01c05ca6cb3a4080dafb5740c990c98ce8b3e6760c9cbe28ccc9011e2d",
+    "afterSHA256": "c7810b76779fe7a539b3382a7cf9a48316aa46a27f34a913fa332329b3085a40",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 276,
+        "before": "teacher:6-2:-1; teacher_a:5-2:-1; teacher_a:10-2:-1",
+        "after": "teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 283,
+        "before": "teacher:6-2:-1; teacher_a:5-2:-1; teacher_a:10-2:-1",
+        "after": "teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 290,
+        "before": "teacher:6-2:-1; teacher_a:6-2:-1; teacher_a:10-2:-1",
+        "after": "teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 297,
+        "before": "teacher:6-2:-1; teacher_a:5-2:-2; teacher_a:10-2:-1",
+        "after": "teacher:6-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "808359e8529246324be876c2730877c13aae07eea2a7c728711b94411214cce5",
+    "previousDraftSHA256": "137e8d01c05ca6cb3a4080dafb5740c990c98ce8b3e6760c9cbe28ccc9011e2d",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-2",
+      "R1:teacher_a:10-2",
+      "R2:teacher_a:5-2",
+      "R2:teacher_a:10-2",
+      "R3:teacher_a:6-2",
+      "R3:teacher_a:10-2",
+      "R4:teacher_a:5-2",
+      "R4:teacher_a:10-2"
+    ]
   }
 }

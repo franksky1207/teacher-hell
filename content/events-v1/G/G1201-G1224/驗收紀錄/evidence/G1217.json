@@ -131,21 +131,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:11-1": "教師實際陪同說明並承接保密處理所需聯繫，增加任務。",
         "R1:teacher:8-4": "教師依職權主動傳達必要事實並控制只提供必要範圍。",
-        "R1:staff_a:11-1": "除原紀錄之外，新增主管交代的事實說明。",
-        "R1:staff_a:5-3": "教師不代保證免責卻實際陪同，職員對其負責原則更敬重。",
-        "R1:staff_a:8-4": "被提醒後停止繼續私下補透露名單，未公開傳達主動性受到收束。",
         "R2:teacher:11-1": "為負荷協商新增清單整理與會談工作，尚無任務獲減。",
         "R2:teacher:8-4": "主動向主管傳達本人現有負荷與可調限制。",
-        "R2:staff_a:8-4": "明說未公告事項先不再傳，收回追加私訊提醒。",
-        "R2:staff_a:5-3": "見教師自行具名承擔反映而不交他代辦，對其為人更敬重。",
         "R3:teacher:11-1": "新增核對與重排公開班務的任務。",
         "R3:teacher:2-3": "盤點超出原定備課時間，教師當次疲勞略增。",
-        "R3:staff_a:8-4": "看見教師盤點後主動承諾不再追加未公告資訊。",
-        "R3:staff_a:5-3": "確認教師未用消息提前選人，對其守分寸的為人更敬重。",
         "R4:teacher:8-4": "教師具名提出通則建議並主動補充具體所需提前量。",
-        "R4:teacher:11-1": "新增寫建議、回覆主管與補例子的工作。",
-        "R4:staff_a:8-4": "明說不再以未授權偷報方式傳達消息。",
-        "R4:staff_a:5-3": "教師自行具名提建議且不推他出面，對其為人敬重略增。"
+        "R4:teacher:11-1": "新增寫建議、回覆主管與補例子的工作。"
       },
       "state58Reasons": {
         "R1": "陪同與補備課耗精神，責任未定使情緒下降；本人願承擔陪同令工作熱忱略增，能完成回報與仍待權責決定相抵。",
@@ -174,7 +165,105 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "bea909f3bac7fe11509b56b9c876e1e5907e827b8242a6191b97889b77ec0b51",
+    "draftSha256": "f8ec98e799b968c3e7c403ed4f29b155bb50255d9896a0b5ce34a50d1702ed55",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1217",
+    "sourcePath": "content/events-v1/G/G1201-G1224/G1217.md",
+    "beforeSHA256": "bea909f3bac7fe11509b56b9c876e1e5907e827b8242a6191b97889b77ec0b51",
+    "afterSHA256": "f8ec98e799b968c3e7c403ed4f29b155bb50255d9896a0b5ce34a50d1702ed55",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 264,
+        "before": "teacher:11-1:+1；teacher:8-4:+1；staff_a:11-1:+1；staff_a:5-3:+1；staff_a:8-4:-1",
+        "after": "teacher:11-1:+1；teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 271,
+        "before": "teacher:11-1:+1；teacher:8-4:+1；staff_a:8-4:-1；staff_a:5-3:+1",
+        "after": "teacher:11-1:+1；teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 278,
+        "before": "teacher:11-1:+1；teacher:2-3:+1；staff_a:8-4:-1；staff_a:5-3:+1",
+        "after": "teacher:11-1:+1；teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 285,
+        "before": "teacher:8-4:+2；teacher:11-1:+1；staff_a:8-4:-1；staff_a:5-3:+1",
+        "after": "teacher:8-4:+2；teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "105b49d24ff4f2b83630e45d14fa21b2a404512ba5104e9cbad4687b5e469bb5",
+    "previousDraftSHA256": "bea909f3bac7fe11509b56b9c876e1e5907e827b8242a6191b97889b77ec0b51",
+    "removedReasonKeys": [
+      "R1:staff_a:11-1",
+      "R1:staff_a:5-3",
+      "R1:staff_a:8-4",
+      "R2:staff_a:8-4",
+      "R2:staff_a:5-3",
+      "R3:staff_a:8-4",
+      "R3:staff_a:5-3",
+      "R4:staff_a:8-4",
+      "R4:staff_a:5-3"
+    ]
   }
 }

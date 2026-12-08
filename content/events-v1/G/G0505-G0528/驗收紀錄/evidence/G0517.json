@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:1-2": "同事停止邊看照片邊衝動追加問題，只發出自己選的一則退訂詢問",
-        "R1:teacher_a:3-4": "同事將漫無目的追問改成先確認關鍵退訂條件，調整決策方法",
         "R1:teacher:11-2": "導師用原本可自行用餐的空檔陪詢一句，當日私人時間餘裕減少",
-        "R2:teacher_a:1-2": "同事看完自己的用途差異後停下繼續找鞋下單的衝動",
-        "R2:teacher_a:3-4": "同事由只看鞋底改為對照實際使用需求，修正選購方法",
         "R2:teacher:1-2": "導師親自清空未結帳購物車，停止當次衝動購鞋",
-        "R3:teacher_a:3-4": "同事實際比對購鞋用途並識別廣告引用，調整原先的選購判斷",
-        "R3:teacher_a:1-2": "同事決定等退訂回覆後才考慮新鞋，停止急買補救",
         "R3:teacher:3-4": "導師在提供資料時自行核對文章引用來源，學會辨識重複廣告",
         "R3:teacher:11-2": "導師為檢查公開資訊與資料來源占用原私人時間",
-        "R4:teacher_a:1-2": "同事停止反覆刷新鞋款頁面，衝動購買的行為減少",
-        "R4:teacher_a:3-4": "同事親自刪除不合用途條件，修正原決策方法",
         "R4:teacher:3-4": "導師實際把同事自述的用途與疑問拆成清單、區分自身能協助與須店家答覆之處，細化本人處理選購問題的方法；不虛構原先包答全部問題的習慣",
         "R4:teacher:11-2": "導師花一段私人空檔共同整理清單，剩餘可用時間變少",
         "R1:teacher:1-2": "導師忍住代同事連續追問店家的衝動，確實遵守只陪詢一題的界線",
@@ -182,7 +174,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e7533a851324e724ebc69a5a5e318c0d219adaef465cf873bba3ec10aa0ba390",
+    "draftSha256": "f22c2bad53cd940de28eecc9859e7f45f87a705e92b30590fa4ff4ceb0ef7b56",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0517",
+    "sourcePath": "content/events-v1/G/G0505-G0528/G0517.md",
+    "beforeSHA256": "e7533a851324e724ebc69a5a5e318c0d219adaef465cf873bba3ec10aa0ba390",
+    "afterSHA256": "f22c2bad53cd940de28eecc9859e7f45f87a705e92b30590fa4ff4ceb0ef7b56",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 216,
+        "before": "teacher_a:1-2:-1;teacher_a:3-4:+1;teacher:11-2:-1;teacher:1-2:-1",
+        "after": "teacher:11-2:-1;teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 223,
+        "before": "teacher_a:1-2:-1;teacher_a:3-4:+1;teacher:1-2:-1;teacher:3-4:+1",
+        "after": "teacher:1-2:-1;teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 230,
+        "before": "teacher_a:3-4:+1;teacher_a:1-2:-1;teacher:3-4:+1;teacher:11-2:-1",
+        "after": "teacher:3-4:+1;teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 237,
+        "before": "teacher_a:1-2:-1;teacher_a:3-4:+1;teacher:3-4:+1;teacher:11-2:-1",
+        "after": "teacher:3-4:+1;teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "3883202e2eb57a41999fdf3c69b52eeee4c728440a65cd90432043c830723c73",
+    "previousDraftSHA256": "e7533a851324e724ebc69a5a5e318c0d219adaef465cf873bba3ec10aa0ba390",
+    "removedReasonKeys": [
+      "R1:teacher_a:1-2",
+      "R1:teacher_a:3-4",
+      "R2:teacher_a:1-2",
+      "R2:teacher_a:3-4",
+      "R3:teacher_a:3-4",
+      "R3:teacher_a:1-2",
+      "R4:teacher_a:1-2",
+      "R4:teacher_a:3-4"
+    ]
   }
 }

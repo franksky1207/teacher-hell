@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-3": "由實際閱讀停頓理解學生困難，提供觀察而不取代科任或強求未參與者。",
-        "R1:teacher_a:11-3": "核准後本人實際到場完成本科短段教學。",
-        "R1:teacher_a:12-3": "接受第三名原安排並停下預先圈定下次人選的做法。",
         "R2:teacher:7-4": "辦理實際接續及回覆，錯過導師回家共餐的固定通勤時點。",
-        "R2:teacher_a:7-4": "從擬為三人延長週五晚間回到原有留校及返家用餐的節奏。",
-        "R2:teacher_a:12-3": "接受等待校方合法資源與本人選擇，停止打算先把三人帶離原自習。",
         "R3:teacher:1-3": "保留可用支持及自主接近機會，實際停止對尚未同意者逐一施壓。",
-        "R3:teacher_a:12-3": "不再堵人或圈定三人，改回應一個人自行提出的練習需求。",
-        "R4:teacher:1-3": "將原想另作的說明放回正常班務時段，讓有需要的學生照樣取得資訊而不用晚留。",
-        "R4:teacher_a:11-3": "本人確實改備並在本科課內完成一題補充，提供直接教學人力。",
-        "R3:teacher_a:11-3": "未另招人留校後，同事仍實際按自願來問的學生需要挑題並提供練習，投入本科支持。",
-        "R4:teacher_a:12-3": "同意把補題放回自己的本科課內，有人想多問時仍未要求讓學生退出原自習或改留本人教室。"
+        "R4:teacher:1-3": "將原想另作的說明放回正常班務時段，讓有需要的學生照樣取得資訊而不用晚留。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex / B38–B40 Stage2 結局篇幅與敘事專項複核"
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "4ccd67fd4a62b0ded3014353f0d3e30eebf7fa563cc78ece2e4d3c9b1ed32358",
+    "draftSha256": "55ebcac4cc940adcfb93909ee0b94f1dfd80f401354c0a0667b5c0f818c2bc6f",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0912",
+    "sourcePath": "content/events-v1/G/G0889-G0912/G0912.md",
+    "beforeSHA256": "4ccd67fd4a62b0ded3014353f0d3e30eebf7fa563cc78ece2e4d3c9b1ed32358",
+    "afterSHA256": "55ebcac4cc940adcfb93909ee0b94f1dfd80f401354c0a0667b5c0f818c2bc6f",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 297,
+        "before": "teacher:1-3:+1;teacher_a:11-3:+1;teacher_a:12-3:-1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 304,
+        "before": "teacher:7-4:-1;teacher_a:7-4:+1;teacher_a:12-3:-1",
+        "after": "teacher:7-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 311,
+        "before": "teacher:1-3:+1;teacher_a:11-3:+1;teacher_a:12-3:-1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 318,
+        "before": "teacher:1-3:+1;teacher_a:11-3:+1;teacher_a:12-3:-1",
+        "after": "teacher:1-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "fbbe84ba46f521622fd0065906353ed93cfb4285550cc83d0c9975b43b0988c2",
+    "previousDraftSHA256": "4ccd67fd4a62b0ded3014353f0d3e30eebf7fa563cc78ece2e4d3c9b1ed32358",
+    "removedReasonKeys": [
+      "R1:teacher_a:11-3",
+      "R1:teacher_a:12-3",
+      "R2:teacher_a:7-4",
+      "R2:teacher_a:12-3",
+      "R3:teacher_a:12-3",
+      "R4:teacher_a:11-3",
+      "R3:teacher_a:11-3",
+      "R4:teacher_a:12-3"
+    ]
   }
 }

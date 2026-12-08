@@ -129,18 +129,10 @@
         ]
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:2-2": "獲明確自主調整空間後能圈定下次補講題目，降低立即無法上課的焦慮。",
-        "R1:teacher_a:8-2": "追問導師先前過度自信建議，對其專業建議保留更強疑慮。",
         "R1:teacher:2-2": "面對建議缺少前提的追問與未定學習結果，增加對自身判斷的焦慮。",
-        "R2:teacher_a:5-2": "拒絕被尊重後願意坐下透露教學中的尷尬，情感靠近導師。",
-        "R2:teacher_a:3-1": "從籠統分數下滑進一步說明等待與介入的具體困境，改善當次表達。",
         "R2:teacher:3-1": "接受拒絕並重述對方具體困難，不急於解釋自身意圖，改善傾聽回應。",
-        "R3:teacher_a:3-1": "以匿名答案指出前提落差，將質疑轉成可定位的教學問題。",
-        "R3:teacher_a:8-2": "實際看見導師漏掉學生前備知識，對其原先建議的疑慮增加。",
         "R3:teacher:2-2": "試講被指出關鍵遺漏，對自身掌握學生基礎產生實際不安。",
         "R3:teacher:3-1": "依同事追問刪改圖解並重講，改善本次概念說明。",
-        "R4:teacher_a:5-2": "看見導師願意暴露失敗並接納拒絕，恢復較親近的討論。",
-        "R4:teacher_a:3-1": "具體指出不可搬用部分並挑選可用說明，溝通由籠統焦慮轉為清楚需求。",
         "R4:teacher:2-2": "對方能具體拒絕而對話仍接續，減少被全面否定的擔心。",
         "R4:teacher:3-1": "交代課例條件與限制並追問可用練習，改善專業溝通。"
       },
@@ -165,7 +157,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a6d691e6e6b89bfcef2ac8468b49d5bde03fd57e7da3534f5458ed18cb2751f0",
+    "draftSha256": "ae0239dafe41b5cb770f34cb7798d5ac78b2d988096a61dac52d3e424673a37a",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0965",
+    "sourcePath": "content/events-v1/G/G0961-G0984/G0965.md",
+    "beforeSHA256": "a6d691e6e6b89bfcef2ac8468b49d5bde03fd57e7da3534f5458ed18cb2751f0",
+    "afterSHA256": "ae0239dafe41b5cb770f34cb7798d5ac78b2d988096a61dac52d3e424673a37a",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 272,
+        "before": "teacher_a:2-2:-1；teacher_a:8-2:+1；teacher:2-2:+1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 279,
+        "before": "teacher_a:5-2:+1；teacher_a:3-1:+1；teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 286,
+        "before": "teacher_a:3-1:+1；teacher_a:8-2:+1；teacher:2-2:+1；teacher:3-1:+1",
+        "after": "teacher:2-2:+1；teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 293,
+        "before": "teacher_a:5-2:+1；teacher_a:3-1:+1；teacher:2-2:-1；teacher:3-1:+1",
+        "after": "teacher:2-2:-1；teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "ca151aa99526bc4e8f6e37e8159a2e21b90df87067adf797c5503c13cec7376e",
+    "previousDraftSHA256": "a6d691e6e6b89bfcef2ac8468b49d5bde03fd57e7da3534f5458ed18cb2751f0",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-2",
+      "R1:teacher_a:8-2",
+      "R2:teacher_a:5-2",
+      "R2:teacher_a:3-1",
+      "R3:teacher_a:3-1",
+      "R3:teacher_a:8-2",
+      "R4:teacher_a:5-2",
+      "R4:teacher_a:3-1"
+    ]
   }
 }

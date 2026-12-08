@@ -145,17 +145,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:3-4": "同事依觀看自己的片段，親自改成符合個人風格的開場姿態，展現自行調整。",
-        "R3:teacher_a:3-4": "同事自行改寫並試行符合自身教學風格的開頭，當次形成具體新做法。",
-        "R2:teacher_a:3-4": "同事將導師兩項具體回饋用於試調視線及等待時間，實際嘗試新教法；正文未表明對導師為人敬重增加。",
-        "R4:teacher_a:3-4": "同事看過多餘動作後自行換成指示例題條件的手勢並試講，當次調整做法；笑聲不足以額外推定5-3敬重。",
-        "R1:teacher_a:5-3": "導師依約取得同意才錄影且不外傳、尊重同事節奏，增進同事的專業敬重。",
         "R1:teacher:11-2": "導師運用空堂陪同事錄影與回放調整，空堂所剩無幾使時間餘裕減少。",
-        "R2:teacher_a:11-2": "試調兩項觀察後剩餘問題已無時間整理，同事備課時間餘裕減少。",
         "R2:teacher:11-2": "導師投入空堂時間協助同事微調教學細節，使自身可用時間餘裕減少。",
-        "R3:teacher_a:11-2": "鐘響時後半段課例仍未練成，同事明天仍須另覓空檔補練，時間餘裕吃緊。",
         "R3:teacher:3-4": "導師將演練縮減為開場三句並親自扮演學生配合，靈活調整指導方式。",
-        "R4:teacher_a:5-3": "導師公開自嘲示範自身多餘動作、化解模仿壓力，增進同事對導師的敬重。",
         "R4:teacher:11-2": "導師將剩餘空堂時間全數用於陪同事核對例題順序，個人時間餘裕減少。"
       },
       "semanticReviewed": true,
@@ -196,7 +188,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "82159f2dbbb25ae8682a8e8b374ce31943cf4c3222a127b5f737ffc23d2134ee",
+    "draftSha256": "8f9a8e454e4d4d69cc786e4a44383751be63e0efdb081b1bf992d029c2ae833d",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0130",
+    "sourcePath": "content/events-v1/G/G0121-G0144/G0130.md",
+    "beforeSHA256": "82159f2dbbb25ae8682a8e8b374ce31943cf4c3222a127b5f737ffc23d2134ee",
+    "afterSHA256": "8f9a8e454e4d4d69cc786e4a44383751be63e0efdb081b1bf992d029c2ae833d",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 230,
+        "before": "teacher_a:3-4:+1;teacher_a:5-3:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 237,
+        "before": "teacher_a:3-4:+1;teacher_a:11-2:-1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 244,
+        "before": "teacher_a:3-4:+1;teacher_a:11-2:-1;teacher:3-4:+1",
+        "after": "teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 251,
+        "before": "teacher_a:3-4:+1;teacher_a:5-3:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "808115729987b955962de03108ada22618668487fd3812ba528c9fce732b1a81",
+    "previousDraftSHA256": "82159f2dbbb25ae8682a8e8b374ce31943cf4c3222a127b5f737ffc23d2134ee",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-4",
+      "R3:teacher_a:3-4",
+      "R2:teacher_a:3-4",
+      "R4:teacher_a:3-4",
+      "R1:teacher_a:5-3",
+      "R2:teacher_a:11-2",
+      "R3:teacher_a:11-2",
+      "R4:teacher_a:5-3"
+    ]
   }
 }

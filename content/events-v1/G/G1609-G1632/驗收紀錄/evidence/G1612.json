@@ -220,20 +220,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:6-4": "透過兩輪情境演練實際練習開口制止，面對衝突的退縮感略減。",
-        "R1:teacher_a:10-4": "主動配合利用空堂與導師完成演練，協調合作默契提升。",
-        "R1:teacher_a:11-2": "原本下午的空堂時間被拿來做課堂管教演練，時間餘裕減少。",
         "R1:teacher:11-2": "抽出自己下午空檔陪同事練習，個人時間餘裕減少。",
         "R1:teacher:6-4": "沒有推託閃避，直接陪同事正面演練衝突制止情境。",
-        "R2:teacher_a:6-4": "在沒有導師陪同下親自停筆對視三秒喊停，衝突迴避傾向明顯降低。",
-        "R2:teacher_a:9-1": "親身驗證溫和執行班級禁飲食規範有效，更認同規範可行性。",
         "R2:teacher:6-4": "直接點出科任須獨立面對課堂，拒絕代替當保鑣迴避。",
-        "R3:teacher_a:6-4": "因導師再次出面擋下問題，繼續維持迴避課堂正面衝突的習慣。",
-        "R3:teacher_a:9-1": "更依賴導師訂下與重申的班規來維持課堂秩序。",
-        "R3:teacher_a:10-4": "習慣等導師代為善後，自身課中協調處理違規的能力未見進展。",
         "R3:teacher:11-2": "下課特別走進教室重申班規，占用原本課間休息時間。",
-        "R4:teacher_a:6-4": "捏著便利貼硬著頭皮進班念出台詞制止學生，踏出不迴避的第一步。",
-        "R4:teacher_a:10-4": "照約定下節下課立刻回來向導師回報實戰結果。",
         "R4:teacher:6-4": "乾脆拒絕陪練當保鑣，直接讓同事自己面對課堂衝突。"
       }
     },
@@ -255,7 +245,111 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "fafb3412d94e5dd7304a8cc2441e60ced5b17a7bb74b57f83ffdd209e394d727",
+    "draftSha256": "3712c3d89e20fae82151174571e23b208c139a0fc1e76281267c3c966c8a824a",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1612",
+    "sourcePath": "content/events-v1/G/G1609-G1632/G1612.md",
+    "beforeSHA256": "fafb3412d94e5dd7304a8cc2441e60ced5b17a7bb74b57f83ffdd209e394d727",
+    "afterSHA256": "3712c3d89e20fae82151174571e23b208c139a0fc1e76281267c3c966c8a824a",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 231,
+        "before": "teacher_a:6-4:-1; teacher_a:10-4:+1; teacher_a:11-2:-1; teacher:11-2:-1; teacher:6-4:-1",
+        "after": "teacher:11-2:-1; teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 238,
+        "before": "teacher_a:6-4:-2; teacher_a:9-1:+1; teacher:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 245,
+        "before": "teacher_a:6-4:+1; teacher_a:9-1:+1; teacher_a:10-4:-1; teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 252,
+        "before": "teacher_a:6-4:-1; teacher_a:10-4:+1; teacher:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "5be445a7bb23c743bd641bb391f36cb6e2932848ee21344edf58d8efe4f26760",
+    "previousDraftSHA256": "fafb3412d94e5dd7304a8cc2441e60ced5b17a7bb74b57f83ffdd209e394d727",
+    "removedReasonKeys": [
+      "R1:teacher_a:6-4",
+      "R1:teacher_a:10-4",
+      "R1:teacher_a:11-2",
+      "R2:teacher_a:6-4",
+      "R2:teacher_a:9-1",
+      "R3:teacher_a:6-4",
+      "R3:teacher_a:9-1",
+      "R3:teacher_a:10-4",
+      "R4:teacher_a:6-4",
+      "R4:teacher_a:10-4"
+    ]
   }
 }

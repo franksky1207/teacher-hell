@@ -130,17 +130,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:9-4": "導師親自向學生分辨有人看守與合法安全管理不同，對留校風險辨識更明確。",
-        "R1:staff_a:12-3": "校安發現自己不能替學生簽核留校，開始把加練要求轉向權責窗口，減少直接介入決策的企圖。",
-        "R1:staff_a:4-4": "學生追問申請資格而非稱讚其熱心，使校安稍微放下靠學生肯定證明自己的念頭。",
         "R2:teacher:9-4": "導師把未通知家長的留校風險具體說明並要求正式轉介，增進本人安全辨識。",
-        "R2:staff_a:12-3": "校安撤回自己準備發出的下一次加練邀約，減少未經核准介入安排的行為。",
-        "R2:staff_a:4-4": "面對導師公開劃清界線的尷尬，校安更在意學生是否仍把自己當成暖心靠山。",
         "R3:teacher:6-3": "導師主動和校安進行工作邊界交流，增加本人與同事的直接互動。",
-        "R3:staff_a:4-4": "校安說出自己受學生稱讚牽動的原因，略降低以認同交換額外值勤的依賴。",
-        "R3:staff_a:12-3": "校安改為向主管確認勤務而非直接替學生安排時段，減少越權介入的傾向。",
-        "R4:teacher:9-4": "導師查明課後活動須兼顧場地、監護與人員責任，提升本人留校安全意識。",
-        "R4:staff_a:9-4": "校安進一步把原本只關注玻璃門碰撞的安全判斷擴及未核准留校的交接風險。",
-        "R4:staff_a:12-3": "校安主動說明自己的口頭邀約不能取代正式核准，減少直接替學生決定的傾向。"
+        "R4:teacher:9-4": "導師查明課後活動須兼顧場地、監護與人員責任，提升本人留校安全意識。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -175,7 +167,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "959e86814edcabc15255a2a43895950abd7752d6cf4d299a54179a4459c9dafb",
+    "draftSha256": "fb9d75e13e07e6e03987869b40487bfee98cf0e09e41def2f47b69ba2e93070f",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1105",
+    "sourcePath": "content/events-v1/G/G1105-G1128/G1105.md",
+    "beforeSHA256": "959e86814edcabc15255a2a43895950abd7752d6cf4d299a54179a4459c9dafb",
+    "afterSHA256": "fb9d75e13e07e6e03987869b40487bfee98cf0e09e41def2f47b69ba2e93070f",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 274,
+        "before": "teacher:9-4:+1；staff_a:12-3:-2；staff_a:4-4:-1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "4-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 281,
+        "before": "teacher:9-4:+1；staff_a:12-3:-1；staff_a:4-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "4-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 288,
+        "before": "teacher:6-3:+1；staff_a:4-4:-1；staff_a:12-3:-1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 295,
+        "before": "teacher:9-4:+1；staff_a:9-4:+1；staff_a:12-3:-1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "c04cfa7049aed310b60a8b0f240e5e5c76a2570b23bd58c6909481b959884396",
+    "previousDraftSHA256": "959e86814edcabc15255a2a43895950abd7752d6cf4d299a54179a4459c9dafb",
+    "removedReasonKeys": [
+      "R1:staff_a:12-3",
+      "R1:staff_a:4-4",
+      "R2:staff_a:12-3",
+      "R2:staff_a:4-4",
+      "R3:staff_a:4-4",
+      "R3:staff_a:12-3",
+      "R4:staff_a:9-4",
+      "R4:staff_a:12-3"
+    ]
   }
 }

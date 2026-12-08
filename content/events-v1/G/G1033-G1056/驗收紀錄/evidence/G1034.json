@@ -130,18 +130,9 @@
         ]
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:2-1": "熬夜印資料卻被限縮成只答三題且無法整場說明，火氣未消反而上升。",
-        "R1:staff_a:11-3": "因不確定能否完整說明且保留拒答權，對親自進班投入意願降低。",
         "R1:teacher:2-1": "職員擺臉色保留出席、學生又抱怨被審問，導師夾在中間累積煩躁怒氣。",
-        "R2:staff_a:8-2": "認為導師迴避讓自己進班面對面澄清錯誤指控，對其把關能力疑慮增加。",
-        "R2:staff_a:10-1": "見導師跳過連夜整理的資料改做需求調查，對導師處理方式支持度下降。",
         "R2:teacher:2-1": "避開職員與學生正面對罵的僵局，心頭緊繃的煩躁略降。",
-        "R3:staff_a:2-1": "看到簡報裡誇張的價格數字被更正拿掉，火氣稍降。",
-        "R3:staff_a:8-2": "見導師確實引導學生拿公開價格表核對並修正錯誤數據，專業質疑略減。",
-        "R3:staff_a:10-1": "雖然不滿仍有批評，但認可導師讓學生基於事實討論的處理方向。",
         "R3:teacher:2-1": "職員竟要求學生寫完只留下稱讚的話，讓導師當場感到慍怒。",
-        "R4:staff_a:8-2": "覺得導師不但沒壓住學生還跟著具名吐槽，對其帶班分寸質疑上升。",
-        "R4:staff_a:10-1": "對導師以個人消費經驗具名建議的處理立場支持度下降。",
         "R4:teacher:2-1": "把平時在合作社買不到東西的真實困擾具名說出，心中的悶氣消散一些。"
       },
       "semanticReviewed": true,
@@ -165,7 +156,105 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "e558a45811858d3bd42234e941fe354282b8633736d54b45db756a7ccb3449fa",
+    "draftSha256": "51c1431bd699965c9af61663815e8683834a558fb177d6e9264df212126b0610",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1034",
+    "sourcePath": "content/events-v1/G/G1033-G1056/G1034.md",
+    "beforeSHA256": "e558a45811858d3bd42234e941fe354282b8633736d54b45db756a7ccb3449fa",
+    "afterSHA256": "51c1431bd699965c9af61663815e8683834a558fb177d6e9264df212126b0610",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 234,
+        "before": "staff_a:2-1:+1；staff_a:11-3:-1；teacher:2-1:+1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 241,
+        "before": "staff_a:8-2:+1；staff_a:10-1:-1；teacher:2-1:-1",
+        "after": "teacher:2-1:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 248,
+        "before": "staff_a:2-1:-1；staff_a:8-2:-1；staff_a:10-1:+1；teacher:2-1:+1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 255,
+        "before": "staff_a:8-2:+1；staff_a:10-1:-1；teacher:2-1:-1",
+        "after": "teacher:2-1:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "38db713ab13572fd82d2ebbb77828ce78ab622281c1cccaa85ff1545c8415f9b",
+    "previousDraftSHA256": "e558a45811858d3bd42234e941fe354282b8633736d54b45db756a7ccb3449fa",
+    "removedReasonKeys": [
+      "R1:staff_a:2-1",
+      "R1:staff_a:11-3",
+      "R2:staff_a:8-2",
+      "R2:staff_a:10-1",
+      "R3:staff_a:2-1",
+      "R3:staff_a:8-2",
+      "R3:staff_a:10-1",
+      "R4:staff_a:8-2",
+      "R4:staff_a:10-1"
+    ]
   }
 }

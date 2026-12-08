@@ -290,17 +290,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:9-4": "職員當場提醒識別物不代表照看權轉移，實際安全判斷更審慎。",
-        "R1:staff_a:11-4": "職員收回原先出借的備用臂帶，對他人可提供的識別用品減少一件。",
         "R1:teacher:9-4": "導師退回帶隊權並把詢問者交給正式人員，對通行安全界線的處置增加。",
-        "R2:staff_a:9-4": "職員察覺並說清不能因穿戴物品改跟隊的風險，安全警覺提升。",
-        "R2:staff_a:11-4": "他收回借出的臂帶並取消作為導師識別的提供，資源提供範圍縮小。",
         "R2:teacher:9-4": "導師親自引導錯跟者回原隊，安全處置更確實。",
-        "R3:staff_a:9-4": "職員新增兩處錯認位置的具體安全提醒，風險觀察更深入。",
-        "R3:staff_a:12-2": "職員本R主動追問導師說明交接後又被誰誤認、記下新的攔問情形，對導師當下遭遇的注意增加；不把A分支退到柱旁的動作帶進C，也不以向主管反映工作就自動算關注導師。",
         "R3:teacher:9-4": "導師把臂帶錯認風險正式交權責主管並提醒班級，個人安全意識增加。",
-        "R4:staff_a:9-4": "職員明確把一般臂帶與合法交接權責區分，安全判斷更清楚。",
-        "R4:staff_a:12-2": "職員在識別資源仍待查時，主動再次查看導師是否被圍問、詢問當下是否又被誤認接班，新增對導師具體動態的注意；不將提指示牌構想本身算作關注。",
         "R4:teacher:9-4": "導師不自改校方識別並向學生重述正式帶隊位置，落實安全權責界線。"
       },
       "semanticReviewed": true,
@@ -324,7 +316,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5a0a52950daafa012fea7dc86ed4368fe47559dece70b8083c0609f38bb5c05d",
+    "draftSha256": "cfaf9f2d8172bf9aa5d1a4e46477e8798530f1b2f4976c6fc0a389bb2104b3c4",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0657",
+    "sourcePath": "content/events-v1/G/G0649-G0672/G0657.md",
+    "beforeSHA256": "5a0a52950daafa012fea7dc86ed4368fe47559dece70b8083c0609f38bb5c05d",
+    "afterSHA256": "cfaf9f2d8172bf9aa5d1a4e46477e8798530f1b2f4976c6fc0a389bb2104b3c4",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 246,
+        "before": "staff_a:9-4:+1;staff_a:11-4:-1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 253,
+        "before": "staff_a:9-4:+1;staff_a:11-4:-1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 260,
+        "before": "staff_a:9-4:+1;staff_a:12-2:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 267,
+        "before": "staff_a:9-4:+1;staff_a:12-2:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "6490b034fcc39bf0702e1524369c33d5c8c220ec43b0a97de475bfc2a22a88bc",
+    "previousDraftSHA256": "5a0a52950daafa012fea7dc86ed4368fe47559dece70b8083c0609f38bb5c05d",
+    "removedReasonKeys": [
+      "R1:staff_a:9-4",
+      "R1:staff_a:11-4",
+      "R2:staff_a:9-4",
+      "R2:staff_a:11-4",
+      "R3:staff_a:9-4",
+      "R3:staff_a:12-2",
+      "R4:staff_a:9-4",
+      "R4:staff_a:12-2"
+    ]
   }
 }

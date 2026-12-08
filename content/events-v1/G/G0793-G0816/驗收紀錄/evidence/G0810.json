@@ -218,18 +218,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:2-1": "組長對名額無法立即達標更生氣。",
-        "R1:staff_a:10-2": "組長停止原本要求導師限時催簽的具體行動。",
-        "R2:staff_a:2-1": "組長因導師正式提出反對意見而更憤怒。",
-        "R2:staff_a:10-2": "組長當次催簽要求因正式意見而停止向導師推進。",
-        "R3:staff_a:10-2": "組長撤回立即交簽名表的要求。",
-        "R4:staff_a:2-1": "組長見沒有即時簽名回報而持續生氣。",
-        "R4:staff_a:10-2": "組長本次催辦無法再要求導師代替學生簽署或催簽。",
         "R3:teacher:2-1": "教師確認無展延後仍被要求搶收自願簽名，對壓迫式催辦的憤怒提高。",
         "R1:teacher:3-3": "教師實際整理並交付原自願管道與期限通知，完成應辦傳達，執行增加；不以拒絕強迫動員就認定成就動機下降。",
         "R2:teacher:3-3": "教師實際完成署名意見並送交有權主管，執行增加；送件不是已獲裁示，反對額外備賽也不等於失去成就動機。",
-        "R4:teacher:3-3": "教師實際傳達原正式資訊並依公告回答準備範圍，完成合法通知工作，執行增加；不以不代逼簽作為成就動機下降。",
-        "R3:staff_a:3-3": "組長仍抱怨，未顯示怒氣下降；但實際改標未同意項目並按原管道受理詢問，完成合法處理步驟，執行增加，無虛構報名完成。"
+        "R4:teacher:3-3": "教師實際傳達原正式資訊並依公告回答準備範圍，完成合法通知工作，執行增加；不以不代逼簽作為成就動機下降。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -264,7 +256,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2f26df4277e95958695c6edf91f0c2cf9ef3dd390466cf50e52812671e7848d3",
+    "draftSha256": "b929094225297891e554fb758703123f986686af8cc992d1af873d83e99fa1b3",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0810",
+    "sourcePath": "content/events-v1/G/G0793-G0816/G0810.md",
+    "beforeSHA256": "2f26df4277e95958695c6edf91f0c2cf9ef3dd390466cf50e52812671e7848d3",
+    "afterSHA256": "b929094225297891e554fb758703123f986686af8cc992d1af873d83e99fa1b3",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 261,
+        "before": "teacher:3-3:+1;staff_a:2-1:+1;staff_a:10-2:-1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 268,
+        "before": "teacher:3-3:+1;staff_a:2-1:+1;staff_a:10-2:-1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 275,
+        "before": "teacher:2-1:+1;staff_a:3-3:+1;staff_a:10-2:-1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 282,
+        "before": "teacher:3-3:+1;staff_a:2-1:+1;staff_a:10-2:-1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "bb57c8fd4ca0961b94b83d561bdd2a1cf4a19d22c33bc52f241e49486c4ba219",
+    "previousDraftSHA256": "2f26df4277e95958695c6edf91f0c2cf9ef3dd390466cf50e52812671e7848d3",
+    "removedReasonKeys": [
+      "R1:staff_a:2-1",
+      "R1:staff_a:10-2",
+      "R2:staff_a:2-1",
+      "R2:staff_a:10-2",
+      "R3:staff_a:10-2",
+      "R4:staff_a:2-1",
+      "R4:staff_a:10-2",
+      "R3:staff_a:3-3"
+    ]
   }
 }

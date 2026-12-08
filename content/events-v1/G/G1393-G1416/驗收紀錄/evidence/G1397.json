@@ -219,19 +219,11 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:8-4": "將具體正式聯絡資訊交可信窗口轉達，主動傳遞可用求助資訊。",
-        "R1:staff_a:5-1": "教師未把拒談當背約也不追加催問，對可靠守界線的信任增加。",
-        "R1:staff_a:8-4": "回報實際收紙與拒談並分開必要交接，資訊傳達更主動清楚。",
         "R2:teacher:8-4": "明確傳達可加入時段與邀請界線，避免只靠臨時猜測銜接。",
-        "R2:staff_a:5-1": "教師接受不加入並不追學生私事，提升對其妥善處理的信任。",
-        "R2:staff_a:8-4": "在有限回覆後仍補齊依法必要照護資訊，主動傳達更完整。",
         "R3:teacher:1-3": "練習接納學生暫不解釋，改善對其被連番追問感受的理解。",
         "R3:teacher:8-4": "主動向合法必要窗口請益並與護理師對齊銜接資訊。",
-        "R3:staff_a:5-1": "得知導師願修正問法並不擴大盤問，對處理可靠性更信任。",
-        "R3:staff_a:8-4": "明言更敢繼續回報，必要資訊傳達意願增加。",
         "R4:teacher:1-3": "依學生界線接住被貼標籤的顧慮，不以揭露原因交換照護。",
-        "R4:teacher:8-4": "經同意才將具體需求轉達必要窗口，主動且精確銜接。",
-        "R4:staff_a:5-1": "看見教師按約不追電話內容，信任教師守住承諾。",
-        "R4:staff_a:8-4": "完成邀請答覆轉達並接續必要交接，溝通投入增加。"
+        "R4:teacher:8-4": "經同意才將具體需求轉達必要窗口，主動且精確銜接。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex independent Reviewer /root/b59_independent_reviewer"
@@ -254,7 +246,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6cf14e2f08fd78abed4722c37e2e808596c88f820151f6fd174d739732f31351",
+    "draftSha256": "91d847fe4ee442a90ce421a0712cff69605a671a8e941fa80825c8dc96233336",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1397",
+    "sourcePath": "content/events-v1/G/G1393-G1416/G1397.md",
+    "beforeSHA256": "6cf14e2f08fd78abed4722c37e2e808596c88f820151f6fd174d739732f31351",
+    "afterSHA256": "91d847fe4ee442a90ce421a0712cff69605a671a8e941fa80825c8dc96233336",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 262,
+        "before": "teacher:8-4:+1; staff_a:5-1:+1; staff_a:8-4:+1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 269,
+        "before": "teacher:8-4:+1; staff_a:5-1:+1; staff_a:8-4:+1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 276,
+        "before": "teacher:1-3:+1; teacher:8-4:+1; staff_a:5-1:+1; staff_a:8-4:+1",
+        "after": "teacher:1-3:+1; teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 283,
+        "before": "teacher:1-3:+1; teacher:8-4:+1; staff_a:5-1:+1; staff_a:8-4:+1",
+        "after": "teacher:1-3:+1; teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "742e847fcf931e97c92562f9bfee8d13ba066e75ad1a537799cf8d259bb93b72",
+    "previousDraftSHA256": "6cf14e2f08fd78abed4722c37e2e808596c88f820151f6fd174d739732f31351",
+    "removedReasonKeys": [
+      "R1:staff_a:5-1",
+      "R1:staff_a:8-4",
+      "R2:staff_a:5-1",
+      "R2:staff_a:8-4",
+      "R3:staff_a:5-1",
+      "R3:staff_a:8-4",
+      "R4:staff_a:5-1",
+      "R4:staff_a:8-4"
+    ]
   }
 }

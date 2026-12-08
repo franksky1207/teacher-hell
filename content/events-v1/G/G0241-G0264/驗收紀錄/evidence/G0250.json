@@ -218,17 +218,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:11-2": "導師仍花私人空檔完成短時交流",
-        "R1:teacher_a:10-3": "同事實際接受由店內久坐改為外帶短聊",
-        "R1:teacher_a:11-2": "同事避免繼續長時間候位而保留部分下班時間",
         "R2:teacher:11-2": "導師結束候位而保留個人休息時段",
-        "R2:teacher_a:10-3": "同事接受雙方分開處理晚間安排",
-        "R2:teacher_a:11-2": "同事自行選擇繼續候位耗用下班空檔",
         "R3:teacher:11-2": "導師避開候位而保留部分私人時段",
-        "R3:teacher_a:10-3": "同事接受以步行代替本次店內候位",
-        "R3:teacher_a:11-2": "同事免去持續排隊而恢復部分下班時間",
-        "R4:teacher:11-2": "導師不再耗用今晚空檔候位",
-        "R4:teacher_a:10-3": "同事願考慮另一種自願交流方式",
-        "R4:teacher_a:11-2": "同事本次仍花空檔討論替代邀請、還要查自己的行程，可用時間小幅消耗；正文沒有明確取消本人候位，不假稱已多出免陪候的時間。"
+        "R4:teacher:11-2": "導師不再耗用今晚空檔候位"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）",
@@ -279,7 +271,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "de234343c2cfcd04a8308430d1339d0a58544231f61e5719dcf4ae9abf9f792c",
+    "draftSha256": "d1dcbf89da6e69fbd9beda3684b4cbaf01095158965e649627475f5eb29d05ab",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0250",
+    "sourcePath": "content/events-v1/G/G0241-G0264/G0250.md",
+    "beforeSHA256": "de234343c2cfcd04a8308430d1339d0a58544231f61e5719dcf4ae9abf9f792c",
+    "afterSHA256": "d1dcbf89da6e69fbd9beda3684b4cbaf01095158965e649627475f5eb29d05ab",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 265,
+        "before": "teacher:11-2:-1;teacher_a:10-3:+1;teacher_a:11-2:+1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 272,
+        "before": "teacher:11-2:+1;teacher_a:10-3:+1;teacher_a:11-2:-1",
+        "after": "teacher:11-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 279,
+        "before": "teacher:11-2:+1;teacher_a:10-3:+1;teacher_a:11-2:+1",
+        "after": "teacher:11-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 286,
+        "before": "teacher:11-2:+1;teacher_a:10-3:+1;teacher_a:11-2:-1",
+        "after": "teacher:11-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "128108ed3bbf175acdeb838bb18ed5ff769ee2ea8bb970322e6628c914798fe5",
+    "previousDraftSHA256": "de234343c2cfcd04a8308430d1339d0a58544231f61e5719dcf4ae9abf9f792c",
+    "removedReasonKeys": [
+      "R1:teacher_a:10-3",
+      "R1:teacher_a:11-2",
+      "R2:teacher_a:10-3",
+      "R2:teacher_a:11-2",
+      "R3:teacher_a:10-3",
+      "R3:teacher_a:11-2",
+      "R4:teacher_a:10-3",
+      "R4:teacher_a:11-2"
+    ]
   }
 }

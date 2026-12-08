@@ -218,21 +218,13 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-4": "導師因接受略有瑕疵的私人手作而感到些許愉快",
-        "R1:teacher_a:2-4": "同事因一起完成輕鬆手作而獲得愉悅",
-        "R1:teacher_a:3-4": "同事在比較拆與留時增加對針織方法的靈活運用",
         "R2:teacher:3-4": "導師改採向店家合法詢問材料用途的不同解法",
-        "R2:teacher_a:3-4": "同事嘗試以交易規定重新判斷材料安排",
-        "R2:teacher_a:2-4": "同事因共同討論手作與店家條件而增添樂趣",
         "R3:teacher:2-4": "導師因親手完成荒唐趣味作品而增加愉悅",
-        "R3:teacher_a:2-4": "同事因共同嘲笑歪怪物而增加愉悅",
-        "R3:teacher_a:3-4": "同事實際試用另一種收邊方法提供建議",
         "R4:teacher:3-4": "導師由急著決定拆改轉為保留材料、接受尚未想好的進度，調整自己面對不合用作品的處理方式，適應微增；不宣稱已學會新針法。",
-        "R4:teacher_a:2-4": "同事因喜歡的繼續改作暫停而稍感掃興",
         "R1:teacher:3-4": "導師實際嘗試局部補帽、接受不完全對稱的做法，學習適應微增；不把自己選擇怎麼修當成同理心。",
         "R2:teacher:2-4": "得知拆封線還須核對包裝憑證、不能當場確定退換，原想立刻解決買錯線的期待暫落空，愉悅略減；不宣稱店家已拒絕或同意退貨。",
         "R3:teacher:3-4": "導師實際用餘線試新用途並接受收邊提醒，學習適應略增；自主選擇並非同理碼。",
-        "R4:teacher:4-1": "導師明確暫停今晚把帽子做成的追求，收起材料待自己想清楚，當次成果追求暫緩；不是永久失去興趣或因守界線增加同理。",
-        "R4:teacher_a:1-3": "同事收住伸手改帽的動作，說不是明天就要戴，開始體諒導師尚未想好、不捨拆掉的心情，同理微增；沒有實作新技法，不加學習。"
+        "R4:teacher:4-1": "導師明確暫停今晚把帽子做成的追求，收起材料待自己想清楚，當次成果追求暫緩；不是永久失去興趣或因守界線增加同理。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent｜B12獨立完整核讀一次、集中定向修正及受影響結果複核"
@@ -255,7 +247,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "841032cac9d6ec1b892592514a4ce4436354cd78669091a2d6b0695c4cfb87f7",
+    "draftSha256": "df7246721793f08d15a190b16184e2dbd388d2ac8194baaa46910b1d355d5a75",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0269",
+    "sourcePath": "content/events-v1/G/G0265-G0288/G0269.md",
+    "beforeSHA256": "841032cac9d6ec1b892592514a4ce4436354cd78669091a2d6b0695c4cfb87f7",
+    "afterSHA256": "df7246721793f08d15a190b16184e2dbd388d2ac8194baaa46910b1d355d5a75",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 237,
+        "before": "teacher:3-4:+1;teacher:2-4:+1;teacher_a:2-4:+1;teacher_a:3-4:+1",
+        "after": "teacher:3-4:+1;teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 244,
+        "before": "teacher:2-4:-1;teacher:3-4:+1;teacher_a:3-4:+1;teacher_a:2-4:+1",
+        "after": "teacher:2-4:-1;teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 251,
+        "before": "teacher:3-4:+1;teacher:2-4:+1;teacher_a:2-4:+1;teacher_a:3-4:+1",
+        "after": "teacher:3-4:+1;teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 258,
+        "before": "teacher:4-1:-1;teacher:3-4:+1;teacher_a:2-4:-1;teacher_a:1-3:+1",
+        "after": "teacher:4-1:-1;teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "9c0bd45d14295d5067ecda7d132742acbf9e6d349024b8f6a0e4661fbfabe298",
+    "previousDraftSHA256": "841032cac9d6ec1b892592514a4ce4436354cd78669091a2d6b0695c4cfb87f7",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-4",
+      "R1:teacher_a:3-4",
+      "R2:teacher_a:3-4",
+      "R2:teacher_a:2-4",
+      "R3:teacher_a:2-4",
+      "R3:teacher_a:3-4",
+      "R4:teacher_a:2-4",
+      "R4:teacher_a:1-3"
+    ]
   }
 }

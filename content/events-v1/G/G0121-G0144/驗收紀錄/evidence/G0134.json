@@ -145,17 +145,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:3-3": "同事實際重排通知與資料分送流程，完成具體安排。",
-        "R1:staff_a:10-1": "同事配合並支持保留獨談、刪除重複公開場次的決定。",
-        "R2:staff_a:3-3": "同事親自檢視議程、辨識可先讀及必須獨談項目，具體改善規劃。",
-        "R3:staff_a:3-3": "教務同事實際協調主持人、調整議程並完成兩場通知銜接；正文散場仍揉肩、希望少跑，未顯示疲勞已緩解，不另扣2-3。",
-        "R4:staff_a:10-1": "同事聽過職責區分後收下申請，並說自己也想申請，對導師申請免出席非必要段落的立場表達支持；先問誰回答問題不等於反對。",
         "R1:teacher:3-3": "導師協調主責取消重複公開場次並協助核對共用資料，避免外洩必要獨談內容。",
-        "R2:staff_a:2-3": "同事佔用原本休息時間核對議程並向等候教師解釋，疲勞感增加。",
         "R2:teacher:2-3": "導師利用原本可休息的時段協助整理會議分類，疲勞度上升。",
-        "R3:staff_a:2-3": "同事奔波核對兩場議程與人員，散場時揉肩喊累，疲勞度增加。",
         "R3:teacher:3-3": "導師推動刪減重複介紹環節，確保兩場會議準時進行並維持保密安排。",
-        "R4:staff_a:3-3": "同事照程序將免出席申請附於議程旁並核對分工，落實行政執行。",
         "R4:teacher:3-3": "導師循正式程序申請免出席非必要公開段落並釐清職責歸屬，處事有條理。"
       },
       "semanticReviewed": true,
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "b9803f9a6c792c3eeb00a34a156007a74319a7f7f2402c24f16af66eb975fe45",
+    "draftSha256": "ec3e4502464a295c7adb5bbd4e6707aa01dd23486aab10330fd79f444c3e7fcc",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0134",
+    "sourcePath": "content/events-v1/G/G0121-G0144/G0134.md",
+    "beforeSHA256": "b9803f9a6c792c3eeb00a34a156007a74319a7f7f2402c24f16af66eb975fe45",
+    "afterSHA256": "ec3e4502464a295c7adb5bbd4e6707aa01dd23486aab10330fd79f444c3e7fcc",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 227,
+        "before": "staff_a:3-3:+1;staff_a:10-1:+1;teacher:3-3:+1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 234,
+        "before": "staff_a:3-3:+1;staff_a:2-3:+1;teacher:2-3:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 241,
+        "before": "staff_a:3-3:+1;staff_a:2-3:+1;teacher:3-3:+1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 248,
+        "before": "staff_a:10-1:+1;staff_a:3-3:+1;teacher:3-3:+1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "2f39294498b76c4cde5751d7a69f1157f62ccb09e664da683f94a2e5afc812e1",
+    "previousDraftSHA256": "b9803f9a6c792c3eeb00a34a156007a74319a7f7f2402c24f16af66eb975fe45",
+    "removedReasonKeys": [
+      "R1:staff_a:3-3",
+      "R1:staff_a:10-1",
+      "R2:staff_a:3-3",
+      "R3:staff_a:3-3",
+      "R4:staff_a:10-1",
+      "R2:staff_a:2-3",
+      "R3:staff_a:2-3",
+      "R4:staff_a:3-3"
+    ]
   }
 }

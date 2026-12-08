@@ -145,18 +145,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:11-2": "警衛不再因教師個人物品占用而錯失全部短休息時間，餘裕增加",
-        "R2:staff_a:12-1": "同事新增要求導師臨時借位前先說借到何時、何時還勤務椅，不只原開場清桌角的提醒，對導師處理程序的改動要求微增；未設全校新規。",
         "R2:teacher:3-1": "導師從對方拒茶及清楚表達，學會先釐清真正的借位需求再提出方案，溝通能力提升",
-        "R3:staff_a:12-1": "警衛明確要求借用後恢復原狀並先核權限，程序要求增加",
-        "R4:staff_a:11-2": "桌面事先整理及合意借用保留同事短時休息，時間餘裕增加",
         "R4:teacher:9-4": "導師在學生轉身拿包時，看出動態掃幅與原坐姿不同，與同事確認後調整包的位置，對本次陪伴的動態安全辨識微增；無事故、不擅動他物，非重算開場茶在桌角。",
-        "R1:staff_a:3-1": "同事把勤務何時需取回整桌、當次椅子與可借範圍具體說清，與導師核時點後真能恢復使用，表達可操作性微增；不重算開場早知的熱茶風險。",
         "R1:teacher:3-1": "導師實際把自己收回的物件、仍屬必要照看用品及借到何時分開說明，處理長占誤解的溝通微增；非只聽同事再說熱茶就安全意識加分。",
-        "R2:staff_a:3-1": "同事在私人飲料分享時明確婉拒、指出真正需要空桌及說明交還時間，以具體需求替代客套，當次溝通微強化；不是再次知道茶會碰倒。",
-        "R3:staff_a:3-1": "同事主動用值勤動線圖把可借區、熱飲放置及借後恢復條件具體表達，當次空間溝通微增；不將早已知道的通道風險再加一次。",
-        "R3:teacher:3-1": "導師實際依圖與管理者核可借不可借條件、分開記錄恢復方式，對場地需求的溝通微增；不是重新確認一次就安全意識提高。",
-        "R4:staff_a:12-1": "同事親見先清桌、核當次同意後確保勤務與休息位置，明說今天不需再補別的步驟，對本次追加程序改動的急迫微減；不說往後免詢問。"
+        "R3:teacher:3-1": "導師實際依圖與管理者核可借不可借條件、分開記錄恢復方式，對場地需求的溝通微增；不是重新確認一次就安全意識提高。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent｜B15 24篇96R獨立完整核讀、集中定向修正與受影響結果複核"
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "dec360fb02bf976f9f749fade0dae056baedc30effc489ee35f442905a31d8a3",
+    "draftSha256": "66b7f56447cc927a32ce553563d21800d4e4ad4ed32cdb34fb13efdba436d064",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0360",
+    "sourcePath": "content/events-v1/G/G0337-G0360/G0360.md",
+    "beforeSHA256": "dec360fb02bf976f9f749fade0dae056baedc30effc489ee35f442905a31d8a3",
+    "afterSHA256": "66b7f56447cc927a32ce553563d21800d4e4ad4ed32cdb34fb13efdba436d064",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 261,
+        "before": "staff_a:3-1:+1;staff_a:11-2:+1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 268,
+        "before": "staff_a:3-1:+1;staff_a:12-1:+1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 275,
+        "before": "staff_a:3-1:+1;staff_a:12-1:+1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 282,
+        "before": "staff_a:12-1:-1;staff_a:11-2:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "847807d7b73df3492d30f045c35af51931503afff72a625a8007f488162fc895",
+    "previousDraftSHA256": "dec360fb02bf976f9f749fade0dae056baedc30effc489ee35f442905a31d8a3",
+    "removedReasonKeys": [
+      "R1:staff_a:11-2",
+      "R2:staff_a:12-1",
+      "R3:staff_a:12-1",
+      "R4:staff_a:11-2",
+      "R1:staff_a:3-1",
+      "R2:staff_a:3-1",
+      "R3:staff_a:3-1",
+      "R4:staff_a:12-1"
+    ]
   }
 }

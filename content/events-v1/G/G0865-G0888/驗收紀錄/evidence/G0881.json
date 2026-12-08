@@ -219,17 +219,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-1": "教師被同事把不背書視為不理解，當下煩躁增加",
-        "R1:teacher_a:5-1": "科任因未獲私人支持，對導師會站在自己這邊的信任暫降",
-        "R1:teacher_a:12-3": "科任停止以私人催章介入，改將案件交回正式程序",
         "R2:teacher:2-1": "面對同事強迫立即贊成，教師怒氣升高並直接表明異議",
-        "R2:teacher_a:2-1": "科任見不同意見寫入正式欄位，當場怒氣更高",
-        "R2:teacher_a:5-1": "科任對導師會支持本次建議的信任下降",
         "R3:teacher:2-1": "教師避免把同事催章直接變成爭執，當下怒氣稍緩",
-        "R3:teacher_a:12-3": "科任撤回要求導師替其加強懲處意見，介入他人判斷減少",
-        "R3:teacher_a:5-1": "科任見導師仍協助合法送審程序，對其公允配合的信任提高",
-        "R4:teacher:2-1": "教師把催促拆成清楚的事實確認責任後，怒氣略緩",
-        "R4:teacher_a:5-1": "科任看到導師沒有刪其親見事實，對公允處理的信任回升",
-        "R4:teacher_a:8-1": "科任理解導師區分事實與裁定的專業理由，對班級處置專業肯定提高"
+        "R4:teacher:2-1": "教師把催促拆成清楚的事實確認責任後，怒氣略緩"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
@@ -252,7 +244,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0f0d646bdab36ebe47650336b0dd49f8d39da5421499f36918843f99e36c2846",
+    "draftSha256": "0c96e385eedc5b4a9a358d4306458aa34f04f583f6bd1a108ba5299169ffab66",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0881",
+    "sourcePath": "content/events-v1/G/G0865-G0888/G0881.md",
+    "beforeSHA256": "0f0d646bdab36ebe47650336b0dd49f8d39da5421499f36918843f99e36c2846",
+    "afterSHA256": "0c96e385eedc5b4a9a358d4306458aa34f04f583f6bd1a108ba5299169ffab66",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 280,
+        "before": "teacher:2-1:+1;teacher_a:5-1:-1;teacher_a:12-3:-1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 287,
+        "before": "teacher:2-1:+1;teacher_a:2-1:+1;teacher_a:5-1:-1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 294,
+        "before": "teacher:2-1:-1;teacher_a:12-3:-1;teacher_a:5-1:+1",
+        "after": "teacher:2-1:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 301,
+        "before": "teacher:2-1:-1;teacher_a:5-1:+1;teacher_a:8-1:+1",
+        "after": "teacher:2-1:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "25e7e6ad96d0ccfdce82961f4a1eb68bd7df3074a736bf326e325ab357c0474c",
+    "previousDraftSHA256": "0f0d646bdab36ebe47650336b0dd49f8d39da5421499f36918843f99e36c2846",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-1",
+      "R1:teacher_a:12-3",
+      "R2:teacher_a:2-1",
+      "R2:teacher_a:5-1",
+      "R3:teacher_a:12-3",
+      "R3:teacher_a:5-1",
+      "R4:teacher_a:5-1",
+      "R4:teacher_a:8-1"
+    ]
   }
 }

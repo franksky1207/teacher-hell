@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-3": "導師將複查口頭要求轉為可逐項確認的實際清單，提升當次執行",
-        "R1:staff_a:2-1": "職員見導師逐項確認而非敷衍，原當場怒氣稍緩",
-        "R1:staff_a:10-2": "職員把催促具體寫為本日複查項目，督促更明確",
         "R2:teacher:3-3": "導師實際彙整數量並送出位置申請，完成新行政執行",
-        "R2:staff_a:9-4": "職員在複查時額外確認新位置須考量走廊逃生寬度，安全注意更具體",
-        "R2:staff_a:10-2": "職員把待核事項正式列入複查註記，持續追蹤要求",
         "R3:teacher:3-3": "導師實際整理班級掃具分類與歸屬清單，提高後續執行效率",
-        "R3:staff_a:2-1": "看到用品有清楚分類且未私丟校產，職員怒氣略降",
-        "R4:teacher:3-3": "教師親自依承諾完成一次課末核對與現場微調，增加執行行動",
-        "R4:staff_a:2-1": "職員看見現場調整後停止當場怒斥，怒氣緩和",
-        "R4:staff_a:10-2": "完成本次複查後職員不再追加當日催辦，督促強度暫降",
-        "R3:staff_a:3-3": "職員本人核對共用長柄刷具的歸屬，實際把待移交項目補入管理紀錄交原窗口，新增具體執行；指出不要堵消防栓是既有安全要求，不重算意識提高。"
+        "R4:teacher:3-3": "教師親自依承諾完成一次課末核對與現場微調，增加執行行動"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent／B37 全24篇96R獨立語意驗收（2026-12-01）"
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "596b1a89cc13a1ace43e11ca95eef71cce454fb61e3667f72f3a58e18d625621",
+    "draftSha256": "a3205a67b4c94b30a9bec4d6fd7d7b7d6a3b9db7aef69df6fab599441bd9eb35",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0873",
+    "sourcePath": "content/events-v1/G/G0865-G0888/G0873.md",
+    "beforeSHA256": "596b1a89cc13a1ace43e11ca95eef71cce454fb61e3667f72f3a58e18d625621",
+    "afterSHA256": "a3205a67b4c94b30a9bec4d6fd7d7b7d6a3b9db7aef69df6fab599441bd9eb35",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 276,
+        "before": "teacher:3-3:+1;staff_a:2-1:-1;staff_a:10-2:+1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 283,
+        "before": "teacher:3-3:+1;staff_a:9-4:+1;staff_a:10-2:+1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 290,
+        "before": "teacher:3-3:+1;staff_a:3-3:+1;staff_a:2-1:-1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 297,
+        "before": "teacher:3-3:+1;staff_a:2-1:-1;staff_a:10-2:-1",
+        "after": "teacher:3-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "af6e9ee83593b17057681cf64a88136a0415d1f2dde50b7ae19b08f098e73f70",
+    "previousDraftSHA256": "596b1a89cc13a1ace43e11ca95eef71cce454fb61e3667f72f3a58e18d625621",
+    "removedReasonKeys": [
+      "R1:staff_a:2-1",
+      "R1:staff_a:10-2",
+      "R2:staff_a:9-4",
+      "R2:staff_a:10-2",
+      "R3:staff_a:2-1",
+      "R4:staff_a:2-1",
+      "R4:staff_a:10-2",
+      "R3:staff_a:3-3"
+    ]
   }
 }

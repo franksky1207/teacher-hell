@@ -151,18 +151,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:10-4": "同事與導師實際商議可共同遵守的偶遇招呼方式。",
-        "R3:teacher_a:4-4": "在安全的私下對話後減少對學生目光的過度戒心。",
-        "R4:teacher_a:9-2": "同事配合突兀但善意的現場寒暄，避免當眾透露未同意的私人安排。",
-        "R2:teacher_a:9-2": "配合導師自然打招呼後各自離開的安排，未在店門口僵持或追問，並低聲致謝且隔天如常回校備課。",
         "R1:teacher:4-4": "導師尊重同事自行決定界線，不替其宣布私事也不因學生眼光而刻意掩飾。",
-        "R1:teacher_a:9-2": "同事在取餐時與導師輕鬆自嘲方才躲袋子的樣子，兩人互動更為自然友善。",
         "R2:teacher:7-4": "導師自然問候後各自離開，未製造強迫隱瞞的規定，維持日常教學與下班生活穩定。",
-        "R2:teacher_a:7-4": "同事私下排練行程未被打亂且隔天在學校照常備課，生活與工作節奏保持穩定。",
         "R3:teacher:4-4": "導師不替同事遮掩也不預設學生反應來迎合，保持自在獨立的應對態度。",
-        "R3:teacher_a:9-2": "同事向導師坦承擔心被追問的顧慮，並在對話後笑著釋懷，互動親近度提升。",
-        "R4:teacher:4-4": "導師沒有為了圓場而硬編故事討好學生，坦然以各自下課帶過。",
-        "R4:teacher_a:10-4": "同事肯定導師守住界線沒有替自己講出私事，保留自行說明的權利。"
+        "R4:teacher:4-4": "導師沒有為了圓場而硬編故事討好學生，坦然以各自下課帶過。"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -197,7 +189,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "a9407d67ec1d4d047602de183b44796ddba1488118f7e67d95ccbd62ab12147d",
+    "draftSha256": "d3edf7f423db60bc61d07354b0157612f6f76708cbc35675744ad8fd59199709",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0052",
+    "sourcePath": "content/events-v1/G/G0049-G0072/G0052.md",
+    "beforeSHA256": "a9407d67ec1d4d047602de183b44796ddba1488118f7e67d95ccbd62ab12147d",
+    "afterSHA256": "d3edf7f423db60bc61d07354b0157612f6f76708cbc35675744ad8fd59199709",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 286,
+        "before": "teacher:4-4:-1; teacher_a:10-4:+1; teacher_a:9-2:+1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 293,
+        "before": "teacher:7-4:+1; teacher_a:9-2:+1; teacher_a:7-4:+1",
+        "after": "teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "7-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 300,
+        "before": "teacher:4-4:-1; teacher_a:4-4:-1; teacher_a:9-2:+1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 307,
+        "before": "teacher:4-4:-1; teacher_a:9-2:+1; teacher_a:10-4:+1",
+        "after": "teacher:4-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "9-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "7ce4f6c961ef3e42c59e0516af6f1527ff41f56352374f8580893e0559f193a2",
+    "previousDraftSHA256": "a9407d67ec1d4d047602de183b44796ddba1488118f7e67d95ccbd62ab12147d",
+    "removedReasonKeys": [
+      "R1:teacher_a:10-4",
+      "R3:teacher_a:4-4",
+      "R4:teacher_a:9-2",
+      "R2:teacher_a:9-2",
+      "R1:teacher_a:9-2",
+      "R2:teacher_a:7-4",
+      "R3:teacher_a:9-2",
+      "R4:teacher_a:10-4"
+    ]
   }
 }

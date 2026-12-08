@@ -220,17 +220,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "導師遵守與同事共同訂出的授課協調方式",
-        "R1:teacher_a:1-4": "同事堅持學生應理解原承諾的重點",
-        "R1:teacher_a:5-2": "導師不再當場略過、肯和他確認訊號，同事課後也願坦白說下次應更早談，熟人間能說出不滿的距離略拉近；不是只因繼續合作就自動增加親近。",
         "R2:teacher:1-4": "導師正面履行課後說明並聽取理由",
-        "R2:teacher_a:1-4": "同事仍堅持先前對教學理解的承諾",
-        "R2:teacher_a:5-2": "同事仍生氣但願把最刺耳的學生問句拿給導師看，兩人能談原本壓著的不滿而不必互猜故意拆台，情感上的可接近程度略增；不是爭議已全解決。",
         "R3:teacher:1-4": "導師依協調結果保留必要講解",
-        "R3:teacher_a:1-4": "同事持續履行讓學生理解的教學承諾",
-        "R3:teacher_a:6-4": "同事願意當場討論分配而不再迴避意見",
-        "R4:teacher:1-4": "導師承認自己搶快並完整交還授課段落",
-        "R4:teacher_a:1-4": "同事得以履行原先對學生的承諾",
-        "R4:teacher_a:6-4": "同事不再因顧慮導師面子而收起示例"
+        "R4:teacher:1-4": "導師承認自己搶快並完整交還授課段落"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
@@ -270,7 +262,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "901837c50d9b019fa9fa32172192e9fa039103b3169949caae24855091e2b96f",
+    "draftSha256": "f452d7227af9a65ee858e7d91a582ccbc332b7bca9cb545d3a1807e5bb94fa9b",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0179",
+    "sourcePath": "content/events-v1/G/G0169-G0192/G0179.md",
+    "beforeSHA256": "901837c50d9b019fa9fa32172192e9fa039103b3169949caae24855091e2b96f",
+    "afterSHA256": "f452d7227af9a65ee858e7d91a582ccbc332b7bca9cb545d3a1807e5bb94fa9b",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 237,
+        "before": "teacher:1-4:+1;teacher_a:1-4:+1;teacher_a:5-2:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 244,
+        "before": "teacher:1-4:+1;teacher_a:1-4:+1;teacher_a:5-2:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 251,
+        "before": "teacher:1-4:+1;teacher_a:1-4:+1;teacher_a:6-4:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 258,
+        "before": "teacher:1-4:+1;teacher_a:1-4:+1;teacher_a:6-4:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "131a45986b90673d4293ebc59d7e4c275f9e5aa801b05d43454488ca5bbc997e",
+    "previousDraftSHA256": "901837c50d9b019fa9fa32172192e9fa039103b3169949caae24855091e2b96f",
+    "removedReasonKeys": [
+      "R1:teacher_a:1-4",
+      "R1:teacher_a:5-2",
+      "R2:teacher_a:1-4",
+      "R2:teacher_a:5-2",
+      "R3:teacher_a:1-4",
+      "R3:teacher_a:6-4",
+      "R4:teacher_a:1-4",
+      "R4:teacher_a:6-4"
+    ]
   }
 }

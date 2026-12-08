@@ -223,22 +223,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:3-3": "迅速整理先收齊的三十九份先行送交並促成白板改註，行政執行推進有據。",
         "R1:teacher:11-1": "多跑一趟分批繳交並現場等待對點，加上下午還得再追最後一件，任務負荷微增。",
-        "R1:staff_a:3-3": "雖不滿意分批收件，仍確實完成三十九份核對與白板狀態更新。",
-        "R1:staff_a:10-2": "既已收到三十九份並知悉只差一件，對該班的公開督促強度下降。",
-        "R1:staff_a:11-1": "分批點收與額外註記缺1，讓過勞組長的行政負荷再多了一筆。",
         "R2:teacher:3-3": "現場完成三十九份交付並明確主張合理催件程序。",
         "R2:teacher:6-1": "在辦公室公開動氣理論讓旁人側目僵住，群體互動氛圍受損。",
-        "R2:staff_a:6-1": "被當眾質疑催件方式後在同事面前略顯難堪，威信微損。",
-        "R2:staff_a:10-2": "收到三十九份並擦除紅圈後暫停對該班公開督促。",
-        "R2:staff_a:11-1": "在過勞狀態下又應付當面衝突與分批點收，身心負荷加重。",
         "R3:teacher:3-3": "避開公開衝突、選擇私下成熟溝通行政流程問題。",
         "R3:teacher:6-1": "為基層導師職場尊嚴發聲並成功促使對方下午微調做法。",
-        "R3:staff_a:6-1": "被點出公開圈名傷士氣後防備心起，事後收斂原本強勢作法。",
-        "R3:staff_a:10-2": "下午主動將紅圈改為黑筆小字備註，公開督促語氣降溫。",
         "R4:teacher:3-3": "直接從源頭確認家長補件時點並一次收齊四十份送交，流程俐落不重工。",
-        "R4:teacher:11-1": "省去分批點收與來回擦改白板的折騰，下午一次交齊減輕後續事務負荷。",
-        "R4:staff_a:3-3": "按約定下午一次收齊四十份並銷案，執行效率高。",
-        "R4:staff_a:10-2": "獲得明確交付時間承諾後不再額外追催，下午收齊即劃掉名單。"
+        "R4:teacher:11-1": "省去分批點收與來回擦改白板的折騰，下午一次交齊減輕後續事務負荷。"
       }
     },
     "stage3": {
@@ -259,7 +249,111 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5ea30009367539dd5269ad10afa41923720446dacb33ffd9cdae0f0f41f82d38",
+    "draftSha256": "65ce974b926355c891d95b3d51a5c2a320bedfc257b924ac6aa7be03c5454b22",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1632",
+    "sourcePath": "content/events-v1/G/G1609-G1632/G1632.md",
+    "beforeSHA256": "5ea30009367539dd5269ad10afa41923720446dacb33ffd9cdae0f0f41f82d38",
+    "afterSHA256": "65ce974b926355c891d95b3d51a5c2a320bedfc257b924ac6aa7be03c5454b22",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 238,
+        "before": "teacher:3-3:+1; teacher:11-1:+1; staff_a:3-3:+1; staff_a:10-2:-1; staff_a:11-1:+1",
+        "after": "teacher:3-3:+1; teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 245,
+        "before": "teacher:3-3:+1; teacher:6-1:-1; staff_a:6-1:-1; staff_a:10-2:-1; staff_a:11-1:+1",
+        "after": "teacher:3-3:+1; teacher:6-1:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 252,
+        "before": "teacher:3-3:+1; teacher:6-1:+1; staff_a:6-1:-1; staff_a:10-2:-1",
+        "after": "teacher:3-3:+1; teacher:6-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 259,
+        "before": "teacher:3-3:+1; teacher:11-1:-1; staff_a:3-3:+1; staff_a:10-2:-1",
+        "after": "teacher:3-3:+1; teacher:11-1:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "c49773ba1579c95c56757acf72a17c58b9c02c5db6e96f5ffe3caa34a0e94982",
+    "previousDraftSHA256": "5ea30009367539dd5269ad10afa41923720446dacb33ffd9cdae0f0f41f82d38",
+    "removedReasonKeys": [
+      "R1:staff_a:3-3",
+      "R1:staff_a:10-2",
+      "R1:staff_a:11-1",
+      "R2:staff_a:6-1",
+      "R2:staff_a:10-2",
+      "R2:staff_a:11-1",
+      "R3:staff_a:6-1",
+      "R3:staff_a:10-2",
+      "R4:staff_a:3-3",
+      "R4:staff_a:10-2"
+    ]
   }
 }

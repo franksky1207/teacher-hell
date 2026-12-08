@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-1": "導師依公開可查的原則避免不成熟試題擴散",
-        "R1:staff_a:8-1": "同事因導師追加核實程序而增添專業肯定",
         "R2:teacher:1-1": "導師建立依事實可追溯的更正程序",
-        "R2:staff_a:8-1": "同事認可導師補足教材風險管理",
         "R3:teacher:1-1": "導師正式向接收者說明核實錯誤",
-        "R3:staff_a:8-1": "同事因導師不推卸責任的更正方式增添肯定",
-        "R4:teacher:2-4": "導師在自願解題互動中增加興趣",
-        "R4:staff_a:2-4": "同事因共同解題而重新享受教學討論",
-        "R4:staff_a:8-1": "同事看見導師願核實自身解法而更肯定其專業態度",
-        "R1:staff_a:1-1": "教務同事面對試解仍有歧義，主動請承辦註明尚待確認並維持暫停，實際承擔自己負責的試用追蹤，責任感略增；不把開場已發生的看懂而笑重算愉悅。",
-        "R2:staff_a:1-1": "教務同事翻出原通知紀錄、補上正式發送與撤回欄位，落實自己版本管理的責任，責任感略增；主動改善流程不自動等於新愉悅。",
-        "R3:staff_a:1-1": "教務同事見更正不推責後，親自確認有無漏掉收件者，承擔後續追蹤，責任感略增；較不怕被笑不等於對安全與可預期性的需求下降。"
+        "R4:teacher:2-4": "導師在自願解題互動中增加興趣"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
@@ -195,7 +187,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ed1e54d29e92abdabc8e6dc2ae9553d28fd22a54961edd367b7357b335242b72",
+    "draftSha256": "39f2b85fd86991a58f0e16fea84b6d02c1703404d1ff271aa6005bb29622672b",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0237",
+    "sourcePath": "content/events-v1/G/G0217-G0240/G0237.md",
+    "beforeSHA256": "ed1e54d29e92abdabc8e6dc2ae9553d28fd22a54961edd367b7357b335242b72",
+    "afterSHA256": "39f2b85fd86991a58f0e16fea84b6d02c1703404d1ff271aa6005bb29622672b",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 229,
+        "before": "teacher:1-1:+1;staff_a:1-1:+1;staff_a:8-1:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 236,
+        "before": "teacher:1-1:+1;staff_a:1-1:+1;staff_a:8-1:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 243,
+        "before": "teacher:1-1:+1;staff_a:1-1:+1;staff_a:8-1:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 250,
+        "before": "teacher:2-4:+1;staff_a:2-4:+1;staff_a:8-1:+1",
+        "after": "teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "3baff9c1853e01dec6b46446370f51f61d703e9f5f5dbb069aea794b29f2d315",
+    "previousDraftSHA256": "ed1e54d29e92abdabc8e6dc2ae9553d28fd22a54961edd367b7357b335242b72",
+    "removedReasonKeys": [
+      "R1:staff_a:8-1",
+      "R2:staff_a:8-1",
+      "R3:staff_a:8-1",
+      "R4:staff_a:2-4",
+      "R4:staff_a:8-1",
+      "R1:staff_a:1-1",
+      "R2:staff_a:1-1",
+      "R3:staff_a:1-1"
+    ]
   }
 }

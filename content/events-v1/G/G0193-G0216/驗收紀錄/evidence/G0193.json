@@ -219,17 +219,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-1": "導師釐清自己的接待責任與流程",
-        "R1:staff_a:5-3": "承辦原就敬重導師敢對主管說實話，本次見導師親自向主管核對、也承擔自己能提供的接待時段，對這種不借學生個資圓承諾的原則可小幅更敬重；不是僅服從主管就等同尊重增加。",
-        "R1:staff_a:12-3": "承辦不再能逕自指定兩位學生作招生展示",
         "R2:teacher:1-1": "導師將原承辦的承諾交回本人處理，同時仍答應核對自己負責的公開課程資料，沒有將必要接待一起推掉，當次責任承擔略增。",
-        "R2:staff_a:12-3": "承辦收回代指定學生出面的介入",
         "R3:teacher:3-1": "導師親自完成合法接待說明",
-        "R3:staff_a:12-3": "承辦未再要求選定學生公開成績",
-        "R4:teacher:1-1": "導師拒絕指定學生後仍留下核對更正文字，承擔自身可提供資訊及後續說明的責任；不是把1-1當作另一個原則碼。",
-        "R4:staff_a:12-3": "承辦停止要求導師按原指定名單辦理",
-        "R2:staff_a:1-1": "承辦刪去邀學生欄、開啟聯絡紀錄並依職責安排更正，也親自詢問可用資料，開始實際承擔自己先前承諾的善後責任，責任感略增；被要求自己說明不等於內心已更敬重導師。",
-        "R3:staff_a:3-1": "承辦在旁聽完整課程介紹，看到導師如何回應進步人數而不列個人成績，預期能更具體說明可公開的接待內容，溝通略增；不把他說不好賣當成已更尊重導師。",
-        "R4:staff_a:3-1": "承辦指出先前已向來客承諾學生出面，並與導師核對聯絡文字，當次更正的說法變得具體，溝通略增；未推定原有敬重必定增加。"
+        "R4:teacher:1-1": "導師拒絕指定學生後仍留下核對更正文字，承擔自身可提供資訊及後續說明的責任；不是把1-1當作另一個原則碼。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／第二輪＜140字結局定向補強：目標R修後行動、自主知情、後果、逐人合法因果與四狀態複核",
@@ -268,7 +260,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6a4e84d2efaaac63836889ea993cae7bbd42d19809a533328973f4a94a238ce4",
+    "draftSha256": "4357856f09d451a209749d3b9625fe93024ba14fed0f44bcd0d09330e9143588",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0193",
+    "sourcePath": "content/events-v1/G/G0193-G0216/G0193.md",
+    "beforeSHA256": "6a4e84d2efaaac63836889ea993cae7bbd42d19809a533328973f4a94a238ce4",
+    "afterSHA256": "4357856f09d451a209749d3b9625fe93024ba14fed0f44bcd0d09330e9143588",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 268,
+        "before": "teacher:3-1:+1;staff_a:5-3:+1;staff_a:12-3:-1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 275,
+        "before": "teacher:1-1:+1;staff_a:1-1:+1;staff_a:12-3:-1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 282,
+        "before": "teacher:3-1:+1;staff_a:3-1:+1;staff_a:12-3:-1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 289,
+        "before": "teacher:1-1:+1;staff_a:3-1:+1;staff_a:12-3:-1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "a6999b9fc023790fb0ee2dd7cc678a17c2b95e48a37639dfc9fa11f38f12bd94",
+    "previousDraftSHA256": "6a4e84d2efaaac63836889ea993cae7bbd42d19809a533328973f4a94a238ce4",
+    "removedReasonKeys": [
+      "R1:staff_a:5-3",
+      "R1:staff_a:12-3",
+      "R2:staff_a:12-3",
+      "R3:staff_a:12-3",
+      "R4:staff_a:12-3",
+      "R2:staff_a:1-1",
+      "R3:staff_a:3-1",
+      "R4:staff_a:3-1"
+    ]
   }
 }

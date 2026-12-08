@@ -147,20 +147,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:2-3": "教師自行試折並核對內審樣張，疲勞增加。",
         "R1:teacher:6-4": "教師主動向承辦展示試樣及限制，不再迴避紙張問題。",
-        "R1:teacher_a:10-2": "同事見試樣已提出且有明確下一步，不再反覆催立即定稿。",
-        "R1:teacher_a:11-4": "同事決定不再追加私人紙材，提供意願減少。",
         "R2:teacher:2-3": "教師新增與承辦說明原估算及補件的工作，疲勞增加。",
         "R2:teacher:6-4": "教師直接面對承辦追問而非避談折痕缺陷，迴避傾向下降。",
-        "R2:teacher_a:10-2": "同事得到具體申請進度後，對導師的催促暫減。",
-        "R2:teacher_a:11-4": "同事表明私人供紙上限，不再答應追加材料。",
         "R3:teacher:2-3": "教師實際重新排版與製作核稿，疲勞增加。",
         "R3:teacher:6-4": "教師主動把版面問題送交正式承辦，不再迴避缺陷。",
-        "R3:teacher_a:10-2": "同事不再催當天必須印完，改詢問實際核稿節點。",
-        "R3:teacher_a:11-4": "同事確認不須再出私人紙張解決排版錯誤，提供意願減少。",
         "R4:teacher:2-3": "教師新增向承辦說明電子方案與限制的工作，疲勞增加。",
-        "R4:teacher:6-4": "教師直接回應紙本必要性與電子替代風險，迴避傾向下降。",
-        "R4:teacher_a:10-2": "同事獲知需正式評估後不再急催當場決定。",
-        "R4:teacher_a:11-4": "同事不再以私人供紙作唯一救援，額外提供意願下降。"
+        "R4:teacher:6-4": "教師直接回應紙本必要性與電子替代風險，迴避傾向下降。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容",
@@ -199,7 +191,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "36a37fd650c34a22f5a8f150fcabd17a1abea79d9f2c0535291ffd0302f47b00",
+    "draftSha256": "3f61d173b75388e15cfff6ed39c14d230fb2a555e4cdf282bf42c0f728ba3dd7",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0764",
+    "sourcePath": "content/events-v1/G/G0745-G0768/G0764.md",
+    "beforeSHA256": "36a37fd650c34a22f5a8f150fcabd17a1abea79d9f2c0535291ffd0302f47b00",
+    "afterSHA256": "3f61d173b75388e15cfff6ed39c14d230fb2a555e4cdf282bf42c0f728ba3dd7",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 288,
+        "before": "teacher:2-3:+1;teacher:6-4:-1;teacher_a:10-2:-1;teacher_a:11-4:-1",
+        "after": "teacher:2-3:+1;teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 295,
+        "before": "teacher:2-3:+1;teacher:6-4:-1;teacher_a:10-2:-1;teacher_a:11-4:-1",
+        "after": "teacher:2-3:+1;teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 302,
+        "before": "teacher:2-3:+1;teacher:6-4:-1;teacher_a:10-2:-1;teacher_a:11-4:-1",
+        "after": "teacher:2-3:+1;teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 309,
+        "before": "teacher:2-3:+1;teacher:6-4:-1;teacher_a:10-2:-1;teacher_a:11-4:-1",
+        "after": "teacher:2-3:+1;teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "b97be35d0ac1790040ef9b6d70f746988269588efd2e07486b24f194a79134e5",
+    "previousDraftSHA256": "36a37fd650c34a22f5a8f150fcabd17a1abea79d9f2c0535291ffd0302f47b00",
+    "removedReasonKeys": [
+      "R1:teacher_a:10-2",
+      "R1:teacher_a:11-4",
+      "R2:teacher_a:10-2",
+      "R2:teacher_a:11-4",
+      "R3:teacher_a:10-2",
+      "R3:teacher_a:11-4",
+      "R4:teacher_a:10-2",
+      "R4:teacher_a:11-4"
+    ]
   }
 }

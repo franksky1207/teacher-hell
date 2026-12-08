@@ -7,6 +7,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
 import {TG_BROAD_PILOT} from '../src/runtime/tg-broad-pilot.js';
 import {TG_STORY_PERIODS,TG_DAY_CONDITIONS,allowsTgStoryPeriod,allowsTgReviewDay,} from '../src/runtime/tg-qualification-context.js';
+import {numericEvidencePath,numericSourcePins} from './tg-numeric-source-pins.mjs';
 import {tgCareerDay} from '../src/runtime/tg-eligibility.js';
 import {addDays} from '../src/calendar/civil.js';
 import {SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
@@ -27,6 +28,7 @@ const published='src/runtime/tg-broad-promoted.generated.js';
 
 export async function compileB8Promotions(repo=root,{check=true}={}){
  const path=join(repo,'scripts/tg-b8-reviewed'), files=(await readdir(path)).filter(f=>/^[A-D][1-9]\d*\.jsonl$/.test(f)).sort();
+ const pin=numericSourcePins(repo);
  const active={},seen=new Set(Object.keys(TG_BROAD_PILOT)),batches={};
  const calendar=[];
  for(let date='2026-07-20';date<='2029-06-29';date=addDays(date,1)){
@@ -41,12 +43,17 @@ export async function compileB8Promotions(repo=root,{check=true}={}){
    const story=map.get(id);
    need(story&&!seen.has(id),id,'unknown or duplicate ID');
    seen.add(id);
-   need(rule?.sha256===story.sha256&&sha(await readFile(join(repo,story.sourcePath)))===story.sha256,id,'source hash mismatch');
+   const cleanup=rule?.sha256!==story.sha256?await pin(story):null;
+   need(rule&&(rule.sha256===story.sha256||cleanup?.beforeSHA256===rule.sha256)&&
+    sha(await readFile(join(repo,story.sourcePath)))===story.sha256,id,'source hash mismatch');
    const pref=story.sourcePath.split('/').slice(0,3).join('/')+'/';
    const safe=evidence?.path&&!evidence.path.startsWith('/')&&!evidence.path.split('/').includes('..')&&
      (evidence.path.startsWith(pref)&&evidence.path.includes('/驗收紀錄/')||
       story.type==='T'&&evidence.path==='docs/t648-owner-acceptance-20261129.json');
-   need(safe&&sha(await readFile(join(repo,evidence.path)))===evidence.sha256&&evidence.basis?.length>12,id,'evidence invalid or drifted');
+   const evidenceSha=safe?sha(await readFile(join(repo,evidence.path))):null;
+   need(safe&&(evidenceSha===evidence.sha256||
+    cleanup&&story.type==='G'&&evidence.path===numericEvidencePath(story)&&
+    cleanup.previousEvidenceSHA256===evidence.sha256)&&evidence.basis?.length>12,id,'evidence invalid or drifted');
    need(Object.keys(rule).every(k=>['sha256','dayKinds','periods','roles','grades','dates','dayRequirements','checks','phaseReviewed','participantInformedByOpening'].includes(k)),id,'retired or unknown rule');
    need(distinct(rule.dayKinds,x=>days.includes(x))&&distinct(rule.periods,x=>TG_STORY_PERIODS.includes(x)),id,'invalid broad band/day');
    need(!rule.grades||distinct(rule.grades,g=>[1,2,3].includes(g)),id,'invalid grade');
@@ -74,7 +81,7 @@ export async function compileB8Promotions(repo=root,{check=true}={}){
    need(calendar.some(d=>rule.dayKinds.includes(d.kind)&&(!rule.grades||rule.grades.includes(d.grade))&&(!rule.dates||rule.dates.includes(d.date))&&
     (!story.window||story.window.grade===d.grade&&story.window.dates.includes(d.date))&&
     allowsTgReviewDay(d,rule.dayRequirements)&&d.slots.some(s=>allowsTgStoryPeriod(s,rule.periods))),id,'no lawful date/band');
-   active[id]=rule;
+   active[id]=cleanup?{...rule,sha256:story.sha256}:rule;
   }
  }
  const lines=Object.entries(active).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>' '+JSON.stringify(k)+':'+JSON.stringify(v));

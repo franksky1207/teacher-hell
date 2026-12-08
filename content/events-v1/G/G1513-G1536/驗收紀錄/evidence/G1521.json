@@ -146,19 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:11-2": "課間補寫真實問責說明並為後續私人邀約預留空檔，時間餘裕減少。",
-        "R1:staff_a:5-2": "潤稿好意被公事公辦擋下，當場的私人親近感略微生分。",
-        "R1:staff_a:12-4": "依規定完成真實原因簽核，問責執行態度更明確。",
         "R2:teacher:11-2": "及時設下十分鐘對帳上限，保住下節課前僅剩的備課空檔。",
-        "R2:staff_a:5-2": "被好友當面要求先約再坐，私交親近度下降。",
-        "R2:staff_a:10-4": "協作節奏被打斷而收起原本熱心陪對的彈性，協調合作度略降。",
-        "R2:staff_a:12-4": "轉為純公事節奏迅速完成問責欄位核對與簽收。",
         "R3:teacher:11-2": "拒絕非必要字句美容並迅速結案，保住大半節備課時間餘裕。",
-        "R3:staff_a:5-2": "覺得自己出於交情想幫忙卻被冷淡婉拒，親近感下降。",
-        "R3:staff_a:10-4": "想共同潤飾協調過關的提議被拒，協調合作意願下降。",
-        "R4:teacher:11-2": "翻找、列印並核對過往送件佐證紀錄，整節備課空堂完全耗盡。",
-        "R4:staff_a:10-4": "見導師拿出具體客觀佐證，轉為務實配合核對附件格式。",
-        "R4:staff_a:11-2": "原本打算慢慢陪改文字的空檔改用於協助對齊附件。",
-        "R4:staff_a:12-4": "取得可核實時序證據，強化問責紀錄的完整度。"
+        "R4:teacher:11-2": "翻找、列印並核對過往送件佐證紀錄，整節備課空堂完全耗盡。"
       },
       "semanticReviewed": true,
       "reviewer": "Google Agent Independent Reviewer (B64)"
@@ -181,7 +171,111 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "22c526f5e08417dbc4d0806d011585777eef1c5275c686ee2a492f0a7d12af45",
+    "draftSha256": "85c61c03fcde0966832994bf7f3eb66b93973152ff2268b8f9f419d01d32c998",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1521",
+    "sourcePath": "content/events-v1/G/G1513-G1536/G1521.md",
+    "beforeSHA256": "22c526f5e08417dbc4d0806d011585777eef1c5275c686ee2a492f0a7d12af45",
+    "afterSHA256": "85c61c03fcde0966832994bf7f3eb66b93973152ff2268b8f9f419d01d32c998",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 234,
+        "before": "teacher:11-2:-1; staff_a:5-2:-1; staff_a:12-4:+1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 241,
+        "before": "teacher:11-2:+1; staff_a:5-2:-1; staff_a:10-4:-1; staff_a:12-4:+1",
+        "after": "teacher:11-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 248,
+        "before": "teacher:11-2:+1; staff_a:5-2:-1; staff_a:10-4:-1",
+        "after": "teacher:11-2:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 255,
+        "before": "teacher:11-2:-2; staff_a:10-4:+1; staff_a:11-2:-1; staff_a:12-4:+1",
+        "after": "teacher:11-2:-2",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "a9598e4e3306f04c719905eadacc45f405dd927fd1f45794ee0805b5192ca7e8",
+    "previousDraftSHA256": "22c526f5e08417dbc4d0806d011585777eef1c5275c686ee2a492f0a7d12af45",
+    "removedReasonKeys": [
+      "R1:staff_a:5-2",
+      "R1:staff_a:12-4",
+      "R2:staff_a:5-2",
+      "R2:staff_a:10-4",
+      "R2:staff_a:12-4",
+      "R3:staff_a:5-2",
+      "R3:staff_a:10-4",
+      "R4:staff_a:10-4",
+      "R4:staff_a:11-2",
+      "R4:staff_a:12-4"
+    ]
   }
 }

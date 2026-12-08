@@ -147,19 +147,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "教師保留原正式閱讀責任，守原則提高。",
-        "R1:staff_a:2-4": "館員看到有合法交流可能，愉悅增加。",
-        "R1:staff_a:5-1": "教師尊重館員推廣意圖，館員對教師信任提高。",
-        "R1:staff_a:12-1": "館員暫不再要求立即廢除全部紙本，改變要求下降。",
         "R2:teacher:1-4": "教師先保持原必交規定，守原則提高。",
-        "R2:staff_a:5-1": "館員相信教師會如實反映，信任增加。",
         "R3:teacher:1-4": "教師按原權責維持必要繳交，守原則提高。",
-        "R3:staff_a:2-4": "館員期待落空，愉悅下降。",
-        "R3:staff_a:12-1": "館員在本次未採活動後，進一步要求日後正式回應減少制式表格的提議，對教師制度變更要求加強；不以原本仍有推廣理念自動計增加。",
-        "R4:teacher:2-4": "教師對分享自身閱讀興趣感到愉快，愉悅增加。",
-        "R4:staff_a:2-4": "館員看到有自然分享可能，愉悅增加。",
-        "R4:staff_a:5-1": "館員感到教師認真聽自己的想法，信任提高。",
-        "R4:staff_a:12-1": "館員接受不立即廢除原紙本規定，改變要求下降。",
-        "R2:staff_a:12-1": "館員不再要求教師當場宣布月底免紙本，願等待原權責評估，對教師立即變更的要求降低；仍希望日後改善不等於本次要求增加。"
+        "R4:teacher:2-4": "教師對分享自身閱讀興趣感到愉快，愉悅增加。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／≤120字第四段續作：實讀目標R修後全文、必要開場固定選項、相對差異及Stage2因果／合法值／非零理由／四直接狀態，保留原單篇例外及核准歷史。"
@@ -182,7 +172,111 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "36d38417f132d3d4262beae2662579c3fc63cba9948c49d5f8e2c34a8fa864ec",
+    "draftSha256": "c332e08435a083100fb7dee453e78c67de529f34a6b7c222f25d7754331bfb7e",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0862",
+    "sourcePath": "content/events-v1/G/G0841-G0864/G0862.md",
+    "beforeSHA256": "36d38417f132d3d4262beae2662579c3fc63cba9948c49d5f8e2c34a8fa864ec",
+    "afterSHA256": "c332e08435a083100fb7dee453e78c67de529f34a6b7c222f25d7754331bfb7e",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 225,
+        "before": "teacher:1-4:+1;staff_a:2-4:+1;staff_a:5-1:+1;staff_a:12-1:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 232,
+        "before": "teacher:1-4:+1;staff_a:5-1:+1;staff_a:12-1:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 239,
+        "before": "teacher:1-4:+1;staff_a:2-4:-1;staff_a:12-1:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 246,
+        "before": "teacher:2-4:+1;staff_a:2-4:+1;staff_a:5-1:+1;staff_a:12-1:-1",
+        "after": "teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "5-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "2c4a1b4cdc6ddef2e11b90bd117d57196cbff62aa121c255be43c572cce248a3",
+    "previousDraftSHA256": "36d38417f132d3d4262beae2662579c3fc63cba9948c49d5f8e2c34a8fa864ec",
+    "removedReasonKeys": [
+      "R1:staff_a:2-4",
+      "R1:staff_a:5-1",
+      "R1:staff_a:12-1",
+      "R2:staff_a:5-1",
+      "R3:staff_a:2-4",
+      "R3:staff_a:12-1",
+      "R4:staff_a:2-4",
+      "R4:staff_a:5-1",
+      "R4:staff_a:12-1",
+      "R2:staff_a:12-1"
+    ]
   }
 }

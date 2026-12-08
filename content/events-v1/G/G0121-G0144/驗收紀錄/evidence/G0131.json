@@ -217,17 +217,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:10-1": "同事明確接受導師自行重新選擇慶祝方式，沒有再要求共享。",
-        "R3:teacher_a:10-1": "同事自行退開、不再要求分切，明確支持導師自行決定的立場。",
-        "R4:teacher_a:10-1": "同事聽清楚導師原本希望獨自慶祝後，明確尊重並支持原計畫。",
-        "R2:teacher_a:10-1": "導師說明仍想另挑自己的點心後，同事點頭接受，未把這次分享擴張成往後都必須一起過節的約定，支持導師保留自己的慶祝安排；開心吃蛋糕不等於衝動增加。",
-        "R1:teacher_a:1-2": "同事見狀主動收起折價券並未再堅持分切原蛋糕，展現克制與體諒。",
         "R1:teacher:3-1": "導師向店員妥善確認更換規則並溫和回應同事關切，維持良好溝通。",
-        "R2:teacher_a:3-1": "同事主動詢問導師原意並尊重其消費選擇，未將此次分切延伸為後續約定。",
         "R2:teacher:7-4": "導師因分切原蛋糕而額外自費購買布丁，使私人慶祝開銷高於原定預算。",
-        "R3:teacher_a:3-1": "同事主動說破顧慮並自行買麵包離開，避免導師在櫃檯為難，溝通體貼。",
         "R3:teacher:1-2": "導師不急於在櫃檯當場決定是否分切，沉穩按原訂單取回蛋糕。",
-        "R4:teacher_a:3-1": "同事坦率說明誤以為要共慶的原委並改以詢問麵包推薦化解尷尬，溝通得體。",
         "R4:teacher:3-1": "導師清楚表達今天想獨處慶祝的需求，平和化解同事誤解。",
         "R4:teacher:7-4": "導師順利帶回整塊蛋糕獨自慶祝且不回工作群組，維護私人生活界線與穩定。"
       },
@@ -252,7 +244,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6c57de0855eaa4069f3963c9de8698f8379418f8b7e5a0583ff140a4e8baa61b",
+    "draftSha256": "2d39716c2fc813820dfbf3a70712c527b1a2f8e3b5baef080f9148d4dc024d4e",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0131",
+    "sourcePath": "content/events-v1/G/G0121-G0144/G0131.md",
+    "beforeSHA256": "6c57de0855eaa4069f3963c9de8698f8379418f8b7e5a0583ff140a4e8baa61b",
+    "afterSHA256": "2d39716c2fc813820dfbf3a70712c527b1a2f8e3b5baef080f9148d4dc024d4e",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 242,
+        "before": "teacher_a:10-1:+1;teacher_a:1-2:-1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 249,
+        "before": "teacher_a:10-1:+1;teacher_a:3-1:+1;teacher:7-4:-1",
+        "after": "teacher:7-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 256,
+        "before": "teacher_a:10-1:+1;teacher_a:3-1:+1;teacher:1-2:-1",
+        "after": "teacher:1-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 263,
+        "before": "teacher_a:10-1:+1;teacher_a:3-1:+1;teacher:3-1:+1;teacher:7-4:+1",
+        "after": "teacher:3-1:+1;teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "7bfc7760f4767743d0ca9025561fdd3bc328a4a4ef1195b57eddc8c8469ace30",
+    "previousDraftSHA256": "6c57de0855eaa4069f3963c9de8698f8379418f8b7e5a0583ff140a4e8baa61b",
+    "removedReasonKeys": [
+      "R1:teacher_a:10-1",
+      "R3:teacher_a:10-1",
+      "R4:teacher_a:10-1",
+      "R2:teacher_a:10-1",
+      "R1:teacher_a:1-2",
+      "R2:teacher_a:3-1",
+      "R3:teacher_a:3-1",
+      "R4:teacher_a:3-1"
+    ]
   }
 }

@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:10-3": "同事接受以真實領先取代勝利宣稱",
-        "R2:teacher_a:10-3": "同事願調整往後選遊戲與存局方式",
-        "R2:teacher_a:12-4": "導師承認本次沒先問就收局，並與同事確認以後先問與存局，同事對此處理決定的追問可預期小幅緩和；未宣稱教師已說出本R不存在的怕輸動機。",
         "R3:teacher:2-4": "導師坦白後獲得一次輕鬆互動",
-        "R3:teacher_a:12-4": "同事獲知導師突然收局的真實理由",
         "R4:teacher:2-4": "導師面對收局尷尬而減少當下愉悅",
-        "R4:teacher_a:12-4": "導師承認未問就收不妥，且不拿和局替自己開脫，同事對此處理決定的追問可小幅緩和；仍想知道本局會不會翻盤，不等同追問導師決策。",
-        "R4:teacher_a:10-3": "同事接受本局不另判勝負",
-        "R1:teacher_a:2-4": "同事原享受逆轉，現在只能把領先寫成部分紀錄，折紙入盒仍明說不甘心，這次接受有限收尾後愉悅略減；未獲突然收局原因，不假稱疑問已解答。",
         "R1:teacher:2-4": "導師面對自己未先詢問就收牌的尷尬，且未完局無法完全補回，當下愉悅略減；完成公平紀錄或協商不是自動產生開心。",
-        "R2:teacher:2-4": "導師面對自己未先詢問就收牌的尷尬，且未完局無法完全補回，當下愉悅略減；完成公平紀錄或協商不是自動產生開心。",
-        "R3:teacher_a:2-4": "同事聽到導師親口承認怕輸，愣住後笑出來並以空盒開玩笑，新增一點輕鬆與愉悅；未答應新局，不把尚未拒絕當協商讓步。"
+        "R2:teacher:2-4": "導師面對自己未先詢問就收牌的尷尬，且未完局無法完全補回，當下愉悅略減；完成公平紀錄或協商不是自動產生開心。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "19c902e98c3591d89b5b28e5ce54bfc0a814d7a74e54c8b52581c3a2eac4252f",
+    "draftSha256": "bc56f002fb00420c136f324f6850e3532b109bccbaf4a5c91ca7fd0ce1c3aa73",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0234",
+    "sourcePath": "content/events-v1/G/G0217-G0240/G0234.md",
+    "beforeSHA256": "19c902e98c3591d89b5b28e5ce54bfc0a814d7a74e54c8b52581c3a2eac4252f",
+    "afterSHA256": "bc56f002fb00420c136f324f6850e3532b109bccbaf4a5c91ca7fd0ce1c3aa73",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 224,
+        "before": "teacher:2-4:-1;teacher_a:10-3:+1;teacher_a:2-4:-1",
+        "after": "teacher:2-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 231,
+        "before": "teacher:2-4:-1;teacher_a:10-3:+1;teacher_a:12-4:-1",
+        "after": "teacher:2-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 238,
+        "before": "teacher:2-4:+1;teacher_a:12-4:-1;teacher_a:2-4:+1",
+        "after": "teacher:2-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 245,
+        "before": "teacher:2-4:-1;teacher_a:12-4:-1;teacher_a:10-3:+1",
+        "after": "teacher:2-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "74033806aa4e98cfa1002af924e719159d3196be46b2cd16b26a56ecac82d218",
+    "previousDraftSHA256": "19c902e98c3591d89b5b28e5ce54bfc0a814d7a74e54c8b52581c3a2eac4252f",
+    "removedReasonKeys": [
+      "R1:teacher_a:10-3",
+      "R2:teacher_a:10-3",
+      "R2:teacher_a:12-4",
+      "R3:teacher_a:12-4",
+      "R4:teacher_a:12-4",
+      "R4:teacher_a:10-3",
+      "R1:teacher_a:2-4",
+      "R3:teacher_a:2-4"
+    ]
   }
 }

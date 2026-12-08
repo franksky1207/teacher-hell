@@ -217,18 +217,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:5-4": "同事見導師尊重拒絕且不再逼談，對其反感略緩。",
         "R1:teacher:11-2": "導師另安排未來私人對話可能時段並回頭處理原玩笑，自己可用私人時間略減。",
-        "R2:teacher_a:5-4": "他見導師沒有再打斷閱讀，對其不滿稍緩。",
-        "R3:teacher_a:5-4": "他得到尊重拒絕的具體反應，對導師不滿略減。",
         "R3:teacher:11-2": "導師提出邀請並繼續處理原玩笑引起的尷尬，私人悠閒時間減少。",
-        "R4:teacher_a:5-4": "同事看到導師加點久坐而聯想到先前玩笑，再次明言反感，不滿增加。",
         "R4:teacher:11-2": "導師加點後實際花原定私人休息片段往返櫃台核對取餐，只剩匆匆吃完，原可安靜自由運用的時段縮短；不是自願坐著吃東西就自動消耗全部自由時間。",
-        "R1:teacher_a:12-2": "同事婉拒未約成的聊書邀請後，真正拿出小說連讀幾頁，注意由盯著導師轉回自己要讀的一章，當下對導師的關注減少；沒有增加原本就有的早餐空檔。",
-        "R2:teacher_a:12-2": "同事見導師依時起身、未強行湊桌後，翻開小說連續閱讀，不再一直監看他是否過來，對導師當下行動的關注微降；仍不必表示玩笑已原諒。",
-        "R3:teacher_a:12-2": "同事拒絕同桌獲尊重後，自行讀完原先想看的兩頁，不再防著導師下一刻搬椅過來，關注由對方動作移回書頁；私人閱讀不另算新增自由時間。",
-        "R2:teacher:7-4": "導師提早離開原想停留的新店，原定早餐休息節奏被這次尷尬打斷，自己的日常安排穩定性下降；離店不表示其餘私人時間都消失。",
-        "R4:teacher_a:12-2": "同事因導師加點後仍坐著，重新留意他點了什麼及何時離席，新增對導師當下行動的注意；不是同事坐著就增加自由時間。"
+        "R2:teacher:7-4": "導師提早離開原想停留的新店，原定早餐休息節奏被這次尷尬打斷，自己的日常安排穩定性下降；離店不表示其餘私人時間都消失。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
@@ -251,7 +243,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "afcbbe9ce0ed1c364b7aecb2314702b82ad6f2b84f6a5b241b6d327353bb6f6c",
+    "draftSha256": "50f4f34c1680f6d5044b40e8a4631eed5aebb116f55aae046e272caeb8a4fd61",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0683",
+    "sourcePath": "content/events-v1/G/G0673-G0696/G0683.md",
+    "beforeSHA256": "afcbbe9ce0ed1c364b7aecb2314702b82ad6f2b84f6a5b241b6d327353bb6f6c",
+    "afterSHA256": "50f4f34c1680f6d5044b40e8a4631eed5aebb116f55aae046e272caeb8a4fd61",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 199,
+        "before": "teacher_a:5-4:-1;teacher_a:12-2:-1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 206,
+        "before": "teacher_a:12-2:-1;teacher_a:5-4:-1;teacher:7-4:-1",
+        "after": "teacher:7-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 213,
+        "before": "teacher_a:12-2:-1;teacher_a:5-4:-1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 220,
+        "before": "teacher_a:5-4:+1;teacher_a:12-2:+1;teacher:11-2:-1",
+        "after": "teacher:11-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "797aefbc2fff1f9daf4b132fdc8bc17ea4d64338f681e56646e500ade5aa7ee3",
+    "previousDraftSHA256": "afcbbe9ce0ed1c364b7aecb2314702b82ad6f2b84f6a5b241b6d327353bb6f6c",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-4",
+      "R2:teacher_a:5-4",
+      "R3:teacher_a:5-4",
+      "R4:teacher_a:5-4",
+      "R1:teacher_a:12-2",
+      "R2:teacher_a:12-2",
+      "R3:teacher_a:12-2",
+      "R4:teacher_a:12-2"
+    ]
   }
 }

@@ -145,17 +145,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:8-4": "導師將正式交辦資訊送交適當窗口",
-        "R1:staff_a:6-4": "同事不再迴避向主管揭露原越權要求",
-        "R1:staff_a:12-3": "同事停止要求導師介入不合法的調班決策",
         "R2:teacher:8-4": "導師完成尚待核實來電資訊的正式傳達",
-        "R2:staff_a:8-4": "同事補足並交出可核實的原始來電內容",
-        "R2:staff_a:11-1": "同事完成本次交班後減少即時承接的工作負荷",
         "R3:teacher:8-4": "導師陪同完成正式向主管提出問題的聯繫",
-        "R3:staff_a:6-4": "同事實際面對原本迴避的正式詢問",
-        "R3:staff_a:12-3": "同事撤回讓導師代選學生的越權介入",
-        "R4:teacher:8-4": "導師協助確認正式通知資訊沒有越權承諾",
-        "R4:staff_a:8-4": "同事親自完成合法受理訊息傳達",
-        "R4:staff_a:12-3": "同事停止用未核實名額介入導師學生安排"
+        "R4:teacher:8-4": "導師協助確認正式通知資訊沒有越權承諾"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent｜B10獨立逐篇語意核讀、集中修正及受影響結果複核（G0240未核准）"
@@ -178,7 +170,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9d345472236bf821758c1f7a06cc0cb4f2967353be2ba760a0217e9a4d2b9a81",
+    "draftSha256": "fbd4bcde228d40bfc50753d91e4b261362338c67c58c0e002cffdb8a202fa3ee",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0225",
+    "sourcePath": "content/events-v1/G/G0217-G0240/G0225.md",
+    "beforeSHA256": "9d345472236bf821758c1f7a06cc0cb4f2967353be2ba760a0217e9a4d2b9a81",
+    "afterSHA256": "fbd4bcde228d40bfc50753d91e4b261362338c67c58c0e002cffdb8a202fa3ee",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 223,
+        "before": "teacher:8-4:+1;staff_a:6-4:-1;staff_a:12-3:-1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 230,
+        "before": "teacher:8-4:+1;staff_a:8-4:+1;staff_a:11-1:-1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 237,
+        "before": "teacher:8-4:+1;staff_a:6-4:-1;staff_a:12-3:-1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 244,
+        "before": "teacher:8-4:+1;staff_a:8-4:+1;staff_a:12-3:-1",
+        "after": "teacher:8-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "33be0684433e99a8b8b7cf62ac16193eb8b419513606dc126ac12d117af6bd2e",
+    "previousDraftSHA256": "9d345472236bf821758c1f7a06cc0cb4f2967353be2ba760a0217e9a4d2b9a81",
+    "removedReasonKeys": [
+      "R1:staff_a:6-4",
+      "R1:staff_a:12-3",
+      "R2:staff_a:8-4",
+      "R2:staff_a:11-1",
+      "R3:staff_a:6-4",
+      "R3:staff_a:12-3",
+      "R4:staff_a:8-4",
+      "R4:staff_a:12-3"
+    ]
   }
 }

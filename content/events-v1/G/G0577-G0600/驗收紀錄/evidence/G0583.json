@@ -219,17 +219,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:9-4": "職員再次確認安全照看視線與交接責任",
-        "R2:staff_a:9-4": "職員更具體核對照看交接風險",
-        "R2:staff_a:10-4": "職員實際與教師共同整理接續條件",
         "R2:teacher:9-4": "教師實際核對安全候位及交接風險",
-        "R3:staff_a:9-4": "職員在審視替代位置後辨識新安全盲點",
-        "R3:staff_a:10-4": "職員實際提供視線限制供教師申請評估",
         "R3:teacher:9-4": "教師實際進行候位安全與隱私並行的風險核對",
-        "R4:staff_a:9-4": "職員發現原分流計算中的照看空檔",
-        "R4:staff_a:10-4": "職員實際與教師協同修正人力評估",
         "R4:teacher:9-4": "教師核對兩處安全交接條件後才提交提案",
-        "R1:staff_a:4-2": "職員實際標清自己可直接照看的範圍並確認成人交接，對交接不可預期的保障需求稍緩；不是安全意識分數",
         "R1:teacher:2-3": "導師在必要交接妥當後真的坐下休息，自己的既有疲勞略緩；不重複計算原已完成的安全交接作新增警覺"
       },
       "semanticReviewed": true,
@@ -253,7 +245,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "34e74cb80fd9e3ffff0408d9df02ac7b1868038a458adbf6717c29d14eb203d4",
+    "draftSha256": "b57d794ba0f525fa5daf483c9b25506028efbc04c34e3e36a67953c89a45b7a7",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0583",
+    "sourcePath": "content/events-v1/G/G0577-G0600/G0583.md",
+    "beforeSHA256": "34e74cb80fd9e3ffff0408d9df02ac7b1868038a458adbf6717c29d14eb203d4",
+    "afterSHA256": "b57d794ba0f525fa5daf483c9b25506028efbc04c34e3e36a67953c89a45b7a7",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 227,
+        "before": "staff_a:9-4:+1;staff_a:4-2:-1;teacher:2-3:-1",
+        "after": "teacher:2-3:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "4-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 234,
+        "before": "staff_a:9-4:+1;staff_a:10-4:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 241,
+        "before": "staff_a:9-4:+1;staff_a:10-4:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 248,
+        "before": "staff_a:9-4:+1;staff_a:10-4:+1;teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "05a9148ba8f5e7750ebbc6396d00e41e30ab2f25f3fc35342a29b3c1801f292e",
+    "previousDraftSHA256": "34e74cb80fd9e3ffff0408d9df02ac7b1868038a458adbf6717c29d14eb203d4",
+    "removedReasonKeys": [
+      "R1:staff_a:9-4",
+      "R2:staff_a:9-4",
+      "R2:staff_a:10-4",
+      "R3:staff_a:9-4",
+      "R3:staff_a:10-4",
+      "R4:staff_a:9-4",
+      "R4:staff_a:10-4",
+      "R1:staff_a:4-2"
+    ]
   }
 }

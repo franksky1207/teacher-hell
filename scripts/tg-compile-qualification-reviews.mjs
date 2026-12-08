@@ -3,6 +3,8 @@ import {readFile,readdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {basename,dirname,join,resolve,relative} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {numericEvidencePath,numericSourcePins} from './tg-numeric-source-pins.mjs';
+import {restorePreCleanupSource} from './tg-contextual-numeric-migration.js';
 import {syncTGCareerCatalog} from './tg-career-catalog.mjs';
 import {inventoryRows} from './tg-qualification-inventory.mjs';
 import {CALENDAR,calendarDay,gradeAt,SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
@@ -72,7 +74,7 @@ const T6_SIGNED_BATCHES=[
  ['T6-112-150-',112,150,'T6-5:before','4823b2c6cedee0d5db10833042818f69e1f2dd7f'],
 ];
 const T1_VISIT='content/events-v1/T/T1-高一上/T1-4-日本學校參訪前後/驗收紀錄';
-async function evidenceFor(root,story,review){
+async function evidenceFor(root,story,review,cleanup=null){
  const expected=join(dirname(story.sourcePath),'驗收紀錄','evidence',story.id+'.json');
  const alignedT=join(dirname(story.sourcePath),'驗收紀錄','正式審查證據',story.id+'.json');
  const file=review.evidencePath??expected;
@@ -196,7 +198,7 @@ async function evidenceFor(root,story,review){
    need((file===expected||file===alignedT&&data.storyId===story.id||signedSibling)&&data.verdict==='approved',story.id,'T per-story evidence is not approved');
   }
  }
- return {path:file,sha256:hash(raw)};
+ return {path:file,sha256:cleanup&&story.type==='G'&&file===numericEvidencePath(story)?cleanup.previousEvidenceSHA256:hash(raw)};
 }
 function reviewChecks(checks,cast,id){
  need(Array.isArray(checks),id,'checks must be an array');
@@ -288,17 +290,19 @@ function reviewChecks(checks,cast,id){
   }else throw Error(`19-B ${id}: unsupported qualifier ${c.kind}`);
  }
 }
-export async function compileReviewRecord(root,story,entry){
+export async function compileReviewRecord(root,story,entry,cleanup=null){
  const id=story?.id??entry?.id;
  keys(entry,['id','sha256','profile','slots','dayKinds','timeProfile','dayRequirements','slotRequirements','cast','checks','participantInformedByOpening','quotes','local','external','state','reason','evidencePath','conflict'],id);
- need(story&&entry.id===id&&entry.sha256===story.sha256,id,'unrecognized ID or pinned source mismatch');
- const raw=await readFile(join(root,story.sourcePath),'utf8');
+ need(story&&entry.id===id&&(entry.sha256===story.sha256||
+  cleanup?.beforeSHA256===entry.sha256&&cleanup?.afterSHA256===story.sha256),id,'unrecognized ID or pinned source mismatch');
+ const currentRaw=await readFile(join(root,story.sourcePath),'utf8');
+ const raw=cleanup?restorePreCleanupSource(currentRaw,cleanup):currentRaw;
  need(hash(raw)===entry.sha256,id,'source bytes changed');
  const sections=reviewSections(raw);
  keys(entry.quotes,Object.keys(sections),id);
  for(const [k,s] of Object.entries(sections))need(str(entry.quotes[k])&&s.includes(entry.quotes[k]),id,`quote is not in the approved ${k} section`);
  need(str(entry.local,6)&&str(entry.external,6),id,'separate opening and external reasoning required');
- const evidence=await evidenceFor(root,story,entry);
+ const evidence=await evidenceFor(root,cleanup?{...story,sha256:entry.sha256}:story,entry,cleanup);
  if(entry.state==='engineering'||entry.state==='conflict'){
   need(str(entry.reason,6)&&!['profile','slots','dayKinds','timeProfile','dayRequirements','slotRequirements','cast','checks','participantInformedByOpening'].some(k=>Object.hasOwn(entry,k)),id,'unresolved entry cannot emit a rule');
   if(entry.state==='conflict'){
@@ -364,6 +368,7 @@ export async function compileQualificationReviews(root=repo){
  need(files.length>0,'packets','no review packets');
  // Old unresolved decisions remain reproducible after a scoped manuscript
  // replacement. The archive contains hashes and references only, never rules.
+ const pin=numericSourcePins(root);
  const archive=JSON.parse(await readFile(join(root,'docs/19-B8-G七篇歷史資格封存.json'),'utf8'));
  const accepted={},engineering={},conflicts={},checked={};
  for(const file of files){
@@ -382,13 +387,15 @@ export async function compileQualificationReviews(root=repo){
     // Do not apply the old conditions to a new manuscript or newly emit an
     // executable rule. The new manuscript is checked by the B8 compiler.
     result={evidence:old.oldEvidence,unresolved:'engineering',reason:row.reason};
-   }else result=await compileReviewRecord(root,story,row);
+   }else result=await compileReviewRecord(root,story,row,story?.sha256!==row.sha256?await pin(story):null);
    checked[row.id]={packet:path,line:i+1,evidence:result.evidence};
    if(result.rule)accepted[row.id]=result.rule;
    else (result.unresolved==='conflict'?conflicts:engineering)[row.id]={...checked[row.id],reason:result.reason,...(result.conflict?{conflict:result.conflict}:{})};
   }
  }
- inventoryRows(catalogue,{...TG_BASE_QUALIFICATIONS,...accepted});
+ // Old qualification packets remain read-only history. Their SHA remains
+ // the source actually reviewed, while the B8 compiler emits the current SHA.
+ inventoryRows(catalogue.map(s=>accepted[s.id]?{...s,sha256:accepted[s.id].sha256}:s),{...TG_BASE_QUALIFICATIONS,...accepted});
  const sorted=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>order(a,b)));
  const pending=catalogue.map(s=>s.id).filter(id=>!Object.hasOwn(checked,id)&&!Object.hasOwn(TG_BASE_QUALIFICATIONS,id));
  const summary={total:catalogue.length,baseline:Object.keys(TG_BASE_QUALIFICATIONS).length,added:Object.keys(accepted).length,

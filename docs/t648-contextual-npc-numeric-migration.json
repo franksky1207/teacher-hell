@@ -1,0 +1,2607 @@
+{
+  "schemaVersion": 1,
+  "scope": "T648-contextual-npc-numeric-only",
+  "originalAuthority": "docs/t648-owner-acceptance-20261129.json",
+  "approvalPolicy": "Keep historical evidence and signature bytes unchanged. Current-version validity requires reconstructing the exact originally signed T tree and independently validating every changed result as deletion-only for contextual NPCs. This is not a fresh independent review or AVG replay.",
+  "stories": [
+    {
+      "storyId": "T1-004",
+      "sourcePath": "content/events-v1/T/T1-高一上/T1-1-首次進班與建班/單一池/T1-004.md",
+      "beforeSHA256": "0ecf90a4f10c9939abaca839a8cd776de7b49280af86d46151d96e4b3c403fd8",
+      "afterSHA256": "d7a2095d39fd7419953d47faeede3d1a58618523393e9fea92a020d7804e8ea5",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 363,
+          "before": "student_a:5-3:+2; student_a:9-2:+1; student_a:11-4:+1; student_a:12-4:-1; student_b:5-3:-1; student_b:9-2:+1; subject_teacher_a:9-2:+1; subject_teacher_a:12-4:+1",
+          "after": "student_a:5-3:+2; student_a:9-2:+1; student_a:11-4:+1; student_a:12-4:-1; student_b:5-3:-1; student_b:9-2:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 370,
+          "before": "student_a:5-3:+2; student_a:9-2:+2; student_a:11-4:+1; student_a:12-4:-1; student_b:5-3:+1; student_b:9-2:+2; student_b:11-4:+1; subject_teacher_a:9-2:+1; subject_teacher_a:12-4:+1",
+          "after": "student_a:5-3:+2; student_a:9-2:+2; student_a:11-4:+1; student_a:12-4:-1; student_b:5-3:+1; student_b:9-2:+2; student_b:11-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 377,
+          "before": "student_a:5-3:+2; student_a:9-2:+2; student_a:11-4:+2; student_a:12-4:-1; student_b:9-2:+1; student_b:11-4:+1; subject_teacher_a:9-2:+1; subject_teacher_a:11-4:+2",
+          "after": "student_a:5-3:+2; student_a:9-2:+2; student_a:11-4:+2; student_a:12-4:-1; student_b:9-2:+1; student_b:11-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-4",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 384,
+          "before": "student_a:5-3:+1; student_a:9-2:+1; student_a:12-4:+1; student_b:5-3:+1; student_b:9-2:+1; subject_teacher_a:9-2:-1; subject_teacher_a:12-4:-1",
+          "after": "student_a:5-3:+1; student_a:9-2:+1; student_a:12-4:+1; student_b:5-3:+1; student_b:9-2:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-4",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 391,
+          "before": "student_a:5-3:+1; student_a:9-2:+2; student_a:11-4:+1; student_a:12-4:-1; student_b:9-2:+1; student_b:11-4:+1; subject_teacher_a:9-2:+1; subject_teacher_a:12-4:+1",
+          "after": "student_a:5-3:+1; student_a:9-2:+2; student_a:11-4:+1; student_a:12-4:-1; student_b:9-2:+1; student_b:11-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 398,
+          "before": "student_a:5-3:-1; student_a:9-2:+1; student_a:12-4:+2; student_b:5-3:+1; student_b:9-2:+1; student_b:12-4:+1; subject_teacher_a:9-2:+1; subject_teacher_a:12-4:+1",
+          "after": "student_a:5-3:-1; student_a:9-2:+1; student_a:12-4:+2; student_b:5-3:+1; student_b:9-2:+1; student_b:12-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 405,
+          "before": "student_a:5-3:-1; student_a:9-2:-1; student_a:11-4:-1; student_a:12-4:+2; student_b:5-3:+1; student_b:9-2:+1; subject_teacher_a:9-2:-1; subject_teacher_a:12-4:-1",
+          "after": "student_a:5-3:-1; student_a:9-2:-1; student_a:11-4:-1; student_a:12-4:+2; student_b:5-3:+1; student_b:9-2:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-4",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 412,
+          "before": "student_a:5-3:+2; student_a:9-2:+2; student_a:11-4:+2; student_a:12-4:-1; student_b:9-2:+1; student_b:11-4:+1; subject_teacher_a:9-2:+1; subject_teacher_a:12-4:+1",
+          "after": "student_a:5-3:+2; student_a:9-2:+2; student_a:11-4:+2; student_a:12-4:-1; student_b:9-2:+1; student_b:11-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-4",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T1-008",
+      "sourcePath": "content/events-v1/T/T1-高一上/T1-1-首次進班與建班/單一池/T1-008.md",
+      "beforeSHA256": "588f9dbb6028249af04527fe4879f0c8b9dbc87e4fca98860a86050ed35640b8",
+      "afterSHA256": "847c756693b1238cf911cb060f264a4cd5d9e4f95e3fc377986b50993025d7c6",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 428,
+          "before": "student_a:5-4:-1; student_a:8-2:-1; student_a:10-2:+1; student_a:11-4:+1; subject_teacher_a:8-2:+1; subject_teacher_a:10-2:+1",
+          "after": "student_a:5-4:-1; student_a:8-2:-1; student_a:10-2:+1; student_a:11-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 435,
+          "before": "student_a:5-4:-2; student_a:8-2:-2; student_a:10-2:-1; student_a:11-4:+2; subject_teacher_a:5-4:-1; subject_teacher_a:8-2:-1; subject_teacher_a:11-4:+2",
+          "after": "student_a:5-4:-2; student_a:8-2:-2; student_a:10-2:-1; student_a:11-4:+2",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-4",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-4",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 442,
+          "before": "student_a:5-4:+1; student_a:8-2:+1; student_a:10-2:+1; student_a:11-4:-1; subject_teacher_a:8-2:+1; subject_teacher_a:10-2:+1",
+          "after": "student_a:5-4:+1; student_a:8-2:+1; student_a:10-2:+1; student_a:11-4:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 449,
+          "before": "student_a:5-4:-1; student_a:8-2:-1; student_a:10-2:-1; student_a:11-4:+1; subject_teacher_a:8-2:-1; subject_teacher_a:11-4:+1",
+          "after": "student_a:5-4:-1; student_a:8-2:-1; student_a:10-2:-1; student_a:11-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 456,
+          "before": "student_a:5-4:+2; student_a:8-2:+1; student_a:10-2:+2; student_a:11-4:-1; subject_teacher_a:5-4:+1; subject_teacher_a:8-2:+1; subject_teacher_a:10-2:+2",
+          "after": "student_a:5-4:+2; student_a:8-2:+1; student_a:10-2:+2; student_a:11-4:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 463,
+          "before": "student_a:5-4:+1; student_a:8-2:+1; student_a:10-2:+1; student_a:11-4:-1; subject_teacher_a:8-2:-1; subject_teacher_a:10-2:-1",
+          "after": "student_a:5-4:+1; student_a:8-2:+1; student_a:10-2:+1; student_a:11-4:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 470,
+          "before": "student_a:5-4:-2; student_a:8-2:-1; student_a:10-2:-1; student_a:11-4:+2; subject_teacher_a:8-2:+1; subject_teacher_a:10-2:+1",
+          "after": "student_a:5-4:-2; student_a:8-2:-1; student_a:10-2:-1; student_a:11-4:+2",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 477,
+          "before": "student_a:5-4:-1; student_a:8-2:-1; student_a:10-2:+1; student_a:11-4:+1; subject_teacher_a:8-2:-1; subject_teacher_a:11-4:+1",
+          "after": "student_a:5-4:-1; student_a:8-2:-1; student_a:10-2:+1; student_a:11-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-4",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T1-016",
+      "sourcePath": "content/events-v1/T/T1-高一上/T1-1-首次進班與建班/單一池/T1-016.md",
+      "beforeSHA256": "f692fbb41d917987cbf2d13d7c98690d46179c067fbc187de6f9f68f3e41713f",
+      "afterSHA256": "58a13b9d1f3e7aee832c2efd58abccc0533d1875a1154b2cc8dac1316ea4e2d2",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 338,
+          "before": "student_a:5-1:+1; student_a:9-1:+2; subject_teacher_a:9-1:+1; subject_teacher_a:10-2:-1",
+          "after": "student_a:5-1:+1; student_a:9-1:+2",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 345,
+          "before": "student_a:5-1:+2; student_a:9-1:+1; subject_teacher_a:8-2:-1; subject_teacher_a:9-1:+1",
+          "after": "student_a:5-1:+2; student_a:9-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 352,
+          "before": "student_a:5-1:+1; student_a:9-1:+1; subject_teacher_a:10-2:-1; subject_teacher_a:9-1:+1",
+          "after": "student_a:5-1:+1; student_a:9-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 359,
+          "before": "subject_teacher_a:8-2:+2; subject_teacher_a:9-1:+1; student_a:5-1:-1; student_a:9-1:+1",
+          "after": "student_a:5-1:-1; student_a:9-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 366,
+          "before": "student_a:8-2:+1; student_a:10-2:+2; subject_teacher_a:9-1:+1; subject_teacher_a:10-2:+1",
+          "after": "student_a:8-2:+1; student_a:10-2:+2",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 373,
+          "before": "student_a:9-1:+2; student_a:5-1:+1; subject_teacher_a:9-1:+2; subject_teacher_a:8-2:-1",
+          "after": "student_a:9-1:+2; student_a:5-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-1",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 380,
+          "before": "student_a:5-1:-2; student_a:10-2:+1; subject_teacher_a:8-2:-1; subject_teacher_a:9-1:+1",
+          "after": "student_a:5-1:-2; student_a:10-2:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 387,
+          "before": "student_a:5-1:+1; subject_teacher_a:10-2:-1; subject_teacher_a:9-1:+1; student_a:10-2:-1",
+          "after": "student_a:5-1:+1; student_a:10-2:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-1",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T1-018",
+      "sourcePath": "content/events-v1/T/T1-高一上/T1-1-首次進班與建班/單一池/T1-018.md",
+      "beforeSHA256": "4a0145bce6c41c49ed1166867e8ab93376c66be61bcbc7436b6a7466050fc9bf",
+      "afterSHA256": "cc04b274338c608051cdd8d95df81e685b878504490916a7a738101bad1ff3bc",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 281,
+          "before": "student_a:5-1:+1; student_a:11-2:-1; student_b:5-1:+2; student_b:11-2:-1; subject_teacher_a:5-1:+1; subject_teacher_a:11-2:-1; teacher:11-2:+1",
+          "after": "student_a:5-1:+1; student_a:11-2:-1; student_b:5-1:+2; student_b:11-2:-1; teacher:11-2:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 288,
+          "before": "student_a:5-1:+2; student_a:10-2:-1; subject_teacher_a:10-2:-1; subject_teacher_a:11-2:-1; teacher:11-2:-1; student_b:5-1:-1; student_b:11-2:-1",
+          "after": "student_a:5-1:+2; student_a:10-2:-1; teacher:11-2:-1; student_b:5-1:-1; student_b:11-2:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 295,
+          "before": "student_a:5-1:+2; student_a:11-2:+1; student_b:11-2:-2; student_b:5-1:+1; subject_teacher_a:10-2:-1; subject_teacher_a:11-2:-1; teacher:11-2:+1",
+          "after": "student_a:5-1:+2; student_a:11-2:+1; student_b:11-2:-2; student_b:5-1:+1; teacher:11-2:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 302,
+          "before": "student_b:11-2:+2; student_b:5-1:-1; student_a:12-4:+1; student_a:11-2:-1; teacher:11-2:-1; subject_teacher_a:10-2:-1; subject_teacher_a:11-2:-1",
+          "after": "student_b:11-2:+2; student_b:5-1:-1; student_a:12-4:+1; student_a:11-2:-1; teacher:11-2:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 309,
+          "before": "student_a:10-2:-1; student_b:11-2:+1; student_b:5-1:+1; student_a:11-2:-1; subject_teacher_a:11-2:-1; subject_teacher_a:10-2:-1; teacher:11-2:-1",
+          "after": "student_a:10-2:-1; student_b:11-2:+1; student_b:5-1:+1; student_a:11-2:-1; teacher:11-2:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 316,
+          "before": "student_a:5-1:+1; student_a:11-2:-1; student_b:11-2:-1; student_b:5-1:+1; teacher:11-2:+1; subject_teacher_a:10-2:+1; subject_teacher_a:11-2:-1",
+          "after": "student_a:5-1:+1; student_a:11-2:-1; student_b:11-2:-1; student_b:5-1:+1; teacher:11-2:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 323,
+          "before": "student_a:10-2:+2; student_a:11-2:-1; student_b:11-2:+2; student_b:5-1:+1; subject_teacher_a:12-4:+1; subject_teacher_a:11-2:-1; teacher:11-2:+1",
+          "after": "student_a:10-2:+2; student_a:11-2:-1; student_b:11-2:+2; student_b:5-1:+1; teacher:11-2:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 330,
+          "before": "student_a:5-1:+1; student_a:10-2:-1; student_b:5-1:+2; student_b:11-2:+1; subject_teacher_a:10-2:-1; teacher:11-2:+1; subject_teacher_a:11-2:-1",
+          "after": "student_a:5-1:+1; student_a:10-2:-1; student_b:5-1:+2; student_b:11-2:+1; teacher:11-2:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-2",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T1-023",
+      "sourcePath": "content/events-v1/T/T1-高一上/T1-1-首次進班與建班/單一池/T1-023.md",
+      "beforeSHA256": "682426c31050ca05ac9589c2cb2778a20659c8f8492de084374f3868d4bbfbe0",
+      "afterSHA256": "27cc527d816dd98c607ce7b077f9a77a5fbaeecf6928a6f042c642800d431ffe",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 312,
+          "before": "teacher:8-4:+1; student_a:5-1:+1; student_a:10-1:+1; subject_teacher_a:8-4:+1; subject_teacher_a:10-1:+1",
+          "after": "teacher:8-4:+1; student_a:5-1:+1; student_a:10-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 319,
+          "before": "teacher:8-4:+1; student_a:5-1:+2; student_a:10-1:+2; subject_teacher_a:10-1:+1; subject_teacher_a:8-4:+1",
+          "after": "teacher:8-4:+1; student_a:5-1:+2; student_a:10-1:+2",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 326,
+          "before": "teacher:8-4:+1; student_a:5-1:-1; student_a:10-1:-1; subject_teacher_a:10-1:+1; subject_teacher_a:8-4:+1",
+          "after": "teacher:8-4:+1; student_a:5-1:-1; student_a:10-1:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 333,
+          "before": "teacher:8-4:+1; student_a:5-1:+2; student_a:8-4:+2; subject_teacher_a:10-1:+2; subject_teacher_a:8-4:+1",
+          "after": "teacher:8-4:+1; student_a:5-1:+2; student_a:8-4:+2",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 340,
+          "before": "teacher:8-4:-1; student_a:5-1:-1; student_a:10-1:-1; subject_teacher_a:8-4:+1; subject_teacher_a:10-1:+1",
+          "after": "teacher:8-4:-1; student_a:5-1:-1; student_a:10-1:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 347,
+          "before": "teacher:8-4:+1; student_a:10-1:+2; student_a:5-1:+1; subject_teacher_a:11-4:+1; subject_teacher_a:10-1:+1",
+          "after": "teacher:8-4:+1; student_a:10-1:+2; student_a:5-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 354,
+          "before": "teacher:8-4:+1; student_a:5-1:+1; student_a:10-1:+1; subject_teacher_a:10-1:+1; subject_teacher_a:8-4:+1",
+          "after": "teacher:8-4:+1; student_a:5-1:+1; student_a:10-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 361,
+          "before": "teacher:8-4:+1; student_a:5-1:+2; student_a:10-1:+2; subject_teacher_a:11-4:+2; subject_teacher_a:10-1:+1",
+          "after": "teacher:8-4:+1; student_a:5-1:+2; student_a:10-1:+2",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-4",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T1-046",
+      "sourcePath": "content/events-v1/T/T1-高一上/T1-2-高中新生適應/單一池/T1-046.md",
+      "beforeSHA256": "5956a17594072ab8372b3500606f18f2d1dec0d22bf7a19d43be465f57f6cd5a",
+      "afterSHA256": "76ba7903dd1cbf2933f242d4986df57da52d5a95a18a2530b9790dbd8523647a",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 243,
+          "before": "student_a:8-3:+2; student_a:9-2:+1; teacher:8-3:-1; subject_teacher_a:9-2:+1; subject_teacher_a:10-1:+1",
+          "after": "student_a:8-3:+2; student_a:9-2:+1; teacher:8-3:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 250,
+          "before": "subject_teacher_a:8-3:+2; student_a:8-3:+1; subject_teacher_a:10-1:+1; student_a:10-1:+1; teacher:8-3:-1",
+          "after": "student_a:8-3:+1; student_a:10-1:+1; teacher:8-3:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-3",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 257,
+          "before": "student_a:9-2:+2; student_a:10-1:+1; teacher:8-3:-1; subject_teacher_a:9-2:+1; subject_teacher_a:10-1:+1",
+          "after": "student_a:9-2:+2; student_a:10-1:+1; teacher:8-3:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 264,
+          "before": "subject_teacher_a:8-3:+2; student_a:10-1:+1; subject_teacher_a:9-2:+1; student_a:9-2:+1; teacher:8-3:-2",
+          "after": "student_a:10-1:+1; student_a:9-2:+1; teacher:8-3:-2",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-3",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 271,
+          "before": "student_a:8-3:+1; student_a:10-1:+1; teacher:8-3:-1; subject_teacher_a:9-2:+1; subject_teacher_a:10-1:+1",
+          "after": "student_a:8-3:+1; student_a:10-1:+1; teacher:8-3:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 278,
+          "before": "student_a:5-1:+1; student_a:8-3:-1; teacher:8-3:-1; subject_teacher_a:9-2:-1; subject_teacher_a:10-1:-1",
+          "after": "student_a:5-1:+1; student_a:8-3:-1; teacher:8-3:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 285,
+          "before": "student_a:10-1:+1; subject_teacher_a:8-3:+1; student_a:9-2:+1; subject_teacher_a:10-1:+2; teacher:8-3:-1",
+          "after": "student_a:10-1:+1; student_a:9-2:+1; teacher:8-3:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-3",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 292,
+          "before": "student_a:8-3:+2; student_a:9-2:+1; teacher:8-3:-1; subject_teacher_a:9-2:+1; subject_teacher_a:10-1:+1",
+          "after": "student_a:8-3:+2; student_a:9-2:+1; teacher:8-3:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "9-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-1",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T1-104",
+      "sourcePath": "content/events-v1/T/T1-高一上/T1-4-日本學校參訪前後/活動前/T1-104.md",
+      "beforeSHA256": "594cd8065f8abcbb17d4cad7ce3513aa09ed67d770d681f84010d1962dc6676c",
+      "afterSHA256": "7433206b8fdeb5c63ad2c94388e514a3dac2139571e5d1be2b802c9d0e99d426",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 306,
+          "before": "student_a:5-1:+1; student_a:3-3:+1; staff_a:5-1:+1; staff_a:10-3:+1; teacher:3-3:+1",
+          "after": "student_a:5-1:+1; student_a:3-3:+1; teacher:3-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "5-1",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 313,
+          "before": "staff_a:10-3:+1; staff_a:5-1:+1; student_a:10-3:+1; student_a:11-3:+1; teacher:3-3:+1",
+          "after": "student_a:10-3:+1; student_a:11-3:+1; teacher:3-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "10-3",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "5-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 320,
+          "before": "student_a:11-3:+1; student_a:3-3:+1; staff_a:5-1:+1; staff_a:11-3:+1; teacher:3-3:+1",
+          "after": "student_a:11-3:+1; student_a:3-3:+1; teacher:3-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "5-1",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "11-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 327,
+          "before": "student_a:3-3:-1; student_a:10-3:+1; staff_a:10-3:+1; staff_a:5-1:+1; teacher:3-3:+1",
+          "after": "student_a:3-3:-1; student_a:10-3:+1; teacher:3-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "10-3",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "5-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 334,
+          "before": "staff_a:5-1:+1; staff_a:10-3:+1; student_a:5-1:+1; student_a:11-3:+1; teacher:3-3:+1",
+          "after": "student_a:5-1:+1; student_a:11-3:+1; teacher:3-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "5-1",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 341,
+          "before": "student_a:10-3:-1; student_a:3-3:+1; staff_a:5-1:+1; staff_a:10-3:+1; teacher:3-3:+1",
+          "after": "student_a:10-3:-1; student_a:3-3:+1; teacher:3-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "5-1",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 348,
+          "before": "student_a:11-3:+2; student_a:3-3:+1; staff_a:11-3:+1; staff_a:10-3:+1; teacher:3-3:+1",
+          "after": "student_a:11-3:+2; student_a:3-3:+1; teacher:3-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "11-3",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 355,
+          "before": "staff_a:3-3:+1; staff_a:11-3:+1; student_a:3-3:+1; student_a:10-3:+1; teacher:3-3:+1",
+          "after": "student_a:3-3:+1; student_a:10-3:+1; teacher:3-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "3-3",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "11-3",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T1-105",
+      "sourcePath": "content/events-v1/T/T1-高一上/T1-4-日本學校參訪前後/活動前/T1-105.md",
+      "beforeSHA256": "9bb53b14340b09b84d06939b743060e46d2a6f025b03a8ee752d59900a1524b9",
+      "afterSHA256": "088867a2f6c2eea8fcfe6bf5873421edcc4c31ca55212129b68be116a218c8ff",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 306,
+          "before": "teacher:1-1:+1; student_a:5-2:+1; student_a:1-1:+1; staff_a:1-1:+1; staff_a:10-4:+1",
+          "after": "teacher:1-1:+1; student_a:5-2:+1; student_a:1-1:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "1-1",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 313,
+          "before": "teacher:1-1:+1; staff_a:10-4:+1; staff_a:1-1:+1; student_a:1-1:+1; student_a:10-4:+1",
+          "after": "teacher:1-1:+1; student_a:1-1:+1; student_a:10-4:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "1-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 320,
+          "before": "teacher:1-1:+1; student_a:12-4:+1; student_a:1-1:+1; staff_a:12-4:+1; staff_a:10-4:+1",
+          "after": "teacher:1-1:+1; student_a:12-4:+1; student_a:1-1:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "12-4",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 327,
+          "before": "teacher:1-1:+1; student_a:1-1:-1; student_a:10-4:+1; staff_a:10-4:+1; staff_a:12-4:+1",
+          "after": "teacher:1-1:+1; student_a:1-1:-1; student_a:10-4:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "12-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 334,
+          "before": "teacher:1-1:+1; staff_a:5-2:+1; staff_a:1-1:+1; student_a:1-1:+1; student_a:10-4:+1",
+          "after": "teacher:1-1:+1; student_a:1-1:+1; student_a:10-4:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "5-2",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "1-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 341,
+          "before": "teacher:1-1:+1; student_a:10-4:-1; student_a:1-1:+1; staff_a:10-4:+1; staff_a:12-4:-1",
+          "after": "teacher:1-1:+1; student_a:10-4:-1; student_a:1-1:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "12-4",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 348,
+          "before": "teacher:1-1:+1; student_a:12-4:+2; student_a:1-1:+1; staff_a:5-2:+1; staff_a:10-4:+1",
+          "after": "teacher:1-1:+1; student_a:12-4:+2; student_a:1-1:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "5-2",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 355,
+          "before": "teacher:1-1:+1; staff_a:1-1:+1; staff_a:10-4:+1; student_a:1-1:+1; student_a:10-4:+1",
+          "after": "teacher:1-1:+1; student_a:1-1:+1; student_a:10-4:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "1-1",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T3-054",
+      "sourcePath": "content/events-v1/T/T3-高二上/T3-2-高二校慶擺攤/活動前/T3-054.md",
+      "beforeSHA256": "db00f13116d268069e044617b87a12bcc418861512297ecfd7f5b81a1c655d32",
+      "afterSHA256": "45e4333b62d8e9a9a81491c388f0ea15fdb2a2efbdfbd0d5ddba8ff7a41c984e",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 401,
+          "before": "student_a:4-2:+1; student_a:5-3:+1; student_a:10-4:+2; subject_teacher_a:5-3:+1; subject_teacher_a:10-4:+1; teacher:4-2:+2",
+          "after": "student_a:4-2:+1; student_a:5-3:+1; student_a:10-4:+2; teacher:4-2:+2",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-3",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 408,
+          "before": "student_a:4-2:+2; student_a:6-4:-1; subject_teacher_a:4-2:+1; subject_teacher_a:10-4:+1; teacher:4-2:+1; teacher:6-4:-1",
+          "after": "student_a:4-2:+2; student_a:6-4:-1; teacher:4-2:+1; teacher:6-4:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "4-2",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 415,
+          "before": "student_a:5-3:+1; student_a:6-4:-1; subject_teacher_a:5-3:+2; subject_teacher_a:4-2:+1; teacher:4-2:+1; teacher:6-4:-1",
+          "after": "student_a:5-3:+1; student_a:6-4:-1; teacher:4-2:+1; teacher:6-4:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-3",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "4-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 422,
+          "before": "student_a:6-4:+1; student_a:10-4:-2; subject_teacher_a:5-3:-2; subject_teacher_a:6-4:+2; teacher:4-2:-1; teacher:6-4:+1",
+          "after": "student_a:6-4:+1; student_a:10-4:-2; teacher:4-2:-1; teacher:6-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-3",
+              "delta": -2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "6-4",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 429,
+          "before": "student_a:6-4:+2; student_a:4-2:-1; subject_teacher_a:6-4:+1; subject_teacher_a:4-2:-1; teacher:6-4:+1; teacher:4-2:-1",
+          "after": "student_a:6-4:+2; student_a:4-2:-1; teacher:6-4:+1; teacher:4-2:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "6-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "4-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 436,
+          "before": "student_a:4-2:-2; student_a:5-3:-1; subject_teacher_a:10-4:-1; subject_teacher_a:4-2:-1; teacher:6-4:+1",
+          "after": "student_a:4-2:-2; student_a:5-3:-1; teacher:6-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "4-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 443,
+          "before": "subject_teacher_a:5-3:-2; subject_teacher_a:6-4:+1; subject_teacher_a:10-4:-2; student_a:6-4:+1; student_a:10-4:-1; teacher:4-2:-1; teacher:6-4:+1",
+          "after": "student_a:6-4:+1; student_a:10-4:-1; teacher:4-2:-1; teacher:6-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-3",
+              "delta": -2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "6-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 450,
+          "before": "student_a:4-2:+1; student_a:10-4:+2; subject_teacher_a:5-3:+2; subject_teacher_a:10-4:+2; teacher:4-2:+2; teacher:6-4:-1",
+          "after": "student_a:4-2:+1; student_a:10-4:+2; teacher:4-2:+2; teacher:6-4:-1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-3",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T3-077",
+      "sourcePath": "content/events-v1/T/T3-高二上/T3-2-高二校慶擺攤/活動後/T3-077.md",
+      "beforeSHA256": "23f0fa2bbd8ddfe4a1b1109092ec94bbfedc4a110635894d8a51f3113f86b673",
+      "afterSHA256": "eb34b78a2292841396bee1f6f25887e428fa0480d94d60f8b1305a817cb000dd",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 275,
+          "before": "student_a:1-1:+2; student_a:8-3:-1; staff_a:6-3:+1; staff_a:11-1:-1; teacher:8-3:-1; teacher:11-1:-1",
+          "after": "student_a:1-1:+2; student_a:8-3:-1; teacher:8-3:-1; teacher:11-1:-1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "11-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 282,
+          "before": "student_a:8-3:+1; student_a:1-1:+1; staff_a:11-1:-1; staff_a:6-3:+1; teacher:8-3:-1; teacher:6-3:+1",
+          "after": "student_a:8-3:+1; student_a:1-1:+1; teacher:8-3:-1; teacher:6-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "11-1",
+              "delta": -1
+            },
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 289,
+          "before": "student_a:1-1:+1; student_a:6-3:+1; staff_a:6-3:+1; teacher:6-3:+1; teacher:1-1:+1; staff_a:8-3:+1",
+          "after": "student_a:1-1:+1; student_a:6-3:+1; teacher:6-3:+1; teacher:1-1:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "8-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 296,
+          "before": "student_a:1-1:-1; student_a:8-3:-1; staff_a:11-1:+1; teacher:8-3:-1; teacher:11-1:+1; staff_a:8-3:+1",
+          "after": "student_a:1-1:-1; student_a:8-3:-1; teacher:8-3:-1; teacher:11-1:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "11-1",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "8-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 303,
+          "before": "student_a:8-3:-1; student_a:1-1:+1; staff_a:6-3:-1; staff_a:11-1:-1; teacher:1-1:+1; teacher:8-3:-1",
+          "after": "student_a:8-3:-1; student_a:1-1:+1; teacher:1-1:+1; teacher:8-3:-1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": -1
+            },
+            {
+              "slot": "staff_a",
+              "code": "11-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 310,
+          "before": "student_a:1-1:+1; student_a:8-3:-1; staff_a:8-3:+1; teacher:8-3:-1; teacher:1-1:+1; staff_a:11-1:-1",
+          "after": "student_a:1-1:+1; student_a:8-3:-1; teacher:8-3:-1; teacher:1-1:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "8-3",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "11-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 317,
+          "before": "student_a:6-3:+2; student_a:1-1:+1; staff_a:11-1:-1; teacher:1-1:+1; teacher:11-1:-1; staff_a:6-3:+1",
+          "after": "student_a:6-3:+2; student_a:1-1:+1; teacher:1-1:+1; teacher:11-1:-1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "11-1",
+              "delta": -1
+            },
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 324,
+          "before": "student_a:8-3:+1; student_a:1-1:+1; staff_a:6-3:-1; teacher:8-3:-1; teacher:1-1:+1; staff_a:8-3:+1",
+          "after": "student_a:8-3:+1; student_a:1-1:+1; teacher:8-3:-1; teacher:1-1:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": -1
+            },
+            {
+              "slot": "staff_a",
+              "code": "8-3",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T3-089",
+      "sourcePath": "content/events-v1/T/T3-高二上/T3-2-高二校慶擺攤/活動後/T3-089.md",
+      "beforeSHA256": "2c311a96e32cd92ca6d09fbf7aa2df5c90e5ae0646cbb5dd3d393e05c9148f80",
+      "afterSHA256": "0b88836231d835382cc1f3cfe738327a531c07f653fb7968f41cfe1e9aefa8dc",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 256,
+          "before": "teacher:4-2:+1; student_a:4-2:+1; student_a:10-4:+1; staff_a:6-3:+1; staff_a:10-4:+1",
+          "after": "teacher:4-2:+1; student_a:4-2:+1; student_a:10-4:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 263,
+          "before": "teacher:4-2:+1; student_a:6-3:+1; student_a:10-4:+1; staff_a:10-4:+1; staff_a:12-1:-1",
+          "after": "teacher:4-2:+1; student_a:6-3:+1; student_a:10-4:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "12-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 270,
+          "before": "teacher:4-2:+1; student_a:10-4:+2; student_a:6-3:+1; staff_a:12-1:+1; staff_a:10-4:+1",
+          "after": "teacher:4-2:+1; student_a:10-4:+2; student_a:6-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "12-1",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 277,
+          "before": "teacher:4-2:+2; student_a:12-1:+1; student_a:4-2:+1; staff_a:10-4:+1; staff_a:6-3:+1",
+          "after": "teacher:4-2:+2; student_a:12-1:+1; student_a:4-2:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 284,
+          "before": "teacher:4-2:+2; student_a:4-2:+2; student_a:10-4:+1; staff_a:6-3:+1; staff_a:10-4:+1",
+          "after": "teacher:4-2:+2; student_a:4-2:+2; student_a:10-4:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 291,
+          "before": "teacher:4-2:+1; student_a:6-3:+1; student_a:4-2:+1; staff_a:10-4:+1; staff_a:12-1:+1",
+          "after": "teacher:4-2:+1; student_a:6-3:+1; student_a:4-2:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "12-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 298,
+          "before": "teacher:4-2:+1; student_a:10-4:+2; student_a:4-2:+1; staff_a:6-3:+1; staff_a:10-4:+1",
+          "after": "teacher:4-2:+1; student_a:10-4:+2; student_a:4-2:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 305,
+          "before": "teacher:6-3:+1; student_a:4-2:+1; student_a:10-4:+1; staff_a:12-1:+1; staff_a:10-4:+1",
+          "after": "teacher:6-3:+1; student_a:4-2:+1; student_a:10-4:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "12-1",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T4-024",
+      "sourcePath": "content/events-v1/T/T4-高二下/T4-1-第二次升學輔導與大學博覽會/活動後/T4-024.md",
+      "beforeSHA256": "8132e078c8d511f095e11f9ee2ce175249e6aa0be410107f8d68e00e2928a1e0",
+      "afterSHA256": "8aa4f3dd59d7d67b13497fedf479713ed20b266587130ffbe04055376326e223",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 230,
+          "before": "student_a:4-3:+2; student_a:3-1:+1; subject_teacher_a:12-1:-1; subject_teacher_a:3-1:+1; teacher:4-3:+1",
+          "after": "student_a:4-3:+2; student_a:3-1:+1; teacher:4-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 236,
+          "before": "student_a:3-1:+1; student_a:11-2:+1; subject_teacher_a:3-1:+1; subject_teacher_a:12-1:-1; teacher:3-1:+1",
+          "after": "student_a:3-1:+1; student_a:11-2:+1; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 242,
+          "before": "subject_teacher_a:12-1:+2; subject_teacher_a:3-1:+1; student_a:3-1:+1; student_a:4-3:+2; teacher:3-1:+1",
+          "after": "student_a:3-1:+1; student_a:4-3:+2; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 248,
+          "before": "student_a:11-2:+1; student_a:3-1:+1; subject_teacher_a:3-1:+1; subject_teacher_a:12-1:-1; teacher:11-2:+1",
+          "after": "student_a:11-2:+1; student_a:3-1:+1; teacher:11-2:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 254,
+          "before": "subject_teacher_a:11-2:+2; subject_teacher_a:3-1:+1; student_a:3-1:+1; student_a:4-3:+1; teacher:3-1:+1",
+          "after": "student_a:3-1:+1; student_a:4-3:+1; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-2",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 260,
+          "before": "student_a:4-3:-1; student_a:3-1:+1; subject_teacher_a:3-1:+1; subject_teacher_a:12-1:-1; teacher:4-3:+1",
+          "after": "student_a:4-3:-1; student_a:3-1:+1; teacher:4-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 266,
+          "before": "subject_teacher_a:12-1:+1; subject_teacher_a:11-2:-1; teacher:3-1:+1; teacher:4-3:+1; student_a:3-1:+1; student_a:4-3:+1",
+          "after": "teacher:3-1:+1; teacher:4-3:+1; student_a:3-1:+1; student_a:4-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-2",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 272,
+          "before": "student_a:3-1:+2; student_a:4-3:+1; subject_teacher_a:12-1:-1; subject_teacher_a:3-1:+1; teacher:4-3:+1",
+          "after": "student_a:3-1:+2; student_a:4-3:+1; teacher:4-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T4-043",
+      "sourcePath": "content/events-v1/T/T4-高二下/T4-2-畢業旅行行前安排/活動前/T4-043.md",
+      "beforeSHA256": "f9bc1d3e3efbaba35c1a997ac6d4ca11b11399af567bbba09424ba5d67bab596",
+      "afterSHA256": "6c35deafca529a681e9f0a17cc9ad85f501bf7c73cad1321c5c3cc6c44d1ebee",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 221,
+          "before": "student_a:5-4:+1; student_a:3-4:+1; subject_teacher_a:10-4:+1; teacher:3-4:+1; subject_teacher_a:5-4:-1",
+          "after": "student_a:5-4:+1; student_a:3-4:+1; teacher:3-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-4",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 227,
+          "before": "student_a:6-2:-2; student_a:3-4:+1; subject_teacher_a:5-4:-1; subject_teacher_a:10-4:+1; teacher:3-4:+1",
+          "after": "student_a:6-2:-2; student_a:3-4:+1; teacher:3-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-4",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 233,
+          "before": "subject_teacher_a:10-4:+2; subject_teacher_a:5-4:-1; student_a:3-4:+2; student_a:5-4:-1; teacher:3-4:+1",
+          "after": "student_a:3-4:+2; student_a:5-4:-1; teacher:3-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 2
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-4",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 239,
+          "before": "student_a:5-4:+1; student_a:3-4:+1; subject_teacher_a:10-4:+1; subject_teacher_a:5-4:-1; teacher:3-4:+1",
+          "after": "student_a:5-4:+1; student_a:3-4:+1; teacher:3-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-4",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 245,
+          "before": "student_a:6-2:-1; student_a:3-4:+1; subject_teacher_a:10-4:+1; teacher:3-4:+1; subject_teacher_a:5-4:-1",
+          "after": "student_a:6-2:-1; student_a:3-4:+1; teacher:3-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-4",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 251,
+          "before": "student_a:10-4:+1; student_a:3-4:+1; subject_teacher_a:10-4:+1; subject_teacher_a:5-4:-1; teacher:3-4:+1",
+          "after": "student_a:10-4:+1; student_a:3-4:+1; teacher:3-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-4",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 257,
+          "before": "student_a:3-4:+1; student_a:6-2:-1; teacher:3-4:+1; subject_teacher_a:10-4:+1; subject_teacher_a:5-4:-1",
+          "after": "student_a:3-4:+1; student_a:6-2:-1; teacher:3-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-4",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 263,
+          "before": "student_a:10-4:+1; student_a:3-4:+1; subject_teacher_a:10-4:+1; subject_teacher_a:5-4:-1; teacher:3-4:+1",
+          "after": "student_a:10-4:+1; student_a:3-4:+1; teacher:3-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "10-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-4",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T5-011",
+      "sourcePath": "content/events-v1/T/T5-高三上/T5-1-高三教師節活動/活動後/T5-011.md",
+      "beforeSHA256": "9f5b0265f77c21197a617882c5e21807c1028d62ce08a88736ee4f4126f6c35b",
+      "afterSHA256": "da03d611864f312d4557ad8b60c0724dc8162b09ee9a1a0675ff0a819ff40c83",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 398,
+          "before": "student_a:1-3:+2; student_a:3-4:+1; teacher:1-3:+1; subject_teacher_a:11-3:+1; subject_teacher_a:12-1:-1",
+          "after": "student_a:1-3:+2; student_a:3-4:+1; teacher:1-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-3",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 404,
+          "before": "student_a:3-4:-1; student_a:1-3:+1; teacher:1-3:+1; subject_teacher_a:11-3:-1; subject_teacher_a:3-4:+1",
+          "after": "student_a:3-4:-1; student_a:1-3:+1; teacher:1-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-3",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 410,
+          "before": "teacher:1-3:+1; student_a:1-3:+1; student_a:3-4:+1; subject_teacher_a:11-3:+1; subject_teacher_a:1-3:+1",
+          "after": "teacher:1-3:+1; student_a:1-3:+1; student_a:3-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-3",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "1-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 416,
+          "before": "student_a:3-4:+2; student_a:1-3:+1; subject_teacher_a:3-4:+1; subject_teacher_a:11-3:+1; teacher:1-3:+1",
+          "after": "student_a:3-4:+2; student_a:1-3:+1; teacher:1-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 422,
+          "before": "student_a:3-4:+1; student_a:1-3:+1; teacher:1-3:+1; subject_teacher_a:3-4:+1; subject_teacher_a:12-1:-1",
+          "after": "student_a:3-4:+1; student_a:1-3:+1; teacher:1-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 428,
+          "before": "student_a:1-3:+2; student_a:3-4:+1; teacher:1-3:+1; subject_teacher_a:3-4:+1; subject_teacher_a:12-1:-1",
+          "after": "student_a:1-3:+2; student_a:3-4:+1; teacher:1-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 434,
+          "before": "teacher:1-3:+1; student_a:3-4:+1; student_a:1-3:+1; subject_teacher_a:1-3:+1; subject_teacher_a:11-3:+1",
+          "after": "teacher:1-3:+1; student_a:3-4:+1; student_a:1-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "1-3",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 440,
+          "before": "teacher:1-3:+1; student_a:1-3:+1; student_a:3-4:+1; subject_teacher_a:12-1:-1; subject_teacher_a:1-3:+1",
+          "after": "teacher:1-3:+1; student_a:1-3:+1; student_a:3-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "12-1",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "1-3",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T5-102",
+      "sourcePath": "content/events-v1/T/T5-高三上/T5-5-學測前最後階段特殊安排/活動前/T5-102.md",
+      "beforeSHA256": "55d9bede7c1ac031a127225481fbf0c520612cfe3c0032d7dc2839e3d3808087",
+      "afterSHA256": "9ff2d27b643519300523b5d1c266d276df71555594ea18c726a900dee39746c2",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 238,
+          "before": "staff_a:3-4:+2; staff_a:6-3:+1; teacher:1-3:+1",
+          "after": "teacher:1-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "3-4",
+              "delta": 2
+            },
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 244,
+          "before": "staff_a:1-3:+2; staff_a:3-4:+1; teacher:6-3:+1",
+          "after": "teacher:6-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "1-3",
+              "delta": 2
+            },
+            {
+              "slot": "staff_a",
+              "code": "3-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 250,
+          "before": "staff_a:12-4:+1; staff_a:6-3:+1; teacher:3-4:+1",
+          "after": "teacher:3-4:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "12-4",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 256,
+          "before": "staff_a:3-4:+1; staff_a:1-3:+1; teacher:1-3:+1",
+          "after": "teacher:1-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "3-4",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "1-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 262,
+          "before": "staff_a:1-3:+2; staff_a:3-4:+1; teacher:1-3:+1",
+          "after": "teacher:1-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "1-3",
+              "delta": 2
+            },
+            {
+              "slot": "staff_a",
+              "code": "3-4",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 268,
+          "before": "staff_a:12-4:+1; staff_a:6-3:+1; teacher:3-4:+1",
+          "after": "teacher:3-4:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "12-4",
+              "delta": 1
+            },
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 274,
+          "before": "staff_a:6-3:+2; staff_a:1-3:+1; teacher:6-3:+1",
+          "after": "teacher:6-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 2
+            },
+            {
+              "slot": "staff_a",
+              "code": "1-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 280,
+          "before": "staff_a:6-3:+2; staff_a:3-4:+1; teacher:6-3:+1",
+          "after": "teacher:6-3:+1",
+          "removed": [
+            {
+              "slot": "staff_a",
+              "code": "6-3",
+              "delta": 2
+            },
+            {
+              "slot": "staff_a",
+              "code": "3-4",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T6-019",
+      "sourcePath": "content/events-v1/T/T6-高三下/T6-1-學測成績公布後的學生心情/活動後/T6-019.md",
+      "beforeSHA256": "095d828112371ed5278a84a67d68605c2bd954e3ea27ef3cd7f6f4416608f45e",
+      "afterSHA256": "af1886b08e638054a4a775e359a7063731fc44f4894e6c2221f67bf95b5b172a",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 208,
+          "before": "student_a:1-4:+2; student_a:6-3:+1; teacher:1-4:+1; subject_teacher_a:1-4:+1; subject_teacher_a:6-3:+1",
+          "after": "student_a:1-4:+2; student_a:6-3:+1; teacher:1-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "1-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 214,
+          "before": "student_a:6-3:-2; student_a:8-2:-1; subject_teacher_a:1-4:+1; subject_teacher_a:6-3:+1; teacher:1-4:+1",
+          "after": "student_a:6-3:-2; student_a:8-2:-1; teacher:1-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "1-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 220,
+          "before": "student_a:8-2:+1; student_a:11-3:+1; teacher:1-4:+1; teacher:6-3:+1; subject_teacher_a:1-4:+1; subject_teacher_a:6-3:+1",
+          "after": "student_a:8-2:+1; student_a:11-3:+1; teacher:1-4:+1; teacher:6-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "1-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 226,
+          "before": "student_a:11-3:+2; student_a:1-4:-1; teacher:1-4:+1; subject_teacher_a:1-4:+1; subject_teacher_a:6-3:+1",
+          "after": "student_a:11-3:+2; student_a:1-4:-1; teacher:1-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "1-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 232,
+          "before": "student_a:1-4:-2; student_a:6-3:+1; subject_teacher_a:1-4:+1; subject_teacher_a:11-3:+2; teacher:6-3:+1",
+          "after": "student_a:1-4:-2; student_a:6-3:+1; teacher:6-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "1-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-3",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 238,
+          "before": "student_a:6-3:+1; student_a:8-2:-1; teacher:6-3:+1; subject_teacher_a:1-4:+1; subject_teacher_a:6-3:+1",
+          "after": "student_a:6-3:+1; student_a:8-2:-1; teacher:6-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "1-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 244,
+          "before": "student_a:8-2:+2; student_a:11-3:+1; teacher:1-4:+1; teacher:6-3:+1; subject_teacher_a:1-4:+1; subject_teacher_a:6-3:+1",
+          "after": "student_a:8-2:+2; student_a:11-3:+1; teacher:1-4:+1; teacher:6-3:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "1-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "6-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 250,
+          "before": "student_a:11-3:-2; student_a:1-4:-1; subject_teacher_a:8-2:-1; subject_teacher_a:11-3:+1; teacher:1-4:+1",
+          "after": "student_a:11-3:-2; student_a:1-4:-1; teacher:1-4:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": -1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-3",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storyId": "T6-148",
+      "sourcePath": "content/events-v1/T/T6-高三下/T6-5-畢業典禮前的特殊師生請求/活動前/T6-148.md",
+      "beforeSHA256": "bad57b6ba74e3fd1c914096bc18f52daf7771601f172a7af194b7b157d2f9363",
+      "afterSHA256": "2e56092f2299db5464e9e9a6fe2e36900d9201a01515948ce67d80978a889b0f",
+      "results": [
+        {
+          "resultId": "R1",
+          "line": 262,
+          "before": "subject_teacher_a:5-3:+1; subject_teacher_a:11-4:-1; student_a:3-1:+1; student_a:5-3:+1; teacher:3-1:+1",
+          "after": "student_a:3-1:+1; student_a:5-3:+1; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-3",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-4",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "resultId": "R2",
+          "line": 268,
+          "before": "student_a:3-1:+1; student_a:5-3:+1; teacher:3-1:+1; subject_teacher_a:3-1:+1; subject_teacher_a:8-2:+1",
+          "after": "student_a:3-1:+1; student_a:5-3:+1; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R3",
+          "line": 274,
+          "before": "student_a:8-2:-1; student_a:5-3:+1; teacher:3-1:+1; subject_teacher_a:3-1:+1; subject_teacher_a:8-2:+1",
+          "after": "student_a:8-2:-1; student_a:5-3:+1; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R4",
+          "line": 280,
+          "before": "student_a:11-4:+1; student_a:3-1:+1; teacher:3-1:+1; subject_teacher_a:3-1:+1; subject_teacher_a:8-2:+1",
+          "after": "student_a:11-4:+1; student_a:3-1:+1; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R5",
+          "line": 286,
+          "before": "student_a:8-2:+1; student_a:3-1:-1; teacher:3-1:+1; subject_teacher_a:3-1:+1; subject_teacher_a:8-2:+1",
+          "after": "student_a:8-2:+1; student_a:3-1:-1; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R6",
+          "line": 292,
+          "before": "subject_teacher_a:11-4:+1; subject_teacher_a:5-3:+1; student_a:3-1:+1; student_a:5-3:+1; teacher:3-1:+1",
+          "after": "student_a:3-1:+1; student_a:5-3:+1; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "11-4",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "5-3",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R7",
+          "line": 298,
+          "before": "student_a:3-1:+1; student_a:5-3:+1; teacher:3-1:+1; subject_teacher_a:3-1:+1; subject_teacher_a:8-2:+1",
+          "after": "student_a:3-1:+1; student_a:5-3:+1; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "resultId": "R8",
+          "line": 304,
+          "before": "student_a:5-3:+1; student_a:11-4:+1; teacher:3-1:+1; subject_teacher_a:3-1:+1; subject_teacher_a:8-2:+1",
+          "after": "student_a:5-3:+1; student_a:11-4:+1; teacher:3-1:+1",
+          "removed": [
+            {
+              "slot": "subject_teacher_a",
+              "code": "3-1",
+              "delta": 1
+            },
+            {
+              "slot": "subject_teacher_a",
+              "code": "8-2",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

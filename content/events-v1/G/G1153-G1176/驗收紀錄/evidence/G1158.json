@@ -132,20 +132,12 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:6-4": "教師在演練中正面提出不方便的回應並承接安全衝突，衝突迴避稍減。",
         "R1:teacher:9-4": "教師具體辨識延後通知可能卡住安全處置的環節，安全意識增加。",
-        "R1:staff_a:6-4": "職員第二遍能在被拒時仍明確提出改道，衝突迴避降低。",
-        "R1:staff_a:9-4": "職員把通知與不能通行的危害連結，不再用變通遮掩，安全意識增加。",
         "R2:teacher:2-2": "教師聽到窗口仍未排定，對後續安全聯繫焦慮增加。",
         "R2:teacher:9-4": "教師辨識午間轉接斷點並釐清經過，校園安全意識增加。",
-        "R2:staff_a:2-2": "職員見尚無名單又擔心說話後果，焦慮增加。",
-        "R2:staff_a:6-4": "職員雖擔心仍自主補述聯繫困難，衝突迴避稍減。",
         "R3:teacher:6-4": "教師當眾回應通行不便的反對並承擔自己的繞路，衝突迴避降低。",
         "R3:teacher:9-4": "教師把足夠通行時間納入安全通知考量，安全意識增加。",
-        "R3:staff_a:6-4": "職員得知不同意見後仍表態下次通知不遮蓋，衝突迴避稍減。",
-        "R3:staff_a:9-4": "職員明確辨識遮蓋不能代替危害隔離與通知，安全意識增加。",
         "R4:teacher:2-2": "教師確認缺貨仍須等待，對隔離資源銜接焦慮增加。",
-        "R4:teacher:9-4": "教師明辨清單、領用與專業替代材料的差別，安全意識增加。",
-        "R4:staff_a:2-2": "職員得知不足並擔心施工前狀況，焦慮增加。",
-        "R4:staff_a:9-4": "職員主動否定任意材料頂替並回報短缺，安全意識增加。"
+        "R4:teacher:9-4": "教師明辨清單、領用與專業替代材料的差別，安全意識增加。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex independent Reviewer Agent /root/b49_independent_reviewer（B49，分離上下文與工作樹，未參與作者製作）"
@@ -168,7 +160,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "6d4c33284daa8557119607df36fb3134d52d50ae1569bdf48ee59f65818b50d0",
+    "draftSha256": "d7539f052efc1a7b8a3ab848873741117bc6a7bb95523f1eb1a4fd2be8893929",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1158",
+    "sourcePath": "content/events-v1/G/G1153-G1176/G1158.md",
+    "beforeSHA256": "6d4c33284daa8557119607df36fb3134d52d50ae1569bdf48ee59f65818b50d0",
+    "afterSHA256": "d7539f052efc1a7b8a3ab848873741117bc6a7bb95523f1eb1a4fd2be8893929",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 288,
+        "before": "teacher:6-4:-1；teacher:9-4:+1；staff_a:6-4:-2；staff_a:9-4:+1",
+        "after": "teacher:6-4:-1；teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -2
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 295,
+        "before": "teacher:2-2:+1；teacher:9-4:+1；staff_a:2-2:+1；staff_a:6-4:-1",
+        "after": "teacher:2-2:+1；teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 302,
+        "before": "teacher:6-4:-1；teacher:9-4:+1；staff_a:6-4:-1；staff_a:9-4:+2",
+        "after": "teacher:6-4:-1；teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "6-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 309,
+        "before": "teacher:2-2:+1；teacher:9-4:+1；staff_a:2-2:+1；staff_a:9-4:+2",
+        "after": "teacher:2-2:+1；teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 2
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "6ff412ac24ee3d8933f288f7f58362233e81deb21adab384039998370c083f12",
+    "previousDraftSHA256": "6d4c33284daa8557119607df36fb3134d52d50ae1569bdf48ee59f65818b50d0",
+    "removedReasonKeys": [
+      "R1:staff_a:6-4",
+      "R1:staff_a:9-4",
+      "R2:staff_a:2-2",
+      "R2:staff_a:6-4",
+      "R3:staff_a:6-4",
+      "R3:staff_a:9-4",
+      "R4:staff_a:2-2",
+      "R4:staff_a:9-4"
+    ]
   }
 }

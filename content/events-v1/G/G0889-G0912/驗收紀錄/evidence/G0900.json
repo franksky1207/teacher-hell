@@ -146,17 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:9-4": "按真實人力與走廊狀況等待適當空檔，沒有用迫近的時間逼搬。",
-        "R1:staff_a:11-3": "正式人力到場後實際卸下重物搬運，只留短時適任看守。",
-        "R1:staff_a:2-2": "看到推車與安全等待確實到位後，不再搶著扛桌以防來不及。",
         "R2:teacher:9-4": "通道人員出現時主動令搬運停穩，按實況而非催速度處置。",
-        "R2:staff_a:8-2": "親見導師會暫停搬運保留安全通行，明言修正對其專業處理的預期。",
-        "R2:staff_a:11-3": "本人多留一輪在門邊看守，實際額外投入支援。",
         "R3:teacher:9-4": "及時發現傳話可能顛倒，改成先確認再轉達以降低通行風險。",
-        "R3:staff_a:2-2": "實際聽到教師逐句回讀後，不再離開轉角反覆來門邊確認。",
-        "R3:staff_a:11-3": "自願由兼顧搬運和來回聯繫縮為在適任站點看守。",
-        "R4:teacher:9-4": "依實地門片遮蔽修正說明，使用前先交權責驗看。",
-        "R4:staff_a:9-4": "主動找管理人核對既有路線，察覺門片造成圖示誤讀。",
-        "R4:staff_a:8-2": "見導師實地核對並修正，接受查過的圖，停止準備獨立再畫。"
+        "R4:teacher:9-4": "依實地門片遮蔽修正說明，使用前先交權責驗看。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
@@ -179,7 +171,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9bd9bbc2bce54660bc248ebc0960349274233359b436e9d57b2081c5309066b6",
+    "draftSha256": "1f8d6915a11c88256af3f4b6f8e4f50831a06a50549ac4f6b57d08e686b8b831",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0900",
+    "sourcePath": "content/events-v1/G/G0889-G0912/G0900.md",
+    "beforeSHA256": "9bd9bbc2bce54660bc248ebc0960349274233359b436e9d57b2081c5309066b6",
+    "afterSHA256": "1f8d6915a11c88256af3f4b6f8e4f50831a06a50549ac4f6b57d08e686b8b831",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 298,
+        "before": "teacher:9-4:+1;staff_a:11-3:-1;staff_a:2-2:-1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "2-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 305,
+        "before": "teacher:9-4:+1;staff_a:8-2:-1;staff_a:11-3:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 312,
+        "before": "teacher:9-4:+1;staff_a:2-2:-1;staff_a:11-3:-1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 319,
+        "before": "teacher:9-4:+1;staff_a:9-4:+1;staff_a:8-2:-1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "28c3d75f31614949273b861cde74805992a88e9024fee891734284b55fed0bcf",
+    "previousDraftSHA256": "9bd9bbc2bce54660bc248ebc0960349274233359b436e9d57b2081c5309066b6",
+    "removedReasonKeys": [
+      "R1:staff_a:11-3",
+      "R1:staff_a:2-2",
+      "R2:staff_a:8-2",
+      "R2:staff_a:11-3",
+      "R3:staff_a:2-2",
+      "R3:staff_a:11-3",
+      "R4:staff_a:9-4",
+      "R4:staff_a:8-2"
+    ]
   }
 }

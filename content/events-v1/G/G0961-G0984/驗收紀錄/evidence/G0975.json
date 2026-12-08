@@ -130,18 +130,10 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-1": "導師被兩方誤解且須重複澄清，對處境的惱怒增加。",
-        "R1:teacher_a:5-4": "同事認為導師替管制找台階，對導師本人不滿上升。",
-        "R1:teacher_a:10-1": "同事取回便條並轉為另提反對，不再支持導師試行立場。",
         "R2:teacher:4-3": "導師在私下談話中明確守住自己的調整立場，不因被力挺而跟隨抗命。",
-        "R2:teacher_a:5-4": "導師承認先前難接話並願避免誤述，使同事對本人的反感略降。",
-        "R2:teacher_a:10-1": "同事聽清導師不反對一切排考後，對導師具體立場支持略降。",
         "R3:teacher:4-3": "導師拒替他科臆填且保留本人論點，自主判斷略增。",
-        "R3:teacher_a:2-1": "同事從怒喊轉為自行核對並交資料，當次怒氣略緩。",
-        "R3:teacher_a:10-1": "同事看到導師用實際衝突提出疑慮，對此具體處理立場支持略增。",
         "R4:teacher:2-1": "同事持續代言及翻舊帳使導師對其行為惱怒增加。",
-        "R4:teacher:4-3": "導師實際拒絕被綁立場並獨立發言，自主性增加。",
-        "R4:teacher_a:5-4": "同事將拒絕聯名理解為切割，對導師本人不滿增加。",
-        "R4:teacher_a:10-1": "同事不再與導師共同站隊，對其立場支持下降。"
+        "R4:teacher:4-3": "導師實際拒絕被綁立場並獨立發言，自主性增加。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent / b41_independent_review"
@@ -164,7 +156,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "d0d2c286b884fc5db1e07ef780363b1f70aa10898cc4dc506516dd9abdfe5ef0",
+    "draftSha256": "1a11bf2099f2778ef10cc35f3d528dfae5359800ab8aeaf0f4374191b4546f66",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0975",
+    "sourcePath": "content/events-v1/G/G0961-G0984/G0975.md",
+    "beforeSHA256": "d0d2c286b884fc5db1e07ef780363b1f70aa10898cc4dc506516dd9abdfe5ef0",
+    "afterSHA256": "1a11bf2099f2778ef10cc35f3d528dfae5359800ab8aeaf0f4374191b4546f66",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 293,
+        "before": "teacher:2-1:+1;teacher_a:5-4:+2;teacher_a:10-1:-2",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 300,
+        "before": "teacher:4-3:+1;teacher_a:5-4:-1;teacher_a:10-1:-1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 307,
+        "before": "teacher:4-3:+1;teacher_a:2-1:-1;teacher_a:10-1:+1",
+        "after": "teacher:4-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 314,
+        "before": "teacher:2-1:+1;teacher:4-3:+2;teacher_a:5-4:+2;teacher_a:10-1:-2",
+        "after": "teacher:2-1:+1;teacher:4-3:+2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-1",
+            "delta": -2
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "78b3ebdf60c9e74b28b01a8050ec3925ae4fad157f6410732a146209a5756d04",
+    "previousDraftSHA256": "d0d2c286b884fc5db1e07ef780363b1f70aa10898cc4dc506516dd9abdfe5ef0",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-4",
+      "R1:teacher_a:10-1",
+      "R2:teacher_a:5-4",
+      "R2:teacher_a:10-1",
+      "R3:teacher_a:2-1",
+      "R3:teacher_a:10-1",
+      "R4:teacher_a:5-4",
+      "R4:teacher_a:10-1"
+    ]
   }
 }

@@ -219,20 +219,8 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:3-1": "教師清楚提出可負責的對讀範圍，溝通提高。",
-        "R1:staff_a:2-1": "會計職員看見本班分工能確定，當場怒氣略降。",
-        "R1:staff_a:10-4": "職員與教師同意按知情權責分工，合作程度提高。",
-        "R1:staff_a:9-2": "職員願依既定對帳程序先處理可核本班部分，配合程度提高。",
         "R2:teacher:3-1": "教師向廠商明確說明本班需更正的範圍，溝通有效。",
-        "R2:staff_a:2-1": "職員看見教師不再要求先用錯單結帳，怒氣稍降。",
-        "R2:staff_a:9-2": "職員仍按必要原憑證與期限程序核帳，配合度提高。",
-        "R2:staff_a:10-4": "職員與教師分工留存原件並等待更正，合作增加。",
         "R3:teacher:3-1": "教師清楚書面列示可查資料，溝通提高。",
-        "R3:staff_a:2-1": "職員不必再逐張重問教師差異，當場怒氣稍減。",
-        "R3:staff_a:9-2": "職員保留查原件要求，配合必要程序提高。",
-        "R3:staff_a:10-4": "兩人改為依清單分工，合作效率提升。",
-        "R4:staff_a:2-1": "會計職員接受以事實提出後續評估而非當場處罰，怒氣略降。",
-        "R4:staff_a:10-4": "職員協助確認可提出的實證範圍，協調合作提高。",
-        "R4:staff_a:9-2": "職員堅持現有契約與對帳責任不因提案中止，對原程序配合持續。",
         "R4:teacher:2-1": "教師把廠商錯誤寫成有實證的評估提案後，原本想拍桌爭辯的怒氣緩和；提出後續比價不是更憤怒的證據。"
       },
       "semanticReviewed": true,
@@ -256,7 +244,123 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "542dff769a20efe9bc6ed9d8bfe58f993f6d1bf6046428b8f8d709358bbd0515",
+    "draftSha256": "d3754364965ff4d156ae145c0a94e9a27a7adfeb31fadc950625f232de296193",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0843",
+    "sourcePath": "content/events-v1/G/G0841-G0864/G0843.md",
+    "beforeSHA256": "542dff769a20efe9bc6ed9d8bfe58f993f6d1bf6046428b8f8d709358bbd0515",
+    "afterSHA256": "d3754364965ff4d156ae145c0a94e9a27a7adfeb31fadc950625f232de296193",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 213,
+        "before": "teacher:3-1:+1;staff_a:2-1:-1;staff_a:10-4:+1;staff_a:9-2:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 220,
+        "before": "teacher:3-1:+1;staff_a:2-1:-1;staff_a:9-2:+1;staff_a:10-4:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 227,
+        "before": "teacher:3-1:+1;staff_a:2-1:-1;staff_a:9-2:+1;staff_a:10-4:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-2",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 234,
+        "before": "teacher:2-1:-1;staff_a:2-1:-1;staff_a:10-4:+1;staff_a:9-2:+1",
+        "after": "teacher:2-1:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-2",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "e05352cc55b7d994d3ca7db2046648098e68c5f9dac0fc367abfa2540fc9259e",
+    "previousDraftSHA256": "542dff769a20efe9bc6ed9d8bfe58f993f6d1bf6046428b8f8d709358bbd0515",
+    "removedReasonKeys": [
+      "R1:staff_a:2-1",
+      "R1:staff_a:10-4",
+      "R1:staff_a:9-2",
+      "R2:staff_a:2-1",
+      "R2:staff_a:9-2",
+      "R2:staff_a:10-4",
+      "R3:staff_a:2-1",
+      "R3:staff_a:9-2",
+      "R3:staff_a:10-4",
+      "R4:staff_a:2-1",
+      "R4:staff_a:10-4",
+      "R4:staff_a:9-2"
+    ]
   }
 }

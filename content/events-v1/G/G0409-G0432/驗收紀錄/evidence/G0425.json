@@ -219,17 +219,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:3-1": "同事於課後清楚解釋自己偏好一句早安及安靜開場",
-        "R1:teacher_a:4-4": "同事不必只求導師認可而直接提出需求",
         "R1:teacher:3-1": "導師逐項向同事確認希望的歡迎方式",
-        "R2:teacher_a:3-1": "同事獲機會親自說完今天的上課需要",
-        "R2:teacher_a:9-1": "同事在學生安靜後更肯定原安靜開始的班級規範",
         "R2:teacher:3-1": "導師清楚請全班停止喊聲並讓任課教師說話",
-        "R3:teacher_a:9-1": "同事在導師示意後得以按原規範開始上課",
-        "R3:teacher_a:3-1": "同事用自己的開場向學生說明進入課程",
         "R3:teacher:3-1": "導師直接向班級交代上課時間需要安靜",
-        "R4:teacher_a:3-1": "同事明確表示今天不想補辦歡迎",
-        "R4:teacher_a:4-4": "同事不以維持導師對自己親切的評價而勉強答應",
         "R4:teacher:3-1": "導師分別向學生和同事說清是否再安排須先同意"
       },
       "semanticReviewed": true,
@@ -269,7 +261,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "618060551167754d47622dbbe2788875c500a393637c82892f4c8d0b3458c148",
+    "draftSha256": "b4693be6f60f4a2b05c623ea79fed5c018ae4a815aa25d5736fc2b513469e954",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0425",
+    "sourcePath": "content/events-v1/G/G0409-G0432/G0425.md",
+    "beforeSHA256": "618060551167754d47622dbbe2788875c500a393637c82892f4c8d0b3458c148",
+    "afterSHA256": "b4693be6f60f4a2b05c623ea79fed5c018ae4a815aa25d5736fc2b513469e954",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 205,
+        "before": "teacher_a:3-1:+1;teacher_a:4-4:-1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 212,
+        "before": "teacher_a:3-1:+1;teacher_a:9-1:+1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 219,
+        "before": "teacher_a:9-1:+1;teacher_a:3-1:+1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "9-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 226,
+        "before": "teacher_a:3-1:+1;teacher_a:4-4:-1;teacher:3-1:+1",
+        "after": "teacher:3-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "4-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "3c188899292413f54ab4624a34b058d6f91f1525f01c5282a99887837c23f1d7",
+    "previousDraftSHA256": "618060551167754d47622dbbe2788875c500a393637c82892f4c8d0b3458c148",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-1",
+      "R1:teacher_a:4-4",
+      "R2:teacher_a:3-1",
+      "R2:teacher_a:9-1",
+      "R3:teacher_a:9-1",
+      "R3:teacher_a:3-1",
+      "R4:teacher_a:3-1",
+      "R4:teacher_a:4-4"
+    ]
   }
 }

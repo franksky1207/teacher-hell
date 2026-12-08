@@ -220,20 +220,9 @@
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "教師實際具名承擔漏核對事實，不藉組長好意隱匿。",
         "R1:teacher:2-3": "教師增加主管說明與正式補正追蹤，當日疲勞增加。",
-        "R1:staff_a:1-4": "組長保留原證據與缺漏，沒有以私人協助掩蓋問題。",
-        "R1:staff_a:12-4": "組長不再私下催壓未確定的送件時點，控制他人程序的傾向下降。",
         "R2:teacher:1-4": "教師堅持由本人真實確認而非代簽，守原則提高。",
-        "R2:staff_a:1-4": "組長接受不倒填原日期、不以家長代替學生的真實原則。",
-        "R2:staff_a:10-4": "組長與教師共同確認合法補正形式，合作提升。",
-        "R2:staff_a:12-4": "組長不再要求導師當場填滿缺格，改依原程序等待，催控下降。",
         "R3:teacher:1-4": "教師只提供合法必要資訊而拒絕私下代簽，守住原則。",
-        "R3:staff_a:1-4": "組長允許承辦依法聯繫，仍保留缺漏原證據。",
-        "R3:staff_a:10-4": "組長與原窗口分工處理，合作程度增加。",
-        "R3:staff_a:12-4": "組長停止逼導師立即把空格補成已完成，催控下降。",
-        "R4:teacher:1-4": "教師提交如實缺漏說明，未造假或隱藏。",
-        "R4:staff_a:1-4": "組長支持原證據如實送審，堅持真實紀錄。",
-        "R4:staff_a:2-3": "組長需額外準備正式缺失說明，疲勞與負荷增加。",
-        "R4:staff_a:10-4": "組長與導師依實際可核附件合作接續，協調提高。"
+        "R4:teacher:1-4": "教師提交如實缺漏說明，未造假或隱藏。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／短篇實質擴寫：逐R複核事件過程、人物自主、知情與原因果；保留固定選項、後果、數值及非目標內容"
@@ -256,7 +245,117 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "354a2094c4c1739651e01c43ba9dd5caea96562892899b3a285e97352ad80f04",
+    "draftSha256": "5ae25ca9146235ebffe893dc0dd8b3b28f4baaa52dd1f1ba3405060bb42d1559",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0844",
+    "sourcePath": "content/events-v1/G/G0841-G0864/G0844.md",
+    "beforeSHA256": "354a2094c4c1739651e01c43ba9dd5caea96562892899b3a285e97352ad80f04",
+    "afterSHA256": "5ae25ca9146235ebffe893dc0dd8b3b28f4baaa52dd1f1ba3405060bb42d1559",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 233,
+        "before": "teacher:1-4:+1;teacher:2-3:+1;staff_a:1-4:+1;staff_a:12-4:-1",
+        "after": "teacher:1-4:+1;teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 240,
+        "before": "teacher:1-4:+1;staff_a:1-4:+1;staff_a:10-4:+1;staff_a:12-4:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 247,
+        "before": "teacher:1-4:+1;staff_a:1-4:+1;staff_a:10-4:+1;staff_a:12-4:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 254,
+        "before": "teacher:1-4:+1;staff_a:1-4:+1;staff_a:2-3:+1;staff_a:10-4:+1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "e6a272883ec7e880d1cb3b48fb9620450c90733bf2d110e6d513ca21b4f1128d",
+    "previousDraftSHA256": "354a2094c4c1739651e01c43ba9dd5caea96562892899b3a285e97352ad80f04",
+    "removedReasonKeys": [
+      "R1:staff_a:1-4",
+      "R1:staff_a:12-4",
+      "R2:staff_a:1-4",
+      "R2:staff_a:10-4",
+      "R2:staff_a:12-4",
+      "R3:staff_a:1-4",
+      "R3:staff_a:10-4",
+      "R3:staff_a:12-4",
+      "R4:staff_a:1-4",
+      "R4:staff_a:2-3",
+      "R4:staff_a:10-4"
+    ]
   }
 }

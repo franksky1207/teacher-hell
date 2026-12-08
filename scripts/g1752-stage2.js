@@ -16,52 +16,17 @@ import {
   replayChoiceSelection,
   sha256,
 } from './g1752-stage1.js';
+import { storySettlementRole, storyRoleCanUseCode, isContextualStoryRole } from './story-settlement-roles.js';
 import { validateStoryR1ToR4States } from './g1752-state58.js';
 
 export const RESULT_IDS = Object.freeze(['R1', 'R2', 'R3', 'R4']);
 export const RESULT_TO_CHOICE = Object.freeze({ R1: 'A', R2: 'B', R3: 'C', R4: 'D' });
 
-export const PERSONAL_CODES = new Set(
-  '1-1 1-2 1-3 1-4 2-1 2-2 2-3 2-4 3-1 3-2 3-3 3-4 4-1 4-2 4-3 4-4 6-1 6-2 6-3 6-4 7-1 7-2 7-3 7-4 8-3 8-4 11-1 11-2'.split(' '),
-);
+export { STORY_PERSONAL_CODES as PERSONAL_CODES, STORY_RELATIONSHIP_CODES as RELATIONSHIP_CODES } from './story-settlement-roles.js';
 
-export const RELATIONSHIP_CODES = new Set(
-  '5-1 5-2 5-3 5-4 8-1 8-2 9-1 9-2 10-1 10-2 10-3 10-4 11-3 11-4 12-1 12-2 12-3 12-4'.split(' '),
-);
-
-export function resolveHolderType(desc, slotKey = '') {
-  const s = String(desc ?? '').trim();
-  const key = String(slotKey ?? '').trim();
-
-  // Explicit non-numeric context / external / temporary character
-  if (/其他班|其他年級|校外|無數值|臨時|私人角色|情境角色/.test(s) && !/玩家導師本人|導師本人/.test(s)) {
-    return null;
-  }
-
-  let role = null;
-  if (/玩家導師本人|^導師本人/.test(s)) {
-    role = 'teacher';
-  } else if (/家長|照顧者/.test(s)) {
-    role = 'guardian';
-  } else if (
-    !/教師|老師|任課|科任|本科|教職|職員/.test(s) &&
-    /本班學生|導師班學生|在籍學生|現任.*學生|本班.*(?:學生|班長|副班長|股長|組長|幹部|編輯)|^.*學生$/.test(s)
-  ) {
-    role = 'student';
-  } else if (
-    !/非本班/.test(s) &&
-    /本班.*(?:任課|科任|本科)教師|實際任教本班|實際參與(?:本班|導師班)規範/.test(s)
-  ) {
-    role = 'class_staff';
-  } else if (
-    /校內|本校|常駐|教職|教師|老師|校長|護理|輔導|學務|教務|總務|生輔|圖書館|試務|課務|招生|設備|資訊|環安|工友|技工|助教|支援|組長|組員|承辦|職員/.test(s)
-  ) {
-    role = 'staff';
-  }
-
-  if (!role || !key) return role;
-  if (hasSlotRoleContradiction(key, role)) return null;
-  return role;
+export function resolveHolderType(desc, slotKey = '', qualification = '') {
+  const role = storySettlementRole(desc, qualification);
+  return hasSlotRoleContradiction(slotKey, role) ? null : role;
 }
 
 export function hasSlotRoleContradiction(slotKey, role) {
@@ -70,22 +35,15 @@ export function hasSlotRoleContradiction(slotKey, role) {
   if (['teacher_self', 'player', 'player_teacher', 'teacher'].includes(key)) {
     return role !== 'teacher';
   }
-  if (/^student_/.test(key)) return role !== 'student';
-  if (/^(?:parent|guardian|caregiver)_/.test(key)) return role !== 'guardian';
+  if (/^student_/.test(key)) return !['student', 'context_student'].includes(role);
+  if (/^(?:parent|guardian|caregiver)_/.test(key)) return !['guardian', 'context_guardian'].includes(role);
   if ((/^teacher_/.test(key) && key !== 'teacher_self') || /^subject_teacher/.test(key) || /^staff_/.test(key)) {
-    return !['class_staff', 'staff'].includes(role);
+    return role !== 'context_staff';
   }
   return false;
 }
 
-export function isCodeEligible(role, code) {
-  if (role === 'student') return PERSONAL_CODES.has(code) || RELATIONSHIP_CODES.has(code) || code === '9-3' || code === '9-4';
-  if (role === 'teacher') return PERSONAL_CODES.has(code) || code === '9-3' || code === '9-4';
-  if (role === 'guardian') return PERSONAL_CODES.has(code) || RELATIONSHIP_CODES.has(code);
-  if (role === 'class_staff') return PERSONAL_CODES.has(code) || RELATIONSHIP_CODES.has(code) || code === '9-4';
-  if (role === 'staff') return PERSONAL_CODES.has(code) || (RELATIONSHIP_CODES.has(code) && code !== '9-1') || code === '9-4';
-  return false;
-}
+export const isCodeEligible = storyRoleCanUseCode;
 
 function clean(val) {
   return String(val ?? '').trim().replaceAll('`', '');
@@ -290,7 +248,7 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
     }
   }
 
-  // 6. Parse Section 3 character slots & 48-code ownership
+  // 6. Parse Section 3 character slots & 48-code eligibility
   const slots = new Map();
   const slotPart = s3.split('- **常駐數值角色槽位**')[1]?.split('- **無數值情境角色**')[0] ?? '';
   for (const r of tableRows(slotPart)) {
@@ -303,9 +261,9 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
       addErr('section3.slot_duplicate', `槽位重複：${r[0]}`);
       continue;
     }
-    const rawRole = resolveHolderType(r[1]);
+    const rawRole = storySettlementRole(r[1], r[2]);
     if (!rawRole) {
-      addErr('section3.slot_type', `${r[0]} 人物資格類別不明或屬於不可持碼的無數值情境角色（${r[1]}）`);
+      addErr('section3.slot_type', `${r[0]} 人物資格類別不明（${r[1]}）`);
       continue;
     }
     if (hasSlotRoleContradiction(r[0], rawRole)) {
@@ -395,7 +353,9 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
           addErr(`section5.${rId}.delta_holder`, `${rId} 人物「${who}」未建立合法常駐數值槽位（無數值情境角色不可結算四碼）`);
         } else {
           const role = who === 'teacher' ? 'teacher' : slots.get(who);
-          if (!isCodeEligible(role, code)) {
+          if (isContextualStoryRole(role)) {
+            addErr(`section5.${rId}.delta_contextual`, `${rId} ${who} 為情境NPC，不得寫入底層數值（含0）`);
+          } else if (!isCodeEligible(role, code)) {
             addErr(
               `section5.${rId}.delta_eligibility`,
               who === 'teacher'
@@ -406,7 +366,7 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
         }
         if (!Number.isInteger(delta) || delta < -8 || delta > 8) {
           addErr(`section5.${rId}.delta_range`, `${rId} ${key} 增減值 ${rawDelta} 超出合法範圍 -8～+8`);
-        } else {
+        } else if (!isContextualStoryRole(slots.get(who))) {
           rDeltaMap.set(key, delta);
           if (delta !== 0) {
             nonZeroDeltas.push({ key: `${rId}:${who}:${code}`, resultId: rId, actor: who, code, delta });
@@ -431,7 +391,7 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
       for (const slot of slots.keys()) {
         // A frozen Section 3 player slot describes the same player already
         // checked through canonical teacher deltas above, not a second NPC.
-        if (slots.get(slot) === 'teacher') continue;
+        if (slots.get(slot) === 'teacher' || isContextualStoryRole(slots.get(slot))) continue;
         const npcNonzero = fourCodes.filter(c => (rDeltaMap.get(`${slot}:${c}`) ?? 0) !== 0).length;
         const npcZeros = fourCodes.length - npcNonzero;
         if (npcNonzero === 0) {
@@ -509,8 +469,17 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
     }
   }
 
+  const reasons = s2Ev.nonZeroDeltaReasons;
+  if (reasons && typeof reasons === 'object' && !Array.isArray(reasons)) {
+    for (const key of Object.keys(reasons)) {
+      const [, actor] = key.split(':');
+      if (isContextualStoryRole(slots.get(actor))) {
+        addErr(`evidence.stage2.nonZeroDeltaReasons.${key}`, `情境NPC ${actor} 的底層增減理由不得殘留`);
+      }
+    }
+  }
+
   if (nonZeroDeltas.length > 0) {
-    const reasons = s2Ev.nonZeroDeltaReasons;
     if (!reasons || typeof reasons !== 'object' || Array.isArray(reasons)) {
       addErr('evidence.stage2.nonZeroDeltaReasons', '存在非零底層增減時，必須於 evidence.stage2.nonZeroDeltaReasons 提供具體因果理由');
     } else {

@@ -129,17 +129,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:6-4": "導師主動碰觸先前借室衝突而非迴避，降低本人衝突迴避傾向。",
-        "R1:teacher_a:5-4": "同事聽到喜訊時仍被提起舊事，對導師的私人不滿暫時加重。",
-        "R1:teacher_a:6-4": "同事正面反駁自己不是拿教案作交換，也明說今天不願談舊事，較不再只靠客氣寒暄掩蓋分歧。",
         "R2:teacher:6-4": "教師直接說明真實署名與貢獻要求而不以客套迴避，衝突迴避略減。",
-        "R2:teacher_a:8-1": "同事聽見導師能清楚辨識教案分工與署名問題，更肯定其教學專業判斷。",
-        "R2:teacher_a:6-4": "同事正面詢問對方是否質疑原稿，增加直接面對分歧的行動。",
         "R3:teacher:6-4": "教師正面釐清潛在署名爭議及雙方責任，降低本人迴避衝突傾向。",
-        "R3:teacher_a:8-1": "同事看到導師重視比賽規範及作品品質，對其專業肯定提高。",
-        "R3:teacher_a:5-4": "導師沒有趁合作機會翻舊帳，同事對其個人的不滿稍緩。",
-        "R4:teacher:6-4": "教師面對可能傷感情的邀約直接拒絕，不以含糊拖延，減少衝突迴避。",
-        "R4:teacher_a:5-4": "同事對再次合作未成感到掃興，原本對導師的不滿略增。",
-        "R4:teacher_a:2-4": "比賽複審的喜悅受到合作遭拒的情緒干擾，當次愉快感略降。"
+        "R4:teacher:6-4": "教師面對可能傷感情的邀約直接拒絕，不以含糊拖延，減少衝突迴避。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／B47獨立Reviewer；完整核讀24篇第1～5區、96R與24份Evidence；起始faacae13f328dfea9385a0f047528dd5a1ddff32；修正63a42752b84685c6ad3988693c43ccaa4c135074後僅複核受影響R；非Chat作者自審"
@@ -162,7 +154,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "9804ca2230879f33389e7545bd9c0122c3a82dc364c0777d79926ca5a4dfd2fe",
+    "draftSha256": "4fde0aefaf837289ff0d65ecc529c5a97fb2d902a898a8b4219a9095ff7b57f4",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1109",
+    "sourcePath": "content/events-v1/G/G1105-G1128/G1109.md",
+    "beforeSHA256": "9804ca2230879f33389e7545bd9c0122c3a82dc364c0777d79926ca5a4dfd2fe",
+    "afterSHA256": "4fde0aefaf837289ff0d65ecc529c5a97fb2d902a898a8b4219a9095ff7b57f4",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 242,
+        "before": "teacher:6-4:-1；teacher_a:5-4:+1；teacher_a:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 249,
+        "before": "teacher:6-4:-1；teacher_a:8-1:+1；teacher_a:6-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 256,
+        "before": "teacher:6-4:-1；teacher_a:8-1:+1；teacher_a:5-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 263,
+        "before": "teacher:6-4:-1；teacher_a:5-4:+1；teacher_a:2-4:-1",
+        "after": "teacher:6-4:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-4",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "bcb9788444297f46e9fbc5af348e7b3f1f8922c560ac6fa4cf8a3c782f7c4a95",
+    "previousDraftSHA256": "9804ca2230879f33389e7545bd9c0122c3a82dc364c0777d79926ca5a4dfd2fe",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-4",
+      "R1:teacher_a:6-4",
+      "R2:teacher_a:8-1",
+      "R2:teacher_a:6-4",
+      "R3:teacher_a:8-1",
+      "R3:teacher_a:5-4",
+      "R4:teacher_a:5-4",
+      "R4:teacher_a:2-4"
+    ]
   }
 }

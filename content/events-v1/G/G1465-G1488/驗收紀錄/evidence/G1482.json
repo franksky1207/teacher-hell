@@ -147,18 +147,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:3-3": "印好整疊進度表卻多數被學生壓在抽屜，高執行力行動成效受挫。",
-        "R1:teacher_a:8-2": "看見學生真實負荷回饋後，對原本自由複習方式的專業質疑略為鬆動。",
         "R1:teacher:1-1": "主動蒐集並正視學生實際負荷與需求，負起班級學習統整責任。",
-        "R2:teacher_a:6-4": "被提報正式課務協調會後感到緊繃閃躲，衝突迴避傾向明顯升高。",
-        "R2:teacher_a:8-2": "對導師將事鬧大成行政程序不滿，對導師自習規劃仍存疑慮。",
         "R2:teacher:6-4": "不靠私下隱忍或模糊默契，選擇走正式課務協調處理分歧。",
-        "R3:teacher_a:3-3": "從全面強推整疊進度表退讓為刪減成少量精簡重點。",
-        "R3:teacher_a:6-4": "為避免與導師正面起衝突而勉強同意縮減自己熬夜印好的表單。",
-        "R3:teacher_a:1-1": "雖心疼被刪減，仍出於對學生考前複習的責任感挑出核心重點。",
         "R3:teacher:3-3": "主動推進教材精簡協作並承擔後續覆核工作。",
-        "R4:teacher_a:6-4": "硬著頭皮與導師共同站上講台公開釐清權責，打破用發紙躲溝通的慣性。",
-        "R4:teacher_a:8-2": "在公開說明過程中確認彼此權責邊界，對導師自習安排的質疑略減。",
         "R4:teacher:6-4": "直面被繞過的不滿並選擇公開攤開分歧，不再替同事遮掩迴避。"
       }
     },
@@ -180,7 +171,105 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ab66719d0ce34e6d105cec7df294aaacfabb50f8e8ef01a1fe2fd7c86747c5ca",
+    "draftSha256": "49b4601859a8cb34ec437cb11ce0c6320122e1b7927a24b732e7ad4a88b1bed8",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1482",
+    "sourcePath": "content/events-v1/G/G1465-G1488/G1482.md",
+    "beforeSHA256": "ab66719d0ce34e6d105cec7df294aaacfabb50f8e8ef01a1fe2fd7c86747c5ca",
+    "afterSHA256": "49b4601859a8cb34ec437cb11ce0c6320122e1b7927a24b732e7ad4a88b1bed8",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 271,
+        "before": "`teacher_a:3-3:-1`；`teacher_a:8-2:-1`；`teacher:1-1:+1`",
+        "after": "`teacher:1-1:+1`",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 278,
+        "before": "`teacher_a:6-4:+2`；`teacher_a:8-2:+1`；`teacher:6-4:-1`",
+        "after": "`teacher:6-4:-1`",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": 2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 285,
+        "before": "`teacher_a:3-3:-1`；`teacher_a:6-4:+1`；`teacher_a:1-1:+1`；`teacher:3-3:+1`",
+        "after": "`teacher:3-3:+1`",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 292,
+        "before": "`teacher_a:6-4:-2`；`teacher_a:8-2:-1`；`teacher:6-4:-2`",
+        "after": "`teacher:6-4:-2`",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-4",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "ea4863cc7525d1548e71d0ba5f1cae0bc1a60cdf75cb346ecdbfb32c039318a0",
+    "previousDraftSHA256": "ab66719d0ce34e6d105cec7df294aaacfabb50f8e8ef01a1fe2fd7c86747c5ca",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-3",
+      "R1:teacher_a:8-2",
+      "R2:teacher_a:6-4",
+      "R2:teacher_a:8-2",
+      "R3:teacher_a:3-3",
+      "R3:teacher_a:6-4",
+      "R3:teacher_a:1-1",
+      "R4:teacher_a:6-4",
+      "R4:teacher_a:8-2"
+    ]
   }
 }

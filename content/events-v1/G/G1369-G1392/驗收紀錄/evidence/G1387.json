@@ -146,21 +146,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:1-4": "面對好友以交情催促，教師仍堅持午休不代打電話與不代簽結案的原則立場。",
-        "R1:teacher_a:1-4": "坦承自己不願白天致電家長後，鬆動原本「沒收齊絕不送出」的強硬堅持。",
-        "R1:teacher_a:5-2": "發現好友劃清午休與聯絡責任界線後，對導師的親近撒嬌感略降。",
-        "R1:teacher_a:10-2": "接回聯絡清單後停止每節下課向導師催進度。",
         "R2:teacher:1-4": "雖親自撥打四通電話並留下真實紀錄，仍堅守口頭確認不冒充紙本簽名的原則。",
-        "R2:teacher_a:1-4": "看到實際通話紀錄後接受先交三十六張並註記缺件，原則態度略作調整。",
-        "R2:teacher_a:5-2": "感謝導師在午休空檔仍抽空幫忙致電家長，維持彼此親近情誼。",
-        "R2:teacher_a:10-2": "取得通話紀錄後不再反覆向導師追問進度，改回科內先交件。",
         "R3:teacher:1-4": "明確劃出今後本科回條自設窗口、不再代轉傳催收的立場，原則性提升。",
-        "R3:teacher_a:5-2": "面對導師把日後收件公事化切割，態度轉為客氣而微生疏。",
-        "R3:teacher_a:10-2": "確認導師不再代催後，停止在辦公室向導師督促回條進度。",
-        "R3:teacher_a:12-2": "明白盯緊導師在座位上的時段也無法換得代辦，明顯減少探頭關注。",
-        "R4:teacher:1-4": "在好友當面以交情施壓時仍堅決婉拒代催，守住職責原則。",
-        "R4:teacher_a:1-4": "被婉拒後更加堅持本科須按三點統計自理的立場，不混為一談。",
-        "R4:teacher_a:5-2": "覺得交情未獲通融，刻意繞過導師座位而明顯拉開親近距離。",
-        "R4:teacher_a:10-2": "被婉拒代催後停止向導師追問缺件進度。"
+        "R4:teacher:1-4": "在好友當面以交情施壓時仍堅決婉拒代催，守住職責原則。"
       },
       "semanticReviewed": true,
       "reviewer": "b58-independent-reviewer"
@@ -183,7 +171,123 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "5255beb0642f227777242b81837941ca8de53e2e82e92821b1c4f4eef77c3bf0",
+    "draftSha256": "c8234a31e9a003b3c448e3ddc67f543f371bf4179440ca91b4c09932edf87725",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1387",
+    "sourcePath": "content/events-v1/G/G1369-G1392/G1387.md",
+    "beforeSHA256": "5255beb0642f227777242b81837941ca8de53e2e82e92821b1c4f4eef77c3bf0",
+    "afterSHA256": "c8234a31e9a003b3c448e3ddc67f543f371bf4179440ca91b4c09932edf87725",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 247,
+        "before": "teacher:1-4:+1; teacher_a:1-4:-1; teacher_a:5-2:-1; teacher_a:10-2:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 254,
+        "before": "teacher:1-4:+1; teacher_a:1-4:-1; teacher_a:5-2:+1; teacher_a:10-2:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 261,
+        "before": "teacher:1-4:+2; teacher_a:5-2:-1; teacher_a:10-2:-1; teacher_a:12-2:-2",
+        "after": "teacher:1-4:+2",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-2",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 268,
+        "before": "teacher:1-4:+1; teacher_a:1-4:+1; teacher_a:5-2:-2; teacher_a:10-2:-1",
+        "after": "teacher:1-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-2",
+            "delta": -2
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-2",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "a5fcfd33794c3b6107d5d19f37753d44992fea642d4e2af48142d557cf2e60e2",
+    "previousDraftSHA256": "5255beb0642f227777242b81837941ca8de53e2e82e92821b1c4f4eef77c3bf0",
+    "removedReasonKeys": [
+      "R1:teacher_a:1-4",
+      "R1:teacher_a:5-2",
+      "R1:teacher_a:10-2",
+      "R2:teacher_a:1-4",
+      "R2:teacher_a:5-2",
+      "R2:teacher_a:10-2",
+      "R3:teacher_a:5-2",
+      "R3:teacher_a:10-2",
+      "R3:teacher_a:12-2",
+      "R4:teacher_a:1-4",
+      "R4:teacher_a:5-2",
+      "R4:teacher_a:10-2"
+    ]
   }
 }

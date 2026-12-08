@@ -144,22 +144,14 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:2-1": "同事依現場新路線走出重複繞路的挫折",
-        "R1:teacher_a:3-4": "同事學會依服務人員指引修正舊路線記憶",
         "R1:teacher:3-4": "導師實際從現場服務員取得最新出口資訊",
-        "R2:teacher_a:3-4": "同事依路標重新規劃自己繼續賞花的路線",
         "R2:teacher:3-4": "導師依同行者不同安排實際調整自身路線",
-        "R3:teacher_a:3-4": "同事拿圖獨自繼續逛並採用路標辨識方位",
-        "R3:teacher_a:2-1": "同事不再糾結原錯出口而自行看花",
         "R3:teacher:3-4": "導師按對方不能改約的回覆放棄折返購花",
-        "R4:teacher_a:3-4": "同事獨自找到新出口並回傳照片",
-        "R4:teacher_a:2-1": "同事成功離開迷路環境後怒氣緩和",
         "R4:teacher:3-4": "導師改採各走各的時間安排而不繼續困在舊出口",
         "R1:teacher:6-3": "導師主動向現場服務人員詢問出口，社交主動性微增",
         "R4:teacher:6-3": "導師主動向同事說清界線並提供現場求助方向，社交主動性微增",
         "R2:teacher:6-3": "導師主動詢問同行者真正想走的路線與可陪同範圍",
-        "R3:teacher:6-3": "導師主動向原約對象發起改約詢問，並接受對方不能延後的回覆；不把更安心誤算成保障需求上升",
-        "R2:teacher_a:2-1": "同事由迷路不順的怒氣轉為照地圖安排自己想逛的路線，雖對導師先走仍掃興，對原錯出口的惱怒略減"
+        "R3:teacher:6-3": "導師主動向原約對象發起改約詢問，並接受對方不能延後的回覆；不把更安心誤算成保障需求上升"
       },
       "semanticReviewed": true,
       "reviewer": "Codex／≤120字定向整修：實讀目標R、必要開場固定選項、同篇R差異及Stage2相依因果；修後核讀目標文字、合法增減理由與四直接狀態；保留原核准歷史與單篇例外。"
@@ -182,7 +174,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "1b0ef3901bfab45820fa1d5bba5ad5e7c41c5add1077aead50e953afdd7318d6",
+    "draftSha256": "348cfd5032e093c88cfbce08b7a502492b10308eadbb87be18f2486078e0e8d9",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0423",
+    "sourcePath": "content/events-v1/G/G0409-G0432/G0423.md",
+    "beforeSHA256": "1b0ef3901bfab45820fa1d5bba5ad5e7c41c5add1077aead50e953afdd7318d6",
+    "afterSHA256": "348cfd5032e093c88cfbce08b7a502492b10308eadbb87be18f2486078e0e8d9",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 253,
+        "before": "teacher_a:2-1:-1;teacher_a:3-4:+1;teacher:3-4:+1;teacher:6-3:+1",
+        "after": "teacher:3-4:+1;teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 260,
+        "before": "teacher_a:3-4:+1;teacher_a:2-1:-1;teacher:6-3:+1;teacher:3-4:+1",
+        "after": "teacher:6-3:+1;teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 267,
+        "before": "teacher_a:3-4:+1;teacher_a:2-1:-1;teacher:3-4:+1;teacher:6-3:+1",
+        "after": "teacher:3-4:+1;teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 274,
+        "before": "teacher_a:3-4:+1;teacher_a:2-1:-1;teacher:6-3:+1;teacher:3-4:+1",
+        "after": "teacher:6-3:+1;teacher:3-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "3f8918534043dc769529f3490c6a90d375672471deb7c447ac466de0c5d12013",
+    "previousDraftSHA256": "1b0ef3901bfab45820fa1d5bba5ad5e7c41c5add1077aead50e953afdd7318d6",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-1",
+      "R1:teacher_a:3-4",
+      "R2:teacher_a:3-4",
+      "R3:teacher_a:3-4",
+      "R3:teacher_a:2-1",
+      "R4:teacher_a:3-4",
+      "R4:teacher_a:2-1",
+      "R2:teacher_a:2-1"
+    ]
   }
 }

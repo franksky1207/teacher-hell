@@ -130,17 +130,9 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-3": "已形成工作時段測試通知界線，降低導師後續被非緊急通知打斷睡眠的可預期疲勞。",
-        "R1:staff_a:3-4": "職員辨識緊急與測試訊息並實際改送出步驟，學習適應略增。",
-        "R1:staff_a:12-3": "職員不再自行決定何時將測試推入導師生活，當次介入程度略降。",
         "R2:teacher:1-1": "導師把訓練需求與人力限制如實回報，承擔必要溝通責任。",
-        "R2:staff_a:2-3": "職員實際重查示範文字且面臨重做資料，當次疲勞略增。",
-        "R2:staff_a:3-4": "職員發現申請與核准的示範混淆並自行修正，適應能力略增。",
         "R3:teacher:2-3": "不再承擔臨時改版試用可降低導師後續多工疲勞，非把開場疲勞重算。",
-        "R3:staff_a:1-1": "職員自行記下正式測試人力需求，將錯誤處理責任轉為可交代的工作。",
-        "R3:staff_a:12-3": "職員停止直接拉導師試用並改向主管提出需求，對導師工作決策介入下降。",
-        "R4:teacher:1-1": "導師具體檢視查詢與權限需求，負責提出可供討論的系統使用問題。",
-        "R4:staff_a:3-4": "職員透過測試辨識查詢與申請的差異，形成另一版畫面，適應小升。",
-        "R4:staff_a:12-3": "職員將兩版交主管核權而未逕自部署，對導師請假決策介入略降。"
+        "R4:teacher:1-1": "導師具體檢視查詢與權限需求，負責提出可供討論的系統使用問題。"
       },
       "semanticReviewed": true,
       "reviewer": "Codex Agent / b41_independent_review"
@@ -163,7 +155,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "de7e94836a9f3ebaf547c9e6edf077f50c0efe1cecee182893debcbd38c6fa93",
+    "draftSha256": "8b9423de22e693c95dbdd5c8767ebf00d3068e0581e096272ec8679efb4221d0",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0978",
+    "sourcePath": "content/events-v1/G/G0961-G0984/G0978.md",
+    "beforeSHA256": "de7e94836a9f3ebaf547c9e6edf077f50c0efe1cecee182893debcbd38c6fa93",
+    "afterSHA256": "8b9423de22e693c95dbdd5c8767ebf00d3068e0581e096272ec8679efb4221d0",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 281,
+        "before": "teacher:2-3:-1;staff_a:3-4:+1;staff_a:12-3:-1",
+        "after": "teacher:2-3:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 288,
+        "before": "teacher:1-1:+1;staff_a:2-3:+1;staff_a:3-4:+1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 295,
+        "before": "teacher:2-3:-1;staff_a:1-1:+1;staff_a:12-3:-1",
+        "after": "teacher:2-3:-1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "1-1",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 302,
+        "before": "teacher:1-1:+1;staff_a:3-4:+1;staff_a:12-3:-1",
+        "after": "teacher:1-1:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "3-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "12-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "900ebf1b5a149bb8b5f764f157248e9c835fef48bf62c0febfa517e75bd0b71b",
+    "previousDraftSHA256": "de7e94836a9f3ebaf547c9e6edf077f50c0efe1cecee182893debcbd38c6fa93",
+    "removedReasonKeys": [
+      "R1:staff_a:3-4",
+      "R1:staff_a:12-3",
+      "R2:staff_a:2-3",
+      "R2:staff_a:3-4",
+      "R3:staff_a:1-1",
+      "R3:staff_a:12-3",
+      "R4:staff_a:3-4",
+      "R4:staff_a:12-3"
+    ]
   }
 }

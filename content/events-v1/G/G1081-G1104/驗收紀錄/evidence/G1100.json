@@ -129,21 +129,9 @@
         ]
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:2-2": "取得具體學習困難資訊後，不再只能對及格率焦慮，壓力稍減。",
-        "R1:teacher_a:1-3": "進一步思考學生遇到的題意與觀念問題，增加同理。",
-        "R1:teacher_a:10-3": "接受與導師協作分析學習需求，而非只要求共同背書降難度。",
         "R1:teacher:2-2": "有了可具體討論的學生需求後，對家長詢問的預期焦慮略緩。",
-        "R2:teacher_a:1-3": "願把學生與家長理解題目用途的需要放進說明，增加同理。",
-        "R2:teacher_a:2-2": "有可實際修訂的用途文字後，對及格率爭議的焦慮略緩。",
-        "R2:teacher_a:10-3": "與導師共同修改說明，維持主動協作。",
         "R2:teacher:2-2": "草稿尚未核可且可能被家長誤解，教師對後續說明壓力略升。",
-        "R3:teacher_a:2-2": "將模糊的及格率焦慮轉成題型用途問題，焦慮略降。",
-        "R3:teacher_a:1-3": "考量基礎能力弱的學生看到混合題型時的挫折，提升同理。",
-        "R3:teacher_a:10-3": "接受以本科教學目標為基礎的協商建議，持續主動調整。",
         "R3:teacher:2-2": "釐清科任各題用途後，面對家長對難度的預期焦慮略緩。",
-        "R4:teacher_a:2-2": "改從具體能力目標思考測驗，對單一及格率數字的焦慮稍減。",
-        "R4:teacher_a:1-3": "思考不同能力學生需要何種回饋，增加同理。",
-        "R4:teacher_a:10-3": "與導師共同討論兩項目標而不要求直接背書調分，維持協作。",
         "R4:teacher:2-2": "對題目目的有更清楚認識，減輕自己面對成績疑問的焦慮。"
       },
       "semanticReviewed": true,
@@ -167,7 +155,123 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "cedab4c6864fca305576ab25f66df5346e774508ce1b8f91e3bd427494be2db9",
+    "draftSha256": "0de704b0b99043a09fcb1bdb19ac062e570377ff480b4d8f5c7f042f2c00e4bb",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G1100",
+    "sourcePath": "content/events-v1/G/G1081-G1104/G1100.md",
+    "beforeSHA256": "cedab4c6864fca305576ab25f66df5346e774508ce1b8f91e3bd427494be2db9",
+    "afterSHA256": "0de704b0b99043a09fcb1bdb19ac062e570377ff480b4d8f5c7f042f2c00e4bb",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 234,
+        "before": "teacher_a:2-2:-1；teacher_a:1-3:+1；teacher_a:10-3:+1；teacher:2-2:-1",
+        "after": "teacher:2-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 241,
+        "before": "teacher_a:1-3:+1；teacher_a:2-2:-1；teacher_a:10-3:+1；teacher:2-2:+1",
+        "after": "teacher:2-2:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 248,
+        "before": "teacher_a:2-2:-1；teacher_a:1-3:+1；teacher_a:10-3:+1；teacher:2-2:-1",
+        "after": "teacher:2-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 255,
+        "before": "teacher_a:2-2:-1；teacher_a:1-3:+1；teacher_a:10-3:+1；teacher:2-2:-1",
+        "after": "teacher:2-2:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-2",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "1-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "c99d891b0721842f1d8b4e5ca0f49e2043b2305813c29ae221c0ee82921f01ce",
+    "previousDraftSHA256": "cedab4c6864fca305576ab25f66df5346e774508ce1b8f91e3bd427494be2db9",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-2",
+      "R1:teacher_a:1-3",
+      "R1:teacher_a:10-3",
+      "R2:teacher_a:1-3",
+      "R2:teacher_a:2-2",
+      "R2:teacher_a:10-3",
+      "R3:teacher_a:2-2",
+      "R3:teacher_a:1-3",
+      "R3:teacher_a:10-3",
+      "R4:teacher_a:2-2",
+      "R4:teacher_a:1-3",
+      "R4:teacher_a:10-3"
+    ]
   }
 }

@@ -154,18 +154,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:staff_a:12-4": "值勤職員對導師原使用稱呼的追問獲得實際答覆，當次要求解釋的需求降低。",
-        "R3:staff_a:9-4": "值勤職員實際以校園通道安全為準提供現場證據，安全意識在行動中得到強化。",
-        "R4:staff_a:12-4": "值勤同事親見導師向原聽者承擔稱呼來源，對先前欠缺解釋的追問稍降。",
-        "R2:staff_a:2-3": "值勤職員在導師合法接手後實際到旁邊喝水休息，稍後能回來核對交接，當次疲勞稍緩，不推定連日兼班已解決。",
-        "R1:staff_a:9-4": "值勤同事記下需依程序處理的追逐情節，並持續留守現場協助樓梯通行安全。",
         "R1:teacher:9-4": "導師承認未確認學生同意便使用綽號的問題，並配合現場紀錄與後續規範。",
-        "R2:staff_a:9-4": "值勤同事先確認有人實際站到能看見學生的位置才去喝水，並於休息後回來核對交接。",
         "R2:teacher:2-3": "導師依授權接過一段值勤照看工作，承擔額外看守負荷。",
         "R2:teacher:9-4": "導師實際站到能看見學生的位置接手現場安全照看。",
-        "R3:staff_a:11-3": "值勤同事主動協助補上親眼看見的時間與動線紀錄，分擔現場事實釐清。",
         "R3:teacher:9-4": "導師將反覆嘲弄與追逐情事交由有權窗口依程序查核，確保校園安全處理。",
-        "R4:staff_a:9-4": "值勤同事維持樓梯口通行秩序，並提醒後續仍須留意他人是否繼續喊該綽號。",
         "R4:teacher:9-4": "導師公開停用不當綽號且未揭露家事，並將後續安全留意事項寫入班務。"
       },
       "semanticReviewed": true,
@@ -201,7 +193,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "0a0711663d6cc44e833cbbda6a8ae203ee9c8869a2fb1382809a729379a06e7d",
+    "draftSha256": "f9242fd7b49707c0785c22bf9620fd7462bfe1ef7f39ad5445677b00fde83ca0",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0118",
+    "sourcePath": "content/events-v1/G/G0097-G0120/G0118.md",
+    "beforeSHA256": "0a0711663d6cc44e833cbbda6a8ae203ee9c8869a2fb1382809a729379a06e7d",
+    "afterSHA256": "f9242fd7b49707c0785c22bf9620fd7462bfe1ef7f39ad5445677b00fde83ca0",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 234,
+        "before": "staff_a:12-4:-1; staff_a:9-4:+1; teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 241,
+        "before": "staff_a:2-3:-1; staff_a:9-4:+1; teacher:2-3:+1; teacher:9-4:+1",
+        "after": "teacher:2-3:+1; teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 248,
+        "before": "staff_a:9-4:+1; staff_a:11-3:+1; teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          },
+          {
+            "slot": "staff_a",
+            "code": "11-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 255,
+        "before": "staff_a:12-4:-1; staff_a:9-4:+1; teacher:9-4:+1",
+        "after": "teacher:9-4:+1",
+        "removed": [
+          {
+            "slot": "staff_a",
+            "code": "12-4",
+            "delta": -1
+          },
+          {
+            "slot": "staff_a",
+            "code": "9-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "82803ebf4420084092510942d504877fe24691ca19438e99c216ad36a8e265f7",
+    "previousDraftSHA256": "0a0711663d6cc44e833cbbda6a8ae203ee9c8869a2fb1382809a729379a06e7d",
+    "removedReasonKeys": [
+      "R1:staff_a:12-4",
+      "R3:staff_a:9-4",
+      "R4:staff_a:12-4",
+      "R2:staff_a:2-3",
+      "R1:staff_a:9-4",
+      "R2:staff_a:9-4",
+      "R3:staff_a:11-3",
+      "R4:staff_a:9-4"
+    ]
   }
 }

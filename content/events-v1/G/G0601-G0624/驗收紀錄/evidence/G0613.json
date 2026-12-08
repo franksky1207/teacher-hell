@@ -219,20 +219,12 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:3-2": "同事實際將三則夜訊分出隔日急迫性，分析通知性質的判斷增加，不等於通知制度已改。",
-        "R1:teacher_a:11-1": "同事本人新增整理三則例子的工作、原課務仍在，當次任務負荷略增，不能因提案可能減干擾先記減量。",
         "R1:teacher:3-2": "導師按同事提供的急迫性例子修正提案內容，自己分清非急發布與正式急件，不直接採用全面靜音。",
         "R1:teacher:11-1": "導師親自送建議並補入分類例子，新增一份具體承辦溝通整理工作，非把同事分類時間算給自己。",
-        "R2:teacher_a:3-2": "同事具體分辨私人群與正式排班入口，再決定休息方式，對訊息性質的判斷增加，不表示接受時段改革。",
-        "R2:teacher_a:2-3": "同事實際吃完早餐並靠椅休息，既有疲勞略緩；不以教師休息或尚未減少的工作推定其疲勞下降。",
         "R2:teacher:3-2": "導師實際區分私人提示與必要急件並分開設定，自己的通知判斷得到運用，不是替同事決定靜音。",
         "R2:teacher:2-3": "導師本人不再邊吃邊滑私人聊天、確實完成一餐休息，自己的疲勞小幅緩解。",
-        "R3:teacher_a:3-2": "同事區分收回即回承諾與新通知制度未談成，按收到的更正重新判斷自己責任範圍。",
-        "R3:teacher_a:11-1": "承辦收到更正後，同事實際刪除本來要補的未即回解釋稿，原有一件額外說明任務免除，不是只沒有追加。",
         "R3:teacher:3-2": "導師核對更正內容與收件回覆，分清收到與採納排班政策，自己的行政判讀更精確。",
         "R3:teacher:11-1": "導師親自補發正式更正並核對保存回覆，實際新增自己的聯繫處理工作。",
-        "R4:teacher_a:3-2": "同事按書面議題與接下來的課表檢查短談可行範圍，沒有把邀請當成已排定，自己的時間判斷更具體。",
-        "R4:teacher_a:2-3": "同事實際完成早餐並閉眼靠椅休息，原疲勞稍緩，與尚未約成短談是否減工無關。",
         "R4:teacher:3-2": "導師把單一議題與其他待辦分開並對照下一節課，實際修正原把空檔當可任意加塞的判斷。",
         "R4:teacher:11-1": "導師本人整理一事項清單、另存其他待辦再徵詢，確有新增議題整理工作，未把同事的課務算給自己。"
       },
@@ -257,7 +249,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "40dce1d80fb7ed539989196c01852e7f87e7ebf711ec8b8a4ee8113bc9653358",
+    "draftSha256": "a57b1845941ad21bcab52b519043ffb81b932ac65dc6110f0dbced23b20759a2",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0613",
+    "sourcePath": "content/events-v1/G/G0601-G0624/G0613.md",
+    "beforeSHA256": "40dce1d80fb7ed539989196c01852e7f87e7ebf711ec8b8a4ee8113bc9653358",
+    "afterSHA256": "a57b1845941ad21bcab52b519043ffb81b932ac65dc6110f0dbced23b20759a2",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 217,
+        "before": "teacher_a:3-2:+1;teacher_a:11-1:+1;teacher:3-2:+1;teacher:11-1:+1",
+        "after": "teacher:3-2:+1;teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 224,
+        "before": "teacher_a:3-2:+1;teacher_a:2-3:-1;teacher:3-2:+1;teacher:2-3:-1",
+        "after": "teacher:3-2:+1;teacher:2-3:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 231,
+        "before": "teacher_a:3-2:+1;teacher_a:11-1:-1;teacher:3-2:+1;teacher:11-1:+1",
+        "after": "teacher:3-2:+1;teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-1",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 238,
+        "before": "teacher_a:3-2:+1;teacher_a:2-3:-1;teacher:3-2:+1;teacher:11-1:+1",
+        "after": "teacher:3-2:+1;teacher:11-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "3-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "649195cc25d3a1bc6b2dd6fe65df47bd89c6a7a22473518fd0e28d7dd3a129e1",
+    "previousDraftSHA256": "40dce1d80fb7ed539989196c01852e7f87e7ebf711ec8b8a4ee8113bc9653358",
+    "removedReasonKeys": [
+      "R1:teacher_a:3-2",
+      "R1:teacher_a:11-1",
+      "R2:teacher_a:3-2",
+      "R2:teacher_a:2-3",
+      "R3:teacher_a:3-2",
+      "R3:teacher_a:11-1",
+      "R4:teacher_a:3-2",
+      "R4:teacher_a:2-3"
+    ]
   }
 }

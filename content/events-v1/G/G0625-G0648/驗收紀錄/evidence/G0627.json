@@ -219,16 +219,8 @@
       },
       "nonZeroDeltaReasons": {
         "R1:teacher:2-3": "導師本人重新標記例句並寫成當堂文字替代練習，實際增加書寫判讀心力、肩頸緊，疲勞微增；不是撤回分享就自動減疲勞。",
-        "R2:teacher_a:11-3": "同事自願以書面畫線協助教師調整示範，實際投入有限協作。",
-        "R3:teacher_a:11-3": "同事自行列出檢查項目並承擔一次有限確認工作，實際協助材料判斷。",
-        "R1:teacher_a:2-3": "同事真正坐下喝水、不再出聲示範，當次用嗓疲勞略緩；不只以取消未發生的分享推定恢復。",
-        "R1:teacher_a:11-3": "同事收回原願當日帶一小段的協助並休息，本次可投入的人力範圍縮小；保有原音檔所有權沒有新增生活資源。",
-        "R2:teacher_a:2-3": "同事坐著以一筆書面畫線替代反覆出聲，嗓音獲得實際休息、疲勞稍緩；有限書面協助仍另算11-3。",
         "R2:teacher:2-3": "導師自己重念兩次並出現喉嚨乾，確有新增本人用嗓疲勞，方向應增加而非減少。",
-        "R3:teacher_a:12-1": "同事要求本次使用詢問加上限本班及先由本人核對才答覆的步驟，提出具體程序變更要求；不是拿保有舊檔案當資源增加。",
         "R3:teacher:2-3": "導師實際另寫、核對並發下當堂替代文字練習，出現新增用眼及頸部疲勞，非把待備課寫成已完成。",
-        "R4:teacher_a:11-3": "同事明確拒絕當日再標記、未承諾交期，將原願提供的一次有限協助收回，當次人力投入意願下降；不能把原本已累再算新疲勞。",
-        "R4:teacher_a:12-1": "同事要求不要由別人替他答應交期或協助，對教師徵詢及排定協助的程序提出具體限制，不是原資源歸還就增加資源。",
         "R4:teacher:2-3": "導師本人補作兩種停頓板書、長時間抬臂書寫後揉手臂，當次教學替代造成自己的新增疲勞。"
       },
       "semanticReviewed": true,
@@ -252,7 +244,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "3f8945585d7acc6c3699577979fae024369eee81d090ba8da23692a8af248241",
+    "draftSha256": "d914dcab34480f45042f33a467d83f89b17c27a1ffd2f75ab6cb9af6cf4e886c",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0627",
+    "sourcePath": "content/events-v1/G/G0625-G0648/G0627.md",
+    "beforeSHA256": "3f8945585d7acc6c3699577979fae024369eee81d090ba8da23692a8af248241",
+    "afterSHA256": "d914dcab34480f45042f33a467d83f89b17c27a1ffd2f75ab6cb9af6cf4e886c",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 259,
+        "before": "teacher_a:2-3:-1;teacher_a:11-3:-1;teacher:2-3:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 266,
+        "before": "teacher_a:2-3:-1;teacher_a:11-3:+1;teacher:2-3:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 273,
+        "before": "teacher_a:12-1:+1;teacher_a:11-3:+1;teacher:2-3:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 280,
+        "before": "teacher_a:11-3:-1;teacher_a:12-1:+1;teacher:2-3:+1",
+        "after": "teacher:2-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "11-3",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-1",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "2da79c6643d12ca55521add27f3d633ee437277a80b9db527ba5d6579e08c034",
+    "previousDraftSHA256": "3f8945585d7acc6c3699577979fae024369eee81d090ba8da23692a8af248241",
+    "removedReasonKeys": [
+      "R2:teacher_a:11-3",
+      "R3:teacher_a:11-3",
+      "R1:teacher_a:2-3",
+      "R1:teacher_a:11-3",
+      "R2:teacher_a:2-3",
+      "R3:teacher_a:12-1",
+      "R4:teacher_a:11-3",
+      "R4:teacher_a:12-1"
+    ]
   }
 }

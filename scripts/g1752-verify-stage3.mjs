@@ -92,6 +92,7 @@ async function main() {
     'stage3-in-progress': 0,
     'stage3-validated': 0,
     'stage3-passed': 0,
+    contextualNumericOnlyRevalidated: 0,
     staleApproval: 0,
     invalid: 0,
   };
@@ -104,6 +105,7 @@ async function main() {
     try {
       const res = await verifyOne(mdPath, assignmentMap);
       counts[res.state]++;
+      if (res.contextualNumericOnlyRevalidated) counts.contextualNumericOnlyRevalidated++;
       if (res.staleApproval) {
         counts.staleApproval++;
         staleIds.push(storyId);

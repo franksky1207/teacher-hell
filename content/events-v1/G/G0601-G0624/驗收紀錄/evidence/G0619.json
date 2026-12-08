@@ -219,17 +219,9 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:2-1": "同事看到正式更正後把握緊的題目放平，對被代言的怒氣有局部緩和，但仍追究不表示原諒。",
-        "R1:teacher_a:12-4": "同事進一步要求留下澄清紀錄並追問原判斷憑何結果，問責要求變得具體。",
         "R1:teacher:2-1": "導師因再次被追問而抓緊滑鼠、想頂回去，自己的不耐怒氣上升；同事手放鬆不代表教師也消氣。",
-        "R2:teacher_a:8-2": "同事指出一段必須學生實試才有依據的內容，對教師先下結論的專業疑慮新增具體指向。",
-        "R2:teacher_a:12-4": "同事直接追問為何未試便對主管下結論，對已做發言要求解釋，與未來回饋邀請分開。",
         "R2:teacher:2-1": "導師聽到被問是否只要好話而皺眉、想反駁，自己的怒氣微增，沒有把壓住話語當怒氣已消。",
-        "R3:teacher_a:10-4": "同事實際拿筆圈條件、與導師核對各自解讀，從願試進到一項已做的合作，不等於試解完畢。",
-        "R3:teacher_a:12-4": "同事在共同看題後仍追問原未實試結論的來源，具體要求導師解釋先前發言。",
         "R3:teacher:2-1": "導師從想爭輸贏到承認失言後鬆開咬緊的牙、投入條件核對，自己的怒氣稍降，非同事配合就自動改善。",
-        "R4:teacher_a:8-2": "同事具體指出缺少學生答法卻推全班無效的判斷漏洞，專業質疑增加，不是泛稱仍不服氣就加值。",
-        "R4:teacher_a:12-4": "同事要求交代原先向主管說的字句，以核對更正是否到位，對已做發言的問責要求增加。",
         "R4:teacher:2-1": "導師聽到不先認輸而握筆緊、感到討論又變勝負，自己的怒氣上升；未把尚未成行的合作當消氣。"
       },
       "semanticReviewed": true,
@@ -265,7 +257,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "ff7f4a9c08d7ec7ee823996897ca7fe708b1ecc1f6c01be9dca4d5b4028d80c8",
+    "draftSha256": "f168281ccfdc8dae6b21f8cb9d34a346e81a3c9defc47ae88be7e8f89be34cb2",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0619",
+    "sourcePath": "content/events-v1/G/G0601-G0624/G0619.md",
+    "beforeSHA256": "ff7f4a9c08d7ec7ee823996897ca7fe708b1ecc1f6c01be9dca4d5b4028d80c8",
+    "afterSHA256": "f168281ccfdc8dae6b21f8cb9d34a346e81a3c9defc47ae88be7e8f89be34cb2",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 242,
+        "before": "teacher_a:2-1:-1;teacher_a:12-4:+1;teacher:2-1:+1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "2-1",
+            "delta": -1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 249,
+        "before": "teacher_a:8-2:+1;teacher_a:12-4:+1;teacher:2-1:+1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 256,
+        "before": "teacher_a:10-4:+1;teacher_a:12-4:+1;teacher:2-1:-1",
+        "after": "teacher:2-1:-1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 263,
+        "before": "teacher_a:8-2:+1;teacher_a:12-4:+1;teacher:2-1:+1",
+        "after": "teacher:2-1:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "8-2",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "12-4",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "bfa26ff8900a3865e1e3b34dd4f991fb08eb65ab4c5065172720bb88186b6f00",
+    "previousDraftSHA256": "ff7f4a9c08d7ec7ee823996897ca7fe708b1ecc1f6c01be9dca4d5b4028d80c8",
+    "removedReasonKeys": [
+      "R1:teacher_a:2-1",
+      "R1:teacher_a:12-4",
+      "R2:teacher_a:8-2",
+      "R2:teacher_a:12-4",
+      "R3:teacher_a:10-4",
+      "R3:teacher_a:12-4",
+      "R4:teacher_a:8-2",
+      "R4:teacher_a:12-4"
+    ]
   }
 }

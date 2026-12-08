@@ -144,18 +144,10 @@
         }
       },
       "nonZeroDeltaReasons": {
-        "R1:teacher_a:5-3": "同事見導師坦然承認好勝但不強迫補局，更敬重其不轉嫁個人意願的態度",
-        "R1:teacher_a:10-4": "同事本人拿出收藏的殘局圖，主動提議各自研究後交流，願與導師銜接討論的合作增加；未答應補完舊局或固定下棋",
         "R1:teacher:7-4": "導師將不穩定的追約空檔改成自己每週可掌握的短研究時間，私人作息穩定性提高",
-        "R2:teacher_a:6-3": "同事主動接受並設定線上新局的交流方式，社交參與意願提高",
-        "R2:teacher_a:10-4": "同事願意與導師協調非即時棋局且自行設通知界線，合作度提高",
         "R2:teacher:6-3": "導師主動發起雙方可拒絕的線上棋局，私人社交主動性增加",
-        "R3:teacher_a:5-3": "同事理解導師取消約棋是不強迫彼此配合而非責怪，更敬重坦白說明界線",
         "R3:teacher:7-4": "導師取消自己反覆需要臨時調整的私人棋約，午休時間安排恢復穩定",
-        "R4:teacher_a:10-4": "同事同意共同研究並輪流提出走法，合作意願及實際協調增加",
-        "R4:teacher_a:6-3": "同事主動說下次願帶另一局面，私人社交交流更主動",
-        "R4:teacher:6-3": "導師先提出不計輸贏的共同研究並參與交流，社交主動性提升",
-        "R3:teacher_a:6-3": "同事在取消棋約後仍主動詢問導師看了什麼戲，實際發起非棋局的私人交流，社交主動性增加；不將沒新增棋約當本人作息已改善"
+        "R4:teacher:6-3": "導師先提出不計輸贏的共同研究並參與交流，社交主動性提升"
       },
       "semanticReviewed": true,
       "reviewer": "dot／受影響結局等義對白校閱（選項、因果、權責、後果、結算不變）"
@@ -190,7 +182,99 @@
     }
   },
   "sourceVersion": {
-    "draftSha256": "2bf8e87967d10f85da5faa1c7fc617d02b3d89e3addf408e75f2f424d71fc84b",
+    "draftSha256": "01ab34407e105026a2cef31edf1bf66f46611297f4058c5afecc7d60161d7a95",
     "seedAssignmentVersion": 1
+  },
+  "contextualNpcNumericMigration": {
+    "storyId": "G0560",
+    "sourcePath": "content/events-v1/G/G0553-G0576/G0560.md",
+    "beforeSHA256": "2bf8e87967d10f85da5faa1c7fc617d02b3d89e3addf408e75f2f424d71fc84b",
+    "afterSHA256": "01ab34407e105026a2cef31edf1bf66f46611297f4058c5afecc7d60161d7a95",
+    "results": [
+      {
+        "resultId": "R1",
+        "line": 269,
+        "before": "teacher_a:5-3:+1;teacher_a:10-4:+1;teacher:7-4:+1",
+        "after": "teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R2",
+        "line": 276,
+        "before": "teacher_a:6-3:+1;teacher_a:10-4:+1;teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R3",
+        "line": 283,
+        "before": "teacher_a:6-3:+1;teacher_a:5-3:+1;teacher:7-4:+1",
+        "after": "teacher:7-4:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "5-3",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "resultId": "R4",
+        "line": 290,
+        "before": "teacher_a:10-4:+1;teacher_a:6-3:+1;teacher:6-3:+1",
+        "after": "teacher:6-3:+1",
+        "removed": [
+          {
+            "slot": "teacher_a",
+            "code": "10-4",
+            "delta": 1
+          },
+          {
+            "slot": "teacher_a",
+            "code": "6-3",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "previousEvidenceSHA256": "226004d0b10ecf6acae84533815aa31caf3442ac35c6fe1cc4390a1e98e27592",
+    "previousDraftSHA256": "2bf8e87967d10f85da5faa1c7fc617d02b3d89e3addf408e75f2f424d71fc84b",
+    "removedReasonKeys": [
+      "R1:teacher_a:5-3",
+      "R1:teacher_a:10-4",
+      "R2:teacher_a:6-3",
+      "R2:teacher_a:10-4",
+      "R3:teacher_a:5-3",
+      "R4:teacher_a:10-4",
+      "R4:teacher_a:6-3",
+      "R3:teacher_a:6-3"
+    ]
   }
 }

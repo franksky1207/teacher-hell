@@ -16,6 +16,7 @@ import {rejectedIssueReservation} from './issue-candidates.js';
 import {academicState,academicEligible} from './academics.js';
 import {entranceAbsent,entranceCondition} from './entrance.js';
 import {SCHOOL_SUBJECTS} from '../world/school-subjects.js';
+import {surnameOf} from '../world/name-catalog.js';
 
 const localStudent=(sha256,slotIds,evidence)=>({
  sha256,dayKinds:['school'],slotIds,roles:[{key:'student_a',kind:'student',mode:'onsite'}],evidence
@@ -252,6 +253,19 @@ function hasProof(check,ctx,bindings){
  const {world,rt,academic,facts,before}=ctx;
  const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
  const person=resolved(check.role);
+ if(check.kind==='home-roster-size')
+   return Number.isInteger(check.exact)&&check.exact>=1&&check.exact<=42&&ctx.home.length===check.exact;
+ if(check.kind==='home-roster-shared-surname'){
+   const familyNames=new Set();
+   for(const id of ctx.home){
+     const fullName=ctx.registry.profiles?.[id]?.displayName;
+     if(typeof fullName!=='string'||!fullName.trim())continue;
+     const surname=surnameOf(fullName);
+     if(surname&&familyNames.has(surname))return true;
+     if(surname)familyNames.add(surname);
+   }
+   return false;
+ }
  if(['home-enrollment-at-activity','former-home-student-at-activity'].includes(check.kind)){
    if(!person||check.date>=ctx.day.date||check.date<CALENDAR.range[0])return false;
    const policy=calendarDay(check.date,gradeAt(check.date,rt.plan.startYear),rt.plan.calendarVersion);

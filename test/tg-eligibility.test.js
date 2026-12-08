@@ -1394,3 +1394,23 @@ test('current draws never silently fall back to older fixed-time rules for unpro
  assert.deepEqual(actual.candidates,[]);
  assert.equal(actual.rejected[0].reason,'unverified-story-conditions');
 });
+
+test('express roster-level conditions count only active home members and distinguish compound surnames',()=>{
+ const w=world('2026-09-01','early'),n=w.numeric.evolution.world,r=n.registry;
+ const g=tgCareerStory('G1223'),h=tgCareerStory('G1278'),names=tgCareerStory('G1173');
+ for(let i=0;i<39;i++){
+  const id='extra'+i;n.people[id]={kind:'student'};
+  r.enrollments.push({personId:id,classId:'home',from:'2026-07-20',until:null,status:'enrolled'});
+ }
+ const go=s=>currentEligibility(w,[s]).candidates;
+ assert.ok(go(g).length);assert.ok(go(h).length);
+ r.enrollments.at(-1).until='2026-09-01';
+ assert.equal(go(g).length,0);assert.equal(go(h).length,0);
+ r.enrollments.at(-1).until=null;
+ r.profiles={a:{displayName:'歐陽明'},extra0:{displayName:'歐亮'},old:{displayName:'歐陽華'}};
+ assert.equal(go(names).length,0);
+ r.profiles.extra0.displayName='歐陽亮';
+ const before=JSON.stringify(w);
+ assert.equal(go(names).length,1);
+ assert.equal(JSON.stringify(w),before);
+});

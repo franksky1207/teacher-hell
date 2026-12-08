@@ -215,7 +215,12 @@ function hasProof(check,ctx,bindings){
    if(!person||ctx.presentStudent.get(person)!==true||!['onsite','remote'].includes(check.contactMode)||
      check.contactMode==='onsite'&&ctx.day.kind!=='school')return false;
    const links=ctx.n.careLinks.filter(l=>ctx.home.includes(l.studentId)&&ctx.n.people[l.caregiverId]?.kind==='caregiver');
-   const eligible=new Set(links.filter(l=>l.studentId===person&&ctx.registry.profiles?.[l.caregiverId]?.primaryContact===true&&
+   if(check.familyRole!==undefined&&!['father','mother'].includes(check.familyRole))return false;
+   const matchesProfile=id=>{
+    const profile=ctx.registry.profiles?.[id];
+    return check.familyRole===undefined?profile?.primaryContact===true:profile?.familyRole===check.familyRole;
+   };
+   const eligible=new Set(links.filter(l=>l.studentId===person&&matchesProfile(l.caregiverId)&&
     new Set(links.filter(other=>other.caregiverId===l.caregiverId).map(other=>other.studentId)).size===1).map(l=>l.caregiverId));
    return eligible.size===1;
  }

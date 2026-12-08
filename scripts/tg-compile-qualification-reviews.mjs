@@ -55,6 +55,20 @@ const T1_LEGACY_REPORTS=Object.freeze([
   digest:'1a900767bf691db9f14c43deddbb9cd921af5a79aeca4a080ea54f5f79e92c99',min:127,max:150,pool:'T1-5:before',
   section:'## 2. 24 篇完整清單及逐篇驗收狀態',columns:6,match:(r,s)=>r[1]===s.seedId&&r[3]===s.quotaDate&&r[5]==='已修正並重新驗收'},
 ]);
+// The original report predates a prose revision; use the post-edit signed
+// per-story rows, scoped to their exact archived file, seed and window.
+const T1_FESTIVAL_AFTER='content/events-v1/T/T1-高一上/T1-5-首次校慶擺攤/活動後/驗收紀錄';
+const T1_FESTIVAL_AFTER_APPROVALS=[
+ [151,158,'4ca5951ff9dfaac086725aab72a6f62532bf5b04989607861b1c9fc0492c3ebf'],
+ [159,166,'3d912de9f652fd6e24b2972657a47a6a98d85c1771c9059f98c9930ee13e6acd'],
+ [167,174,'b779b26b55b58172d04a681e6035964f94d116ddf670c381ecb28845d7a181a4'],
+];
+const T6_SIGNED_BATCHES=[
+ ['T6-001-048-',1,48,'T6-1:after','302bbc9a444eba35e4d0d86ca9c983d62a7a028c'],
+ ['T6-049-072-',49,72,'T6-2:after','bbf55dc76123a48bead3efb0357d7458eda67ccb'],
+ ['T6-109-111-',109,111,'T6-4:before','4823b2c6cedee0d5db10833042818f69e1f2dd7f'],
+ ['T6-112-150-',112,150,'T6-5:before','4823b2c6cedee0d5db10833042818f69e1f2dd7f'],
+];
 const T1_VISIT='content/events-v1/T/T1-高一上/T1-4-日本學校參訪前後/驗收紀錄';
 async function evidenceFor(root,story,review){
  const expected=join(dirname(story.sourcePath),'驗收紀錄','evidence',story.id+'.json');
@@ -111,7 +125,21 @@ async function evidenceFor(root,story,review){
   // Its recorded Git blobs are historical; current bytes are pinned and
   // sections are revalidated by the per-story packet, never silently equated.
   const t55='content/events-v1/T/T5-高三上/T5-5-學測前最後階段特殊安排/驗收紀錄/T5-049-138-Codex獨立驗收證據.json';
-  if(file===join(T1_VISIT,'活動前-085-114-逐格因果核對.json')){
+  const signedFestival=T1_FESTIVAL_AFTER_APPROVALS.find(([lo,hi])=>file===join(T1_FESTIVAL_AFTER,'活動後-'+lo+'-'+hi+'-數值與32格初審.json'));
+  const signedT6=T6_SIGNED_BATCHES.find(([batch])=>{
+    const phase=Number(story.id.slice(3))>=109?dirname(story.sourcePath):dirname(dirname(story.sourcePath));
+    return file===join(phase,'驗收紀錄',batch+'第二階段獨立驗收證據',story.id+'.json');
+  });
+  if(signedFestival){
+   const [lo,hi,digest]=signedFestival,n=Number(story.id.slice(3));
+   const rows=Array.isArray(data.stories)?data.stories.filter(row=>row.storyId===story.id):[];
+   const r=rows[0];
+   need(hash(raw)===digest&&story.poolId==='T1-5:after'&&/^T1-\d{3}$/.test(story.id)&&n>=lo&&n<=hi&&
+     data.phase==='formal-review-rechecked-after-prose-edit'&&rows.length===1&&r.verdict==='approved'&&
+     r.timeAndLaw?.startsWith(story.id+' 嚴格限定於 T1-5:after（配額日 '+story.quotaDate+'，')&&
+     r.fourCodes?.includes('種子 '+story.seedId+' 原四碼')&&r.causal32Evidence?.length===32&&
+     Object.keys(r.resultAudit??{}).length===8,story.id,'T1 signed after-festival approval must match the post-edit story, seed, quota and phase');
+  }else if(file===join(T1_VISIT,'活動前-085-114-逐格因果核對.json')){
    const n=Number(story.id.slice(3)),r=Object.hasOwn(data,story.id)?data[story.id]:null;
    need(hash(raw)==='2d315dee7733fdb3b80027e7fd3b15ffbf2ce0901cff2578d985cd24d795cb0c'&&
      /^T1-\d{3}$/.test(story.id)&&n>=85&&n<=114&&story.poolId==='T1-4:before'&&r?.verdict==='approved'&&
@@ -133,17 +161,12 @@ async function evidenceFor(root,story,review){
      data.storyCount===Object.keys(data.stories??{}).length&&rec?.storyId===story.id&&
      rec.verdict==='approved'&&/^[a-f0-9]{40}$/.test(rec.sourceBlobSha),
      story.id,'T archived ID map must approve the exact story and official window');
-  }else if([
-   'T6-001-048-第二階段獨立驗收證據','T6-049-072-第二階段獨立驗收證據',
-  ].some(batch=>file===join(dirname(dirname(story.sourcePath)),'驗收紀錄',batch,story.id+'.json'))){
-   // Scope each archival signed per-story set independently, then match
-   // ID, seed and the entire current official window. The start commit is
-   // provenance for the review window, not necessarily the accepted blob.
-   const first=basename(dirname(file)).startsWith('T6-001-048-');
+  }else if(signedT6){
+   // Start commit identifies the review interval, not necessarily the
+   // accepted story blob. Validate provenance and the complete date window.
+   const [,lo,hi,pool,start]=signedT6;
    const n=Number(story.id.slice(3));
-   const pool=first?'T6-1:after':'T6-2:after';
-   const start=first?'302bbc9a444eba35e4d0d86ca9c983d62a7a028c':'bbf55dc76123a48bead3efb0357d7458eda67ccb';
-   need(story.poolId===pool&&/^T6-\d{3}$/.test(story.id)&&n>=(first?1:49)&&n<=(first?48:72)&&
+   need(story.poolId===pool&&/^T6-\d{3}$/.test(story.id)&&n>=lo&&n<=hi&&
      data.storyId===story.id&&data.poolId===pool&&data.seedId===story.seedId&&
      data.stage==='stage2-independent-acceptance'&&data.verdict==='approved'&&
      data.sourceCommitAtStart===start&&/^[a-f0-9]{40}$/.test(data.sourceBlobSha)&&
@@ -198,9 +221,10 @@ function reviewChecks(checks,cast,id){
   }else if(['player-teaching-language','has-active-home-subject-teacher'].includes(c.kind)){
    keys(c,['kind'],id);
   }else if(c.kind==='registered-caregiver-for-opening'){
-   keys(c,['kind','role','contactMode'],id);
+   keys(c,['kind','role','contactMode','familyRole'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite')&&
-     ['onsite','remote'].includes(c.contactMode),id,'reviewed caregiver opening requires a present student and an explicit contact mode');
+     ['onsite','remote'].includes(c.contactMode)&&(c.familyRole===undefined||['father','mother'].includes(c.familyRole)),
+     id,'reviewed caregiver opening requires a present student, explicit contact mode and optional confirmed parent identity');
   }else if(c.kind==='active-home-class-officer'){
    keys(c,['kind','role'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite'),

@@ -1123,3 +1123,40 @@ test('the tomorrow camp guard uses the next civil day in the same first-week T1 
  assert.equal(go('2026-07-23',2),false);
  assert.equal(go('2026-09-02'),false);
 });
+
+test('T1-147 checks the actual mother privately without creating a new story binding or past message',()=>{
+ const w=world('2026-12-07','noon'),n=w.numeric.evolution.world;
+ const story=tgCareerStory('T1-147');
+ const candidates=()=>buildTgCareerEligibility(w,[story]).candidates;
+ n.registry.profiles={care:{familyRole:'father',primaryContact:true}};
+ assert.deepEqual(candidates(),[]);
+ n.registry.profiles.care.familyRole='mother';
+ n.registry.profiles.care.primaryContact=false;
+ const before=structuredClone(w);
+ assert.deepEqual(candidates()[0]?.bindingsBySlot,{noon:[{student_a:'a'}]});
+ assert.deepEqual(w,before);
+ n.careLinks[0].studentId='b';
+ assert.deepEqual(candidates(),[]);
+});
+
+test('T1 first festival aftermath uses approved after-window and actual former-day enrollment, not quota',()=>{
+ const w=world('2026-12-17','noon'),n=w.numeric.evolution.world;
+ const story=tgCareerStory('T1-151');
+ assert.equal(story.quotaDate,'2026-12-15');
+ const candidates=()=>buildTgCareerEligibility(w,[story]).candidates;
+ assert.ok(candidates()[0]?.slotIds.includes('noon'));
+ n.registry.enrollments[0].from='2026-12-13';
+ assert.deepEqual(candidates(),[]);
+ assert.deepEqual(buildTgCareerEligibility(world('2026-12-11','noon'),[story]).candidates,[]);
+});
+
+test('T6 final fair and graduation use separate official windows before and after the protected fair',()=>{
+ const fair=tgCareerStory('T6-110'),grad=tgCareerStory('T6-113');
+ const hits=(date)=>buildTgCareerEligibility(world(date,'noon'),[fair,grad]).candidates.map(c=>c.storyId);
+ assert.deepEqual(hits('2029-05-17'),['T6-110']);
+ assert.deepEqual(hits('2029-05-18'),[]);
+ assert.deepEqual(hits('2029-05-21'),['T6-113']);
+ assert.deepEqual(hits('2029-05-31'),['T6-113']);
+ assert.deepEqual(hits('2029-06-01'),[]);
+ assert.deepEqual(hits('2029-06-04'),[]);
+});

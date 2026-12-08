@@ -1,5 +1,5 @@
 /** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
-import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt,calendarDay,CALENDAR,teachingTerm,yearData} from '../calendar/calendar.js';
+import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt,calendarDay,CALENDAR,teachingTerm,yearData,assessmentCalendar} from '../calendar/calendar.js';
 import {freezeData,dayNumber} from '../calendar/civil.js';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,allowsTgStoryPeriod,isTgPeerMinimum} from './tg-qualification-context.js';
 import {pDay} from './p-career.js';
@@ -17,6 +17,7 @@ import {academicState,academicEligible} from './academics.js';
 import {entranceAbsent,entranceCondition} from './entrance.js';
 import {SCHOOL_SUBJECTS} from '../world/school-subjects.js';
 import {surnameOf} from '../world/name-catalog.js';
+import {ranking} from '../academics/learning.js';
 
 const localStudent=(sha256,slotIds,evidence)=>({
  sha256,dayKinds:['school'],slotIds,roles:[{key:'student_a',kind:'student',mode:'onsite'}],evidence
@@ -192,16 +193,22 @@ function rolesFor(ctx,role,storyId){
  if(role.kind==='player')return role.mode==='onsite'?[world.identity.playerId]:[];
  if(role.kind==='student')return home.filter(id=>{
    if(role.completedTransfer&&!ctx.eligibleTransfers.has(id))return false;
+   if(role.gender!==undefined&&(!['male','female'].includes(role.gender)||registry.profiles?.[id]?.gender!==role.gender))return false;
    if(role.mode==='onsite')return presentStudent.get(id);
    // Valid only when this exact manuscript shows the student initiating a
    // permissible conversation. An on-campus absence isn't a remote-contact ban.
-   if(role.mode==='opening-contact')return true;
+   // A participant may be named in a flashback/second scene without appearing
+   // at the opening, answering a call, or being presently on site.
+   if(['opening-contact','story-participant'].includes(role.mode))return true;
    return role.mode==='contact'&&contacted(id);
  });
- if(role.kind==='caregiver'&&['contact','opening-contact','opening-onsite','opening-child-relay','opening-record'].includes(role.mode)){
+ if(role.kind==='caregiver'&&['contact','opening-contact','opening-onsite','opening-child-relay','opening-record','story-participant'].includes(role.mode)){
    const links=n.careLinks.filter(l=>home.includes(l.studentId)&&n.people[l.caregiverId]?.kind==='caregiver');
    const ids=[...new Set(links.map(l=>l.caregiverId))].filter(id=>!role.familyRole||registry.profiles?.[id]?.familyRole===role.familyRole).sort();
    if(role.mode==='contact')return ids.filter(contacted);
+   if(role.mode==='story-participant')return ids.filter(id=>
+     !!registeredHomeHousehold(ctx,id)&&
+     (role.familyRole||registry.profiles?.[id]?.primaryContact===true));
    if(role.contactPriority!==undefined&&
       (!['primary','additional'].includes(role.contactPriority)||role.mode!=='opening-contact'))return [];
    const priority=id=>role.contactPriority==='additional'?registry.profiles?.[id]?.primaryContact===false:
@@ -249,6 +256,19 @@ function registeredHomeHousehold(ctx,id){
  cache.set(id,row);
  return row;
 }
+// Read only comparable, posted, consecutive regular-exam rounds of the
+// current year/class. The manuscript does not specify whether “rank” is class
+// or grade, so require the stated improvement in both published views.
+export function tgExamRankImproved(day,version,term,homeClass,id,minimum,enrollmentFrom){
+ if(!term||term.grade!==day.grade||!Number.isInteger(minimum)||minimum<1)return false;
+ const policy=assessmentCalendar(term.termId,day.grade,version);
+ const posted=policy.exams.filter(e=>e.kind==='term-exam'&&
+  policy.examPublications.find(p=>p.round===e.round)?.date<=day.date).slice(-2);
+ if(posted.length!==2||typeof enrollmentFrom!=='string'||posted[0].dates[0]<enrollmentFrom)return false;
+ const [before,after]=posted.map(e=>ranking(term,e.round).find(r=>r.id===id&&r.classId===homeClass));
+ if(!before||!after||!before.signature||before.signature!==after.signature)return false;
+ return before.classRank-after.classRank>=minimum&&before.gradeRank-after.gradeRank>=minimum;
+}
 function hasProof(check,ctx,bindings){
  const {world,rt,academic,facts,before}=ctx;
  const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
@@ -276,6 +296,21 @@ function hasProof(check,ctx,bindings){
    return prior.some(e=>!used.has(e.personId)&&ctx.n.people[e.personId]?.kind==='student'&&
      e.status==='transferred-out'&&e.until!==null&&e.until<=ctx.day.date&&
      !ctx.registry.enrollments.some(r=>r.personId===e.personId&&active(r,ctx.day.date)));
+ }
+ if(check.kind==='exam-rank-improved'){
+   const term=teachingTerm(ctx.day.date,rt.plan.calendarVersion);
+   const latest=person&&ctx.registry.enrollments.find(e=>e.personId===person&&e.classId===ctx.registry.homeClassId&&e.status==='enrolled'&&active(e,ctx.day.date));
+   return !!latest&&ctx.presentStudent.get(person)===true&&!!term&&!term.camp&&
+    tgExamRankImproved(ctx.day,rt.plan.calendarVersion,academic().terms[term.id],ctx.registry.homeClassId,person,check.minimum,latest.from);
+ }
+ if(check.kind==='linked-additional-caregiver'){
+   const own=person&&registeredHomeHousehold(ctx,person);
+   if(!own)return false;
+   return ctx.n.careLinks.some(link=>{
+     if(link.studentId!==own.child||link.caregiverId===person)return false;
+     const other=registeredHomeHousehold(ctx,link.caregiverId);
+     return other?.child===own.child&&other.family===own.family;
+   });
  }
  if(check.kind==='household-contacts'){
    const other=resolved(check.other);

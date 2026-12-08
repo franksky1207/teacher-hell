@@ -1414,3 +1414,55 @@ test('express roster-level conditions count only active home members and disting
  assert.equal(go(names).length,1);
  assert.equal(JSON.stringify(w),before);
 });
+
+test('story participants in a flashback must be the registered family; bindings do not establish contact',()=>{
+ const s=tgCareerStory('G1752'),w=world('2026-09-01','early'),n=w.numeric.evolution.world;
+ n.people.care.familyId='family-a';n.people.a.familyId='family-a';n.families={'family-a':{id:'family-a'}};
+ n.registry.profiles={care:{familyRole:'mother',primaryContact:true}};
+ const qualifications={[s.id]:{sha256:s.sha256,dayKinds:['school'],periods:['morning'],
+  roles:[{key:'parent_a',kind:'caregiver',mode:'story-participant'}],
+  checks:[{kind:'linked-present-child',role:'parent_a'}]}};
+ const query=()=>currentEligibility(w,[s],{qualifications}).candidates;
+ const before=JSON.stringify(w);
+ assert.deepEqual(query()[0]?.bindingsBySlot.early,[{parent_a:'care'}]);
+ assert.equal(JSON.stringify(w),before);assert.equal(rt(w).facts.length,0);
+ n.people.care.familyId='unrelated';assert.equal(query().length,0);
+ n.people.care.familyId='family-a';n.registry.enrollments[0].until='2026-08-31';
+ assert.equal(query().length,0);
+});
+
+test('a second family contact must belong to the same enrolled child, not just be another contact',()=>{
+ const s=tgCareerStory('G1088'),w=world('2026-09-01','early'),n=w.numeric.evolution.world;
+ n.people.care.familyId='family-a';n.people.a.familyId='family-a';
+ n.people.b.familyId='family-b';n.people.extra={kind:'caregiver',familyId:'family-b'};
+ n.families={'family-a':{id:'family-a'},'family-b':{id:'family-b'}};
+ n.registry.enrollments[1].classId='home';
+ n.registry.profiles={care:{familyRole:'mother',primaryContact:true},extra:{familyRole:'father',primaryContact:false}};
+ n.careLinks.push({caregiverId:'extra',studentId:'b'});
+ const key=s.roleSlots[0].key;
+ const qualifications={[s.id]:{sha256:s.sha256,dayKinds:['school'],periods:['morning'],
+  roles:[{key,kind:'caregiver',mode:'opening-contact'}],checks:[{kind:'linked-additional-caregiver',role:key}]}};
+ const query=()=>currentEligibility(w,[s],{qualifications}).candidates;
+ assert.equal(query().length,0);
+ n.people.extra.familyId='family-a';n.careLinks.at(-1).studentId='a';
+ assert.deepEqual(query()[0]?.bindingsBySlot.early,[{[key]:'care'}]);
+ assert.equal(rt(w).facts.length,0);
+});
+
+test('an official ranking improvement needs two published comparable regular exam records',async()=>{
+ const {tgExamRankImproved}=await import('../src/runtime/tg-eligibility.js');
+ const {assessmentCalendar}=await import('../src/calendar/calendar.js');
+ const termId='2026:autumn', version=SENIOR_CALENDAR_VERSION;
+ const policy=assessmentCalendar(termId,1,version);
+ const round=(id,mark)=>({round:id,marks:[{id:'a',classId:'home',marks:{國文:mark},average:mark},
+  ...Array.from({length:11},(_,i)=>({id:'peer'+i,classId:'home',marks:{國文:80-i},average:80-i}))]});
+ const exams={termId,grade:1,assessments:[round(1,20),round(2,99)]};
+ const go=(date,min=10,from='2026-08-25')=>tgExamRankImproved({grade:1,date},version,exams,'home','a',min,from);
+ const publish=policy.examPublications.find(p=>p.round===2).date;
+ assert.equal(go(publish,10),true);
+ assert.equal(go(addDays(publish,-1),10),false);
+ assert.equal(go(publish,12),false);
+ assert.equal(go(publish,10,'2026-11-01'),false);
+ exams.assessments[1].marks[0].marks={數學:99};
+ assert.equal(go(publish,10),false);
+});

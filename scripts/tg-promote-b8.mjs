@@ -14,11 +14,11 @@ import {SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const map=new Map(TG_CAREER_CATALOG.map(s=>[s.id,s]));
-const validChecks=new Set(['entrance','academic','interview-compatible','relationship','household-contacts','linked-present-child','other-present-home-student','shared-first-stage-pass','other-present-home-first-stage-pass-shared','other-present-transfer','linked-child-previous-term','home-enrollment-at-activity','former-home-student-at-activity','registered-caregiver-for-opening','home-roster-size','home-roster-shared-surname']);
+const validChecks=new Set(['entrance','academic','interview-compatible','relationship','household-contacts','linked-present-child','other-present-home-student','shared-first-stage-pass','other-present-home-first-stage-pass-shared','other-present-transfer','linked-child-previous-term','home-enrollment-at-activity','former-home-student-at-activity','registered-caregiver-for-opening','home-roster-size','home-roster-shared-surname','linked-additional-caregiver','exam-rank-improved']);
 const retiredDays=new Set(['tomorrow-class-meeting','school-night-study','school-without-night-study']);
 const validRoles={
- player:['onsite'],student:['onsite','opening-contact'],
- caregiver:['opening-contact','opening-onsite','opening-child-relay','opening-record'],npc:['onsite'],
+ player:['onsite'],student:['onsite','opening-contact','story-participant'],
+ caregiver:['opening-contact','opening-onsite','opening-child-relay','opening-record','story-participant'],npc:['onsite'],
 };
 const days=['school','summer-camp','winter-camp'];
 function need(ok,id,message){if(!ok)throw Error(`19-B8 ${id}: ${message}`);}
@@ -61,6 +61,8 @@ export async function compileB8Promotions(repo=root,{check=true}={}){
    need(!rule.checks?.some(c=>c.kind==='home-roster-size'&&
     ((!Number.isInteger(c.exact)||c.exact<1||c.exact>42)||Object.keys(c).some(k=>!['kind','exact'].includes(k)))||
     c.kind==='home-roster-shared-surname'&&Object.keys(c).length!==1),id,'invalid authoritative roster proof');
+   need(!rule.checks?.some(c=>c.kind==='exam-rank-improved'&&(!Number.isInteger(c.minimum)||c.minimum<1||
+     !rule.roles.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite'))),id,'invalid rank comparison');
    need(!story.window?.prerequisites.includes('results-published')||rule.checks?.some(c=>c.kind==='entrance'),id,'formal release not guarded');
    need(!story.window?.prerequisites.includes('participant-informed')||rule.participantInformedByOpening===true,id,'missing source knowledge');
    need(!story.window||story.window.phaseConfirmed||rule.phaseReviewed===true,id,'unresolved T phase');

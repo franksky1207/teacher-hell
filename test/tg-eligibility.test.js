@@ -1267,3 +1267,38 @@ test('G1092 requires matching active Chinese appointments without office duty, n
  n.registry.assignments.push({...school,id:'actual-office-appointment',roleId:2});
  assert.equal(go(),undefined);
 });
+
+test('parent-day contacts bind the actual family: a returned form is not consent and a handover cannot cross households',()=>{
+ const w=world('2026-09-02','noon'),n=w.numeric.evolution.world;
+ n.registry.enrollments[1].classId='home';
+ n.people.a.familyId='family-a';n.people.b.familyId='family-b';
+ n.families={'family-a':{id:'family-a'},'family-b':{id:'family-b'}};
+ n.people.care.familyId='family-a';
+ n.people.otherCare={kind:'caregiver',familyId:'family-b'};
+ n.people.altCare={kind:'caregiver',familyId:'family-a'};
+ n.registry.profiles={care:{familyRole:'mother',primaryContact:true},
+  otherCare:{familyRole:'father',primaryContact:true},altCare:{familyRole:'father',primaryContact:false}};
+ n.careLinks.push({caregiverId:'otherCare',studentId:'b'},{caregiverId:'altCare',studentId:'a'});
+ const before=tgCareerStory('T1-070'),after=tgCareerStory('T1-073'),handover=tgCareerStory('T1-081');
+ const go=s=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot;
+ w.position.date=before.window.dates[0];
+ const state=JSON.stringify(w);
+ assert.deepEqual(go(before),{noon:[{guardian_a:'care',guardian_b:'otherCare'},{guardian_a:'otherCare',guardian_b:'care'}]});
+ assert.equal(go(after),undefined);
+ assert.equal(go(handover),undefined);
+ assert.equal(JSON.stringify(w),state);
+ w.position.date='2026-09-05';
+ assert.equal(go(before),undefined);assert.equal(go(after),undefined);assert.equal(go(handover),undefined);
+ w.position.date=after.window.dates[0];
+ assert.equal(go(before),undefined);
+ assert.deepEqual(go(after),{noon:[{guardian_a:'care',guardian_b:'otherCare'},{guardian_a:'otherCare',guardian_b:'care'}]});
+ assert.deepEqual(go(handover),{noon:[{guardian_a:'care',guardian_b:'altCare'}]});
+ const r={storyId:handover.id,date:w.position.date,slotId:'noon',bindings:{guardian_a:'care',guardian_b:'altCare'}};
+ assert.equal(validateTgCareerReservation(w,[handover],r),true);
+ n.people.altCare.familyId='family-b';
+ assert.equal(validateTgCareerReservation(w,[handover],r),false);
+ n.people.altCare.familyId='family-a';
+ n.careLinks.push({caregiverId:'care',studentId:'b'});
+ assert.equal(go(handover),undefined);assert.equal(go(after),undefined);
+ assert.equal(rt(w).facts.length,0);
+});

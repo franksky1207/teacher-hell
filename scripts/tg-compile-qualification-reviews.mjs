@@ -32,7 +32,7 @@ const timePresets={
  'school-early':{dayKinds:['school'],slotIds:['early']},
  'camp-noon':{dayKinds:['summer-camp','winter-camp'],slotIds:['noon']},
 };
-const roles={player:['onsite'],student:['onsite','opening-contact','contact'],staff:['onsite','opening-contact','contact'],caregiver:['opening-contact','contact','opening-onsite','opening-child-relay']};
+const roles={player:['onsite'],student:['onsite','opening-contact','contact'],staff:['onsite','opening-contact','contact'],caregiver:['opening-contact','contact','opening-onsite','opening-child-relay','opening-record']};
 const spec={
  'on-campus':cast=>cast.some(r=>['onsite','opening-onsite'].includes(r.mode)),
  'off-campus':cast=>cast.some(r=>r.mode==='onsite'||r.kind==='caregiver'&&r.mode==='opening-onsite'),
@@ -211,6 +211,13 @@ function reviewChecks(checks,cast,id){
    keys(c.query,['kind','query','subject'],id);
    const queries=c.kind==='entrance'?ENTRANCE_RECORD_QUERIES:ACADEMIC_RECORD_QUERIES;
    need(c.query.kind==='record-v1'&&queries.includes(c.query.query)&&['participant','caregiver-student'].includes(c.query.subject),id,'unsupported record query');
+  }else if(c.kind==='household-contacts'){
+   keys(c,['kind','role','other','scope'],id);
+   const a=cast.find(r=>r.key===c.role),b=cast.find(r=>r.key===c.other);
+   need(a!==b&&a?.kind==='caregiver'&&b?.kind==='caregiver'&&
+    (c.scope==='different-household'&&a.mode==='opening-contact'&&['opening-contact','opening-record'].includes(b.mode)||
+     c.scope==='same-child'&&a.mode==='opening-contact'&&b.mode==='opening-contact'&&a.contactPriority==='primary'&&b.contactPriority==='additional'),
+    id,'household contacts require distinct paired cast and exact contact modes');
   }else if(c.kind==='relationship'){
    keys(c,['kind','role','other','relation'],id);
    need(c.relation==='careLink'&&cast.some(r=>r.key===c.role&&r.kind==='caregiver')&&cast.some(r=>r.key===c.other&&r.kind==='student'),id,'unsupported relationship');
@@ -311,10 +318,12 @@ export async function compileReviewRecord(root,story,entry){
  if(entry.profile==='off-campus')need(time.dayKinds.length===1&&time.dayKinds[0]==='school'&&time.slotIds.length===1&&time.slotIds[0]==='private',id,'off-campus profile requires a legal private slot');
  need(Array.isArray(entry.cast)&&entry.cast.map(r=>r.key).sort().join('|')===story.roleSlots.map(r=>r.key).sort().join('|'),id,'cast keys differ from the original');
  for(const r of entry.cast){
-  keys(r,['key','kind','mode','roleId','teachesHome','teachesSameGrade','administrativeOffice','alsoOfficeRole','completedTransfer','familyRole','teachingSubject'],id);
+  keys(r,['key','kind','mode','roleId','teachesHome','teachesSameGrade','administrativeOffice','alsoOfficeRole','completedTransfer','familyRole','teachingSubject','contactPriority'],id);
   need(roles[r.kind]?.includes(r.mode),id,'unknown cast kind or interaction mode');
   if(r.kind==='player')need(/^teacher_/.test(r.key)||['player','player_teacher'].includes(r.key)&&story.roleSlots.some(s=>s.key===r.key&&s.qualification.includes('玩家導師本人')),id,'only the original player role can represent the player');
   if(r.completedTransfer!==undefined)need(r.kind==='student'&&r.completedTransfer===true,id,'invalid transfer guard');
+  if(r.contactPriority!==undefined)need(r.kind==='caregiver'&&r.mode==='opening-contact'&&
+   ['primary','additional'].includes(r.contactPriority),id,'contact priority requires reviewed caregiver contact');
   if(r.familyRole!==undefined)need(r.kind==='caregiver'&&['father','mother','guardian'].includes(r.familyRole),id,'invalid caregiver family role');
   if(r.kind==='staff'){
    if(r.teachingSubject!==undefined)need(r.teachesHome===true&&(r.roleId===undefined||r.roleId===8)&&SCHOOL_SUBJECTS.includes(r.teachingSubject),id,'specific subject requires an actual homeroom instructor');
@@ -331,6 +340,11 @@ export async function compileReviewRecord(root,story,entry){
  for(const [list,allowed] of [[entry.dayRequirements,TG_DAY_CONDITIONS],[entry.slotRequirements,TG_SLOT_CONDITIONS]])
   if(list!==undefined)need(distinct(list)&&list.every(x=>allowed.includes(x)),id,'unknown time context requirement');
  reviewChecks(entry.checks??[],entry.cast,id);
+ for(const r of entry.cast.filter(r=>r.mode==='opening-record'||r.contactPriority==='additional')){
+   const scope=r.mode==='opening-record'?'different-household':'same-child';
+   need(entry.profile==='opening-contact'&&(entry.checks??[]).some(c=>c.kind==='household-contacts'&&c.other===r.key&&c.scope===scope),
+     id,'attributed records and additional contacts require a verified household pairing');
+ }
  for(const r of entry.cast.filter(r=>r.mode==='opening-child-relay')){
   const rel=(entry.checks??[]).filter(c=>c.kind==='relationship'&&c.role===r.key&&c.relation==='careLink');
   need(entry.profile==='on-campus'&&rel.length===1&&entry.cast.some(a=>a.key===rel[0].other&&a.kind==='student'&&a.mode==='onsite'),

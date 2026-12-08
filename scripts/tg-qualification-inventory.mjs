@@ -11,7 +11,7 @@ import {syncTGCareerCatalog} from './tg-career-catalog.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const names={T:'19-B-補強批-TG2400逐篇資格結果-T.jsonl',G:'19-B-補強批-TG2400逐篇資格結果-G.jsonl'};
 const kinds=new Set(['school','summer-camp','winter-camp']);
-const checks=new Set(['entrance','academic','relationship','history','known-fact','publication','interview-compatible','other-present-transfer','other-present-home-student','shared-first-stage-pass','other-present-home-first-stage-pass-shared','new-home-teacher-this-academic-year','linked-present-child','linked-child-previous-term','active-home-class-officer','registered-caregiver-for-opening','player-teaching-language','has-active-home-subject-teacher','has-school-subject-teacher','player-teaching-subject','without-active-office','home-enrollment-at-activity','former-home-student-at-activity']);
+const checks=new Set(['entrance','academic','relationship','history','known-fact','publication','interview-compatible','other-present-transfer','other-present-home-student','shared-first-stage-pass','other-present-home-first-stage-pass-shared','new-home-teacher-this-academic-year','linked-present-child','linked-child-previous-term','active-home-class-officer','registered-caregiver-for-opening','player-teaching-language','has-active-home-subject-teacher','has-school-subject-teacher','player-teaching-subject','without-active-office','household-contacts','home-enrollment-at-activity','former-home-student-at-activity']);
 // Identified engineering gaps, not declarations that design must change.
 const pendingReasons={
  'G0030':'§1 排除升學考前節點；仍需區分正式考前窗口和其餘普通上課日。',
@@ -19,7 +19,7 @@ const pendingReasons={
  'G0839':'§4 指定父親與導師原有的特定聯絡，不能用任一主要照顧者代替。',
  'G0960':'§1 要求當天合法晚自習、退出及夜間交通校務界線；只有晚間時段不足以證明。',
 };
-const modes={player:['onsite'],student:['onsite','contact','opening-contact'],caregiver:['contact','opening-contact','opening-onsite','opening-child-relay'],staff:['onsite','contact','opening-contact']};
+const modes={player:['onsite'],student:['onsite','contact','opening-contact'],caregiver:['contact','opening-contact','opening-onsite','opening-child-relay','opening-record'],staff:['onsite','contact','opening-contact']};
 function need(v,id,m){if(!v)throw Error(`T/G qualification ${id}: ${m}`);}
 const days=[];
 for(let date='2026-07-20';date<='2029-06-29';date=addDays(date,1)){

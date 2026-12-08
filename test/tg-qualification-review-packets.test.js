@@ -150,3 +150,14 @@ test('named school subjects cannot be invented or added to an unassigned cast sl
  await assert.rejects(compileReviewRecord(root,story,{...row,cast:[{...row.cast[0],teachesHome:false}]}),/specific subject/);
  await assert.rejects(compileReviewRecord(root,story,{...row,checks:[{kind:'has-school-subject-teacher',subject:'健康教育'}]}),/formal school subject/);
 });
+
+test('review compiler refuses unattributed records or a same-child handover with unqualified contacts',async()=>{
+ const m=JSON.parse(await readFile(join(root,'docs/19-B-資格續工進度.json')));
+ const get=async id=>{const p=m.reviewed[id];return JSON.parse((await readFile(join(root,p.packet),'utf8')).split('\n')[p.line-1]);};
+ const vote=await get('T1-070'),change=await get('T1-081');
+ const go=(row,patch)=>compileReviewRecord(root,tgCareerStory(row.id),{...row,...patch});
+ assert.equal((await go(vote,{})).rule.roles[1].mode,'opening-record');
+ await assert.rejects(go(vote,{checks:[]}),/verified household pairing/);
+ await assert.rejects(go(change,{cast:[change.cast[0],{...change.cast[1],contactPriority:'primary'}]}),/exact contact modes/);
+ await assert.rejects(go(change,{checks:[{...change.checks[0],other:'guardian_a'}]}),/distinct paired cast/);
+});

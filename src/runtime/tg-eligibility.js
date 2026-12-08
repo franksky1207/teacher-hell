@@ -181,17 +181,25 @@ function rolesFor(ctx,role){
    if(role.mode==='opening-contact')return true;
    return role.mode==='contact'&&contacted(id);
  });
- if(role.kind==='caregiver'&&['contact','opening-contact','opening-onsite','opening-child-relay'].includes(role.mode)){
+ if(role.kind==='caregiver'&&['contact','opening-contact','opening-onsite','opening-child-relay','opening-record'].includes(role.mode)){
    const links=n.careLinks.filter(l=>home.includes(l.studentId)&&n.people[l.caregiverId]?.kind==='caregiver');
    const ids=[...new Set(links.map(l=>l.caregiverId))].filter(id=>!role.familyRole||registry.profiles?.[id]?.familyRole===role.familyRole).sort();
    if(role.mode==='contact')return ids.filter(contacted);
+   if(role.contactPriority!==undefined&&
+      (!['primary','additional'].includes(role.contactPriority)||role.mode!=='opening-contact'))return [];
+   const priority=id=>role.contactPriority==='additional'?registry.profiles?.[id]?.primaryContact===false:
+     (role.familyRole&&role.contactPriority===undefined)||registry.profiles?.[id]?.primaryContact===true;
+   // This represents an attributed form reviewed as part of the manuscript,
+   // not direct contact. No saved history, consent, visit or new fact follows.
+   if(role.mode==='opening-record')return ids.filter(id=>priority(id)&&
+     new Set(links.filter(l=>l.caregiverId===id).map(l=>l.studentId)).size===1);
    // A displayed message can involve a registered caregiver through the
    // child's own opening, without recording or implying direct contact.
    if(role.mode==='opening-child-relay')
      return ids.filter(id=>role.familyRole||registry.profiles?.[id]?.primaryContact===true);
    // Only for a reviewed opening where the registered caregiver initiates
    // contact, not as a substitute for a story's prior consent/disclosures.
-   return ids.filter(id=>(role.familyRole||registry.profiles?.[id]?.primaryContact===true)&&
+   return ids.filter(id=>priority(id)&&
       new Set(links.filter(l=>l.caregiverId===id).map(l=>l.studentId)).size===1);
  }
  if(role.kind==='staff'){
@@ -209,6 +217,21 @@ function rolesFor(ctx,role){
  }
  return [];
 }
+// Memoize only within one read-only eligibility query. No new persisted contact.
+function registeredHomeHousehold(ctx,id){
+ const cache=ctx.households??=new Map();
+ if(cache.has(id))return cache.get(id);
+ let row=null;
+ if(ctx.n.people[id]?.kind==='caregiver'&&['father','mother','guardian'].includes(ctx.registry.profiles?.[id]?.familyRole)){
+  const linked=[...new Set(ctx.n.careLinks.filter(l=>l.caregiverId===id&&ctx.home.includes(l.studentId)).map(l=>l.studentId))];
+  if(linked.length===1){
+   const child=linked[0],family=ctx.n.people[child]?.familyId;
+   if(family&&ctx.n.people[id].familyId===family&&Object.hasOwn(ctx.n.families??{},family))row={child,family};
+  }
+ }
+ cache.set(id,row);
+ return row;
+}
 function hasProof(check,ctx,bindings){
  const {world,rt,academic,facts,before}=ctx;
  const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
@@ -223,6 +246,13 @@ function hasProof(check,ctx,bindings){
    return prior.some(e=>!used.has(e.personId)&&ctx.n.people[e.personId]?.kind==='student'&&
      e.status==='transferred-out'&&e.until!==null&&e.until<=ctx.day.date&&
      !ctx.registry.enrollments.some(r=>r.personId===e.personId&&active(r,ctx.day.date)));
+ }
+ if(check.kind==='household-contacts'){
+   const other=resolved(check.other);
+   if(!person||!other||person===other||!['same-child','different-household'].includes(check.scope))return false;
+   const a=registeredHomeHousehold(ctx,person),b=registeredHomeHousehold(ctx,other);
+   if(!a||!b)return false;
+   return check.scope==='same-child'?a.child===b.child&&a.family===b.family:a.child!==b.child&&a.family!==b.family;
  }
  if(check.kind==='has-active-home-subject-teacher')
    return ctx.staff.some(a=>a.roleId===8&&a.classId===ctx.registry.homeClassId);
@@ -331,6 +361,13 @@ function compileBindings(story,qualification,ctx){
  for(const r of qualification.roles.filter(r=>r.mode==='opening-child-relay')){
    const rel=(qualification.checks??[]).filter(c=>c.kind==='relationship'&&c.relation==='careLink'&&c.role===r.key);
    if(rel.length!==1||!qualification.roles.some(a=>a.key===rel[0].other&&a.kind==='student'&&a.mode==='onsite'))return [];
+ }
+ for(const r of qualification.roles.filter(r=>r.mode==='opening-record'||r.contactPriority==='additional')){
+   const scope=r.mode==='opening-record'?'different-household':'same-child';
+   if(!(qualification.checks??[]).some(c=>c.kind==='household-contacts'&&c.scope===scope&&
+    ((c.role===r.key&&c.other!==r.key)||(c.other===r.key&&c.role!==r.key))&&
+    qualification.roles.some(a=>a.key===(c.role===r.key?c.other:c.role)&&a.kind==='caregiver'&&a.mode==='opening-contact'&&
+     (scope!=='same-child'||a.contactPriority==='primary'))))return [];
  }
  const cacheKey=JSON.stringify([qualification.roles,qualification.checks??[]]);
  if(ctx.bindingCache.has(cacheKey))return ctx.bindingCache.get(cacheKey);

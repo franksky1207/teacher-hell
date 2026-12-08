@@ -14,7 +14,7 @@ import {SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const map=new Map(TG_CAREER_CATALOG.map(s=>[s.id,s]));
-const validChecks=new Set(['entrance','academic','interview-compatible','relationship','household-contacts','linked-present-child','other-present-home-student','shared-first-stage-pass','other-present-home-first-stage-pass-shared','other-present-transfer','linked-child-previous-term','home-enrollment-at-activity','former-home-student-at-activity','registered-caregiver-for-opening','home-roster-size','home-roster-shared-surname','other-enrolled-home-student','linked-additional-caregiver','exam-rank-improved']);
+const validChecks=new Set(['entrance','academic','interview-compatible','relationship','household-contacts','linked-present-child','other-present-home-student','shared-first-stage-pass','other-present-home-first-stage-pass-shared','other-present-transfer','linked-child-previous-term','home-enrollment-at-activity','former-home-student-at-activity','registered-caregiver-for-opening','home-roster-size','home-roster-shared-surname','other-enrolled-home-student','linked-additional-caregiver','exam-rank-improved','gsat-published-levels-match']);
 const retiredDays=new Set(['tomorrow-class-meeting','school-night-study','school-without-night-study']);
 const validRoles={
  player:['onsite'],student:['onsite','opening-contact','story-participant'],
@@ -65,6 +65,9 @@ export async function compileB8Promotions(repo=root,{check=true}={}){
      Object.keys(c).some(k=>!['kind','role'].includes(k)))),id,'invalid authoritative roster proof');
    need(!rule.checks?.some(c=>c.kind==='exam-rank-improved'&&(!Number.isInteger(c.minimum)||c.minimum<1||
      !rule.roles.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite'))),id,'invalid rank comparison');
+   need(!rule.checks?.some(c=>c.kind==='gsat-published-levels-match'&&(c.role===c.other||
+    ![c.role,c.other].every(key=>rule.roles.some(r=>r.key===key&&r.kind==='student'&&r.mode==='onsite'))||
+    Object.keys(c).some(k=>!['kind','role','other'].includes(k)))),id,'invalid GSAT comparison');
    need(!story.window?.prerequisites.includes('results-published')||rule.checks?.some(c=>c.kind==='entrance'),id,'formal release not guarded');
    need(!story.window?.prerequisites.includes('participant-informed')||rule.participantInformedByOpening===true,id,'missing source knowledge');
    need(!story.window||story.window.phaseConfirmed||rule.phaseReviewed===true,id,'unresolved T phase');

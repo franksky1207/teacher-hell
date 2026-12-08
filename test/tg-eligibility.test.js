@@ -6,7 +6,7 @@ import {planTgDraw} from '../src/runtime/tg-draw.js';
 import {createRandom} from '../src/numeric/random.js';
 import {addDays} from '../src/calendar/civil.js';
 import {tgCareerStory,TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
-import {buildTgCareerEligibility as currentEligibility,tgCareerDay,validateTgCareerReservation,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
+import {buildTgCareerEligibility as currentEligibility,tgCareerDay,validateTgCareerReservation,TG_ACTIVE_QUALIFICATIONS,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 
 function world(date,slotId='early'){
  return {identity:{playerId:'player'},position:{date,slotId},numeric:{evolution:{world:{
@@ -1387,9 +1387,9 @@ test('new rules preserve the official grade and the exact regular-exam eve estab
  assert.equal(currentEligibility(w,[t]).candidates.length,0);
 });
 
-test('current draws never silently fall back to older fixed-time rules for unpromoted stories',()=>{
- const s=tgCareerStory('G0904');
- assert.ok(TG_REVIEWED_QUALIFICATIONS[s.id]);
+test('current draws never silently fall back to retired fixed-time rules for unpromoted stories',()=>{
+ assert.ok(Object.values(TG_ACTIVE_QUALIFICATIONS).every(rule=>rule.periods.length>0&&!rule.slotIds&&!rule.slotRequirements));
+ const s=tgCareerStory('G1510');
  const actual=currentEligibility(world('2026-10-08'),[s]);
  assert.deepEqual(actual.candidates,[]);
  assert.equal(actual.rejected[0].reason,'unverified-story-conditions');
@@ -1465,4 +1465,15 @@ test('an official ranking improvement needs two published comparable regular exa
  assert.equal(go(publish,10,'2026-11-01'),false);
  exams.assessments[1].marks[0].marks={數學:99};
  assert.equal(go(publish,10),false);
+});
+
+test('the authoritative similar-score subset never compares incomplete, sealed or blended GSAT records',async()=>{
+ const {samePublishedGsatLevels}=await import('../src/runtime/tg-eligibility.js');
+ const make=()=>({published:true,subjects:{國文:8,英文:6,數學A:0,數學B:15,社會:9,自然:7}});
+ const a=make(),b=make();
+ assert.equal(samePublishedGsatLevels(a,b),true);
+ b.published=false;assert.equal(samePublishedGsatLevels(a,b),false);
+ b.published=true;b.subjects.數學B=14;assert.equal(samePublishedGsatLevels(a,b),false);
+ b.subjects.數學B=15;delete b.subjects.自然;
+ assert.equal(samePublishedGsatLevels(a,b),false);
 });

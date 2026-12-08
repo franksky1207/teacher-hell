@@ -269,6 +269,15 @@ export function tgExamRankImproved(day,version,term,homeClass,id,minimum,enrollm
  if(!before||!after||!before.signature||before.signature!==after.signature)return false;
  return before.classRank-after.classRank>=minimum&&before.gradeRank-after.gradeRank>=minimum;
 }
+// The two actual participants can have provably “similar” GSAT results
+// without making up a tolerance: compare complete published equal levels.
+export function samePublishedGsatLevels(a,b){
+ const keys=['國文','英文','數學A','數學B','社會','自然'];
+ return a?.published===true&&b?.published===true&&keys.every(k=>{
+   const score=a.subjects?.[k];
+   return Number.isInteger(score)&&score>=0&&score<=15&&b.subjects?.[k]===score;
+ });
+}
 function hasProof(check,ctx,bindings){
  const {world,rt,academic,facts,before}=ctx;
  const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
@@ -301,6 +310,14 @@ function hasProof(check,ctx,bindings){
    return prior.some(e=>!used.has(e.personId)&&ctx.n.people[e.personId]?.kind==='student'&&
      e.status==='transferred-out'&&e.until!==null&&e.until<=ctx.day.date&&
      !ctx.registry.enrollments.some(r=>r.personId===e.personId&&active(r,ctx.day.date)));
+ }
+ if(check.kind==='gsat-published-levels-match'){
+   const other=resolved(check.other);
+   if(!person||!other||person===other||ctx.presentStudent.get(person)!==true||ctx.presentStudent.get(other)!==true)
+     return false;
+   const records=academic(),published={kind:'record-v1',query:'gsat-own-published',subject:'participant'};
+   if(![person,other].every(id=>entranceCondition(records,id,published,world)))return false;
+   return samePublishedGsatLevels(records.entrance?.students[person]?.gsat,records.entrance?.students[other]?.gsat);
  }
  if(check.kind==='exam-rank-improved'){
    const term=teachingTerm(ctx.day.date,rt.plan.calendarVersion);

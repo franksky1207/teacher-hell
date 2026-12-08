@@ -3,6 +3,8 @@ import {readFile, readdir} from 'node:fs/promises';
 import {basename, dirname, join, relative, sep} from 'node:path';
 import {hasContextualNumericOnlyGApproval} from './tg-contextual-numeric-migration.js';
 
+import {hasOwnerQualificationGApproval} from './tg-owner-qualification-source-sync.js';
+
 export const officialGStoryIdPattern=/^G(?:000[1-9]|00[1-9]\d|0[1-9]\d{2}|1[0-6]\d{2}|17[0-4]\d|175[0-2])$/;
 export const storyIdPattern=/^(?:T[1-6]-\d{3,}|G(?:000[1-9]|00[1-9]\d|0[1-9]\d{2}|1[0-6]\d{2}|17[0-4]\d|175[0-2])|P[1-5]-\d{3,})$/;
 export const G_TOTAL_STORIES=1752;
@@ -100,7 +102,7 @@ export async function isUnfinishedGStory(entry){
   const digest=createHash('sha256').update(markdown).digest('hex');
   return evidence.storyId!==entry.storyId||evidence.status!=='stage3-passed'||evidence.seedId!==entry.seedId||
    stage?.status!=='passed'||stage.avgValidated!==true||stage.semanticApproved!==true||
-   (stage.sourceVersion!==digest&&!hasContextualNumericOnlyGApproval(entry,evidence,digest))||!stage.reviewer?.trim()||!Number.isFinite(Date.parse(stage.approvedAt));
+   (stage.sourceVersion!==digest&&!hasContextualNumericOnlyGApproval(entry,evidence,digest)&&!hasOwnerQualificationGApproval(entry,evidence,digest))||!stage.reviewer?.trim()||!Number.isFinite(Date.parse(stage.approvedAt));
  }catch{
   return true;
  }

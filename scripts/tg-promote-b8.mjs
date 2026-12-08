@@ -15,12 +15,13 @@ import {SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const map=new Map(TG_CAREER_CATALOG.map(s=>[s.id,s]));
-const validChecks=new Set(['entrance','academic','interview-compatible','relationship','household-contacts','linked-present-child','other-present-home-student','shared-first-stage-pass','other-present-home-first-stage-pass-shared','other-present-transfer','linked-child-previous-term','home-enrollment-at-activity','former-home-student-at-activity','registered-caregiver-for-opening','home-roster-size','home-roster-shared-surname','other-enrolled-home-student','linked-additional-caregiver','exam-rank-improved','gsat-published-levels-match']);
+const validChecks=new Set(['entrance','academic','interview-compatible','application-interview-phase','relationship','household-contacts','linked-present-child','other-present-home-student','shared-first-stage-pass','other-present-home-first-stage-pass-shared','other-present-transfer','linked-child-previous-term','home-enrollment-at-activity','former-home-student-at-activity','registered-caregiver-for-opening','home-roster-size','home-roster-shared-surname','other-enrolled-home-student','linked-additional-caregiver','exam-rank-improved','gsat-published-levels-match']);
 const retiredDays=new Set(['tomorrow-class-meeting','school-night-study','school-without-night-study']);
 const validRoles={
  player:['onsite'],student:['onsite','opening-contact','story-participant'],
  caregiver:['opening-contact','opening-onsite','opening-child-relay','opening-record','story-participant'],npc:['onsite'],
 };
+const anyCaregiverIds=new Set(['T6-013','T6-035','T6-039','T6-101','T6-105','T6-144']);
 const days=['school','summer-camp','winter-camp'];
 function need(ok,id,message){if(!ok)throw Error(`19-B8 ${id}: ${message}`);}
 const distinct=(a,f)=>Array.isArray(a)&&a.length>0&&new Set(a).size===a.length&&a.every(f);
@@ -61,6 +62,8 @@ export async function compileB8Promotions(repo=root,{check=true}={}){
    need(!rule.dayRequirements||distinct(rule.dayRequirements,x=>TG_DAY_CONDITIONS.includes(x)&&!retiredDays.has(x)),id,'invalid or retired day guard');
    need(Array.isArray(rule.roles)&&rule.roles.map(r=>r.key).sort().join('|')===story.roleSlots.map(r=>r.key).sort().join('|'),id,'role keys differ');
    need(rule.roles.every(r=>validRoles[r.kind]?.includes(r.mode)&&Object.keys(r).every(k=>['key','kind','mode','label','familyRole','completedTransfer','contactPriority','gender'].includes(k))&&
+     (r.contactPriority!=='any-legal'||anyCaregiverIds.has(id)&&r.kind==='caregiver'&&
+       ['opening-contact','opening-onsite'].includes(r.mode))&&
      (r.familyRole===undefined||r.kind==='caregiver'&&['father','mother','guardian'].includes(r.familyRole))&&
      (r.gender===undefined||r.kind==='student'&&['male','female'].includes(r.gender))),id,'retired or invalid role');
    const keys=new Set(rule.roles.map(r=>r.key));
@@ -71,10 +74,16 @@ export async function compileB8Promotions(repo=root,{check=true}={}){
     c.kind==='other-enrolled-home-student'&&(!rule.roles.some(r=>r.key===c.role&&r.kind==='student')||
      Object.keys(c).some(k=>!['kind','role'].includes(k)))),id,'invalid authoritative roster proof');
    need(!rule.checks?.some(c=>c.kind==='exam-rank-improved'&&(!Number.isInteger(c.minimum)||c.minimum<1||
-     !rule.roles.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite'))),id,'invalid rank comparison');
+     !rule.roles.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite')||
+     c.comparison!==undefined&&!(id==='G0904'&&c.comparison==='either'&&c.minimum===5))),id,'invalid rank comparison');
    need(!rule.checks?.some(c=>c.kind==='gsat-published-levels-match'&&(c.role===c.other||
     ![c.role,c.other].every(key=>rule.roles.some(r=>r.key===key&&r.kind==='student'&&r.mode==='onsite'))||
-    Object.keys(c).some(k=>!['kind','role','other'].includes(k)))),id,'invalid GSAT comparison');
+    Object.keys(c).some(k=>!['kind','role','other','maximumDifference'].includes(k))||
+    c.maximumDifference!==undefined&&!(id==='T6-015'&&c.maximumDifference===2))),id,'invalid GSAT comparison');
+   need(!rule.checks?.some(c=>c.kind==='application-interview-phase'&&(
+    c.phase!==({'T6-101':'before','T6-105':'after-unpublished'}[id])||!['before','after-unpublished'].includes(c.phase)||
+    c.subject!=='caregiver-student'||!rule.roles.some(r=>r.key===c.role&&r.kind==='caregiver')||
+    Object.keys(c).some(k=>!['kind','role','subject','phase'].includes(k)))),id,'invalid individual interview scene phase');
    need(!story.window?.prerequisites.includes('results-published')||rule.checks?.some(c=>c.kind==='entrance'),id,'formal release not guarded');
    need(!story.window?.prerequisites.includes('participant-informed')||rule.participantInformedByOpening===true,id,'missing source knowledge');
    need(!story.window||story.window.phaseConfirmed||rule.phaseReviewed===true,id,'unresolved T phase');

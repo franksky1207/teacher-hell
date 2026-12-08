@@ -1,5 +1,6 @@
 /** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
-import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt,calendarDay,CALENDAR,teachingTerm,yearData,assessmentCalendar} from '../calendar/calendar.js';
+import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt,calendarDay,CALENDAR,seniorCalendar,teachingTerm,yearData,assessmentCalendar} from '../calendar/calendar.js';
+import {admissionCalendar} from '../calendar/admissions.js';
 import {freezeData,dayNumber} from '../calendar/civil.js';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,allowsTgStoryPeriod,isTgPeerMinimum} from './tg-qualification-context.js';
 import {pDay} from './p-career.js';
@@ -209,6 +210,10 @@ function rolesFor(ctx,role,storyId){
    if(role.mode==='story-participant')return ids.filter(id=>
      !!registeredHomeHousehold(ctx,id)&&
      (role.familyRole||registry.profiles?.[id]?.primaryContact===true));
+   // Opt-in only on the reviewed openings. Never infer this from a family
+   // label or treat an unidentified/foreign contact as a legal caregiver.
+   if(role.contactPriority==='any-legal')
+    return ['opening-contact','opening-onsite'].includes(role.mode)?ids.filter(id=>registeredHomeHousehold(ctx,id)):[];
    if(role.contactPriority!==undefined&&
       (!['primary','additional'].includes(role.contactPriority)||role.mode!=='opening-contact'))return [];
    const priority=id=>role.contactPriority==='additional'?registry.profiles?.[id]?.primaryContact===false:
@@ -259,25 +264,60 @@ function registeredHomeHousehold(ctx,id){
 // Read only comparable, posted, consecutive regular-exam rounds of the
 // current year/class. The manuscript does not specify whether “rank” is class
 // or grade, so require the stated improvement in both published views.
-export function tgExamRankImproved(day,version,term,homeClass,id,minimum,enrollmentFrom){
- if(!term||term.grade!==day.grade||!Number.isInteger(minimum)||minimum<1)return false;
+export function tgExamRankImproved(day,version,term,homeClass,id,minimum,enrollmentFrom,comparison='both'){
+ if(!['both','either'].includes(comparison)||!term||term.grade!==day.grade||!Number.isInteger(minimum)||minimum<1)return false;
  const policy=assessmentCalendar(term.termId,day.grade,version);
  const posted=policy.exams.filter(e=>e.kind==='term-exam'&&
   policy.examPublications.find(p=>p.round===e.round)?.date<=day.date).slice(-2);
  if(posted.length!==2||typeof enrollmentFrom!=='string'||posted[0].dates[0]<enrollmentFrom)return false;
  const [before,after]=posted.map(e=>ranking(term,e.round).find(r=>r.id===id&&r.classId===homeClass));
  if(!before||!after||!before.signature||before.signature!==after.signature)return false;
- return before.classRank-after.classRank>=minimum&&before.gradeRank-after.gradeRank>=minimum;
+ const classImproved=before.classRank-after.classRank>=minimum;
+ const gradeImproved=before.gradeRank-after.gradeRank>=minimum;
+ return comparison==='either'?classImproved||gradeImproved:classImproved&&gradeImproved;
 }
-// The two actual participants can have provably “similar” GSAT results
-// without making up a tolerance: compare complete published equal levels.
-export function samePublishedGsatLevels(a,b){
+// Only compare complete, officially published grade points. The tolerance
+// is explicit and scoped in the authorized qualification packet.
+export function samePublishedGsatLevels(a,b,maximumDifference=0){
+ if(!Number.isInteger(maximumDifference)||maximumDifference<0||maximumDifference>15)return false;
  const keys=['國文','英文','數學A','數學B','社會','自然'];
  return a?.published===true&&b?.published===true&&keys.every(k=>{
    const score=a.subjects?.[k];
-   return Number.isInteger(score)&&score>=0&&score<=15&&b.subjects?.[k]===score;
+   const other=b.subjects?.[k];
+   return Number.isInteger(score)&&score>=0&&score<=15&&Number.isInteger(other)&&other>=0&&other<=15&&
+    Math.abs(other-score)<=maximumDifference;
  });
 }
+/** The official registry stores the second-stage batch close, not private
+ * individual interview dates. A source-reviewed caregiver account supplies
+ * the individual scene phase within the official window, only for a real
+ * first-stage pass and absent contradictory committed outcomes. */
+export function tgApplicationInterviewPhase(entrance,id,date,version,phase){
+ if(!['before','after-unpublished'].includes(phase)||version!==SENIOR_CALENDAR_VERSION)return false;
+ const person=entrance?.students?.[id];
+ const interviewWindow=seniorCalendar.admissions.find(n=>n.kind==='application-interview-window');
+ if(!person||!interviewWindow||date<interviewWindow.start||date>interviewWindow.end)return false;
+ const nodes=admissionCalendar(entrance.cohort,version);
+ const registration=nodes.find(n=>n.kind==='application-register');
+ const screen=nodes.find(n=>n.kind==='application-screen');
+ const release=nodes.find(n=>n.kind==='application-result');
+ const committed=kind=>entrance.completed?.some(a=>nodes.some(n=>n.kind===kind&&a.id===n.id&&a.kind===n.kind&&a.date===n.date&&n.date<=date));
+ if(!registration||!screen||!release||!committed('application-register')||!committed('application-screen')||
+   typeof person.joinedAt!=='string'||person.joinedAt>registration.date||
+   date>=release.date||committed('application-result')||
+   ['special','stars','stars8'].includes(person.confirmed?.route)&&person.confirmed.date<=registration.date)return false;
+ const applications=(person.applications??[]).filter(a=>a.route==='application');
+ if(applications.some(a=>typeof a.programmeId!=='string'||!a.programmeId||a.screenedAt!==screen.date)||
+   new Set(applications.map(a=>a.programmeId)).size!==applications.length)return false;
+ const occurred=when=>typeof when==='string'&&when<=date;
+ return applications.some(a=>{
+  if(occurred(a.publishedAt))return false;
+  const reviewed=occurred(a.reviewedAt);
+  if(phase==='before')return !reviewed&&!committed('application-review')&&a.status==='screened';
+  return (reviewed&&a.status==='reviewed')||(!committed('application-review')&&a.status==='screened');
+ });
+}
+
 function hasProof(check,ctx,bindings){
  const {world,rt,academic,facts,before}=ctx;
  const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
@@ -317,13 +357,13 @@ function hasProof(check,ctx,bindings){
      return false;
    const records=academic(),published={kind:'record-v1',query:'gsat-own-published',subject:'participant'};
    if(![person,other].every(id=>entranceCondition(records,id,published,world)))return false;
-   return samePublishedGsatLevels(records.entrance?.students[person]?.gsat,records.entrance?.students[other]?.gsat);
+   return samePublishedGsatLevels(records.entrance?.students[person]?.gsat,records.entrance?.students[other]?.gsat,check.maximumDifference);
  }
  if(check.kind==='exam-rank-improved'){
    const term=teachingTerm(ctx.day.date,rt.plan.calendarVersion);
    const latest=person&&ctx.registry.enrollments.find(e=>e.personId===person&&e.classId===ctx.registry.homeClassId&&e.status==='enrolled'&&active(e,ctx.day.date));
    return !!latest&&ctx.presentStudent.get(person)===true&&!!term&&!term.camp&&
-    tgExamRankImproved(ctx.day,rt.plan.calendarVersion,academic().terms[term.id],ctx.registry.homeClassId,person,check.minimum,latest.from);
+    tgExamRankImproved(ctx.day,rt.plan.calendarVersion,academic().terms[term.id],ctx.registry.homeClassId,person,check.minimum,latest.from,check.comparison);
  }
  if(check.kind==='linked-additional-caregiver'){
    const own=person&&registeredHomeHousehold(ctx,person);
@@ -412,6 +452,10 @@ function hasProof(check,ctx,bindings){
    return [...ctx.eligibleTransfers].some(([id,{grade,days}])=>!used.has(id)&&grade>=1&&grade<=check.maxEntryGrade&&
      days>=(check.minDaysAfterTransfer??0)&&days<=(check.maxDaysAfterTransfer??Infinity)&&ctx.presentStudent.get(id)===true&&
      (!check.minimumOtherPeers||ctx.home.filter(peer=>peer!==id&&!used.has(peer)&&ctx.presentStudent.get(peer)===true).length>=check.minimumOtherPeers));
+ }
+ if(check.kind==='application-interview-phase'){
+   const id=person&&qualificationStudent(world,person,check.subject);
+   return !!id&&tgApplicationInterviewPhase(academic().entrance,id,ctx.day.date,rt.plan.calendarVersion,check.phase);
  }
  if(check.kind==='interview-compatible'){
    if(!person||![1,2].includes(check.minimum))return false;

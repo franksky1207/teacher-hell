@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {displayPanelValue,periodLabel} from '../web/presentation.js';
+import {comparePanelValues,displayPanelValue,periodLabel,visiblePanelChanges} from '../web/presentation.js';
 import {calendarDay} from '../src/calendar/calendar.js';
 
 test('panel display rounds only text without altering the source',()=>{
@@ -15,4 +15,18 @@ test('calendar keeps dual-week assembly and dated overrides',()=>{
  assert.equal(calendarDay('2026-09-11',1).slots.find(s=>s.id==='p6').kind,'period');
  assert.equal(calendarDay('2026-10-01',1).slots.find(s=>s.id==='p6').kind,'activity');
  assert.equal(calendarDay('2026-10-05',1).exam,true);
+});
+
+test('19-E presents net changes at display precision without leaking hidden fields',()=>{
+ const before=Object.freeze({教學能力:42.34,班級經營:71,精神:0.1,情緒:98.9, hidden:40});
+ const after=Object.freeze({教學能力:42.46,班級經營:71.02,精神:0.4,情緒:97.49, hidden:60});
+ assert.deepEqual(visiblePanelChanges(before,after),[
+  {name:'教學能力',start:'42.3',end:'42.5',delta:'+0.2'},
+  {name:'情緒',start:'99',end:'97',delta:'-2'}
+ ]);
+ assert.deepEqual(comparePanelValues('教學能力',42.46,42.34),{start:'42.5',end:'42.3',delta:'-0.2',changed:true});
+ assert.equal(displayPanelValue(0.4,'精神'),'0');
+ assert.equal(after.精神,0.4);
+ assert.equal(displayPanelValue(71,'班級經營'),'71.0');
+ assert.equal(displayPanelValue(null,'教學能力'),'—');
 });

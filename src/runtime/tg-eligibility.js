@@ -273,6 +273,11 @@ function hasProof(check,ctx,bindings){
  const {world,rt,academic,facts,before}=ctx;
  const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
  const person=resolved(check.role);
+ if(check.kind==='other-enrolled-home-student'){
+   if(!person||!ctx.home.includes(person))return false;
+   const used=new Set(Object.values(bindings));
+   return ctx.home.some(id=>!used.has(id));
+ }
  if(check.kind==='home-roster-size')
    return Number.isInteger(check.exact)&&check.exact>=1&&check.exact<=42&&ctx.home.length===check.exact;
  if(check.kind==='home-roster-shared-surname'){

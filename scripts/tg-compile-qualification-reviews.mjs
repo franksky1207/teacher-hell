@@ -362,6 +362,9 @@ export async function compileQualificationReviews(root=repo){
  const byId=new Map(catalogue.map(s=>[s.id,s]));
  const files=(await readdir(join(root,input))).filter(f=>f.endsWith('.jsonl')).sort(order);
  need(files.length>0,'packets','no review packets');
+ // Old unresolved decisions remain reproducible after a scoped manuscript
+ // replacement. The archive contains hashes and references only, never rules.
+ const archive=JSON.parse(await readFile(join(root,'docs/19-B8-G七篇歷史資格封存.json'),'utf8'));
  const accepted={},engineering={},conflicts={},checked={};
  for(const file of files){
   const path=join(input,file),lines=(await readFile(join(root,path),'utf8')).split(/\r?\n/);
@@ -369,7 +372,17 @@ export async function compileQualificationReviews(root=repo){
    if(!line.trim())continue;
    const row=JSON.parse(line);
    need(!Object.hasOwn(TG_BASE_QUALIFICATIONS,row.id)&&!Object.hasOwn(checked,row.id),`${path}:${i+1}`,`duplicate or already accepted ID ${row.id}`);
-   const result=await compileReviewRecord(root,byId.get(row.id),row);
+   const id=row.id, story=byId.get(id), old=archive.rows[id];
+   let result;
+   if(old&&story?.sha256!==row.sha256){
+    need(row.state==='engineering'&&old.packet===path&&old.line===i+1&&old.rowSha256===hash(line)&&
+     old.oldSourceSha256===row.sha256&&old.newSourceSha256===story?.sha256&&
+     old.oldEvidence?.path===(row.evidencePath??join(dirname(story.sourcePath),'驗收紀錄','evidence',id+'.json'))&&/^[a-f0-9]{64}$/.test(old.oldEvidence?.sha256),
+     id,'historical unresolved packet does not match the authorized replacement');
+    // Do not apply the old conditions to a new manuscript or newly emit an
+    // executable rule. The new manuscript is checked by the B8 compiler.
+    result={evidence:old.oldEvidence,unresolved:'engineering',reason:row.reason};
+   }else result=await compileReviewRecord(root,story,row);
    checked[row.id]={packet:path,line:i+1,evidence:result.evidence};
    if(result.rule)accepted[row.id]=result.rule;
    else (result.unresolved==='conflict'?conflicts:engineering)[row.id]={...checked[row.id],reason:result.reason,...(result.conflict?{conflict:result.conflict}:{})};

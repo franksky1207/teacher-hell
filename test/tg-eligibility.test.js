@@ -1388,9 +1388,9 @@ test('new rules preserve the official grade and the exact regular-exam eve estab
  assert.equal(currentEligibility(w,[t]).candidates.length,0);
 });
 
-test('current draws never silently fall back to retired fixed-time rules for unpromoted stories',()=>{
+test('current draws never silently fall back to retired fixed-time rules for an unverified manuscript version',()=>{
  assert.ok(Object.values(TG_ACTIVE_QUALIFICATIONS).every(rule=>rule.periods.length>0&&!rule.slotIds&&!rule.slotRequirements));
- const s=tgCareerStory('G0032');
+ const s={...tgCareerStory('G0032'),sha256:'f'.repeat(64)};
  const actual=currentEligibility(world('2026-10-08'),[s]);
  assert.deepEqual(actual.candidates,[]);
  assert.equal(actual.rejected[0].reason,'unverified-story-conditions');
@@ -1502,4 +1502,26 @@ test('the seven owner-approved situations are narration, never new global record
   assert.equal(currentEligibility(world(date),[tgCareerStory(id)]).candidates.length,0,id);
  const w=world('2029-05-17');
  assert.equal(currentEligibility(w,[tgCareerStory('T6-109')]).candidates.length,0,'cannot reuse the only enrolled student for both roles');
+});
+
+test('the seven rebuilt G cases enter lawful draw slots using only verified caregiver links',()=>{
+ const cases={
+  G0032:['guardian_a','afternoon'],G0240:['guardian_a','afternoon'],G1008:['parent_a',null],
+  G1090:['parent_a',null],G1132:['parent_a',null],G1142:['parent_a','morning'],G1228:['parent_a','morning']
+ };
+ for(const [id,[key,band]] of Object.entries(cases)){
+  const w=world('2026-09-01'), n=w.numeric.evolution.world, story=tgCareerStory(id);
+  n.registry.profiles={care:{primaryContact:true,familyRole:'guardian'}};
+  let candidate=currentEligibility(w,[story]).candidates[0];
+  assert.ok(candidate,id);
+  assert.ok(Object.values(candidate.bindingsBySlot).flat().every(b=>b[key]==='care'&&Object.keys(b).length===1),id);
+  if(band)assert.ok(tgCareerDay(w).slots.filter(s=>candidate.slotIds.includes(s.id)).every(s=>tgStoryPeriodForSlot(s)===band),id);
+  assert.equal(currentEligibility(w,[story],{usedStoryIds:[id]}).candidates.length,0,id);
+  w.position.date='2026-12-24';
+  assert.equal(currentEligibility(w,[story]).candidates.length,0,id);
+  w.position.date='2026-09-01';
+  n.careLinks[0].studentId='b';
+  assert.equal(currentEligibility(w,[story]).candidates.length,0,id);
+ }
+ assert.equal(Object.keys(TG_ACTIVE_QUALIFICATIONS).length,2400);
 });

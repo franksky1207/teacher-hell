@@ -76,6 +76,21 @@ test('technical tables split eight results into teacher states, player underlyin
  assert.deepEqual(readerTechnicalTables([],['5-1','8-1','10-1','12-1']).playerCodes,[]);
  assert.deepEqual(readerTechnicalTables([],['1-1','2-3','3-2','4-1']).playerCodes,['1-1','2-3','3-2','4-1']);
 });
+test('technical tables parse full-width Chinese semicolon in published G deltas',()=>{
+ const results=[
+  {id:'R1',playerStates:'-1,+1,-1,-1',deltas:'teacher:8-4:+2；parent_a:2-2:-2；parent_a:3-2:+1；parent_a:10-2:-1'},
+  {id:'R2',playerStates:'-1,-2,+1,0',deltas:'teacher:2-2:+2; parent_a:2-2:-1；parent_a:10-2:+2'}
+ ];
+ const parsed=readerTechnicalTables(results,['2-2','3-2','8-4','10-2']);
+ assert.deepEqual(parsed.actors,['parent_a']);
+ assert.deepEqual(parsed.rows.map(row=>row.deltaValid),[true,true]);
+ assert.equal(parsed.rows[0].deltaMap['teacher:8-4'],2);
+ assert.equal(parsed.rows[0].deltaMap['parent_a:2-2'],-2);
+ assert.equal(parsed.rows[0].deltaMap['parent_a:3-2'],1);
+ assert.equal(parsed.rows[0].deltaMap['parent_a:10-2'],-1);
+ assert.equal(parsed.rows[1].deltaMap['parent_a:10-2'],2);
+});
+
 test('technical tables fail visibly for malformed values rather than inventing zeros',()=>{
  const parsed=readerTechnicalTables([{id:'R8',deltas:'student_a:5-1:+x',playerStates:'1,2,3'}]);
  assert.equal(parsed.rows[0].deltaValid,false);

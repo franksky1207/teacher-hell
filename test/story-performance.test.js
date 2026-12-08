@@ -108,6 +108,23 @@ function draftExcerpt(publishedCase){
  return [...headings.slice(0,3),slotTable,headings[3],opening,headings[4]].join('\n');
 }
 
+test('seven rewritten G parent slots map to guardian art, not student sprites',()=>{
+ const stories=[
+  ['G0032','G/G0025-G0048/G0032.md','guardian_a'],
+  ['G0240','G/G0217-G0240/G0240.md','guardian_a'],
+  ['G1008','G/G0985-G1008/G1008.md','parent_a'],
+  ['G1090','G/G1081-G1104/G1090.md','parent_a'],
+  ['G1132','G/G1129-G1152/G1132.md','parent_a'],
+  ['G1142','G/G1129-G1152/G1142.md','parent_a'],
+  ['G1228','G/G1225-G1248/G1228.md','parent_a']
+ ];
+ for(const [id,path,role] of stories){
+  const markdown=readFileSync(new URL('../content/events-v1/'+path,import.meta.url),'utf8');
+  const slots=storyPreviewSlots(markdown);
+  assert.equal(slots.get(role),'guardian',id+' must use caregiver silhouettes');
+ }
+});
+
 test('published five-section drafts resolve declared slots only, preserving reader payloads',()=>{
  for(const [i,story] of published.cases.entries()){
   const detail={...fixture(null),storyId:story.storyId,title:story.title,

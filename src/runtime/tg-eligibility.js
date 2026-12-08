@@ -3,6 +3,10 @@ import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode} from '../calendar/calendar.
 import {freezeData} from '../calendar/civil.js';
 import {pDay} from './p-career.js';
 import {TG_REVIEWED_T} from './tg-reviewed-t.js';
+import {TG_COMPILED_G} from './tg-compiled-g.generated.js';
+import {TG_COMPILED_T} from './tg-compiled-t.generated.js';
+import {TG_REVIEWED_T63,interviewContextCompatible} from './tg-reviewed-t63.js';
+import {qualificationStudent} from './record-qualifications.js';
 import {runtimeCalendarDay,retiredAftercareReservation} from './aftercare-calendar.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
 import {academicState,academicEligible} from './academics.js';
@@ -19,7 +23,10 @@ const localStudent=(sha256,slotIds,evidence)=>({
  * relationship, consent, or disclosure in the save.
  */
 export const TG_REVIEWED_QUALIFICATIONS=freezeData({
+ ...TG_COMPILED_G,
+ ...TG_COMPILED_T,
  ...TG_REVIEWED_T,
+ ...TG_REVIEWED_T63,
  'T1-002': {
    sha256:'333311563d3288fdae6de8247d0c26252f153cde7d8a788629fc8dbf42173e09',
    dayKinds:['summer-camp'],slotIds:['early'],roles:[{key:'student_a',kind:'student',mode:'onsite'}],
@@ -97,7 +104,7 @@ function temporalRule(story,day,qualification){
    if(story.window.prerequisites.includes('results-published')&&
       !qualification?.checks?.some(c=>c.kind==='entrance')&&
       !qualification?.checks?.some(c=>c.kind==='publication'))return 'results-publication-unverified';
-   if(story.window.prerequisites.includes('participant-informed')&&
+   if(story.window.prerequisites.includes('participant-informed')&&!qualification?.participantInformedByOpening&&
       !qualification?.checks?.some(c=>c.kind==='known-fact'))return 'participant-knowledge-unverified';
  }
  if(!qualification||qualification.sha256!==story.sha256)return 'unverified-story-conditions';
@@ -120,6 +127,7 @@ function buildContext(world,day,reservations,omitted){
  // attendance ledger. Ordinary on-campus interactions can establish presence
  // in their opening unless the authoritative admissions records exclude it.
  const presentStudent=new Map(home.map(id=>[id,day.grade!==3||!entranceAbsent(world,academic(),id)]));
+ const bindingCache=new Map();
  const staff=registry.assignments.filter(a=>a.personId!==world.identity.playerId&&active(a,day.date));
  const before=rt.history.length+1;
  const current=day.slots.findIndex(s=>s.id===world.position.slotId);
@@ -129,14 +137,20 @@ function buildContext(world,day,reservations,omitted){
    const actual=day.slots.findIndex(s=>s.id===f.occurredAt.slotId);
    return actual>=0&&actual<=current;
  });
- return {rt,n,registry,home,presentStudent,staff,academic,occupied,facts,before,world,day};
+ return {rt,n,registry,home,presentStudent,staff,academic,occupied,facts,before,world,day,bindingCache};
 }
 
 function rolesFor(ctx,role){
  const {world,home,staff,n,registry,presentStudent,facts,day}=ctx;
  const contacted=id=>facts.some(f=>f.data?.type==='contact'&&f.occurredAt.date===day.date&&f.subjectIds.includes(id)&&
    f.subjectIds.includes(world.identity.playerId)&&f.witnessIds.includes(world.identity.playerId));
- if(role.kind==='student')return home.filter(id=>role.mode==='onsite'?presentStudent.get(id):role.mode==='contact'&&contacted(id));
+ if(role.kind==='student')return home.filter(id=>{
+   if(role.mode==='onsite')return presentStudent.get(id);
+   // Valid only when this exact manuscript shows the student initiating a
+   // permissible conversation. An on-campus absence isn't a remote-contact ban.
+   if(role.mode==='opening-contact')return true;
+   return role.mode==='contact'&&contacted(id);
+ });
  if(role.kind==='caregiver'&&['contact','opening-contact'].includes(role.mode)){
    const links=n.careLinks.filter(l=>home.includes(l.studentId)&&n.people[l.caregiverId]?.kind==='caregiver');
    const ids=[...new Set(links.map(l=>l.caregiverId))].sort();
@@ -147,10 +161,10 @@ function rolesFor(ctx,role){
       new Set(links.filter(l=>l.caregiverId===id).map(l=>l.studentId)).size===1);
  }
  if(role.kind==='staff'){
-   if(!['onsite','contact'].includes(role.mode)||role.roleId===undefined&&!role.teachesHome)return [];
+   if(!['onsite','contact','opening-contact'].includes(role.mode)||role.roleId===undefined&&!role.teachesHome)return [];
    const idSet=new Set(staff.filter(a=>(role.roleId===undefined||a.roleId===role.roleId)&&
      (!role.teachesHome||a.classId===registry.homeClassId&&a.roleId===8)&&
-     (role.mode==='onsite'||contacted(a.personId))).map(a=>a.personId));
+     (role.mode!=='contact'||contacted(a.personId))).map(a=>a.personId));
    return [...idSet].sort();
  }
  return [];
@@ -159,6 +173,11 @@ function hasProof(check,ctx,bindings){
  const {world,rt,academic,facts,before}=ctx;
  const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
  const person=resolved(check.role);
+ if(check.kind==='interview-compatible'){
+   if(!person||![1,2].includes(check.minimum))return false;
+   const id=qualificationStudent(world,person,check.subject);
+   return !!id&&interviewContextCompatible(academic().entrance,id,world.position.date,check.minimum);
+ }
  if(check.kind==='entrance')return !!person&&entranceCondition(academic(),person,check.query,world);
  if(check.kind==='academic')return !!person&&academicEligible(world,person,check.query,academic());
  if(check.kind==='relationship'){
@@ -182,17 +201,31 @@ function hasProof(check,ctx,bindings){
 function compileBindings(story,qualification,ctx){
  const required=story.roleSlots.map(x=>x.key).sort();
  if(required.join('|')!==qualification.roles.map(x=>x.key).sort().join('|'))return [];
+ // Story weighting never depends on the number of eligible casts. Share
+ // identical cast searches within the current world snapshot; no cache is
+ // retained after a world update. Freeze to avoid shared aliases changing a
+ // different story's qualification after this read-only query.
+ const cacheKey=JSON.stringify([qualification.roles,qualification.checks??[]]);
+ if(ctx.bindingCache.has(cacheKey))return ctx.bindingCache.get(cacheKey);
  let rows=[{}];
  for(const role of qualification.roles){
    const people=rolesFor(ctx,role);
    rows=rows.flatMap(row=>people.filter(id=>!Object.values(row).includes(id)).map(id=>({...row,[role.key]:id})));
  }
- return rows.filter(row=>(qualification.checks??[]).every(c=>hasProof(c,ctx,row)));
+ const result=freezeData(rows.filter(row=>(qualification.checks??[]).every(c=>hasProof(c,ctx,row))));
+ ctx.bindingCache.set(cacheKey,result);
+ return result;
 }
 
 export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservations=[],qualifications=TG_REVIEWED_QUALIFICATIONS,omitReservation=null}={}){
  const day=tgCareerDay(world),rejected=[],candidates=[];
- let hasTWindow=day.eligible&&catalog.some(s=>inTWindow(s,day)&&s.window.phaseConfirmed);
+ const hasTWindow=day.eligible&&catalog.some(s=>{
+   if(!inTWindow(s,day))return false;
+   if(s.window.phaseConfirmed)return true;
+   const rule=Object.hasOwn(qualifications,s.id)?qualifications[s.id]:null;
+   return !!rule?.phaseReviewed&&rule.sha256===s.sha256&&rule.dayKinds.includes(day.kind)&&
+     (!rule.dates||rule.dates.includes(day.date));
+ });
  if(!day.eligible)return {day,hasTWindow,candidates,rejected};
  const ctx=buildContext(world,day,reservations,omitReservation),used=new Set(usedStoryIds);
  const current=day.slots.findIndex(s=>s.id===world.position.slotId);
@@ -206,8 +239,6 @@ export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservat
    const bindings=reason?[]:compileBindings(story,qualification,ctx);
    if(!reason&&!bindings.length)reason='no-legal-bindings';
    if(reason){rejected.push({storyId:story.id,reason});continue;}
-   // An unresolved theme cannot take a priority position away from G.
-   if(story.type==='T'&&qualification.phaseReviewed)hasTWindow=true;
    candidates.push({storyId:story.id,type:story.type,slotIds,bindingsBySlot:Object.fromEntries(slotIds.map(slot=>[slot,bindings]))});
  }
  return {day,hasTWindow,candidates,rejected};

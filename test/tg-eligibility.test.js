@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SENIOR_CALENDAR_VERSION,calendarDay,gradeAt} from '../src/calendar/calendar.js';
+import {TG_REVIEWED_T63,interviewContextCompatible} from '../src/runtime/tg-reviewed-t63.js';
+import {planTgDraw} from '../src/runtime/tg-draw.js';
+import {createRandom} from '../src/numeric/random.js';
 import {addDays} from '../src/calendar/civil.js';
 import {tgCareerStory,TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
 import {buildTgCareerEligibility,tgCareerDay,validateTgCareerReservation,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
@@ -76,10 +79,10 @@ test('one night-study reservation excludes all three slots; unsupported stories 
  const qualifications=sandboxRule({});
  assert.deepEqual(buildTgCareerEligibility(day,[synthetic],{qualifications}).candidates[0].slotIds,['study1','study2','study3']);
  assert.equal(buildTgCareerEligibility(day,[synthetic],{qualifications,reservations:[{date:day.position.date,slotId:'study2',storyId:'G9002'}]}).candidates.length,0);
- assert.equal(buildTgCareerEligibility(day,[tgCareerStory('G0007')]).rejected[0].reason,'unverified-story-conditions');
+ assert.equal(buildTgCareerEligibility(day,[tgCareerStory('G0007')],{qualifications:{}}).rejected[0].reason,'unverified-story-conditions');
  assert.equal(buildTgCareerEligibility(day,[{...gstory,sha256:synthetic.sha256}]).rejected[0].reason,'unverified-story-conditions');
  const t63=TG_CAREER_CATALOG.find(s=>s.topicId==='T6-3');
- const pending=buildTgCareerEligibility(world(t63.window.dates[0]),[t63,gstory]);
+ const pending=buildTgCareerEligibility(world(t63.window.dates[0]),[t63,gstory],{qualifications:{[gstory.id]:TG_REVIEWED_QUALIFICATIONS[gstory.id]}});
  assert.equal(pending.rejected[0].reason,'phase-boundary-review');
  assert.equal(pending.hasTWindow,false);
  assert.ok(pending.candidates.some(s=>s.type==='G'));
@@ -122,7 +125,7 @@ test('every reviewed T rule matches the formal original, role keys, and at least
   const s=tgCareerStory(id);
   assert.equal(s.sha256,rule.sha256,id);
   assert.deepEqual(s.roleSlots.map(x=>x.key).sort(),rule.roles.map(x=>x.key).sort(),id);
-  assert.ok(s.window.phaseConfirmed,id);
+  assert.ok(s.window.phaseConfirmed||rule.phaseReviewed===true,id);
   assert.ok(s.window.dates.some(date=>{
    const d=tgCareerDay(world(date));
    return d.eligible&&rule.dayKinds.includes(d.kind)&&d.slots.some(slot=>!slot.protected&&rule.slotIds.includes(slot.id));
@@ -140,4 +143,92 @@ test('reviewed G0011 uses a verified caregiver’s own evening call, not a fabri
  assert.deepEqual(candidates()[0].bindingsBySlot.private,[{guardian_a:'care'}]);
  n.careLinks.length=0;
  assert.deepEqual(candidates(),[]);
+});
+
+test('T6-3 all exact approved cast slots can enter the same nine-day pool with no prior interview record',()=>{
+ const ts=TG_CAREER_CATALOG.filter(s=>s.topicId==='T6-3');
+ assert.equal(ts.length,36);
+ assert.equal(Object.keys(TG_REVIEWED_T63).length,36);
+ const allowed=['14','15','16','17','21','22','23','24','25'].map(d=>'2029-05-'+d);
+ for(const date of [...allowed,'2029-05-18','2029-05-28']){
+  const w=world(date),n=w.numeric.evolution.world;
+  n.registry.enrollments[1].classId='home';
+  n.registry.profiles={care:{primaryContact:true}};
+  const snapshot=structuredClone(w);
+  const f=buildTgCareerEligibility(w,ts);
+  assert.deepEqual(w,snapshot,'eligibility must not create history, facts, or applications');
+  assert.equal(f.candidates.length,allowed.includes(date)?36:0,date);
+  assert.equal(f.hasTWindow,allowed.includes(date),date);
+  if(!allowed.includes(date))continue;
+  for(const id of ['T6-073','T6-099','T6-106','T6-107']){
+   const c=f.candidates.find(row=>row.storyId===id);
+   const plan=planTgDraw(createRandom(8),{hasTWindow:f.hasTWindow,candidates:[c],slots:f.day.slots});
+   assert.equal(plan.selected[0]?.storyId,id);
+  }
+ }
+});
+
+test('T6-3 requires distinct active cast and real child link; known conflicts do not become opening fiction',()=>{
+ const date='2029-05-14',w=world(date,'noon'),n=w.numeric.evolution.world;
+ const one=tgCareerStory('T6-075'),two=tgCareerStory('T6-107');
+ const candidates=stories=>buildTgCareerEligibility(w,stories).candidates;
+ assert.deepEqual(candidates([one,two]),[]);
+ n.registry.profiles={care:{primaryContact:true}};
+ assert.deepEqual(candidates([one])[0].bindingsBySlot.noon,[{student_a:'a',guardian_a:'care'}]);
+ n.registry.enrollments[1].classId='home';
+ assert.equal(candidates([two])[0].bindingsBySlot.noon.length,2);
+ const reservation={date,slotId:'noon',storyId:two.id,bindings:{student_a:'a',student_b:'b'}};
+ assert.equal(validateTgCareerReservation(w,[two],reservation),true);
+ n.registry.enrollments[1].until=date;
+ assert.equal(validateTgCareerReservation(w,[two],reservation),false);
+ assert.equal(candidates([two]).length,0);
+});
+
+test('T6-3 absence of nonexclusive records is not a denial; closed applicable first-stage records do block',()=>{
+ const date='2029-05-14';
+ const student={joinedAt:'2028-09-01',applications:[]};
+ const ledger={cohort:2026,students:{a:student},completed:[
+  {kind:'application-register',date:'2029-03-23'},{kind:'application-screen',date:'2029-03-30'}
+ ]};
+ const valid=(minimum=1)=>interviewContextCompatible(ledger,'a',date,minimum);
+ assert.equal(interviewContextCompatible(undefined,'a',date),true);
+ assert.equal(interviewContextCompatible(ledger,'unrecorded',date),true);
+ assert.equal(valid(),false);
+ const cleared={programmeId:'p1',route:'application',status:'screened',screenedAt:'2029-03-30'};
+ student.applications=[{...cleared,route:'technical'},cleared,{...cleared}];
+ assert.equal(valid(),true);
+ assert.equal(valid(2),false);
+ student.applications.push({...cleared,programmeId:'p2'});
+ assert.equal(valid(2),true);
+ student.applications[3].status='rejected';
+ assert.equal(valid(2),false);
+ student.applications[3].reviewedAt='2029-05-12';
+ assert.equal(valid(2),true,'later rejection does not negate first-stage qualification');
+ student.confirmed={route:'stars',date:'2029-03-22'};
+ assert.equal(valid(),false);
+ student.confirmed.date='2029-05-15';
+ assert.equal(valid(),true,'do not use future facts');
+});
+
+test('a reviewed T6-3 window keeps T priority even when every otherwise valid ID is already used',()=>{
+ const ts=TG_CAREER_CATALOG.filter(s=>s.topicId==='T6-3');
+ const w=world('2029-05-14');
+ const result=buildTgCareerEligibility(w,ts,{usedStoryIds:ts.map(s=>s.id)});
+ assert.equal(result.hasTWindow,true);
+ assert.equal(result.candidates.length,0);
+ assert.ok(result.rejected.every(s=>s.reason==='already-used'));
+});
+
+test('an explicit cross-event required history is not satisfied by an unrelated participant occurrence',()=>{
+ const w=world('2026-09-01'),s={...synthetic,roleSlots:[{key:'student_a'}]};
+ const qualifications=sandboxRule({
+  roles:[{key:'student_a',kind:'student',mode:'onsite'}],
+  checks:[{kind:'history',historyType:'event-exposure',historyId:'required-history',subjectRoles:['student_a']}]
+ });
+ const run=()=>buildTgCareerEligibility(w,[s],{qualifications}).candidates;
+ assert.deepEqual(run(),[]);
+ rt(w).history.push({type:'event-exposure',id:'irrelevant',data:{participantIds:['a']}});
+ assert.deepEqual(run(),[]);
+ rt(w).history.push({type:'event-exposure',id:'required-history',data:{participantIds:['a']}});
+ assert.equal(run().length,1);
 });

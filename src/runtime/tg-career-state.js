@@ -11,6 +11,8 @@ import {drawTgTarget,drawTgCategories,planTgDraw,tgSlotOrder} from './tg-draw.js
 
 const get=w=>w.extensions['teacher-hell/world'];
 const entryType='tg-career-draw';
+// v2 identifies the independent-opening qualification policy, not a save format change.
+const qualificationDrawVersion=2;
 const need=(value,msg,code='TG_CAREER')=>{
  if(!value)throw Object.assign(new RangeError(msg),{code});
 };
@@ -39,7 +41,7 @@ export function tgDrawRecord(w){
  need(day.eligible,'非正式 T/G 日期');
  const randomBefore=state.latest?.attemptId===w.identity.attemptId?state.latest.data.randomAfter:initialRandom(w.identity.attemptId);
  const rng=restoreRandom(randomBefore),plan=planTgDraw(rng,{hasTWindow,candidates,slots:day.slots});
- return {version:1,catalogueVersion:TG_CAREER_CATALOG_VERSION,date,hasTWindow,randomBefore,randomAfter:rng.snapshot(),...plan,
+ return {version:qualificationDrawVersion,catalogueVersion:TG_CAREER_CATALOG_VERSION,date,hasTWindow,randomBefore,randomAfter:rng.snapshot(),...plan,
   selected:plan.selected.map(s=>({...s,sourceSha256:tgCareerStory(s.storyId).sha256})),
   zero:plan.selected.length===0?state.zeroIndex:null};
 }
@@ -82,7 +84,7 @@ export function validateTgCareerHistory(w,commits){
   need(h.eventId===null&&h.stageId===null&&h.factIds.length===0&&owner.numericReceiptIds.length===0&&owner.draws.length===0,'T/G 日鎖不得帶入故事結算或其他亂數');
   need(compare(request.operations,[{type:entryType}])&&request.calendarContext?.kind==='formal-event'&&request.actorId===w.identity.playerId&&!owners.has(h.operationId),'未受交易擁有的 T/G 抽選');
   owners.add(h.operationId);
-  need(d.version===1&&typeof d.hasTWindow==='boolean'&&/^[0-9a-f]{64}$/.test(d.catalogueVersion)&&d.date===h.at.date&&!dates.has(d.date),'T/G 日鎖格式錯誤或重複');
+  need([1,qualificationDrawVersion].includes(d.version)&&typeof d.hasTWindow==='boolean'&&/^[0-9a-f]{64}$/.test(d.catalogueVersion)&&d.date===h.at.date&&!dates.has(d.date),'T/G 日鎖格式錯誤或重複');
   dates.add(d.date);
   const day=tgCareerDay({...w,position:{...w.position,...h.at}});
   need(day.eligible,'T/G 抽選日期不合法');

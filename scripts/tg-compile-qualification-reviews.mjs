@@ -10,6 +10,8 @@ import {TG_BASE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {TG_DAY_CONDITIONS,TG_SLOT_CONDITIONS,isTgPeerMinimum} from '../src/runtime/tg-qualification-context.js';
 import {ACADEMIC_RECORD_QUERIES,ENTRANCE_RECORD_QUERIES,ENTRANCE_PEER_QUERIES} from '../src/runtime/record-qualifications.js';
 
+import {SCHOOL_SUBJECTS} from '../src/world/school-subjects.js';
+
 const repo=fileURLToPath(new URL('../',import.meta.url));
 const input='scripts/tg-qualification-reviews';
 const generated='src/runtime/tg-qualification-reviews.generated.js';
@@ -220,6 +222,13 @@ function reviewChecks(checks,cast,id){
      id,'prior homeroom requires a student and a real fixed activity on the exact date');
   }else if(['player-teaching-language','has-active-home-subject-teacher'].includes(c.kind)){
    keys(c,['kind'],id);
+  }else if(['has-school-subject-teacher','player-teaching-subject'].includes(c.kind)){
+   keys(c,['kind','subject'],id);
+   need(SCHOOL_SUBJECTS.includes(c.subject),id,'subject must be a formal school subject');
+  }else if(c.kind==='without-active-office'){
+   keys(c,['kind','role'],id);
+   need(cast.some(r=>r.key===c.role&&r.kind==='staff'&&r.mode==='onsite'&&r.teachesHome===true&&r.alsoOfficeRole===undefined),
+    id,'non-office guard requires a real on-site subject teacher');
   }else if(c.kind==='registered-caregiver-for-opening'){
    keys(c,['kind','role','contactMode','familyRole'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite')&&
@@ -302,19 +311,20 @@ export async function compileReviewRecord(root,story,entry){
  if(entry.profile==='off-campus')need(time.dayKinds.length===1&&time.dayKinds[0]==='school'&&time.slotIds.length===1&&time.slotIds[0]==='private',id,'off-campus profile requires a legal private slot');
  need(Array.isArray(entry.cast)&&entry.cast.map(r=>r.key).sort().join('|')===story.roleSlots.map(r=>r.key).sort().join('|'),id,'cast keys differ from the original');
  for(const r of entry.cast){
-  keys(r,['key','kind','mode','roleId','teachesHome','teachesSameGrade','administrativeOffice','alsoOfficeRole','completedTransfer','familyRole'],id);
+  keys(r,['key','kind','mode','roleId','teachesHome','teachesSameGrade','administrativeOffice','alsoOfficeRole','completedTransfer','familyRole','teachingSubject'],id);
   need(roles[r.kind]?.includes(r.mode),id,'unknown cast kind or interaction mode');
   if(r.kind==='player')need(/^teacher_/.test(r.key)||['player','player_teacher'].includes(r.key)&&story.roleSlots.some(s=>s.key===r.key&&s.qualification.includes('玩家導師本人')),id,'only the original player role can represent the player');
   if(r.completedTransfer!==undefined)need(r.kind==='student'&&r.completedTransfer===true,id,'invalid transfer guard');
   if(r.familyRole!==undefined)need(r.kind==='caregiver'&&['father','mother','guardian'].includes(r.familyRole),id,'invalid caregiver family role');
   if(r.kind==='staff'){
+   if(r.teachingSubject!==undefined)need(r.teachesHome===true&&(r.roleId===undefined||r.roleId===8)&&SCHOOL_SUBJECTS.includes(r.teachingSubject),id,'specific subject requires an actual homeroom instructor');
    if(r.alsoOfficeRole!==undefined)need(r.teachesHome===true&&r.mode==='onsite'&&[2,3,4,5,6,7].includes(r.alsoOfficeRole)&&
      (r.roleId===undefined||r.roleId===8),id,'dual appointment needs a real homeroom teaching and office role for the same staff member');
    if(r.administrativeOffice!==undefined)need(r.administrativeOffice===true&&r.mode==='onsite'&&
      r.roleId===undefined&&r.teachesHome===undefined&&r.teachesSameGrade===undefined,id,'administrative office needs an explicit on-site office appointment');
    if(r.teachesSameGrade!==undefined)need(r.teachesSameGrade===true&&r.teachesHome===undefined&&(r.roleId===undefined||r.roleId===8),id,'same-grade instructor needs a subject-teacher appointment');
    need((Number.isInteger(r.roleId)&&r.roleId>=1&&r.roleId<=10)||r.teachesHome===true||r.teachesSameGrade===true||r.administrativeOffice===true,id,'staff position must be assigned');
-  }else need(r.roleId===undefined&&r.teachesHome===undefined&&r.teachesSameGrade===undefined&&r.administrativeOffice===undefined&&r.alsoOfficeRole===undefined,id,'staff fields on a non-staff role');
+  }else need(r.roleId===undefined&&r.teachesHome===undefined&&r.teachesSameGrade===undefined&&r.administrativeOffice===undefined&&r.alsoOfficeRole===undefined&&r.teachingSubject===undefined,id,'staff fields on a non-staff role');
  }
  need(spec[entry.profile](entry.cast),id,'cast does not support profile');
  if(entry.participantInformedByOpening!==undefined)need(entry.participantInformedByOpening===true&&story.window?.prerequisites.includes('participant-informed'),id,'incorrect opening-knowledge override');

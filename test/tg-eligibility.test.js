@@ -1008,6 +1008,21 @@ test('T6-001 and T6-007 read actual replayed GSAT publication and bind different
  const snapshot=JSON.stringify(w);
  assert.deepEqual(go(),[['T6-001',{noon:[{student_a:'a'}]}],['T6-007',{noon:[{student_a:'b'}]}]]);
  assert.equal(JSON.stringify(w),snapshot);
+ const scale=tgCareerStory('T6-025');
+ const getScale=()=>buildTgCareerEligibility(w,[scale]).candidates[0]?.bindingsBySlot;
+ assert.equal(getScale(),undefined);
+ n.school={id:'school:demo'};
+ const mathId='staff:school%3Ademo:teacher:數學:0';
+ n.people[mathId]={kind:'other',roleIds:[8]};
+ const math={id:'appointment:teacher:數學:0',personId:mathId,classId:null,roleId:8,from:'2026-07-20',until:null};
+ n.registry.assignments.push(math);
+ assert.deepEqual(getScale(),{noon:[{student_a:'a'}]});
+ assert.equal(rt(w).facts.length,0);
+ n.registry.enrollments[1].classId='other';assert.equal(getScale(),undefined);
+ n.registry.enrollments[1].classId='home';
+ math.until=w.position.date;assert.equal(getScale(),undefined);
+ n.registry.assignments.pop();
+
  const officer=tgCareerStory('T6-020');
  const getOfficer=()=>buildTgCareerEligibility(w,[officer]).candidates[0]?.bindingsBySlot;
  assert.equal(getOfficer(),undefined);
@@ -1223,4 +1238,32 @@ test('school staff story roles require the actual dated appointment, not just an
  assert.deepEqual(read(),{G0237:{noon:[{staff_a:'office'}]},G0890:{noon:[{staff_a:'other'}]}});
  n.registry.assignments[0].until=w.position.date;
  assert.deepEqual(read(),{G0890:{noon:[{staff_a:'other'}]}});
+});
+
+test('G1092 requires matching active Chinese appointments without office duty, not a resurrected timetable',()=>{
+ const story=tgCareerStory('G1092'),w=world('2026-09-01','noon'),n=w.numeric.evolution.world;
+ n.school={id:'school:demo'};
+ const id='staff:school%3Ademo:teacher:國文:0';
+ n.people[id]={kind:'other',roleIds:[8]};
+ const home={id:'valid-class-appointment',personId:id,roleId:8,classId:'home',from:'2026-07-20',until:null};
+ const school={...home,id:'appointment:teacher:國文:0',classId:null};
+ rt(w).plan.subject='國文';
+ n.registry.assignments=[home,school];
+ const go=()=>buildTgCareerEligibility(w,[story]).candidates[0]?.bindingsBySlot;
+ const snapshot=JSON.stringify(w);
+ assert.deepEqual(go(),{noon:[{teacher_a:id}]});
+ assert.equal(JSON.stringify(w),snapshot);
+ w.position.date='2026-09-04';assert.equal(go(),undefined);
+ w.position.date='2026-09-01';
+ rt(w).plan.subject='英文';assert.equal(go(),undefined);
+ rt(w).plan.subject='國文';
+ school.id='appointment:teacher:英文:0';assert.equal(go(),undefined);
+ school.id='appointment:teacher:國文:0';
+ home.classId='other';assert.equal(go(),undefined);
+ home.classId='home';
+ school.until=w.position.date;assert.equal(go(),undefined);
+ school.until=null;
+ n.people[id].roleIds.push(2);
+ n.registry.assignments.push({...school,id:'actual-office-appointment',roleId:2});
+ assert.equal(go(),undefined);
 });

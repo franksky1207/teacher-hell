@@ -140,3 +140,13 @@ test('scoped P-stage evidence verifies exact family-day, exchange, and signed fi
    await assert.rejects(compileReviewRecord(root,{...s,seedId:'S9999'},row),/exact|match/);
  }
 });
+
+test('named school subjects cannot be invented or added to an unassigned cast slot',async()=>{
+ const m=JSON.parse(await readFile(join(root,'docs/19-B-資格續工進度.json')));
+ const id='G1092',p=m.reviewed[id],story=tgCareerStory(id);
+ const row=JSON.parse((await readFile(join(root,p.packet),'utf8')).split('\n')[p.line-1]);
+ assert.equal((await compileReviewRecord(root,story,row)).rule.roles[0].teachingSubject,'國文');
+ await assert.rejects(compileReviewRecord(root,story,{...row,cast:[{...row.cast[0],teachingSubject:'藝能'}]}),/specific subject/);
+ await assert.rejects(compileReviewRecord(root,story,{...row,cast:[{...row.cast[0],teachesHome:false}]}),/specific subject/);
+ await assert.rejects(compileReviewRecord(root,story,{...row,checks:[{kind:'has-school-subject-teacher',subject:'健康教育'}]}),/formal school subject/);
+});

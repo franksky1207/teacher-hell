@@ -13,6 +13,7 @@ import {runtimeCalendarDay,retiredAftercareReservation} from './aftercare-calend
 import {rejectedIssueReservation} from './issue-candidates.js';
 import {academicState,academicEligible} from './academics.js';
 import {entranceAbsent,entranceCondition} from './entrance.js';
+import {SCHOOL_SUBJECTS} from '../world/school-subjects.js';
 
 const localStudent=(sha256,slotIds,evidence)=>({
  sha256,dayKinds:['school'],slotIds,roles:[{key:'student_a',kind:'student',mode:'onsite'}],evidence
@@ -153,6 +154,20 @@ function buildContext(world,day,reservations,omitted){
  return {rt,n,registry,home,presentStudent,staff,academic,occupied,facts,before,world,day,bindingCache,eligibleTransfers};
 }
 
+// The registry provisions named subject identities and their school-level
+// appointments together. A later class assignment alone conveys no subject,
+// and a matching nickname/ID alone is not evidence of an active appointment.
+function hasSchoolSubject(ctx,id,subject){
+ if(!SCHOOL_SUBJECTS.includes(subject)||ctx.n.people[id]?.kind!=='other'||!ctx.n.people[id]?.roleIds?.includes(8))return false;
+ return ctx.staff.some(a=>{
+  if(a.personId!==id||a.classId!==null||a.roleId!==8)return false;
+  for(let i=0;i<10;i++){
+   const key=`teacher:${subject}:${i}`;
+   if(a.id===`appointment:${key}`&&id===`staff:${encodeURIComponent(ctx.n.school?.id)}:${key}`&&ctx.n.school?.id)return true;
+  }
+  return false;
+ });
+}
 function rolesFor(ctx,role){
  const {world,home,staff,n,registry,presentStudent,facts,day}=ctx;
  const contacted=id=>facts.some(f=>f.data?.type==='contact'&&f.occurredAt.date===day.date&&f.subjectIds.includes(id)&&
@@ -185,6 +200,7 @@ function rolesFor(ctx,role){
    const idSet=new Set(staff.filter(a=>(role.roleId===undefined||a.roleId===role.roleId)&&
      (!role.administrativeOffice||a.classId===null&&[2,3,4,5,6,7].includes(a.roleId))&&
      (!role.teachesHome||a.classId===registry.homeClassId&&a.roleId===8)&&
+     (role.teachingSubject===undefined||role.teachesHome===true&&hasSchoolSubject(ctx,a.personId,role.teachingSubject))&&
      (!role.teachesSameGrade||term&&a.roleId===8&&
        registry.classes?.[a.classId]?.cohortStart===term.academicYear-day.grade+1)&&
      (!role.alsoOfficeRole||staff.some(office=>office.personId===a.personId&&office.classId===null&&office.roleId===role.alsoOfficeRole))&&
@@ -210,6 +226,12 @@ function hasProof(check,ctx,bindings){
  }
  if(check.kind==='has-active-home-subject-teacher')
    return ctx.staff.some(a=>a.roleId===8&&a.classId===ctx.registry.homeClassId);
+ if(check.kind==='has-school-subject-teacher')
+   return ctx.staff.some(a=>hasSchoolSubject(ctx,a.personId,check.subject));
+ if(check.kind==='player-teaching-subject')
+   return SCHOOL_SUBJECTS.includes(check.subject)&&rt.plan.subject===check.subject;
+ if(check.kind==='without-active-office')
+   return !!person&&!ctx.staff.some(a=>a.personId===person&&a.classId===null&&[1,2,3,4,5,6,7].includes(a.roleId));
  if(check.kind==='player-teaching-language')return ['國文','英文'].includes(rt.plan.subject);
  if(check.kind==='registered-caregiver-for-opening'){
    if(!person||ctx.presentStudent.get(person)!==true||!['onsite','remote'].includes(check.contactMode)||

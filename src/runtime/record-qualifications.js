@@ -4,7 +4,7 @@
 import {assertShape} from '../player/panel.js';
 import {creditIdentity} from '../academics/rules.js';
 import {isSeniorTerm} from '../academics/policy.js';
-import {calendarDay,seniorCalendar,SENIOR_CALENDAR_VERSION,assessmentCalendar,teachingTerm} from '../calendar/calendar.js';
+import {calendarDay,gradeAt,seniorCalendar,SENIOR_CALENDAR_VERSION,assessmentCalendar,teachingTerm} from '../calendar/calendar.js';
 import {admissionCalendar} from '../calendar/admissions.js';
 import {addDays} from '../calendar/civil.js';
 export const ACADEMIC_RECORD_QUERIES=Object.freeze(['required-credit-deficit','credit-deficit','makeup-failed','makeup-one-point-short','makeup-due-today','makeup-due-tomorrow','remedial-credit-yesterday','published-own-autumn-grade-3']);
@@ -12,7 +12,8 @@ export const GSAT_REGISTRATION_QUERIES=Object.freeze(['gsat-registered','gsat-no
 export const GSAT_RELEASE_QUERIES=Object.freeze(['gsat-own-published','gsat-nonparticipant-after-release']);
 export const APPLICATION_FIRST_STAGE_QUERIES=Object.freeze(['application-first-stage-published','application-first-stage-none','application-first-stage-one','application-first-stage-one-with-rejection','application-first-stage-multiple','application-first-stage-three','application-first-stage-pass']);
 export const ENTRANCE_PEER_QUERIES=Object.freeze([...GSAT_REGISTRATION_QUERIES,'gsat-own-published',...APPLICATION_FIRST_STAGE_QUERIES]);
-export const ENTRANCE_RECORD_QUERIES=Object.freeze(['stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected','latest-gsat-mock-improved',...GSAT_REGISTRATION_QUERIES,...GSAT_RELEASE_QUERIES,...APPLICATION_FIRST_STAGE_QUERIES]);
+const FINAL_PLACEMENT_QUERIES=['unconfirmed-final-placement','unconfirmed-final-placement-before-application-release'];
+export const ENTRANCE_RECORD_QUERIES=Object.freeze([...FINAL_PLACEMENT_QUERIES,'stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected','latest-gsat-mock-improved',...GSAT_REGISTRATION_QUERIES,...GSAT_RELEASE_QUERIES,...APPLICATION_FIRST_STAGE_QUERIES]);
 export function validateRecordCondition(c,queries){
  assertShape(c,['kind','query','subject']);
  if(c.kind!=='record-v1'||!queries.includes(c.query)||!['participant','caregiver-student'].includes(c.subject))throw new RangeError('RECORD_QUALIFICATION: unknown version/query/subject');
@@ -93,6 +94,19 @@ export function entranceRecordEligible(s,personId,condition,w){
  validateRecordCondition(condition,ENTRANCE_RECORD_QUERIES);
  const id=qualificationStudent(w,personId,condition.subject),p=s.entrance?.students[id],date=w?.position.date;
  if(!id||!p)return false;
+ if(FINAL_PLACEMENT_QUERIES.includes(condition.query)){
+  const entrance=s.entrance,plan=w?.extensions?.['teacher-hell/world']?.plan;
+  if(plan?.calendarVersion!==SENIOR_CALENDAR_VERSION||entrance.cohort!==plan.startYear||
+    !occurred(entrance.adoptedAt,date)||gradeAt(date,plan.startYear)!==3||p.personId!==id||!occurred(p.joinedAt,date))return false;
+  // The validated projection is authoritative about finalized commitments.
+  // Preliminary results, a non-final offer, or an empty application history
+  // do not establish the student's final choice or anyone's knowledge of it.
+  if(p.confirmed!=null||(p.offers??[]).some(o=>o.status==='confirmed'))return false;
+  if(condition.query===FINAL_PLACEMENT_QUERIES[0])return true;
+  const release=admissionCalendar(entrance.cohort,SENIOR_CALENDAR_VERSION).find(n=>n.kind==='application-result');
+  if(!release||release.date<date||!Array.isArray(entrance.completed))return false;
+  return !entrance.completed.some(n=>n.id===release.id||n.kind===release.kind);
+ }
  if(APPLICATION_FIRST_STAGE_QUERIES.includes(condition.query)){
   const result=applicationFirstStageRecord(s,personId,condition.subject,w);
   if(!result)return false;

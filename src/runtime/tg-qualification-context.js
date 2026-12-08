@@ -19,7 +19,7 @@ for(const story of TG_CAREER_CATALOG){
 }
 // calendar.js can emit assembly/class-meeting without its activity flag.
 export const tgSlotReservedForSchool=slot=>slot.protected||['assembly','class-meeting','exam','activity'].includes(slot.kind);
-export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','two-days-ago-instruction-day','tomorrow-instruction-day','school-without-night-study','school-grade-2','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term','after-regular-exam-publication-in-term','before-field-trip-in-term','before-friday-field-trip-in-term','tomorrow-class-meeting','school-friday','school-month-end','tomorrow-first-summer-instruction']);
+export const TG_DAY_CONDITIONS=Object.freeze(['outside-admissions-exam-prep','school-night-study','school-monday','school-wednesday','outside-t-admissions-windows','yesterday-instruction-day','two-days-ago-instruction-day','tomorrow-instruction-day','school-without-night-study','school-grade-2','outside-t-theme-windows','week-before-regular-exam','two-weeks-before-regular-exam','before-regular-exam-in-term','after-regular-exam-in-term','after-regular-exam-publication-in-term','before-field-trip-in-term','before-friday-field-trip-in-term','tomorrow-class-meeting','school-friday','school-month-end','tomorrow-first-summer-instruction','portfolio-early-secondary-term']);
 // Keep the same cardinality contract at compile time and at run time (42 roster slots, one bound).
 export const isTgPeerMinimum=n=>Number.isInteger(n)&&n>=1&&n<=41;
 export const TG_SLOT_CONDITIONS=Object.freeze(['end-of-night-study','before-class-meeting','immediately-after-class-meeting','immediately-after-ordinary-period','before-this-weeks-class-meeting','immediately-after-morning-study','immediately-after-noon']);
@@ -31,6 +31,11 @@ export function allowsTgReviewDay(day,requirements=[]){
   if(r==='outside-admissions-exam-prep')return admissionPrep.get(day.date)!==day.grade;
   if(r==='school-night-study')return regularNightStudy(day);
   if(r==='school-without-night-study')return day.kind==='school'&&!day.slots.some(s=>/^study[123]$/.test(s.id));
+  if(r==='portfolio-early-secondary-term'){
+   // R3 uses enrolled grade 1/2 coursework and activities as portfolio inputs.
+   const term=teachingTerm(day.date,SENIOR_CALENDAR_VERSION);
+   return day.kind==='school'&&[1,2].includes(day.grade)&&!!term&&!term.camp;
+  }
   if(r==='school-grade-2')return day.kind==='school'&&day.grade===2;
   if(r==='school-monday')return day.kind==='school'&&weekday(day.date)===1;
   if(r==='school-wednesday')return day.kind==='school'&&weekday(day.date)===3;

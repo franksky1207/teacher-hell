@@ -1160,3 +1160,67 @@ test('T6 final fair and graduation use separate official windows before and afte
  assert.deepEqual(hits('2029-06-01'),[]);
  assert.deepEqual(hits('2029-06-04'),[]);
 });
+
+test('senior final-placement gates separate authoritative confirmation from offers and actual publication', async()=>{
+ const {entranceRecordEligible}=await import('../src/runtime/record-qualifications.js');
+ const {admissionCalendar}=await import('../src/calendar/admissions.js');
+ const w=world('2029-05-30','noon'), n=w.numeric.evolution.world;
+ const release=admissionCalendar(2026,SENIOR_CALENDAR_VERSION).find(x=>x.kind==='application-result');
+ const p={personId:'a',joinedAt:'2028-08-28',offers:[{status:'regular',route:'application'}]};
+ const entrance={cohort:2026,adoptedAt:'2028-08-28',completed:[],students:{a:p}};
+ const base=(query,person,subject)=>entranceRecordEligible({entrance},person,{kind:'record-v1',subject,query},w);
+ const placement=()=>base('unconfirmed-final-placement','a','participant');
+ const beforeRelease=()=>base('unconfirmed-final-placement-before-application-release','care','caregiver-student');
+ const original=structuredClone({w,entrance});
+ assert.equal(placement(),true);assert.equal(beforeRelease(),true);
+ assert.deepEqual({w,entrance},original);
+ p.confirmed={offerId:'o1',route:'stars',programmeId:'j',date:'2029-03-21'};
+ assert.equal(placement(),false);assert.equal(beforeRelease(),false);
+ delete p.confirmed;
+ w.position.date=release.date;
+ assert.equal(beforeRelease(),true);
+ entrance.completed.push({id:release.id,kind:release.kind,date:release.date});
+ assert.equal(beforeRelease(),false);assert.equal(placement(),true);
+ entrance.completed.pop();w.position.date=addDays(release.date,1);
+ assert.equal(beforeRelease(),false);
+ w.position.date='2029-05-30'; n.careLinks[0].studentId='b';
+ assert.equal(beforeRelease(),false);
+});
+
+test('the early portfolio story requires an actual grade 1/2 term and the registered caregiver',()=>{
+ const story=tgCareerStory('G0918');
+ const grade1=world('2026-09-02','noon'), grade2=world('2027-09-02','noon'), grade3=world('2028-09-05','noon');
+ for(const w of [grade1,grade2,grade3])w.numeric.evolution.world.registry.profiles={care:{primaryContact:true}};
+ const go=w=>buildTgCareerEligibility(w,[story]).candidates;
+ assert.deepEqual(go(grade1)[0]?.bindingsBySlot,{noon:[{guardian_a:'care'}]});
+ assert.ok(go(grade2).length);
+ assert.deepEqual(go(grade3),[]);
+ grade1.numeric.evolution.world.registry.profiles.care.primaryContact=false;
+ assert.deepEqual(go(grade1),[]);
+});
+
+test('approved parent openings use the exact registered relationship; physically required child stays mandatory',()=>{
+ const w=world('2026-09-02','noon'),n=w.numeric.evolution.world;
+ n.registry.profiles={care:{primaryContact:true}};
+ const ids=['G0022','G0153','G0155','G0541','G0573','G0634'];
+ const story=ids.map(tgCareerStory);
+ const matches=()=>buildTgCareerEligibility(w,story).candidates;
+ assert.equal(matches().length,6);
+ assert.ok(matches().every(c=>c.bindingsBySlot.noon.some(b=>b.guardian_a==='care')));
+ n.registry.enrollments[0].until=w.position.date;
+ assert.deepEqual(matches(),[]);
+});
+
+test('school staff story roles require the actual dated appointment, not just an NPC label',()=>{
+ const w=world('2026-09-02','noon'),n=w.numeric.evolution.world;
+ n.people.office={kind:'other',roleIds:[2,5]};n.people.other={kind:'other',roleIds:[2,5]};
+ n.registry.assignments=[
+  {personId:'office',roleId:2,classId:null,from:'2026-08-24',until:null},
+  {personId:'other',roleId:5,classId:null,from:'2026-08-24',until:null}
+ ];
+ const stories=['G0237','G0890'].map(tgCareerStory);
+ const read=()=>Object.fromEntries(buildTgCareerEligibility(w,stories).candidates.map(c=>[c.storyId,c.bindingsBySlot]));
+ assert.deepEqual(read(),{G0237:{noon:[{staff_a:'office'}]},G0890:{noon:[{staff_a:'other'}]}});
+ n.registry.assignments[0].until=w.position.date;
+ assert.deepEqual(read(),{G0890:{noon:[{staff_a:'other'}]}});
+});

@@ -61,7 +61,9 @@ export function storyPreviewSlots(markdown){
   if(seen.has(role))reject('重複角色槽位 '+role);
   seen.add(role);
   const identity=storySlotIdentity(description);
-  const kind=storySlotKind(identity)??storyKnownSchoolRoleKind(role,identity);
+  // A parent/guardian slot may mention its linked student first.
+   const kind=/^(?:parent|guardian)_[a-z0-9_]+$/.test(role)&&/(?:家長|照顧者)/.test(identity)
+    ?'guardian':storySlotKind(identity)??storyKnownSchoolRoleKind(role,identity);
   if(kind)slots.set(role,kind);
  }
  return slots;

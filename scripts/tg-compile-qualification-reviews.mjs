@@ -45,6 +45,7 @@ export function reviewSections(raw){
 }
 async function evidenceFor(root,story,review){
  const expected=join(dirname(story.sourcePath),'驗收紀錄','evidence',story.id+'.json');
+ const alignedT=join(dirname(story.sourcePath),'驗收紀錄','正式審查證據',story.id+'.json');
  const file=review.evidencePath??expected;
  const normalized=relative(root,resolve(root,file));
  const scope=story.sourcePath.split('/').slice(0,4).join('/')+'/';
@@ -59,7 +60,7 @@ async function evidenceFor(root,story,review){
   if(Array.isArray(data.records)){
    const records=data.records.filter(r=>r.story_id===story.id);
    need(records.length===1&&records[0].review?.verdict==='approved',story.id,'T aggregate evidence must approve this exact ID');
-  }else need(file===expected&&data.verdict==='approved',story.id,'T per-story evidence is not approved');
+  }else need((file===expected||file===alignedT&&data.storyId===story.id)&&data.verdict==='approved',story.id,'T per-story evidence is not approved');
  }
  return {path:file,sha256:hash(raw)};
 }

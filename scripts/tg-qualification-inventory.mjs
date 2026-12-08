@@ -2,7 +2,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-import {allowsTgReviewDay,allowsTgReviewSlot} from '../src/runtime/tg-qualification-context.js';
+import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool} from '../src/runtime/tg-qualification-context.js';
 import {addDays} from '../src/calendar/civil.js';
 import {SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
 import {tgCareerDay,TG_BASE_QUALIFICATIONS,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
@@ -30,7 +30,7 @@ for(let date='2026-07-20';date<='2029-06-29';date=addDays(date,1)){
 }
 const allSlots=new Set(days.flatMap(d=>d.slots.map(s=>s.id)));
 const unique=arr=>Array.isArray(arr)&&arr.length>0&&new Set(arr).size===arr.length;
-export function inventoryRows(catalog,rules=TG_REVIEWED_QUALIFICATIONS){
+export function inventoryRows(catalog,rules=TG_REVIEWED_QUALIFICATIONS,{historical=false}={}){
  const ids=new Set(catalog.map(s=>s.id));
  for(const id of Object.keys(rules))need(ids.has(id),id,'unknown formal ID');
  need(days.length===550,'calendar','legal day count changed');
@@ -54,14 +54,14 @@ export function inventoryRows(catalog,rules=TG_REVIEWED_QUALIFICATIONS){
    }
    const temporal=days.filter(d=>allowsTgReviewDay(d,rule.dayRequirements)&&rule.dayKinds.includes(d.kind)&&(!rule.dates||rule.dates.includes(d.date))&&
      (s.type==='G'||d.grade===s.window.grade&&s.window.dates.includes(d.date))&&
-     d.slots.some(x=>!x.protected&&rule.slotIds.includes(x.id)&&allowsTgReviewSlot(d,x,rule.slotRequirements)));
+     d.slots.some(x=>!(historical?x.protected:tgSlotReservedForSchool(x))&&rule.slotIds.includes(x.id)&&allowsTgReviewSlot(d,x,rule.slotRequirements)));
    need(temporal.length,id,'no legal static date/slot');
    const {sha256,evidence,...external}=rule;
    return {...source,state:'executable',temporalDays:temporal.length,external,evidence};
  });
 }
 export async function syncQualificationInventory({check=true,repoRoot=root}={}){
- const rows=inventoryRows(await syncTGCareerCatalog({repoRoot,check:true}),TG_BASE_QUALIFICATIONS);
+ const rows=inventoryRows(await syncTGCareerCatalog({repoRoot,check:true}),TG_BASE_QUALIFICATIONS,{historical:true});
  for(const type of ['T','G']){
   const file=resolve(repoRoot,'docs',names[type]);
   const result=rows.filter(r=>r.id.startsWith(type)).map(r=>JSON.stringify(r)).join('\n')+'\n';

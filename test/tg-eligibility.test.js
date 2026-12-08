@@ -293,3 +293,34 @@ test('school phone engineering gap does not silently turn any noon or private sl
   assert.equal(buildTgCareerEligibility(day,[s]).candidates.length,0);
  }
 });
+
+test('fixed homeroom and assembly stay protected even without the calendar activity flag',()=>{
+ let date='2026-08-24';
+ for(;date<'2027-01-15';date=addDays(date,1)){
+  const d=tgCareerDay(world(date));
+  if(d.eligible&&d.slots.some(s=>s.kind==='assembly'&&!s.protected)&&d.slots.some(s=>s.kind==='class-meeting'&&!s.protected))break;
+ }
+ assert.ok(date<'2027-01-15','biweekly calendar fixture must have formally scheduled slots');
+ const r=buildTgCareerEligibility(world(date),[synthetic],{qualifications:sandboxRule({slotIds:['p5','p6','p7','p8']})});
+ assert.deepEqual(r.candidates[0].slotIds,['p5','p8']);
+});
+
+test('before-class-meeting requires a real later meeting that school day, not just Friday',()=>{
+ const qualifications=sandboxRule({slotIds:['p5','p7','p8'],slotRequirements:['before-class-meeting']});
+ const cand=date=>buildTgCareerEligibility(world(date),[synthetic],{qualifications}).candidates;
+ assert.deepEqual(cand('2026-09-04')[0].slotIds,['p5']);
+ assert.equal(cand('2026-09-11').length,0);
+ assert.equal(cand('2026-09-25').length,0);
+});
+
+test('G1303 uses the on-campus caregiver before the actual class meeting, without occupying the meeting',()=>{
+ const s=tgCareerStory('G1303');
+ const can=(date,slot)=>{
+  const w=world(date,slot);
+  w.numeric.evolution.world.registry.profiles={care:{primaryContact:true}};
+  return buildTgCareerEligibility(w,[s]).candidates;
+ };
+ assert.deepEqual(can('2026-09-04','p5')[0].bindingsBySlot.p5,[{parent_a:'care'}]);
+ assert.equal(can('2026-09-04','p7').length,0);
+ assert.equal(can('2026-09-11','p5').length,0);
+});

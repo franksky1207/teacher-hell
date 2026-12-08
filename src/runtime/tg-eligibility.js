@@ -1,7 +1,7 @@
 /** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
 import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode} from '../calendar/calendar.js';
 import {freezeData} from '../calendar/civil.js';
-import {allowsTgReviewDay,allowsTgReviewSlot} from './tg-qualification-context.js';
+import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool} from './tg-qualification-context.js';
 import {pDay} from './p-career.js';
 import {TG_REVIEWED_T} from './tg-reviewed-t.js';
 import {TG_REVIEW_PACKETS} from './tg-qualification-reviews.generated.js';
@@ -241,7 +241,7 @@ export function buildTgCareerEligibility(world,catalog,{usedStoryIds=[],reservat
    const qualification=Object.hasOwn(qualifications,story.id)?qualifications[story.id]:null;
    let reason=used.has(story.id)?'already-used':temporalRule(story,day,qualification);
    const slotIds=reason||current<0?[]:day.slots.filter(s=>
-     !s.protected&&qualification.slotIds.includes(s.id)&&allowsTgReviewSlot(day,s,qualification.slotRequirements)&&activeSlot(day,current,s.id)&&
+     !tgSlotReservedForSchool(s)&&qualification.slotIds.includes(s.id)&&allowsTgReviewSlot(day,s,qualification.slotRequirements)&&activeSlot(day,current,s.id)&&
      !ctx.occupied.has(s.id)&&(!night(s.id)||![...ctx.occupied].some(night))).map(s=>s.id);
    if(!reason&&!slotIds.length)reason='no-legal-slot';
    const bindings=reason?[]:compileBindings(story,qualification,ctx);

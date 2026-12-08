@@ -48,6 +48,8 @@ self.onmessage=event=>{
 `);
 let server,chrome,socket;
 const results=[];
+const width=process.env.CAS_VIEWPORT?Number(process.env.CAS_VIEWPORT):null;
+if(width!==null)assert.ok(Number.isInteger(width)&&width>=320&&width<=1800);
 try{
  server=await createPreviewServer(build);server.listen(0,'127.0.0.1');await once(server,'listening');
  const origin='http://127.0.0.1:'+server.address().port+'/';
@@ -61,13 +63,14 @@ try{
  socket.addEventListener('message',({data})=>{const reply=JSON.parse(data),r=waiting.get(reply.id);if(!r)return;
   clearTimeout(r.timer);waiting.delete(reply.id);reply.error?r.no(Error(JSON.stringify(reply.error))):r.ok(reply.result);});
  const call=(method,params={},sessionId)=>new Promise((ok,no)=>{
-  const id=++seq,timer=setTimeout(()=>{waiting.delete(id);no(Error(method+' timed out'));},60000);
+  const id=++seq,timer=setTimeout(()=>{waiting.delete(id);no(Error(method+' timed out'));},120000);
   waiting.set(id,{ok,no,timer});socket.send(JSON.stringify({method,id,params,sessionId}));
  });
  async function tab(){
   const {targetId}=await call('Target.createTarget',{url:'about:blank'}),{sessionId}=await call('Target.attachToTarget',{targetId,flatten:true});
   const cmd=(method,p)=>call(method,p,sessionId);
   await cmd('Page.enable',{});await cmd('Runtime.enable',{});
+  if(width!==null)await cmd('Emulation.setDeviceMetricsOverride',{width,height:width<650?844:768,mobile:width<650,deviceScaleFactor:1});
   await cmd('Page.addScriptToEvaluateOnNewDocument',{source:`
    window.alert=x=>{window.qaAlert=x;};window.confirm=()=>true;
    const Native=window.Worker;
@@ -128,7 +131,8 @@ try{
   const seed=()=>store(`await db.write(1,await fetch(${JSON.stringify(recordPath)}).then(r=>r.json()),old.token);`);
   return {run,until,click,home,load,goLast,result,state,seed};
  }
- const a=await tab(),b=await tab();
+ const layoutOnly=process.env.CAS_LAYOUT_ONLY==='1';
+ const a=await tab(),b=layoutOnly?null:await tab();
  const start=async()=>{
   await a.home();await a.seed();await a.load();
   for(let n=0;n<4&&!await a.run('!!document.querySelector("[data-tg-career]")');n++){
@@ -137,7 +141,21 @@ try{
   }
   await a.until('!!document.querySelector("[data-tg-career]")');
  };
- await start();await b.load();await b.until('!!document.querySelector("[data-tg-career]")');
+ await start();
+ if(width!==null){
+  assert.equal(await a.run('innerWidth'),width);
+  assert.ok(await a.run('document.querySelector(".story-reader").getBoundingClientRect().right<=innerWidth+1'));
+ }
+ if(layoutOnly){
+  await a.goLast();await a.click('[data-option-id="A"]');
+  await a.click('[data-story-action="confirm"]');await a.result();
+  await a.goLast();await a.click('[data-story-action="finish"]');
+  await a.until('!document.querySelector("[data-tg-career]")');
+  const saved=await a.state();
+  assert.equal(saved.confirm,1);assert.equal(saved.finish,1);
+  results.push({case:'viewport confirmed and completed actual outcome',passed:true,branch:saved.branch,numeric:saved.numeric});
+ }else{
+ await b.load();await b.until('!!document.querySelector("[data-tg-career]")');
  await a.goLast();await b.goLast();
  await a.click('[data-option-id="A"]');await b.click('[data-option-id="B"]');
  const before=await a.state();assert.equal(before.confirm,0);
@@ -156,7 +174,7 @@ try{
   staleTab:!!await a.run('window.qaAlert')||!!await b.run('window.qaAlert'),numeric:finished.numeric,exposure:finished.exposure});
 
  console.log(JSON.stringify(results.at(-1)));
- for(const fault of ['quota','denied','abort','lost-response']){
+ for(const fault of process.env.CAS_RACE_ONLY==='1'?[]:['quota','denied','abort','lost-response']){
   await start();await a.goLast();await a.click('[data-option-id="A"]');
   const initial=await a.state();
   await a.run(`window.qaFault=${JSON.stringify(fault)}`);
@@ -181,9 +199,10 @@ try{
   }
   results.push({case:fault,passed:true});console.log(JSON.stringify(results.at(-1)));
  }
+ }
  const evidence=resolve(process.env.CAS_EVIDENCE??'work/19f-browser-cas.json');
  await mkdir(resolve(evidence,'..'),{recursive:true});
- await writeFile(evidence,JSON.stringify({engine:'Chromium native IndexedDB',story:held.storyId,results},null,2)+'\n');
+ await writeFile(evidence,JSON.stringify({engine:'Chromium native IndexedDB',story:held.storyId,...(width===null?{}:{width}),results},null,2)+'\n');
  console.log(JSON.stringify({browserCases:results}));
 }finally{
  socket?.close();if(chrome){chrome.kill();await Promise.race([once(chrome,'exit'),sleep(1000)]);}

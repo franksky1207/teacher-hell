@@ -30,10 +30,10 @@ const timePresets={
  'school-early':{dayKinds:['school'],slotIds:['early']},
  'camp-noon':{dayKinds:['summer-camp','winter-camp'],slotIds:['noon']},
 };
-const roles={player:['onsite'],student:['onsite','opening-contact','contact'],staff:['onsite','opening-contact','contact'],caregiver:['opening-contact','contact','opening-onsite']};
+const roles={player:['onsite'],student:['onsite','opening-contact','contact'],staff:['onsite','opening-contact','contact'],caregiver:['opening-contact','contact','opening-onsite','opening-child-relay']};
 const spec={
  'on-campus':cast=>cast.some(r=>['onsite','opening-onsite'].includes(r.mode)),
- 'off-campus':cast=>cast.some(r=>r.mode==='onsite'),
+ 'off-campus':cast=>cast.some(r=>r.mode==='onsite'||r.kind==='caregiver'&&r.mode==='opening-onsite'),
  'opening-contact':cast=>cast.some(r=>r.mode==='opening-contact'),
 };
 export function reviewSections(raw){
@@ -61,7 +61,23 @@ async function evidenceFor(root,story,review){
   if(Array.isArray(data.records)){
    const records=data.records.filter(r=>r.story_id===story.id);
    need(records.length===1&&records[0].review?.verdict==='approved',story.id,'T aggregate evidence must approve this exact ID');
-  }else need((file===expected||file===alignedT&&data.storyId===story.id)&&data.verdict==='approved',story.id,'T per-story evidence is not approved');
+  }else{
+   // A historical T audit can be filed under the other phase of the same
+   // topic. The file location is not authority for either identity or phase.
+   const originPhase=dirname(story.sourcePath);
+   const topic=dirname(originPhase);
+   const phaseDirs=['活動前','活動後'];
+   const sibling=phaseDirs.some(phase=>join(topic,phase)!==originPhase&&
+     file===join(topic,phase,'驗收紀錄','evidence',story.id+'.json'))&&
+     phaseDirs.some(phase=>join(topic,phase)===originPhase);
+   const signedSibling=sibling&&(data.storyId===undefined||data.storyId===story.id)&&
+     typeof data.storyAndRoles==='string'&&
+     data.storyAndRoles.startsWith(story.id+'（'+story.id+'｜')&&
+     data.storyAndRoles.includes('）屬'+story.poolId+'（'+story.quotaDate+'）')&&
+     typeof data.fourCodes==='string'&&data.fourCodes.startsWith(story.id+' 使用種子 '+story.seedId+'，')&&
+     typeof data.timeAndLaw==='string'&&data.timeAndLaw.startsWith(story.id+' 的required_window（'+story.poolId+'）、quota_date（'+story.quotaDate+'）');
+   need((file===expected||file===alignedT&&data.storyId===story.id||signedSibling)&&data.verdict==='approved',story.id,'T per-story evidence is not approved');
+  }
  }
  return {path:file,sha256:hash(raw)};
 }
@@ -152,6 +168,11 @@ export async function compileReviewRecord(root,story,entry){
  for(const [list,allowed] of [[entry.dayRequirements,TG_DAY_CONDITIONS],[entry.slotRequirements,TG_SLOT_CONDITIONS]])
   if(list!==undefined)need(distinct(list)&&list.every(x=>allowed.includes(x)),id,'unknown time context requirement');
  reviewChecks(entry.checks??[],entry.cast,id);
+ for(const r of entry.cast.filter(r=>r.mode==='opening-child-relay')){
+  const rel=(entry.checks??[]).filter(c=>c.kind==='relationship'&&c.role===r.key&&c.relation==='careLink');
+  need(entry.profile==='on-campus'&&rel.length===1&&entry.cast.some(a=>a.key===rel[0].other&&a.kind==='student'&&a.mode==='onsite'),
+    id,'a relayed caregiver message needs one exact linked on-site child');
+ }
  return {evidence,rule:{sha256:entry.sha256,...time,roles:entry.cast,
   ...(entry.dayRequirements?{dayRequirements:entry.dayRequirements}:{}),
   ...(entry.slotRequirements?{slotRequirements:entry.slotRequirements}:{}),

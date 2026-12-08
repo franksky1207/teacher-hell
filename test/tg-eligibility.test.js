@@ -552,3 +552,64 @@ test('T3-087 remains out of the draw even on the odd-cycle Friday in its after-e
   assert.equal(buildTgCareerEligibility(w,[story]).candidates.length,0,date);
  }
 });
+
+test('public off-campus caregiver meetings are private-slot only and retain the enrolled child link',()=>{
+ for(const id of ['G0371','G0385']){
+  const s=tgCareerStory(id),w=world('2026-09-01','private'),n=w.numeric.evolution.world;
+  n.registry.profiles={care:{primaryContact:true}};
+  const eligible=()=>buildTgCareerEligibility(w,[s]).candidates[0];
+  assert.deepEqual(eligible().bindingsBySlot,{private:[{guardian_a:'care'}]});
+  n.registry.enrollments[0].until='2026-08-30';
+  assert.equal(eligible(),undefined);
+ }
+});
+
+test('ordinary examination preparation knows the two preceding weeks, not exams or arbitrary nearby weeks',()=>{
+ const s=tgCareerStory('G0916');
+ const go=date=>{
+  const w=world(date,'noon');w.numeric.evolution.world.registry.assignments=[{personId:'subject-a',roleId:8,classId:'home',from:'2026-07-20',until:null}];
+  return buildTgCareerEligibility(w,[s]).candidates;
+ };
+ assert.deepEqual(go('2026-09-22')[0]?.bindingsBySlot,{noon:[{teacher_a:'subject-a'}]});
+ assert.equal(go('2026-09-29').length,1);
+ assert.equal(go('2026-09-15').length,0);
+ assert.equal(go('2026-10-05').length,0);
+});
+
+test('T1 classmates establish junior-high familiarity in dialogue, not a fabricated school history',()=>{
+ for(const id of ['T1-003','T1-007']){
+  const s=tgCareerStory(id),w=world('2026-07-20','early');
+  w.numeric.evolution.world.registry.enrollments[1].classId='home';
+  assert.deepEqual(buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot,
+   {early:[{student_a:'a',student_b:'b'},{student_a:'b',student_b:'a'}]});
+  w.numeric.evolution.world.registry.enrollments[1].classId='other';
+  assert.equal(buildTgCareerEligibility(w,[s]).candidates.length,0);
+ }
+});
+
+test('child relay checks an exact attended child and care link without a direct contact fact',()=>{
+ const s={...synthetic,roleSlots:[{key:'student_a'},{key:'guardian_a'}]};
+ const qualifications=sandboxRule({slotIds:['noon'],roles:[
+  {key:'student_a',kind:'student',mode:'onsite'},
+  {key:'guardian_a',kind:'caregiver',mode:'opening-child-relay'}
+ ],checks:[{kind:'relationship',role:'guardian_a',other:'student_a',relation:'careLink'}]});
+ const w=world('2026-09-01','noon'),n=w.numeric.evolution.world;
+ n.registry.profiles={care:{primaryContact:true}};
+ n.registry.enrollments[1].classId='home';
+ const candidates=()=>buildTgCareerEligibility(w,[s],{qualifications}).candidates;
+ assert.deepEqual(candidates()[0].bindingsBySlot.noon,[{student_a:'a',guardian_a:'care'}]);
+ assert.equal(rt(w).facts.length,0);
+ n.careLinks[0].studentId='b';
+ assert.deepEqual(candidates()[0].bindingsBySlot.noon,[{student_a:'b',guardian_a:'care'}]);
+ qualifications.G9001.checks=[];
+ assert.equal(candidates().length,0);
+});
+
+test('G1503 runs only at the boundary after ordinary morning study, not during study or lunch',()=>{
+ const s=tgCareerStory('G1503');
+ const w=world('2026-09-01','early');
+ assert.deepEqual(buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot,{p1:[{student_a:'a'}]});
+ w.position.slotId='lunch';
+ assert.equal(buildTgCareerEligibility(w,[s]).candidates.length,0);
+ assert.equal(buildTgCareerEligibility(world('2026-10-05'),[s]).candidates.length,0);
+});

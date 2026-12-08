@@ -163,10 +163,14 @@ function rolesFor(ctx,role){
    if(role.mode==='opening-contact')return true;
    return role.mode==='contact'&&contacted(id);
  });
- if(role.kind==='caregiver'&&['contact','opening-contact','opening-onsite'].includes(role.mode)){
+ if(role.kind==='caregiver'&&['contact','opening-contact','opening-onsite','opening-child-relay'].includes(role.mode)){
    const links=n.careLinks.filter(l=>home.includes(l.studentId)&&n.people[l.caregiverId]?.kind==='caregiver');
    const ids=[...new Set(links.map(l=>l.caregiverId))].filter(id=>!role.familyRole||registry.profiles?.[id]?.familyRole===role.familyRole).sort();
    if(role.mode==='contact')return ids.filter(contacted);
+   // A displayed message can involve a registered caregiver through the
+   // child's own opening, without recording or implying direct contact.
+   if(role.mode==='opening-child-relay')
+     return ids.filter(id=>role.familyRole||registry.profiles?.[id]?.primaryContact===true);
    // Only for a reviewed opening where the registered caregiver initiates
    // contact, not as a substitute for a story's prior consent/disclosures.
    return ids.filter(id=>(role.familyRole||registry.profiles?.[id]?.primaryContact===true)&&
@@ -251,6 +255,10 @@ function compileBindings(story,qualification,ctx){
  // identical cast searches within the current world snapshot; no cache is
  // retained after a world update. Freeze to avoid shared aliases changing a
  // different story's qualification after this read-only query.
+ for(const r of qualification.roles.filter(r=>r.mode==='opening-child-relay')){
+   const rel=(qualification.checks??[]).filter(c=>c.kind==='relationship'&&c.relation==='careLink'&&c.role===r.key);
+   if(rel.length!==1||!qualification.roles.some(a=>a.key===rel[0].other&&a.kind==='student'&&a.mode==='onsite'))return [];
+ }
  const cacheKey=JSON.stringify([qualification.roles,qualification.checks??[]]);
  if(ctx.bindingCache.has(cacheKey))return ctx.bindingCache.get(cacheKey);
  let rows=[{}];

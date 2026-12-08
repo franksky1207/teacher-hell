@@ -19,7 +19,7 @@ const pendingReasons={
  'G0839':'§4 指定父親與導師原有的特定聯絡，不能用任一主要照顧者代替。',
  'G0960':'§1 要求當天合法晚自習、退出及夜間交通校務界線；只有晚間時段不足以證明。',
 };
-const modes={player:['onsite'],student:['onsite','contact','opening-contact'],caregiver:['contact','opening-contact','opening-onsite'],staff:['onsite','contact','opening-contact']};
+const modes={player:['onsite'],student:['onsite','contact','opening-contact'],caregiver:['contact','opening-contact','opening-onsite','opening-child-relay'],staff:['onsite','contact','opening-contact']};
 function need(v,id,m){if(!v)throw Error(`T/G qualification ${id}: ${m}`);}
 const days=[];
 for(let date='2026-07-20';date<='2029-06-29';date=addDays(date,1)){

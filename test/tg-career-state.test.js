@@ -36,7 +36,7 @@ async function drawFixture(key){
 }
 
 test('formal draw is atomic; failed write, reopened page and competing writes cannot reroll',async()=>{
- const {w,proposal,db,tab}=await drawFixture(2);
+ const {w,proposal,db,tab}=await drawFixture(3);
  assert.ok(proposal.selected.length>=2,'fixture must lock multiple authentic candidates');
  const first=proposal.selected[0];
  assert.notEqual(first.slotId,w.position.slotId,'fixture must start before its first due story');

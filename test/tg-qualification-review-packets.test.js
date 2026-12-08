@@ -38,3 +38,20 @@ test('review compiler denies forged opening anchors, unsupported profiles and un
  await assert.rejects(compileReviewRecord(root,s,{...row,state:'engineering',reason:'沒有既有權威欄位可核實'}),/unresolved entry cannot emit/);
  assert.doesNotMatch(reviewSections('## 4｜X\n正文可用\n```avg\n機器 cue\n```\n### 四個最終教師選項\n選項不算開場').opening,/cue|選項不算開場/);
 });
+
+test('T sibling-phase review requires same topic, exact approved ID, assigned pool, quota and seed',async()=>{
+ const s=tgCareerStory('T4-001');
+ const raw=await readFile(join(root,s.sourcePath),'utf8');
+ const sections=reviewSections(raw);
+ // Evidence gate test only. Real per-story qualification is in the review packet.
+ const row={id:s.id,sha256:s.sha256,state:'engineering',reason:'僅驗證核准原件定位',
+  local:'去年曾逛展是當篇敘事',external:'仍必須依正式活動前日期',
+  quotes:Object.fromEntries(Object.entries(sections).map(([k,v])=>[k,v.trim().split('\n')[0]]))};
+ const other=s.sourcePath.replace('/活動前/T4-001.md','/活動後/驗收紀錄/evidence/T4-001.json');
+ row.evidencePath=other;
+ assert.equal((await compileReviewRecord(root,s,row)).evidence.path,other);
+ await assert.rejects(compileReviewRecord(root,s,{...row,evidencePath:other.replace('T4-001.json','T4-002.json')}),/not approved/);
+ for(const changes of [{poolId:'T4-1:after'},{seedId:'S0743'},{quotaDate:'2028-03-10'}]){
+  await assert.rejects(compileReviewRecord(root,{...s,...changes},row),/not approved/);
+ }
+});

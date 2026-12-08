@@ -3,7 +3,7 @@ import {loadTGCareerManuscript,tgCareerStory} from '../src/runtime/tg-career-cat
 import {readStoryMetadata,parseReaderStory} from '../src/runtime/story-manuscript.js';
 import {compileStoryPreview} from '../src/runtime/story-preview-content.js';
 import {TG_ACTIVE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
-import {TG_INTERACTION_FACT} from '../src/runtime/student-exposure.js';
+import {tgInteractionPage} from '../src/runtime/tg-interaction-page.js';
 import {runtimeCalendarDay} from '../src/runtime/aftercare-calendar.js';
 import {selectScene} from './scene-context.js';
 import {projectStoryScene} from './story-scene.js';
@@ -125,7 +125,7 @@ export function projectTGCareerAvg(world,acting,reservation,state={},confirmed=n
   chatMessages=group.slice(first,index+1).map(p=>({speaker:actors.get(p.speaker)?.name??'訊息',text:display(p.text),own:p.speaker==='teacher'}));
  }
  const choice=!confirmed&&last?detail.options.find(o=>o.id===state.selection):null;
- const evidence=interactionAt(page,actors,reservation,branch,index);
+ const evidence=tgInteractionPage(page,actors.get(page.speaker),reservation,branch,index);
  return {entry:selectScene({...context,sceneTag:page.scene,presentation:page.presentation}),music:eventMusic(acting.music,contextMusic(context)),evidence,
   view:{page:bound,sceneView:scene,chatMessages,pageIndex:index,pageCount:group.length,
    canPrevious:index>0&&!choice,canNext:!last,canFinish:!!confirmed&&last,
@@ -133,26 +133,16 @@ export function projectTGCareerAvg(world,acting,reservation,state={},confirmed=n
    confirmation:choice?{optionId:choice.id,text:display(choice.text)}:null}};
 }
 
-// A real, attributed student line, not a cast appearance or name interpolation.
-// Unattributed narration never creates a witness or claims a student's interaction.
-function interactionAt(page,actors,reservation,branch,index){
- const who=actors.get(page.speaker);
- if(who?.kind!=='student'||!page.annotated||!page.text.trim()||(!page.cast.some(a=>a.role===page.speaker)&&
-   !['phone','chat','email'].includes(page.presentation)))return null;
- return Object.freeze({type:TG_INTERACTION_FACT,storyId:reservation.storyId,sourceSha256:reservation.sourceSha256,
-  date:reservation.date,slotId:reservation.slotId,role:page.speaker,id:who.id,branch,page:index});
-}
 export function tgCareerAvgAction(state,action,view,optionId){
  const current={...state};
  if(action==='next'&&view.canNext)current.page=view.pageIndex+1;
  else if(action==='previous'&&view.canPrevious)current.page=view.pageIndex-1;
  else if(action==='select'&&view.choices.some(o=>o.id===optionId))current.selection=optionId;
- else if(action==='cancel'&&view.confirmation){current.selection=null;current.pending=false;}
- else if(action==='confirm'&&view.confirmation){current.pending=true;} // 19-E owns the authoritative result and save.
+ else if(action==='cancel'&&view.confirmation)current.selection=null;
  return current;
 }
 
-/** Internal handoff for 19-E. Recompile every presented-page claim rather than
+/** Prepare the presentation evidence for the owned transaction. Recompile every presented-page claim rather than
  * trusting DOM events, student IDs or counts supplied by a caller. No save. */
 export function tgCareerInteractionHandoff(world,acting,reservation,presented,{confirmed=null}={}){
  const students=new Map();

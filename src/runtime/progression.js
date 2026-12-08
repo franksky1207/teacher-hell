@@ -49,7 +49,8 @@ export function planProgression(c,{activity=null}={}){
  const slot=day.slots.find(s=>s.id===c.position.slotId);
  if(c.pConsumes&&!slot.protected&&!['exam','assembly','class-meeting'].includes(slot.kind)&&!['lunch','noon','dinner'].includes(c.position.slotId))return {...request([{type:'finish-slot',completedActivityIds:slot.activityIds}]),label:'結束本時段'};
  if(c.tg?.action)return {...request([c.tg.action],'formal-event'),automaticTG:true,label:'準備今日課程與校務'};
- if(c.tg?.blocked)return {status:'tg-presentation-pending',label:'這個時段的正式事件已保存。生涯 AVG 尚未接線，暫不能播放或結算。'};
+ if(c.tg?.consumed&&!slot.protected)return {...request([{type:'finish-slot',completedActivityIds:slot.activityIds}]),label:'結束本時段'};
+ if(c.tg?.blocked)return {status:'tg-presentation-pending',label:'這個時段有已保存的正式事件，請先讀完並結束劇情。'};
  if(activity!==null&&!c.actions.includes(activity))throw new RangeError('Unavailable routine activity');
  const chosen=activity??['automatic','rest','routine','supervise','class-talk','prepare','private-life'].find(a=>c.actions.includes(a));
  if(!chosen)return {status:'attention-required',label:'請先處理待辦'};

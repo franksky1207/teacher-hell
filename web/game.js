@@ -9,7 +9,7 @@ import {allowSyntheticP,loadPRelease,loadPStory} from './p-story-library.js';
 import {assertPPreviewAssetVersion,projectPPage,renderPStoryAvg,pAvgAction} from './p-story-avg.js';
 import {loadPCareerStory,projectPCareerStory,makePCareerStoryRequest,pFestivalRecap} from './p-career-view.js';
 import {loadTGCareerAvg,projectTGCareerAvg,tgCareerPresentationKey,tgCareerAvgAction,tgCareerInteractionHandoff} from './tg-career-view.js';
-import {tgCurrentCareerReservation} from '../src/runtime/tg-career-state.js';
+import {tgCurrentCareerReservation,tgCareerStatus} from '../src/runtime/tg-career-state.js';
 import {currentPCareerStory,currentPCareerOccurrence,pCareerSpringSummary,pCareerStoryMetadata} from '../src/runtime/p-career-state.js';
 import {MusicPlayer,MUSIC_TRACKS} from './music-player.js';
 import {contextMusic,gameMusic,slotActivityKinds} from './music-context.js';
@@ -105,12 +105,12 @@ function careerPViewport(world,record){
   return {html:`<div class="story story--idle" role="alert">P 正式演出無法讀取：${esc(error.message)}</div>`,entry:null};
  }
 }
-// Read-only AVG navigation in 19-D. These are not saved choices or receipts.
+// Opening/result page positions are disposable; the worker owns the saved lifecycle.
 const careerTGCache=new Map();
 let careerTGState=null;
 function careerTGViewport(world,reservation){
  const key=tgCareerPresentationKey(world,reservation);
- if(careerTGState?.key!==key)careerTGState={key,page:0,selection:null,pending:false,seen:new Map()};
+ if(careerTGState?.key!==key)careerTGState={key,page:0,selection:null,seen:new Map()};
  const digest=reservation.sourceSha256;
  if(!careerTGCache.has(digest)){
   if(careerTGCache.size>=12)careerTGCache.delete(careerTGCache.keys().next().value);
@@ -127,16 +127,27 @@ function careerTGViewport(world,reservation){
  if(!loaded.story)return {entry:null,html:'<div class="story story--idle" data-tg-career-loading><p role="status">'+
   (loaded.error?'無法載入正式故事：'+esc(loaded.error):'正在核對正式故事原稿…')+'</p>'+
   (loaded.error?button('重試載入','tg-career-reload'):'')+'</div>'};
+ const status=tgCareerStatus(world,reservation);
+ if(!status.started){
+  return {entry:null,html:'<div class="story story--idle"><p>有一則已保存的正式事件。</p>'+
+   button('閱讀故事','tg-career-start')+'</div>'};
+ }
  try{
-  const projection=projectTGCareerAvg(world,loaded.story,reservation,careerTGState);
-  const pending=careerTGState.pending;
-  const view=pending?{...projection.view,confirmation:null,choices:[],canPrevious:false,canNext:false}:projection.view;
-  return {...projection,html:'<div class="p-career-view" data-tg-career="'+esc(reservation.storyId)+'">'+
+  const confirmed=status.confirmed?{...status.confirmed,reservationKey:key}:null,branch=confirmed?.resultId??'opening';
+  if(careerTGState.branch!==branch)Object.assign(careerTGState,{branch,page:0,selection:null,seen:new Map()});
+  const projection=projectTGCareerAvg(world,loaded.story,reservation,careerTGState,confirmed);
+  return {...projection,html:'<div class="p-career-view" data-tg-career="'+esc(reservation.storyId)+'" data-tg-branch="'+esc(branch)+'">'+
    '<div class="p-career-view__status"><strong>'+esc(reservation.storyId)+'｜'+esc(loaded.story.detail.title)+'</strong></div>'+
-   renderStoryView(view)+(pending?'<p role="status" data-tg-career-pending>尚未確認或結算。正式選項交易接線前，不會抽定結果或推進時間。</p>'+button('返回選項','tg-career-back'):'')+'</div>'};
+   renderStoryView(projection.view)+'</div>'};
  }catch(error){
   return {entry:null,html:'<div class="story story--idle" role="alert">正式故事無法安全呈現：'+esc(error.message)+'</div>'};
  }
+}
+function makeTgCareerRequest(world,reservation,action,details={}){
+ const type='tg-career-'+action,expectedRevision=world.extensions['teacher-hell/world'].revision;
+ return {id:createId('operation',[world.identity.attemptId,type,reservation.date,reservation.slotId,reservation.storyId,String(expectedRevision)]),
+  actorId:world.identity.playerId,attemptId:world.identity.attemptId,expectedRevision,preconditions:[],
+  calendarContext:{kind:'formal-event'},operations:[{type,storyId:reservation.storyId,...details}]};
 }
 let ui2PreviewState=makeUi2PreviewState();
 let ui4PreviewCase='phone',ui4PreviewPage=0;
@@ -547,7 +558,11 @@ async function load(i){slot=i;set('<main class="screen"><p role="status">正在�
 // Widgets share one detached read-only snapshot; every transaction replaces current.
 let displayedSession=null,displayedWorld=null,displayedToken=null;
 function gameData(){if(displayedSession!==current){displayedSession=current;const snap=current.snapshot();displayedWorld=snap.payload.world;displayedToken=snap.token;notebookCache.clear();notebookOwner=null;}return displayedWorld;}
-function showGame(){screen='game';const w=gameData(),failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=deriveWorldPanel(n),done=!!careerResult(w),grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercarePhase=!!aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate,slotText=({early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'})[w.position.slotId]??(w.position.slotId.startsWith('p')?`第 ${w.position.slotId.slice(1)} 節`:w.position.slotId);
+function careerPanelForDisplay(world){
+ const reservation=tgCurrentCareerReservation(world),confirmed=tgCareerStatus(world,reservation)?.confirmed;
+ return confirmed?.panelBefore??deriveWorldPanel(world.numeric.evolution.world);
+}
+function showGame(){screen='game';const w=gameData(),failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),done=!!careerResult(w),grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercarePhase=!!aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate,slotText=({early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'})[w.position.slotId]??(w.position.slotId.startsWith('p')?`第 ${w.position.slotId.slice(1)} 節`:w.position.slotId);
 const sceneContext={opening:openingPage>0,completed:done,failed,aftercare:aftercarePhase,
  slotId:w.position.slotId,dayKind:day.kind,
  activityKinds:slotActivityKinds(day,w.position.slotId),grade,termId:day.term?.id??day.courseSemesterId};
@@ -568,7 +583,7 @@ const pAftermath=pOccurrence?.status==='zero'&&pOccurrence.zeroLine?
 const visualScene=tgView?tgView.entry:pView?pView.entry:selectScene({...sceneContext,sceneTag:visibleStory?.page?.scene??null,presentation:visibleStory?.page?.presentation??null});
 app.dataset.sceneName=visualScene?.filename??'neutral';
 set(`<main class="game game--story ${visibleStory||pView||tgView?'game--active-dialogue':''}" data-revision="${w.extensions['teacher-hell/world'].revision}"><div class="top">${w.position.date} 星期${'一二三四五六日'[weekday(w.position.date)-1]}・任教第 ${teacherTenure(w)} 年・導師 ${esc(teacherDisplayName(w))}・高${'一二三'[grade-1]}<br>遊玩第 ${w.position.serviceYear} 學年・${aftercarePhase?'六月教師善後':period}・${aftercarePhase?'週進度':pView&&pRecord?.interlude?'午餐':slotText}</div><nav class="game-nav">${button('月曆','calendar')}${button('筆記本','notebook')}${button('選單','menu')}</nav><section class="states" aria-label="教師當前狀態">${STATE_NAMES.map(k=>`<div class="state-meter"><span class="state-meter__head"><span class="state-meter__name">${esc(k)}</span><span class="state-meter__value">${value(panel[k])}</span></span><progress max="100" value="${Math.max(0,Math.min(100,Number(panel[k])||0))}" aria-label="${esc(k)}"></progress></div>`).join('')}${button('<span aria-hidden="true">▤</span> 教師能力與狀態 <span aria-hidden="true">›</span>','panel','class="state-detail-button" aria-label="查看教師六項長期能力與四項當前狀態"')}</section>${tgView?tgView.html:pView?pView.html:visibleStory?renderStoryView(visibleStory):`<div class="story ${!done&&!failed?'story--idle':''}">${done?completionCard(w):failed?failureCard(w):openingPage===1?'【開場 1／2】暑輔的第一天，你站在校門前。新的三年，從這裡開始。':openingPage===2?'【開場 2／2】走進校園，準備迎接你的導師班。接下來依校曆與班級近況展開。':aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate?'學生已離校，導師繼續處理六月善後。':aftercareWindow(w)&&w.position.date===aftercareWindow(w).ceremonyDate?'畢業典禮依正式校曆進行。':'依正式校曆處理課程、校務及事件。'}${!done&&!failed&&!openingPage?(scheduledPhase(day,w.position.slotId)?'<p>'+esc(scheduledPhase(day,w.position.slotId))+'</p>':'')+pAftermath+(tgZero?'<p data-tg-career-zero>'+esc(tgZero)+'</p>':'')+h4Controls(w)+progressionControls(w):''}${openingPage?`<p>${button(openingPage===1?'下一頁':'結束開場','opening-next')}</p>`:''}</div>`}</main>`,tgView?.music??gameMusic(w,visibleStory,sceneContext));mountSceneBackground(app,visualScene);
-if(tgView?.evidence&&!careerTGState.pending&&!careerTGState.seen.has(tgView.evidence.id)&&app.querySelector('[data-tg-career] .story-view'))
+if(tgView?.evidence&&!careerTGState.seen.has(tgView.evidence.id)&&app.querySelector('[data-tg-career] .story-view'))
  careerTGState.seen.set(tgView.evidence.id,tgView.evidence);
 if(visibleStory||pView||tgView)void mountStoryPortraits(app);if(!done&&!openingPage)showPanelSettlement(w);showPendingReview();void remindKnownDeadlines().catch(error=>console.error('待辦提醒查閱失敗',error));}
 function h4Controls(w){
@@ -632,7 +647,7 @@ async function remindKnownDeadlines(){
  dialog('校務待辦提醒',`<p>以下事項仍須依正式校務或事件流程處理，提醒不等於失敗，也不改變存檔。</p><ul>${rows}</ul>${eligible.length>5?'<p>其他項目請至筆記本待辦事項查閱。</p>':''}`);
 }
 function forgetCurrentView(){current=null;displayedSession=null;displayedWorld=null;displayedToken=null;notebookCache.clear();notebookOwner=null;}
-function workerRead(data){return new Promise((resolve,reject)=>{const worker=new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});worker.onmessage=({data})=>{worker.terminate();data.ok?resolve(data):reject(Object.assign(Error(data.message),{code:data.code}));};worker.onerror=e=>{worker.terminate();reject(Error(e.message));};worker.postMessage(data);});}
+function workerRead(data){return new Promise((resolve,reject)=>{const worker=new Worker(new URL('./progress-worker.js',import.meta.url),{type:'module'});worker.onmessage=({data})=>{worker.terminate();data.ok?resolve(data):reject(Object.assign(Error(data.message),{code:data.code}));};worker.onerror=e=>{worker.terminate();reject(Error(e.message));};worker.postMessage({...data,storySourceBase:document.baseURI});});}
 let notebookOwner=null,notebookCache=new Map();
 async function notebookData(kind,studentId=null,termId=null){
  const owner=JSON.stringify(displayedToken);if(notebookOwner!==owner){notebookOwner=owner;notebookCache=new Map();}
@@ -735,7 +750,7 @@ async function closePanelSettlement(){
 function close(){if(app.querySelector('[data-panel-settlement]'))return;if(current&&!failureResult(gameData())&&!careerResult(gameData())&&pendingSemesterReview(gameData())&&document.querySelector('.overlay .notebook-reviews'))return;const layer=document.querySelector('.overlay'),wasCalendar=layer?.querySelector('.career-calendar');layer?.remove();
  if(screen==='game'&&current&&app.querySelector('[data-tg-career-loading]'))showGame();
  if(wasCalendar)app.querySelector('[data-action=calendar]')?.focus();}
-async function act(action,el){if(action==='panel-settlement-close'){await closePanelSettlement();return;}if(action==='outside'){if(el.classList.contains('overlay'))close();return;}if(action==='close'){close();return;}if(action==='home'){showHome();return;}if(action==='slots'){await showSlots();return;}if(action==='continue'){for(let i=1;i<=3;i++){const s=await workerRead({slot:i,summary:true});if(s.summary){await load(i);return;}}await showSlots();return;}if(action==='help'){document.querySelector('.overlay')?.remove();dialog('遊戲說明',`<div class="help-guide ui4-info-panel"><p>一段三年的私校導師生涯，由你的選擇推進。</p><h3>開始生涯</h3><p>在「選擇存檔」建立教師，依序選難度、姓名、重抽六項長期能力、選任教科目，再確認建檔。三種難度的遊玩長度都是三年。</p><h3>每日流程</h3><p>主畫面以「進度」接續課程及校務。符合日期與人物條件時會出現 T／G 或 P 事件。P 為線性劇情；T／G 可閱讀開場及四個選項，正式結果交易尚未啟用。開發測試中心的劇情試演不會結算生涯數值。</p><h3>查閱校務</h3><p>月曆可查閱固定校曆、考試及活動；筆記本可查已知人物、關係、學業、歷史和待辦。查閱資料不會推進遊戲時間。</p><h3>存檔與結算</h3><p>三個存檔保存在本機瀏覽器，建議定期匯出備份。六月先閱讀學年報告，再執行結算；三年結束後原槽仍可唯讀查閱，覆蓋之前請先匯出。</p><h3>背景音樂</h3><p>所有畫面右上角的小喇叭可直接開啟或關閉音樂；點旁邊的箭頭可展開音量調整。音樂開關與音量會自動記住，不必進入設定。</p></div>`);return;}if(action==='story-reader'){await openStoryReader();return;}if(action==='avg-preview'){openAvgMode('formal');return;}if(action==='avg-result-prev'||action==='avg-result-next'){
+async function act(action,el){if(action==='panel-settlement-close'){await closePanelSettlement();return;}if(action==='outside'){if(el.classList.contains('overlay'))close();return;}if(action==='close'){close();return;}if(action==='home'){showHome();return;}if(action==='slots'){await showSlots();return;}if(action==='continue'){for(let i=1;i<=3;i++){const s=await workerRead({slot:i,summary:true});if(s.summary){await load(i);return;}}await showSlots();return;}if(action==='help'){document.querySelector('.overlay')?.remove();dialog('遊戲說明',`<div class="help-guide ui4-info-panel"><p>一段三年的私校導師生涯，由你的選擇推進。</p><h3>開始生涯</h3><p>在「選擇存檔」建立教師，依序選難度、姓名、重抽六項長期能力、選任教科目，再確認建檔。三種難度的遊玩長度都是三年。</p><h3>每日流程</h3><p>主畫面以「進度」接續課程及校務。符合日期與人物條件時會出現 T／G 或 P 事件。P 為線性劇情；T／G 提供四個選項，確認後自動保存，讀檔會回到同一個結果。開發測試中心的劇情試演不會結算生涯數值。</p><h3>查閱校務</h3><p>月曆可查閱固定校曆、考試及活動；筆記本可查已知人物、關係、學業、歷史和待辦。查閱資料不會推進遊戲時間。</p><h3>存檔與結算</h3><p>三個存檔保存在本機瀏覽器，建議定期匯出備份。六月先閱讀學年報告，再執行結算；三年結束後原槽仍可唯讀查閱，覆蓋之前請先匯出。</p><h3>背景音樂</h3><p>所有畫面右上角的小喇叭可直接開啟或關閉音樂；點旁邊的箭頭可展開音量調整。音樂開關與音量會自動記住，不必進入設定。</p></div>`);return;}if(action==='story-reader'){await openStoryReader();return;}if(action==='avg-preview'){openAvgMode('formal');return;}if(action==='avg-result-prev'||action==='avg-result-next'){
  if(screen!=='avg-formal'||!avgPreview.showingResult||!avgPreview.preview)return;
  const next=adjacentAvgResultId(avgPreview.preview,avgPreview.resultId,action==='avg-result-next'?1:-1);
  if(next!==avgPreview.resultId){avgPreview.resultId=next;avgPreview.resultPage=0;showFormalPreview();}
@@ -758,12 +773,16 @@ if(action.startsWith('p-vacation-start:')){
  await followVacation();return;
 }
 if(action==='p-vacation-run'){await followVacation();return;}
-if(action==='tg-career-reload'||action==='tg-career-back'){
+if(action==='tg-career-start'){
+ const w=gameData(),reservation=tgCurrentCareerReservation(w);
+ if(!reservation||tgCareerStatus(w,reservation).started)return;
+ await executeProgress(makeTgCareerRequest(w,reservation,'start'));return;
+}
+if(action==='tg-career-reload'){
  if(screen!=='game'||!current)return;
  const reservation=tgCurrentCareerReservation(gameData());
  if(!reservation||!careerTGState)return;
- if(action==='tg-career-reload')careerTGCache.delete(reservation.sourceSha256);
- else {careerTGState.pending=false;careerTGState.selection=null;delete careerTGState.handoff;}
+ careerTGCache.delete(reservation.sourceSha256);
  showGame();return;
 }
 if(action==='p-career-retry-auto'){pAutoFailure=null;showGame();return;}
@@ -775,7 +794,7 @@ if(action==='p-career-retry-load'||action==='p-career-replay'||action==='p-caree
  if(action==='p-career-close-replay')pCareerReplay=null;
  showGame();return;
 }
-const [cmd,...argParts]=action.split(':');const arg=argParts.join(':');if(screen==='ui4-preview'&&cmd==='notebook-review'){showUi4Preview();return;}if(cmd==='ui4-case'){if(!UI4_CASES.some(([key])=>key===arg))return;ui4PreviewCase=arg;ui4PreviewPage=0;showUi4Preview();return;}if(cmd==='year-result-page'&&screen==='ui4-preview'){ui4PreviewPage=Math.max(0,Math.min(3,Number(arg)||0));showUi4Preview();return;}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg){draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){draft.candidate=rerollCandidate(draft.candidate);proposal=null;await showTeacher();return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData(),{enablePCareer:true,enableTGCareer:true});if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){await act('notebook');await act('notebook-tab:career');return;}if(cmd==='panel'){const p=deriveWorldPanel(gameData().numeric.evolution.world);dialog('教師狀態',`<h3>長期能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>當前狀態</h3>${panelBars(p,STATE_NAMES)}`);return;}if(cmd==='calendar'&&screen==='game'&&current&&!app.querySelector('.overlay')){showCalendar();return;}if(cmd==='review-open'){document.querySelectorAll('.overlay').forEach(node=>node.remove());showPendingReview();return;}if(cmd==='review-ack'){await acknowledgeReview(arg);return;}
+const [cmd,...argParts]=action.split(':');const arg=argParts.join(':');if(screen==='ui4-preview'&&cmd==='notebook-review'){showUi4Preview();return;}if(cmd==='ui4-case'){if(!UI4_CASES.some(([key])=>key===arg))return;ui4PreviewCase=arg;ui4PreviewPage=0;showUi4Preview();return;}if(cmd==='year-result-page'&&screen==='ui4-preview'){ui4PreviewPage=Math.max(0,Math.min(3,Number(arg)||0));showUi4Preview();return;}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg){draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){draft.candidate=rerollCandidate(draft.candidate);proposal=null;await showTeacher();return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData(),{enablePCareer:true,enableTGCareer:true});if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){await act('notebook');await act('notebook-tab:career');return;}if(cmd==='panel'){const p=careerPanelForDisplay(gameData());dialog('教師狀態',`<h3>長期能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>當前狀態</h3>${panelBars(p,STATE_NAMES)}`);return;}if(cmd==='calendar'&&screen==='game'&&current&&!app.querySelector('.overlay')){showCalendar();return;}if(cmd==='review-open'){document.querySelectorAll('.overlay').forEach(node=>node.remove());showPendingReview();return;}if(cmd==='review-ack'){await acknowledgeReview(arg);return;}
 if(cmd==='year-result'){document.querySelector('.overlay')?.remove();showYearResult();return;}
 if(cmd==='year-result-page'){
  if(!document.querySelector('.overlay .year-result'))return;
@@ -981,14 +1000,22 @@ app.addEventListener('click',async event=>{
    const optionId=action==='select'?control?.dataset.optionId:null;
    try{storyBusy=true;
     const w=gameData(),view=currentStory(w),record=view?null:currentPCareerStory(w);
-    if(!view&&app.querySelector('[data-tg-career]')&&careerTGState&&!careerTGState.pending){
+    if(!view&&app.querySelector('[data-tg-career]')&&careerTGState){
      const reservation=tgCurrentCareerReservation(w),story=careerTGCache.get(reservation?.sourceSha256)?.story;
      if(!story||tgCareerPresentationKey(w,reservation)!==careerTGState.key)throw Error('正式故事預約已變更');
-     const projected=projectTGCareerAvg(w,story,reservation,careerTGState);
-     careerTGState=tgCareerAvgAction(careerTGState,action,projected.view,optionId);
-     if(action==='confirm'&&careerTGState.pending)
-      careerTGState.handoff=tgCareerInteractionHandoff(w,story,reservation,careerTGState.seen.values());
-     showGame();return;
+     const locked=tgCareerStatus(w,reservation).confirmed;
+     const confirmed=locked?{...locked,reservationKey:careerTGState.key}:null;
+     const projected=projectTGCareerAvg(w,story,reservation,careerTGState,confirmed);
+     if(action==='confirm'&&projected.view.confirmation){
+      const {pages}=tgCareerInteractionHandoff(w,story,reservation,careerTGState.seen.values());
+      await executeProgress(makeTgCareerRequest(w,reservation,'confirm',{optionId:projected.view.confirmation.optionId,pages}));
+     }else if(action==='finish'&&projected.view.canFinish&&confirmed){
+      const {pages}=tgCareerInteractionHandoff(w,story,reservation,careerTGState.seen.values(),{confirmed});
+      await executeProgress(makeTgCareerRequest(w,reservation,'finish',{pages}));
+     }else{
+      careerTGState=tgCareerAvgAction(careerTGState,action,projected.view,optionId);showGame();
+     }
+     return;
     }
     if(record?.completed&&pCareerReplay?.key===careerPKey(w,record)){
      Object.assign(pCareerReplay,pAvgAction(pCareerReplay,action,record.pageCount));

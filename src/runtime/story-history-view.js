@@ -108,8 +108,13 @@ export function compactStoryPanelDelta(witness,observed,playerId){
  */
 export function pOffsetBeforeStory(world,beforeOrder){
  const runtime=world.extensions[key],end=beforeOrder??runtime.history.length+1;
- const pResult=runtime.history.findLast(x=>x.order<end&&x.type==='p-career-complete'&&x.data.receiptId);
- return pResult?(pResult.attemptId===world.numeric.attemptId?world.numeric.receipts:runtime.numericArchives.find(a=>a.attemptId===pResult.attemptId)?.receipts??[]).find(q=>q.id===pResult.data.receiptId)?.pTeacherState?.offset??null:null;
+ const previous=runtime.history.findLast(h=>h.order<end&&(h.type==='p-career-complete'&&h.data.receiptId||h.type==='tg-career-confirm'));
+ if(!previous)return null;
+ const receipts=previous.attemptId===world.numeric.attemptId?world.numeric.receipts:runtime.numericArchives.find(a=>a.attemptId===previous.attemptId)?.receipts??[];
+ const id=previous.type==='p-career-complete'?previous.data.receiptId:
+  runtime.commits.find(c=>c.attemptId===previous.attemptId&&c.id===previous.operationId)?.numericReceiptIds.at(-1);
+ const receipt=receipts.find(q=>q.id===id);
+ return (receipt?.pTeacherState??receipt?.tgTeacherState)?.offset??null;
 }
 export function auditStoryNumericWitness(world,h){
  const r=world.extensions[key],w=h.data.numericWitness;

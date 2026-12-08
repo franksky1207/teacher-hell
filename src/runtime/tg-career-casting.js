@@ -1,3 +1,4 @@
+import {usesFormalStoryPersonValue,missingFormalStoryRelationshipCode} from '../world/formal-story-values.js';
 import {directedKey} from '../world/relationships.js';
 import {castingDirections} from './tg-cast-directions.generated.js';
 import {tgCareerStory} from './tg-career-catalog.js';
@@ -39,10 +40,11 @@ export function tgFormalDirection(world,story,personId){
  const n=world.numeric.evolution.world,person=n.people[personId];
  if(!person||!['student','caregiver'].includes(person.kind))throw new RangeError('No formal numeric cast holder');
  const edge=directedKey(personId,world.identity.playerId);
- const relation=n.relationships[edge]?.values,reputation=n.reputations[edge]?.values;
+ const relation=n.relationships[edge]?.values;
  const value=code=>{
   if(!polarity.has(code))return 50;
-  const record=/^5-/.test(code)?relation:/^8-[12]$/.test(code)?reputation:person.values;
+  const record=/^5-/.test(code)?relation:missingFormalStoryRelationshipCode(code)?n.formalStoryValues?.towardTeacher[personId]:
+   usesFormalStoryPersonValue(person.kind,code)?n.formalStoryValues?.people[personId]:person.values;
   const x=record?.[code];
   if(x==null)return 50; // User-approved selection-only neutral projection.
   return x;

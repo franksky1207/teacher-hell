@@ -39,6 +39,9 @@ test('19-E verifies formal G source and maps options to fixed results without co
   for(const [index,option] of [...'ABCD'].entries()){
    const result=drawTgCareerResult(handle,option,before);
    assert.equal(result.resultId,'R'+(index+1));assert.deepEqual(result.randomAfter,before);
+   assert.deepEqual(Object.keys(result.input.states),['精神','熱忱','情緒','掌控']);
+   assert.equal(Object.values(result.input.states).reduce((a,b)=>a+b),-2);
+   assert.ok(result.input.deltas.length);
   }
  }
  assert.throws(()=>drawTgCareerResult(handle,'E',createRandom(2).snapshot()),/未知/);
@@ -50,4 +53,45 @@ test('19-E cannot draw from tampered bytes, a stale SHA or a mismatched type',as
  await assert.rejects(loadTgCareerResultSource(held,async path=>Buffer.concat([await raw(path),Buffer.from('tampered')])),/digest mismatch/);
  await assert.rejects(loadTgCareerResultSource({...held,sourceSha256:'0'.repeat(64)},raw),/版本不符/);
  await assert.rejects(loadTgCareerResultSource({...held,type:'T'},raw),/版本不符/);
+});
+
+test('19-E outcome planning uses the true career reservation and never mutates world or substitutes a role',async()=>{
+ const {createCandidate}=await import('../src/player/creation.js');
+ const {createCareerOpening}=await import('../src/runtime/opening.js');
+ const {nextProgression}=await import('../src/runtime/progression.js');
+ const {prepareWorldOperation}=await import('../src/runtime/transactions.js');
+ const {tgCurrentCareerReservation}=await import('../src/runtime/tg-career-state.js');
+ const {planTgCareerResult}=await import('../src/runtime/tg-career-result.js');
+ let w=createCareerOpening({candidate:createCandidate({seed:74,playerId:'teacher',schoolId:'school'}),
+  seed:75,taipeiDate:'2026-11-06',difficulty:'normal',subject:'國文',careerKey:'19B-fixed-4'});
+ for(let i=0;i<4&&!tgCurrentCareerReservation(w);i++)w=prepareWorldOperation(w,nextProgression(w,{enableTGCareer:true}).request).world;
+ const locked=tgCurrentCareerReservation(w);
+ assert.equal(locked.storyId,'T1-023');
+ const handle=await loadTgCareerResultSource(locked,raw),seed=createRandom(27).snapshot(),before=JSON.stringify(w);
+ const seen=new Set(),without=structuredClone(w);
+ delete without.numeric.evolution.world.formalStoryValues;
+ let blockedOld=false;
+ for(let i=0;i<32;i++){
+  const rng=createRandom(i).snapshot();
+  const outcome=drawTgCareerResult(handle,'A',rng),plan=planTgCareerResult(w,locked,handle,'A',rng);
+  seen.add(plan.status);
+  const old=planTgCareerResult(without,locked,handle,'A',rng);
+  if(old.status==='blocked'){
+   blockedOld=true;
+   assert.ok(old.unresolved.length);assert.equal(Object.hasOwn(old,'changes'),false);
+  }
+  if(plan.status==='blocked'){
+   assert.ok(plan.unresolved.length);
+   assert.equal(Object.hasOwn(plan,'changes'),false);
+   assert.equal(Object.hasOwn(plan,'result'),false);
+  }else{
+   assert.deepEqual(plan.result,outcome);
+   assert.ok(plan.changes.every(c=>c.target.id==='teacher'||Object.values(locked.bindings).includes(c.target.id)||
+    Object.values(locked.bindings).some(id=>c.target.id===JSON.stringify([id,'teacher']))));
+  }
+ }
+ assert.deepEqual([...seen],['ready']);assert.ok(blockedOld,'older records still fail closed on an absent value');
+ const changed=structuredClone(locked);changed.bindings[Object.keys(changed.bindings)[0]]='teacher';
+ assert.throws(()=>planTgCareerResult(w,changed,handle,'A',seed),/已鎖定的預約/);
+ assert.equal(JSON.stringify(w),before);
 });

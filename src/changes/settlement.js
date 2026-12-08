@@ -1,4 +1,4 @@
-import {P_STATE_VERSION,pTeacherTransition,validatePTeacherDelta,zeroPOffset} from '../player/p-state.js';
+import {P_STATE_VERSION,pTeacherTransition,validatePTeacherDelta,validateTgTeacherDelta,tgTeacherTransition,zeroPOffset} from '../player/p-state.js';
 import { assertShape, identifier, STATE_NAMES } from '../player/panel.js';
 import { finite, applyDelta } from '../numeric/math.js';
 import { createRandom, restoreRandom } from '../numeric/random.js';
@@ -62,6 +62,8 @@ function validateOperation(world,operation,receiptDate=null) {
     assertShape(operation,['type','context']);validateRecovery(operation.context);
   } else if(operation.type==='p-teacher-state') {
     assertShape(operation,['type','category','raw']);validatePTeacherDelta(operation.category,operation.raw);
+  } else if(operation.type==='tg-teacher-state'){
+    assertShape(operation,['type','storyType','raw']);validateTgTeacherDelta(operation.storyType,operation.raw);
   } else throw new RangeError('Unknown numerical operation');
 }
 export function validateSettlement(state) {
@@ -72,7 +74,7 @@ export function validateSettlement(state) {
   const ids=new Set(),windows=new Map();let priorDate=null;
   for (let i=0;i<state.receipts.length;i++) {
     const r=state.receipts[i];
-    assertShape(r,['id','sequence','date','request','changes','recovery',...(Object.hasOwn(r,'pTeacherState')?['pTeacherState']:[])]);identifier(r.id);gameDate(r.date);
+    assertShape(r,['id','sequence','date','request','changes','recovery',...(Object.hasOwn(r,'pTeacherState')?['pTeacherState']:[]),...(Object.hasOwn(r,'tgTeacherState')?['tgTeacherState']:[])]);identifier(r.id);gameDate(r.date);
     if(r.sequence!==i+1||ids.has(r.id)||r.date>state.evolution.clock.date||(priorDate!==null&&r.date<priorDate)) throw new RangeError('Invalid receipt order');
     ids.add(r.id);priorDate=r.date;
     const request=JSON.parse(r.request);requestShape(request);
@@ -81,6 +83,9 @@ export function validateSettlement(state) {
     if ((request.operation.type==='recovery') !== (r.recovery!==null)) throw new RangeError('Recovery receipt type mismatch');
     if ((request.operation.type==='p-teacher-state')!==Object.hasOwn(r,'pTeacherState')) throw new RangeError('P teacher receipt type mismatch');
     if(r.pTeacherState && (r.changes.length!==0 || canonicalData(r.pTeacherState)!==canonicalData(pTeacherTransition(request.operation.category,request.operation.raw,r.pTeacherState.base,r.pTeacherState.previousOffset)))) throw new RangeError('P teacher receipt changed');
+    if((request.operation.type==='tg-teacher-state')!==Object.hasOwn(r,'tgTeacherState'))throw new RangeError('T/G teacher receipt mismatch');
+    if(r.tgTeacherState&&(r.changes.length!==0||canonicalData(r.tgTeacherState)!==canonicalData(tgTeacherTransition(request.operation.storyType,request.operation.raw,r.tgTeacherState.base,r.tgTeacherState.previousOffset))))
+      throw new RangeError('T/G teacher receipt changed');
     if (request.operation.type==='direct' && canonicalData(request.operation.changes)!==canonicalData(r.changes)) throw new RangeError('Direct receipt changed');
     if (request.operation.type==='recovery') {
       if(!windows.has(r.date)) windows.set(r.date,[]);
@@ -129,12 +134,14 @@ function resolveOperation(world,operation,rng) {
     const result=recoveryChanges(world.player.current,operation.context,rng);
     return {changes:result.changes,recovery:{favorableAttempt:result.favorableAttempt,opportunity:result.opportunity,improved:[],worsened:[]}};
   }
-  if(operation.type==='p-teacher-state'){
-    assertShape(operation,['type','category','raw']);
+  if(operation.type==='p-teacher-state'||operation.type==='tg-teacher-state'){
+    const p=operation.type==='p-teacher-state';
+    assertShape(operation,['type',p?'category':'storyType','raw']);
     const projected=deriveBaseWorldPanel(world),base=Object.fromEntries(STATE_NAMES.map(k=>[k,projected[k]]));
-    const pTeacherState=pTeacherTransition(operation.category,operation.raw,base,world.pTeacherState?.offset??zeroPOffset());
-    world.pTeacherState={version:P_STATE_VERSION,offset:pTeacherState.offset};
-    return {changes:[],recovery:null,pTeacherState};
+    const previous=world.pTeacherState?.offset??zeroPOffset();
+    const transition=p?pTeacherTransition(operation.category,operation.raw,base,previous):tgTeacherTransition(operation.storyType,operation.raw,base,previous);
+    world.pTeacherState={version:P_STATE_VERSION,offset:transition.offset};
+    return {changes:[],recovery:null,[p?'pTeacherState':'tgTeacherState']:transition};
   }
   throw new RangeError('Unknown numerical operation');
 }
@@ -159,7 +166,7 @@ function prepareConfirmed(saved,request,lookup,checkWindow) {
   const evolution=clone(saved.evolution),rng=restoreRandom(saved.random),world=evolution.world;
   const before=request.operation.type==='recovery'?deriveWorldPanel(world):null;
   // Detach effect targets too: later caller edits must never change locked receipts.
-  const {changes,recovery,pTeacherState}=resolveOperation(world,clone(request.operation),rng);
+  const {changes,recovery,pTeacherState,tgTeacherState}=resolveOperation(world,clone(request.operation),rng);
   for(const change of changes) {
     const record=validateChange(world,change);finite(change.delta);
     record[change.code]=applyDelta(record[change.code],change.delta);
@@ -170,7 +177,7 @@ function prepareConfirmed(saved,request,lookup,checkWindow) {
     recovery.worsened=STATE_NAMES.filter(name=>after[name]<before[name]);
   }
   validateEvolution(evolution);
-  const receipt={id:request.id,sequence:request.sequence,date:request.date,request:encoded,changes,recovery,...(pTeacherState?{pTeacherState}:{})};
+  const receipt={id:request.id,sequence:request.sequence,date:request.date,request:encoded,changes,recovery,...(pTeacherState?{pTeacherState}:{}),...(tgTeacherState?{tgTeacherState}:{})};
   return {evolution,random:rng.snapshot(),receipt};
 }
 /** Pure import-safe path: audit the supplied ledger; publish only a complete envelope. */

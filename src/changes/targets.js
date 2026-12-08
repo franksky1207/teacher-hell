@@ -13,6 +13,11 @@ export function targetRecord(world,target,{receiptDate=null}={}) {
     const name = target.kind.slice(7);
     return name === 'outlook'?world.player.current.outlook.values:world.player.current[name];
   }
+  if (target.kind==='formal-story-person'||target.kind==='formal-story-relationship'){
+    const table=world.formalStoryValues?.[target.kind==='formal-story-person'?'people':'towardTeacher'];
+    if(!Object.hasOwn(table??{},target.id))throw new RangeError('Unknown formal story numeric holder');
+    return table[target.id];
+  }
   if (target.kind === 'person') return own(world.people,target.id);
   if (target.kind === 'family') return own(world.families,target.id);
   if (target.kind === 'relationship') return own(world.relationships,target.id);

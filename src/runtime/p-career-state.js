@@ -1,6 +1,6 @@
 /** The P-v1 journal is part of the existing world transaction history (not a
  * parallel save). A semester checkpoint retains only its effective prefix.
- * Older save-v2 files have no P journal and may adopt it prospectively. */
+ * Existing v3 worlds without a P journal may adopt it prospectively. */
 import {addDays} from '../calendar/civil.js';
 import {CALENDAR_VERSION,calendarDay,gradeAt} from '../calendar/calendar.js';
 import {createId} from '../contracts/foundation.js';
@@ -165,7 +165,7 @@ export const pCareerReceiptKey=(attemptId,id)=>JSON.stringify([attemptId,id]);
 export function validatePCareerHistory(world,commits,receipts){
  const state=historyFields(),owned=new Set(),registry=world.numeric.evolution.world.registry,school=world.numeric.evolution.world;
  const history=r(world).history;
- if(!history.some(h=>h.type.startsWith(prefix))){
+ if(!history.some(h=>h.type.startsWith(prefix)||h.type==='tg-career-confirm')){
   need(!school.pTeacherState&&![...receipts.values()].some(value=>value.pTeacherState),'P 數值收據沒有啟用及完成紀錄');
   return owned;
  }
@@ -177,6 +177,16 @@ export function validatePCareerHistory(world,commits,receipts){
  const blockedBefore=new Set();
  for(const h of history){
   if(!h.type.startsWith(prefix)){
+   if(h.type==='effect'){
+    const key=pCareerReceiptKey(h.attemptId,h.data.numericReceiptId),receipt=receipts.get(key);
+    if(receipt?.tgTeacherState){
+     const owner=commits.get(pCareerReceiptKey(h.attemptId,h.operationId));
+     const request=owner&&JSON.parse(owner.request);
+     need(request?.operations.length===1&&request.operations[0].type==='tg-career-confirm'&&
+      owner.numericReceiptIds.includes(receipt.id)&&!owned.has(key)&&equal(receipt.tgTeacherState.previousOffset,state.offset),'T/G 四狀態與已保存的共同收據順序不符');
+     state.offset=receipt.tgTeacherState.offset;state.numericReceiptCount++;owned.add(key);
+    }
+   }
    if(h.type==='school'){
     const c=h.data.change;
     if(c.type==='school-leave')active.delete(c.personId);
@@ -235,8 +245,8 @@ export function validatePCareerHistory(world,commits,receipts){
   }
   pEventData(state,h);
  }
- for(const [key,receipt] of receipts)if(receipt.pTeacherState)need(owned.has(key),'P 數值收據沒有正式完成紀錄');
+ for(const [key,receipt] of receipts)if(receipt.pTeacherState||receipt.tgTeacherState)need(owned.has(key),'P 數值收據沒有正式完成紀錄');
  const numeric=school.pTeacherState;
- need(state.numericReceiptCount?numeric?.version===1&&equal(numeric.offset,state.offset):!numeric,'P 教師狀態與有效生涯收據不一致');
+ need(state.numericReceiptCount?numeric?.version===1&&equal(numeric.offset,state.offset):!numeric,'教師四狀態與有效生涯收據不一致');
  return owned;
 }

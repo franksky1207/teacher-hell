@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createCandidate,confirmCandidate,initialFromFactors,rerollCandidate,restoreCreation,sampleAbilityFactors} from '../src/player/creation.js';
+import {extendFormalStoryValues} from '../src/world/formal-story-values.js';
+import {targetRecord} from '../src/changes/targets.js';
 import {derivePanel} from '../src/player/panel.js';
 import {createRandom,restoreRandom} from '../src/numeric/random.js';
 import {createCareerOpening} from '../src/runtime/opening.js';
@@ -47,4 +49,25 @@ for(const difficulty of ['hard','normal','easy'])test(`formal ${difficulty} care
  const restored=restoreSave(encodeSave(createSave(w,w))).world.numeric.evolution.world.player;
  assert.deepEqual(check(restored.initial),added);
  assert.deepEqual(check(restored.current),added);
+});
+
+test('V1 story values are seeded only for legal people, survive reload, and keep the old assessment values distinct',()=>{
+ const w=createCareerOpening({candidate:createCandidate({seed:74,...ids}),seed:75,taipeiDate:'2026-11-06',difficulty:'normal',subject:'國文',careerKey:'v1-holders'});
+ const n=w.numeric.evolution.world,f=n.formalStoryValues,student=n.classroom.studentIds[0];
+ const caregivers=new Set(n.careLinks.filter(link=>n.classroom.studentIds.includes(link.studentId)).map(link=>link.caregiverId));
+ const parent=[...caregivers][0];
+ assert.equal(Object.keys(f.people).length,1+40+caregivers.size);
+ assert.equal(Object.keys(f.towardTeacher).length,40+caregivers.size);
+ assert.equal(Object.hasOwn(f.towardTeacher,'teacher'),false);
+ assert.equal(Object.hasOwn(f.people[parent],'9-3'),false);
+ assert.equal(Object.hasOwn(f.people[parent],'9-4'),false);
+ assert.ok(Object.keys(f.people).every(id=>id==='teacher'||n.classroom.studentIds.includes(id)||caregivers.has(id)));
+ assert.ok(f.towardTeacher[parent]['12-3']>=0&&f.towardTeacher[parent]['12-3']<=15);
+ const old=n.people[student].values['9-3'],v1=targetRecord(n,{kind:'formal-story-person',id:student});
+ assert.equal(v1,f.people[student]);
+ assert.notEqual(v1,n.people[student].values);
+ assert.equal(n.people[student].values['9-3'],old);
+ assert.deepEqual(extendFormalStoryValues(n,'same actors do not reroll'),f);
+ const saved=restoreSave(encodeSave(createSave(w,w))).world;
+ assert.deepEqual(saved.numeric.evolution.world.formalStoryValues,f);
 });

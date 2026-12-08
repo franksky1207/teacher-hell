@@ -23,7 +23,24 @@ export function validatePTeacherState(state){
  return validatePTeacherOffset(state.offset);
 }
 export function pTeacherTransition(category,raw,base,previousOffset){
- validatePTeacherDelta(category,raw);validatePTeacherOffset(previousOffset);
+ validatePTeacherDelta(category,raw);
+ return teacherStateTransition(raw,base,previousOffset);
+}
+export function validateTgTeacherDelta(storyType,raw){
+ assertShape(raw,STATE_NAMES);
+ const values=STATE_NAMES.map(name=>raw[name]);
+ if(!['T','G'].includes(storyType)||values.some(v=>!Number.isInteger(v)||Math.abs(v)>(storyType==='T'?6:2)))
+  throw new RangeError('Invalid T/G teacher state values');
+ if(storyType==='G'&&(values.reduce((a,b)=>a+b,0)!==-2||!values.some(v=>v>0)||values.filter(v=>v===0).length>1))
+  throw new RangeError('Invalid G 58-profile values');
+ return raw;
+}
+export function tgTeacherTransition(storyType,raw,base,previousOffset){
+ validateTgTeacherDelta(storyType,raw);
+ return teacherStateTransition(raw,base,previousOffset);
+}
+function teacherStateTransition(raw,base,previousOffset){
+ validatePTeacherOffset(previousOffset);
  assertShape(base,STATE_NAMES);for(const name of STATE_NAMES)inRange(base[name],0,100);
  const before={},after={},offset={};
  for(const name of STATE_NAMES){

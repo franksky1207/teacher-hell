@@ -1,3 +1,5 @@
+import {tgCurrentCareerReservation} from '../src/runtime/tg-career-state.js';
+import {loadTgCareerResultSource} from '../src/runtime/tg-career-result.js';
 /** Existing saved-session operations and read projections off the rendering thread. */
 import {teacherDisplayName} from '../src/runtime/teacher-profile.js';
 import {createIndexedDBStorage} from '../src/storage/indexeddb.js';
@@ -19,7 +21,17 @@ self.onmessage=async({data})=>{
  try{
   // Separate clean preview saves do not overwrite older development careers.
   storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
-  const session=await createStoredSession(storage,data.slot);
+  const session=await createStoredSession(storage,data.slot,{async loadTgSource(world){
+   const base=new URL(data.storySourceBase??'../',self.location.href);
+   if(base.origin!==self.location.origin)throw Error('正式故事來源必須同源');
+   const reservation=tgCurrentCareerReservation(world);
+   return loadTgCareerResultSource(reservation,async path=>{
+    const url=new URL(path,base);url.searchParams.set('sha256',reservation.sourceSha256);
+    const response=await fetch(url,{mode:'same-origin',redirect:'error'});
+    if(!response.ok)throw Error('無法驗證正式結果來源（'+response.status+'）');
+    return new Uint8Array(await response.arrayBuffer());
+   });
+  }});
   const before=data.request?new Set(session.savedGivenNames()):null;
   let nameMemoryWarning=false;
   async function rememberCommitted(names){try{await rememberNames({factory:indexedDB,namespace:'development',names});}catch(error){nameMemoryWarning=true;console.warn('Name history could not be updated',error);}}

@@ -45,13 +45,22 @@ export function homeroomOperation(w,eventId,basisFactId,kind){
  const data={version:1,kind,causeHistoryIds,playerId:b.playerId,classId:b.classId,schoolYearId:w.position.schoolYearId,attemptId:w.identity.attemptId,effectiveAt:effective?{date:w.position.date,slotId:w.position.slotId}:null,legality:kind==='replaced'?'disputed':'not-a-disciplinary-finding',assignmentId:assignment?.id??b.assignmentId,description};
  return {type:'homeroom-result',eventId,basisFactId,data};
 }
+export const zeroTeacherStates=panel=>STATE_NAMES.filter(name=>panel[name]===0);
 export function compileFailure(w){
  const b=w.extensions[HOMEROOM_KEY];if(!b||failureResult(w)||r(w).history.some(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear))return null;
  const sources=r(w).history.filter(h=>h.type==='homeroom-result'&&ending.has(h.data.kind)&&h.attemptId===w.identity.attemptId&&h.data.schoolYearId===w.position.schoolYearId);
- if(!sources.length)return null;
- const n=w.numeric.evolution.world;need(!n.registry.assignments.some(a=>a.personId===b.playerId&&a.classId===b.classId&&a.roleId===9&&a.until===null),'original duty is still active');
- const panel=deriveWorldPanel(n),base=w.extensions['teacher-hell/annual-observations'].start;
- return {version:1,year:w.position.serviceYear,schoolYearId:w.position.schoolYearId,openingId:w.position.openingId,attemptId:w.identity.attemptId,playerId:b.playerId,classId:b.classId,status:'failure',at:{date:w.position.date,slotId:w.position.slotId},sourceHistoryIds:[...new Set(sources.flatMap(h=>[h.id,...h.data.causeHistoryIds]))],factIds:[...new Set(sources.flatMap(h=>[h.factIds[0],...h.data.causeHistoryIds.map(id=>r(w).history.find(x=>x.id===id).factIds[0])]))],kinds:[...new Set(sources.map(h=>h.data.kind))],grade:null,score:null,comparison:Object.fromEntries([...ABILITY_NAMES,...STATE_NAMES].map(k=>[k,{start:base.abilities[k]??base.states[k],end:panel[k],delta:panel[k]-(base.abilities[k]??base.states[k])}])),summary:sources.map(h=>h.data.description).join('\n')};
+ const n=w.numeric.evolution.world,panel=deriveWorldPanel(n),base=w.extensions['teacher-hell/annual-observations'].start;
+ const zero=n.formalStoryValues?zeroTeacherStates(panel):[];
+ if(!sources.length&&!zero.length)return null;
+ if(sources.length)need(!n.registry.assignments.some(a=>a.personId===b.playerId&&a.classId===b.classId&&a.roleId===9&&a.until===null),'original duty is still active');
+ const zeroOnly=!sources.length;
+ const boundary=r(w).history.at(-1);
+ return {version:1,year:w.position.serviceYear,schoolYearId:w.position.schoolYearId,openingId:w.position.openingId,attemptId:w.identity.attemptId,playerId:b.playerId,classId:b.classId,status:'failure',at:{date:w.position.date,slotId:w.position.slotId},
+  sourceHistoryIds:zeroOnly?(boundary?[boundary.id]:[]):[...new Set(sources.flatMap(h=>[h.id,...h.data.causeHistoryIds]))],
+  factIds:zeroOnly?[]:[...new Set(sources.flatMap(h=>[h.factIds[0],...h.data.causeHistoryIds.map(id=>r(w).history.find(x=>x.id===id).factIds[0])]))],
+  kinds:zeroOnly?['state-zero']:[...new Set(sources.map(h=>h.data.kind))],grade:null,score:null,
+  comparison:Object.fromEntries([...ABILITY_NAMES,...STATE_NAMES].map(k=>[k,{start:base.abilities[k]??base.states[k],end:panel[k],delta:panel[k]-(base.abilities[k]??base.states[k])}])),
+  summary:zeroOnly?'教師的'+zero.join('、')+'已降至 0，本次學期無法繼續。':sources.map(h=>h.data.description).join('\n')};
 }
 export function authorizeRetry(w,options){
  const h=failureResult(w);need(h&&!r(w).history.some(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear),'current year has no verified failure');
@@ -72,7 +81,10 @@ export function validateHomeroom(w){
  need(failures.length<=1&&(!failures.length||!history.some(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear)),'success/failure or duplicate terminal');
  const terminal=history.find(h=>h.type==='career-completion'&&h.data.mode==='three-year'),archive=terminal&&history.find(h=>h.type==='cohort-completion'&&h.data.classId===b.classId&&h.operationId===terminal.operationId&&h.order<terminal.order);
  const normalEnd=archive&&opening.until===terminal.at.date&&history.some(h=>h.type==='school'&&h.operationId===terminal.operationId&&h.data.change.type==='school-end-homeroom'&&h.data.change.classId===b.classId&&h.data.basisFactId===archive.factIds[0]&&h.order<archive.order);
- const effective=results.filter(h=>ending.has(h.data.kind));need((opening.until===null)===!effective.length||history.some(h=>h.type==='year-transition'&&h.data.previousClassId===b.classId&&h.data.classId!==b.classId)||normalEnd,'assignment changed without an objective interruption or completion source');need(!!failures.length===!!effective.length,'missing or forged failure terminal');
- if(failures.length){const h=failures[0],before={...w,extensions:{...w.extensions,'teacher-hell/world':{...r(w),history:history.slice(0,h.order-1)}}};need(same(compileFailure(before),h.data),'failure evidence/comparison changed');need(history.slice(h.order).length===0,'actions after terminal');need(h.operationId===effective[0].operationId,'failure was not settled with interruption');}
+ const effective=results.filter(h=>ending.has(h.data.kind));need((opening.until===null)===!effective.length||history.some(h=>h.type==='year-transition'&&h.data.previousClassId===b.classId&&h.data.classId!==b.classId)||normalEnd,'assignment changed without an objective interruption or completion source');const zeroFailure=failures[0]?.data.kinds.includes('state-zero')===true;
+ need(zeroFailure?!effective.length:!!failures.length===!!effective.length,'missing or forged failure terminal');
+ if(failures.length){const h=failures[0],before={...w,extensions:{...w.extensions,'teacher-hell/world':{...r(w),history:history.slice(0,h.order-1)}}};need(same(compileFailure(before),h.data),'failure evidence/comparison changed');need(history.slice(h.order).every(row=>row.type==='panel-settlement-read'),'actions after terminal');
+  if(!zeroFailure)need(h.operationId===effective[0].operationId,'failure was not settled with interruption');
+  else need(history[h.order-2]?.operationId===h.operationId,'zero state failure must be owned by the operation that reached zero');}
 }
 export function readFailure(w){const h=failureResult(w);if(!h)return null;return {id:h.id,year:h.data.year,status:'failure',at:structuredClone(h.data.at),grade:null,score:null,summary:h.data.summary,comparison:structuredClone(h.data.comparison)};}

@@ -1,7 +1,8 @@
+import {createId} from '../contracts/foundation.js';
 /** Formal T/G day locks use the existing atomic world journal and v3 save.
  * Selection has its own deterministic stream, isolated from P and legacy work.
  * Nothing in this module plays an AVG outcome or settles an effect. */
-import {assertShape} from '../player/panel.js';
+import {assertShape,ABILITY_NAMES,STATE_NAMES} from '../player/panel.js';
 import {createRandom,restoreRandom} from '../numeric/random.js';
 import {canonicalData} from '../changes/settlement.js';
 import {TG_CAREER_CATALOG,TG_CAREER_CATALOG_VERSION,tgCareerStory} from './tg-career-catalog.js';
@@ -56,6 +57,7 @@ export function tgCurrentCareerReservation(w,lock=journal(w).dates.get(w.positio
  const reservation={date:lock.date,slotId,storyId,type,sourceSha256,bindings};
  if(story?.sha256!==sourceSha256)return null;
  if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation))return null;
+ if(tgCareerStatus(w,reservation).finished)return null;
  return structuredClone({...reservation,catalogueVersion:lock.catalogueVersion});
 }
 /** Only the current slot can reveal a reservation. Future reservations stay journal-only. */
@@ -66,14 +68,15 @@ export function tgCareerProgress(w,enabled){
  const lock=journal(w).dates.get(w.position.date);
  if(!lock)return {action:{type:'tg-career-draw'},blocked:false,zeroLine:null};
  const current=lock.selected.find(s=>s.slotId===w.position.slotId);
- return {action:null,blocked:!!current,
+ return {action:null,blocked:!!current&&!tgCareerStatus(w,{...current,date:lock.date}).finished,
+  consumed:!!current&&tgCareerStatus(w,{...current,date:lock.date}).finished,
   zeroLine:lock.zero!==null&&day.slots.at(-1)?.id===w.position.slotId?zeroPool.lines[lock.zero]:null};
 }
 export function guardTgCareerTime(w){
  if(!get(w).history.some(h=>h.type===entryType))return;
  const p=tgCareerProgress(w,true);
  need(!p.action,'須先透過交易鎖定今日正式事件');
- need(!p.blocked,'此時段有已保存的正式事件；等待正式 AVG 接線，不得略過或代結算','TG_PRESENTATION_PENDING');
+ need(!p.blocked,'此時段有已保存但未完成的正式事件，不得略過或代結算','TG_PRESENTATION_PENDING');
 }
 export function validateTgCareerHistory(w,commits){
  const state=get(w),used=new Set(),dates=new Set();
@@ -132,5 +135,62 @@ export function validateTgCareerHistory(w,commits){
   need(d.zero===(d.selected.length?null:zeroIndex),'T/G 零件旁白序號不一致');
   if(d.zero!==null)zeroIndex=(zeroIndex+1)%zeroPool.lineCount;
   latest=h;
- } tgFormalExposureCounts(w); // Also rejects invalid substantive exposure evidence on reload.
+ } validateTgLifecycle(w,commits);tgFormalExposureCounts(w); // Also rejects invalid substantive exposure evidence on reload.
+}
+
+export function tgCareerEventIdentity(w,reservation){
+ const parts=[w.identity.attemptId,'formal-tg',reservation.date,reservation.slotId,reservation.storyId];
+ return {eventId:createId('event',parts),stageId:createId('stage',parts)};
+}
+export function tgCareerStatus(w,reservation){
+ if(!reservation)return null;
+ const {eventId,stageId}=tgCareerEventIdentity(w,reservation);
+ const rows=get(w).history;
+ const started=rows.find(h=>h.type==='tg-career-start'&&h.eventId===eventId);
+ const confirmed=rows.find(h=>h.type==='tg-career-confirm'&&h.eventId===eventId);
+ const finished=rows.find(h=>h.type==='tg-career-finish'&&h.eventId===eventId);
+ return {eventId,stageId,started:!!started,finished:!!finished,confirmed:confirmed?.data??null};
+}
+
+function validateTgLifecycle(w,commits){
+ const states=new Map(),locks=journal(w).dates,state=get(w);
+ for(const h of state.history){
+  if(!['tg-career-start','tg-career-confirm','tg-career-finish'].includes(h.type))continue;
+  const lock=locks.get(h.at.date),row=lock?.selected.find(s=>s.slotId===h.at.slotId&&s.storyId===h.data.storyId);
+  const owner=commits.get(JSON.stringify([h.attemptId,h.operationId])),request=owner&&JSON.parse(owner.request),op=request?.operations?.[0];
+  const at={identity:{...w.identity,attemptId:h.attemptId}};
+  const ids=row?tgCareerEventIdentity(at,{...row,date:h.at.date}):null;
+  const event=w.events.find(e=>e.id===h.eventId),prior=states.get(h.eventId);
+  const expectIds=row?[...new Set([w.identity.playerId,...Object.values(row.bindings).filter(id=>!id.startsWith('tg-local:'))])]:[];
+  need(row&&h.stageId===ids.stageId&&h.eventId===ids.eventId&&event?.definitionId===`formal-tg:${row.storyId}`&&
+   event.contentVersion===row.sourceSha256&&h.data.sourceSha256===row.sourceSha256&&
+   compare([...event.participantIds].sort(),expectIds.sort())&&
+   request.operations.length===1&&op.type===h.type&&op.storyId===row.storyId&&request.actorId===w.identity.playerId&&request.calendarContext?.kind==='formal-event',
+   '正式故事生命週期遺失可信任的日鎖、交易或正式人物');
+  if(h.type==='tg-career-start'){
+   assertShape(h.data,['storyId','sourceSha256']);
+   need(!prior&&event.choice?.options.map(x=>x.id).join('')==='ABCD'&&!owner.numericReceiptIds.length,'正式故事開始重複或格式錯誤');
+   states.set(h.eventId,{started:true});
+  }else if(h.type==='tg-career-confirm'){
+   assertShape(h.data,['storyId','sourceSha256','optionId','resultId','beforeRandom','afterRandom','weights','panelBefore','panelAfter']);
+   need(prior?.started&&!prior.confirmed&&event.choice.confirmedOptionId===op.optionId&&h.data.optionId===op.optionId&&
+    event.results.length===1&&event.results[0].facet===h.data.resultId&&compare(owner.numericReceiptIds,event.results[0].effectIds),'正式選項或結算收據不符');
+   for(const panel of [h.data.panelBefore,h.data.panelAfter]){
+    assertShape(panel,[...ABILITY_NAMES,...STATE_NAMES]);
+    need(Object.values(panel).every(n=>Number.isFinite(n)&&n>=0&&n<=100),'正式結算面板只允許合法的十個顯示值');
+   }
+   const rng=restoreRandom(h.data.beforeRandom);
+   const weights=h.data.weights;
+   need(row.type==='G'?weights===null:Array.isArray(weights)&&weights.length===8&&weights.every(x=>[0,1,2,4].includes(x))&&weights.some(x=>x>0),'正式結果權重格式不符');
+   const index=row.type==='G'?'ABCD'.indexOf(op.optionId):rng.weightedIndex(weights);
+   need(h.data.resultId==='R'+(index+1)&&compare(h.data.afterRandom,rng.snapshot()),'正式結果與保存的亂數不符');
+   prior.confirmed=h.data.resultId;prior.panelBefore=h.data.panelBefore;prior.panelAfter=h.data.panelAfter;
+  }else{
+   assertShape(h.data,['storyId','sourceSha256','resultId','receiptId','before','after']);
+   need(prior?.confirmed===h.data.resultId&&!prior.finished&&!owner.numericReceiptIds.length&&
+    h.data.receiptId===createId('settlement',[h.eventId,'visible-panel'])&&compare(h.data.before,prior.panelBefore)&&compare(h.data.after,prior.panelAfter),'正式結果完成與已確認狀態不符');
+   prior.finished=true;
+  }
+ }
+ for(const event of w.events)if(event.definitionId.startsWith('formal-tg:'))need(states.has(event.id),'正式事件未經授權開始');
 }

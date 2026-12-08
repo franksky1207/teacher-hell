@@ -1,3 +1,4 @@
+import {extendFormalStoryValues} from '../world/formal-story-values.js';
 import { readAcademicQualification } from './academics.js';
 /** School domain adapter for the existing atomic world transaction. */
 import { assertShape } from '../player/panel.js';
@@ -42,6 +43,8 @@ export function executeSchool(world,op,numericSession){
   if(change.type==='school-leave'&&change.status==='incomplete'){const q=readAcademicQualification(world,change.personId);ensure(q.version===2&&!q.eligible&&!q.certificateEligible,'ACADEMIC_QUALIFICATION','Incomplete qualification differs');}
   if(change.type==='school-enroll'&&change.action==='repeat')ensure(readAcademicQualification(world,change.personId).repeatEligible,'ACADEMIC_QUALIFICATION','Repeat requires an actual academic qualification');
  }
+ const priorFormal=numeric.formalStoryValues;
+ if(priorFormal)delete numeric.formalStoryValues;
  numeric=applySchoolOperation(numeric,change,at);
  // New families receive the existing N3 priors, never a second numeric formula.
  const pairs=[];
@@ -50,6 +53,10 @@ export function executeSchool(world,op,numericSession){
  }
  for(const id of numeric.classroom.studentIds)pairs.push([id,world.identity.playerId],[world.identity.playerId,id]);
  numeric=ensureRelationships(numeric,pairs);
+ if(priorFormal||change.type==='school-initialize'&&plan.validation==='fixed-calendar-v2'&&Number.isFinite(numeric.player.initial.person['9-4'])){
+  if(priorFormal)numeric.formalStoryValues=priorFormal;
+  numeric.formalStoryValues=extendFormalStoryValues(numeric,world.identity.careerId);
+ }
  const next=numericSession.snapshot();next.evolution.world=numeric;
  return {snapshot:next,data:{change:structuredClone(change),basisFactId:op.basisFactId}};
 }

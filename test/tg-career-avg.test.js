@@ -41,7 +41,8 @@ test('all eight T branches are read-only; unconfirmed selection cannot roll or w
  const selected=tgCareerAvgAction({page},'select',last,'A');
  const confirm=projectTGCareerAvg(w,story,reservation,selected).view;
  assert.equal(confirm.confirmation.optionId,'A');
- assert.deepEqual(tgCareerAvgAction(selected,'confirm',confirm),{page,selection:'A',pending:true});
+ // UI pagination alone cannot lock a result; confirmation uses the formal worker.
+ assert.deepEqual(tgCareerAvgAction(selected,'confirm',confirm),{page,selection:'A'});
  for(let i=0;i<8;i++){
   const optionId=[...'ABCD'].find(o=>story.detail.matrix[o][i]>0);
   const result={resultId:'R'+(i+1),optionId,reservationKey:tgCareerPresentationKey(w,reservation)};
@@ -57,5 +58,18 @@ test('only reconciled attributed student pages appear in the handoff; paging doe
  const handoff=tgCareerInteractionHandoff(w,story,reservation,[proof,proof,{...proof,id:'fake'}]);
  assert.deepEqual(handoff.pages,[proof]);
  assert.equal(handoff.teacherWitnessId,w.identity.playerId);
+ assert.equal(tgFormalExposureCounts(w).size,0);
+});
+
+test('19-E validates the presented evidence against the locked original before any write',async()=>{
+ const {loadTgCareerResultSource,verifyTgCareerPresentedPages}=await import('../src/runtime/tg-career-result.js');
+ const {w,story,reservation}=await fixture();
+ const source=await loadTgCareerResultSource(reservation,path=>readFile(new URL(path,base)));
+ const actual=story.pages.map((_,page)=>projectTGCareerAvg(w,story,reservation,{page}).evidence).filter(Boolean)[0];
+ assert.ok(actual);
+ assert.deepEqual(verifyTgCareerPresentedPages(w,reservation,source,[actual,actual]),[actual]);
+ for(const invalid of [{...actual,id:'other-student'},{...actual,branch:'R1'},{...actual,page:-1}]){
+  assert.throws(()=>verifyTgCareerPresentedPages(w,reservation,source,[invalid]),/正式互動/);
+ }
  assert.equal(tgFormalExposureCounts(w).size,0);
 });

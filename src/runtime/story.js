@@ -259,7 +259,7 @@ export function validateStoryHistory(w){
      compiled.state.panelDelta=Object.fromEntries(Object.keys(delta).map(name=>[name,compiled.state.panelDelta[name]+delta[name]]));
     }else {
     const before=structuredClone(contract===2||witnessed||c.stages.some(s=>s.choices.some(o=>o.outcome.duty))?atWorld.numeric.evolution.world:w.numeric.evolution.world),after=structuredClone(before);
-    // Before the first P event, a legacy non-compact story must not inherit
+    // Before the first formal direct state event, a non-compact story must not inherit
     // a correction from the final world used to replay this earlier receipt.
     const pOffset=pOffsetBeforeStory(w,effect.order);
     if(pOffset){before.pTeacherState={version:1,offset:pOffset};after.pTeacherState={version:1,offset:pOffset};}

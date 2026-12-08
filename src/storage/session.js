@@ -16,7 +16,7 @@ function copyStored(record){
   const {world,opening,...envelope}=record.payload;
   copy.payload={...structuredClone(envelope),world:structuredClone(world),opening:structuredClone(opening)};return copy;
 }
-export async function createStoredSession(storage,slot,{afterPersist}={}) {
+export async function createStoredSession(storage,slot,{afterPersist,loadTgSource}={}) {
   let current=await storage.read(slot),recoveryRequired=false,tail=Promise.resolve();
   const serial=fn=>{const result=tail.then(fn);tail=result.catch(()=>{});return result;};
   const ready=()=>ensure(!recoveryRequired,'RECOVERY_REQUIRED','Disk committed; recover before continuing');
@@ -57,7 +57,10 @@ export async function createStoredSession(storage,slot,{afterPersist}={}) {
         const repeated=prepareWorldOperation(disk.payload.world,request);
         current=disk;return {committed:true,recoveryRequired:false,receipt:repeated.receipt,duplicate:true,token:structuredClone(disk.token)};
       }
-      const next=prepareWorldOperation(current.payload.world,request);
+      const already=runtimeOf(current.payload.world).commits.some(c=>c.id===request.id&&c.attemptId===request.attemptId);
+      const needsTg=!already&&request.operations?.some(op=>['tg-career-start','tg-career-confirm','tg-career-finish'].includes(op.type));
+      const tgSource=needsTg&&loadTgSource?await loadTgSource(current.payload.world):null;
+      const next=prepareWorldOperation(current.payload.world,request,{tgSource});
       if(next.duplicate)return {committed:true,recoveryRequired:false,receipt:next.receipt,duplicate:true,token:structuredClone(current.token)};
       return publish(createSave(next.world,(semesterRetry(next.world)?captureRetryCheckpoint(current.payload.world,next.world,current.payload.opening):captureOpening||captureRetryCheckpoint(current.payload.world,next.world,current.payload.opening))?next.world:current.payload.opening),current.token,next.receipt);
     }),

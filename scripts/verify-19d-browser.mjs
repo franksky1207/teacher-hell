@@ -166,6 +166,7 @@ try{
     await storage.write(1,payload,old.token);await storage.close();})()`);
    await click('[data-action="slots"]');await click('[data-action="load:1"]');
    const t=item.name[0]!=='P',attr=t?'data-tg-career':'data-p-career';
+   if(t)await advance('[data-action="tg-career-start"]',`!!document.querySelector('[${attr}="${item.storyId}"] .story-view')`);
    await wait(`!!document.querySelector('[${attr}="${item.storyId}"] .story-view')`);
    const report={width,name:item.name,story:item.storyId,first:await run('document.querySelector(".story-reader").innerText'),priority:item.priority??null};
    const startRevision=await run('document.querySelector("main").dataset.revision');
@@ -200,9 +201,9 @@ try{
    if(t){
     assert.equal(await run('document.querySelectorAll(\'[data-story-action="select"]\').length'),4);
     assert.equal(await run('document.querySelector("main").dataset.revision'),startRevision);
-    await click('[data-story-action="select"]');await click('[data-story-action="confirm"]');
-    await wait('!!document.querySelector("[data-tg-career-pending]")');
-    assert.deepEqual(await saved(),before,'19-D pending choice touched the save');
+    await click('[data-story-action="select"]');
+    await wait('!!document.querySelector(".story-inline-selected")');
+    assert.deepEqual(await saved(),before,'Unconfirmed choice touched the save');
     report.resultPaths=await run(`(async()=>{
      const {createIndexedDBStorage}=await import('./src/storage/indexeddb.js');
      const {tgCurrentCareerReservation}=await import('./src/runtime/tg-career-state.js');
@@ -265,6 +266,47 @@ try{
     await wait(`!!document.querySelector('[${attr}="${item.storyId}"] .story-view')`);
     assert.deepEqual(await saved(),before,'Page reload changed the reservation');
     assert.equal(await run('document.querySelector(".story-reader").innerText'),report.first);
+    if(process.env.AVG_CHECK_TG_SETTLEMENT==='1'){
+     const pageStamp='(document.querySelector(".story-page-number")?.textContent??"choice")+"|"+document.querySelector(".story-reader").textContent';
+     const turn=async()=>{const old=await run(pageStamp);await advance('[data-story-action="next"]',pageStamp+'!=='+JSON.stringify(old));};
+     for(let i=0;i<120&&await run(`!!document.querySelector('[data-story-action="next"]')`);i++)await turn();
+     const readResult=()=>run(`(async()=>{const {createIndexedDBStorage}=await import('./src/storage/indexeddb.js');
+      const db=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
+      const w=(await db.read(1)).payload.world;await db.close();
+      const h=w.extensions['teacher-hell/world'].history;
+      const {tgFormalExposureCounts}=await import('./src/runtime/tg-career-casting.js');
+      return {position:w.position,branch:h.findLast(x=>x.type==='tg-career-confirm')?.data.resultId??null,
+       choices:h.filter(x=>x.type==='tg-career-confirm').length,numeric:w.numeric.receipts.length,random:w.random.events,
+       completed:h.filter(x=>x.type==='tg-career-finish').length,exposure:[...tgFormalExposureCounts(w)]};
+     })()`);
+     const pre=await readResult();assert.equal(pre.branch,null);
+     await click('[data-option-id="A"]');
+     await advance('[data-story-action="confirm"]','/^R[1-8]$/.test(document.querySelector("[data-tg-branch]")?.dataset.tgBranch??"")');
+     const confirmation=await readResult();
+     assert.equal(confirmation.choices,1);assert.ok(confirmation.numeric>pre.numeric);assert.deepEqual(confirmation.position,pre.position);
+     assert.equal(await run('!!document.querySelector("[data-panel-settlement]")'),false);
+     if(item.storyId.startsWith('G')){assert.equal(confirmation.branch,'R1');assert.deepEqual(confirmation.random,pre.random);}
+     else assert.notDeepEqual(confirmation.random,pre.random);
+     await goHome();await click('[data-action="slots"]');await click('[data-action="load:1"]');
+     await wait('document.querySelector("[data-tg-branch]")?.dataset.tgBranch==='+JSON.stringify(confirmation.branch));
+     assert.deepEqual(await readResult(),confirmation);
+     for(let i=0;i<120&&await run(`!!document.querySelector('[data-story-action="next"]')`);i++)await turn();
+     await advance('[data-story-action="finish"]','!document.querySelector("[data-tg-career]")');
+     const end=await readResult();assert.equal(end.completed,1);
+     if(item.priority){
+      assert.equal(new Map(pre.exposure).get(item.priority)??0,0);
+      assert.equal(new Map(end.exposure).get(item.priority),1);
+     }assert.equal(end.numeric,confirmation.numeric);
+     assert.deepEqual(end.position,confirmation.position);assert.deepEqual(end.random,confirmation.random);
+     const notice=await run('document.querySelector("[data-panel-settlement]")?.innerText??null');
+     if(notice){
+      const shot=await doCall('Page.captureScreenshot',{format:'png'});
+      await writeFile(join(evidence,item.name+'-settlement-'+width+'.png'),Buffer.from(shot.data,'base64'));
+      await advance('[data-panel-settlement] button','!document.querySelector("[data-panel-settlement]")');
+     }
+     assert.deepEqual(await readResult(),end);
+     report.liveResult={type:item.name,locked:confirmation.branch,saved:true,noRepeat:true,notice,exposure:end.exposure};
+    }
    }else{
     assert.equal(await run('document.querySelectorAll(\'[data-story-action="select"]\').length'),0);
     if(item.name==='P2')assert.ok(offsets.size>1,'P2 fixture did not exercise a story-local day transition');

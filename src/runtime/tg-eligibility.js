@@ -1,5 +1,5 @@
 /** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
-import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode} from '../calendar/calendar.js';
+import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt} from '../calendar/calendar.js';
 import {freezeData} from '../calendar/civil.js';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool} from './tg-qualification-context.js';
 import {pDay} from './p-career.js';
@@ -132,6 +132,12 @@ function buildContext(world,day,reservations,omitted){
  // in their opening unless the authoritative admissions records exclude it.
  const presentStudent=new Map(home.map(id=>[id,day.grade!==3||!entranceAbsent(world,academic(),id)]));
  const bindingCache=new Map();
+ const transferGrade=new Map();
+ for(const t of registry.transfers??[]){
+  if(t.classId!==registry.homeClassId||t.status!=='completed'||!t.completedAt||t.completedAt>day.date||!home.includes(t.personId))continue;
+  if(registry.enrollments.some(e=>e.personId===t.personId&&e.classId===t.classId&&e.from===t.completedAt&&e.status==='enrolled'&&active(e,day.date)))
+   transferGrade.set(t.personId,gradeAt(t.completedAt,rt.plan.startYear));
+ }
  const staff=registry.assignments.filter(a=>a.personId!==world.identity.playerId&&active(a,day.date));
  const before=rt.history.length+1;
  const current=day.slots.findIndex(s=>s.id===world.position.slotId);
@@ -141,7 +147,7 @@ function buildContext(world,day,reservations,omitted){
    const actual=day.slots.findIndex(s=>s.id===f.occurredAt.slotId);
    return actual>=0&&actual<=current;
  });
- return {rt,n,registry,home,presentStudent,staff,academic,occupied,facts,before,world,day,bindingCache};
+ return {rt,n,registry,home,presentStudent,staff,academic,occupied,facts,before,world,day,bindingCache,transferGrade};
 }
 
 function rolesFor(ctx,role){
@@ -150,9 +156,7 @@ function rolesFor(ctx,role){
    f.subjectIds.includes(world.identity.playerId)&&f.witnessIds.includes(world.identity.playerId));
  if(role.kind==='player')return role.mode==='onsite'?[world.identity.playerId]:[];
  if(role.kind==='student')return home.filter(id=>{
-   if(role.completedTransfer&&!registry.transfers?.some(t=>t.personId===id&&t.classId===registry.homeClassId&&
-    t.status==='completed'&&t.completedAt<=day.date&&registry.enrollments.some(e=>e.personId===id&&
-     e.classId===t.classId&&e.from===t.completedAt&&e.status==='enrolled'&&active(e,day.date))))return false;
+   if(role.completedTransfer&&!ctx.transferGrade.has(id))return false;
    if(role.mode==='onsite')return presentStudent.get(id);
    // Valid only when this exact manuscript shows the student initiating a
    // permissible conversation. An on-campus absence isn't a remote-contact ban.
@@ -181,6 +185,11 @@ function hasProof(check,ctx,bindings){
  const {world,rt,academic,facts,before}=ctx;
  const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
  const person=resolved(check.role);
+ if(check.kind==='other-present-transfer'){
+   if(!person||![1,2,3].includes(check.maxEntryGrade))return false;
+   const used=new Set(Object.values(bindings));
+   return [...ctx.transferGrade].some(([id,grade])=>!used.has(id)&&grade>=1&&grade<=check.maxEntryGrade&&ctx.presentStudent.get(id));
+ }
  if(check.kind==='interview-compatible'){
    if(!person||![1,2].includes(check.minimum))return false;
    const id=qualificationStudent(world,person,check.subject);

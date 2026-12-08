@@ -80,6 +80,9 @@ function reviewChecks(checks,cast,id){
   }else if(c.kind==='relationship'){
    keys(c,['kind','role','other','relation'],id);
    need(c.relation==='careLink'&&cast.some(r=>r.key===c.role&&r.kind==='caregiver')&&cast.some(r=>r.key===c.other&&r.kind==='student'),id,'unsupported relationship');
+  }else if(c.kind==='other-present-transfer'){
+   keys(c,['kind','role','maxEntryGrade'],id);
+   need(cast.some(r=>r.key===c.role&&r.kind==='student')&&[1,2,3].includes(c.maxEntryGrade),id,'transfer peer requires an actual student role and bounded entry grade');
   }else if(c.kind==='history'){
    keys(c,['kind','historyType','historyId','subjectRoles'],id);
    need(str(c.historyType)&&str(c.historyId)&&distinct(c.subjectRoles),id,'history requires an exact instance and scoped participants');
@@ -122,7 +125,7 @@ export async function compileReviewRecord(root,story,entry){
  for(const r of entry.cast){
   keys(r,['key','kind','mode','roleId','teachesHome','completedTransfer','familyRole'],id);
   need(roles[r.kind]?.includes(r.mode),id,'unknown cast kind or interaction mode');
-  if(r.kind==='player')need(/^teacher_/.test(r.key),id,'only the original teacher slot can represent the player');
+  if(r.kind==='player')need(/^teacher_/.test(r.key)||r.key==='player'&&story.roleSlots.some(s=>s.key==='player'&&s.qualification.includes('玩家導師本人')),id,'only the original player role can represent the player');
   if(r.completedTransfer!==undefined)need(r.kind==='student'&&r.completedTransfer===true,id,'invalid transfer guard');
   if(r.familyRole!==undefined)need(r.kind==='caregiver'&&['father','mother','guardian'].includes(r.familyRole),id,'invalid caregiver family role');
   if(r.kind==='staff')need((Number.isInteger(r.roleId)&&r.roleId>=1&&r.roleId<=10)||r.teachesHome===true,id,'staff position must be assigned');

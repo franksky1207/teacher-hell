@@ -324,3 +324,34 @@ test('G1303 uses the on-campus caregiver before the actual class meeting, withou
  assert.equal(can('2026-09-04','p7').length,0);
  assert.equal(can('2026-09-11','p5').length,0);
 });
+
+test('named player slot in G0760 resolves to the actual player and cannot produce an extra NPC',()=>{
+ const s=tgCareerStory('G0760');
+ const day=world('2026-09-01','private'),r=buildTgCareerEligibility(day,[s]);
+ assert.deepEqual(r.candidates[0].bindingsBySlot.private,[{player:'player'}]);
+});
+
+test('G1222 requires a distinct lawful earlier-grade transfer student still actually present',()=>{
+ const w=world('2028-09-08','lunch'),s=tgCareerStory('G1222'),n=w.numeric.evolution.world;
+ n.registry.enrollments[1].classId='home';
+ n.registry.enrollments[1].from='2027-09-01';
+ n.registry.transfers=[{personId:'b',classId:'home',status:'scheduled',completedAt:null}];
+ const can=()=>buildTgCareerEligibility(w,[s]).candidates;
+ assert.equal(can().length,0);
+ n.registry.transfers[0]={personId:'b',classId:'home',status:'completed',completedAt:'2027-09-01'};
+ assert.deepEqual(can()[0].bindingsBySlot.lunch,[{student_a:'a'}]);
+ n.registry.enrollments[1].from='2028-09-01';n.registry.transfers[0].completedAt='2028-09-01';
+ assert.equal(can().length,0,'new senior transfer is excluded by the story');
+});
+
+test('G1256 and G1321 require real night study on the legal day or cannot use their daytime opening slot',()=>{
+ const q=(date,slot,id)=>{
+  const w=world(date,slot);
+  w.numeric.evolution.world.registry.profiles={care:{primaryContact:true}};
+  return buildTgCareerEligibility(w,[tgCareerStory(id)]).candidates;
+ };
+ for(const [id,slot] of [['G1256','p8'],['G1321','noon']]){
+  assert.equal(q('2026-09-03',slot,id).length,1);
+  assert.equal(q('2026-09-02',slot,id).length,0);
+ }
+});

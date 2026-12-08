@@ -102,3 +102,15 @@ test('review compiler shares the bounded cardinality contract for unbound group 
  assert.equal((await compileReviewRecord(root,s,rule(8))).rule.checks[0].minimum,8);
  for(const n of [0,1.5,42,'8'])await assert.rejects(compileReviewRecord(root,s,rule(n)),/integer between one and 41/);
 });
+
+test('signed T6-1 approval is confined to the exact scoped story, seed and official dates',async()=>{
+ const story=tgCareerStory('T6-002');
+ const sections=reviewSections(await readFile(join(root,story.sourcePath),'utf8'));
+ const evidencePath=story.sourcePath.replace('活動後/T6-002.md','驗收紀錄/T6-001-048-第二階段獨立驗收證據/T6-002.json');
+ const row={id:story.id,sha256:story.sha256,evidencePath,state:'engineering',reason:'僅驗證 T6 簽署證據範圍',
+   local:'仍以本篇可見開場認定分享方式',external:'須核對實際發布與當期學籍',
+   quotes:Object.fromEntries(Object.entries(sections).map(([k,v])=>[k,v.trim().split('\n')[0]]))};
+ assert.equal((await compileReviewRecord(root,story,row)).evidence.path,evidencePath);
+ await assert.rejects(compileReviewRecord(root,{...story,seedId:'S0001'},row),/exact ID, seed/);
+ await assert.rejects(compileReviewRecord(root,{...story,window:{...story.window,dates:story.window.dates.slice(1)}},row),/exact ID, seed/);
+});

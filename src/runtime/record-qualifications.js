@@ -4,10 +4,10 @@
 import {assertShape} from '../player/panel.js';
 import {creditIdentity} from '../academics/rules.js';
 import {isSeniorTerm} from '../academics/policy.js';
-import {calendarDay,seniorCalendar,SENIOR_CALENDAR_VERSION} from '../calendar/calendar.js';
+import {calendarDay,seniorCalendar,SENIOR_CALENDAR_VERSION,assessmentCalendar,teachingTerm} from '../calendar/calendar.js';
 import {admissionCalendar} from '../calendar/admissions.js';
 import {addDays} from '../calendar/civil.js';
-export const ACADEMIC_RECORD_QUERIES=Object.freeze(['required-credit-deficit','credit-deficit','makeup-failed','makeup-one-point-short','makeup-due-today','makeup-due-tomorrow','remedial-credit-yesterday']);
+export const ACADEMIC_RECORD_QUERIES=Object.freeze(['required-credit-deficit','credit-deficit','makeup-failed','makeup-one-point-short','makeup-due-today','makeup-due-tomorrow','remedial-credit-yesterday','published-own-autumn-grade-3']);
 export const GSAT_REGISTRATION_QUERIES=Object.freeze(['gsat-registered','gsat-not-registered']);
 export const ENTRANCE_RECORD_QUERIES=Object.freeze(['stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected','latest-gsat-mock-improved',...GSAT_REGISTRATION_QUERIES]);
 export function validateRecordCondition(c,queries){
@@ -36,6 +36,20 @@ export function academicRecordEligible(w,personId,condition,s){
  validateRecordCondition(condition,ACADEMIC_RECORD_QUERIES);
  const id=qualificationStudent(w,personId,condition.subject),date=w.position.date;
  if(s.version!==2||!id||!s.students[id])return false;
+ if(condition.query==='published-own-autumn-grade-3'){
+  const version=w.extensions['teacher-hell/world']?.plan?.calendarVersion;
+  if(version!==SENIOR_CALENDAR_VERSION)return false;
+  const current=teachingTerm(date,version);
+  if(!current?.id.endsWith(':autumn'))return false;
+  const term=s.terms[current.id];
+  if(term?.grade!==3||!term.closed||!occurred(term.closedAt,date))return false;
+  const {publicationDate}=assessmentCalendar(current.id,3,version);
+  if(!occurred(publicationDate,date))return false;
+  const reg=w.numeric.evolution.world.registry;
+  return term.results?.some(r=>r.id===id)===true&&term.rows?.some(row=>row.id===id&&
+    reg.enrollments.some(e=>e.id===row.enrollmentId&&e.personId===id&&e.classId===reg.homeClassId&&
+      e.status==='enrolled'&&e.from<=date&&(e.until===null||date<e.until)))===true;
+ }
  const records=coursesFor(s,id,date),deficit=records.filter(({c})=>c.completed!==false&&c.earned===0);
  if(condition.query==='required-credit-deficit')return deficit.some(({c})=>c.required===true);
  if(condition.query==='credit-deficit')return deficit.length>0;

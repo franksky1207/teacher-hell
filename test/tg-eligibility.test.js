@@ -851,3 +851,82 @@ test('G1066 is available only through the ordinary private slot without schedule
  assert.equal(go('2026-09-03','private'),undefined);
  assert.equal(go('2026-09-05','private'),undefined);
 });
+
+test('G0480 requires the same person to hold active homeroom teaching and academic office appointments',()=>{
+ const s=tgCareerStory('G0480'),w=world('2026-09-01','noon'),n=w.numeric.evolution.world;
+ const a={from:'2026-07-20',until:null};
+ n.registry.assignments=[{...a,personId:'teacher',roleId:8,classId:'home'},{...a,personId:'office',roleId:2,classId:null}];
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot;
+ assert.equal(go(),undefined);
+ n.registry.assignments[1].personId='teacher';
+ assert.deepEqual(go(),{noon:[{teacher_a:'teacher'}]});
+ n.registry.assignments[1].until='2026-09-01';
+ assert.equal(go(),undefined);
+});
+
+test('G0187 needs a distinct recent transfer with a true effective enrollment, never the bound speaker',()=>{
+ const s=tgCareerStory('G0187'),w=world('2026-09-10','p2'),n=w.numeric.evolution.world;
+ const row=n.registry.enrollments[1];
+ Object.assign(row,{classId:'home',from:'2026-09-04'});
+ n.registry.transfers=[{personId:'b',classId:'home',completedAt:'2026-09-04',status:'completed'}];
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot.p2;
+ assert.deepEqual(go(),[{student_a:'a'}]);
+ w.position.date='2026-09-14';
+ assert.equal(go(),undefined);
+ w.position.date='2026-09-10';row.from='2026-09-03';
+ assert.equal(go(),undefined);
+});
+
+test('G1675 uses the actual teaching subject and an ordinary previous class with a distinct peer',()=>{
+ const s=tgCareerStory('G1675'),w=world('2026-09-01','p2'),n=w.numeric.evolution.world;
+ n.registry.enrollments[1].classId='home';
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot;
+ rt(w).plan.subject='數學';assert.equal(go(),undefined);
+ for(const subject of ['國文','英文']){
+  rt(w).plan.subject=subject;assert.deepEqual(go().p2,[{student_a:'a'},{student_a:'b'}]);
+ }
+ n.registry.enrollments[1].classId='other';assert.equal(go(),undefined);
+});
+
+test('own senior-autumn report requires an actual same-enrollment result and the official publication day',async()=>{
+ const {academicRecordEligible}=await import('../src/runtime/record-qualifications.js');
+ const {assessmentCalendar}=await import('../src/calendar/calendar.js');
+ const termId='2028:autumn',calendar=assessmentCalendar(termId,3);
+ const w=world(calendar.publicationDate,'noon'),n=w.numeric.evolution.world;
+ n.registry.enrollments[0].id='own-current';
+ const term={closed:true,closedAt:calendar.marksCloseDate,grade:3,results:[{id:'a'}],rows:[{id:'a',enrollmentId:'own-current'}]};
+ const s={version:2,terms:{[termId]:term},students:{a:{}}};
+ const go=()=>academicRecordEligible(w,'a',{kind:'record-v1',query:'published-own-autumn-grade-3',subject:'participant'},s);
+ assert.equal(go(),true);
+ w.position.date=addDays(calendar.publicationDate,-1);
+ assert.equal(go(),false);
+ w.position.date=calendar.publicationDate;term.rows[0].enrollmentId='other';
+ assert.equal(go(),false);
+ term.rows[0].enrollmentId='own-current';term.results[0].id='b';
+ assert.equal(go(),false);
+});
+
+test('T5-124 only reserves the student, with a distinct peer and an actual appointed non-player homeroom subject teacher',()=>{
+ const s=tgCareerStory('T5-124'),w=world(s.window.dates[0],'noon'),n=w.numeric.evolution.world;
+ n.registry.enrollments[1].classId='home';
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot.noon;
+ const appointment={from:'2026-07-20',until:null,roleId:8,classId:'home'};
+ n.registry.assignments=[{...appointment,personId:'player'}];
+ assert.equal(go(),undefined);
+ n.registry.assignments.push({...appointment,personId:'teacher',classId:'other'});
+ assert.equal(go(),undefined);
+ n.registry.assignments[1].classId='home';
+ assert.deepEqual(go(),[{student_a:'a'},{student_a:'b'}]);
+ n.registry.assignments[1].until=w.position.date;
+ assert.equal(go(),undefined);
+});
+
+test('T5-129 uses a real primary caregiver for the bound child without binding or persisting an opening contact',()=>{
+ const s=tgCareerStory('T5-129'),w=world(s.window.dates[0],'noon'),n=w.numeric.evolution.world;
+ n.registry.enrollments[1].classId='home';n.registry.profiles={care:{primaryContact:true}};
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot.noon;
+ assert.deepEqual(go(),[{student_a:'a'}]);
+ n.careLinks.push({caregiverId:'care',studentId:'b'});
+ assert.equal(go(),undefined);
+ assert.equal(rt(w).facts.length,0);
+});

@@ -11,7 +11,7 @@ import {syncTGCareerCatalog} from './tg-career-catalog.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const names={T:'19-B-補強批-TG2400逐篇資格結果-T.jsonl',G:'19-B-補強批-TG2400逐篇資格結果-G.jsonl'};
 const kinds=new Set(['school','summer-camp','winter-camp']);
-const checks=new Set(['entrance','academic','relationship','history','known-fact','publication','interview-compatible','other-present-transfer','other-present-home-student','new-home-teacher-this-academic-year','linked-present-child','home-enrollment-at-activity','former-home-student-at-activity']);
+const checks=new Set(['entrance','academic','relationship','history','known-fact','publication','interview-compatible','other-present-transfer','other-present-home-student','new-home-teacher-this-academic-year','linked-present-child','registered-caregiver-for-opening','player-teaching-language','has-active-home-subject-teacher','home-enrollment-at-activity','former-home-student-at-activity']);
 // Identified engineering gaps, not declarations that design must change.
 const pendingReasons={
  'G0030':'§1 排除升學考前節點；仍需區分正式考前窗口和其餘普通上課日。',

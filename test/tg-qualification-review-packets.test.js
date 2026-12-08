@@ -55,3 +55,17 @@ test('T sibling-phase review requires same topic, exact approved ID, assigned po
   await assert.rejects(compileReviewRecord(root,{...s,...changes},row),/not approved/);
  }
 });
+
+test('T independent Markdown ledger needs an exact scoped row, not just a whole-batch approval',async()=>{
+ const s=tgCareerStory('T5-017');
+ const sections=reviewSections(await readFile(join(root,s.sourcePath),'utf8'));
+ const evidencePath=s.sourcePath.replace('T5-017.md','驗收紀錄/T5-013-042-獨立驗收報告-20261124.md');
+ const row={id:s.id,sha256:s.sha256,evidencePath,state:'engineering',reason:'僅驗證逐篇核准驗收表',
+   local:'原文的活動前對話',external:'仍由合法窗口與本人角色驗證',
+   quotes:Object.fromEntries(Object.entries(sections).map(([k,v])=>[k,v.trim().split('\n')[0]]))};
+ assert.equal((await compileReviewRecord(root,s,row)).evidence.path,evidencePath);
+ for(const change of [{poolId:'T5-2:after'},{seedId:'S0943'},{quotaDate:'2028-12-01'}]){
+  await assert.rejects(compileReviewRecord(root,{...s,...change},row),/exact ID, pool, seed and quota/);
+ }
+ await assert.rejects(compileReviewRecord(root,s,{...row,evidencePath:evidencePath.replace('/驗收紀錄/','/')}),/out of scope/);
+});

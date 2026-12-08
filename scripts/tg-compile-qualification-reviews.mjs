@@ -1,7 +1,7 @@
 /** Repeatable 19-B review packets: only explicit source-reviewed profiles become eligible. */
 import {readFile,readdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {dirname,join,resolve,relative} from 'node:path';
+import {basename,dirname,join,resolve,relative} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {syncTGCareerCatalog} from './tg-career-catalog.mjs';
 import {inventoryRows} from './tg-qualification-inventory.mjs';
@@ -50,8 +50,24 @@ async function evidenceFor(root,story,review){
  const file=review.evidencePath??expected;
  const normalized=relative(root,resolve(root,file));
  const scope=story.sourcePath.split('/').slice(0,4).join('/')+'/';
- need(normalized===file&&file.startsWith(scope)&&file.includes('/驗收紀錄/')&&file.endsWith('.json'),story.id,'out of scope evidence path');
+ const md=story.type==='T'&&dirname(file)===join(dirname(story.sourcePath),'驗收紀錄')&&/^T[1-6]-\d{3}-\d{3}-獨立驗收報告-\d{8}\.md$/.test(basename(file));
+ need(normalized===file&&file.startsWith(scope)&&file.includes('/驗收紀錄/')&&(file.endsWith('.json')||md),story.id,'out of scope evidence path');
  const raw=await readFile(join(root,file),'utf8').catch(e=>{if(e.code==='ENOENT')throw Error(`19-B ${story.id}: add a scoped evidencePath; no evidence at ${file}`);throw e;});
+ if(md){
+  const [_,n1,n2]=basename(file).match(/^T[1-6]-(\d{3})-(\d{3})-/);
+  const n=Number(story.id.slice(3));
+  const section=raw.split(/^## 四、[^\r\n]*逐篇驗收結果[^\r\n]*$/m);
+  const expectedHeader=['ID','池別','種子','配額日','配樂','標籤','開場字數','R 最短～最長 (均)','V3 組別','七項與 AVG 狀態','最終判定'];
+  const cols=section[1]?.split(/^## /m)[0].split(/\r?\n/).filter(line=>line.startsWith('|'))
+    .map(line=>line.split('|').slice(1,-1).map(cell=>cell.trim()))??[];
+  const rows=cols.filter(c=>c[0]===story.id);
+  const r=rows[0];
+  need(basename(file).startsWith(story.id.slice(0,3))&&n>=Number(n1)&&n<=Number(n2)&&section.length===2&&
+    cols.some(c=>c.join('|')===expectedHeader.join('|'))&&rows.length===1&&r.length===11&&
+    r[1]===story.poolId&&r[2]===story.seedId&&r[3]===story.quotaDate&&['**PASS**','**PASS (已修正)**'].includes(r[10]),
+    story.id,'T independent table must approve exact ID, pool, seed and quota');
+  return {path:file,sha256:hash(raw)};
+ }
  const data=JSON.parse(raw);
  if(story.type==='G'){
   need(file===expected&&data.storyId===story.id&&data.seedId===story.seedId&&data.status==='stage3-passed'&&
@@ -111,7 +127,10 @@ function reviewChecks(checks,cast,id){
    need(cast.some(r=>r.key===c.role&&r.kind==='staff'&&r.mode==='onsite'&&r.teachesHome===true),id,'new homeroom teacher requires an on-site appointment');
   }else if(c.kind==='other-present-home-student'){
    keys(c,['kind','role'],id);
-   need(cast.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite'),id,'an unbound homeroom peer requires an on-site official student role');
+   const reporting=cast.find(r=>r.key===c.role);
+   need(reporting?.kind==='student'&&reporting.mode==='onsite'||
+     reporting?.kind==='caregiver'&&reporting.mode==='opening-onsite'&&checks.some(x=>x.kind==='linked-present-child'&&x.role===c.role),
+     id,'an unbound peer requires an on-site student or the present child of an on-site caregiver');
   }else if(c.kind==='other-present-transfer'){
    keys(c,['kind','role','maxEntryGrade'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='student')&&[1,2,3].includes(c.maxEntryGrade),id,'transfer peer requires an actual student role and bounded entry grade');
@@ -155,13 +174,15 @@ export async function compileReviewRecord(root,story,entry){
  if(entry.profile==='off-campus')need(time.dayKinds.length===1&&time.dayKinds[0]==='school'&&time.slotIds.length===1&&time.slotIds[0]==='private',id,'off-campus profile requires a legal private slot');
  need(Array.isArray(entry.cast)&&entry.cast.map(r=>r.key).sort().join('|')===story.roleSlots.map(r=>r.key).sort().join('|'),id,'cast keys differ from the original');
  for(const r of entry.cast){
-  keys(r,['key','kind','mode','roleId','teachesHome','completedTransfer','familyRole'],id);
+  keys(r,['key','kind','mode','roleId','teachesHome','teachesSameGrade','completedTransfer','familyRole'],id);
   need(roles[r.kind]?.includes(r.mode),id,'unknown cast kind or interaction mode');
   if(r.kind==='player')need(/^teacher_/.test(r.key)||r.key==='player'&&story.roleSlots.some(s=>s.key==='player'&&s.qualification.includes('玩家導師本人')),id,'only the original player role can represent the player');
   if(r.completedTransfer!==undefined)need(r.kind==='student'&&r.completedTransfer===true,id,'invalid transfer guard');
   if(r.familyRole!==undefined)need(r.kind==='caregiver'&&['father','mother','guardian'].includes(r.familyRole),id,'invalid caregiver family role');
-  if(r.kind==='staff')need((Number.isInteger(r.roleId)&&r.roleId>=1&&r.roleId<=10)||r.teachesHome===true,id,'staff position must be assigned');
-  else need(r.roleId===undefined&&r.teachesHome===undefined,id,'staff fields on a non-staff role');
+  if(r.kind==='staff'){
+   if(r.teachesSameGrade!==undefined)need(r.teachesSameGrade===true&&r.teachesHome===undefined&&(r.roleId===undefined||r.roleId===8),id,'same-grade instructor needs a subject-teacher appointment');
+   need((Number.isInteger(r.roleId)&&r.roleId>=1&&r.roleId<=10)||r.teachesHome===true||r.teachesSameGrade===true,id,'staff position must be assigned');
+  }else need(r.roleId===undefined&&r.teachesHome===undefined&&r.teachesSameGrade===undefined,id,'staff fields on a non-staff role');
  }
  need(spec[entry.profile](entry.cast),id,'cast does not support profile');
  if(entry.participantInformedByOpening!==undefined)need(entry.participantInformedByOpening===true&&story.window?.prerequisites.includes('participant-informed'),id,'incorrect opening-knowledge override');

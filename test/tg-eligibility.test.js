@@ -613,3 +613,52 @@ test('G1503 runs only at the boundary after ordinary morning study, not during s
  assert.equal(buildTgCareerEligibility(w,[s]).candidates.length,0);
  assert.equal(buildTgCareerEligibility(world('2026-10-05'),[s]).candidates.length,0);
 });
+
+test('same-grade exam preparation needs real current class teaching, not a generic staff position or home-only filter',()=>{
+ const s=tgCareerStory('G1527'),w=world('2026-09-01','p2'),n=w.numeric.evolution.world;
+ n.registry.classes={other:{cohortStart:2026},older:{cohortStart:2025}};
+ const assignment={roleId:8,from:'2026-07-20',until:null};
+ n.registry.assignments=[
+  {...assignment,personId:'same-grade',classId:'other'},
+  {...assignment,personId:'older-grade',classId:'older'},
+  {...assignment,personId:'unassigned',classId:null},
+  {...assignment,personId:'expired',classId:'other',until:'2026-08-31'},
+  {...assignment,personId:'office',classId:'other',roleId:2}
+ ];
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot.p2;
+ assert.deepEqual(go(),[{teacher_a:'same-grade'}]);
+ w.position.date='2026-10-05';
+ assert.equal(go(),undefined);
+});
+
+test('G1546 uses only an ordinary Friday off-campus private slot',()=>{
+ const s=tgCareerStory('G1546');
+ const go=(date,slotId)=>buildTgCareerEligibility(world(date,slotId),[s]).candidates[0];
+ assert.deepEqual(go('2026-09-04','private')?.bindingsBySlot,{private:[{teacher_self:'player'}]});
+ assert.equal(go('2026-09-03','private'),undefined);
+ assert.equal(go('2026-10-09','private'),undefined);
+});
+
+test('T4-027 uses the linked caregiver’s documented opening reply without assuming a campus visit',()=>{
+ const s=tgCareerStory('T4-027');
+ const make=date=>{const w=world(date,'noon');w.numeric.evolution.world.registry.profiles={care:{primaryContact:true}};return w;};
+ const w=make(s.window.dates[0]);
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot;
+ assert.deepEqual(go(),{noon:[{student_a:'a',guardian_a:'care'}]});
+ assert.equal(rt(w).facts.length,0);
+ w.numeric.evolution.world.careLinks[0].studentId='b';
+ assert.equal(go(),undefined);
+ w.position.date='2028-03-10';
+ assert.equal(go(),undefined);
+});
+
+test('G0402 requires the present linked child and a distinct present pupil, without adding extra bindings',()=>{
+ const s=tgCareerStory('G0402'),w=world('2026-09-01','noon'),n=w.numeric.evolution.world;
+ n.registry.profiles={care:{primaryContact:true}};
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot;
+ assert.equal(go(),undefined);
+ n.registry.enrollments[1].classId='home';
+ assert.deepEqual(go(),{noon:[{guardian_a:'care'}]});
+ n.registry.enrollments[0].until='2026-08-30';
+ assert.equal(go(),undefined);
+});

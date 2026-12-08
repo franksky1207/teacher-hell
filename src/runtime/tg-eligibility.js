@@ -177,9 +177,12 @@ function rolesFor(ctx,role){
       new Set(links.filter(l=>l.caregiverId===id).map(l=>l.studentId)).size===1);
  }
  if(role.kind==='staff'){
-   if(!['onsite','contact','opening-contact'].includes(role.mode)||role.roleId===undefined&&!role.teachesHome)return [];
+   if(!['onsite','contact','opening-contact'].includes(role.mode)||role.roleId===undefined&&!role.teachesHome&&!role.teachesSameGrade)return [];
+   const term=role.teachesSameGrade?teachingTerm(day.date,ctx.rt.plan.calendarVersion):null;
    const idSet=new Set(staff.filter(a=>(role.roleId===undefined||a.roleId===role.roleId)&&
      (!role.teachesHome||a.classId===registry.homeClassId&&a.roleId===8)&&
+     (!role.teachesSameGrade||term&&a.roleId===8&&
+       registry.classes?.[a.classId]?.cohortStart===term.academicYear-day.grade+1)&&
      (role.mode!=='contact'||contacted(a.personId))).map(a=>a.personId));
    return [...idSet].sort();
  }
@@ -216,6 +219,10 @@ function hasProof(check,ctx,bindings){
  if(check.kind==='other-present-home-student'){
    if(!person)return false;
    const used=new Set(Object.values(bindings));
+   // For a caregiver meeting, do not use the caregiver's own child to
+   // satisfy the independent on-site student required by the manuscript.
+   if(ctx.n.people[person]?.kind==='caregiver')
+     for(const link of ctx.n.careLinks)if(link.caregiverId===person)used.add(link.studentId);
    return ctx.home.some(id=>!used.has(id)&&ctx.presentStudent.get(id)===true);
  }
  if(check.kind==='other-present-transfer'){

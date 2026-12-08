@@ -43,7 +43,7 @@ export function inventoryRows(catalog,rules=TG_REVIEWED_QUALIFICATIONS,{historic
    need(unique(rule.dayKinds)&&rule.dayKinds.every(x=>kinds.has(x)),id,'invalid calendar kind');
    need(unique(rule.slotIds)&&rule.slotIds.every(x=>allSlots.has(x)),id,'invalid runtime slot');
    need(rule.roles.map(r=>r.key).sort().join('|')===s.roleSlots.map(r=>r.key).sort().join('|'),id,'role slots differ from approved source');
-   need(rule.roles.every(r=>modes[r.kind]?.includes(r.mode)&&(r.kind!=='staff'||Number.isInteger(r.roleId)||r.teachesHome===true)),id,'unsupported cast rule');
+   need(rule.roles.every(r=>modes[r.kind]?.includes(r.mode)&&(r.kind!=='staff'||Number.isInteger(r.roleId)||r.teachesHome===true||r.teachesSameGrade===true)),id,'unsupported cast rule');
    const legalRoles=new Set(['teacher',...rule.roles.map(r=>r.key)]);
    need((rule.checks??[]).every(c=>checks.has(c.kind)&&[c.role,c.other,...(c.subjectRoles??[])].every(k=>k===undefined||legalRoles.has(k))),id,'unsupported external condition');
    if(s.type==='T'){

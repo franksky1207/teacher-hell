@@ -1,26 +1,7 @@
 /** Display-only projections; never alter or round persisted world values. */
 import {yearData} from '../src/calendar/calendar.js';
 import {dayNumber} from '../src/calendar/civil.js';
-import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
-const precision=name=>ABILITY_NAMES.includes(name)?1:0;
-const units=(value,places)=>Math.round(value*10**places);
-const formatUnits=(value,places)=>(value/10**places).toFixed(places);
-export const displayPanelValue=(value,name)=>Number.isFinite(value)?formatUnits(units(value,precision(name)),precision(name)):'—';
-
-export function comparePanelValues(name,before,after){
- const places=precision(name),start=displayPanelValue(before,name),end=displayPanelValue(after,name);
- if(!Number.isFinite(before)||!Number.isFinite(after))return {start,end,delta:'—',changed:false};
- const difference=units(after,places)-units(before,places);
- return {start,end,delta:(difference>0?'+':'')+formatUnits(difference,places),changed:difference!==0};
-}
-
-/** Only player-facing fields are projected; any hidden values stay in the world. */
-export function visiblePanelChanges(before,after){
- return [...ABILITY_NAMES,...STATE_NAMES].flatMap(name=>{
-  const {changed,...values}=comparePanelValues(name,before[name],after[name]);
-  return changed?[{name,...values}]:[];
- });
-}
+export {comparePanelValues,displayPanelValue,visiblePanelChanges} from '../src/player/panel-display.js';
 export function periodLabel(date,day){
  if(day.term?.camp==='summer')return `暑輔第 ${Math.floor((dayNumber(date)-dayNumber(yearData(Number(date.slice(0,4))).summerCamp))/7)+1} 週`;
  if(day.term?.camp==='winter')return '寒輔第 1 週';

@@ -191,7 +191,7 @@ try{
     const screen=await doCall('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     await writeFile(join(evidence,item.name+'-'+width+'.png'),Buffer.from(screen.data,'base64'));
    }
-   const budget=t?120:item.name==='P1'?20:item.name==='P2'?1:0;
+   const budget=t||process.env.AVG_CHECK_P_SETTLEMENT==='1'?120:item.name==='P1'?20:item.name==='P2'?1:0;
    for(let n=0;n<budget&&await run('!!document.querySelector(\'[data-story-action="next"]\')');n++){
     const old=await run('(document.querySelector(".story-page-number")?.textContent??"choice")+"|"+document.querySelector(".story-reader").textContent');
     await advance('[data-story-action="next"]',`(document.querySelector(".story-page-number")?.textContent??"choice")+"|"+document.querySelector(".story-reader").textContent!==${JSON.stringify(old)}`);
@@ -273,6 +273,34 @@ try{
     if(item.name==='P1'){
      await advance('[data-story-action="finish"]','document.body.innerText.includes("本次 P 事件已完成")');
      report.naturalEnd=true;
+    }
+    if(process.env.AVG_CHECK_P_SETTLEMENT==='1'){
+     if(item.name!=='P1')await advance('[data-story-action="finish"]','document.body.innerText.includes("本次 P 事件已完成")||!!document.querySelector("[data-panel-settlement]")');
+     const hasNotice=await run('!!document.querySelector("[data-panel-settlement]")');
+     if(item.name==='P1'||item.name==='P2'){
+      assert.equal(hasNotice,false);report.pSettlement={changed:false};
+     }else{
+      assert.equal(hasNotice,true);
+      const notice=await run('document.querySelector("[data-panel-settlement]").innerText');
+      assert.match(notice,/→/);
+      assert.ok(await run('document.documentElement.scrollWidth<=innerWidth+1'));
+      const shot=await doCall('Page.captureScreenshot',{format:'png'});
+      await writeFile(join(evidence,item.name+'-settlement-'+width+'.png'),Buffer.from(shot.data,'base64'));
+      const completed=await saved();
+      await goHome();await click('[data-action="slots"]');await click('[data-action="load:1"]');
+      await wait('!!document.querySelector("[data-panel-settlement]")');
+      assert.deepEqual(await saved(),completed);
+      assert.equal(await run('document.querySelector("[data-panel-settlement]").innerText'),notice);
+      const revision=await run('document.querySelector("main").dataset.revision');
+      await advance('[data-panel-settlement] button','!document.querySelector("[data-panel-settlement]")');
+      assert.equal(Number(await run('document.querySelector("main").dataset.revision')),Number(revision)+1);
+      const read=await saved();
+      await goHome();await click('[data-action="slots"]');await click('[data-action="load:1"]');
+      await wait('!!document.querySelector("main[data-revision]")');
+      assert.equal(await run('!!document.querySelector("[data-panel-settlement]")'),false);
+      assert.deepEqual(await saved(),read);
+      report.pSettlement={changed:true,notice,restoredUnread:true,restoredRead:true};
+     }
     }
     assert.equal((await saved()).date,date,'P visual paging unexpectedly advanced the career date');
    }

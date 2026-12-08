@@ -1,3 +1,4 @@
+import {pendingPanelSettlement} from '../src/runtime/panel-settlement.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pTeacherTransition,validatePTeacherDelta,zeroPOffset} from '../src/player/p-state.js';
@@ -96,6 +97,19 @@ test('Formal P5 locks one story and unique active people; saved pages, natural f
  assert.ok(pCareerConsumesSlot(w));assert.equal(prepareWorldOperation(w,close).duplicate,true);
  assert.throws(()=>write(w,close.operations[0]),/已完成/);
  const saved=freezeSave(w,o);assert.deepEqual(currentPCareerStory(saved),currentPCareerStory(w));
+ const panel=pendingPanelSettlement(saved);assert.equal(panel.receiptId,effect.id);assert.ok(panel.changes.length);
+ assert.throws(()=>write(saved,{type:'panel-settlement-read',receiptId:'unrelated'},'routine'),/結算尚未完成/);
+ const acknowledgment=request(saved,{type:'panel-settlement-read',receiptId:effect.id},'routine');
+ const readResult=prepareWorldOperation(saved,acknowledgment);
+ assert.deepEqual(readResult.world.position,saved.position);assert.deepEqual(readResult.world.random,saved.random);
+ assert.deepEqual(readResult.world.numeric,saved.numeric);assert.deepEqual(readResult.receipt.numericReceiptIds,[]);
+ assert.equal(pendingPanelSettlement(freezeSave(readResult.world,o)),null);
+ assert.ok(prepareWorldOperation(readResult.world,acknowledgment).duplicate);
+ assert.throws(()=>write(readResult.world,acknowledgment.operations[0],'routine'),/已閱讀/);
+ const forged=structuredClone(readResult.world);
+ runtimeOf(forged).history.at(-1).data.receiptId='unrelated';
+ assert.throws(()=>restoreWorldState(forged),/結算已讀/);
+
  const bad=structuredClone(saved);runtimeOf(bad).history.find(h=>h.type==='p-career-draw').data.plan.roleBindings.a='teacher';
  assert.throws(()=>restoreWorldState(bad),/人物綁定/);
  const badEffect=structuredClone(saved);badEffect.numeric.evolution.world.pTeacherState.offset.精神-=0.1;

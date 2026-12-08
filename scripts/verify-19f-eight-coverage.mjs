@@ -10,7 +10,21 @@ import {TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
 import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
 const args=process.argv.slice(2),option=name=>args.includes(name)?args[args.indexOf(name)+1]:null;
 const load=async f=>JSON.parse(await readFile(f,'utf8'));
-const old=await load(option('--previous')),compat=await load(option('--compat'));
+const old=await load(option('--previous')),pieces=await Promise.all(option('--compat').split(',').map(load));
+const [compat]=pieces;
+const allCarry=new Map(), flagged=new Set();
+for(const part of pieces){
+ assert.equal(part.baseFingerprint,compat.baseFingerprint);
+ assert.equal(part.currentFingerprint,compat.currentFingerprint);
+ assert.deepEqual(part.affectedRules,compat.affectedRules);
+ for(const v of part.replayNeeded)flagged.add(v.id+'|'+v.result);
+ for(const row of [...part.retainedDirect,...part.retainedCompared]){
+  const key=row.id+'|'+row.label;
+  if(allCarry.has(key))assert.deepEqual(allCarry.get(key),row,'conflicting carry proof '+key);
+  else allCarry.set(key,row);
+ }
+}
+for(const key of flagged)assert.ok(!allCarry.has(key),'a case cannot be both inherited and marked for rerun: '+key);
 assert.equal(old.fingerprint,compat.baseFingerprint);
 assert.notEqual(compat.baseFingerprint,compat.currentFingerprint);
 const modified=new Set(compat.affectedRules.map(x=>x.id));assert.deepEqual([...modified].sort(),
@@ -22,7 +36,7 @@ const catalog=new Map([
 const oldById=new Map(old.details.map(d=>[d.id,d]));
 const passes=(v,label)=>v.status==='pass'&&v.saved&&(label==='linear'?v.validDraw&&v.replayRejected:v.receipt&&v.completed);
 const proof=new Map();
-for(const row of [...compat.retainedDirect,...compat.retainedCompared]){
+for(const row of allCarry.values()){
  const {id,label}=row,v=oldById.get(id)?.results[label],formal=catalog.get(id);
  assert.ok(!modified.has(id)&&formal?.labels.includes(label));
  assert.equal(v.sha,formal.sha);assert.ok(passes(v,label)&&v.fingerprint===compat.baseFingerprint);

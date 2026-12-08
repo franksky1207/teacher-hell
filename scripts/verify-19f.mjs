@@ -3,7 +3,7 @@
  * Seed scouting is read-only; the passing seed is recreated and redrawn.
  * A date-isolated legal fixture is not a claimed continuous career. */
 import assert from 'node:assert/strict';
-import {readFile,appendFile,readdir} from 'node:fs/promises';
+import {readFile,appendFile,readdir,writeFile,rename} from 'node:fs/promises';
 import {appendFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createId} from '../src/contracts/foundation.js';
@@ -11,14 +11,14 @@ import {createCandidate} from '../src/player/creation.js';
 import {createCareerOpening} from '../src/runtime/opening.js';
 import {createSave,encodeSave,restoreSave} from '../src/storage/format.js';
 import {runtimeOf} from '../src/runtime/model.js';
-import {prepareWorldOperation,forkWorldAttempt} from '../src/runtime/transactions.js';
-import {careerRange,yearData} from '../src/calendar/calendar.js';
+import {prepareWorldOperation,prepareWorldSequence,forkWorldAttempt} from '../src/runtime/transactions.js';
+import {calendarDay,careerRange,yearData} from '../src/calendar/calendar.js';
 import {addDays} from '../src/calendar/civil.js';
 import {pCandidates,pDay,pActiveStudents} from '../src/runtime/p-career.js';
 import {pDrawRecord,currentPCareerStory} from '../src/runtime/p-career-state.js';
 import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
 import {TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
-import {nextProgression} from '../src/runtime/progression.js';
+import {nextProgression,planProgression,progressionContext} from '../src/runtime/progression.js';
 import {tgCurrentCareerReservation,tgCareerStatus,tgDrawRecord} from '../src/runtime/tg-career-state.js';
 import {drawTgCareerResult,loadTgCareerResultSource,planTgCareerResult} from '../src/runtime/tg-career-result.js';
 import {targetRecord} from '../src/changes/targets.js';
@@ -28,13 +28,14 @@ import {createRandom} from '../src/numeric/random.js';
 import {planTgDraw} from '../src/runtime/tg-draw.js';
 import {TG_ACTIVE_QUALIFICATIONS,buildTgCareerEligibility} from '../src/runtime/tg-eligibility.js';
 import {academicAt} from '../test/support/senior-academic.js';
-import {seniorQualificationWorld} from './verify-19f-senior-context.mjs';
+import {seniorQualificationWorld,qualificationDates} from './verify-19f-senior-context.mjs';
 import {transferQualificationWorld,TRANSFER_FROM,FORMER_FROM} from './verify-19f-transfer-context.mjs';
 import {rankingQualificationWorld} from './verify-19f-exam-context.mjs';
 import {eventWorld} from '../test/support/event-fixtures.js';
 import {loadPCareerStory,projectPCareerStory,makePCareerStoryRequest} from '../web/p-career-view.js';
 import {renderStoryView} from '../web/story-view.js';
 import {pendingPanelSettlement} from '../src/runtime/panel-settlement.js';
+import {initializeSemesterReviews,pendingSemesterReview} from '../src/runtime/reviews.js';
 
 const base=new URL('../',import.meta.url),{start,end}=careerRange(2026);
 const args=process.argv.slice(2),option=name=>args[args.indexOf(name)+1];
@@ -205,7 +206,7 @@ async function tgFixture(id,seed){
  }
  return null;
 }
-async function playTgCareer({c,w,r},handle,optionId,expectedBranch){
+async function playTgCareer({c,w,r,returnWorld=false},handle,optionId,expectedBranch){
  const compiled=await loadTGCareerAvg(base,r,{fetcher});
  const seen=(world,confirmed,group)=>group.flatMap((_,page)=>{
   const view=projectTGCareerAvg(world,compiled,r,{page},confirmed);
@@ -215,19 +216,27 @@ async function playTgCareer({c,w,r},handle,optionId,expectedBranch){
  const transact=(world,op)=>prepareWorldOperation(world,command(world,{...op,storyId:r.storyId}),{tgSource:handle});
  w=transact(w,{type:'tg-career-start'}).world;
  const idsBefore=Object.keys(w.numeric.evolution.world.people).sort();
+ const verifiedLock=runtimeOf(w).history.findLast(h=>h.type==='tg-career-draw'&&h.at.date===r.date);
+ assert.ok(verifiedLock?.data.selected.some(row=>row.storyId===r.storyId&&row.slotId===r.slotId));
+ const attemptId=w.identity.attemptId;
+ const retry=runtimeOf(w).history.findLast(h=>h.type==='retry'&&h.attemptId===attemptId);
+ const retryInput=retry&&runtimeOf(w).commits.find(c=>c.id===retry.operationId);
+ const attemptSeed=retryInput?JSON.parse(retryInput.request).seeds?.streams?.events:null;
  const beforeRandom=w.random.events,proof=tgCareerInteractionHandoff(w,compiled,r,seen(w,null,compiled.pages));
  const expected=planTgCareerResult(w,r,handle,optionId,beforeRandom);
  assert.equal(expected.status,'ready',JSON.stringify(expected.unresolved));
  assert.equal(expected.result.resultId,expectedBranch);
  const confirm=command(w,{type:'tg-career-confirm',storyId:r.storyId,optionId,pages:proof.pages});
- const checked=prepareWorldOperation(w,confirm,{tgSource:handle});
+ let checked=prepareWorldOperation(w,confirm,{tgSource:handle});
+ const previousExposure=tgFormalExposureCounts(w);w=null;
  assert.ok(prepareWorldOperation(checked.world,confirm).duplicate);
  assert.equal(pendingPanelSettlement(checked.world),null,'did not defer notice to the end');
- const committed=restoreSave(encodeSave(createSave(checked.world,c))).world,phase=tgCareerStatus(committed,r);
+ let committed=restoreSave(encodeSave(createSave(checked.world,c))).world;
+ const receiptIds=checked.receipt.numericReceiptIds,phase=tgCareerStatus(committed,r);checked=null;
  assert.equal(phase.confirmed.resultId,expectedBranch);
  assert.equal(phase.confirmed.optionId,optionId);
  assert.deepEqual(Object.keys(committed.numeric.evolution.world.people).sort(),idsBefore);
- const stateReceipt=committed.numeric.receipts.find(q=>checked.receipt.numericReceiptIds.includes(q.id)&&q.tgTeacherState);
+ const stateReceipt=committed.numeric.receipts.find(q=>receiptIds.includes(q.id)&&q.tgTeacherState);
  assert.deepEqual(JSON.parse(stateReceipt.request).operation.raw,expected.states);
  for(const [name,delta] of Object.entries(expected.states))
   assert.equal(stateReceipt.tgTeacherState.after[name],Math.min(100,Math.max(0,stateReceipt.tgTeacherState.before[name]+delta)));
@@ -245,11 +254,15 @@ async function playTgCareer({c,w,r},handle,optionId,expectedBranch){
  if(r.type==='G')assert.deepEqual(committed.random.events,beforeRandom);
  const init=compiled.resultPages[Number(expectedBranch.slice(1))-1],presented={...phase.confirmed,reservationKey:tgCareerPresentationKey(committed,r)};
  const resultProof=tgCareerInteractionHandoff(committed,compiled,r,seen(committed,presented,init),{confirmed:presented});
- const after=transact(committed,{type:'tg-career-finish',pages:resultProof.pages}).world;
+ const finish=command(committed,{type:'tg-career-finish',storyId:r.storyId,pages:resultProof.pages});
+ const after=prepareWorldOperation(committed,finish,{tgSource:handle}).world;
+ assert.ok(prepareWorldOperation(after,finish).duplicate);
  assert.equal(tgCurrentCareerReservation(after),null);
  assert.deepEqual(after.numeric,committed.numeric);
  assert.deepEqual(after.position,committed.position);
- for(const id of new Set([...proof.pages,...resultProof.pages].map(p=>p.id)))assert.equal(tgFormalExposureCounts(after).get(id),1);
+ committed=null;
+ const afterExposure=tgFormalExposureCounts(after);
+ for(const id of new Set([...proof.pages,...resultProof.pages].map(p=>p.id)))assert.equal(afterExposure.get(id),(previousExposure.get(id)??0)+1);
  const pending=pendingPanelSettlement(after);
  const final=pending?apply(after,{type:'panel-settlement-read',receiptId:pending.receiptId},'routine'):after;
  const restored=restoreSave(encodeSave(createSave(final,c))).world;
@@ -257,9 +270,275 @@ async function playTgCareer({c,w,r},handle,optionId,expectedBranch){
  assert.equal(pendingPanelSettlement(restored),null);
  assert.deepEqual(restored.numeric,after.numeric);
  assert.deepEqual(restored.position,after.position);
+ assert.deepEqual(restored.random,after.random);
  return {id:r.storyId,type:r.type,sha:r.sourceSha256,status:'pass',date:r.date,slot:r.slotId,optionId,result:expectedBranch,
   openingPages:compiled.pages.length,resultPages:init.length,pinnedRoleCount:Object.keys(r.bindings).length,
-  randomBefore:beforeRandom,randomAfter:expected.result.randomAfter,receipt:true,saved:true,completed:true};
+  randomBefore:beforeRandom,randomAfter:expected.result.randomAfter,receipt:true,saved:true,completed:true,pinnedBindings:r.bindings,
+  attemptId,attemptSeed,drawLockOperationId:verifiedLock.operationId,drawLockInputSlot:verifiedLock.at.slotId,...(returnWorld?{world:restored}:{})};
+}
+if(args.includes('--tg-replay-held')){
+ const file=option('--tg-replay-held'),bytes=await readFile(file),fixtureSha=createHash('sha256').update(bytes).digest('hex');
+ const restored=restoreSave(bytes.toString('utf8')),w=restored.world;
+ const r=tgCurrentCareerReservation(w);
+ assert.ok(r,'A source-verified native reservation is required');
+ const lock=runtimeOf(w).history.findLast(row=>row.type==='tg-career-draw'&&row.at.date===r.date);
+ assert.equal(lock?.at.slotId,pDay(r.date).firstSlot,'Do not count a post-entry synthetic day lock');
+ assert.ok(lock.data.selected.some(row=>row.storyId===r.storyId&&row.slotId===r.slotId),'No committed formal selection');
+ const source=await loadTgCareerResultSource({storyId:r.storyId,type:r.type,sourceSha256:r.sourceSha256},path=>readFile(new URL(path,base)));
+ const out=option('--out'),done=new Set();
+ assert.ok(out,'A proof output path is required');
+ try{for(const line of (await readFile(out,'utf8')).split('\n').filter(Boolean)){
+  const row=JSON.parse(line);
+  if(row.fingerprint===fingerprint&&row.id===r.storyId&&row.sha===r.sourceSha256&&row.status==='pass')done.add(row.result);
+ }}catch(error){if(error.code!=='ENOENT')throw error;}
+ for(const optionId of 'ABCD'){
+  const result=drawTgCareerResult(source,optionId,w.random.events).resultId;
+  if(done.has(result))continue;
+  const evidence=await playTgCareer({c:restored.opening??null,w,r},source,optionId,result);
+  const row={fingerprint,...evidence,fixture:'persisted-native-held-reservation',fixtureSha};
+  await appendFile(out,JSON.stringify(row)+'\n');done.add(result);
+  console.log(JSON.stringify(row));
+ }
+ console.log(JSON.stringify({id:r.storyId,completedNativeBranches:[...done].sort()}));
+}
+/** Preparation only: ordinary, source-verified story commands so exposure
+ * and RNG come from genuine results. Unlike playTgCareer, these earlier
+ * scenes are not counted as target evidence and need no redundant replay
+ * assertions between every preparatory transaction. */
+async function playPreludeCareer(w,r,optionId){
+ const source=await loadTgCareerResultSource({storyId:r.storyId,type:r.type,sourceSha256:r.sourceSha256},path=>readFile(new URL(path,base)));
+ const compiled=await loadTGCareerAvg(base,r,{fetcher});
+ const transact=(world,op)=>prepareWorldOperation(world,command(world,{...op,storyId:r.storyId}),{tgSource:source}).world;
+ const evidence=(world,confirmed,group)=>group.flatMap((_,page)=>{
+  const p=projectTGCareerAvg(world,compiled,r,{page},confirmed);
+  return p.evidence?[p.evidence]:[];
+ });
+ w=transact(w,{type:'tg-career-start'});
+ const openingProof=tgCareerInteractionHandoff(w,compiled,r,evidence(w,null,compiled.pages));
+ w=transact(w,{type:'tg-career-confirm',optionId,pages:openingProof.pages});
+ const phase=tgCareerStatus(w,r),confirmed={...phase.confirmed,reservationKey:tgCareerPresentationKey(w,r)};
+ const resultPageGroup=compiled.resultPages[Number(confirmed.resultId.slice(1))-1];
+ const resultProof=tgCareerInteractionHandoff(w,compiled,r,evidence(w,confirmed,resultPageGroup),{confirmed});
+ w=transact(w,{type:'tg-career-finish',pages:resultProof.pages});
+ const notice=pendingPanelSettlement(w);
+ return notice?apply(w,{type:'panel-settlement-read',receiptId:notice.receiptId},'routine'):w;
+}
+if(args.includes('--tg-build-exposure-prefix')){
+ const wanted=option('--tg-build-exposure-prefix');
+ const resume=args.includes('--resume-exposure')?restoreSave(await readFile(option('--resume-exposure'),'utf8')).world:null;
+ let w=resume??(args.includes('--with-real-reviews')?initializeSemesterReviews(structuredClone(root())):root()),plays=0,days=0;
+ const from=resume?addDays(resume.position.date,1):'2027-09-01',stop='2028-07-17';
+ for(let date=from;date<stop;date=addDays(date,1)){
+  if(pDay(date).category!=='TG')continue;
+  w=academicAt(w,date,pDay(date).firstSlot);
+  w=apply(w,{type:'tg-career-draw'});
+  const lock=runtimeOf(w).history.findLast(h=>h.type==='tg-career-draw').data;
+  for(const picked of lock.selected){
+   w=academicAt(w,date,picked.slotId);
+   const r=tgCurrentCareerReservation(w);
+   if(!r)continue;
+   w=await playPreludeCareer(w,r,'A');plays++;
+  }
+  days++;
+  const counts=tgFormalExposureCounts(w);
+  const unseen=w.numeric.evolution.world.classroom.studentIds.filter(id=>!counts.get(id));
+  console.log(JSON.stringify({date,days,plays,unseen:unseen.length}));
+  if(args.includes('--exposure-progress')&&(days%2===0||unseen.length===0)){
+   const file=option('--exposure-progress');
+   await writeFile(file+'.tmp',encodeSave(createSave(w,null)));await rename(file+'.tmp',file);
+  }
+  if(unseen.length===0){await writeFile(wanted,encodeSave(createSave(w,null)));break;}
+ }
+}
+function tgAttempt(date,k){return createId('attempt',['19F-TG',date,String(k)]);}
+function tgForecastRandom(attemptId){
+ // Only predict seed addresses in the harness, never inject a day lock.
+ // The actual official operation below must reproduce both draw and seed.
+ let seed=0x811c9dc5;
+ for(const c of 'TG-career-v1:'+attemptId)seed=Math.imul(seed^c.codePointAt(0),0x01000193);
+ return createRandom(seed>>>0);
+}
+let warmRetryAnchor=null,warmPrefixDigest=null;
+if(args.includes('--native-retry-anchor')){
+ const bytes=await readFile(option('--native-retry-anchor'));
+ warmPrefixDigest=createHash('sha256').update(bytes).digest('hex');
+ warmRetryAnchor=restoreSave(bytes.toString('utf8')).world;
+}
+if(args.includes('--warm-retry-prefix')){
+ const bytes=await readFile(option('--warm-retry-prefix'));
+ warmPrefixDigest=createHash('sha256').update(bytes).digest('hex');
+ const supplied=restoreSave(bytes.toString('utf8')).world;
+ const camp=yearData(runtimeOf(supplied).plan.startYear+2).summerCamp,prior=addDays(camp,-1);
+ let cp=academicAt(supplied,prior);
+ for(let i=0;i<8&&cp.position.date===prior;i++){
+  const ctx=progressionContext(cp,{enableTGCareer:true}),next=planProgression(ctx);
+  assert.equal(next.status,'action');
+  // Date-isolated fixtures deliberately have no full-year extension.
+  // All standard semester-checkpoint, journal and actual time-entry
+  // requirements still apply; never use this path in a real career.
+  if(next.request.operations[0].type==='transition-school-year'){
+   assert.ok(ctx.slotComplete&&!cp.extensions['teacher-hell/annual-observations']);
+   next.request.operations=[{type:'advance-time',planId:ctx.plan.id,steps:1}];
+  }
+  cp=prepareWorldOperation(cp,next.request).world;
+ }
+ assert.equal(cp.position.date,camp);
+ warmRetryAnchor=academicAt(cp,camp);
+}
+if(args.includes('--save-native-anchor')){
+ assert.ok(warmRetryAnchor,'Need a real validated date-isolated retry anchor');
+ await writeFile(option('--save-native-anchor'),encodeSave(createSave(warmRetryAnchor,null)));
+}
+const usedTgIds=w=>runtimeOf(w).history.filter(h=>h.type==='tg-career-draw').flatMap(h=>h.data.selected.map(s=>s.storyId));
+function tgFork(date,k,eventSeed,academicSeed=75,warm=false){
+ const o=warm?warmRetryAnchor:root(),attemptId=tgAttempt(date,k);
+ assert.ok(o,'Warm forecast requires the exact registered retry fixture');
+ return forkWorldAttempt(o,{attemptId,seeds:{settlement:75,streams:Object.fromEntries(Object.keys(o.random).map(key=>[key,key==='events'?eventSeed:key==='academics'?academicSeed:75]))}});
+}
+
+if(args.includes('--tg-warm-scout')){
+ const seedFresh=args.includes('--native-retry-seed');
+ const nativeSeed=seedFresh?Number(option('--native-retry-seed')):null;
+ const nativeAddress=args.includes('--native-draw-address')?Number(option('--native-draw-address')):0;
+ let w=seedFresh?tgFork(warmRetryAnchor.position.date,nativeAddress,nativeSeed,75,true):restoreSave(await readFile(option('--tg-warm-scout'),'utf8')).world;
+ const until=option('--until'),target=new Set(option('--scout-ids').split(','));
+ const out=args.includes('--out')?option('--out'):null,done=new Set();
+ const rolling=args.includes('--rolling');
+ const rollStart=args.includes('--roll-start')?option('--roll-start'):'2029-02-26';
+ const sampleChoice=args.includes('--sample-choice')?option('--sample-choice'):'A';
+ const firstWitness=args.includes('--witness-first');
+ assert.ok('ABCD'.includes(sampleChoice)&&sampleChoice.length===1);
+ const completedAnchor=w.position.date;
+ let date=rollStart>completedAnchor?rollStart:addDays(completedAnchor,1),anchor=w;
+ const isDone=id=>firstWitness?[...done].some(key=>key.startsWith(id+'|')):Array.from({length:id.startsWith('T')?8:4},(_,i)=>done.has(id+'|R'+(i+1))).every(Boolean);
+ const allDone=()=>[...target].every(isDone);
+ const preludeLimit=args.includes('--no-event-prelude-limit')?Number(option('--no-event-prelude-limit')):0;
+ assert.ok(Number.isInteger(preludeLimit)&&preludeLimit>=0&&preludeLimit<=16);
+ function* nativePreludes(prior,targetDate){
+  yield {prior,dates:[]};
+  if(!preludeLimit)return;
+  const dates=[];
+  for(let d=addDays(prior.position.date,1);d<targetDate&&dates.length<preludeLimit;d=addDays(d,1)){
+   const day=pDay(d);
+   if(day.category!=='TG')continue;
+   const slot=calendarDay(d,3,runtimeOf(prior).plan.calendarVersion).slots.find(slot=>slot.id===day.firstSlot);
+   if(!slot||slot.protected)continue;
+   const at=academicAt(prior,d,slot.id),forecast=tgDrawRecord(at);
+   // Complete no hidden story here. This real empty day lock is a legal
+   // dated branch variant, not an invented attempt seed or result.
+   if(forecast.selected.length)continue;
+   prior=apply(at,{type:'tg-career-draw'});
+   assert.deepEqual(runtimeOf(prior).history.findLast(x=>x.type==='tg-career-draw').data,forecast);
+   dates.push(d);yield {prior,dates:dates.slice()};
+  }
+ }
+ if(out){try{for(const line of (await readFile(out,'utf8')).split('\n').filter(Boolean)){
+  const row=JSON.parse(line);if(row.fingerprint===fingerprint&&row.status==='pass'&&target.has(row.id)&&TG_ACTIVE_QUALIFICATIONS[row.id]?.sha256===row.sha)
+   done.add(row.id+'|'+row.result);
+ }}catch(error){if(error.code!=='ENOENT')throw error;}}
+ async function scan(last,prior){
+  for(;date<=last&&date<=until;date=addDays(date,1)){
+   if(out&&allDone())break;
+   const day=pDay(date);
+   if(day.category!=='TG')continue;
+   const at=academicAt(prior,date,day.firstSlot);
+   const {candidates}=buildTgCareerEligibility(at,TG_CAREER_CATALOG.filter(row=>target.has(row.id)),{usedStoryIds:usedTgIds(at)});
+   const visible=candidates.filter(r=>target.has(r.storyId)).map(r=>r.storyId);
+   const exposure=rolling&&args.includes('--roll-until-exposed')?tgFormalExposureCounts(at):null;
+   const warming=exposure&&at.numeric.evolution.world.classroom.studentIds.some(id=>!exposure.has(id));
+   if(visible.length||(rolling&&date<'2029-02-26'&&!args.includes('--roll-until-exposed'))||warming){
+    const draw=tgDrawRecord(at);
+    const targets=draw.selected.filter(r=>target.has(r.storyId));
+    console.log(JSON.stringify({date,visible,drawn:targets.map(r=>r.storyId),...(exposure?{unexposed:at.numeric.evolution.world.classroom.studentIds.filter(id=>!exposure.has(id)).length}:{}),meaning:'Forecast only'}));
+    if(out&&visible.length){
+     // Every actual lock, including the target, uses the real first
+     // draw position for the date. Prior branch locks count as a prelude
+     // only when their actual day-entry plan has no selected events.
+     for(const prelude of nativePreludes(prior,date)){
+      const inputSlot=day.firstSlot;
+      const drawAt=prelude.dates.length?academicAt(prelude.prior,date,inputSlot):at;
+      const proposal=prelude.dates.length?tgDrawRecord(drawAt):draw;
+      const matches=proposal.selected.filter(r=>target.has(r.storyId)&&!isDone(r.storyId));
+      if(!matches.length)continue;
+      const locked=apply(drawAt,{type:'tg-career-draw'});
+      const stored=restoreSave(encodeSave(createSave(locked,null))).world;
+      assert.deepEqual(runtimeOf(stored).history.findLast(x=>x.type==='tg-career-draw').data,proposal);
+      for(const x of matches){
+       const current=academicAt(stored,date,x.slotId),r=tgCurrentCareerReservation(current);
+       assert.equal(r?.storyId,x.storyId);
+       if(args.includes('--warm-reservation-dir')){
+        const file=option('--warm-reservation-dir')+'/'+r.storyId+'-'+date+'-'+inputSlot+'-'+prelude.dates.length+'.save';
+        await writeFile(file+'.tmp',encodeSave(createSave(current,null)));await rename(file+'.tmp',file);
+       }
+       const h=await loadTgCareerResultSource({storyId:r.storyId,type:r.type,sourceSha256:r.sourceSha256},path=>readFile(new URL(path,base)));
+       for(const opt of 'ABCD'){
+        const expected=drawTgCareerResult(h,opt,current.random.events),key=r.storyId+'|'+expected.resultId;
+        if(done.has(key))continue;
+        const evidence=await playTgCareer({c:null,w:current,r},h,opt,expected.resultId);
+        await appendFile(out,JSON.stringify({fingerprint,...evidence,fixture:'formal-exposure-prefix',scoutSlot:inputSlot,...(prelude.dates.length?{noEventPreludeDates:prelude.dates}:{}),...(seedFresh?{nativeSeed,nativeAddress,warmPrefixDigest}:{})})+'\n');
+        done.add(key);console.log(JSON.stringify({verified:key,date,inputSlot,status:'pass'}));
+        if(firstWitness)break;
+       }
+      }
+     }
+    }
+    if(rolling){
+     let played=apply(at,{type:'tg-career-draw'});
+     for(const x of draw.selected){
+      const current=academicAt(played,date,x.slotId),r=tgCurrentCareerReservation(current);
+      if(!r)continue;
+      played=await playPreludeCareer(current,r,sampleChoice);
+     }
+     prior=played;
+    }
+   }
+  }
+  return prior;
+ }
+ for(const [d,whole] of qualificationDates(w,until)){
+  if(d<=completedAnchor)continue;
+  if(out&&allDone())break;
+  if(rolling){w=await scan(addDays(d,-1),w);if(date===d)date=addDays(d,1);}
+  const civ=calendarDay(d,3,runtimeOf(w).plan.calendarVersion),last=civ.slots.at(-1).id,tg=pDay(d).category==='TG';
+  const wholeFixture=whole||tg;
+  w=academicAt(w,d,wholeFixture?civ.slots[0].id:last);
+  if(!tg)w=prepareWorldSequence(w,ctx=>{
+   if(ctx.position.date!==d||ctx.position.slotId===last&&ctx.slotComplete)return null;
+   const p=planProgression(ctx);assert.equal(p.status,'action',JSON.stringify({d,status:p.status,slot:ctx.position.slotId}));
+   return p.request;
+  },{limit:2*civ.slots.length+7}).world;
+  else for(let i=0;i<60&&w.position.date===d;i++){
+   const ctx=progressionContext(w,{enableTGCareer:true});
+   if(w.position.slotId===last&&ctx.slotComplete)break;
+   const r=tgCurrentCareerReservation(w);
+   if(r){w=await playPreludeCareer(w,r,'A');continue;}
+   const lock=runtimeOf(w).history.findLast(h=>h.type==='tg-career-draw'&&h.at.date===d);
+   if(!lock||ctx.tg?.consumed&&!ctx.slotComplete){
+    const p=planProgression(ctx);assert.equal(p.status,'action',JSON.stringify({d,status:p.status,slot:w.position.slotId}));
+    w=prepareWorldOperation(w,p.request).world;continue;
+   }
+   const pending=new Set(lock.data.selected.filter(row=>civ.slots.findIndex(s=>s.id===row.slotId)>civ.slots.findIndex(s=>s.id===w.position.slotId)).map(row=>row.slotId));
+   // Finish only actual legal gameplay actions, stopping before every
+   // authoritative locked story. Internal guards still reject any attempt
+   // to move through an unresolved story or unacknowledged report.
+   w=prepareWorldSequence(w,c=>{
+    if(c.position.date!==d||c.position.slotId===last&&c.slotComplete||pending.has(c.position.slotId))return null;
+    const p=planProgression(c);assert.equal(p.status,'action',JSON.stringify({d,status:p.status,slot:c.position.slotId}));
+    return p.request;
+   },{limit:2*civ.slots.length+7}).world;
+  }
+  assert.ok(runtimeOf(w).history.some(h=>h.type==='slot-complete'&&h.at.date===d&&h.at.slotId===last));
+  const report=pendingSemesterReview(w);
+  if(report)w=apply(w,{type:'read-semester-review',reviewId:report.id},'routine');
+  if(!rolling)await scan(d,anchor);anchor=w;
+  if(args.includes('--anchor-dir')){
+   const file=option('--anchor-dir')+'/'+d+'.save';
+   await writeFile(file+'.tmp',encodeSave(createSave(w,null)));
+   await rename(file+'.tmp',file);
+  }
+  console.log(JSON.stringify({lastSchoolDay:d}));
+ }
+ await scan(until,w);
 }
 if(args.includes('--tg-pilot')){
  let pass=0,fail=0,unexecuted=0;
@@ -288,48 +567,40 @@ if(args.includes('--tg-pilot')){
  if(fail||unexecuted)process.exitCode=1;
 }
 
-function tgAttempt(date,k){return createId('attempt',['19F-TG',date,String(k)]);}
-function tgForecastRandom(attemptId){
- // Only predict seed addresses in the harness, never inject a day lock.
- // The actual official operation below must reproduce both draw and seed.
- let seed=0x811c9dc5;
- for(const c of 'TG-career-v1:'+attemptId)seed=Math.imul(seed^c.codePointAt(0),0x01000193);
- return createRandom(seed>>>0);
-}
-function tgFork(date,k,eventSeed,academicSeed=75){
- const o=root(),attemptId=tgAttempt(date,k);
- return forkWorldAttempt(o,{attemptId,seeds:{settlement:75,streams:Object.fromEntries(Object.keys(o.random).map(key=>[key,key==='events'?eventSeed:key==='academics'?academicSeed:75]))}});
-}
 if(args.includes('--tg-discover')){
  const limit=args.includes('--seed-limit')?Number(option('--seed-limit')):32;
  const senior=args.includes('--tg-senior'),transfer=args.includes('--tg-transfer'),former=args.includes('--tg-former'),rank=args.includes('--tg-rank');
- const context=senior?'senior':transfer?'transfer':former?'former':rank?'rank':null;
+ const context=senior?'senior':transfer?'transfer':former?'former':rank?'rank':warmRetryAnchor?'warm':null;
  const academicSeed=args.includes('--academic-seed')?Number(option('--academic-seed')):75;
+ // Fresh fixtures do not yet have the academic stream. The first official
+ // academic action uses this event seed and creates the separate stream.
+ const scoutingEventSeed=args.includes('--event-seed')?Number(option('--event-seed')):rank?academicSeed:75;
  assert.ok([senior,transfer,former,rank].filter(Boolean).length<=1);
- const ranked=rank?rankingQualificationWorld(tgFork(start,0,75,academicSeed)):null;
+ const ranked=rank?rankingQualificationWorld(tgFork(start,0,scoutingEventSeed,academicSeed)):null;
  const from=args.includes('--from')?option('--from'):senior?'2028-07-24':transfer?TRANSFER_FROM:former?FORMER_FROM:rank?ranked.date:start;
  const until=args.includes('--until')?option('--until'):senior?'2029-05-29':transfer?addDays(TRANSFER_FROM,35):former?addDays(FORMER_FROM,35):rank?addDays(ranked.date,35):end;
+ const targets=args.includes('--scout-ids')?new Set(option('--scout-ids').split(',')):null;
  const found=new Set(),legal=new Set();
  const save=args.includes('--out')?option('--out'):null;
  if(save){try{for(const line of (await readFile(save,'utf8')).split('\n').filter(Boolean)){
   const row=JSON.parse(line);if(row.fingerprint===fingerprint&&row.id)found.add(row.id);
  }}catch(error){if(error.code!=='ENOENT')throw error;}}
- const initial=context?tgFork(from,0,75):root(),baseline=transfer||former?transferQualificationWorld(initial,context):rank?ranked.w:initial;
+ const initial=context?tgFork(from,0,scoutingEventSeed,academicSeed,context==='warm'):root(),baseline=transfer||former?transferQualificationWorld(initial,context):rank?ranked.w:initial;
  let days=0;
  function scan(date,anchor){
   if(pDay(date).category!=='TG')return;
   const world=academicAt(anchor,date,pDay(date).firstSlot);
-  const {day,hasTWindow,candidates}=buildTgCareerEligibility(world,TG_CAREER_CATALOG);
-  for(const row of candidates)legal.add(row.storyId);
-  if(!candidates.some(x=>!found.has(x.storyId)))return;
+  const {day,hasTWindow,candidates}=buildTgCareerEligibility(world,TG_CAREER_CATALOG,{usedStoryIds:usedTgIds(world)});
+  for(const row of candidates)if(!targets||targets.has(row.storyId))legal.add(row.storyId);
+  if(!candidates.some(x=>(!targets||targets.has(x.storyId))&&!found.has(x.storyId)))return;
   const casting=tgCastingContext(world);
   for(let k=0;k<limit;k++){
    const rng=tgForecastRandom(tgAttempt(date,k)),randomBefore=rng.snapshot();
    const draw=planTgDraw(rng,{hasTWindow,candidates,slots:day.slots,casting});
    for(const picked of draw.selected){
-    if(found.has(picked.storyId))continue;
+    if((targets&&!targets.has(picked.storyId))||found.has(picked.storyId))continue;
     found.add(picked.storyId);
-    const record=JSON.stringify({fingerprint,id:picked.storyId,date,slot:picked.slotId,k,randomBefore,...(context?{context}:{}),...(rank?{academicSeed}:{})});
+    const record=JSON.stringify({fingerprint,id:picked.storyId,date,slot:picked.slotId,k,randomBefore,...(context?{context}:{}),...(rank?{academicSeed}:{}) ,...(scoutingEventSeed!==75||context==='warm'?{scoutingEventSeed}:{}),...(context==='warm'?{warmPrefixDigest}:{})});
     if(save)appendFileSync(save,record+'\n');
     console.log(record);
    }
@@ -343,11 +614,12 @@ if(args.includes('--tg-discover')){
   anchor=w;
  }});
  for(;date<=until;date=addDays(date,1))scan(date,anchor);
- console.log(JSON.stringify({dateScope:[from,until],processed:days,legalCandidates:legal.size,witnesses:found.size,meaning:'Forecast only; formal re-execution still required.'}));
+ console.log(JSON.stringify({dateScope:[from,until],processed:days,legalCandidates:legal.size,...(targets?{eligibleTargets:[...legal],foundTargets:[...found].filter(id=>targets.has(id))}:{}),witnesses:found.size,meaning:'Forecast only; formal re-execution still required.'}));
 }
 
 function tgWorldForWitness(witness,eventSeed){
- const fork=tgFork(witness.date,witness.k,eventSeed,witness.academicSeed);
+ if(witness.context==='warm')assert.equal(warmPrefixDigest,witness.warmPrefixDigest);
+ const fork=tgFork(witness.date,witness.k,eventSeed,witness.academicSeed,witness.context==='warm');
  const prepared=witness.context==='senior'?seniorQualificationWorld(fork,witness.date):
   ['transfer','former'].includes(witness.context)?transferQualificationWorld(fork,witness.context):
   witness.context==='rank'?rankingQualificationWorld(fork).w:fork;
@@ -361,7 +633,7 @@ function tgFixtureFromWitness(witness,eventSeed){
   // A fresh fixture may initialize its academic stream from its event seed.
   // Re-scout against those actual rehearsed records. This loop is read-only:
   // the selected address must still be independently rebuilt and committed.
-  const {day,hasTWindow,candidates}=buildTgCareerEligibility(at,TG_CAREER_CATALOG);
+  const {day,hasTWindow,candidates}=buildTgCareerEligibility(at,TG_CAREER_CATALOG,{usedStoryIds:usedTgIds(at)});
   assert.ok(candidates.some(row=>row.storyId===actual.id),'case absent from qualified pool for this rehearsal seed');
   const casting=tgCastingContext(at);
   let retry=null;
@@ -383,7 +655,9 @@ function tgFixtureFromWitness(witness,eventSeed){
  assert.deepEqual(lock.randomBefore,actual.randomBefore,'committed seed differs from verified probe');
  const picked=lock.selected.find(s=>s.storyId===actual.id);
  assert.deepEqual(picked,predicted,'committed draw differs from verified probe');
- const w=academicAt(drawn,actual.date,picked.slotId),r=tgCurrentCareerReservation(w);
+ const savedDraw=restoreSave(encodeSave(createSave(drawn,null))).world;
+ assert.deepEqual(runtimeOf(savedDraw).history.findLast(h=>h.type==='tg-career-draw').data,lock);
+ const w=academicAt(savedDraw,actual.date,picked.slotId),r=tgCurrentCareerReservation(w);
  assert.equal(r?.storyId,actual.id,'cannot reopen the persisted legal reservation');
  return {c:null,w,r,drawSeed:actual.k};
 }
@@ -392,10 +666,12 @@ if(args.includes('--tg-from-witness')){
  const input=option('--tg-from-witness'),kind=args.includes('--kind')?option('--kind'):null;
  const max=args.includes('--limit')?Number(option('--limit')):Infinity;
  const startId=args.includes('--id')?option('--id'):null;
+ const onlyResults=args.includes('--only-results')?new Set(option('--only-results').split(',')):null;
+ if(onlyResults)assert.ok([...onlyResults].every(id=>/^R[1-8]$/.test(id)),'Only comma-separated R1–R8 are supported');
  const save=args.includes('--out')?option('--out'):null;
  const meta=new Map(TG_CAREER_CATALOG.map(row=>[row.id,row]));
  const rows=(await readFile(input,'utf8')).split('\n').filter(Boolean).map(line=>JSON.parse(line))
-  .filter(row=>row.fingerprint===fingerprint&&meta.has(row.id)&&(!kind||kind===meta.get(row.id).type)&&(!startId||row.id===startId));
+  .filter(row=>(row.fingerprint===fingerprint||args.includes('--revalidate-witness'))&&meta.has(row.id)&&(!kind||kind===meta.get(row.id).type)&&(!startId||row.id===startId));
  const allRows=new Map(rows.map(row=>[row.id,row])),done=new Set();
  const shards=args.includes('--shard')?option('--shard').split('/').map(Number):[0,1];
  assert.ok(shards.length===2&&Number.isInteger(shards[0])&&Number.isInteger(shards[1])&&shards[0]>=0&&shards[1]>shards[0]);
@@ -405,35 +681,49 @@ if(args.includes('--tg-from-witness')){
   for(const row of (await readFile(save,'utf8')).split('\n').filter(Boolean).map(line=>JSON.parse(line)))
    if(row.fingerprint===fingerprint&&row.status==='pass'&&row.sha===meta.get(row.id)?.sha256)done.add(row.id+'|'+row.result);
  }catch(error){if(error.code!=='ENOENT')throw error;}}
- let checked=0,failed=0,unexecuted=0,stories=0;
+ let checked=0,failed=0,unexecuted=0,stories=0,reservationExported=false;
  for(const witness of byId.values()){
   if(stories++>=max)break;
   const row=meta.get(witness.id),count=row.type==='T'?8:4;
   const preloaded=await loadTgCareerResultSource({storyId:row.id,type:row.type,sourceSha256:row.sha256},path=>readFile(new URL(path,base)));
-  const picks=new Map(),fixtures=new Map();
-  for(let seed=75;seed<140&&picks.size<count;seed++){
-   for(const optionId of 'ABCD'){
-    const outcome=drawTgCareerResult(preloaded,optionId,createRandom(seed).snapshot());
-    if(!picks.has(outcome.resultId))picks.set(outcome.resultId,{seed,optionId});
-   }
-  }
-  for(let i=1;i<=count;i++){
-   const result='R'+i,key=row.id+'|'+result;
-   if(done.has(key)){checked++;continue;}
-   let evidence;
-   const p=picks.get(result);
-   try{
-    if(!p){
-     evidence={id:row.id,sha:row.sha256,result,status:'unexecuted',reason:'No legal source-matrix RNG result witness'};
-    }else{
-     if(!fixtures.has(p.seed))fixtures.set(p.seed,tgFixtureFromWitness(witness,p.seed));
-     evidence={...await playTgCareer(fixtures.get(p.seed),preloaded,p.optionId,result),seed:p.seed,drawSeed:fixtures.get(p.seed).drawSeed};
-    }
-   }catch(error){evidence={id:row.id,sha:row.sha256,result,status:'fail',reason:error.message,stack:error.stack?.split('\n').slice(0,5)};}
+  const expectedKeys=new Set(Array.from({length:count},(_,i)=>'R'+(i+1)).filter(id=>!onlyResults||onlyResults.has(id)));
+  const pendingKeys=new Set([...expectedKeys].filter(result=>!done.has(row.id+'|'+result))); checked+=expectedKeys.size-pendingKeys.size;
+  const seedFirst=witness.scoutingEventSeed??75;
+  const seedList=witness.scoutingEventSeed?[...new Set([seedFirst,83,91,103,113,...Array.from({length:40},(_,i)=>seedFirst+i)])]:Array.from({length:65},(_,i)=>seedFirst+i);
+  const misses=[];
+  async function record(evidence){
    if(evidence.status==='pass')checked++;else if(evidence.status==='fail')failed++;else unexecuted++;
    const line=JSON.stringify({fingerprint,...evidence});
    if(save)await appendFile(save,line+'\n');console.log(line);
   }
+  for(const seed of seedList){
+   if(!pendingKeys.size)break;
+   const choices=[...'ABCD'].map(optionId=>[optionId,drawTgCareerResult(preloaded,optionId,createRandom(seed).snapshot()).resultId])
+    .filter(([,result])=>pendingKeys.has(result));
+   if(!choices.length)continue;
+   let fixture;
+   try{fixture=tgFixtureFromWitness(witness,seed);}
+   catch(error){
+    if(/^case absent from qualified pool|^no alternate lawful draw/.test(error.message)){
+     misses.push([seed,error.message]);continue;
+    }
+    throw error;
+   }
+   if(args.includes('--reservation-out')&&!reservationExported){
+    await writeFile(option('--reservation-out'),encodeSave(createSave(fixture.w,fixture.c)));
+    reservationExported=true;
+   }
+   for(const [optionId,result] of choices){
+    if(!pendingKeys.has(result))continue;
+    let evidence;
+    try{evidence={...await playTgCareer(fixture,preloaded,optionId,result),seed,drawSeed:fixture.drawSeed,...(witness.context==='warm'?{warmPrefixDigest}:{})};}
+    catch(error){evidence={id:row.id,sha:row.sha256,result,status:'fail',reason:error.message,stack:error.stack?.split('\n').slice(0,5)};}
+    pendingKeys.delete(result);
+    await record(evidence);
+   }
+  }
+  for(const result of pendingKeys)await record({id:row.id,sha:row.sha256,result,status:'unexecuted',reason:'No qualified rehearsal seed for this result in the bounded search',rehearsalMisses:misses});
+
  }
  console.log(JSON.stringify({selection:kind??'TG',checked,failed,unexecuted,discovered:byId.size}));
  if(failed||unexecuted)process.exitCode=1;

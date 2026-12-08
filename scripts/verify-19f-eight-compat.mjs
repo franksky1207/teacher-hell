@@ -17,6 +17,7 @@ import {assessmentCalendar,calendarDay,teachingTerm,SENIOR_CALENDAR_VERSION} fro
 import {eventWorld} from '../test/support/event-fixtures.js';
 import {academicAt} from '../test/support/senior-academic.js';
 import {createId} from '../src/contracts/foundation.js';
+import {runtimeOf} from '../src/runtime/model.js';
 import {academicState} from '../src/runtime/academics.js';
 import {forkWorldAttempt} from '../src/runtime/transactions.js';
 import {seniorQualificationWorld} from './verify-19f-senior-context.mjs';
@@ -122,8 +123,9 @@ if(argv.includes('--probe')){
  }
  const shard=opt('--shard')?.split('/').map(Number)??[0,1];
  assert.ok(shard.length===2&&shard.every(Number.isInteger)&&shard[0]>=0&&shard[1]>shard[0]);
- let processed=0,groupNo=0;
+ let processed=0;
  const heavyCache=new Map();
+ let sharedKey=null,sharedWorld=null;
  const rankKey=([date,seed,k,academicSeed,context])=>JSON.stringify([date,seed,academicSeed,context]);
  const checkpoint=opt('--checkpoint'), finished=new Map();
  if(checkpoint)try{
@@ -135,7 +137,8 @@ if(argv.includes('--probe')){
   }
  }catch(e){if(e.code!=='ENOENT')throw e;}
  const load=key=>JSON.parse(key);
- const selectedGroups=[...groups].filter(()=>groupNo++%shard[1]===shard[0])
+ const workerFor=key=>createHash('sha256').update(rankKey(load(key))).digest().readUInt32BE(0)%shard[1];
+ const selectedGroups=[...groups].filter(([key])=>workerFor(key)===shard[0])
   .sort(([a],[b])=>Number(load(a).at(-1)==='senior')-Number(load(b).at(-1)==='senior')||rankKey(load(a)).localeCompare(rankKey(load(b))));
  function reconstruct(date,seed,k,academicSeed,context){
    let w=forkWorldAttempt(opening,{attemptId:createId('attempt',['19F-TG',date,String(k)]),seeds:{settlement:75,streams:Object.fromEntries(Object.keys(opening.random).map(s=>[s,s==='events'?seed:s==='academics'?academicSeed:75]))}});
@@ -148,6 +151,21 @@ if(argv.includes('--probe')){
   const a=oldEligibility.buildTgCareerEligibility(w,oldScoped),b=buildTgCareerEligibility(w,scoped);
   return a.hasTWindow===b.hasTWindow&&JSON.stringify(a.candidates)===JSON.stringify(b.candidates);
  };
+ // Independently compare every input to the locked native draw projection
+ // (both versions) across two real senior fixtures before sharing a
+ // prepared world. Prior TG draws opt out, since their stream/seen list
+ // depends on a committed attempt. This optimization only checks validity
+ // of an existing historical proof: it cannot manufacture a new proof.
+ function snapshotDigest(w){
+  if(runtimeOf(w).history.some(h=>h.type==='tg-career-draw'))return null;
+  const original=oldEligibility.buildTgCareerEligibility(w,previous);
+  const revised=buildTgCareerEligibility(w,catalog);
+  return createHash('sha256').update(JSON.stringify([
+   w.position,w.identity.playerId,w.numeric.evolution.world,
+   original.day.slots,original.hasTWindow,original.candidates,
+   revised.day.slots,revised.hasTWindow,revised.candidates
+  ])).digest('hex');
+ }
  console.log(JSON.stringify({remainingGroups:selectedGroups.length,alreadyCompared:carryCompared.length,ambiguous:unresolved.length}));
  for(const [key,rows] of selectedGroups){
   const previousResult=finished.get(key);
@@ -156,24 +174,30 @@ if(argv.includes('--probe')){
   const [date,seed,k,academicSeed,context]=JSON.parse(key);
   try{
    const seedContext=rankKey([date,seed,k,academicSeed,context]);
+   if(sharedKey!==seedContext){sharedKey=seedContext;sharedWorld=null;}
    let w=null, sameScope=heavyCache.get(seedContext);
    if(sameScope===undefined){
     w=reconstruct(date,seed,k,academicSeed,context);
     sameScope=scopeEqual(w);
     // The changed predicates consult only the pinned timetable, legal
-    // role/care facts, and academic records. In these isolated historical
-    // preparers the attempt number changes provenance and initial T/G
-    // draw, not the academic stream, admissions, attendance or roster.
-    // Confirm the scoped comparison with a second actual native fork.
-    if(sameScope&&context==='senior')sameScope=scopeEqual(reconstruct(date,seed,k+4096,academicSeed,context));
-    if(context==='senior')heavyCache.set(seedContext,sameScope);
+    // role/care facts, and academic records. Confirm using a second actual
+    // native fork, or reconstruct each exact world.
+    if(context==='senior'){
+     const firstDigest=sameScope?null:snapshotDigest(w);
+     w=null;
+     const sibling=reconstruct(date,seed,k+4096,academicSeed,context);
+     if(sameScope)sameScope=scopeEqual(sibling);
+     else if(firstDigest!==null&&snapshotDigest(sibling)===firstDigest)sharedWorld=sibling;
+     heavyCache.set(seedContext,sameScope);
+    }
    }
    if(sameScope){
     for(const v of rows)carryCompared.push({id:v.id,label:v.result,date,seed,k,
      reason:'unchanged scoped candidate array and theme flags; all other rows and draw engine unchanged'});
     continue;
    }
-   w??=reconstruct(date,seed,k,academicSeed,context);
+   w??=sharedWorld?{...sharedWorld,identity:{...sharedWorld.identity,attemptId:createId('attempt',['19F-TG',date,String(k)])}}:
+    reconstruct(date,seed,k,academicSeed,context);
    const prior=oldDraw.tgDrawRecord(w);
    const next=tgDrawRecord(w);
    // A bookkeeping-only catalog version is permitted; source and the

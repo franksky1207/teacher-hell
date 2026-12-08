@@ -355,3 +355,27 @@ test('G1256 and G1321 require real night study on the legal day or cannot use th
   assert.equal(q('2026-09-02',slot,id).length,0);
  }
 });
+
+test('G0605 requires the caregiver’s own unique current in-class child as well as an onsite parent visit',()=>{
+ const w=world('2026-09-01','noon'),s=tgCareerStory('G0605'),n=w.numeric.evolution.world;
+ n.registry.profiles={care:{primaryContact:true}};
+ const candidates=()=>buildTgCareerEligibility(w,[s]).candidates;
+ assert.deepEqual(candidates()[0].bindingsBySlot.noon,[{guardian_a:'care'}]);
+ n.careLinks.push({caregiverId:'care',studentId:'b'}); // sibling in another class is not a match
+ assert.equal(candidates().length,1);
+ n.registry.enrollments[1].classId='home';
+ assert.equal(candidates().length,0);
+ n.careLinks.shift();n.registry.enrollments[1].until='2026-09-01';
+ assert.equal(candidates().length,0);
+});
+
+test('G1372 and G1376 use distinct approved school visit slots without assuming an unrestricted visitor',()=>{
+ const eligible=(s,w)=>buildTgCareerEligibility(w,[tgCareerStory(s)]).candidates;
+ const day=world('2026-09-01','early');
+ assert.equal(eligible('G1372',day).length,0);
+ day.numeric.evolution.world.registry.profiles={care:{primaryContact:true}};
+ assert.deepEqual(eligible('G1372',day)[0].slotIds,['early']);
+ assert.deepEqual(eligible('G1376',day)[0].slotIds,['noon']);
+ day.position.slotId='p1';
+ assert.equal(eligible('G1372',day).length,0);
+});

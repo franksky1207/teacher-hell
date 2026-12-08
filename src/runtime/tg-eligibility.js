@@ -185,6 +185,11 @@ function hasProof(check,ctx,bindings){
  const {world,rt,academic,facts,before}=ctx;
  const resolved=key=>key==='teacher'?world.identity.playerId:bindings[key];
  const person=resolved(check.role);
+ if(check.kind==='linked-present-child'){
+   if(!person)return false;
+   const linked=[...new Set(ctx.n.careLinks.filter(r=>r.caregiverId===person&&ctx.home.includes(r.studentId)).map(r=>r.studentId))];
+   return linked.length===1&&ctx.presentStudent.get(linked[0])===true;
+ }
  if(check.kind==='other-present-transfer'){
    if(!person||![1,2,3].includes(check.maxEntryGrade))return false;
    const used=new Set(Object.values(bindings));

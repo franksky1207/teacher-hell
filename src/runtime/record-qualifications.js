@@ -10,8 +10,9 @@ import {addDays} from '../calendar/civil.js';
 export const ACADEMIC_RECORD_QUERIES=Object.freeze(['required-credit-deficit','credit-deficit','makeup-failed','makeup-one-point-short','makeup-due-today','makeup-due-tomorrow','remedial-credit-yesterday','published-own-autumn-grade-3']);
 export const GSAT_REGISTRATION_QUERIES=Object.freeze(['gsat-registered','gsat-not-registered']);
 export const GSAT_RELEASE_QUERIES=Object.freeze(['gsat-own-published','gsat-nonparticipant-after-release']);
-export const GSAT_PEER_QUERIES=Object.freeze([...GSAT_REGISTRATION_QUERIES,'gsat-own-published']);
-export const ENTRANCE_RECORD_QUERIES=Object.freeze(['stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected','latest-gsat-mock-improved',...GSAT_REGISTRATION_QUERIES,...GSAT_RELEASE_QUERIES]);
+export const APPLICATION_FIRST_STAGE_QUERIES=Object.freeze(['application-first-stage-published','application-first-stage-none','application-first-stage-one','application-first-stage-one-with-rejection','application-first-stage-multiple','application-first-stage-three','application-first-stage-pass']);
+export const ENTRANCE_PEER_QUERIES=Object.freeze([...GSAT_REGISTRATION_QUERIES,'gsat-own-published',...APPLICATION_FIRST_STAGE_QUERIES]);
+export const ENTRANCE_RECORD_QUERIES=Object.freeze(['stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected','latest-gsat-mock-improved',...GSAT_REGISTRATION_QUERIES,...GSAT_RELEASE_QUERIES,...APPLICATION_FIRST_STAGE_QUERIES]);
 export function validateRecordCondition(c,queries){
  assertShape(c,['kind','query','subject']);
  if(c.kind!=='record-v1'||!queries.includes(c.query)||!['participant','caregiver-student'].includes(c.subject))throw new RangeError('RECORD_QUALIFICATION: unknown version/query/subject');
@@ -66,10 +67,39 @@ export function academicRecordEligible(w,personId,condition,s){
   return true;
  });
 }
+// First-stage stories use the actual published breakdown of the general
+// application route. Later interview/results and the technical route cannot
+// supply this condition. An empty or incomplete list is not a failed application.
+function applicationFirstStageRecord(s,personId,subject,w){
+ const id=qualificationStudent(w,personId,subject),e=s.entrance,p=e?.students[id],today=w?.position.date;
+ if(!id||!p||!today)return null;
+ const nodes=admissionCalendar(e.cohort,SENIOR_CALENDAR_VERSION);
+ const exact=(kind)=>{
+  const spec=nodes.find(n=>n.kind===kind);
+  return spec&&spec.date<=today&&e.completed?.some(n=>n.id===spec.id&&n.kind===kind&&n.date===spec.date)?spec:null;
+ };
+ const register=exact('application-register'),screen=exact('application-screen');
+ if(!register||!screen||typeof p.joinedAt!=='string'||p.joinedAt>register.date)return null;
+ const apps=(p.applications??[]).filter(a=>a.route==='application');
+ if(!apps.length||new Set(apps.map(a=>a.programmeId)).size!==apps.length||
+   apps.some(a=>typeof a.programmeId!=='string'||!a.programmeId||a.screenedAt!==screen.date||
+     !['screened','rejected'].includes(a.status)||a.reviewedAt||a.publishedAt))return null;
+ return {passed:apps.filter(a=>a.status==='screened').map(a=>a.programmeId),rejected:apps.filter(a=>a.status==='rejected').length};
+}
+export function applicationFirstStage(s,personId,subject,w){
+ return applicationFirstStageRecord(s,personId,subject,w)?.passed??null;
+}
 export function entranceRecordEligible(s,personId,condition,w){
  validateRecordCondition(condition,ENTRANCE_RECORD_QUERIES);
  const id=qualificationStudent(w,personId,condition.subject),p=s.entrance?.students[id],date=w?.position.date;
  if(!id||!p)return false;
+ if(APPLICATION_FIRST_STAGE_QUERIES.includes(condition.query)){
+  const result=applicationFirstStageRecord(s,personId,condition.subject,w);
+  if(!result)return false;
+  const {passed,rejected}=result;
+  return ({published:true,none:passed.length===0,one:passed.length===1,'one-with-rejection':passed.length===1&&rejected>0,multiple:passed.length>=2,
+    three:passed.length===3,pass:passed.length>0})[condition.query.slice('application-first-stage-'.length)];
+ }
  if([...GSAT_REGISTRATION_QUERIES,...GSAT_RELEASE_QUERIES].includes(condition.query)){
   const nodes=admissionCalendar(s.entrance.cohort,SENIOR_CALENDAR_VERSION);
   const matches=(kind,notAfter)=>{

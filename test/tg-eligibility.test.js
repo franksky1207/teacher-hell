@@ -1074,3 +1074,52 @@ test('G1160 checks literal civil month end without making up a range or allowing
  assert.equal(go('2026-10-31'),undefined);
  assert.deepEqual(go('2028-02-29'),{private:[{teacher_self:'player'}]});
 });
+
+test('first-stage admission qualification distinguishes published pass counts and excludes other routes or later outcomes',async()=>{
+ const {applicationFirstStage,entranceRecordEligible}=await import('../src/runtime/record-qualifications.js');
+ const {admissionCalendar}=await import('../src/calendar/admissions.js');
+ const ns=admissionCalendar(2026,SENIOR_CALENDAR_VERSION),w=world('2029-04-02','noon');
+ const [reg,screen]=['application-register','application-screen'].map(kind=>ns.find(n=>n.kind===kind));
+ const row=(programmeId,status='screened',route='application')=>({programmeId,status,route,screenedAt:screen.date});
+ const a={joinedAt:'2028-07-24',applications:[row('a'),row('b'),row('c','rejected'),row('d','screened','technical')]};
+ const entrance={cohort:2026,completed:[reg],students:{a}};
+ const go=query=>entranceRecordEligible({entrance},'a',{kind:'record-v1',subject:'participant',query:'application-first-stage-'+query},w);
+ const list=()=>applicationFirstStage({entrance},'a','participant',w);
+ assert.equal(go('published'),false);
+ entrance.completed.push(screen);
+ assert.deepEqual(list(),['a','b']);
+ assert.equal(go('multiple'),true);
+ assert.equal(go('three'),false);
+ assert.equal(go('one'),false);
+ assert.equal(go('none'),false);
+ a.applications[2].status='screened';
+ assert.equal(go('three'),true);
+ a.applications[0].status='rejected';
+ a.applications[2].status='rejected';
+ assert.equal(go('one-with-rejection'),true);
+ assert.equal(go('one'),true);
+ a.applications[1].status='rejected';
+ assert.equal(go('none'),true);
+ assert.equal(go('pass'),false);
+ a.applications[1].reviewedAt='2029-05-28';
+ assert.equal(list(),null);
+ delete a.applications[1].reviewedAt;
+ a.applications[1].programmeId='a';
+ assert.equal(list(),null);
+ a.applications=[row('only-treatment','screened','technical')];
+ assert.equal(go('none'),false);
+ a.applications=[row('only-general')];
+ assert.equal(go('one'),true);assert.equal(go('one-with-rejection'),false);
+ w.position.date='2029-03-29';
+ assert.equal(go('published'),false);
+});
+
+test('the tomorrow camp guard uses the next civil day in the same first-week T1 theme',async()=>{
+ const {allowsTgReviewDay}=await import('../src/runtime/tg-qualification-context.js');
+ const go=(date,grade=1)=>allowsTgReviewDay(calendarDay(date,grade),['tomorrow-first-summer-instruction']);
+ assert.equal(go('2026-07-23'),true);
+ assert.equal(go('2026-07-24'),false);
+ assert.equal(go('2026-07-27'),false);
+ assert.equal(go('2026-07-23',2),false);
+ assert.equal(go('2026-09-02'),false);
+});

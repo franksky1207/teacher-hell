@@ -8,7 +8,7 @@ import {TG_REVIEW_PACKETS} from './tg-qualification-reviews.generated.js';
 import {TG_COMPILED_G} from './tg-compiled-g.generated.js';
 import {TG_COMPILED_T} from './tg-compiled-t.generated.js';
 import {TG_REVIEWED_T63,interviewContextCompatible} from './tg-reviewed-t63.js';
-import {qualificationStudent,GSAT_PEER_QUERIES} from './record-qualifications.js';
+import {qualificationStudent,applicationFirstStage,ENTRANCE_PEER_QUERIES} from './record-qualifications.js';
 import {runtimeCalendarDay,retiredAftercareReservation} from './aftercare-calendar.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
 import {academicState,academicEligible} from './academics.js';
@@ -243,6 +243,13 @@ function hasProof(check,ctx,bindings){
    const ties=ctx.registry.assignments.filter(a=>a.personId===person&&a.classId===ctx.registry.homeClassId&&a.roleId===8);
    return ties.some(a=>a.from>=start&&active(a,ctx.day.date))&&!ties.some(a=>a.from<start);
  }
+ if(['shared-first-stage-pass','other-present-home-first-stage-pass-shared'].includes(check.kind)){
+   if(!person||ctx.presentStudent.get(person)!==true)return false;
+   const results=academic(),own=applicationFirstStage(results,person,'participant',world);
+   if(!own?.length)return false;
+   const pool=check.kind==='shared-first-stage-pass'?[resolved(check.other)]:ctx.home.filter(id=>!Object.values(bindings).includes(id));
+   return pool.some(id=>id!==person&&ctx.presentStudent.get(id)===true&&applicationFirstStage(results,id,'participant',world)?.some(p=>own.includes(p)));
+ }
  if(check.kind==='other-present-home-student'){
    if(!person)return false;
    const used=new Set(Object.values(bindings));
@@ -251,7 +258,7 @@ function hasProof(check,ctx,bindings){
    if(ctx.n.people[person]?.kind==='caregiver')
      for(const link of ctx.n.careLinks)if(link.caregiverId===person)used.add(link.studentId);
    const minimum=check.minimum??1;
-   if(check.entranceQuery!==undefined&&!GSAT_PEER_QUERIES.includes(check.entranceQuery))return false;
+   if(check.entranceQuery!==undefined&&!ENTRANCE_PEER_QUERIES.includes(check.entranceQuery))return false;
    return isTgPeerMinimum(minimum)&&ctx.home.filter(id=>!used.has(id)&&ctx.presentStudent.get(id)===true&&
      (check.entranceQuery===undefined||entranceCondition(academic(),id,{kind:'record-v1',query:check.entranceQuery,subject:'participant'},world))).length>=minimum;
  }

@@ -126,3 +126,17 @@ test('the exact player_teacher slot compiles only when the formal cast identifie
   await assert.rejects(compileReviewRecord(root,wrong,row),/only the original player role/);
  }
 });
+
+test('scoped P-stage evidence verifies exact family-day, exchange, and signed first-stage rows',async()=>{
+ const packet=id=>id.startsWith('T6-')?'t6':Number(id.slice(3))<88?'t1a':'t1b';
+ for(const id of ['T1-061','T1-075','T1-087','T1-115','T6-049']){
+  const s=tgCareerStory(id);
+  const lines=await readFile(join(root,'scripts/tg-qualification-reviews/20261208-p-'+packet(id)+'.jsonl'),'utf8');
+  const row=lines.trim().split('\n').map(JSON.parse).find(x=>x.id===id);
+  assert.ok(row,id);
+  assert.equal((await compileReviewRecord(root,s,row)).evidence.path,row.evidencePath);
+  await assert.rejects(compileReviewRecord(root,{...s,poolId:'T6-4:after'},row),/exact|match/);
+  if(['T1-075','T1-087','T6-049'].includes(id))
+   await assert.rejects(compileReviewRecord(root,{...s,seedId:'S9999'},row),/exact|match/);
+ }
+});

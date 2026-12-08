@@ -8,7 +8,7 @@ import {inventoryRows} from './tg-qualification-inventory.mjs';
 import {CALENDAR,calendarDay,gradeAt,SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
 import {TG_BASE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {TG_DAY_CONDITIONS,TG_SLOT_CONDITIONS,isTgPeerMinimum} from '../src/runtime/tg-qualification-context.js';
-import {ACADEMIC_RECORD_QUERIES,ENTRANCE_RECORD_QUERIES,GSAT_REGISTRATION_QUERIES} from '../src/runtime/record-qualifications.js';
+import {ACADEMIC_RECORD_QUERIES,ENTRANCE_RECORD_QUERIES,GSAT_PEER_QUERIES} from '../src/runtime/record-qualifications.js';
 
 const repo=fileURLToPath(new URL('../',import.meta.url));
 const input='scripts/tg-qualification-reviews';
@@ -151,6 +151,10 @@ function reviewChecks(checks,cast,id){
    keys(c,['kind','role','contactMode'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite')&&
      ['onsite','remote'].includes(c.contactMode),id,'reviewed caregiver opening requires a present student and an explicit contact mode');
+  }else if(c.kind==='active-home-class-officer'){
+   keys(c,['kind','role'],id);
+   need(cast.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite'),
+     id,'a class office requires an actual on-site student');
   }else if(c.kind==='linked-present-child'){
    keys(c,['kind','role'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='caregiver'&&['opening-onsite','opening-contact'].includes(r.mode)),id,'on-site child requires a reviewed caregiver opening');
@@ -161,11 +165,11 @@ function reviewChecks(checks,cast,id){
    keys(c,['kind','role','minimum','entranceQuery'],id);
    need(c.minimum===undefined||isTgPeerMinimum(c.minimum),id,'peer minimum must be an integer between one and 41');
    const reporting=cast.find(r=>r.key===c.role);
-   need(c.entranceQuery===undefined||reporting?.kind==='student'&&GSAT_REGISTRATION_QUERIES.includes(c.entranceQuery),
-     id,'unbound registration check needs a reviewed on-site student and approved query');
-   need(reporting?.kind==='student'&&reporting.mode==='onsite'||
+   need(c.entranceQuery===undefined||reporting?.kind==='student'&&GSAT_PEER_QUERIES.includes(c.entranceQuery),
+     id,'unbound admissions check needs a reviewed on-site student and approved query');
+   need(['student','staff'].includes(reporting?.kind)&&reporting.mode==='onsite'||
      reporting?.kind==='caregiver'&&reporting.mode==='opening-onsite'&&checks.some(x=>x.kind==='linked-present-child'&&x.role===c.role),
-     id,'an unbound peer requires an on-site student or the present child of an on-site caregiver');
+     id,'an unbound peer requires an on-site student, assigned staff or present child of an on-site caregiver');
   }else if(c.kind==='other-present-transfer'){
    keys(c,['kind','role','maxEntryGrade','minDaysAfterTransfer','maxDaysAfterTransfer','minimumOtherPeers'],id);
    need(cast.some(r=>r.key===c.role&&['student','staff'].includes(r.kind)&&r.mode==='onsite')&&
@@ -217,7 +221,7 @@ export async function compileReviewRecord(root,story,entry){
  for(const r of entry.cast){
   keys(r,['key','kind','mode','roleId','teachesHome','teachesSameGrade','administrativeOffice','alsoOfficeRole','completedTransfer','familyRole'],id);
   need(roles[r.kind]?.includes(r.mode),id,'unknown cast kind or interaction mode');
-  if(r.kind==='player')need(/^teacher_/.test(r.key)||r.key==='player'&&story.roleSlots.some(s=>s.key==='player'&&s.qualification.includes('玩家導師本人')),id,'only the original player role can represent the player');
+  if(r.kind==='player')need(/^teacher_/.test(r.key)||['player','player_teacher'].includes(r.key)&&story.roleSlots.some(s=>s.key===r.key&&s.qualification.includes('玩家導師本人')),id,'only the original player role can represent the player');
   if(r.completedTransfer!==undefined)need(r.kind==='student'&&r.completedTransfer===true,id,'invalid transfer guard');
   if(r.familyRole!==undefined)need(r.kind==='caregiver'&&['father','mother','guardian'].includes(r.familyRole),id,'invalid caregiver family role');
   if(r.kind==='staff'){

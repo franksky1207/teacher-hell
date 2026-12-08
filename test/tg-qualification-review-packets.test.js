@@ -114,3 +114,15 @@ test('signed T6-1 approval is confined to the exact scoped story, seed and offic
  await assert.rejects(compileReviewRecord(root,{...story,seedId:'S0001'},row),/exact ID, seed/);
  await assert.rejects(compileReviewRecord(root,{...story,window:{...story.window,dates:story.window.dates.slice(1)}},row),/exact ID, seed/);
 });
+
+test('the exact player_teacher slot compiles only when the formal cast identifies the player as homeroom teacher',async()=>{
+ for(const id of ['G1700','G1708']){
+  const story=tgCareerStory(id),packet=join(root,'scripts/tg-qualification-reviews/20261208-n-g03.jsonl');
+  const row=(await readFile(packet,'utf8')).trim().split('\n').map(JSON.parse).find(x=>x.id===id);
+  const {rule}=await compileReviewRecord(root,story,row);
+  assert.deepEqual(rule.roles,[{key:'player_teacher',kind:'player',mode:'onsite'}]);
+  assert.deepEqual(rule.slotIds,['private']);
+  const wrong={...story,roleSlots:story.roleSlots.map(s=>({...s,qualification:'不是玩家的其他角色'}))};
+  await assert.rejects(compileReviewRecord(root,wrong,row),/only the original player role/);
+ }
+});

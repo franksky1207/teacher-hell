@@ -930,3 +930,109 @@ test('T5-129 uses a real primary caregiver for the bound child without binding o
  assert.equal(go(),undefined);
  assert.equal(rt(w).facts.length,0);
 });
+
+test('T6 GSAT release requires committed canonical milestones and separates registered examinees from a nonparticipant',async()=>{
+ const {entranceRecordEligible}=await import('../src/runtime/record-qualifications.js');
+ const {admissionCalendar}=await import('../src/calendar/admissions.js');
+ const nodes=admissionCalendar(2026,SENIOR_CALENDAR_VERSION);
+ const [register,exam,release]=['gsat-register','gsat-exam','gsat-release'].map(kind=>nodes.find(n=>n.kind===kind));
+ const w=world(release.date,'noon'),a={joinedAt:'2026-07-20'},b={joinedAt:'2026-07-20',
+   gsat:{registered:true,examDate:exam.date,published:true,publishedAt:release.date}};
+ const mark=({id,kind,date})=>({id,kind,date});
+ const entrance={cohort:2026,completed:[mark(register),mark(exam)],students:{a,b}};
+ const go=(query,person)=>entranceRecordEligible({entrance},person,{kind:'record-v1',query,subject:'participant'},w);
+ const own='gsat-own-published', non='gsat-nonparticipant-after-release';
+ assert.equal(go(own,'b'),false);
+ assert.equal(go(non,'a'),false);
+ entrance.completed.push(mark(release));
+ assert.equal(go(own,'b'),true);
+ assert.equal(go(non,'a'),true);
+ assert.equal(go(own,'a'),false);
+ assert.equal(go(non,'b'),false);
+ w.position.date=addDays(release.date,-1);
+ assert.equal(go(own,'b'),false);
+ assert.equal(go(non,'a'),false);
+ w.position.date=release.date;
+ b.gsat.publishedAt=addDays(release.date,-1);
+ assert.equal(go(own,'b'),false);
+ b.gsat.publishedAt=release.date;
+ entrance.completed[1].date=addDays(exam.date,-1);
+ assert.equal(go(own,'b'),false);
+ a.gsat={registered:false,published:true};
+ assert.equal(go(non,'a'),false);
+ a.gsat=null;a.joinedAt=addDays(register.date,1);
+ assert.equal(go(non,'a'),false);
+});
+
+test('reviewed private G player-only parts bind the actual player and no student',()=>{
+ const w=world('2026-09-02','early'),ids=['G1700','G1708'],catalog=ids.map(tgCareerStory);
+ const actual=buildTgCareerEligibility(w,catalog);
+ assert.deepEqual(actual.candidates.map(c=>c.bindingsBySlot),[{private:[{player_teacher:'player'}]},{private:[{player_teacher:'player'}]}]);
+ assert.deepEqual(buildTgCareerEligibility(w,catalog,{usedStoryIds:ids}).candidates,[]);
+ w.position.date='2026-09-05';
+ assert.deepEqual(buildTgCareerEligibility(w,catalog).candidates,[]);
+});
+
+test('G0116 establishes rain in its opening without simulating weather, but must have a present linked child',()=>{
+ const w=world('2026-09-02','noon'),story=tgCareerStory('G0116'),n=w.numeric.evolution.world;
+ n.registry.profiles={care:{primaryContact:true}};
+ const go=()=>buildTgCareerEligibility(w,[story]).candidates[0]?.bindingsBySlot;
+ assert.deepEqual(go(),{noon:[{guardian_a:'care'}]});
+ n.registry.enrollments[0].until='2026-09-02';
+ assert.equal(go(),undefined);
+ n.registry.enrollments[0].until=null;w.position.date='2026-10-05';
+ assert.equal(go(),undefined);
+});
+
+test('T6-001 and T6-007 read actual replayed GSAT publication and bind different students',async()=>{
+ const {admissionCalendar,ADMISSIONS_POLICY}=await import('../src/calendar/admissions.js');
+ const w=world('2029-02-27','noon'),n=w.numeric.evolution.world;
+ n.registry.enrollments[1].classId='home';
+ const nodes=admissionCalendar(2026,SENIOR_CALENDAR_VERSION);
+ const append=input=>rt(w).history.push({type:'academic',data:{version:2,input,randomBefore:createRandom(17).snapshot()}});
+ append({action:'open',termId:'2028:autumn',year:2028,grade:3,roster:['a','b'].map(personId=>({personId,id:personId,classId:'home'})),classes:[{id:'home',size:2}],offered:null});
+ append({action:'entrance',node:'init',date:'2028-07-24',cohort:2026,policy:ADMISSIONS_POLICY,people:['a','b'],continuousIds:['a','b'],seed:'tg-own-vs-no-gsat'});
+ for(const [personId,intent] of [['a','university'],['b','work']])append({action:'entrance',node:'decision',
+   date:'2028-09-05',sourceOrder:rt(w).history.length+1,personId,
+   windows:nodes.filter(n=>n.kind==='application-register'),decision:{kind:'strategy',intent,group:1}});
+ const commitNode=kind=>{
+  const node=nodes.find(n=>n.kind===kind);
+  append({action:'entrance',node:kind,nodeId:node.id,date:node.date,sourceOrder:rt(w).history.length+1,
+    people:['a','b'],continuousIds:['a','b'],...(node.dates?{examDates:node.dates}:{})});
+ };
+ const stories=['T6-001','T6-007'].map(tgCareerStory);
+ const go=()=>buildTgCareerEligibility(w,stories).candidates.map(c=>[c.storyId,c.bindingsBySlot]);
+ commitNode('gsat-register');commitNode('gsat-exam');
+ assert.deepEqual(go(),[]);
+ commitNode('gsat-release');
+ const snapshot=JSON.stringify(w);
+ assert.deepEqual(go(),[['T6-001',{noon:[{student_a:'a'}]}],['T6-007',{noon:[{student_a:'b'}]}]]);
+ assert.equal(JSON.stringify(w),snapshot);
+ const officer=tgCareerStory('T6-020');
+ const getOfficer=()=>buildTgCareerEligibility(w,[officer]).candidates[0]?.bindingsBySlot;
+ assert.equal(getOfficer(),undefined);
+ n.people.a.roleIds=[11,14];
+ assert.equal(getOfficer(),undefined);
+ const job={personId:'a',classId:'other',roleId:14,from:'2028-09-01',until:null};
+ n.registry.assignments.push(job);
+ assert.equal(getOfficer(),undefined);
+ job.classId='home';
+ assert.deepEqual(getOfficer(),{noon:[{student_a:'a',student_b:'b'}]});
+ job.until=w.position.date;
+ assert.equal(getOfficer(),undefined);
+ w.position.date='2029-03-06';w.position.slotId='p5';
+ assert.deepEqual(go(),[]);
+ w.position.date='2029-03-12';w.position.slotId='noon';
+ assert.deepEqual(go(),[]);
+});
+
+test('on-site safety staff does not replace two distinct present homeroom pupils',()=>{
+ const w=world('2026-09-02','p2'),n=w.numeric.evolution.world,s=tgCareerStory('G1115');
+ const go=()=>buildTgCareerEligibility(w,[s]).candidates[0]?.bindingsBySlot.p2;
+ n.people.s={kind:'other'};n.registry.assignments.push({personId:'s',classId:null,roleId:10,from:'2026-07-20',until:null});
+ assert.equal(go(),undefined);
+ n.registry.enrollments[1].classId='home';
+ assert.deepEqual(go(),[{staff_a:'s'}]);
+ n.registry.assignments[0].until=w.position.date;
+ assert.equal(go(),undefined);
+});

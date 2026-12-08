@@ -9,7 +9,9 @@ import {admissionCalendar} from '../calendar/admissions.js';
 import {addDays} from '../calendar/civil.js';
 export const ACADEMIC_RECORD_QUERIES=Object.freeze(['required-credit-deficit','credit-deficit','makeup-failed','makeup-one-point-short','makeup-due-today','makeup-due-tomorrow','remedial-credit-yesterday','published-own-autumn-grade-3']);
 export const GSAT_REGISTRATION_QUERIES=Object.freeze(['gsat-registered','gsat-not-registered']);
-export const ENTRANCE_RECORD_QUERIES=Object.freeze(['stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected','latest-gsat-mock-improved',...GSAT_REGISTRATION_QUERIES]);
+export const GSAT_RELEASE_QUERIES=Object.freeze(['gsat-own-published','gsat-nonparticipant-after-release']);
+export const GSAT_PEER_QUERIES=Object.freeze([...GSAT_REGISTRATION_QUERIES,'gsat-own-published']);
+export const ENTRANCE_RECORD_QUERIES=Object.freeze(['stars-admitted','application-screened','application-mixed-offers','application-all-rejected','application-interview-rejected','latest-gsat-mock-improved',...GSAT_REGISTRATION_QUERIES,...GSAT_RELEASE_QUERIES]);
 export function validateRecordCondition(c,queries){
  assertShape(c,['kind','query','subject']);
  if(c.kind!=='record-v1'||!queries.includes(c.query)||!['participant','caregiver-student'].includes(c.subject))throw new RangeError('RECORD_QUALIFICATION: unknown version/query/subject');
@@ -68,12 +70,27 @@ export function entranceRecordEligible(s,personId,condition,w){
  validateRecordCondition(condition,ENTRANCE_RECORD_QUERIES);
  const id=qualificationStudent(w,personId,condition.subject),p=s.entrance?.students[id],date=w?.position.date;
  if(!id||!p)return false;
- if(GSAT_REGISTRATION_QUERIES.includes(condition.query)){
-  const node=admissionCalendar(s.entrance.cohort,SENIOR_CALENDAR_VERSION).find(n=>n.kind==='gsat-register');
-  if(!node||node.date>=date||!s.entrance.completed.some(c=>c.id===node.id&&c.kind===node.kind&&c.date===node.date))return false;
-  if(p.joinedAt>node.date||typeof p.joinedAt!=='string')return false;
+ if([...GSAT_REGISTRATION_QUERIES,...GSAT_RELEASE_QUERIES].includes(condition.query)){
+  const nodes=admissionCalendar(s.entrance.cohort,SENIOR_CALENDAR_VERSION);
+  const matches=(kind,notAfter)=>{
+   const node=nodes.find(n=>n.kind===kind);
+   return node&&notAfter(node.date,date)&&
+     s.entrance.completed?.some(c=>c.id===node.id&&c.kind===node.kind&&c.date===node.date)?node:null;
+  };
+  const registration=matches('gsat-register',(day,today)=>day<today);
+  if(!registration||typeof p.joinedAt!=='string'||p.joinedAt>registration.date)return false;
+  const notRegistered=p.gsat==null||p.gsat.registered===false;
   if(condition.query==='gsat-registered')return p.gsat?.registered===true;
-  return p.gsat===null||p.gsat===undefined||p.gsat.registered===false;
+  if(condition.query==='gsat-not-registered')return notRegistered;
+  // On results day, dates alone don't prove completion within the current
+  // slot. Require the committed admissions node, not a predicted release.
+  const release=matches('gsat-release',(day,today)=>day<=today);
+  if(!release)return false;
+  if(condition.query==='gsat-nonparticipant-after-release')
+   return notRegistered&&p.gsat?.published!==true&&!p.gsat?.examDate;
+  const exam=matches('gsat-exam',(day,today)=>day<today);
+  return !!exam&&p.gsat?.registered===true&&p.gsat.examDate===exam.date&&
+    p.gsat.published===true&&p.gsat.publishedAt===release.date;
  }
  const completed=node=>s.entrance.completed.some(n=>n.id===node&&occurred(n.date,date));
  if(condition.query==='latest-gsat-mock-improved'){

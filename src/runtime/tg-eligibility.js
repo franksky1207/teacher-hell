@@ -8,7 +8,7 @@ import {TG_REVIEW_PACKETS} from './tg-qualification-reviews.generated.js';
 import {TG_COMPILED_G} from './tg-compiled-g.generated.js';
 import {TG_COMPILED_T} from './tg-compiled-t.generated.js';
 import {TG_REVIEWED_T63,interviewContextCompatible} from './tg-reviewed-t63.js';
-import {qualificationStudent,GSAT_REGISTRATION_QUERIES} from './record-qualifications.js';
+import {qualificationStudent,GSAT_PEER_QUERIES} from './record-qualifications.js';
 import {runtimeCalendarDay,retiredAftercareReservation} from './aftercare-calendar.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
 import {academicState,academicEligible} from './academics.js';
@@ -216,6 +216,10 @@ function hasProof(check,ctx,bindings){
     new Set(links.filter(other=>other.caregiverId===l.caregiverId).map(other=>other.studentId)).size===1).map(l=>l.caregiverId));
    return eligible.size===1;
  }
+ if(check.kind==='active-home-class-officer')
+   return !!person&&ctx.presentStudent.get(person)===true&&ctx.n.people[person]?.roleIds?.includes(14)===true&&
+     ctx.registry.assignments.some(a=>a.personId===person&&a.classId===ctx.registry.homeClassId&&
+       a.roleId===14&&active(a,ctx.day.date));
  if(check.kind==='linked-present-child'){
    if(!person)return false;
    const linked=[...new Set(ctx.n.careLinks.filter(r=>r.caregiverId===person&&ctx.home.includes(r.studentId)).map(r=>r.studentId))];
@@ -237,7 +241,7 @@ function hasProof(check,ctx,bindings){
    if(ctx.n.people[person]?.kind==='caregiver')
      for(const link of ctx.n.careLinks)if(link.caregiverId===person)used.add(link.studentId);
    const minimum=check.minimum??1;
-   if(check.entranceQuery!==undefined&&!GSAT_REGISTRATION_QUERIES.includes(check.entranceQuery))return false;
+   if(check.entranceQuery!==undefined&&!GSAT_PEER_QUERIES.includes(check.entranceQuery))return false;
    return isTgPeerMinimum(minimum)&&ctx.home.filter(id=>!used.has(id)&&ctx.presentStudent.get(id)===true&&
      (check.entranceQuery===undefined||entranceCondition(academic(),id,{kind:'record-v1',query:check.entranceQuery,subject:'participant'},world))).length>=minimum;
  }

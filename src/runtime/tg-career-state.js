@@ -57,7 +57,7 @@ export function tgCurrentCareerReservation(w,lock=journal(w).dates.get(w.positio
  const reservation={date:lock.date,slotId,storyId,type,sourceSha256,bindings};
  if(story?.sha256!==sourceSha256)return null;
  if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation))return null;
- if(tgCareerStatus(w,reservation).finished)return null;
+ if(w.identity?.attemptId&&tgCareerStatus(w,reservation).finished)return null;
  return structuredClone({...reservation,catalogueVersion:lock.catalogueVersion});
 }
 /** Only the current slot can reveal a reservation. Future reservations stay journal-only. */

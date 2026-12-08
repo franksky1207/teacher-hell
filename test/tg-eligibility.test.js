@@ -1350,8 +1350,8 @@ test('the new staff rule does not rewrite a prior journal lock or allow an unpin
  const lock={version:2,date:w.position.date,catalogueVersion:'fixture',selected:[row]};
  const before=JSON.stringify(w);
  assert.deepEqual(tgCurrentCareerReservation(w,lock)?.bindings,{staff_a:'office'});
- assert.equal(tgCurrentCareerReservation(w,{...lock,version:3}),null);
- assert.equal(tgCurrentCareerReservation(w,{...lock,version:3,selected:[{...row,bindings:{staff_a:'tg-local:G0237:staff_a'}}]})?.bindings.staff_a,'tg-local:G0237:staff_a');
+ assert.equal(tgCurrentCareerReservation(w,{...lock,version:4}),null);
+ assert.equal(tgCurrentCareerReservation(w,{...lock,version:4,selected:[{...row,bindings:{staff_a:'tg-local:G0237:staff_a'}}]})?.bindings.staff_a,'tg-local:G0237:staff_a');
  assert.equal(JSON.stringify(w),before);
 });
 
@@ -1385,4 +1385,12 @@ test('new rules preserve the official grade and the exact regular-exam eve estab
  assert.ok(currentEligibility(w,[t]).candidates.length);
  w.position.date='2027-07-20';
  assert.equal(currentEligibility(w,[t]).candidates.length,0);
+});
+
+test('current draws never silently fall back to older fixed-time rules for unpromoted stories',()=>{
+ const s=tgCareerStory('G0904');
+ assert.ok(TG_REVIEWED_QUALIFICATIONS[s.id]);
+ const actual=currentEligibility(world('2026-10-08'),[s]);
+ assert.deepEqual(actual.candidates,[]);
+ assert.equal(actual.rejected[0].reason,'unverified-story-conditions');
 });

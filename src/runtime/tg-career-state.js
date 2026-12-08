@@ -13,7 +13,7 @@ const get=w=>w.extensions['teacher-hell/world'];
 const entryType='tg-career-draw';
 // Qualification policy changes the candidates of new draws, not the save
 // format, journal RNG facts, used IDs or originally pinned binding strings.
-const qualificationDrawVersion=3;
+const qualificationDrawVersion=4;
 const need=(value,msg,code='TG_CAREER')=>{
  if(!value)throw Object.assign(new RangeError(msg),{code});
 };
@@ -58,7 +58,7 @@ export function tgCurrentCareerReservation(w,lock=journal(w).dates.get(w.positio
  // allowing the historical rules to create any new corrected-story draws.
  const legacy={qualifications:TG_REVIEWED_QUALIFICATIONS};
  if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation)&&
-    !(lock.version<=2&&validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation,legacy)))return null;
+    !(lock.version<=3&&validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation,legacy)))return null;
  return structuredClone({...reservation,catalogueVersion:lock.catalogueVersion});
 }
 /** Only the current slot can reveal a reservation. Future reservations stay journal-only. */
@@ -90,7 +90,7 @@ export function validateTgCareerHistory(w,commits){
   need(h.eventId===null&&h.stageId===null&&h.factIds.length===0&&owner.numericReceiptIds.length===0&&owner.draws.length===0,'T/G 日鎖不得帶入故事結算或其他亂數');
   need(compare(request.operations,[{type:entryType}])&&request.calendarContext?.kind==='formal-event'&&request.actorId===w.identity.playerId&&!owners.has(h.operationId),'未受交易擁有的 T/G 抽選');
   owners.add(h.operationId);
-  need([1,2,qualificationDrawVersion].includes(d.version)&&typeof d.hasTWindow==='boolean'&&/^[0-9a-f]{64}$/.test(d.catalogueVersion)&&d.date===h.at.date&&!dates.has(d.date),'T/G 日鎖格式錯誤或重複');
+  need([1,2,3,qualificationDrawVersion].includes(d.version)&&typeof d.hasTWindow==='boolean'&&/^[0-9a-f]{64}$/.test(d.catalogueVersion)&&d.date===h.at.date&&!dates.has(d.date),'T/G 日鎖格式錯誤或重複');
   dates.add(d.date);
   const day=tgCareerDay({...w,position:{...w.position,...h.at}});
   need(day.eligible,'T/G 抽選日期不合法');

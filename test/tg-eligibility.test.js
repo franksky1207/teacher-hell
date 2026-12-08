@@ -497,3 +497,58 @@ test('T3-065 remains out of the draw: the story needs an in-session homeroom mee
   assert.equal(buildTgCareerEligibility(day,[story]).candidates.length,0,date);
  }
 });
+
+test('G0817 follows the current grade’s formal term-exam week and actual homeroom teaching appointment',()=>{
+ const go=(date,cl='home')=>{
+  const w=world(date,'noon'),n=w.numeric.evolution.world;
+  n.registry.assignments=[{personId:'peer',roleId:8,classId:cl,from:'2026-07-20',until:null}];
+  return buildTgCareerEligibility(w,[tgCareerStory('G0817')]).candidates;
+ };
+ assert.deepEqual(go('2026-09-29')[0].bindingsBySlot.noon,[{teacher_a:'peer'}]);
+ assert.equal(go('2026-09-29','other').length,0);
+ assert.equal(go('2026-09-22').length,0);
+ assert.equal(go('2026-10-05').length,0);
+});
+
+test('G0812 leaves fixed meetings untouched and requires an adjacent ordinary instructional period',()=>{
+ const go=(date)=>{
+  const w=world(date,'early'),r=w.numeric.evolution.world.registry;
+  r.assignments=[{personId:'peer',roleId:8,classId:'home',from:'2026-07-20',until:null}];
+  return buildTgCareerEligibility(w,[tgCareerStory('G0812')]).candidates[0].slotIds;
+ };
+ assert.deepEqual(go('2026-09-04'),['p2','p3','p4']);
+ assert.deepEqual(go('2026-09-11'),['p2','p3','p4','p6','p7','p8']);
+});
+
+test('T3-054 distinguishes a new homeroom subject teacher from one who previously taught this class',()=>{
+ const w=world('2027-12-06'),r=w.numeric.evolution.world.registry;
+ r.assignments=[{personId:'adult',roleId:8,classId:'home',from:'2027-08-15',until:null}];
+ const go=()=>buildTgCareerEligibility(w,[tgCareerStory('T3-054')]).candidates;
+ assert.deepEqual(go()[0].bindingsBySlot.p2,[{student_a:'a',subject_teacher_a:'adult'}]);
+ const past={personId:'adult',roleId:8,classId:'home',from:'2026-08-01',until:'2027-06-30'};
+ r.assignments.push(past);
+ assert.equal(go().length,0);
+ past.classId='other';
+ assert.equal(go().length,1);
+});
+
+test('G1481 requires a second present homeroom student without adding a role binding and stays out of T theme dates',()=>{
+ const go=(date,otherClass)=>{
+  const w=world(date,'noon');
+  w.numeric.evolution.world.registry.enrollments[1].classId=otherClass;
+  return buildTgCareerEligibility(w,[tgCareerStory('G1481')]).candidates;
+ };
+ assert.equal(go('2026-09-01','other').length,0);
+ assert.deepEqual(go('2026-09-01','home')[0].bindingsBySlot.noon,[{student_a:'a'},{student_a:'b'}]);
+ assert.equal(go('2026-09-03','home').length,0);
+});
+
+test('T3-087 remains out of the draw even on the odd-cycle Friday in its after-event window',()=>{
+ const story=tgCareerStory('T3-087');
+ assert.ok(story.window.dates.includes('2027-12-17'));
+ for(const date of story.window.dates){
+  const w=world(date);
+  assert.equal(tgCareerDay(w).slots.some(s=>s.kind==='class-meeting'),false,date);
+  assert.equal(buildTgCareerEligibility(w,[story]).candidates.length,0,date);
+ }
+});

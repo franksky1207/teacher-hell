@@ -1,5 +1,5 @@
 /** Read-only 19-B qualification of formal story IDs. No draws or writes here. */
-import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt,calendarDay,CALENDAR} from '../calendar/calendar.js';
+import {SENIOR_CALENDAR_VERSION,THREE_YEAR,planMode,gradeAt,calendarDay,CALENDAR,teachingTerm,yearData} from '../calendar/calendar.js';
 import {freezeData} from '../calendar/civil.js';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool} from './tg-qualification-context.js';
 import {pDay} from './p-career.js';
@@ -200,6 +200,19 @@ function hasProof(check,ctx,bindings){
    if(!person)return false;
    const linked=[...new Set(ctx.n.careLinks.filter(r=>r.caregiverId===person&&ctx.home.includes(r.studentId)).map(r=>r.studentId))];
    return linked.length===1&&ctx.presentStudent.get(linked[0])===true;
+ }
+ if(check.kind==='new-home-teacher-this-academic-year'){
+   if(!person)return false;
+   const term=teachingTerm(ctx.day.date,rt.plan.calendarVersion);
+   if(!term)return false;
+   const start=yearData(term.academicYear,rt.plan.calendarVersion).summerCamp;
+   const ties=ctx.registry.assignments.filter(a=>a.personId===person&&a.classId===ctx.registry.homeClassId&&a.roleId===8);
+   return ties.some(a=>a.from>=start&&active(a,ctx.day.date))&&!ties.some(a=>a.from<start);
+ }
+ if(check.kind==='other-present-home-student'){
+   if(!person)return false;
+   const used=new Set(Object.values(bindings));
+   return ctx.home.some(id=>!used.has(id)&&ctx.presentStudent.get(id)===true);
  }
  if(check.kind==='other-present-transfer'){
    if(!person||![1,2,3].includes(check.maxEntryGrade))return false;

@@ -90,6 +90,12 @@ function reviewChecks(checks,cast,id){
   }else if(c.kind==='linked-present-child'){
    keys(c,['kind','role'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='caregiver'&&['opening-onsite','opening-contact'].includes(r.mode)),id,'on-site child requires a reviewed caregiver opening');
+  }else if(c.kind==='new-home-teacher-this-academic-year'){
+   keys(c,['kind','role'],id);
+   need(cast.some(r=>r.key===c.role&&r.kind==='staff'&&r.mode==='onsite'&&r.teachesHome===true),id,'new homeroom teacher requires an on-site appointment');
+  }else if(c.kind==='other-present-home-student'){
+   keys(c,['kind','role'],id);
+   need(cast.some(r=>r.key===c.role&&r.kind==='student'&&r.mode==='onsite'),id,'an unbound homeroom peer requires an on-site official student role');
   }else if(c.kind==='other-present-transfer'){
    keys(c,['kind','role','maxEntryGrade'],id);
    need(cast.some(r=>r.key===c.role&&r.kind==='student')&&[1,2,3].includes(c.maxEntryGrade),id,'transfer peer requires an actual student role and bounded entry grade');

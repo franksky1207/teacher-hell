@@ -36,12 +36,12 @@ async function drawFixture(key){
 }
 
 test('formal draw is atomic; failed write, reopened page and competing writes cannot reroll',async()=>{
- // The expanded camp pool can schedule immediately with key 3. Key 2
- // still locks two authentic candidates after the initial early slot.
+ // The broadened pool can use the initial carrier. At least one of
+ // the multiple locked reservations must remain future-only.
  const {w,proposal,db,tab}=await drawFixture(2);
  assert.ok(proposal.selected.length>=2,'fixture must lock multiple authentic candidates');
  const first=proposal.selected[0];
- assert.notEqual(first.slotId,w.position.slotId,'fixture must start before its first due story');
+ assert.notEqual(proposal.selected[1].slotId,first.slotId,'multiple candidates need distinct carriers');
  const other=await createStoredSession(db,1),token=tab.snapshot().token;
  const next=nextProgression(w,options);
  assert.equal(next.automaticTG,true);
@@ -58,8 +58,10 @@ test('formal draw is atomic; failed write, reopened page and competing writes ca
  assert.equal((await other.execute(next.request,{expectedToken:token})).duplicate,true);
  await assert.rejects(other.execute(command(w,'stale-different',[{type:'tg-career-draw'}]),{expectedToken:token}),{code:'STALE'});
  const fresh=await createStoredSession(db,1),restored=fresh.snapshot().payload.world;
- assert.equal(nextProgression(restored,options).status,'action');
- assert.equal(tgCurrentCareerReservation(restored),null);
+ const immediate=first.slotId===restored.position.slotId;
+ assert.equal(nextProgression(restored,options).status,immediate?'tg-presentation-pending':'action');
+ assert.equal(tgCurrentCareerReservation(restored)?.storyId??null,immediate?first.storyId:null);
+ assert.ok(!JSON.stringify(progressionContext(restored,options)).includes(proposal.selected[1].storyId));
  assert.throws(()=>prepareWorldOperation(restored,command(restored,'invalid-redraw',[{type:'tg-career-draw'}])),/不重新抽選/);
  let due=restored;
  for(let i=0;i<12&&due.position.slotId!==first.slotId;i++){

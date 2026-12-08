@@ -1374,3 +1374,15 @@ test('published B8 promotion manifest regenerates and is disjoint from pilot',as
  assert.ok(result.revised>=157);
  assert.ok(result.revised<=2400);
 });
+
+test('new rules preserve the official grade and the exact regular-exam eve established by the source',()=>{
+ const g=tgCareerStory('G0912'),t=tgCareerStory('T1-005');
+ const query=(date,story)=>currentEligibility(world(date),[story]).candidates;
+ for(const date of ['2026-12-01','2027-05-04','2028-06-27'])assert.equal(query(date,g).length,1,date);
+ for(const date of ['2026-11-30','2026-12-02','2028-06-26'])assert.equal(query(date,g).length,0,date);
+ const w=world('2026-07-20');
+ w.numeric.evolution.world.registry.profiles={care:{primaryContact:true,familyRole:'mother'}};
+ assert.ok(currentEligibility(w,[t]).candidates.length);
+ w.position.date='2027-07-20';
+ assert.equal(currentEligibility(w,[t]).candidates.length,0);
+});

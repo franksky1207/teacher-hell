@@ -513,7 +513,7 @@ test('G0817 follows the current grade’s formal term-exam week and actual homer
  const go=(date,cl='home')=>{
   const w=world(date,'noon'),n=w.numeric.evolution.world;
   n.registry.assignments=[{personId:'peer',roleId:8,classId:cl,from:'2026-07-20',until:null}];
-  return buildTgCareerEligibility(w,[tgCareerStory('G0817')]).candidates;
+  return buildTgCareerEligibility(w,[tgCareerStory('G0817')],{qualifications:TG_REVIEWED_QUALIFICATIONS}).candidates;
  };
  assert.deepEqual(go('2026-09-29')[0].bindingsBySlot.noon,[{teacher_a:'peer'}]);
  assert.equal(go('2026-09-29','other').length,0);
@@ -525,7 +525,7 @@ test('G0812 leaves fixed meetings untouched and requires an adjacent ordinary in
  const go=(date)=>{
   const w=world(date,'early'),r=w.numeric.evolution.world.registry;
   r.assignments=[{personId:'peer',roleId:8,classId:'home',from:'2026-07-20',until:null}];
-  return buildTgCareerEligibility(w,[tgCareerStory('G0812')]).candidates[0].slotIds;
+  return buildTgCareerEligibility(w,[tgCareerStory('G0812')],{qualifications:TG_REVIEWED_QUALIFICATIONS}).candidates[0].slotIds;
  };
  assert.deepEqual(go('2026-09-04'),['p2','p3','p4']);
  assert.deepEqual(go('2026-09-11'),['p2','p3','p4','p6','p7','p8']);
@@ -1220,7 +1220,7 @@ test('approved parent openings use the exact registered relationship; physically
  n.registry.profiles={care:{primaryContact:true}};
  const ids=['G0022','G0153','G0155','G0541','G0573','G0634'];
  const story=ids.map(tgCareerStory);
- const matches=()=>buildTgCareerEligibility(w,story).candidates;
+ const matches=()=>buildTgCareerEligibility(w,story,{qualifications:TG_REVIEWED_QUALIFICATIONS}).candidates;
  assert.equal(matches().length,6);
  assert.ok(matches().every(c=>c.bindingsBySlot.noon.some(b=>b.guardian_a==='care')));
  n.registry.enrollments[0].until=w.position.date;
@@ -1235,7 +1235,7 @@ test('school staff story roles require the actual dated appointment, not just an
   {personId:'other',roleId:5,classId:null,from:'2026-08-24',until:null}
  ];
  const stories=['G0237','G0890'].map(tgCareerStory);
- const read=()=>Object.fromEntries(buildTgCareerEligibility(w,stories).candidates.map(c=>[c.storyId,c.bindingsBySlot]));
+ const read=()=>Object.fromEntries(buildTgCareerEligibility(w,stories,{qualifications:TG_REVIEWED_QUALIFICATIONS}).candidates.map(c=>[c.storyId,c.bindingsBySlot]));
  assert.deepEqual(read(),{G0237:{noon:[{staff_a:'office'}]},G0890:{noon:[{staff_a:'other'}]}});
  n.registry.assignments[0].until=w.position.date;
  assert.deepEqual(read(),{G0890:{noon:[{staff_a:'other'}]}});
@@ -1250,7 +1250,7 @@ test('G1092 requires matching active Chinese appointments without office duty, n
  const school={...home,id:'appointment:teacher:國文:0',classId:null};
  rt(w).plan.subject='國文';
  n.registry.assignments=[home,school];
- const go=()=>buildTgCareerEligibility(w,[story]).candidates[0]?.bindingsBySlot;
+ const go=()=>buildTgCareerEligibility(w,[story],{qualifications:TG_REVIEWED_QUALIFICATIONS}).candidates[0]?.bindingsBySlot;
  const snapshot=JSON.stringify(w);
  assert.deepEqual(go(),{noon:[{teacher_a:id}]});
  assert.equal(JSON.stringify(w),snapshot);
@@ -1302,4 +1302,50 @@ test('parent-day contacts bind the actual family: a returned form is not consent
  n.careLinks.push({caregiverId:'care',studentId:'b'});
  assert.equal(go(handover),undefined);assert.equal(go(after),undefined);
  assert.equal(rt(w).facts.length,0);
+});
+
+test('scenario-local staff need no appointment: their binding belongs only to that story and retains date/period authority',()=>{
+ const w=world('2026-09-01','noon');
+ const originals=['G0237','G0890'].map(tgCareerStory);
+ const rules=Object.fromEntries(originals.map(s=>[s.id,{
+  sha256:s.sha256,dayKinds:['school'],grades:[1],periods:['afternoon'],roles:[{key:'staff_a',kind:'npc',mode:'onsite'}]
+ }]));
+ const before=JSON.stringify(w);
+ const got=buildTgCareerEligibility(w,originals,{qualifications:rules});
+ assert.deepEqual(got.candidates.map(s=>s.bindingsBySlot.noon),[
+  [{staff_a:'tg-local:G0237:staff_a'}],[{staff_a:'tg-local:G0890:staff_a'}]
+ ]);
+ assert.equal(JSON.stringify(w),before);
+ assert.equal(validateTgCareerReservation(w,originals,{date:w.position.date,slotId:'noon',storyId:'G0237',
+  bindings:{staff_a:'tg-local:G0890:staff_a'}},{qualifications:rules}),false);
+ w.position.slotId='private';assert.equal(buildTgCareerEligibility(w,originals,{qualifications:rules}).candidates.length,0);
+ w.position.slotId='noon';w.position.date='2027-09-01';
+ assert.equal(buildTgCareerEligibility(w,originals,{qualifications:rules}).candidates.length,0);
+});
+
+test('corrected G staff cases use scene actors, retaining the formal exam-week exception',()=>{
+ const go=(id,date,slot='noon')=>buildTgCareerEligibility(world(date,slot),[tgCareerStory(id)]).candidates[0];
+ for(const id of ['G0237','G0890','G0812','G1092']){
+  const row=go(id,'2026-09-01');
+  const key=tgCareerStory(id).roleSlots[0].key;
+  assert.deepEqual(row?.bindingsBySlot.noon,[{[key]:`tg-local:${id}:${key}`}]);
+  assert.equal(go(id,'2026-10-05'),undefined);
+  assert.equal(go(id,'2026-09-01','private'),undefined);
+ }
+ assert.ok(go('G0817','2026-09-29'));
+ assert.equal(go('G0817','2026-09-22'),undefined);
+ assert.equal(go('G0817','2026-10-05'),undefined);
+});
+
+test('the new staff rule does not rewrite a prior journal lock or allow an unpinned adult substitute',async()=>{
+ const {tgCurrentCareerReservation}=await import('../src/runtime/tg-career-state.js');
+ const story=tgCareerStory('G0237'),w=world('2026-09-01','noon');
+ w.numeric.evolution.world.registry.assignments.push({personId:'office',roleId:2,classId:null,from:'2026-07-20',until:null});
+ const row={storyId:story.id,sourceSha256:story.sha256,slotId:'noon',bindings:{staff_a:'office'},type:'G'};
+ const lock={version:2,date:w.position.date,catalogueVersion:'fixture',selected:[row]};
+ const before=JSON.stringify(w);
+ assert.deepEqual(tgCurrentCareerReservation(w,lock)?.bindings,{staff_a:'office'});
+ assert.equal(tgCurrentCareerReservation(w,{...lock,version:3}),null);
+ assert.equal(tgCurrentCareerReservation(w,{...lock,version:3,selected:[{...row,bindings:{staff_a:'tg-local:G0237:staff_a'}}]})?.bindings.staff_a,'tg-local:G0237:staff_a');
+ assert.equal(JSON.stringify(w),before);
 });

@@ -5,14 +5,15 @@ import {assertShape} from '../player/panel.js';
 import {createRandom,restoreRandom} from '../numeric/random.js';
 import {canonicalData} from '../changes/settlement.js';
 import {TG_CAREER_CATALOG,TG_CAREER_CATALOG_VERSION,tgCareerStory} from './tg-career-catalog.js';
-import {buildTgCareerEligibility,tgCareerDay,validateTgCareerReservation} from './tg-eligibility.js';
+import {buildTgCareerEligibility,tgCareerDay,validateTgCareerReservation,TG_REVIEWED_QUALIFICATIONS} from './tg-eligibility.js';
 import {P_ZERO_POOLS} from './p-career-catalog.generated.js';
 import {drawTgTarget,drawTgCategories,planTgDraw,tgSlotOrder} from './tg-draw.js';
 
 const get=w=>w.extensions['teacher-hell/world'];
 const entryType='tg-career-draw';
-// v2 identifies the independent-opening qualification policy, not a save format change.
-const qualificationDrawVersion=2;
+// Qualification policy changes the candidates of new draws, not the save
+// format, journal RNG facts, used IDs or originally pinned binding strings.
+const qualificationDrawVersion=3;
 const need=(value,msg,code='TG_CAREER')=>{
  if(!value)throw Object.assign(new RangeError(msg),{code});
 };
@@ -52,7 +53,12 @@ export function tgCurrentCareerReservation(w,lock=journal(w).dates.get(w.positio
  const {storyId,sourceSha256,slotId,bindings,type}=row,story=tgCareerStory(storyId);
  const reservation={date:lock.date,slotId,storyId,type,sourceSha256,bindings};
  if(story?.sha256!==sourceSha256)return null;
- if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation))return null;
+ // A corrected story can have a scene-local actor instead of the old named
+ // registry actor. Honor a prior lock by its original qualification, without
+ // allowing the historical rules to create any new corrected-story draws.
+ const legacy={qualifications:TG_REVIEWED_QUALIFICATIONS};
+ if(!validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation)&&
+    !(lock.version<=2&&validateTgCareerReservation(w,TG_CAREER_CATALOG,reservation,legacy)))return null;
  return structuredClone({...reservation,catalogueVersion:lock.catalogueVersion});
 }
 /** Only the current slot can reveal a reservation. Future reservations stay journal-only. */
@@ -84,7 +90,7 @@ export function validateTgCareerHistory(w,commits){
   need(h.eventId===null&&h.stageId===null&&h.factIds.length===0&&owner.numericReceiptIds.length===0&&owner.draws.length===0,'T/G 日鎖不得帶入故事結算或其他亂數');
   need(compare(request.operations,[{type:entryType}])&&request.calendarContext?.kind==='formal-event'&&request.actorId===w.identity.playerId&&!owners.has(h.operationId),'未受交易擁有的 T/G 抽選');
   owners.add(h.operationId);
-  need([1,qualificationDrawVersion].includes(d.version)&&typeof d.hasTWindow==='boolean'&&/^[0-9a-f]{64}$/.test(d.catalogueVersion)&&d.date===h.at.date&&!dates.has(d.date),'T/G 日鎖格式錯誤或重複');
+  need([1,2,qualificationDrawVersion].includes(d.version)&&typeof d.hasTWindow==='boolean'&&/^[0-9a-f]{64}$/.test(d.catalogueVersion)&&d.date===h.at.date&&!dates.has(d.date),'T/G 日鎖格式錯誤或重複');
   dates.add(d.date);
   const day=tgCareerDay({...w,position:{...w.position,...h.at}});
   need(day.eligible,'T/G 抽選日期不合法');

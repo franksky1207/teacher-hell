@@ -121,6 +121,7 @@ function temporalRule(story,day,qualification){
  }
  if(!qualification||qualification.sha256!==story.sha256)return 'unverified-story-conditions';
  if(!qualification.dayKinds.includes(day.kind))return 'outside-story-day-kind';
+ if(qualification.grades&&!qualification.grades.includes(day.grade))return 'outside-story-grade';
  if(qualification.dates&&!qualification.dates.includes(day.date)||!allowsTgReviewDay(day,qualification.dayRequirements))return 'outside-story-date';
  return null;
 }
@@ -172,7 +173,17 @@ function hasSchoolSubject(ctx,id,subject){
   return false;
  });
 }
-function rolesFor(ctx,role){
+// Names/portraits are supplied from the manuscript by the story player.
+// The stable token fits the existing binding journal; it is not a person ID.
+export function tgSceneNpcBinding(storyId,key){
+ return /^(T[1-6]-\d{3}|G\d{4})$/.test(storyId)&&/^[a-z][a-z0-9_]*$/.test(key)?
+    `tg-local:${storyId}:${key}`:null;
+}
+function rolesFor(ctx,role,storyId){
+ if(role.kind==='npc'){
+   const id=tgSceneNpcBinding(storyId,role.key);
+   return id?[id]:[];
+ }
  const {world,home,staff,n,registry,presentStudent,facts,day}=ctx;
  const contacted=id=>facts.some(f=>f.data?.type==='contact'&&f.occurredAt.date===day.date&&f.subjectIds.includes(id)&&
    f.subjectIds.includes(world.identity.playerId)&&f.witnessIds.includes(world.identity.playerId));
@@ -373,11 +384,12 @@ function compileBindings(story,qualification,ctx){
     qualification.roles.some(a=>a.key===(c.role===r.key?c.other:c.role)&&a.kind==='caregiver'&&a.mode==='opening-contact'&&
      (scope!=='same-child'||a.contactPriority==='primary'))))return [];
  }
- const cacheKey=JSON.stringify([qualification.roles,qualification.checks??[]]);
+ const local=qualification.roles.some(r=>r.kind==='npc');
+ const cacheKey=JSON.stringify([local?story.id:null,qualification.roles,qualification.checks??[]]);
  if(ctx.bindingCache.has(cacheKey))return ctx.bindingCache.get(cacheKey);
  let rows=[{}];
  for(const role of qualification.roles){
-   const people=rolesFor(ctx,role);
+   const people=rolesFor(ctx,role,story.id);
    rows=rows.flatMap(row=>people.filter(id=>!Object.values(row).includes(id)).map(id=>({...row,[role.key]:id})));
  }
  const result=freezeData(rows.filter(row=>(qualification.checks??[]).every(c=>hasProof(c,ctx,row))));

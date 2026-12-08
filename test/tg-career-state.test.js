@@ -53,7 +53,7 @@ test('formal draw is atomic; failed write, reopened page and competing writes ca
  await assert.rejects(tab.execute(next.request,{expectedToken:token}),/quota/);
  assert.deepEqual(tab.snapshot(),await db.read(1));assert.equal(record(tab.snapshot().payload.world),undefined);
  const ok=await tab.execute(next.request,{expectedToken:token});assert.equal(ok.committed,true);
- const saved=restoreSave(await tab.export());assert.equal(saved.version,3);assert.equal(record(saved.world).version,2);assert.deepEqual(record(saved.world),proposal);
+ const saved=restoreSave(await tab.export());assert.equal(saved.version,3);assert.equal(record(saved.world).version,3);assert.deepEqual(record(saved.world),proposal);
  assert.deepEqual(saved.world.random,w.random);assert.deepEqual(saved.world.numeric,w.numeric);
  assert.equal((await other.execute(next.request,{expectedToken:token})).duplicate,true);
  await assert.rejects(other.execute(command(w,'stale-different',[{type:'tg-career-draw'}]),{expectedToken:token}),{code:'STALE'});
@@ -74,8 +74,10 @@ test('formal draw is atomic; failed write, reopened page and competing writes ca
  // The policy version changes new plans, not the world save version or
  // replay of already locked journal data.
  const legacy=structuredClone(saved);
- record(legacy.world).version=1;
- assert.deepEqual(record(restoreSave(legacy).world),{...proposal,version:1});
+ for(const version of [1,2]){
+  record(legacy.world).version=version;
+  assert.deepEqual(record(restoreSave(legacy).world),{...proposal,version});
+ }
  const tampered=structuredClone(saved);
  record(tampered.world).randomAfter.state^=1;
  assert.throws(()=>restoreSave(tampered),/亂數狀態不一致/);

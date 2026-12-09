@@ -1,3 +1,5 @@
+import {DIRECT_RULES,LEGACY_RULES,isDirectCareer} from '../runtime/phase20-rules.js';
+import {PHASE20_RATING_KEY} from '../runtime/phase20-rating-data.js';
 import { semesterRetry,validateRetryPair } from '../runtime/retry-checkpoint.js';
 import { HOMEROOM_KEY } from '../runtime/homeroom.js';
 import { isFormal } from '../runtime/schedule.js';
@@ -14,7 +16,12 @@ function checkedSave(input,detach) {
   const world=value.world,opening=value.opening;
   validateWorldState(world);
   if(opening!==null)validateWorldState(opening);
-  for(const saved of [world,opening].filter(Boolean))ensure(saved.versions.rules==='n1-n8-v1','VERSION','Unsupported rules version');
+  for(const saved of [world,opening].filter(Boolean))ensure([LEGACY_RULES,DIRECT_RULES].includes(saved.versions.rules),'VERSION','Unsupported rules version');
+  if(isDirectCareer(world))ensure(opening,'SNAPSHOT','Direct profile requires its opening checkpoint');
+  if(opening){
+    ensure(opening.versions.rules===world.versions.rules,'VERSION','Opening and world use different rule generations');
+    if(isDirectCareer(world))ensure(same(opening.extensions[PHASE20_RATING_KEY]?.opening,world.extensions[PHASE20_RATING_KEY]?.opening),'SNAPSHOT','Immutable career rating baseline differs between checkpoints');
+  }
   if(world.extensions[HOMEROOM_KEY])ensure(opening,'SNAPSHOT','Formal continuity saves require their legal opening');
   if(opening){
     if(!semesterRetry(world)&&(world.extensions[HOMEROOM_KEY]||opening.extensions[HOMEROOM_KEY]))ensure(!!world.extensions[HOMEROOM_KEY]&&!!opening.extensions[HOMEROOM_KEY]&&same(world.extensions[HOMEROOM_KEY],opening.extensions[HOMEROOM_KEY]),'SNAPSHOT','Homeroom opening differs');
@@ -29,6 +36,10 @@ function checkedSave(input,detach) {
   return {kind:SAVE_KIND,version:SAVE_VERSION,world:detach?structuredClone(world):world,opening:opening===null?null:detach?structuredClone(opening):opening};
 }
 export const restoreSave=input=>checkedSave(input,true);
+/** Inspect a fully validated save without altering it or guessing missing values. */
+export function savedRuleGeneration(payload){
+ return isDirectCareer(checkedSave(payload,false).world)?'direct':'legacy';
+}
 export const createSave=(world,opening=null)=>restoreSave({kind:SAVE_KIND,version:SAVE_VERSION,world,opening});
 export function saveToken(record) {
   if(record===undefined)return null;

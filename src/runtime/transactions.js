@@ -1,3 +1,4 @@
+import {isDirectCareer} from './phase20-rules.js';
 import {directStateCareer,finalHolidaySlot,stateOpening,teacherStatePolicyId} from './teacher-state-policy.js';
 import {INITIAL_STATES} from '../player/creation.js';
 import {capturesSchoolPanel,formalPanelSnapshot,panelSettlementReadRecord,schoolPanelRecord} from './panel-settlement.js';
@@ -555,6 +556,7 @@ export function startWorld(foundation,plan) {
  * world only after success. No callbacks, platform I/O, global state or implicit draws. */
 function prepareDraft(world,request,ownedNumeric=null,tgSource=null) {
   try {
+    ensure(!isDirectCareer(world),'PHASE20_NOT_ACTIVE','Direct profiles are prepared only; formal opening and settlement are not yet connected');
     canonicalData(request);
     assertShape(request,['id','attemptId','expectedRevision','actorId','preconditions','operations',...(Object.hasOwn(request,'calendarContext')?['calendarContext']:[])]);
     validateId(request.id,'operation');identifier(request.attemptId);knownActor(world,request.actorId);
@@ -657,6 +659,7 @@ export function createWorldSession(saved) {
  */
 export function forkWorldAttempt(openingSnapshot,options,abandonedSnapshot=openingSnapshot) {
   const {attemptId,seeds}=options;const world=restoreWorldState(openingSnapshot),r=runtimeOf(world);validateId(attemptId,'attempt');
+  ensure(!isDirectCareer(world),'PHASE20_NOT_ACTIVE','Direct profile retry is not active before formal opening and settlement');
   // The abandoned branch is read-only. Validate every source without retaining
   // an unnecessary detached copy of its complete accumulated history.
   const abandoned=typeof abandonedSnapshot==='string'?JSON.parse(abandonedSnapshot):abandonedSnapshot;

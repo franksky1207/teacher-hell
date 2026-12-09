@@ -1,3 +1,4 @@
+import {TEACHER_STORY_CODES,TOWARD_TEACHER_CODES} from '../world/story-value-contract.js';
 import {usesFormalStoryPersonValue,missingFormalStoryRelationshipCode} from '../world/formal-story-values.js';
 /** Resolve authored T/G effect slots to existing authoritative holders.
  * Nothing here writes values, initializes a missing field, chooses a new
@@ -7,8 +8,7 @@ import {directedKey} from '../world/relationships.js';
 import {targetRecord} from '../changes/targets.js';
 import {TG_ACTIVE_QUALIFICATIONS} from './tg-eligibility.js';
 
-const personal=new Set('1-1 1-2 1-3 1-4 2-1 2-2 2-3 2-4 3-1 3-2 3-3 3-4 4-1 4-2 4-3 4-4 6-1 6-2 6-3 6-4 7-1 7-2 7-3 7-4 8-3 8-4 9-3 9-4 11-1 11-2'.split(' '));
-const formalEdges=new Set('5-1 5-2 5-3 5-4 8-1 8-2 9-1 9-2 10-1 10-2 10-3 10-4 11-3 11-4 12-1 12-2 12-3 12-4'.split(' '));
+const personal=new Set(TEACHER_STORY_CODES),formalEdges=new Set(TOWARD_TEACHER_CODES);
 const error=(code,message)=>{throw Object.assign(new RangeError(message),{code});};
 
 export function bindTgCareerEffects(world,reservation,result){

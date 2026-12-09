@@ -54,6 +54,7 @@ export function activateReputation(world,selections) {
 }
 export function deriveBaseWorldPanel(world) {
   validateWorld(world,{stage:'runtime'});
+  if(world.player.abilities)return {...world.player.abilities,...world.teacherStates};
   return derivePanel(world.player.current,{resolveEvaluations:entries=>resolveWorldEvaluations(world,entries),teacherStates:world.teacherStates});
 }
 export function deriveWorldPanel(world) {

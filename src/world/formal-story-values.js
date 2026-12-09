@@ -2,6 +2,7 @@
  * the existing numeric world and N6 transaction, not a second save or life
  * simulation. The old measures still needed by non-story systems keep their
  * existing owners until those systems are explicitly migrated. */
+import {hasDirectTeacher} from '../player/direct-abilities.js';
 import {createRandom} from '../numeric/random.js';
 import {numericValue} from '../numeric/math.js';
 import {assertShape} from '../player/panel.js';
@@ -41,7 +42,7 @@ export function extendFormalStoryValues(world,careerId){
  const out=structuredClone(world.formalStoryValues??{version:1,people:{},towardTeacher:{}});
  const teacher=world.player.current.playerId;
  const {ids,care}=activeIds(world);
- for(const id of [teacher,...ids,...care]){
+ for(const id of [...(hasDirectTeacher(world)?[]:[teacher]),...ids,...care]){
   const kind=id===teacher?'player':world.people[id]?.kind;
   const extra=kind==='player'?player:kind==='student'?student:kind==='caregiver'?caregiver:null;
   if(!extra)throw new RangeError('Unauthorized formal story numerical actor');
@@ -55,7 +56,7 @@ export function validateFormalStoryValues(world,record){
  if(record.version!==1)throw new RangeError('Unknown formal story value version');
  for(const table of [record.people,record.towardTeacher])assertShape(table,Object.keys(table));
  const teacher=world.player.current.playerId;
- const allowed=(id)=>id===teacher?player:world.people[id]?.kind==='student'?student:world.people[id]?.kind==='caregiver'?caregiver:null;
+ const allowed=(id)=>id===teacher?(hasDirectTeacher(world)?null:player):world.people[id]?.kind==='student'?student:world.people[id]?.kind==='caregiver'?caregiver:null;
  const check=(r,columns)=>{assertShape(r,columns);Object.values(r).forEach(numericValue);};
  for(const [id,r] of Object.entries(record.people)){
   const columns=allowed(id);
@@ -67,6 +68,6 @@ export function validateFormalStoryValues(world,record){
   check(r,keys);
  }
  const {ids,care}=activeIds(world);
- if(!Object.hasOwn(record.people,teacher)||[...ids,...care].some(id=>!Object.hasOwn(record.people,id)||!Object.hasOwn(record.towardTeacher,id)))
+ if(!hasDirectTeacher(world)&&!Object.hasOwn(record.people,teacher)||[...ids,...care].some(id=>!Object.hasOwn(record.people,id)||!Object.hasOwn(record.towardTeacher,id)))
   throw new RangeError('Missing current roster story score');
 }

@@ -1,3 +1,6 @@
+import {isDirectCareer} from './phase20-rules.js';
+import {PHASE20_RATING_KEY,validatePhase20RatingData,capturePhase20RatingOpening} from './phase20-rating-data.js';
+import {hasDirectTeacher,validateOpeningAbilities} from '../player/direct-abilities.js';
 import {validateTeacherStateHistory} from "./teacher-state-policy.js";
 import {validatePanelSettlementReads} from './panel-settlement.js';
 import {validateTgCareerHistory} from './tg-career-state.js';
@@ -155,7 +158,19 @@ export function validateWorldState(world) {
     else ensure(!marked,'MODE','Three-year initialization cannot become a legacy world');
   }
   const numericWorld=world.numeric.evolution.world,experienced=numericWorld.player.version===2;
-  if(r.plan.career?.version===2&&r.revision>0){
+  const direct=isDirectCareer(world);
+  ensure(direct===hasDirectTeacher(numericWorld),'VERSION','Teacher profile and save rule generation differ');
+  if(direct){
+    ensure(r.plan.validation==='fixed-calendar-v2'&&r.plan.career,'MODE','Direct profiles require the formal three-year calendar');
+    const rating=world.extensions[PHASE20_RATING_KEY];
+    ensure(rating,'SCHEMA','Direct profile requires a verified rating opening');
+    validatePhase20RatingData(rating,world.identity.careerId,numericWorld.registry?.cohorts.find(c=>c.startYear===r.plan.startYear)?.classId,world);
+    if(r.revision===1&&world.position.date==='2026-07-20'&&world.position.slotId==='early'){
+      validateOpeningAbilities(numericWorld.player.abilities,r.plan.career.difficulty);
+      ensure(same(rating.opening,capturePhase20RatingOpening(world).opening),'SCHEMA','Rating opening differs from actual inputs');
+    }
+  }else ensure(!Object.hasOwn(world.extensions,PHASE20_RATING_KEY),'VERSION','Legacy save cannot claim a new opening rating baseline');
+  if(!direct&&r.plan.career?.version===2&&r.revision>0){
     const c=r.plan.career;
     ensure(numericWorld.school.mode==='private','MODE','Formal T2 careers require the same private school');
     ensure(experienced===(c.difficulty!=='hard'),'MODE','Experienced initialization differs from difficulty');

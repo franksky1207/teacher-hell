@@ -27,6 +27,8 @@ export function studentArtForActor(registry,id){
   !initial.includes(e.personId)).map(e=>e.personId);
  const unique=[...new Set(transferIds)];
  const transferIndex=unique.indexOf(id);
+ const persistent=registry.profiles?.[id]?.appearance?.portraitIndex;
+ if(transferIndex>=0&&persistent>=41&&persistent<=44)return 'student-'+String(persistent).padStart(3,'0');
  return transferIndex<0||transferIndex>=4?null:'student-'+String(transferIndex+41).padStart(3,'0');
 }
 export function projectStoryScene(world,view,expressionHistory=null){

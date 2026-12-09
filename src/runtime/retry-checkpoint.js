@@ -1,3 +1,4 @@
+import {pendingPhase20Avg} from './phase20-avg-state.js';
 /** Semester retry authority is independent of autumn annual-observation identity.
  * The save retains one full checkpoint in its existing `opening` field. */
 import { planMode,THREE_YEAR,yearData,calendarDay,gradeAt } from '../calendar/calendar.js';
@@ -10,8 +11,9 @@ export function retrySemester(w){
  const r=runtime(w),date=w.position.date;let key=null;
  for(let i=0;i<3;i++){
   const year=r.plan.startYear+i,summer=yearData(year).summerCamp,winter=yearData(year+1).winterFinal;
-  if(date>=summer)key=`${year}:autumn`;
-  const read=r.history.some(h=>h.type==='semester-review-read'&&h.at.date===winter);
+  if(date>=summer&&!(date===summer&&pendingPhase20Avg(w)?.kind==='in'))key=`${year}:autumn`;
+  const read=r.history.some(h=>h.type==='semester-review-read'&&h.at.date===winter)&&
+   !(date===winter&&pendingPhase20Avg(w)?.kind==='out');
   if(date>winter||date===winter&&read)key=`${year+1}:spring`;
  }
  need(key,'Outside semester retry range');return key;
@@ -22,13 +24,21 @@ export function validateRetryCheckpoint(w){
  if(date===yearData(r.plan.startYear).summerCamp){validateOpeningSnapshot(w);return;}
  const entries=r.history.filter(h=>h.cursor===r.plan.cursor);
  if(date===y.summerCamp){
-  need(p.slotId===day.slots[0].id&&entries.some(h=>h.type==='time')&&entries.every(h=>h.operationId===last?.id),'Capture summer on entry before its first action');
+  const entry=entries.find(h=>h.type==='time'),arrival=entries.find(h=>h.type==='school-movement-check'&&h.data.direction==='in'&&h.data.gender!==null);
+  const finished=arrival&&entries.find(h=>h.type==='phase20-avg-finish'&&h.data.sourceId===arrival.id);
+  need(p.slotId===day.slots[0].id&&entry&&(arrival?finished?.operationId:entry.operationId)===last?.id&&
+   entries.every(h=>h.operationId===entry.operationId||h.data?.sourceId===arrival?.id&&h.type.startsWith('phase20-avg-')),
+   'Capture summer at the entry and any introduction before its first ordinary action');
   need(w.numeric.evolution.world.registry.academicYear===Number(date.slice(0,4)),'Summer requires promoted affiliations');
   return;
  }
  need(date===y.winterFinal&&p.slotId===day.slots.at(-1).id&&entries.some(h=>h.type==='slot-complete'),'Winter checkpoint follows the completed final slot');
  const review=entries.find(h=>h.type==='semester-review'),read=entries.find(h=>h.type==='semester-review-read'&&h.data.reviewId===review?.id);
- need(review&&read&&read.operationId===last?.id&&JSON.parse(last.request).operations.length===1&&JSON.parse(last.request).operations[0].type==='read-semester-review','Capture winter only after the final review confirmation');
+ const departure=entries.find(h=>h.type==='school-movement-check'&&h.data.direction==='out'&&h.data.gender!==null);
+ const finished=departure&&entries.find(h=>h.type==='phase20-avg-finish'&&h.data.sourceId===departure.id);
+ need(review&&read&&(departure?finished?.operationId:read.operationId)===last?.id&&JSON.parse(last.request).operations.length===1&&
+   JSON.parse(last.request).operations[0].type===(departure?'phase20-avg-finish':'read-semester-review'),
+   'Capture winter only after the final review and any locked departure');
 }
 export function validateRetryPair(checkpoint,world){
  validateRetryCheckpoint(checkpoint);

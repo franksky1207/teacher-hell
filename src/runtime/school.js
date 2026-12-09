@@ -4,7 +4,7 @@ import { readAcademicQualification } from './academics.js';
 /** School domain adapter for the existing atomic world transaction. */
 import { assertShape } from '../player/panel.js';
 import { applySchoolOperation, enrollmentEligibility, homeroomMovementBudget } from '../world/registry.js';
-import { ensureRelationships } from '../world/world.js';
+import { applyDirectTransferIn,ensureRelationships } from '../world/world.js';
 import { yearData } from '../calendar/calendar.js';
 import { ensure, runtimeOf, findFact } from './model.js';
 
@@ -43,6 +43,11 @@ export function executeSchool(world,op,numericSession){
   if(change.type==='school-leave'&&change.status==='course-completed')ensure(readAcademicQualification(world,change.personId).certificateEligible,'ACADEMIC_QUALIFICATION','Course completion certificate requires recorded study and credits');
   if(change.type==='school-leave'&&change.status==='incomplete'){const q=readAcademicQualification(world,change.personId);ensure(q.version===2&&!q.eligible&&!q.certificateEligible,'ACADEMIC_QUALIFICATION','Incomplete qualification differs');}
   if(change.type==='school-enroll'&&change.action==='repeat')ensure(readAcademicQualification(world,change.personId).repeatEligible,'ACADEMIC_QUALIFICATION','Repeat requires an actual academic qualification');
+ }
+ if(hasDirectTeacher(numeric)&&change.type==='school-enroll'&&change.action==='transfer-in'&&change.personId===null){
+  const next=numericSession.snapshot();
+  next.evolution.world=applyDirectTransferIn(numeric,change,at,world.identity.careerId);
+  return {snapshot:next,data:{change:structuredClone(change),basisFactId:op.basisFactId}};
  }
  const priorFormal=numeric.formalStoryValues;
  if(priorFormal&&!hasDirectTeacher(numeric))delete numeric.formalStoryValues;

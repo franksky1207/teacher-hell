@@ -1,3 +1,5 @@
+import {validatePhase20Avg} from './phase20-avg-state.js';
+import {validateAcademicMovements} from './academic-movement.js';
 import {isDirectCareer} from './phase20-rules.js';
 import {PHASE20_RATING_KEY,validatePhase20RatingData,capturePhase20RatingOpening} from './phase20-rating-data.js';
 import {hasDirectTeacher,validateOpeningAbilities} from '../player/direct-abilities.js';
@@ -268,11 +270,15 @@ export function validateWorldState(world) {
   }
   for(const stage of r.stages){assertShape(stage,['id','eventId','order']);validateId(stage.id,'stage');findEvent(world,stage.eventId);ensure(r.history[stage.order-1]?.stageId===stage.id,'LEDGER','Stage lacks history');}
   const receipts=new Map(world.numeric.receipts.map(receipt=>[key(world.numeric.attemptId,receipt.id),receipt]));
+  let openingAbilities=direct?world.extensions['teacher-hell/semester-reviews']?.abilities??null:null;
   for(const archive of r.numericArchives){
     assertShape(archive,['attemptId','random','receipts']);ensure(archive.attemptId!==world.numeric.attemptId,'LEDGER','Current attempt also archived');
-    validateSettlement({version:1,...archive,evolution:world.numeric.evolution});
+    validateSettlement({version:1,...archive,evolution:world.numeric.evolution},{historical:direct,openingAbilities});
+    const lastAbility=archive.receipts.findLast(x=>x.tgTeacherAbilities)?.tgTeacherAbilities;
+    if(direct&&lastAbility)openingAbilities=lastAbility.after;
     for(const receipt of archive.receipts)receipts.set(key(archive.attemptId,receipt.id),receipt);
   }
+  if(direct&&r.numericArchives.length&&openingAbilities)ensure(same(openingAbilities,world.numeric.receipts.find(x=>x.tgTeacherAbilities)?.tgTeacherAbilities.before??numericWorld.player.abilities),'LEDGER','Retry changed the retained six-ability head');
   for(const effect of r.effects){
     assertShape(effect,['id','resultId','attemptId','numericReceiptId','order']);validateId(effect.id,'effect');
     const result=results.get(effect.resultId);
@@ -302,6 +308,7 @@ export function validateWorldState(world) {
   validateStoryHistory(world);
   validateNpcHistory(world);
   validateHomeroom(world);
+  validateAcademicMovements(world);validatePhase20Avg(world,commits);
   return world;
   }finally{if(priorReferences)validationReferences.set(world,priorReferences);else validationReferences.delete(world);}
 }

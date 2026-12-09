@@ -18,6 +18,8 @@ export function createCareerOpening({candidate,...options}) {
   return assembleCareerOpening(confirmCandidate(draft),LEGACY_RULES,options);
 }
 
+export const createIntegratedDirectOpening=options=>createDirectCareerOpening({...options,integrated:true});
+
 export function createDirectCareerOpening({abilityDraft,playerId='teacher',schoolId='school',...options}){
   const draft=validateDirectAbilityDraft(abilityDraft);
   if(draft.difficulty!==options.difficulty)throw new RangeError('Ability draft belongs to a different difficulty');
@@ -28,7 +30,7 @@ export function createDirectCareerOpening({abilityDraft,playerId='teacher',schoo
   return assembleCareerOpening(makeDirectTeacher({current,abilities:draft.abilities,random:draft.random,
    difficulty:draft.difficulty}),DIRECT_RULES,options);
 }
-function assembleCareerOpening(player,rules,{seed,taipeiDate,difficulty,subject,careerKey,teacherName=null}){
+function assembleCareerOpening(player,rules,{seed,taipeiDate,difficulty,subject,careerKey,teacherName=null,integrated=false}){
   if(typeof careerKey!=='string'||!careerKey)throw new TypeError('A unique career key is required');
   const id=(kind,...parts)=>createId(kind,[careerKey,...parts]),careerId=id('career','1');
   const world=createWorld({seed,player,directCareerId:rules===DIRECT_RULES?careerId:null});
@@ -42,5 +44,5 @@ function assembleCareerOpening(player,rules,{seed,taipeiDate,difficulty,subject,
     position:{date,slotId:'early',schoolYearId,openingId,serviceYear:1,statisticsPeriodId:'opening:1'},
     numeric,random:{events:createRandom(seed).snapshot()},enrollments:[],events:[],extensions:teacherName?{[TEACHER_PROFILE_KEY]:makeTeacherProfile(teacherName.surname,teacherName.givenName)}:{},
   });
-  return startThreeYearSchoolCareer(foundation,{taipeiDate,difficulty,subject,seed});
+  return startThreeYearSchoolCareer(foundation,{taipeiDate,difficulty,subject,seed,integrated});
 }

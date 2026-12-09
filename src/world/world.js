@@ -7,6 +7,7 @@ import { identifier, assertShape } from '../player/panel.js';
 import { FAMILY_CODES, SCHOOL_CODES, GROUP_CODES, createPerson, sampleRecord, withFamilyContext } from './people.js';
 import { validateRoles } from './roles.js';
 import { directedKey, contactKey, relationshipBasis, createRelationship, createReputation } from './relationships.js';
+import {applySchoolOperation} from './registry.js';
 import { validateWorld } from './validation.js';
 
 const clone=value=>structuredClone(value);
@@ -128,8 +129,11 @@ export function withAcquaintance(saved,a,b,reference) {
 /** Batch API avoids copying/validating the whole world once per new relation. */
 export function ensureRelationships(saved,pairs) {
   validateWorld(saved,{stage:'runtime'});
+  return completeRelationships(clone(saved),pairs);
+}
+function completeRelationships(world,pairs) {
   if (!Array.isArray(pairs)) throw new TypeError('Relationship pairs required');
-  const world=clone(saved),rng=restoreRandom(world.random.relationships);
+  const rng=restoreRandom(world.random.relationships);
   for (const pair of pairs) {
     if (!Array.isArray(pair) || pair.length!==2) throw new TypeError('Expected directional pair');
     pair.forEach(identifier);
@@ -137,6 +141,25 @@ export function ensureRelationships(saved,pairs) {
     appendRelation(world,...pair,rng);
   }
   world.random.relationships=rng.snapshot();return validateWorld(world,{stage:'runtime'});
+}
+
+/** Admission adds the new roster member, all formal value holders and the
+ * mandated directed edges before validating/publishing the new roster. */
+export function applyDirectTransferIn(saved,operation,at,careerId){
+  validateWorld(saved,{stage:'runtime'});
+  if(saved.player.version!==DIRECT_PLAYER_VERSION||operation.type!=='school-enroll'||operation.action!=='transfer-in'||operation.personId!==null)
+    throw new RangeError('Expected a new direct-profile transfer');
+  identifier(careerId);
+  const world=applySchoolOperation(clone(saved),operation,at);
+  const added=world.classroom.studentIds.filter(id=>!Object.hasOwn(saved.people,id));
+  if(added.length!==1)throw new RangeError('Expected one new enrolled student');
+  const [id]=added,teacher=world.player.current.playerId,pairs=[];
+  for(const link of world.careLinks)if(link.studentId===id){
+    pairs.push([id,link.caregiverId],[link.caregiverId,id],[link.caregiverId,teacher]);
+  }
+  pairs.push([id,teacher],[teacher,id]);
+  world.formalStoryValues=extendFormalStoryValues(world,careerId);
+  return completeRelationships(world,pairs);
 }
 
 /** N2-compatible views, not activation: never combine these with bootstrap automatically. */

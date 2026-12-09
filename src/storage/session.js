@@ -1,4 +1,5 @@
-import {isDirectCareer} from '../runtime/phase20-rules.js';
+import {isPhase20AvgOperation} from '../runtime/phase20-avg-state.js';
+import {isDirectCareer,isIntegratedDirectCareer} from '../runtime/phase20-rules.js';
 import { semesterRetry,captureRetryCheckpoint,validateRetryCheckpoint } from '../runtime/retry-checkpoint.js';
 import {generatedGivenNames} from '../runtime/opening-name-memory.js';
 import { careerResult } from '../runtime/career.js';
@@ -45,7 +46,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
     initialize:(world)=>serial(async()=>{ready();ensure(current.payload===null,'OVERWRITE','Slot occupied; use reviewed import');return publish(createSave(world,world),null);}),
     execute:(request,{captureOpening=false,expectedToken}={})=>serial(async()=>{
       ready();ensure(current.payload,'EMPTY','Slot is empty');
-      ensure(!isDirectCareer(current.payload.world),'PHASE20_NOT_ACTIVE','Prepared direct profile can be read or exported but cannot be played yet');
+      ensure(!isDirectCareer(current.payload.world)||isIntegratedDirectCareer(current.payload.world)&&request.operations?.length===1&&isPhase20AvgOperation(request.operations[0]),'PHASE20_NOT_ACTIVE','Prepared direct profile can be read or exported but cannot be played yet');
       // A short-lived worker must still fence the token originally shown by its
       // caller. Exact committed retries remain eligible for normal replay below.
       if(expectedToken!==undefined&&!sameToken(current.token,expectedToken)){

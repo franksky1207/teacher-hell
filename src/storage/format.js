@@ -27,8 +27,9 @@ function checkedSave(input,detach) {
     if(!semesterRetry(world)&&(world.extensions[HOMEROOM_KEY]||opening.extensions[HOMEROOM_KEY]))ensure(!!world.extensions[HOMEROOM_KEY]&&!!opening.extensions[HOMEROOM_KEY]&&same(world.extensions[HOMEROOM_KEY],opening.extensions[HOMEROOM_KEY]),'SNAPSHOT','Homeroom opening differs');
     if(!semesterRetry(world)&&(world.extensions[ANNUAL_KEY]||opening.extensions[ANNUAL_KEY]))ensure(!!world.extensions[ANNUAL_KEY]&&!!opening.extensions[ANNUAL_KEY]&&same(world.extensions[ANNUAL_KEY],opening.extensions[ANNUAL_KEY]),'SNAPSHOT','Annual observation opening differs from the saved opening');
     if(isDirectCareer(world)){
-      const prefix=opening.numeric.receipts;
-      const receipts=world.numeric.receipts;
+      const effective=w=>[...runtimeOf(w).numericArchives.flatMap(a=>a.receipts),...w.numeric.receipts];
+      const prefix=effective(opening);
+      const receipts=effective(world);
       ensure(prefix.every((r,i)=>same(r,receipts[i])),'SNAPSHOT','Opening ability receipts are not a prefix of this world');
       const before=receipts.slice(prefix.length).find(r=>r.tgTeacherAbilities)?.tgTeacherAbilities.before??world.numeric.evolution.world.player.abilities;
       ensure(same(before,opening.numeric.evolution.world.player.abilities),'SNAPSHOT','Direct abilities differ from their opening checkpoint');

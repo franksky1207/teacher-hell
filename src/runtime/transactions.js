@@ -1,6 +1,8 @@
+import {pendingPhase20Avg,planPhase20Avg,isPhase20AvgOperation} from './phase20-avg-state.js';
+import {movementAt,planAcademicMovement,academicMovementOperations} from './academic-movement.js';
 import {storyAbilityAverage} from '../player/p-state.js';
-import {PHASE20_RATING_KEY,capturePhase20RatingOpening} from './phase20-rating-data.js';
-import {isDirectCareer} from './phase20-rules.js';
+import {PHASE20_RATING_KEY,capturePhase20RatingOpening,capturePhase20RatingTerminal} from './phase20-rating-data.js';
+import {isDirectCareer,isIntegratedDirectCareer} from './phase20-rules.js';
 import {directStateCareer,finalHolidaySlot,stateOpening,teacherStatePolicyId} from './teacher-state-policy.js';
 import {INITIAL_STATES} from '../player/creation.js';
 import {capturesSchoolPanel,formalPanelSnapshot,panelSettlementReadRecord,schoolPanelRecord} from './panel-settlement.js';
@@ -93,8 +95,29 @@ function preconditions(world,conditions) {
     else throw new WorldError('PRECONDITION','Unknown precondition');
   }
 }
+function applyAcademicMovement(world,command,numericSession,receipt,boundary){
+ const direction=isIntegratedDirectCareer(world)?movementAt(world.position.date,boundary):null;
+ if(!direction)return numericSession;
+ const n=numericSession.world(),decision=planAcademicMovement(world,n,direction);
+ history(world,command,'school-movement-check',null,null,[],decision);
+ if(direction==='out')return numericSession; // Commit departure only when the locked scene finishes.
+ for(const op of academicMovementOperations(world,n,decision))numericSession=execute(world,command,op,numericSession,receipt,false,false,true);
+ return numericSession;
+}
 function execute(world,command,op,numericSession,receipt,selectedAdmission=false,storyInternal=false,npcInternal=false) {
   const r=runtimeOf(world);
+  if(isPhase20AvgOperation(op)){
+    ensure(command.operations.length===1&&command.actorId===world.identity.playerId&&command.calendarContext?.kind==='routine',
+      'PHASE20_AVG_PENDING','制度演出必須獨立保存');
+    const state=planPhase20Avg(world,op);
+    history(world,command,op.type,null,null,[],{sourceId:state.id,page:state.page});
+    if(op.type==='phase20-avg-finish'&&state.kind==='out'){
+      const n=numericSession.world();
+      for(const child of academicMovementOperations(world,n,state.source.data))
+        numericSession=execute(world,command,child,numericSession,receipt,false,false,true);
+    }
+    return numericSession;
+  }
   if(op.type==='panel-settlement-read'){
     ensure(command.operations.length===1&&command.actorId===world.identity.playerId&&command.calendarContext?.kind==='routine',
       'PANEL_SETTLEMENT','結算已讀必須是教師的獨立操作');
@@ -218,6 +241,12 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     syncNumeric(world,numericSession);history(world,command,'annual-success',null,null,[],compileAnnualSuccess(world));
     if(planMode(r.plan)===THREE_YEAR&&world.position.serviceYear===3){
       const completion=compileThreeYearCohortCompletion(world,command.id);
+      if(isIntegratedDirectCareer(world)){
+        const h=r.history;
+        ensure(h.filter(row=>row.type==='aftercare-week-summary').length===4&&
+          h.filter(row=>row.type==='p-career-complete'&&row.data.storyId?.startsWith('P6-')).length===4,'AFTERCARE','Finish four H4 weeks and four P6 stories before the direct terminal');
+        world.extensions[PHASE20_RATING_KEY].terminal=capturePhase20RatingTerminal(world);
+      }
       for(const child of completion.operations)numericSession=execute(world,command,child,numericSession,receipt,false,false,true);
       const a=completion.archive;const archive=history(world,command,'cohort-completion',a.eventId,a.stageId,a.factIds,a.data);
       syncNumeric(world,numericSession);validateCohortArchive(world,archive);
@@ -226,6 +255,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
   } else if(op.type==='read-semester-review'){
     ensure(command.actorId===world.identity.playerId,'ACTOR','Only the player can acknowledge a report');
     history(world,command,'semester-review-read',null,null,[],acknowledgeSemesterReview(world,op));
+    numericSession=applyAcademicMovement(world,command,numericSession,receipt,'review');
     if(directStateCareer(world)&&stateOpening('winter',world.position.date,r.plan.calendarVersion)){
       naturalAt(world,numericSession,world.position);
       applyTeacherPolicy(world,command,numericSession,receipt,'semester');
@@ -276,7 +306,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     ensure(command.actorId===world.identity.playerId,'ACTOR','Only the player operates a story');
     if(op.action==='confirm')naturalAt(world,numericSession,world.position);
     syncNumeric(world,numericSession);
-    const panelWitness=r.plan.validation==='fixed-calendar-v2'&&op.action==='confirm';
+    const panelWitness=r.plan.validation==='fixed-calendar-v2'&&op.action==='confirm'&&!isDirectCareer(world);
     const beforeOrder=r.history.length+1,compilerContract=storyContent(world,op.eventId)?.compilerContract??1;
     const numericContext=compilerContract===2?captureStoryNumeric(world,op,{operationId:command.id,beforeOrder,contentDigest:storyDigest(storyContent(world,op.eventId))}):null;
     const compiled=compileStory(world,op,{panelWitness,compilerContract,numericContext});
@@ -312,6 +342,8 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     const data=lifecycleChange(world,op),event=findEvent(world,op.eventId);
     history(world,command,'event-lifecycle',event.id,event.stageId,[op.basisFactId],data);
   } else if(op.type==='school'){
+    if(isIntegratedDirectCareer(world)&&['school-enroll','school-leave','school-transfer-plan','school-transfer-complete'].includes(op.change.type))
+      ensure(npcInternal,'SCHOOL_MOVEMENT','The formal calendar owns student movements');
     if(op.change.type==='school-end-homeroom')ensure(npcInternal,'ANNUAL','Normal duty completion is internal to the atomic completion transaction');
     if(world.extensions[ANNUAL_KEY]&&['school-year','school-cohort','school-graduate'].includes(op.change.type))ensure(npcInternal,'ANNUAL','Formal affiliations require the annual transition');
     if(world.extensions[HOMEROOM_KEY]&&op.change.type==='school-assignment'){const n=numericSession.world(),current=n.registry.assignments.find(a=>a.id===op.change.endsId);if(current?.personId===world.identity.playerId&&current.roleId===9&&[world.extensions[HOMEROOM_KEY].classId,n.registry.homeClassId].includes(current.classId))ensure(storyInternal,'DUTY_SOURCE','Original duty execution requires its registered story consequence');if(op.change.personId===world.identity.playerId&&op.change.roleId===9&&op.change.classId!==null)ensure(npcInternal,'DUTY_SOURCE','Only a lawful annual transition assigns the formal homeroom');}
@@ -439,10 +471,11 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     let task=priorTask?.data;
     const owner=priorTask&&r.commits.find(c=>c.id===priorTask.operationId&&c.attemptId===priorTask.attemptId);
     const includeP6=priorTask?JSON.parse(owner.request).operations[0].includeP6===true:op.includeP6===true;
+    ensure(!isIntegratedDirectCareer(world)||includeP6,'AFTERCARE','The full direct career requires the four P6 weeks');
     if(!task){task=weekStartData(world);history(world,command,'aftercare-week-start',null,null,[],task);}
     for(let count=0;count<160;count++){
       syncNumeric(world,numericSession);
-      if(world.extensions[HOMEROOM_KEY]&&!r.history.some(h=>h.type==='crisis-observation'&&h.at.date===world.position.date)&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
+      if(!isDirectCareer(world)&&world.extensions[HOMEROOM_KEY]&&!r.history.some(h=>h.type==='crisis-observation'&&h.at.date===world.position.date)&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
       if(pendingSchoolEvent(world))break;
       if(!r.history.some(h=>h.type==='event-selection'&&h.at.date===world.position.date)){
         const catalogue=r.history.findLast(h=>h.type==='event-catalogue');
@@ -523,6 +556,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     }
     if(schoolEnabled(world)){const term=teachingTerm(world.position.date),saved=term?academicTermStatus(world,term.id):null;if(saved&&!saved.closed&&numericSession.world().classroom.studentIds.some(id=>!saved.rows.some(row=>row.id===id)))numericSession=execute(world,command,{type:'academic',action:'sync',termId:term.id},numericSession,receipt,false,false,true);}
     history(world,command,'time',null,null,[],{planId:r.plan.id,steps:op.steps});
+    if(world.position.date!==previousDate)numericSession=applyAcademicMovement(world,command,numericSession,receipt,'enter');
     if(directStateCareer(world)&&world.position.date!==previousDate&&stateOpening('summer',world.position.date,r.plan.calendarVersion))
       applyTeacherPolicy(world,command,numericSession,receipt,'semester');
     numericSession=execute(world,command,{type:'institution-tick'},numericSession,receipt);
@@ -568,15 +602,17 @@ export function startWorld(foundation,plan) {
  * world only after success. No callbacks, platform I/O, global state or implicit draws. */
 function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializingDirect=false,isolatedDirectTg=false) {
   try {
-    ensure(!isDirectCareer(world)||isolatedDirectTg||initializingDirect&&runtimeOf(world).revision===0,'PHASE20_NOT_ACTIVE','Direct profiles are prepared only; formal opening and settlement are not yet connected');
+    ensure(!isDirectCareer(world)||isIntegratedDirectCareer(world)||isolatedDirectTg||initializingDirect&&runtimeOf(world).revision===0,'PHASE20_NOT_ACTIVE','Direct profiles are prepared only; formal opening and settlement are not yet connected');
     canonicalData(request);
     assertShape(request,['id','attemptId','expectedRevision','actorId','preconditions','operations',...(Object.hasOwn(request,'calendarContext')?['calendarContext']:[])]);
     validateId(request.id,'operation');identifier(request.attemptId);knownActor(world,request.actorId);
     ensure(request.attemptId===world.identity.attemptId,'ATTEMPT','Wrong attempt');
     const r=runtimeOf(world),encoded=canonicalData(request),prior=r.commits.find(c=>c.id===request.id&&c.attemptId===request.attemptId);
     if(prior){ensure(prior.request===encoded,'CONFLICT','Operation ID reused with different content');return {world,receipt:clone(prior),duplicate:true};}
-    ensure(request.expectedRevision===r.revision,'STALE','World revision changed');ensure(!failureResult(world)||request.operations.length===1&&request.operations[0].type==='panel-settlement-read','YEAR_FAILED','Retry the failed year before further world actions');ensure(!careerResult(world),'CAREER_COMPLETE','The completed career is frozen');preconditions(world,request.preconditions);
+    ensure(request.expectedRevision===r.revision,'STALE','World revision changed');ensure(!failureResult(world)||request.operations.length===1&&(['panel-settlement-read'].includes(request.operations[0].type)||isPhase20AvgOperation(request.operations[0])),'YEAR_FAILED','Retry the failed year before further world actions');ensure(!careerResult(world),'CAREER_COMPLETE','The completed career is frozen');preconditions(world,request.preconditions);
     ensure(Array.isArray(request.operations)&&request.operations.length>0,'SCHEMA','Nonempty operations required');
+    const show=pendingPhase20Avg(world);
+    ensure(!show||request.operations.length===1&&isPhase20AvgOperation(request.operations[0]),'PHASE20_AVG_PENDING','請先完成已保存的制度演出');
     if(request.operations.some(op=>op.type==='read-semester-review'))ensure(request.operations.length===1,'REVIEW_READ','Acknowledge a report in its own timeless transaction');
     if(request.operations.some(op=>op.type==='transition-school-year'))ensure(request.operations.length===1,'ANNUAL','Transition a year in its own transaction');
     ensure(!request.operations.some(op=>op.type==='settle-career'),'CAREER','Retired 30-year settlement is not supported');
@@ -598,9 +634,9 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
     // as ordered sequences. Input/output validation still replays independently.
     const academicOwner=command.operations[0].type==='aftercare-week'||command.operations[0].type==='settle-school-year'&&planMode(r.plan)===THREE_YEAR&&world.position.serviceYear===3;
     if(academicOwner&&!ownedNumeric)withAcademicProjection(world,perform);else perform();
-    const readingOnly=initializingDirect||['tg-career-start','tg-career-confirm','tg-career-finish','panel-settlement-read','read-semester-review','settle-school-year','transition-school-year','tg-career-draw','p-adopt','p-draw','p-page','p-complete'].includes(command.operations[0].type);
+    const readingOnly=initializingDirect||isPhase20AvgOperation(command.operations[0])||['tg-career-start','tg-career-confirm','tg-career-finish','panel-settlement-read','read-semester-review','settle-school-year','transition-school-year','tg-career-draw','p-adopt','p-draw','p-page','p-complete'].includes(command.operations[0].type);
     if(!readingOnly)numerical=execute(world,command,{type:'institution-tick'},numerical,receipt);
-    const arrangement=readingOnly?null:arrangeReplenishment(world,command,numerical);
+    const arrangement=readingOnly||isDirectCareer(world)?null:arrangeReplenishment(world,command,numerical);
     if(arrangement){history(world,command,'school',null,null,[arrangement.data.basisFactId],arrangement.data);numerical=createSettlementSession(arrangement.snapshot);}
     if(ownedNumeric)syncNumeric(world,numerical);else world.numeric=numerical.snapshot();
     const school=world.numeric.evolution.world;
@@ -610,8 +646,8 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
       const allGraduated=count===0&&command.operations.some(op=>op.type==='school'&&op.change.type==='school-graduate')&&school.registry.enrollments.filter(e=>e.classId===school.classroom.id).every(e=>e.until!==null);
       ensure(count>=38||allGraduated,'ENROLLMENT','Sub-38 exceptional rule is undecided');
     }
-    const pPresentation=['tg-career-start','tg-career-confirm','panel-settlement-read','tg-career-draw','p-adopt','p-draw','p-page'].includes(command.operations[0].type)||(command.operations[0].type==='p-complete'&&!receipt.numericReceiptIds.length);
-    if(!pPresentation&&world.extensions[HOMEROOM_KEY]&&!r.history.some(h=>h.type==='crisis-observation'&&h.at.date===world.position.date)&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
+    const pPresentation=isPhase20AvgOperation(command.operations[0])||['tg-career-start','tg-career-confirm','panel-settlement-read','tg-career-draw','p-adopt','p-draw','p-page'].includes(command.operations[0].type)||(command.operations[0].type==='p-complete'&&!receipt.numericReceiptIds.length);
+    if(!pPresentation&&!isDirectCareer(world)&&world.extensions[HOMEROOM_KEY]&&!r.history.some(h=>h.type==='crisis-observation'&&h.at.date===world.position.date)&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
     if(panelBefore&&command.actorId===world.identity.playerId){
       const visible=schoolPanelRecord(world,command,panelBefore,deriveWorldPanel(school));
       if(visible)history(world,command,'panel-settlement-record',null,null,[],visible);
@@ -655,12 +691,12 @@ export function prepareDirectTgVerification(saved,request,options){
  * provisional contexts never expose or publish the transaction-owned draft.
  * Useful for bounded replay and callers batching automatic routine operations.
  * No trusted flag, skipped date, synthetic result, or alternate time engine. */
-export function prepareWorldSequence(saved,nextRequest,{limit=10000}={}){
+export function prepareWorldSequence(saved,nextRequest,{limit=10000,progressionOptions={}}={}){
  ensure(typeof nextRequest==='function'&&Number.isInteger(limit)&&limit>0&&limit<=10000,'SEQUENCE','A bounded command producer is required');
  let world=restoreWorldState(saved),numerical=createSettlementSession(world.numeric);const receipts=[];
  return withAcademicProjection(world,()=>{
  for(let i=0;i<=limit;i++){
-  const context=progressionContext(world);
+  const context=progressionContext(world,progressionOptions);
   const request=nextRequest(clone(context));if(request===null){world.numeric=numerical.snapshot();return {world:restoreWorldState(world),receipts};}
   ensure(i<limit,'SEQUENCE_LIMIT','Command sequence did not terminate');const prepared=prepareDraft(world,request,numerical);world=prepared.world;numerical=prepared.numerical??numerical;receipts.push(prepared.receipt);
  }
@@ -691,7 +727,7 @@ export function createWorldSession(saved) {
  */
 export function forkWorldAttempt(openingSnapshot,options,abandonedSnapshot=openingSnapshot) {
   const {attemptId,seeds}=options;const world=restoreWorldState(openingSnapshot),r=runtimeOf(world);validateId(attemptId,'attempt');
-  ensure(!isDirectCareer(world),'PHASE20_NOT_ACTIVE','Direct profile retry is not active before formal opening and settlement');
+  ensure(!isDirectCareer(world)||isIntegratedDirectCareer(world),'PHASE20_NOT_ACTIVE','Direct profile retry is not active before formal opening and settlement');
   // The abandoned branch is read-only. Validate every source without retaining
   // an unnecessary detached copy of its complete accumulated history.
   const abandoned=typeof abandonedSnapshot==='string'?JSON.parse(abandonedSnapshot):abandonedSnapshot;
@@ -705,9 +741,10 @@ export function forkWorldAttempt(openingSnapshot,options,abandonedSnapshot=openi
   const used=[...new Set([...worldAttemptIds(world),...worldAttemptIds(abandoned)])];
   ensure(!used.includes(attemptId),'ATTEMPT','Attempt ID must never have been used in this career');
   canonicalData(seeds);assertShape(seeds,['settlement','streams']);assertShape(seeds.streams,Object.keys(world.random));
-  const old=world.numeric;r.numericArchives.push({attemptId:old.attemptId,random:old.random,receipts:old.receipts});
+  const direct=isIntegratedDirectCareer(world);const old=world.numeric;r.numericArchives.push({attemptId:old.attemptId,random:old.random,receipts:old.receipts});
   world.numeric=startSettlement(old.evolution,{seed:seeds.settlement,attemptId});world.identity.attemptId=attemptId;
-  for(const name of Object.keys(world.random))world.random[name]=createRandom(seeds.streams[name]).snapshot();
+  if(direct)world.numeric.random=structuredClone(old.random);
+  else for(const name of Object.keys(world.random))world.random[name]=createRandom(seeds.streams[name]).snapshot();
   const id=createId('operation',[attemptId,'initialize-retry']);
   const attemptIds=[...used,attemptId];
   const academicPolicy=academicVersion(abandoned);
@@ -742,8 +779,8 @@ export function startFailureSchoolCareer(foundation,options){return restoreWorld
 
 /** Formal entry: explicit Taiwan civil date and an opt-in T2 background identity.
  * The existing school initialization transaction completes all sources before the first slot. */
-export function startThreeYearSchoolCareer(foundation,{taipeiDate,difficulty,subject,seed}){
+export function startThreeYearSchoolCareer(foundation,{taipeiDate,difficulty,subject,seed,integrated=false}){
  const {startYear}=newThreeYearStart(taipeiDate);
  const options={startYear,subject,seed,career:{version:2,mode:THREE_YEAR,difficulty,backgroundSeed:(seed^0x54325032)>>>0}};
- return isDirectCareer(foundation)?startReviewedSchoolCareer(foundation,options):startFailureSchoolCareer(foundation,options);
+ return isDirectCareer(foundation)&&!integrated?startReviewedSchoolCareer(foundation,options):startFailureSchoolCareer(foundation,options);
 }

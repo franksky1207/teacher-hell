@@ -156,8 +156,9 @@ export function tgCareerStatus(w,reservation){
 
 function validateTgLifecycle(w,commits){
  const states=new Map(),locks=journal(w).dates,state=get(w),direct=isDirectCareer(w);
- const numericReceipts=new Map(w.numeric.receipts.map(r=>[r.id,r]));
- const abilityReceipts=new Map(w.numeric.receipts.filter(r=>r.tgTeacherAbilities).map(r=>[r.id,r]));
+ const receipts=[...state.numericArchives.flatMap(a=>a.receipts),...w.numeric.receipts];
+ const numericReceipts=new Map(receipts.map(r=>[r.id,r]));
+ const abilityReceipts=new Map(receipts.filter(r=>r.tgTeacherAbilities).map(r=>[r.id,r]));
  for(const h of state.history){
   if(!['tg-career-start','tg-career-confirm','tg-career-finish'].includes(h.type))continue;
   const lock=locks.get(h.at.date),row=lock?.selected.find(s=>s.slotId===h.at.slotId&&s.storyId===h.data.storyId);

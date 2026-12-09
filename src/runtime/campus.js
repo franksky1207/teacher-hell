@@ -1,3 +1,4 @@
+import {isDirectCareer} from './phase20-rules.js';
 import {issueFollowupAllowed} from './event-candidates.js';
 import {rejectedIssueReservation} from './issue-candidates.js';
 import { graduationSummary } from './graduation.js';
@@ -37,7 +38,11 @@ export function compileCampus(w,activity){
  const graduation=graduationSummary(w);
  const mock=mockPhaseSummary(w.position.date,day.grade,w.position.slotId,state.plan.calendarVersion);
  const n=w.numeric.evolution.world,teacher=n.player.current.person,cohesion=n.classroom.values['6-3'];
- const inputs={communication:teacher['3-1'],fatigue:teacher['2-3'],cohesion};
+ // Direct profiles have no legacy personal meters; read the corresponding
+ // current capability and state for the existing NPC activity projection.
+ const direct=isDirectCareer(w);
+ const inputs={communication:direct?n.player.abilities.溝通協調:teacher['3-1'],
+  fatigue:direct?100-n.teacherStates.精神:teacher['2-3'],cohesion};
  const favorable=Math.max(.2,Math.min(.85,.5+inputs.communication/500+inputs.cohesion/600-inputs.fatigue/800));
  const randomBefore=structuredClone(w.random.campus??w.random.events),rng=restoreRandom(randomBefore),sign=rng.next()<favorable?1:rng.next()<.5?0:-1;
  const make=(kind,...parts)=>createId(kind,[w.identity.attemptId,'campus',String(state.plan.cursor),...parts]);
@@ -57,7 +62,7 @@ export function compileCampus(w,activity){
   if(graduation)for(const p of graduation.representatives){const edge=directedKey(w.identity.playerId,p.personId);if(n.relationships[edge])changes.push({target:{kind:'relationship',id:edge},code:'5-1',delta:p.trust>=60?.1:p.trust<40?-.05:0});}
   if(participant&&!graduation){changes.push({target:{kind:'person',id:participant},code:'2-4',delta:sign*.15});const edge=directedKey(w.identity.playerId,participant);if(n.relationships[edge])changes.push({target:{kind:'relationship',id:edge},code:'5-1',delta:sign*.1});}
   if(protectedActivity){changes.push({target:{kind:'player-person',id:w.identity.playerId},code:'3-1',delta:sign*.025},{target:{kind:'classroom',id:w.numeric.evolution.world.classroom.id},code:'6-3',delta:sign*.15});}
-  operation={type:'direct',changes};
+  operation={type:'direct',changes:direct?changes.filter(row=>!['player-person','player-work'].includes(row.target.kind)):changes};
  }
  operations.push({type:'result',id:make('result'),eventId,stageId,factId,subjectId:w.identity.playerId,facet:'campus-slot',effects:[{id:make('effect'),operation}]});
  return {version:1,inputs,activity,day:day.date,slot:structuredClone(slot),randomBefore,randomAfter:rng.snapshot(),operations};

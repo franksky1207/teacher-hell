@@ -745,3 +745,7 @@ button:active:not(:disabled){transform:translateY(0)}
 .game--story .p-career-view{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.2rem}
 .p-career-view__status{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;padding:.15rem .4rem;color:#fff1d8;font-size:.75rem;background:rgba(17,31,53,.78);border-radius:.45rem}
 .p-career-view__status button{margin-inline-start:auto;padding:.15rem .4rem;font-size:inherit}
+
+/* Institutional AVG has two rows: an identity header and the shared AVG stage. */
+.game.game--story[data-phase20-avg]{grid-template-rows:auto minmax(0,1fr)}
+.game.game--story[data-phase20-avg] > .story-view{grid-row:2}

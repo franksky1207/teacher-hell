@@ -77,14 +77,14 @@ function validateOperation(world,operation,receiptDate=null) {
     cStoryAbilityTransition(world.player.abilities,operation.raw);
   } else throw new RangeError('Unknown numerical operation');
 }
-export function validateSettlement(state) {
+export function validateSettlement(state,{historical=false,openingAbilities=null}={}) {
   assertShape(state,['version','attemptId','evolution','random','receipts']);
   if(state.version!==1) throw new RangeError('Unknown settlement version');
   identifier(state.attemptId);validateEvolution(state.evolution);restoreRandom(state.random);
   if (!Array.isArray(state.receipts)) throw new TypeError('Ordered receipts required');
   const ids=new Set(),windows=new Map();let priorDate=null;
   let lastAbilities=null;
-  const initialAbilities=state.receipts.find(r=>r?.tgTeacherAbilities)?.tgTeacherAbilities.before??state.evolution.world.player.abilities;
+  const initialAbilities=openingAbilities??state.receipts.find(r=>r?.tgTeacherAbilities)?.tgTeacherAbilities.before??state.evolution.world.player.abilities;
   for (let i=0;i<state.receipts.length;i++) {
     const r=state.receipts[i];
     assertShape(r,['id','sequence','date','request','changes','recovery',...(Object.hasOwn(r,'pTeacherState')?['pTeacherState']:[]),...(Object.hasOwn(r,'tgTeacherAbilities')?['tgTeacherAbilities']:[]),...(Object.hasOwn(r,'tgTeacherState')?['tgTeacherState']:[]),...(Object.hasOwn(r,'teacherStatePolicy')?['teacherStatePolicy']:[])]);identifier(r.id);gameDate(r.date);
@@ -112,7 +112,7 @@ export function validateSettlement(state) {
     if((request.operation.type==='tg-teacher-abilities')!==Object.hasOwn(r,'tgTeacherAbilities')||
        Object.hasOwn(r,'tgTeacherAbilities')&&(!abilities||r.changes.length!==0||
         canonicalData(abilities)!==canonicalData(cStoryAbilityTransition(abilities.before,request.operation.raw))||
-        lastAbilities!==null&&canonicalData(abilities.before)!==canonicalData(lastAbilities)))
+        (lastAbilities??openingAbilities)!==null&&canonicalData(abilities.before)!==canonicalData(lastAbilities??openingAbilities)))
       throw new RangeError('T/G teacher ability receipt changed');
     if(abilities)lastAbilities=abilities.after;
     if((request.operation.type==='teacher-state-policy')!==Object.hasOwn(r,'teacherStatePolicy')||
@@ -130,7 +130,7 @@ export function validateSettlement(state) {
       for(const list of [r.recovery.improved,r.recovery.worsened]) if(!Array.isArray(list)||new Set(list).size!==list.length||list.some(name=>!STATE_NAMES.includes(name))) throw new RangeError('Invalid recovery state audit');
     }
   }
-  if(lastAbilities!==null&&canonicalData(lastAbilities)!==canonicalData(state.evolution.world.player.abilities))
+  if(!historical&&lastAbilities!==null&&canonicalData(lastAbilities)!==canonicalData(state.evolution.world.player.abilities))
     throw new RangeError('Direct teacher abilities differ from the last committed result');
   for(const day of windows.values()) {
     day.sort((a,b)=>a[0]-b[0]);

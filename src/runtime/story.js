@@ -1,3 +1,4 @@
+import {isDirectCareer} from './phase20-rules.js';
 import {replayStoryPerformance} from './story-performance.js';
 import {renderStoryText,storySubject} from './story-text.js';
 import {validateIssueReservation,issueReservationDefinition,issueFollowupAllowed} from './event-candidates.js';
@@ -63,6 +64,8 @@ export function compileStory(w,op,{panelWitness=false,compilerContract=null,view
   if(!historyReplay)validateIssueReservation(w,reservation,{admission:op.action==='start'});
  }
 
+ const directAftercare=isDirectCareer(w)&&c.definitionId==='aftercare:contact';
+ if(isDirectCareer(w))need(directAftercare,'Only the current H4 procedure is compatible with a direct career');
  const previous=storyState(w,e.id);need(!previous||previous.contentDigest===storyDigest(c),'content version changed in place; retain old resource or migrate explicitly');
  const state=previous?structuredClone(previous):{contentDigest:storyDigest(c),stage:c.entry,page:0,pending:null,choiceOrder:[],chosenVariantId:null,mode:'reading',next:null,dueDate:null,basisFactId:null,panelDelta:Object.fromEntries(Object.keys(numericContext?PANEL_SOURCES:deriveWorldPanel(w.numeric.evolution.world)).map(k=>[k,0]))};
  const s=c.stages.find(s=>s.id===state.stage),operations=[],inputs=[];
@@ -71,7 +74,7 @@ export function compileStory(w,op,{panelWitness=false,compilerContract=null,view
  if(op.action==='confirm'){const option=optionsOf(s).find(o=>o.id===state.pending);for(const v of option?.variants??[])for(const modifier of v.modifiers??[]){const target={kind:modifier.role==='teacher'?`player-${modifier.holder}`:'person',id:modifier.role==='teacher'?w.identity.playerId:roleActor(w,e,modifier.role)};const value=view?view.numeric(target,modifier.code):targetRecord(w.numeric.evolution.world,target)[modifier.code];need(Number.isFinite(value),'missing outcome weight input');inputs.push({target,code:modifier.code,value});}}
   need(op.action==='select'?typeof op.optionId==='string':op.optionId===null,'option only on select');
  if(op.action==='start'){need(!previous,'already started');
-  for(const stage of c.stages)for(const option of optionsOf(stage))for(const result of [option.outcome,...(option.variants??[]).map(v=>v.outcome)])for(const change of result.changes){const target={kind:change.role==='teacher'?`player-${change.holder}`:'person',id:change.role==='teacher'?w.identity.playerId:roleActor(w,e,change.role)};need(numericContext?numericContext.has(target,change.code):Object.hasOwn(targetRecord(w.numeric.evolution.world,target),change.code),'missing outcome field on bound actor');}
+  for(const stage of c.stages)for(const option of optionsOf(stage))for(const result of [option.outcome,...(option.variants??[]).map(v=>v.outcome)])for(const change of result.changes){if(directAftercare&&change.role==='teacher')continue;const target={kind:change.role==='teacher'?`player-${change.holder}`:'person',id:change.role==='teacher'?w.identity.playerId:roleActor(w,e,change.role)};need(numericContext?numericContext.has(target,change.code):Object.hasOwn(targetRecord(w.numeric.evolution.world,target),change.code),'missing outcome field on bound actor');}
   for(const stage of c.stages){
    for(const page of stage.pages){
     const cast=page.cast?.map(a=>a.role)??page.performance?.enter??[];
@@ -120,7 +123,7 @@ export function compileStory(w,op,{panelWitness=false,compilerContract=null,view
    if(extra)operations.push(...extra.afterClaims);
    const exposed=e.participantIds.filter(id=>id!==actors.teacher&&(!extra||extra.subjects.includes(id)));
    if(exposed.length&&!r(w).history.some(h=>h.type==='event-exposure'&&h.eventId===e.id))operations.push({type:'event-exposure',eventId:e.id,participantIds:exposed,basisFactId:fid});
-   const changes=out.changes.map(x=>({target:{kind:x.role==='teacher'?`player-${x.holder}`:'person',id:actors[x.role]},code:x.code,delta:x.delta})).concat(extra?.changes??[]);
+   const changes=out.changes.filter(x=>!directAftercare||x.role!=='teacher').map(x=>({target:{kind:x.role==='teacher'?`player-${x.holder}`:'person',id:actors[x.role]},code:x.code,delta:x.delta})).concat(extra?.changes??[]);
    operations.push({type:'result',id:createId('result',[fid]),eventId:e.id,stageId:e.stageId,factId:fid,subjectId:actors.teacher,facet:'confirmed-action',effects:[{id:createId('effect',[fid]),operation:{type:'direct',changes}}]});
    state.basisFactId=fid;state.pending=null;state.next=out.next.stage;state.dueDate=due(w.position.date,out.next.afterDays);state.mode='result';
   }else if(op.action==='finish'){

@@ -55,7 +55,7 @@ def main():
         assert "teacherDelta" not in story
 
     report = {"kind": "p6-isolated-browser", "releaseId": p_index["releaseId"],
-              "sourceCommit": p_index["sourceCommit"], "catalogCounts": counts, "results": []}
+              "sourceCommit": p_index["sourceCommit"], "catalogCounts": counts, "results": [], "legacySpotChecks": []}
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=args.chromium, args=["--no-sandbox", "--mute-audio"])
         report["chromium"] = browser.version
@@ -117,16 +117,28 @@ def main():
                 expect(avg.locator(".ui2-preview-caption")).to_contain_text(id + "｜" + source["title"])
                 expect(avg.locator("[data-p-teacher-delta]")).to_have_count(0)
                 observed = []
-                cast = []
+                cast, expressions, poses = [], {}, {}
                 scene = light = None
                 for n, item in enumerate(source["pages"], 1):
                     cast = [role for role in cast if role not in item.get("exit", [])] + item.get("enter", [])
+                    expressions.update(item.get("expression", {}))
+                    poses.update(item.get("pose", {}))
                     expect(avg.locator('[aria-label="頁碼"]')).to_have_text(f'{n}／{len(source["pages"])}')
                     format = {"monologue": "narration"}.get(item.get("presentation"), item.get("presentation"))
                     format = format or ("dialogue" if item.get("speaker") else "narration")
                     expect(avg.locator(".story-view")).to_have_attribute("data-story-format", format)
-                    if item.get("presentation") == "monologue":
-                        expect(avg.locator(".story-speaker--floating")).to_have_text("老師（獨白）")
+                    role = item.get("speaker")
+                    speaker = ("老師（獨白）" if item.get("presentation") == "monologue"
+                               else "老師" if role == "teacher"
+                               else source["participants"][role]["label"] if role else "旁白")
+                    if format in {"phone", "chat", "email"}:
+                        expect(avg.locator(".story-reader .story-speaker")).to_have_text(speaker)
+                        if format == "chat":
+                            expect(avg.locator(".story-chat-person").last).to_have_text(speaker)
+                    elif speaker == "旁白":
+                        expect(avg.locator(".story-speaker--floating")).to_have_count(0)
+                    else:
+                        expect(avg.locator(".story-speaker--floating")).to_have_text(speaker)
                     location = {"chat": ".story-chat-bubble", "phone": ".story-phone-content", "email": ".story-document-content"}.get(format, ".story-text")
                     assert avg.locator(location).last.text_content() == item["text"]
                     expect(avg.locator("[data-story-action=select]")).to_have_count(0)
@@ -148,14 +160,18 @@ def main():
                         art = actor["art"]
                         node = avg.locator(".story-actor").filter(has=avg.get_by_text(actor["label"], exact=True))
                         expect(node).to_have_class(re.compile(r"\bstory-actor--art-ready\b"))
+                        expect(node).to_have_attribute("data-expression", expressions.get(role, "calm"))
                         if art["kind"] == "student":
                             portrait = node.locator("canvas[data-story-portrait]")
                             expect(portrait).to_have_attribute("data-story-portrait", art["id"])
                             expect(portrait).to_have_attribute("data-story-wear", "casual")
                             expect(portrait).to_have_attribute("data-story-cell", art["cell"])
                         else:
-                            expect(node.locator("canvas[data-story-adult]")).to_have_attribute("data-story-adult", art["id"])
-                    observed.append({"page": n, "format":format, "roles":cast, "background":variant})
+                            adult = node.locator("canvas[data-story-adult]")
+                            expect(adult).to_have_attribute("data-story-adult", art["id"])
+                            if role in poses:
+                                expect(adult).to_have_attribute("data-adult-pose", poses[role])
+                    observed.append({"page": n, "format":format, "speaker":speaker, "roles":cast, "background":variant})
                     if n < len(source["pages"]):
                         avg.locator('[data-story-action="next"]').click()
                 avg.locator('[data-story-action="finish"]').click()
@@ -198,6 +214,41 @@ def main():
             expect(reader.locator("#p-story-subtitle")).to_contain_text(last)
             assert reader.evaluate("window.p6QaWrites") == []
             assert not errors, errors
+            if not args.week:
+                # Exercise both legacy source routes with the actual six-category P index loaded.
+                avg.locator('[data-action="avg-settings"]').click()
+                avg.locator('[data-avg-search]').fill("")
+                avg.locator('[data-avg-filter="pClass"]').select_option("P5")
+                avg.locator('[data-avg-search]').fill("P5-102")
+                avg.locator('[data-action="avg-select-story:P5-102"]').click()
+                avg.locator('[data-action="avg-start"]').click()
+                expect(avg.locator(".ui2-preview-caption")).to_contain_text("P5-102")
+                expect(avg.locator("[data-p-teacher-delta]")).to_be_visible()
+                reader.goto(read_page + "#P5-102")
+                expect(reader.locator("#p-story-subtitle")).to_contain_text("P5-102")
+                expect(reader.locator("#p-teacher-delta")).to_be_visible()
+                for category, legacy_id, outcome_count in [("T", "T1-001", 8), ("G", "G0001", 4)]:
+                    avg.locator('[data-action="avg-settings"]').click()
+                    avg.locator(f'[data-action="avg-kind:{category}"]').click()
+                    avg.locator('[data-avg-search]').fill(legacy_id)
+                    avg.locator(f'[data-action="avg-select-story:{legacy_id}"]').click()
+                    avg.locator('[data-action="avg-start"]').click()
+                    for _ in range(120):
+                        next_page = avg.locator('[data-story-action="next"]')
+                        if next_page.count() == 0:
+                            break
+                        next_page.click()
+                    expect(avg.locator('[data-story-action="select"]')).to_have_count(4)
+                    avg.locator('[data-story-action="select"]').first.click()
+                    avg.locator('[data-story-action="confirm"]').click()
+                    expect(avg.locator("[data-avg-result] option")).to_have_count(outcome_count)
+                    reader.goto(read_page + "?spot=" + legacy_id + "#" + legacy_id)
+                    expect(reader.locator("#story-subtitle")).to_contain_text(legacy_id)
+                    expect(reader.locator("#options-content .option-block")).to_have_count(4)
+                    expect(reader.locator("#story-count")).to_contain_text("2400")
+                assert not errors, errors
+                assert avg.evaluate("window.p6QaWrites") == [] and reader.evaluate("window.p6QaWrites") == []
+                report["legacySpotChecks"].append({"width":width,"height":height,"avgAndReader":["P5-102","T1-001","G0001"]})
             context.close()
         browser.close()
     args.evidence.parent.mkdir(exist_ok=True, parents=True)

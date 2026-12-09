@@ -26,6 +26,13 @@ function checkedSave(input,detach) {
   if(opening){
     if(!semesterRetry(world)&&(world.extensions[HOMEROOM_KEY]||opening.extensions[HOMEROOM_KEY]))ensure(!!world.extensions[HOMEROOM_KEY]&&!!opening.extensions[HOMEROOM_KEY]&&same(world.extensions[HOMEROOM_KEY],opening.extensions[HOMEROOM_KEY]),'SNAPSHOT','Homeroom opening differs');
     if(!semesterRetry(world)&&(world.extensions[ANNUAL_KEY]||opening.extensions[ANNUAL_KEY]))ensure(!!world.extensions[ANNUAL_KEY]&&!!opening.extensions[ANNUAL_KEY]&&same(world.extensions[ANNUAL_KEY],opening.extensions[ANNUAL_KEY]),'SNAPSHOT','Annual observation opening differs from the saved opening');
+    if(isDirectCareer(world)){
+      const prefix=opening.numeric.receipts;
+      const receipts=world.numeric.receipts;
+      ensure(prefix.every((r,i)=>same(r,receipts[i])),'SNAPSHOT','Opening ability receipts are not a prefix of this world');
+      const before=receipts.slice(prefix.length).find(r=>r.tgTeacherAbilities)?.tgTeacherAbilities.before??world.numeric.evolution.world.player.abilities;
+      ensure(same(before,opening.numeric.evolution.world.player.abilities),'SNAPSHOT','Direct abilities differ from their opening checkpoint');
+    }
     validateRetryPair(opening,world);
     const wp=runtimeOf(world).plan,op=runtimeOf(opening).plan;
     ensure(isFormal(wp)===isFormal(op)&&(!isFormal(wp)||(wp.validation===op.validation&&wp.id===op.id&&same(wp.career??null,op.career??null)&&wp.calendarVersion===op.calendarVersion&&wp.startYear===op.startYear&&wp.subject===op.subject)),'SNAPSHOT','Snapshot calendar differs from current world');

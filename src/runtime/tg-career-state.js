@@ -1,3 +1,4 @@
+import {isDirectCareer} from './phase20-rules.js';
 import {createId} from '../contracts/foundation.js';
 /** Formal T/G day locks use the existing atomic world journal and v3 save.
  * Selection has its own deterministic stream, isolated from P and legacy work.
@@ -153,7 +154,8 @@ export function tgCareerStatus(w,reservation){
 }
 
 function validateTgLifecycle(w,commits){
- const states=new Map(),locks=journal(w).dates,state=get(w);
+ const states=new Map(),locks=journal(w).dates,state=get(w),direct=isDirectCareer(w);
+ const abilityReceipts=new Map(w.numeric.receipts.filter(r=>r.tgTeacherAbilities).map(r=>[r.id,r]));
  for(const h of state.history){
   if(!['tg-career-start','tg-career-confirm','tg-career-finish'].includes(h.type))continue;
   const lock=locks.get(h.at.date),row=lock?.selected.find(s=>s.slotId===h.at.slotId&&s.storyId===h.data.storyId);
@@ -179,6 +181,13 @@ function validateTgLifecycle(w,commits){
     assertShape(panel,[...ABILITY_NAMES,...STATE_NAMES]);
     need(Object.values(panel).every(n=>Number.isFinite(n)&&n>=0&&n<=100),'正式結算面板只允許合法的十個顯示值');
    }
+   const abilityId=createId('effect',[h.eventId,'formal-abilities']),receipt=abilityReceipts.get(abilityId);
+   if(direct){
+    need(receipt&&owner.numericReceiptIds.includes(abilityId)&&receipt.date===h.at.date&&
+     ABILITY_NAMES.every(k=>receipt.tgTeacherAbilities.before[k]===h.data.panelBefore[k]&&
+      receipt.tgTeacherAbilities.after[k]===h.data.panelAfter[k]),'C 能力數值與正式收據或面板不符');
+    abilityReceipts.delete(abilityId);
+   }
    const rng=restoreRandom(h.data.beforeRandom);
    const weights=h.data.weights;
    need(row.type==='G'?weights===null:Array.isArray(weights)&&weights.length===8&&weights.every(x=>[0,1,2,4].includes(x))&&weights.some(x=>x>0),'正式結果權重格式不符');
@@ -192,5 +201,6 @@ function validateTgLifecycle(w,commits){
    prior.finished=true;
   }
  }
+ need(abilityReceipts.size===0,'C 能力收據沒有正式選項交易');
  for(const event of w.events)if(event.definitionId.startsWith('formal-tg:'))need(states.has(event.id),'正式事件未經授權開始');
 }

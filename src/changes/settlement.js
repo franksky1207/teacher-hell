@@ -1,3 +1,5 @@
+import {hasDirectTeacher,withDirectAbilities} from '../player/direct-abilities.js';
+import {cStoryAbilityTransition} from '../player/c-story-abilities.js';
 import {P_STATE_VERSION,pTeacherTransition,validatePTeacherDelta,validateTgTeacherDelta,tgTeacherTransition,zeroPOffset,directTeacherTransition,teacherPolicyTransition} from '../player/p-state.js';
 import { assertShape, identifier, STATE_NAMES } from '../player/panel.js';
 import { finite, applyDelta } from '../numeric/math.js';
@@ -64,6 +66,10 @@ function validateOperation(world,operation,receiptDate=null) {
     assertShape(operation,['type','category','raw']);validatePTeacherDelta(operation.category,operation.raw);
   } else if(operation.type==='teacher-state-policy'){
     assertShape(operation,['type','kind']);if(!['adopt','holiday','semester'].includes(operation.kind))throw new RangeError('Unknown teacher state policy');
+  } else if(operation.type==='tg-teacher-abilities'){
+    assertShape(operation,['type','raw']);
+    if(!hasDirectTeacher(world))throw new RangeError('Direct story abilities require the direct teacher contract');
+    cStoryAbilityTransition(world.player.abilities,operation.raw);
   } else if(operation.type==='tg-teacher-state'){
     assertShape(operation,['type','storyType','raw']);validateTgTeacherDelta(operation.storyType,operation.raw);
   } else throw new RangeError('Unknown numerical operation');
@@ -74,9 +80,10 @@ export function validateSettlement(state) {
   identifier(state.attemptId);validateEvolution(state.evolution);restoreRandom(state.random);
   if (!Array.isArray(state.receipts)) throw new TypeError('Ordered receipts required');
   const ids=new Set(),windows=new Map();let priorDate=null;
+  let lastAbilities=null;
   for (let i=0;i<state.receipts.length;i++) {
     const r=state.receipts[i];
-    assertShape(r,['id','sequence','date','request','changes','recovery',...(Object.hasOwn(r,'pTeacherState')?['pTeacherState']:[]),...(Object.hasOwn(r,'tgTeacherState')?['tgTeacherState']:[]),...(Object.hasOwn(r,'teacherStatePolicy')?['teacherStatePolicy']:[])]);identifier(r.id);gameDate(r.date);
+    assertShape(r,['id','sequence','date','request','changes','recovery',...(Object.hasOwn(r,'pTeacherState')?['pTeacherState']:[]),...(Object.hasOwn(r,'tgTeacherAbilities')?['tgTeacherAbilities']:[]),...(Object.hasOwn(r,'tgTeacherState')?['tgTeacherState']:[]),...(Object.hasOwn(r,'teacherStatePolicy')?['teacherStatePolicy']:[])]);identifier(r.id);gameDate(r.date);
     if(r.sequence!==i+1||ids.has(r.id)||r.date>state.evolution.clock.date||(priorDate!==null&&r.date<priorDate)) throw new RangeError('Invalid receipt order');
     ids.add(r.id);priorDate=r.date;
     const request=JSON.parse(r.request);requestShape(request);
@@ -88,6 +95,13 @@ export function validateSettlement(state) {
     if((request.operation.type==='tg-teacher-state')!==Object.hasOwn(r,'tgTeacherState'))throw new RangeError('T/G teacher receipt mismatch');
     if(r.tgTeacherState&&(r.changes.length!==0||canonicalData(r.tgTeacherState)!==canonicalData((r.tgTeacherState.version===2?directTeacherTransition(request.operation.raw,r.tgTeacherState.before):tgTeacherTransition(request.operation.storyType,request.operation.raw,r.tgTeacherState.base,r.tgTeacherState.previousOffset)))))
       throw new RangeError('T/G teacher receipt changed');
+    const abilities=r.tgTeacherAbilities;
+    if((request.operation.type==='tg-teacher-abilities')!==Object.hasOwn(r,'tgTeacherAbilities')||
+       Object.hasOwn(r,'tgTeacherAbilities')&&(!abilities||r.changes.length!==0||
+        canonicalData(abilities)!==canonicalData(cStoryAbilityTransition(abilities.before,request.operation.raw))||
+        lastAbilities!==null&&canonicalData(abilities.before)!==canonicalData(lastAbilities)))
+      throw new RangeError('T/G teacher ability receipt changed');
+    if(abilities)lastAbilities=abilities.after;
     if((request.operation.type==='teacher-state-policy')!==Object.hasOwn(r,'teacherStatePolicy')||
        r.teacherStatePolicy&&(r.changes.length!==0||canonicalData(r.teacherStatePolicy)!==canonicalData(teacherPolicyTransition(request.operation.kind,r.teacherStatePolicy.before))))throw new RangeError('Invalid teacher state policy receipt');
     if (request.operation.type==='direct' && canonicalData(request.operation.changes)!==canonicalData(r.changes)) throw new RangeError('Direct receipt changed');
@@ -103,6 +117,8 @@ export function validateSettlement(state) {
       for(const list of [r.recovery.improved,r.recovery.worsened]) if(!Array.isArray(list)||new Set(list).size!==list.length||list.some(name=>!STATE_NAMES.includes(name))) throw new RangeError('Invalid recovery state audit');
     }
   }
+  if(lastAbilities!==null&&canonicalData(lastAbilities)!==canonicalData(state.evolution.world.player.abilities))
+    throw new RangeError('Direct teacher abilities differ from the last committed result');
   for(const day of windows.values()) {
     day.sort((a,b)=>a[0]-b[0]);
     for(let i=1;i<day.length;i++) if(day[i][0]<day[i-1][1]) throw new RangeError('Overlapping recovery receipts');
@@ -132,6 +148,13 @@ function resolveOperation(world,operation,rng) {
       const change={target:effect.target,code:effect.code,delta:shockDelta(effect,rng)};
       validateChange(world,change);return change;
     }),recovery:null};
+  }
+  if(operation.type==='tg-teacher-abilities'){
+    assertShape(operation,['type','raw']);
+    if(!hasDirectTeacher(world))throw new RangeError('Direct story abilities require the direct teacher contract');
+    const transition=cStoryAbilityTransition(world.player.abilities,operation.raw);
+    world.player=withDirectAbilities(world.player,transition.after);
+    return {changes:[],recovery:null,tgTeacherAbilities:transition};
   }
   if(operation.type==='p-teacher-state'||operation.type==='tg-teacher-state'){
     const p=operation.type==='p-teacher-state';
@@ -167,13 +190,13 @@ function prepareConfirmed(saved,request,lookup) {
   if(request.operation.type==='recovery')throw new RangeError('Random recovery is retired; old receipts are read-only');
   const evolution=clone(saved.evolution),rng=restoreRandom(saved.random),world=evolution.world;
   // Detach effect targets too: later caller edits must never change locked receipts.
-  const {changes,recovery,pTeacherState,tgTeacherState,teacherStatePolicy}=resolveOperation(world,clone(request.operation),rng);
+  const {changes,recovery,pTeacherState,tgTeacherState,tgTeacherAbilities,teacherStatePolicy}=resolveOperation(world,clone(request.operation),rng);
   for(const change of changes) {
     const record=validateChange(world,change);finite(change.delta);
     record[change.code]=applyDelta(record[change.code],change.delta);
   }
   validateEvolution(evolution);
-  const receipt={id:request.id,sequence:request.sequence,date:request.date,request:encoded,changes,recovery,...(pTeacherState?{pTeacherState}:{}),...(tgTeacherState?{tgTeacherState}:{}),...(teacherStatePolicy?{teacherStatePolicy}:{})};
+  const receipt={id:request.id,sequence:request.sequence,date:request.date,request:encoded,changes,recovery,...(pTeacherState?{pTeacherState}:{}),...(tgTeacherState?{tgTeacherState}:{}),...(tgTeacherAbilities?{tgTeacherAbilities}:{}),...(teacherStatePolicy?{teacherStatePolicy}:{})};
   return {evolution,random:rng.snapshot(),receipt};
 }
 /** Pure import-safe path: audit the supplied ledger; publish only a complete envelope. */

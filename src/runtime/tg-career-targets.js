@@ -1,3 +1,4 @@
+import {isDirectCareer} from './phase20-rules.js';
 import {TEACHER_STORY_CODES,TOWARD_TEACHER_CODES} from '../world/story-value-contract.js';
 import {usesFormalStoryPersonValue,missingFormalStoryRelationshipCode} from '../world/formal-story-values.js';
 /** Resolve authored T/G effect slots to existing authoritative holders.
@@ -27,7 +28,7 @@ export function bindTgCareerEffects(world,reservation,result){
   if(kind==='npc'?id!==`tg-local:${reservation.storyId}:${role}`:kind==='player'?id!==teacher:n.people[id]?.kind!==kind)
    error('TG_RESULT_ROLE','正式角色身分與預約不符');
  }
- const changes=[],seen=new Set(),unresolved=[];
+ const direct=isDirectCareer(world),changes=[],teacherRaw=[],seen=new Set(),unresolved=[];
  const hold=(role,code,reason)=>unresolved.push({role,code,reason});
  for(const {role,code,delta} of result.input.deltas){
   const kind=role==='teacher'?'player':roles.get(role),id=role==='teacher'?teacher:actorIds[role];
@@ -36,6 +37,13 @@ export function bindTgCareerEffects(world,reservation,result){
   const personalCode=personal.has(code),edge=formalEdges.has(code);
   if(kind==='player'&&!personalCode||kind==='caregiver'&&['9-3','9-4'].includes(code)||!personalCode&&!edge)
    error('TG_RESULT_ROLE',`${role} 無權持有 ${code}`);
+  if(direct&&id===teacher){
+   if(kind!=='player'||!personalCode)error('TG_RESULT_ROLE','教師效果的持有人不符');
+   if(seen.has(code))error('TG_RESULT_VALUE','正式結果對同一教師碼重複結算');
+   seen.add(code);
+   teacherRaw.push({code,delta});
+   continue;
+  }
   if(delta===0)continue;
   let target;
   if(personalCode){
@@ -55,5 +63,5 @@ export function bindTgCareerEffects(world,reservation,result){
   seen.add(key);
   changes.push({target,code,delta});
  }
- return unresolved.length?{status:'blocked',unresolved}:{status:'ready',changes,states:structuredClone(result.input.states)};
+ return unresolved.length?{status:'blocked',unresolved}:{status:'ready',changes,...(direct?{teacherRaw}:{}),states:structuredClone(result.input.states)};
 }

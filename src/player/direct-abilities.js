@@ -66,8 +66,7 @@ export function validateDirectTeacher(player){
 }
 export const hasDirectTeacher=world=>world.player.version===DIRECT_PLAYER_VERSION;
 
-/** Replace only the direct score record. The future atomic transaction owns
- * application and history; this function never calculates a story delta. */
+/** Replace only the direct score record; the atomic settlement owns its audit. */
 export function withDirectAbilities(player,abilities){
  validateDirectTeacher(player);validateAbilities(abilities);
  return structuredClone({...player,abilities});

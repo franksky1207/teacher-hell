@@ -146,6 +146,8 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       const {result}=outcome,factId=createId('fact',[eventId,'formal-outcome',result.resultId]);
       const effects=[];
       if(outcome.changes.length)effects.push({id:createId('effect',[eventId,'formal-deltas']),operation:{type:'direct',changes:outcome.changes}});
+      if(isDirectCareer(world))effects.push({id:createId('effect',[eventId,'formal-abilities']),
+        operation:{type:'tg-teacher-abilities',raw:outcome.teacherRaw}});
       effects.push({id:createId('effect',[eventId,'formal-states']),operation:{type:'tg-teacher-state',storyType:reservation.type,raw:outcome.states}});
       world.random.events=result.randomAfter;
       numericSession=execute(world,command,{type:'confirm-choice',eventId,stageId,optionId:op.optionId,optionText},numericSession,receipt,false,eventId);
@@ -397,6 +399,9 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     for(const effect of op.effects){
       assertShape(effect,['id','operation']);
       ensure(effect.operation.type!=='teacher-state-policy'&&(!directStateCareer(world)||effect.operation.type!=='recovery'),'STATE_POLICY','Teacher recovery is not an event result');
+      if(effect.operation.type==='tg-teacher-abilities')ensure(isDirectCareer(world)&&verifiedTgCommands.has(command)&&
+        command.operations[0].type==='tg-career-confirm'&&effect.id===createId('effect',[event.id,'formal-abilities']),
+        'TG_CAREER','C ability settlement requires a verified formal T/G choice');
       validateId(effect.id,'effect');ensure(!r.effects.some(e=>e.id===effect.id),'DUPLICATE','Effect already settled');
       naturalAt(world,numericSession,world.position);const cursor=numericSession.cursor(),before=numericSession.world();
       const numerical=numericSession.settle({attemptId:world.identity.attemptId,id:effect.id,sequence:cursor.nextSequence,date:world.position.date,operation:effect.operation});
@@ -555,9 +560,9 @@ export function startWorld(foundation,plan) {
 
 /** Pure preparation. All changes occur on a detached draft; callers publish the returned
  * world only after success. No callbacks, platform I/O, global state or implicit draws. */
-function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializingDirect=false) {
+function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializingDirect=false,isolatedDirectTg=false) {
   try {
-    ensure(!isDirectCareer(world)||initializingDirect&&runtimeOf(world).revision===0,'PHASE20_NOT_ACTIVE','Direct profiles are prepared only; formal opening and settlement are not yet connected');
+    ensure(!isDirectCareer(world)||isolatedDirectTg||initializingDirect&&runtimeOf(world).revision===0,'PHASE20_NOT_ACTIVE','Direct profiles are prepared only; formal opening and settlement are not yet connected');
     canonicalData(request);
     assertShape(request,['id','attemptId','expectedRevision','actorId','preconditions','operations',...(Object.hasOwn(request,'calendarContext')?['calendarContext']:[])]);
     validateId(request.id,'operation');identifier(request.attemptId);knownActor(world,request.actorId);
@@ -618,6 +623,18 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
 export function prepareWorldOperation(saved,request,{tgSource=null}={}){
  try{const result=prepareDraft(restoreWorldState(saved),request,null,tgSource);return {world:restoreWorldState(result.world),receipt:result.receipt,duplicate:result.duplicate};}
  catch(error){if(error instanceof WorldError)throw error;const wrapped=new WorldError(error.code??'INVALID',error.message);wrapped.cause=error;throw wrapped;}
+}
+
+/** Isolated verification entry: never exposed by the storage session, worker
+ * or browser. Only the owned formal T/G path and its read marker are eligible.
+ * Delete this extra entry when later phases activate the direct career. */
+export function prepareDirectTgVerification(saved,request,{tgSource=null}={}){
+ const world=restoreWorldState(saved);
+ ensure(isDirectCareer(world)&&request.operations?.length===1&&
+   ['tg-career-draw','tg-career-start','tg-career-confirm','tg-career-finish','panel-settlement-read'].includes(request.operations[0].type),
+   'PHASE20_NOT_ACTIVE','Only direct T/G verification is enabled');
+ const result=prepareDraft(world,request,null,tgSource,false,true);
+ return {world:restoreWorldState(result.world),receipt:result.receipt,duplicate:result.duplicate};
 }
 
 /** Atomic ordered-command preparation. Each command uses the exact normal guards,

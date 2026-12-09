@@ -315,11 +315,18 @@ try{
     const date=(await saved()).date;
     assert.equal(date,item.w.position.date);
     if(item.name==='P1'){
-     await advance('[data-story-action="finish"]','document.body.innerText.includes("本次 P 事件已完成")');
+     await advance('[data-story-action="finish"]',`!!document.querySelector('[data-action="p-career-replay"]')`);
+     const finished=await run(`(async()=>{const {createIndexedDBStorage}=await import('./src/storage/indexeddb.js');
+       const {pCareerHistory}=await import('./src/runtime/p-career-state.js');
+       const storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
+       try{const {payload}=await storage.read(1);return pCareerHistory(payload.world).some(row=>row.storyId===${JSON.stringify(item.storyId)}&&row.completed);}
+       finally{await storage.close();}
+     })()`);
+     assert.equal(finished,true);
      report.naturalEnd=true;
     }
     if(process.env.AVG_CHECK_P_SETTLEMENT==='1'){
-     if(item.name!=='P1')await advance('[data-story-action="finish"]','document.body.innerText.includes("本次 P 事件已完成")||!!document.querySelector("[data-panel-settlement]")');
+     if(item.name!=='P1')await advance('[data-story-action="finish"]',`!!document.querySelector('[data-action="p-career-replay"]')||!!document.querySelector('[data-panel-settlement]')`);
      const hasNotice=await run('!!document.querySelector("[data-panel-settlement]")');
      if(item.name==='P1'||item.name==='P2'){
       assert.equal(hasNotice,false);report.pSettlement={changed:false};

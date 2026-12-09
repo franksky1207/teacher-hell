@@ -1,3 +1,4 @@
+import {retrySemester} from '../src/runtime/retry-checkpoint.js';
 import {PHASE20_RATING_WEIGHTS} from '../src/runtime/phase20-rating.js';
 import {readCareerCompletion} from '../src/runtime/career.js';
 import {readSemesterReviews,REVIEW_KEY} from '../src/runtime/reviews.js';
@@ -20,14 +21,17 @@ export function projectPhase20CareerView(world){
  const academic=academicState(world),release=academic.entrance?readAdmissions(world,null,academic):null;
  const history=rt.history;
  const first=rt.plan.startYear;
+ const active=retrySemester(world);
+ const receipts=new Map([...rt.numericArchives.flatMap(a=>a.receipts),...world.numeric.receipts].map(r=>[r.id,r]));
  const stages=Array.from({length:6},(_,i)=>{
   const y=first+Math.floor(i/2),period=i%2===0?y+':autumn':y+1+':spring';
   const start=i%2===0?yearData(y,rt.plan.calendarVersion).summerCamp:yearData(y+1,rt.plan.calendarVersion).winterFinal;
   const report=reviews.find(t=>t.periodId===period);
-  if(!report)return {title:label(i),status:now>=start?'進行中':'未開始'};
+  if(!report)return {title:label(i),status:period===active?'進行中':now>start?'無正式回顧':'未開始'};
   const position=history.find(h=>h.id===report.id);
   const before=teacher.reports.find(x=>x.phase===period);
-  const baseline=i===0?teacher.opening:teacher.reports.findLast(x=>x.date<report.at.date)?.states;
+  const issuance=history.find(h=>h.type==='teacher-state-policy'&&h.data.kind==='semester'&&h.at.date===start);
+  const baseline=i===0?teacher.opening:receipts.get(issuance?.data.receiptId)?.teacherStatePolicy?.after;
   const moves=history.filter(h=>h.at.date>=start&&h.order<=(position?.order??0)&&h.type==='school'&&
    ['school-leave','school-enroll'].includes(h.data.change?.type));
   const t=academic.terms[period],published=t?.closed&&(t.assessmentPolicy?!!t.publishedAt:t.closedAt<now);

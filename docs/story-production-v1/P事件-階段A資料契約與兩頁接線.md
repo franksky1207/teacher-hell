@@ -53,10 +53,10 @@
 
 [核准名冊及逐篇摘要](../../content/events-v1/P/P6/故事主題與摘要規劃.md)與[專屬規格](../../content/events-v1/P/P6/P6-專屬創作與AVG驗收規格.md)管理此類。正式故事沿用同一個 `teacher-hell-p-story` v1、單篇唯一 JSON 與原 A1/A2/B Evidence v1。四個週池依核准名冊讀取，不另建第二份標題、ID 或日期索引。
 
-- `classification.groupId` 為 `after-graduation`，`topicId` 為 `week-1`～`week-4`；`trigger.poolRef` 同週池、`trigger.dates` 明示該週內非空且不重複的合法日、`trigger.slots` 明示 `morning`／`afternoon`／`evening` 中合法時段。P6-007 僅第三週週末；P6-012 僅 `2029-06-29`，仍是第四週三個候選之一。禁用 P2 跨日 `dayOffset`、課表欄位及所有結算／數值欄位，包括填零的 `teacherDelta`。
+- `classification.groupId` 為 `after-graduation`，`topicId` 為 `week-1`～`week-4`；`trigger.poolRef` 同週池、`trigger.dates` 明示該週內非空且不重複的合法日、`trigger.slots` 明示 `morning`／`afternoon`／`evening` 中合法時段。P6-007 僅第三週週末；第四週 P6-010～012 共用 2029-06-25～06-29 平日下午，P6-012 不再限定 6/29。禁用 P2 跨日 `dayOffset`、課表欄位及所有結算／數值欄位，包括填零的 `teacherDelta`。
 - 畢業生固定試演參照使用合法 `student-XXX` 的 `casual` 與 `graduation-trip-1`～`graduation-trip-3` 已有格位；不當成六種表情，不綁入正式生涯存檔。遠端畢業生也可有固定參照，但通訊時不可入鏡，其他 NPC 只用 `temporary:` 身分與合法剪影。導師內心話用 `speaker: "teacher"`／`presentation: "monologue"`；不增角色。
 - 本機雙入口以 `node scripts/p-event-stage-a/v1-loopback.mjs 4174 --with-p6` 匯出 606＋12 篇。分週驗收可用 `--with-p6=1`、`=2`、`=3` 載入前 N 個**完整**週池；不放行任何未驗證的草稿。兩入口讀同一個 P 索引及 SHA 版故事 JSON，不公開 Evidence，也不需要 `p-test=1`。不帶 P6 選項的舊匯出及正式生涯維持 606；`pages-plan.mjs` 本次不納入 P6。
-- P6 週別／日期只是可接線資料，並不執行抽選、角色持久化、H4 日期推進或結局。第 20 批須驗證第四週可先抽選並鎖定任一篇；若抽到 P6-012，只能在抵達 6/29 且唯一總評之前演出（不可為符合時間改成每局保證抽到）。目前未實作這個排程，不標記正式生涯交易通過。
+- P6 週別／日期只是可接線資料，並不執行抽選、角色持久化、H4 日期推進或結局。第 20 批須驗證第四週可抽選並鎖定任一篇，在共通合法時點演出；P6-012 無須等待特定日期，也不保證抽到。H4 推進、終局先後與正式生涯交易仍待接線。
 
 ## 三、兩頁共用發布資料、但本工具只寫隔離目錄
 

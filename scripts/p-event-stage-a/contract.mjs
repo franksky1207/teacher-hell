@@ -79,8 +79,13 @@ export function validatePStory(story,{mode,taxonomy,backgrounds,assets}) {
       need(topic.titles[story.id]===story.title,'story.title','must match the approved P6 title');
       if(story.id==='P6-007')
         need(story.trigger.dates.every(date=>weekday(date)>=6),'trigger.dates','approved rest-day episode requires a weekend in week three');
-      if(story.id==='P6-012')
-        need(story.trigger.dates.length===1&&story.trigger.dates[0]==='2029-06-29','trigger.dates','P6-012 takes place on 2029-06-29 only');
+      if(topic.id==='week-4'){
+        const workdays=topic.dates.filter(date=>weekday(date)<=5);
+        need(story.trigger.dates.length===workdays.length&&workdays.every(date=>story.trigger.dates.includes(date)),
+          'trigger.dates','P6 week four shares all approved weekday dates');
+        need(story.trigger.slots.length===1&&story.trigger.slots[0]==='afternoon',
+          'trigger.slots','P6 week four uses afternoon only');
+      }
     }
     need(!own(story,'teacherDelta'),'teacherDelta','P6 stories never change any values');
     const {dates,...common}=story.trigger;

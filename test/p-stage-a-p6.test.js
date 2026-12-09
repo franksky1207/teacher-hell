@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {catalogFromGroups} from '../scripts/p-event-pilot/contract.mjs';
@@ -27,7 +27,7 @@ function fixture(number){
  const topic=group.topics.find(item=>item.storyIds.includes(id));
  return {kind:'teacher-hell-p-story',version:1,id,category:'P6',title:topic.titles[id],
   classification:{groupId:group.id,topicId:topic.id},
-  trigger:{poolRef:topic.id,dates:number===12?['2029-06-29']:number===7?['2029-06-16','2029-06-17']:topic.dates,slots:['afternoon']},
+  trigger:{poolRef:topic.id,dates:number>=10?topic.dates.slice(2):number===7?['2029-06-16','2029-06-17']:topic.dates,slots:['afternoon']},
   pages:[{background:'school-gate',light:'dusk',presentation:'monologue',speaker:'teacher',text:'【測試】今天先到這裡吧。'}]};
 }
 
@@ -50,7 +50,7 @@ test('P6 expands only the opt-in preview taxonomy and preserves all 606 existing
  for(let n=1;n<=12;n++)assert.equal(validatePStory(fixture(n),production).id,fixture(n).id);
 });
 
-test('P6 refuses unknown, wrong-week or ordinary class scheduling and enforces exact 6/29 separately',()=>{
+test('P6 refuses unknown, wrong-week or ordinary class scheduling and preserves the week-three rest-day restriction',()=>{
  const first=fixture(1), last=fixture(12), rest=fixture(7);
  assert.throws(()=>validatePStory({...first,title:'改名'},production),/approved P6 title/);
  assert.throws(()=>validatePStory({...first,classification:last.classification,trigger:last.trigger},production),/approved week/);
@@ -58,9 +58,20 @@ test('P6 refuses unknown, wrong-week or ordinary class scheduling and enforces e
   assert.throws(()=>validatePStory({...first,trigger:{...first.trigger,dates}},production),/trigger.dates/);
  assert.throws(()=>validatePStory({...first,trigger:{...first.trigger,slots:['p1']}},production),/trigger.slots/);
  assert.throws(()=>validatePStory({...first,trigger:{...first.trigger,grades:[3]}},production),/trigger.grades/);
- assert.throws(()=>validatePStory({...last,trigger:{...last.trigger,dates:['2029-06-28']}},production),/2029-06-29 only/);
- assert.throws(()=>validatePStory({...last,trigger:{...last.trigger,dates:['2029-06-28','2029-06-29']}},production),/2029-06-29 only/);
  assert.throws(()=>validatePStory({...rest,trigger:{...rest.trigger,dates:['2029-06-18']}},production),/weekend in week three/);
+});
+
+test('all three formal week-four stories share weekday afternoons with no last-day exception',async()=>{
+ const approved={poolRef:'week-4',dates:['2029-06-25','2029-06-26','2029-06-27','2029-06-28','2029-06-29'],slots:['afternoon']};
+ for(const number of [10,11,12]){
+  const story=JSON.parse(await readFile(new URL('../content/events-v1/P/P6/P6-0'+number+'.json',import.meta.url),'utf8'));
+  assert.equal(validatePStory(story,production),story);
+  assert.deepEqual(story.trigger,approved);
+  for(const dates of [['2029-06-29'],['2029-06-28'],['2029-06-23',...approved.dates],['2029-06-24',...approved.dates],['2029-06-22',...approved.dates], [...approved.dates,'2029-06-30']])
+   assert.throws(()=>validatePStory({...story,trigger:{...approved,dates}},production),/trigger.dates/);
+  for(const slots of [['morning'],['evening'],['afternoon','evening']])
+   assert.throws(()=>validatePStory({...story,trigger:{...approved,slots}},production),/trigger.slots/);
+ }
 });
 
 test('P6 remains linear and has no numeric field, not even a zero delta object',()=>{

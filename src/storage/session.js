@@ -34,7 +34,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
       ensure(current.payload&&careerResult(current.payload.world),'CAREER','Only a completed career can restart');
       const disk=await (storage.inspect?storage.inspect(slot):storage.read(slot));ensure(sameToken(disk.token,expectedToken)&&sameToken(current.token,expectedToken),'STALE','Restart target changed');
       const fresh=createSave(world,world),r=runtimeOf(fresh.world);
-      ensure(fresh.world.identity.careerId!==current.payload.world.identity.careerId&&fresh.world.position.serviceYear===1&&r.revision===1&&r.history.length===1&&fresh.world.extensions[ANNUAL_KEY],'CAREER','Supply an untouched new formal career');
+      ensure(fresh.world.identity.careerId!==current.payload.world.identity.careerId&&fresh.world.position.serviceYear===1&&r.revision===1&&r.history.length===1&&(isDirectCareer(fresh.world)||fresh.world.extensions[ANNUAL_KEY]),'CAREER','Supply an untouched new formal career');
       return publish(fresh,expectedToken);
     }),
     snapshot(){ready();return copyStored(current);},

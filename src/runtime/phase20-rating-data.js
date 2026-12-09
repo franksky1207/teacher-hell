@@ -35,6 +35,25 @@ export function capturePhase20RatingOpening(world){
  check(i.date==='2026-07-20'&&world.position.slotId==='early','Capture baseline at the original career opening only');
  const studentCount=Object.keys(s.classStudents).length,caregiverCount=Object.keys(s.relationshipCaregivers).length;
  check(studentCount===40&&caregiverCount===76,'Unexpected original class or caregiver census');
+ const n=world.numeric.evolution.world,registry=n.registry;
+ const roster=n.classroom.studentIds,profiles=registry.profiles,care=n.careLinks;
+ const links=new Map(roster.map(id=>[id,[]]));
+ for(const {studentId,caregiverId} of care)if(links.has(studentId))links.get(studentId).push(caregiverId);
+ const portraits=new Set(),familyIds=new Set();let pairs=0,soloParents=0,guardians=0,males=0;
+ for(const id of roster){
+  const p=profiles[id],art=p.appearance.portraitIndex;
+  check(['male','female'].includes(p.gender)&&Number.isInteger(art)&&art>=(p.gender==='male'?1:21)&&art<=(p.gender==='male'?20:40)&&!portraits.has(art),'Invalid opening portrait assignment');
+  portraits.add(art);males+=Number(p.gender==='male');
+  const family=n.people[id].familyId,c=links.get(id);
+  check(!familyIds.has(family)&&c.every(cid=>n.people[cid].familyId===family)&&c.filter(cid=>profiles[cid].primaryContact).length===1,'Invalid opening family or primary contact');
+  familyIds.add(family);
+  const roles=c.map(cid=>profiles[cid].familyRole).sort().join(',');
+  if(roles==='father,mother')pairs++;
+  else if(roles==='guardian')guardians++;
+  else if(roles==='father'||roles==='mother')soloParents++;
+  else throw new RangeError('Invalid opening caregiver roles');
+ }
+ check(males===20&&pairs===36&&soloParents===3&&guardians===1,'Invalid opening sex or household allocation');
  check(Object.values(s).every(rows=>Object.values(rows).every(values=>Object.values(values).every(x=>x===OPENING_RATING_VALUE))),'Opening rating fields must actually be 50');
  return {version:1,opening:{...i,studentCount,caregiverCount,value:OPENING_RATING_VALUE},terminal:null};
 }

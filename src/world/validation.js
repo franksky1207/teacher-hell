@@ -127,10 +127,8 @@ export function validateWorld(world, { stage = 'initial' } = {}) {
   }
   if (Object.hasOwn(world,'registry')) validateRegistry(world);
   if (Object.hasOwn(world,'social')) validateSocial(world);
-  // 20-B will produce and validate the direct opening's veteran provenance.
-  // A prepared direct profile must not carry the legacy seeded 30-code origin.
-  if(hasDirectTeacher(world)){validateFormalNpcScoreRoster(world);if(world.background)throw new RangeError('Direct prehistory is not initialized in batch 20-A');}
-  else validatePrehistory(world);
+  if(hasDirectTeacher(world))validateFormalNpcScoreRoster(world);
+  validatePrehistory(world);
   assertShape(world.random,['structure','people','relationships','environment']);
   Object.values(world.random).forEach(restoreRandom);
   return world;

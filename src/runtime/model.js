@@ -160,8 +160,11 @@ export function validateWorldState(world) {
   const numericWorld=world.numeric.evolution.world,experienced=numericWorld.player.version===2;
   const direct=isDirectCareer(world);
   ensure(direct===hasDirectTeacher(numericWorld),'VERSION','Teacher profile and save rule generation differ');
-  if(direct){
+  if(direct&&r.revision>0){
     ensure(r.plan.validation==='fixed-calendar-v2'&&r.plan.career,'MODE','Direct profiles require the formal three-year calendar');
+    const c=r.plan.career;
+    ensure(!!numericWorld.background===(c.difficulty!=='hard'),'MODE','Direct veteran provenance differs from difficulty');
+    if(numericWorld.background)ensure(numericWorld.background.subject===r.plan.subject&&numericWorld.player.origin.seed===c.backgroundSeed&&numericWorld.player.origin.count===(c.difficulty==='normal'?4:6),'MODE','Direct background differs from career');
     const rating=world.extensions[PHASE20_RATING_KEY];
     ensure(rating,'SCHEMA','Direct profile requires a verified rating opening');
     validatePhase20RatingData(rating,world.identity.careerId,numericWorld.registry?.cohorts.find(c=>c.startYear===r.plan.startYear)?.classId,world);

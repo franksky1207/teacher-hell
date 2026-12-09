@@ -146,10 +146,16 @@ const EXPERIENCE_LABELS=Object.freeze({instruction:'教學調整',mediation:'班
 const EXPERIENCE_FACTORS=Object.freeze([['3-1','6-1'],['1-3','3-2'],['3-1','1-3'],['3-3','1-4'],['3-4','1-2']]);
 export function experiencedProfile({seed,base,count,staffIds}) {
   validateInitial(base);
+  const {outlook,...legacy}=veteranProfile({seed,base,count,staffIds,playerId:base.playerId,schoolId:base.schoolId});return legacy;
+}
+// Direct openings keep the same seeded narrative and appointments, without
+// creating a teacher score record as a side effect.
+export const experiencedMetadata=options=>veteranProfile({...options,base:null});
+function veteranProfile({seed,base,count,staffIds,playerId,schoolId}) {
   if(![4,6].includes(count)||!Array.isArray(staffIds)||staffIds.length!==3||new Set(staffIds).size!==3)throw new RangeError('Bounded veteran background required');
   staffIds.forEach(identifier);
-  if(staffIds.some(id=>[base.playerId,base.schoolId].includes(id)))throw new RangeError('Staff identities required');
-  const rng=createRandom(seed),sources=copy(base),episodes=[];
+  if(staffIds.some(id=>[playerId,schoolId].includes(id)))throw new RangeError('Staff identities required');
+  const rng=createRandom(seed),sources=base?copy(base):null,episodes=[];
   const bounded=(v)=>Math.max(0,Math.min(100,v));
   for(let i=0;i<count;i++){
     const drawnType=rng.integer(0,EXPERIENCE_TYPES.length-1),type=i===count-1?3:drawnType,outcome=rng.weightedIndex([2,2,6])-1,intensity=rng.integer(12,32);
@@ -157,25 +163,27 @@ export function experiencedProfile({seed,base,count,staffIds}) {
     const entry={id:`background:${seed}:${i}`,type:kind,outcome,intensity,summary:`曾投入${EXPERIENCE_LABELS[kind]}，回顧成效${outcome<0?'不如預期':outcome===0?'有限':'有所改善'}。`};episodes.push(entry);
     for(const [j,code] of EXPERIENCE_FACTORS[type].entries()){
       const change=(outcome===0?rng.integer(-2,3):outcome*intensity)*(j===1 ? 0.6 : 1)*(code==='1-2'?-1:1);
-      sources.person[code]=bounded(sources.person[code]+change);
+      if(sources)sources.person[code]=bounded(sources.person[code]+change);
     }
   }
   // Independent present circumstances; seniority never grants full reserves.
   const burden=episodes.reduce((sum,e)=>sum-e.outcome*e.intensity,0)/count;
-  for(const code of ['2-1','2-2','2-3'])sources.person[code]=bounded(rng.integer(5,55)+burden*.4);
-  for(const code of ['2-4','4-1','9-3'])sources.person[code]=rng.integer(35,95);
-  sources.life={...sources.life,'7-1':rng.integer(30,95),'7-2':rng.integer(5,55),'7-4':rng.integer(35,95)};
-  sources.work={'11-1':bounded(rng.integer(15,75)+burden*.5),'11-2':rng.integer(30,95),'11-3':rng.integer(35,95)};
-  sources.outlook.values['5-4']=rng.integer(5,65);
+  const person={};
+  for(const code of ['2-1','2-2','2-3']){const v=rng.integer(5,55);if(sources)person[code]=bounded(v+burden*.4);}
+  for(const code of ['2-4','4-1','9-3']){const v=rng.integer(35,95);if(sources)person[code]=v;}
+  const life={...sources?.life,'7-1':rng.integer(30,95),'7-2':rng.integer(5,55),'7-4':rng.integer(35,95)};
+  const work={'11-1':bounded(rng.integer(15,75)+burden*.5),'11-2':rng.integer(30,95),'11-3':rng.integer(35,95)};
+  const outlook=rng.integer(5,65);
+  if(sources){Object.assign(sources.person,person);sources.life=life;sources.work=work;sources.outlook.values['5-4']=outlook;}
   const opinions=staffIds.map((id,i)=>{
     const outcome=episodes[i].outcome,draw=()=>bounded(rng.integer(20,80)+outcome*12);
     const incoming={'5-1':draw(),'5-2':rng.integer(15,75),'5-3':draw(),'5-4':100-draw()},outgoing={'5-1':draw(),'5-2':rng.integer(15,75),'5-3':draw(),'5-4':100-draw()},reputation={'8-1':draw(),'8-2':100-draw()};
     return {id,basisId:episodes[i].id,incoming,outgoing,reputation};
   });
-  sources.evaluations=opinions.map(o=>({sourceId:o.id,kind:'person',targetId:base.playerId,scope:`pre-play opinion:${o.basisId}`,weight:1,values:{...o.incoming,...o.reputation}}));
+  if(sources)sources.evaluations=opinions.map(o=>({sourceId:o.id,kind:'person',targetId:playerId,scope:`pre-play opinion:${o.basisId}`,weight:1,values:{...o.incoming,...o.reputation}}));
   const duty=rng.chance(.5)?null:['subject-convenor','curriculum-committee','student-support-group'][rng.integer(0,2)];
-  derivePanel(sources);
-  return {sources,episodes,opinions,duty};
+  if(sources)derivePanel(sources);
+  return {sources,episodes,opinions,duty,outlook};
 }
 export function createExperiencedPlayer(player,{seed,count,staffIds}){
   const novice=restoreCreation(player);

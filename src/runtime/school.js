@@ -1,3 +1,4 @@
+import {hasDirectTeacher} from "../player/direct-abilities.js";
 import {extendFormalStoryValues} from '../world/formal-story-values.js';
 import { readAcademicQualification } from './academics.js';
 /** School domain adapter for the existing atomic world transaction. */
@@ -44,11 +45,11 @@ export function executeSchool(world,op,numericSession){
   if(change.type==='school-enroll'&&change.action==='repeat')ensure(readAcademicQualification(world,change.personId).repeatEligible,'ACADEMIC_QUALIFICATION','Repeat requires an actual academic qualification');
  }
  const priorFormal=numeric.formalStoryValues;
- if(priorFormal)delete numeric.formalStoryValues;
+ if(priorFormal&&!hasDirectTeacher(numeric))delete numeric.formalStoryValues;
  numeric=applySchoolOperation(numeric,change,at);
  // New families receive the existing N3 priors, never a second numeric formula.
  const pairs=[], activeStudents=new Set(numeric.classroom.studentIds);
- const formalStoryEnabled=priorFormal||change.type==='school-initialize'&&plan.validation==='fixed-calendar-v2'&&Number.isFinite(numeric.player.initial.person['9-4']);
+ const formalStoryEnabled=priorFormal||change.type==='school-initialize'&&plan.validation==='fixed-calendar-v2'&&Number.isFinite(numeric.player.initial?.person['9-4']);
  for(const link of numeric.careLinks){
   if(!originalPeople.has(link.studentId))pairs.push([link.studentId,link.caregiverId],[link.caregiverId,link.studentId]);
   // The directed edge already has a lawful care-assignment basis. Formal

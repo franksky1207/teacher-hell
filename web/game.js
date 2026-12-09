@@ -36,10 +36,11 @@ import {makeUi2PreviewState,renderUi2Preview,mountUi2Preview,ui2PreviewAction} f
 import {mountStoryPortraits} from './story-portraits.js';
 import {renderArtPreview,mountArtPreview} from './art-preview.js';
 import {currentStory,makeStoryRequest} from './story-controller.js';
-import {createCandidate,rerollCandidate} from '../src/player/creation.js';
+import {createDirectAbilityDraft,rerollDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
+import {isDirectCareer} from '../src/runtime/phase20-rules.js';
 import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
 import {deriveWorldPanel} from '../src/social/reputation.js';
-import {createCareerOpening} from '../src/runtime/opening.js';
+import {createDirectCareerOpening} from '../src/runtime/opening.js';
 import {teacherTenure,nextVacationOperation} from '../src/runtime/schedule.js';
 import {careerResult} from '../src/runtime/career.js';
 import {createIndexedDBStorage} from '../src/storage/indexeddb.js';
@@ -515,13 +516,13 @@ async function showSlots(){
    }
    const finished=w.completed,grade=w.grade,validGrade=[1,2,3].includes(grade)?'高'+'一二三'[grade-1]:'年級未確認';
    const totalYears='三年';
-   const status=finished?`${totalYears}完成・唯讀`:'生涯進行中';
-   rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span><span class="ui4-slot-card__status ${finished?'ui4-slot-card__status--done':''}">${status}</span></header><div class="ui4-slot-card__identity"><h2>${esc(w.teacherName)}</h2><p>${esc(w.subject)}教師 <span aria-hidden="true">・</span> 任教第 ${w.tenure} 年</p></div><div class="ui4-slot-card__meta"><div><span>遊戲日期</span><strong>${esc(w.date)}</strong></div><div><span>班級年級</span><strong>${validGrade}</strong></div><div><span>生涯進度</span><strong>第 ${w.serviceYear} 年／${totalYears}</strong></div></div><div class="ui4-slot-card__actions">${button(finished?'唯讀查閱':'繼續遊戲',`load:${i}`,'class="ui4-slot-card__primary"')}<details class="ui4-slot-card__more"><summary>存檔管理</summary><div class="ui4-slot-card__more-actions">${button('匯出備份',`export:${i}`)}${button('覆蓋建立新生涯',`new:${i}`)}${button('匯入覆蓋',`import:${i}`)}${button('刪除存檔',`delete:${i}`,'class="ui4-slot-card__danger"')}</div></details></div></article>`);
+   const status=finished?`${totalYears}完成・唯讀`:w.prepared?'新版開局・尚未開放遊玩':'生涯進行中';
+   rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span><span class="ui4-slot-card__status ${finished?'ui4-slot-card__status--done':''}">${status}</span></header><div class="ui4-slot-card__identity"><h2>${esc(w.teacherName)}</h2><p>${esc(w.subject)}教師 <span aria-hidden="true">・</span> 任教第 ${w.tenure} 年</p></div><div class="ui4-slot-card__meta"><div><span>遊戲日期</span><strong>${esc(w.date)}</strong></div><div><span>班級年級</span><strong>${validGrade}</strong></div><div><span>生涯進度</span><strong>第 ${w.serviceYear} 年／${totalYears}</strong></div></div><div class="ui4-slot-card__actions">${button(finished?'唯讀查閱':w.prepared?'查閱開局':'繼續遊戲',`load:${i}`,'class="ui4-slot-card__primary"')}<details class="ui4-slot-card__more"><summary>存檔管理</summary><div class="ui4-slot-card__more-actions">${button('匯出備份',`export:${i}`)}${button('覆蓋建立新生涯',`new:${i}`)}${button('匯入覆蓋',`import:${i}`)}${button('刪除存檔',`delete:${i}`,'class="ui4-slot-card__danger"')}</div></details></div></article>`);
   }catch(e){rows.push(`<article class="panel slot ui4-slot-card"><header class="ui4-slot-card__top"><span class="ui4-slot-card__number">SLOT ${i}</span></header><p class="error">無法讀取：${esc(e.code==='VERSION'?'此槽保留舊版存檔，新版使用 v3，不會自動覆蓋。':e.message)}</p></article>`);}
  }
  set(`<main class="screen ui4-slots-screen"><header class="ui4-slots-screen__header"><p class="ui4-setup__eyebrow">LOCAL SAVE DATA</p><h1>選擇存檔</h1><p>三個存檔保存在此瀏覽器。重要進度建議定期匯出備份。</p></header><div class="slots">${rows.join('')}</div><footer class="ui4-slots-screen__footer">${button('返回首頁','home')}</footer></main>`);
 }
-function draftStart(i){slot=i;draft={difficulty:'normal',subject:'國文',candidate:createCandidate({seed:seed(),playerId:'teacher',schoolId:'school'}),seed:seed(),careerKey:crypto.randomUUID(),taipeiDate:taipeiDate(),surname:'',givenName:'',nameMemoryWarning:false};proposal=null;showDifficulty();}
+function draftStart(i){slot=i;draft={difficulty:'normal',subject:'國文',abilityDraft:createDirectAbilityDraft(seed(),'normal'),seed:seed(),careerKey:crypto.randomUUID(),taipeiDate:taipeiDate(),surname:'',givenName:'',nameMemoryWarning:false};proposal=null;showDifficulty();}
 function showDifficulty(){
  screen='difficulty';
  const descriptions={easy:['資深導師','從任教第 20 年起步，帶著長期教學經驗面對新的一屆。'],normal:['中堅導師','從任教第 10 年起步，既有經歷與新的難題並存。'],hard:['新進導師','從任教第 1 年起步，以新手身分迎接校園日常。']};
@@ -531,14 +532,16 @@ async function makeProposal(){
  await new Promise(r=>setTimeout(r,20));
  // Rebuild and rename an *uncommitted* proposal only. This database is distinct
  // from the three save slots and survives save deletion/replacement.
- const opening=createCareerOpening({candidate:draft.candidate,seed:draft.seed,taipeiDate:draft.taipeiDate,difficulty:draft.difficulty,subject:draft.subject,careerKey:draft.careerKey,teacherName:makeTeacherProfile(draft.surname,draft.givenName)});
+ const opening=createDirectCareerOpening({abilityDraft:draft.abilityDraft,seed:draft.seed,taipeiDate:draft.taipeiDate,difficulty:draft.difficulty,subject:draft.subject,careerKey:draft.careerKey,teacherName:makeTeacherProfile(draft.surname,draft.givenName)});
  let recent=[];
  try{recent=await readNameMemory({factory:indexedDB,namespace:'development'});draft.nameMemoryWarning=false;}
  catch(error){draft.nameMemoryWarning=true;console.warn('姓名記憶庫無法讀取；本次僅保證生涯內不重名',error);}
  preferUnusedOpeningNames(opening,recent);
  return opening;
 }
-async function showTeacher(){screen='teacher';set('<main class="screen"><section class="panel"><p>正在建立教師與校園資料，請稍候…</p></section></main>');proposal=await makeProposal();const n=proposal.numeric.evolution.world,p=deriveWorldPanel(n),episodes=n.background?.episodes??[];set(`<main class="screen"><section class="panel stack"><h2>${esc(teacherDisplayName(proposal))}・教師與前史</h2><p>${labels[draft.difficulty]}・任教第 ${tenures[draft.difficulty]} 年。${episodes.length?'以下為同校既有經歷的摘要。':'這是首次任教，尚無資深前史。'}</p>${episodes.length?`<ul>${episodes.slice(0,3).map(x=>`<li>${esc(x.summary)}</li>`).join('')}</ul>`:''}<h3>六項長期能力</h3>${panelBars(p,ABILITY_NAMES)}<p class="muted">重抽使用正式候選機制；資深教師的能力包含合法前史。</p><div class="row">${button('返回','difficulty')}${button('重抽能力','reroll')}${button('選擇任教科目','subjects')}</div></section></main>`);}
+async function showTeacher(){screen='teacher';const p=draft.abilityDraft.abilities;
+ set(`<main class="screen"><section class="panel stack"><h2>${esc(draft.surname.trim()+draft.givenName.trim())}・教師前史與能力</h2><p>${labels[draft.difficulty]}・任教第 ${tenures[draft.difficulty]} 年。</p><h3>六項長期能力</h3>${panelBars(p,ABILITY_NAMES)}<p class="muted">重抽只改變六能力的分配，不改難度和年資。正式前史於確認資料時顯示。</p><div class="row">${button('返回','difficulty')}${button('重抽能力','reroll')}${button('選擇任教科目','subjects')}</div></section></main>`);
+}
 function showSubjects(){
  screen='subjects';
  set(`<main class="screen ui4-setup ui4-setup--subjects"><section class="panel stack"><header class="ui4-setup__header"><p class="ui4-setup__eyebrow">STEP 3 / 4 ・ 存檔 ${slot}</p><h2>選擇任教科目</h2><p>請從九科中選擇任教科目。</p></header><div class="choices ui4-subject-cards">${SCHOOL_SUBJECTS.map(subject=>button(`<strong>${subject}</strong><span class="ui4-card__selection">${draft.subject===subject?'✓ 已選擇':'點選以選擇'}</span>`,`subject:${subject}`,`class="ui4-subject-card ${draft.subject===subject?'selected':''}" aria-pressed="${draft.subject===subject}"`)).join('')}</div><p class="ui4-setup__footnote">選擇後按「確認資料」進入總確認。</p><div class="row ui4-setup__actions">${button('返回教師能力','teacher')}${button('確認資料','review','class="ui4-setup__next"')}</div></section></main>`);
@@ -546,14 +549,14 @@ function showSubjects(){
 async function showReview(){screen='review';set('<main class="screen"><p>正在確認正式開局資料…</p></main>');proposal=await makeProposal();const n=proposal.numeric.evolution.world,p=deriveWorldPanel(n),start=newThreeYearStart(draft.taipeiDate);set(`<main class="screen"><section class="panel stack"><h2>最終確認</h2><p>教師姓名：${esc(teacherDisplayName(proposal))}</p><p>存檔 ${slot}・${labels[draft.difficulty]}・任教第 ${tenures[draft.difficulty]} 年<br>任教 ${draft.subject}<br>起始學年 ${start.startYear}・${start.start} 暑輔開始</p><p>${n.background?.episodes.map(e=>esc(e.summary)).join(' ')||'首次任教，沒有資深前史。'}</p>${panelBars(p,ABILITY_NAMES)}<p class="notice">確認後才會寫入存檔。若此槽已有資料，將再次確認覆蓋。${draft.nameMemoryWarning?'（姓名歷史暫時無法讀取，跨生涯避重名可能無法生效。）':''}</p><div class="row">${button('返回修改','subjects')}${button('建立正式生涯','create')}</div></section></main>`);}
 function lockControls(){const controls=[...app.querySelectorAll('button')].map(button=>({button,disabled:button.disabled}));for(const {button} of controls)button.disabled=true;return ()=>{for(const {button,disabled} of controls)if(button.isConnected)button.disabled=disabled;};}
 async function storageAction(message,run){const note=document.createElement('p');note.className='operation-status';note.setAttribute('role','status');note.textContent=message;app.append(note);const previous=storyBusy,unlock=lockControls();storyBusy=true;try{return await run();}finally{note.remove();unlock();storyBusy=previous;}}
-async function create(){return storageAction('正在檢查並安全寫入存檔…',async()=>{
+async function create(){if(screen!=='review'||!proposal)return;return storageAction('正在檢查並安全寫入存檔…',async()=>{
  try{
   const {summary,token}=await workerRead({slot,summary:true});
   if(summary&&!confirm('此存檔已有生涯。覆蓋後原資料將消失，建議先匯出。確定繼續？'))return;
   if(summary&&!confirm('再次確認：要以新生涯覆蓋這個存檔嗎？'))return;
   set('<main class="screen"><p role="status">正在安全寫入存檔，請稍候…</p></main>');
   const operation=summary?(summary.completed?{restart:proposal}:{replaceOpening:proposal}):{initialize:proposal};
-  const {record,nameMemoryWarning}=await workerRead({slot,...operation,expectedToken:token,confirmed:true});current={snapshot:()=>record};openingPage=1;ceremonyPage=0;showGame();if(nameMemoryWarning)alert('生涯已成功儲存，但姓名歷史暫時無法更新；下次重玩可能再次出現相同名字。');
+  const {record,nameMemoryWarning}=await workerRead({slot,...operation,expectedToken:token,confirmed:true});current={snapshot:()=>record};draft=null;proposal=null;openingPage=1;ceremonyPage=0;showGame();if(nameMemoryWarning)alert('生涯已成功儲存，但姓名歷史暫時無法更新；下次重玩可能再次出現相同名字。');
  }catch(error){await showReview();throw error;}
 });}
 async function load(i){slot=i;set('<main class="screen"><p role="status">正在讀取並驗證存檔…</p></main>');try{const {record}=await workerRead({slot:i});if(!record.payload)throw Error('存檔是空的');current={snapshot:()=>record};openingPage=0;ceremonyPage=0;showGame();}catch(error){showHome();throw error;}}
@@ -564,7 +567,13 @@ function careerPanelForDisplay(world){
  const reservation=tgCurrentCareerReservation(world),confirmed=tgCareerStatus(world,reservation)?.confirmed;
  return confirmed?.panelBefore??deriveWorldPanel(world.numeric.evolution.world);
 }
-function showGame(){screen='game';const w=gameData(),failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),done=!!careerResult(w),grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercarePhase=!!aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate,slotText=({early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'})[w.position.slotId]??(w.position.slotId.startsWith('p')?`第 ${w.position.slotId.slice(1)} 節`:w.position.slotId);
+function showGame(){screen='game';const w=gameData();
+ if(isDirectCareer(w)){
+  const n=w.numeric.evolution.world,p=deriveWorldPanel(n);
+  set(`<main class="screen"><section class="panel stack"><h2>新版生涯開局已保存</h2><p>${esc(teacherDisplayName(w))}・${esc(w.position.date)}</p><h3>六項能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>四項狀態</h3>${panelBars(p,STATE_NAMES)}<p class="notice">可查閱、匯出此開局；故事與時間推進尚未開放。</p><div class="row">${button('返回存檔','slots')}</div></section></main>`);
+  return;
+ }
+ const failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),done=!!careerResult(w),grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercarePhase=!!aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate,slotText=({early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'})[w.position.slotId]??(w.position.slotId.startsWith('p')?`第 ${w.position.slotId.slice(1)} 節`:w.position.slotId);
 const sceneContext={opening:openingPage>0,completed:done,failed,aftercare:aftercarePhase,
  slotId:w.position.slotId,dayKind:day.kind,
  activityKinds:slotActivityKinds(day,w.position.slotId),grade,termId:day.term?.id??day.courseSemesterId};
@@ -797,7 +806,7 @@ if(action==='p-career-retry-load'||action==='p-career-replay'||action==='p-caree
  if(action==='p-career-close-replay')pCareerReplay=null;
  showGame();return;
 }
-const [cmd,...argParts]=action.split(':');const arg=argParts.join(':');if(screen==='ui4-preview'&&cmd==='notebook-review'){showUi4Preview();return;}if(cmd==='ui4-case'){if(!UI4_CASES.some(([key])=>key===arg))return;ui4PreviewCase=arg;ui4PreviewPage=0;showUi4Preview();return;}if(cmd==='year-result-page'&&screen==='ui4-preview'){ui4PreviewPage=Math.max(0,Math.min(3,Number(arg)||0));showUi4Preview();return;}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg){draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){draft.candidate=rerollCandidate(draft.candidate);proposal=null;await showTeacher();return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData(),progressionOptions);if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){await act('notebook');await act('notebook-tab:career');return;}if(cmd==='panel'){const p=careerPanelForDisplay(gameData());dialog('教師狀態',`<h3>長期能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>當前狀態</h3>${panelBars(p,STATE_NAMES)}`);return;}if(cmd==='calendar'&&screen==='game'&&current&&!app.querySelector('.overlay')){showCalendar();return;}if(cmd==='review-open'){document.querySelectorAll('.overlay').forEach(node=>node.remove());showPendingReview();return;}if(cmd==='review-ack'){await acknowledgeReview(arg);return;}
+const [cmd,...argParts]=action.split(':');const arg=argParts.join(':');if(screen==='ui4-preview'&&cmd==='notebook-review'){showUi4Preview();return;}if(cmd==='ui4-case'){if(!UI4_CASES.some(([key])=>key===arg))return;ui4PreviewCase=arg;ui4PreviewPage=0;showUi4Preview();return;}if(cmd==='year-result-page'&&screen==='ui4-preview'){ui4PreviewPage=Math.max(0,Math.min(3,Number(arg)||0));showUi4Preview();return;}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg&&Object.hasOwn(labels,arg)){if(draft.difficulty!==arg)draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft,arg);draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){if(screen==='teacher'&&draft){draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft);proposal=null;await showTeacher();}return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData(),progressionOptions);if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){await act('notebook');await act('notebook-tab:career');return;}if(cmd==='panel'){const p=careerPanelForDisplay(gameData());dialog('教師狀態',`<h3>長期能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>當前狀態</h3>${panelBars(p,STATE_NAMES)}`);return;}if(cmd==='calendar'&&screen==='game'&&current&&!app.querySelector('.overlay')){showCalendar();return;}if(cmd==='review-open'){document.querySelectorAll('.overlay').forEach(node=>node.remove());showPendingReview();return;}if(cmd==='review-ack'){await acknowledgeReview(arg);return;}
 if(cmd==='year-result'){document.querySelector('.overlay')?.remove();showYearResult();return;}
 if(cmd==='year-result-page'){
  if(!document.querySelector('.overlay .year-result'))return;

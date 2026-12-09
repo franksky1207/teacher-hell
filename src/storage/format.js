@@ -20,7 +20,7 @@ function checkedSave(input,detach) {
   if(isDirectCareer(world))ensure(opening,'SNAPSHOT','Direct profile requires its opening checkpoint');
   if(opening){
     ensure(opening.versions.rules===world.versions.rules,'VERSION','Opening and world use different rule generations');
-    if(isDirectCareer(world))ensure(same(opening.extensions[PHASE20_RATING_KEY]?.opening,world.extensions[PHASE20_RATING_KEY]?.opening),'SNAPSHOT','Immutable career rating baseline differs between checkpoints');
+    if(isDirectCareer(world))ensure(world.extensions[PHASE20_RATING_KEY]&&opening.extensions[PHASE20_RATING_KEY]&&same(opening.extensions[PHASE20_RATING_KEY]?.opening,world.extensions[PHASE20_RATING_KEY]?.opening),'SNAPSHOT','Immutable career rating baseline differs between checkpoints');
   }
   if(world.extensions[HOMEROOM_KEY])ensure(opening,'SNAPSHOT','Formal continuity saves require their legal opening');
   if(opening){

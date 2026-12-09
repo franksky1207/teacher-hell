@@ -25,7 +25,7 @@ export function makeDirectTeacher({current,abilities,random,difficulty}){
  return validateDirectTeacher(structuredClone({version:DIRECT_PLAYER_VERSION,phase:'confirmed',current,abilities,year:1,random}));
 }
 export function validateDirectTeacher(player){
- assertShape(player,['version','phase','current','abilities','year','random']);
+ assertShape(player,['version','phase','current','abilities','year','random',...(Object.hasOwn(player,'origin')?['origin']:[])]);
  if(player.version!==DIRECT_PLAYER_VERSION||player.phase!=='confirmed'||!Number.isSafeInteger(player.year)||player.year<1)
   throw new RangeError('Invalid direct teacher profile');
  const c=player.current;
@@ -52,6 +52,13 @@ export function validateDirectTeacher(player){
   }else{
    assertShape(e.values,['5-1','5-3','5-4','8-1','8-2']);Object.values(e.values).forEach(numericValue);
   }
+ }
+ if(Object.hasOwn(player,'origin')){
+  const o=player.origin;assertShape(o,['version','kind','seed','count','staffIds']);
+  if(o.version!==1||o.kind!=='experienced'||!Number.isInteger(o.seed)||o.seed<0||o.seed>0xffffffff||![4,6].includes(o.count)||
+   !Array.isArray(o.staffIds)||o.staffIds.length!==3||new Set(o.staffIds).size!==3)
+   throw new RangeError('Invalid direct veteran provenance');
+  o.staffIds.forEach(identifier);
  }
  restoreRandom(player.random);
  validateAbilities(player.abilities);

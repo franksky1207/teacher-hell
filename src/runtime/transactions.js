@@ -1,3 +1,4 @@
+import {PHASE20_RATING_KEY,capturePhase20RatingOpening} from './phase20-rating-data.js';
 import {isDirectCareer} from './phase20-rules.js';
 import {directStateCareer,finalHolidaySlot,stateOpening,teacherStatePolicyId} from './teacher-state-policy.js';
 import {INITIAL_STATES} from '../player/creation.js';
@@ -554,9 +555,9 @@ export function startWorld(foundation,plan) {
 
 /** Pure preparation. All changes occur on a detached draft; callers publish the returned
  * world only after success. No callbacks, platform I/O, global state or implicit draws. */
-function prepareDraft(world,request,ownedNumeric=null,tgSource=null) {
+function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializingDirect=false) {
   try {
-    ensure(!isDirectCareer(world),'PHASE20_NOT_ACTIVE','Direct profiles are prepared only; formal opening and settlement are not yet connected');
+    ensure(!isDirectCareer(world)||initializingDirect&&runtimeOf(world).revision===0,'PHASE20_NOT_ACTIVE','Direct profiles are prepared only; formal opening and settlement are not yet connected');
     canonicalData(request);
     assertShape(request,['id','attemptId','expectedRevision','actorId','preconditions','operations',...(Object.hasOwn(request,'calendarContext')?['calendarContext']:[])]);
     validateId(request.id,'operation');identifier(request.attemptId);knownActor(world,request.actorId);
@@ -586,7 +587,7 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null) {
     // as ordered sequences. Input/output validation still replays independently.
     const academicOwner=command.operations[0].type==='aftercare-week'||command.operations[0].type==='settle-school-year'&&planMode(r.plan)===THREE_YEAR&&world.position.serviceYear===3;
     if(academicOwner&&!ownedNumeric)withAcademicProjection(world,perform);else perform();
-    const readingOnly=['tg-career-start','tg-career-confirm','tg-career-finish','panel-settlement-read','read-semester-review','settle-school-year','transition-school-year','tg-career-draw','p-adopt','p-draw','p-page','p-complete'].includes(command.operations[0].type);
+    const readingOnly=initializingDirect||['tg-career-start','tg-career-confirm','tg-career-finish','panel-settlement-read','read-semester-review','settle-school-year','transition-school-year','tg-career-draw','p-adopt','p-draw','p-page','p-complete'].includes(command.operations[0].type);
     if(!readingOnly)numerical=execute(world,command,{type:'institution-tick'},numerical,receipt);
     const arrangement=readingOnly?null:arrangeReplenishment(world,command,numerical);
     if(arrangement){history(world,command,'school',null,null,[arrangement.data.basisFactId],arrangement.data);numerical=createSettlementSession(arrangement.snapshot);}
@@ -607,6 +608,7 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null) {
     const failure=pPresentation?null:compileFailure(world);if(failure)history(world,command,'annual-failure',null,null,failure.factIds,failure);
     syncReferences(world);r.revision++;
     receipt.historyIds=r.history.slice(offset).map(h=>h.id);r.commits.push(receipt);
+    if(initializingDirect)world.extensions[PHASE20_RATING_KEY]=capturePhase20RatingOpening(world);
     return {world,receipt:clone(receipt),duplicate:false,numerical};
   } catch(error) {
     if(error instanceof WorldError)throw error;
@@ -695,7 +697,8 @@ export function startSchoolCareer(foundation,{startYear,subject,seed,career=null
  ensure(foundation.enrollments.length===0,'MIGRATION','Reference-only affiliations need explicit migration');
  ensure(career!==null,'MODE','A three-year career identity is required');
  const baseline=startCalendarWorld(foundation,{startYear,subject,seed,career});
- return prepareWorldOperation(baseline,{id:createId('operation',[baseline.identity.careerId,'initialize-three-year-school',String(startYear),career.difficulty,...(career.version===2?['background-v1',String(career.backgroundSeed)]:[])]),attemptId:baseline.identity.attemptId,expectedRevision:0,actorId:baseline.identity.playerId,preconditions:[],calendarContext:{kind:'procedure'},operations:[{type:'school',basisFactId:null,change:{type:'school-initialize',academicYear:startYear}}]}).world;
+ const request={id:createId('operation',[baseline.identity.careerId,'initialize-three-year-school',String(startYear),career.difficulty,...(career.version===2?['background-v1',String(career.backgroundSeed)]:[])]),attemptId:baseline.identity.attemptId,expectedRevision:0,actorId:baseline.identity.playerId,preconditions:[],calendarContext:{kind:'procedure'},operations:[{type:'school',basisFactId:null,change:{type:'school-initialize',academicYear:startYear}}]};
+ return isDirectCareer(baseline)?restoreWorldState(prepareDraft(baseline,request,null,null,true).world):prepareWorldOperation(baseline,request).world;
 }
 
 /** New formal semester-report lifecycle; no date baselines or synthesized reports. */
@@ -711,5 +714,6 @@ export function startFailureSchoolCareer(foundation,options){return restoreWorld
  * The existing school initialization transaction completes all sources before the first slot. */
 export function startThreeYearSchoolCareer(foundation,{taipeiDate,difficulty,subject,seed}){
  const {startYear}=newThreeYearStart(taipeiDate);
- return startFailureSchoolCareer(foundation,{startYear,subject,seed,career:{version:2,mode:THREE_YEAR,difficulty,backgroundSeed:(seed^0x54325032)>>>0}});
+ const options={startYear,subject,seed,career:{version:2,mode:THREE_YEAR,difficulty,backgroundSeed:(seed^0x54325032)>>>0}};
+ return isDirectCareer(foundation)?startReviewedSchoolCareer(foundation,options):startFailureSchoolCareer(foundation,options);
 }

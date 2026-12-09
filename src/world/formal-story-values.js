@@ -1,3 +1,4 @@
+import {sampleCenteredUnit} from './people.js';
 /** V1 T/G holders for semantics missing from the older world. This is part of
  * the existing numeric world and N6 transaction, not a second save or life
  * simulation. The old measures still needed by non-story systems keep their
@@ -27,11 +28,11 @@ function seedFor(key){
  for(const ch of JSON.stringify(key))seed=Math.imul(seed^ch.codePointAt(0),0x01000193);
  return seed>>>0;
 }
-function fields(codes,careerId,id,kind,limits){
+function fields(codes,careerId,id,kind,limits,centered=false){
  const rng=createRandom(seedFor(['formal-story-values-v1',careerId,id,kind]));
  return Object.fromEntries(codes.map(code=>{
   const [a,b]=limits(code);
-  return [code,Math.round((a+(b-a)*(rng.next()+rng.next())/2)*100)/100];
+  return [code,centered?a+(b-a)*(sampleCenteredUnit(rng)+sampleCenteredUnit(rng))/2:Math.round((a+(b-a)*(rng.next()+rng.next())/2)*100)/100];
  }));
 }
 function activeIds(world){
@@ -40,14 +41,14 @@ function activeIds(world){
 }
 export function extendFormalStoryValues(world,careerId){
  const out=structuredClone(world.formalStoryValues??{version:1,people:{},towardTeacher:{}});
- const teacher=world.player.current.playerId;
+ const teacher=world.player.current.playerId,direct=hasDirectTeacher(world);
  const {ids,care}=activeIds(world);
- for(const id of [...(hasDirectTeacher(world)?[]:[teacher]),...ids,...care]){
+ for(const id of [...(direct?[]:[teacher]),...ids,...care]){
   const kind=id===teacher?'player':world.people[id]?.kind;
   const extra=kind==='player'?player:kind==='student'?student:kind==='caregiver'?caregiver:null;
   if(!extra)throw new RangeError('Unauthorized formal story numerical actor');
-  out.people[id]??=fields(extra,careerId,id,'personal',()=>[0,100]);
-  if(kind!=='player')out.towardTeacher[id]??=fields(keys,careerId,id,'toward-teacher',code=>ranges[code]);
+  out.people[id]??=fields(extra,careerId,id,'personal',code=>direct&&kind==='student'&&code==='9-3'?[50,50]:[0,100],direct);
+  if(kind!=='player')out.towardTeacher[id]??=fields(keys,careerId,id,'toward-teacher',code=>direct?(['8-1','8-2'].includes(code)||kind==='student'&&['9-1','9-2'].includes(code)?[50,50]:[0,100]):ranges[code],direct);
  }
  return out;
 }

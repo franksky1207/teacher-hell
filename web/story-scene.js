@@ -20,7 +20,7 @@ export function studentArtForActor(registry,id){
  const initial=registry?.cohorts?.find(c=>c.classId===registry.homeClassId)?.initialStudentIds;
  if(!Array.isArray(initial)||initial.length!==40)return null;
  const index=initial.indexOf(id);
- if(index>=0)return 'student-'+String(index+1).padStart(3,'0');
+ if(index>=0)return 'student-'+String(registry.profiles?.[id]?.appearance?.portraitIndex??index+1).padStart(3,'0');
  // Dedicated transfer art 041–044: only the known home-class transfer cohort.
  // Do not assign a random portrait to an unrelated class or unintroduced NPC.
  const transferIds=(registry.enrollments??[]).filter(e=>e.classId===registry.homeClassId&&

@@ -4,7 +4,8 @@ import {createCandidate} from '../src/player/creation.js';
 import {ABILITY_NAMES} from '../src/player/panel.js';
 import {INITIAL_STATES} from '../src/player/creation.js';
 import {makeDirectTeacher,withDirectAbilities,validateOpeningAbilities} from '../src/player/direct-abilities.js';
-import {createCareerOpening} from '../src/runtime/opening.js';
+import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
+import {createDirectCareerOpening,createCareerOpening} from '../src/runtime/opening.js';
 import {HOMEROOM_KEY} from '../src/runtime/homeroom.js';
 import {ANNUAL_KEY} from '../src/runtime/annual.js';
 import {REVIEW_KEY} from '../src/runtime/reviews.js';
@@ -23,24 +24,10 @@ const score=(...values)=>Object.fromEntries(ABILITY_NAMES.map((k,i)=>[k,values[i
 const raw=w=>w.numeric.evolution.world;
 const cached=new Map();
 const old=(seed=75)=>{if(!cached.has(seed))cached.set(seed,createCareerOpening({candidate:createCandidate({seed:74,playerId:'teacher',schoolId:'school'}),seed,taipeiDate:'2026-11-06',difficulty:'hard',subject:'國文',careerKey:'20a-contract-only-'+seed}));return structuredClone(cached.get(seed));};
+let directOpening;
 function fixture(){
- // A date-isolated contract fixture. Production is not switched to this profile.
- const w=old(178),n=raw(w),id=n.player.current.playerId;
- const {playerId,schoolId,outlook,evaluations}=n.player.current;
- n.player=makeDirectTeacher({current:{playerId,schoolId,outlook,evaluations},abilities:score(30,40,45,45,50,60),random:n.player.random,difficulty:'hard'});
- delete n.formalStoryValues.people[id];
- for(const s of n.classroom.studentIds){
-  n.formalStoryValues.people[s]['9-3']=50;
-  for(const k of ['9-1','9-2'])n.formalStoryValues.towardTeacher[s][k]=50;
- }
- for(const p of Object.keys(n.formalStoryValues.towardTeacher))for(const k of RELATION_RATING_CODES){
-  const target=k.startsWith('5-')?n.relationships[directedKey(p,id)].values:n.formalStoryValues.towardTeacher[p];
-  target[k]=50;
- }
- for(const k of [HOMEROOM_KEY,ANNUAL_KEY,REVIEW_KEY])delete w.extensions[k]; // Later lifecycle, not a generated history.
- w.versions.rules=DIRECT_RULES;
- w.extensions[PHASE20_RATING_KEY]=capturePhase20RatingOpening(w);
- return w;
+ return structuredClone(directOpening??=createDirectCareerOpening({abilityDraft:createDirectAbilityDraft(178,'hard'),seed:178,difficulty:'hard',
+  subject:'國文',careerKey:'20a-contract-via-b',taipeiDate:'2026-11-06'}));
 }
 
 test('opening range/totals are separate from runtime bounds; precise direct scores do not share state fields',()=>{

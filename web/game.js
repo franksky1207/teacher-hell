@@ -16,6 +16,7 @@ import {contextMusic,gameMusic,slotActivityKinds} from './music-context.js';
 import {nextProgression} from '../src/runtime/progression.js';
 import {makeTeacherProfile,teacherDisplayName} from '../src/runtime/teacher-profile.js';
 import { readAftercare } from '../src/runtime/aftercare.js';
+import { pendingSchoolEvent } from '../src/runtime/campus.js';
 import { runtimeCalendarDay,aftercareWindow } from '../src/runtime/aftercare-calendar.js';
 import {projectNotebookReviews,renderNotebookReviews} from './notebook-reviews.js';
 import {pendingSemesterReview} from '../src/runtime/reviews.js';
@@ -58,6 +59,7 @@ app.style.setProperty('--fallback-gate-desktop',`url("${gateDesktop}")`);
 app.style.setProperty('--fallback-gate-mobile',`url("${gateMobile}")`);
 // Keep former preview careers intact; the clean eventless preview uses
 // its existing separate development IndexedDB namespace.
+const progressionOptions={enablePCareer:true,enableTGCareer:true,enableP6:true};
 const storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
 let current=null,slot=0,draft=null,proposal=null,screen='home',openingPage=0,storyBusy=false;
 let ceremonyPage=0,pCareerReplay=null,pAutoFailure=null,pVacationRunning=false;
@@ -69,7 +71,7 @@ function schedulePCareerAction(world,next){
  // reads the committed store, so this never reselects an already-drawn story.
  requestAnimationFrame(()=>{
   if(screen!=='game'||!current||storyBusy||pVacationRunning||document.querySelector('.overlay')||gameData()!==world)return;
-  const retry=nextProgression(world,{enablePCareer:true,enableTGCareer:true});
+  const retry=nextProgression(world,progressionOptions);
   if(!(retry.automaticP||retry.automaticTG)||retry.request.id!==request.id)return;
   void executeProgress(request,{automaticP:true}).catch(()=>{});
  });
@@ -568,7 +570,8 @@ const sceneContext={opening:openingPage>0,completed:done,failed,aftercare:afterc
  activityKinds:slotActivityKinds(day,w.position.slotId),grade,termId:day.term?.id??day.courseSemesterId};
 const visibleStory=!done&&!failed&&!openingPage?activeStory:null;
 const mayShowP=!visibleStory&&!done&&!failed&&!openingPage;
-const pRecord=mayShowP?currentPCareerStory(w):null;
+const pCandidate=mayShowP?currentPCareerStory(w):null;
+const pRecord=pCandidate?.category==='P6'&&pendingSchoolEvent(w)?null:pCandidate;
 if(!pRecord||!pRecord.completed||pCareerReplay?.key!==careerPKey(w,pRecord))pCareerReplay=null;
 const pView=pRecord&&(!pRecord.completed||pCareerReplay)?careerPViewport(w,pRecord):null;
 const pOccurrence=mayShowP?currentPCareerOccurrence(w):null;
@@ -620,7 +623,7 @@ async function followVacation(){
   }
  }finally{pVacationRunning=false;if(screen==='game'&&current)showGame();}
 }
-function progressionControls(w){const next=nextProgression(w,{enablePCareer:true,enableTGCareer:true});if(next.automaticP||next.automaticTG)return schedulePCareerAction(w,next);if(w.extensions['teacher-hell/world'].plan.vacation&&next.status==='action'){const controls=vacationControls(w);if(controls)return controls;}if(next.status==='review-required')return `<p>${button('閱讀學期報告','review-open')}</p>`;return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
+function progressionControls(w){const next=nextProgression(w,progressionOptions);if(next.automaticP||next.automaticTG)return schedulePCareerAction(w,next);if(w.extensions['teacher-hell/world'].plan.vacation&&next.status==='action'){const controls=vacationControls(w);if(controls)return controls;}if(next.status==='review-required')return `<p>${button('閱讀學期報告','review-open')}</p>`;return next.status==='action'?`<p>${button(next.label,'progress')}</p>`+vacationControls(w):`<p role="status">${esc(next.label??({ 'review-required':'請先閱讀學期報告','attention-required':'請先處理事件','failed':'本次任期已結束',boundary:'已到結算邊界' }[next.status]??''))}</p>`;}
 // UI-only reminders. No new game transaction, no browser notification permission, no deadline judgment changes.
 const remindedTaskIds=new Set();
 let taskReminderRevision=null;
@@ -794,7 +797,7 @@ if(action==='p-career-retry-load'||action==='p-career-replay'||action==='p-caree
  if(action==='p-career-close-replay')pCareerReplay=null;
  showGame();return;
 }
-const [cmd,...argParts]=action.split(':');const arg=argParts.join(':');if(screen==='ui4-preview'&&cmd==='notebook-review'){showUi4Preview();return;}if(cmd==='ui4-case'){if(!UI4_CASES.some(([key])=>key===arg))return;ui4PreviewCase=arg;ui4PreviewPage=0;showUi4Preview();return;}if(cmd==='year-result-page'&&screen==='ui4-preview'){ui4PreviewPage=Math.max(0,Math.min(3,Number(arg)||0));showUi4Preview();return;}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg){draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){draft.candidate=rerollCandidate(draft.candidate);proposal=null;await showTeacher();return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData(),{enablePCareer:true,enableTGCareer:true});if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){await act('notebook');await act('notebook-tab:career');return;}if(cmd==='panel'){const p=careerPanelForDisplay(gameData());dialog('教師狀態',`<h3>長期能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>當前狀態</h3>${panelBars(p,STATE_NAMES)}`);return;}if(cmd==='calendar'&&screen==='game'&&current&&!app.querySelector('.overlay')){showCalendar();return;}if(cmd==='review-open'){document.querySelectorAll('.overlay').forEach(node=>node.remove());showPendingReview();return;}if(cmd==='review-ack'){await acknowledgeReview(arg);return;}
+const [cmd,...argParts]=action.split(':');const arg=argParts.join(':');if(screen==='ui4-preview'&&cmd==='notebook-review'){showUi4Preview();return;}if(cmd==='ui4-case'){if(!UI4_CASES.some(([key])=>key===arg))return;ui4PreviewCase=arg;ui4PreviewPage=0;showUi4Preview();return;}if(cmd==='year-result-page'&&screen==='ui4-preview'){ui4PreviewPage=Math.max(0,Math.min(3,Number(arg)||0));showUi4Preview();return;}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg){draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){draft.candidate=rerollCandidate(draft.candidate);proposal=null;await showTeacher();return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData(),progressionOptions);if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){await act('notebook');await act('notebook-tab:career');return;}if(cmd==='panel'){const p=careerPanelForDisplay(gameData());dialog('教師狀態',`<h3>長期能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>當前狀態</h3>${panelBars(p,STATE_NAMES)}`);return;}if(cmd==='calendar'&&screen==='game'&&current&&!app.querySelector('.overlay')){showCalendar();return;}if(cmd==='review-open'){document.querySelectorAll('.overlay').forEach(node=>node.remove());showPendingReview();return;}if(cmd==='review-ack'){await acknowledgeReview(arg);return;}
 if(cmd==='year-result'){document.querySelector('.overlay')?.remove();showYearResult();return;}
 if(cmd==='year-result-page'){
  if(!document.querySelector('.overlay .year-result'))return;

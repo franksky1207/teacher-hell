@@ -33,14 +33,14 @@ export function weekSummary(w,task){
  return {...task,sourceOrders:history.filter(h=>['slot-complete','academic','story','institution','campus'].includes(h.type)).map(h=>h.order),academicReviewDate:review?.date??null,admissionsNodes:admissions?.completed??[],pending:admissions?Object.values(admissions.students).flatMap(p=>p.pending??[]):[],pendingRemedies:review?.outcomes.filter(p=>p.pendingRemedies.length).map(p=>({personId:p.personId,remedies:p.pendingRemedies}))??[],summary:history.some(h=>h.type==='slot-complete')?`${['整理班級資料與行政交接','核對個別學生補救及升學待辦','整理必要的學生、家長與行政聯繫','彙整任期末交接資料'][r(w).history.filter(h=>h.type==='aftercare-week-summary').length%4]}。本週完成${history.filter(h=>h.type==='academic'&&h.data.input.action==='entrance').length}項到期招生程序，保留五月資格與未完事項；教師安排休息及私人生活。三年任期仍待六月原結算。`:'接續時目前區間的合法時段已完成，沿用既有紀錄；不補造善後工作或學業成果，仍等待六月原結算。'};
 }
 /** Call again after resolving the named event. The saved cursor/week are authoritative. */
-export function nextAftercareOperation(w){
+export function nextAftercareOperation(w,{enableP6=false}={}){
  if(r(w).history.some(h=>h.type==='career-completion'||h.type==='annual-failure'&&h.data.year===w.position.serviceYear))return {status:'idle'};
  const bounds=aftercareWindow(w);if(!aftercareActive(w)&&(!bounds||w.position.date<bounds.startDate))return {status:'idle'};
  const state=r(w),task=activeAftercareWeek(w),last=state.history.findLast(h=>h.type==='aftercare-week-summary');
  const endDate=aftercareAdoption(w)?.data.endDate??bounds.endDate;
  if(w.position.date===endDate&&(last?.data.endDate===w.position.date||!task&&runtimeCalendarDay(w).slots.at(-1).id===w.position.slotId&&state.history.some(h=>h.type==='slot-complete'&&h.cursor===state.plan.cursor)))return {status:'boundary'};
  if(aftercareActive(w)&&pendingSchoolEvent(w))return {status:'attention-required',date:w.position.date,weekId:task?.data.weekId??null};
- return {status:'advance',request:{id:createId('operation',[w.identity.attemptId,'aftercare-week',String(state.revision)]),attemptId:w.identity.attemptId,expectedRevision:state.revision,actorId:w.identity.playerId,preconditions:[],calendarContext:{kind:'routine'},operations:[{type:'aftercare-week'}]}};
+ return {status:'advance',request:{id:createId('operation',[w.identity.attemptId,'aftercare-week',String(state.revision)]),attemptId:w.identity.attemptId,expectedRevision:state.revision,actorId:w.identity.playerId,preconditions:[],calendarContext:{kind:'routine'},operations:[{type:'aftercare-week',...enableP6&&{includeP6:true}}]}};
 }
 export function readAftercare(w){return {version:1,adoption:structuredClone(aftercareAdoption(w)?.data??null),activeWeek:structuredClone(activeAftercareWeek(w)?.data??null),weeks:r(w).history.filter(h=>h.type==='aftercare-week-summary').map(h=>structuredClone(h.data)),next:nextAftercareOperation(w)};}
 /** Verify the additive protocol without retroactively interpreting pre-H4 history. */

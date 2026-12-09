@@ -16,6 +16,7 @@ import { createId } from '../contracts/foundation.js';
 import { canonicalData } from '../changes/settlement.js';
 import { deriveWorldPanel } from '../social/reputation.js';
 import { formalSlot,planPosition } from './schedule.js';
+import { aftercareDriverOwnsStorySlot } from './aftercare-calendar.js';
 import { assertShape,PANEL_SOURCES } from '../player/panel.js';
 const r=w=>w.extensions['teacher-hell/world'];
 const need=(v,m)=>{if(!v)throw new RangeError(`STORY: ${m}`);};
@@ -135,7 +136,7 @@ export function compileStory(w,op,{panelWitness=false,compilerContract=null,view
    else if(state.dueDate>w.position.date){state.mode='waiting';operations.push({type:'event-lifecycle',eventId:e.id,status:'waiting',basisFactId:state.basisFactId});}
    else enter();
    // A stage consumes its current slot. Immediate stages share that slot until completion.
-   if(['waiting','ended'].includes(state.mode))operations.push({type:'finish-slot',completedActivityIds:[]});
+   if(['waiting','ended'].includes(state.mode)&&!aftercareDriverOwnsStorySlot(w))operations.push({type:'finish-slot',completedActivityIds:[]});
   }else if(op.action==='resume'){
    need(state.mode==='waiting'&&state.dueDate<=w.position.date&&permitsStoryFollowup(w,e),'follow-up not due or awaiting the next academic opening');
    operations.push({type:'event-lifecycle',eventId:e.id,status:'active',basisFactId:state.basisFactId});enter();

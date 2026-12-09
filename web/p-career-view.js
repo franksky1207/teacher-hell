@@ -1,11 +1,14 @@
 /** The career viewport shares the P page replay and V1 rendering, but takes
  * identities and page progress from the stored transaction, not test art. */
+import {P6_WARDROBE_CELLS} from '../src/runtime/p6-career.js';
 import {createId} from '../src/contracts/foundation.js';
 import {projectPStoryView} from './p-story-avg.js';
 import {storyCostume, stableAdultArt} from './story-art-context.js';
 import {studentArtForActor} from './story-scene.js';
 
-const validId=/^P[1-5]-\d{3}$/;
+const validId=/^(?:P[1-5]-\d{3}|P6-0(?:0[1-9]|1[0-2]))$/;
+const p6CasualCells=new Set(P6_WARDROBE_CELLS);
+const p6NarrativeLabel={morning:'上午',afternoon:'下午',evening:'晚間'};
 const validHash=/^[a-f0-9]{64}$/;
 const sha256=async bytes=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
 
@@ -30,7 +33,12 @@ export async function loadPCareerStory(base,entry,{fetcher=globalThis.fetch}={})
 export function projectPCareerStory(world,story,record){
  const registry=world.numeric.evolution.world.registry;
  const {bindings,page}=record;
- const slotId=record.startSlot??record.slotId;
+ const p6=story.category==='P6';
+ const slotId=p6?record.narrativeSlot:record.startSlot??record.slotId;
+ if(p6&&(!Object.hasOwn(p6NarrativeLabel,slotId)||!story.trigger?.slots?.includes(slotId)||
+    record.date!==world.position.date||!story.trigger?.dates?.includes(record.date)||world.position.slotId!=='vacation-day'))
+  throw new RangeError('P6 存檔日期或演出時段不合契約');
+ const p6Onsite=p6?new Set(story.pages.flatMap(p=>p.enter??[])):null;
  if(record.storyId!==story.id||!bindings||Object.values(bindings).length!==new Set(Object.values(bindings)).size||story.pages.length!==record.pageCount)
   throw new RangeError('P 存檔故事或角色綁定不合契約');
  const options={
@@ -39,12 +47,19 @@ export function projectPCareerStory(world,story,record){
    if(authored.art.kind!=='student')return null;
    const id=bindings[role], profile=registry.profiles[id];
    if(!id||!profile||typeof profile.displayName!=='string'||!profile.displayName.trim()) throw new RangeError('P 學生角色缺少有效的存檔身分：'+role);
+   if(p6){
+    if(!p6Onsite.has(role))return {id,name:profile.displayName};
+    const cell=record.wardrobe?.[role],artId=studentArtForActor(registry,id);
+    if(!artId||!p6CasualCells.has(cell))throw new RangeError('P6 畢業生缺少正式立繪或已存便服：'+role);
+    return {id,name:profile.displayName,artId,wear:'casual',cell};
+   }
    const {wear,cell}=storyCostume(world);
    return {id,name:profile.displayName,artId:studentArtForActor(registry,id)??stableAdultArt(id,profile,'young'),
     wear:authored.art.wear??wear,cell:authored.art.wear?authored.art.cell??null:cell};
   }
  };
  const projected=projectPStoryView(story,{page,ended:record.completed===true},options);
+ if(p6)return {...projected,metadata:'<span class="p-day-label" data-p6-narrative-slot="'+slotId+'">'+p6NarrativeLabel[slotId]+'・六月善後</span>'+projected.metadata};
  return record.interlude?{...projected,metadata:'<span class="p-day-label" data-p-interlude="lunch">午餐・上午自習後</span>'+projected.metadata}:projected;
 }
 

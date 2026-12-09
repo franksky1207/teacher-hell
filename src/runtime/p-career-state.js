@@ -1,7 +1,7 @@
 /** The P-v1 journal is part of the existing world transaction history (not a
  * parallel save). A semester checkpoint retains only its effective prefix.
  * Existing v3 worlds without a P journal may adopt it prospectively. */
-import {addDays} from '../calendar/civil.js';
+import {addDays,datesBetween} from '../calendar/civil.js';
 import {CALENDAR_VERSION,calendarDay,gradeAt} from '../calendar/calendar.js';
 import {createId} from '../contracts/foundation.js';
 import {canonicalData} from '../changes/settlement.js';
@@ -11,6 +11,10 @@ import {validatePTeacherDelta,zeroPOffset} from '../player/p-state.js';
 import {pActiveStudents,pDay,planPDraw,selectPZeroLine} from './p-career.js';
 import {P_CAREER_STORIES,P_ZERO_POOLS} from './p-career-catalog.generated.js';
 
+import {P6_CAREER_STORIES} from './p6-career-catalog.generated.js';
+import {p6OccurrenceKey,p6QualifiedGraduates,planP6Draw} from './p6-career.js';
+import {aftercareActive,aftercareAdoption,runtimeCalendarDay} from './aftercare-calendar.js';
+
 const WORLD_KEY='teacher-hell/world';
 const r=w=>w.extensions[WORLD_KEY];
 const version=1;
@@ -19,7 +23,7 @@ const entranceSlot=draw=>draw.interlude?.beforeSlot??draw.startSlot;
 const prefix='p-career-';
 const need=(ok,text,code='P_CAREER')=>{if(!ok)throw Object.assign(new RangeError(text),{code});};
 const equal=(a,b)=>canonicalData(a)===canonicalData(b);
-const storiesById=new Map(P_CAREER_STORIES.map(s=>[s.id,s]));
+const storiesById=new Map([...P_CAREER_STORIES,...P6_CAREER_STORIES].map(s=>[s.id,s]));
 export const pCareerStoryMetadata=id=>storiesById.get(id)??null;
 const pMode=world=>r(world).plan.validation==='fixed-calendar-v2'&&r(world).plan.startYear===2026&&r(world).plan.calendarVersion===CALENDAR_VERSION;
 function seedFor(attemptId){
@@ -34,12 +38,12 @@ const historyFields=()=>({adoption:null,draws:new Map(),used:new Set(),zero:zero
 function pEventData(state,h){
  let draw;
  if(h.type===prefix+'adopt'){state.adoption=h.data;return;}
- if(h.type===prefix+'draw'){
+ if(h.type===prefix+'draw'||h.type===prefix+'h4-draw'){
   draw={...h.data.plan,bindings:h.data.plan.roleBindings??{},page:0,completed:false,settlement:null,zero:h.data.zero};
   state.draws.set(draw.occurrenceKey,draw);
   if(draw.storyId)state.used.add(draw.storyId);
   if(draw.zero)state.zero=selectPZeroLine({day:pDay(draw.date),resources:P_ZERO_POOLS,state:state.zero}).state;
-  state.random=h.data.plan.random;state.attemptId=h.attemptId;return;
+  if(h.type===prefix+'draw'){state.random=h.data.plan.random;state.attemptId=h.attemptId;}return;
  }
  draw=state.draws.get(h.data.occurrenceKey);
  if(h.type===prefix+'page'){draw.page=h.data.page;return;}
@@ -55,6 +59,7 @@ function adoptedAt(world,state=pCareerState(world)){
  return pMode(world)&&!!state.adoption&&world.position.date>=state.adoption.eligibleFrom;
 }
 function occurrence(world,state=pCareerState(world)){
+ if(aftercareActive(world))return state.draws.get(p6OccurrenceKey(world.position.date))??null;
  if(!adoptedAt(world,state))return null;
  return state.draws.get(pDay(world.position.date).occurrenceKey)??null;
 }
@@ -69,6 +74,21 @@ export const currentPCareerOccurrence=world=>visibleRecord(occurrence(world));
 export function currentPCareerStory(world){
  const record=occurrence(world);
  return record?.status==='selected'&&record.date===world.position.date&&entranceSlot(record)===world.position.slotId?visibleRecord(record):null;
+}
+export function pendingPCareerH4(world){
+ if(!aftercareActive(world))return null;
+ const draw=occurrence(world);
+ return draw?.category==='P6'&&draw.date===world.position.date&&draw.startSlot===world.position.slotId&&!draw.completed?visibleRecord(draw):null;
+}
+export function pH4DrawRecord(world,order=Infinity){
+ const state=r(world),adoption=aftercareAdoption(world);
+ if(!pMode(world)||!aftercareActive(world)||!p6OccurrenceKey(world.position.date))return null;
+ const {date,slotId}=world.position;
+ if(!runtimeCalendarDay(world,date).slots.some(s=>s.id===slotId&&s.id==='vacation-day'))return null;
+ if(state.history.some(h=>h.order<order&&(h.type===prefix+'h4-draw'&&h.data.plan.occurrenceKey===p6OccurrenceKey(date)||
+   h.type==='slot-complete'&&h.at.date===date&&h.at.slotId===slotId)))return null;
+ const availableDates=datesBetween(date,adoption.data.endDate).filter(d=>runtimeCalendarDay(world,d).slots.some(s=>s.id==='vacation-day'&&!s.protected));
+ return planP6Draw({date,attemptId:world.identity.attemptId,graduateIds:p6QualifiedGraduates(world,adoption.data,order),availableDates});
 }
 export const pCareerHistory=world=>[...pCareerState(world).draws.values()].map(visibleRecord);
 export function pCareerSpringSummary(world){
@@ -165,7 +185,11 @@ export const pCareerReceiptKey=(attemptId,id)=>JSON.stringify([attemptId,id]);
 export function validatePCareerHistory(world,commits,receipts){
  const state=historyFields(),owned=new Set(),registry=world.numeric.evolution.world.registry,school=world.numeric.evolution.world;
  const history=r(world).history;
- if(!history.some(h=>h.type.startsWith(prefix)||h.type==='tg-career-confirm')){
+ const optedWeek=h=>{
+  const owner=commits.get(pCareerReceiptKey(h.attemptId,h.operationId));
+  return !!owner&&JSON.parse(owner.request).operations[0]?.includeP6===true;
+ };
+ if(!history.some(h=>h.type.startsWith(prefix)||h.type==='tg-career-confirm'||h.type==='aftercare-week-start'&&optedWeek(h))){
   need(!school.pTeacherState&&![...receipts.values()].some(value=>value.pTeacherState),'P 數值收據沒有啟用及完成紀錄');
   return owned;
  }
@@ -173,10 +197,20 @@ export function validatePCareerHistory(world,commits,receipts){
  need(original&&registry.homeClassId===original.classId,'P 事件須屬於原本的三年制導師班');
  const active=new Map(original.initialStudentIds.map(id=>[id,original.classId]));
  const seenPeople=new Set(original.initialStudentIds),onlyHome=()=>[...active].filter(([,classId])=>classId===original.classId).map(([id])=>id).sort();
- let alreadyUsedDate=null;
+ let alreadyUsedDate=null,optedH4Task=null;
  const blockedBefore=new Set();
  for(const h of history){
   if(!h.type.startsWith(prefix)){
+   if(h.type==='aftercare-week-start'&&optedWeek(h))optedH4Task=h.data;
+   if(h.type==='aftercare-week-summary')optedH4Task=null;
+   if(h.type==='slot-complete'){
+    const key=p6OccurrenceKey(h.at.date),p6=state.draws.get(key);
+    if(p6?.date===h.at.date&&p6.startSlot===h.at.slotId)need(p6.completed,'H4 moved beyond an unfinished P6 story');
+    if(key&&!p6&&optedH4Task&&h.at.date>=optedH4Task.startDate&&h.at.date<=optedH4Task.endDate){
+     const prefixWorld={...world,identity:{...world.identity,attemptId:h.attemptId},position:{...world.position,...h.at}};
+     need(!pH4DrawRecord(prefixWorld,h.order),'H4 moved beyond a legal P6 selection without drawing');
+    }
+   }
    if(h.type==='effect'){
     const key=pCareerReceiptKey(h.attemptId,h.data.numericReceiptId),receipt=receipts.get(key);
     if(receipt?.tgTeacherState){
@@ -212,6 +246,16 @@ export function validatePCareerHistory(world,commits,receipts){
   need(pMode(world)&&h.eventId===null&&h.stageId===null&&h.factIds.length===0,'不合法的 P 歷史來源');
   const commit=commits.get(pCareerReceiptKey(h.attemptId,h.operationId));
   const request=JSON.parse(commit.request),[op]=request.operations??[];
+  if(h.type===prefix+'h4-draw'){
+   const task=history.slice(0,h.order-1).findLast(x=>x.type==='aftercare-week-start');
+   need(request.operations.length===1&&op.type==='aftercare-week'&&request.calendarContext?.kind==='routine'&&
+    request.actorId===world.identity.playerId&&task&&task.data.startDate<=h.at.date&&task.data.endDate>=h.at.date&&
+    optedWeek(task)&&
+    !history.slice(task.order,h.order-1).some(x=>x.type==='aftercare-week-summary'&&x.data.weekId===task.data.weekId),'P6 draw has no opted-in active H4 task');
+   const prefixWorld={...world,identity:{...world.identity,attemptId:h.attemptId},position:{...world.position,...h.at}};
+   need(equal(h.data,pH4DrawRecord(prefixWorld,h.order)),'P6 eligibility, RNG, bindings or scheduling differs from the formal journal');
+   pEventData(state,h);continue;
+  }
   need(request.operations?.length===1&&request.actorId===world.identity.playerId&&(!request.calendarContext||request.calendarContext.kind==='formal-event'),'P 事件歷史不屬於正式教師操作');
   const d=h.data,day=pDay(h.at.date);
   need(d?.version===version||h.type===prefix+'draw'&&d?.version===saturdayDrawVersion&&day.interlude,'未知 P 事件歷史版本');
@@ -240,7 +284,7 @@ export function validatePCareerHistory(world,commits,receipts){
      const id=createId('effect',[h.attemptId,'p-career',d.occurrenceKey,draw.storyId]),key=pCareerReceiptKey(h.attemptId,id),receipt=receipts.get(key);
      need(d.receiptId===id&&!owned.has(key)&&commit.numericReceiptIds.includes(id)&&receipt?.date===h.at.date&&equal(JSON.parse(receipt.request).operation,{type:'p-teacher-state',category:draw.category,raw})&&equal(receipt.pTeacherState?.previousOffset??null,state.offset),'P 數值結算重複、錯位或缺少合法收據');
      state.offset=receipt.pTeacherState.offset;state.numericReceiptCount++;owned.add(key);
-    }else need(d.receiptId===null,'P1／P2 不得存入數值收據');
+    }else need(d.receiptId===null,'零數值 P 故事不得存入數值收據');
    }
   }
   pEventData(state,h);

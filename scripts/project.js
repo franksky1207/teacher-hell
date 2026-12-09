@@ -52,9 +52,14 @@ export async function buildProject() {
   if (await readFile(pCareerGeneratedPath, 'utf8') !== await renderPCareerCatalog()) {
     throw new Error('P career catalog is stale. Regenerate it from the formal stories and Evidence.');
   }
-  for (const row of P_CAREER_STORIES) {
+  const { P6_CAREER_STORIES } = await import('../src/runtime/p6-career-catalog.generated.js');
+  const { renderP6CareerCatalog, p6CareerGeneratedPath } = await import('./p-event-stage-a/p6-career-catalog.mjs');
+  if (await readFile(p6CareerGeneratedPath, 'utf8') !== await renderP6CareerCatalog()) {
+    throw new Error('P6 career catalog is stale. Regenerate it from the formal stories and Evidence.');
+  }
+  for (const row of [...P_CAREER_STORIES,...P6_CAREER_STORIES]) {
     const id = row.id;
-    if (!/^P[1-5]-[0-9]{3}$/.test(id)) throw new Error(`Invalid P career catalog ID: ${id}`);
+    if (!/^(?:P[1-5]-[0-9]{3}|P6-0(?:0[1-9]|1[0-2]))$/.test(id)) throw new Error(`Invalid P career catalog ID: ${id}`);
     const pathname = `content/events-v1/P/${id.slice(0, 2)}/${id}.json`;
     const source = await readFile(resolve(root, pathname));
     if (createHash('sha256').update(source).digest('hex') !== row.sha256) {

@@ -53,6 +53,8 @@ try{
     bytes=await allowedFile(cache,path.slice(8));
    else if(/^stories\/data\/(?:index\.json|stories\/(?:[TG][\d-]+)\.json)$/.test(path))
     bytes=await allowedFile(cache,'tg-data/'+path.slice(13));
+   else if(/^preview\/content\/events-v1\/P\/P6\/P6-0(?:0[1-9]|1[0-2])\.json$/.test(path))
+    bytes=await allowedFile(root,path.slice(8));
    else if(/^preview\/content\/events-v1\/P\/P[1-5]\/(?:P[1-5]-\d{3}|零事件旁白)\.json$/.test(path))
     bytes=await allowedFile(root,path.slice(8));
    else if(/^preview\/(?:web|src|data)\/.+\.(?:js|css|json|png|webp|svg|ogg)$/.test(path))

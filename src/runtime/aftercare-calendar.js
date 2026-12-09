@@ -26,3 +26,13 @@ export function aftercareOwnsSlot(w,h){
 }
 
 export function retiredAftercareReservation(w,eventId){return aftercareAdoption(w)?.data.retiredReservationIds?.includes(eventId)??false;}
+
+/** When a week offers P6, the day still belongs to the H4 weekly driver.
+ * A priority story may finish first without closing the shared cursor. */
+export function aftercareDriverOwnsStorySlot(w){
+ if(!aftercareActive(w))return false;
+ const state=runtime(w),h=state.history.findLast(row=>row.type==='aftercare-week-start');
+ if(!h||state.history.some(row=>row.type==='aftercare-week-summary'&&row.data.weekId===h.data.weekId))return false;
+ const owner=state.commits.find(c=>c.id===h.operationId&&c.attemptId===h.attemptId);
+ return Boolean(owner&&JSON.parse(owner.request).operations[0]?.includeP6===true);
+}

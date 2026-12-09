@@ -2,7 +2,7 @@ import {capturesSchoolPanel,formalPanelSnapshot,panelSettlementReadRecord,school
 import {TG_INTERACTION_FACT} from './student-exposure.js';
 import {planTgCareerResult,verifyTgCareerPresentedPages,tgCareerVerifiedEventOptions,tgOutcomeWeights} from './tg-career-result.js';
 import {guardTgCareerTime,tgDrawRecord,tgCurrentCareerReservation,tgCareerStatus} from './tg-career-state.js';
-import {guardPCareerTime,pAdoptRecord,pDrawRecord,pPageRecord,pCompletion,pAllowsTG,pCareerConsumesSlot} from './p-career-state.js';
+import {guardPCareerTime,pendingPCareerH4,pH4DrawRecord,pAdoptRecord,pDrawRecord,pPageRecord,pCompletion,pAllowsTG,pCareerConsumesSlot} from './p-career-state.js';
 import { captureStoryNumeric } from './story-history-view.js';
 import { storyDigest } from './story-content.js';
 import { validateRetryPair } from './retry-checkpoint.js';
@@ -151,6 +151,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
   if(['p-adopt','p-draw','p-page','p-complete'].includes(op.type)){
     guardCalendarOperation(world,command,op);
     ensure(command.operations.length===1&&command.actorId===world.identity.playerId&&(command.calendarContext?.kind??'formal-event')==='formal-event','P_CAREER','P 事件必須由教師發出獨立正式操作');
+    if((op.type==='p-page'||op.type==='p-complete')&&pendingPCareerH4(world))ensure(!pendingSchoolEvent(world),'AFTERCARE','請先完成本日優先的校務事件');
     let data;
     if(op.type==='p-adopt'){assertShape(op,['type']);data=pAdoptRecord(world);}
     else if(op.type==='p-draw'){assertShape(op,['type']);data=pDrawRecord(world);}
@@ -396,9 +397,14 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     ensure(!r.stages.some(s=>s.id===op.stageId),'DUPLICATE','Stage ID already used');event.stageId=op.stageId;event.choice=clone(op.choice);
     const h=history(world,command,'stage',event.id,event.stageId,[],{previousStageId:op.fromStageId});r.stages.push({id:op.stageId,eventId:event.id,order:h.order});
   } else if(op.type==='aftercare-week') {
-    assertShape(op,['type']);ensure(command.operations.length===1&&command.calendarContext?.kind==='routine','AFTERCARE','Advance one week in its own routine transaction');
+    assertShape(op,['type',...(Object.hasOwn(op,'includeP6')?['includeP6']:[])]);
+    ensure((!Object.hasOwn(op,'includeP6')||op.includeP6===true)&&command.actorId===world.identity.playerId&&command.operations.length===1&&command.calendarContext?.kind==='routine','AFTERCARE','Advance one week in its own routine transaction');
     ensure(aftercareActive(world),'AFTERCARE','Not in senior aftercare');
-    let task=activeAftercareWeek(world)?.data;
+    ensure(!pendingPCareerH4(world),'P_STORY_PENDING','請先讀完本時段的 P6 事件');
+    const priorTask=activeAftercareWeek(world);
+    let task=priorTask?.data;
+    const owner=priorTask&&r.commits.find(c=>c.id===priorTask.operationId&&c.attemptId===priorTask.attemptId);
+    const includeP6=priorTask?JSON.parse(owner.request).operations[0].includeP6===true:op.includeP6===true;
     if(!task){task=weekStartData(world);history(world,command,'aftercare-week-start',null,null,[],task);}
     for(let count=0;count<160;count++){
       syncNumeric(world,numericSession);
@@ -413,6 +419,9 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       }
       const complete=r.history.some(h=>h.type==='slot-complete'&&h.cursor===r.plan.cursor);
       if(!complete){
+        const draw=includeP6?pH4DrawRecord(world):null;
+        if(draw){history(world,command,'p-career-h4-draw',null,null,[],draw);break;}
+        if(pendingPCareerH4(world))break;
         const day=runtimeCalendarDay(world);
         if(day.slots.at(-1).id===world.position.slotId&&!r.history.some(h=>h.type==='campus'&&h.cursor===r.plan.cursor)&&!schoolEventOccupied(world))numericSession=execute(world,command,{type:'campus',activity:world.position.date===task.startDate?'aftercare-admin':'rest'},numericSession,receipt);
         numericSession=execute(world,command,{type:'finish-slot',completedActivityIds:[]},numericSession,receipt);

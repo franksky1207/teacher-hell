@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<meta name="theme-color" content="#17233a">
+<base href="../preview/">
+<title>今天也要當導師｜演出工作室</title>
+<link rel="stylesheet" href="../studio/v-477065fe4022/web/game.css">
+<link rel="stylesheet" href="../studio/v-477065fe4022/web/story-view.css">
+<link rel="stylesheet" href="../studio/v-477065fe4022/web/studio.css">
+</head>
+<body class="studio">
+<div id="app">
+ <header class="studio-header">
+  <strong>演出工作室</strong>
+  <nav class="studio-tabs" role="tablist" aria-label="工作室功能">
+   <button id="studio-tab-art" role="tab" aria-controls="studio-panel" aria-selected="true" data-studio-tab="art">美術素材庫</button>
+   <button id="studio-tab-avg" role="tab" aria-controls="studio-panel" aria-selected="false" tabindex="-1" data-studio-tab="avg">AVG 演出</button>
+   <button id="studio-tab-special" role="tab" aria-controls="studio-panel" aria-selected="false" tabindex="-1" data-studio-tab="special">特殊畫面展示</button>
+   <button id="studio-tab-music" role="tab" aria-controls="studio-panel" aria-selected="false" tabindex="-1" data-studio-tab="music">背景音樂試聽</button>
+  </nav>
+ </header>
+ <section id="studio-panel" class="studio-panel" role="tabpanel" aria-labelledby="studio-tab-art">
+  <div id="studio-stage"></div>
+  <button id="studio-open" type="button" data-action="avg-settings" aria-label="展開 AVG 設定" aria-controls="studio-drawer" aria-expanded="false" hidden>›</button>
+  <aside id="studio-drawer" class="studio-drawer" aria-label="AVG 試演設定" hidden>
+   <header><h2>AVG 試演設定</h2><button type="button" data-action="avg-close" aria-label="收合 AVG 設定">‹</button></header>
+   <div class="studio-drawer__body"></div>
+  </aside>
+ </section>
+</div>
+<script type="module" src="../studio/v-477065fe4022/web/studio.js"></script>
+</body>
+</html>

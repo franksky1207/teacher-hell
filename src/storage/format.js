@@ -43,7 +43,9 @@ function checkedSave(input,detach) {
   }
   return {kind:SAVE_KIND,version:SAVE_VERSION,world:detach?structuredClone(world):world,opening:opening===null?null:detach?structuredClone(opening):opening};
 }
-export const restoreSave=input=>checkedSave(input,true);
+// An input JSON string is parsed into a fresh, unaliased object. Re-cloning
+// two full careers after the same validation cannot add isolation.
+export const restoreSave=input=>checkedSave(input,typeof input!=='string');
 /** Inspect a fully validated save without altering it or guessing missing values. */
 export function savedRuleGeneration(payload){
  return isDirectCareer(checkedSave(payload,false).world)?'direct':'legacy';

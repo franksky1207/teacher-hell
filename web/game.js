@@ -590,9 +590,11 @@ function showGame(){screen='game';const w=gameData();
    set(`<main class="screen"><section class="panel stack"><h2>本學期未能完成</h2><p>${esc(phase.slice(0,4))}・${side}・${esc(failure.at.date)}</p><p>${esc(failure.data.summary)}</p><p>歸零項目：${esc(STATE_NAMES.filter(k=>states[k]===0).join('、'))}</p><p>${STATE_NAMES.map(k=>esc(k)+' '+esc(String(states[k]))).join('・')}</p>${choices.length?`<h3>本學期最近事件</h3><p>${choices.map(h=>esc(h.summary)).join('、')}</p>`:''}<div class="row">${button('重新挑戰本學期','phase20-retry')}${button('返回主選單','home')}</div></section></main>`);
    return;
   }
-  const n=w.numeric.evolution.world,p=deriveWorldPanel(n);
-  set(`<main class="screen"><section class="panel stack"><h2>新版生涯開局已保存</h2><p>${esc(teacherDisplayName(w))}・${esc(w.position.date)}</p><h3>六項能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>四項狀態</h3>${panelBars(p,STATE_NAMES)}<p class="notice">可查閱、匯出此開局；故事與時間推進尚未開放。</p><div class="row">${button('返回存檔','slots')}</div></section></main>`);
-  return;
+  if(!careerResult(w)){
+   const n=w.numeric.evolution.world,p=deriveWorldPanel(n);
+   set(`<main class="screen"><section class="panel stack"><h2>新版生涯開局已保存</h2><p>${esc(teacherDisplayName(w))}・${esc(w.position.date)}</p><h3>六項能力</h3>${panelBars(p,ABILITY_NAMES)}<h3>四項狀態</h3>${panelBars(p,STATE_NAMES)}<p class="notice">可查閱、匯出此開局；故事與時間推進尚未開放。</p><div class="row">${button('返回存檔','slots')}</div></section></main>`);
+   return;
+  }
  }
  const failed=!!failureResult(w),activeStory=currentStory(w),plan=w.extensions['teacher-hell/world'].plan,n=w.numeric.evolution.world,day=runtimeCalendarDay(w),panel=careerPanelForDisplay(w),done=!!careerResult(w),grade=gradeAt(w.position.date,plan.startYear),period=periodLabel(w.position.date,day),aftercarePhase=!!aftercareWindow(w)&&w.position.date>=aftercareWindow(w).startDate,slotText=({early:'早自習',lunch:'午餐',noon:'午休',private:'私人時間',morning:'上午',afternoon:'下午',evening:'晚間',dinner:'晚餐','vacation-day':'假期','festival-day':'春節'})[w.position.slotId]??(w.position.slotId.startsWith('p')?`第 ${w.position.slotId.slice(1)} 節`:w.position.slotId);
 const sceneContext={opening:openingPage>0,completed:done,failed,aftercare:aftercarePhase,
@@ -632,7 +634,7 @@ function h4Controls(w){
  return `<p>${esc(state.adoption?.notice??'從目前日期接續六月教師善後，保留先前歷史。')}</p>${last?`<p>${last.startDate}～${last.endDate}：${esc(last.summary)}</p>`:''}${state.next.status==='boundary'?'<p>已到六月教師結算邊界。</p>':''}`;
 }
 function failureCard(w){const result=failureResult(w);return `<h3>本學年導師職務中斷</h3><p>${esc(result?.data?.summary??'本學年已依正式事件紀錄結束。')}</p><p>${button('閱讀失敗結果與重試安排','year-result')}</p>`;}
-function completionCard(w){const d=careerResult(w).data,years=d.years===3?'三年':`${d.years}年`;return `<h3>${years}任期完成</h3><p>${esc(d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p><p>完成於 ${esc(w.position.date)}。此槽為唯讀。</p><p>${button('結局與任期成果','completion-details')}</p>`;}
+function completionCard(w){const d=careerResult(w).data,years=d.years===3?'三年':`${d.years}年`;return `<h3>${years}任期完成</h3><p>${esc(d.rating.status==='pending'?'三年總評尚未開放':d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p><p>完成於 ${esc(w.position.date)}。此槽為唯讀。</p><p>${button('結局與任期成果','completion-details')}</p>`;}
 function vacationControls(w){
  if(pVacationRunning)return '<p data-p-career-vacation role="status">正在依校曆推進假期…</p>';
  if(w.position.slotId!=='vacation-day')return '';

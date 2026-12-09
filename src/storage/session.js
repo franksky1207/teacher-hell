@@ -25,7 +25,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
   async function publish(payload,expectedToken,receipt=null,duplicate=false){
     const writing=storage.write(slot,payload,expectedToken);payload=null;
     const saved=await writing; // The adapter's detached result owns the proposal.
-    try{afterPersist?.();current=copyStored(saved);}
+    try{afterPersist?.();current=saved;}
     catch{recoveryRequired=true;return {committed:true,recoveryRequired:true,receipt:structuredClone(receipt),duplicate,token:saved.token};}
     return {committed:true,recoveryRequired:false,receipt:structuredClone(receipt),duplicate,token:structuredClone(saved.token)};
   }
@@ -52,9 +52,11 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
       if(expectedToken!==undefined&&!sameToken(current.token,expectedToken)){
         ensure(expectedToken?.careerId===current.token?.careerId&&runtimeOf(current.payload.world).commits.some(c=>c.id===request.id&&c.attemptId===request.attemptId),'STALE','Displayed slot changed; reload before continuing');
       }
-      const disk=await storage.read(slot);ensure(disk.payload,'STALE','Slot was deleted');
-      if(!sameToken(disk.token,current.token)){
-        ensure(disk.token.careerId===current.token.careerId,'STALE','Slot now belongs to another career; do not replay an old career request');
+      const inspected=await (storage.inspect?storage.inspect(slot):storage.read(slot));
+      ensure(inspected.token,'STALE','Slot was deleted');
+      if(!sameToken(inspected.token,current.token)){
+        const disk=storage.inspect?await storage.read(slot):inspected;
+        ensure(disk.payload&&disk.token?.careerId===current.token.careerId,'STALE','Slot now belongs to another career; do not replay an old career request');
         const prior=runtimeOf(disk.payload.world).commits.find(c=>c.id===request.id&&c.attemptId===request.attemptId);
         ensure(prior,'STALE','Slot changed; recover first');
         const repeated=prepareWorldOperation(disk.payload.world,request);
@@ -69,7 +71,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
     }),
     captureOpening:()=>serial(async()=>{ready();ensure(current.payload,'EMPTY','Slot is empty');validateRetryCheckpoint(current.payload.world);if(semesterRetry(current.payload.world))return {committed:true,duplicate:true,token:structuredClone(current.token)};return publish(createSave(current.payload.world,current.payload.world),current.token);}),
     retry:options=>serial(async()=>{ready();ensure(current.payload?.opening,'SNAPSHOT','No opening snapshot');
-      let disk=await storage.read(slot);ensure(sameToken(disk.token,current.token),'STALE','Retry target changed; recover first');disk=null;
+      const inspected=await (storage.inspect?storage.inspect(slot):storage.read(slot));ensure(sameToken(inspected.token,current.token),'STALE','Retry target changed; recover first');
       const prior=runtimeOf(current.payload.world).commits.find(c=>c.id===createId('operation',[options.attemptId,'initialize-retry'])&&c.attemptId===options.attemptId);
       if(prior){const recorded=JSON.parse(prior.request);if(recorded.authorization)ensure(sameRequest(recorded.authorization,{failureId:options.failureId,failedAttemptId:options.failedAttemptId,schoolYearId:options.schoolYearId,expectedRevision:options.expectedRevision}),'CONFLICT','Retry authorization changed');ensure(sameRequest(recorded.seeds,options.seeds),'CONFLICT','Retry attempt reused with different seeds');return {committed:true,recoveryRequired:false,receipt:structuredClone(prior),duplicate:true,token:structuredClone(current.token)};}
       if(current.payload.world.extensions[ANNUAL_KEY]||current.payload.opening.extensions[ANNUAL_KEY])authorizeRetry(current.payload.world,options);

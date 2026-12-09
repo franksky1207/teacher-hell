@@ -691,14 +691,15 @@ export function prepareDirectTgVerification(saved,request,options){
  * provisional contexts never expose or publish the transaction-owned draft.
  * Useful for bounded replay and callers batching automatic routine operations.
  * No trusted flag, skipped date, synthetic result, or alternate time engine. */
-export function prepareWorldSequence(saved,nextRequest,{limit=10000,progressionOptions={}}={}){
+export function prepareWorldSequence(saved,nextRequest,{limit=10000,progressionOptions={},tgSource=null}={}){
  ensure(typeof nextRequest==='function'&&Number.isInteger(limit)&&limit>0&&limit<=10000,'SEQUENCE','A bounded command producer is required');
  let world=restoreWorldState(saved),numerical=createSettlementSession(world.numeric);const receipts=[];
  return withAcademicProjection(world,()=>{
  for(let i=0;i<=limit;i++){
   const context=progressionContext(world,progressionOptions);
   const request=nextRequest(clone(context));if(request===null){world.numeric=numerical.snapshot();return {world:restoreWorldState(world),receipts};}
-  ensure(i<limit,'SEQUENCE_LIMIT','Command sequence did not terminate');const prepared=prepareDraft(world,request,numerical);world=prepared.world;numerical=prepared.numerical??numerical;receipts.push(prepared.receipt);
+  ensure(i<limit,'SEQUENCE_LIMIT','Command sequence did not terminate');const source=request.operations?.[0]?.storyId===tgSource?.storyId?tgSource:null;
+  const prepared=prepareDraft(world,request,numerical,source);world=prepared.world;numerical=prepared.numerical??numerical;receipts.push(prepared.receipt);
  }
  });
 }

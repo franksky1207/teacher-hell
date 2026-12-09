@@ -36,19 +36,36 @@ let w=resumed?.world??running?.world??o;
 let seen=runtimeOf(w).history.slice(runtimeOf(o).history.length).filter(h=>h.type==='tg-career-finish').length;
 while(!failureResult(w)&&seen<120&&w.position.date<end){
  let count=0;
- w=prepareWorldSequence(w,c=>{
+ const before=runtimeOf(w).revision;
+ if(!tgCurrentCareerReservation(w))w=prepareWorldSequence(w,c=>{
   if(c.tg?.blocked||count++===250||c.position.date>=end)return null;
   const plan=planProgression(c);assert.equal(plan.status,'action');return plan.request;
  },{progressionOptions:{enableTGCareer:true}}).world;
- const a=tgCurrentCareerReservation(w);if(!a)continue;
+ const a=tgCurrentCareerReservation(w);
+ if(!a){
+  assert.ok(runtimeOf(w).revision>before||w.position.date>=end,`Blocked at ${w.position.date} ${w.position.slotId} without a legally playable reservation`);
+  if(process.env.RUNFILE&&runtimeOf(w).revision>before)await saveProgress(w,process.env.RUNFILE);
+  console.log('ADVANCE',w.position.date,w.position.slotId,runtimeOf(w).revision);
+  continue;
+ }
  const source=await loadTgCareerResultSource(a,p=>readFile(new URL('../'+p,import.meta.url)));
- const tx=op=>{w=prepareWorldOperation(w,request(w,op),{tgSource:source}).world;};
- tx({type:'tg-career-start',storyId:a.storyId});
  const optionId='ABCD'.split('').map(id=>[id,drawTgCareerResult(source,id,w.random.events).input.states[target]])
   .sort((a,b)=>a[1]-b[1])[0][0];
- tx({type:'tg-career-confirm',storyId:a.storyId,optionId,pages:[]});
- assert.equal(failureResult(w),null,'the legal result page is allowed to finish');
- tx({type:'tg-career-finish',storyId:a.storyId,pages:[]});
+ const ops=[{type:'tg-career-start',storyId:a.storyId},
+  {type:'tg-career-confirm',storyId:a.storyId,optionId,pages:[]},
+  {type:'tg-career-finish',storyId:a.storyId,pages:[]}];
+ // One owned batch, three real and separately journaled commands. This only
+ // avoids re-reading the complete career between verified presentation steps.
+ const tx=prepareWorldSequence(w,c=>{
+  const index=c.revision-runtimeOf(w).revision;
+  if(index>=ops.length){
+   if(c.failed||c.tg?.blocked||index>=253||c.position.date>=end)return null;
+   const plan=planProgression(c);assert.equal(plan.status,'action');return plan.request;
+  }
+  assert.equal(c.failed,false,'the legal result page is allowed to finish');
+  return {...request(w,ops[index]),id:createId('operation',[w.identity.attemptId,'e-failure',String(c.revision)]),expectedRevision:c.revision};
+ },{tgSource:source,limit:253,progressionOptions:{enableTGCareer:true}});
+ assert.deepEqual(tx.receipts.slice(0,3).map(x=>JSON.parse(x.request).operations[0]),ops);w=tx.world;
  seen++;
  if(process.env.RUNFILE&&seen%10===0)await saveProgress(w,process.env.RUNFILE);
  if(seen%5===0||failureResult(w))console.log('STORIES',seen,w.position.date,w.numeric.evolution.world.teacherStates);

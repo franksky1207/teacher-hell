@@ -168,6 +168,8 @@ try{
    const t=item.name[0]!=='P',attr=t?'data-tg-career':'data-p-career';
    if(t)await advance('[data-action="tg-career-start"]',`!!document.querySelector('[${attr}="${item.storyId}"] .story-view')`);
    await wait(`!!document.querySelector('[${attr}="${item.storyId}"] .story-view')`);
+   const publicStatus=await run('document.querySelector(".p-career-view__status strong")?.textContent??""');
+   assert.ok(publicStatus&&!publicStatus.includes(item.storyId),'Player scene reveals the internal story ID');
    const report={width,name:item.name,story:item.storyId,first:await run('document.querySelector(".story-reader").innerText'),priority:item.priority??null};
    const startRevision=await run('document.querySelector("main").dataset.revision');
    const saved=()=>run(`(async()=>{const {createIndexedDBStorage}=await import('./src/storage/indexeddb.js');const s=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});const entry=await s.read(1);await s.close();

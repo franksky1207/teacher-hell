@@ -78,7 +78,7 @@ export function makePCareerStoryRequest(world,record,action){
 
 const festivalLabels=['除夕','初一','初二','初三','初四','初五'];
 const teacherKeys=['精神','熱忱','情緒','掌控'];
-const signed=n=>n>0?'+'+n:String(n);
+const signed=n=>(n>0?'+':'')+n.toFixed(1);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /** Read-only P3 recap: actual selected stories from the effective save, never
@@ -88,10 +88,8 @@ export function pFestivalRecap(summary){
  const delta=record=>teacherKeys.map(k=>k+' '+signed(record[k])).join('、');
  const cards=summary.days.map((row,i)=>
   `<li><strong>${festivalLabels[i]}｜${esc(row.title)}</strong><p>${esc(row.summary??'')}</p>
-   <p>原始增減：${delta(row.raw)}；實際變動：${delta(row.actual)}</p></li>`
+   <p>實際變動：${delta(row.actual)}</p></li>`
  ).join('');
- const sum=teacherKeys.reduce((n,k)=>n+summary.raw[k],0);
  return `<details class="p-festival-recap" open><summary>春節六日回顧</summary><ol>${cards}</ol>
-  <p>六日原始累計：${delta(summary.raw)}；合計 ${signed(sum)}。</p>
   <p>六日故事實際變動：${delta(summary.actual)}。此處不另結算。</p></details>`;
 }

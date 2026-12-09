@@ -140,3 +140,8 @@
 .phase20-album-preview canvas { max-width:min(18rem,100%); height:auto; }
 @media(max-width:1100px) { .phase20-career__terms { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:520px) { .phase20-career__terms { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Keep keyboard focus visible without dark text on legacy dark button fill. */
+.phase20-sheet button:not([aria-selected="true"]):not([aria-pressed="true"]):focus-visible {
+  color: var(--desk-ink); background: #fff7e6;
+}

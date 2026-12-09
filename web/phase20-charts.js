@@ -5,7 +5,7 @@ const valid=(n,lo,hi)=>Number.isFinite(n)&&n>=lo&&n<=hi;
 const point=(x,y)=>[x,y].map(v=>v.toFixed(2)).join(',');
 const details=rows=>'<details><summary>查看圖表精確數值</summary><ul>'+rows.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul></details>';
 const empty=title=>'<figure class="phase20-chart"><figcaption>'+esc(title)+'</figcaption><p>尚無可查閱資料。</p></figure>';
-const figure=(title,svg,rows,box='0 0 400 175')=>'<figure class="phase20-chart"><figcaption>'+esc(title)+'</figcaption><svg viewBox="'+box+'" aria-hidden="true">'+svg+'</svg>'+details(rows)+'</figure>';
+const figure=(title,svg,rows,box='0 0 400 175')=>'<figure class="phase20-chart"><figcaption>'+esc(title)+'</figcaption><svg viewBox="'+box+'" aria-hidden="true">'+svg+'</svg><output class="phase20-chart__point" aria-live="polite" hidden></output>'+details(rows)+'</figure>';
 
 export function lineChart({title,points,lo=0,hi=100,precision=0,reverse=false}) {
  if (!(hi>lo)||!points.some(p=>valid(p.value,lo,hi))) return empty(title);
@@ -20,7 +20,9 @@ export function lineChart({title,points,lo=0,hi=100,precision=0,reverse=false}) 
  points.forEach(({value,label},i)=>{
   if(!valid(value,lo,hi)){previous=false;return;}
   d+=(previous?'L':'M')+point(x(i),y(value));previous=true;
-  circles.push('<circle class="chart-series" fill="currentColor" cx="'+x(i)+'" cy="'+y(value)+'" r="'+(points.length>150?1.5:3)+'"><title>'+esc(label)+'：'+fixed(value,precision)+'</title></circle>');
+  const labelText=esc(label)+'：'+fixed(value,precision);
+  circles.push('<circle class="chart-series" fill="currentColor" cx="'+x(i)+'" cy="'+y(value)+'" r="'+(points.length>150?1.5:3)+'"/>');
+  circles.push('<circle fill="transparent" cx="'+x(i)+'" cy="'+y(value)+'" r="7" data-chart-point="'+labelText+'"><title>'+labelText+'</title></circle>');
  });
  svg.push('<path class="chart-series" fill="none" stroke="currentColor" stroke-width="2" d="'+d+'"/>',...circles);
  const indices=[0,Math.round((points.length-1)/2),points.length-1];

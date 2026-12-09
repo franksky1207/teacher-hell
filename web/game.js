@@ -441,7 +441,7 @@ let notebookEventYear='all',notebookEventKind='all',notebookEventPage=1;
 let rosterMode='list',relationMetric='5-1',relationSort=false,rosterObserver=null;
 let academicMode='class',academicExam=null,academicSubject='加權平均';
 const freshJournal=()=>({mode:'time',date:'',termFilter:'',person:'',search:'',page:1,month:null});
-let journalOptions=freshJournal();
+let journalOptions=freshJournal(),careerOptions={mode:'timeline',stageIndex:null,albumId:null};
 let notebookAcademicStudent=null,notebookAcademicTerm=null,notebookReviewId=null;
 function notebookStudentPortrait(world,people){
  const person=people?.people?.find(p=>p.id===notebookPersonId);
@@ -464,7 +464,7 @@ function set(html,track='school'){app.innerHTML=html;music.sync();music.select(t
  */
 function connectRosterArt(){
  rosterObserver?.disconnect();rosterObserver=null;
- const list=app.querySelector('.phase20-roster .roster-list--cards');
+ const list=app.querySelector('.phase20-roster .roster-list--cards,.phase20-album');
  if(!list)return;
  const observer=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
@@ -887,8 +887,9 @@ const [cmd,...argParts]=action.split(':');const arg=argParts.join(':');if(screen
  if(isDirectCareer(w)&&careerResult(w)){
   const plan=w.extensions['teacher-hell/world'].plan;
   const career=await notebookData('career');
-  notebookTab='career';
-  dialog('筆記本',renderNotebookView({date:w.position.date,grade:gradeAt(w.position.date,plan.startYear),readonly:true,tab:'career',career}));return;
+  notebookTab='career';careerOptions={mode:'rating',stageIndex:null,albumId:null};
+  dialog('筆記本',renderNotebookView({date:w.position.date,grade:gradeAt(w.position.date,plan.startYear),readonly:true,tab:'career',career,careerOptions}));
+  app.querySelector('.overlay .dialog')?.classList.add('phase20-sheet','phase20-roster-dialog');return;
  }
  await act('notebook');await act('notebook-tab:career');return;
 }if(cmd==='panel'){await openTeacherRecord();return;}if(['teacher-metric','teacher-range'].includes(cmd)){if(!document.querySelector('.teacher-record'))return;if(cmd==='teacher-metric'&&[...ABILITY_NAMES,...STATE_NAMES].includes(arg))teacherMetric=arg;if(cmd==='teacher-range'&&Object.hasOwn(TEACHER_RANGES,arg))teacherRange=arg;await openTeacherRecord(true);return;}if(cmd==='calendar'&&screen==='game'&&current&&!app.querySelector('.overlay')){showCalendar();return;}if(cmd==='review-open'){document.querySelectorAll('.overlay').forEach(node=>node.remove());showPendingReview();return;}if(cmd==='review-ack'){await acknowledgeReview(arg);return;}
@@ -910,7 +911,7 @@ if(cmd==='notebook-task-story'){
  document.querySelector('.story-view')?.focus();
  return;
 }
-if(cmd==='notebook'){journalOptions=freshJournal();rosterMode='list';relationMetric='5-1';relationSort=false;notebookTab='people';notebookPersonId=null;notebookPersonCategory='student';notebookPersonSearch='';notebookEventSearch='';notebookEventView='time';notebookEventTerm=null;notebookEventYear='all';notebookEventKind='all';notebookEventPage=1;notebookAcademicStudent=null;notebookAcademicTerm=null;notebookReviewId=null;const w=gameData(),plan=w.extensions['teacher-hell/world'].plan;const people=await notebookData('people');dialog('筆記本',renderNotebookView({date:w.position.date,grade:gradeAt(w.position.date,plan.startYear),readonly:!!careerResult(w),tab:'people',people,personCategory:'student'}));app.querySelector('.overlay .dialog')?.classList.add('phase20-sheet','phase20-roster-dialog');connectRosterArt();return;}
+if(cmd==='notebook'){careerOptions={mode:'timeline',stageIndex:null,albumId:null};journalOptions=freshJournal();rosterMode='list';relationMetric='5-1';relationSort=false;notebookTab='people';notebookPersonId=null;notebookPersonCategory='student';notebookPersonSearch='';notebookEventSearch='';notebookEventView='time';notebookEventTerm=null;notebookEventYear='all';notebookEventKind='all';notebookEventPage=1;notebookAcademicStudent=null;notebookAcademicTerm=null;notebookReviewId=null;const w=gameData(),plan=w.extensions['teacher-hell/world'].plan;const people=await notebookData('people');dialog('筆記本',renderNotebookView({date:w.position.date,grade:gradeAt(w.position.date,plan.startYear),readonly:!!careerResult(w),tab:'people',people,personCategory:'student'}));app.querySelector('.overlay .dialog')?.classList.add('phase20-sheet','phase20-roster-dialog');connectRosterArt();return;}
 if(cmd==='notebook-portrait-toggle'){
  const toggle=document.querySelector('.overlay .notebook-portrait-toggle');
  const figure=document.querySelector('.overlay .notebook-student-portrait');
@@ -921,11 +922,18 @@ if(cmd==='notebook-portrait-toggle'){
  if(!figure.hidden)void mountStoryPortraits(figure);
  return;
 }
-if(['notebook-log-mode','notebook-log-date','notebook-log-month','notebook-log-page','notebook-known-person','notebook-roster-mode','notebook-relation-metric','notebook-relation-sort','notebook-academic-from-person','notebook-academic-mode','notebook-academic-exam','notebook-academic-subject','notebook-events-from-person','notebook-tab','notebook-person','notebook-person-category','notebook-event-year','notebook-event-kind','notebook-event-page','notebook-event-view','notebook-event-term','notebook-academic-student','notebook-academic-term','notebook-review'].includes(cmd)){
+if(['notebook-career-mode','notebook-career-stage','notebook-album-person','notebook-log-mode','notebook-log-date','notebook-log-month','notebook-log-page','notebook-known-person','notebook-roster-mode','notebook-relation-metric','notebook-relation-sort','notebook-academic-from-person','notebook-academic-mode','notebook-academic-exam','notebook-academic-subject','notebook-events-from-person','notebook-tab','notebook-person','notebook-person-category','notebook-event-year','notebook-event-kind','notebook-event-page','notebook-event-view','notebook-event-term','notebook-academic-student','notebook-academic-term','notebook-review'].includes(cmd)){
  if(!current||!document.querySelector('.overlay .notebook'))return;
  const w=gameData(),plan=w.extensions['teacher-hell/world'].plan;
  if(cmd==='notebook-tab'){
   notebookTab=arg;notebookPersonId=null;notebookPersonCategory='student';notebookPersonSearch='';notebookEventSearch='';notebookEventView='time';notebookEventTerm=null;notebookEventYear='all';notebookEventKind='all';notebookEventPage=1;notebookAcademicStudent=null;notebookAcademicTerm=null;notebookReviewId=null;
+ }
+ if(cmd==='notebook-career-mode'&&['timeline','rating','album'].includes(arg))careerOptions={...careerOptions,mode:arg};
+ if(cmd==='notebook-career-stage'&&/^[0-5]$/.test(arg))careerOptions={...careerOptions,stageIndex:Number(arg)};
+ if(cmd==='notebook-album-person'){
+  const career=await notebookData('career');
+  if(!career.album?.some(row=>row.id===arg))return;
+  careerOptions={...careerOptions,albumId:careerOptions.albumId===arg?null:arg};
  }
  if(cmd==='notebook-log-mode'&&['time','calendar'].includes(arg))journalOptions={...journalOptions,mode:arg};
  if(cmd==='notebook-log-date')journalOptions={...journalOptions,date:arg,month:arg.slice(0,7),page:1};
@@ -998,8 +1006,13 @@ if(['notebook-log-mode','notebook-log-date','notebook-log-month','notebook-log-p
  const people=notebookTab==='people'?await notebookData('people'):null;
  const events=notebookTab==='events'?await notebookData('events'):null;
   const tasks=notebookTab==='tasks'?await notebookData('tasks'):null;
- const html=renderNotebookView({date:w.position.date,grade:gradeAt(w.position.date,plan.startYear),readonly:!!careerResult(w),tab:notebookTab,people,selectedPersonId:notebookPersonId,personCategory:notebookPersonCategory,personSearch:notebookPersonSearch,rosterMode,relationMetric,relationSort,journalOptions,portrait:notebookStudentPortrait(w,people),events,eventSearch:notebookEventSearch,eventView:notebookEventView,eventTerm:notebookEventTerm,tasks,eventYear:notebookEventYear,eventKind:notebookEventKind,eventPage:notebookEventPage,academics,academicOptions:{mode:academicMode,examKey:academicExam,subject:academicSubject},reviews,selectedReview:notebookReviewId,career});
- replaceNotebookContent(html,{preservePersonScroll:cmd==='notebook-person'});return;}if(cmd==='menu'){const hasYearResult=gameData().extensions['teacher-hell/world'].history.some(h=>h.type==='annual-success'||h.type==='annual-failure');dialog('選單',`${hasYearResult?button('學年結果','year-result'):''} ${button('選擇存檔','slots')} ${button('遊戲說明','help')} ${button('返回首頁','home')}`);return;}if(cmd==='delete'){await storageAction('正在檢查存檔…',async()=>{const {summary,token}=await workerRead({slot:Number(arg),summary:true});if(!summary)return;if(confirm('確定刪除此存檔？建議先匯出備份。')&&confirm('再次確認：刪除後無法復原。')){await workerRead({slot:Number(arg),delete:true,expectedToken:token,confirmed:true});await showSlots();}});return;}
+ const html=renderNotebookView({date:w.position.date,grade:gradeAt(w.position.date,plan.startYear),readonly:!!careerResult(w),tab:notebookTab,people,selectedPersonId:notebookPersonId,personCategory:notebookPersonCategory,personSearch:notebookPersonSearch,rosterMode,relationMetric,relationSort,journalOptions,portrait:notebookStudentPortrait(w,people),events,eventSearch:notebookEventSearch,eventView:notebookEventView,eventTerm:notebookEventTerm,tasks,eventYear:notebookEventYear,eventKind:notebookEventKind,eventPage:notebookEventPage,academics,academicOptions:{mode:academicMode,examKey:academicExam,subject:academicSubject},reviews,selectedReview:notebookReviewId,career,careerOptions});
+ replaceNotebookContent(html,{preservePersonScroll:cmd==='notebook-person'});
+ if(cmd==='notebook-album-person'){
+  const figure=app.querySelector('.phase20-album-preview');
+  if(figure){void mountStoryPortraits(figure);figure.scrollIntoView({block:'nearest'});}
+ }
+ return;}if(cmd==='menu'){const hasYearResult=gameData().extensions['teacher-hell/world'].history.some(h=>h.type==='annual-success'||h.type==='annual-failure');dialog('選單',`${hasYearResult?button('學年結果','year-result'):''} ${button('選擇存檔','slots')} ${button('遊戲說明','help')} ${button('返回首頁','home')}`);return;}if(cmd==='delete'){await storageAction('正在檢查存檔…',async()=>{const {summary,token}=await workerRead({slot:Number(arg),summary:true});if(!summary)return;if(confirm('確定刪除此存檔？建議先匯出備份。')&&confirm('再次確認：刪除後無法復原。')){await workerRead({slot:Number(arg),delete:true,expectedToken:token,confirmed:true});await showSlots();}});return;}
 if(cmd==='export'){await storageAction('正在驗證並匯出完整存檔…',async()=>{const {blob}=await workerRead({slot:Number(arg),export:true}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`teacher-hell-slot-${arg}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});return;}
 if(cmd==='import'){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{try{if(!input.files.length)return;await storageAction('正在驗證匯入存檔…',async()=>{const incoming=input.files[0],{review}=await workerRead({slot:Number(arg),reviewImport:incoming});if(!confirm(`匯入生涯 ${review.incoming.identity.careerId}？${review.replacing?'此槽已有存檔，將被覆蓋。':''}`))return;if(review.replacing&&!confirm('再次確認覆蓋原存檔？'))return;await workerRead({slot:Number(arg),import:incoming,expectedToken:review.token,confirmed:true});await showSlots();});}catch(e){alert(`匯入失敗：${e.message}`);}};input.click();}}
 

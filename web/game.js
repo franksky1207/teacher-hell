@@ -660,7 +660,9 @@ function progressionControls(w){const next=nextProgression(w,progressionOptions)
 const remindedTaskIds=new Set();
 let taskReminderRevision=null;
 async function remindKnownDeadlines(){
- if(!current||screen!=='game'||storyBusy||document.querySelector('.overlay'))return;
+ // A queued automatic P/TG draw must run before a reminder takes the shared
+ // UI lock, otherwise the draw's frame callback can be discarded on retry.
+ if(!current||screen!=='game'||storyBusy||document.querySelector('.overlay, [data-p-career-auto]'))return;
  const world=gameData();
  if(careerResult(world))return;
  const history=world.extensions['teacher-hell/world'].history,latest=history.at(-1);

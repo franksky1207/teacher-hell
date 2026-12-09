@@ -14,7 +14,7 @@ if(!['production','synthetic-test'].includes(mode)||!storyFile||!catalog||!asset
   throw new TypeError('Usage: review.mjs MODE STORY_JSON MAIN_CATALOG ASSET_PATH_LIST [EVIDENCE_JSON]');
 const bytes=await readFile(storyFile),story=JSON.parse(bytes);
 const {BACKGROUND_GROUPS,BACKGROUND_ENTRIES}=await import(pathToFileURL(resolve(catalog)));
-const ctx={mode,taxonomy:planTaxonomy(),backgrounds:catalogFromGroups(BACKGROUND_GROUPS),
+const ctx={mode,taxonomy:planTaxonomy({includeP6:story.category==='P6'}),backgrounds:catalogFromGroups(BACKGROUND_GROUPS),
   assets:new Set((await readFile(assetsFile,'utf8')).trim().split(/\r?\n/)),
   projectPage:(story,i)=>projectPPage(story,i,{backgroundEntries:BACKGROUND_ENTRIES})};
 try {

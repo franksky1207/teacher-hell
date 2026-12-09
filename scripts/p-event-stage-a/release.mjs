@@ -2,8 +2,8 @@ import { readFile, readdir, mkdir, mkdtemp, rename, writeFile, rm, stat } from '
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { catalogFromGroups } from '../p-event-pilot/contract.mjs';
-import { CAPS, planTaxonomy, classificationIn } from './taxonomy.mjs';
-import { sha256, validatePStory } from './contract.mjs';
+import { CAPS, PREVIEW_CAPS, planTaxonomy, classificationIn } from './taxonomy.mjs';
+import { sha256, validPId, validatePStory } from './contract.mjs';
 import { validatePStoryEvidence } from './evidence.mjs';
 import { p2AssetPath } from '../../web/p2-story-backgrounds.js';
 import { p3AssetPath } from '../../web/p3-story-backgrounds.js';
@@ -75,7 +75,7 @@ export async function preparePRelease(inputs,{mode,sourceCommit,backgroundCommit
     const {id,category,classification:{groupId,topicId},title}=story;
     const {group,topic}=classificationIn(taxonomy,category,story.classification);
     need(!stories.some(row=>row.id===id),'P release: duplicate story ID '+id);
-    pushCount(counts,category,CAPS[category]); pushCount(counts,category+'/'+groupId,group.quota);
+    pushCount(counts,category,PREVIEW_CAPS[category]); pushCount(counts,category+'/'+groupId,group.quota);
     pushCount(counts,category+'/'+groupId+'/'+topicId,topic.quota);
     const sha=sha256(bytes),file=storyFile(id,sha);
     audits.push(audit);
@@ -95,9 +95,12 @@ export function isPStorySourceFile(category,name) {
   if(!name.endsWith('.json'))return false;
   if(['P1','P4'].includes(category)&&name==='零事件旁白.json')return false;
   need(new RegExp('^'+category+'-\\d{3}\\.json$').test(name),'P release: unexpected JSON source: '+category+'/'+name);
+  if(category==='P6')need(validPId(name.slice(0,-5),category),'P release: unapproved P6 source: '+name);
   return true;
 }
-export async function inputsFrom(directory,mode,categories=Object.keys(CAPS)) {
+export async function inputsFrom(directory,mode,categories=Object.keys(CAPS),{p6StoryIds}={}) {
+  need(Array.isArray(categories)&&new Set(categories).size===categories.length&&
+    categories.every(category=>Object.hasOwn(PREVIEW_CAPS,category)),'P release: unknown or duplicate input category');
   if(mode==='synthetic-test'){
     const raw=JSON.parse(await readFile(directory,'utf8'));
     need(raw.purpose==='synthetic-test'&&Array.isArray(raw.stories),'P release: synthetic fixture envelope required');
@@ -109,6 +112,7 @@ export async function inputsFrom(directory,mode,categories=Object.keys(CAPS)) {
     const jsonEntries=(await readdir(dir,{withFileTypes:true})).filter(entry=>entry.name.endsWith('.json'));
     for(const entry of jsonEntries)need(entry.isFile(),'P release: JSON source must be a regular file: '+category+'/'+entry.name);
     for(const file of jsonEntries.filter(x=>isPStorySourceFile(category,x.name)).map(x=>x.name).sort()){
+      if(category==='P6'&&p6StoryIds&&!p6StoryIds.has(file.slice(0,-5)))continue;
       const bytes=await readFile(resolve(dir,file));
       need(JSON.parse(bytes).id+'.json'===file,'P release: formal filename must match story ID');
       const evidence=JSON.parse(await readFile(resolve(dir,'evidence',file),'utf8'));

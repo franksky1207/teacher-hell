@@ -29,6 +29,10 @@ function uniqueList(value, path, valid) {
   check(new Set(value).size === value.length, path, 'duplicate list member');
 }
 function effects(story, path) {
+  if (story.category === 'P6') {
+    check(!has(story, 'teacherDelta'), path, 'P6 stories have no teacher delta');
+    return;
+  }
   if (['P1', 'P2'].includes(story.category)) {
     check(!has(story, 'teacherDelta'), path, 'P1/P2 stories have no teacher delta');
     return;
@@ -61,8 +65,10 @@ export function assertFitsP2Window(story, days) {
 function validateStory(story, i, registries) {
   const path = 'stories[' + i + ']';
   shape(story, path, ['id', 'category', 'title', 'pages'], ['trigger', 'participants', 'teacherDelta']);
-  check(CATEGORIES.has(story.category), path + '.category', 'expected P1–P5');
-  check(typeof story.id === 'string' && TEST_ID.test(story.id) && story.id.startsWith('test:' + story.category.toLowerCase() + ':'),
+  const p6 = registries.afterGraduationStructure === true && story.category === 'P6';
+  check(CATEGORIES.has(story.category) || p6, path + '.category', 'expected P1–P5');
+  check(typeof story.id === 'string' && (p6 ? /^test:p6:[a-z0-9]+(?:-[a-z0-9]+)*$/.test(story.id) :
+    TEST_ID.test(story.id) && story.id.startsWith('test:' + story.category.toLowerCase() + ':')),
     path + '.id', 'must use the matching test-only namespace');
   check(str(story.title), path + '.title', 'expected text');
   const t = story.trigger;

@@ -15,7 +15,7 @@ import {careerResult} from '../src/runtime/career.js';
 import {gradeAt,careerYears,planMode} from '../src/calendar/calendar.js';
 import {projectNotebookAcademics} from './notebook-academics.js';
 import {projectNotebookTasks} from './notebook-tasks.js';
-import {projectNotebookEvents} from './notebook-events.js';
+import {projectPhase20Journal} from './phase20-journal.js';
 import {projectNotebookReviews,projectNotebookCareer} from './notebook-reviews.js';
 async function inputText(input){if(typeof input==='string')return input;if(input instanceof Blob)return input.text();throw new TypeError('Expected a JSON string or immutable file');}
 self.onmessage=async({data})=>{
@@ -73,7 +73,7 @@ self.onmessage=async({data})=>{
   const snap=session.snapshot(),w=snap.payload?.world;
   if(data.view){
    if(!sameToken(data.token,snap.token))throw Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
-   const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademics(w,data.studentId??null,data.termId??null,{player:true}),people:()=>projectPhase20People(w),events:()=>projectNotebookEvents(w,{publicOnly:true}),tasks:()=>projectNotebookTasks(w),reviews:()=>projectNotebookReviews(w),career:()=>projectNotebookCareer(w)};
+   const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademics(w,data.studentId??null,data.termId??null,{player:true}),people:()=>projectPhase20People(w),events:()=>projectPhase20Journal(w),tasks:()=>projectNotebookTasks(w),reviews:()=>projectNotebookReviews(w),career:()=>projectNotebookCareer(w)};
    if(!Object.hasOwn(projections,data.view))throw Error('Unknown notebook projection');
    self.postMessage({ok:true,projection:projections[data.view]()});
   }else if(data.summary){

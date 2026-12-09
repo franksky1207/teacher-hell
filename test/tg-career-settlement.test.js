@@ -1,3 +1,5 @@
+import {projectPhase20Journal,renderPhase20Journal} from '../web/phase20-journal.js';
+import {tgCareerStory} from '../src/runtime/tg-career-catalog.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -89,6 +91,7 @@ for(const kind of ['T','G'])test(`${kind} formal confirmation and completion use
  }
  assert.equal(committed.numeric.evolution.world.pTeacherState,undefined);
  assert.equal(pendingPanelSettlement(committed),null);
+ assert.ok(!projectPhase20Journal(committed).entries.some(e=>e.title===tgCareerStory(locked.storyId).title));
  assert.deepEqual(committed.position,at.position);
  const plotted={...confirmed,reservationKey:tgCareerPresentationKey(committed,locked)};
  assert.equal(projectTGCareerAvg(committed,compiled,locked,{page:0},plotted).view.choices.length,0);
@@ -96,6 +99,11 @@ for(const kind of ['T','G'])test(`${kind} formal confirmation and completion use
  const finished=(await get()).snapshot().payload.world;
  assert.deepEqual(finished.numeric,committed.numeric);assert.deepEqual(finished.random,committed.random);assert.deepEqual(finished.position,committed.position);
  assert.equal(tgCurrentCareerReservation(finished),null);
+ const journal=projectPhase20Journal(finished);
+ const log=journal.entries.find(e=>e.title===tgCareerStory(locked.storyId).title);
+ assert.ok(log?.choice && log?.result);
+ assert.doesNotMatch(renderPhase20Journal(journal),new RegExp(locked.storyId));
+
  const notice=pendingPanelSettlement(finished);
  if(notice){
   await re.execute(request(finished,{type:'panel-settlement-read',receiptId:notice.receiptId}));

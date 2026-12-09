@@ -51,11 +51,24 @@ test('14-E: real pending-review acknowledgment is timeless, persisted and cannot
  const world=finish(academicBaseline(initial(),yearData(2027).winterFinal,'private'));
  const pending=pendingSemesterReview(world),beforeDate=structuredClone(world.position),beforeNumeric=structuredClone(world.numeric),beforeRandom=structuredClone(world.random);
  const requestData={id:createId('operation',[world.identity.attemptId,'read-semester-review',pending.id]),attemptId:world.identity.attemptId,expectedRevision:world.extensions['teacher-hell/world'].revision,actorId:world.identity.playerId,preconditions:[],operations:[{type:'read-semester-review',reviewId:pending.id}]};
- const next=prepareWorldOperation(world,requestData).world;
+ const {world:next,receipt}=prepareWorldOperation(world,requestData);
  assert.equal(pendingSemesterReview(next),null);
  assert.equal(projectNotebookReviews(next).semesters[0].status,'read');
  assert.deepEqual(next.position,beforeDate);
- assert.deepEqual(next.numeric,beforeNumeric);
+ // The formal winter opening commits the once-only semester floor in the
+ // same timeless transaction, even when every initialized state is already 100.
+ // No other numeric field, stored receipt, RNG, or clock may change.
+ const {receipts,...numeric}=next.numeric;
+ const {receipts:prior,...previous}=beforeNumeric;
+ assert.deepEqual(numeric,previous);
+ assert.deepEqual(receipts.slice(0,prior.length),prior);
+ const added=receipts.slice(prior.length);
+ assert.equal(added.length,1);
+ assert.deepEqual(JSON.parse(added[0].request).operation,{type:'teacher-state-policy',kind:'semester'});
+ assert.deepEqual(added[0].teacherStatePolicy.before,beforeNumeric.evolution.world.teacherStates);
+ assert.deepEqual(added[0].teacherStatePolicy.after,beforeNumeric.evolution.world.teacherStates);
+ assert.deepEqual(receipt.numericReceiptIds,[added[0].id]);
+ assert.deepEqual(receipt.draws,[]);
  assert.deepEqual(next.random,beforeRandom);
  assert.deepEqual(restoreWorldState(next),next);
  assert.equal(prepareWorldOperation(next,requestData).duplicate,true);

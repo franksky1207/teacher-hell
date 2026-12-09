@@ -1,5 +1,5 @@
 import {validateFormalStoryValues} from './formal-story-values.js';
-import {validatePTeacherState} from '../player/p-state.js';
+import {validatePTeacherState,validateTeacherStates} from '../player/p-state.js';
 import { validatePrehistory } from './prehistory.js';
 import { validateRegistry, historicalSchoolBasis } from './registry.js';
 import { resolveWorldEvaluations, validateSocial } from './evaluations.js';
@@ -24,11 +24,12 @@ function uniqueList(ids) {
 /** O(people + care links + stored relationships); no all-pairs traversal. */
 export function validateWorld(world, { stage = 'initial' } = {}) {
   if (!['initial','runtime'].includes(stage)) throw new RangeError('Unknown validation stage');
-  assertShape(world,['version','player','school','classroom','people','families','careLinks','contacts','relationships','reputations','random',...(Object.hasOwn(world,'social')?['social']:[]),...(Object.hasOwn(world,'registry')?['registry']:[]),...(Object.hasOwn(world,'background')?['background']:[]),...(Object.hasOwn(world,'pTeacherState')?['pTeacherState']:[]),...(Object.hasOwn(world,'formalStoryValues')?['formalStoryValues']:[])]);
+  assertShape(world,['version','player','school','classroom','people','families','careLinks','contacts','relationships','reputations','random',...(Object.hasOwn(world,'social')?['social']:[]),...(Object.hasOwn(world,'registry')?['registry']:[]),...(Object.hasOwn(world,'background')?['background']:[]),...(Object.hasOwn(world,'pTeacherState')?['pTeacherState']:[]),...(Object.hasOwn(world,'teacherStates')?['teacherStates']:[]),...(Object.hasOwn(world,'formalStoryValues')?['formalStoryValues']:[])]);
+  if(Object.hasOwn(world,'teacherStates')){validateTeacherStates(world.teacherStates);if(Object.hasOwn(world,'pTeacherState'))throw new RangeError('Conflicting teacher state sources');}
   if(Object.hasOwn(world,'pTeacherState'))validatePTeacherState(world.pTeacherState);
   if(Object.hasOwn(world,'formalStoryValues'))validateFormalStoryValues(world,world.formalStoryValues);
   if (world.version!==1) throw new RangeError('Unsupported world version');
-  const player=restoreCreation(world.player,{resolveEvaluations: entries => resolveWorldEvaluations(world,entries)});
+  const player=restoreCreation(world.player,{resolveEvaluations: entries => resolveWorldEvaluations(world,entries),teacherStates:world.teacherStates});
   if (player.phase!=='confirmed') throw new RangeError('Confirm player before world initialization');
   const playerId=player.current.playerId;
   assertShape(world.school,['id','mode','values']);

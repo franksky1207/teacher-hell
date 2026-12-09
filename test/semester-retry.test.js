@@ -63,10 +63,11 @@ test('group 2: three winter confirmations, atomic capture, next original slot an
     assert.equal(holiday.finalReview,true);
     assert.equal(finished.position.slotId,holiday.slots.at(-1).id);
     assert.equal(finished.position.statisticsPeriodId,'2028:autumn');
+    assert.ok(!finished.numeric.receipts.some(r=>r.date===finished.position.date&&JSON.parse(r.request).operation.kind==='holiday'));
     assert.ok(pendingSemesterReview(finished));
    }
   const db=memory();await db.write(1,createSave(finished,upper),null);const session=await createStoredSession(db,1);
-  const before=clone(finished.numeric);await session.execute(read);assert.deepEqual(session.snapshot().payload.opening,cp);assert.deepEqual(cp.numeric,before);
+  const before=clone(finished.numeric);await session.execute(read);assert.deepEqual(session.snapshot().payload.opening,cp);assert.deepEqual(cp.numeric.evolution,before.evolution);assert.deepEqual(cp.numeric.receipts.slice(0,-1),before.receipts);assert.equal(JSON.parse(cp.numeric.receipts.at(-1).request).operation.kind,'semester');
   const saved=session.snapshot();await session.execute(read);assert.deepEqual(session.snapshot(),saved);await session.recover();assert.deepEqual(session.snapshot(),saved);
   const next=apply(cp,[{type:'advance-time',planId:runtimeOf(cp).plan.id,steps:1}]);assert.deepEqual(next.position,nextPosition(cp.position,2026,'three-year',runtimeOf(cp).plan.calendarVersion));
   const beforeCamp=new Date(Date.parse(yearData(year).winterCamp)-86400000).toISOString().slice(0,10);

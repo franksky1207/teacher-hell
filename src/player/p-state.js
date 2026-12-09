@@ -1,6 +1,6 @@
-/** P results are raw points in four separately derived teacher states, not
- * hidden 48-code changes. A versioned correction preserves those base formulas
- * and existing natural recovery while allowing an exact, saturating P result. */
+/** V1 offset transitions below exist only to validate historical receipts, not
+ * to compute new formal outcomes. V2 direct transitions are defined separately
+ * at the end of this module. */
 import {assertShape,STATE_NAMES} from './panel.js';
 import {applyDelta,inRange} from '../numeric/math.js';
 export const P_STATE_VERSION=1;
@@ -49,4 +49,21 @@ function teacherStateTransition(raw,base,previousOffset){
   offset[name]=after[name]-base[name];
  }
  return {version:P_STATE_VERSION,base,previousOffset,before,after,offset};
+}
+
+// Independent authoritative points in the numerical world's persisted envelope.
+export function validateTeacherStates(values){
+ assertShape(values,STATE_NAMES);
+ for(const name of STATE_NAMES)inRange(values[name],0,100);
+ return values;
+}
+export function directTeacherTransition(raw,before){
+ validateTeacherStates(before);assertShape(raw,STATE_NAMES);
+ return {version:2,before:structuredClone(before),after:Object.fromEntries(STATE_NAMES.map(k=>[k,applyDelta(before[k],raw[k])]))};
+}
+export function teacherPolicyTransition(kind,before){
+ validateTeacherStates(before);
+ if(!['adopt','holiday','semester'].includes(kind))throw new RangeError('Unknown teacher state policy');
+ return {version:2,before:structuredClone(before),after:Object.fromEntries(STATE_NAMES.map(k=>[k,
+  kind==='adopt'||STATE_NAMES.some(n=>before[n]===0)?before[k]:kind==='holiday'?applyDelta(before[k],1):Math.max(40,before[k])]))};
 }

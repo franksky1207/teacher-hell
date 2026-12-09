@@ -78,7 +78,16 @@ for(const kind of ['T','G'])test(`${kind} formal confirmation and completion use
   assert.equal(tgFormalExposureCounts(committed).get(proof[0].id),1);
   assert.equal(tgCastingContext(committed).count(proof[0].id),1);
  }
- assert.ok(committed.numeric.receipts.some(r=>r.tgTeacherState));
+ const applied=committed.numeric.receipts.find(r=>r.tgTeacherState);
+ const values=at.numeric.evolution.world.teacherStates;
+ const delta=JSON.parse(applied.request).operation.raw;
+ assert.equal(applied.tgTeacherState.version,2);
+ assert.deepEqual(applied.tgTeacherState.before,values);
+ for(const [k,v] of Object.entries(values)){
+  assert.equal(committed.numeric.evolution.world.teacherStates[k],Math.min(100,Math.max(0,v+delta[k])));
+  assert.equal(confirmed.panelAfter[k],committed.numeric.evolution.world.teacherStates[k]);
+ }
+ assert.equal(committed.numeric.evolution.world.pTeacherState,undefined);
  assert.equal(pendingPanelSettlement(committed),null);
  assert.deepEqual(committed.position,at.position);
  const plotted={...confirmed,reservationKey:tgCareerPresentationKey(committed,locked)};

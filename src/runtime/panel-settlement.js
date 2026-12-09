@@ -10,7 +10,7 @@ const need=(ok,msg)=>{if(!ok)throw Object.assign(new RangeError(msg),{code:'PANE
 const readType='panel-settlement-read',recordType='panel-settlement-record';
 const panelNames=[...ABILITY_NAMES,...STATE_NAMES];
 const receiptKey=(attempt,id)=>JSON.stringify([attempt,id]);
-const schoolOperations=new Set(['campus','school-action','advance-time','school','academic','institution-tick','aftercare-week','transition-school-year','settle-school-year']);
+const schoolOperations=new Set(['campus','school-action','advance-time','school','academic','institution-tick','aftercare-week','transition-school-year','settle-school-year','read-semester-review']);
 export function capturesSchoolPanel(command){
  return command.operations.some(op=>schoolOperations.has(op.type))&&!command.operations.some(op=>['story','p-complete'].includes(op.type));
 }

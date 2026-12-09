@@ -1,3 +1,5 @@
+import {directStateCareer,finalHolidaySlot,stateOpening,teacherStatePolicyId} from './teacher-state-policy.js';
+import {INITIAL_STATES} from '../player/creation.js';
 import {capturesSchoolPanel,formalPanelSnapshot,panelSettlementReadRecord,schoolPanelRecord} from './panel-settlement.js';
 import {TG_INTERACTION_FACT} from './student-exposure.js';
 import {planTgCareerResult,verifyTgCareerPresentedPages,tgCareerVerifiedEventOptions,tgOutcomeWeights} from './tg-career-result.js';
@@ -64,6 +66,19 @@ function naturalAt(world,numericSession,position) {
   if(naturalSessions.get(numericSession)===stamp)return;
   numericSession.advanceDay({date:position.date,schoolYearId:position.schoolYearId,openingId:position.openingId,serviceYear:position.serviceYear,...(runtimeOf(world).plan.validation==='fixed-calendar-v2'?{teacherTenure:teacherTenureAt(world,position)}:{})});
   naturalSessions.set(numericSession,stamp);
+}
+function applyTeacherPolicy(world,command,numericSession,receipt,kind) {
+  const date=world.position.date,attemptId=world.identity.attemptId;
+  const states=numericSession.teacherStates();
+  if(kind!=='adopt'&&(!states||STATE_NAMES.some(k=>states[k]===0)))return;
+  const id=teacherStatePolicyId(attemptId,command.id,kind,date);
+  const saved=numericSession.settle({attemptId,id,date,sequence:numericSession.cursor().nextSequence,operation:{type:'teacher-state-policy',kind}});
+  // Some internal operations replace the settlement session by restoring the
+  // draft; keep its checkpoint and the in-flight receipt visible to them.
+  syncNumeric(world,numericSession);
+  if(!world.numeric.receipts.some(r=>r.id===id))world.numeric.receipts.push(saved);
+  receipt.numericReceiptIds.push(id);
+  history(world,command,'teacher-state-policy',null,null,[],{kind,receiptId:id});
 }
 function preconditions(world,conditions) {
   ensure(Array.isArray(conditions),'SCHEMA','Preconditions required');
@@ -201,6 +216,10 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
   } else if(op.type==='read-semester-review'){
     ensure(command.actorId===world.identity.playerId,'ACTOR','Only the player can acknowledge a report');
     history(world,command,'semester-review-read',null,null,[],acknowledgeSemesterReview(world,op));
+    if(directStateCareer(world)&&stateOpening('winter',world.position.date,r.plan.calendarVersion)){
+      naturalAt(world,numericSession,world.position);
+      applyTeacherPolicy(world,command,numericSession,receipt,'semester');
+    }
   } else if(op.type==='institution'){
     syncNumeric(world,numericSession);const data=compileInstitution(world,op);history(world,command,'institution',null,null,[op.basisFactId],data);
   } else if(op.type==='academic'){
@@ -256,7 +275,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     for(const child of compiled.operations)numericSession=execute(world,command,child,numericSession,receipt,false,op.eventId);
     const panel=deriveWorldPanel(numericSession.world());
     compiled.state.panelDelta=Object.fromEntries(Object.keys(panel).map(k=>[k,compiled.state.panelDelta[k]+(op.action==='confirm'?panel[k]-beforePanel[k]:0)]));
-    history(world,command,'story',op.eventId,world.events.find(e=>e.id===op.eventId).stageId,[],{action:clone(op),state:compiled.state,operations:compiled.operations,inputs:compiled.inputs,...(compilerContract===2?{compilerContract:2,beforeOrder,numericWitness}:{}),...(panelWitness?{panelWitnessVersion:1}:{})});
+    history(world,command,'story',op.eventId,world.events.find(e=>e.id===op.eventId).stageId,[],{action:clone(op),state:compiled.state,operations:compiled.operations,inputs:compiled.inputs,...(compilerContract===2?{compilerContract:2,beforeOrder,numericWitness}:{}),...(panelWitness?{panelWitnessVersion:1}:{}),...(op.action==='confirm'&&numericSession.teacherStates()?{directStatePanel:true}:{})});
   } else if(op.type==='register-event-catalogue'){
     history(world,command,'event-catalogue',null,null,[],registerEventCatalogue(world,op));
   } else if(op.type==='draw-events'){
@@ -374,7 +393,9 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     ensure(Array.isArray(op.effects),'SCHEMA','Effects required');
     const result={id:op.id,stageId:op.stageId,factId:fact.id,subjectId:op.subjectId,facet:op.facet,effectIds:[],settlementId:createId('settlement',[world.identity.attemptId,command.id])};
     for(const effect of op.effects){
-      assertShape(effect,['id','operation']);validateId(effect.id,'effect');ensure(!r.effects.some(e=>e.id===effect.id),'DUPLICATE','Effect already settled');
+      assertShape(effect,['id','operation']);
+      ensure(effect.operation.type!=='teacher-state-policy'&&(!directStateCareer(world)||effect.operation.type!=='recovery'),'STATE_POLICY','Teacher recovery is not an event result');
+      validateId(effect.id,'effect');ensure(!r.effects.some(e=>e.id===effect.id),'DUPLICATE','Effect already settled');
       naturalAt(world,numericSession,world.position);const cursor=numericSession.cursor(),before=numericSession.world();
       const numerical=numericSession.settle({attemptId:world.identity.attemptId,id:effect.id,sequence:cursor.nextSequence,date:world.position.date,operation:effect.operation});
       const after=numericSession.world(),observed=new Map();
@@ -458,6 +479,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     numericSession=execute(world,command,{type:'institution-tick'},numericSession,receipt);
     numericSession=execute(world,command,{type:'npc-update'},numericSession,receipt);
     finishCalendarSlot(world,op);naturalAt(world,numericSession,world.position);history(world,command,'slot-complete',null,null,[],{activityIds:op.completedActivityIds});
+    if(finalHolidaySlot(world))applyTeacherPolicy(world,command,numericSession,receipt,'holiday');
     syncNumeric(world,numericSession);
     if(schoolEnabled(world)){const term=teachingTerm(world.position.date),saved=term&&academicTermStatus(world,term.id);if(saved?.assessmentPolicy&&saved.closed&&world.position.date===saved.assessmentWindow.studyCompletionDate&&formalSlot(world).day.slots.at(-1).id===world.position.slotId&&!saved.review){
       if(!saved.studyCompletedAt)numericSession=execute(world,command,{type:'academic',action:'complete-study',termId:term.id},numericSession,receipt,false,false,true);
@@ -466,6 +488,8 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     if(schoolEnabled(world)&&entranceCalendarEnabled(world)&&formalSlot(world).day.slots.at(-1).id===world.position.slotId)for(const entrance of nextEntranceOperations(world,academicState(world)))numericSession=execute(world,command,entrance,numericSession,receipt,false,false,true);
     const review=semesterReviewData(world);if(review)history(world,command,'semester-review',null,null,[],review);
   } else if(op.type==='advance-time') {
+    if(directStateCareer(world)&&world.extensions[HOMEROOM_KEY]&&STATE_NAMES.some(k=>numericSession.teacherStates()?.[k]===0))return numericSession;
+    const previousDate=world.position.date;
     ensure(!pendingSemesterReview(world),'REVIEW_PENDING','Read the saved semester review before advancing');
     if(world.extensions[ANNUAL_KEY]&&calendarMilestones(world).annualSettlementReady)ensure(annualResult(world),'ANNUAL_PENDING','Settle the academic year before continuing');
     assertShape(op,['type','planId','steps']);ensure(op.planId===r.plan.id&&Number.isInteger(op.steps)&&op.steps>0,'TIME','Invalid time progression');
@@ -486,6 +510,8 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     }
     if(schoolEnabled(world)){const term=teachingTerm(world.position.date),saved=term?academicTermStatus(world,term.id):null;if(saved&&!saved.closed&&numericSession.world().classroom.studentIds.some(id=>!saved.rows.some(row=>row.id===id)))numericSession=execute(world,command,{type:'academic',action:'sync',termId:term.id},numericSession,receipt,false,false,true);}
     history(world,command,'time',null,null,[],{planId:r.plan.id,steps:op.steps});
+    if(directStateCareer(world)&&world.position.date!==previousDate&&stateOpening('summer',world.position.date,r.plan.calendarVersion))
+      applyTeacherPolicy(world,command,numericSession,receipt,'semester');
     numericSession=execute(world,command,{type:'institution-tick'},numericSession,receipt);
     if(world.extensions[ANNUAL_KEY]&&world.position.serviceYear>world.extensions[ANNUAL_KEY].start.year){
       syncNumeric(world,numericSession);const data=openAnnualObservations(world),previousHomeroom=world.extensions[HOMEROOM_KEY]??null;
@@ -521,6 +547,7 @@ export function startWorld(foundation,plan) {
   ensure(world.events.length===0,'MIGRATION','Reference-only events require explicit domain import, not invented facts');
   const supplied=isFormal(plan)?clone(plan):{...clone(plan),cursor:0};validatePlan(supplied);ensure(same(planPosition(supplied),world.position),'TIME','Plan must begin at the existing position');
   world.extensions[WORLD_KEY]={version:1,revision:0,plan:supplied,facts:[],claims:[],knowledge:[],disclosures:[],history:[],commits:[],stages:[],effects:[],numericArchives:[]};
+  if(directStateCareer(world))world.numeric.evolution.world.teacherStates={...INITIAL_STATES};
   return restoreWorldState(world);
 }
 
@@ -546,6 +573,11 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null) {
     if(tgSource)verifiedTgCommands.set(command,tgSource);
     const receipt={id:command.id,attemptId:command.attemptId,revision:r.revision+1,request:encoded,historyIds:[],numericReceiptIds:[],draws:[]};
     let numerical=ownedNumeric??createSettlementSession(world.numeric);
+    if(directStateCareer(world)&&!numerical.teacherStates()&&command.operations[0].type!=='panel-settlement-read'){
+      // Adopt a legacy save once, on a committed draft. Do not rewrite its
+      // historical receipts, consume numerical RNG, or shift its cursor.
+      applyTeacherPolicy(world,command,numerical,receipt,'adopt');
+    }
     const panelBefore=r.plan.validation==='fixed-calendar-v2'&&world.extensions[HOMEROOM_KEY]&&capturesSchoolPanel(command)?deriveWorldPanel(numerical.world()):null;
     const perform=()=>{for(const operation of command.operations)numerical=execute(world,command,operation,numerical,receipt);};
     // A bounded week and the final three-year T4 own the same private projection

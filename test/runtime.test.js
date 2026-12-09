@@ -152,9 +152,9 @@ test('runtime: a genuine later stage may affect the same facet; replay in that s
  assert.throws(()=>apply(w,'rename-later',[{...result(e,a,'third',3,'trust'),stageId}]),/DUPLICATE/);
 });
 
-test('runtime: shock and recovery delegate unchanged to the original N6 session',async()=>{
+test('runtime: shock and direct effects delegate unchanged to the original N6 session',async()=>{
  const {createSettlementSession}=await import('../src/changes/settlement.js');const {w,e,a}=setup();
- const r=result(e,a,'numeric');r.effects=[{id:id('effect','shock'),operation:{type:'shock',effects:[{target:{kind:'player-person',id:'teacher'},code:'2-3',severity:'major',direction:1,scale:1}]}},{id:id('effect','recovery'),operation:{type:'recovery',context:{kind:'weekend',periodId:'provided-synthetic',startHour:12,hours:4,availableHours:8,resources:1,permitted:true}}}];
+ const r=result(e,a,'numeric');r.effects=[{id:id('effect','shock'),operation:{type:'shock',effects:[{target:{kind:'player-person',id:'teacher'},code:'2-3',severity:'major',direction:1,scale:1}]}},{id:id('effect','direct'),operation:{type:'direct',changes:[{target:{kind:'player-person',id:'teacher'},code:'2-3',delta:-1}]}}];
  const numeric=createSettlementSession(w.numeric);numeric.advanceDay({date:w.position.date,schoolYearId:w.position.schoolYearId,openingId:w.position.openingId,serviceYear:w.position.serviceYear});
  for(const effect of r.effects)numeric.settle({attemptId:w.identity.attemptId,id:effect.id,sequence:numeric.cursor().nextSequence,date:w.position.date,operation:effect.operation});
  const next=apply(w,'numeric',[r]);assert.deepEqual(next.numeric,numeric.snapshot());

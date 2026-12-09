@@ -217,8 +217,8 @@ export function validatePCareerHistory(world,commits,receipts){
      const owner=commits.get(pCareerReceiptKey(h.attemptId,h.operationId));
      const request=owner&&JSON.parse(owner.request);
      need(request?.operations.length===1&&request.operations[0].type==='tg-career-confirm'&&
-      owner.numericReceiptIds.includes(receipt.id)&&!owned.has(key)&&equal(receipt.tgTeacherState.previousOffset,state.offset),'T/G 四狀態與已保存的共同收據順序不符');
-     state.offset=receipt.tgTeacherState.offset;state.numericReceiptCount++;owned.add(key);
+      owner.numericReceiptIds.includes(receipt.id)&&!owned.has(key)&&(receipt.tgTeacherState.version===2||equal(receipt.tgTeacherState.previousOffset,state.offset)),'T/G 四狀態與已保存的共同收據順序不符');
+     if(receipt.tgTeacherState.version===1){state.offset=receipt.tgTeacherState.offset;state.numericReceiptCount++;}owned.add(key);
     }
    }
    if(h.type==='school'){
@@ -282,8 +282,8 @@ export function validatePCareerHistory(world,commits,receipts){
     const raw=draw.teacherDelta;
     if(raw){
      const id=createId('effect',[h.attemptId,'p-career',d.occurrenceKey,draw.storyId]),key=pCareerReceiptKey(h.attemptId,id),receipt=receipts.get(key);
-     need(d.receiptId===id&&!owned.has(key)&&commit.numericReceiptIds.includes(id)&&receipt?.date===h.at.date&&equal(JSON.parse(receipt.request).operation,{type:'p-teacher-state',category:draw.category,raw})&&equal(receipt.pTeacherState?.previousOffset??null,state.offset),'P 數值結算重複、錯位或缺少合法收據');
-     state.offset=receipt.pTeacherState.offset;state.numericReceiptCount++;owned.add(key);
+     need(d.receiptId===id&&!owned.has(key)&&commit.numericReceiptIds.includes(id)&&receipt?.date===h.at.date&&equal(JSON.parse(receipt.request).operation,{type:'p-teacher-state',category:draw.category,raw})&&(receipt.pTeacherState?.version===2||equal(receipt.pTeacherState?.previousOffset??null,state.offset)),'P 數值結算重複、錯位或缺少合法收據');
+     if(receipt.pTeacherState.version===1){state.offset=receipt.pTeacherState.offset;state.numericReceiptCount++;}owned.add(key);
     }else need(d.receiptId===null,'零數值 P 故事不得存入數值收據');
    }
   }
@@ -291,6 +291,6 @@ export function validatePCareerHistory(world,commits,receipts){
  }
  for(const [key,receipt] of receipts)if(receipt.pTeacherState||receipt.tgTeacherState)need(owned.has(key),'P 數值收據沒有正式完成紀錄');
  const numeric=school.pTeacherState;
- need(state.numericReceiptCount?numeric?.version===1&&equal(numeric.offset,state.offset):!numeric,'教師四狀態與有效生涯收據不一致');
+ need(school.teacherStates?!numeric:state.numericReceiptCount?numeric?.version===1&&equal(numeric.offset,state.offset):!numeric,'教師四狀態與有效生涯收據不一致');
  return owned;
 }

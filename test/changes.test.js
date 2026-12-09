@@ -8,7 +8,7 @@ import { createWorld,ensureRelationships,ensureNPCs } from '../src/world/world.j
 import { directedKey } from '../src/world/relationships.js';
 import { startEvolution,advanceDay,nextGameDate } from '../src/evolution/time.js';
 import { deriveWorldPanel,attestPersonEvaluation,activateReputation,registerGroup,registerGroupEvaluation,registerPersonEvaluation } from '../src/social/reputation.js';
-import { SHOCK_RANGES,shockDelta,RECOVERY_PROFILES,recoveryChanges,validateRecovery } from '../src/changes/model.js';
+import { SHOCK_RANGES,shockDelta,LEGACY_RECOVERY_KINDS,validateRecovery } from '../src/changes/model.js';
 import { targetRecord } from '../src/changes/targets.js';
 import { canonicalData,validateData,startSettlement,restoreSettlement,validateSettlement,settleResult,settleResults,advanceSettlementDay,advanceSchedule } from '../src/changes/settlement.js';
 const copy=x=>structuredClone(x);
@@ -128,76 +128,31 @@ test('50,000 samples per shock class preserve reference ranges, tails, signs and
   t.diagnostic(JSON.stringify(stats));
 });
 
-test('recovery contexts validate time/resources and use distinct raw skills without tenure guarantees',()=>{
-  const s=strained().player.current;
-  for(const kind of Object.keys(RECOVERY_PROFILES)) {
-    const c=context(kind),rng=createRandom(5),a=recoveryChanges(s,c,rng);
-    assert.deepEqual(a,recoveryChanges(s,c,createRandom(5)));
-    assert.ok(a.changes.every(c=>c.target.kind.startsWith('player-')));
-  }
+test('historical recovery contexts still validate, but new random recovery cannot execute or consume RNG',()=>{
+  for(const kind of LEGACY_RECOVERY_KINDS)assert.doesNotThrow(()=>validateRecovery(context(kind)));
   for(const mutate of [c=>{c.hours=0;},c=>{c.hours=10;},c=>{c.resources=0;},c=>{c.permitted=false;},c=>{c.startHour=23;},c=>{c.kind='event';},c=>{c.availableHours=25;}]) {const c=context();mutate(c);assert.throws(()=>validateRecovery(c));}
-  let settled=start(strained()),r=request(settled,'rest',{type:'recovery',context:context()});
-  const before=copy(settled),after=settleResult(settled,r);
-  assert.deepEqual(settleResult(after,r),after);assert.deepEqual(settled,before);
-  assert.throws(()=>settleResult(after,request(after,'renamed',{type:'recovery',context:{...context(),periodId:'renamed'}})));
-  assert.deepEqual(after.evolution.clock,settled.evolution.clock);
-  assert.deepEqual(after.evolution.world.player.initial,settled.evolution.world.player.initial);
+  const settled=start(strained()),r=request(settled,'rest',{type:'recovery',context:context()});
+  const before=copy(settled);
+  assert.throws(()=>settleResult(settled,r),/retired/);
+  assert.deepEqual(settled,before);
 });
-
-test('weekend rates count actual N2 state improvement, separately from favorable attempts and full states',t=>{
-  const rng=createRandom(20261101);const stats={};
-  for(const ability of [0,40,100]) {
-    const w=strained(10),sources=w.player.current;
-    for(const code of ['3-1','3-2','3-3','3-4']) sources.person[code]=ability;
-    const before=derivePanel(sources);let attempted=0,actual=0,negative=0,none=0,opportunities=0,totalMagnitude=0;
-    for(let i=0;i<10000;i++) {
-      const out=recoveryChanges(sources,context(),rng),changed={player:{current:copy(sources)}};
-      attempted+=out.favorableAttempt;opportunities+=out.opportunity;
-      for(const c of out.changes) {const record=targetRecord(changed,c.target);record[c.code]+=c.delta;totalMagnitude+=Math.abs(c.delta);}
-      const after=derivePanel(changed.player.current),names=['掌控','精神','抗壓','聲望','熱忱','情緒'];
-      const improved=names.some(n=>after[n]>before[n]);actual+=improved;none+=!improved;negative+=names.some(n=>after[n]<before[n]);
-    }
-    assert.equal(opportunities,10000);assert.ok(actual/10000>=.70&&actual/10000<=.80);assert.equal(actual,attempted);assert.ok(none>0&&negative>0);
-    stats[ability]={samples:10000,opportunities,favorableAttempts:attempted,actualImproved:actual,noImprovement:none,negative,meanAbsDelta:totalMagnitude/10000};
-  }
-  const full=makeWorld().player.current;let actual=0,attempts=0;
-  for(let i=0;i<1000;i++) {
-    const out=recoveryChanges(full,context(),rng),changed={player:{current:copy(full)}};
-    attempts+=out.favorableAttempt;assert.equal(out.opportunity,false);
-    if(out.favorableAttempt) assert.equal(out.changes.length,0);
-    for(const c of out.changes) targetRecord(changed,c.target)[c.code]+=c.delta;
-    const before=derivePanel(full),after=derivePanel(changed.player.current);
-    actual+=['掌控','精神','抗壓','聲望','熱忱','情緒'].some(name=>after[name]>before[name]);
-  }
-  assert.equal(actual,0);stats.full={samples:1000,favorableAttempts:attempts,actualImproved:actual,opportunities:0};
-  assert.ok(stats[100].meanAbsDelta>stats[0].meanAbsDelta);
-  t.diagnostic(JSON.stringify(stats));
-});
-
-test('holiday daily fold equals fast schedule, keeps natural RNG separate and avoids forced full recovery',()=>{
-  const s=start(strained()),days=[];let slow=s,date=s.evolution.clock.date;
-  for(let i=0;i<14;i++) {
+test('deterministic daily state policy matches the same explicit batch and preserves numerical RNG',()=>{
+  const w=strained();
+  w.teacherStates={精神:80,熱忱:100,情緒:99.5,掌控:50};
+  const s=start(w),days=[];let slow=s,date=s.evolution.clock.date;
+  for(let i=0;i<14;i++){
     if(i)date=nextGameDate(date);
     const n=natural(date);slow=advanceSettlementDay(slow,n);
-    const r=request(slow,`holiday:${i}`,{type:'recovery',context:context('holiday',8)});
+    const r=request(slow,'holiday:'+i,{type:'teacher-state-policy',kind:'holiday'});
     days.push({natural:n,results:[r]});slow=settleResult(slow,r);
   }
-  const fast=advanceSchedule(s,days);assert.deepEqual(fast,slow);
+  const fast=advanceSchedule(s,days);
+  assert.deepEqual(fast,slow);
+  assert.deepEqual(fast.random,s.random);
+  assert.deepEqual(fast.evolution.world.teacherStates,{精神:94,熱忱:100,情緒:100,掌控:64});
   assert.deepEqual(restoreSettlement(JSON.stringify(fast)),fast);
+  assert.deepEqual(settleResult(fast,days.at(-1).results[0]),fast);
   assert.deepEqual(advanceSettlementDay(fast,natural(date)),fast);
-  assert.deepEqual(fast.evolution.world.relationships,s.evolution.world.relationships);
-  assert.deepEqual(fast.evolution.world.reputations,s.evolution.world.reputations);
-  assert.ok(deriveWorldPanel(fast.evolution.world).精神<100);
-  assert.ok(fast.evolution.world.player.current.work['11-1']>0);
-  assert.equal(deriveWorldPanel(fast.evolution.world).聲望,40);
-  assert.equal(fast.receipts.length,14);
-  assert.throws(()=>settleResult(fast,{...days[0].results[0],id:'old-period-again',sequence:15}));
-  const source=strained().player.current;
-  for(let seed=0;seed<100;seed++) {
-    const short=recoveryChanges(source,context('holiday',1),createRandom(seed));
-    const long=recoveryChanges(source,context('holiday',8),createRandom(seed));
-    if(short.favorableAttempt) {assert.ok(Math.abs(long.changes[0].delta)>Math.abs(short.changes[0].delta));assert.ok(Math.abs(long.changes[0].delta)<100);}
-  }
 });
 
 test('receipt storage grows per result without world snapshots; sustained alternating transactions stay bounded',t=>{
@@ -237,7 +192,11 @@ test('N4/N6 cursors remain independent, batch failure publishes nothing, and rec
   assert.deepEqual(next.evolution.random,advanceSettlementDay(s,natural('2026-08-29')).evolution.random);
   const invalid={...direct(s,'bad',[change('bad-code',2)]),sequence:2};
   assert.throws(()=>settleResults(s,[r,invalid]));assert.deepEqual(s,snapshot);
-  const rest=settleResult(s,request(s,'recovery',{type:'recovery',context:context()}));
+  // A valid historical no-op receipt, not a newly executed recovery.
+  const old=request(s,'recovery',{type:'recovery',context:context()});
+  const rest={...s,receipts:[{id:old.id,sequence:old.sequence,date:old.date,request:canonicalData(old),changes:[],recovery:{favorableAttempt:false,opportunity:true,improved:[],worsened:[]}}]};
+  assert.deepEqual(restoreSettlement(rest),rest);
+  assert.deepEqual(settleResult(rest,old),rest);
   const changes=[
     state=>{state.version=2;},state=>{state.receipts[0].recovery=null;},
     state=>{state.receipts[0].recovery.improved=['not-a-state'];},
@@ -252,25 +211,7 @@ test('N4/N6 cursors remain independent, batch failure publishes nothing, and rec
   assert.throws(()=>settleResults(s,null));assert.throws(()=>advanceSchedule(s,null));
 });
 
-test('500 holiday trajectories and one 400-NPC transaction retain heterogeneous bounded outcomes',t=>{
-  const base=strained(7).player.current,initial=derivePanel(base),names=['掌控','精神','抗壓','熱忱','情緒'];
-  let shortGain=0,longGain=0,allFull=0,negativeDays=0;
-  const longGains=[];
-  for(let seed=0;seed<500;seed++) {
-    const short={player:{current:copy(base)}},long={player:{current:copy(base)}},rng=createRandom(seed);
-    const one=recoveryChanges(short.player.current,context('holiday',1),createRandom(seed));
-    for(const c of one.changes) targetRecord(short,c.target)[c.code]+=c.delta;
-    for(let day=0;day<14;day++) {
-      const result=recoveryChanges(long.player.current,context('holiday',8),rng);
-      negativeDays+=!result.favorableAttempt&&result.changes.length>0;
-      for(const c of result.changes) targetRecord(long,c.target)[c.code]+=c.delta;
-    }
-    const shortPanel=derivePanel(short.player.current),longPanel=derivePanel(long.player.current);
-    shortGain+=names.reduce((sum,name)=>sum+shortPanel[name]-initial[name],0)/names.length;
-    const gain=names.reduce((sum,name)=>sum+longPanel[name]-initial[name],0)/names.length;
-    longGain+=gain;longGains.push(gain);allFull+=names.every(name=>longPanel[name]===100);
-  }
-  assert.ok(longGain>shortGain);assert.equal(allFull,0);assert.ok(negativeDays>0);
+test('one 400-NPC transaction retains heterogeneous bounded outcomes',t=>{
   let world=ensureNPCs(makeWorld(),Array.from({length:400},(_,i)=>({id:`bulk:${i}`,roleIds:[8]})));
   const s=start(world),changes=[];
   for(let i=0;i<400;i++) {changes.push(change('2-1',i%2?25:-40,target('person',`bulk:${i}`)));changes.push(change('2-2',i%3?-10:15,target('person',`bulk:${i}`)));}
@@ -281,8 +222,7 @@ test('500 holiday trajectories and one 400-NPC transaction retain heterogeneous 
   }
   assert.deepEqual(out.evolution.world.classroom,s.evolution.world.classroom);
   assert.deepEqual(restoreSettlement(JSON.stringify(out)),out);
-  longGains.sort((a,b)=>a-b);
-  t.diagnostic(JSON.stringify({holidayTrajectories:500,activeRecoveryDays:7000,meanShortGain:shortGain/500,meanLongGain:longGain/500,longGainMin:longGains[0],longGainMedian:longGains[250],longGainMax:longGains.at(-1),allFull,negativeDays,updatedNPCs:400,changes:800,transactionMs}));
+  t.diagnostic(JSON.stringify({updatedNPCs:400,changes:800,transactionMs}));
 });
 
 test('changes: historical class receipts resolve only a dated archived homeroom; fresh effects cannot rewrite it',async()=>{

@@ -49,9 +49,7 @@ export function compileCampus(w,activity){
  operations.push({type:'open-event',event},{type:'fact',id:factId,eventId,stageId,subjectIds:subjects,witnessIds:subjects,description:graduation?graduation.description:mock?`${mock.family==='gsat'?'學測':'分科'}模考${w.position.slotId==='morning'?'上午':'下午'}階段已完成；本次模考不計入校內學期成績。`:protectedActivity?'校園活動依當日進展留下正常成果。':activity==='aftercare-admin'?'依既有紀錄整理班級資料、行政交接與個別學生待辦。':'依當前合法時段完成日常活動。',data:{type:'campus-outcome',activity,activityIds:slot.activityIds,...(mock?{mockSummary:mock}:{}),...(graduation?{graduationSummary:graduation}:{})},categoryCodes:[],causeIds:[]});
  let operation;
  if(['rest','private-life'].includes(activity)){
-  const long=['vacation-day','festival-day'].includes(w.position.slotId),index=day.slots.findIndex(s=>s.id===w.position.slotId),startHour=long?0:w.position.slotId==='private'||w.position.slotId==='evening'?19:w.position.slotId==='morning'?8:w.position.slotId==='afternoon'?13:6+index*.6;
-  const hours=long?8:['private','evening','morning','afternoon'].includes(w.position.slotId)?3:.5;
-  operation={type:'recovery',context:{kind:activity==='rest'?'rest':'hobby',periodId:`${w.position.date}:${w.position.slotId}`,startHour,hours,availableHours:hours,resources:activity==='rest'?1:.9,permitted:true}};
+  operation={type:'direct',changes:[]};
  }else{
   const work=activity==='prepare'||activity==='classwork'||activity==='supervise'||activity==='aftercare-admin'||protectedActivity;
   const changes=[{target:{kind:'player-person',id:w.identity.playerId},code:'2-3',delta:work?(protectedActivity?(day.activities.some(a=>a.kind.includes('trip'))?.6:day.activities.some(a=>a.kind==='sports')?.8:.2):activity==='prepare'?.2:.3):-.05},{target:{kind:'player-person',id:w.identity.playerId},code:'2-4',delta:sign*.15}];

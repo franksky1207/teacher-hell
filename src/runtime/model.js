@@ -1,3 +1,4 @@
+import {validateTeacherStateHistory} from "./teacher-state-policy.js";
 import {validatePanelSettlementReads} from './panel-settlement.js';
 import {validateTgCareerHistory} from './tg-career-state.js';
 import {validatePCareerHistory} from './p-career-state.js';
@@ -272,9 +273,9 @@ export function validateWorldState(world) {
   }
   unique(resultKeys,k=>k,'semantic result keys');
   validateTgCareerHistory(world,commits);
-  const pReceipts=validatePCareerHistory(world,commits,receipts);
+  const pReceipts=validatePCareerHistory(world,commits,receipts),stateReceipts=validateTeacherStateHistory(world,commits,receipts);
   validatePanelSettlementReads(world,commits,receipts);
-  for(const commit of r.commits)for(const id of commit.numericReceiptIds)ensure(effectReceipts.has(key(commit.attemptId,id))||pReceipts.has(key(commit.attemptId,id)),'LEDGER','Commit references missing effect');
+  for(const commit of r.commits)for(const id of commit.numericReceiptIds)ensure(effectReceipts.has(key(commit.attemptId,id))||pReceipts.has(key(commit.attemptId,id))||stateReceipts.has(key(commit.attemptId,id)),'LEDGER','Commit references missing effect');
   validateSemesterReviews(world);
   validateAnnualObservations(world);validateCohortCompletions(world);
   validateCareerCompletion(world);

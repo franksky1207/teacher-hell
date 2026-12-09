@@ -60,7 +60,12 @@ test('P1 zero narration is an effective date record with no effects; round-trip 
 });
 test('Formal P5 locks one story and unique active people; saved pages, natural finish and retry no duplicate effects',()=>{
  const o=opening(),p=pDay(p5);
- let w=write(academicAt(o,p5,p.firstSlot),{type:'p-adopt'});
+ const before=academicAt(o,p5,p.firstSlot),legacy=before.numeric.evolution.world;
+ // A pre-project v3 save with room to exhibit P5's positive effects.
+ delete legacy.teacherStates;
+ before.numeric.evolution.clock.lastNaturalDate=before.position.date;
+ legacy.player.current.life['7-4']=0;legacy.player.current.person['2-3']=100;
+ let w=write(before,{type:'p-adopt'});
  assert.equal(pAllowsTG(w),false);
  assert.throws(()=>write(w,draw()),{code:'P_DATE_OWNERSHIP'});
  assert.throws(()=>write(w,{type:'finish-slot',completedActivityIds:[]},'routine'),{code:'P_DRAW_PENDING'});
@@ -92,6 +97,8 @@ test('Formal P5 locks one story and unique active people; saved pages, natural f
  const effect=w.numeric.receipts.at(-1);
  assert.equal(effect.request.includes('p-teacher-state'),true);
  const displayed=deriveWorldPanel(w.numeric.evolution.world);
+ assert.equal(effect.pTeacherState.version,2);
+ assert.deepEqual(effect.pTeacherState.before,initialNumeric.evolution.world.teacherStates);
  for(const name of Object.keys(selected.teacherDelta))assert.equal(displayed[name],effect.pTeacherState.after[name]);
  assert.equal(currentPCareerStory(w).completed,true);
  assert.ok(pCareerConsumesSlot(w));assert.equal(prepareWorldOperation(w,close).duplicate,true);
@@ -112,8 +119,8 @@ test('Formal P5 locks one story and unique active people; saved pages, natural f
 
  const bad=structuredClone(saved);runtimeOf(bad).history.find(h=>h.type==='p-career-draw').data.plan.roleBindings.a='teacher';
  assert.throws(()=>restoreWorldState(bad),/人物綁定/);
- const badEffect=structuredClone(saved);badEffect.numeric.evolution.world.pTeacherState.offset.精神-=0.1;
- assert.throws(()=>restoreWorldState(badEffect),/有效生涯收據/);
+ const badEffect=structuredClone(saved);badEffect.numeric.evolution.world.teacherStates.精神-=0.1;
+ assert.throws(()=>restoreWorldState(badEffect),/transaction history/);
  const retry=forkWorldAttempt(o,{attemptId:createId('attempt',['p-career-test','retry']),seeds:{settlement:3,streams:Object.fromEntries(Object.keys(w.random).map(k=>[k,3]))}},w);
  assert.deepEqual(pCareerHistory(retry),[]);assert.equal(retry.numeric.evolution.world.pTeacherState,undefined);
  assert.notEqual(retry.identity.attemptId,w.identity.attemptId);

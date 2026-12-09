@@ -16,13 +16,13 @@ const start=()=>startSettlement(startEvolution(make(),{seed:3,date:'2026-08-28',
 function request(cursor,id,operation){return {attemptId:cursor.attemptId,id,sequence:cursor.nextSequence,date:cursor.date,operation};}
 const direct={type:'direct',changes:[{target:{kind:'player-person',id:'teacher'},code:'2-3',delta:3}]};
 
-test('owned settlement session equals pure APIs across 90 dates, shocks, recovery, duplicates and JSON reload',()=>{
+test('owned settlement session equals pure APIs across 90 dates, shocks, direct effects, duplicates and JSON reload',()=>{
   let pure=start(),session=createSettlementSession(pure),date='2026-08-28';
   for(let i=0;i<90;i++) {
     if(i)date=nextGameDate(date);
     pure=advanceSettlementDay(pure,natural(date));session.advanceDay(natural(date));
     if(i%7===0) {
-      const op=i%14?{type:'recovery',context:{kind:'weekend',periodId:'fixture',startHour:12,hours:4,availableHours:4,resources:1,permitted:true}}:{type:'shock',effects:[{target:{kind:'player-person',id:'teacher'},code:'2-2',severity:'major',direction:1,scale:1}]};
+      const op=i%14?direct:{type:'shock',effects:[{target:{kind:'player-person',id:'teacher'},code:'2-2',severity:'major',direction:1,scale:1}]};
       const req=request(session.cursor(),`fixture:${i}`,op);
       pure=settleResult(pure,req);const receipt=session.settle(req);assert.deepEqual(receipt,pure.receipts.at(-1));
       session.settle(req);assert.deepEqual(session.snapshot(),pure);

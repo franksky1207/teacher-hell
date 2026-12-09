@@ -262,9 +262,16 @@ export function validateStoryHistory(w){
     const before=structuredClone(contract===2||witnessed||c.stages.some(s=>s.choices.some(o=>o.outcome.duty))?atWorld.numeric.evolution.world:w.numeric.evolution.world),after=structuredClone(before);
     // Before the first formal direct state event, a non-compact story must not inherit
     // a correction from the final world used to replay this earlier receipt.
-    const pOffset=pOffsetBeforeStory(w,effect.order);
-    if(pOffset){before.pTeacherState={version:1,offset:pOffset};after.pTeacherState={version:1,offset:pOffset};}
-    else {delete before.pTeacherState;delete after.pTeacherState;}
+    if(h.data.directStatePanel){
+     need(h.data.directStatePanel===true&&w.numeric.evolution.world.teacherStates,'direct state confirmation requires the direct world contract');
+     before.teacherStates=after.teacherStates=w.numeric.evolution.world.teacherStates;
+     delete before.pTeacherState;delete after.pTeacherState;
+    }else{
+     delete before.teacherStates;delete after.teacherStates;
+     const pOffset=pOffsetBeforeStory(w,effect.order);
+     if(pOffset){before.pTeacherState={version:1,offset:pOffset};after.pTeacherState={version:1,offset:pOffset};}
+     else {delete before.pTeacherState;delete after.pTeacherState;}
+    }
     for(const x of effect.data.observed){const change=effect.data.changes.find(c=>same(c.target,x.target)&&c.code===x.code);need(change&&x.after===applyDelta(x.before,change.delta),'invalid numerical observation');if(contract===2)need(targetRecord(before,x.target)[x.code]===x.before,'numeric checkpoint differs from effect observation');targetRecord(before,x.target)[x.code]=x.before;targetRecord(after,x.target)[x.code]=x.after;}
     const a=deriveWorldPanel(before),b=deriveWorldPanel(after);compiled.state.panelDelta=Object.fromEntries(Object.keys(a).map(k=>[k,compiled.state.panelDelta[k]+(b[k]-a[k])]));
     }

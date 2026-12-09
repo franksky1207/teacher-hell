@@ -1,3 +1,6 @@
+import {renderPhase20Menu} from './phase20-menu.js';
+import {readAvgTextSize,setAvgTextSize,renderPlayerSettings} from './player-preferences.js';
+import {sameToken} from '../src/storage/format.js';
 import {RELATION_LABELS} from './phase20-people.js';
 import {displayPlayerValue,playerPanelChanges} from './phase20-panel-format.js';
 import {renderNotebookTeacher,TEACHER_RANGES} from './notebook-teacher.js';
@@ -58,6 +61,8 @@ import {SCHOOL_SUBJECTS} from '../src/runtime/story-text.js';
 
 const app=document.querySelector('#app');
 const music=new MusicPlayer();
+function preferenceStorage(){try{return globalThis.localStorage;}catch{return null;}}
+setAvgTextSize(document.documentElement,readAvgTextSize(preferenceStorage()),null);
 let musicPreviewMood='school';
 // Resolve original shared art from the published preview root, not versioned JS.
 const gateDesktop=new URL('./web/assets/backgrounds/desktop/school-gate-day.webp',document.baseURI).href;
@@ -892,7 +897,12 @@ async function act(action,el){if(action==='phase20-retry'){await retryFailedYear
  return;
 }if(action==='avg-settings'){openAvgSettings();return;}if(action==='avg-demo'&&avgDraft&&!avgDraft.loading){
  Object.assign(avgDraft,{storyId:AVG_DEMO_ID,preview:loadAvgDemo(),pStory:null,castSelection:{},error:''});refreshAvgSettings();return;
-}if(action==='p-avg-reload'){await openPAvgCatalog({force:true});return;}if(action==='p-avg-replay'&&screen==='avg-formal'&&avgPreview.pStory){avgPreview.page=0;avgPreview.pEnded=false;showFormalPreview();return;}if(action.startsWith('avg-kind:')){updateAvgPicker('kind',action.slice(9));return;}if(action.startsWith('avg-select-story:')){await chooseAvgDraftStory(action.slice(17));return;}if(action.startsWith('avg-page:')){const total=(avgPicker.kind==='P'?pickPAvgStories(pCatalog.release,avgPicker):pickAvgStories(avgPreview.index,avgPicker)).length;avgPicker.page=Math.max(0,Math.min(Math.max(0,Math.ceil(total/50)-1),avgPicker.page+(action.endsWith('next')?1:-1)));refreshAvgSettings();return;}if(action==='avg-start'){confirmAvgDraft();return;}if(action==='avg-reload-index'){await loadAvgIndex({force:true});void checkAvgPreviewUpdate({force:true});return;}if(action==='avg-load-latest'){await fetch(new URL('./',location.href).href,{cache:'reload'}).catch(()=>null);location.reload();return;}if(action==='avg-back-opening'){close();avgPreview.showingResult=false;avgPreview.resultPage=0;avgPreview.selected=null;showFormalPreview();return;}if(action==='dev-center'){showDeveloperCenter();return;}if(action==='music-preview'){musicPreviewMood='school';showMusicPreview();return;}if(action.startsWith('music-preview-track:')){const key=action.slice('music-preview-track:'.length);if(MUSIC_TRACKS.some(t=>t.key===key)){musicPreviewMood=key;showMusicPreview();}return;}if(action==='ui4-preview'){ui4PreviewCase='phone';ui4PreviewPage=0;showUi4Preview();return;}if(action==='scene-preview'){scenePreviewCase='opening';scenePreviewCast='two';scenePreviewWear='auto';showScenePreview();return;}if(action==='ui2-preview'){ui2PreviewState=makeUi2PreviewState();showUi2Preview();return;}if(action==='art-preview'){dialog('美術素材預覽',renderArtPreview());mountArtPreview(document.querySelector('.overlay .art-preview'));return;}if(action==='settings'){dialog('設定',`<section class="ui4-info-panel"><h3>顯示與操作</h3><p>遊戲可在手機直式與電腦橫式操作；遊玩資料儲存在本機瀏覽器。</p><h3>版本資訊</h3><p>《今天也要當導師》開發預覽版。正式生涯的 P 事件與開發測試中心的故事試演分開；既有存檔不會因開啟試演而更動。</p></section>`);return;}
+}if(action==='p-avg-reload'){await openPAvgCatalog({force:true});return;}if(action==='p-avg-replay'&&screen==='avg-formal'&&avgPreview.pStory){avgPreview.page=0;avgPreview.pEnded=false;showFormalPreview();return;}if(action.startsWith('avg-kind:')){updateAvgPicker('kind',action.slice(9));return;}if(action.startsWith('avg-select-story:')){await chooseAvgDraftStory(action.slice(17));return;}if(action.startsWith('avg-page:')){const total=(avgPicker.kind==='P'?pickPAvgStories(pCatalog.release,avgPicker):pickAvgStories(avgPreview.index,avgPicker)).length;avgPicker.page=Math.max(0,Math.min(Math.max(0,Math.ceil(total/50)-1),avgPicker.page+(action.endsWith('next')?1:-1)));refreshAvgSettings();return;}if(action==='avg-start'){confirmAvgDraft();return;}if(action==='avg-reload-index'){await loadAvgIndex({force:true});void checkAvgPreviewUpdate({force:true});return;}if(action==='avg-load-latest'){await fetch(new URL('./',location.href).href,{cache:'reload'}).catch(()=>null);location.reload();return;}if(action==='avg-back-opening'){close();avgPreview.showingResult=false;avgPreview.resultPage=0;avgPreview.selected=null;showFormalPreview();return;}if(action==='dev-center'){showDeveloperCenter();return;}if(action==='music-preview'){musicPreviewMood='school';showMusicPreview();return;}if(action.startsWith('music-preview-track:')){const key=action.slice('music-preview-track:'.length);if(MUSIC_TRACKS.some(t=>t.key===key)){musicPreviewMood=key;showMusicPreview();}return;}if(action==='ui4-preview'){ui4PreviewCase='phone';ui4PreviewPage=0;showUi4Preview();return;}if(action==='scene-preview'){scenePreviewCase='opening';scenePreviewCast='two';scenePreviewWear='auto';showScenePreview();return;}if(action==='ui2-preview'){ui2PreviewState=makeUi2PreviewState();showUi2Preview();return;}if(action==='art-preview'){dialog('美術素材預覽',renderArtPreview());mountArtPreview(document.querySelector('.overlay .art-preview'));return;}if(action==='settings'){
+ const returnTo=screen==='game'&&app.querySelector('.phase20-menu')?app.querySelector('[data-action="menu"]'):el;
+ if(app.querySelector('.phase20-menu'))close();
+ deskDialog('遊戲設定',renderPlayerSettings(document.documentElement.dataset.avgTextSize),'phase20-settings-dialog',returnTo);
+ music.sync();return;
+}
 if(action==='p-vacation-open'){
  dialog('假期週快轉',`<p>快轉會停下來等你讀完本週的 P2 故事，也不會越過目前假期。</p>
  <label>週數 <input type="number" data-vacation-weeks min="1" max="52" step="1" value="1" required></label>
@@ -1065,13 +1075,35 @@ if(['notebook-career-mode','notebook-career-stage','notebook-album-person','note
   const figure=app.querySelector('.phase20-album-preview');
   if(figure){void mountStoryPortraits(figure);figure.scrollIntoView({block:'nearest'});}
  }
- return;}if(cmd==='menu'){const hasYearResult=gameData().extensions['teacher-hell/world'].history.some(h=>h.type==='annual-success'||h.type==='annual-failure');dialog('選單',`${hasYearResult?button('學年結果','year-result'):''} ${button('選擇存檔','slots')} ${button('遊戲說明','help')} ${button('返回首頁','home')}`);return;}if(cmd==='delete'){await storageAction('正在檢查存檔…',async()=>{const {summary,token}=await workerRead({slot:Number(arg),summary:true});if(!summary)return;if(confirm('確定刪除此存檔？建議先匯出備份。')&&confirm('再次確認：刪除後無法復原。')){await workerRead({slot:Number(arg),delete:true,expectedToken:token,confirmed:true});await showSlots();}});return;}
+ return;}if(cmd==='menu'){
+ if(!optionalDeskAllowed()&&!(current&&careerResult(gameData())&&!app.querySelector('.overlay')))return;
+ const opened=gameData(),token=displayedToken;
+ let summary=null,savedToken=null,failed=false;
+ try{const record=await workerRead({slot,summary:true});summary=record.summary;savedToken=record.token;}catch{failed=true;}
+ if(!current||gameData()!==opened||app.querySelector('.overlay'))return;
+ deskDialog('暫停選單',renderPhase20Menu({slot,position:opened.position,summary,savedToken,currentToken:token,sameToken,failed}),'phase20-menu-dialog',el);
+ return;
+}
+if(cmd==='menu-choose-slot'||cmd==='menu-return-title'){
+ if(!current||!app.querySelector('.phase20-menu'))return;
+ const actionTitle=cmd==='menu-choose-slot'?'離開目前畫面並選擇存檔？':'返回標題畫面？';
+ const openToken=displayedToken;
+ const saved=await workerRead({slot,summary:true});
+ if(!sameToken(saved.token,openToken))throw Error('存檔已在其他頁面更新；請先重新讀取。');
+ if(!confirm(actionTitle))return;
+ const checked=await workerRead({slot,summary:true});
+ if(!sameToken(checked.token,openToken))throw Error('存檔已在其他頁面更新；請先重新讀取。');
+ close();
+ if(cmd==='menu-choose-slot')await showSlots();else showHome();
+ return;
+}if(cmd==='delete'){await storageAction('正在檢查存檔…',async()=>{const {summary,token}=await workerRead({slot:Number(arg),summary:true});if(!summary)return;if(confirm('確定刪除此存檔？建議先匯出備份。')&&confirm('再次確認：刪除後無法復原。')){await workerRead({slot:Number(arg),delete:true,expectedToken:token,confirmed:true});await showSlots();}});return;}
 if(cmd==='export'){await storageAction('正在驗證並匯出完整存檔…',async()=>{const {blob}=await workerRead({slot:Number(arg),export:true}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`teacher-hell-slot-${arg}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});return;}
 if(cmd==='import'){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{try{if(!input.files.length)return;await storageAction('正在驗證匯入存檔…',async()=>{const incoming=input.files[0],{review}=await workerRead({slot:Number(arg),reviewImport:incoming});if(!confirm(`匯入生涯 ${review.incoming.identity.careerId}？${review.replacing?'此槽已有存檔，將被覆蓋。':''}`))return;if(review.replacing&&!confirm('再次確認覆蓋原存檔？'))return;await workerRead({slot:Number(arg),import:incoming,expectedToken:review.token,confirmed:true});await showSlots();});}catch(e){alert(`匯入失敗：${e.message}`);}};input.click();}}
 
 app.addEventListener('change',event=>{
  const field=event.target;
- if(field.matches('[data-journal-filter]')){
+ if(field.matches('[data-avg-text-size]'))setAvgTextSize(document.documentElement,field.value,preferenceStorage());
+ else if(field.matches('[data-journal-filter]')){
   const prop=field.dataset.journalFilter==='term'?'termFilter':field.dataset.journalFilter;
   if(['date','termFilter','person','search'].includes(prop)){
    journalOptions={...journalOptions,[prop]:field.value,page:1};

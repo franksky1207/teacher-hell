@@ -10,25 +10,28 @@ import {createId} from '../src/contracts/foundation.js';
 import {readFile,writeFile,rename,mkdir} from 'node:fs/promises';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {captureRetryCheckpoint,retrySemester} from '../src/runtime/retry-checkpoint.js';
-import {createSave,encodeSave,restoreSave} from '../src/storage/format.js';
+import {SAVE_KIND,SAVE_VERSION,encodeSave,restoreSave} from '../src/storage/format.js';
 import {nextPosition,planMode,yearData} from '../src/calendar/calendar.js';
 import {pendingPhase20Avg} from '../src/runtime/phase20-avg-state.js';
 import {PHASE20_RATING_KEY} from '../src/runtime/phase20-rating-data.js';
 const root=process.env.OUT??'/tmp/teacher20e-run';
 await mkdir(root,{recursive:true});
 const base=createIntegratedDirectOpening({abilityDraft:createDirectAbilityDraft(75,'normal'),seed:75,subject:'數學',difficulty:'normal',taipeiDate:'2026-12-09',careerKey:process.env.CAREER_KEY??'20-e-smoke'});
-const saved=process.env.RESUME?restoreSave(gunzipSync(await readFile(process.env.RESUME)).toString()):null;
-let w=saved?.world??base,opening=saved?.opening??w;
+let w=base,opening=base;
+if(process.env.RESUME)({world:w,opening}=restoreSave(gunzipSync(await readFile(process.env.RESUME)).toString()));
 const rt=w=>w.extensions['teacher-hell/world'];
 const winter=new Set(['2027-01-22','2028-01-21','2029-01-19']);
 const stopAt=process.env.STOP_AT??'2029-06-29';
 const options={enablePCareer:process.env.NO_P!=='1',enableP6:process.env.NO_P!=='1'||process.env.P6==='1'};
 const savedAvg=new Set();
 const save=async name=>{
- const file=root+'/'+name+'.json.gz',p=createSave(w,opening);
- await writeFile(file+'.tmp',gzipSync(encodeSave(p)));await rename(file+'.tmp',file);
+ const file=root+'/'+name+'.json.gz';
+ // encodeSave validates both formal worlds without allocating an extra detached
+ // copy of the whole three-year history merely to write its disk envelope.
+ global.gc?.();
+ await writeFile(file+'.tmp',gzipSync(encodeSave({kind:SAVE_KIND,version:SAVE_VERSION,world:w,opening})));await rename(file+'.tmp',file);
 };
-if(!saved)await save('opening-'+opening.position.date);
+if(!process.env.RESUME)await save('opening-'+opening.position.date);
 let lastLog=w.position.date;
 while(true){
  let count=0,stopForCheckpoint=false,avgMarker=null;

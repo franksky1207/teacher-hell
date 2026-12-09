@@ -169,10 +169,30 @@ def exercise(browser, url, size, evidence, timeout_ms):
                 "()=>[...document.querySelectorAll('.roster-list--cards canvas[data-phase20-lazy-portrait]')]"
                 ".some(c=>c.width>240 && c.height>240)")
             mark('high_resolution_roster_portrait_rendered')
+        def check_names(selector):
+            assert notebook.locator(selector).evaluate_all(
+            '''buttons => buttons.length > 0 && new Set(buttons.map(button => button.querySelector('.roster-card-seat').textContent)).has('1號') && buttons.every(button => {
+                const seat = button.querySelector('.roster-card-seat').getBoundingClientRect();
+                const name = button.querySelector('.roster-card-name');
+                const bounds = name.getBoundingClientRect(), outer = button.getBoundingClientRect();
+                return /^[1-9][0-9]*號$/.test(button.querySelector('.roster-card-seat').textContent) &&
+                       seat.bottom <= bounds.top && bounds.left >= outer.left &&
+                       bounds.right <= outer.right && name.scrollWidth <= name.clientWidth + 1 &&
+                       getComputedStyle(name).whiteSpace === 'nowrap';
+            })''')
+        check_names('.roster-list--cards .roster-card-person')
         screenshot('class')
+        notebook.locator('.roster-heat summary').click()
+        check_names('.roster-heat__cells .roster-card-person')
+        notebook.locator('.roster-heat summary').click()
+        mark('roster_and_heatmap_unpadded_seat_with_full_name')
         act('notebook-tab:academics')
         expect(notebook.locator('[data-notebook-topic=academics]')).to_be_visible()
         screenshot('academics')
+        act('notebook-academic-mode:individual')
+        check_names('.notebook-academic-list .roster-card-person')
+        act('notebook-academic-mode:class')
+        mark('academic_roster_unpadded_seat_with_full_name')
         act('notebook-tab:events')
         expect(notebook.locator('.phase20-log')).to_be_visible()
         act('notebook-log-mode:calendar')

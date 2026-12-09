@@ -25,5 +25,9 @@ test('20-G roster present, directional, exact initial scores and family links',(
  const html=renderPhase20People(p,{selectedId:student.id,mode:'cards',portrait:{artId:student.art}});
  assert.match(html,/班級關係熱力圖/);
  assert.match(html,/放大人物立繪/);
+ assert.match(html,new RegExp('class="roster-card-seat">9號</span><span class="roster-card-name">'+p.people.find(x=>x.seat===9).name+'</span>'));
+ assert.doesNotMatch(html,/>0[1-9]號/);
+ assert.match(html,/roster-heat__cell[^>]*><button[^>]+class="roster-card-person"/);
+ assert.doesNotMatch(renderPhase20People(p,{mode:'list'}).split('<details class="roster-heat"')[0],/roster-card-name/);
  assert.doesNotMatch(html,/共同已知事件|已知人物關係圖/);
 });

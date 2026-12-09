@@ -1,3 +1,4 @@
+import {seatLabel} from './seat-label.js';
 import {mountCareerGuide} from './career-guide.js';
 import {renderPhase20Menu} from './phase20-menu.js';
 import {readAvgTextSize,setAvgTextSize,renderPlayerSettings} from './player-preferences.js';
@@ -633,7 +634,7 @@ function showGame(){screen='game';const w=gameData();
  if(isDirectCareer(w)){
   const special=projectPhase20Avg(w);
   if(special){
-   set(`<main class="game game--story game--active-dialogue" data-phase20-avg><header><h2>${esc(special.title)}</h2>${special.personName?`<p>${special.firstIntroduction?'新同學介紹・':''}${esc(special.personName)}・${special.firstIntroduction?'新座號：':'座號 '}${special.seat}</p>`:''}</header>${renderStoryView(special.view)}</main>`);
+   set(`<main class="game game--story game--active-dialogue" data-phase20-avg><header><h2>${esc(special.title)}</h2>${special.personName?`<p>${special.firstIntroduction?'新同學介紹・':''}${esc(special.personName)}・${special.firstIntroduction?'新座號：':'座號：'}${seatLabel(special.seat)}</p>`:''}</header>${renderStoryView(special.view)}</main>`);
    mountSceneBackground(app,special.background);void mountStoryPortraits(app);return;
   }
   const failure=failureResult(w);

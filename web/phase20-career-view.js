@@ -1,3 +1,4 @@
+import {seatNameMarkup} from './seat-label.js';
 import {retrySemester} from '../src/runtime/retry-checkpoint.js';
 import {PHASE20_RATING_WEIGHTS} from '../src/runtime/phase20-rating.js';
 import {readCareerCompletion} from '../src/runtime/career.js';
@@ -90,7 +91,7 @@ export function renderPhase20Career(data,{stageIndex=null,mode='timeline',albumI
   body=!data.album?'<p>正式任期結束並封存班級後，才可打開畢業紀念冊。</p>':
    '<h4>畢業紀念冊</h4>'+enlarged+'<ul class="roster-list roster-list--cards phase20-album">'+data.album.map(p=>'<li>'+
     (p.art?'<canvas data-phase20-lazy-portrait data-story-portrait="'+esc(p.art)+'" data-story-wear="uniform-'+data.season+'" data-expression="calm" width="240" height="240" aria-hidden="true"></canvas>':'')+
-    btn((p.seat??'')+'號　'+p.name,'notebook-album-person:'+p.id)+'<span>'+esc(p.graduate)+'</span><small>'+esc(p.admissions??'未載有確認升學結果')+'</small></li>').join('')+'</ul>';
+    '<button type="button" class="roster-card-person" data-action="notebook-album-person:'+esc(p.id)+'">'+seatNameMarkup(p.seat,p.name,{stacked:true})+'</button>'+'<span>'+esc(p.graduate)+'</span><small>'+esc(p.admissions??'未載有確認升學結果')+'</small></li>').join('')+'</ul>';
  }else if(mode==='rating'){
   const t=data.terminal;
   body=!t?'<p>三年任期尚未結束。正式總評於終局後提供。</p>':

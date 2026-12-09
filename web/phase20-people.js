@@ -1,3 +1,4 @@
+import {seatLabel,seatNameMarkup} from './seat-label.js';
 import {NOTEBOOK_RELATION_CODES as TOWARD_TEACHER_CODES,projectDisclosedRelationships} from '../src/runtime/notebook-relationships.js';
 import {seasonForDate} from '../src/calendar/season.js';
 import {readPlayerView} from '../src/runtime/views.js';
@@ -58,7 +59,7 @@ export function renderPhase20People(data,{selectedId=null,search='',category='st
  if(!data)return '<p>正在讀取班級名冊。</p>';
  if(!Object.hasOwn(RELATION_LABELS,metric))metric='5-1';
  const button=(label,action,pressed)=>'<button type="button" data-action="'+esc(action)+'"'+(pressed===undefined?'':' aria-pressed="'+String(pressed)+'"')+'>'+esc(label)+'</button>';
- const link=p=>button((Number.isInteger(p.seat)?String(p.seat).padStart(2,'0')+'號　':'')+p.name,'notebook-person:'+p.id);
+ const link=(p,stacked=false)=>'<button type="button"'+(stacked?' class="roster-card-person"':'')+' data-action="notebook-person:'+esc(p.id)+'">'+seatNameMarkup(p.seat,p.name,{stacked})+'</button>';
  const selected=data.people.find(p=>p.id===selectedId);
  const filtered=data.people.filter(p=>p.kind===category&&(p.name.includes(search)||p.status.includes(search)||String(p.seat??'').includes(search)&&search)).sort((a,b)=>(a.seat??Infinity)-(b.seat??Infinity));
  const current=filtered.filter(p=>p.status==='已結屆'||!p.ended);
@@ -68,7 +69,8 @@ export function renderPhase20People(data,{selectedId=null,search='',category='st
  const rows=rows=>rows.map(p=>{
   const portrait=mode==='cards'&&/^student-0(?:[0-3][0-9]|4[0-4])$/.test(p.art??'')?
    '<canvas data-phase20-lazy-portrait data-story-portrait="'+esc(p.art)+'" data-expression="calm" data-story-wear="'+(portraitWear(data.season))+'" width="240" height="240" aria-hidden="true"></canvas>':'';
-  return '<li>'+portrait+link(p)+'<small>'+esc(p.status)+(p.primary?'・主要聯絡人':'')+'</small></li>';
+  const label=link(p,mode==='cards');
+  return '<li>'+portrait+label+'<small>'+esc(p.status)+(p.primary?'・主要聯絡人':'')+'</small></li>';
  }).join('');
  let profile='<p>選擇一位學生或照顧者，查看合法紀錄。</p>';
  if(selected){
@@ -81,8 +83,8 @@ export function renderPhase20People(data,{selectedId=null,search='',category='st
   }).join('')+'</details>':'';
   const plots=(selected.history?.[metric]??[]).map(x=>({label:x.date,value:x.value}));
   const groups=[TOWARD_TEACHER_CODES.slice(0,6),TOWARD_TEACHER_CODES.slice(6,12),TOWARD_TEACHER_CODES.slice(12)];
-  profile='<h3>'+esc(selected.name)+'</h3><p>'+esc(selected.status)+(Number.isInteger(selected.seat)?'・'+selected.seat+' 號':'')+(selected.ended?'・'+esc(selected.ended):'')+'</p>'+art+
-   '<h4>家庭與實際照顧者</h4><div class="roster-family">'+(f.length?f.map(link).join(''):'尚無可查閱的家庭資料。')+'</div>'+
+  profile='<h3>'+esc(selected.name)+'</h3><p>'+esc(selected.status)+(seatLabel(selected.seat)?'・'+seatLabel(selected.seat):'')+(selected.ended?'・'+esc(selected.ended):'')+'</p>'+art+
+   '<h4>家庭與實際照顧者</h4><div class="roster-family">'+(f.length?f.map(p=>link(p)).join(''):'尚無可查閱的家庭資料。')+'</div>'+
    '<p>以下為此人物對導師的公開關係值，不是個性或總好感度。</p>'+
    (selected.values?groups:[]).map(keys=>'<dl class="roster-relations">'+keys.map(k=>{
     const {current,initial}=selected.values?.[k]??{};const diff=Number.isFinite(current)&&Number.isFinite(initial)?current-initial:null;
@@ -93,7 +95,7 @@ export function renderPhase20People(data,{selectedId=null,search='',category='st
  }
  const matrix=category!=='other'?'<details class="roster-heat"><summary>班級關係熱力圖與數值表</summary><p>選擇關係項目；數字與底色一起呈現。— 代表無資料。</p><div class="roster-controls">'+TOWARD_TEACHER_CODES.map(code=>button(RELATION_LABELS[code],'notebook-relation-metric:'+code,metric===code)).join('')+'</div><div class="roster-heat__cells">'+current.map(p=>{
   const v=selectedValue(p);
-  return '<div class="roster-heat__cell" style="--relation-intensity:'+(Number.isFinite(v)?Math.min(68,Math.max(0,v*.68)):0)+'%">'+link(p)+'<strong>'+fmt(v)+'</strong></div>';
+  return '<div class="roster-heat__cell" style="--relation-intensity:'+(Number.isFinite(v)?Math.min(68,Math.max(0,v*.68)):0)+'%">'+link(p,true)+'<strong>'+fmt(v)+'</strong></div>';
  }).join('')+'</div>'+button(sort?'按座號排序':'按數值排序','notebook-relation-sort',sort)+
  '<table class="roster-values"><thead><tr><th scope="col">人物</th><th scope="col">'+esc(RELATION_LABELS[metric])+'</th></tr></thead><tbody>'+order.map(p=>'<tr><th scope="row">'+link(p)+'</th><td>'+fmt(selectedValue(p))+'</td></tr>').join('')+'</tbody></table></details>':'';
  return '<section class="phase20-roster notebook-people"><h3>'+esc(data.className)+'｜班級人物</h3><div class="roster-controls">'+

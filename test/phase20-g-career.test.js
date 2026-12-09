@@ -24,3 +24,10 @@ test('20-G pending rating keeps valid individual zero and unavailable components
  assert.match(html,/30%）<\/dt><dd>—<\/dd>/);
  assert.doesNotMatch(html,/<script>|data-story-action/);
 });
+
+test('20-G graduation album uses the same unpadded two-line label as the roster',()=>{
+ const html=renderPhase20Career({stages:[],album:[{id:'alum',seat:1,name:'王小明'},{id:'no-seat',name:'無座號'}]},{mode:'album'});
+ assert.match(html,/notebook-album-person:alum"><span class="roster-card-seat">1號<\/span><span class="roster-card-name">王小明<\/span>/);
+ assert.match(html,/notebook-album-person:no-seat">無座號<\/button>/);
+ assert.doesNotMatch(html,/>01號/);
+});

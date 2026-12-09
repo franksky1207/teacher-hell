@@ -126,6 +126,8 @@ button.roster-card-person { display: grid; justify-items: center; gap: .15rem; p
 .phase20-academic .notebook-academic-list {
   container: academic-roster / inline-size;
   grid-template-columns: minmax(0, 1fr);
+  /* The scrollbox must not shrink a long roster’s two-line rows. */
+  grid-auto-rows: max-content;
   padding: .35rem;
 }
 .phase20-academic .notebook-academic-student {

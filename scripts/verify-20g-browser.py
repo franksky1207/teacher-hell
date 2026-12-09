@@ -22,7 +22,7 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 QUICK = [(1280, 720), (390, 844)]
-FULL = [(1024, 600), *QUICK, (393, 852), (430, 932), (1366, 768),
+FULL = [(850, 720), (1024, 600), *QUICK, (393, 852), (430, 932), (1366, 768),
         (1440, 900), (1920, 1080), (2560, 1440), (3440, 1440)]
 PHONE_UA = ('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) '
             'AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')

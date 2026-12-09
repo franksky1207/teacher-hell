@@ -1,7 +1,8 @@
+import {validateAbilities} from './direct-abilities.js';
 /** V1 offset transitions below exist only to validate historical receipts, not
  * to compute new formal outcomes. V2 direct transitions are defined separately
  * at the end of this module. */
-import {assertShape,STATE_NAMES} from './panel.js';
+import {assertShape,ABILITY_NAMES,STATE_NAMES} from './panel.js';
 import {applyDelta,inRange} from '../numeric/math.js';
 export const P_STATE_VERSION=1;
 export const zeroPOffset=()=>Object.fromEntries(STATE_NAMES.map(k=>[k,0]));
@@ -60,6 +61,18 @@ export function validateTeacherStates(values){
 export function directTeacherTransition(raw,before){
  validateTeacherStates(before);assertShape(raw,STATE_NAMES);
  return {version:2,before:structuredClone(before),after:Object.fromEntries(STATE_NAMES.map(k=>[k,applyDelta(before[k],raw[k])]))};
+}
+export function storyAbilityAverage(abilities){
+ validateAbilities(abilities);
+ return ABILITY_NAMES.reduce((sum,k)=>sum+abilities[k],0)/6;
+}
+/** V3 records the formula inputs and the pre-clamp delta. Existing receipts
+ * keep their original V1 offset or V2 direct (unscaled) interpretation. */
+export function scaledStoryStateTransition(raw,before,abilityAverage){
+ inRange(abilityAverage,0,100);validateTeacherStates(before);assertShape(raw,STATE_NAMES);
+ const negative=1+(60-abilityAverage)/200,positive=1+(abilityAverage-60)/400;
+ const scaled=Object.fromEntries(STATE_NAMES.map(k=>[k,raw[k]===0?0:raw[k]*(raw[k]<0?negative:positive)]));
+ return {...directTeacherTransition(scaled,before),version:3,abilityAverage,negative,positive,scaled};
 }
 export function teacherPolicyTransition(kind,before){
  validateTeacherStates(before);

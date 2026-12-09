@@ -34,7 +34,7 @@ export function validateTeacherStateHistory(world,commits,receipts){
  const contexts=new Map();
  const settle=(transition,{adopting=false}={})=>{
   if(!transition)return;
-  if(transition.version!==2){need(!head,'legacy state write after direct adoption');legacy=true;return;}
+  if(transition.version===1){need(!head,'legacy state write after direct adoption');legacy=true;return;}
   if(adopting)need(!head,'duplicate state adoption');
   else need(!legacy||head,'legacy states require a committed adoption');
   if(!adopting)need(eq(transition.before,head??INITIAL_STATES),'teacher state chain mismatch');

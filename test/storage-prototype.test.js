@@ -73,7 +73,7 @@ test('S1 attribution: disjoint UTF-8 partition sums exactly; changed IDs and rep
 });
 test('S1 prefix: null openings and aliased input roots never create mutable shared decoded roots',()=>{
  const w=runtimeScenario(),noOpening=createSave(w),restored=unpackPrefix(packPrefix(noOpening));assert.deepEqual(restored,noOpening);
- const aliased={kind:noOpening.kind,version:1,world:w,opening:w},copy=unpackPrefix(packPrefix(aliased));assert.deepEqual(copy.world,copy.opening);copy.world.random.events.state=1;assert.notEqual(copy.opening.random.events.state,1);
+ const aliased={kind:noOpening.kind,version:noOpening.version,world:w,opening:w},copy=unpackPrefix(packPrefix(aliased));assert.deepEqual(copy.world,copy.opening);copy.world.random.events.state=1;assert.notEqual(copy.opening.random.events.state,1);
 });
 test('S1 storage boundary: decoded v1 payload retains CAS, failed-write rollback and manual import/export',async()=>{
  let fail=false;const slots=new Map(),storage={async read(slot){assert.ok([1,2,3].includes(slot));return structuredClone(slots.get(slot)??{payload:null,token:null});},async write(slot,payload,expected){const prior=await this.read(slot);if(!sameToken(prior.token,expected))throw Object.assign(Error('stale'),{code:'STALE'});if(fail){fail=false;throw Error('quota');}const checked=restoreSave(payload),saved={payload:checked,token:saveToken({generation:(prior.token?.generation??0)+1,payload:checked})};slots.set(slot,saved);return structuredClone(saved);}};

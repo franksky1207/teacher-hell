@@ -1,3 +1,4 @@
+import {isDirectCareer} from './phase20-rules.js';
 /** The P-v1 journal is part of the existing world transaction history (not a
  * parallel save). A semester checkpoint retains only its effective prefix.
  * Existing v3 worlds without a P journal may adopt it prospectively. */
@@ -217,7 +218,7 @@ export function validatePCareerHistory(world,commits,receipts){
      const owner=commits.get(pCareerReceiptKey(h.attemptId,h.operationId));
      const request=owner&&JSON.parse(owner.request);
      need(request?.operations.length===1&&request.operations[0].type==='tg-career-confirm'&&
-      owner.numericReceiptIds.includes(receipt.id)&&!owned.has(key)&&(receipt.tgTeacherState.version===2||equal(receipt.tgTeacherState.previousOffset,state.offset)),'T/G 四狀態與已保存的共同收據順序不符');
+      owner.numericReceiptIds.includes(receipt.id)&&!owned.has(key)&&(receipt.tgTeacherState.version>=2||equal(receipt.tgTeacherState.previousOffset,state.offset)),'T/G 四狀態與已保存的共同收據順序不符');
      if(receipt.tgTeacherState.version===1){state.offset=receipt.tgTeacherState.offset;state.numericReceiptCount++;}owned.add(key);
     }
    }
@@ -282,7 +283,11 @@ export function validatePCareerHistory(world,commits,receipts){
     const raw=draw.teacherDelta;
     if(raw){
      const id=createId('effect',[h.attemptId,'p-career',d.occurrenceKey,draw.storyId]),key=pCareerReceiptKey(h.attemptId,id),receipt=receipts.get(key);
-     need(d.receiptId===id&&!owned.has(key)&&commit.numericReceiptIds.includes(id)&&receipt?.date===h.at.date&&equal(JSON.parse(receipt.request).operation,{type:'p-teacher-state',category:draw.category,raw})&&(receipt.pTeacherState?.version===2||equal(receipt.pTeacherState?.previousOffset??null,state.offset)),'P 數值結算重複、錯位或缺少合法收據');
+     const transition=receipt?.pTeacherState;
+     const operation={type:'p-teacher-state',category:draw.category,raw,
+      ...(transition?.version===3&&isDirectCareer(world)?{abilityAverage:transition.abilityAverage}:{})};
+     need(d.receiptId===id&&!owned.has(key)&&commit.numericReceiptIds.includes(id)&&receipt?.date===h.at.date&&transition&&
+      equal(JSON.parse(receipt.request).operation,operation)&&(transition.version>=2||equal(transition.previousOffset,state.offset)),'P 數值結算重複、錯位或缺少合法收據');
      if(receipt.pTeacherState.version===1){state.offset=receipt.pTeacherState.offset;state.numericReceiptCount++;}owned.add(key);
     }else need(d.receiptId===null,'零數值 P 故事不得存入數值收據');
    }

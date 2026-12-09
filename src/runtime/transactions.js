@@ -1,3 +1,4 @@
+import {storyAbilityAverage} from '../player/p-state.js';
 import {PHASE20_RATING_KEY,capturePhase20RatingOpening} from './phase20-rating-data.js';
 import {isDirectCareer} from './phase20-rules.js';
 import {directStateCareer,finalHolidaySlot,stateOpening,teacherStatePolicyId} from './teacher-state-policy.js';
@@ -34,7 +35,7 @@ import { registerEventCatalogue, selectWorldEvents, admissionEvent, lifecycleCha
 import { careerRange } from '../calendar/calendar.js';
 import { executeSchool, arrangeReplenishment, dueTransfers } from './school.js';
 import { deriveWorldPanel } from '../social/reputation.js';
-import { STATE_NAMES } from '../player/panel.js';
+import { ABILITY_NAMES, STATE_NAMES } from '../player/panel.js';
 import { isCampOpeningPosition,isFormal, planPosition, planVacation, createCalendarBaseline, guardCalendarOperation, calendarAdmission, finishCalendarSlot, advanceFormalSlot } from './schedule.js';
 import { createId, validateId, validateEventEnvelope, restoreFoundationEnvelope, schoolEnrollmentReferences } from '../contracts/foundation.js';
 import { canonicalData, createSettlementSession, startSettlement } from '../changes/settlement.js';
@@ -146,9 +147,13 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       const {result}=outcome,factId=createId('fact',[eventId,'formal-outcome',result.resultId]);
       const effects=[];
       if(outcome.changes.length)effects.push({id:createId('effect',[eventId,'formal-deltas']),operation:{type:'direct',changes:outcome.changes}});
-      if(isDirectCareer(world))effects.push({id:createId('effect',[eventId,'formal-abilities']),
+      const direct=isDirectCareer(world);
+      // State uses the verified pre-result panel. Keep it before the C effect
+      // in the same atomic result so the receipt verifier sees the same head.
+      effects.push({id:createId('effect',[eventId,'formal-states']),operation:{type:'tg-teacher-state',storyType:reservation.type,raw:outcome.states,
+        ...(direct?{abilityAverage:storyAbilityAverage(Object.fromEntries(ABILITY_NAMES.map(k=>[k,panelBefore[k]])))}:{})}});
+      if(direct)effects.push({id:createId('effect',[eventId,'formal-abilities']),
         operation:{type:'tg-teacher-abilities',raw:outcome.teacherRaw}});
-      effects.push({id:createId('effect',[eventId,'formal-states']),operation:{type:'tg-teacher-state',storyType:reservation.type,raw:outcome.states}});
       world.random.events=result.randomAfter;
       numericSession=execute(world,command,{type:'confirm-choice',eventId,stageId,optionId:op.optionId,optionText},numericSession,receipt,false,eventId);
       numericSession=execute(world,command,{type:'fact',id:factId,eventId,stageId,subjectIds:participantIds,witnessIds:[world.identity.playerId],
@@ -179,7 +184,8 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       const compiled=pCompletion(world,op);data=compiled.data;
       if(compiled.numericOperation){
         naturalAt(world,numericSession,world.position);
-        numericSession.settle({attemptId:world.identity.attemptId,id:data.receiptId,sequence:numericSession.cursor().nextSequence,date:world.position.date,operation:compiled.numericOperation});
+        numericSession.settle({attemptId:world.identity.attemptId,id:data.receiptId,sequence:numericSession.cursor().nextSequence,date:world.position.date,operation:{...compiled.numericOperation,
+          ...(isDirectCareer(world)?{abilityAverage:storyAbilityAverage(numericSession.world().player.abilities)}:{})}});
         receipt.numericReceiptIds.push(data.receiptId);
       }
     }
@@ -625,16 +631,23 @@ export function prepareWorldOperation(saved,request,{tgSource=null}={}){
  catch(error){if(error instanceof WorldError)throw error;const wrapped=new WorldError(error.code??'INVALID',error.message);wrapped.cause=error;throw wrapped;}
 }
 
-/** Isolated verification entry: never exposed by the storage session, worker
- * or browser. Only the owned formal T/G path and its read marker are eligible.
+/** Isolated story verification, never exposed by the storage session, worker
+ * or browser. Only the formal T/G and P commands plus their read marker are eligible.
  * Delete this extra entry when later phases activate the direct career. */
-export function prepareDirectTgVerification(saved,request,{tgSource=null}={}){
+export function prepareDirectStoryVerification(saved,request,{tgSource=null}={}){
  const world=restoreWorldState(saved);
  ensure(isDirectCareer(world)&&request.operations?.length===1&&
-   ['tg-career-draw','tg-career-start','tg-career-confirm','tg-career-finish','panel-settlement-read'].includes(request.operations[0].type),
-   'PHASE20_NOT_ACTIVE','Only direct T/G verification is enabled');
+   ['tg-career-draw','tg-career-start','tg-career-confirm','tg-career-finish','p-adopt','p-draw','p-page','p-complete','panel-settlement-read'].includes(request.operations[0].type),
+   'PHASE20_NOT_ACTIVE','Only direct story verification is enabled');
  const result=prepareDraft(world,request,null,tgSource,false,true);
  return {world:restoreWorldState(result.world),receipt:result.receipt,duplicate:result.duplicate};
+}
+
+// Keep the existing 20-C test entry as a narrow source-compatible alias.
+export function prepareDirectTgVerification(saved,request,options){
+ ensure(request.operations?.length===1&&['tg-career-draw','tg-career-start','tg-career-confirm','tg-career-finish','panel-settlement-read'].includes(request.operations[0].type),
+  'PHASE20_NOT_ACTIVE','Only direct T/G verification is enabled');
+ return prepareDirectStoryVerification(saved,request,options);
 }
 
 /** Atomic ordered-command preparation. Each command uses the exact normal guards,

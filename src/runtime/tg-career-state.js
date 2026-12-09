@@ -1,3 +1,4 @@
+import {storyAbilityAverage} from '../player/p-state.js';
 import {isDirectCareer} from './phase20-rules.js';
 import {createId} from '../contracts/foundation.js';
 /** Formal T/G day locks use the existing atomic world journal and v3 save.
@@ -155,6 +156,7 @@ export function tgCareerStatus(w,reservation){
 
 function validateTgLifecycle(w,commits){
  const states=new Map(),locks=journal(w).dates,state=get(w),direct=isDirectCareer(w);
+ const numericReceipts=new Map(w.numeric.receipts.map(r=>[r.id,r]));
  const abilityReceipts=new Map(w.numeric.receipts.filter(r=>r.tgTeacherAbilities).map(r=>[r.id,r]));
  for(const h of state.history){
   if(!['tg-career-start','tg-career-confirm','tg-career-finish'].includes(h.type))continue;
@@ -186,6 +188,13 @@ function validateTgLifecycle(w,commits){
     need(receipt&&owner.numericReceiptIds.includes(abilityId)&&receipt.date===h.at.date&&
      ABILITY_NAMES.every(k=>receipt.tgTeacherAbilities.before[k]===h.data.panelBefore[k]&&
       receipt.tgTeacherAbilities.after[k]===h.data.panelAfter[k]),'C 能力數值與正式收據或面板不符');
+    const stateId=createId('effect',[h.eventId,'formal-states']),stateReceipt=numericReceipts.get(stateId);
+    need(stateReceipt?.tgTeacherState&&owner.numericReceiptIds.includes(stateId),'缺少正式四狀態收據');
+    const effect=stateReceipt.tgTeacherState;
+    if(effect.version===3)need(stateReceipt.sequence<receipt.sequence&&
+     effect.abilityAverage===storyAbilityAverage(receipt.tgTeacherAbilities.before)&&
+     STATE_NAMES.every(k=>effect.before[k]===h.data.panelBefore[k]&&effect.after[k]===h.data.panelAfter[k]),
+     '四狀態倍率與同一結果前六能力不符');
     abilityReceipts.delete(abilityId);
    }
    const rng=restoreRandom(h.data.beforeRandom);

@@ -233,7 +233,7 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: .4rem;
 }
-.phase20-notebook-desk .phase20-career__terms button { min-width: 0; overflow-wrap: anywhere; }
+.phase20-notebook-desk .phase20-career__terms button { min-width: 0; padding-inline: .35rem; }
 @media (max-width: 1100px) {
   .phase20-notebook-desk .phase20-career__terms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -251,8 +251,7 @@
   #app > .overlay > .phase20-notebook-desk .notebook-tabs .notebook-tab {
     min-width: 44px;
     min-height: 44px;
-    white-space: normal;
-    overflow-wrap: normal;
+    white-space: nowrap;
     padding-inline: .11rem;
     font-size: clamp(.68rem, 2.65vw, .91rem);
     line-height: 1.25;

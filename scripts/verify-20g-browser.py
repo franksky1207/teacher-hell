@@ -213,6 +213,35 @@ def exercise(browser, url, size, evidence, timeout_ms):
         screenshot('journal')
         act('notebook-tab:career')
         expect(notebook.locator('.phase20-career__terms button')).to_have_count(6)
+        assert notebook.locator('.phase20-career__terms button').evaluate_all(
+            '''buttons => buttons.every((button, index) => {
+                const lines = [...button.querySelectorAll('.ui-label-parts > span')], box = button.getBoundingClientRect();
+                if (lines.length !== 2 || lines[1].textContent !== (index === 0 ? '進行中' : '未開始')) return false;
+                const [title, state] = lines.map(line=>line.getBoundingClientRect());
+                const sameLine = state.top < title.bottom && title.top < state.bottom;
+                if (sameLine && state.left < title.right - 1) return false;
+                if (!sameLine && state.top < title.bottom - 1) return false;
+                if (innerWidth === 390 && !sameLine) return false;
+                return lines.every(line => {
+                    const rect = line.getBoundingClientRect();
+                    return rect.left >= box.left - 1 && rect.right <= box.right + 1 &&
+                        rect.top >= box.top && rect.bottom <= box.bottom + 1 &&
+                        getComputedStyle(line).whiteSpace === 'nowrap';
+                });
+            })''')
+        assert notebook.locator('.phase20-career__terms button').first.evaluate(
+            '''button => {
+                const previous = button.style.width;
+                button.style.width = '98px';
+                try {
+                    const [title, state] = [...button.querySelectorAll('.ui-label-parts > span')]
+                        .map(span => span.getBoundingClientRect());
+                    return state.top >= title.bottom - 1 &&
+                        title.right <= button.getBoundingClientRect().right &&
+                        state.right <= button.getBoundingClientRect().right;
+                } finally { button.style.width = previous; }
+            }''')
+        mark('semester_text_stays_inline_when_it_fits_and_wraps_as_whole_parts')
         screenshot('career')
         no_overflow('notebook')
         close_dialog(notebook)

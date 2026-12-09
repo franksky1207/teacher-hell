@@ -1,3 +1,4 @@
+import {labelParts} from './ui-label.js';
 import {seatNameMarkup} from './seat-label.js';
 import {retrySemester} from '../src/runtime/retry-checkpoint.js';
 import {PHASE20_RATING_WEIGHTS} from '../src/runtime/phase20-rating.js';
@@ -101,7 +102,7 @@ export function renderPhase20Career(data,{stageIndex=null,mode='timeline',albumI
    (t.breakdown?'<dl>'+t.breakdown.map(p=>'<dt>'+esc(p.label)+(Number.isFinite(p.weight)?'（'+score(p.weight)+'%）':'')+'</dt><dd>'+score(p.score)+'</dd>').join('')+'</dl>':'')+
    '<p class="phase20-ending">'+esc(t.ending)+'</p></article>';
  }else{
-  body='<nav class="phase20-career__terms" aria-label="六學期時間軸">'+data.stages.map((s,i)=>btn(s.title+'・'+s.status,'notebook-career-stage:'+i,index===i)).join('')+'</nav>'+
+  body='<nav class="phase20-career__terms" aria-label="六學期時間軸">'+data.stages.map((s,i)=>'<button type="button" data-action="notebook-career-stage:'+i+'" aria-pressed="'+(index===i)+'">'+labelParts(s.title,s.status)+'</button>').join('')+'</nav>'+
    (stage?.status==='已完成'?'<article><h4>'+esc(stage.title)+'</h4><p>'+esc(stage.date)+'・'+esc(stage.summary)+'</p>'+
     '<div class="phase20-split"><div><h5>六能力</h5><ul>'+changeRows(stage.abilities)+'</ul></div><div><h5>四狀態</h5><ul>'+changeRows(stage.states)+'</ul></div></div>'+
     '<h5>已知重要事件</h5><ul>'+stage.events.map(label=>'<li>'+esc(label)+'</li>').join('')+'</ul>'+

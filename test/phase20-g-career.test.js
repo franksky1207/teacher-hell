@@ -12,6 +12,8 @@ test('20-G new career reports exactly six stages and does not fabricate an album
  assert.deepEqual(d.stages.map(x=>x.status),['進行中',...Array(5).fill('未開始')]);
  assert.equal(d.album,null);assert.equal(d.terminal,null);
  assert.doesNotMatch(renderPhase20Career(d),/四狀態|已公布結果/);
+ assert.match(renderPhase20Career(d),/<span class="ui-label-parts"><span>高一上學期<\/span> <span>進行中<\/span>/);
+ assert.match(renderPhase20Career(d),/<span class="ui-label-parts"><span>高一下學期<\/span> <span>未開始<\/span>/);
  assert.match(renderPhase20Career(d,{mode:'rating'}),/正式總評於終局/);
  assert.match(renderPhase20Career(d,{mode:'album'}),/才可打開畢業紀念冊/);
  assert.equal(JSON.stringify(w),before);

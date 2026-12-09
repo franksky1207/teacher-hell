@@ -1,3 +1,4 @@
+import {labelParts} from './ui-label.js';
 /** Read-only view over the fixed civil school calendar. No career/session access. */
 import { calendarDay,careerRange,gradeAt,yearData,semester,examSchedule,assessmentCalendar,teachingTerm,requireCalendarVersion } from '../src/calendar/calendar.js';
 import { addDays,dayNumber,datesBetween,weekMonday,weekday } from '../src/calendar/civil.js';
@@ -135,7 +136,7 @@ export function renderCalendarView(state){
   if(!facts)return `<span class="career-calendar__outside" aria-hidden="true">${day}</span>`;
   const tags=[...new Set(facts.items.map(x=>x.kind))];
   const desc=[date,...(date<=state.today?[GRADE[facts.grade],KINDS[facts.kind]]:[]),...facts.items.map(x=>x.name)].join('，');
-  return `<button type="button" data-calendar-date="${date}" data-calendar-band="${facts.band}" data-calendar-kind="${facts.kind}" data-calendar-time="${date<state.today?'past':date===state.today?'today':'future'}" aria-label="${escape(desc)}" aria-pressed="${date===state.selected}"${date===state.today?' aria-current="date"':''}><span class="career-calendar__day">${day}</span><span class="career-calendar__tags" aria-hidden="true">${tags.map(t=>`<small data-tag="${t}">${category[t]}</small>`).join('')}</span><span class="career-calendar__names" aria-hidden="true">${facts.items.map(({name})=>escape(name)).join('、')}</span></button>`;
+  return `<button type="button" data-calendar-date="${date}" data-calendar-band="${facts.band}" data-calendar-kind="${facts.kind}" data-calendar-time="${date<state.today?'past':date===state.today?'today':'future'}" aria-label="${escape(desc)}" aria-pressed="${date===state.selected}"${date===state.today?' aria-current="date"':''}><span class="career-calendar__day">${day}</span><span class="career-calendar__tags" aria-hidden="true">${tags.map(t=>`<small data-tag="${t}">${category[t]}</small>`).join('')}</span><span class="career-calendar__names" aria-hidden="true">${facts.items.map(({name})=>'<span>'+escape(name)+'</span>').join('')}</span></button>`;
  }).join('');
  const selected=calendarFacts(state,state.selected);
  const starts=semesterStarts(state);
@@ -156,7 +157,7 @@ export function renderCalendarView(state){
  ${Object.entries(category).map(([kind,label])=>`<small data-tag="${kind}">${label}</small>`).join('')}</div>
  <div class="career-calendar__grid" aria-label="${y} 年 ${m} 月">
  ${DAYS.map(w=>`<span class="career-calendar__weekday">週${w}</span>`).join('')}${cells}</div></div>
- <div class="career-calendar__side"><section class="career-calendar__details" aria-live="polite"><p class="career-calendar__eyebrow">日期詳情</p><h3>${selected.date}　星期${DAYS[weekday(selected.date)-1]}</h3>
+ <div class="career-calendar__side"><section class="career-calendar__details" aria-live="polite"><p class="career-calendar__eyebrow">日期詳情</p><h3>${labelParts(selected.date,'星期'+DAYS[weekday(selected.date)-1])}</h3>
  <p>${selectedCaption}</p>${details?`<ul>${details}</ul>`:'<p>沒有另列的固定事項。</p>'}${link}</section>
  <section class="career-calendar__upcoming" aria-label="接下來的固定行程"><h3>接下來的固定行程</h3>${overview.length?
  '<ol>'+overview.map(a=>'<li><time datetime="'+a.date+'">'+a.date+'</time><strong>'+escape(a.name)+'</strong> <span>'+a.days+' 天後</span></li>').join('')+'</ol>':'<p>目前沒有其他已排定的重要行程。</p>'}</section></div></div>`;

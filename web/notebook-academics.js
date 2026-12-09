@@ -1,3 +1,4 @@
+import {labelParts} from './ui-label.js';
 import {seatNameMarkup} from './seat-label.js';
 import {projectPublishedAssessments} from '../src/runtime/notebook-assessment.js';
 import {renderAcademicClass,renderAcademicIndividual} from './phase20-academics.js';
@@ -94,7 +95,7 @@ export function renderNotebookAcademics(data,{mode='class',examKey=null,subject=
  const table=data.classTable;
  const classTable=table?`<section class="notebook-class-summary" aria-label="已公布班級成績總表"><h4>${esc(table.label)}・班級學期成績總表</h4><p class="notebook-hint">僅列出已公布的正式成績；尚無資料以破折號顯示，不補造排名。</p><div class="notebook-academic-table-wrap"><table class="notebook-academic-table"><thead><tr><th>學生</th>${table.subjects.map(s=>`<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>${table.students.map(st=>`<tr><th scope="row">${seatNameMarkup(st.seatNo,st.name)}</th>${table.subjects.map(subject=>`<td>${finite(st.marks[subject])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`:'<p>目前沒有已公布的完整學期班級成績。</p>';
  const roster=data.students.map(s=>`<button type="button" data-action="notebook-academic-student:${esc(s.id)}" class="notebook-academic-student roster-card-person${data.selectedId===s.id?' notebook-academic-active':''}" aria-pressed="${data.selectedId===s.id}">${seatNameMarkup(s.seatNo,s.name,{stacked:true})}</button>`).join('');
- const termButtons=data.selectedId?data.terms.map(t=>`<button type="button" data-action="notebook-academic-term:${esc(t.id)}" class="notebook-academic-term${data.selectedTerm===t.id?' notebook-academic-active':''}" aria-pressed="${data.selectedTerm===t.id}">${esc(t.label)}${t.closed?'':'（未結算）'}</button>`).join(''):'';
+ const termButtons=data.selectedId?data.terms.map(t=>`<button type="button" data-action="notebook-academic-term:${esc(t.id)}" class="notebook-academic-term${data.selectedTerm===t.id?' notebook-academic-active':''}" aria-pressed="${data.selectedTerm===t.id}">${labelParts(t.label,t.closed?null:'未結算')}</button>`).join(''):'';
  let content='<p>請選擇學生查閱個人成績與學分。</p>';
  if(data.selectedId){
   const student=data.students.find(s=>s.id===data.selectedId);

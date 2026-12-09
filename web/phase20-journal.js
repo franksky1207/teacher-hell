@@ -1,3 +1,4 @@
+import {labelParts} from './ui-label.js';
 import {yearData} from '../src/calendar/calendar.js';
 import {TG_INTERACTION_FACT} from '../src/runtime/student-exposure.js';
 import {tgCareerStory} from '../src/runtime/tg-career-catalog.js';
@@ -100,7 +101,7 @@ export function renderPhase20Journal(data,{mode='time',date='',termFilter='',per
  const days=[];
  for(let d=start;d.startsWith(first);d=addDays(d,1)){
   if(d===start)for(let n=1;n<weekday(d);n++)days.push('<span aria-hidden="true"></span>');
-  days.push(marks.has(d)?button(d.slice(8)+'・'+marks.get(d),'notebook-log-date:'+d,date===d):'<span>'+d.slice(8)+'</span>');
+  days.push(marks.has(d)?'<button type="button" data-action="notebook-log-date:'+d+'" aria-pressed="'+(date===d)+'" aria-label="'+d+'，'+marks.get(d)+' 件事件">'+labelParts(d.slice(8),marks.get(d)+'件')+'</button>':'<span>'+d.slice(8)+'</span>');
  }
  const calendar=mode==='calendar'?'<section class="phase20-log__calendar"><h4>已發生事件月曆｜'+esc(first)+'</h4>'+
   button('上一月','notebook-log-month:'+previous)+button('下一月','notebook-log-month:'+next)+

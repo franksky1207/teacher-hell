@@ -1,6 +1,7 @@
 /** UI-2 developer-only visual fixtures; all rendering goes through formal story-view.
  * No event engine, save slots, world mutations, or fictional disclosures. */
 import {renderStoryView} from './story-view.js';
+import {sceneImageUrls} from './scene-context.js';
 import {mountStoryPortraits} from './story-portraits.js';
 import {FULL_SHEET_EXPRESSIONS} from './full-sheet-preview.js';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
@@ -41,18 +42,24 @@ export function ui2PreviewProjection(state){
   waiting:false,canResume:false,ended:false,
   sceneView:{label:'開發驗收場景',speaker,cast}};
 }
-export function renderUi2Preview(state,modeControl=null){
- const chosen=UI2_CASES.find(x=>x[0]===state.caseId);
- const desktop=new URL('./web/assets/backgrounds/desktop/school-classroom-day.webp',document.baseURI).href;
- const mobile=new URL('./web/assets/backgrounds/mobile/school-classroom-day.webp',document.baseURI).href;
+export function ui2ExpressionControls(state){
+ return `<label>左邊表情 <select data-ui2-left-expression>${expressions.map((x,i)=>`<option value="${i}" ${state.leftExpression===i?'selected':''}>${labels[i]}</option>`).join('')}</select></label><label>右邊表情 <select data-ui2-right-expression>${expressions.map((x,i)=>`<option value="${i}" ${state.rightExpression===i?'selected':''}>${labels[i]}</option>`).join('')}</select></label>`;
+}
+export function ui2PreviewControls(state){
+ return `<label>情境 <select data-ui2-case>${UI2_CASES.map(([id,label])=>`<option value="${id}" ${state.caseId===id?'selected':''}>${escape(label)}</option>`).join('')}</select></label>${ui2ExpressionControls(state)}`;
+}
+export function renderUi2Preview(state,modeControl=null,studio=null){
+ const shown=studio?.narration?{...state,caseId:studio.narration}:state;
+ const chosen=UI2_CASES.find(x=>x[0]===shown.caseId);
+ const urls=studio?.entry?sceneImageUrls(studio.entry,document.baseURI):null;
+ const desktop=urls?.desktop??new URL('./web/assets/backgrounds/desktop/school-classroom-day.webp',document.baseURI).href;
+ const mobile=urls?.mobile??new URL('./web/assets/backgrounds/mobile/school-classroom-day.webp',document.baseURI).href;
  return `<main class="game game--story ui2-preview" style="--ui2-bg-desktop:url('${desktop}');--ui2-bg-mobile:url('${mobile}')">
-  <div class="top">${modeControl??'UI-2｜正式劇情畫面視覺驗收・示範資料，不會寫入遊戲'}</div>
-  <nav class="ui2-preview-tools" aria-label="劇情預覽控制">
-   <label>情境 <select data-ui2-case>${UI2_CASES.map(([id,label])=>`<option value="${id}" ${state.caseId===id?'selected':''}>${escape(label)}</option>`).join('')}</select></label>
-   <label>左邊表情 <select data-ui2-left-expression>${expressions.map((x,i)=>`<option value="${i}" ${state.leftExpression===i?'selected':''}>${labels[i]}</option>`).join('')}</select></label><label>右邊表情 <select data-ui2-right-expression>${expressions.map((x,i)=>`<option value="${i}" ${state.rightExpression===i?'selected':''}>${labels[i]}</option>`).join('')}</select></label>
-   <button type="button" data-action="dev-center">返回測試中心</button>
-  </nav>
-  ${renderStoryView(ui2PreviewProjection(state))}
+  ${studio?'':`<div class="top">${modeControl??'UI-2｜正式劇情畫面視覺驗收・示範資料，不會寫入遊戲'}</div>`}
+  ${studio?'':`<nav class="ui2-preview-tools" aria-label="劇情預覽控制">
+   ${ui2PreviewControls(state)}
+  </nav>`}
+  ${renderStoryView(ui2PreviewProjection(shown))}
   <p class="ui2-preview-caption" role="status">${state.confirmed?'已示範確認，沒有實際寫入任何遊戲資料。':'場景、人物、選項均為展示資料；選項點擊只模擬呈現。'}　${escape(chosen?.[1]??'')}</p>
  </main>`;
 }

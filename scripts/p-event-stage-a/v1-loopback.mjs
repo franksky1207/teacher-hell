@@ -14,7 +14,8 @@ const p6Flag=/^--with-p6(?:=([1-4]))?$/.exec(modeFlag??'');
 if(!/^\d+$/.test(rawPort)||port>65535||port<0||extra.length||(modeFlag&&modeFlag!=='--synthetic-test'&&!p6Flag))
  throw new TypeError('usage: node scripts/p-event-stage-a/v1-loopback.mjs [PORT] [--synthetic-test|--with-p6[=WEEKS_1-4]]');
 const root=await realpath(fileURLToPath(new URL('../../',import.meta.url)));
-const sourceCommit=execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const sourceCommit=process.env.ISOLATED_SOURCE_COMMIT??execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+if(!/^[a-f0-9]{40}$/.test(sourceCommit))throw new Error('Expected commit SHA for the isolated source snapshot');
 await mkdir(resolve(root,'work'),{recursive:true});
 const cache=await mkdtemp(resolve(root,'work/.v1-loopback-'));
 const readers=new Set(['index.html','reader.js','reader.css','reader-core.js','p-reader.js']);
@@ -45,6 +46,7 @@ try{
    if(path.endsWith('/'))path+='index.html';
    let bytes;
    if(path==='preview/index.html')bytes=await allowedFile(root,'web/index.html');
+   else if(path==='studio/index.html')bytes=await allowedFile(root,'web/studio.html');
    else if(path==='preview/preview-release.json')bytes=previewMeta;
    else if(path==='stories/release.json')bytes=readerMeta;
    else if(path==='stories/p-story-library.js')bytes=await allowedFile(root,'web/p-story-library.js');

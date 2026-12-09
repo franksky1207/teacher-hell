@@ -5,7 +5,7 @@ const BACKGROUND_PREVIEW_STATES=catalogue.BACKGROUND_PREVIEW_STATES??{};
 // Reuse the main catalogue label function. Historic candidate bundles lack it.
 export const shownVariant=entry=>catalogue.backgroundVariantLabel?.(entry)??(entry.seasonal&&entry.variant==='day'?'夏季':BACKGROUND_VARIANT_LABELS[entry.variant]??entry.variant);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function renderBackgroundPreview(){
+export function renderBackgroundPreview({allowOcclusionDemo=true}={}){
  return `<section class="background-preview" aria-label="背景圖預覽">
   <div class="background-layout">
    <aside class="background-sidebar" data-bg-sidebar>
@@ -24,7 +24,7 @@ export function renderBackgroundPreview(){
      </div>
     </div>
     <div class="background-nav-step"><button type="button" data-bg-prev>‹ 上一張</button><span data-bg-index>1／${BACKGROUND_ENTRIES.length}</span><button type="button" data-bg-next>下一張 ›</button></div>
-    <div class="background-tools"><label>畫面遮擋測試 <select data-bg-cast-choice><option value="none">純背景</option><option value="one">單人＋對話框</option><option value="two">雙人＋對話框</option></select></label><button type="button" data-bg-expand>放大檢視</button></div>
+    <div class="background-tools">${allowOcclusionDemo?`<label>畫面遮擋測試 <select data-bg-cast-choice><option value="none">純背景</option><option value="one">單人＋對話框</option><option value="two">雙人＋對話框</option></select></label>`:''}<button type="button" data-bg-expand>放大檢視</button></div>
     <p class="background-status" data-bg-status role="status"></p>
     <p class="background-help">手機與桌機都能切換兩種圖片方向。缺少正式圖片時會顯示提示，不會用另一方向代替。</p>
    </div>
@@ -51,7 +51,7 @@ export function mountBackgroundPreview(root){
   variants.innerHTML=scene.variants.map(v=>'<button type="button" data-bg-variant="'+esc(v)+'" aria-pressed="'+(e.variant===v)+'">'+esc(shownVariant({...e,variant:v}))+'</button>').join('');
  };
  const drawCast=()=>{
-  const type=choice.value;
+  const type=choice?.value??'none';
   cast.hidden=type==='none';
   cast.innerHTML=type==='none'?'':'<div class="background-people">'+Array.from({length:type==='two'?2:1},()=>'<span class="background-test-person"></span>').join('')+'</div><div class="background-test-dialog">對話框遮擋測試（示意）</div>';
  };
@@ -91,7 +91,7 @@ export function mountBackgroundPreview(root){
  });
  root.querySelectorAll('[data-bg-direction]').forEach(b=>b.addEventListener('click',()=>{direction=b.dataset.bgDirection;update();}));
  prev.addEventListener('click',()=>pick(index-1));next.addEventListener('click',()=>pick(index+1));
- choice.addEventListener('change',drawCast);
+ choice?.addEventListener('change',drawCast);
  toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('background-sidebar--open');toggle.setAttribute('aria-expanded',String(open));});
  root.querySelector('[data-bg-expand]').addEventListener('click',()=>{
   if(document.fullscreenElement===wrap){document.exitFullscreen?.();return;}

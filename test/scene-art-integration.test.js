@@ -66,7 +66,7 @@ test('15-D: preview uses production renderer for all special art states, no save
   assert.match(fixture.html,/class="story-view/);
   if(kind!=='phone')assert.match(fixture.html,/story-view--avg/);
   assert.match(fixture.html,/data-scene-wear/);
-  assert.match(fixture.html,/data-action="dev-center"/);
+  assert.doesNotMatch(fixture.html,/data-action="dev-center"/);
   assert.doesNotMatch(fixture.html,/data-action="(?:load|delete|import):/);
  }
  const casual=renderScenePreview('fieldtrip','two','grade1-autumn-trip').html;

@@ -10,7 +10,9 @@ export async function createPreviewServer(directory) {
     if (!['GET','HEAD'].includes(request.method)) { response.writeHead(405,{Allow:'GET, HEAD'}); response.end(); return; }
     try {
       const pathname = decodeURIComponent(new URL(request.url,'http://localhost').pathname);
-      const candidate = resolve(root, `.${pathname === '/' ? '/index.html' : pathname}`);
+      // Mirror the Pages /preview/ mount without duplicating its asset tree.
+      const appPath = pathname.startsWith('/preview/') ? pathname.slice('/preview'.length) : pathname;
+      const candidate = resolve(root, `.${appPath === '/' ? '/index.html' : appPath}`);
       let path = await realpath(candidate);
       if ((await stat(path)).isDirectory()) path = await realpath(resolve(path,'index.html'));
       if (!path.startsWith(root+sep) || !(await stat(path)).isFile()) throw new Error('Outside build');

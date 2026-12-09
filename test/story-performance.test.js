@@ -202,7 +202,7 @@ test('isolated full demo displays the approved actors and backgrounds, with eigh
  assert.equal(demo.detail.results.length,8);
  assert.deepEqual(at(0).view,storyPreviewProjection(loadAvgDemo(),state).view);
  // The formal index stays clean; the built-in demonstration moved to AVG Settings.
- const shell=readFileSync(new URL('../web/game.js',import.meta.url),'utf8');
+ const shell=readFileSync(new URL('../web/studio.js',import.meta.url),'utf8');
  assert.match(shell,/button\('完整演出示範（合成）','avg-demo'\)/);
  assert.match(shell,/storyId:AVG_DEMO_ID,preview:loadAvgDemo\(\),pStory:null/);
  const game=renderStoryPerformancePreview({...state,storyId:AVG_DEMO_ID,preview:demo,index:[]});

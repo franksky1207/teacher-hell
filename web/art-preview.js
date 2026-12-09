@@ -19,13 +19,13 @@ export function renderArtPreview(){
  </section>`;
 }
 
-export function mountArtPreview(root){
+export function mountArtPreview(root,{allowOcclusionDemo=true}={}){
  if(!root)return;
  const category=root.querySelector('[data-art-preview-category]');
  const content=root.querySelector('[data-art-preview-content]');
  const show=()=>{
   if(category.value==='backgrounds'){
-   content.innerHTML=renderBackgroundPreview();
+   content.innerHTML=renderBackgroundPreview({allowOcclusionDemo});
    mountBackgroundPreview(content.querySelector('.background-preview'));
   }else if(category.value==='silhouettes'){
    content.innerHTML=renderNpcSilhouettePreview();

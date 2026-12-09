@@ -1,4 +1,5 @@
 import {labelParts} from './ui-label.js';
+import {mountStudioEntry} from './studio-entry.js';
 import {seatLabel} from './seat-label.js';
 import {mountCareerGuide} from './career-guide.js';
 import {renderPhase20Menu} from './phase20-menu.js';
@@ -13,17 +14,13 @@ import {pendingPanelSettlement} from '../src/runtime/panel-settlement.js';
 import {renderPanelSettlement} from './panel-settlement-view.js';
 import {tgCareerProgress} from '../src/runtime/tg-career-state.js';
 import {createCalendarView,mountCalendarView} from './calendar-view.js';
-import {AVG_DEMO_ID,loadAvgDemo,loadStoryIndex,loadStoryPreview,renderStoryPerformancePreview,adjacentAvgResultId,DEFAULT_G_COSTUME_CONTEXT,resolveGCostumeTrigger,withGPreviewCostumeContext,currentPreviewAppVersion,isIsolatedBatchPreview,loadPreviewReleaseInfo,loadStoryReleaseInfo,detectPreviewUpdate,classifyPreviewLoadError} from './story-performance-preview.js';
-import {choosePreviewCast,renderPreviewCastControls} from './story-preview-cast.js';
-import {renderAvgStoryPicker,pickAvgStories,pickPAvgStories} from './story-preview-picker.js';
-import {allowSyntheticP,loadPRelease,loadPStory} from './p-story-library.js';
-import {assertPPreviewAssetVersion,projectPPage,renderPStoryAvg,pAvgAction} from './p-story-avg.js';
+import {pAvgAction} from './p-story-avg.js';
 import {loadPCareerStory,projectPCareerStory,makePCareerStoryRequest,pFestivalRecap} from './p-career-view.js';
 import {loadTGCareerAvg,projectTGCareerAvg,tgCareerPresentationKey,tgCareerAvgAction,tgCareerInteractionHandoff} from './tg-career-view.js';
 import {tgCurrentCareerReservation,tgCareerStatus} from '../src/runtime/tg-career-state.js';
 import {currentPCareerStory,currentPCareerOccurrence,pCareerSpringSummary,pCareerStoryMetadata} from '../src/runtime/p-career-state.js';
-import {MusicPlayer,MUSIC_TRACKS} from './music-player.js';
-import {contextMusic,gameMusic,slotActivityKinds} from './music-context.js';
+import {MusicPlayer} from './music-player.js';
+import {gameMusic,slotActivityKinds} from './music-context.js';
 import {nextProgression} from '../src/runtime/progression.js';
 import {makeTeacherProfile,teacherDisplayName} from '../src/runtime/teacher-profile.js';
 import { readAftercare } from '../src/runtime/aftercare.js';
@@ -41,12 +38,8 @@ import {renderStoryView} from './story-view.js';
 import {selectScene,sceneImageUrls} from './scene-context.js';
 import {studentArtForActor} from './story-scene.js';
 import {storyCostume} from './story-art-context.js';
-import {renderScenePreview} from './scene-preview.js';
 import {mountSceneBackground} from './scene-background.js';
-import {renderSpecialStoryBody} from './story-formats.js';
-import {makeUi2PreviewState,renderUi2Preview,mountUi2Preview,ui2PreviewAction} from './ui2-preview.js';
 import {mountStoryPortraits} from './story-portraits.js';
-import {renderArtPreview,mountArtPreview} from './art-preview.js';
 import {currentStory,makeStoryRequest} from './story-controller.js';
 import {createDirectAbilityDraft,rerollDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
 import {isDirectCareer,isIntegratedDirectCareer} from '../src/runtime/phase20-rules.js';
@@ -68,7 +61,6 @@ document.documentElement.dataset.phase20Phone=String(isPhone);
 const music=new MusicPlayer();
 function preferenceStorage(){try{return globalThis.localStorage;}catch{return null;}}
 setAvgTextSize(document.documentElement,readAvgTextSize(preferenceStorage()),null);
-let musicPreviewMood='school';
 // Resolve original shared art from the published preview root, not versioned JS.
 const gateDesktop=new URL('./web/assets/backgrounds/desktop/school-gate-day.webp',document.baseURI).href;
 const gateMobile=new URL('./web/assets/backgrounds/mobile/school-gate-day.webp',document.baseURI).href;
@@ -76,8 +68,6 @@ app.style.setProperty('--fallback-gate-desktop',`url("${gateDesktop}")`);
 app.style.setProperty('--fallback-gate-mobile',`url("${gateMobile}")`);
 // Keep former preview careers intact; the clean eventless preview uses
 // its existing separate development IndexedDB namespace.
-const previewFlags=new URLSearchParams(location.search);
-const developerView=previewFlags.get('dev')==='1'||previewFlags.get('p-test')==='1'||isIsolatedBatchPreview();
 const progressionOptions={enablePCareer:true,enableTGCareer:true,enableP6:true};
 const storage=createIndexedDBStorage({factory:indexedDB,namespace:'test',testId:'preview-no-events'});
 let current=null,slot=0,draft=null,proposal=null,screen='home',openingPage=0,storyBusy=false;
@@ -170,284 +160,6 @@ function makeTgCareerRequest(world,reservation,action,details={}){
   actorId:world.identity.playerId,attemptId:world.identity.attemptId,expectedRevision,preconditions:[],
   calendarContext:{kind:'formal-event'},operations:[{type,storyId:reservation.storyId,...details}]};
 }
-let ui2PreviewState=makeUi2PreviewState();
-let ui4PreviewCase='phone',ui4PreviewPage=0;
-let scenePreviewCase='opening',scenePreviewCast='two',scenePreviewWear='auto';
-const AVG_MODES=[['formal','正式故事演出'],['reader','故事閱讀'],['free','自由演出'],['scene','場景測試']];
-const avgPreview={index:[],base:null,storyId:null,indexSourceCommit:null,isolated:isIsolatedBatchPreview(document.baseURI),updateAvailable:null,indexLoading:false,indexError:'',preview:null,castSelection:{},costumeContext:{...DEFAULT_G_COSTUME_CONTEXT},page:0,resultPage:0,selected:null,showingResult:false,resultId:'R1',loading:false,error:'',pStory:null,pEnded:false};
-let lastUpdateCheckAt=0;
-const avgPicker={kind:'T',term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'P1',event:'all',pGroup:'all',pTopic:'all',query:'',page:0};
-const pCatalog={release:null,loading:false,error:''};
-// The modal is a transaction: its selected story/cast never alters the stage until confirmed.
-let avgDraft=null;
-const storyReaderUrl=new URL('../stories/',document.baseURI);
-const hostedStoryReaderUrl=new URL('https://franksky1207.github.io/teacher-hell/stories/');
-const localPreview=['127.0.0.1','localhost'].includes(storyReaderUrl.hostname);
-const pTestMode=allowSyntheticP(location);
-async function openPAvgCatalog({force=false}={}){
- if(pCatalog.loading||(!force&&pCatalog.release))return;
- pCatalog.loading=true;pCatalog.error='';refreshAvgSettings();
- try{
-  const release=await loadPRelease(new URL('p-data/',storyReaderUrl),{allowSynthetic:pTestMode});
-  if(release.mode==='production')assertPPreviewAssetVersion(release,await loadPreviewReleaseInfo(document.baseURI));
-  pCatalog.release=release;
- }
- catch(error){pCatalog.release=null;pCatalog.error='無法載入 P 故事清單：'+error.message;}
- finally{pCatalog.loading=false;refreshAvgSettings();}
-}
-function avgModeControl(mode){
- return `<label class="avg-mode-control">AVG 測試模式 <select data-avg-mode>${AVG_MODES.map(([id,label])=>
-  `<option value="${id}"${mode===id?' selected':''}>${label}</option>`).join('')}</select></label>`;
-}
-function showScenePreview(){
- screen='scene-preview';
- const preview=renderScenePreview(scenePreviewCase,scenePreviewCast,scenePreviewWear,avgModeControl('scene'));
- set(preview.html,contextMusic(preview.context));
- mountSceneBackground(app.querySelector('.scene-preview'),preview.entry,{preview:true,simulateMissing:preview.simulateMissing,caption:app.querySelector('.scene-preview__load')});
- void mountStoryPortraits(app);
-}
-function showUi2Preview(){
- screen='ui2-preview';set(renderUi2Preview(ui2PreviewState,avgModeControl('free')));mountUi2Preview(app);
-}
-function showFormalPreview(){
- screen='avg-formal';
- const preview=avgPreview.pStory?renderPStoryAvg(avgPreview.pStory,{page:avgPreview.page,ended:avgPreview.pEnded}):renderStoryPerformancePreview(avgPreview);
- set(preview.html,preview.music);
- if(preview.entry)mountSceneBackground(app.querySelector('.avg-story-preview'),preview.entry,{
-  preview:true,caption:app.querySelector('[data-avg-background-status]')
- });
- void mountStoryPortraits(app);
-}
-const isGStoryId=id=>typeof id==='string'&&/^G\d{4}$/.test(id);
-function renderGCostumeControls(context={}){
- const season=context?.season==='winter'?'winter':'summer';
- const dayType=context?.dayType==='sports'?'sports':'uniform';
- return '<section class="avg-settings-costume" aria-label="G 故事服裝情境"><h3>G 故事服裝情境</h3>'+
-  '<label>季節 <select data-avg-g-season>'+
-   '<option value="summer"'+(season==='summer'?' selected':'')+'>夏季</option>'+
-   '<option value="winter"'+(season==='winter'?' selected':'')+'>冬季</option>'+
-  '</select></label> '+
-  '<label>平日服裝情境 <select data-avg-g-daytype>'+
-   '<option value="uniform"'+(dayType==='uniform'?' selected':'')+'>制服日</option>'+
-   '<option value="sports"'+(dayType==='sports'?' selected':'')+'>運動服日</option>'+
-  '</select></label>'+
-  '</section>';
-}
-function avgSettingsContent(){
- const draft=avgDraft;
- const ready=!!(draft?.preview||draft?.pStory)&&!draft.loading;
- const active=ready&&(avgPreview.pStory?.id??avgPreview.preview?.detail.storyId)===draft.storyId;
- const title=draft?.pStory?.title??draft?.preview?.detail.title??avgPreview.index.find(s=>s.storyId===draft?.storyId)?.title??'尚未選擇故事';
- const showGCostume=isGStoryId(draft?.storyId);
- return '<div class="avg-settings-body">'+
-  avgModeControl('formal')+
-  button('完整演出示範（合成）','avg-demo')+
-  renderAvgStoryPicker(avgPreview.index,avgPicker,draft?.storyId??'',pCatalog)+
-  '<p class="avg-settings-selection" role="status">已選故事：'+esc(draft?.storyId??'尚未選擇')+'｜'+esc(title)+'</p>'+
-  (showGCostume?renderGCostumeControls(draft?.costumeContext):'')+
-  '<section class="avg-settings-cast"><h3>人物選擇</h3>'+
-  (draft?.loading?'<p>正在讀取故事及人物槽位…</p>':
-   draft?.pStory?'<p>P 人物及素材固定採用該篇驗收資料，不替換人物。</p>':
-   draft?.preview?renderPreviewCastControls(draft.preview,draft.castSelection):
-   '<p>請先選擇故事，再選擇人物。</p>')+
-  '</section>'+
-  (avgPreview.updateAvailable?'<div class="avg-update-banner" role="status"><span>偵測到新版 AVG 預覽'+(avgPreview.preview?'（載入最新版將會重新整理頁面，目前的 AVG 演出進度會重新開始）':'')+'</span> '+button('載入最新版','avg-load-latest')+'</div>':'')+
-  (avgPreview.indexError?'<p class="error" role="alert">'+esc(avgPreview.indexError)+'</p>':'')+
-  (draft?.error?'<p class="error" role="alert">'+esc(draft.error)+'</p>':'')+
-  '<nav class="avg-settings-actions" aria-label="試演操作">'+
-  button(active?'確認套用設定':'確認並開始試演','avg-start',ready?'':'disabled')+
-  (avgPreview.showingResult?button('回到開場','avg-back-opening'):'')+
-  (avgPreview.indexError?button('重新載入故事清單','avg-reload-index'):'')+
-  button('返回測試中心','dev-center')+
-  '</nav></div>';
-}
-function openAvgSettings(){
- if(screen!=='avg-formal')return;
- if(document.querySelector('.overlay'))return;
- void checkAvgPreviewUpdate();
- avgDraft={storyId:avgPreview.pStory?.id??avgPreview.preview?.detail.storyId??null,preview:avgPreview.preview,pStory:avgPreview.pStory,
-  castSelection:{...avgPreview.castSelection},costumeContext:{...avgPreview.costumeContext},loading:false,error:''};
- dialog('AVG 試演設定',avgSettingsContent());
-}
-function refreshAvgSettings(focusSelector=null){
- const body=app.querySelector('.overlay .avg-settings-body');
- if(!body)return;
- const parent=body.closest('.dialog'),parentTop=parent?.scrollTop??0;
- const resultsScroll=body.querySelector('.avg-picker__results')?.scrollTop??0;
- body.outerHTML=avgSettingsContent();
- const updated=app.querySelector('.overlay .avg-picker__results');
- if(updated)updated.scrollTop=resultsScroll;
- if(parent)parent.scrollTop=parentTop;
- if(focusSelector)app.querySelector('.overlay '+focusSelector)?.focus();
-}
-async function chooseAvgDraftStory(id){
- if(!avgDraft||avgDraft.loading||screen!=='avg-formal')return;
- if(avgPicker.kind==='P'){
-  const release=pCatalog.release,row=release?.stories.find(item=>item.id===id);
-  if(!row)return;
-  const draft=avgDraft;
-  draft.storyId=id;draft.preview=null;draft.pStory=null;draft.castSelection={};draft.error='';draft.loading=true;
-  refreshAvgSettings();
-  try{
-   const story=await loadPStory(release,row);
-   // Reject incompatible data before changing the active story or stage.
-   story.pages.forEach((_,index)=>projectPPage(story,index));
-   draft.pStory=story;
-  }catch(error){draft.error='無法讀取 P 故事：'+error.message;}
-  finally{draft.loading=false;if(avgDraft===draft&&screen==='avg-formal')refreshAvgSettings();}
-  return;
- }
- if(!avgPreview.index.some(s=>s.storyId===id))return;
- if(avgDraft.storyId===id&&avgDraft.preview)return;
- avgDraft.pStory=null;
- const draft=avgDraft;
- if(avgPreview.preview?.detail.storyId===id){
-  draft.storyId=id;
-  draft.preview=isGStoryId(id)?withGPreviewCostumeContext(avgPreview.preview,draft.costumeContext):avgPreview.preview;
-  draft.castSelection={...avgPreview.castSelection};draft.loading=false;draft.error='';
-  refreshAvgSettings();return;
- }
- draft.storyId=id;draft.preview=null;draft.castSelection={};draft.error='';draft.loading=true;
- refreshAvgSettings();
- try{
-  if(!avgPreview.base)throw Error('故事清單尚未載入，請稍後再試');
-  const summary=avgPreview.index.find(item=>item.storyId===id);
-  const trigger=isGStoryId(id)?resolveGCostumeTrigger(draft.costumeContext):null;
-  draft.preview=await loadStoryPreview(avgPreview.base,summary,trigger);
- }catch(error){draft.error='無法讀取故事：'+error.message;}
- finally{
-  draft.loading=false;
-  if(avgDraft===draft&&screen==='avg-formal')refreshAvgSettings();
- }
-}
-function confirmAvgDraft(){
- const draft=avgDraft;
- if(!(draft?.preview||draft?.pStory)||draft.loading||screen!=='avg-formal')return;
- if(draft.pStory){
-  if(avgPreview.pStory?.id!==draft.pStory.id||avgPreview.pStory!==draft.pStory)Object.assign(avgPreview,{page:0,pEnded:false});
-  Object.assign(avgPreview,{pStory:draft.pStory,storyId:draft.storyId,preview:null,showingResult:false,error:''});
-  avgDraft=null;close();showFormalPreview();return;
- }
- avgPreview.pStory=null;avgPreview.pEnded=false;
- const same=avgPreview.preview?.detail.storyId===draft.storyId;
- const preservedResult=avgPreview.resultId;
- const nextPreview=isGStoryId(draft.storyId)?withGPreviewCostumeContext(draft.preview,draft.costumeContext):draft.preview;
- if(same){
-  avgPreview.preview=nextPreview;
-  avgPreview.castSelection={...draft.castSelection};
-  avgPreview.costumeContext={...draft.costumeContext};
-  avgPreview.error='';
- }else{
-  Object.assign(avgPreview,{
-   storyId:draft.storyId,preview:nextPreview,castSelection:{...draft.castSelection},
-   costumeContext:{...draft.costumeContext},
-   page:0,resultPage:0,selected:null,showingResult:false,
-   resultId:nextPreview.detail.results[0]?.id??'R1',error:''
-  });
- }
- // A re-confirmation of the same story only changes its cast/costume scenario, never its position.
- if(same)avgPreview.resultId=preservedResult;
- avgDraft=null;close();showFormalPreview();
-}
-function refreshAvgSearchResults(){
- const picker=app.querySelector('.overlay .avg-picker');
- if(!picker)return;
- const container=document.createElement('div');
- container.innerHTML=renderAvgStoryPicker(avgPreview.index,avgPicker,avgDraft?.storyId??avgPreview.storyId,pCatalog);
- for(const selector of ['.avg-picker__count','.avg-picker__results','.avg-picker__paging']){
-  const original=picker.querySelector(selector),replacement=container.querySelector(selector);
-  if(original&&replacement)original.replaceWith(replacement);
- }
-}
-function updateAvgPicker(key,value){
- if(key==='kind'){
-  Object.assign(avgPicker,{kind:value,term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'P1',event:'all',pGroup:'all',pTopic:'all',query:'',page:0});
-  if(value==='P')void openPAvgCatalog();
- }else{
-  avgPicker[key]=value;avgPicker.page=0;
-  if(key==='term')avgPicker.topic='all';
-  if(key==='majorBatch')avgPicker.batch='all';
-  if(key==='pClass'){avgPicker.event='all';avgPicker.group='all';avgPicker.pGroup='all';avgPicker.pTopic='all';}
-  if(key==='pGroup')avgPicker.pTopic='all';
-  if(key==='event')avgPicker.group='all';
- }
- refreshAvgSettings();
-}
-async function checkAvgPreviewUpdate({force=false}={}){
- const now=Date.now();
- if(!force&&now-lastUpdateCheckAt<10000)return;
- lastUpdateCheckAt=now;
- const [publishedPreview,storyRelease]=await Promise.all([
-  loadPreviewReleaseInfo(document.baseURI),
-  loadStoryReleaseInfo(storyReaderUrl)
- ]);
- if(isIsolatedBatchPreview(document.baseURI,storyRelease))avgPreview.isolated=true;
- const nextUpdate=detectPreviewUpdate({
-  appVersion:currentPreviewAppVersion(import.meta.url,document),
-  publishedPreview,
-  storyRelease,
-  loadedSourceCommit:avgPreview.indexSourceCommit
- });
- const prevKey=JSON.stringify(avgPreview.updateAvailable);
- const nextKey=JSON.stringify(nextUpdate);
- avgPreview.updateAvailable=nextUpdate;
- if(prevKey!==nextKey&&screen==='avg-formal'){
-  if(app.querySelector('.overlay .avg-settings-body'))refreshAvgSettings();
-  else showFormalPreview();
- }
-}
-async function loadAvgIndex({force=false}={}){
- if(avgPreview.indexLoading)return;
- if(force){avgPreview.base=null;avgPreview.indexSourceCommit=null;}
- if(avgPreview.base)return;
- avgPreview.indexLoading=true;avgPreview.indexError='';
- if(app.querySelector('.overlay .avg-settings-body'))refreshAvgSettings();
- else showFormalPreview();
- try{
-  const releaseInfo=await loadStoryReleaseInfo(storyReaderUrl);
-  if(isIsolatedBatchPreview(document.baseURI,releaseInfo))avgPreview.isolated=true;
-  const local=new URL('data/',storyReaderUrl);
-  try{avgPreview.index=await loadStoryIndex(local);avgPreview.base=local;}
-  catch(error){
-   if(avgPreview.isolated||!localPreview)throw error;
-   const hosted=new URL('data/',hostedStoryReaderUrl);
-   avgPreview.index=await loadStoryIndex(hosted);avgPreview.base=hosted;
-  }
-  avgPreview.indexSourceCommit=avgPreview.index[0]?.sourceCommit??releaseInfo?.sourceCommit??null;
- }catch(error){
-  console.warn('AVG story index load failed:',error);
-  avgPreview.indexError=classifyPreviewLoadError(error,{
-   isolated:avgPreview.isolated,
-   updateAvailable:Boolean(avgPreview.updateAvailable)
-  });
- }
- finally{avgPreview.indexLoading=false;if(screen==='avg-formal'){
-  if(app.querySelector('.overlay .avg-settings-body'))refreshAvgSettings();
-  else showFormalPreview();
- }}
-}
-async function openStoryReader(){
- let url=storyReaderUrl;
- if(!avgPreview.isolated&&localPreview){
-  if(avgPreview.base?.origin===hostedStoryReaderUrl.origin)url=hostedStoryReaderUrl;
-  else if(!avgPreview.base){
-   const response=await fetch(url,{method:'HEAD'}).catch(()=>null);
-   if(!response?.ok)url=hostedStoryReaderUrl;
-  }
- }
- if(pTestMode&&url.origin===location.origin){url=new URL(url.href);url.searchParams.set('p-test','1');}
- if(screen==='avg-reader')location.assign(url.href);
-}
-function openAvgMode(mode){
- if(mode==='formal'){showFormalPreview();void loadAvgIndex();void checkAvgPreviewUpdate({force:true});}
- else if(mode==='free')showUi2Preview();
- else if(mode==='scene')showScenePreview();
- else if(mode==='reader'){
-  screen='avg-reader';
-  set(`<main class="screen"><section class="panel"><h1>故事閱讀</h1>${avgModeControl('reader')}
-   <p>${button('開啟故事閱讀','story-reader')} ${button('返回測試中心','dev-center')}</p></section></main>`);
- }
-}
 let yearResultPage=0;
 let notebookTab='teacher',notebookPersonId=null,notebookPersonCategory='student',notebookPersonSearch='';
 let rosterMode='list',relationMetric='5-1',relationSort=false,rosterObserver=null;
@@ -525,45 +237,7 @@ function replaceNotebookContent(html,{preservePersonScroll=false}={}){
  }
 }
 function dialog(title,body){app.insertAdjacentHTML('beforeend',`<div class="overlay" data-action="outside"><section class="dialog" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header><h2>${esc(title)}</h2>${button('×','close','aria-label="關閉"')}</header>${body}</section></div>`);music.sync();}
-function showHome(){screen='home';forgetCurrentView();const desktopArt=gateDesktop,mobileArt=gateMobile;set(`<main class="home home--avg" style="--home-desktop-art:url('${desktopArt}');--home-mobile-art:url('${mobileArt}')"><div class="home__shade" aria-hidden="true"></div><div class="home__layout"><header class="home__title"><p class="home__eyebrow">一段教書生涯，一所充滿意外的學校。</p><h1>今天也要當導師</h1><p class="home__subtitle">三年導師生涯 · 今天應該會很平靜吧？</p></header><nav class="home__menu" aria-label="主選單">${button('繼續遊戲','continue')}${button('選擇存檔','slots')}${button('導師生涯指南','help')}${button('設定','settings')}</nav></div>${developerView?`<aside class="home__dev-tools" aria-label="開發工具">${button('開發測試中心','dev-center')}</aside>`:''}</main>`);}
-function showMusicPreview(){screen='music-preview';set(`<main class="screen music-preview"><section class="panel"><h1>背景音樂｜15-E 試聽</h1><p>七種情境皆使用正式 OGG 音檔。選曲僅切換音樂，不會推進時間或更動存檔。</p><div class="music-preview__choices">${MUSIC_TRACKS.map(t=>button(`${esc(t.label)}｜${esc(t.title)}`,`music-preview-track:${t.key}`,`class="${musicPreviewMood===t.key?'music-preview__active':''}"`)).join('')}</div><p>使用畫面右上角的小喇叭開關音樂；展開箭頭即可調整音量。</p><p>${button('返回開發測試中心','dev-center')}</p></section></main>`,musicPreviewMood);}
-function showDeveloperCenter(){
- screen='dev-center';forgetCurrentView();
- const cards=[
-  ['◈','美術素材','學生立繪、成人剪影與校園背景。','art-preview'],
-  ['▣','AVG 劇情演出','正式故事演出、故事閱讀、自由演出與場景測試。','avg-preview'],
-  ['▤','特殊畫面','通訊、公告、回顧與結局。','ui4-preview'],
-  ['♫','背景音樂','七種情境試聽、切換、音量與靜音。','music-preview']
- ];
- set(`<main class="screen dev-center" aria-label="開發測試中心"><header class="dev-center__header"><h1>開發測試中心</h1>
-  <p>僅供畫面驗收。操作不會推進遊戲或寫入存檔。</p></header>
-  <section class="dev-center__grid" aria-label="可用的驗收工具">${cards.map(([symbol,label,description,action])=>
-   `<article class="dev-center__card"><span class="dev-center__symbol" aria-hidden="true">${symbol}</span><h2>${label}</h2>
-   <p>${description}</p>${button(label,action)}</article>`).join('')}</section>
-  <footer class="dev-center__footer">${button('返回首頁','home')}</footer></main>`);
-}
-const UI4_CASES=[['phone','電話'],['chat','即時訊息'],['notice','公告'],['email','電子郵件'],['news','新聞'],['semester','學期回顧'],['annual','學年結算'],['failure','職務中斷'],['career','三年結局'],['warning','不可逆操作']];
-function ui4FixtureBody(type){
- const msg='關於明天的班級活動，校方已收到你的需求。確認後會再公告相關安排。';
- if(['phone','chat','notice','email','news'].includes(type)){
-  const history=[{speaker:'學生家長',text:'老師您好，想確認明天活動是否照常進行。',own:false},{speaker:'導師',text:'您好，目前已向學務處確認，確定後會再通知。',own:true},{speaker:'學生家長',text:'了解，謝謝老師。',own:false}];
-  return renderSpecialStoryBody(type,msg,'學生家長',history);
- }
- if(type==='semester'){
-  const abilities=Object.fromEntries(ABILITY_NAMES.map((name,i)=>[name,{start:55+i*3,end:56+i*3,delta:1}]));
-  return renderNotebookReviews({semesters:[{id:'preview',periodId:'2026:autumn',date:'2027-01-20',status:'read',abilities,events:[{summary:'完成班級活動協調與家長溝通'}],summary:'本學期有一些忙碌時刻，班級生活仍持續推進。'}],years:[],pendingId:null},'preview',false);
- }
- if(type==='annual'||type==='failure'){
-  const failed=type==='failure',comparison=Object.fromEntries([...ABILITY_NAMES,...STATE_NAMES].map((name,i)=>[name,{start:55+i,end:56+i,delta:1}]));
-  return renderYearResult({kind:failed?'failure':'success',year:1,date:'2027-06-30',summary:failed?'導師職務因已知事件而中斷。':'第一學年正式結算已完成。',grade:failed?null:'B',score:failed?null:78,comparison,events:['完成班級活動協調與家長溝通'],causes:failed?['示意：持續累積的校務爭議']:[],pending:failed?2:null,retryEligible:false},ui4PreviewPage);
- }
- if(type==='career')return '<section class="notebook-career ui4-career-demo"><h3>三年生涯完成紀錄</h3><p>正式評等：B・總分：78</p><div class="notebook-ending">三年時光走到終點。這是一段僅供視覺驗收的示意文字。</div><h4>結屆班級</h4><p>高三導師班：符合畢業 35 人／修業證明 3 人／尚未完成修業 2 人</p><p>完成槽保留原位置，只能唯讀查閱。</p></section>';
- return '<section class="ui4-warning-demo" role="note"><h3>⚠ 不可逆操作</h3><p>刪除或覆蓋存檔前，請確認已匯出備份。正式操作仍使用原本雙重確認與安全版本檢查。</p><p><strong>這裡僅展示警示樣式，沒有刪除、覆蓋或確認功能。</strong></p></section>';
-}
-function showUi4Preview(){
- screen='ui4-preview';const title=UI4_CASES.find(([key])=>key===ui4PreviewCase)?.[1]??'電話';
- set(`<main class="screen ui4-preview"><section class="ui4-preview__shell"><header><h1>UI-4 特殊畫面驗收</h1><p>僅使用安全展示資料；不寫入任何遊戲存檔。</p></header><nav class="ui4-preview__tabs" aria-label="切換特殊畫面">${UI4_CASES.map(([key,label])=>button(label,`ui4-case:${key}`,ui4PreviewCase===key?'class="selected" aria-pressed="true"':'aria-pressed="false"')).join('')}</nav><section class="ui4-preview__stage" data-ui4-case="${ui4PreviewCase}" aria-label="${esc(title)}畫面"><h2>${esc(title)}</h2>${ui4FixtureBody(ui4PreviewCase)}</section><footer>${button('返回測試中心','dev-center')}</footer></section></main>`);
-}
+function showHome(){screen='home';forgetCurrentView();const desktopArt=gateDesktop,mobileArt=gateMobile;set(`<main class="home home--avg" style="--home-desktop-art:url('${desktopArt}');--home-mobile-art:url('${mobileArt}')"><div class="home__shade" aria-hidden="true"></div><div class="home__layout"><header class="home__title"><p class="home__eyebrow">一段教書生涯，一所充滿意外的學校。</p><h1>今天也要當導師</h1><p class="home__subtitle">三年導師生涯 · 今天應該會很平靜吧？</p></header><nav class="home__menu" aria-label="主選單">${button('繼續遊戲','continue')}${button('選擇存檔','slots')}${button('導師生涯指南','help')}${button('設定','settings')}</nav></div></main>`);}
 async function showSlots(){
  screen='slots';forgetCurrentView();set('<main class="screen"><p>正在讀取存檔…</p></main>');
  const rows=[];
@@ -871,17 +545,11 @@ async function act(action,el){if(action==='phase20-retry'){await retryFailedYear
  deskDialog('導師生涯指南','<div data-career-guide-host></div>','phase20-guide-dialog',returnTo);
  app.querySelector('.phase20-guide-dialog')?.classList.add('phase20-guide-desk');
  mountCareerGuide(app.querySelector('[data-career-guide-host]'),0);return;
-}if(action==='story-reader'){await openStoryReader();return;}if(action==='avg-preview'){openAvgMode('formal');return;}if(action==='avg-result-prev'||action==='avg-result-next'){
- if(screen!=='avg-formal'||!avgPreview.showingResult||!avgPreview.preview)return;
- const next=adjacentAvgResultId(avgPreview.preview,avgPreview.resultId,action==='avg-result-next'?1:-1);
- if(next!==avgPreview.resultId){avgPreview.resultId=next;avgPreview.resultPage=0;showFormalPreview();}
- return;
-}if(action==='avg-settings'){openAvgSettings();return;}if(action==='avg-demo'&&avgDraft&&!avgDraft.loading){
- Object.assign(avgDraft,{storyId:AVG_DEMO_ID,preview:loadAvgDemo(),pStory:null,castSelection:{},error:''});refreshAvgSettings();return;
-}if(action==='p-avg-reload'){await openPAvgCatalog({force:true});return;}if(action==='p-avg-replay'&&screen==='avg-formal'&&avgPreview.pStory){avgPreview.page=0;avgPreview.pEnded=false;showFormalPreview();return;}if(action.startsWith('avg-kind:')){updateAvgPicker('kind',action.slice(9));return;}if(action.startsWith('avg-select-story:')){await chooseAvgDraftStory(action.slice(17));return;}if(action.startsWith('avg-page:')){const total=(avgPicker.kind==='P'?pickPAvgStories(pCatalog.release,avgPicker):pickAvgStories(avgPreview.index,avgPicker)).length;avgPicker.page=Math.max(0,Math.min(Math.max(0,Math.ceil(total/50)-1),avgPicker.page+(action.endsWith('next')?1:-1)));refreshAvgSettings();return;}if(action==='avg-start'){confirmAvgDraft();return;}if(action==='avg-reload-index'){await loadAvgIndex({force:true});void checkAvgPreviewUpdate({force:true});return;}if(action==='avg-load-latest'){await fetch(new URL('./',location.href).href,{cache:'reload'}).catch(()=>null);location.reload();return;}if(action==='avg-back-opening'){close();avgPreview.showingResult=false;avgPreview.resultPage=0;avgPreview.selected=null;showFormalPreview();return;}if(action==='dev-center'){if(developerView)showDeveloperCenter();return;}if(action==='music-preview'){musicPreviewMood='school';showMusicPreview();return;}if(action.startsWith('music-preview-track:')){const key=action.slice('music-preview-track:'.length);if(MUSIC_TRACKS.some(t=>t.key===key)){musicPreviewMood=key;showMusicPreview();}return;}if(action==='ui4-preview'){ui4PreviewCase='phone';ui4PreviewPage=0;showUi4Preview();return;}if(action==='scene-preview'){scenePreviewCase='opening';scenePreviewCast='two';scenePreviewWear='auto';showScenePreview();return;}if(action==='ui2-preview'){ui2PreviewState=makeUi2PreviewState();showUi2Preview();return;}if(action==='art-preview'){dialog('美術素材預覽',renderArtPreview());mountArtPreview(document.querySelector('.overlay .art-preview'));return;}if(action==='settings'){
+}if(action==='settings'){
  const returnTo=screen==='game'&&app.querySelector('.phase20-menu')?app.querySelector('[data-action="menu"]'):el;
  if(app.querySelector('.phase20-menu'))close();
  deskDialog('遊戲設定',renderPlayerSettings(document.documentElement.dataset.avgTextSize),'phase20-settings-dialog',returnTo);
+ mountStudioEntry(app.querySelector('.phase20-settings-dialog'));
  music.sync();return;
 }
 if(action==='p-vacation-open'){
@@ -925,7 +593,7 @@ if(cmd==='career-guide-chapter'){
  const host=app.querySelector('[data-career-guide-host]');
  if(host&&/^\d+$/.test(arg))mountCareerGuide(host,Number(arg),{focus:true});
  return;
-}if(screen==='ui4-preview'&&cmd==='notebook-review'){showUi4Preview();return;}if(cmd==='ui4-case'){if(!UI4_CASES.some(([key])=>key===arg))return;ui4PreviewCase=arg;ui4PreviewPage=0;showUi4Preview();return;}if(cmd==='year-result-page'&&screen==='ui4-preview'){ui4PreviewPage=Math.max(0,Math.min(3,Number(arg)||0));showUi4Preview();return;}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg&&Object.hasOwn(labels,arg)){if(draft.difficulty!==arg)draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft,arg);draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){if(screen==='teacher'&&draft){draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft);proposal=null;await showTeacher();}return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData(),progressionOptions);if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){
+}if(cmd==='new'){draftStart(Number(arg));return;}if(cmd==='load'){await load(Number(arg));return;}if(cmd==='difficulty'){if(arg&&Object.hasOwn(labels,arg)){if(draft.difficulty!==arg)draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft,arg);draft.difficulty=arg;proposal=null;showDifficulty();}else showDifficulty();return;}if(cmd==='teacher'){try{makeTeacherProfile(draft.surname,draft.givenName);}catch(e){alert(e.message);return;}await showTeacher();return;}if(cmd==='reroll'){if(screen==='teacher'&&draft){draft.abilityDraft=rerollDirectAbilityDraft(draft.abilityDraft);proposal=null;await showTeacher();}return;}if(cmd==='subjects'){showSubjects();return;}if(cmd==='subject'){draft.subject=arg;proposal=null;showSubjects();return;}if(cmd==='review'){await showReview();return;}if(cmd==='create'){await create();return;}if(cmd==='opening-next'){openingPage=openingPage===1?2:0;showGame();return;}if(cmd==='ceremony-page'){ceremonyPage=Math.max(0,ceremonyPage+Number(arg));showGame();return;}if(cmd==='progress'){const next=nextProgression(gameData(),progressionOptions);if(next.status==='action')await executeProgress(next.request);else showGame();return;}if(cmd==='completion-details'){
  if(!current||!careerResult(gameData())||app.querySelector('.overlay'))return;
  notebookTab='career';careerOptions={...careerOptions,mode:'rating'};await paintNotebook({initial:true,trigger:el});return;
 }if(cmd==='panel'){
@@ -1077,44 +745,6 @@ app.addEventListener('change',event=>{
   const key=field.dataset.phase20Academic;
   if(['exam','subject'].includes(key))void act('notebook-academic-'+key+':'+field.value).catch(error=>alert(error.message));
  }
- else if(field.matches('[data-avg-mode]'))openAvgMode(field.value);
- else if(screen==='avg-formal'&&field.matches('[data-avg-filter]'))updateAvgPicker(field.dataset.avgFilter,field.value);
- else if(screen==='avg-formal'&&field.matches('[data-avg-cast-role]')&&avgDraft?.preview){
-  const role=field.dataset.avgCastRole;
-  const changed=choosePreviewCast(avgDraft.preview,avgDraft.castSelection,role,field.value);
-  if(changed.error)avgDraft.error=changed.error;
-  else{avgDraft.castSelection=changed.selection;avgDraft.error='';}
-  refreshAvgSettings('[data-avg-cast-role="'+role+'"]');
- }
- else if(screen==='avg-formal'&&(field.matches('[data-avg-g-season]')||field.matches('[data-avg-g-daytype]'))&&avgDraft){
-  const isSeason=field.matches('[data-avg-g-season]');
-  avgDraft.costumeContext={
-   ...avgDraft.costumeContext,
-   ...(isSeason?{season:field.value}:{dayType:field.value})
-  };
-  if(avgDraft.preview&&isGStoryId(avgDraft.storyId)){
-   avgDraft.preview=withGPreviewCostumeContext(avgDraft.preview,avgDraft.costumeContext);
-  }
-  refreshAvgSettings(isSeason?'[data-avg-g-season]':'[data-avg-g-daytype]');
- }
- else if(screen==='avg-formal'&&field.matches('[data-avg-result]')&&avgPreview.preview?.detail.results.some(r=>r.id===field.value)){
-  avgPreview.resultId=field.value;avgPreview.resultPage=0;
-  showFormalPreview();
-  app.querySelector('[data-avg-result]')?.focus();
- }
-});
-app.addEventListener('change',event=>{
- if(screen!=='scene-preview')return;
- if(event.target.matches('[data-scene-case]')){scenePreviewCase=event.target.value;showScenePreview();}
- else if(event.target.matches('[data-scene-cast]')){scenePreviewCast=event.target.value;showScenePreview();}
- else if(event.target.matches('[data-scene-wear]')){scenePreviewWear=event.target.value;showScenePreview();}
-});
-app.addEventListener('input',event=>{
- if(screen!=='avg-formal'||!event.target.matches('[data-avg-search]'))return;
- avgPicker.query=event.target.value;avgPicker.page=0;
- // Keep the actual input node: replacing a focused search field closes the
- // software keyboard on some phones and interrupts Chinese IME composition.
- refreshAvgSearchResults();
 });
 app.addEventListener('input',event=>{
  const field=event.target.closest('input[name="teacher-surname"],input[name="teacher-given-name"]');
@@ -1131,61 +761,12 @@ app.addEventListener('change',async event=>{
   await paintNotebook();
  }catch(error){alert('查詢失敗：'+error.message);}
 });
-app.addEventListener('change',event=>{
- if(screen!=='ui2-preview')return;
- if(event.target.matches('[data-ui2-case]')){ui2PreviewState.caseId=event.target.value;ui2PreviewState.page=0;ui2PreviewState.selected=null;ui2PreviewState.confirmed=false;showUi2Preview();}
- if(event.target.matches('[data-ui2-left-expression]')){ui2PreviewState.leftExpression=Number(event.target.value);showUi2Preview();}
- if(event.target.matches('[data-ui2-right-expression]')){ui2PreviewState.rightExpression=Number(event.target.value);showUi2Preview();}
-});
 app.addEventListener('click',async event=>{
  const chartPoint=event.target.closest('[data-chart-point]');
  if(chartPoint){
   const value=chartPoint.closest('figure')?.querySelector('.phase20-chart__point');
   if(value){value.textContent=chartPoint.dataset.chartPoint;value.hidden=false;}
   return;
- }
- if(screen==='avg-formal'&&!avgPreview.loading){
-  const control=event.target.closest('[data-story-action]');
-  const surface=event.target.closest('[data-story-advance]');
-  const safeSurface=surface&&!event.target.closest('.story-chat,.story-document,.story-phone,button,a,input,select,textarea');
-  if((control||safeSurface)&&avgPreview.pStory&&!app.querySelector('.overlay')){
-   const storyAction=control?.dataset.storyAction??surface.dataset.storyAdvance;
-   const next=pAvgAction({page:avgPreview.page,ended:avgPreview.pEnded},storyAction,avgPreview.pStory.pages.length);
-   avgPreview.page=next.page;avgPreview.pEnded=next.ended;showFormalPreview();return;
-  }
-  if((control||safeSurface)&&avgPreview.preview){
-   const storyAction=control?.dataset.storyAction??surface.dataset.storyAdvance;
-   const optionId=control?.dataset.optionId;
-   if(avgPreview.showingResult){
-    const resultIndex=avgPreview.preview.detail.results.findIndex(item=>item.id===avgPreview.resultId);
-    const pages=avgPreview.preview.resultPages?.[resultIndex]??[avgPreview.preview.results[resultIndex]];
-    if(storyAction==='next')avgPreview.resultPage=Math.min(pages.length-1,avgPreview.resultPage+1);
-    else if(storyAction==='previous')avgPreview.resultPage=Math.max(0,avgPreview.resultPage-1);
-   }else{
-    const last=avgPreview.preview.pages.length-1;
-    if(storyAction==='next')avgPreview.page=Math.min(last,avgPreview.page+1);
-    else if(storyAction==='previous')avgPreview.page=Math.max(0,avgPreview.page-1);
-    else if(storyAction==='select'&&avgPreview.page===last&&avgPreview.preview.detail.options.some(o=>o.id===optionId))avgPreview.selected=optionId;
-    else if(storyAction==='cancel')avgPreview.selected=null;
-    else if(storyAction==='confirm'&&avgPreview.selected){
-     const choiceIdx=['A','B','C','D'].indexOf(avgPreview.selected);
-     if((avgPreview.preview.detail.type==='G'||avgPreview.preview.detail.results.length===4)&&choiceIdx>=0){
-      avgPreview.resultId=avgPreview.preview.detail.results[choiceIdx]?.id??('R'+(choiceIdx+1));
-     }
-     avgPreview.showingResult=true;avgPreview.resultPage=0;
-    }
-   }
-   showFormalPreview();return;
-  }
- }
- if(screen==='ui2-preview'){
-  const control=event.target.closest('[data-story-action]');
-  const surface=event.target.closest('[data-story-advance]');
-  if(control||surface&&!event.target.closest('button,a,input,select,textarea')){
-   const action=control?.dataset.storyAction??surface.dataset.storyAdvance;
-   ui2PreviewAction(ui2PreviewState,action,control?.dataset.optionId??null);
-   showUi2Preview();return;
-  }
  }
  if(screen==='game'&&current&&!document.querySelector('.overlay')){
   const control=event.target.closest('[data-story-action]');
@@ -1232,6 +813,4 @@ app.addEventListener('click',async event=>{
  }
  if(storyBusy||pVacationRunning)return;
  const el=event.target.closest('[data-action]');if(!el)return;const action=el.dataset.action;if(action==='outside'&&event.target!==el)return;try{el.disabled=true;await act(action,el);}catch(error){console.error(error);alert(`操作失敗：${error.message}`);if(screen==='slots')await showSlots();}finally{el.disabled=false;}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&screen==='avg-formal')void checkAvgPreviewUpdate();});
-window.addEventListener('pageshow',event=>{if(event.persisted&&screen==='avg-formal')void checkAvgPreviewUpdate({force:true});});
 showHome();

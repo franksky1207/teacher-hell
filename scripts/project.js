@@ -41,7 +41,8 @@ export async function buildProject() {
   await rm(destination,{recursive:true,force:true}); await mkdir(destination);
   await cp(resolve(root,'src'),resolve(destination,'src'),{recursive:true});
   for (const file of await filesUnder(resolve(root,'web'))) {
-    const target = resolve(destination, file.endsWith(`${sep}index.html`) ? 'index.html' : relative(root,file));
+    const target = resolve(destination, file === resolve(root,'web/index.html') ? 'index.html' :
+      file === resolve(root,'web/studio.html') ? 'studio/index.html' : relative(root,file));
     await mkdir(resolve(target,'..'),{recursive:true});
     await cp(file,target);
   }

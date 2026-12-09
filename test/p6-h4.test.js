@@ -122,3 +122,26 @@ test('an existing priority H4 story completes first without spending the indepen
  assert.equal(runtimeOf(w).history.filter(h=>h.type==='p-career-h4-draw').length,1);
  assert.equal(runtimeOf(w).history.filter(h=>h.type==='aftercare-week-start').length,1);
 });
+
+test('June 29 P6 must finish before its ordinary H4 day closes, and never settles the career itself',async()=>{
+ const { request }=await import('./support/runtime.js');
+ let w=isolated('2029-06-29');
+ w=through(w,advance(w)); // immediately persist the one remaining date's draw
+ const p=currentPCareerStory(w);
+ assert.equal(p.date,'2029-06-29');
+ assert.equal(w.position.slotId,'vacation-day');
+ assert.ok(!runtimeOf(w).history.some(h=>h.type==='slot-complete'&&h.at.date===p.date));
+ const q={...request(w,'p6-pre-terminal',[{type:'settle-school-year'}]),calendarContext:{kind:'routine'}};
+ assert.throws(()=>through(w,q));
+ assert.throws(()=>through(w,advance(w)),{code:'P_STORY_PENDING'});
+ for(let page=0;page<p.pageCount-1;page++)w=through(w,makePCareerStoryRequest(w,currentPCareerStory(w),'next'));
+ w=through(w,makePCareerStoryRequest(w,currentPCareerStory(w),'finish'));
+ assert.ok(!runtimeOf(w).history.some(h=>h.type==='career-completion'));
+ w=through(w,advance(w));
+ const events=runtimeOf(w).history;
+ assert.ok(events.find(h=>h.type==='p-career-complete').order<events.find(h=>h.type==='aftercare-week-summary').order);
+ assert.equal(events.filter(h=>h.type==='aftercare-week-summary').length,1);
+ assert.equal(events.some(h=>h.type==='career-completion'),false);
+ assert.equal(w.position.date,'2029-06-29');
+ assert.equal(nextAftercareOperation(w,{enableP6:true}).status,'boundary');
+});

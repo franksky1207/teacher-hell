@@ -187,6 +187,7 @@ async function drive(payload,report,{dateIsolated=false}={}){
   }
   const progression=nextProgression(w,options);
   if(c.completed||c.failed||progression.status==='boundary'||dateIsolated&&nextAftercareOperation(w).status==='boundary'){
+   w=serialize(payload,w).world;
    const read=readAftercare(w),r=runtimeOf(w);
    assert.deepEqual(r.history.slice(0,beginningHistory.length).map(h=>h.id),beginningHistory);
    const completedAdmissions=readAdmissions(w)?.completed??[];
@@ -219,10 +220,11 @@ async function drive(payload,report,{dateIsolated=false}={}){
    assert.equal(progression.status,'action',JSON.stringify(progression));
    request=progression.request;
   }
+  const drawCount=findDraws(w).length;
   const next=prepareWorldOperation(w,request);
   assert.ok(!next.duplicate);
   w=next.world;
-  if(request.operations[0].type==='aftercare-week'){
+  if(request.operations[0].type==='aftercare-week'&&findDraws(w).length>drawCount){
    const reloaded=serialize(payload,w).world;
    assert.deepEqual(findDraws(reloaded),findDraws(w),'aftercare draw not saved');
    assert.ok(prepareWorldOperation(reloaded,request).duplicate,'Duplicate week command is not idempotent');

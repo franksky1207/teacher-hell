@@ -90,7 +90,7 @@ def main():
                 assert downloaded.ok
                 assert hashlib.sha256(downloaded.body()).hexdigest() == expected_sha
 
-            avg.goto(episode_page)
+            avg.goto(episode_page + ("&" if "?" in episode_page else "?") + "dev=1")
             with avg.expect_response(lambda res: res.url.endswith("/web/assets/music/school.ogg")) as audio:
                 avg.locator('[data-action="dev-center"]').click()
             assert audio.value.ok

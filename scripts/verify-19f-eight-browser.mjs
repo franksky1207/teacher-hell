@@ -160,7 +160,7 @@ try{
   };
   return {js,until,query,click,field,navigate,layout,silent,act,storyAct,lastPage,close:()=>call('Target.closeTarget',{targetId})};
  }
- async function avgHome(t){await t.navigate('/preview/');await t.act('dev-center');await t.act('avg-preview');await t.act('avg-settings');}
+ async function avgHome(t){await t.navigate('/preview/?dev=1');await t.act('dev-center');await t.act('avg-preview');await t.act('avg-settings');}
  async function pick(t,id,ready=true){
   if(!await t.js('!!document.querySelector(".avg-settings-body")'))await t.act('avg-settings');
   await t.act('avg-kind:'+id[0]);await t.field('[data-avg-search]',id);

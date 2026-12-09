@@ -836,19 +836,18 @@ async function acknowledgeReview(id){
  await executeProgress({id:createId('operation',[w.identity.attemptId,'read-semester-review',id]),attemptId:w.identity.attemptId,expectedRevision:runtime.revision,actorId:w.identity.playerId,preconditions:[],operations:[{type:'read-semester-review',reviewId:id}]});
  close();showGame();
 }
-function showCalendar(){
+async function showCalendar(trigger){
  const w=gameData(),{startYear,calendarVersion}=w.extensions['teacher-hell/world'].plan;
- dialog('月曆','<div class="career-calendar"></div>');
- const root=app.querySelector('.overlay .career-calendar');
- mountCalendarView(root,createCalendarView({today:w.position.date,startYear,calendarVersion}));
- const overlay=root.closest('.overlay');
- overlay.addEventListener('keydown',event=>{
-  if(event.key==='Escape'){event.preventDefault();close();return;}
-  if(event.key!=='Tab')return;
-  const controls=[...overlay.querySelectorAll('button:not(:disabled),select:not(:disabled)')];
-  if(event.shiftKey&&document.activeElement===controls[0]){event.preventDefault();controls.at(-1)?.focus();}
-  else if(!event.shiftKey&&document.activeElement===controls.at(-1)){event.preventDefault();controls[0]?.focus();}
- });
+ const journal=await notebookData('events');
+ if(gameData()!==w||!optionalDeskAllowed())return;
+ const seenSlotsByDate={};
+ for(const h of w.extensions['teacher-hell/world'].history){
+  if(h.type==='slot-complete'&&h.at.date<=w.position.date)(seenSlotsByDate[h.at.date]??=[]).push(h.at.slotId);
+ }
+ const state=createCalendarView({today:w.position.date,startYear,calendarVersion,
+  journalDates:[...new Set(journal.entries.map(item=>item.date))],seenSlotsByDate});
+ deskDialog('月曆','<div class="career-calendar"></div>','phase20-calendar-desk',trigger);
+ mountCalendarView(app.querySelector('.overlay .career-calendar'),state);
 }
 function currentSettlementForDisplay(world){
  const pending=pendingPanelSettlement(world);
@@ -941,7 +940,14 @@ const [cmd,...argParts]=action.split(':');const arg=argParts.join(':');if(screen
  if(cmd==='teacher-metric'&&[...ABILITY_NAMES,...STATE_NAMES].includes(arg))teacherMetric=arg;
  if(cmd==='teacher-range'&&Object.hasOwn(TEACHER_RANGES,arg))teacherRange=arg;
  await paintNotebook();return;
-}if(cmd==='calendar'&&optionalDeskAllowed()){showCalendar();return;}if(cmd==='review-open'){document.querySelectorAll('.overlay').forEach(node=>node.remove());showPendingReview();return;}if(cmd==='review-ack'){await acknowledgeReview(arg);return;}
+}if(cmd==='calendar'&&optionalDeskAllowed()){await showCalendar(el);return;}
+ if(cmd==='calendar-journal'){
+  const link=app.querySelector('.career-calendar__journal');
+  if(!link||link.dataset.action!==action||!current||arg>gameData().position.date)return;
+  const trigger=app.querySelector('[data-action="calendar"]');close();
+  notebookTab='events';journalOptions={...freshJournal(),date:arg,month:arg.slice(0,7)};
+  await paintNotebook({initial:true,trigger});return;
+ }if(cmd==='review-open'){document.querySelectorAll('.overlay').forEach(node=>node.remove());showPendingReview();return;}if(cmd==='review-ack'){await acknowledgeReview(arg);return;}
 if(cmd==='year-result'){document.querySelector('.overlay')?.remove();showYearResult();return;}
 if(cmd==='year-result-page'){
  if(!document.querySelector('.overlay .year-result'))return;

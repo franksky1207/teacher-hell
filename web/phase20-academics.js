@@ -1,3 +1,4 @@
+import {seatLabel} from './seat-label.js';
 import {lineChart,radarChart} from './phase20-charts.js';
 const esc=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const score=n=>Number.isFinite(n)?n.toFixed(1):'—';
@@ -30,7 +31,7 @@ export function renderAcademicClass(data,{examKey=null,subject='加權平均'}={
  return '<section class="phase20-grade-class"><h3>班級成績</h3><label>正式考試 <select data-phase20-academic="exam">'+options(samples.map(x=>[x.key,x.date+'・'+x.label]),exam.key)+'</select></label> '+
   '<label>科目 <select data-phase20-academic="subject">'+options(Object.keys(exam.subjects).map(x=>[x,x]),subject)+'</select></label>'+
  '<div class="phase20-split"><div class="phase20-scroll-x"><table class="notebook-academic-table"><thead><tr><th>座號</th><th>姓名</th><th>'+esc(subject)+'</th><th>班排名</th></tr></thead><tbody>'+
-  row.rows.map(r=>'<tr><td>'+esc(r.seat)+'</td><th scope="row"><button type="button" data-action="notebook-academic-student:'+esc(r.id)+'">'+esc(r.name)+'</button></th><td>'+score(r.mark)+'</td><td>'+esc(r.rank)+'</td></tr>').join('')+
+  row.rows.map(r=>'<tr><td class="academic-score-seat">'+esc(seatLabel(r.seat)||'—')+'</td><th scope="row" class="academic-score-name"><button type="button" data-action="notebook-academic-student:'+esc(r.id)+'">'+esc(r.name)+'</button></th><td>'+score(r.mark)+'</td><td>'+esc(r.rank)+'</td></tr>').join('')+
   '</tbody></table></div><div><p>導師班平均 '+score(row.classAverage)+'・年級平均 '+score(row.gradeAverage)+'・年級班排名 '+esc(row.gradeClassRank)+(row.gradeClassCount?'／'+row.gradeClassCount:'')+'</p>'+hist+
   lineChart({title:'導師班平均趨勢',points:prior.map(x=>({label:x.date,value:x.subjects[subject].classAverage})),precision:1})+
   lineChart({title:'年級班排名趨勢',points:prior.map(x=>({label:x.date,value:x.subjects[subject].gradeClassRank})),lo:1,hi:Math.max(2,...prior.map(x=>x.subjects[subject].gradeClassCount??0)),reverse:true})+

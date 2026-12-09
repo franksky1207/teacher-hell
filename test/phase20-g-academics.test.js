@@ -26,6 +26,8 @@ test('20-G uses real marks and correct ranks, protects anonymous peer identities
  assert.equal(scores.gradeClassRank,2);
  assert.equal(d.individual[0].classRank,1);assert.equal(d.individual[0].gradeRank,2);
  const html=renderAcademicClass({published:projectPublishedAssessments(world(date),academic,pupils)},{subject:'國文'});
+ assert.match(html,/<td class="academic-score-seat">1號<\/td><th scope="row" class="academic-score-name">/);
+ assert.doesNotMatch(html,/01號/);
  assert.match(html,/林同學<\/button><\/th><td>0\.0<\/td><td>2<\/td>/);
  assert.match(html,/缺考同學<\/button><\/th><td>—<\/td><td>—<\/td>/);
  assert.match(renderAcademicIndividual({published:d,selectedTerm:termId}),/校排名（同年級） 2／3/);

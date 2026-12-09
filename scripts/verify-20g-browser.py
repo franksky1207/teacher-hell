@@ -203,7 +203,22 @@ def exercise(browser, url, size, evidence, timeout_ms):
         expect(notebook.locator('[data-notebook-topic=academics]')).to_be_visible()
         screenshot('academics')
         act('notebook-academic-mode:individual')
-        check_names('.notebook-academic-list .roster-card-person')
+        assert notebook.locator('.notebook-academic-list .roster-card-person').evaluate_all(
+            '''buttons => buttons.length > 0 && buttons.every(button => {
+                const outer = button.getBoundingClientRect();
+                const seat = button.querySelector('.roster-card-seat'), name = button.querySelector('.roster-card-name');
+                const textBounds = node => {
+                    const range = document.createRange();
+                    range.selectNodeContents(node);
+                    return [...range.getClientRects()];
+                };
+                const seatBox = seat.getBoundingClientRect(), nameBox = name.getBoundingClientRect();
+                return /^[1-9][0-9]*號$/.test(seat.textContent) &&
+                    (seatBox.bottom <= nameBox.top || seatBox.right <= nameBox.left) &&
+                    [seat, name].every(node => textBounds(node).every(box =>
+                        box.left >= outer.left && box.right <= outer.right &&
+                        box.top >= outer.top && box.bottom <= outer.bottom));
+            })''')
         act('notebook-academic-mode:class')
         mark('academic_roster_unpadded_seat_with_full_name')
         act('notebook-tab:events')

@@ -1,0 +1,283 @@
+/* 20-G / G13. Color and typography only; all view data, asset decisions,
+   responsive geometry and the formal AVG staging stay with their owners. */
+:root {
+  --campus-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --campus-paper: #faf6ec;
+  --campus-ink: #223830;
+  --campus-subtle: #4e6258;
+  --campus-ruled: #cfc4ae;
+  --campus-brass: #785631;
+  --campus-forest: #234d40;
+  --campus-night: #192a34;
+  --campus-fade: 150ms ease-out;
+}
+
+/* The two gate images remain selected by the established homepage rules. */
+.home--avg .home__shade {
+  background: linear-gradient(180deg, #11202e85 0%, #11202e4d 39%, #15282124 58%, #101f2c97 100%);
+}
+.home--avg .home__title {
+  text-shadow: 0 1px 3px #10202d, 0 3px 14px #10202d;
+}
+.home--avg .home__title h1 {
+  font-family: var(--campus-serif);
+  font-weight: 750;
+  color: #fffaf0;
+  text-shadow: 0 2px 4px #10202d, 0 4px 18px #132830;
+  letter-spacing: .07em;
+}
+.home--avg :is(.home__eyebrow,.home__subtitle) { color: #fff8e9; }
+.home--avg .home__subtitle::before {
+  content: "";
+  display: block;
+  width: 2.6rem;
+  margin: .65em auto;
+  border-block-start: 1px solid #e4cfa6;
+}
+.home--avg .home__menu {
+  background: #192a35de;
+  border: 1px solid #ceb78fbc;
+  border-radius: .55rem;
+  box-shadow: 0 8px 30px #10202c50;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.home--avg .home__menu button {
+  color: #fff8ea;
+  background: #364b4f;
+  border-color: #8e9a86;
+  border-radius: .3rem;
+  letter-spacing: .055em;
+}
+.home--avg .home__menu button:first-child {
+  color: #2e332b;
+  background: #e9d3a3;
+  border-color: #ebd8ac;
+}
+.home--avg .home__menu button:hover:not(:disabled) { color: #162924; background: #f5e6c6; }
+
+/* A staff dossier, distinct from the dark game stage: paper edges and small
+   file stamps, not synthetic photos, identity facts or step labels. */
+:is(.ui4-setup,.ui4-slots-screen) {
+  font-variant-numeric: tabular-nums;
+}
+#app:has(> .ui4-setup) > .ui4-setup > .panel,
+#app:has(> .ui4-slots-screen) .ui4-slot-card {
+  color: var(--campus-ink);
+  background: linear-gradient(90deg, #eae2d2, var(--campus-paper) .75rem);
+  border: 1px solid #d2c3a7;
+  border-block-start: .2rem solid #7b907b;
+  border-radius: .4rem;
+  box-shadow: 0 8px 24px #111b2d50;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#app:has(> .ui4-slots-screen) .ui4-slot-card--empty {
+  border-block-start-color: #a38f71;
+}
+#app:has(> .ui4-slots-screen) .ui4-slot-card:has(.ui4-slot-card__status--done) {
+  border-block-start-color: #9e7845;
+}
+.ui4-slots-screen__header h1,
+.ui4-setup > .panel h2,
+.ui4-slot-card__identity h2 {
+  font-family: var(--campus-serif);
+}
+.ui4-setup > .panel h2,
+.ui4-slot-card__identity h2,
+.ui4-slot-card__meta strong { color: var(--campus-ink); }
+.ui4-slots-screen__header :is(h1,p) {
+  color: #fffbf2;
+  text-shadow: 0 1px 4px #0d1a29, 0 2px 11px #0d1a29;
+}
+.ui4-setup :is(.ui4-setup__header > p:last-child,.ui4-setup__footnote,.muted),
+.ui4-slot-card__identity p,
+.ui4-slot-card__meta span { color: var(--campus-subtle); }
+.ui4-setup .ui4-setup__eyebrow,
+.ui4-slot-card__number { color: var(--campus-brass); }
+.ui4-slot-card :is(.ui4-slot-card__top,.ui4-slot-card__meta > div,.ui4-slot-card__more-actions) {
+  border-color: var(--campus-ruled);
+}
+.ui4-slot-card__status {
+  color: #305044;
+  background: #e4ece0;
+  border-color: #9ba996;
+  border-radius: .35rem;
+}
+.ui4-slot-card__status--done {
+  color: #5e472c;
+  background: #f1e3c7;
+  border-color: #b7a27d;
+}
+.ui4-slot-card__more {
+  color: var(--campus-ink);
+  background: #ede7d8;
+  border-color: var(--campus-ruled);
+  border-radius: .35rem;
+}
+.ui4-slot-card__more summary { color: var(--campus-ink); }
+.ui4-slot-card .error { color: #862c2f; }
+.ui4-slots-screen .ui4-slot-card__primary,
+.ui4-setup .ui4-setup__actions .ui4-setup__next,
+.ui4-setup button[data-action="create"] {
+  color: #fffaf0;
+  background: var(--campus-forest);
+  border-color: #537862;
+  border-radius: .3rem;
+}
+.ui4-slots-screen .ui4-slot-card__primary:hover:not(:disabled),
+.ui4-setup .ui4-setup__actions .ui4-setup__next:hover:not(:disabled),
+.ui4-setup button[data-action="create"]:hover:not(:disabled) {
+  color: #fffcf3;
+  background: #315e4f;
+}
+.ui4-setup .ui4-difficulty-cards .ui4-difficulty-card,
+.ui4-setup .ui4-subject-cards .ui4-subject-card {
+  color: var(--campus-ink);
+  background: #f5f1e6;
+  border: 1px solid #a8afa0;
+  border-radius: .35rem;
+}
+.ui4-setup :is(.ui4-difficulty-card,.ui4-subject-card) strong { color: var(--campus-ink); }
+.ui4-setup :is(.ui4-difficulty-card__level,.ui4-difficulty-card__tenure,.ui4-card__selection),
+.ui4-setup :is(.ui4-difficulty-card,.ui4-subject-card) small { color: var(--campus-subtle); }
+.ui4-setup :is(.ui4-difficulty-cards .ui4-difficulty-card,.ui4-subject-cards .ui4-subject-card)[aria-pressed="true"] {
+  color: var(--campus-ink);
+  background: #dce8dd;
+  border: 1px solid #486f5c;
+  outline: 2px solid #486f5c;
+  outline-offset: -3px;
+  box-shadow: none;
+}
+.ui4-setup .selected .ui4-card__selection { color: #2c5745; }
+.ui4-setup .ui4-teacher-name {
+  color: var(--campus-ink);
+  background: #faf4e5;
+  border-color: var(--campus-ruled);
+  border-radius: .3rem;
+}
+.ui4-setup .ui4-teacher-name legend { color: var(--campus-brass); }
+.ui4-setup .ui4-teacher-name input { color: var(--campus-ink); background: #fffaf0; }
+.ui4-setup .notice {
+  color: #553e23;
+  background: #f1e5cb;
+  border-inline-start: 3px solid #aa8c60;
+  border-radius: .24rem;
+}
+.ui4-setup progress { accent-color: var(--campus-forest); }
+:is(.ui4-setup,.ui4-slot-card) :is(button,input,summary):focus-visible {
+  outline-color: #786142;
+}
+
+/* HUD and public read-only content use a coherent editorial hierarchy.
+   Keep these effects away from navigation layout and the formal choices. */
+.game--story:not(.game--active-dialogue):not(.scene-preview):not(.ui2-preview) :is(.top,.state-meter,.story--idle) {
+  color: #f9f6e8;
+  background: #192b36df;
+  border-color: #acb19aab;
+  border-radius: .48rem;
+  box-shadow: 0 6px 17px #101c282c;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-variant-numeric: tabular-nums;
+}
+.game--story .state-meter .state-meter__value { color: #f8da9b; }
+.phase20-sheet :is(.teacher-record,.phase20-roster,.phase20-academic,.phase20-log,.phase20-career,.career-calendar) {
+  --page-accent: #506974;
+  color: var(--campus-ink);
+  font-variant-numeric: tabular-nums;
+}
+.phase20-sheet .teacher-record { --page-accent: #385870; }
+.phase20-sheet .phase20-roster { --page-accent: #77503a; }
+.phase20-sheet .phase20-academic { --page-accent: #3c604e; }
+.phase20-sheet .phase20-log { --page-accent: #80543e; }
+.phase20-sheet .phase20-career { --page-accent: #765227; }
+.phase20-sheet :is(.teacher-record,.phase20-roster,.phase20-academic,.phase20-log,.phase20-career,.career-calendar) :is(h3,h4) {
+  color: var(--page-accent);
+}
+.phase20-sheet :is(.teacher-record,.phase20-roster,.phase20-academic,.phase20-log,.phase20-career,.career-calendar) > h3 {
+  font-family: var(--campus-serif);
+  border-block-end: 1px solid var(--campus-ruled);
+  padding-block-end: .4em;
+}
+.phase20-sheet :is(.notebook-person-details,.notebook-academic-details) :is(h3,h4) { color: var(--page-accent); }
+
+/* Quiet notice, term report and gilt completion folio have separate materials.
+   All three are keyed on formal screen classes, not inferred from dates/text. */
+#app:has(> .phase20-failure) > .phase20-failure > .panel {
+  color: #eeece5;
+  background: linear-gradient(110deg, #394640, #293332);
+  border-color: #abb3a6;
+  border-block-start: .2rem solid #a4aea0;
+  border-radius: .48rem;
+  box-shadow: 0 10px 30px #101b2855;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.phase20-failure h2 { color: #f6f3e9; font-family: var(--campus-serif); }
+.phase20-failure h3 { color: #d7ded2; }
+.phase20-failure button[data-action="phase20-retry"] { color: #1b3128; background: #d8e3d5; }
+.dialog:has(.notebook-reviews),
+.dialog.phase20-review {
+  border-block-start: .22rem solid #9f845d;
+}
+:is(.dialog:has(.notebook-reviews),.dialog.phase20-review) > header h2 {
+  font-family: var(--campus-serif);
+}
+.game--story.phase20-completion > .story,
+.game--story > .story.phase20-completion,
+.phase20-sheet .phase20-rating {
+  color: #392e20;
+  background: linear-gradient(130deg, #f8f0de, #eee0c3);
+  border: 1px solid #b09462;
+  border-block-start: .24rem solid #9b774b;
+  border-radius: .36rem;
+  box-shadow: 0 8px 22px #15283140;
+  font-variant-numeric: tabular-nums;
+}
+:is(.story.phase20-completion,.phase20-completion > .story,.phase20-rating) :is(h3,h4) {
+  color: #614723;
+  font-family: var(--campus-serif);
+}
+.phase20-rating { padding: clamp(.85rem,2vw,1.55rem); }
+.phase20-rating .phase20-ending {
+  color: #483321;
+  border-block-start: 1px solid #bca477;
+  padding-block-start: .85rem;
+}
+
+/* Public correspondence and settlements retain their existing distinctions.
+   Change ink, ruling and surface only; no actor geometry, scrolling or FX. */
+.game--story .story-phone {
+  color: #fff6ea;
+  background: #213536;
+  border: 1px solid #708e85;
+}
+.game--story .story-phone-status { color: #b9e0d1; }
+.game--story .story-chat-bubble { color: #fff6eb; background: #34464d; }
+.game--story .story-chat-line--own .story-chat-bubble { background: #31534a; }
+.game--story .story-document {
+  color: #332d23;
+  background: #f6efdf;
+  border: 1px solid #b7a582;
+}
+.game--story .story-document h3 { color: #624829; font-family: var(--campus-serif); }
+.dialog:has(.panel-settlement) {
+  border-block-start: .22rem solid #b28e59;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.home--avg > .home__layout,.ui4-setup > .panel,.ui4-slots-screen,.phase20-failure > .panel) {
+    animation: campus-paper-reveal var(--campus-fade) both;
+  }
+  @keyframes campus-paper-reveal { from { opacity: .88; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.home--avg,.ui4-setup,.ui4-slots-screen,.phase20-sheet,.phase20-failure) button {
+    transition: none;
+  }
+  :is(.home--avg,.ui4-setup,.ui4-slots-screen,.phase20-sheet,.phase20-failure) button:hover:not(:disabled) {
+    transform: none;
+  }
+}

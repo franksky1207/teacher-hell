@@ -1,6 +1,12 @@
-import {isPhase20AvgOperation} from '../runtime/phase20-avg-state.js';
 import {isDirectCareer,isIntegratedDirectCareer} from '../runtime/phase20-rules.js';
 import { semesterRetry,captureRetryCheckpoint,validateRetryCheckpoint } from '../runtime/retry-checkpoint.js';
+const PHASE20_PLAYER_OPS=new Set(['academic','advance-time','admit-event','aftercare-week','campus','finish-slot',
+ 'p-adopt','p-complete','p-draw','p-page','panel-settlement-read','phase20-avg-finish','phase20-avg-page','plan-vacation',
+ 'read-semester-review','register-event-catalogue','school-action','settle-school-year','story','tg-career-confirm',
+ 'tg-career-draw','tg-career-finish','tg-career-start','transition-school-year']);
+const allowedDirectOp=op=>PHASE20_PLAYER_OPS.has(op?.type)&&
+ (op.type!=='register-event-catalogue'||op.catalogueId==='aftercare:representatives-v1'&&op.engineering===false)&&
+ (op.type!=='academic'||op.action==='open');
 import {generatedGivenNames} from '../runtime/opening-name-memory.js';
 import { careerResult } from '../runtime/career.js';
 import { authorizeRetry } from '../runtime/homeroom.js';
@@ -46,7 +52,7 @@ export async function createStoredSession(storage,slot,{afterPersist,loadTgSourc
     initialize:(world)=>serial(async()=>{ready();ensure(current.payload===null,'OVERWRITE','Slot occupied; use reviewed import');return publish(createSave(world,world),null);}),
     execute:(request,{captureOpening=false,expectedToken}={})=>serial(async()=>{
       ready();ensure(current.payload,'EMPTY','Slot is empty');
-      ensure(!isDirectCareer(current.payload.world)||isIntegratedDirectCareer(current.payload.world)&&request.operations?.length===1&&isPhase20AvgOperation(request.operations[0]),'PHASE20_NOT_ACTIVE','Prepared direct profile can be read or exported but cannot be played yet');
+      ensure(!isDirectCareer(current.payload.world)||isIntegratedDirectCareer(current.payload.world)&&request.operations?.length&&request.operations.every(allowedDirectOp),'PHASE20_NOT_ACTIVE','This prepared profile or operation is not part of the formal direct career');
       // A short-lived worker must still fence the token originally shown by its
       // caller. Exact committed retries remain eligible for normal replay below.
       if(expectedToken!==undefined&&!sameToken(current.token,expectedToken)){

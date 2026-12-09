@@ -1,4 +1,4 @@
-import {isDirectCareer} from '../src/runtime/phase20-rules.js';
+import {isDirectCareer,isIntegratedDirectCareer} from '../src/runtime/phase20-rules.js';
 import {tgCurrentCareerReservation} from '../src/runtime/tg-career-state.js';
 import {loadTgCareerResultSource} from '../src/runtime/tg-career-result.js';
 /** Existing saved-session operations and read projections off the rendering thread. */
@@ -77,7 +77,7 @@ self.onmessage=async({data})=>{
    self.postMessage({ok:true,projection:projections[data.view]()});
   }else if(data.summary){
    const plan=w?.extensions['teacher-hell/world'].plan;
-   self.postMessage({ok:true,token:snap.token,summary:w?{prepared:isDirectCareer(w),completed:!!careerResult(w),maxYears:careerYears(planMode(plan)),subject:plan.subject,date:w.position.date,grade:gradeAt(w.position.date,plan.startYear),serviceYear:w.position.serviceYear,tenure:teacherTenure(w),teacherName:teacherDisplayName(w)}:null});
+   self.postMessage({ok:true,token:snap.token,summary:w?{prepared:isDirectCareer(w)&&!isIntegratedDirectCareer(w),completed:!!careerResult(w),maxYears:careerYears(planMode(plan)),subject:plan.subject,date:w.position.date,grade:gradeAt(w.position.date,plan.startYear),serviceYear:w.position.serviceYear,tenure:teacherTenure(w),teacherName:teacherDisplayName(w)}:null});
   }else self.postMessage({ok:true,record:{payload:w?{world:w}:null,token:snap.token,retryStreams:Object.keys(snap.payload?.opening?.random??{})},nameMemoryWarning});
  }catch(error){self.postMessage({ok:false,message:error.message,code:error.code});}
  finally{await storage?.close();}

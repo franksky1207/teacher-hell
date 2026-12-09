@@ -4,10 +4,11 @@ import {createIntegratedDirectOpening,createDirectCareerOpening} from '../src/ru
 import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
 import {prepareWorldSequence,prepareWorldOperation} from '../src/runtime/transactions.js';
 import {planProgression,nextProgression} from '../src/runtime/progression.js';
-import {createSave,encodeSave,restoreSave} from '../src/storage/format.js';
+import {createSave,encodeSave,restoreSave,saveToken,sameToken} from '../src/storage/format.js';
 import {movementAt,pendingMovementGenders,planAcademicMovement} from '../src/runtime/academic-movement.js';
 import {applySchoolOperation,SCHOOL_SUBJECTS} from '../src/world/registry.js';
 import {seatNumbers} from '../src/runtime/seats.js';
+import {createStoredSession} from '../src/storage/session.js';
 import {studentArtForActor} from '../web/story-scene.js';
 
 const args=(seed=75,subject='數學',difficulty='normal')=>({abilityDraft:createDirectAbilityDraft(seed,difficulty),seed,difficulty,subject,careerKey:'20e-'+seed,taipeiDate:'2026-12-09'});
@@ -66,4 +67,28 @@ test('Transfer creation preserves old seats, leaves holes, and allocates reserve
   assert.equal(studentArtForActor(r,id),'student-'+String(art).padStart(3,'0'));
  }
  assert.equal(n.classroom.studentIds.length,40);
+});
+
+
+test('Actual player progress can enter stored direct play; prepared and engineering operations remain blocked',async()=>{
+ const db=new Map();
+ const storage={async inspect(n){const token=db.get(n)?.token??null;return {token:structuredClone(token)};},
+  async read(n){return structuredClone(db.get(n)??{token:null,payload:null});},
+  async write(n,payload,expected){
+   const previous=await this.inspect(n);assert.ok(sameToken(previous.token,expected));
+   const token=saveToken({payload,generation:(previous.token?.generation??0)+1});
+   db.set(n,structuredClone({payload,token}));return this.read(n);
+  }};
+ const o=createIntegratedDirectOpening(args()),s=await createStoredSession(storage,1);
+ await s.initialize(o);
+ const next=nextProgression(o,{enableTGCareer:true,enablePCareer:true,enableP6:true}).request;
+ await assert.rejects(s.execute({...next,operations:[{type:'sample',stream:'events',id:'unsupported',weights:[1]}]}),{code:'PHASE20_NOT_ACTIVE'});
+ const token=s.snapshot().token;
+ await s.execute(next,{expectedToken:token});
+ const restored=(await createStoredSession(storage,1)).snapshot();
+ assert.equal(restored.token.revision,token.revision+1);
+ assert.deepEqual(restored.payload.opening,o);
+ const prepared=createDirectCareerOpening(args()),old=await createStoredSession(storage,2);
+ await old.initialize(prepared);
+ await assert.rejects(old.execute(nextProgression(prepared).request),{code:'PHASE20_NOT_ACTIVE'});
 });

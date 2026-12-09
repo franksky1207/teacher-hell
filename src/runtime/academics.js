@@ -32,7 +32,11 @@ function termForInput(s,input){
 const projections=new WeakMap();
 export function withAcademicProjection(w,work){
  need(!projections.has(w),'academic projection already owned');projections.set(w,{state:emptyAcademics(academicVersion(w)),cursor:0});
- try{return work();}finally{projections.delete(w);}
+ try{
+  const result=work();
+  if(result instanceof Promise)return result.finally(()=>projections.delete(w));
+  projections.delete(w);return result;
+ }catch(error){projections.delete(w);throw error;}
 }
 function academicProjection(w){
  const owned=projections.get(w),s=owned?.state??emptyAcademics(academicVersion(w)),history=runtime(w).history;

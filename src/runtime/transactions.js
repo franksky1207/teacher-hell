@@ -703,6 +703,23 @@ export function prepareWorldSequence(saved,nextRequest,{limit=10000,progressionO
  }
  });
 }
+// Async form for loaders that must verify story bytes between ordered commands.
+ // Only the detached progression view, current reservation and RNG state leave
+ // the closed draft; every command owns normal journal/CAS-ready evidence.
+export async function prepareWorldSequenceWithStories(saved,next,{limit=1000,progressionOptions={enableTGCareer:true}}={}){
+ ensure(typeof next==='function'&&Number.isInteger(limit)&&limit>0&&limit<=10000,'SEQUENCE','A bounded command producer is required');
+ let world=restoreWorldState(saved),numerical=createSettlementSession(world.numeric);const receipts=[];
+ return withAcademicProjection(world,async()=>{
+  for(let i=0;i<=limit;i++){
+   const context=progressionContext(world,progressionOptions);
+   const step=await next(clone({...context,reservation:context.tg?.blocked?tgCurrentCareerReservation(world):null,randomEvents:world.random.events}));
+   if(step===null){world.numeric=numerical.snapshot();return {world:restoreWorldState(world),receipts};}
+   ensure(i<limit,'SEQUENCE_LIMIT','Command sequence did not terminate');
+   const prepared=prepareDraft(world,step.request,numerical,step.source??null);
+   world=prepared.world;numerical=prepared.numerical??numerical;receipts.push(prepared.receipt);
+  }
+ });
+}
 function freeze(value) { if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(freeze);Object.freeze(value);}return value; }
 /** Exclusive owner. Prepare does not publish. Batch 03 persists ticket.world and receipt
  * in one DB transaction before commit(ticket). A discarded ticket consumes no RNG. */

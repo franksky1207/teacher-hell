@@ -6,9 +6,8 @@ import {gunzipSync,gzipSync} from 'node:zlib';
 import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
 import {createIntegratedDirectOpening} from '../src/runtime/opening.js';
 import {createId} from '../src/contracts/foundation.js';
-import {prepareWorldOperation,prepareWorldSequence,forkWorldAttempt} from '../src/runtime/transactions.js';
+import {prepareWorldOperation,prepareWorldSequence,prepareWorldSequenceWithStories,forkWorldAttempt} from '../src/runtime/transactions.js';
 import {planProgression} from '../src/runtime/progression.js';
-import {tgCurrentCareerReservation} from '../src/runtime/tg-career-state.js';
 import {loadTgCareerResultSource,drawTgCareerResult} from '../src/runtime/tg-career-result.js';
 import {failureResult} from '../src/runtime/homeroom.js';
 import {SAVE_KIND,SAVE_VERSION,encodeSave,restoreSave} from '../src/storage/format.js';
@@ -35,56 +34,58 @@ const end=process.env.STOP_BEFORE??(Number(o.position.date.slice(0,4))+1)+'-01-1
 let w=resumed?.world??running?.world??o;
 let seen=runtimeOf(w).history.slice(runtimeOf(o).history.length).filter(h=>h.type==='tg-career-finish').length;
 while(!failureResult(w)&&seen<120&&w.position.date<end){
- let count=0;
- const before=runtimeOf(w).revision;
- if(!tgCurrentCareerReservation(w))w=prepareWorldSequence(w,c=>{
-  if(c.tg?.blocked||count++===250||c.position.date>=end)return null;
-  const plan=planProgression(c);assert.equal(plan.status,'action');return plan.request;
- },{progressionOptions:{enableTGCareer:true}}).world;
- const a=tgCurrentCareerReservation(w);
- if(!a){
-  assert.ok(runtimeOf(w).revision>before||w.position.date>=end,`Blocked at ${w.position.date} ${w.position.slotId} without a legally playable reservation`);
-  if(process.env.RUNFILE&&runtimeOf(w).revision>before)await saveProgress(w,process.env.RUNFILE);
-  console.log('ADVANCE',w.position.date,w.position.slotId,runtimeOf(w).revision);
-  continue;
- }
- const source=await loadTgCareerResultSource(a,p=>readFile(new URL('../'+p,import.meta.url)));
- const optionId='ABCD'.split('').map(id=>[id,drawTgCareerResult(source,id,w.random.events).input.states[target]])
-  .sort((a,b)=>a[1]-b[1])[0][0];
- const ops=[{type:'tg-career-start',storyId:a.storyId},
-  {type:'tg-career-confirm',storyId:a.storyId,optionId,pages:[]},
-  {type:'tg-career-finish',storyId:a.storyId,pages:[]}];
- // One owned batch, three real and separately journaled commands. This only
- // avoids re-reading the complete career between verified presentation steps.
- const tx=prepareWorldSequence(w,c=>{
-  const index=c.revision-runtimeOf(w).revision;
-  if(index>=ops.length){
-   if(c.failed||c.tg?.blocked||index>=253||c.position.date>=end)return null;
-   const plan=planProgression(c);assert.equal(plan.status,'action');return plan.request;
+ const starting=seen,baseRevision=runtimeOf(w).revision;
+ let active=null,ops=null,option=0;
+ w=(await prepareWorldSequenceWithStories(w,async c=>{
+  if(c.failed||seen>=120||c.position.date>=end||(!active&&c.revision-baseRevision>=500)||seen>=starting+10)return null;
+  if(c.reservation){
+   const a=c.reservation;
+   if(!active){
+    const source=await loadTgCareerResultSource(a,p=>readFile(new URL('../'+p,import.meta.url)));
+    const selected='ABCD'.split('').map(id=>[id,drawTgCareerResult(source,id,c.randomEvents).input.states[target]])
+      .sort((a,b)=>a[1]-b[1])[0][0];
+    active={source,storyId:a.storyId};option=0;
+    ops=[{type:'tg-career-start',storyId:a.storyId},{type:'tg-career-confirm',storyId:a.storyId,optionId:selected,pages:[]},{type:'tg-career-finish',storyId:a.storyId,pages:[]}];
+   }
+   assert.equal(active.storyId,a.storyId);
+   const op=ops[option++],source=active.source;
+   const command={...request(w,op),expectedRevision:c.revision,id:createId('operation',[c.identity.attemptId,'e-failure',String(c.revision)])};
+   if(option===3){active=null;seen++;if(seen%5===0)console.log('STORIES',seen,c.position.date);}
+   return {request:command,source};
   }
-  assert.equal(c.failed,false,'the legal result page is allowed to finish');
-  return {...request(w,ops[index]),id:createId('operation',[w.identity.attemptId,'e-failure',String(c.revision)]),expectedRevision:c.revision};
- },{tgSource:source,limit:253,progressionOptions:{enableTGCareer:true}});
- assert.deepEqual(tx.receipts.slice(0,3).map(x=>JSON.parse(x.request).operations[0]),ops);w=tx.world;
- seen++;
- if(process.env.RUNFILE&&seen%10===0)await saveProgress(w,process.env.RUNFILE);
- if(seen%5===0||failureResult(w))console.log('STORIES',seen,w.position.date,w.numeric.evolution.world.teacherStates);
+  assert.ok(!c.tg?.blocked,`Blocked at ${c.position.date} ${c.position.slotId} without a legally playable reservation`);
+  const plan=planProgression(c);assert.equal(plan.status,'action');return {request:plan.request};
+ },{limit:510})).world;
+ assert.ok(runtimeOf(w).revision>baseRevision);
+ if(process.env.RUNFILE)await saveProgress(w,process.env.RUNFILE);
+ console.log('VERIFIED',seen,w.position.date,w.numeric.evolution.world.teacherStates);
 }
 const f=failureResult(w);assert.ok(f,'No legal state failure developed in the bounded test route');
 assert.equal(w.numeric.evolution.world.teacherStates[target],0,'the selected meter must reach true zero');
 if(process.env.FAILURE_FILE)await writeFile(process.env.FAILURE_FILE,encode(w));
 const avgCommand=(w,op)=>({...request(w,op),calendarContext:{kind:'routine'}});
- const premature=avgCommand(w,{type:'phase20-avg-finish',sourceId:f.id});
- assert.throws(()=>prepareWorldOperation(w,premature),{code:'PHASE20_AVG_PENDING'});
- for(let i=1;i<=9;i++){
-  const page=avgCommand(w,{type:'phase20-avg-page',sourceId:f.id,direction:'next'});
-  const prior=w;
-  w=prepareWorldOperation(w,page).world;
-  assert.deepEqual(w.numeric,prior.numeric);
-  assert.equal(prepareWorldOperation(w,page).duplicate,true);
-  if(i===4)w=restoreSave(encode(w)).world;
- }
- w=prepareWorldOperation(w,avgCommand(w,{type:'phase20-avg-finish',sourceId:f.id})).world;
+const premature=avgCommand(w,{type:'phase20-avg-finish',sourceId:f.id});
+assert.throws(()=>prepareWorldOperation(w,premature),{code:'PHASE20_AVG_PENDING'});
+for(const [start,endPage] of [[0,4],[4,10]]){
+ const before=w,rev=runtimeOf(w).revision;
+ const drawn=new Map();
+ const result=prepareWorldSequence(w,c=>{
+  const page=start+c.revision-rev;
+  if(page===endPage)return null;
+  assert.equal(c.specialAvg.page,page);
+  const request=avgCommand(before,page===9?{type:'phase20-avg-finish',sourceId:f.id}:{type:'phase20-avg-page',sourceId:f.id,direction:'next'});
+  request.id=createId('operation',[c.identity.attemptId,'e-failure',String(c.revision)]);
+  request.expectedRevision=c.revision;
+  drawn.set(c.revision,request);
+  return request;
+ },{limit:endPage-start});
+ w=result.world;
+ assert.equal(result.receipts.length,endPage-start);
+ assert.ok(result.receipts.every(receipt=>receipt.numericReceiptIds.length===0&&receipt.draws.length===0));
+ assert.deepEqual(w.numeric,before.numeric);
+ assert.equal(prepareWorldOperation(w,drawn.get(rev)).duplicate,true);
+ if(start===0)w=restoreSave(encode(w)).world;
+}
 const restored=restoreSave(encode(w));assert.equal(failureResult(restored.world).id,f.id);
 const retry=forkWorldAttempt(restored.opening,{failureId:f.id,failedAttemptId:w.identity.attemptId,schoolYearId:w.position.schoolYearId,
  expectedRevision:runtimeOf(w).revision,attemptId:createId('attempt',['phase20-e-verified-retry',o.identity.attemptId,o.position.date]),

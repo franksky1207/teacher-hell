@@ -1,5 +1,6 @@
 import {isDirectCareer} from './phase20-rules.js';
-import {PHASE20_RATING_KEY} from './phase20-rating-data.js';
+import {PHASE20_RATING_KEY,validatePhase20RatingData} from './phase20-rating-data.js';
+import {projectPhase20Rating} from './phase20-rating.js';
 import { acceptsMissingHandling } from './annual.js';
 import { institutionState } from './procedures.js';
 import { planMode,THREE_YEAR } from '../calendar/calendar.js';
@@ -224,7 +225,18 @@ export function validateCareerCompletion(w){
  need(equal(compileThreeYearCareerCompletion(before),h.data),'saved N7 completion or ending changed');
  need(!r.history.some(e=>e.order>h.order),'completed career is frozen');
 }
-export function readCareerCompletion(w){const h=careerResult(w);if(!h)return null;const {details,...rating}=h.data.rating;return {id:h.id,...structuredClone({...h.data,rating})};}
+export function readCareerCompletion(w){
+ const h=careerResult(w);if(!h)return null;
+ const {details,...rating}=h.data.rating;
+ const result={id:h.id,...structuredClone({...h.data,rating})};
+ if(!isDirectCareer(w))return result;
+ // The 20-E receipt remains immutable (including pre-20-F v3 completions).
+ // The 20-F read model derives scores only from the original archive inputs.
+ const archive=h.data.cohorts[0];
+ const data=validatePhase20RatingData(w.extensions[PHASE20_RATING_KEY],w.identity.careerId,archive.classId,w);
+ const ratingBreakdown=projectPhase20Rating(data);
+ return {...result,rating:{status:ratingBreakdown.status,grade:ratingBreakdown.grade,score:ratingBreakdown.score},ratingBreakdown};
+}
 
 function cohortQualification(w,studentIds,archive,academic,lastAnnualId){
  if(archive)return {status:'archived',eligible:archive.data.outcomes.filter(o=>o.qualification.eligible).length,notYetEligible:archive.data.outcomes.filter(o=>!o.qualification.eligible).length,sourceRef:archive.id};

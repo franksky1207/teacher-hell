@@ -5,5 +5,5 @@ export function seatNameMarkup(seat,name,{stacked=false}={}){
  const label=seatLabel(seat), safeName=escape(name);
  if(!label)return safeName;
  return stacked?'<span class="roster-card-seat">'+label+'</span><span class="roster-card-name">'+safeName+'</span>':
-  label+'　<span class="seat-name-inline">'+safeName+'</span>';
+  '<span class="seat-person-inline"><span class="seat-number-inline">'+label+'</span> <span class="seat-name-inline">'+safeName+'</span></span>';
 }

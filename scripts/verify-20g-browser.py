@@ -182,6 +182,19 @@ def exercise(browser, url, size, evidence, timeout_ms):
             })''')
         check_names('.roster-list--cards .roster-card-person')
         screenshot('class')
+        act('notebook-roster-mode:list')
+        assert notebook.locator('.roster-list--list .seat-person-inline').evaluate_all(
+            '''rows => {
+                const cells = Object.fromEntries(rows.map(row => [
+                    row.querySelector('.seat-number-inline').textContent, row.querySelector('.seat-name-inline')
+                ]));
+                if (!cells['1號'] || !cells['10號']) return false;
+                const names = Object.values(cells).map(node => node.getBoundingClientRect().left);
+                return Math.max(...names) - Math.min(...names) <= 1;
+            }''')
+        screenshot('class-list')
+        mark('text_roster_seat_columns_aligned_without_zero_padding')
+        act('notebook-roster-mode:cards')
         notebook.locator('.roster-heat summary').click()
         check_names('.roster-heat__cells .roster-card-person')
         notebook.locator('.roster-heat summary').click()

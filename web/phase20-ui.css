@@ -97,7 +97,10 @@
 .roster-list--cards { grid-template-columns: repeat(5,minmax(0,1fr)); }
 button.roster-card-person { display: grid; justify-items: center; gap: .15rem; padding-inline: .25rem; }
 .roster-card-seat { font-size: .85em; }
-.roster-card-name, .seat-name-inline { white-space: nowrap; }
+.roster-card-name, .seat-name-inline, .seat-number-inline { white-space: nowrap; }
+.seat-person-inline { display: inline-grid; grid-template-columns: 3em max-content; column-gap: .35em; text-align: start; }
+.seat-number-inline { font-variant-numeric: tabular-nums; }
+.roster-list--list button { text-align: start; }
 .roster-list canvas { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; }
 .roster-relations { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); align-items: start; gap: .45rem; margin-block: .8rem; }
 .roster-relations dd { margin: 0; }

@@ -12,7 +12,7 @@ export const NOTEBOOK_TABS=Object.freeze([
  {id:'tasks',label:'待辦事項',description:'尚未完成的正式責任'}
 ]);
 const HISTORY_SECTIONS=Object.freeze([{id:'events',label:'時間／事件'},{id:'academics',label:'學業成績'},{id:'semesters',label:'學期與學年'},{id:'career',label:'生涯結局'}]);
-export function renderNotebookView({date,grade,readonly=false,tab='people',people=null,selectedPersonId=null,personCategory='student',personSearch='',events=null,eventYear='all',eventKind='all',eventPage=1,eventSearch='',eventView='time',eventTerm=null,academics=null,reviews=null,selectedReview=null,career=null,tasks=null,portrait=null,rosterMode='list',relationMetric,relationSort=false}){
+export function renderNotebookView({date,grade,readonly=false,tab='people',people=null,selectedPersonId=null,personCategory='student',personSearch='',events=null,eventYear='all',eventKind='all',eventPage=1,eventSearch='',eventView='time',eventTerm=null,academics=null,reviews=null,selectedReview=null,career=null,tasks=null,portrait=null,rosterMode='list',relationMetric,relationSort=false,academicOptions}){
  if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||![1,2,3].includes(grade))throw new TypeError('Invalid notebook public context');
  const chosen=NOTEBOOK_TABS.find(x=>x.id===tab)||HISTORY_SECTIONS.find(x=>x.id===tab);
  if(!chosen)throw new RangeError('Unknown notebook tab');
@@ -22,7 +22,7 @@ export function renderNotebookView({date,grade,readonly=false,tab='people',peopl
  const body=tab==='people'&&people?(Object.hasOwn(people,'vacancies')?renderPhase20People(people,{selectedId:selectedPersonId,search:personSearch,category:personCategory,portrait,mode:rosterMode,metric:relationMetric,sort:relationSort}):renderNotebookPeople(people,selectedPersonId,personSearch,personCategory,portrait))
   :tab==='tasks'&&tasks?renderNotebookTasks(tasks)
   :tab==='events'&&events?renderNotebookEvents(events,{year:eventYear,kind:eventKind,page:eventPage,search:eventSearch,mode:eventView,term:eventTerm})
-  :tab==='academics'&&academics?renderNotebookAcademics(academics)
+  :tab==='academics'&&academics?renderNotebookAcademics(academics,academicOptions)
   :tab==='semesters'&&reviews?renderNotebookReviews(reviews,selectedReview)
   :tab==='career'&&career?renderNotebookCareer(career)
   :`<div class="notebook-empty"><h3>${esc(chosen.label)}</h3><p>${esc(chosen.description)}</p><p>正在查閱正式保存紀錄。</p></div>`;

@@ -111,3 +111,13 @@
   .roster-layout { grid-template-columns: minmax(0,1fr); }
   .roster-list--cards,.roster-heat__cells { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+
+.phase20-academic { --desk-accent: #486847; }
+.phase20-academic .notebook-academic-table button { text-align: left; }
+.phase20-academic .notebook-academic-list { padding-right: .3rem; }
+.phase20-academic .notebook-academic-details { overflow: visible; max-height: none; }
+.academic-histogram { margin: .7rem 0; }
+.academic-histogram figcaption { font-weight: 700; }
+.academic-histogram ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: .18rem; }
+.academic-histogram li { display: grid; grid-template-rows: auto 5rem auto; text-align: center; align-items: end; min-width: 0; }
+.academic-histogram i { display: block; height: var(--bin-height); border-radius: .15rem .15rem 0 0; background: var(--desk-accent); }

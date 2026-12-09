@@ -1,3 +1,4 @@
+import {projectPhase20People} from './phase20-people.js';
 import {projectNotebookTeacher} from './notebook-teacher.js';
 import {isDirectCareer,isIntegratedDirectCareer} from '../src/runtime/phase20-rules.js';
 import {tgCurrentCareerReservation} from '../src/runtime/tg-career-state.js';
@@ -13,7 +14,6 @@ import {teacherTenure} from '../src/runtime/schedule.js';
 import {careerResult} from '../src/runtime/career.js';
 import {gradeAt,careerYears,planMode} from '../src/calendar/calendar.js';
 import {projectNotebookAcademics} from './notebook-academics.js';
-import {projectNotebookPeople} from './notebook-people.js';
 import {projectNotebookTasks} from './notebook-tasks.js';
 import {projectNotebookEvents} from './notebook-events.js';
 import {projectNotebookReviews,projectNotebookCareer} from './notebook-reviews.js';
@@ -73,7 +73,7 @@ self.onmessage=async({data})=>{
   const snap=session.snapshot(),w=snap.payload?.world;
   if(data.view){
    if(!sameToken(data.token,snap.token))throw Object.assign(Error('存檔已在其他頁面更新，請重新讀取'),{code:'STALE'});
-   const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademics(w,data.studentId??null,data.termId??null),people:()=>projectNotebookPeople(w),events:()=>projectNotebookEvents(w),tasks:()=>projectNotebookTasks(w),reviews:()=>projectNotebookReviews(w),career:()=>projectNotebookCareer(w)};
+   const projections={teacher:()=>projectNotebookTeacher(w),academics:()=>projectNotebookAcademics(w,data.studentId??null,data.termId??null),people:()=>projectPhase20People(w),events:()=>projectNotebookEvents(w,{publicOnly:true}),tasks:()=>projectNotebookTasks(w),reviews:()=>projectNotebookReviews(w),career:()=>projectNotebookCareer(w)};
    if(!Object.hasOwn(projections,data.view))throw Error('Unknown notebook projection');
    self.postMessage({ok:true,projection:projections[data.view]()});
   }else if(data.summary){

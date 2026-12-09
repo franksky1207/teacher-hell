@@ -81,3 +81,33 @@
 .teacher-record__meter progress { grid-column: 1 / -1; width: 100%; height: .48rem; accent-color: var(--desk-accent); }
 .teacher-record__history { margin-top: 1rem; border-top: 1px solid var(--desk-edge); }
 .teacher-record__controls { display: flex; gap: .35rem; flex-wrap: wrap; margin-bottom: .4rem; }
+
+/* A seat-led class register, not a network graph. */
+.phase20-roster-dialog { width: min(100%,94rem); }
+.phase20-roster-dialog .notebook-content { background: #fffaf1; border-color: var(--desk-edge); color: var(--desk-ink); }
+.phase20-roster-dialog :is(.notebook-hint,.notebook-people-summary) { color: var(--desk-quite); }
+.phase20-roster-dialog :is(.notebook-history-item,.notebook-review-details,.notebook-academic-credits) {
+  color: var(--desk-ink); background-color: #fffaf1; border-color: var(--desk-edge);
+}
+.roster-controls,.roster-family { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .4rem .7rem; }
+.roster-layout { display: grid; grid-template-columns: minmax(0,2fr) minmax(12rem,1fr); gap: var(--desk-gap); }
+.roster-list { list-style: none; display: grid; margin: .6rem 0; padding: 0; gap: .35rem; }
+.roster-list li { display: grid; min-width: 0; padding: .25rem; border-bottom: 1px solid var(--desk-edge); }
+.roster-list button,.roster-heat button,.roster-values button { overflow-wrap: anywhere; }
+.roster-list--cards { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.roster-list canvas { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; }
+.roster-relations { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); align-items: start; gap: .45rem; margin-block: .8rem; }
+.roster-relations dd { margin: 0; }
+.roster-relations progress { display: block; accent-color: #7e6960; }
+.roster-heat { border-top: 1px solid var(--desk-edge); margin-top: 1rem; }
+.roster-heat__cells { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: .35rem; }
+.roster-heat__cell { min-width: 0; background-color: color-mix(in srgb, #a0bdb2 var(--relation-intensity), #fffaf1); text-align: center; padding: .25rem; }
+.roster-heat__cell button { width: 100%; }
+.roster-values { border-collapse: collapse; width: 100%; }
+.roster-values :is(th,td) { border-bottom: 1px solid var(--desk-edge); text-align: left; }
+@media (min-width: 1400px) { .roster-list--cards { grid-template-columns: repeat(6,minmax(0,1fr)); } }
+@media (min-width: 2000px) { .roster-list--cards { grid-template-columns: repeat(8,minmax(0,1fr)); } }
+@media (max-width: 900px) {
+  .roster-layout { grid-template-columns: minmax(0,1fr); }
+  .roster-list--cards,.roster-heat__cells { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}

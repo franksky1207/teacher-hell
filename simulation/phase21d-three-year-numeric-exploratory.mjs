@@ -25,6 +25,10 @@ const clamp=x=>Math.min(100,Math.max(0,x));
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const roster=Array.from({length:40},(_,i)=>'student-'+String(i).padStart(2,'0'));
 const catalog=TG_CAREER_CATALOG, P=P_CAREER_STORIES;
+const storyIndex=new Map(catalog.map((s,i)=>[s.id,i]));
+const pIndex=new Map(P.map(s=>[s.id,s]));
+const roleCasts=new Map();
+const castsFor=key=>{if(!roleCasts.has(key))roleCasts.set(key,roster.map(id=>Object.freeze({[key]:id})));return roleCasts.get(key);};
 const stories=new Map();
 const sourceStart=performance.now();
 for(const s of catalog){
@@ -58,6 +62,7 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
  const eligible=pd.category==='TG'&&['school','summer-camp','winter-camp'].includes(cd.kind)&&
   !cd.exam&&!cd.holiday.length&&!cd.activities.length;
  const candidates=[];
+ const hasTWindow=eligible&&catalog.some(s=>s.type==='T'&&s.window?.dates.includes(date)&&s.window.grade===grade);
  if(eligible)for(let si=0;si<catalog.length;si++){
   const s=catalog[si],q=TG_ACTIVE_QUALIFICATIONS[s.id];
   if(!q||q.sha256!==s.sha256||!q.dayKinds.includes(cd.kind)||
@@ -73,7 +78,7 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
   if(!slots.length){excluded.unresolvedSlot++;continue;}
   candidates.push({si,slots:slots.map(x=>x.id),studentKey:q.roles[0].key});
  }
- dates.push({date,day:pd,calendar:cd,eligible,candidates});
+ dates.push({date,day:pd,calendar:cd,eligible,hasTWindow,candidates});
 }
 assert.equal(dates.length,1076);
 const prepMs=performance.now()-sourceStart-sourceMs;
@@ -89,9 +94,9 @@ function trajectory(seed,difficulty){
  for(let dayIndex=0;dayIndex<dates.length;dayIndex++){
   const d=dates[dayIndex];
   if(d.eligible){
-   const hasTWindow=catalog.some(s=>s.type==='T'&&s.window?.dates.includes(d.date)&&s.window.grade===d.day.grade);
+   const hasTWindow=d.hasTWindow;
    const activeCandidates=d.candidates.filter(e=>!usedTg[e.si]).map(e=>{
-    const story=catalog[e.si],bindings=roster.map(id=>({[e.studentKey]:id}));
+    const story=catalog[e.si],bindings=castsFor(e.studentKey);
     return {storyId:story.id,type:story.type,slotIds:e.slots,
      studentSlots:[e.studentKey],bindingsBySlot:Object.fromEntries(e.slots.map(slot=>[slot,bindings]))};
    });
@@ -109,9 +114,9 @@ function trajectory(seed,difficulty){
    if(planned.selected.length<planned.target)flags.shortDays++;
    if(planned.target&&activeCandidates.length===0)flags.unsupportedPoolDates++;
    for(const chosen of planned.selected){
-    const si=catalog.findIndex(x=>x.id===chosen.storyId),studentId=Object.values(chosen.bindings)[0];
+    const si=storyIndex.get(chosen.storyId),studentId=Object.values(chosen.bindings)[0];
     const student=Number(studentId.slice(-2));
-    assert.ok(si>=0&&student>=0&&student<40);
+    assert.ok(Number.isSafeInteger(si)&&student>=0&&student<40);
     exposure[student]++;
     const story=catalog[si],data=stories.get(story.id);
     const opt=r.integer(0,3);
@@ -131,7 +136,7 @@ function trajectory(seed,difficulty){
    const result=planPDraw({date:d.date,storyRows:P,usedStoryIds:usedP,rosterIds:roster,random:rp.snapshot()});
    if(result.status==='selected'){
     rp=createRandom(result.random.state);usedP.push(result.storyId);pIds.add(result.storyId);
-    const p=P.find(s=>s.id===result.storyId),raw=p.teacherDelta;
+    const p=pIndex.get(result.storyId),raw=p.teacherDelta;
     if(raw){const avg=abilities.reduce((a,b)=>a+b,0)/6;for(let k=0;k<4;k++){
      const v=raw[STATE_NAMES[k]],factor=v<0?1+(60-avg)/200:1+(avg-60)/400;
      states[k]=clamp(states[k]+v*factor);

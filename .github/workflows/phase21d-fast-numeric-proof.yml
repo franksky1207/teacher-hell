@@ -88,5 +88,8 @@ jobs:
       - name: Verify numeric rescue supply and inventory parity
         run: node simulation/phase21d-numeric-rescue-parity.mjs
 
+      - name: Run explicit numeric low-state rescue strategy scenario
+        run: NUMERIC_CAREER_SAMPLES=1 NUMERIC_RESCUE_STRATEGY=lowest node simulation/phase21d-three-year-numeric-exploratory.mjs
+
       - name: Run complete three-year numeric calendar trajectory (exploratory, non-equivalent)
         run: NUMERIC_CAREER_SAMPLES=2 node simulation/phase21d-three-year-numeric-exploratory.mjs

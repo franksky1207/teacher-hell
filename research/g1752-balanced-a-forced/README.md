@@ -1,6 +1,6 @@
 # G1752 方案 A｜強制候選研究 v2
 
-**正式原稿基準 383e754df7e4d0aa832d4233fbcdf9184263b131。新版審定 24／1,752 篇，未審定不計入。**
+**正式原稿基準 383e754df7e4d0aa832d4233fbcdf9184263b131。新版審定 48／1,752 篇，未審定不計入。**
 
 保留上一版預審原檔，這個資料夾獨立保存以新版重讀正式原稿、Evidence、首審與獨立複核得出的候選。不是正式修改授權。未改正式 G/T/P 稿、Evidence、SOP、抽決策或 21-D 模擬。
 
@@ -9,8 +9,9 @@
 | 批 | 首末篇 | 審定／24 | 高度 | 合理 | 折衷 | 最低衝突 | 尚未審定 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [B01](B01.jsonl.gz) | G0001–G0024 | 24/24 | 0 | 0 | 11 | 13 | 0 |
+| [B02](B02.jsonl.gz) | G0025–G0048 | 24/24 | 0 | 0 | 12 | 12 | 0 |
 
-未列批次屬未開始。累計分級：高度 0；合理 0；折衷 11；最低衝突 13。
+未列批次屬未開始。累計分級：高度 0；合理 0；折衷 23；最低衝突 25。
 
 ## 硬條件、評分與雙審
 
@@ -21,9 +22,9 @@
 
 ## 新舊比較（只計本階段實際完成的篇章）
 
-- 舊版 7,008 正式結果全庫等權參考：精神 −1.438／熱忱 −0.080／情緒 −0.702／掌控 +0.220。新版已審子集同篇對照：舊 -1.562／+0.052／-0.760／+0.271；新 -0.500／-0.500／-0.500／-0.500。新版 −0.5 是數學條件，不等於正式遊戲體驗。
-- 本階段同篇比較：四選項都扣精神，原本 24 篇、新候選 0 篇。每批 summary.json 保留精確正零負、改幾個 R、改幾格及矩陣頻次。
-- 固定政策權重重用歷史 21-D 1,201 次 G 結算，不重跑、不改事實；與已審篇目相交 16 次，舊 -1.250／-0.375／-1.000／+0.625；新 -0.562／-0.312／-0.750／-0.375。為固定已遇篇目與原選項下替換 R 數值的描述，不是全庫估計或改版通關率。
+- 舊版 7,008 正式結果全庫等權參考：精神 −1.438／熱忱 −0.080／情緒 −0.702／掌控 +0.220。新版已審子集同篇對照：舊 -1.625／+0.120／-0.781／+0.286；新 -0.500／-0.500／-0.500／-0.500。新版 −0.5 是數學條件，不等於正式遊戲體驗。
+- 本階段同篇比較：四選項都扣精神，原本 48 篇、新候選 0 篇。每批 summary.json 保留精確正零負、改幾個 R、改幾格及矩陣頻次。
+- 固定政策權重重用歷史 21-D 1,201 次 G 結算，不重跑、不改事實；與已審篇目相交 26 次，舊 -1.538／-0.077／-0.923／+0.538；新 -0.769／-0.154／-0.462／-0.615。為固定已遇篇目與原選項下替換 R 數值的描述，不是全庫估計或改版通關率。
 
 ## 接續／重現
 
@@ -31,6 +32,8 @@
 node research/g1752-balanced-a-forced/rank.mjs --self-test data/g1752-balanced-a-combinations-v1.json
 node research/g1752-balanced-a-forced/checkpoint.mjs --unpack research/g1752-balanced-a-forced/B01.jsonl.gz /tmp/G-force-B01-check
 node research/g1752-balanced-a-forced/checkpoint.mjs data/g1752-balanced-a-combinations-v1.json research/g1752-balanced-a/sources-and-status.jsonl.gz . /tmp/G-force-B01-check /tmp/G-force-B01-out 1 simulation/phase21d/mental-traces.jsonl.gz
+python3 research/g1752-balanced-a-forced/report.py research/g1752-balanced-a-forced
+node research/g1752-balanced-a-forced/audit-library.mjs data/g1752-balanced-a-combinations-v1.json research/g1752-balanced-a/sources-and-status.jsonl.gz . research/g1752-balanced-a-forced /tmp/G-force-audit.json simulation/phase21d/mental-traces.jsonl.gz
 ~~~
 
 讀取原有 1,752 份來源清冊時只使用路徑及 SHA，不沿用舊 no_fit 狀態。從第一個未完成批的檢查點續作，已完成且原稿 SHA 不變的新版批次不重審。候選正式採用及劇情是否需要重驗由使用者另行裁決。

@@ -12,12 +12,12 @@ export function newNumericRescueInventory(careerId){
  return {careerId,count:RESCUE_CARD_LIMIT,attempts:0,random:null,supplyAttempts:0,supplySuccesses:0,used:0};
 }
 /** Exact per-opportunity 20% roll and legal inventory ceiling. No world object. */
-export function numericSupplyRescue(inv,{target,finished,dayLegal=true,states}){
+export function numericSupplyRescue(inv,{target,finished,dayLegal=true,states,random}){
  if(!inv||!Number.isSafeInteger(target)||!Number.isSafeInteger(finished)||target<0||finished<0||
     !(states instanceof Float64Array)||states.length!==4)throw new RangeError('Invalid numeric supply inputs');
  if(!dayLegal||target!==5||finished!==5||inv.count>=RESCUE_CARD_LIMIT||states.some(x=>x<=0))
   return {eligible:false,success:false};
- const result=rescueSupplyRoll(inv.careerId,inv.random,inv.attempts);
+ const result=rescueSupplyRoll(inv.careerId,random??inv.random,inv.attempts);
  inv.random=result.randomAfter;
  inv.attempts++;
  inv.supplyAttempts++;

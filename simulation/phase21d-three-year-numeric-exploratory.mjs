@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
+import {pathToFileURL} from 'node:url';
 import {TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
 import {TG_ACTIVE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
@@ -90,13 +91,24 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
 assert.equal(dates.length,1076);
 const covered=coverage.reduce((a,b)=>a+b,0);
 const uncovered=catalog.filter((_,i)=>!coverage[i]).map(s=>s.id);
-console.log('NUMERIC_2400_DATE_COVERAGE '+JSON.stringify({catalog:catalog.length,covered,uncoveredCount:uncovered.length,uncoveredIds:uncovered.slice(0,50),dateOnly:true}));
+export const dateCoverage = {catalog:catalog.length,covered,uncoveredCount:uncovered.length,uncoveredIds:uncovered,dateOnly:true};
+assert.deepEqual([catalog.length,covered,uncovered.length],[2400,2400,0]);
+assert.equal(catalog.filter(s=>s.type==='T').length,648);
+assert.deepEqual(Object.values(NUMERIC_ACTOR_CODES).map(c=>new Set(c).size),[48,46]);
 const prepMs=performance.now()-sourceStart-sourceMs;
 const S=Number(process.env.NUMERIC_CAREER_SAMPLES??4);
 const rescueStrategy=process.env.NUMERIC_RESCUE_STRATEGY??'never';
 assert.ok(['never','lowest'].includes(rescueStrategy));
 assert.ok(Number.isSafeInteger(S)&&S>=1&&S<=1000);
-function trajectory(seed,difficulty){
+// Difficulty is never part of a paired event key. Scope, day and draw purpose
+// are independent: a skipped draw cannot advance another day's stream.
+export function pairedStream(seed, semester, attempt, date, lane, position=0){
+ const key=JSON.stringify(['21d-paired-100-v1',seed,semester,attempt,date,lane,position]);
+ return createRandom(createHash('sha256').update(key).digest().readUInt32BE(0));
+}
+
+export function trajectory(seed,difficulty,{paired=false,strategy=rescueStrategy,probe,trace}={}){
+ assert.ok(['never','lowest'].includes(strategy));
  let r=createRandom(seed);let rp=createRandom((seed^0x9e3779b9)>>>0);
  const opening=createDirectAbilityDraft(seed,difficulty).abilities;
  const abilities=Float64Array.from(ABILITY_NAMES.map(k=>opening[k]));
@@ -108,7 +120,7 @@ function trajectory(seed,difficulty){
  const studentIndex=new Map(studentCodes.map((code,i)=>[code,i]));
  const caregiverIndex=new Map(caregiverCodes.map((code,i)=>[code,i]));
  let studentEffects=0,caregiverEffects=0,unmappedEffects=0;
- const pickTargets=(effects)=>{
+ const pickTargets=(effects,random=r)=>{
   // Choose one independent numeric participant per referenced story role,
   // without attempting to recreate narrative character identities.
   const bindings=new Map();
@@ -116,16 +128,17 @@ function trajectory(seed,difficulty){
    if(effect.role==='teacher')continue;
    if(!bindings.has(effect.role)){
     const isCaregiver=/guardian|caregiver|parent|father|mother/.test(effect.role);
-    bindings.set(effect.role,{kind:isCaregiver?'caregiver':'student',id:r.integer(0,39)});
+    bindings.set(effect.role,{kind:isCaregiver?'caregiver':'student',id:random.integer(0,39)});
    }
   }
   return bindings;
  };
  const usedP=[],counts={T:0,G:0,P1:0,P2:0,P3:0,P4:0,P5:0,H4:0},flags={shortDays:0,zeroStateDays:0,unsupportedPoolDates:0,holidayRecoveryDays:0,semesterRecoveryDays:0};
  const pIds=new Set(),cards=newNumericRescueInventory('numeric-career:'+seed+':'+difficulty);
- let processedDays=0,lastDate=start,outcome='calendar-end-provisional';
+ let processedDays=0,lastDate=start,status='COMPLETED';
  let dayIndex=0,totalSimulatedDays=0,retryCount=0;
- const retriesBySemester={},failedDates=[];
+ const retriesBySemester={},failedDates=[],zeroCounts=[0,0,0,0];
+ const stream=(date,lane,position)=>pairedStream(seed,checkpoint.label,retriesBySemester[checkpoint.label]??0,date,lane,position);
  const snapshot=(index,label)=>({
   index,label,states:states.slice(),abilities:abilities.slice(),
   students:students.map(x=>x.slice()),caregivers:caregivers.map(x=>x.slice()),
@@ -133,15 +146,18 @@ function trajectory(seed,difficulty){
   counts:{...counts},flags:{...flags},cards:structuredClone(cards)
  });
  let checkpoint=snapshot(0,'2026:autumn');
- function retryFailedSemester(date){
+ function retryFailedSemester(date,phase){
+  const zeroStates=STATE_NAMES.filter((_,i)=>states[i]===0);
+  assert.ok(zeroStates.length>0);
+  STATE_NAMES.forEach((name,i)=>{if(zeroStates.includes(name))zeroCounts[i]++;});
   // Formal semester retry replaces the failed branch with the latest
   // checkpoint. Draw randomness is newly seeded per attempt. A fixed
   // attempt number/seed reproduces this numerical experiment; this is not
   // the original graphical game's source-stream recreation.
   retryCount++;
-  if(retryCount>100000)throw new Error('Numeric retry exceeded execution safety bound; no successful three-year result');
   retriesBySemester[checkpoint.label]=(retriesBySemester[checkpoint.label]??0)+1;
-  failedDates.push({date,semester:checkpoint.label,attempt:retryCount});
+  failedDates.push({date,semester:checkpoint.label,attempt:retryCount,phase,zeroStates});
+  if(retryCount===2000){status='FAILED_RETRY_LIMIT_2000';return false;}
   states.set(checkpoint.states);abilities.set(checkpoint.abilities);
   for(let i=0;i<40;i++){students[i].set(checkpoint.students[i]);caregivers[i].set(checkpoint.caregivers[i]);}
   usedTg.set(checkpoint.usedTg);usedP.splice(0,usedP.length,...checkpoint.usedP);
@@ -153,6 +169,7 @@ function trajectory(seed,difficulty){
   r=createRandom((seed^Math.imul(retryCount,0x9e3779b9))>>>0);
   rp=createRandom((seed^Math.imul(retryCount,0x85ebca6b)^0x9e3779b9)>>>0);
   dayIndex=checkpoint.index;
+  return true;
  }
  career: while(dayIndex<dates.length){
   processedDays=dayIndex+1;lastDate=dates[dayIndex].date;
@@ -167,21 +184,25 @@ function trajectory(seed,difficulty){
    if(numericTeacherPolicy(states,'semester'))flags.semesterRecoveryDays++;
   }
   if(d.eligible){
-   const target=drawTgTarget(r),categories=drawTgCategories(r,target,d.hasTWindow);
+   const daily=paired?stream(d.date,'tg-day'):r;
+   const target=drawTgTarget(daily),categories=drawTgCategories(daily,target,d.hasTWindow);
+   trace?.({date:d.date,semester:checkpoint.label,attempt:retriesBySemester[checkpoint.label]??0,target,categories});
    let next=0,nightUsed=false,picked=0;
-   for(const type of categories){
+   for(const [position,type] of categories.entries()){
     const pool=d.candidates.filter(c=>!usedTg[c.si]&&catalog[c.si].type===type&&
      c.slotIndices.some(idx=>idx>=next&&(!nightUsed||!d.numericSlots[idx].nightStudy)));
     if(!pool.length)continue;
-    const chosen=pool[r.integer(0,pool.length-1)];
+    const select=paired?stream(d.date,'tg-story',position):r;
+    const chosen=pool[select.integer(0,pool.length-1)];
     const slotIndex=chosen.slotIndices.find(idx=>idx>=next&&(!nightUsed||!d.numericSlots[idx].nightStudy));
     const si=chosen.si;
     next=slotIndex+1;nightUsed||=d.numericSlots[slotIndex].nightStudy;
     picked++;
     const story=catalog[si],data=stories.get(story.id);
-    const opt=r.integer(0,3);
+    const pick=paired?stream(d.date,'tg-option',position):r;
+    const opt=pick.integer(0,3);
     const weights=story.type==='T'?data.matrix['ABCD'[opt]]:[0,1,2,3].map(i=>Number(i===opt));
-    const result=story.type==='T'?r.weightedIndex(weights):opt;
+    const result=story.type==='T'?(paired?stream(d.date,'tg-result',position):r).weightedIndex(weights):opt;
     const effect=data.outcomes[result];
     assert.ok(effect,story.id+' result absent '+result);
     for(let k=0;k<4;k++){
@@ -190,7 +211,7 @@ function trajectory(seed,difficulty){
      states[k]=clamp(states[k]+raw*factor);
     }
     for(let k=0;k<6;k++)abilities[k]=clamp(abilities[k]+effect.ability[k]);
-    const actorBindings=pickTargets(effect.effects);
+    const actorBindings=pickTargets(effect.effects,paired?stream(d.date,'actor',position):r);
     for(const entry of effect.effects){
      if(entry.role==='teacher')continue;
      const binding=actorBindings.get(entry.role);
@@ -203,16 +224,21 @@ function trajectory(seed,difficulty){
      if(binding.kind==='caregiver')caregiverEffects++;else studentEffects++;
     }
     counts[story.type]++;usedTg[si]=1;
+    const attempt=retriesBySemester[checkpoint.label]??0;
+    trace?.({date:d.date,semester:checkpoint.label,attempt,position,storyId:story.id,opt,result});
+    probe?.({phase:'tg',date:d.date,semester:checkpoint.label,attempt,states,solverTrace:paired?stream(d.date,'tg-day').snapshot().state:null});
     if(states.some(x=>x===0)){
-     retryFailedSemester(d.date);continue career;
+     if(!retryFailedSemester(d.date,'tg'))break career;
+     continue career;
     }
    }
    if(picked<target)flags.shortDays++;
    if(target>0&&!d.candidates.length)flags.unsupportedPoolDates++;
-   numericSupplyRescue(cards,{target,finished:picked,states});
+   numericSupplyRescue(cards,{target,finished:picked,states,random:paired?stream(d.date,'rescue').snapshot():undefined});
   }else if(/^P[1-5]$/.test(d.day.category)){
-   const result=planPDraw({date:d.date,storyRows:P,usedStoryIds:usedP,rosterIds:roster,random:rp.snapshot()});
+   const result=planPDraw({date:d.date,storyRows:P,usedStoryIds:usedP,rosterIds:roster,random:(paired?stream(d.date,'p'):rp).snapshot()});
    if(result.status==='selected'){
+    trace?.({date:d.date,semester:checkpoint.label,attempt:retriesBySemester[checkpoint.label]??0,storyId:result.storyId});
     rp=createRandom(result.random.state);usedP.push(result.storyId);pIds.add(result.storyId);
     const p=pIndex.get(result.storyId),raw=p.teacherDelta;
     if(raw){const avg=abilities.reduce((a,b)=>a+b,0)/6;for(let k=0;k<4;k++){
@@ -223,11 +249,13 @@ function trajectory(seed,difficulty){
    }else if(result.status==='zero'){rp=createRandom(result.random.state);}
    else if(result.status==='blocked'){flags.unsupportedPoolDates++;}
   }else if(d.day.category==='H4')counts.H4++;
+  probe?.({phase:'day-end',date:d.date,semester:checkpoint.label,attempt:retriesBySemester[checkpoint.label]??0,states});
   if(states.some(x=>x===0)){
-   retryFailedSemester(d.date);continue career;
+   if(!retryFailedSemester(d.date,'day-end'))break career;
+     continue career;
   }
   const cardDayLegal=!['long-vacation','aftercare'].includes(d.calendar.kind)&&d.day.category!=='H4';
-  numericChooseRescue(cards,states,{dayLegal:cardDayLegal,strategy:rescueStrategy});
+  numericChooseRescue(cards,states,{dayLegal:cardDayLegal,strategy});
   if(d.holidayRecovery){if(numericTeacherPolicy(states,'holiday'))flags.holidayRecoveryDays++;}
   // Winter checkpoint belongs to the NEXT spring period: the semester
   // review and its numeric floor have already settled on the winterFinal.
@@ -239,16 +267,20 @@ function trajectory(seed,difficulty){
  }
  return {seed,difficulty,lastDate,days:processedDays,totalSimulatedDays,
   retryCount,attemptCount:retryCount+1,retriesBySemester,failedDates,
-  retryStreamPolicy:'fresh-deterministic-attempt-stream-per-failed-semester',
-  outcome:'calendar-end-provisional',strategy:rescueStrategy,
+  zeroCounts:Object.fromEntries(STATE_NAMES.map((k,i)=>[k,zeroCounts[i]])),zeroRetries:retryCount===0,
+  retryStreamPolicy:paired?'semester-attempt-date-purpose-position/v1':'fresh-deterministic-attempt-stream-per-failed-semester',
+  status,lastFailedSemester:failedDates.at(-1)?.semester??null,
+  outcome:status==='COMPLETED'?'calendar-end-provisional':status,strategy,
   cards:{initial:20,used:cards.used,final:cards.count,supplyAttempts:cards.supplyAttempts,supplySuccesses:cards.supplySuccesses},
   counts,flags,actorEffects:{student:studentEffects,caregiver:caregiverEffects,unmapped:unmappedEffects},usedTg:usedTg.reduce((a,b)=>a+b,0),
  usedP:pIds.size,states:[...states],abilities:[...abilities]};
 }
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+console.log('NUMERIC_2400_DATE_COVERAGE '+JSON.stringify(dateCoverage));
 let all=[];const startRun=performance.now();
 for(const difficulty of ['easy','normal','hard'])for(let i=0;i<S;i++)all.push(trajectory((20261210+i*7919)>>>0,difficulty));
 const runtimeMs=performance.now()-startRun;
-assert.ok(all.every(x=>x.days===1076&&x.lastDate===end&&x.retryCount===x.failedDates.length));
+assert.ok(all.every(x=>x.retryCount===x.failedDates.length&&(x.status==='COMPLETED'?x.days===1076&&x.lastDate===end:x.status==='FAILED_RETRY_LIMIT_2000'&&x.retryCount===2000)));
 console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'NUMERIC_TERMINAL_OR_CALENDAR_END_NOT_GAME_EQUIVALENT',
  sampleCount:all.length,days:dates.length,coverage:{total:catalog.length,dateEligible:covered,uncovered:uncovered.length},sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
  runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),examples:all.slice(0,3),
@@ -256,3 +288,4 @@ console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'NUMERIC_TE
  'Numerical actor arrays have 48 student and 46 caregiver fields, initialized to 50 for this one-shot stress test; role indexing is synthetic, not a game cast',
  'Semester checkpoint numeric rollback and cumulative retries now modeled; academic and official terminal rules still incomplete',
  'P draws use official calendar pools, but full narrative and P6/H4 settlement are not modeled; calendar end is NOT an official win'] }));
+}

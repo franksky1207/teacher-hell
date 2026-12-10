@@ -59,3 +59,6 @@ jobs:
 
       - name: Benchmark compiled numeric arrays and compare official transition formula
         run: node simulation/phase21d-numeric-core-bench.mjs
+
+      - name: Verify numeric date probability and official random stream parity
+        run: node simulation/phase21d-probability-proof.mjs

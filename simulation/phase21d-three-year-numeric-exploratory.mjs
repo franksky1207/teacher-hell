@@ -19,7 +19,7 @@ import {createRandom} from '../src/numeric/random.js';
 import {readStoryMetadata,parseReaderStory} from '../src/runtime/story-manuscript.js';
 import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
 import {C_STORY_ABILITY_WEIGHTS} from '../src/player/c-story-abilities.js';
-import {OPENING_ABILITY_TOTALS} from '../src/player/direct-abilities.js';
+import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
 
 const clamp=x=>Math.min(100,Math.max(0,x));
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -86,7 +86,8 @@ const S=Number(process.env.NUMERIC_CAREER_SAMPLES??4);
 assert.ok(Number.isSafeInteger(S)&&S>=1&&S<=1000);
 function trajectory(seed,difficulty){
  const r=createRandom(seed);let rp=createRandom((seed^0x9e3779b9)>>>0);
- const abilities=new Float64Array(6).fill(OPENING_ABILITY_TOTALS[difficulty]/6);
+ const opening=createDirectAbilityDraft(seed,difficulty).abilities;
+ const abilities=Float64Array.from(ABILITY_NAMES.map(k=>opening[k]));
  const states=new Float64Array(4).fill(100);
  const exposure=new Uint16Array(40),usedTg=new Uint8Array(catalog.length);
  const usedP=[],counts={T:0,G:0,P1:0,P2:0,P3:0,P4:0,P5:0,H4:0},flags={shortDays:0,zeroStateDays:0,unsupportedPoolDates:0};
@@ -160,6 +161,6 @@ console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'CALENDAR_C
  limitations:['T/G dynamic qualifications and multi-role casts are excluded; neutral direction cannot reproduce actual role values',
  'Teacher/card rescue, recovery, retries, examinations, academic values, loss and ending NOT implemented',
  'No P6 graduation aftercare event effects, no official career outcome. Never infer win/loss rates',
- 'P roster is fixed to 40, teacher initial abilities distributed equally rather than official seeded draft',
+ 'P roster is fixed to 40; teacher initial abilities now use the official seeded numeric draft',
  'T/G story selection deliberately only uses a safe simple-role subset; not a gameplay probability estimate',
  'P draw uses official planPDraw, but does not reproduce complete formal career event and RNG sequencing']}));

@@ -6,7 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {createIntegratedDirectOpening} from '../src/runtime/opening.js';
 import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
-import {prepareWorldSequenceWithStories,forkWorldAttempt} from '../src/runtime/transactions.js';
+import {prepareWorldSequenceWithStories,prepareWorldOperation,forkWorldAttempt} from '../src/runtime/transactions.js';
 import {planProgression} from '../src/runtime/progression.js';
 import {rescueCardInventory} from '../src/runtime/rescue-card-state.js';
 import {retrySemester} from '../src/runtime/retry-checkpoint.js';
@@ -76,7 +76,9 @@ function ingest(term,w,historyFrom,receiptsFrom){
 function summarizeTerm(t,w,result,error=null){return {...t,result,finalStates:numeric(w).teacherStates,finalAbilities:numeric(w).player.abilities,
  cards:{...t.cards,final:cardSummary(w).count},failure:error};}
 
-export async function simulate(seedRow,difficulty,{maxMs=110000,stopDate=null,trace=()=>{},strategy='never'}={}){
+export async function simulate(seedRow,difficulty,{maxMs=110000,stopDate=null,trace=()=>{},strategy='never',diagnostic=null}={}){
+ assert.ok(diagnostic===null||['baseline','rotation-v1'].includes(diagnostic.optionPolicy),'Unsupported diagnostic policy');
+ assert.ok(!diagnostic?.compareReference||typeof stopDate==='string'&&stopDate<='2026-07-23','Reference replay is restricted to the first short prefix');
  assert.ok(DIFFICULTIES.includes(difficulty));assert.equal(strategy,'never','Only R1 is authorized');
  const begin=performance.now(),cpu=process.cpuUsage(),{seed,seedIndex}=seedRow;
  const careerKey='phase21d-v1-'+seedIndex;
@@ -88,7 +90,7 @@ export async function simulate(seedRow,difficulty,{maxMs=110000,stopDate=null,tr
  try{
   for(let batch=0;batch<100;batch++){
    const h=runtimeOf(w).history.length,n=w.numeric.receipts.length;
-   const sub=await prepareWorldSequenceWithStories(w,async c=>{
+   const next=async c=>{
     lastContext=c;
     if(stopDate&&c.position.date>=stopDate)return null;
     if(c.completed||c.failed&&!c.specialAvg)return null;
@@ -96,7 +98,8 @@ export async function simulate(seedRow,difficulty,{maxMs=110000,stopDate=null,tr
     if(steps++>90000)throw Error('Exceeded bounded career commands');
     if(c.position.date!==lastDate){lastDate=c.position.date;if(lastDate.endsWith('-01'))trace({date:lastDate,steps});}
     if(c.states)for(const k of STATES)term.minimumStates[k]=Math.min(term.minimumStates[k],c.states[k]);
-    const choose=(story,count)=>choiceIndex(seed,attempt,c.position.date,story,count);
+    const choose=(story,count)=>(choiceIndex(seed,attempt,c.position.date,story,count)+
+     (diagnostic?.optionPolicy==='rotation-v1'?1:0))%count;
     if(c.specialAvg){
      const v=c.specialAvg;
      return {request:q(c,[v.page===9?{type:'phase20-avg-finish',sourceId:v.id}:{type:'phase20-avg-page',sourceId:v.id,direction:'next'}])};
@@ -131,7 +134,21 @@ export async function simulate(seedRow,difficulty,{maxMs=110000,stopDate=null,tr
       seenDay.add(c.position.date);term.cards.fiveCompleted++;if(inv.count===20)term.cards.fullSkip++;
     }
     return {request:pnext.request};
-   },{limit:769,progressionOptions:policy,headless:true,retryOpening:opening,returnAt:768});
+   };
+   const commands=diagnostic?.compareReference?[]:null;
+   const nextCommand=commands?async c=>{const step=await next(c);if(step)commands.push(step);return step;}:next;
+   const sub=await prepareWorldSequenceWithStories(w,nextCommand,{limit:769,progressionOptions:policy,headless:true,retryOpening:opening,returnAt:768});
+   if(commands){
+    let reference=w;const receipts=[];
+    for(const step of commands){
+     const transaction=prepareWorldOperation(reference,step.request,{tgSource:step.source??null});
+     reference=transaction.world;receipts.push(transaction.receipt);
+    }
+    assert.deepEqual(receipts,sub.receipts,'Ordinary vs. headless formal receipts differ');
+    assert.deepEqual(reference,sub.world,'Ordinary vs. headless final world differs');
+    diagnostic.onReference?.({commands:commands.length,through:sub.world.position});
+   }
+   if(diagnostic)diagnostic.onBatch({before:w,after:sub.world,receipts:sub.receipts,attempt,semester:term.id});
    w=sub.world;ingest(term,w,h,n);
    if(stopDate&&w.position.date>=stopDate){outcome='diagnostic-prefix';break;}
    const done=careerResult(w),failed=failureResult(w);

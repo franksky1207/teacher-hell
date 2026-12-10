@@ -203,7 +203,7 @@ const runtimeMs=performance.now()-startRun;
 assert.ok(all.every(x=>x.outcome==='teacher-state-zero-provisional'||x.days===1076&&x.lastDate===end));
 console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'NUMERIC_TERMINAL_OR_CALENDAR_END_NOT_GAME_EQUIVALENT',
  sampleCount:all.length,days:dates.length,coverage:{total:catalog.length,dateEligible:covered,uncovered:uncovered.length},sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
- runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),excluded,examples:all.slice(0,3),
+ runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),examples:all.slice(0,3),
  limitations:['All 2400 T/G story sources included where DATE/GRADE/ACTIVITY/SLOT allow; never filtered by person/story eligibility',
  'Numerical actor arrays have 48 student and 46 caregiver fields, initialized to 50 for this one-shot stress test; role indexing is synthetic, not a game cast',
  'Holiday/semester recovery, state-zero interruption, card rescue tested; retry, academics and official terminal are not fully implemented',

@@ -158,12 +158,12 @@ let all=[];const startRun=performance.now();
 for(const difficulty of ['easy','normal','hard'])for(let i=0;i<S;i++)all.push(trajectory((20261210+i*7919)>>>0,difficulty));
 const runtimeMs=performance.now()-startRun;
 assert.ok(all.every(x=>x.outcome==='teacher-state-zero-provisional'||x.days===1076&&x.lastDate===end));
-console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'CALENDAR_COMPLETE_NOT_GAME_EQUIVALENT',
+console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'NUMERIC_TERMINAL_OR_CALENDAR_END_NOT_GAME_EQUIVALENT',
  sampleCount:all.length,days:dates.length,sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
  runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),excluded,examples:all.slice(0,3),
  limitations:['T/G complex qualifications and multi-role casts are excluded; integer planner preserves formal probability and RNG within the one-student all-roster subset only',
  'Four-state holiday/semester recovery and immediate zero-state interruption modeled; other homeroom failures, retry, examinations, academics and official terminal NOT implemented',
- 'No P6 graduation aftercare event effects, no official career outcome. Never infer win/loss rates',
+ 'P6 graduation aftercare completion and official terminal not modeled. Never infer win/loss rates',
  'P roster is fixed to 40; teacher initial abilities now use the official seeded numeric draft',
  'T/G story selection deliberately only uses a safe simple-role subset; not a gameplay probability estimate',
  'P draw uses official planPDraw, but does not reproduce complete formal career event and RNG sequencing']}));

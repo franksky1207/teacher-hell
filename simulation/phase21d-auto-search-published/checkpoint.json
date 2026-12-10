@@ -1,0 +1,207 @@
+{
+  "status": "IN_PROGRESS",
+  "count": 119,
+  "parts": [
+    {
+      "file": "events-00000001.jsonl.gz",
+      "sha256": "9fefdfe153334eac2f7a2960df68dd5e99be107af32640de574289329e82aa71"
+    },
+    {
+      "file": "events-00000081.jsonl.gz",
+      "sha256": "177e7c13a2f5e75bd6b22d68b1b0c728bf03502a31b21c1c13b4cb71e450f920"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "54cfdf5b8eb43e2a8cb1",
+      "route": 0,
+      "routeName": "mental-holiday",
+      "pressure": [
+        40,
+        26,
+        14
+      ],
+      "parameters": {
+        "easy": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.6,
+          "openingMental": 100
+        },
+        "normal": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.74,
+          "openingMental": 100
+        },
+        "hard": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.86,
+          "openingMental": 100
+        }
+      },
+      "reason": "Reduce only mental holiday recovery to raise accumulated mental pressure.",
+      "targets": [
+        2.25,
+        6.75,
+        20.25
+      ],
+      "previousId": null,
+      "resetToBaseline": false,
+      "round": 1,
+      "changes": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.6
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.74
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.86
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.6
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.74
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.86
+          }
+        }
+      },
+      "testedPairs": 100,
+      "roundStatus": "COMPLETE_300",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 0,
+            "zeros": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "zeroRetries": 100
+          },
+          "normal": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 0,
+            "zeros": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "zeroRetries": 100
+          },
+          "hard": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 17,
+            "zeros": [
+              12,
+              1,
+              0,
+              5
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              17,
+              0
+            ],
+            "zeroRetries": 95
+          }
+        },
+        "E": 0,
+        "M": 0,
+        "H": 17,
+        "N": 0,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null
+      }
+    }
+  ],
+  "active": {
+    "id": "940b896b3b7d13ea6fd4",
+    "route": 0,
+    "routeName": "mental-holiday",
+    "pressure": [
+      51.75,
+      37.75,
+      25.75
+    ],
+    "parameters": {
+      "easy": {
+        "mentalFloor": 40,
+        "mentalHoliday": 0.48250000000000004,
+        "openingMental": 100
+      },
+      "normal": {
+        "mentalFloor": 40,
+        "mentalHoliday": 0.6225,
+        "openingMental": 100
+      },
+      "hard": {
+        "mentalFloor": 40,
+        "mentalHoliday": 0.7424999999999999,
+        "openingMental": 100
+      }
+    },
+    "reason": "Reduce only mental holiday recovery to raise accumulated mental pressure.",
+    "targets": [
+      2.25,
+      6.75,
+      20.25
+    ],
+    "previousId": "54cfdf5b8eb43e2a8cb1",
+    "resetToBaseline": false
+  },
+  "pairs": 15,
+  "leaderBoard": []
+}

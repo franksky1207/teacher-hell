@@ -30,9 +30,10 @@ export function summarize(pairs){
   error:eligible?score(E,M,H):null,improvement:eligible?score(origin.summary.E,origin.summary.M,origin.summary.H)-score(E,M,H):null};
 }
 const broadKey=t=>t.factorNames?.join('+')??changed(t.parameters).join('+');
+export const mayExpand=h=>h.filter(r=>r.phase==='joint'||r.phase==='lane'||r.phase==='recombine').length>=15;
 export function rank(h){
  const winners=[],seen=new Map();
- for(const x of h.filter(x=>x.summary.eligible).sort((a,b)=>a.summary.error-b.summary.error||a.round-b.round)){
+ for(const x of h.filter((x,i)=>x.summary.eligible&&(x.phase!=="expanded"||mayExpand(h.slice(0,i)))).sort((a,b)=>a.summary.error-b.summary.error||a.round-b.round)){
   const k=broadKey(x);
   if((seen.get(k)??0)>=2)continue;
   const s=x.summary;
@@ -112,6 +113,21 @@ export function choose(h,ids){
   [ {negativeCenter:1},{negativeCenter:2.5,opening:-1,floor:1,cardHeal:.25,eventWeights:1} ],
  ];
  const trials=[];
+ // Opening sensitivity already located a normal lane near its target. Hold
+ // it (and the qualifying easy lane) while stepping hard's multiplier gently.
+ const goodHard=lanes[2].filter(v=>v.n>0).sort((a,b)=>Math.abs(a.n-981)-Math.abs(b.n-981)).slice(0,3);
+ const goodNormal=[...lanes[1]].sort((a,b)=>Math.abs(a.n-327)-Math.abs(b.n-327))[0];
+ for(const q of goodHard){
+  const direction=q.n<981?1:-1;
+  for(const step of [.25,.5,.75,1,1.25,1.5,2.5,3]){
+   for(const protection of [{},{floor:.5},{cardHeal:.25},{floor:1,cardHeal:.25}]){
+    const p={easy:anchor.easy,normal:goodNormal.p,hard:change(q.p,{negativeCenter:direction*step,...protection})};
+    if(!h.some(r=>r.summary.out.hard.limit&&same(r.parameters.hard,p.hard)))
+     trials.push({p,reason:'固定簡單與最接近 327 的普通設定，只對困難分小步改倍率；觸頂時試四項保底或卡量保護。',phase:'lane',from:[goodNormal.id,q.id]});
+   }
+  }
+ }
+ 
  for(const c of centers){
   for(const [m,z] of guards){
    for(const scale of [1,.5,1.5,.25,2]){
@@ -141,7 +157,7 @@ export function choose(h,ids){
  }
  // On repeated setbacks return to 79-0 and pick another mechanism, rather than keep modifying the latest loss.
  const last=h.slice(-6), recent=h.some(x=>x.summary.eligible&&x.summary.improvement>0);
- if((h.length>=20&&!recent)||(last.length===6&&last.every(x=>!x.summary.near))){
+ if(mayExpand(h)&&h.length%4===0&&(!recent||last.every(x=>!x.summary.near))){
   for(const k of ['cardThreshold','positiveDenominator']){
    const moves=k==='cardThreshold'?[1,2,3,-1]:[30,65,-35,-70];
    for(const x of moves)for(const hard of [2,3,4,1.5,5]){

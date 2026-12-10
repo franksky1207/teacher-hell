@@ -1,0 +1,273 @@
+{
+  "id": "07bf14e962aad3fa7086",
+  "parameters": {
+    "easy": {
+      "opening": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "floor": [
+        43,
+        43,
+        43,
+        43
+      ],
+      "negativeCenter": 98,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "floor": [
+        43,
+        43,
+        43,
+        43
+      ],
+      "negativeCenter": 89,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5.75,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "floor": [
+        43,
+        43,
+        43,
+        43
+      ],
+      "negativeCenter": 75.5,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5.5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    }
+  },
+  "retryCap": 100,
+  "route": "cardHeal",
+  "routeName": "卡恢復",
+  "factorNames": [
+    "cardHeal"
+  ],
+  "phase": "sensitivity",
+  "reason": "小幅降低普通／困難的救命卡恢復，檢驗難度反應及單筆尾端風險。",
+  "proposalFrom": [],
+  "previousId": "e7d3a587dee90b2d0fd3",
+  "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+  "label": "79-4",
+  "round": 4,
+  "changes": {
+    "easy": {},
+    "normal": {
+      "opening": {
+        "before": [
+          97,
+          97,
+          97,
+          97
+        ],
+        "after": [
+          98,
+          98,
+          98,
+          98
+        ]
+      },
+      "cardHeal": {
+        "before": 6,
+        "after": 5.75
+      }
+    },
+    "hard": {
+      "opening": {
+        "before": [
+          97,
+          97,
+          97,
+          97
+        ],
+        "after": [
+          98,
+          98,
+          98,
+          98
+        ]
+      },
+      "cardHeal": {
+        "before": 6,
+        "after": 5.5
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {},
+    "normal": {
+      "cardHeal": {
+        "before": 6,
+        "after": 5.75
+      }
+    },
+    "hard": {
+      "cardHeal": {
+        "before": 6,
+        "after": 5.5
+      }
+    }
+  },
+  "testedPairs": 44,
+  "roundStatus": "REJECTED_RETRY_LIMIT",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 44,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 18,
+        "zeros": [
+          11,
+          2,
+          2,
+          3
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          15,
+          3
+        ],
+        "zeroRetries": 36,
+        "maxRetries": 7
+      },
+      "normal": {
+        "completed": 43,
+        "limit": 1,
+        "cancelled": 0,
+        "retries": 168,
+        "zeros": [
+          83,
+          9,
+          7,
+          72
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          164,
+          4
+        ],
+        "zeroRetries": 22,
+        "maxRetries": 100
+      },
+      "hard": {
+        "completed": 44,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 121,
+        "zeros": [
+          64,
+          5,
+          10,
+          45
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          119,
+          2
+        ],
+        "zeroRetries": 24,
+        "maxRetries": 16
+      }
+    },
+    "E": 18,
+    "M": 168,
+    "H": 121,
+    "full": false,
+    "N": null,
+    "r1": null,
+    "r2": null,
+    "eligible": false,
+    "near": false,
+    "error": null,
+    "improvement": null
+  },
+  "capEvidence": [
+    {
+      "index": 44,
+      "seed": 613314340,
+      "difficulty": "normal",
+      "start": 1796943426368.7388,
+      "end": 1796943428055.8232,
+      "status": "FAILED_RETRY_LIMIT_100",
+      "retries": 100,
+      "semesters": [
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      "zeros": [
+        46,
+        5,
+        5,
+        46
+      ],
+      "lastFailedSemester": "2028:autumn"
+    }
+  ],
+  "nextDirection": {
+    "route": "每日件數",
+    "reason": "普通／困難各移 1 個百分點從 0 件至 3 件，檢驗事件負擔敏感度。"
+  }
+}

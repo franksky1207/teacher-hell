@@ -3,7 +3,7 @@ import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {sha,seedFor,levels,retryCap,validate} from './engine.mjs';
 import {journal} from './journal.mjs';
-import {summarize,rank,changed,controlNames,anchor,originSha,origin,fourStatesTogether,enough} from './search-policy.mjs';
+import {summarize,rank,changed,controlNames,anchor,originSha,origin,fourStatesTogether,enough,mayExpand} from './search-policy.mjs';
 const [dir,out]=process.argv.slice(2);mkdirSync(out,{recursive:true});
 const j=journal(join(dir,'events'));let baseline,current=null,ps=[],done=null;
 const history=[],ids=new Set();
@@ -34,7 +34,7 @@ for(const e of j.events){
  }
  if(e.type==='round'){
   assert.equal(e.report.id,current.id);assert.equal(e.report.label,current.label);
-  assert.equal(e.report.testedPairs,ps.length);assert.ok(ps.length===100||ps.at(-1)?.capped);
+  assert.equal(e.report.testedPairs,ps.length);assert.ok(ps.length===100||ps.at(-1)?.capped||e.report.roundStatus==="SUPERSEDED_PROCEDURE"&&current.phase==="expanded"&&!mayExpand(history));
   assert.deepEqual(e.report.summary,summarize(ps));history.push(e.report);current=null;ps=[];continue;
  }
  if(e.type==='technical'){assert.equal(e.id,current.id);assert.equal(e.index,ps.length+1);continue;}
@@ -59,6 +59,6 @@ for(const r of leaders){
    lines.push(`| ${['簡單','普通','困難'][i]} | ${ch} | ${a.retries} | ${a.zeros.join('／')} | ${a.semesters.join('／')} | ${a.zeroRetries}% |`);
  });
 }
-lines.push('','### 各輪紀錄');
+lines.push('','### 各輪紀錄','較早的新因子探索因前置五因子樣本仍不足，只保留診斷、不列排行。後續至少完成 15 次既有因子的組合或難度定向調整嘗試，才可擴充。');
 for(const r of history)lines.push(`- [${r.label}](round-${r.label}-${r.id}.json)：${r.phase}，${r.routeName}；重跑 ${r.summary.E}／${r.summary.M}／${r.summary.H}；${r.roundStatus}。`);
 j.close();writeFileSync(join(out,done?'top-five-report.md':'progress-report.md'),lines.join('\n')+'\n');

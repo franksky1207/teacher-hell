@@ -1,6 +1,6 @@
 {
   "status": "IN_PROGRESS",
-  "count": 104,
+  "count": 559,
   "parts": [
     {
       "file": "events-00000001.jsonl.gz",
@@ -8,7 +8,27 @@
     },
     {
       "file": "events-00000081.jsonl.gz",
-      "sha256": "9550eaaad218d9ca7e561e7de7cc01935405dfcb2315337e58b5359ef2f9621a"
+      "sha256": "d908be3db61659ad955fee6bd8bc66a614363924b340344516f83b9807394538"
+    },
+    {
+      "file": "events-00000161.jsonl.gz",
+      "sha256": "7467598346457f19b19cba5541e65fcdc530bfd32cc110dc5df0031f2106eb9f"
+    },
+    {
+      "file": "events-00000241.jsonl.gz",
+      "sha256": "d613bba0f5418a6ed089a90ed71b424696efedbdfeb55778c43de1c0e5f0ac12"
+    },
+    {
+      "file": "events-00000321.jsonl.gz",
+      "sha256": "1f1680aac96990451ff95eaa672b80ccb20c832d748860ba828b874d53f16aa1"
+    },
+    {
+      "file": "events-00000401.jsonl.gz",
+      "sha256": "8328e91cba6a9885e0f7ced9613073c5c00cdd3e0bb63ee41c18dd070b49bf2e"
+    },
+    {
+      "file": "events-00000481.jsonl.gz",
+      "sha256": "7551830bbecf8bd1a801ffadd384b46f9e3e9935c61085076f04f3b75f9f3540"
     }
   ],
   "rounds": [
@@ -549,10 +569,3199 @@
         "route": "四項初值",
         "reason": "同步降低普通／困難的四項開局值，檢驗效果能否延續到高三。"
       }
+    },
+    {
+      "id": "e7d3a587dee90b2d0fd3",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            97,
+            97,
+            97,
+            97
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 89,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            97,
+            97,
+            97,
+            97
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 75.5,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "opening",
+      "routeName": "四項初值",
+      "factorNames": [
+        "opening"
+      ],
+      "phase": "sensitivity",
+      "reason": "同步降低普通／困難的四項開局值，檢驗效果能否延續到高三。",
+      "proposalFrom": [],
+      "previousId": "014ea8cc22d0f9eff344",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-3",
+      "round": 3,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "opening": {
+            "before": [
+              98,
+              98,
+              98,
+              98
+            ],
+            "after": [
+              97,
+              97,
+              97,
+              97
+            ]
+          },
+          "floor": {
+            "before": [
+              42,
+              42,
+              42,
+              42
+            ],
+            "after": [
+              43,
+              43,
+              43,
+              43
+            ]
+          }
+        },
+        "hard": {
+          "opening": {
+            "before": [
+              98,
+              98,
+              98,
+              98
+            ],
+            "after": [
+              97,
+              97,
+              97,
+              97
+            ]
+          },
+          "floor": {
+            "before": [
+              42,
+              42,
+              42,
+              42
+            ],
+            "after": [
+              43,
+              43,
+              43,
+              43
+            ]
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "opening": {
+            "before": [
+              98,
+              98,
+              98,
+              98
+            ],
+            "after": [
+              97,
+              97,
+              97,
+              97
+            ]
+          }
+        },
+        "hard": {
+          "opening": {
+            "before": [
+              98,
+              98,
+              98,
+              98
+            ],
+            "after": [
+              97,
+              97,
+              97,
+              97
+            ]
+          }
+        }
+      },
+      "testedPairs": 100,
+      "roundStatus": "COMPLETE_300",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 109,
+            "zeros": [
+              58,
+              10,
+              9,
+              33
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              100,
+              9
+            ],
+            "zeroRetries": 76,
+            "maxRetries": 48
+          },
+          "normal": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 331,
+            "zeros": [
+              169,
+              35,
+              17,
+              117
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              2,
+              321,
+              8
+            ],
+            "zeroRetries": 60,
+            "maxRetries": 90
+          },
+          "hard": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 236,
+            "zeros": [
+              125,
+              17,
+              10,
+              87
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              2,
+              229,
+              5
+            ],
+            "zeroRetries": 59,
+            "maxRetries": 53
+          }
+        },
+        "E": 109,
+        "M": 331,
+        "H": 236,
+        "full": true,
+        "N": 1.09,
+        "r1": 3.036697247706422,
+        "r2": 0.7129909365558912,
+        "eligible": true,
+        "near": false,
+        "error": 0.7716615698267075,
+        "improvement": 0.2976554536187561
+      },
+      "capEvidence": [],
+      "nextDirection": {
+        "route": "卡恢復",
+        "reason": "小幅降低普通／困難的救命卡恢復，檢驗難度反應及單筆尾端風險。"
+      }
+    },
+    {
+      "id": "07bf14e962aad3fa7086",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 89,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 5.75,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 75.5,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 5.5,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "cardHeal",
+      "routeName": "卡恢復",
+      "factorNames": [
+        "cardHeal"
+      ],
+      "phase": "sensitivity",
+      "reason": "小幅降低普通／困難的救命卡恢復，檢驗難度反應及單筆尾端風險。",
+      "proposalFrom": [],
+      "previousId": "e7d3a587dee90b2d0fd3",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-4",
+      "round": 4,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "opening": {
+            "before": [
+              97,
+              97,
+              97,
+              97
+            ],
+            "after": [
+              98,
+              98,
+              98,
+              98
+            ]
+          },
+          "cardHeal": {
+            "before": 6,
+            "after": 5.75
+          }
+        },
+        "hard": {
+          "opening": {
+            "before": [
+              97,
+              97,
+              97,
+              97
+            ],
+            "after": [
+              98,
+              98,
+              98,
+              98
+            ]
+          },
+          "cardHeal": {
+            "before": 6,
+            "after": 5.5
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "cardHeal": {
+            "before": 6,
+            "after": 5.75
+          }
+        },
+        "hard": {
+          "cardHeal": {
+            "before": 6,
+            "after": 5.5
+          }
+        }
+      },
+      "testedPairs": 44,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 44,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 18,
+            "zeros": [
+              11,
+              2,
+              2,
+              3
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              15,
+              3
+            ],
+            "zeroRetries": 36,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 43,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 168,
+            "zeros": [
+              83,
+              9,
+              7,
+              72
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              164,
+              4
+            ],
+            "zeroRetries": 22,
+            "maxRetries": 100
+          },
+          "hard": {
+            "completed": 44,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 121,
+            "zeros": [
+              64,
+              5,
+              10,
+              45
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              119,
+              2
+            ],
+            "zeroRetries": 24,
+            "maxRetries": 16
+          }
+        },
+        "E": 18,
+        "M": 168,
+        "H": 121,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 44,
+          "seed": 613314340,
+          "difficulty": "normal",
+          "start": 1796943426368.7388,
+          "end": 1796943428055.8232,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            46,
+            5,
+            5,
+            46
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "每日件數",
+        "reason": "普通／困難各移 1 個百分點從 0 件至 3 件，檢驗事件負擔敏感度。"
+      }
+    },
+    {
+      "id": "5a138637020deb806477",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 89,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            8,
+            15,
+            25,
+            32,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 75.5,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            8,
+            15,
+            25,
+            32,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "eventWeights",
+      "routeName": "每日件數",
+      "factorNames": [
+        "eventWeights"
+      ],
+      "phase": "sensitivity",
+      "reason": "普通／困難各移 1 個百分點從 0 件至 3 件，檢驗事件負擔敏感度。",
+      "proposalFrom": [],
+      "previousId": "07bf14e962aad3fa7086",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-5",
+      "round": 5,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "cardHeal": {
+            "before": 5.75,
+            "after": 6
+          },
+          "eventWeights": {
+            "before": [
+              9,
+              15,
+              25,
+              31,
+              15,
+              5
+            ],
+            "after": [
+              8,
+              15,
+              25,
+              32,
+              15,
+              5
+            ]
+          }
+        },
+        "hard": {
+          "cardHeal": {
+            "before": 5.5,
+            "after": 6
+          },
+          "eventWeights": {
+            "before": [
+              9,
+              15,
+              25,
+              31,
+              15,
+              5
+            ],
+            "after": [
+              8,
+              15,
+              25,
+              32,
+              15,
+              5
+            ]
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "eventWeights": {
+            "before": [
+              9,
+              15,
+              25,
+              31,
+              15,
+              5
+            ],
+            "after": [
+              8,
+              15,
+              25,
+              32,
+              15,
+              5
+            ]
+          }
+        },
+        "hard": {
+          "eventWeights": {
+            "before": [
+              9,
+              15,
+              25,
+              31,
+              15,
+              5
+            ],
+            "after": [
+              8,
+              15,
+              25,
+              32,
+              15,
+              5
+            ]
+          }
+        }
+      },
+      "testedPairs": 45,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 45,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 19,
+            "zeros": [
+              11,
+              2,
+              2,
+              4
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              16,
+              3
+            ],
+            "zeroRetries": 36,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 44,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 278,
+            "zeros": [
+              129,
+              23,
+              16,
+              120
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              1,
+              272,
+              5
+            ],
+            "zeroRetries": 21,
+            "maxRetries": 100
+          },
+          "hard": {
+            "completed": 45,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 211,
+            "zeros": [
+              99,
+              15,
+              17,
+              84
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              2,
+              209,
+              0
+            ],
+            "zeroRetries": 22,
+            "maxRetries": 42
+          }
+        },
+        "E": 19,
+        "M": 278,
+        "H": 211,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 45,
+          "seed": 2565419489,
+          "difficulty": "normal",
+          "start": 1796943442415.2861,
+          "end": 1796943444098.6956,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            45,
+            8,
+            3,
+            48
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "負效中心＋卡恢復",
+        "reason": "同時微調倍率與保護，依完成和觸頂紀錄收斂；維持簡單的有效組合。"
+      }
+    },
+    {
+      "id": "d7e262f6ff1c2e56ee9b",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 90.25,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 78.5,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6.25,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "negativeCenter+cardHeal",
+      "routeName": "負效中心＋卡恢復",
+      "factorNames": [
+        "negativeCenter",
+        "cardHeal"
+      ],
+      "phase": "joint",
+      "reason": "同時微調倍率與保護，依完成和觸頂紀錄收斂；維持簡單的有效組合。",
+      "proposalFrom": [
+        "79-0"
+      ],
+      "previousId": "5a138637020deb806477",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-6",
+      "round": 6,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 90.25
+          },
+          "eventWeights": {
+            "before": [
+              8,
+              15,
+              25,
+              32,
+              15,
+              5
+            ],
+            "after": [
+              9,
+              15,
+              25,
+              31,
+              15,
+              5
+            ]
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 78.5
+          },
+          "cardHeal": {
+            "before": 6,
+            "after": 6.25
+          },
+          "eventWeights": {
+            "before": [
+              8,
+              15,
+              25,
+              32,
+              15,
+              5
+            ],
+            "after": [
+              9,
+              15,
+              25,
+              31,
+              15,
+              5
+            ]
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 90.25
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 78.5
+          },
+          "cardHeal": {
+            "before": 6,
+            "after": 6.25
+          }
+        }
+      },
+      "testedPairs": 44,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 44,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 18,
+            "zeros": [
+              11,
+              2,
+              2,
+              3
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              15,
+              3
+            ],
+            "zeroRetries": 36,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 43,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 186,
+            "zeros": [
+              90,
+              12,
+              10,
+              75
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              180,
+              6
+            ],
+            "zeroRetries": 23,
+            "maxRetries": 100
+          },
+          "hard": {
+            "completed": 43,
+            "limit": 0,
+            "cancelled": 1,
+            "retries": 301,
+            "zeros": [
+              153,
+              18,
+              20,
+              124
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              298,
+              3
+            ],
+            "zeroRetries": 17,
+            "maxRetries": 95
+          }
+        },
+        "E": 18,
+        "M": 186,
+        "H": 301,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 44,
+          "seed": 613314340,
+          "difficulty": "normal",
+          "start": 1796943460454.003,
+          "end": 1796943462535.4075,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            45,
+            6,
+            6,
+            43
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "負效中心＋正效分母",
+        "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。"
+      }
+    },
+    {
+      "id": "c3d82a9b18bc68ac1931",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 90,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 330,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 80.5,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 330,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "negativeCenter+positiveDenominator",
+      "routeName": "負效中心＋正效分母",
+      "factorNames": [
+        "negativeCenter",
+        "positiveDenominator"
+      ],
+      "phase": "expanded",
+      "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。",
+      "proposalFrom": [
+        "79-0"
+      ],
+      "previousId": "d7e262f6ff1c2e56ee9b",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-7",
+      "round": 7,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 90.25,
+            "after": 90
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 330
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 78.5,
+            "after": 80.5
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 330
+          },
+          "cardHeal": {
+            "before": 6.25,
+            "after": 6
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 90
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 330
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 80.5
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 330
+          }
+        }
+      },
+      "testedPairs": 2,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 2,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 7,
+            "zeros": [
+              3,
+              1,
+              2,
+              1
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              6,
+              1
+            ],
+            "zeroRetries": 1,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 2,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 5,
+            "zeros": [
+              3,
+              1,
+              0,
+              1
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            "zeroRetries": 1,
+            "maxRetries": 5
+          },
+          "hard": {
+            "completed": 1,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 103,
+            "zeros": [
+              50,
+              13,
+              6,
+              35
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              103,
+              0
+            ],
+            "zeroRetries": 0,
+            "maxRetries": 100
+          }
+        },
+        "E": 7,
+        "M": 5,
+        "H": 103,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 2,
+          "seed": 3487662688,
+          "difficulty": "hard",
+          "start": 1796943466534.7122,
+          "end": 1796943468221.1655,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            47,
+            13,
+            6,
+            35
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "負效中心＋正效分母",
+        "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。"
+      }
+    },
+    {
+      "id": "26844fd7328d161def19",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 90,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 330,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 77,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 330,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "negativeCenter+positiveDenominator",
+      "routeName": "負效中心＋正效分母",
+      "factorNames": [
+        "negativeCenter",
+        "positiveDenominator"
+      ],
+      "phase": "expanded",
+      "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。",
+      "proposalFrom": [
+        "79-0"
+      ],
+      "previousId": "c3d82a9b18bc68ac1931",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-8",
+      "round": 8,
+      "changes": {
+        "easy": {},
+        "normal": {},
+        "hard": {
+          "negativeCenter": {
+            "before": 80.5,
+            "after": 77
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 90
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 330
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 77
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 330
+          }
+        }
+      },
+      "testedPairs": 44,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 44,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 18,
+            "zeros": [
+              11,
+              2,
+              2,
+              3
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              15,
+              3
+            ],
+            "zeroRetries": 36,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 43,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 164,
+            "zeros": [
+              84,
+              6,
+              6,
+              69
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              161,
+              3
+            ],
+            "zeroRetries": 27,
+            "maxRetries": 100
+          },
+          "hard": {
+            "completed": 43,
+            "limit": 0,
+            "cancelled": 1,
+            "retries": 130,
+            "zeros": [
+              64,
+              5,
+              11,
+              52
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              127,
+              3
+            ],
+            "zeroRetries": 23,
+            "maxRetries": 27
+          }
+        },
+        "E": 18,
+        "M": 164,
+        "H": 130,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 44,
+          "seed": 613314340,
+          "difficulty": "normal",
+          "start": 1796943481474.8428,
+          "end": 1796943482980.0015,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            46,
+            5,
+            5,
+            45
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "負效中心＋正效分母",
+        "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。"
+      }
+    },
+    {
+      "id": "b052cc273d767df9c6e0",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 90,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 365,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 80.5,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 365,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "negativeCenter+positiveDenominator",
+      "routeName": "負效中心＋正效分母",
+      "factorNames": [
+        "negativeCenter",
+        "positiveDenominator"
+      ],
+      "phase": "expanded",
+      "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。",
+      "proposalFrom": [
+        "79-0"
+      ],
+      "previousId": "26844fd7328d161def19",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-9",
+      "round": 9,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "positiveDenominator": {
+            "before": 330,
+            "after": 365
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 77,
+            "after": 80.5
+          },
+          "positiveDenominator": {
+            "before": 330,
+            "after": 365
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 90
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 365
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 80.5
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 365
+          }
+        }
+      },
+      "testedPairs": 2,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 2,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 7,
+            "zeros": [
+              3,
+              1,
+              2,
+              1
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              6,
+              1
+            ],
+            "zeroRetries": 1,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 2,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 7,
+            "zeros": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              6,
+              1
+            ],
+            "zeroRetries": 1,
+            "maxRetries": 7
+          },
+          "hard": {
+            "completed": 1,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 103,
+            "zeros": [
+              48,
+              12,
+              7,
+              36
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              103,
+              0
+            ],
+            "zeroRetries": 0,
+            "maxRetries": 100
+          }
+        },
+        "E": 7,
+        "M": 7,
+        "H": 103,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 2,
+          "seed": 3487662688,
+          "difficulty": "hard",
+          "start": 1796943487041.8252,
+          "end": 1796943488807.9329,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            46,
+            12,
+            7,
+            35
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "負效中心＋正效分母",
+        "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。"
+      }
+    },
+    {
+      "id": "f1a26512842350422d78",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 90,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 365,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 77,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 365,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "negativeCenter+positiveDenominator",
+      "routeName": "負效中心＋正效分母",
+      "factorNames": [
+        "negativeCenter",
+        "positiveDenominator"
+      ],
+      "phase": "expanded",
+      "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。",
+      "proposalFrom": [
+        "79-0"
+      ],
+      "previousId": "b052cc273d767df9c6e0",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-10",
+      "round": 10,
+      "changes": {
+        "easy": {},
+        "normal": {},
+        "hard": {
+          "negativeCenter": {
+            "before": 80.5,
+            "after": 77
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 90
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 365
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 77
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 365
+          }
+        }
+      },
+      "testedPairs": 44,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 44,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 18,
+            "zeros": [
+              11,
+              2,
+              2,
+              3
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              15,
+              3
+            ],
+            "zeroRetries": 36,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 43,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 164,
+            "zeros": [
+              83,
+              8,
+              8,
+              67
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              161,
+              3
+            ],
+            "zeroRetries": 26,
+            "maxRetries": 100
+          },
+          "hard": {
+            "completed": 43,
+            "limit": 0,
+            "cancelled": 1,
+            "retries": 131,
+            "zeros": [
+              65,
+              6,
+              11,
+              52
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              128,
+              3
+            ],
+            "zeroRetries": 22,
+            "maxRetries": 27
+          }
+        },
+        "E": 18,
+        "M": 164,
+        "H": 131,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 44,
+          "seed": 613314340,
+          "difficulty": "normal",
+          "start": 1796943501852.344,
+          "end": 1796943503357.9614,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            46,
+            6,
+            5,
+            44
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "負效中心＋正效分母",
+        "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。"
+      }
+    },
+    {
+      "id": "10ab400eadf77e9555c8",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 90,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 465,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 80.5,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 465,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "negativeCenter+positiveDenominator",
+      "routeName": "負效中心＋正效分母",
+      "factorNames": [
+        "negativeCenter",
+        "positiveDenominator"
+      ],
+      "phase": "expanded",
+      "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。",
+      "proposalFrom": [
+        "79-0"
+      ],
+      "previousId": "f1a26512842350422d78",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-11",
+      "round": 11,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "positiveDenominator": {
+            "before": 365,
+            "after": 465
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 77,
+            "after": 80.5
+          },
+          "positiveDenominator": {
+            "before": 365,
+            "after": 465
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 90
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 465
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 80.5
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 465
+          }
+        }
+      },
+      "testedPairs": 2,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 2,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 7,
+            "zeros": [
+              3,
+              1,
+              2,
+              1
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              6,
+              1
+            ],
+            "zeroRetries": 1,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 2,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 7,
+            "zeros": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              6,
+              1
+            ],
+            "zeroRetries": 1,
+            "maxRetries": 7
+          },
+          "hard": {
+            "completed": 1,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 103,
+            "zeros": [
+              50,
+              13,
+              5,
+              37
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              103,
+              0
+            ],
+            "zeroRetries": 0,
+            "maxRetries": 100
+          }
+        },
+        "E": 7,
+        "M": 7,
+        "H": 103,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 2,
+          "seed": 3487662688,
+          "difficulty": "hard",
+          "start": 1796943507201.2524,
+          "end": 1796943508947.844,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            48,
+            13,
+            5,
+            36
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "負效中心＋正效分母",
+        "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。"
+      }
+    },
+    {
+      "id": "559ab1fd77cca65d4eea",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 90,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 465,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 77,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 465,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "negativeCenter+positiveDenominator",
+      "routeName": "負效中心＋正效分母",
+      "factorNames": [
+        "negativeCenter",
+        "positiveDenominator"
+      ],
+      "phase": "expanded",
+      "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。",
+      "proposalFrom": [
+        "79-0"
+      ],
+      "previousId": "10ab400eadf77e9555c8",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-12",
+      "round": 12,
+      "changes": {
+        "easy": {},
+        "normal": {},
+        "hard": {
+          "negativeCenter": {
+            "before": 80.5,
+            "after": 77
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 90
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 465
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 77
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 465
+          }
+        }
+      },
+      "testedPairs": 44,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 44,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 18,
+            "zeros": [
+              11,
+              2,
+              2,
+              3
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              15,
+              3
+            ],
+            "zeroRetries": 36,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 43,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 191,
+            "zeros": [
+              90,
+              11,
+              11,
+              79
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              185,
+              6
+            ],
+            "zeroRetries": 23,
+            "maxRetries": 100
+          },
+          "hard": {
+            "completed": 43,
+            "limit": 0,
+            "cancelled": 1,
+            "retries": 125,
+            "zeros": [
+              66,
+              6,
+              9,
+              48
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              122,
+              3
+            ],
+            "zeroRetries": 19,
+            "maxRetries": 16
+          }
+        },
+        "E": 18,
+        "M": 191,
+        "H": 125,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 44,
+          "seed": 613314340,
+          "difficulty": "normal",
+          "start": 1796943522173.7263,
+          "end": 1796943523791.4297,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            45,
+            5,
+            7,
+            43
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "負效中心＋正效分母",
+        "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。"
+      }
+    },
+    {
+      "id": "e6b842edef0f9cb86203",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 90,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 430,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 80.5,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 430,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "negativeCenter+positiveDenominator",
+      "routeName": "負效中心＋正效分母",
+      "factorNames": [
+        "negativeCenter",
+        "positiveDenominator"
+      ],
+      "phase": "expanded",
+      "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。",
+      "proposalFrom": [
+        "79-0"
+      ],
+      "previousId": "559ab1fd77cca65d4eea",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-13",
+      "round": 13,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "positiveDenominator": {
+            "before": 465,
+            "after": 430
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 77,
+            "after": 80.5
+          },
+          "positiveDenominator": {
+            "before": 465,
+            "after": 430
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 90
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 430
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 80.5
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 430
+          }
+        }
+      },
+      "testedPairs": 2,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 2,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 7,
+            "zeros": [
+              3,
+              1,
+              2,
+              1
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              6,
+              1
+            ],
+            "zeroRetries": 1,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 2,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 7,
+            "zeros": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              6,
+              1
+            ],
+            "zeroRetries": 1,
+            "maxRetries": 7
+          },
+          "hard": {
+            "completed": 1,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 103,
+            "zeros": [
+              50,
+              13,
+              5,
+              37
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              103,
+              0
+            ],
+            "zeroRetries": 0,
+            "maxRetries": 100
+          }
+        },
+        "E": 7,
+        "M": 7,
+        "H": 103,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 2,
+          "seed": 3487662688,
+          "difficulty": "hard",
+          "start": 1796943527365.8394,
+          "end": 1796943528938.8628,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            48,
+            13,
+            5,
+            36
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "負效中心＋正效分母",
+        "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。"
+      }
+    },
+    {
+      "id": "428e9569ce7bcf0810be",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 90,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 430,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 77,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 430,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "negativeCenter+positiveDenominator",
+      "routeName": "負效中心＋正效分母",
+      "factorNames": [
+        "negativeCenter",
+        "positiveDenominator"
+      ],
+      "phase": "expanded",
+      "reason": "回到 79-0；既有五項微調近期沒有達標，測已核准的新控制因子。",
+      "proposalFrom": [
+        "79-0"
+      ],
+      "previousId": "e6b842edef0f9cb86203",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-14",
+      "round": 14,
+      "changes": {
+        "easy": {},
+        "normal": {},
+        "hard": {
+          "negativeCenter": {
+            "before": 80.5,
+            "after": 77
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 90
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 430
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 77
+          },
+          "positiveDenominator": {
+            "before": 400,
+            "after": 430
+          }
+        }
+      },
+      "testedPairs": 1,
+      "roundStatus": "SUPERSEDED_PROCEDURE",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 1,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 0,
+            "zeros": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "zeroRetries": 1,
+            "maxRetries": 0
+          },
+          "normal": {
+            "completed": 1,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 0,
+            "zeros": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "zeroRetries": 1,
+            "maxRetries": 0
+          },
+          "hard": {
+            "completed": 1,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 1,
+            "zeros": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "zeroRetries": 0,
+            "maxRetries": 1
+          }
+        },
+        "E": 0,
+        "M": 0,
+        "H": 1,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [],
+      "nextDirection": {
+        "route": "四項初值＋負效中心",
+        "reason": "固定簡單與最接近 327 的普通設定，只對困難分小步改倍率；觸頂時試四項保底或卡量保護。"
+      }
     }
   ],
   "active": {
-    "id": "e7d3a587dee90b2d0fd3",
+    "id": "1d9c4aa9affd90c1c559",
     "parameters": {
       "easy": {
         "opening": [
@@ -623,7 +3832,7 @@
           43,
           43
         ],
-        "negativeCenter": 75.5,
+        "negativeCenter": 75.75,
         "negativeDenominator": 200,
         "positiveCenter": 60,
         "positiveDenominator": 400,
@@ -640,18 +3849,311 @@
       }
     },
     "retryCap": 100,
-    "route": "opening",
-    "routeName": "四項初值",
+    "route": "opening+negativeCenter",
+    "routeName": "四項初值＋負效中心",
     "factorNames": [
-      "opening"
+      "opening",
+      "negativeCenter"
     ],
-    "phase": "sensitivity",
-    "reason": "同步降低普通／困難的四項開局值，檢驗效果能否延續到高三。",
-    "proposalFrom": [],
-    "previousId": "014ea8cc22d0f9eff344",
+    "phase": "lane",
+    "reason": "固定簡單與最接近 327 的普通設定，只對困難分小步改倍率；觸頂時試四項保底或卡量保護。",
+    "proposalFrom": [
+      "79-3",
+      "79-3"
+    ],
+    "previousId": "428e9569ce7bcf0810be",
     "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
-    "label": "79-3"
+    "label": "79-15"
   },
-  "pairs": 10,
-  "leaderBoard": []
+  "pairs": 67,
+  "leaderBoard": [
+    {
+      "id": "e7d3a587dee90b2d0fd3",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            97,
+            97,
+            97,
+            97
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 89,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            97,
+            97,
+            97,
+            97
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 75.5,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "opening",
+      "routeName": "四項初值",
+      "factorNames": [
+        "opening"
+      ],
+      "phase": "sensitivity",
+      "reason": "同步降低普通／困難的四項開局值，檢驗效果能否延續到高三。",
+      "proposalFrom": [],
+      "previousId": "014ea8cc22d0f9eff344",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-3",
+      "round": 3,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "opening": {
+            "before": [
+              98,
+              98,
+              98,
+              98
+            ],
+            "after": [
+              97,
+              97,
+              97,
+              97
+            ]
+          },
+          "floor": {
+            "before": [
+              42,
+              42,
+              42,
+              42
+            ],
+            "after": [
+              43,
+              43,
+              43,
+              43
+            ]
+          }
+        },
+        "hard": {
+          "opening": {
+            "before": [
+              98,
+              98,
+              98,
+              98
+            ],
+            "after": [
+              97,
+              97,
+              97,
+              97
+            ]
+          },
+          "floor": {
+            "before": [
+              42,
+              42,
+              42,
+              42
+            ],
+            "after": [
+              43,
+              43,
+              43,
+              43
+            ]
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "opening": {
+            "before": [
+              98,
+              98,
+              98,
+              98
+            ],
+            "after": [
+              97,
+              97,
+              97,
+              97
+            ]
+          }
+        },
+        "hard": {
+          "opening": {
+            "before": [
+              98,
+              98,
+              98,
+              98
+            ],
+            "after": [
+              97,
+              97,
+              97,
+              97
+            ]
+          }
+        }
+      },
+      "testedPairs": 100,
+      "roundStatus": "COMPLETE_300",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 109,
+            "zeros": [
+              58,
+              10,
+              9,
+              33
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              100,
+              9
+            ],
+            "zeroRetries": 76,
+            "maxRetries": 48
+          },
+          "normal": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 331,
+            "zeros": [
+              169,
+              35,
+              17,
+              117
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              2,
+              321,
+              8
+            ],
+            "zeroRetries": 60,
+            "maxRetries": 90
+          },
+          "hard": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 236,
+            "zeros": [
+              125,
+              17,
+              10,
+              87
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              2,
+              229,
+              5
+            ],
+            "zeroRetries": 59,
+            "maxRetries": 53
+          }
+        },
+        "E": 109,
+        "M": 331,
+        "H": 236,
+        "full": true,
+        "N": 1.09,
+        "r1": 3.036697247706422,
+        "r2": 0.7129909365558912,
+        "eligible": true,
+        "near": false,
+        "error": 0.7716615698267075,
+        "improvement": 0.2976554536187561
+      },
+      "capEvidence": [],
+      "nextDirection": {
+        "route": "卡恢復",
+        "reason": "小幅降低普通／困難的救命卡恢復，檢驗難度反應及單筆尾端風險。"
+      }
+    }
+  ]
 }

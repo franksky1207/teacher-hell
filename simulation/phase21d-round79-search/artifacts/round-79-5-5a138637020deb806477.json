@@ -1,0 +1,309 @@
+{
+  "id": "5a138637020deb806477",
+  "parameters": {
+    "easy": {
+      "opening": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "floor": [
+        43,
+        43,
+        43,
+        43
+      ],
+      "negativeCenter": 98,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "floor": [
+        43,
+        43,
+        43,
+        43
+      ],
+      "negativeCenter": 89,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        8,
+        15,
+        25,
+        32,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "floor": [
+        43,
+        43,
+        43,
+        43
+      ],
+      "negativeCenter": 75.5,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        8,
+        15,
+        25,
+        32,
+        15,
+        5
+      ]
+    }
+  },
+  "retryCap": 100,
+  "route": "eventWeights",
+  "routeName": "每日件數",
+  "factorNames": [
+    "eventWeights"
+  ],
+  "phase": "sensitivity",
+  "reason": "普通／困難各移 1 個百分點從 0 件至 3 件，檢驗事件負擔敏感度。",
+  "proposalFrom": [],
+  "previousId": "07bf14e962aad3fa7086",
+  "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+  "label": "79-5",
+  "round": 5,
+  "changes": {
+    "easy": {},
+    "normal": {
+      "cardHeal": {
+        "before": 5.75,
+        "after": 6
+      },
+      "eventWeights": {
+        "before": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ],
+        "after": [
+          8,
+          15,
+          25,
+          32,
+          15,
+          5
+        ]
+      }
+    },
+    "hard": {
+      "cardHeal": {
+        "before": 5.5,
+        "after": 6
+      },
+      "eventWeights": {
+        "before": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ],
+        "after": [
+          8,
+          15,
+          25,
+          32,
+          15,
+          5
+        ]
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {},
+    "normal": {
+      "eventWeights": {
+        "before": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ],
+        "after": [
+          8,
+          15,
+          25,
+          32,
+          15,
+          5
+        ]
+      }
+    },
+    "hard": {
+      "eventWeights": {
+        "before": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ],
+        "after": [
+          8,
+          15,
+          25,
+          32,
+          15,
+          5
+        ]
+      }
+    }
+  },
+  "testedPairs": 45,
+  "roundStatus": "REJECTED_RETRY_LIMIT",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 45,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 19,
+        "zeros": [
+          11,
+          2,
+          2,
+          4
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          16,
+          3
+        ],
+        "zeroRetries": 36,
+        "maxRetries": 7
+      },
+      "normal": {
+        "completed": 44,
+        "limit": 1,
+        "cancelled": 0,
+        "retries": 278,
+        "zeros": [
+          129,
+          23,
+          16,
+          120
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          1,
+          272,
+          5
+        ],
+        "zeroRetries": 21,
+        "maxRetries": 100
+      },
+      "hard": {
+        "completed": 45,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 211,
+        "zeros": [
+          99,
+          15,
+          17,
+          84
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          2,
+          209,
+          0
+        ],
+        "zeroRetries": 22,
+        "maxRetries": 42
+      }
+    },
+    "E": 19,
+    "M": 278,
+    "H": 211,
+    "full": false,
+    "N": null,
+    "r1": null,
+    "r2": null,
+    "eligible": false,
+    "near": false,
+    "error": null,
+    "improvement": null
+  },
+  "capEvidence": [
+    {
+      "index": 45,
+      "seed": 2565419489,
+      "difficulty": "normal",
+      "start": 1796943442415.2861,
+      "end": 1796943444098.6956,
+      "status": "FAILED_RETRY_LIMIT_100",
+      "retries": 100,
+      "semesters": [
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      "zeros": [
+        45,
+        8,
+        3,
+        48
+      ],
+      "lastFailedSemester": "2028:autumn"
+    }
+  ],
+  "nextDirection": {
+    "route": "負效中心＋卡恢復",
+    "reason": "同時微調倍率與保護，依完成和觸頂紀錄收斂；維持簡單的有效組合。"
+  }
+}

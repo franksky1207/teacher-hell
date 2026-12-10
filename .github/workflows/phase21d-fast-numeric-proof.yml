@@ -65,3 +65,6 @@ jobs:
 
       - name: Verify compiled P candidate pools against official date and used-story filters
         run: node simulation/phase21d-p-candidate-proof.mjs
+
+      - name: Verify numeric T/G exposure weights against official formal selection
+        run: node simulation/phase21d-tg-exposure-proof.mjs

@@ -97,7 +97,7 @@ const rescueStrategy=process.env.NUMERIC_RESCUE_STRATEGY??'never';
 assert.ok(['never','lowest'].includes(rescueStrategy));
 assert.ok(Number.isSafeInteger(S)&&S>=1&&S<=1000);
 function trajectory(seed,difficulty){
- const r=createRandom(seed);let rp=createRandom((seed^0x9e3779b9)>>>0);
+ let r=createRandom(seed);let rp=createRandom((seed^0x9e3779b9)>>>0);
  const opening=createDirectAbilityDraft(seed,difficulty).abilities;
  const abilities=Float64Array.from(ABILITY_NAMES.map(k=>opening[k]));
  const states=new Float64Array(4).fill(100);
@@ -124,9 +124,43 @@ function trajectory(seed,difficulty){
  const usedP=[],counts={T:0,G:0,P1:0,P2:0,P3:0,P4:0,P5:0,H4:0},flags={shortDays:0,zeroStateDays:0,unsupportedPoolDates:0,holidayRecoveryDays:0,semesterRecoveryDays:0};
  const pIds=new Set(),cards=newNumericRescueInventory('numeric-career:'+seed+':'+difficulty);
  let processedDays=0,lastDate=start,outcome='calendar-end-provisional';
- career: for(let dayIndex=0;dayIndex<dates.length;dayIndex++){
+ let dayIndex=0,totalSimulatedDays=0,retryCount=0;
+ const retriesBySemester={},failedDates=[];
+ const snapshot=(index,label)=>({
+  index,label,states:states.slice(),abilities:abilities.slice(),
+  students:students.map(x=>x.slice()),caregivers:caregivers.map(x=>x.slice()),
+  usedTg:usedTg.slice(),usedP:[...usedP],pIds:[...pIds],
+  counts:{...counts},flags:{...flags},cards:structuredClone(cards)
+ });
+ let checkpoint=snapshot(0,'2026:autumn');
+ function retryFailedSemester(date){
+  // Formal semester retry replaces the failed branch with the latest
+  // checkpoint. Draw randomness is newly seeded per attempt. A fixed
+  // attempt number/seed reproduces this numerical experiment; this is not
+  // the original graphical game's source-stream recreation.
+  retryCount++;
+  if(retryCount>100000)throw new Error('Numeric retry exceeded execution safety bound; no successful three-year result');
+  retriesBySemester[checkpoint.label]=(retriesBySemester[checkpoint.label]??0)+1;
+  failedDates.push({date,semester:checkpoint.label,attempt:retryCount});
+  states.set(checkpoint.states);abilities.set(checkpoint.abilities);
+  for(let i=0;i<40;i++){students[i].set(checkpoint.students[i]);caregivers[i].set(checkpoint.caregivers[i]);}
+  usedTg.set(checkpoint.usedTg);usedP.splice(0,usedP.length,...checkpoint.usedP);
+  pIds.clear();for(const id of checkpoint.pIds)pIds.add(id);
+  Object.assign(counts,checkpoint.counts);Object.assign(flags,checkpoint.flags);
+  Object.assign(cards,structuredClone(checkpoint.cards));
+  // A new failed-attempt RNG stream is necessary or the same checkpoint
+  // would replay the same failure forever. Store its deterministic rule.
+  r=createRandom((seed^Math.imul(retryCount,0x9e3779b9))>>>0);
+  rp=createRandom((seed^Math.imul(retryCount,0x85ebca6b)^0x9e3779b9)>>>0);
+  dayIndex=checkpoint.index;
+ }
+ career: while(dayIndex<dates.length){
   processedDays=dayIndex+1;lastDate=dates[dayIndex].date;
+  totalSimulatedDays++;
   const d=dates[dayIndex];
+  if(d.semesterRecovery&&d.date===yearData(Number(d.date.slice(0,4)),SENIOR_CALENDAR_VERSION).summerCamp){
+   checkpoint=snapshot(dayIndex,d.date.slice(0,4)+':autumn');
+  }
   if(d.semesterRecovery){if(numericTeacherPolicy(states,'semester'))flags.semesterRecoveryDays++;}
   if(d.eligible){
    const target=drawTgTarget(r),categories=drawTgCategories(r,target,d.hasTWindow);
@@ -166,7 +200,7 @@ function trajectory(seed,difficulty){
     }
     counts[story.type]++;usedTg[si]=1;
     if(states.some(x=>x===0)){
-     flags.zeroStateDays++;outcome='teacher-state-zero-provisional';break career;
+     retryFailedSemester(d.date);continue career;
     }
    }
    if(picked<target)flags.shortDays++;
@@ -186,13 +220,22 @@ function trajectory(seed,difficulty){
    else if(result.status==='blocked'){flags.unsupportedPoolDates++;}
   }else if(d.day.category==='H4')counts.H4++;
   if(states.some(x=>x===0)){
-   flags.zeroStateDays++;outcome='teacher-state-zero-provisional';break career;
+   retryFailedSemester(d.date);continue career;
   }
   const cardDayLegal=!['long-vacation','aftercare'].includes(d.calendar.kind)&&d.day.category!=='H4';
   numericChooseRescue(cards,states,{dayLegal:cardDayLegal,strategy:rescueStrategy});
   if(d.holidayRecovery){if(numericTeacherPolicy(states,'holiday'))flags.holidayRecoveryDays++;}
+  // Winter checkpoint belongs to the NEXT spring period: the semester
+  // review and its numeric floor have already settled on the winterFinal.
+  if(d.semesterRecovery&&d.date===yearData(Number(d.date.slice(0,4)),SENIOR_CALENDAR_VERSION).winterFinal){
+   checkpoint=snapshot(dayIndex+1,d.date.slice(0,4)+':spring');
+  }
+  dayIndex++;
  }
- return {seed,difficulty,lastDate,days:processedDays,outcome,strategy:rescueStrategy,
+ return {seed,difficulty,lastDate,days:processedDays,totalSimulatedDays,
+  retryCount,attemptCount:retryCount+1,retriesBySemester,failedDates,
+  retryStreamPolicy:'fresh-deterministic-attempt-stream-per-failed-semester',
+  outcome:'calendar-end-provisional',strategy:rescueStrategy,
   cards:{initial:20,used:cards.used,final:cards.count,supplyAttempts:cards.supplyAttempts,supplySuccesses:cards.supplySuccesses},
   counts,flags,actorEffects:{student:studentEffects,caregiver:caregiverEffects,unmapped:unmappedEffects},usedTg:usedTg.reduce((a,b)=>a+b,0),
  usedP:pIds.size,states:[...states],abilities:[...abilities]};
@@ -200,11 +243,11 @@ function trajectory(seed,difficulty){
 let all=[];const startRun=performance.now();
 for(const difficulty of ['easy','normal','hard'])for(let i=0;i<S;i++)all.push(trajectory((20261210+i*7919)>>>0,difficulty));
 const runtimeMs=performance.now()-startRun;
-assert.ok(all.every(x=>x.outcome==='teacher-state-zero-provisional'||x.days===1076&&x.lastDate===end));
+assert.ok(all.every(x=>x.days===1076&&x.lastDate===end&&x.retryCount===x.failedDates.length));
 console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'NUMERIC_TERMINAL_OR_CALENDAR_END_NOT_GAME_EQUIVALENT',
  sampleCount:all.length,days:dates.length,coverage:{total:catalog.length,dateEligible:covered,uncovered:uncovered.length},sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
  runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),examples:all.slice(0,3),
  limitations:['All 2400 T/G story sources included where DATE/GRADE/ACTIVITY/SLOT allow; never filtered by person/story eligibility',
  'Numerical actor arrays have 48 student and 46 caregiver fields, initialized to 50 for this one-shot stress test; role indexing is synthetic, not a game cast',
- 'Holiday/semester recovery, state-zero interruption, card rescue tested; retry, academics and official terminal are not fully implemented',
+ 'Semester checkpoint numeric rollback and cumulative retries now modeled; academic and official terminal rules still incomplete',
  'P draws use official calendar pools, but full narrative and P6/H4 settlement are not modeled; calendar end is NOT an official win'] }));

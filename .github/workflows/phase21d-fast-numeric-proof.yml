@@ -56,3 +56,6 @@ jobs:
 
       - name: Verify official 2400 T/G authored results and weighted draws
         run: node simulation/phase21d-fast-outcome-proof.mjs
+
+      - name: Benchmark compiled numeric arrays and compare official transition formula
+        run: node simulation/phase21d-numeric-core-bench.mjs

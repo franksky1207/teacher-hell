@@ -28,71 +28,7 @@ import {readFile} from 'node:fs/promises';
 import {academicAt} from './support/senior-academic.js';
 import {id,request} from './support/runtime.js';
 
-const n=w=>w.numeric.evolution.world;
-const options={enablePCareer:true,enableTGCareer:true,enableP6:true};
-const args={abilityDraft:createDirectAbilityDraft(75,'normal'),seed:75,difficulty:'normal',subject:'數學',
- careerKey:'21-a-isolated-0',taipeiDate:'2026-12-10'};
-const baseline=()=>createIntegratedDirectOpening(args);
-const op=(w,o,kind='routine',name=o[0].type)=>({...request(w,name+'-'+runtimeOf(w).revision,o),calendarContext:{kind}});
-const apply=(w,o,kind,name)=>prepareWorldOperation(w,op(w,o,kind,name)).world;
-const use=(w,state='精神')=>op(w,[{type:'rescue-card-use',state}]);
-const ack=w=>{const p=pendingPanelSettlement(w);return p?apply(w,[{type:'panel-settlement-read',receiptId:p.receiptId}]):w;};
-
-// Isolated setup: a deterministic adoption projection supplies low input
-// values. It is a test-owned, validated v3 fixture, not an official R result.
-function lowFixture(w,values){
- const out=apply(w,[{type:'sample',stream:'events',id:'21a-fixture-setup',weights:[1]}]);
- const rt=runtimeOf(out),owner=rt.commits.at(-1),attemptId=out.identity.attemptId,date=out.position.date;
- const receiptId=teacherStatePolicyId(attemptId,owner.id,'adopt',date);
- const transition=teacherPolicyTransition('adopt',values);
- const numerical={attemptId,id:receiptId,date,sequence:1,operation:{type:'teacher-state-policy',kind:'adopt'}};
- out.numeric.receipts.push({id:receiptId,date,sequence:1,request:canonicalData(numerical),changes:[],recovery:null,teacherStatePolicy:transition});
- n(out).teacherStates=transition.after;
- const order=rt.history.length+1,h={id:createId('history',[attemptId,owner.id,String(order)]),order,operationId:owner.id,attemptId,
-  type:'teacher-state-policy',eventId:null,stageId:null,factIds:[],at:{date,slotId:out.position.slotId},cursor:rt.plan.cursor,data:{kind:'adopt',receiptId}};
- rt.history.push(h);owner.historyIds.push(h.id);owner.numericReceiptIds.push(receiptId);
- return restoreWorldState(out);
-}
-const lowValues=(v,rest=100)=>({精神:v,熱忱:rest,情緒:rest,掌控:rest});
-function chooseZeroTg(w,first='2026-07-20'){
- for(let d=Number(first.slice(-2));d<=31;d++){
-  const at=academicAt(w,first.slice(0,-2)+String(d).padStart(2,'0'));
-  const day=formalSlot(at).day;
-  if(day.kind!=='summer-camp')continue;
-  if(tgDrawRecord(at).selected.length===0)return apply(at,[{type:'tg-career-draw'}],'formal-event');
- }
- throw new Error('Fixed sample lacks a zero-draw summer class day');
-}
-function opened(){
- const opening=baseline();
- let w=apply(opening,[{type:'p-adopt'}],'formal-event');
- w=apply(w,[{type:'academic',action:'open'}]);
- return {opening,w};
-}
-function daily(value=4,rest=100){
- const {opening,w}=opened();const drawn=chooseZeroTg(w);
- const thin=lowFixture(drawn,lowValues(value,rest));
- // Date/slot isolation follows the project's existing academic test helper.
- // The real hold/window is established by school-action → finish-slot below.
- const end=academicAt(thin,thin.position.date,formalSlot(thin).day.slots.at(-1).id);
- assert.equal(rescueCardFinalSlot(end),true);
- const next=nextProgression(end,options);
- assert.equal(next.request.operations[0].type,'school-action');
- const closed=ack(prepareWorldOperation(end,next.request).world);
- return {opening,closed,end};
-}
-function ready(amount=96,rest=100){
- const data=daily(100-amount,rest);
- assert.deepEqual(data.closed.position,data.end.position);
- return data;
-}
-function memory(initial){
- let payload=structuredClone(initial),generation=1,writes=0,fail=false;
- let token=saveToken({payload,generation});
- return {fail(){fail=true;},writes(){return writes;},async read(){return structuredClone({payload,token});},async inspect(){return {token:structuredClone(token)};},
-  async write(slot,next,expected){if(!sameToken(expected,token))throw Object.assign(Error('CAS'),{code:'STALE'});
-   if(fail){fail=false;throw Error('simulated quota failure');}payload=structuredClone(next);token=saveToken({payload,generation:++generation});writes++;return this.read();}};
-}
+import {n,options,args,baseline,op,apply,use,readUse,ack,lowFixture,lowValues,opened,daily,ready,memory} from './support/rescue-cards.js';
 
 test('formal integrated opening has 20 and legacy/prepared v3 stays readable without retroactive cards',()=>{
  const w=baseline();
@@ -123,11 +59,14 @@ test('ordinary operation opens exactly one daily window; consecutive genuine car
   {type:'advance-time',planId:runtimeOf(end).plan.id,steps:1}]);
  assert.deepEqual(compound.position,end.position);
  assert.throws(()=>prepareWorldOperation(closed,use(closed,'熱忱')),{code:'RESCUE_CARD'});
- const q=use(closed),a=prepareWorldOperation(closed,q),b=prepareWorldOperation(a.world,use(a.world));
+ const q=use(closed),a=prepareWorldOperation(closed,q);
+ assert.throws(()=>prepareWorldOperation(a.world,use(a.world)),{code:'RESCUE_CARD_PENDING'});
+ assert.throws(()=>prepareWorldOperation(a.world,nextProgression(a.world,options).request),{code:'RESCUE_CARD_PENDING'});
+ const read=readUse(a.world),b=prepareWorldOperation(read,use(read));
  assert.equal(n(b.world).teacherStates.精神,14);
  assert.equal(rescueCardInventory(b.world).count,18);
  assert.deepEqual(rescueCardOptions(b.world),[]);
- assert.equal(b.receipt.revision,a.receipt.revision+1);
+ assert.equal(b.receipt.revision,a.receipt.revision+2);
  assert.equal(b.receipt.historyIds.length,1);
  assert.equal(b.receipt.numericReceiptIds.length,1);
  assert.deepEqual(b.world.numeric.receipts.at(-1).rescueCardState,{version:2,state:'精神',
@@ -137,10 +76,11 @@ test('ordinary operation opens exactly one daily window; consecutive genuine car
  assert.deepEqual(b.world.numeric.random,closed.numeric.random);
  assert.deepEqual(n(b.world).player,n(closed).player);
  assert.equal(prepareWorldOperation(b.world,q).duplicate,true);
- assert.throws(()=>prepareWorldOperation(b.world,use(b.world)),{code:'RESCUE_CARD'});
- const next=nextProgression(b.world,options);
+ const afterRead=readUse(b.world);
+ assert.throws(()=>prepareWorldOperation(afterRead,use(afterRead)),{code:'RESCUE_CARD'});
+ const next=nextProgression(afterRead,options);
  assert.equal(next.request.operations[0].type,'advance-time');
- assert.notEqual(prepareWorldOperation(b.world,next.request).world.position.date,b.world.position.date);
+ assert.notEqual(prepareWorldOperation(afterRead,next.request).world.position.date,b.world.position.date);
 });
 test('a real 9.999 pauses and settles, exactly 10 follows the original cross-day action',()=>{
  const near=daily(9.999),at=daily(10);
@@ -176,13 +116,14 @@ test('v3 CAS keeps retry opening unchanged; failed write, racing caller and exac
  assert.equal((await b.execute(q)).duplicate,true);assert.equal(db.writes(),1);
  const persisted=restoreSave(await b.export());assert.equal(rescueCardInventory(persisted.world).count,19);
  assert.equal(n(persisted.world).teacherStates.精神,9);
+ assert.deepEqual(rescueCardInventory(persisted.world).pendingUse,{resultId:persisted.world.numeric.receipts.at(-1).id,state:'精神',before:4,after:9});
  assert.deepEqual(persisted.opening,opening);
  const wrong=structuredClone(opening);delete wrong.extensions[RESCUE_CARD_KEY];
  assert.throws(()=>createSave(persisted.world,wrong),/rescue card contract/);
 });
 test('formal retry discards failed-attempt cards and keeps its original opening',async()=>{
  const {opening,closed}=ready(96,.1);
- let w=prepareWorldOperation(closed,use(closed)).world;
+ let w=readUse(prepareWorldOperation(closed,use(closed)).world);
  w=prepareWorldOperation(w,nextProgression(w,options).request).world;
  // Resolve a real negative result from the next official T/G draw, using
  // the existing pinned source and actual outcome roll, not an injected R.
@@ -216,7 +157,7 @@ test('formal retry discards failed-attempt cards and keeps its original opening'
 });
 test('winter opening captures the remaining 19 cards without refilling',async()=>{
  const {closed,opening}=ready();
- let w=prepareWorldOperation(closed,use(closed)).world;
+ let w=readUse(prepareWorldOperation(closed,use(closed)).world);
  const termId='2026:autumn',policy=assessmentCalendar(termId,1);
  w=academicAt(w,semester(termId).start);
  if(!academicTermStatus(w,termId))w=apply(w,[{type:'academic',action:'open',termId}]);

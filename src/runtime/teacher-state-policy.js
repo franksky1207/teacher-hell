@@ -1,8 +1,11 @@
-import {RESCUE_CARD_LIMIT,rescueCardReceiptId,rescueCardFinalSlot,validateRescueCardInventory} from './rescue-card-state.js';
-import {STATE_NAMES} from '../player/panel.js';
+import {RESCUE_CARD_LIMIT,rescueCardReceiptId,rescueCardFinalSlot,rescueCardInventory,rescueSupplyRoll} from './rescue-card-state.js';
+import {isIntegratedDirectCareer} from './phase20-rules.js';
+import {STATE_NAMES,assertShape} from '../player/panel.js';
 import {INITIAL_STATES} from '../player/creation.js';
 import {planMode,THREE_YEAR,yearData} from '../calendar/calendar.js';
 import {createId} from '../contracts/foundation.js';
+import {tgCareerEventIdentity} from './tg-career-state.js';
+import {canonicalData} from '../changes/settlement.js';
 import {runtimeCalendarDay} from './aftercare-calendar.js';
 
 const need=(ok,msg)=>{if(!ok)throw new RangeError(msg);};
@@ -31,7 +34,24 @@ export function validateTeacherStateHistory(world,commits,receipts){
  const state=world.extensions['teacher-hell/world'],school=world.numeric.evolution.world;
  const key=(attempt,id)=>JSON.stringify([attempt,id]),owned=new Set(),used=new Set(),current=school.teacherStates;
  const eq=(a,b)=>!!a&&!!b&&STATE_NAMES.every(k=>a[k]===b[k]);
- let head=null,legacy=false,uses=0;const finished=new Map();
+ let head=null,legacy=false,balance=RESCUE_CARD_LIMIT,version=1,pendingUse=null,pendingSupply=null,random=null,attempts=0,sawRescue=false;
+ const finished=new Map(),dayLocks=new Map(),completedTG=new Map(),supplyDays=new Set(),useDays=new Set();
+ const same=(a,b)=>canonicalData(a)===canonicalData(b);
+ const legalSlot=h=>finished.get(h.cursor)?.date===h.at.date&&finished.get(h.cursor)?.slotId===h.at.slotId&&rescueCardFinalSlot(world,h.at,h.cursor,h.order);
+ const ownerOp=(h,owner)=>{
+  const req=owner&&JSON.parse(owner.request);
+  need(h.eventId===null&&h.stageId===null&&!h.factIds.length&&req?.actorId===world.identity.playerId&&
+   req.calendarContext?.kind==='routine'&&req.operations?.length===1&&req.operations[0].type===h.type&&
+   owner.historyIds.length===1&&owner.historyIds[0]===h.id&&!owner.draws.length,'unowned rescue card event');
+  return req.operations[0];
+ };
+ const five=h=>{
+  const draw=dayLocks.get(h.at.date);
+  if(draw?.data.target!==5||draw.data.selected.length!==5)return null;
+  const identity={...world.identity,attemptId:draw.attemptId};
+  const ids=draw.data.selected.map(row=>completedTG.get(tgCareerEventIdentity({identity},{...row,date:draw.at.date}).eventId));
+  return ids.every(Boolean)?{drawId:draw.id,finishIds:ids}:null;
+ };
  const contexts=new Map();
  const settle=(transition,{adopting=false}={})=>{
   if(!transition)return;
@@ -44,6 +64,9 @@ export function validateTeacherStateHistory(world,commits,receipts){
  for(const h of state.history){
   const operationKey=key(h.attemptId,h.operationId);
   if(h.type==='slot-complete')finished.set(h.cursor,h.at);
+  if(h.type==='tg-career-draw')dayLocks.set(h.at.date,h);
+  if(h.type==='tg-career-finish')completedTG.set(h.eventId,h.id);
+  if(pendingUse||pendingSupply)need(h.type===(pendingUse?'rescue-card-ack':'rescue-supply-ack'),'pending card presentation was bypassed');
   if(h.type==='slot-complete'||h.type==='time'||h.type==='semester-review-read'){
    const context=contexts.get(operationKey)??{};
    context[h.type]=h;contexts.set(operationKey,context);
@@ -64,25 +87,48 @@ export function validateTeacherStateHistory(world,commits,receipts){
     runtimeCalendarDay(world,h.at.date,h.cursor,h.order).slots[0]?.id===h.at.slotId,'semester floor outside opening');
    need(kind==='adopt'||STATE_NAMES.every(k=>receipt.teacherStatePolicy.before[k]>0),'cannot recover after a zero state');
    settle(receipt.teacherStatePolicy,{adopting:kind==='adopt'});used.add(identity);owned.add(receiptKey);
+  }else if(h.type==='rescue-supply-draw'){
+   const owner=commits.get(operationKey),op=ownerOp(h,owner),evidence=five(h);
+   const roll=rescueSupplyRoll(world.identity.careerId,random,attempts);
+   const resultId=createId('effect',[h.attemptId,h.operationId,h.type]);
+   need(Object.keys(op).length===1&&!owner.numericReceiptIds.length&&
+    legalSlot(h)&&evidence&&balance<RESCUE_CARD_LIMIT&&!useDays.has(h.at.date)&&!supplyDays.has(h.at.date)&&
+    STATE_NAMES.every(k=>(head??INITIAL_STATES)[k]>0)&&
+    same(h.data,{resultId,...evidence,...roll,beforeCount:balance,afterCount:balance+Number(roll.success)}),
+    'invalid rescue card supply');
+   balance=h.data.afterCount;version=2;attempts++;random=roll.randomAfter;pendingSupply=h.data;
+   supplyDays.add(h.at.date);sawRescue=true;
+  }else if(['rescue-card-ack','rescue-supply-ack'].includes(h.type)){
+   const owner=commits.get(operationKey),op=ownerOp(h,owner),pending=h.type==='rescue-card-ack'?pendingUse:pendingSupply;
+   need(pending&&legalSlot(h)&&!owner.numericReceiptIds.length&&Object.keys(op).length===2&&
+    op.resultId===pending.resultId&&same(h.data,{resultId:pending.resultId}),'invalid rescue card presentation acknowledgment');
+   if(h.type==='rescue-card-ack')pendingUse=null;else pendingSupply=null;
   }else if(h.type==='rescue-card-use'){
-   const {state,beforeCount,afterCount,receiptId}=h.data,owner=commits.get(operationKey),
-    req=owner&&JSON.parse(owner.request),receiptKey=key(h.attemptId,receiptId),receipt=receipts.get(receiptKey);
-   need(Object.keys(h.data).length===4&&h.eventId===null&&h.stageId===null&&!h.factIds.length&&
-    req?.actorId===world.identity.playerId&&req.calendarContext?.kind==='routine'&&
-    req.operations?.length===1&&req.operations[0].type==='rescue-card-use'&&
-    Object.keys(req.operations[0]).length===2&&req.operations[0].state===state&&
-    owner.historyIds.length===1&&owner.numericReceiptIds.length===1&&!owner.draws.length&&
+   const {state,beforeCount,afterCount,receiptId,presentation}=h.data,owner=commits.get(operationKey),op=ownerOp(h,owner),
+    receiptKey=key(h.attemptId,receiptId),receipt=receipts.get(receiptKey);
+   need((presentation===2?Object.keys(h.data).length===5:version===1&&Object.keys(h.data).length===4)&&
+    Object.keys(op).length===2&&op.state===state&&owner.numericReceiptIds.length===1&&
     owner.numericReceiptIds[0]===receiptId&&receiptId===rescueCardReceiptId(h.attemptId,h.operationId)&&
-    receipt?.date===h.at.date&&receipt.rescueCardState?.state===state&&!owned.has(receiptKey)&&
-    finished.get(h.cursor)?.date===h.at.date&&finished.get(h.cursor)?.slotId===h.at.slotId&&rescueCardFinalSlot(world,h.at,h.cursor,h.order)&&
-    beforeCount===RESCUE_CARD_LIMIT-uses&&beforeCount>0&&afterCount===beforeCount-1,'unowned or invalid rescue card use');
-   settle(receipt.rescueCardState);owned.add(receiptKey);uses++;
+    receipt?.date===h.at.date&&receipt.rescueCardState?.state===state&&!owned.has(receiptKey)&&legalSlot(h)&&
+    beforeCount===balance&&beforeCount>0&&afterCount===beforeCount-1&&
+    (presentation!==2||balance===RESCUE_CARD_LIMIT||supplyDays.has(h.at.date)||useDays.has(h.at.date)||!five(h)),
+    'unowned or invalid rescue card use');
+   if(presentation===2){
+    version=2;pendingUse={resultId:receiptId,state,before:receipt.rescueCardState.before[state],after:receipt.rescueCardState.after[state]};
+   }
+   balance=afterCount;useDays.add(h.at.date);sawRescue=true;
+   settle(receipt.rescueCardState);owned.add(receiptKey);
   }else if(h.type==='effect'||h.type==='p-career-complete'){
    const id=h.type==='effect'?h.data.numericReceiptId:h.data.receiptId;
    if(id){const receipt=receipts.get(key(h.attemptId,id));settle(receipt?.pTeacherState??receipt?.tgTeacherState);}
   }
  }
- validateRescueCardInventory(world,uses);
+ const inventory=rescueCardInventory(world);
+ if(Object.hasOwn(world.extensions,'teacher-hell/rescue-cards')){
+  assertShape(inventory,['version','count','supply','pendingUse']);
+  need(isIntegratedDirectCareer(world)&&same(inventory,{version,count:balance,supply:{attempts,random,pending:pendingSupply},pendingUse}),
+    'Invalid rescue card inventory or history balance');
+ }else need(!sawRescue,'Rescue card history requires an inventory');
  for(const [id,receipt] of receipts)if(receipt.teacherStatePolicy||receipt.rescueCardState)need(owned.has(id),'unlinked teacher state receipt');
  if(current)need(eq(current,head??INITIAL_STATES),'teacher states differ from transaction history');
  else need(!head,'direct teacher states missing from world');

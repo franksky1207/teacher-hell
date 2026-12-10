@@ -1,6 +1,7 @@
-/** 21-A inventory contract. Later phases own supply RNG, rotation and presentation. */
+/** One versioned inventory for use, supply, and presentation. */
 import {createId} from '../contracts/foundation.js';
-import {assertShape,STATE_NAMES} from '../player/panel.js';
+import {STATE_NAMES} from '../player/panel.js';
+import {createRandom,restoreRandom} from '../numeric/random.js';
 import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {aftercareWindow,runtimeCalendarDay} from './aftercare-calendar.js';
 
@@ -20,16 +21,10 @@ export function rescueCardFinalSlot(world,{date,slotId}=world.position,cursor=nu
   !(h4&&date>=h4.startDate&&date<=h4.endDate)&&day.slots.at(-1)?.id===slotId;
 }
 
-export function validateRescueCardInventory(world,uses){
- const data=rescueCardInventory(world);
- if(!Object.hasOwn(world.extensions,RESCUE_CARD_KEY)){
-  if(uses)throw new RangeError('Rescue card history requires an inventory');
-  return;
- }
- assertShape(data,['version','count','supply','pendingUse']);
- assertShape(data.supply,['attempts','random','pending']);
- if(!isIntegratedDirectCareer(world)||data.version!==1||!Number.isInteger(data.count)||
-  data.count<0||data.count>RESCUE_CARD_LIMIT||data.count!==RESCUE_CARD_LIMIT-uses||
-  data.supply.attempts!==0||data.supply.random!==null||data.supply.pending!==null||data.pendingUse!==null)
-  throw new RangeError('Invalid rescue card inventory or history balance');
+export function rescueSupplyRoll(careerId,before,attempts){
+ let seed=0x811c9dc5;
+ for(const ch of 'rescue-supply-v1:'+careerId)seed=Math.imul(seed^ch.codePointAt(0),0x01000193);
+ const rng=before===null?createRandom(seed>>>0):restoreRandom(before);
+ const randomBefore=rng.snapshot(),success=rng.chance(0.2);
+ return {randomBefore,randomAfter:rng.snapshot(),success,rotation:attempts%10+1};
 }

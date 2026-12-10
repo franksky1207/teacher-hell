@@ -32,8 +32,8 @@ export function validateTgTeacherDelta(storyType,raw){
  const values=STATE_NAMES.map(name=>raw[name]);
  if(!['T','G'].includes(storyType)||values.some(v=>!Number.isInteger(v)||Math.abs(v)>(storyType==='T'?6:2)))
   throw new RangeError('Invalid T/G teacher state values');
- if(storyType==='G'&&(values.reduce((a,b)=>a+b,0)!==-2||!values.some(v=>v>0)||values.filter(v=>v===0).length>1))
-  throw new RangeError('Invalid G 58-profile values');
+ if(storyType==='G'&&![-3,-2,-1].includes(values.reduce((a,b)=>a+b,0)))
+  throw new RangeError('Invalid G direct-state total');
  return raw;
 }
 export function tgTeacherTransition(storyType,raw,base,previousOffset){

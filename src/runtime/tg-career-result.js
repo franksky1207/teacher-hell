@@ -52,7 +52,6 @@ export async function loadTgCareerResultSource(reservation,readBytes){
  const handle=Object.freeze({storyId:meta.id,sourceSha256:meta.sha256,type:meta.type});
  const actorKeys=new Set(['teacher',...meta.roleSlots.map(role=>role.key)]);
  const outcomes=story.results.map(outcome=>outcomeInput(outcome,story,actorKeys));
- if(story.type==='G'&&new Set(outcomes.map(({states})=>JSON.stringify(states))).size!==4)fail('正式 G 同篇結果四狀態重複');
  verified.set(handle,{story,outcomes});
  return handle;
 }

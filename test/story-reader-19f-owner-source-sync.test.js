@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
@@ -39,20 +40,23 @@ test('19-F eight approved originals feed the same reader and AVG input with curr
 test('19-F G0904 updates rank threshold, preserving five laps, original choices, AVG cues, outcomes, and numeric changes',async()=>{
  const {row,text,entry,detail,avg}=await load('G0904');
  const evidence=JSON.parse(await read(evidencePath));
- const older=restoreOwnerQualificationSource(text,evidence.owner19FQualificationSourceSync);
+ const historical=execFileSync('git',['show','2a2b65775dbc4f9c54842ba25d71d970925610ca:'+row.sourcePath],{encoding:'utf8',cwd:root});
+ assert.equal(sha(historical),evidence.directStateBalanceMigration.beforeSHA256);
+ const older=restoreOwnerQualificationSource(historical,evidence.owner19FQualificationSourceSync);
  assert.equal(sha(older),evidence.stages.stage3.sourceVersion);
  const before=await load('G0904',older);
  assert.equal(await isUnfinishedGStory(entry),false);
  assert.equal(await isUnfinishedGStory({...entry,markdown:text.replace('陪你在操場跑五圈','陪你在操場跑六圈')}),true);
  const validator=validateG1752Stage3Story({mdText:text,filePath:row.sourcePath,evidence});
  assert.deepEqual(validator.errors,[]);
- assert.equal(validator.ownerSourceRevalidated,true);
+ assert.equal(validator.state,'stage3-passed');
+ assert.equal(validator.ownerSourceRevalidated,false);
  assert.match(detail.requiredConditions,/可比較的連續兩次段考，班排或年排至少一項進步五名/);
  assert.doesNotMatch(text,/進步(?:十|10)名/);
  assert.match(detail.summary.事件起因,/進步五名，老師就陪你在操場跑五圈/);
  assert.ok(avg.pages.some(page=>page.text.includes('排名進步達到五名')));
  assert.deepEqual(detail.options,before.detail.options);
- assert.deepEqual(detail.results,before.detail.results);
+ assert.deepEqual(detail.results.map(({playerStates,...r})=>r),before.detail.results.map(({playerStates,...r})=>r));
  assert.equal(text.match(/```avg[\s\S]+?```/u)?.[0],older.match(/```avg[\s\S]+?```/u)?.[0]);
 });
 test('19-F T text fixes retain technical result and option weights; no invented admission facts',async()=>{

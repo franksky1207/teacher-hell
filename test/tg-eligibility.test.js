@@ -8,7 +8,10 @@ import {addDays} from '../src/calendar/civil.js';
 import {tgCareerStory,TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
 import {fileURLToPath} from 'node:url';
 import {ownerQualificationPins} from '../scripts/tg-qualification-owner-pins.mjs';
-import {numericSourcePins} from '../scripts/tg-numeric-source-pins.mjs';
+import {numericEvidencePath,numericSourcePins} from '../scripts/tg-numeric-source-pins.mjs';
+import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {verifyG1752BalanceMigration} from '../scripts/g1752-balance-migration.js';
 import {tgStoryPeriodForSlot} from '../src/runtime/tg-qualification-context.js';
 import {buildTgCareerEligibility as currentEligibility,tgCareerDay,validateTgCareerReservation,TG_ACTIVE_QUALIFICATIONS,TG_REVIEWED_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 
@@ -39,6 +42,16 @@ const historicalSources=new Map();
 for(const story of TG_CAREER_CATALOG){
  const rule=TG_REVIEWED_QUALIFICATIONS[story.id];
  if(!rule||rule.sha256===story.sha256)continue;
+ if(story.type==='G'){
+  const evidence=JSON.parse(await readFile(join(repoRoot,numericEvidencePath(story)),'utf8'));
+  const markdown=await readFile(join(repoRoot,story.sourcePath),'utf8');
+  const migrated=verifyG1752BalanceMigration(markdown,evidence,story.sourcePath)?.proof;
+  if(migrated){
+   assert.ok([migrated.beforeSHA256,migrated.originallyApprovedSHA256,migrated.qualificationSourceSHA256].includes(rule.sha256),story.id);
+   historicalSources.set(story.id,{...story,sha256:rule.sha256});
+   continue;
+  }
+ }
  const cleanup=await readOwnerPin(story)??await readNumericPin(story);
  assert.equal(cleanup?.beforeSHA256,rule.sha256,story.id);
  historicalSources.set(story.id,{...story,sha256:cleanup.beforeSHA256});

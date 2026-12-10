@@ -4,6 +4,7 @@
  * (`compileStoryPreview`) without duplicating parsing or compilation logic.
  */
 import { basename } from 'node:path';
+import { verifyG1752BalanceMigration } from './g1752-balance-migration.js';
 import { sha256 } from './g1752-stage1.js';
 import { validateG1752Stage2Story } from './g1752-stage2.js';
 import { readStoryMetadata, officialGStoryIdPattern } from './story-catalog.js';
@@ -69,7 +70,7 @@ export function validateG1752Stage3Story({
         },
       }
     : evidence;
-  const stage2Res = validateG1752Stage2Story({ mdText, evidence: stage2Evidence, filePath, expectedAssignment });
+  const stage2Res = validateG1752Stage2Story({ mdText, evidence: stage2Evidence, filePath, expectedAssignment, stage3EvidenceView: true });
   for (const err of stage2Res.errors) {
     errors.push(err);
   }
@@ -169,6 +170,10 @@ export function validateG1752Stage3Story({
     });
   }
 
+  let balance = null;
+  try { balance = verifyG1752BalanceMigration(mdText,evidence,filePath); }
+  catch(error) { addErr('evidence.stage3.balance',error.message); }
+
   const approvedOtherSource =
     stage3Ev.semanticApproved === true &&
     stage3Ev.sourceVersion !== currentSha;
@@ -177,7 +182,7 @@ export function validateG1752Stage3Story({
   // It retains the previous semantic review; this check does not authenticate
   // or claim a fresh semantic approval for the new source.
   let contextualNumericOnlyRevalidated = false;
-  if (approvedOtherSource && evidence?.contextualNpcNumericMigration) {
+  if (approvedOtherSource && !balance && !evidence?.directStateBalanceMigration && evidence?.contextualNpcNumericMigration) {
     try {
       const entry = readStoryMetadata(mdText, storyId, filePath);
       contextualNumericOnlyRevalidated =
@@ -194,7 +199,7 @@ export function validateG1752Stage3Story({
     }
   }
   let ownerSourceRevalidated = false;
-  if (approvedOtherSource && evidence?.owner19FQualificationSourceSync) {
+  if (approvedOtherSource && !balance && !evidence?.directStateBalanceMigration && evidence?.owner19FQualificationSourceSync) {
     try {
       const entry = readStoryMetadata(mdText, storyId, filePath);
       ownerSourceRevalidated = evidence.storyId === storyId && evidence.status === 'stage3-passed' &&
@@ -206,7 +211,7 @@ export function validateG1752Stage3Story({
       addErr('evidence.stage3.owner19FQualificationSourceSync', error.message);
     }
   }
-  const staleApproval = approvedOtherSource && !contextualNumericOnlyRevalidated && !ownerSourceRevalidated;
+  const staleApproval = approvedOtherSource && !balance && !contextualNumericOnlyRevalidated && !ownerSourceRevalidated;
 
   let state = 'invalid';
   if (errors.length === 0) {

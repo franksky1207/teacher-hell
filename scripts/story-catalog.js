@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readFile, readdir} from 'node:fs/promises';
 import {basename, dirname, join, relative, sep} from 'node:path';
+import {verifyG1752BalanceMigration} from './g1752-balance-migration.js';
 import {hasContextualNumericOnlyGApproval} from './tg-contextual-numeric-migration.js';
 
 import {hasOwnerQualificationGApproval} from './tg-owner-qualification-source-sync.js';
@@ -100,9 +101,10 @@ export async function isUnfinishedGStory(entry){
   const evidence=JSON.parse(await readFile(evidencePath,'utf8'));
   const stage=evidence?.stages?.stage3;
   const digest=createHash('sha256').update(markdown).digest('hex');
+  const balance=verifyG1752BalanceMigration(markdown,evidence,entry.path);
   return evidence.storyId!==entry.storyId||evidence.status!=='stage3-passed'||evidence.seedId!==entry.seedId||
    stage?.status!=='passed'||stage.avgValidated!==true||stage.semanticApproved!==true||
-   (stage.sourceVersion!==digest&&!hasContextualNumericOnlyGApproval(entry,evidence,digest)&&!hasOwnerQualificationGApproval(entry,evidence,digest))||!stage.reviewer?.trim()||!Number.isFinite(Date.parse(stage.approvedAt));
+   (stage.sourceVersion!==digest&&!balance&&!hasContextualNumericOnlyGApproval(entry,evidence,digest)&&!hasOwnerQualificationGApproval(entry,evidence,digest))||!stage.reviewer?.trim()||!Number.isFinite(Date.parse(stage.approvedAt));
  }catch{
   return true;
  }

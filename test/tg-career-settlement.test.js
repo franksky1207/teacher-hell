@@ -126,5 +126,5 @@ test('T/G and P direct state transitions share saturation without applying a P c
  assert.equal(g.before.精神,0);assert.equal(g.after.精神,1);
  const p=pTeacherTransition('P4',{精神:1,熱忱:-1,情緒:1,掌控:-1},base,g.offset);
  assert.equal(p.before.精神,1);assert.equal(p.after.精神,2);
- assert.throws(()=>tgTeacherTransition('G',{精神:1,熱忱:1,情緒:1,掌控:1},base,zeroPOffset()),/58-profile/);
+ assert.throws(()=>tgTeacherTransition('G',{精神:1,熱忱:1,情緒:1,掌控:1},base,zeroPOffset()),/Invalid G direct-state total/);
 });

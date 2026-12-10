@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -27,16 +28,31 @@ test('T648 numeric-only evidence authenticates changed source and refuses protec
 
 test('G numeric-only evidence admits the scoped revision without changing the original Stage 3 approval',async()=>{
  const path='content/events-v1/G/G0001-G0024/G0005.md';
- const current=read(path);
- const ev=JSON.parse(read('content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0005.json'));
+ const evPath='content/events-v1/G/G0001-G0024/驗收紀錄/evidence/G0005.json';
+ const old=path=>execFileSync('git',['show','2a2b65775dbc4f9c54842ba25d71d970925610ca:'+path],{encoding:'utf8',cwd:root});
+ const current=old(path), ev=JSON.parse(old(evPath));
+ const migrated=read(path), migration=JSON.parse(read(evPath)).directStateBalanceMigration;
+ assert.equal(sha(current),migration.beforeSHA256);
+ assert.equal(sha(migrated),migration.afterSHA256);
  const entry={...readStoryMetadata(current,'G0005',root+path),markdown:current};
  const proof=ev.contextualNpcNumericMigration;
  assert.equal(sha(current),proof.afterSHA256);
  assert.equal(ev.stages.stage3.sourceVersion,proof.beforeSHA256);
  assert.notEqual(ev.stages.stage3.sourceVersion,sha(current));
  assert.equal(hasContextualNumericOnlyGApproval(entry,ev,sha(current)),true);
- assert.equal(await isUnfinishedGStory(entry),false);
+ assert.equal(await isUnfinishedGStory(entry),true);
  assert.equal(hasContextualNumericOnlyGApproval(entry,{...ev,contextualNpcNumericMigration:undefined},sha(current)),false);
  const tampered={...entry,markdown:current.replace('## 2｜','## 2｜ altered')};
  assert.equal(await isUnfinishedGStory(tampered),true);
+});
+
+test('authorized G balance pins new source; unrelated prose or numeric edits are denied',async()=>{
+ const path='content/events-v1/G/G0001-G0024/G0005.md';
+ const markdown=read(path), entry=readStoryMetadata(markdown,'G0005',root+path);
+ assert.equal(await isUnfinishedGStory(entry),false);
+ const numeric=markdown.replace(/(玩家四狀態\*\*（精神、熱忱、情緒、掌控）：\s*`?)[+-]?[0-2]/u, (_,p)=>p+'+2');
+ assert.notEqual(numeric,markdown);
+ for(const altered of [markdown+String.fromCharCode(10)+'未核准的文字',numeric]){
+  assert.equal(await isUnfinishedGStory({...entry,markdown:altered}),true);
+ }
 });

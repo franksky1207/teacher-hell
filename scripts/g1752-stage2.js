@@ -17,6 +17,7 @@ import {
   sha256,
 } from './g1752-stage1.js';
 import { storySettlementRole, storyRoleCanUseCode, isContextualStoryRole } from './story-settlement-roles.js';
+import { verifyG1752BalanceMigration, migratedG1752States, originalG1752States } from './g1752-balance-migration.js';
 import { validateStoryR1ToR4States } from './g1752-state58.js';
 
 export const RESULT_IDS = Object.freeze(['R1', 'R2', 'R3', 'R4']);
@@ -105,7 +106,7 @@ export function parseSection5Results(s5Text) {
   return { markersCount: markers.length, results, duplicates, invalidIds };
 }
 
-export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedAssignment }) {
+export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedAssignment, stage3EvidenceView = false }) {
   const errors = [];
   const storyId = expectedAssignment?.storyId ?? basename(filePath, '.md');
   const addErr = (location, detail) => errors.push({ storyId, location, detail });
@@ -425,10 +426,20 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
     addErr('section5.result_same', 'R1～R4 玩家可見結果不可完全相同');
   }
 
-  // Validate 58-library states across R1~R4 when all 4 parsed
+  let balance = null;
+  try {
+    balance = verifyG1752BalanceMigration(mdText,evidence,filePath,{historicalEvidence:!stage3EvidenceView});
+    if (balance && !migratedG1752States(balance,rStatesMap)) {
+      addErr('section5.balance','正式四狀態與核准平衡資料不符');
+    }
+  } catch (error) {
+    addErr('evidence.balance',error.message);
+  }
+
+  // The 58-library values remain historical Evidence, not the new result values.
   let state58Profiles = null;
   if (Object.keys(rStatesMap).length === 4 && RESULT_IDS.every(id => Array.isArray(rStatesMap[id]))) {
-    const s58Check = validateStoryR1ToR4States(rStatesMap);
+    const s58Check = validateStoryR1ToR4States(balance ? originalG1752States(balance) : rStatesMap);
     if (!s58Check.ok) {
       for (const e of s58Check.errors) {
         addErr(`section5.${e.resultId}.state58`, e.detail);
@@ -519,7 +530,7 @@ export function validateG1752Stage2Story({ mdText, evidence, filePath, expectedA
     typeof s2Ev.reviewer === 'string' &&
     s2Ev.reviewer.trim().length > 0;
 
-  if (hasPassedRecord && s2Ev.sourceVersion === actualSha) {
+  if (hasPassedRecord && (s2Ev.sourceVersion === actualSha || balance)) {
     return {
       state: 'stage2-passed',
       incompleteReasons: [],

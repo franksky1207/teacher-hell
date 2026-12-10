@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {baseline,levels,seedFor,build,baseParams,sha} from './engine.mjs';
 import {journal} from './journal.mjs';
-import {choose,summarize,rank,enough} from './search-policy.mjs';
+import {choose,summarize,rank,enough,fourStatesTogether} from './search-policy.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const dir=resolve(process.argv[2]??join(root,'simulation','phase21d-auto-search-stage2-data'));
@@ -105,7 +105,7 @@ try{
      assert.equal(current?.id,e.id);assert.equal(e.pair.index,results.length+1);
      assert.ok(results.length<100&&!results.at(-1)?.capped);assert.equal(e.pair.seed,seedFor(e.pair.index));results.push(e.pair);technical=0;break;
     case 'round':
-     assert.equal(current?.id,e.report.id);assert.ok(results.length===100||results.at(-1)?.capped);
+     assert.equal(current?.id,e.report.id);assert.ok(results.length===100||results.at(-1)?.capped||e.report.roundStatus==="SUPERSEDED_FOUR_STATES"&&!fourStatesTogether(current));
      assert.deepEqual(e.report.summary,summarize(results));history.push(e.report);current=null;results=[];technical=0;break;
     case 'technical':
      assert.equal(current?.id,e.id);assert.equal(e.index,results.length+1);technical++;break;
@@ -132,12 +132,12 @@ try{
     add({type:'candidate',candidate});snapshot();
     console.log('CANDIDATE '+JSON.stringify(candidate));
    }
-   if(results.length===100||results.at(-1)?.capped){
+   if(results.length===100||results.at(-1)?.capped||!fourStatesTogether(current)){
     const lastRound=history.at(-1);
     const prior=lastRound?.parameters??base;
     const changes=Object.fromEntries(levels.map(k=>[k,Object.fromEntries(Object.keys(baseParams).filter(x=>JSON.stringify(prior[k][x])!==JSON.stringify(current.parameters[k][x])).map(x=>[x,{before:prior[k][x],after:current.parameters[k][x]}]))]));
     const baselineChanges=Object.fromEntries(levels.map(k=>[k,Object.fromEntries(Object.keys(baseParams).filter(x=>JSON.stringify(baseParams[x])!==JSON.stringify(current.parameters[k][x])).map(x=>[x,{before:baseParams[x],after:current.parameters[k][x]}]))]));
-    const report={...current,round:history.length+1,changes,baselineChanges,testedPairs:results.length,roundStatus:results.at(-1).capped?'REJECTED_RETRY_LIMIT':'COMPLETE_300',summary:summarize(results)};
+    const report={...current,round:history.length+1,changes,baselineChanges,testedPairs:results.length,roundStatus:results.at(-1)?.capped?'REJECTED_RETRY_LIMIT':results.length===100?'COMPLETE_300':'SUPERSEDED_FOUR_STATES',summary:summarize(results)};
     const next=choose([...history,report],ids);report.nextDirection=next?{route:next.routeName,pressure:next.pressure,reason:next.reason}:null;add({type:'round',report});snapshot();
     console.log('ROUND '+JSON.stringify(report));continue;
    }

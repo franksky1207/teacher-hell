@@ -3,7 +3,7 @@ import {readFileSync,mkdirSync,writeFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {seedFor,levels,validate,baseParams,sha} from './engine.mjs';
 import {journal} from './journal.mjs';
-import {summarize,rank,enough,routes} from './search-policy.mjs';
+import {summarize,rank,enough,routes,fourStatesTogether} from './search-policy.mjs';
 const [dir,out]=process.argv.slice(2);const j=journal(join(dir,'events'));
 mkdirSync(out,{recursive:true});
 const history=[],seen=new Set();let current=null,pairs=[],study=null,final=null;
@@ -33,7 +33,7 @@ for(const e of j.events){
  if(e.type==='round'){
   assert.equal(e.report.id,current.id);assert.equal(e.report.round,history.length+1);
   assert.deepEqual(e.report.summary,summarize(pairs));
-  assert.ok(pairs.length===100||pairs.at(-1)?.capped);
+  assert.ok(pairs.length===100||pairs.at(-1)?.capped||e.report.roundStatus==="SUPERSEDED_FOUR_STATES"&&!fourStatesTogether(current));
   history.push(e.report);current=null;pairs=[];continue;
  }
  if(e.type==='technical'){assert.equal(e.id,current.id);assert.equal(e.index,pairs.length+1);continue;}
@@ -49,8 +49,8 @@ const zh={opening:'初值',floor:'學期保底',negativeCenter:'負效參考中�
 const fmtChanges=(r,i)=>Object.entries(r.baselineChanges[levels[i]]).map(([k,v])=>zh[k]+' '+fmt(v.before)+'→'+fmt(v.after)).join('、')||'基準';
 const names=['簡單','普通','困難'];
 if(process.argv.includes('--unnotified'))console.log(JSON.stringify(history.filter(r=>!unread.has(r.round)).map(r=>({
- round:r.round,message:`第 ${r.round} 輪｜${r.roundStatus==='COMPLETE_300'?'300 筆完成':'觸及 2,000 次上限，提前停止'}\n`+names.map((n,i)=>{const a=r.summary.out[levels[i]];
- return `${n}：${fmtChanges(r,i)}。重跑 ${a.retries.toLocaleString('en-US')} 次${r.roundStatus==='COMPLETE_300'?'':`（完成 ${a.completed}/100，觸頂 ${a.limit}）`}。`;}).join('\n')
+ round:r.round,message:`第 ${r.round} 輪｜${r.roundStatus==='COMPLETE_300'?'300 筆完成':r.roundStatus==='SUPERSEDED_FOUR_STATES'?'依四狀態同步新規則提前結算':'觸及 2,000 次上限，提前停止'}\n`+names.map((n,i)=>{const a=r.summary.out[levels[i]];
+ return `${n}：${fmtChanges(r,i)}。重跑 ${a.retries.toLocaleString('en-US')} 次${r.roundStatus==='COMPLETE_300'?'':`（完成 ${a.completed}/100，觸頂 ${a.limit}）`}。`;}).join('\n')+(!fourStatesTogether(r)?'\n此為舊規則紀錄，不列排名。':'')
 }))));
 const lines=['# 21-D 第二階段：假日恢復固定 +1，多變因搜尋前五名','',
  `狀態：**${verified.status}**。已結算 ${history.length} 輪。基準：\`${study.baseline}\`。第一階段未納入。`,

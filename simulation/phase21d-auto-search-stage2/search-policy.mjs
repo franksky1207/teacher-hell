@@ -9,10 +9,10 @@ function weights(p){
 }
 export const routes=[
  {name:'story-multiplier',reason:'提高故事負效倍率的參考中心，其他恢復保持基準。',min:0,max:95,step:.25,start:[30,27,24],pace:9,set:p=>({...baseParams,negativeCenter:60+p})},
- {name:'semester-headroom',reason:'固定負效參考中心 92 作為背景，改變學期保底與精神起始緩衝，檢驗跨學期風險。',min:0,max:58,step:.25,start:[24,27,30],pace:8,set:p=>({...baseParams,negativeCenter:92,floor:[65-p,65-p,65-p,65-p],opening:[100-p/2,100,100,100]})},
+ {name:'semester-headroom',reason:'固定負效參考中心 92 作為背景，改變學期保底與四狀態起始緩衝，檢驗跨學期風險（初值與保底都同步調四項）。',min:0,max:58,step:.25,start:[24,27,30],pace:8,set:p=>({...baseParams,negativeCenter:92,floor:[65-p,65-p,65-p,65-p],opening:Array(4).fill(100-p/2)})},
  {name:'rescue-policy',reason:'固定負效參考中心 107 作為背景，改變單卡恢復量，檢驗日末救援強弱。',min:0,max:16,step:.125,start:[8,8.75,9.5],pace:2,set:p=>({...baseParams,negativeCenter:107,cardHeal:16-p})},
  {name:'daily-event-load',reason:'把低件數日的部分機率轉到 3～5 件，不改原日期、故事、結局抽選或任何恢復。',min:0,max:32,step:1,start:[7,6,5],pace:4,set:p=>({...baseParams,eventWeights:weights(p)})},
- {name:'combined-floor-rescue',reason:'固定負效參考中心 102，調整精神保底與單卡補量，探索兩種保護的交互作用。',min:0,max:40,step:.25,start:[14,17,20],pace:5,set:p=>({...baseParams,negativeCenter:102,floor:[52-p,40,40,40],cardHeal:10-p/5})},
+ {name:'combined-floor-rescue',reason:'固定負效參考中心 102，同步調整四狀態保底與單卡補量，探索兩種保護的交互作用。',min:0,max:40,step:.25,start:[14,17,20],pace:5,set:p=>({...baseParams,negativeCenter:102,floor:Array(4).fill(52-p),cardHeal:10-p/5})},
 ];
 export function summarize(pairs){
  const out=Object.fromEntries(levels.map(k=>[k,{completed:0,limit:0,cancelled:0,retries:0,zeros:[0,0,0,0],semesters:[0,0,0,0,0,0],zeroRetries:0}]));
@@ -28,15 +28,20 @@ export function summarize(pairs){
  const r1=E?M/E:null,r2=M?H/M:null;
  return {out,E,M,H,N:E/100,r1,r2,eligible,near:eligible&&near(r1,r2),error:eligible?Math.abs(r1/3-1)+Math.abs(r2/3-1):null};
 }
+export const fourStatesTogether=trial=>levels.every(k=>['opening','floor'].every(field=>{
+ const values=trial.parameters?.[k]?.[field];
+ return values?.length===4&&values.every(v=>v===values[0]);
+}));
 export function rank(history){
- const items=history.filter(x=>x.summary.near).sort((a,b)=>a.summary.error-b.summary.error||a.round-b.round), kept=[];
+ const items=history.filter(x=>fourStatesTogether(x)&&x.summary.near).sort((a,b)=>a.summary.error-b.summary.error||a.round-b.round), kept=[];
  for(const x of items)if(kept.filter(y=>y.route===x.route).length<2)kept.push(x);
  return kept;
 }
-export const enough=h=>new Set(h.map(x=>x.route)).size===routes.length&&rank(h).filter(x=>x.summary.near).length>=5;
+export const enough=h=>new Set(h.filter(fourStatesTogether).map(x=>x.route)).size===routes.length&&rank(h).filter(x=>x.summary.near).length>=5;
 const minimumPerRoute=3;
 export function choose(h,ids){
  if(enough(h))return null;
+ h=h.filter(fourStatesTogether);
  const ordered=routes.map((_,i)=>i).sort((a,b)=>{
   const n=i=>h.filter(x=>x.route===i).length;
   const c=i=>rank(h).filter(x=>x.route===i&&x.summary.near).length;
@@ -49,6 +54,7 @@ export function choose(h,ids){
   function make(pressure,proposalFrom,reason=r.reason){
    const parameters=Object.fromEntries(levels.map((d,j)=>[d,r.set(pressure[j])]));
    for(const p of Object.values(parameters))validate(p);
+   if(!fourStatesTogether({parameters}))throw Error("Four teacher states must move together");
    const id=sha(JSON.stringify(parameters)).slice(0,20);
    if(ids.has(id))return null;
    return {id,route:i,routeName:r.name,pressure,parameters,reason,proposalFrom,previousId:h.at(-1)?.id??null,resetToBaseline:h.at(-1)?.route!==i};

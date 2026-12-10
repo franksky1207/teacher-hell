@@ -26,3 +26,10 @@ a 100-seed mean. The ranking accepts only completed, near-target trials.
 There is no fixed global round limit; if the defined non-repeating directed
 neighborhood is exhausted, the checkpoint explicitly records that further
 search requires a new direction rather than claiming five winners.
+
+State-specific opening values and semester floors must be identical across
+mental, enthusiasm, emotion and control within each difficulty. Shared story
+and rescue policies still apply to all four states. An active asymmetric old
+trial may be superseded while preserving its journal; asymmetric historical
+trials do not inform the revised proposal or ranking. Holiday recovery is
+untouched.

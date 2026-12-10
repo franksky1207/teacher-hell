@@ -53,3 +53,6 @@ jobs:
           const elapsedMs=performance.now()-t0;
           console.log('FAST_NUMERIC_PROOF '+JSON.stringify({status:'PASS',sourceCommit:process.env.GITHUB_SHA,resultsChecked:checks,totalStates:totals,easyAbilityAverage:avg,officialDailyWeights:TG_DAILY_WEIGHTS,dailyDrawSmoke:sample,elapsedMs:Math.round(elapsedMs*1000)/1000}));
           NODE
+
+      - name: Verify official 2400 T/G authored results and weighted draws
+        run: node simulation/phase21d-fast-outcome-proof.mjs

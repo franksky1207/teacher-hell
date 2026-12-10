@@ -1,6 +1,6 @@
 {
   "status": "IN_PROGRESS",
-  "count": 119,
+  "count": 660,
   "parts": [
     {
       "file": "events-00000001.jsonl.gz",
@@ -8,7 +8,35 @@
     },
     {
       "file": "events-00000081.jsonl.gz",
-      "sha256": "177e7c13a2f5e75bd6b22d68b1b0c728bf03502a31b21c1c13b4cb71e450f920"
+      "sha256": "fd230317a0347b8bc667639c212bf6e600d8d42b6896f7e39789ad20636166ba"
+    },
+    {
+      "file": "events-00000161.jsonl.gz",
+      "sha256": "15d3905b9d1d9256847959118c8bafaf95ba5a577292ab37d5ffc6963b85bf70"
+    },
+    {
+      "file": "events-00000241.jsonl.gz",
+      "sha256": "5367f5b46117ca59d11d0ae7b310cffe02c6e168d42fe425e41c0c6882b51560"
+    },
+    {
+      "file": "events-00000321.jsonl.gz",
+      "sha256": "ca6105815c30dc80b4a9202bdbe7295d0b82b98fa5dcbbbebb173d5ecb48cf50"
+    },
+    {
+      "file": "events-00000401.jsonl.gz",
+      "sha256": "e7ee52404da4a816637a086b40c2c6bea0e0e9e5a0a5a181e9513e387207edac"
+    },
+    {
+      "file": "events-00000481.jsonl.gz",
+      "sha256": "b499bde063cff46c85bc102dd1e8370127dfc9aca375dc1916df2a1632e603af"
+    },
+    {
+      "file": "events-00000561.jsonl.gz",
+      "sha256": "9331e81ee2e690d9d8a76c653b87958aecf05bec289d21a687d0295dd4b13859"
+    },
+    {
+      "file": "events-00000641.jsonl.gz",
+      "sha256": "ddbe68e719d8128ede5cf9a22283d698cdb3ac8bca5f9f3ba3dc5e50b9eafaac"
     }
   ],
   "rounds": [
@@ -165,31 +193,801 @@
         "near": false,
         "error": null
       }
+    },
+    {
+      "id": "940b896b3b7d13ea6fd4",
+      "route": 0,
+      "routeName": "mental-holiday",
+      "pressure": [
+        51.75,
+        37.75,
+        25.75
+      ],
+      "parameters": {
+        "easy": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.48250000000000004,
+          "openingMental": 100
+        },
+        "normal": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.6225,
+          "openingMental": 100
+        },
+        "hard": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.7424999999999999,
+          "openingMental": 100
+        }
+      },
+      "reason": "Reduce only mental holiday recovery to raise accumulated mental pressure.",
+      "targets": [
+        2.25,
+        6.75,
+        20.25
+      ],
+      "previousId": "54cfdf5b8eb43e2a8cb1",
+      "resetToBaseline": false,
+      "round": 2,
+      "changes": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 0.6,
+            "after": 0.48250000000000004
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 0.74,
+            "after": 0.6225
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 0.86,
+            "after": 0.7424999999999999
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.48250000000000004
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.6225
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.7424999999999999
+          }
+        }
+      },
+      "testedPairs": 100,
+      "roundStatus": "COMPLETE_300",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 0,
+            "zeros": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "zeroRetries": 100
+          },
+          "normal": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 0,
+            "zeros": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "zeroRetries": 100
+          },
+          "hard": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 126,
+            "zeros": [
+              97,
+              1,
+              4,
+              26
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              1,
+              123,
+              2
+            ],
+            "zeroRetries": 72
+          }
+        },
+        "E": 0,
+        "M": 0,
+        "H": 126,
+        "N": 0,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null
+      }
+    },
+    {
+      "id": "e9533cf1724693b60a03",
+      "route": 0,
+      "routeName": "mental-holiday",
+      "pressure": [
+        63.5,
+        49.5,
+        37.5
+      ],
+      "parameters": {
+        "easy": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.365,
+          "openingMental": 100
+        },
+        "normal": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.505,
+          "openingMental": 100
+        },
+        "hard": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.625,
+          "openingMental": 100
+        }
+      },
+      "reason": "Reduce only mental holiday recovery to raise accumulated mental pressure.",
+      "targets": [
+        2.25,
+        6.75,
+        20.25
+      ],
+      "previousId": "940b896b3b7d13ea6fd4",
+      "resetToBaseline": false,
+      "round": 3,
+      "changes": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 0.48250000000000004,
+            "after": 0.365
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 0.6225,
+            "after": 0.505
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 0.7424999999999999,
+            "after": 0.625
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.365
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.505
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.625
+          }
+        }
+      },
+      "testedPairs": 100,
+      "roundStatus": "COMPLETE_300",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 0,
+            "zeros": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "zeroRetries": 100
+          },
+          "normal": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 11,
+            "zeros": [
+              9,
+              0,
+              0,
+              2
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              7,
+              4
+            ],
+            "zeroRetries": 94
+          },
+          "hard": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 421,
+            "zeros": [
+              334,
+              5,
+              4,
+              86
+            ],
+            "semesters": [
+              0,
+              0,
+              1,
+              4,
+              411,
+              5
+            ],
+            "zeroRetries": 53
+          }
+        },
+        "E": 0,
+        "M": 11,
+        "H": 421,
+        "N": 0,
+        "r1": null,
+        "r2": 38.27272727272727,
+        "eligible": false,
+        "near": false,
+        "error": null
+      }
+    },
+    {
+      "id": "4451ebb5c8f912201ba4",
+      "route": 0,
+      "routeName": "mental-holiday",
+      "pressure": [
+        75.25,
+        61.25,
+        49.25
+      ],
+      "parameters": {
+        "easy": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.24750000000000005,
+          "openingMental": 100
+        },
+        "normal": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.38749999999999996,
+          "openingMental": 100
+        },
+        "hard": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.5075000000000001,
+          "openingMental": 100
+        }
+      },
+      "reason": "Reduce only mental holiday recovery to raise accumulated mental pressure.",
+      "targets": [
+        2.25,
+        6.75,
+        20.25
+      ],
+      "previousId": "e9533cf1724693b60a03",
+      "resetToBaseline": false,
+      "round": 4,
+      "changes": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 0.365,
+            "after": 0.24750000000000005
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 0.505,
+            "after": 0.38749999999999996
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 0.625,
+            "after": 0.5075000000000001
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.24750000000000005
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.38749999999999996
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.5075000000000001
+          }
+        }
+      },
+      "testedPairs": 100,
+      "roundStatus": "COMPLETE_300",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 48,
+            "zeros": [
+              43,
+              0,
+              0,
+              5
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              42,
+              6
+            ],
+            "zeroRetries": 89
+          },
+          "normal": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 154,
+            "zeros": [
+              138,
+              1,
+              0,
+              16
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              144,
+              10
+            ],
+            "zeroRetries": 72
+          },
+          "hard": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 1456,
+            "zeros": [
+              1233,
+              14,
+              6,
+              214
+            ],
+            "semesters": [
+              0,
+              0,
+              3,
+              18,
+              1426,
+              9
+            ],
+            "zeroRetries": 26
+          }
+        },
+        "E": 48,
+        "M": 154,
+        "H": 1456,
+        "N": 0.48,
+        "r1": 3.2083333333333335,
+        "r2": 9.454545454545455,
+        "eligible": false,
+        "near": false,
+        "error": null
+      }
+    },
+    {
+      "id": "added23921f3a1d5ee05",
+      "route": 0,
+      "routeName": "mental-holiday",
+      "pressure": [
+        87,
+        73,
+        61
+      ],
+      "parameters": {
+        "easy": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.13,
+          "openingMental": 100
+        },
+        "normal": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.27,
+          "openingMental": 100
+        },
+        "hard": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.39,
+          "openingMental": 100
+        }
+      },
+      "reason": "Reduce only mental holiday recovery to raise accumulated mental pressure.",
+      "targets": [
+        2.25,
+        6.75,
+        20.25
+      ],
+      "previousId": "4451ebb5c8f912201ba4",
+      "resetToBaseline": false,
+      "round": 5,
+      "changes": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 0.24750000000000005,
+            "after": 0.13
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 0.38749999999999996,
+            "after": 0.27
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 0.5075000000000001,
+            "after": 0.39
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.13
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.27
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.39
+          }
+        }
+      },
+      "testedPairs": 100,
+      "roundStatus": "COMPLETE_300",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 507,
+            "zeros": [
+              486,
+              1,
+              0,
+              20
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              4,
+              471,
+              32
+            ],
+            "zeroRetries": 55
+          },
+          "normal": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 1178,
+            "zeros": [
+              1100,
+              2,
+              0,
+              82
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              11,
+              1143,
+              24
+            ],
+            "zeroRetries": 35
+          },
+          "hard": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 5423,
+            "zeros": [
+              4826,
+              53,
+              18,
+              560
+            ],
+            "semesters": [
+              0,
+              0,
+              25,
+              99,
+              5266,
+              33
+            ],
+            "zeroRetries": 6
+          }
+        },
+        "E": 507,
+        "M": 1178,
+        "H": 5423,
+        "N": 5.07,
+        "r1": 2.323471400394477,
+        "r2": 4.603565365025467,
+        "eligible": false,
+        "near": false,
+        "error": null
+      }
+    },
+    {
+      "id": "42e7a42810225d16927e",
+      "route": 0,
+      "routeName": "mental-holiday",
+      "pressure": [
+        81.75,
+        69.25,
+        52.25
+      ],
+      "parameters": {
+        "easy": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.1825,
+          "openingMental": 100
+        },
+        "normal": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.3075,
+          "openingMental": 100
+        },
+        "hard": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.47750000000000004,
+          "openingMental": 100
+        }
+      },
+      "reason": "Reduce only mental holiday recovery to raise accumulated mental pressure.",
+      "targets": [
+        2.25,
+        6.75,
+        20.25
+      ],
+      "previousId": "added23921f3a1d5ee05",
+      "resetToBaseline": false,
+      "round": 6,
+      "changes": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 0.13,
+            "after": 0.1825
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 0.27,
+            "after": 0.3075
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 0.39,
+            "after": 0.47750000000000004
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.1825
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.3075
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.47750000000000004
+          }
+        }
+      },
+      "testedPairs": 100,
+      "roundStatus": "COMPLETE_300",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 274,
+            "zeros": [
+              264,
+              0,
+              0,
+              11
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              257,
+              17
+            ],
+            "zeroRetries": 74
+          },
+          "normal": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 840,
+            "zeros": [
+              779,
+              2,
+              0,
+              64
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              8,
+              811,
+              21
+            ],
+            "zeroRetries": 47
+          },
+          "hard": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 2399,
+            "zeros": [
+              2036,
+              21,
+              14,
+              340
+            ],
+            "semesters": [
+              0,
+              0,
+              6,
+              28,
+              2346,
+              19
+            ],
+            "zeroRetries": 17
+          }
+        },
+        "E": 274,
+        "M": 840,
+        "H": 2399,
+        "N": 2.74,
+        "r1": 3.065693430656934,
+        "r2": 2.855952380952381,
+        "eligible": true,
+        "near": true,
+        "error": 0.06991368323485092
+      }
     }
   ],
   "active": {
-    "id": "940b896b3b7d13ea6fd4",
+    "id": "92e7f3eb259554d9b7cd",
     "route": 0,
     "routeName": "mental-holiday",
     "pressure": [
-      51.75,
-      37.75,
-      25.75
+      80.75,
+      68,
+      51.25
     ],
     "parameters": {
       "easy": {
         "mentalFloor": 40,
-        "mentalHoliday": 0.48250000000000004,
+        "mentalHoliday": 0.1925,
         "openingMental": 100
       },
       "normal": {
         "mentalFloor": 40,
-        "mentalHoliday": 0.6225,
+        "mentalHoliday": 0.31999999999999995,
         "openingMental": 100
       },
       "hard": {
         "mentalFloor": 40,
-        "mentalHoliday": 0.7424999999999999,
+        "mentalHoliday": 0.48750000000000004,
         "openingMental": 100
       }
     },
@@ -199,9 +997,164 @@
       6.75,
       20.25
     ],
-    "previousId": "54cfdf5b8eb43e2a8cb1",
+    "previousId": "42e7a42810225d16927e",
     "resetToBaseline": false
   },
-  "pairs": 15,
-  "leaderBoard": []
+  "pairs": 46,
+  "leaderBoard": [
+    {
+      "id": "42e7a42810225d16927e",
+      "route": 0,
+      "routeName": "mental-holiday",
+      "pressure": [
+        81.75,
+        69.25,
+        52.25
+      ],
+      "parameters": {
+        "easy": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.1825,
+          "openingMental": 100
+        },
+        "normal": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.3075,
+          "openingMental": 100
+        },
+        "hard": {
+          "mentalFloor": 40,
+          "mentalHoliday": 0.47750000000000004,
+          "openingMental": 100
+        }
+      },
+      "reason": "Reduce only mental holiday recovery to raise accumulated mental pressure.",
+      "targets": [
+        2.25,
+        6.75,
+        20.25
+      ],
+      "previousId": "added23921f3a1d5ee05",
+      "resetToBaseline": false,
+      "round": 6,
+      "changes": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 0.13,
+            "after": 0.1825
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 0.27,
+            "after": 0.3075
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 0.39,
+            "after": 0.47750000000000004
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.1825
+          }
+        },
+        "normal": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.3075
+          }
+        },
+        "hard": {
+          "mentalHoliday": {
+            "before": 1,
+            "after": 0.47750000000000004
+          }
+        }
+      },
+      "testedPairs": 100,
+      "roundStatus": "COMPLETE_300",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 274,
+            "zeros": [
+              264,
+              0,
+              0,
+              11
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              257,
+              17
+            ],
+            "zeroRetries": 74
+          },
+          "normal": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 840,
+            "zeros": [
+              779,
+              2,
+              0,
+              64
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              8,
+              811,
+              21
+            ],
+            "zeroRetries": 47
+          },
+          "hard": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 2399,
+            "zeros": [
+              2036,
+              21,
+              14,
+              340
+            ],
+            "semesters": [
+              0,
+              0,
+              6,
+              28,
+              2346,
+              19
+            ],
+            "zeroRetries": 17
+          }
+        },
+        "E": 274,
+        "M": 840,
+        "H": 2399,
+        "N": 2.74,
+        "r1": 3.065693430656934,
+        "r2": 2.855952380952381,
+        "eligible": true,
+        "near": true,
+        "error": 0.06991368323485092
+      }
+    }
+  ]
 }

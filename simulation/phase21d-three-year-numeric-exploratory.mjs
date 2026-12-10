@@ -24,6 +24,22 @@ import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
 import {C_STORY_ABILITY_WEIGHTS} from '../src/player/c-story-abilities.js';
 import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
 
+/** Test-only adjustment. Story raw deltas and official src/player/p-state.js stay untouched.
+ * baseline: the official direct-teacher multipliers (200/400).
+ * amplified-v1: 2.5x greater deviation from 1 (80/160), same pivot at 60.
+ */
+export const NUMERIC_MULTIPLIER_PROFILES=Object.freeze({
+ baseline:Object.freeze({negativeDenominator:200,positiveDenominator:400}),
+ 'amplified-v1':Object.freeze({negativeDenominator:80,positiveDenominator:160})
+});
+export function numericStoryFactor(raw,abilityAverage,profile='baseline'){
+ const settings=NUMERIC_MULTIPLIER_PROFILES[profile];
+ if(!settings||!Number.isFinite(raw)||!Number.isFinite(abilityAverage)||abilityAverage<0||abilityAverage>100)
+  throw new RangeError('Invalid numeric multiplier experiment');
+ return raw<0?1+(60-abilityAverage)/settings.negativeDenominator:
+        raw>0?1+(abilityAverage-60)/settings.positiveDenominator:1;
+}
+
 const clamp=x=>Math.min(100,Math.max(0,x));
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const roster=Array.from({length:40},(_,i)=>'student-'+String(i).padStart(2,'0'));
@@ -107,7 +123,8 @@ export function pairedStream(seed, semester, attempt, date, lane, position=0){
  return createRandom(createHash('sha256').update(key).digest().readUInt32BE(0));
 }
 
-export function trajectory(seed,difficulty,{paired=false,strategy=rescueStrategy,probe,trace}={}){
+export function trajectory(seed,difficulty,{paired=false,strategy=rescueStrategy,multiplierProfile='baseline',probe,trace}={}){
+ assert.ok(Object.hasOwn(NUMERIC_MULTIPLIER_PROFILES,multiplierProfile));
  assert.ok(['never','lowest'].includes(strategy));
  let r=createRandom(seed);let rp=createRandom((seed^0x9e3779b9)>>>0);
  const opening=createDirectAbilityDraft(seed,difficulty).abilities;
@@ -207,7 +224,7 @@ export function trajectory(seed,difficulty,{paired=false,strategy=rescueStrategy
     assert.ok(effect,story.id+' result absent '+result);
     for(let k=0;k<4;k++){
      const avg=abilities.reduce((a,b)=>a+b,0)/6;
-     const raw=effect.state[k],factor=raw<0?1+(60-avg)/200:1+(avg-60)/400;
+     const raw=effect.state[k],factor=numericStoryFactor(raw,avg,multiplierProfile);
      states[k]=clamp(states[k]+raw*factor);
     }
     for(let k=0;k<6;k++)abilities[k]=clamp(abilities[k]+effect.ability[k]);
@@ -242,7 +259,7 @@ export function trajectory(seed,difficulty,{paired=false,strategy=rescueStrategy
     rp=createRandom(result.random.state);usedP.push(result.storyId);pIds.add(result.storyId);
     const p=pIndex.get(result.storyId),raw=p.teacherDelta;
     if(raw){const avg=abilities.reduce((a,b)=>a+b,0)/6;for(let k=0;k<4;k++){
-     const v=raw[STATE_NAMES[k]],factor=v<0?1+(60-avg)/200:1+(avg-60)/400;
+     const v=raw[STATE_NAMES[k]],factor=numericStoryFactor(v,avg,multiplierProfile);
      states[k]=clamp(states[k]+v*factor);
     }}
     counts[p.category]++;

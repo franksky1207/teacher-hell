@@ -1,0 +1,227 @@
+{
+  "id": "72c916ba1598a7053c1d",
+  "route": 0,
+  "routeName": "story-multiplier",
+  "pressure": [
+    30,
+    27,
+    24
+  ],
+  "parameters": {
+    "easy": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 90,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 87,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 84,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    }
+  },
+  "reason": "提高故事負效倍率的參考中心，其他恢復保持基準。",
+  "previousId": null,
+  "resetToBaseline": true,
+  "round": 1,
+  "changes": {
+    "easy": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 90
+      }
+    },
+    "normal": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 87
+      }
+    },
+    "hard": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 84
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 90
+      }
+    },
+    "normal": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 87
+      }
+    },
+    "hard": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 84
+      }
+    }
+  },
+  "testedPairs": 100,
+  "roundStatus": "COMPLETE_300",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 25,
+        "zeros": [
+          9,
+          3,
+          1,
+          13
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          21,
+          4
+        ],
+        "zeroRetries": 89
+      },
+      "normal": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 994,
+        "zeros": [
+          497,
+          74,
+          64,
+          384
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          7,
+          969,
+          18
+        ],
+        "zeroRetries": 40
+      },
+      "hard": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 16820,
+        "zeros": [
+          7747,
+          1154,
+          1404,
+          6919
+        ],
+        "semesters": [
+          0,
+          0,
+          62,
+          113,
+          16622,
+          23
+        ],
+        "zeroRetries": 1
+      }
+    },
+    "E": 25,
+    "M": 994,
+    "H": 16820,
+    "N": 0.25,
+    "r1": 39.76,
+    "r2": 16.921529175050303,
+    "eligible": false,
+    "near": false,
+    "error": null
+  },
+  "nextDirection": {
+    "route": "semester-headroom",
+    "pressure": [
+      24,
+      27,
+      30
+    ],
+    "reason": "固定負效參考中心 92 作為背景，改變學期保底與精神起始緩衝，檢驗跨學期風險。"
+  }
+}

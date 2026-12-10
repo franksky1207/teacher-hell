@@ -59,7 +59,7 @@ let current=rng.snapshot();
 for(let i=0;i<draws;i++){
  // Draw selection of 0..5 events via official RNG. This is NOT a legal calendar draw.
  daily[drawTgTarget(rng)]++;
- const kind=i%2?'T':'G',handle=handles.get(kind),opt='ABCD'[i%4];
+ const kind=i%2?'T':'G',handle=handles.get(kind),opt='ABCD'[Math.floor(i/2)%4];
  const receipt=drawTgCareerResult(handle,opt,current);
  const idx=Number(receipt.resultId.slice(1))-1;
  sampleCounts[kind][idx]++;

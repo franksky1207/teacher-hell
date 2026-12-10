@@ -13,6 +13,7 @@ import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
 import {pDay,planPDraw} from '../src/runtime/p-career.js';
 import {calendarDay,gradeAt,careerRange,THREE_YEAR,SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
 import {drawTgTarget,drawTgCategories} from '../src/runtime/tg-draw.js';
+import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,allowsTgStoryPeriod} from '../src/runtime/tg-qualification-context.js';
 import {tgZeroExposureChance} from '../src/runtime/tg-exposure-selection.js';
 import {createRandom} from '../src/numeric/random.js';
 import {readStoryMetadata,parseReaderStory} from '../src/runtime/story-manuscript.js';
@@ -63,9 +64,12 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
     q.grades&&!q.grades.includes(grade)||q.dates&&!q.dates.includes(date))continue;
   if(s.type==='T'&&(!s.window?.dates.includes(date)||s.window.grade!==grade))continue;
   // Unsupported rules must never silently become eligible.
-  if(q.checks?.length||q.dayRequirements?.length||q.slotRequirements?.length){excluded.dynamicChecks++;continue;}
+  if(q.checks?.length){excluded.dynamicChecks++;continue;}
+  if(!allowsTgReviewDay({...cd,date,grade},q.dayRequirements??[]))continue;
   if(q.roles.length!==1||q.roles[0].kind!=='student'||q.roles[0].mode!=='onsite'){excluded.complexRoles++;continue;}
-  const slots=cd.slots.filter(slot=>q.slotIds?.includes(slot.id)&&!slot.protected);
+  const slots=cd.slots.filter(slot=>(q.periods?allowsTgStoryPeriod(slot,q.periods):
+    !tgSlotReservedForSchool(slot)&&q.slotIds?.includes(slot.id))&&
+    allowsTgReviewSlot({...cd,date,grade},slot,q.slotRequirements??[]));
   if(!slots.length){excluded.unresolvedSlot++;continue;}
   candidates.push({si,slots:slots.map(x=>x.id),studentKey:q.roles[0].key});
  }

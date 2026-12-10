@@ -1,0 +1,341 @@
+{
+  "id": "00f5316efcc6fee4ce12",
+  "route": 3,
+  "routeName": "daily-event-load",
+  "pressure": [
+    11,
+    10,
+    7
+  ],
+  "parameters": {
+    "easy": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 60,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        0,
+        14,
+        25,
+        34,
+        19,
+        8
+      ]
+    },
+    "normal": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 60,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        0,
+        15,
+        25,
+        34,
+        18,
+        8
+      ]
+    },
+    "hard": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 60,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        3,
+        15,
+        25,
+        33,
+        17,
+        7
+      ]
+    }
+  },
+  "retryCap": 100,
+  "factorNames": [
+    "每日事件負擔"
+  ],
+  "factorCount": 1,
+  "reason": "把低件數日的部分機率轉到 3～5 件，不改原日期、故事、結局抽選或任何恢復。",
+  "previousId": "030b2c7c85e7760e0437",
+  "resetToBaseline": true,
+  "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+  "round": 59,
+  "changes": {
+    "easy": {
+      "negativeCenter": {
+        "before": 107,
+        "after": 60
+      },
+      "cardHeal": {
+        "before": 8,
+        "after": 5
+      },
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          0,
+          14,
+          25,
+          34,
+          19,
+          8
+        ]
+      }
+    },
+    "normal": {
+      "negativeCenter": {
+        "before": 107,
+        "after": 60
+      },
+      "cardHeal": {
+        "before": 7.25,
+        "after": 5
+      },
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          0,
+          15,
+          25,
+          34,
+          18,
+          8
+        ]
+      }
+    },
+    "hard": {
+      "negativeCenter": {
+        "before": 107,
+        "after": 60
+      },
+      "cardHeal": {
+        "before": 10.5,
+        "after": 5
+      },
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          3,
+          15,
+          25,
+          33,
+          17,
+          7
+        ]
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          0,
+          14,
+          25,
+          34,
+          19,
+          8
+        ]
+      }
+    },
+    "normal": {
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          0,
+          15,
+          25,
+          34,
+          18,
+          8
+        ]
+      }
+    },
+    "hard": {
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          3,
+          15,
+          25,
+          33,
+          17,
+          7
+        ]
+      }
+    }
+  },
+  "testedPairs": 44,
+  "roundStatus": "REJECTED_RETRY_LIMIT",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 44,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 0,
+        "zeros": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zeroRetries": 44
+      },
+      "normal": {
+        "completed": 44,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 28,
+        "zeros": [
+          13,
+          1,
+          0,
+          14
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          28,
+          0
+        ],
+        "zeroRetries": 40
+      },
+      "hard": {
+        "completed": 43,
+        "limit": 1,
+        "cancelled": 0,
+        "retries": 299,
+        "zeros": [
+          161,
+          18,
+          10,
+          117
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          7,
+          291,
+          1
+        ],
+        "zeroRetries": 20
+      }
+    },
+    "E": 0,
+    "M": 28,
+    "H": 299,
+    "N": 0,
+    "r1": null,
+    "r2": 10.678571428571429,
+    "eligible": false,
+    "near": false,
+    "error": null
+  },
+  "nextDirection": {
+    "route": "combined-floor-rescue",
+    "pressure": [
+      14,
+      17,
+      10
+    ],
+    "reason": "固定負效參考中心 102，同步調整四狀態保底與單卡補量，探索兩種保護的交互作用。"
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "id": "1227a979e50cd050c178",
+  "route": 0,
+  "routeName": "story-multiplier",
+  "pressure": [
+    30,
+    27,
+    7.5
+  ],
+  "parameters": {
+    "easy": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 90,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 87,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 67.5,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    }
+  },
+  "retryCap": 100,
+  "factorNames": [
+    "故事倍率"
+  ],
+  "factorCount": 1,
+  "reason": "提高故事負效倍率的參考中心，其他恢復保持基準。",
+  "previousId": "c1e696e5b98a79bcd76f",
+  "resetToBaseline": true,
+  "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+  "round": 56,
+  "changes": {
+    "easy": {
+      "opening": {
+        "before": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "after": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "floor": {
+        "before": [
+          43,
+          43,
+          43,
+          43
+        ],
+        "after": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 98,
+        "after": 90
+      },
+      "cardHeal": {
+        "before": 6,
+        "after": 5
+      },
+      "eventWeights": {
+        "before": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ],
+        "after": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ]
+      }
+    },
+    "normal": {
+      "opening": {
+        "before": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "after": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "floor": {
+        "before": [
+          43,
+          43,
+          43,
+          43
+        ],
+        "after": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 89,
+        "after": 87
+      },
+      "cardHeal": {
+        "before": 6,
+        "after": 5
+      },
+      "eventWeights": {
+        "before": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ],
+        "after": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ]
+      }
+    },
+    "hard": {
+      "opening": {
+        "before": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "after": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "floor": {
+        "before": [
+          43,
+          43,
+          43,
+          43
+        ],
+        "after": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 79,
+        "after": 67.5
+      },
+      "cardHeal": {
+        "before": 6,
+        "after": 5
+      },
+      "eventWeights": {
+        "before": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ],
+        "after": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ]
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 90
+      }
+    },
+    "normal": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 87
+      }
+    },
+    "hard": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 67.5
+      }
+    }
+  },
+  "testedPairs": 44,
+  "roundStatus": "REJECTED_RETRY_LIMIT",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 44,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 6,
+        "zeros": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          2
+        ],
+        "zeroRetries": 40
+      },
+      "normal": {
+        "completed": 43,
+        "limit": 1,
+        "cancelled": 0,
+        "retries": 422,
+        "zeros": [
+          228,
+          25,
+          26,
+          151
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          3,
+          410,
+          9
+        ],
+        "zeroRetries": 16
+      },
+      "hard": {
+        "completed": 44,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 29,
+        "zeros": [
+          16,
+          2,
+          0,
+          11
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          29,
+          0
+        ],
+        "zeroRetries": 35
+      }
+    },
+    "E": 6,
+    "M": 422,
+    "H": 29,
+    "N": 0.06,
+    "r1": 70.33333333333333,
+    "r2": 0.06872037914691943,
+    "eligible": false,
+    "near": false,
+    "error": null
+  },
+  "nextDirection": {
+    "route": "semester-headroom",
+    "pressure": [
+      24,
+      19,
+      22
+    ],
+    "reason": "固定負效參考中心 92 作為背景，改變學期保底與四狀態起始緩衝，檢驗跨學期風險（初值與保底都同步調四項）。"
+  }
+}

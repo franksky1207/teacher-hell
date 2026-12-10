@@ -10,6 +10,8 @@ const semesters=['2026:autumn','2027:spring','2027:autumn','2028:spring','2028:a
 const states=['精神','熱忱','情緒','掌控'];
 const spec='21d-paired-100-v1';
 const strategy='lowest';
+// Only this numerical experiment uses the amplified factor; source game rules remain unchanged.
+const multiplierProfile='amplified-v1';
 const seedFor=i=>createHash('sha256').update(JSON.stringify([spec,'pair',i])).digest().readUInt32BE(0);
 const sum=xs=>xs.reduce((a,b)=>a+b,0);
 
@@ -53,10 +55,10 @@ function run({index,difficulty,fixture,gate}){
    x.states[first?2:3]=0;
   }
  }:undefined;
- const r=trajectory(seed,difficulty,{paired:true,strategy,probe,trace:fixture?x=>{if(trace.length<100)trace.push(x);}:undefined});
+ const r=trajectory(seed,difficulty,{paired:true,strategy,multiplierProfile,probe,trace:fixture?x=>{if(trace.length<100)trace.push(x);}:undefined});
  verify(r);
  if(fixture){
-  const replay=trajectory(seed,difficulty,{paired:true,strategy,probe:probe&&((injected.clear(),probe))});
+  const replay=trajectory(seed,difficulty,{paired:true,strategy,multiplierProfile,probe:probe&&((injected.clear(),probe))});
   assert.deepEqual(r,replay);
  }
  return {index,seed,difficulty,status:r.status,
@@ -74,7 +76,7 @@ if(!isMainThread){
  parentPort.postMessage({ready:true,dateCoverage});
 }else{
  const isProof=process.argv.includes('--preflight');
- const out=new URL(`./phase21d/${isProof?'paired-100-preflight':'paired-100-results'}.json`,import.meta.url);
+ const out=new URL(`./phase21d/${isProof?'paired-100-amplified-v1-preflight':'paired-100-amplified-v1-results'}.json`,import.meta.url);
  const indices=isProof?[0,-1]:Array.from({length:100},(_,i)=>i+1);
  assert.equal(new Set(indices.map(seedFor)).size,indices.length);
  const startedAt=new Date().toISOString(), careers=[];
@@ -158,7 +160,7 @@ if(!isMainThread){
    zeroRetries:{count:ok.filter(r=>r.zeroRetries).length,denominator:observed.length}}];
  }));
  mkdirSync(new URL('./phase21d/',import.meta.url),{recursive:true});
- const result={schema:spec,sourceCommit:'e5054c15470a08dc49acfc479f192883b4c49a98',startedAt,finishedAt:new Date().toISOString(),strategy,semesters,dateCoverage,
+ const result={schema:spec,sourceCommit:'e5054c15470a08dc49acfc479f192883b4c49a98',startedAt,finishedAt:new Date().toISOString(),strategy,multiplierProfile,semesters,dateCoverage,
   pairsRecorded:indices.length,pairsFullyCompleted:indices.filter(i=>careers.filter(r=>r.index===i&&r.status==='COMPLETED').length===3).length,
   completed:completed.length,limitFailures:limits.length,incomplete:incomplete.length,aggregate,...(isProof?{preflightChecks}:{}),careers};
  writeFileSync(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});

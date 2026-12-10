@@ -25,7 +25,7 @@ jobs:
           import {ABILITY_NAMES,STATE_NAMES} from './src/player/panel.js';
           import {OPENING_ABILITY_TOTALS} from './src/player/direct-abilities.js';
           import {TG_DAILY_WEIGHTS,drawTgTarget} from './src/runtime/tg-draw.js';
-          import {restoreRandom} from './src/numeric/random.js';
+          import {createRandom} from './src/numeric/random.js';
           const d=JSON.parse(readFileSync('simulation/g1752-balanced-study.json','utf8'));
           assert.equal(d.outcomes.length,7008);
           const ability=Object.fromEntries(ABILITY_NAMES.map(k=>[k,OPENING_ABILITY_TOTALS.easy/6]));
@@ -47,7 +47,7 @@ jobs:
             checks++;
           }
           assert.deepEqual(totals,[-3504,-3504,-3504,-3504]);
-          const rng=restoreRandom({version:1,seed:12345,state:12345,draws:0});
+          const rng=createRandom(12345);
           let sample=null;
           try{sample=drawTgTarget(rng);}catch(e){sample='rng-contract-needs-test-adapter: '+e.message;}
           const elapsedMs=performance.now()-t0;

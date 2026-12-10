@@ -12,9 +12,9 @@ import {TG_ACTIVE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
 import {pDay,planPDraw} from '../src/runtime/p-career.js';
 import {calendarDay,gradeAt,careerRange,THREE_YEAR,SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
-import {drawTgTarget,drawTgCategories} from '../src/runtime/tg-draw.js';
+import {planTgDraw} from '../src/runtime/tg-draw.js';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,allowsTgStoryPeriod} from '../src/runtime/tg-qualification-context.js';
-import {tgZeroExposureChance} from '../src/runtime/tg-exposure-selection.js';
+import {tgZeroExposureChance,tgExposureFactor,tgStudentCastWeight} from '../src/runtime/tg-exposure-selection.js';
 import {createRandom} from '../src/numeric/random.js';
 import {readStoryMetadata,parseReaderStory} from '../src/runtime/story-manuscript.js';
 import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
@@ -51,7 +51,7 @@ const sourceMs=performance.now()-sourceStart;
 const {start,end}=careerRange(2026,THREE_YEAR);
 const dates=[];
 const excluded={dynamicChecks:0,complexRoles:0,unresolvedSlot:0};
-const statics=[];
+
 for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=86400000){
  const date=new Date(ts).toISOString().slice(0,10),pd=pDay(date),grade=gradeAt(date,2026);
  const cd=calendarDay(date,grade,SENIOR_CALENDAR_VERSION);
@@ -85,38 +85,35 @@ function trajectory(seed,difficulty){
  const states=new Float64Array(4).fill(100);
  const exposure=new Uint16Array(40),usedTg=new Uint8Array(catalog.length);
  const usedP=[],counts={T:0,G:0,P1:0,P2:0,P3:0,P4:0,P5:0,H4:0},flags={shortDays:0,zeroStateDays:0,unsupportedPoolDates:0};
- const pIds=new Set(),studentBindings=new Int32Array(40);
+ const pIds=new Set();
  for(let dayIndex=0;dayIndex<dates.length;dayIndex++){
   const d=dates[dayIndex];
   if(d.eligible){
-   const target=drawTgTarget(r),hasTWindow=catalog.some(s=>s.type==='T'&&s.window?.dates.includes(d.date)&&s.window.grade===d.day.grade);
-   const categories=drawTgCategories(r,target,hasTWindow);
-   let previous=-1,nightUsed=false,picked=0;
-   const dayStudents=new Set();
-   for(const type of categories){
-    const options=[];
-    for(const entry of d.candidates){
-     const story=catalog[entry.si];
-     if(story.type!==type||usedTg[entry.si])continue;
-     const slotIndex=d.calendar.slots.findIndex((s,i)=>i>previous&&entry.slots.includes(s.id)&&!(nightUsed&&/^study[123]$/.test(s.id)));
-     if(slotIndex<0)continue;
-     options.push({...entry,slotIndex});
-    }
-    if(!options.length)continue;
-    // Numeric-only one-student subset: weighting uses the official exposure factor.
-    let maxExposure=0;for(const x of exposure)maxExposure=Math.max(maxExposure,x);
-    const priority=tgZeroExposureChance(d.date);
-    let priorityStudent=-1;
-    if(priority>0){
-     const zero=[];for(let j=0;j<40;j++)if(!exposure[j]&&!dayStudents.has(j))zero.push(j);
-     if(zero.length&&r.chance(priority))priorityStudent=zero[r.integer(0,zero.length-1)];
-    }
-    const chosen=options[r.integer(0,options.length-1)];
-    const eligibleStudents=priorityStudent>=0?[priorityStudent]:roster.map((_,i)=>i).filter(i=>!dayStudents.has(i));
-    if(!eligibleStudents.length)continue;
-    const student=eligibleStudents[r.integer(0,eligibleStudents.length-1)];
-    dayStudents.add(student);exposure[student]++;
-    const story=catalog[chosen.si],data=stories.get(story.id);
+   const hasTWindow=catalog.some(s=>s.type==='T'&&s.window?.dates.includes(d.date)&&s.window.grade===d.day.grade);
+   const activeCandidates=d.candidates.filter(e=>!usedTg[e.si]).map(e=>{
+    const story=catalog[e.si],bindings=roster.map(id=>({[e.studentKey]:id}));
+    return {storyId:story.id,type:story.type,slotIds:e.slots,
+     studentSlots:[e.studentKey],bindingsBySlot:Object.fromEntries(e.slots.map(slot=>[slot,bindings]))};
+   });
+   const maximum=exposure.reduce((a,b)=>Math.max(a,b),0);
+   const countsOf=id=>exposure[Number(id.slice(-2))];
+   const factor=id=>tgExposureFactor(maximum,countsOf(id));
+   const planned=planTgDraw(r,{
+    hasTWindow,candidates:activeCandidates,slots:d.calendar.slots,
+    casting:{reservedStudentIds:[],priorityChance:tgZeroExposureChance(d.date),
+     count:countsOf,factor,
+     // Without the full four-code role value projection, a neutral direction
+     // score is only an explicit approximation for this exploratory run.
+     roleWeight:(_,key,id)=>tgStudentCastWeight(50,factor(id))}
+   });
+   if(planned.selected.length<planned.target)flags.shortDays++;
+   if(planned.target&&activeCandidates.length===0)flags.unsupportedPoolDates++;
+   for(const chosen of planned.selected){
+    const si=catalog.findIndex(x=>x.id===chosen.storyId),studentId=Object.values(chosen.bindings)[0];
+    const student=Number(studentId.slice(-2));
+    assert.ok(si>=0&&student>=0&&student<40);
+    exposure[student]++;
+    const story=catalog[si],data=stories.get(story.id);
     const opt=r.integer(0,3);
     const weights=story.type==='T'?data.matrix['ABCD'[opt]]:[0,1,2,3].map(i=>Number(i===opt));
     const result=story.type==='T'?r.weightedIndex(weights):opt;
@@ -128,11 +125,8 @@ function trajectory(seed,difficulty){
      states[k]=clamp(states[k]+raw*factor);
     }
     for(let k=0;k<6;k++)abilities[k]=clamp(abilities[k]+effect.ability[k]);
-    counts[type]++;picked++;usedTg[chosen.si]=1;previous=chosen.slotIndex;
-    nightUsed||=/^study[123]$/.test(d.calendar.slots[previous].id);
+    counts[story.type]++;usedTg[si]=1;
    }
-   if(picked<target)flags.shortDays++;
-   if(target&&d.candidates.length===0)flags.unsupportedPoolDates++;
   }else if(/^P[1-5]$/.test(d.day.category)){
    const result=planPDraw({date:d.date,storyRows:P,usedStoryIds:usedP,rosterIds:roster,random:rp.snapshot()});
    if(result.status==='selected'){
@@ -158,7 +152,7 @@ assert.ok(all.every(x=>x.days===1076&&x.lastDate===end));
 console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'CALENDAR_COMPLETE_NOT_GAME_EQUIVALENT',
  sampleCount:all.length,days:dates.length,sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
  runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),excluded,examples:all.slice(0,3),
- limitations:['T/G dynamic qualifications, full NPC casts, official slot reservations and direction weights NOT equivalent',
+ limitations:['T/G dynamic qualifications and multi-role casts are excluded; neutral direction cannot reproduce actual role values',
  'Teacher/card rescue, recovery, retries, examinations, academic values, loss and ending NOT implemented',
  'No P6 graduation aftercare event effects, no official career outcome. Never infer win/loss rates',
  'P roster is fixed to 40, teacher initial abilities distributed equally rather than official seeded draft',

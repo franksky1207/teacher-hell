@@ -96,7 +96,9 @@ function trajectory(seed,difficulty){
  const exposure=new Uint16Array(40),usedTg=new Uint8Array(catalog.length);
  const usedP=[],counts={T:0,G:0,P1:0,P2:0,P3:0,P4:0,P5:0,H4:0},flags={shortDays:0,zeroStateDays:0,unsupportedPoolDates:0,holidayRecoveryDays:0,semesterRecoveryDays:0};
  const pIds=new Set();
- for(let dayIndex=0;dayIndex<dates.length;dayIndex++){
+ let processedDays=0,lastDate=start,outcome='calendar-end-provisional';
+ career: for(let dayIndex=0;dayIndex<dates.length;dayIndex++){
+  processedDays=dayIndex+1;lastDate=dates[dayIndex].date;
   const d=dates[dayIndex];
   if(d.semesterRecovery){if(numericTeacherPolicy(states,'semester'))flags.semesterRecoveryDays++;}
   if(d.eligible){
@@ -126,6 +128,9 @@ function trajectory(seed,difficulty){
     }
     for(let k=0;k<6;k++)abilities[k]=clamp(abilities[k]+effect.ability[k]);
     counts[story.type]++;usedTg[si]=1;
+    if(states.some(x=>x===0)){
+     flags.zeroStateDays++;outcome='teacher-state-zero-provisional';break career;
+    }
    }
   }else if(/^P[1-5]$/.test(d.day.category)){
    const result=planPDraw({date:d.date,storyRows:P,usedStoryIds:usedP,rosterIds:roster,random:rp.snapshot()});
@@ -140,21 +145,24 @@ function trajectory(seed,difficulty){
    }else if(result.status==='zero'){rp=createRandom(result.random.state);}
    else if(result.status==='blocked'){flags.unsupportedPoolDates++;}
   }else if(d.day.category==='H4')counts.H4++;
+  if(states.some(x=>x===0)){
+   flags.zeroStateDays++;outcome='teacher-state-zero-provisional';break career;
+  }
   if(d.holidayRecovery){if(numericTeacherPolicy(states,'holiday'))flags.holidayRecoveryDays++;}
-  if(states.some(x=>x===0))flags.zeroStateDays++;
  }
- return {seed,difficulty,lastDate:dates.at(-1).date,days:dates.length,counts,flags,usedTg:usedTg.reduce((a,b)=>a+b,0),
+ return {seed,difficulty,lastDate,days:processedDays,outcome,strategy:'never',cards:{initial:20,used:0,final:20},
+  counts,flags,usedTg:usedTg.reduce((a,b)=>a+b,0),
  usedP:pIds.size,states:[...states],abilities:[...abilities]};
 }
 let all=[];const startRun=performance.now();
 for(const difficulty of ['easy','normal','hard'])for(let i=0;i<S;i++)all.push(trajectory((20261210+i*7919)>>>0,difficulty));
 const runtimeMs=performance.now()-startRun;
-assert.ok(all.every(x=>x.days===1076&&x.lastDate===end));
+assert.ok(all.every(x=>x.outcome==='teacher-state-zero-provisional'||x.days===1076&&x.lastDate===end));
 console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'CALENDAR_COMPLETE_NOT_GAME_EQUIVALENT',
  sampleCount:all.length,days:dates.length,sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
  runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),excluded,examples:all.slice(0,3),
  limitations:['T/G complex qualifications and multi-role casts are excluded; integer planner preserves formal probability and RNG within the one-student all-roster subset only',
- 'Four-state holiday/semester recovery now modeled; rescue inventory, retry, examinations, academic values, loss and ending NOT implemented',
+ 'Four-state holiday/semester recovery and immediate zero-state interruption modeled; other homeroom failures, retry, examinations, academics and official terminal NOT implemented',
  'No P6 graduation aftercare event effects, no official career outcome. Never infer win/loss rates',
  'P roster is fixed to 40; teacher initial abilities now use the official seeded numeric draft',
  'T/G story selection deliberately only uses a safe simple-role subset; not a gameplay probability estimate',

@@ -1,0 +1,389 @@
+{
+  "id": "f2eaf19ce8c357081a15",
+  "route": 4,
+  "routeName": "combined-floor-rescue",
+  "pressure": [
+    14,
+    17,
+    15
+  ],
+  "parameters": {
+    "easy": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        38,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 102,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 7.2,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        35,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 102,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6.6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        37,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 102,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 7,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    }
+  },
+  "reason": "固定負效參考中心 102，調整精神保底與單卡補量，探索兩種保護的交互作用。",
+  "previousId": "cd77b6799b626bb06670",
+  "resetToBaseline": true,
+  "round": 10,
+  "changes": {
+    "easy": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          38,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7.2
+      },
+      "eventWeights": {
+        "before": [
+          0,
+          14,
+          25,
+          34,
+          19,
+          8
+        ],
+        "after": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ]
+      }
+    },
+    "normal": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          35,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 6.6
+      },
+      "eventWeights": {
+        "before": [
+          0,
+          15,
+          25,
+          34,
+          18,
+          8
+        ],
+        "after": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ]
+      }
+    },
+    "hard": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          37,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7
+      },
+      "eventWeights": {
+        "before": [
+          1,
+          15,
+          25,
+          33,
+          18,
+          8
+        ],
+        "after": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ]
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          38,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7.2
+      }
+    },
+    "normal": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          35,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 6.6
+      }
+    },
+    "hard": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          37,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7
+      }
+    }
+  },
+  "testedPairs": 1,
+  "roundStatus": "REJECTED_RETRY_LIMIT",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 1,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 0,
+        "zeros": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zeroRetries": 1
+      },
+      "normal": {
+        "completed": 1,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 5,
+        "zeros": [
+          3,
+          0,
+          0,
+          2
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        "zeroRetries": 0
+      },
+      "hard": {
+        "completed": 0,
+        "limit": 1,
+        "cancelled": 0,
+        "retries": 2000,
+        "zeros": [
+          1051,
+          155,
+          171,
+          657
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          1,
+          1999,
+          0
+        ],
+        "zeroRetries": 0
+      }
+    },
+    "E": 0,
+    "M": 5,
+    "H": 2000,
+    "N": 0,
+    "r1": null,
+    "r2": 400,
+    "eligible": false,
+    "near": false,
+    "error": null
+  },
+  "nextDirection": {
+    "route": "story-multiplier",
+    "pressure": [
+      34.5,
+      26,
+      16
+    ],
+    "reason": "提高故事負效倍率的參考中心，其他恢復保持基準。"
+  }
+}

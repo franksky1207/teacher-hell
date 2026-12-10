@@ -1,0 +1,286 @@
+{
+  "id": "ca04a12537917ee5335b",
+  "route": 0,
+  "routeName": "story-multiplier",
+  "pressure": [
+    34.5,
+    25,
+    15.25
+  ],
+  "parameters": {
+    "easy": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 94.5,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 85,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 75.25,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    }
+  },
+  "reason": "提高故事負效倍率的參考中心，其他恢復保持基準。 依已測泳道組合提案，再完整重跑 300 筆。",
+  "proposalFrom": [
+    "ebe52ea68c9c57658bd9",
+    "a59f91ca6df68bd085f2",
+    "a59f91ca6df68bd085f2"
+  ],
+  "previousId": "28c9a7922d0f20200e24",
+  "resetToBaseline": true,
+  "round": 21,
+  "changes": {
+    "easy": {
+      "floor": {
+        "before": [
+          38,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 102,
+        "after": 94.5
+      },
+      "cardHeal": {
+        "before": 7.2,
+        "after": 5
+      }
+    },
+    "normal": {
+      "floor": {
+        "before": [
+          35,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 102,
+        "after": 85
+      },
+      "cardHeal": {
+        "before": 6.6,
+        "after": 5
+      }
+    },
+    "hard": {
+      "floor": {
+        "before": [
+          47,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 102,
+        "after": 75.25
+      },
+      "cardHeal": {
+        "before": 9,
+        "after": 5
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 94.5
+      }
+    },
+    "normal": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 85
+      }
+    },
+    "hard": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 75.25
+      }
+    }
+  },
+  "testedPairs": 100,
+  "roundStatus": "COMPLETE_300",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 209,
+        "zeros": [
+          104,
+          12,
+          15,
+          83
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          194,
+          15
+        ],
+        "zeroRetries": 62
+      },
+      "normal": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 580,
+        "zeros": [
+          288,
+          31,
+          38,
+          232
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          5,
+          566,
+          9
+        ],
+        "zeroRetries": 51
+      },
+      "hard": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 1788,
+        "zeros": [
+          864,
+          106,
+          106,
+          744
+        ],
+        "semesters": [
+          0,
+          0,
+          2,
+          12,
+          1766,
+          8
+        ],
+        "zeroRetries": 28
+      }
+    },
+    "E": 209,
+    "M": 580,
+    "H": 1788,
+    "N": 2.09,
+    "r1": 2.77511961722488,
+    "r2": 3.0827586206896553,
+    "eligible": true,
+    "near": true,
+    "error": 0.10254633448825834
+  },
+  "nextDirection": {
+    "route": "semester-headroom",
+    "pressure": [
+      26.5,
+      20.75,
+      15.75
+    ],
+    "reason": "固定負效參考中心 92 作為背景，改變學期保底與精神起始緩衝，檢驗跨學期風險。"
+  }
+}

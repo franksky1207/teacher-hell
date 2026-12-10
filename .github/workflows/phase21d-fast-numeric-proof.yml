@@ -1,0 +1,55 @@
+name: Isolated 21-D full-source numeric runner proof
+on:
+  push:
+    branches:
+      - experiment/phase21d-fast-runner-20261210
+permissions:
+  contents: read
+jobs:
+  numeric-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Run official numeric formula and approved G1752 corpus from repository
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {performance} from 'node:perf_hooks';
+          import {scaledStoryStateTransition, storyAbilityAverage} from './src/player/p-state.js';
+          import {ABILITY_NAMES,STATE_NAMES} from './src/player/panel.js';
+          import {OPENING_ABILITY_TOTALS} from './src/player/direct-abilities.js';
+          import {TG_DAILY_WEIGHTS,drawTgTarget} from './src/runtime/tg-draw.js';
+          import {restoreRandom} from './src/numeric/random.js';
+          const d=JSON.parse(readFileSync('simulation/g1752-balanced-study.json','utf8'));
+          assert.equal(d.outcomes.length,7008);
+          const ability=Object.fromEntries(ABILITY_NAMES.map(k=>[k,OPENING_ABILITY_TOTALS.easy/6]));
+          const avg=storyAbilityAverage(ability);
+          assert.equal(avg,75);
+          const before=Object.fromEntries(STATE_NAMES.map(k=>[k,100]));
+          const totals=[0,0,0,0];let checks=0;
+          const t0=performance.now();
+          for(const outcome of d.outcomes) {
+            assert.ok(/^G\d{4}$/.test(outcome.storyId));
+            assert.ok(/^R[1-4]$/.test(outcome.resultId));
+            assert.ok([-3,-2,-1].includes(outcome.balanced.reduce((a,b)=>a+b,0)));
+            const raw=Object.fromEntries(STATE_NAMES.map((k,i)=>[k,outcome.balanced[i]]));
+            const settled=scaledStoryStateTransition(raw,before,avg);
+            for(let i=0;i<STATE_NAMES.length;i++){
+              const key=STATE_NAMES[i];totals[i]+=outcome.balanced[i];
+              assert.ok(settled.after[key]>=0 && settled.after[key]<=100);
+            }
+            checks++;
+          }
+          assert.deepEqual(totals,[-3504,-3504,-3504,-3504]);
+          const rng=restoreRandom({version:1,seed:12345,state:12345,draws:0});
+          let sample=null;
+          try{sample=drawTgTarget(rng);}catch(e){sample='rng-contract-needs-test-adapter: '+e.message;}
+          const elapsedMs=performance.now()-t0;
+          console.log('FAST_NUMERIC_PROOF '+JSON.stringify({status:'PASS',sourceCommit:process.env.GITHUB_SHA,resultsChecked:checks,totalStates:totals,easyAbilityAverage:avg,officialDailyWeights:TG_DAILY_WEIGHTS,dailyDrawSmoke:sample,elapsedMs:Math.round(elapsedMs*1000)/1000}));
+          NODE

@@ -72,12 +72,19 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
   // Unsupported rules must never silently become eligible.
   if(q.checks?.length){excluded.dynamicChecks++;continue;}
   if(!allowsTgReviewDay({...cd,date,grade},q.dayRequirements??[]))continue;
-  if(q.roles.length!==1||q.roles[0].kind!=='student'||q.roles[0].mode!=='onsite'){excluded.complexRoles++;continue;}
+  // rolesFor() admits a scene NPC token, player, or each currently present
+  // student without creating a person. Gender, transfer and history-gated
+  // student roles are not assumed to admit the entire class.
+  const role=q.roles.length===1?q.roles[0]:null;
+  const kind=role?.kind;
+  const simple=role?.mode==='onsite'&&(
+   kind==='npc'||kind==='player'||kind==='student'&&role.gender===undefined&&!role.completedTransfer);
+  if(!simple){excluded.complexRoles++;continue;}
   const slots=cd.slots.filter(slot=>(q.periods?allowsTgStoryPeriod(slot,q.periods):
     !tgSlotReservedForSchool(slot)&&q.slotIds?.includes(slot.id))&&
     allowsTgReviewSlot({...cd,date,grade},slot,q.slotRequirements??[]));
   if(!slots.length){excluded.unresolvedSlot++;continue;}
-  candidates.push({si,slotIndices:slots.map(x=>cd.slots.indexOf(x)),studentKey:q.roles[0].key});
+  candidates.push({si,slotIndices:slots.map(x=>cd.slots.indexOf(x)),roleKind:kind});
  }
  candidates.sort((a,b)=>catalog[a.si].id.localeCompare(catalog[b.si].id));
  dates.push({date,day:pd,calendar:cd,eligible,hasTWindow,candidates,
@@ -106,7 +113,7 @@ function trajectory(seed,difficulty){
   if(d.semesterRecovery){if(numericTeacherPolicy(states,'semester'))flags.semesterRecoveryDays++;}
   if(d.eligible){
    const activeCandidates=d.candidates.filter(e=>!usedTg[e.si]).map(e=>({
-    storyId:catalog[e.si].id,type:catalog[e.si].type,slotIndices:e.slotIndices,fullRoster:true
+    storyId:catalog[e.si].id,type:catalog[e.si].type,slotIndices:e.slotIndices,roleKind:e.roleKind,fullRoster:e.roleKind==='student'
    }));
    const planned=planNumericSingleStudentTg(r,{
     hasTWindow:d.hasTWindow,candidates:activeCandidates,slots:d.numericSlots,
@@ -116,8 +123,9 @@ function trajectory(seed,difficulty){
    if(planned.target&&activeCandidates.length===0)flags.unsupportedPoolDates++;
    for(const chosen of planned.selected){
     const si=storyIndex.get(chosen.storyId),student=chosen.studentIndex;
-    assert.ok(Number.isSafeInteger(si)&&student>=0&&student<40);
-    exposure[student]++;
+    assert.ok(Number.isSafeInteger(si)&&
+     (student===null||Number.isSafeInteger(student)&&student>=0&&student<40));
+    if(student!==null)exposure[student]++;
     const story=catalog[si],data=stories.get(story.id);
     const opt=r.integer(0,3);
     const weights=story.type==='T'?data.matrix['ABCD'[opt]]:[0,1,2,3].map(i=>Number(i===opt));
@@ -169,9 +177,9 @@ assert.ok(all.every(x=>x.outcome==='teacher-state-zero-provisional'||x.days===10
 console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'NUMERIC_TERMINAL_OR_CALENDAR_END_NOT_GAME_EQUIVALENT',
  sampleCount:all.length,days:dates.length,sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
  runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),excluded,examples:all.slice(0,3),
- limitations:['T/G complex qualifications and multi-role casts are excluded; integer planner preserves formal probability and RNG within the one-student all-roster subset only',
+ limitations:['T/G checks, multi-role casts and specialized student roles excluded; numeric single-role student, NPC and player casting has a restricted parity proof only',
  'Holiday/semester recovery, immediate zero-state interruption, 20% supply and explicitly selected rescue strategy modeled; other homeroom failures, retry, academics and official terminal NOT implemented',
  'P6 graduation aftercare completion and official terminal not modeled. Never infer win/loss rates',
  'P roster is fixed to 40; teacher initial abilities now use the official seeded numeric draft',
- 'T/G story selection deliberately only uses a safe simple-role subset; not a gameplay probability estimate',
+ 'T/G source single-role subset excludes the remaining story catalog; never treat this as official gameplay probability',
  'P draw uses official planPDraw, but does not reproduce complete formal career event and RNG sequencing']}));

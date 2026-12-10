@@ -1,5 +1,8 @@
 name: Isolated 21-D full-source numeric runner proof
 on:
+  push:
+    branches:
+      - experiment/phase21d-fast-runner-20261210
   workflow_dispatch:
 permissions:
   contents: read
@@ -72,6 +75,9 @@ jobs:
 
       - name: Verify numeric teacher holiday, semester, and rescue effect parity
         run: node simulation/phase21d-numeric-teacher-policy-parity.mjs
+
+      - name: Verify source-shaped 48/46 actor vector T/G directional score
+        run: node simulation/phase21d-numeric-actor-direction-parity.mjs
 
       - name: Verify source-backed P6 zero-effects and four-week terminal gates
         run: node simulation/phase21d-p6-terminal-source-proof.mjs

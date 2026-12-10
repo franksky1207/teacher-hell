@@ -11,7 +11,8 @@ import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
 import {P6_CAREER_STORIES} from '../src/runtime/p6-career-catalog.generated.js';
 import {parseReaderStory,readStoryMetadata} from '../src/runtime/story-manuscript.js';
 import {scaledStoryStateTransition} from '../src/player/p-state.js';
-import {STATE_NAMES} from '../src/player/panel.js';
+import {STATE_NAMES,ABILITY_NAMES} from '../src/player/panel.js';
+import {C_STORY_ABILITY_WEIGHTS,cStoryAbilityTransition} from '../src/player/c-story-abilities.js';
 import {createRandom} from '../src/numeric/random.js';
 import {TG_DAILY_WEIGHTS} from '../src/runtime/tg-draw.js';
 const OPT='ABCD',N=Number(process.env.NUMERIC_BENCH_DRAWS??200000);
@@ -22,6 +23,9 @@ const t0=performance.now(),mem0=memory();
 const metas=TG_CAREER_CATALOG,ps=[...P_CAREER_STORIES,...P6_CAREER_STORIES];
 const starts=new Int32Array(metas.length),type=new Uint8Array(metas.length),weights=new Uint8Array(metas.length*32);
 const deltas=new Int8Array(metas.length*8*4),pDeltas=new Int8Array(ps.length*4),pCat=new Uint8Array(ps.length);
+// Six percentages of each authored teacher delta, compiled once and never parsed in the hot loop.
+const abilityDeltas=new Float64Array(metas.length*8*6),teacherEffects=[];
+let totalTeacherEffects=0;
 let gCount=0,tCount=0,pCounts={};
 const approved=JSON.parse(readFileSync('simulation/g1752-balanced-study.json','utf8'));
 const G=new Map(approved.outcomes.map(r=>[r.storyId+'/'+r.resultId,r.balanced]));
@@ -45,6 +49,20 @@ for(let i=0;i<metas.length;i++){
   assert.equal(raw.length,4);assert.ok(raw.every(Number.isSafeInteger));
   if(!isT)assert.deepEqual(raw,G.get(meta.id+'/R'+(r+1)));
   for(let k=0;k<4;k++)deltas[i*32+r*4+k]=raw[k];
+  const authored=story.results[r].deltas.replaceAll('`','').trim();
+  const teacherRaw=authored==='無'?[]:authored.split(/[;；]/).map(token=>token.trim()).filter(Boolean).map(token=>{
+   const m=token.match(/^([a-z][a-z0-9_]*):(\d{1,2}-[1-4]):([+-]?\d+)$/);
+   assert.ok(m,'Invalid formal delta: '+meta.id+'/'+(r+1)+' '+token);
+   return {role:m[1],code:m[2],delta:Number(m[3])};
+  }).filter(row=>row.role==='teacher').map(({code,delta})=>({code,delta}));
+  const before=Object.fromEntries(ABILITY_NAMES.map(name=>[name,75]));
+  const official=cStoryAbilityTransition(before,teacherRaw);
+  for(let k=0;k<6;k++){
+   const name=ABILITY_NAMES[k],compiled=teacherRaw.reduce((sum,effect)=>sum+(C_STORY_ABILITY_WEIGHTS[name][effect.code]??0)*effect.delta,0)/100;
+   assert.ok(Math.abs(compiled-official.requested[name])<1e-10);
+   abilityDeltas[i*48+r*6+k]=compiled;
+  }
+  teacherEffects.push(teacherRaw);totalTeacherEffects+=teacherRaw.length;
  }
 }
 const pCode={P1:1,P2:2,P3:3,P4:4,P5:5,P6:6};
@@ -79,6 +97,47 @@ for(let i=0;i<N;i++){
  if((i&4095)===4095)state.fill(75);
 }
 const hotMs=performance.now()-benchStart,mem2=memory();
+// Same deterministic sample stream and same 4-state work, now with six evolving abilities.
+// A precomputed stream avoids RNG variation when comparing baseline and enhanced kernels.
+const sequence=new Int32Array(N*2),streamRng=createRandom(28121926);
+for(let i=0;i<N;i++){
+ const st=streamRng.integer(0,metas.length-1),op=streamRng.integer(0,3);
+ const begin=st*32+op*8;let result=op;
+ if(type[st]){
+  let total=0;for(let k=0;k<8;k++)total+=weights[begin+k];
+  let n=streamRng.next()*total;
+  for(let k=0;k<8;k++){n-=weights[begin+k];if(n<0){result=k;break;}}
+ }
+ sequence[i*2]=st;sequence[i*2+1]=result;
+}
+function replay(withAbilities){
+ const st=new Float64Array([75,75,75,75]),ab=new Float64Array([75,75,75,75,75,75]);
+ const start=performance.now();let checksum=0;
+ for(let i=0;i<N;i++){
+  const story=sequence[i*2],result=sequence[i*2+1],off=story*32+result*4,abilityOff=story*48+result*6;
+  let avg=0;for(let k=0;k<6;k++)avg+=ab[k];avg/=6;
+  const neg=1+(60-avg)/200,pos=1+(avg-60)/400;
+  for(let k=0;k<4;k++){
+   const v=deltas[off+k];st[k]=Math.min(100,Math.max(0,st[k]+v*(v<0?neg:pos)));
+  }
+  if(withAbilities)for(let k=0;k<6;k++)ab[k]=Math.min(100,Math.max(0,ab[k]+abilityDeltas[abilityOff+k]));
+  checksum=(checksum+story*7+result+1)>>>0;
+  if((i&4095)===4095){st.fill(75);ab.fill(75);}
+ }
+ return {elapsedMs:performance.now()-start,checksum,finalStates:[...st],finalAbilities:[...ab]};
+}
+// Two alternating pairs dampen JIT warmup and transient machine load.
+replay(false);replay(true);
+const baseRuns=[],enhancedRuns=[];
+for(let i=0;i<4;i++){
+ const first=i%2===0;
+ const a=replay(first),b=replay(!first);
+ baseRuns.push(first?b:a);enhancedRuns.push(first?a:b);
+}
+const median=rows=>rows.map(x=>x.elapsedMs).sort((a,b)=>a-b)[Math.floor(rows.length/2)];
+const baseMs=median(baseRuns),enhancedMs=median(enhancedRuns),ratio=enhancedMs/baseMs;
+assert.ok(baseRuns.every(x=>x.checksum===enhancedRuns[0].checksum));
+const mem3=memory();
 // Exact numerical formula equivalence against official module, for every authored result (fixed 75 base).
 for(let i=0;i<metas.length;i++)for(let r=0;r<(type[i]?8:4);r++){
  const raw=Object.fromEntries(STATE_NAMES.map((key,k)=>[key,deltas[i*32+r*4+k]]));
@@ -87,5 +146,5 @@ for(let i=0;i<metas.length;i++)for(let r=0;r<(type[i]?8:4);r++){
  const neg=1+(60-75)/200,pos=1+(75-60)/400;
  for(let k=0;k<4;k++){const v=deltas[i*32+r*4+k];const computed=Math.max(0,Math.min(100,75+v*(v<0?neg:pos)));assert.ok(Math.abs(computed-official[STATE_NAMES[k]])<1e-9);}
 }
-const result={status:'PASS',kind:'numeric-compilation-benchmark',stories:{T:tCount,G:gCount,P:pCounts},totalTGResults:tCount*8+gCount*4,generatedOutcomeValues:deltas.length,preprocessMs:+compileMs.toFixed(3),hotDraws:N,hotLoopMs:+hotMs.toFixed(3),microsecondsPerDraw:+(hotMs/N*1000).toFixed(3),rssMB:{before:+mem0.toFixed(1),afterCompile:+mem1.toFixed(1),afterHot:+mem2.toFixed(1)},checksum:drawChecksum,finalStates:[...state],limits:['No legal event candidate filter','No P event date probability draw','No NPC changes or six-ability evolution','Not a three-year career sample']};
+const result={status:'PASS',kind:'numeric-compilation-benchmark',stories:{T:tCount,G:gCount,P:pCounts},totalTGResults:tCount*8+gCount*4,generatedOutcomeValues:deltas.length,teacherEffectsCompiled:totalTeacherEffects,abilityDeltasCompiled:abilityDeltas.length,preprocessMs:+compileMs.toFixed(3),hotDraws:N,hotLoopMs:+hotMs.toFixed(3),microsecondsPerDraw:+(hotMs/N*1000).toFixed(3),rssMB:{before:+mem0.toFixed(1),afterCompile:+mem1.toFixed(1),afterHot:+mem2.toFixed(1),afterAbilityReplay:+mem3.toFixed(1)},checksum:drawChecksum,finalStates:[...state],abilityReplay:{baselineMs:+baseMs.toFixed(3),dynamicMs:+enhancedMs.toFixed(3),ratio:+ratio.toFixed(3),sampleCount:N,finalAbilities:enhancedRuns.at(-1).finalAbilities},limits:['No legal event candidate filter','No P event date probability draw','Six-ability evolution is included in isolated numeric replay, not NPC effects or legal casting','Not a three-year career sample']};
 console.log('NUMERIC_COMPILER_BENCH '+JSON.stringify(result));

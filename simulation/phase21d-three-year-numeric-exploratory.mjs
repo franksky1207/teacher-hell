@@ -1,7 +1,7 @@
-/** Three-year *numeric-only* trajectory, intentionally NOT an official parity claim.
- * No World, transaction, AVG, story pages, person portraits or journal.
- * Numeric eligibility coverage is explicit; unsupported dynamic qualifications
- * are excluded and counted, NEVER treated as satisfied by static metadata.
+/** Three-year numeric Monte Carlo: all 2400 T/G stories admitted by
+ * DATE / GRADE / ACTIVITY / SLOT, never by characters or narrative facts.
+ * No World, AVG, story pages, people registry, journal, or save files.
+ * This is a numeric stress test; not a claim of official game-play parity.
  */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -14,9 +14,9 @@ import {pDay,planPDraw} from '../src/runtime/p-career.js';
 import {calendarDay,gradeAt,careerRange,THREE_YEAR,SENIOR_CALENDAR_VERSION,yearData} from '../src/calendar/calendar.js';
 import {numericTeacherPolicy} from './phase21d-numeric-teacher-policy.mjs';
 import {newNumericRescueInventory,numericSupplyRescue,numericChooseRescue} from './phase21d-numeric-rescue.mjs';
-import {planNumericSingleStudentTg} from './phase21d-numeric-single-role-draw.mjs';
+import {drawTgTarget,drawTgCategories} from '../src/runtime/tg-draw.js';
+import {NUMERIC_ACTOR_CODES} from './phase21d-numeric-actor-direction.mjs';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,allowsTgStoryPeriod} from '../src/runtime/tg-qualification-context.js';
-import {tgZeroExposureChance} from '../src/runtime/tg-exposure-selection.js';
 import {createRandom} from '../src/numeric/random.js';
 import {readStoryMetadata,parseReaderStory} from '../src/runtime/story-manuscript.js';
 import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
@@ -47,7 +47,7 @@ for(const s of catalog){
   });
   const teacher=effects.filter(x=>x.role==='teacher');
   const ability=ABILITY_NAMES.map(k=>teacher.reduce((v,e)=>v+(C_STORY_ABILITY_WEIGHTS[k][e.code]??0)*e.delta/100,0));
-  return {state,ability};
+  return {state,ability,effects};
  });
  stories.set(s.id,{outcomes,matrix:parsed.matrix,type:s.type});
 }
@@ -55,7 +55,8 @@ const sourceMs=performance.now()-sourceStart;
 const {start,end}=careerRange(2026,THREE_YEAR);
 const dates=[];
 const floorDates=new Set([2026,2027,2028].flatMap(y=>[yearData(y,SENIOR_CALENDAR_VERSION).summerCamp,yearData(y,SENIOR_CALENDAR_VERSION).winterFinal]));
-const excluded={dynamicChecks:0,complexRoles:0,unresolvedSlot:0};
+const coverage=new Uint8Array(catalog.length);
+const dateEligibleDays=new Uint16Array(catalog.length);
 
 for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=86400000){
  const date=new Date(ts).toISOString().slice(0,10),pd=pDay(date),grade=gradeAt(date,2026);
@@ -63,45 +64,22 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
  const eligible=pd.category==='TG'&&['school','summer-camp','winter-camp'].includes(cd.kind)&&
   !cd.exam&&!cd.holiday.length&&!cd.activities.length;
  const candidates=[];
- // Match the formal hasTWindow definition, which requires a phase-approved
- // T window, rather than considering every T manuscript date sufficient.
- const hasTWindow=eligible&&catalog.some(s=>{
-  if(s.type!=='T'||!s.window?.dates.includes(date)||s.window.grade!==grade)return false;
-  if(s.window.phaseConfirmed)return true;
-  const q=TG_ACTIVE_QUALIFICATIONS[s.id];
-  return !!q?.phaseReviewed&&q.sha256===s.sha256&&q.dayKinds.includes(cd.kind)&&
-   (!q.dates||q.dates.includes(date));
- });
+ // DATE gates only: official calendar, story day/grade/date, T window,
+ // period and slot. Never check roles, backstory, relationships or checks[].
+ const hasTWindow=eligible&&catalog.some(story=>story.type==='T'&&
+  story.window?.dates.includes(date)&&story.window.grade===grade);
  if(eligible)for(let si=0;si<catalog.length;si++){
-  const s=catalog[si],q=TG_ACTIVE_QUALIFICATIONS[s.id];
-  if(!q||q.sha256!==s.sha256||!q.dayKinds.includes(cd.kind)||
-    q.grades&&!q.grades.includes(grade)||q.dates&&!q.dates.includes(date))continue;
-  if(s.type==='T'){
-   const w=s.window;
-   if(!w?.dates.includes(date)||w.grade!==grade)continue;
-   if(!w.phaseConfirmed&&!q.phaseReviewed)continue;
-   if(w.prerequisites.some(p=>!['results-published','participant-informed'].includes(p)))continue;
-   if(w.prerequisites.includes('results-published')&&
-     !q.checks?.some(c=>['entrance','publication'].includes(c.kind)))continue;
-   if(w.prerequisites.includes('participant-informed')&&!q.participantInformedByOpening&&
-     !q.checks?.some(c=>c.kind==='known-fact'))continue;
-  }
-  // Unsupported rules must never silently become eligible.
-  if(q.checks?.length){excluded.dynamicChecks++;continue;}
+  const story=catalog[si],q=TG_ACTIVE_QUALIFICATIONS[story.id];
+  if(!q||!q.dayKinds.includes(cd.kind)||
+   q.grades&&!q.grades.includes(grade)||q.dates&&!q.dates.includes(date))continue;
+  if(story.type==='T'&&(!story.window?.dates.includes(date)||story.window.grade!==grade))continue;
   if(!allowsTgReviewDay({...cd,date,grade},q.dayRequirements??[]))continue;
-  // rolesFor() admits a scene NPC token, player, or each currently present
-  // student without creating a person. Gender, transfer and history-gated
-  // student roles are not assumed to admit the entire class.
-  const role=q.roles.length===1?q.roles[0]:null;
-  const kind=role?.kind;
-  const simple=role?.mode==='onsite'&&(
-   kind==='npc'||kind==='player'||kind==='student'&&role.gender===undefined&&!role.completedTransfer);
-  if(!simple){excluded.complexRoles++;continue;}
   const slots=cd.slots.filter(slot=>(q.periods?allowsTgStoryPeriod(slot,q.periods):
-    !tgSlotReservedForSchool(slot)&&q.slotIds?.includes(slot.id))&&
-    allowsTgReviewSlot({...cd,date,grade},slot,q.slotRequirements??[]));
-  if(!slots.length){excluded.unresolvedSlot++;continue;}
-  candidates.push({si,slotIndices:slots.map(x=>cd.slots.indexOf(x)),roleKind:kind});
+   !tgSlotReservedForSchool(slot)&&q.slotIds?.includes(slot.id))&&
+   allowsTgReviewSlot({...cd,date,grade},slot,q.slotRequirements??[]));
+  if(!slots.length)continue;
+  candidates.push({si,slotIndices:slots.map(x=>cd.slots.indexOf(x))});
+  coverage[si]=1;dateEligibleDays[si]++;
  }
  candidates.sort((a,b)=>catalog[a.si].id.localeCompare(catalog[b.si].id));
  dates.push({date,day:pd,calendar:cd,eligible,hasTWindow,candidates,
@@ -110,6 +88,9 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
   semesterRecovery:floorDates.has(date)});
 }
 assert.equal(dates.length,1076);
+const covered=coverage.reduce((a,b)=>a+b,0);
+const uncovered=catalog.filter((_,i)=>!coverage[i]).map(s=>s.id);
+console.log('NUMERIC_2400_DATE_COVERAGE '+JSON.stringify({catalog:catalog.length,covered,uncoveredCount:uncovered.length,uncoveredIds:uncovered.slice(0,50),dateOnly:true}));
 const prepMs=performance.now()-sourceStart-sourceMs;
 const S=Number(process.env.NUMERIC_CAREER_SAMPLES??4);
 const rescueStrategy=process.env.NUMERIC_RESCUE_STRATEGY??'never';
@@ -120,7 +101,26 @@ function trajectory(seed,difficulty){
  const opening=createDirectAbilityDraft(seed,difficulty).abilities;
  const abilities=Float64Array.from(ABILITY_NAMES.map(k=>opening[k]));
  const states=new Float64Array(4).fill(100);
- const exposure=new Uint16Array(40),usedTg=new Uint8Array(catalog.length);
+ const usedTg=new Uint8Array(catalog.length);
+ const studentCodes=NUMERIC_ACTOR_CODES.student,caregiverCodes=NUMERIC_ACTOR_CODES.caregiver;
+ const students=Array.from({length:40},()=>Float64Array.from(studentCodes.map(()=>50)));
+ const caregivers=Array.from({length:40},()=>Float64Array.from(caregiverCodes.map(()=>50)));
+ const studentIndex=new Map(studentCodes.map((code,i)=>[code,i]));
+ const caregiverIndex=new Map(caregiverCodes.map((code,i)=>[code,i]));
+ let studentEffects=0,caregiverEffects=0,unmappedEffects=0;
+ const pickTargets=(effects)=>{
+  // Choose one independent numeric participant per referenced story role,
+  // without attempting to recreate narrative character identities.
+  const bindings=new Map();
+  for(const effect of effects){
+   if(effect.role==='teacher')continue;
+   if(!bindings.has(effect.role)){
+    const isCaregiver=/guardian|caregiver|parent|father|mother/.test(effect.role);
+    bindings.set(effect.role,{kind:isCaregiver?'caregiver':'student',id:r.integer(0,39)});
+   }
+  }
+  return bindings;
+ };
  const usedP=[],counts={T:0,G:0,P1:0,P2:0,P3:0,P4:0,P5:0,H4:0},flags={shortDays:0,zeroStateDays:0,unsupportedPoolDates:0,holidayRecoveryDays:0,semesterRecoveryDays:0};
  const pIds=new Set(),cards=newNumericRescueInventory('numeric-career:'+seed+':'+difficulty);
  let processedDays=0,lastDate=start,outcome='calendar-end-provisional';
@@ -129,20 +129,17 @@ function trajectory(seed,difficulty){
   const d=dates[dayIndex];
   if(d.semesterRecovery){if(numericTeacherPolicy(states,'semester'))flags.semesterRecoveryDays++;}
   if(d.eligible){
-   const activeCandidates=d.candidates.filter(e=>!usedTg[e.si]).map(e=>({
-    storyId:catalog[e.si].id,type:catalog[e.si].type,slotIndices:e.slotIndices,roleKind:e.roleKind,fullRoster:e.roleKind==='student'
-   }));
-   const planned=planNumericSingleStudentTg(r,{
-    hasTWindow:d.hasTWindow,candidates:activeCandidates,slots:d.numericSlots,
-    exposure,priorityChance:tgZeroExposureChance(d.date)
-   });
-   if(planned.selected.length<planned.target)flags.shortDays++;
-   if(planned.target&&activeCandidates.length===0)flags.unsupportedPoolDates++;
-   for(const chosen of planned.selected){
-    const si=storyIndex.get(chosen.storyId),student=chosen.studentIndex;
-    assert.ok(Number.isSafeInteger(si)&&
-     (student===null||Number.isSafeInteger(student)&&student>=0&&student<40));
-    if(student!==null)exposure[student]++;
+   const target=drawTgTarget(r),categories=drawTgCategories(r,target,d.hasTWindow);
+   let next=0,nightUsed=false,picked=0;
+   for(const type of categories){
+    const pool=d.candidates.filter(c=>!usedTg[c.si]&&catalog[c.si].type===type&&
+     c.slotIndices.some(idx=>idx>=next&&(!nightUsed||!d.numericSlots[idx].nightStudy)));
+    if(!pool.length)continue;
+    const chosen=pool[r.integer(0,pool.length-1)];
+    const slotIndex=chosen.slotIndices.find(idx=>idx>=next&&(!nightUsed||!d.numericSlots[idx].nightStudy));
+    const si=chosen.si;
+    next=slotIndex+1;nightUsed||=d.numericSlots[slotIndex].nightStudy;
+    picked++;
     const story=catalog[si],data=stories.get(story.id);
     const opt=r.integer(0,3);
     const weights=story.type==='T'?data.matrix['ABCD'[opt]]:[0,1,2,3].map(i=>Number(i===opt));
@@ -155,13 +152,26 @@ function trajectory(seed,difficulty){
      states[k]=clamp(states[k]+raw*factor);
     }
     for(let k=0;k<6;k++)abilities[k]=clamp(abilities[k]+effect.ability[k]);
+    const actorBindings=pickTargets(effect.effects);
+    for(const entry of effect.effects){
+     if(entry.role==='teacher')continue;
+     const binding=actorBindings.get(entry.role);
+     if(!binding){unmappedEffects++;continue;}
+     const index=binding.kind==='caregiver'?caregiverIndex:studentIndex;
+     const holder=binding.kind==='caregiver'?caregivers[binding.id]:students[binding.id];
+     const field=index.get(entry.code);
+     if(field===undefined){unmappedEffects++;continue;}
+     holder[field]=clamp(holder[field]+entry.delta);
+     if(binding.kind==='caregiver')caregiverEffects++;else studentEffects++;
+    }
     counts[story.type]++;usedTg[si]=1;
     if(states.some(x=>x===0)){
      flags.zeroStateDays++;outcome='teacher-state-zero-provisional';break career;
     }
    }
-   // Official supply is a day-end opportunity, not an automatic daily grant.
-   numericSupplyRescue(cards,{target:planned.target,finished:planned.selected.length,states});
+   if(picked<target)flags.shortDays++;
+   if(target>0&&!d.candidates.length)flags.unsupportedPoolDates++;
+   numericSupplyRescue(cards,{target,finished:picked,states});
   }else if(/^P[1-5]$/.test(d.day.category)){
    const result=planPDraw({date:d.date,storyRows:P,usedStoryIds:usedP,rosterIds:roster,random:rp.snapshot()});
    if(result.status==='selected'){
@@ -184,7 +194,7 @@ function trajectory(seed,difficulty){
  }
  return {seed,difficulty,lastDate,days:processedDays,outcome,strategy:rescueStrategy,
   cards:{initial:20,used:cards.used,final:cards.count,supplyAttempts:cards.supplyAttempts,supplySuccesses:cards.supplySuccesses},
-  counts,flags,usedTg:usedTg.reduce((a,b)=>a+b,0),
+  counts,flags,actorEffects:{student:studentEffects,caregiver:caregiverEffects,unmapped:unmappedEffects},usedTg:usedTg.reduce((a,b)=>a+b,0),
  usedP:pIds.size,states:[...states],abilities:[...abilities]};
 }
 let all=[];const startRun=performance.now();
@@ -192,11 +202,9 @@ for(const difficulty of ['easy','normal','hard'])for(let i=0;i<S;i++)all.push(tr
 const runtimeMs=performance.now()-startRun;
 assert.ok(all.every(x=>x.outcome==='teacher-state-zero-provisional'||x.days===1076&&x.lastDate===end));
 console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'NUMERIC_TERMINAL_OR_CALENDAR_END_NOT_GAME_EQUIVALENT',
- sampleCount:all.length,days:dates.length,sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
+ sampleCount:all.length,days:dates.length,coverage:{total:catalog.length,dateEligible:covered,uncovered:uncovered.length},sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
  runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),excluded,examples:all.slice(0,3),
- limitations:['T/G checks, multi-role casts and specialized student roles excluded; numeric single-role student, NPC and player casting has a restricted parity proof only',
- 'Holiday/semester recovery, immediate zero-state interruption, 20% supply and explicitly selected rescue strategy modeled; other homeroom failures, retry, academics and official terminal NOT implemented',
- 'P6 graduation aftercare completion and official terminal not modeled. Never infer win/loss rates',
- 'P roster is fixed to 40; teacher initial abilities now use the official seeded numeric draft',
- 'T/G source single-role subset excludes the remaining story catalog; never treat this as official gameplay probability',
- 'P draw uses official planPDraw, but does not reproduce complete formal career event and RNG sequencing']}));
+ limitations:['All 2400 T/G story sources included where DATE/GRADE/ACTIVITY/SLOT allow; never filtered by person/story eligibility',
+ 'Numerical actor arrays have 48 student and 46 caregiver fields, initialized to 50 for this one-shot stress test; role indexing is synthetic, not a game cast',
+ 'Holiday/semester recovery, state-zero interruption, card rescue tested; retry, academics and official terminal are not fully implemented',
+ 'P draws use official calendar pools, but full narrative and P6/H4 settlement are not modeled; calendar end is NOT an official win'] }));

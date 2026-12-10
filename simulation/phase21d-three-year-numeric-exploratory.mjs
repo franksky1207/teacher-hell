@@ -80,7 +80,7 @@ const prepMs=performance.now()-sourceStart-sourceMs;
 const S=Number(process.env.NUMERIC_CAREER_SAMPLES??4);
 assert.ok(Number.isSafeInteger(S)&&S>=1&&S<=1000);
 function trajectory(seed,difficulty){
- const r=createRandom(seed);let rp=createRandom(seed^0x9e3779b9);
+ const r=createRandom(seed);let rp=createRandom((seed^0x9e3779b9)>>>0);
  const abilities=new Float64Array(6).fill(OPENING_ABILITY_TOTALS[difficulty]/6);
  const states=new Float64Array(4).fill(100);
  const exposure=new Uint16Array(40),usedTg=new Uint8Array(catalog.length);

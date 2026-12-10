@@ -12,9 +12,9 @@ import {TG_ACTIVE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
 import {pDay,planPDraw} from '../src/runtime/p-career.js';
 import {calendarDay,gradeAt,careerRange,THREE_YEAR,SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
-import {planTgDraw} from '../src/runtime/tg-draw.js';
+import {planNumericSingleStudentTg} from './phase21d-numeric-single-role-draw.mjs';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,allowsTgStoryPeriod} from '../src/runtime/tg-qualification-context.js';
-import {tgZeroExposureChance,tgExposureFactor,tgStudentCastWeight} from '../src/runtime/tg-exposure-selection.js';
+import {tgZeroExposureChance} from '../src/runtime/tg-exposure-selection.js';
 import {createRandom} from '../src/numeric/random.js';
 import {readStoryMetadata,parseReaderStory} from '../src/runtime/story-manuscript.js';
 import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
@@ -27,8 +27,6 @@ const roster=Array.from({length:40},(_,i)=>'student-'+String(i).padStart(2,'0'))
 const catalog=TG_CAREER_CATALOG, P=P_CAREER_STORIES;
 const storyIndex=new Map(catalog.map((s,i)=>[s.id,i]));
 const pIndex=new Map(P.map(s=>[s.id,s]));
-const roleCasts=new Map();
-const castsFor=key=>{if(!roleCasts.has(key))roleCasts.set(key,roster.map(id=>Object.freeze({[key]:id})));return roleCasts.get(key);};
 const stories=new Map();
 const sourceStart=performance.now();
 for(const s of catalog){
@@ -76,9 +74,11 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
     !tgSlotReservedForSchool(slot)&&q.slotIds?.includes(slot.id))&&
     allowsTgReviewSlot({...cd,date,grade},slot,q.slotRequirements??[]));
   if(!slots.length){excluded.unresolvedSlot++;continue;}
-  candidates.push({si,slots:slots.map(x=>x.id),studentKey:q.roles[0].key});
+  candidates.push({si,slotIndices:slots.map(x=>cd.slots.indexOf(x)),studentKey:q.roles[0].key});
  }
- dates.push({date,day:pd,calendar:cd,eligible,hasTWindow,candidates});
+ candidates.sort((a,b)=>catalog[a.si].id.localeCompare(catalog[b.si].id));
+ dates.push({date,day:pd,calendar:cd,eligible,hasTWindow,candidates,
+  numericSlots:cd.slots.map(x=>({nightStudy:/^study[123]$/.test(x.id)}))});
 }
 assert.equal(dates.length,1076);
 const prepMs=performance.now()-sourceStart-sourceMs;
@@ -95,28 +95,17 @@ function trajectory(seed,difficulty){
  for(let dayIndex=0;dayIndex<dates.length;dayIndex++){
   const d=dates[dayIndex];
   if(d.eligible){
-   const hasTWindow=d.hasTWindow;
-   const activeCandidates=d.candidates.filter(e=>!usedTg[e.si]).map(e=>{
-    const story=catalog[e.si],bindings=castsFor(e.studentKey);
-    return {storyId:story.id,type:story.type,slotIds:e.slots,
-     studentSlots:[e.studentKey],bindingsBySlot:Object.fromEntries(e.slots.map(slot=>[slot,bindings]))};
-   });
-   const maximum=exposure.reduce((a,b)=>Math.max(a,b),0);
-   const countsOf=id=>exposure[Number(id.slice(-2))];
-   const factor=id=>tgExposureFactor(maximum,countsOf(id));
-   const planned=planTgDraw(r,{
-    hasTWindow,candidates:activeCandidates,slots:d.calendar.slots,
-    casting:{reservedStudentIds:[],priorityChance:tgZeroExposureChance(d.date),
-     count:countsOf,factor,
-     // Without the full four-code role value projection, a neutral direction
-     // score is only an explicit approximation for this exploratory run.
-     roleWeight:(_,key,id)=>tgStudentCastWeight(50,factor(id))}
+   const activeCandidates=d.candidates.filter(e=>!usedTg[e.si]).map(e=>({
+    storyId:catalog[e.si].id,type:catalog[e.si].type,slotIndices:e.slotIndices,fullRoster:true
+   }));
+   const planned=planNumericSingleStudentTg(r,{
+    hasTWindow:d.hasTWindow,candidates:activeCandidates,slots:d.numericSlots,
+    exposure,priorityChance:tgZeroExposureChance(d.date)
    });
    if(planned.selected.length<planned.target)flags.shortDays++;
    if(planned.target&&activeCandidates.length===0)flags.unsupportedPoolDates++;
    for(const chosen of planned.selected){
-    const si=storyIndex.get(chosen.storyId),studentId=Object.values(chosen.bindings)[0];
-    const student=Number(studentId.slice(-2));
+    const si=storyIndex.get(chosen.storyId),student=chosen.studentIndex;
     assert.ok(Number.isSafeInteger(si)&&student>=0&&student<40);
     exposure[student]++;
     const story=catalog[si],data=stories.get(story.id);
@@ -158,7 +147,7 @@ assert.ok(all.every(x=>x.days===1076&&x.lastDate===end));
 console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'CALENDAR_COMPLETE_NOT_GAME_EQUIVALENT',
  sampleCount:all.length,days:dates.length,sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
  runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),excluded,examples:all.slice(0,3),
- limitations:['T/G dynamic qualifications and multi-role casts are excluded; neutral direction cannot reproduce actual role values',
+ limitations:['T/G complex qualifications and multi-role casts are excluded; integer planner preserves formal probability and RNG within the one-student all-roster subset only',
  'Teacher/card rescue, recovery, retries, examinations, academic values, loss and ending NOT implemented',
  'No P6 graduation aftercare event effects, no official career outcome. Never infer win/loss rates',
  'P roster is fixed to 40; teacher initial abilities now use the official seeded numeric draft',

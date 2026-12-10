@@ -7,11 +7,11 @@ import {PHASE20_RATING_KEY,capturePhase20RatingOpening,capturePhase20RatingTermi
 import {isDirectCareer,isIntegratedDirectCareer} from './phase20-rules.js';
 import {directStateCareer,finalHolidaySlot,stateOpening,teacherStatePolicyId} from './teacher-state-policy.js';
 import {INITIAL_STATES} from '../player/creation.js';
-import {capturesSchoolPanel,pendingPanelSettlement,formalPanelSnapshot,panelSettlementReadRecord,schoolPanelRecord} from './panel-settlement.js';
+import {capturesSchoolPanel,withDraftPanelSettlementIndex,pendingPanelSettlement,formalPanelSnapshot,panelSettlementReadRecord,schoolPanelRecord} from './panel-settlement.js';
 import {TG_INTERACTION_FACT} from './student-exposure.js';
 import {planTgCareerResult,verifyTgCareerPresentedPages,tgCareerVerifiedEventOptions,tgOutcomeWeights} from './tg-career-result.js';
-import {guardTgCareerTime,tgDrawRecord,tgCurrentCareerReservation,tgCareerStatus} from './tg-career-state.js';
-import {guardPCareerTime,pendingPCareerH4,pH4DrawRecord,pAdoptRecord,pDrawRecord,pPageRecord,pCompletion,pAllowsTG,pCareerConsumesSlot} from './p-career-state.js';
+import {enableTgCareerHistoryIndex,guardTgCareerTime,tgDrawRecord,tgCurrentCareerReservation,tgCareerStatus} from './tg-career-state.js';
+import {indexProgressionDraft,guardPCareerTime,pendingPCareerH4,pH4DrawRecord,pAdoptRecord,pDrawRecord,pPageRecord,pCompletion,pAllowsTG,pCareerConsumesSlot} from './p-career-state.js';
 import { captureStoryNumeric } from './story-history-view.js';
 import { storyDigest } from './story-content.js';
 import { captureRetryCheckpoint,validateRetryPair } from './retry-checkpoint.js';
@@ -48,10 +48,18 @@ import { createRandom, restoreRandom } from '../numeric/random.js';
 import { assertShape, identifier } from '../player/panel.js';
 import { probability } from '../numeric/math.js';
 import { validateRoles } from '../world/roles.js';
-import { WORLD_KEY, ATTEMPT_LINEAGE_KEY, worldAttemptIds, WorldError, ensure, same, runtimeOf, key, momentOf, knownActor, findEvent, findFact, findClaim, findKnowledge, knowledgeReferences, validatePlan, validateSource, restoreWorldState,validateWorldState } from './model.js';
+import { WORLD_KEY, ATTEMPT_LINEAGE_KEY, worldAttemptIds, WorldError, ensure, same, runtimeOf, key, momentOf, knownActor, findEvent, findFact, findClaim, findKnowledge, syncWorldKnowledgeReferences, withDraftReferenceIndexes, validatePlan, validateSource, restoreWorldState,validateWorldState } from './model.js';
 
 const clone=value=>structuredClone(value);
-const verifiedTgCommands=new WeakMap();
+const verifiedTgCommands=new WeakMap(),isolatedHeadless=new WeakSet(),syncedNumbers=new WeakMap(),syncedEnrollments=new WeakMap();
+function sessionPanel(world,session){
+ return (isolatedHeadless.has(world)?session.directPanel():null)??deriveWorldPanel(session.world());
+}
+function checkedPanel(world,n){
+ if(isolatedHeadless.has(world)&&n.player.abilities&&n.teacherStates&&!n.pTeacherState)
+  return {...n.player.abilities,...n.teacherStates};
+ return deriveWorldPanel(n);
+}
 function history(world,command,type,eventId,stageId,factIds,data) {
   const r=runtimeOf(world),order=r.history.length+1;
   const entry={id:createId('history',[world.identity.attemptId,command.id,String(order)]),order,operationId:command.id,attemptId:world.identity.attemptId,
@@ -62,10 +70,14 @@ function atCurrentStage(world,eventId,stageId) {
   const event=findEvent(world,eventId);ensure(event.stageId===stageId,'STAGE','Operation targets a different current stage');return event;
 }
 function involve(event,...ids) { event.participantIds=[...new Set([...event.participantIds,...ids])]; }
-function syncReferences(world) { for(const event of world.events)event.knowledge=knowledgeReferences(world,event); }
+function syncReferences(world) { syncWorldKnowledgeReferences(world); }
 function syncNumeric(world,session){
+  const cache=isolatedHeadless.has(world),prior=cache?syncedNumbers.get(world):null;
+  const generation=cache?session.projectionGeneration():null;
+  if(prior?.session===session&&prior.generation===generation&&prior.numeric===world.numeric)return;
   const {receiptCount,...current}=session.checkpoint();
   world.numeric={...current,receipts:world.numeric.receipts};
+  if(cache)syncedNumbers.set(world,{session,generation,numeric:world.numeric});
 }
 const naturalSessions=new WeakMap();
 function naturalAt(world,numericSession,position) {
@@ -207,7 +219,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       ensure(outcome.status==='ready','TG_VALUE_UNAVAILABLE','正式結果缺少合法數值持有者：'+(outcome.unresolved??[]).map(x=>x.role+':'+x.code).join('、'));
       const proof=verifyTgCareerPresentedPages(world,reservation,source,op.pages);
       const optionText=tgCareerVerifiedEventOptions(source).find(x=>x.id===op.optionId).text;
-      const panelBefore=formalPanelSnapshot(deriveWorldPanel(numericSession.world()));
+      const panelBefore=formalPanelSnapshot(sessionPanel(world,numericSession));
       const {result}=outcome,factId=createId('fact',[eventId,'formal-outcome',result.resultId]);
       const effects=[];
       if(outcome.changes.length)effects.push({id:createId('effect',[eventId,'formal-deltas']),operation:{type:'direct',changes:outcome.changes}});
@@ -227,7 +239,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
         subjectId:world.identity.playerId,facet:result.resultId,effects},numericSession,receipt,false,eventId);
       interact(proof);
       history(world,command,op.type,eventId,stageId,[factId],{storyId:op.storyId,sourceSha256:source.sourceSha256,optionId:op.optionId,resultId:result.resultId,
-        beforeRandom,afterRandom:result.randomAfter,weights:tgOutcomeWeights(source,op.optionId),panelBefore,panelAfter:formalPanelSnapshot(deriveWorldPanel(numericSession.world()))});
+        beforeRandom,afterRandom:result.randomAfter,weights:tgOutcomeWeights(source,op.optionId),panelBefore,panelAfter:formalPanelSnapshot(sessionPanel(world,numericSession))});
     }else{
       ensure(status.confirmed&&!status.finished,'TG_CAREER','只有已確認且未完成的結果能結束');
       interact(verifyTgCareerPresentedPages(world,reservation,source,op.pages,{branch:status.confirmed.resultId}));
@@ -248,8 +260,12 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       const compiled=pCompletion(world,op);data=compiled.data;
       if(compiled.numericOperation){
         naturalAt(world,numericSession,world.position);
-        numericSession.settle({attemptId:world.identity.attemptId,id:data.receiptId,sequence:numericSession.cursor().nextSequence,date:world.position.date,operation:{...compiled.numericOperation,
+        const settled=numericSession.settle({attemptId:world.identity.attemptId,id:data.receiptId,sequence:numericSession.cursor().nextSequence,date:world.position.date,operation:{...compiled.numericOperation,
           ...(isDirectCareer(world)?{abilityAverage:storyAbilityAverage(numericSession.world().player.abilities)}:{})}});
+        // Keep the ordered draft's receipt view current, as in the v3 worker.
+        // Otherwise an earlier P panel appears only at final replay and makes
+        // a later acknowledgement incorrectly jump the required FIFO order.
+        if(!world.numeric.receipts.some(r=>r.id===settled.id))world.numeric.receipts.push(settled);
         receipt.numericReceiptIds.push(data.receiptId);
       }
     }
@@ -352,9 +368,9 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     const numericContext=compilerContract===2?captureStoryNumeric(world,op,{operationId:command.id,beforeOrder,contentDigest:storyDigest(storyContent(world,op.eventId))}):null;
     const compiled=compileStory(world,op,{panelWitness,compilerContract,numericContext});
     const numericWitness=numericContext?.finish()??null;
-    const beforePanel=deriveWorldPanel(numericSession.world());
+    const beforePanel=sessionPanel(world,numericSession);
     for(const child of compiled.operations)numericSession=execute(world,command,child,numericSession,receipt,false,op.eventId);
-    const panel=deriveWorldPanel(numericSession.world());
+    const panel=sessionPanel(world,numericSession);
     compiled.state.panelDelta=Object.fromEntries(Object.keys(panel).map(k=>[k,compiled.state.panelDelta[k]+(op.action==='confirm'?panel[k]-beforePanel[k]:0)]));
     history(world,command,'story',op.eventId,world.events.find(e=>e.id===op.eventId).stageId,[],{action:clone(op),state:compiled.state,operations:compiled.operations,inputs:compiled.inputs,...(compilerContract===2?{compilerContract:2,beforeOrder,numericWitness}:{}),...(panelWitness?{panelWitnessVersion:1}:{}),...(op.action==='confirm'&&numericSession.teacherStates()?{directStatePanel:true}:{})});
   } else if(op.type==='register-event-catalogue'){
@@ -482,9 +498,11 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
         command.operations[0].type==='tg-career-confirm'&&effect.id===createId('effect',[event.id,'formal-abilities']),
         'TG_CAREER','C ability settlement requires a verified formal T/G choice');
       validateId(effect.id,'effect');ensure(!r.effects.some(e=>e.id===effect.id),'DUPLICATE','Effect already settled');
-      naturalAt(world,numericSession,world.position);const cursor=numericSession.cursor(),before=numericSession.world();
+      naturalAt(world,numericSession,world.position);const cursor=numericSession.cursor();
+      const observeAll=!isolatedHeadless.has(world)||!['p-teacher-state','tg-teacher-state','tg-teacher-abilities'].includes(effect.operation.type);
+      const before=observeAll?numericSession.world():null;
       const numerical=numericSession.settle({attemptId:world.identity.attemptId,id:effect.id,sequence:cursor.nextSequence,date:world.position.date,operation:effect.operation});
-      const after=numericSession.world(),observed=new Map();
+      const after=numerical.changes.length?numericSession.world():null,observed=new Map();
       for(const change of numerical.changes)observed.set(key(change.target,change.code),{target:change.target,code:change.code,before:targetRecord(before,change.target)[change.code],after:targetRecord(after,change.target)[change.code]});
       const h=history(world,command,'effect',event.id,event.stageId,[fact.id],{resultId:result.id,effectId:effect.id,numericReceiptId:numerical.id,changes:numerical.changes,observed:[...observed.values()]});
       r.effects.push({id:effect.id,resultId:result.id,attemptId:world.identity.attemptId,numericReceiptId:numerical.id,order:h.order});result.effectIds.push(effect.id);receipt.numericReceiptIds.push(effect.id);
@@ -544,7 +562,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       ensure(count<159,'AFTERCARE','Week exceeded bounded original slots');
     }
   } else if(op.type==='plan-vacation') {
-    const panel=deriveWorldPanel(numericSession.world());planVacation(world,op,Object.fromEntries(STATE_NAMES.map(k=>[k,panel[k]])));history(world,command,'vacation-plan',null,null,[],{id:op.id,direction:op.direction,weeks:op.weeks});
+    const panel=sessionPanel(world,numericSession);planVacation(world,op,Object.fromEntries(STATE_NAMES.map(k=>[k,panel[k]])));history(world,command,'vacation-plan',null,null,[],{id:op.id,direction:op.direction,weeks:op.weeks});
   } else if(op.type==='finish-slot') {
     const activeSlot=formalSlot(world).slot;
     const consumed=pCareerConsumesSlot(world)&&!activeSlot.protected&&!['exam','assembly','class-meeting'].includes(activeSlot.kind)&&!['lunch','noon','dinner'].includes(world.position.slotId);
@@ -589,7 +607,7 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
     if(isFormal(r.plan)){
       const next=nextPosition(world.position,r.plan.startYear,planMode(r.plan),r.plan.calendarVersion);if(planMode(r.plan)===THREE_YEAR&&next.date===yearData(Number(next.date.slice(0,4))).summerCamp&&next.date!==world.position.date){const single=command.operations.length===1&&['advance-time','school-action'].includes(command.operations[0].type),vacationEnd=command.operations.length===2&&command.operations[0].type==='finish-slot'&&command.operations[1].type==='advance-time';ensure(single||vacationEnd,'SNAPSHOT','Summer entry must end its atomic command before further work');}if(world.extensions[ANNUAL_KEY]&&next.serviceYear>world.position.serviceYear){ensure(annualResult(world)&&numericSession.world().registry.academicYear===r.plan.startYear+next.serviceYear-1,'ANNUAL_PENDING','Complete annual affiliations before autumn opening');const single=command.operations.length===1&&['advance-time','school-action'].includes(command.operations[0].type),vacationEnd=command.operations.length===2&&command.operations[0].type==='finish-slot'&&command.operations[1].type==='advance-time';ensure(single||vacationEnd,'SNAPSHOT','Autumn entry must finish its atomic command before further work');}
       naturalAt(world,numericSession,world.position);
-      if(r.plan.vacation&&world.position.date===r.plan.vacation.endDate){const task=r.plan.vacation,panel=deriveWorldPanel(numericSession.world()),after=Object.fromEntries(STATE_NAMES.map(k=>[k,panel[k]]));history(world,command,'vacation-summary',null,null,[],{...task,after,delta:Object.fromEntries(STATE_NAMES.map(k=>[k,after[k]-task.before[k]]))});r.plan.vacation=null;}
+      if(r.plan.vacation&&world.position.date===r.plan.vacation.endDate){const task=r.plan.vacation,panel=sessionPanel(world,numericSession),after=Object.fromEntries(STATE_NAMES.map(k=>[k,panel[k]]));history(world,command,'vacation-summary',null,null,[],{...task,after,delta:Object.fromEntries(STATE_NAMES.map(k=>[k,after[k]-task.before[k]]))});r.plan.vacation=null;}
       advanceFormalSlot(world,op);naturalAt(world,numericSession,world.position);
     }else{
       ensure(r.plan.cursor+op.steps<r.plan.positions.length,'TIME','Supplied schedule exhausted');
@@ -597,11 +615,12 @@ function execute(world,command,op,numericSession,receipt,selectedAdmission=false
       for(let i=0;i<op.steps;i++){r.plan.cursor++;world.position=clone(r.plan.positions[r.plan.cursor]);naturalAt(world,numericSession,world.position);}
     }
     for(;;){
+      if(isolatedHeadless.has(world)&&!numericSession.hasDueTransfer(world.position.date))break;
       const pending=dueTransfers(numericSession.world(),world.position.date)[0];if(!pending)break;
       const completed=executeSchool(world,pending,numericSession);
       history(world,command,'school',null,null,[pending.basisFactId],completed.data);numericSession=createSettlementSession(completed.snapshot);world.numeric=clone(completed.snapshot);
     }
-    if(schoolEnabled(world)){const term=teachingTerm(world.position.date),saved=term?academicTermStatus(world,term.id):null;if(saved&&!saved.closed&&numericSession.world().classroom.studentIds.some(id=>!saved.rows.some(row=>row.id===id)))numericSession=execute(world,command,{type:'academic',action:'sync',termId:term.id},numericSession,receipt,false,false,true);}
+    if(schoolEnabled(world)){const term=teachingTerm(world.position.date),saved=term?academicTermStatus(world,term.id):null;if(saved&&!saved.closed&&(isolatedHeadless.has(world)?numericSession.classroomStudentIds():numericSession.world().classroom.studentIds).some(id=>!saved.rows.some(row=>row.id===id)))numericSession=execute(world,command,{type:'academic',action:'sync',termId:term.id},numericSession,receipt,false,false,true);}
     history(world,command,'time',null,null,[],{planId:r.plan.id,steps:op.steps});
     if(world.position.date!==previousDate)numericSession=applyAcademicMovement(world,command,numericSession,receipt,'enter');
     if(directStateCareer(world)&&world.position.date!==previousDate&&stateOpening('summer',world.position.date,r.plan.calendarVersion))
@@ -680,7 +699,7 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
       // historical receipts, consume numerical RNG, or shift its cursor.
       applyTeacherPolicy(world,command,numerical,receipt,'adopt');
     }
-    const panelBefore=r.plan.validation==='fixed-calendar-v2'&&world.extensions[HOMEROOM_KEY]&&capturesSchoolPanel(command)?deriveWorldPanel(numerical.world()):null;
+    const panelBefore=r.plan.validation==='fixed-calendar-v2'&&world.extensions[HOMEROOM_KEY]&&capturesSchoolPanel(command)?sessionPanel(world,numerical):null;
     const perform=()=>{for(const operation of command.operations)numerical=execute(world,command,operation,numerical,receipt);};
     // A bounded week and the final three-year T4 own the same private projection
     // as ordered sequences. Input/output validation still replays independently.
@@ -692,7 +711,10 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
     if(arrangement){history(world,command,'school',null,null,[arrangement.data.basisFactId],arrangement.data);numerical=createSettlementSession(arrangement.snapshot);}
     if(ownedNumeric)syncNumeric(world,numerical);else world.numeric=numerical.snapshot();
     const school=world.numeric.evolution.world;
-    if(school.registry)world.enrollments=schoolEnrollmentReferences(school);
+    if(school.registry&&(!isolatedHeadless.has(world)||syncedEnrollments.get(world)!==numerical)){
+      world.enrollments=schoolEnrollmentReferences(school);
+      if(isolatedHeadless.has(world))syncedEnrollments.set(world,numerical);
+    }
     if(school.registry&&command.operations.some(op=>op.type==='school'&&['school-enroll','school-leave','school-graduate'].includes(op.change.type))){
       const count=school.classroom.studentIds.length;
       const allGraduated=count===0&&command.operations.some(op=>op.type==='school'&&op.change.type==='school-graduate')&&school.registry.enrollments.filter(e=>e.classId===school.classroom.id).every(e=>e.until!==null);
@@ -701,10 +723,10 @@ function prepareDraft(world,request,ownedNumeric=null,tgSource=null,initializing
     const pPresentation=isPhase20AvgOperation(command.operations[0])||['tg-career-start','tg-career-confirm','panel-settlement-read','tg-career-draw','p-adopt','p-draw','p-page'].includes(command.operations[0].type)||(command.operations[0].type==='p-complete'&&!receipt.numericReceiptIds.length);
     if(!pPresentation&&!isDirectCareer(world)&&world.extensions[HOMEROOM_KEY]&&!r.history.some(h=>h.type==='crisis-observation'&&h.at.date===world.position.date)&&!annualResult(world))history(world,command,'crisis-observation',null,null,[],crisisObservation(world));
     if(panelBefore&&command.actorId===world.identity.playerId){
-      const visible=schoolPanelRecord(world,command,panelBefore,deriveWorldPanel(school));
+      const visible=schoolPanelRecord(world,command,panelBefore,checkedPanel(world,school));
       if(visible)history(world,command,'panel-settlement-record',null,null,[],visible);
     }
-    const failure=pPresentation?null:compileFailure(world);if(failure)history(world,command,'annual-failure',null,null,failure.factIds,failure);
+    const failure=pPresentation?null:compileFailure(world,{directHeadless:isolatedHeadless.has(world)});if(failure)history(world,command,'annual-failure',null,null,failure.factIds,failure);
     syncReferences(world);r.revision++;
     receipt.historyIds=r.history.slice(offset).map(h=>h.id);r.commits.push(receipt);
     if(initializingDirect)world.extensions[PHASE20_RATING_KEY]=capturePhase20RatingOpening(world);
@@ -762,14 +784,15 @@ export async function prepareWorldSequenceWithStories(saved,next,{limit=1000,pro
  ensure(typeof next==='function'&&Number.isInteger(limit)&&limit>0&&limit<=10000,'SEQUENCE','A bounded command producer is required');
  ensure(returnAt===null||Number.isInteger(returnAt)&&returnAt>=1&&returnAt<=limit,'SEQUENCE','Invalid controlled return boundary');
  let world=restoreWorldState(saved),numerical=createSettlementSession(world.numeric);const receipts=[];
- return withAcademicProjection(world,async()=>{
+ if(headless){isolatedHeadless.add(world);enableTgCareerHistoryIndex(world);indexProgressionDraft(world);}
+ const run=()=>withAcademicProjection(world,async()=>{
   for(let i=0;i<=limit;i++){
    if(returnAt!==null&&i===returnAt){world.numeric=numerical.snapshot();return {world:restoreWorldState(world),receipts};}
    const context=progressionContext(world,progressionOptions);
    const reservation=context.tg?.blocked?tgCurrentCareerReservation(world):null;
    const rescue=headless?rescueCardInventory(world):null;
    const projected=headless?{
-    tgStatus:reservation?tgCareerStatus(world,reservation):null, pendingSchool:pendingSchoolEvent(world),
+    tgStatus:reservation?tgCareerStatus(world,reservation):null, pendingSchool:context.pStory?.category==='P6'&&pendingSchoolEvent(world),
     panelReceiptId:pendingPanelSettlement(world)?.receiptId??null, rescue,
     states:world.numeric.evolution.world.teacherStates, abilities:world.numeric.evolution.world.player.abilities,
     qualifiedFive:context.slotComplete&&!!completedRescueSupplyDay(world),
@@ -790,6 +813,7 @@ export async function prepareWorldSequenceWithStories(saved,next,{limit=1000,pro
    }
   }
  });
+ return headless?withDraftReferenceIndexes(world,()=>withDraftPanelSettlementIndex(world,run)):run();
 }
 function freeze(value) { if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(freeze);Object.freeze(value);}return value; }
 /** Exclusive owner. Prepare does not publish. Batch 03 persists ticket.world and receipt

@@ -32,7 +32,61 @@ function visibleRecord(entry,findReceipt){
  return null;
 }
 
-export function pendingPanelSettlement(w){
+const draftPanelIndexes=new WeakMap();
+const blankPanelIndex=()=>({history:null,historyLength:0,receipts:null,receiptLength:0,
+ read:new Set(),byReceipt:new Map(),unresolved:new Map(),queue:[],head:0,duplicateReceipt:false});
+/** Scope only to the isolated ordered-command draft. Ordinary reads and full
+ * validation keep their independent authority; no index data is serialized. */
+export function withDraftPanelSettlementIndex(world,run){
+ if(draftPanelIndexes.has(world))return run();
+ draftPanelIndexes.set(world,blankPanelIndex());
+ const release=()=>draftPanelIndexes.delete(world);
+ try{
+  const result=run();
+  if(typeof result?.then==='function')return Promise.resolve(result).finally(release);
+  release();return result;
+ }catch(error){release();throw error;}
+}
+function indexedPendingPanelSettlement(w,index){
+ const history=rt(w).history,receipts=w.numeric.receipts;
+ if(index.history!==history||index.historyLength>history.length||index.receipts!==receipts||index.receiptLength>receipts.length||index.attempt!==w.identity.attemptId){
+  index={...blankPanelIndex(),history,receipts,attempt:w.identity.attemptId};
+  draftPanelIndexes.set(w,index);
+ }
+ let restoreOrder=false;
+ const lookup=(_,id)=>index.byReceipt.get(id);
+ const append=(h,i)=>{
+  const record=visibleRecord(h,lookup);
+  if(record?.changes.length)index.queue.push([i,record]);
+ };
+ for(;index.receiptLength<receipts.length;index.receiptLength++){
+  const receipt=receipts[index.receiptLength],id=receipt.id;
+  // The normal query takes the last matching receipt. Preserve that behavior
+  // even for an unexpected duplicate, rather than returning a stale index row.
+  if(index.byReceipt.has(id))index.duplicateReceipt=true;
+  index.byReceipt.set(id,receipt);
+  const waiting=index.unresolved.get(id);
+  if(waiting){
+   for(const [i,h] of waiting)append(h,i);
+   index.unresolved.delete(id);restoreOrder=true;
+  }
+ }
+ if(index.duplicateReceipt)return scanPendingPanelSettlement(w);
+ for(;index.historyLength<history.length;index.historyLength++){
+  const i=index.historyLength,h=history[i],id=h.data?.receiptId;
+  if(h.type===readType)index.read.add(id);
+  if(h.attemptId!==index.attempt||!id||index.read.has(id))continue;
+  if(h.type==='p-career-complete'&&!index.byReceipt.has(id)){
+   let list=index.unresolved.get(id);
+   if(!list){list=[];index.unresolved.set(id,list);}
+   list.push([i,h]);
+  }else append(h,i);
+ }
+ if(restoreOrder){index.queue=index.queue.slice(index.head).sort((a,b)=>a[0]-b[0]);index.head=0;}
+ while(index.head<index.queue.length&&index.read.has(index.queue[index.head][1].receiptId))index.head++;
+ return index.queue[index.head]?.[1]??null;
+}
+function scanPendingPanelSettlement(w){
  const runtime=rt(w);
  const read=new Set(runtime.history.filter(h=>h.type===readType).map(h=>h.data.receiptId));
  const receipts=new Map(w.numeric.receipts.map(r=>[r.id,r]));
@@ -42,6 +96,13 @@ export function pendingPanelSettlement(w){
   if(record?.changes.length)return record;
  }
  return null;
+}
+export function pendingPanelSettlement(w){
+ const index=draftPanelIndexes.get(w);
+ if(!index)return scanPendingPanelSettlement(w);
+ const pending=indexedPendingPanelSettlement(w,index);
+ // Callers can mutate returned projections without affecting later calls.
+ return pending?structuredClone(pending):null;
 }
 
 export function panelSettlementReadRecord(w,op){

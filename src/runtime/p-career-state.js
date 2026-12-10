@@ -56,11 +56,50 @@ export function pCareerState(world){
  for(const h of r(world).history)if(h.type.startsWith(prefix))pEventData(state,h);
  return state;
 }
-function adoptedAt(world,state=pCareerState(world)){
+// Private, append-only transaction drafts may reuse derived journal state.
+// Normal reads and restore validators never require or populate this index.
+const draftJournals=new WeakMap();
+function newDraftJournal(history){
+ return {history,cursor:0,state:historyFields(),slots:new Set(),days:new Set(),catalogueIds:[],selectedIds:new Set(),bySlot:new Map(),states:new Map(),types:new Set()};
+}
+export function indexProgressionDraft(world){
+ draftJournals.set(world,newDraftJournal(r(world).history));
+}
+const slotKey=(date,slotId)=>JSON.stringify([date,slotId]);
+export function progressionJournal(world){
+ let journal=draftJournals.get(world);
+ if(!journal)return null;
+ const history=r(world).history;
+ if(journal.history!==history||journal.cursor>history.length||journal.cursor&&history[journal.cursor-1]!==journal.last){
+  journal=newDraftJournal(history);draftJournals.set(world,journal);
+ }
+ while(journal.cursor<history.length){
+  const h=history[journal.cursor];journal.types.add(h.type);
+  if(h.type.startsWith(prefix))pEventData(journal.state,h);
+  else if(h.type==='slot-complete')journal.slots.add(h.cursor);
+  else if(h.type==='event-catalogue')journal.catalogueIds.push(h.data.catalogueId);
+  else if(h.type==='story')journal.states.set(h.eventId,h.data.state);
+  else if(h.type==='event-selection'){
+   journal.days.add(h.at.date);
+   for(const selection of h.data.selected){
+    journal.selectedIds.add(selection.eventId);
+    const key=slotKey(selection.date,selection.slotId);
+    if(!journal.bySlot.has(key))journal.bySlot.set(key,[]);
+    journal.bySlot.get(key).push(selection);
+   }
+  }
+  journal.last=h;journal.cursor++;
+ }
+ return journal;
+}
+export const progressionSlotSelections=(journal,position)=>journal.bySlot.get(slotKey(position.date,position.slotId))??[];
+const projectedPCareerState=world=>progressionJournal(world)?.state??pCareerState(world);
+function adoptedAt(world,state=projectedPCareerState(world)){
  return pMode(world)&&!!state.adoption&&world.position.date>=state.adoption.eligibleFrom;
 }
-function occurrence(world,state=pCareerState(world)){
- if(aftercareActive(world))return state.draws.get(p6OccurrenceKey(world.position.date))??null;
+const projectedAftercareActive=world=>progressionJournal(world)?.types.has('aftercare-adoption')!==false&&aftercareActive(world);
+function occurrence(world,state=projectedPCareerState(world)){
+ if(projectedAftercareActive(world))return state.draws.get(p6OccurrenceKey(world.position.date))??null;
  if(!adoptedAt(world,state))return null;
  return state.draws.get(pDay(world.position.date).occurrenceKey)??null;
 }
@@ -77,7 +116,7 @@ export function currentPCareerStory(world){
  return record?.status==='selected'&&record.date===world.position.date&&entranceSlot(record)===world.position.slotId?visibleRecord(record):null;
 }
 export function pendingPCareerH4(world){
- if(!aftercareActive(world))return null;
+ if(!projectedAftercareActive(world))return null;
  const draw=occurrence(world);
  return draw?.category==='P6'&&draw.date===world.position.date&&draw.startSlot===world.position.slotId&&!draw.completed?visibleRecord(draw):null;
 }
@@ -91,11 +130,11 @@ export function pH4DrawRecord(world,order=Infinity){
  const availableDates=datesBetween(date,adoption.data.endDate).filter(d=>runtimeCalendarDay(world,d).slots.some(s=>s.id==='vacation-day'&&!s.protected));
  return planP6Draw({date,attemptId:world.identity.attemptId,graduateIds:p6QualifiedGraduates(world,adoption.data,order),availableDates});
 }
-export const pCareerHistory=world=>[...pCareerState(world).draws.values()].map(visibleRecord);
+export const pCareerHistory=world=>[...projectedPCareerState(world).draws.values()].map(visibleRecord);
 export function pCareerSpringSummary(world){
  if(!pMode(world)||!adoptedAt(world))return null;
  const day=pDay(world.position.date);if(day.festivalDay!==5)return null;
- const rows=[...pCareerState(world).draws.values()].filter(row=>row.completed&&row.date>=day.festivalStart&&row.date<=day.date);
+ const rows=[...projectedPCareerState(world).draws.values()].filter(row=>row.completed&&row.date>=day.festivalStart&&row.date<=day.date);
  if(rows.length!==6)return null; // A legacy save may have joined after the holiday began; never invent earlier stories.
  const receipts=new Map([...world.numeric.receipts,...r(world).numericArchives.flatMap(a=>a.receipts)].map(value=>[value.id,value]));
  const days=rows.map(row=>{
@@ -106,7 +145,7 @@ export function pCareerSpringSummary(world){
  const total=field=>Object.fromEntries(STATE_NAMES.map(k=>[k,days.reduce((sum,d)=>sum+d[field][k],0)]));
  return {days,raw:total('raw'),actual:total('actual')};
 }
-export const shouldAdoptPCareer=world=>pMode(world)&&pDay(world.position.date).category!=='H4'&&!pCareerState(world).adoption;
+export const shouldAdoptPCareer=world=>pMode(world)&&pDay(world.position.date).category!=='H4'&&!projectedPCareerState(world).adoption;
 export function pAllowsTG(world){
  if(!pMode(world)||!adoptedAt(world))return true;
  return ['TG','H4'].includes(pDay(world.position.date).category);
@@ -122,7 +161,7 @@ function shouldDraw(day){
  * as the progression and history guards, including adopted legacy careers. */
 export function pCareerDaySettled(world){
  if(!pMode(world))return true;
- const state=pCareerState(world);
+ const state=projectedPCareerState(world);
  if(!state.adoption)return false;
  if(!adoptedAt(world,state))return true;
  const day=pDay(world.position.date),draw=state.draws.get(day.occurrenceKey);
@@ -130,8 +169,8 @@ export function pCareerDaySettled(world){
   (!draw||draw.date!==day.date||draw.status!=='selected'||draw.completed);
 }
 export function pCareerAction(world){
- const state=pCareerState(world);
- const slotDone=r(world).history.some(h=>h.type==='slot-complete'&&h.cursor===r(world).plan.cursor);
+ const state=projectedPCareerState(world);
+ const slotDone=progressionJournal(world)?.slots.has(r(world).plan.cursor)??r(world).history.some(h=>h.type==='slot-complete'&&h.cursor===r(world).plan.cursor);
  if(slotDone)return null;
  if(pMode(world)&&!state.adoption&&pDay(world.position.date).category!=='H4')return {type:'p-adopt'};
  if(!adoptedAt(world,state))return null;
@@ -167,7 +206,7 @@ function drawData(state,date,rosterIds,attemptId,drawVersion){
 export function pDrawRecord(world){
  need(pCareerAction(world)?.type==='p-draw','非合法 P 事件抽選時點，或本期已抽選');
  const {date}=world.position;
- return drawData(pCareerState(world),date,pActiveStudents(world),world.identity.attemptId,pDay(date).interlude?saturdayDrawVersion:version);
+ return drawData(projectedPCareerState(world),date,pActiveStudents(world),world.identity.attemptId,pDay(date).interlude?saturdayDrawVersion:version);
 }
 function active(world,key){
  const current=currentPCareerStory(world);

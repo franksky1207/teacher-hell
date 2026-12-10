@@ -51,10 +51,15 @@ export function homeroomOperation(w,eventId,basisFactId,kind){
  return {type:'homeroom-result',eventId,basisFactId,data};
 }
 export const zeroTeacherStates=panel=>STATE_NAMES.filter(name=>panel[name]===0);
-export function compileFailure(w){
+export function compileFailure(w,{directHeadless=false}={}){
  const b=w.extensions[HOMEROOM_KEY];if(!b||failureResult(w)||hasPriorResultForCurrentPeriod(w))return null;
  const sources=r(w).history.filter(h=>h.type==='homeroom-result'&&ending.has(h.data.kind)&&h.attemptId===w.identity.attemptId&&h.data.schoolYearId===w.position.schoolYearId);
- const n=w.numeric.evolution.world,panel=deriveWorldPanel(n),base=w.extensions['teacher-hell/annual-observations'].start;
+ const n=w.numeric.evolution.world;
+ // An already checked direct numeric session keeps raw states authoritative.
+ // If anything can end the career, keep the full existing evidence path.
+ if(directHeadless&&!sources.length&&n.player.abilities&&n.teacherStates&&!n.pTeacherState&&
+   !zeroTeacherStates(n.teacherStates).length)return null;
+ const panel=deriveWorldPanel(n),base=w.extensions['teacher-hell/annual-observations'].start;
  const zero=n.formalStoryValues?zeroTeacherStates(panel):[];
  if(!sources.length&&!zero.length)return null;
  if(sources.length)need(!n.registry.assignments.some(a=>a.personId===b.playerId&&a.classId===b.classId&&a.roleId===9&&a.until===null),'original duty is still active');

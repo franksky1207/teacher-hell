@@ -238,15 +238,34 @@ export function readSchoolCandidates(w){
 }
 
 /** Strict validation of affiliation provenance; historical classes cannot authorize new contact. */
-export function historicalSchoolBasis(w,relation){
+export function historicalSchoolBasisIndex(w){
+ const grouped=items=>{
+  const classes=new Map();
+  for(const row of items){
+   let people=classes.get(row.classId);if(!people)classes.set(row.classId,people=new Map());
+   let records=people.get(row.personId);if(!records)people.set(row.personId,records=[]);
+   records.push(row);
+  }
+  return classes;
+ };
+ const byCaregiver=new Map();
+ for(const row of w.careLinks){
+  let links=byCaregiver.get(row.caregiverId);if(!links)byCaregiver.set(row.caregiverId,links=[]);
+  links.push(row.studentId);
+ }
+ return {enrollments:grouped(w.registry.enrollments),teachers:grouped(w.registry.assignments.filter(a=>[8,9].includes(a.roleId))),byCaregiver};
+}
+export function historicalSchoolBasis(w,relation,index=null){
  const r=w.registry,c=r?.classes[relation.basis.referenceId];if(!c)return false;
- const enrolled=id=>r.enrollments.filter(e=>e.personId===id&&e.classId===c.id);
- const teachers=id=>r.assignments.filter(a=>a.personId===id&&a.classId===c.id&&[8,9].includes(a.roleId));
+ const enrolled=id=>index?(index.enrollments.get(c.id)?.get(id)??[]):r.enrollments.filter(e=>e.personId===id&&e.classId===c.id);
+ const teachers=id=>index?(index.teachers.get(c.id)?.get(id)??[]):r.assignments.filter(a=>a.personId===id&&a.classId===c.id&&[8,9].includes(a.roleId));
  const overlap=(a,b)=>a.from<=(b.until??'9999-12-31')&&b.from<=(a.until??'9999-12-31');
  const pair=(a,b)=>a.some(x=>b.some(y=>overlap(x,y)));
  const {fromId:a,toId:b}=relation;
  if(relation.basis.kind==='same-class')return a!==b&&pair(enrolled(a),enrolled(b));
  if(relation.basis.kind==='teacher-assignment')return pair(teachers(a),enrolled(b))||pair(teachers(b),enrolled(a));
+ if(relation.basis.kind==='care-assignment'&&index)return (index.byCaregiver.get(a)??[]).some(id=>pair(teachers(b),enrolled(id)))||
+  (index.byCaregiver.get(b)??[]).some(id=>pair(teachers(a),enrolled(id)));
  if(relation.basis.kind==='care-assignment')return w.careLinks.some(l=>(l.caregiverId===a&&pair(teachers(b),enrolled(l.studentId)))||(l.caregiverId===b&&pair(teachers(a),enrolled(l.studentId))));
  return false;
 }

@@ -21,7 +21,19 @@ import {ENGINE_BASE,RUNNER_VERSION,manifest,manifestSha,DIFFICULTIES,MAX_RETRY_P
 
 const policy={enablePCareer:true,enableTGCareer:true,enableP6:true};
 const numeric=w=>w.numeric.evolution.world;
-const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const digest=x=>createHash('sha256').update(JSON.stringify(x??null)).digest('hex');
+function auditWorld(w,opening){
+ const n=numeric(w),r=runtimeOf(w);
+ return {position:digest(w.position),history:digest(r.history),random:digest(w.random),
+  numeric:digest(w.numeric),people:digest({people:n.people,reputations:n.reputations,relationships:n.relationships,formal:n.formalStoryValues}),
+  registry:digest(n.registry),academics:digest(r.history.filter(h=>h.type==='academic'||h.type==='academic-opening')),
+  rating:digest(w.extensions[PHASE20_RATING_KEY]),cards:digest(rescueCardInventory(w)),
+  opening:digest({pos:opening.position,rng:opening.random,numeric:opening.numeric,cards:rescueCardInventory(opening)})};
+}
+export const retrySeedInputs=(opening,seed,term,attempt)=>({
+ settlement:stableWord(seed,term,attempt,'settlement'),
+ streams:Object.fromEntries(Object.keys(opening.random).map(k=>[k,stableWord(seed,term,attempt,k)])),
+});
 const cardSummary=w=>({count:rescueCardInventory(w).count,supplyAttempts:rescueCardInventory(w).supply.attempts});
 const q=(c,operations,kind='routine')=>({id:createId('operation',[c.identity.attemptId,'21d',String(c.revision)]),
  actorId:c.identity.playerId,attemptId:c.identity.attemptId,expectedRevision:c.revision,calendarContext:{kind},preconditions:[],operations});
@@ -65,20 +77,21 @@ function summarizeTerm(t,w,result,error=null){return {...t,result,finalStates:nu
 
 export async function simulate(seedRow,difficulty,{maxMs=110000,stopDate=null,trace=()=>{},strategy='never'}={}){
  assert.ok(DIFFICULTIES.includes(difficulty));assert.equal(strategy,'never','Only R1 is authorized');
- const begin=performance.now(),{seed,seedIndex}=seedRow;
+ const begin=performance.now(),cpu=process.cpuUsage(),{seed,seedIndex}=seedRow;
  const careerKey='phase21d-v1-'+seedIndex;
  let w=createIntegratedDirectOpening({abilityDraft:createDirectAbilityDraft(seed,difficulty),seed,difficulty,subject:'數學',taipeiDate:'2026-12-10',careerKey});
  let opening=w,attempt=0,retries=0,term=createTerm(w,attempt),lastContext=null,steps=0,lastDate=null;
- const semesters=[],seenDay=new Set(),dailyUsed=new Map(),totalSpends={};
+ const checkpoints=[],semesters=[],seenDay=new Set(),dailyUsed=new Map(),totalSpends={};
  let outcome='technical-failure',error=null,terminal=null;
- const timeout=()=>{if(performance.now()-begin>maxMs)throw Object.assign(Error('Preflight time budget exceeded'),{code:'TIME_BUDGET'});};
+
  try{
   for(let batch=0;batch<100;batch++){
    const h=runtimeOf(w).history.length,n=w.numeric.receipts.length;
    const sub=await prepareWorldSequenceWithStories(w,async c=>{
-    lastContext=c;timeout();
+    lastContext=c;
     if(stopDate&&c.position.date>=stopDate)return null;
     if(c.completed||c.failed&&!c.specialAvg)return null;
+    if(performance.now()-begin>maxMs)return null;
     if(steps++>90000)throw Error('Exceeded bounded career commands');
     if(c.position.date!==lastDate){lastDate=c.position.date;if(lastDate.endsWith('-01'))trace({date:lastDate,steps});}
     if(c.states)for(const k of STATES)term.minimumStates[k]=Math.min(term.minimumStates[k],c.states[k]);
@@ -126,25 +139,32 @@ export async function simulate(seedRow,difficulty,{maxMs=110000,stopDate=null,tr
     assert.ok(terminal);semesters.push(summarizeTerm(term,w,'complete'));outcome='complete';break;
    }
    if(failed){
+    checkpoints.push({kind:'failure',id:term.id,attempt,date:w.position.date,audit:auditWorld(w,opening)});
     semesters.push(summarizeTerm(term,w,'failed',failed.data.kinds??[failed.data.summary]));
     if(attempt>=MAX_RETRY_PER_SEMESTER){outcome='game-failure';break;}
-    attempt++;retries++;seenDay.clear();dailyUsed.clear();
+    attempt++;seenDay.clear();dailyUsed.clear();
     const attemptId=createId('attempt',[w.identity.careerId,'21d',term.id,String(attempt)]);
-    const seeds={settlement:stableWord(seed,term.id,attempt,'settlement'),streams:Object.fromEntries(Object.keys(w.random).map(k=>[k,stableWord(seed,term.id,attempt,k)]))};
+    const seeds=retrySeedInputs(opening,seed,term.id,attempt);
     w=forkWorldAttempt(opening,{attemptId,seeds,failureId:failed.id,failedAttemptId:w.identity.attemptId,
      schoolYearId:w.position.schoolYearId,expectedRevision:runtimeOf(w).revision},w);
+    retries++;checkpoints.push({kind:'retry',id:term.id,attempt,date:w.position.date,audit:auditWorld(w,opening)});
     term=createTerm(w,attempt);continue;
    }
    if(sub.checkpoint){
     semesters.push(summarizeTerm(term,w,'complete'));opening=w;attempt=0;term=createTerm(w,attempt);seenDay.clear();
+    checkpoints.push({kind:'opening',id:term.id,attempt,date:w.position.date,audit:auditWorld(w,opening)});
    }
+   if(performance.now()-begin>maxMs)throw Object.assign(Error('Preflight time budget exceeded'),{code:'TIME_BUDGET'});
    if(!sub.receipts.length)throw Error('Formal progression made no progress');
   }
   if(outcome==='technical-failure')throw Error('Career bound exhausted');
- }catch(e){error={code:e.code??'UNEXPECTED',message:e.message,date:lastContext?.position.date??w.position.date,
+ }catch(e){if(process.env.PHASE21D_TRACE_ERROR==='1')console.error(e.stack,e.cause?.stack??'');
+  error={code:e.code??'UNEXPECTED',message:e.message,date:lastContext?.position.date??w.position.date,
   slotId:lastContext?.position.slotId??w.position.slotId,revision:lastContext?.revision??runtimeOf(w).revision};}
  if(outcome==='technical-failure'||outcome==='diagnostic-prefix')semesters.push(summarizeTerm(term,w,outcome));
- return {seed,seedIndex,difficulty,round:1,strategy,outcome,error,terminal,semesters,finalStates:numeric(w).teacherStates,
+ const cost=process.cpuUsage(cpu);
+ return {seed,seedIndex,difficulty,round:1,strategy,outcome,error,terminal,semesters,stopDate,finalPosition:w.position,
+  cpuMs:Math.round((cost.user+cost.system)/1000),audit:auditWorld(w,opening),checkpoints,finalStates:numeric(w).teacherStates,
   finalAbilities:numeric(w).player.abilities,cards:{initial:20,final:cardSummary(w).count},metrics:{steps},
   runnerVersion:RUNNER_VERSION,engineBase:ENGINE_BASE,manifestSha,
   fingerprint:digest({history:runtimeOf(w).history,random:w.random,states:numeric(w).teacherStates,terminal}),
@@ -172,7 +192,9 @@ async function main(){
  assert.ok(previous.every(row=>row.manifestSha===manifestSha&&row.difficulty===difficulty&&row.runnerVersion===RUNNER_VERSION));
  for(const s of seedRows){
   if(done.has(s.seedIndex))continue;
-  const result=await simulate(s,difficulty,{stopDate,trace:console.log});
+  const maxMs=mode==='pilot'?Number(process.env.PHASE21D_PILOT_MS??110000):110000;
+  assert.ok(Number.isSafeInteger(maxMs)&&maxMs>=1000&&maxMs<=300000,'Bounded pilot duration required');
+  const result=await simulate(s,difficulty,{stopDate,maxMs,trace:console.log});
   await appendFile(file,JSON.stringify(result)+'\n');
   console.log(JSON.stringify({difficulty,seedIndex:s.seedIndex,...result.error,outcome:result.outcome,elapsedMs:result.elapsedMs,peakRssBytes:result.peakRssBytes}));
   if(result.outcome==='technical-failure')process.exitCode=2;

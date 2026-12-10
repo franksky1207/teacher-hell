@@ -68,18 +68,61 @@ export function actorExists(world,id) {
 }
 export function knownActor(world,id) { ensure(actorExists(world,id),'REFERENCE',`Unknown actor ${id}`); }
 const validationReferences=new WeakMap();
+const draftReferences=new WeakMap();
+const draftRows=()=>({rows:null,length:0,first:new Map()});
+function appendIndex(index,rows,select,visit=null){
+  if(index.rows!==rows||rows.length<index.length){
+    index.rows=rows;index.length=0;index.first.clear();
+  }
+  for(;index.length<rows.length;index.length++){
+    const row=rows[index.length],id=select(row);
+    if(!index.first.has(id))index.first.set(id,row);
+    visit?.(row,index.length);
+  }
+  return index.first;
+}
+/** Sequence-owned draft only. Rows may append; knowledge belief values may be
+ * edited in place. Neither row indexes nor knowledge copies leave the draft. */
+export function withDraftReferenceIndexes(world,run){
+  if(draftReferences.has(world))return run();
+  const knowledge=runtimeOf(world).knowledge;
+  draftReferences.set(world,{events:draftRows(),facts:draftRows(),claims:draftRows(),knowledge:draftRows(),
+    byFact:new Map(),knowledgeOrder:runtimeOf(world).history.length,knowledgeRows:knowledge,
+    knowledgeLength:knowledge.length,eventRows:world.events});
+  const release=()=>draftReferences.delete(world);
+  try{
+    const result=run();
+    if(typeof result?.then==='function')return Promise.resolve(result).finally(release);
+    release();return result;
+  }catch(error){release();throw error;}
+}
+function knowledgeIndex(world,draft){
+  const rows=runtimeOf(world).knowledge,index=draft.knowledge;
+  if(index.rows!==rows||rows.length<index.length)draft.byFact.clear();
+  return appendIndex(index,rows,k=>key(k.actorId,k.claimId,k.versionId),(k,i)=>{
+    let items=draft.byFact.get(k.factId);
+    if(!items){items=[];draft.byFact.set(k.factId,items);}
+    items.push([i,k]);
+  });
+}
 export function findEvent(world,id) {
-  const value=validationReferences.get(world)?.events.get(id)??world.events.find(event=>event.id===id);ensure(value,'REFERENCE',`Unknown event ${id}`);return value;
+  const validation=validationReferences.get(world),draft=draftReferences.get(world);
+  const value=validation?validation.events.get(id):draft?appendIndex(draft.events,world.events,e=>e.id).get(id):world.events.find(event=>event.id===id);
+  ensure(value,'REFERENCE',`Unknown event ${id}`);return value;
 }
 export function findFact(world,id) {
-  const value=validationReferences.get(world)?.facts.get(id)??runtimeOf(world).facts.find(fact=>fact.id===id);ensure(value,'REFERENCE',`Unknown fact ${id}`);return value;
+  const r=runtimeOf(world),validation=validationReferences.get(world),draft=draftReferences.get(world);
+  const value=validation?validation.facts.get(id):draft?appendIndex(draft.facts,r.facts,f=>f.id).get(id):r.facts.find(fact=>fact.id===id);
+  ensure(value,'REFERENCE',`Unknown fact ${id}`);return value;
 }
 export function findClaim(world,id,version) {
-  const value=runtimeOf(world).claims.find(c=>c.id===id&&c.versionId===version);
+  const r=runtimeOf(world),draft=!validationReferences.has(world)&&draftReferences.get(world);
+  const value=draft?appendIndex(draft.claims,r.claims,c=>key(c.id,c.versionId)).get(key(id,version)):r.claims.find(c=>c.id===id&&c.versionId===version);
   ensure(value,'REFERENCE',`Unknown claim/version ${id}/${version}`);return value;
 }
 export function findKnowledge(world,actor,id,version) {
-  return runtimeOf(world).knowledge.find(k=>k.actorId===actor&&k.claimId===id&&k.versionId===version);
+  const draft=!validationReferences.has(world)&&draftReferences.get(world);
+  return draft?knowledgeIndex(world,draft).get(key(actor,id,version)):runtimeOf(world).knowledge.find(k=>k.actorId===actor&&k.claimId===id&&k.versionId===version);
 }
 export function validatePosition(p) {
   assertShape(p,['date','slotId','schoolYearId','openingId','serviceYear','statisticsPeriodId']);
@@ -134,10 +177,35 @@ export function validateSource(world,actor,factId,claimId,versionId,source,at,cu
 /** Carrier knowledge is a checked reference projection, not another knowledge store. */
 export function knowledgeReferences(world,event) {
   const ids=new Set(event.facts.map(f=>f.id));
-  return runtimeOf(world).knowledge.filter(k=>ids.has(k.factId)&&event.participantIds.includes(k.actorId)).map(k=>({
+  const draft=!validationReferences.has(world)&&draftReferences.get(world);
+  let rows=runtimeOf(world).knowledge;
+  if(draft){
+    knowledgeIndex(world,draft);
+    const candidates=[];
+    for(const id of ids)for(const candidate of draft.byFact.get(id)??[])candidates.push(candidate);
+    // A linked fact need not be listed in acquisition order on its carrier.
+    rows=candidates.sort((a,b)=>a[0]-b[0]).map(([,k])=>k);
+  }
+  return rows.filter(k=>ids.has(k.factId)&&event.participantIds.includes(k.actorId)).map(k=>({
     actorId:k.actorId,factId:k.factId,claimId:k.claimId,versionId:k.versionId,sourceId:k.source.actorId,
     acquiredAt:k.acquiredAt,believed:k.belief==='believed',
   }));
+}
+/** Opened events have empty facts/knowledge. Only the journaled mutations below
+ * may then affect the carrier projection. Retain a full refresh outside a draft. */
+const knowledgeMutation=new Set(['knowledge','belief','fact','link']);
+export function syncWorldKnowledgeReferences(world){
+  const draft=draftReferences.get(world),r=runtimeOf(world);
+  if(draft){
+    const changed=draft.knowledgeRows!==r.knowledge||draft.knowledgeLength!==r.knowledge.length||draft.eventRows!==world.events||
+      draft.knowledgeOrder>r.history.length;
+    let relevant=changed;
+    for(let i=draft.knowledgeOrder;!relevant&&i<r.history.length;i++)relevant=knowledgeMutation.has(r.history[i].type);
+    draft.knowledgeRows=r.knowledge;draft.knowledgeLength=r.knowledge.length;draft.eventRows=world.events;
+    draft.knowledgeOrder=r.history.length;
+    if(!relevant||!changed&&!r.knowledge.length)return;
+  }
+  for(const event of world.events)event.knowledge=knowledgeReferences(world,event);
 }
 export function validateWorldState(world) {
   validateFoundationEnvelope(world);

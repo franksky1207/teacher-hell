@@ -250,23 +250,28 @@ export function restoreSettlementCheckpoint(checkpoint,receipts) {
  */
 export function createSettlementSession(saved) {
   let state=restoreSettlement(saved);
-  const ids=new Map(state.receipts.map(r=>[r.id,r]));
+  const ids=new Map(state.receipts.map(r=>[r.id,r]));let generation=0;
   return Object.freeze({
     cursor:()=>({attemptId:state.attemptId,date:state.evolution.clock.date,year:state.evolution.world.player.year,nextSequence:state.receipts.length+1}),
     snapshot:()=>clone(state),
+    projectionGeneration:()=>generation,
+    classroomStudentIds:()=>state.evolution.world.classroom.studentIds.slice(),
+    hasDueTransfer:date=>state.evolution.world.registry?.transfers.some(t=>t.status==='scheduled'&&t.dueDate<=date)??false,
+    directPanel:()=>state.evolution.world.player.abilities&&state.evolution.world.teacherStates&&!state.evolution.world.pTeacherState
+      ?{...state.evolution.world.player.abilities,...state.evolution.world.teacherStates}:null,
     checkpoint:()=>clone({version:state.version,attemptId:state.attemptId,evolution:state.evolution,random:state.random,receiptCount:state.receipts.length}),
     world:()=>clone(state.evolution.world),
     teacherStates:()=>clone(state.evolution.world.teacherStates),
     advanceDay(input) {
       const evolution=advanceDay(state.evolution,input);
-      state={...state,evolution};
+      state={...state,evolution};generation++;
       return clone(evolution.clock);
     },
     settle(request) {
       const prepared=prepareConfirmed(state,request,id=>ids.get(id));
       if(!prepared)return clone(ids.get(request.id));
       // All potentially rejecting numeric/structural checks completed before publication.
-      state={...state,evolution:prepared.evolution,random:prepared.random};
+      state={...state,evolution:prepared.evolution,random:prepared.random};generation++;
       state.receipts.push(prepared.receipt);ids.set(prepared.receipt.id,prepared.receipt);
       return clone(prepared.receipt);
     },

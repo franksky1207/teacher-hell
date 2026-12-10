@@ -29,16 +29,33 @@ function initialRandom(attempt){
  for(const ch of 'TG-career-v1:'+attempt)seed=Math.imul(seed^ch.codePointAt(0),0x01000193);
  return createRandom(seed>>>0).snapshot();
 }
-function journal(w){
- const dates=new Map(),used=new Set();
- let latest=null,zeroIndex=0;
- for(const h of get(w).history){
-  if(h.type!==entryType)continue;
-  dates.set(h.at.date,h.data);latest=h;
-  for(const s of h.data.selected)used.add(s.storyId);
-  if(h.data.zero!==null)zeroIndex=(zeroIndex+1)%zeroPool.lineCount;
+const ownedIndexes=new WeakMap();
+const lifecycleTypes=new Set(['tg-career-start','tg-career-confirm','tg-career-finish']);
+const emptyIndex=rows=>({rows,cursor:0,dates:new Map(),used:new Set(),latest:null,zeroIndex:0,lifecycle:new Map()});
+/** Opt in only for an engine-owned draft whose existing journal rows are immutable.
+ * Public worlds and save validation never need to trust this index. */
+export function enableTgCareerHistoryIndex(w){
+ ownedIndexes.set(w,null);
+}
+function journal(w,fresh=false){
+ const rows=get(w).history,owned=!fresh&&ownedIndexes.has(w);
+ let index=owned?ownedIndexes.get(w):null;
+ if(index?.rows!==rows||index.cursor>rows.length)index=emptyIndex(rows);
+ for(;index.cursor<rows.length;index.cursor++){
+  const h=rows[index.cursor];
+  if(h.type===entryType){
+   index.dates.set(h.at.date,h.data);index.latest=h;
+   for(const s of h.data.selected)index.used.add(s.storyId);
+   if(h.data.zero!==null)index.zeroIndex=(index.zeroIndex+1)%zeroPool.lineCount;
+  }else if(owned&&lifecycleTypes.has(h.type)){
+   let entries=index.lifecycle.get(h.eventId);
+   if(!entries)index.lifecycle.set(h.eventId,entries=new Map());
+   // The unindexed accessor uses find: retain the first row of each type.
+   if(!entries.has(h.type))entries.set(h.type,h);
+  }
  }
- return {dates,used,latest,zeroIndex};
+ if(owned)ownedIndexes.set(w,index);
+ return index;
 }
 export function tgDrawRecord(w){
  const state=journal(w),date=w.position.date;
@@ -70,12 +87,13 @@ export function tgCareerProgress(w,enabled){
  const lock=journal(w).dates.get(w.position.date);
  if(!lock)return {action:{type:'tg-career-draw'},blocked:false,zeroLine:null};
  const current=lock.selected.find(s=>s.slotId===w.position.slotId);
- return {action:null,blocked:!!current&&!tgCareerStatus(w,{...current,date:lock.date}).finished,
-  consumed:!!current&&tgCareerStatus(w,{...current,date:lock.date}).finished,
+ const finished=current?tgCareerStatus(w,{...current,date:lock.date}).finished:false;
+ return {action:null,blocked:!!current&&!finished,
+  consumed:finished,
   zeroLine:lock.zero!==null&&day.slots.at(-1)?.id===w.position.slotId?zeroPool.lines[lock.zero]:null};
 }
 export function guardTgCareerTime(w){
- if(!get(w).history.some(h=>h.type===entryType))return;
+ if(!(ownedIndexes.has(w)?journal(w).latest:get(w).history.some(h=>h.type===entryType)))return;
  const p=tgCareerProgress(w,true);
  need(!p.action,'須先透過交易鎖定今日正式事件');
  need(!p.blocked,'此時段有已保存但未完成的正式事件，不得略過或代結算','TG_PRESENTATION_PENDING');
@@ -148,24 +166,26 @@ export function tgCareerStatus(w,reservation){
  if(!reservation)return null;
  const {eventId,stageId}=tgCareerEventIdentity(w,reservation);
  const rows=get(w).history;
- const started=rows.find(h=>h.type==='tg-career-start'&&h.eventId===eventId);
- const confirmed=rows.find(h=>h.type==='tg-career-confirm'&&h.eventId===eventId);
- const finished=rows.find(h=>h.type==='tg-career-finish'&&h.eventId===eventId);
+ const owned=ownedIndexes.has(w),entries=owned?journal(w).lifecycle.get(eventId):null;
+ const find=owned?type=>entries?.get(type):type=>rows.find(h=>h.type===type&&h.eventId===eventId);
+ const started=find('tg-career-start'),confirmed=find('tg-career-confirm'),finished=find('tg-career-finish');
  return {eventId,stageId,started:!!started,finished:!!finished,confirmed:confirmed?.data??null};
 }
 
 function validateTgLifecycle(w,commits){
- const states=new Map(),locks=journal(w).dates,state=get(w),direct=isDirectCareer(w);
+ const states=new Map(),locks=journal(w,true).dates,state=get(w),direct=isDirectCareer(w);
  const receipts=[...state.numericArchives.flatMap(a=>a.receipts),...w.numeric.receipts];
  const numericReceipts=new Map(receipts.map(r=>[r.id,r]));
  const abilityReceipts=new Map(receipts.filter(r=>r.tgTeacherAbilities).map(r=>[r.id,r]));
+ const events=new Map();
+ for(const event of w.events)if(!events.has(event.id))events.set(event.id,event);
  for(const h of state.history){
   if(!['tg-career-start','tg-career-confirm','tg-career-finish'].includes(h.type))continue;
   const lock=locks.get(h.at.date),row=lock?.selected.find(s=>s.slotId===h.at.slotId&&s.storyId===h.data.storyId);
   const owner=commits.get(JSON.stringify([h.attemptId,h.operationId])),request=owner&&JSON.parse(owner.request),op=request?.operations?.[0];
   const at={identity:{...w.identity,attemptId:h.attemptId}};
   const ids=row?tgCareerEventIdentity(at,{...row,date:h.at.date}):null;
-  const event=w.events.find(e=>e.id===h.eventId),prior=states.get(h.eventId);
+  const event=events.get(h.eventId),prior=states.get(h.eventId);
   const expectIds=row?[...new Set([w.identity.playerId,...Object.values(row.bindings).filter(id=>!id.startsWith('tg-local:'))])]:[];
   need(row&&h.stageId===ids.stageId&&h.eventId===ids.eventId&&event?.definitionId===`formal-tg:${row.storyId}`&&
    event.contentVersion===row.sourceSha256&&h.data.sourceSha256===row.sourceSha256&&

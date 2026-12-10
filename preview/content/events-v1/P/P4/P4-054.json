@@ -1,0 +1,66 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-054",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-1",
+    "topicId": "parents"
+  },
+  "title": "孩子的座位在哪裡",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      1
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "parent": {
+      "label": "家長",
+      "ref": "person:p4-h1-parent-54",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "家長日上午，一位家長走進教室，站在走道上看了一圈，問你孩子平常是哪一個位子。你照班上的座位安排指給家長看，家長走到那張桌子旁，從那個角度往黑板望過去。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "parent"
+      ],
+      "pose": {
+        "parent": "side"
+      }
+    },
+    {
+      "text": "他說坐在這裡抬頭就看得到黑板，我在家一直想成另外一邊。原來從這裡看出去是這樣。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "gesture"
+      },
+      "speaker": "parent"
+    },
+    {
+      "text": "家長沒有動桌椅，只扶著椅背站了一會兒，又轉頭看了看從門口走到這裡的路。前一刻問的還只是「哪一張桌子」，現在連每天是怎麼走到座位的，好像都比較想像得出來了。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "side"
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P3-048",
+  "category": "P3",
+  "classification": {
+    "groupId": "spring-festival",
+    "topicId": "spring-festival"
+  },
+  "title": "牌桌上的歡笑聲",
+  "trigger": {
+    "poolRef": "spring-festival",
+    "slots": [
+      "festival-day"
+    ],
+    "festivalDays": [
+      2
+    ]
+  },
+  "participants": {
+    "card_friend": {
+      "ref": "temporary:p3-048-card-friend",
+      "label": "拿牌的朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-01"
+      }
+    },
+    "other_friend": {
+      "ref": "temporary:p3-048-other-friend",
+      "label": "另一位朋友",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 3,
+    "情緒": 3,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "初二下午，你在朋友家客廳玩心臟病。兩位朋友說，一邊數一邊翻牌，喊的數字跟牌面一樣才要拍。剛玩第一輪，你光顧著接上前一個數字，喊七的同時手就跟著拍下去。拿開才看見翻出來的是三。",
+      "background": "home-guest-living-room",
+      "light": "day",
+      "enter": [
+        "card_friend",
+        "other_friend"
+      ]
+    },
+    {
+      "text": "這麼急喔？還差四。",
+      "background": "home-guest-living-room",
+      "light": "day",
+      "speaker": "card_friend"
+    },
+    {
+      "text": "那疊牌全收到你這邊。下一輪你忍住沒先伸手，好不容易真的喊到同一個數字，拍下去時，桌上已經疊了兩隻手。另一位朋友笑到手沒收回去，還被你補拍了一下。",
+      "background": "home-guest-living-room",
+      "light": "day",
+      "pose": {
+        "other_friend": "neutral"
+      }
+    },
+    {
+      "text": "你慢歸慢，不用再拍第二次啦。",
+      "background": "home-guest-living-room",
+      "light": "day",
+      "speaker": "other_friend",
+      "pose": {
+        "other_friend": "neutral"
+      }
+    },
+    {
+      "text": "再輪到你翻牌，兩位朋友乾脆先把袖口拉上去。你照順序喊完，等牌落下才看牌面。這次換他們兩個先拍錯，你終於可以雙手放膝蓋上，看別人把牌收走。",
+      "background": "home-guest-living-room",
+      "light": "day",
+      "pose": {
+        "card_friend": "neutral",
+        "other_friend": "neutral"
+      }
+    }
+  ]
+}

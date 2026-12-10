@@ -1,0 +1,264 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-009",
+  "category": "P5",
+  "classification": {
+    "groupId": "japan-visit",
+    "topicId": "2026:autumn:japan-visit:1"
+  },
+  "title": "帶日本學生逛校園",
+  "trigger": {
+    "poolRef": "2026:autumn:japan-visit:1",
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-003",
+      "label": "靠門拿平面圖的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-003",
+        "wear": "uniform-winter"
+      }
+    },
+    "j1": {
+      "ref": "temporary:p5:p5-009:j1",
+      "label": "與靠門拿平面圖的本班同學配對的日本搭檔",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-young-male-01"
+      }
+    },
+    "b": {
+      "ref": "student-006",
+      "label": "走廊傘架旁的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "uniform-winter"
+      }
+    },
+    "j2": {
+      "ref": "temporary:p5:p5-009:j2",
+      "label": "與走廊傘架旁的本班同學配對的日本搭檔",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-young-male-02"
+      }
+    },
+    "c": {
+      "ref": "student-008",
+      "label": "中庭長椅旁的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-winter"
+      }
+    },
+    "j3": {
+      "ref": "temporary:p5:p5-009:j3",
+      "label": "與中庭長椅旁的本班同學配對的日本搭檔",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-young-male-03"
+      }
+    },
+    "d": {
+      "ref": "student-011",
+      "label": "操場起跑線旁的本班同學",
+      "art": {
+        "kind": "student",
+        "id": "student-011",
+        "wear": "uniform-winter"
+      }
+    },
+    "j4": {
+      "ref": "temporary:p5:p5-009:j4",
+      "label": "與操場起跑線旁的本班同學配對的日本搭檔",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-young-female-01"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 3,
+    "情緒": 2,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "我在教室發下校園平面圖，本來想說十分鐘就能逛完，一看靠門那一對還在原地，才知道連門口都有得聊。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "a",
+        "j1"
+      ]
+    },
+    {
+      "text": "日本搭檔指著圖上的兩個缺口，想知道是不是一邊進、一邊出。",
+      "pose": {
+        "j1": "gesture"
+      }
+    },
+    {
+      "text": "我們班那位把前後門都指了一遍：",
+      "pose": {
+        "j1": "neutral"
+      }
+    },
+    {
+      "text": "「都可以。可是遲到的時候，不管走哪個，老師都看得到。」",
+      "speaker": "a"
+    },
+    {
+      "text": "說完還特地回頭確認。我朝他點了個頭，他才放心帶人出門。\n\n",
+      "expression": {
+        "a": "embarrassed"
+      }
+    },
+    {
+      "text": "我跟在那張圖後面走。",
+      "background": "school-corridor",
+      "light": "day"
+    },
+    {
+      "text": "教學大樓走廊上，另一對停在傘架前，日本學生指著兩把一模一樣的黑傘，問放學怎麼認。",
+      "exit": [
+        "a",
+        "j1"
+      ],
+      "enter": [
+        "b",
+        "j2"
+      ],
+      "pose": {
+        "j2": "gesture"
+      }
+    },
+    {
+      "text": "本班的孩子從傘柄翻出一條綠色髮圈："
+    },
+    {
+      "text": "「我的有這個。」",
+      "speaker": "b"
+    },
+    {
+      "text": "對方把自己的書包轉過來，拉鍊上也綁了一小截彩帶。他說自己的學校把傘放在玄關，整排黑傘找起來也是這樣。",
+      "pose": {
+        "j2": "side"
+      }
+    },
+    {
+      "text": "兩人交換看了半天，倒沒人想看旁邊那幅校園全景照。\n\n",
+      "pose": {
+        "j2": "weight-shift"
+      }
+    },
+    {
+      "text": "我走到中庭時，看見靠門那組從長椅邊起身，朝操場走去。平面圖還攤在長椅上，我把圖收起來，",
+      "background": "school-courtyard",
+      "light": "day",
+      "exit": [
+        "b",
+        "j2"
+      ],
+      "enter": [
+        "a",
+        "j1"
+      ]
+    },
+    {
+      "text": "才走到樹旁問另一組在看什麼。",
+      "exit": [
+        "a",
+        "j1"
+      ],
+      "enter": [
+        "c",
+        "j3"
+      ]
+    },
+    {
+      "text": "來訪的孩子指著空長椅，奇怪大家怎麼寧願站在旁邊。",
+      "pose": {
+        "j3": "gesture"
+      }
+    },
+    {
+      "text": "本班同學請他摸一下椅面，再把手伸到樹蔭下。"
+    },
+    {
+      "text": "剛剛還想坐下來的人立刻往陰影裡退了半步：",
+      "pose": {
+        "j3": "weight-shift"
+      }
+    },
+    {
+      "text": "「知道了，這個位子要等下午。」\n\n",
+      "speaker": "j3"
+    },
+    {
+      "text": "操場另一頭，一對搭檔蹲在起跑線邊。",
+      "background": "school-field",
+      "light": "day",
+      "exit": [
+        "c",
+        "j3"
+      ],
+      "enter": [
+        "d",
+        "j4"
+      ]
+    },
+    {
+      "text": "日本學生認出接力區的標線，兩人便空手比起平常怎麼交棒。",
+      "pose": {
+        "j4": "gesture"
+      }
+    },
+    {
+      "text": "我們班這位一喊「接」，對方原本伸著的手竟然縮回去，轉身跟他擊了個掌。",
+      "pose": {
+        "j4": "side"
+      }
+    },
+    {
+      "text": "兩個人都笑了，乾脆把這招叫作「今天才有的接力」。\n\n",
+      "expression": {
+        "d": "happy"
+      },
+      "pose": {
+        "j4": "neutral"
+      }
+    },
+    {
+      "text": "回到教室，我問有沒有哪個地方值得補在圖上。靠門那組裡，我們班的同學攤開圖。",
+      "background": "school-classroom",
+      "light": "day",
+      "exit": [
+        "d",
+        "j4"
+      ],
+      "enter": [
+        "a",
+        "j1"
+      ]
+    },
+    {
+      "text": "他的日本搭檔已經在圖上的中庭畫了半個太陽，又在教室的兩個門各畫一隻眼睛。"
+    },
+    {
+      "text": "我低頭看了好一會兒才懂："
+    },
+    {
+      "text": "「等一下，這兩隻都是我喔？」",
+      "speaker": "teacher"
+    }
+  ]
+}

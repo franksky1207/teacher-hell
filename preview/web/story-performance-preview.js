@@ -1,3 +1,4 @@
+import {loadPinnedStoryDetail,loadPinnedStoryIndex} from './pinned-tg-story.js';
 import {contextMusic,eventMusic,slotActivityKinds} from './music-context.js';
 import {AVG_DEMO_DETAIL,AVG_DEMO_ID} from './story-performance-demo.js';
 export {AVG_DEMO_ID};
@@ -36,7 +37,7 @@ export function withGPreviewCostumeContext(preview,context={}){
 }
 
 export async function loadStoryIndex(base){
- const index=await readJson(new URL('index.json',base));
+ const index=base.pathname.endsWith('/formal-data/')?await loadPinnedStoryIndex(base):await readJson(new URL('index.json',base));
  if(index?.schemaVersion!==1||!Array.isArray(index.stories)||index.count!==index.stories.length)throw Error('故事索引格式不符');
  if(typeof index.sourceCommit!=='string'||!index.sourceCommit||typeof index.sourceBranch!=='string'||!index.sourceBranch)throw Error('故事索引缺少來源發布版本');
  const ids=new Set();
@@ -44,7 +45,7 @@ export async function loadStoryIndex(base){
   if(!validId(item.storyId)||ids.has(item.storyId)||item.detail!=='stories/'+item.storyId+'.json')throw Error('故事索引格式不符');
   ids.add(item.storyId);
  }
- return index.stories.map(item=>({...item,sourceCommit:index.sourceCommit,sourceBranch:index.sourceBranch}));
+ return index.stories.map(item=>({...item,sourceCommit:index.sourceCommit,sourceBranch:index.sourceBranch,sourceMode:index.sourceMode}));
 }
 
 export async function loadStoryPreview(base,summary,trigger=null){
@@ -52,7 +53,8 @@ export async function loadStoryPreview(base,summary,trigger=null){
  // Pages may serve the new index before a detail (or vice versa).
  // Retry by re-reading the *whole version pair*; never silently show an old R.
  let detail,expected=summary;
- for(let attempt=0;attempt<3;attempt++){
+ if(summary.sourceMode==='sha256-pinned-markdown')detail=await loadPinnedStoryDetail(summary,new URL('../../preview/',base));
+ else for(let attempt=0;attempt<3;attempt++){
   if(attempt>0){
    const fresh=await loadStoryIndex(base);
    expected=fresh.find(item=>item.storyId===summary.storyId);

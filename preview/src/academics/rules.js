@@ -19,6 +19,9 @@ export function standard(rule,status,grade){
  const pass=status==='general'?rule.pass:status==='special'?[40,50,60][grade-1]:status==='skill'?[50,50,60][grade-1]:[40,40,50][grade-1];
  return {pass,makeup:pass>=50?40:30};
 }
+// Existing curriculum allocation parameters, independent of any teacher's schedule.
+const SUBJECT_CURRICULUM_LOAD=Object.freeze({國文:6,英文:6,數學:6,地理:3,歷史:3,物理:3,化學:3,公民:2,生物:2});
+export const curriculumTeachingInput=subject=>Object.hasOwn(SUBJECT_CURRICULUM_LOAD,subject)?{subject,periods:SUBJECT_CURRICULUM_LOAD[subject]}:null;
 function legacyCurriculum(grade,track='undecided',offered=null,teaching=null){
  need([1,2,3].includes(grade)&&['undecided','humanities','science','vocational'].includes(track),'curriculum grade/track');
  let names=grade===1?['國文','英文','數學','地理','歷史','物理','化學','公民','生物','地球科學']:grade===2?['國文','英文',track==='science'?'數學A':'數學B',...(track==='science'?['物理','化學','生物']:['地理','歷史','公民'])]:['國文','英文',track==='science'?'數學A':'數學B',...(track==='science'?['物理','化學']:track==='vocational'?['專題選修']:['歷史','公民'])];
@@ -27,7 +30,7 @@ function legacyCurriculum(grade,track='undecided',offered=null,teaching=null){
  if(teachingSubject){need(Number.isInteger(teaching.periods)&&teaching.periods>0,'teaching credit load');need(!offered||offered.includes(teachingSubject),'school offering conflicts with mandatory homeroom teaching');if(!names.includes(teachingSubject))names.push(teachingSubject);}
  if(offered)names=names.filter(n=>offered.includes(n));need(names.length>=3,'school must offer core curriculum');
  const courses=names.map(subject=>({subject,credits:subject===teachingSubject?teaching.periods:subject==='選修探索'?0:['國文','英文','數學','數學A','數學B'].includes(subject)?4:2,required:!['專題選修','校訂選修','選修探索'].includes(subject)}));
- const elective=courses.find(c=>c.subject==='選修探索'),other=courses.reduce((n,c)=>n+c.credits,0);need(other<38,'academic course load exceeds the school timetable');if(elective)elective.credits=38-other;return courses;
+ const elective=courses.find(c=>c.subject==='選修探索'),other=courses.reduce((n,c)=>n+c.credits,0);need(other<38,'academic course load exceeds the curriculum limit');if(elective)elective.credits=38-other;return courses;
 }
 // 111-year revised general-high curriculum: national compulsory 120,
 // school compulsory 6, electives 56. The exact term allocation is this school's

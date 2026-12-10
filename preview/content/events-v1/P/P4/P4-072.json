@@ -1,0 +1,84 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-072",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "grade3-saturday"
+  },
+  "title": "書架式的書包",
+  "trigger": {
+    "poolRef": "grade3-saturday",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "organizer": {
+      "ref": "student-011",
+      "label": "把書排好的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-011",
+        "wear": "uniform-summer"
+      }
+    },
+    "asker": {
+      "ref": "student-013",
+      "label": "詢問的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-013",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "週六自習時，一個學生做完手邊的資料，手往書包裡一伸，抽出一本書就直接攤開來看。你本來以為他還要把裡頭的東西翻一遍，結果拉開書包到打開書，沒費什麼功夫。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "organizer"
+      ],
+      "expression": {
+        "organizer": "calm"
+      }
+    },
+    {
+      "text": "到了休息時間，旁邊的同學探頭過來，問他剛才怎麼不用找書。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "asker"
+      ],
+      "expression": {
+        "asker": "calm"
+      }
+    },
+    {
+      "text": "我把今天要看的照順序排。看完的從另一邊放回去，下次就拿最靠外面的。剛好這幾本今天都會用到。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "organizer"
+    },
+    {
+      "text": "難怪你拉開就拿。我每次都是先看到最厚那本，再把它整本搬出來，才能找下面的。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "asker"
+    },
+    {
+      "text": "你往那個書包看了一眼，幾本書立著排開，還真的跟把桌邊的書架塞進去差不多。",
+      "background": "school-classroom",
+      "light": "day"
+    }
+  ]
+}

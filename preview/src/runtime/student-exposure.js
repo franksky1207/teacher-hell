@@ -42,3 +42,21 @@ export function studentCandidateCoverage(world,definitions,{engineering=false}={
   students:original.students.map(s=>({...s,eligibleCandidateCount:totals.get(s.id)??0}))
  };
 }
+
+/** 19-C formal interaction evidence. The AVG transaction owns creation of the
+ * fact; planning, rendering, and input callers cannot award an exposure. */
+export const TG_INTERACTION_FACT='tg-substantive-interaction';
+export function tgExposureFromFact(world,fact,lock,studentSlots){
+ if(fact.data?.type!==TG_INTERACTION_FACT)return null;
+ const {storyId,sourceSha256,students}=fact.data;
+ const reservation=lock?.selected.find(r=>r.storyId===storyId&&r.slotId===fact.occurredAt.slotId);
+ const event=world.events.find(e=>e.id===fact.eventId);
+ const people=world.numeric.evolution.world;
+ if(reservation?.sourceSha256!==sourceSha256||lock?.date!==fact.occurredAt.date||
+  event?.definitionId!==`formal-tg:${storyId}`||!fact.witnessIds.includes(world.identity.playerId)||
+  !Array.isArray(students)||!students.length||new Set(students).size!==students.length||
+  !students.every(id=>fact.subjectIds.includes(id)&&event.participantIds.includes(id)&&
+   people.people[id]?.kind==='student'&&studentSlots.some(key=>reservation.bindings[key]===id)))
+  throw new RangeError('Illegal formal T/G substantive interaction');
+ return {occurrence:JSON.stringify([lock.date,reservation.slotId,storyId]),students};
+}

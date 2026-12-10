@@ -88,8 +88,44 @@ export function storyPickerGroup(s,index){
  return Math.floor(Math.max(0,same.findIndex(other=>other.storyId===s.storyId))/AVG_PICKER_LIMIT)+1;
 }
 const groups=(stories,index)=>unique(stories.map(s=>storyPickerGroup(s,index))).sort((a,b)=>a-b).map(n=>[String(n),'第 '+String(n).padStart(2,'0')+' 組（最多50篇）']);
-export function renderAvgStoryPicker(index,filter={},selectedId=''){
- const state={kind:'T',term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'all',event:'all',query:'',...filter};
+export function pickPAvgStories(release,filter={}){
+ const {pClass='P1',pGroup='all',pTopic='all',query=''}=filter;
+ const q=query.trim().toLocaleLowerCase();
+ return (release?.stories??[]).filter(row=>
+  row.category===pClass&&(pGroup==='all'||row.groupId===pGroup)&&(pTopic==='all'||row.topicId===pTopic)&&
+  (!q||row.id.toLocaleLowerCase().includes(q)||row.title.toLocaleLowerCase().includes(q))
+ ).sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}));
+}
+function renderCurrentPAvgPicker(state,selectedId,pCatalog){
+ const {release,loading,error}=pCatalog;
+ const categories=release?.groups??[];
+ const category=categories.find(item=>item.category===state.pClass);
+ const topicGroups=(category?.groups??[]).filter(g=>state.pGroup==='all'||g.id===state.pGroup);
+ // In the all-groups view a split topic appears once; group selection narrows both title context and results.
+ const topics=[...new Map(topicGroups.flatMap(g=>g.topics.map(t=>[t.id,t]))).values()];
+ const results=pickPAvgStories(release,state);
+ const page=Math.max(0,Math.min(Math.max(0,Math.ceil(results.length/AVG_PICKER_LIMIT)-1),Number(state.page)||0));
+ const offset=page*AVG_PICKER_LIMIT,visible=results.slice(offset,offset+AVG_PICKER_LIMIT);
+ const tabs=[['T','T 特定'],['G','G 通用'],['P','P 被動']];
+ return '<section class="avg-picker" data-p-avg-picker aria-label="選擇 P 試演故事"><div class="avg-picker__tabs" role="group" aria-label="故事類型">'+tabs.map(([type,label])=>
+  '<button type="button" data-action="avg-kind:'+type+'" aria-pressed="'+(type==='P')+'"'+(type==='P'?' class="selected"':'')+'>'+label+'</button>').join('')+'</div>'+
+  '<label class="avg-picker__search">搜尋編號或名稱<input type="search" data-avg-search value="'+esc(state.query)+'" placeholder="例如：P1-001、居家"></label>'+
+  '<div class="avg-picker__filters">'+
+  field('pClass','被動事件類別',categories.map(c=>[c.category,c.category+'｜'+c.label]),state.pClass)+
+  field('pGroup',state.pClass==='P1'?'大主題':'規劃分組',[['all','全部分組'],...(category?.groups??[]).map(g=>[g.id,g.label])],state.pGroup)+
+  field('pTopic',state.pClass==='P1'?'小主題':'事件／活動',[['all','全部主題'],...topics.map(t=>[t.id,t.label+(t.quota===undefined?'':'（'+t.quota+' 篇）')])],state.pTopic)+'</div>'+
+  '<p class="avg-picker__count">'+(release?.mode==='synthetic-test'?'【隔離合成資料】':'')+'符合 '+results.length+' 篇；每頁最多 '+AVG_PICKER_LIMIT+' 篇</p>'+
+  '<div class="avg-picker__results" role="list" aria-label="故事搜尋結果">'+
+  (loading?'<p role="status">正在讀取 P 故事索引…</p>':error?'<p role="alert">'+esc(error)+'</p><button type="button" data-action="p-avg-reload">重新讀取 P 故事清單</button>':
+   visible.length?visible.map(row=>'<button type="button" role="listitem" data-action="avg-select-story:'+esc(row.id)+'"'+(selectedId===row.id?' class="selected"':'')+'><strong>'+esc(row.id)+'</strong><span>'+esc(row.title)+'</span></button>').join(''):
+   '<p>沒有符合條件的 P 故事。</p>')+'</div>'+
+  '<div class="avg-picker__paging"><button type="button" data-action="avg-page:previous"'+(page===0?' disabled':'')+'>上一頁</button><span>'+
+  (results.length?page+1:0)+'／'+Math.ceil(results.length/AVG_PICKER_LIMIT)+'</span><button type="button" data-action="avg-page:next"'+(offset+AVG_PICKER_LIMIT>=results.length?' disabled':'')+
+  '>下一頁</button></div></section>';
+}
+export function renderAvgStoryPicker(index,filter={},selectedId='',pCatalog=null){
+ const state={kind:'T',term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'all',event:'all',pGroup:'all',pTopic:'all',query:'',...filter};
+ if(state.kind==='P'&&pCatalog)return renderCurrentPAvgPicker(state,selectedId,pCatalog);
  const base=index.filter(s=>storyKind(s)===state.kind).sort(sortIds);
  const terms=unique(base.map(s=>s.topicId?.match(/^T[1-6]/)?.[0]).filter(Boolean)).sort();
  const matchingTerm=state.term==='all'?base:base.filter(s=>s.topicId?.startsWith(state.term+'-'));

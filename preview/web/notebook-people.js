@@ -1,3 +1,4 @@
+import {seatNameMarkup} from './seat-label.js';
 /** Phase 14-B: official roster + teacher-disclosed knowledge only. No private NPC state. */
 import {teacherDisplayName} from '../src/runtime/teacher-profile.js';
 import {notebookRoster} from './notebook-roster.js';
@@ -62,7 +63,7 @@ export function renderNotebookPeople(data,selectedId=null,search='',category='st
  const parentCount=data.people.filter(p=>p.kind==='caregiver').length;
  const otherCount=data.people.filter(p=>p.kind==='other').length;
  const filtered=data.people.filter(p=>p.kind===category&&(p.name.includes(search)||p.relation.includes(search)||(p.relatedTo??[]).some(name=>name.includes(search))));
- const roster=filtered.sort((a,b)=>category==='student'?(a.seatNo??Infinity)-(b.seatNo??Infinity):0).map(p=>`<button type="button" class="notebook-person${selected?.id===p.id?' notebook-person--active':''}" data-action="notebook-person:${esc(p.id)}" aria-pressed="${selected?.id===p.id}"><span>${p.kind==='student'&&Number.isInteger(p.seatNo)?`${String(p.seatNo).padStart(2,'0')}號　`:''}${esc(p.name)}</span><small>${p.kind==='student'?'學生':p.kind==='caregiver'?'家長':'其他'}</small></button>`).join('');
+ const roster=filtered.sort((a,b)=>category==='student'?(a.seatNo??Infinity)-(b.seatNo??Infinity):0).map(p=>`<button type="button" class="notebook-person${selected?.id===p.id?' notebook-person--active':''}" data-action="notebook-person:${esc(p.id)}" aria-pressed="${selected?.id===p.id}"><span>${seatNameMarkup(p.kind==='student'?p.seatNo:null,p.name)}</span><small>${p.kind==='student'?'學生':p.kind==='caregiver'?'家長':'其他'}</small></button>`).join('');
  let details='<p>請選擇人物查看教師目前已知的紀錄。</p>';
  const categories=[['student','學生',studentCount],['caregiver','家長',parentCount],['other','其他人',otherCount]].map(([id,label,count])=>`<button type="button" data-action="notebook-person-category:${id}" aria-pressed="${category===id}" class="${category===id?'notebook-person--active':''}">${label}（${count}）</button>`).join('');
  if(selected){
@@ -84,7 +85,7 @@ export function renderNotebookPeople(data,selectedId=null,search='',category='st
   const wear=clothes.has(portrait?.wear)?portrait.wear:'uniform-summer';
   const cell=wear==='casual'&&['grade1-autumn-trip','grade2-autumn-trip','grade1-spring-trip','graduation-trip-1','graduation-trip-2','graduation-trip-3'].includes(portrait?.cell)?portrait.cell:'';
   const image=legalArt&&!(wear==='casual'&&!cell)?`<button type="button" class="notebook-portrait-toggle" data-action="notebook-portrait-toggle" aria-expanded="false" aria-controls="notebook-student-portrait">顯示人物立繪</button><figure class="notebook-student-portrait" id="notebook-student-portrait" aria-label="${esc(selected.name)}的學生立繪" hidden><canvas data-story-portrait="${esc(portrait.artId)}" data-expression="happy" data-story-wear="${wear}" data-story-cell="${cell}" width="1152" height="1152" role="img" aria-label="${esc(selected.name)}・目前服裝的開心表情"></canvas><figcaption class="notebook-portrait-fallback">人物立繪載入中，若素材尚未完成仍可查看文字紀錄。</figcaption></figure>`:'';
-  details=`<h3>${selected.kind==='student'&&Number.isInteger(selected.seatNo)?String(selected.seatNo).padStart(2,'0')+'號　':''}${esc(selected.name)}</h3>${image}<p>${esc(selected.relation)}</p>${relation}${observation}<h4>已知事實</h4>${factList}<h4>此人物提供的說法</h4>${claimList}`;
+  details=`<h3>${seatNameMarkup(selected.kind==='student'?selected.seatNo:null,selected.name)}</h3>${image}<p>${esc(selected.relation)}</p>${relation}${observation}<h4>已知事實</h4>${factList}<h4>此人物提供的說法</h4>${claimList}`;
  }
  const overview=data.classSummary;
  const overviewHtml=overview?`<aside class="notebook-class-summary" aria-label="已知班級概況"><h4>${overview.archived?'封存班級紀錄':'班級已知概況'}</h4><p>名冊學生 ${esc(overview.enrollment)} 人；其中 ${esc(overview.studentsWithKnownRecords)} 人有已揭露的個別事件紀錄，共 ${esc(overview.knownStudentFacts)} 筆相關事實。</p><p class="notebook-hint">這只是導師目前已知紀錄的涵蓋情形，不能代表全班的整體表現、氣氛或人際關係。</p></aside>`:'';

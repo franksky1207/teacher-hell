@@ -1,3 +1,4 @@
+import {pAllowsTG} from './p-career-state.js';
 import {validateStoryMusic} from './story-music.js';
 import {PACKAGE4_SAMPLES} from './story-samples-package4.js';
 import {PILOT_18B2_CAUSAL_STORIES} from './story-samples-18b2.js';
@@ -159,9 +160,9 @@ export const AFTERCARE_STORY=validateStory({resourceId:'aftercare:contact',defin
  choice('tired','我也需要休息，先把可處理的部分寫清楚。',true,'defer',{fact:'導師說明目前工作與休息界線，未完成事項仍保留。',claims:[],changes:[{role:'teacher',holder:'person',code:'2-3',delta:-.2}],historyCodes:[],next:next()}),
  choice('schedule','先確認承辦窗口，約定下一次答覆時間。',false,'support',{fact:'導師核對承辦聯繫窗口並告知預定回覆時間，不保證學生後續資格已完成。',claims:[],changes:[],historyCodes:['H03-1'],next:next()})
  ],next:null}]});
-export function aftercareCatalogue(){
+export function aftercareCatalogue({direct=false}={}){
  const definition={id:AFTERCARE_STORY.definitionId,topicId:AFTERCARE_STORY.topicId,type:'direct',content:{resourceId:AFTERCARE_STORY.resourceId,version:'1',status:'ready'},coreCodes:['1-2','1-3','1-4'],additionalCodes:['3-1','3-2','3-3'],weights:Array(6).fill(1/6),directions:Array(6).fill(1),eligibility:{people:['student'],dayKinds:['aftercare'],slotIds:[],from:null,until:null,facts:[],history:[],numeric:[],enrollment:null},repetition:{cooldownDays:7,exclusionGroups:['aftercare-contact'],sameFact:true,reason:'One individually qualified contact within the shared weekly aftercare budget'}};
- const homeroom=homeroomCatalogue(),definitions=[definition,...homeroom.definitions];
+ const homeroom=direct?{definitions:[],bindings:[]}:homeroomCatalogue(),definitions=[definition,...homeroom.definitions];
  return {type:'register-event-catalogue',catalogueId:'aftercare:representatives-v1',definitions,bindings:[{definitionId:definition.id,sources:Array(6).fill('participant'),valence:'neutral'},...homeroom.bindings],engineering:false};
 }
 /** Validated and frozen ready examples, not silently added to every new career. */
@@ -205,4 +206,4 @@ export function storyDigest(c){let hash=14695981039346656037n;for(const char of 
 
 /** A completed challenge has no new failure window. Keep pending duty stories
  * and their due dates intact; resume only after the next actual opening. */
-export function permitsStoryFollowup(w,event){if(event.participantIds.some(id=>entranceAbsentFromHistory(w,id)))return false;return !event.definitionId.startsWith('homeroom:')||event.definitionId===PLACEMENT_STORY.definitionId||!w.extensions['teacher-hell/world'].history.some(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear);}
+export function permitsStoryFollowup(w,event){if(!pAllowsTG(w))return false;if(event.participantIds.some(id=>entranceAbsentFromHistory(w,id)))return false;return !event.definitionId.startsWith('homeroom:')||event.definitionId===PLACEMENT_STORY.definitionId||!w.extensions['teacher-hell/world'].history.some(h=>h.type==='annual-success'&&h.data.year===w.position.serviceYear);}

@@ -19,7 +19,7 @@ export function choosePreviewCast(preview,current,role,artId){
  return {selection:{...current,[role]:artId}};
 }
 
-/** 只根據實際會渲染立繪的頁面判斷；電話、訊息、公告等畫面不會顯示人物。 
+/** 只根據實際會渲染立繪的頁面判斷；電話、訊息、公告等畫面不會顯示人物。
  * 一次掃描完整開場及 R1～R8，避免只在特定結果露面的常駐角色被隱藏。
  * 尚無演出標記的故事保留全部選角，避免資料未完成時誤判。
  */

@@ -1,10 +1,13 @@
+import {hasDirectTeacher,withDirectAbilities} from '../player/direct-abilities.js';
+import {cStoryAbilityTransition} from '../player/c-story-abilities.js';
+import {P_STATE_VERSION,pTeacherTransition,validatePTeacherDelta,validateTgTeacherDelta,tgTeacherTransition,zeroPOffset,directTeacherTransition,teacherPolicyTransition,storyAbilityAverage,scaledStoryStateTransition,rescueCardTransition} from '../player/p-state.js';
 import { assertShape, identifier, STATE_NAMES } from '../player/panel.js';
 import { finite, applyDelta } from '../numeric/math.js';
 import { createRandom, restoreRandom } from '../numeric/random.js';
 import { validateEvolution, restoreEvolution, advanceDay, gameDate } from '../evolution/time.js';
 import { deriveWorldPanel } from '../social/reputation.js';
 import { validateChange } from './targets.js';
-import { shockDelta, validateShock, recoveryChanges, validateRecovery } from './model.js';
+import { shockDelta, validateShock, validateRecovery } from './model.js';
 
 const clone=value=>structuredClone(value);
 /** Same strict JSON-data boundary as canonicalData, without constructing a
@@ -59,23 +62,68 @@ function validateOperation(world,operation,receiptDate=null) {
     }
   } else if(operation.type==='recovery') {
     assertShape(operation,['type','context']);validateRecovery(operation.context);
+  } else if(operation.type==='p-teacher-state'||operation.type==='tg-teacher-state'){
+    const p=operation.type==='p-teacher-state',scaled=Object.hasOwn(operation,'abilityAverage');
+    assertShape(operation,['type',p?'category':'storyType','raw',...(scaled?['abilityAverage']:[])]);
+    if(scaled&&(!hasDirectTeacher(world)||!Number.isFinite(operation.abilityAverage)||operation.abilityAverage<0||operation.abilityAverage>100))
+      throw new RangeError('Story state scaling requires a direct profile and a legal ability average');
+    (p?validatePTeacherDelta:validateTgTeacherDelta)(p?operation.category:operation.storyType,operation.raw);
+
+  } else if(operation.type==='rescue-card-use'){
+    assertShape(operation,['type','state']);
+    if(!hasDirectTeacher(world)||!STATE_NAMES.includes(operation.state))throw new RangeError('Invalid rescue card target');
+  } else if(operation.type==='teacher-state-policy'){
+    assertShape(operation,['type','kind']);if(!['adopt','holiday','semester'].includes(operation.kind))throw new RangeError('Unknown teacher state policy');
+  } else if(operation.type==='tg-teacher-abilities'){
+    assertShape(operation,['type','raw']);
+    if(!hasDirectTeacher(world))throw new RangeError('Direct story abilities require the direct teacher contract');
+    cStoryAbilityTransition(world.player.abilities,operation.raw);
   } else throw new RangeError('Unknown numerical operation');
 }
-export function validateSettlement(state) {
+export function validateSettlement(state,{historical=false,openingAbilities=null}={}) {
   assertShape(state,['version','attemptId','evolution','random','receipts']);
   if(state.version!==1) throw new RangeError('Unknown settlement version');
   identifier(state.attemptId);validateEvolution(state.evolution);restoreRandom(state.random);
   if (!Array.isArray(state.receipts)) throw new TypeError('Ordered receipts required');
   const ids=new Set(),windows=new Map();let priorDate=null;
+  let lastAbilities=null;
+  const initialAbilities=openingAbilities??state.receipts.find(r=>r?.tgTeacherAbilities)?.tgTeacherAbilities.before??state.evolution.world.player.abilities;
   for (let i=0;i<state.receipts.length;i++) {
     const r=state.receipts[i];
-    assertShape(r,['id','sequence','date','request','changes','recovery']);identifier(r.id);gameDate(r.date);
+    assertShape(r,['id','sequence','date','request','changes','recovery',...(Object.hasOwn(r,'pTeacherState')?['pTeacherState']:[]),...(Object.hasOwn(r,'tgTeacherAbilities')?['tgTeacherAbilities']:[]),...(Object.hasOwn(r,'tgTeacherState')?['tgTeacherState']:[]),...(Object.hasOwn(r,'teacherStatePolicy')?['teacherStatePolicy']:[]),...(Object.hasOwn(r,'rescueCardState')?['rescueCardState']:[])]);identifier(r.id);gameDate(r.date);
     if(r.sequence!==i+1||ids.has(r.id)||r.date>state.evolution.clock.date||(priorDate!==null&&r.date<priorDate)) throw new RangeError('Invalid receipt order');
     ids.add(r.id);priorDate=r.date;
     const request=JSON.parse(r.request);requestShape(request);
     if(canonicalData(request)!==r.request||request.attemptId!==state.attemptId||request.id!==r.id||request.sequence!==r.sequence||request.date!==r.date) throw new RangeError('Receipt identity mismatch');
     validateOperation(state.evolution.world,request.operation,r.date);
     if ((request.operation.type==='recovery') !== (r.recovery!==null)) throw new RangeError('Recovery receipt type mismatch');
+    for(const [type,field] of [['p-teacher-state','pTeacherState'],['tg-teacher-state','tgTeacherState']]){
+      if((request.operation.type===type)!==Object.hasOwn(r,field))throw new RangeError('Story teacher state receipt type mismatch');
+      if(request.operation.type!==type)continue;
+      const op=request.operation,receipt=r[field],scaled=Object.hasOwn(op,'abilityAverage');
+      if(!receipt||r.changes.length!==0)throw new RangeError('Invalid teacher state receipt');
+      // 20-D records the state effect before the same result's ability effect,
+      // so the current ability chain here is the pre-result authority.
+      if(scaled&&op.abilityAverage!==storyAbilityAverage(lastAbilities??initialAbilities))
+        throw new RangeError('Story state multiplier differs from pre-result abilities');
+      const expected=scaled?scaledStoryStateTransition(op.raw,receipt.before,op.abilityAverage):
+        receipt.version===2?directTeacherTransition(op.raw,receipt.before):
+        (type==='p-teacher-state'?pTeacherTransition:tgTeacherTransition)(op.category??op.storyType,op.raw,receipt.base,receipt.previousOffset);
+      if(canonicalData(receipt)!==canonicalData(expected))throw new RangeError('Story teacher state receipt changed');
+    }
+    const abilities=r.tgTeacherAbilities;
+    if((request.operation.type==='tg-teacher-abilities')!==Object.hasOwn(r,'tgTeacherAbilities')||
+       Object.hasOwn(r,'tgTeacherAbilities')&&(!abilities||r.changes.length!==0||
+        canonicalData(abilities)!==canonicalData(cStoryAbilityTransition(abilities.before,request.operation.raw))||
+        (lastAbilities??openingAbilities)!==null&&canonicalData(abilities.before)!==canonicalData(lastAbilities??openingAbilities)))
+      throw new RangeError('T/G teacher ability receipt changed');
+    if(abilities)lastAbilities=abilities.after;
+    if((request.operation.type==='teacher-state-policy')!==Object.hasOwn(r,'teacherStatePolicy')||
+       r.teacherStatePolicy&&(r.changes.length!==0||canonicalData(r.teacherStatePolicy)!==canonicalData(teacherPolicyTransition(request.operation.kind,r.teacherStatePolicy.before))))throw new RangeError('Invalid teacher state policy receipt');
+    if((request.operation.type==='rescue-card-use')!==Object.hasOwn(r,'rescueCardState')||
+       Object.hasOwn(r,'rescueCardState')&&(!r.rescueCardState||r.changes.length||
+        canonicalData(r.rescueCardState)!==canonicalData(rescueCardTransition(request.operation.state,r.rescueCardState.before))))
+      throw new RangeError('Invalid rescue card numerical receipt');
     if (request.operation.type==='direct' && canonicalData(request.operation.changes)!==canonicalData(r.changes)) throw new RangeError('Direct receipt changed');
     if (request.operation.type==='recovery') {
       if(!windows.has(r.date)) windows.set(r.date,[]);
@@ -89,6 +137,8 @@ export function validateSettlement(state) {
       for(const list of [r.recovery.improved,r.recovery.worsened]) if(!Array.isArray(list)||new Set(list).size!==list.length||list.some(name=>!STATE_NAMES.includes(name))) throw new RangeError('Invalid recovery state audit');
     }
   }
+  if(!historical&&lastAbilities!==null&&canonicalData(lastAbilities)!==canonicalData(state.evolution.world.player.abilities))
+    throw new RangeError('Direct teacher abilities differ from the last committed result');
   for(const day of windows.values()) {
     day.sort((a,b)=>a[0]-b[0]);
     for(let i=1;i<day.length;i++) if(day[i][0]<day[i-1][1]) throw new RangeError('Overlapping recovery receipts');
@@ -119,22 +169,45 @@ function resolveOperation(world,operation,rng) {
       validateChange(world,change);return change;
     }),recovery:null};
   }
-  if(operation.type==='recovery') {
-    assertShape(operation,['type','context']);
-    const result=recoveryChanges(world.player.current,operation.context,rng);
-    return {changes:result.changes,recovery:{favorableAttempt:result.favorableAttempt,opportunity:result.opportunity,improved:[],worsened:[]}};
+  if(operation.type==='tg-teacher-abilities'){
+    assertShape(operation,['type','raw']);
+    if(!hasDirectTeacher(world))throw new RangeError('Direct story abilities require the direct teacher contract');
+    const transition=cStoryAbilityTransition(world.player.abilities,operation.raw);
+    world.player=withDirectAbilities(world.player,transition.after);
+    return {changes:[],recovery:null,tgTeacherAbilities:transition};
+  }
+  if(operation.type==='p-teacher-state'||operation.type==='tg-teacher-state'){
+    const p=operation.type==='p-teacher-state';
+    validateOperation(world,operation);
+    if(!world.teacherStates)throw new RangeError('Teacher states must be initialized before story settlement');
+    const direct=hasDirectTeacher(world);
+    if(direct&&operation.abilityAverage!==storyAbilityAverage(world.player.abilities))
+      throw new RangeError('New direct story effects require the pre-result ability average');
+    const transition=direct?scaledStoryStateTransition(operation.raw,world.teacherStates,operation.abilityAverage):
+      directTeacherTransition(operation.raw,world.teacherStates);
+    world.teacherStates=transition.after;
+    return {changes:[],recovery:null,[p?'pTeacherState':'tgTeacherState']:transition};
+  }
+  if(operation.type==='rescue-card-use'){
+    validateOperation(world,operation);
+    const transition=rescueCardTransition(operation.state,world.teacherStates);
+    world.teacherStates=transition.after;
+    return {changes:[],recovery:null,rescueCardState:transition};
+  }
+  if(operation.type==='teacher-state-policy'){
+    assertShape(operation,['type','kind']);
+    const adopting=operation.kind==='adopt';
+    if(adopting===!!world.teacherStates)throw new RangeError('Invalid teacher state adoption or recovery');
+    const panel=adopting?deriveWorldPanel(world):null;
+    const transition=teacherPolicyTransition(operation.kind,adopting?Object.fromEntries(STATE_NAMES.map(k=>[k,panel[k]])):world.teacherStates);
+    delete world.pTeacherState;
+    world.teacherStates=transition.after;
+    return {changes:[],recovery:null,teacherStatePolicy:transition};
   }
   throw new RangeError('Unknown numerical operation');
 }
-function checkRecoveryWindow(saved,request) {
-  const context=validateRecovery(request.operation.context);
-  for(const receipt of saved.receipts) if(receipt.date===request.date) {
-    const old=JSON.parse(receipt.request).operation;
-    if(old.type==='recovery' && context.startHour<old.context.startHour+old.context.hours && old.context.startHour<context.startHour+context.hours) throw new RangeError('Recovery time already settled');
-  }
-}
 /** Shared numerical transaction path. Only caller-owned validated state enters here. */
-function prepareConfirmed(saved,request,lookup,checkWindow) {
+function prepareConfirmed(saved,request,lookup) {
   requestShape(request);
   if(request.attemptId!==saved.attemptId) throw new RangeError('Wrong school-year attempt');
   const encoded=canonicalData(request),prior=lookup(request.id);
@@ -142,29 +215,23 @@ function prepareConfirmed(saved,request,lookup,checkWindow) {
     if(prior.request!==encoded) throw new RangeError('Confirmed result cannot be changed');
     return null;
   }
-  if(request.sequence!==saved.receipts.length+1||request.date!==saved.evolution.clock.date||saved.evolution.clock.lastNaturalDate!==request.date) throw new RangeError('Result confirmation must match next sequence and current date');
-  if(request.operation.type==='recovery') checkWindow(request);
+  if(request.sequence!==saved.receipts.length+1||request.date!==saved.evolution.clock.date||(saved.evolution.clock.lastNaturalDate!==request.date&&!(request.operation.type==='teacher-state-policy'&&request.operation.kind==='adopt'))) throw new RangeError('Result confirmation must match next sequence and current date');
+  if(request.operation.type==='recovery')throw new RangeError('Random recovery is retired; old receipts are read-only');
   const evolution=clone(saved.evolution),rng=restoreRandom(saved.random),world=evolution.world;
-  const before=request.operation.type==='recovery'?deriveWorldPanel(world):null;
   // Detach effect targets too: later caller edits must never change locked receipts.
-  const {changes,recovery}=resolveOperation(world,clone(request.operation),rng);
+  const {changes,recovery,pTeacherState,tgTeacherState,tgTeacherAbilities,teacherStatePolicy,rescueCardState}=resolveOperation(world,clone(request.operation),rng);
   for(const change of changes) {
     const record=validateChange(world,change);finite(change.delta);
     record[change.code]=applyDelta(record[change.code],change.delta);
   }
-  if(recovery) {
-    const after=deriveWorldPanel(world);
-    recovery.improved=STATE_NAMES.filter(name=>after[name]>before[name]);
-    recovery.worsened=STATE_NAMES.filter(name=>after[name]<before[name]);
-  }
   validateEvolution(evolution);
-  const receipt={id:request.id,sequence:request.sequence,date:request.date,request:encoded,changes,recovery};
+  const receipt={id:request.id,sequence:request.sequence,date:request.date,request:encoded,changes,recovery,...(pTeacherState?{pTeacherState}:{}),...(tgTeacherState?{tgTeacherState}:{}),...(tgTeacherAbilities?{tgTeacherAbilities}:{}),...(teacherStatePolicy?{teacherStatePolicy}:{}),...(rescueCardState?{rescueCardState}:{})};
   return {evolution,random:rng.snapshot(),receipt};
 }
 /** Pure import-safe path: audit the supplied ledger; publish only a complete envelope. */
 export function settleResult(saved,request) {
   validateSettlement(saved);
-  const prepared=prepareConfirmed(saved,request,id=>saved.receipts.find(r=>r.id===id),r=>checkRecoveryWindow(saved,r));
+  const prepared=prepareConfirmed(saved,request,id=>saved.receipts.find(r=>r.id===id));
   if(!prepared)return clone(saved);
   return {version:1,attemptId:saved.attemptId,evolution:prepared.evolution,random:prepared.random,receipts:[...clone(saved.receipts),prepared.receipt]};
 }
@@ -183,34 +250,24 @@ export function restoreSettlementCheckpoint(checkpoint,receipts) {
  */
 export function createSettlementSession(saved) {
   let state=restoreSettlement(saved);
-  const ids=new Map(state.receipts.map(r=>[r.id,r])),windows=new Map();
-  function indexWindow(receipt) {
-    const op=JSON.parse(receipt.request).operation;
-    if(op.type==='recovery') {
-      if(!windows.has(receipt.date))windows.set(receipt.date,[]);
-      windows.get(receipt.date).push([op.context.startHour,op.context.startHour+op.context.hours]);
-    }
-  }
-  state.receipts.forEach(indexWindow);
+  const ids=new Map(state.receipts.map(r=>[r.id,r]));
   return Object.freeze({
     cursor:()=>({attemptId:state.attemptId,date:state.evolution.clock.date,year:state.evolution.world.player.year,nextSequence:state.receipts.length+1}),
     snapshot:()=>clone(state),
     checkpoint:()=>clone({version:state.version,attemptId:state.attemptId,evolution:state.evolution,random:state.random,receiptCount:state.receipts.length}),
     world:()=>clone(state.evolution.world),
+    teacherStates:()=>clone(state.evolution.world.teacherStates),
     advanceDay(input) {
       const evolution=advanceDay(state.evolution,input);
       state={...state,evolution};
       return clone(evolution.clock);
     },
     settle(request) {
-      const prepared=prepareConfirmed(state,request,id=>ids.get(id),r=>{
-        const c=validateRecovery(r.operation.context);
-        if((windows.get(r.date)??[]).some(([start,end])=>c.startHour<end&&start<c.startHour+c.hours)) throw new RangeError('Recovery time already settled');
-      });
+      const prepared=prepareConfirmed(state,request,id=>ids.get(id));
       if(!prepared)return clone(ids.get(request.id));
       // All potentially rejecting numeric/structural checks completed before publication.
       state={...state,evolution:prepared.evolution,random:prepared.random};
-      state.receipts.push(prepared.receipt);ids.set(prepared.receipt.id,prepared.receipt);indexWindow(prepared.receipt);
+      state.receipts.push(prepared.receipt);ids.set(prepared.receipt.id,prepared.receipt);
       return clone(prepared.receipt);
     },
   });

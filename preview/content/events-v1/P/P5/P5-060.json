@@ -1,0 +1,107 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-060",
+  "classification": {
+    "groupId": "christmas",
+    "topicId": "2027:autumn:christmas:123"
+  },
+  "title": "原來聖誕節也有冷知識！",
+  "trigger": {
+    "poolRef": "2027:autumn:christmas:123",
+    "slots": [
+      "private"
+    ],
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-010",
+      "label": "左邊想看雪的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-010",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-037",
+      "label": "另一邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-037",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 2,
+    "熱忱": 2,
+    "情緒": 3,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "聖誕晚會換節目時，禮堂的音響裡傳來主持人講節慶趣聞的聲音。主持人說，有些地方點燈的時候外頭正在下雪；像澳洲過聖誕節卻是夏天，還有人會去海邊過節。\n\n",
+      "light": "night",
+      "background": "school-auditorium",
+      "variant": "christmas"
+    },
+    {
+      "text": "我左邊的同學聽完反而說：",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "「我還是想看下雪的聖誕節。聖誕燈亮起來，雪就從燈下面掉下來，那個一定很漂亮。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "坐另一邊的同學瞄了一眼對方的外套：",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「你現在拉鍊都拉到下巴了，去那邊不會一直嫌冷喔？」\n\n",
+      "speaker": "b",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "我笑著問："
+    },
+    {
+      "text": "「那你到底想過哪種聖誕節？」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "想看雪那位把下巴往外套裡縮了縮。",
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「先去雪地玩，玩完再找個暖一點的地方過節。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "另一邊那位聽了直笑："
+    },
+    {
+      "text": "「所以雪跟海邊你都要。剛才主持人分兩個地方介紹，你倒是一下就排成同一天了。」",
+      "speaker": "b"
+    }
+  ]
+}

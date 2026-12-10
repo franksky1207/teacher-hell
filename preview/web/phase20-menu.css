@@ -1,0 +1,63 @@
+/* Native menu and settings stack: one set of actions at every viewport. */
+.dialog.phase20-menu-dialog,.dialog.phase20-settings-dialog {
+  width: min(100%, 28rem);
+  height: auto;
+  max-height: min(90dvh, 48rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: .6rem;
+}
+.dialog.phase20-settings-dialog { width: min(100%, 35rem); }
+:is(.phase20-menu-dialog,.phase20-settings-dialog) > header {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--desk-paper, #f6f0e4);
+  z-index: 1;
+}
+.phase20-menu__date { color: var(--desk-quite,#546561); }
+.phase20-menu__save {
+  padding-block: .7rem;
+  border-block: 1px solid var(--desk-edge,#c5bba9);
+}
+.phase20-menu__save span { margin-inline-start: .75rem; }
+.phase20-menu__save p { margin-block: .25rem 0; }
+.phase20-menu__actions { display:grid; gap:.35rem; margin-block-start:.8rem; }
+.phase20-menu__actions button { text-align: start; min-height: 44px; }
+.phase20-menu__actions button:first-child {
+  background: var(--desk-accent,#2d685f);
+  color: #fff;
+  border-color: var(--desk-accent,#2d685f);
+}
+.player-settings { display: grid; gap: .75rem; }
+.player-settings label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; min-height: 44px; }
+.player-settings input[type="range"] { flex: 1 1 10rem; max-width: 100%; }
+.player-settings input[type="checkbox"] { accent-color: var(--desk-accent,#2d685f); }
+@media (max-width:650px) {
+  .overlay:has(.phase20-menu-dialog,.phase20-settings-dialog) {
+    padding: max(.5rem,env(safe-area-inset-top)) max(.5rem,env(safe-area-inset-right)) max(.5rem,env(safe-area-inset-bottom)) max(.5rem,env(safe-area-inset-left));
+  }
+  .dialog.phase20-menu-dialog,.dialog.phase20-settings-dialog { max-height: 100%; }
+}
+/* Preference-only typography. No change to AVG structure, prose or grid. */
+:root[data-avg-text-size="small"] { --phase20-avg-copy: .9rem; --phase20-avg-control: .83rem; }
+:root[data-avg-text-size="large"] { --phase20-avg-copy: 1.13rem; --phase20-avg-control: 1.02rem; }
+:root:is([data-avg-text-size="small"],[data-avg-text-size="large"]) .story-view :is(.story-text,.story-phone-content,.story-chat-bubble,.story-document-content,.story-result p,.story-result-facts) { font-size: var(--phase20-avg-copy); }
+:root:is([data-avg-text-size="small"],[data-avg-text-size="large"]) .story-view :is(.story-choice-grid button,.story-inline-choice button,.story-confirm p) { font-size: var(--phase20-avg-control); }
+/* Larger text can move within the existing dialogue/choice panel in short viewports. */
+:root[data-avg-text-size="large"] .game--story .story-view--avg .story-reader { min-height: 0; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; }
+
+:root[data-avg-text-size="large"] .game--story .story-view--avg .story-bottom-frame {
+  max-height: min(74dvh, 36rem);
+}
+:root[data-avg-text-size="large"] .game--story .story-view--avg .story-inline-choice {
+  flex-shrink: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Optional public tool links are shown only by the settings title gesture. */
+.phase20-settings-dialog .studio-entry{margin-top:.75rem;padding-top:.65rem;border-top:1px solid #738298}
+.phase20-settings-dialog .studio-entry a{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:.8rem;color:inherit;text-decoration:underline}
+.phase20-settings-dialog .studio-entry input{max-width:100%;font-size:16px}
+.phase20-settings-dialog .studio-entry [role=status]{min-height:1em}

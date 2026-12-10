@@ -1,3 +1,4 @@
+import {ABILITY_NAMES,ASSESSMENT_NAMES} from '../src/player/panel.js';
 import {renderSpecialStoryBody} from './story-formats.js';
 import {renderStoryScene} from './story-scene.js';
 /** Phase 13-A: display-only projection from formal readStory(). World changes belong to the host. */
@@ -8,7 +9,7 @@ const button=(label,action,attrs='')=>`<button type="button" data-story-action="
  * Use disclosed facts and the public twelve-item panel; no hidden values. */
 function renderConfirmedResult(v){
  const facts=Array.isArray(v.result)?v.result.filter(s=>typeof s==='string'&&s.trim()):[];
- const allowed=['教學能力','班級經營','溝通協調','行政應對','危機處理','情緒調適','體力','精神','抗壓','聲望','熱忱','情緒'];
+ const allowed=[...ABILITY_NAMES,...ASSESSMENT_NAMES];
  const delta=v.teacherDelta&&typeof v.teacherDelta==='object'&&!Array.isArray(v.teacherDelta)?v.teacherDelta:{};
  const changes=allowed.flatMap(name=>{
   const raw=delta[name];if(typeof raw!=='number'||!Number.isFinite(raw))return [];
@@ -38,12 +39,13 @@ export function renderStoryView(v){
  else if(resume)actions=`<div class="story-resume">${button('繼續','resume')}</div>`;
  const state=ended?'ended':waiting?'waiting':confirming?'confirming':choosing?'choosing':finish?'finishing':'reading';
  const isStandard=format==='dialogue'||format==='narration';
- const sceneMarkup=isStandard&&v.sceneView?renderStoryScene(v.sceneView):'';
+ const showScene=isStandard||v.showSceneInSpecial===true;
+ const sceneMarkup=showScene&&v.sceneView?renderStoryScene(v.sceneView):'';
  const speakerMarkup=isStandard&&speaker!=='旁白'?`<div class="story-speaker story-speaker--floating">${esc(speaker)}</div>`:'';
  const reader=`<div class="story-reader" aria-label="劇情閱讀"${advance}>${!isStandard?`<div class="story-speaker">${esc(speaker)}</div>`:''}${renderSpecialStoryBody(format,p.text,speaker,v.chatMessages)}</div>`;
  const pageIndicator=choosing||confirming?'':`<span class="story-page-number" aria-label="頁碼">${v.pageIndex+1}／${v.pageCount}</span>`;
  const navigation=`<nav class="story-navigation" aria-label="劇情翻頁">${pageIndicator}${previous?button('上一頁','previous'):''}${next?button('下一頁','next'):''}</nav>`;
  const result=finish&&v.resultConfirmed===true?renderConfirmedResult(v):'';
- return `<section class="story-view${isStandard?' story-view--avg':''}" aria-label="劇情" data-story-format="${format}" data-story-state="${state}">${sceneMarkup}<div class="story-bottom-frame">${speakerMarkup}${reader}${navigation}${result}${actions}</div></section>`;
+ return `<section class="story-view${showScene?' story-view--avg':''}" aria-label="劇情" data-story-format="${format}" data-story-state="${state}">${sceneMarkup}<div class="story-bottom-frame">${speakerMarkup}${reader}${navigation}${result}${actions}</div></section>`;
 
 }

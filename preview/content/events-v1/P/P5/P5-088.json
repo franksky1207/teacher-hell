@@ -1,0 +1,191 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-088",
+  "classification": {
+    "groupId": "sports",
+    "topicId": "2028:autumn:sports:123"
+  },
+  "title": "最後一次運動會的攝影師",
+  "trigger": {
+    "poolRef": "2028:autumn:sports:123",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-014",
+      "label": "拿手機拍照的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-014",
+        "wear": "sports-winter"
+      }
+    },
+    "b": {
+      "ref": "student-026",
+      "label": "負責報時的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-026",
+        "wear": "sports-winter"
+      }
+    },
+    "c": {
+      "ref": "student-004",
+      "label": "被拍到的本班選手",
+      "art": {
+        "kind": "student",
+        "id": "student-004",
+        "wear": "sports-winter"
+      }
+    },
+    "d": {
+      "ref": "student-030",
+      "label": "在場邊加油的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-030",
+        "wear": "sports-winter"
+      }
+    },
+    "e": {
+      "ref": "student-008",
+      "label": "下午才來看照片的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "sports-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": 3,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "上午操場才熱鬧起來，班上兩個同學就說，最後一次運動會要多拍幾張。一位拿手機找精彩畫面，另一位負責提醒時間。看跑道那邊快準備好了，提醒的同學就把手往下一壓，叫拿手機的先別按，等我們班的選手跑近。\n\n",
+      "light": "day",
+      "background": "school-field",
+      "enter": [
+        "a",
+        "b"
+      ],
+      "expression": {
+        "a": "happy",
+        "b": "calm"
+      }
+    },
+    {
+      "text": "等那位選手跑過，提醒的同學先去看下一個項目還要多久。"
+    },
+    {
+      "text": "選手在場邊緩過來，走到我旁邊看剛才拍的照片。",
+      "enter": [
+        "c"
+      ],
+      "exit": [
+        "b"
+      ],
+      "expression": {
+        "c": "calm"
+      }
+    },
+    {
+      "text": "拿手機的同學翻出最好看清楚的一張。人倒是拍得很清楚，只是嘴巴抿得緊緊的，眉毛都快擠在一起。\n\n"
+    },
+    {
+      "text": "「你不要放大啦。」選手看了兩秒，自己先笑了，「跑的時候我以為我只有很專心，沒想到整張臉也在用力。」\n\n",
+      "speaker": "c",
+      "expression": {
+        "c": "happy"
+      }
+    },
+    {
+      "text": "選手回去喝水後，剛才在場邊加油的另一位同學又來看。",
+      "enter": [
+        "d"
+      ],
+      "exit": [
+        "c"
+      ],
+      "expression": {
+        "d": "calm"
+      }
+    },
+    {
+      "text": "照片裡，他兩手舉得比頭還高，跑過去的人卻剛好被他的手遮住。他說難怪覺得這張有點眼熟，原來拍照的人和他想看的是同一個方向。\n\n"
+    },
+    {
+      "text": "午間在校園中庭，拿手機和負責報時的兩位一張張翻給我看。一個挑出跑姿最清楚的照片，說這才是運動會值得留的樣子；另一個往回滑了好幾張，堅持剛才那雙把選手擋住的手，過幾年看一定更好笑。",
+      "light": "day",
+      "background": "school-courtyard",
+      "enter": [
+        "b"
+      ],
+      "exit": [
+        "d"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "我說兩種都看得出當時在忙什麼，誰也不用先刪。\n\n"
+    },
+    {
+      "text": "下午回操場又拍了一輪。我走到場邊，負責報時的同學正低頭翻照片。",
+      "light": "day",
+      "background": "school-field",
+      "exit": [
+        "a"
+      ]
+    },
+    {
+      "text": "另一位同學來看照片，他先前一張都還沒看過。他問了負責報時的那位一句：",
+      "enter": [
+        "e"
+      ],
+      "expression": {
+        "e": "calm"
+      }
+    },
+    {
+      "text": "「那你們兩個呢？怎麼看了這麼久，只有別人有照片？」",
+      "speaker": "e"
+    },
+    {
+      "text": "那位來看照片的把手機還回去，笑說自己先去看下一場，別再把相機轉向別人了。"
+    },
+    {
+      "text": "等他走開，拍照的同學也回到場邊。\n\n",
+      "enter": [
+        "a"
+      ],
+      "exit": [
+        "e"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "兩個人這才請我幫忙拍合照。一個本來要比加油的手勢，另一個怕他又把自己的臉擋掉，伸手把那隻手往下壓。"
+    },
+    {
+      "text": "我還沒按，他們就已經笑得站不直。",
+      "expression": {
+        "a": "happy",
+        "b": "happy"
+      }
+    },
+    {
+      "text": "最後我說兩個人都先放下手，其他就照你們平常站在一起的樣子。這次照片裡終於有他們兩個，而且誰也沒空裝得很帥。"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-068",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "parents"
+  },
+  "title": "散會後的一句辛苦了",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      3
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "parent": {
+      "label": "家長",
+      "ref": "person:p4-grade3-parent-68",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": 1,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "上午家長日散會後，教室裡只剩你和一位家長。你在講桌旁把會談資料疊好，家長把自己的紙收進袋子，走到門邊才回過頭。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "parent"
+      ],
+      "pose": {
+        "parent": "side"
+      }
+    },
+    {
+      "text": "老師，辛苦了。剛剛問了你好幾件事，還好有問清楚。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "neutral"
+      },
+      "speaker": "parent"
+    },
+    {
+      "text": "您也辛苦了，今天還特地過來。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "家長提起袋子，朝你點點頭，轉身往門外走。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "side"
+      }
+    },
+    {
+      "text": "家長已經走了，教室只剩你。你重新分好講桌上還要看的資料，想起剛才那位家長會談前也把自己的問題看了好幾次。講桌上那張你也怕漏掉，從早上就一直放在最上面。",
+      "background": "school-classroom",
+      "light": "day",
+      "exit": [
+        "parent"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-021",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "regular-exam"
+  },
+  "title": "段考和模考不是同一件事",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "wrong": {
+      "ref": "student-008",
+      "label": "拿錯筆記的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-summer"
+      }
+    },
+    "near": {
+      "ref": "student-009",
+      "label": "旁邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-009",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 1,
+    "情緒": -1,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "段考前，你在教室裡聽見一個學生翻著自己的筆記，小聲抱怨怎麼還有這麼多沒看。他旁邊的同學探頭看了一眼。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "wrong",
+        "near"
+      ],
+      "expression": {
+        "wrong": "calm",
+        "near": "calm"
+      }
+    },
+    {
+      "text": "等一下，你拿的是模考那本吧？這次段考又沒考到你翻的那一段。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "near"
+    },
+    {
+      "text": "兩人翻出班上公布的考試範圍，從頭對了一次。拿錯筆記的學生本來還想把看到一半的地方讀完，手停了一下，還是把筆記合起來，換成這次上課用的那份。",
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "難怪我剛才一直想，才幾分鐘是要怎麼複習那麼多。先看今天要考的好了。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "wrong"
+    }
+  ]
+}

@@ -1,14 +1,15 @@
+import {loadPinnedStoryDetail,loadPinnedStoryIndex} from '../preview/web/pinned-tg-story.js';
 import {
  filterStories, selectOptions, neighboringIds, sanitizeReaderPreferences, topicDisplayName, poolDisplayName,
  safeDetailPath, validateReaderIndex, validateReaderDetail, readerTechnicalTables, READER_STATES, projectReaderText, renderStoryText, SCHOOL_SUBJECTS
-} from './reader-core.js?v=85b1b2072054a7568b5a7128568f046943ce4a2a';
+} from './reader-core.js';
 
 const $=id=>document.getElementById(id);
 const state={previewSubject:'數學',all:[],filtered:[],selected:null,detail:null,request:0,cache:new Map(),
   filters:{query:'',semester:'',topic:'',pool:''},prefs:sanitizeReaderPreferences()};
 const PREF_KEY='teacher-hell-story-reader-prefs-v1';
 const LAST_KEY='teacher-hell-story-reader-last-v1';
-const DATA_BASE=new URL('./data/',import.meta.url);
+const PREVIEW_BASE=new URL('../preview/',import.meta.url);
 const $status=$('reader-status');
 const make=(tag,className,text)=>{
  const node=document.createElement(tag);
@@ -270,11 +271,7 @@ async function selectStory(id,{keepScroll=false}={}){
  try{
   let detail=state.cache.get(id);
   if(!detail){
-   const url=new URL(safeDetailPath(record.detail),DATA_BASE);
-   if(state.sourceCommit)url.searchParams.set('source',state.sourceCommit);
-   const response=await fetch(url,{cache:'no-store'});
-   if(!response.ok)throw Error('HTTP '+response.status);
-   detail=validateReaderDetail(await response.json(),record);
+   detail=validateReaderDetail(await loadPinnedStoryDetail({...record,sourceCommit:state.sourceCommit,sourceBranch:state.sourceBranch,sourceMode:state.sourceMode},PREVIEW_BASE),record);
    if(state.sourceCommit&&(detail.sourceCommit!==state.sourceCommit||detail.sourceBranch!==state.sourceBranch))
     throw Error('故事索引與單篇版本不一致，請重新整理');
    // Simple bounded cache; navigation among many thousands cannot accumulate 2,400 full texts.
@@ -284,7 +281,8 @@ async function selectStory(id,{keepScroll=false}={}){
   if(seq!==state.request)return;
   presentStory(detail,record);
   save(LAST_KEY,id);
-  history.replaceState(null,'',location.pathname+location.search+'#'+encodeURIComponent(id));
+  if(document.body.dataset.readerMode!=='p')
+   history.replaceState(null,'',location.pathname+location.search+'#'+encodeURIComponent(id));
   mobileClose();
   if(!keepScroll)window.scrollTo({top:0,behavior:'instant'});
  }catch(error){
@@ -304,10 +302,10 @@ async function bootstrap(){
   ['T4','T4 高二下'],['T5','T5 高三上'],['T6','T6 高三下'],['G','G 通用']]){
   $('semester').add(new Option(label,name));
  }
- const response=await fetch(new URL('./data/index.json',import.meta.url),{cache:'no-store'});
- if(!response.ok)throw Error('索引 HTTP '+response.status+'；目前尚未發布閱讀資料');
- const index=await response.json();
+ const index=await loadPinnedStoryIndex(new URL('./formal-data/',import.meta.url));
  state.all=validateReaderIndex(index);
+ if(index.sourceMode!=='sha256-pinned-markdown')throw Error('缺少正式原稿來源版本');
+ state.sourceMode=index.sourceMode;
  state.sourceCommit=index.sourceCommit;
  state.sourceBranch=index.sourceBranch;
  setText('catalog-warnings',(index.warnings??[]).join('；'));
@@ -352,7 +350,16 @@ $('mobile-list').addEventListener('click',()=>{
  const expanded=$('library').dataset.collapsed==='true';
  $('library').dataset.collapsed=expanded?'false':'true';
  $('mobile-list').setAttribute('aria-expanded',String(expanded));
- if(expanded)$('search').focus();
+ if(expanded)$(document.body.dataset.readerMode==='p'?'p-search':'search').focus();
 });
 if(window.matchMedia('(max-width: 850px)').matches)$('library').dataset.collapsed='true';
+const initialReaderHash=location.hash;
 bootstrap().catch(error=>setStatus('無法載入故事庫：'+error.message,{error:true}));
+
+// Optional, separately versioned P library. Absence does not affect the T/G reader.
+const pReaderURL=new URL('./p-reader.js',import.meta.url);
+pReaderURL.search=new URL(import.meta.url).search;
+import(pReaderURL.href).then(({bootPReader})=>bootPReader({
+ renderText:text=>renderStoryText(text,state.previewSubject),
+ mobileClose, currentTGId:()=>state.selected, initialHash:initialReaderHash
+})).catch(()=>{ /* A T/G-only deployment may omit the P module or manifest. */ });

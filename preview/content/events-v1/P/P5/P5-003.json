@@ -1,0 +1,101 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-003",
+  "category": "P5",
+  "classification": {
+    "groupId": "teachers-day",
+    "topicId": "2026:autumn:teachers-day:123"
+  },
+  "title": "最不會說祝福的人",
+  "trigger": {
+    "poolRef": "2026:autumn:teachers-day:123",
+    "slots": [
+      "p6",
+      "p7"
+    ],
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-026",
+      "label": "寡言的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-026",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-005",
+      "label": "旁邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-005",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 3,
+    "熱忱": 1,
+    "情緒": 4,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "教室裡，大家推派平常話最少的那位來跟我說教師節快樂。人是站到我面前了，嘴巴張了兩次，倒是沒出聲。我把手上的點名簿闔起來，等著。\n\n",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "embarrassed"
+      },
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "「老師，」隔了好一會兒，終於聽見一句，「希望你今天回家，晚餐可以趁熱吃。」\n\n",
+      "speaker": "a"
+    },
+    {
+      "text": "旁邊的同學沒忍住：",
+      "enter": [
+        "b"
+      ]
+    },
+    {
+      "text": "「你想這麼久，原來是在想晚餐喔？」\n\n",
+      "speaker": "b",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "「不是。老師有時候午餐放到湯都沒煙了，才有空吃啊。」\n\n",
+      "speaker": "a",
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "我本來要跟著笑，聽到後面反倒有點餓了。"
+    },
+    {
+      "text": "「謝謝。那我今晚吃麵，碗一端來就開動。」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "那孩子這才笑了，回座位前還特別交代我：",
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "「那手機也先不要看喔。」",
+      "speaker": "a"
+    }
+  ]
+}

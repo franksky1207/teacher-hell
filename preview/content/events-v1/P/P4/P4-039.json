@@ -1,0 +1,89 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-039",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "final-exam"
+  },
+  "title": "考完才想起還有借書期限",
+  "trigger": {
+    "poolRef": "final-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "reader": {
+      "ref": "student-011",
+      "label": "拿借書的學生",
+      "art": {
+        "kind": "student",
+        "id": "student-011",
+        "wear": "uniform-winter"
+      }
+    },
+    "near": {
+      "ref": "student-020",
+      "label": "旁邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-020",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": -1,
+    "情緒": 2,
+    "掌控": 0
+  },
+  "pages": [
+    {
+      "text": "考完後在教室休息，有個學生整理自己的東西，從兩份講義中間抽出一本借來的書。書裡還夾著借書時留下的期限單，他一看見，先把其他資料都放下了。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "reader"
+      ],
+      "expression": {
+        "reader": "surprised"
+      }
+    },
+    {
+      "text": "糟糕，我這幾天腦袋只有考程。連這本還在我這裡都忘了。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "reader"
+    },
+    {
+      "text": "先看上面寫哪一天，不要考完又自己嚇自己。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "near"
+      ],
+      "expression": {
+        "near": "calm",
+        "reader": "calm"
+      },
+      "speaker": "near"
+    },
+    {
+      "text": "他把那張單子拿近一點看，確定期限還沒到，肩膀一下就放鬆了。再把書收回去時，他特地換到一打開書包就看得到的地方。",
+      "background": "school-classroom",
+      "light": "day",
+      "expression": {
+        "reader": "calm"
+      }
+    },
+    {
+      "text": "這張單子先不要又夾回書裡好了，不然下次看到它，搞不好又是考完才想起來。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "reader"
+    }
+  ]
+}

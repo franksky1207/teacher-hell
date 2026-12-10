@@ -1,0 +1,115 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-043",
+  "classification": {
+    "groupId": "halloween",
+    "topicId": "2027:autumn:halloween:123"
+  },
+  "title": "萬聖節的恐怖排行榜",
+  "trigger": {
+    "poolRef": "2027:autumn:halloween:123",
+    "slots": [
+      "p6",
+      "p7"
+    ],
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-015",
+      "label": "靠走道的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-015",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-027",
+      "label": "坐在他隔壁的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-027",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "教室裡聊到萬聖節，靠走道的同學說，高中生最怕的根本不是鬼，是考卷寫到快打鐘，翻過來才發現背面還有題目。\n\n",
+      "light": "day",
+      "background": "school-classroom",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "隔壁那位立刻反駁：",
+      "light": "day",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「最可怕的是聽見前面開始收作業，這才想起自己連第一行都還沒寫。」\n\n",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "靠走道的同學本來不肯讓，想了想又說：",
+      "light": "day"
+    },
+    {
+      "text": "「不對。以為今天星期五，連放假要幹嘛都想好了，結果今天才星期二。這個應該排第一。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "「那老師最怕什麼？你們也幫我排一下。」",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "我問。\n\n",
+      "light": "day"
+    },
+    {
+      "text": "隔壁那位說：",
+      "light": "day"
+    },
+    {
+      "text": "「全班同時舉手，而且每個人都要問不一樣的。」\n\n",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "兩個人很有默契地各舉了一隻手。我還沒開口，他們就一起看向我。我說：",
+      "light": "day",
+      "expression": {
+        "a": "happy",
+        "b": "happy"
+      }
+    },
+    {
+      "text": "「這個不用附試玩版。光看你們兩個，我就知道為什麼能排第一了。」",
+      "light": "day",
+      "speaker": "teacher"
+    }
+  ]
+}

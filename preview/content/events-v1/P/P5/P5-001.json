@@ -1,0 +1,164 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P5-001",
+  "category": "P5",
+  "classification": {
+    "groupId": "teachers-day",
+    "topicId": "2026:autumn:teachers-day:123"
+  },
+  "title": "一張差點露餡的卡片",
+  "trigger": {
+    "poolRef": "2026:autumn:teachers-day:123",
+    "slots": [
+      "p6",
+      "p7"
+    ],
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-002",
+      "label": "保管卡片的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-002",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-008",
+      "label": "提醒的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-008",
+        "wear": "uniform-summer"
+      }
+    },
+    "c": {
+      "ref": "student-023",
+      "label": "拿錯資料夾的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-023",
+        "wear": "uniform-summer"
+      }
+    },
+    "d": {
+      "ref": "student-036",
+      "label": "陪老師看黑板的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-036",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 0,
+    "熱忱": 3,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "「老師，今天的流程表。」",
+      "speaker": "c",
+      "enter": [
+        "c"
+      ],
+      "background": "school-classroom",
+      "light": "day"
+    },
+    {
+      "text": "我剛伸手，拿資料夾的同學就被後面的人戳了一下：",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "c": "surprised"
+      }
+    },
+    {
+      "text": "「你拿到紅的了啦！」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "提醒的同學先退回座位。"
+    },
+    {
+      "text": "拿錯的那位把紅夾塞還給等在走道上的同學，自己一溜煙回了座位。",
+      "exit": [
+        "b"
+      ],
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "c": "embarrassed"
+      }
+    },
+    {
+      "text": "接住紅夾的同學退回後排座位，把夾子往桌肚一塞。我只瞄到一小截金色緞帶。\n\n",
+      "exit": [
+        "c"
+      ]
+    },
+    {
+      "text": "我一回頭，旁邊已有同學拉了張椅子給我坐：",
+      "exit": [
+        "a"
+      ],
+      "enter": [
+        "d"
+      ]
+    },
+    {
+      "text": "「老師，你看這邊的黑板會不會反光？」\n\n",
+      "speaker": "d"
+    },
+    {
+      "text": "「會啊。」我換到隔壁座位。「這裡好多了。」\n\n",
+      "speaker": "teacher"
+    },
+    {
+      "text": "對方顯然沒想到我真的會測，陪我看了半天黑板，",
+      "expression": {
+        "d": "surprised"
+      }
+    },
+    {
+      "text": "直到剛才提醒的同學舉起藍夾，才把椅子推回去，自己也回了座位。\n\n",
+      "enter": [
+        "b"
+      ]
+    },
+    {
+      "text": "剛才提醒別拿紅夾的同學拿著藍夾過來，把裡頭的流程表放上講桌，朝後排點點頭，就回了座位。\n\n",
+      "exit": [
+        "d"
+      ]
+    },
+    {
+      "text": "剛才收起紅夾的同學這才走過來，抽出卡片遞給我：",
+      "exit": [
+        "b"
+      ],
+      "enter": [
+        "a"
+      ]
+    },
+    {
+      "text": "「老師，教師節快樂！」\n\n",
+      "speaker": "a",
+      "expression": {
+        "a": "happy"
+      }
+    },
+    {
+      "text": "翻開是全班的簽名。那截金色緞帶，原來是黏在我的火柴人肖像上，給我當領帶的。"
+    }
+  ]
+}

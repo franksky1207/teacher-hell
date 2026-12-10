@@ -1,0 +1,271 @@
+/* 20-G players share one DOM/AVG engine. This file is loaded after legacy layouts. */
+
+/* Orientation is not inferred from width. The root sets the phone marker from
+   handheld-phone capabilities; CSS only changes visibility, never game state.
+   Hidden controls are removed from sequential keyboard and pointer interaction. */
+.phase20-rotate-notice { display: none; }
+@media (orientation: landscape) {
+  html[data-phase20-phone="true"] :is(#app, .music-dock) { visibility: hidden; pointer-events: none; }
+  html[data-phase20-phone="true"] .phase20-rotate-notice {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    place-items: center;
+    padding: max(1rem, env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-right, 0px))
+      max(1rem, env(safe-area-inset-bottom, 0px)) max(1.5rem, env(safe-area-inset-left, 0px));
+    color: var(--desk-ink, #263431);
+    background: var(--desk-paper, #f6f0e4);
+    text-align: center;
+  }
+  .phase20-rotate-notice > div { width: min(36rem, 100%); }
+  .phase20-rotate-notice h2 { margin: 0; font-family: var(--desk-title, serif); }
+}
+
+/* Daily view: the scene and existing operations remain intact. Only meter
+   placement is changed. The action to open the teacher sheet is separate. */
+#app > main.game--story[data-revision] {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  padding-top: max(clamp(.45rem, 1.4vh, 1rem), env(safe-area-inset-top, 0px));
+  padding-right: max(clamp(.45rem, 1.4vw, 1rem), env(safe-area-inset-right, 0px));
+  padding-bottom: max(.5rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(clamp(.45rem, 1.4vw, 1rem), env(safe-area-inset-left, 0px));
+  overflow: hidden;
+}
+#app > main.game--story[data-revision] > .top {
+  /* Dedicated inline space for the two already-existing music controls. */
+  padding-inline-end: 6.4rem;
+  text-align: left;
+}
+#app > main.game--story[data-revision]:not(.game--active-dialogue) {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}
+#app > main.game--story[data-revision]:not(.game--active-dialogue) > .states {
+  position: static;
+  inset: auto;
+  z-index: 1;
+  width: min(100%, 66rem);
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin-inline: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto;
+  gap: .3rem;
+}
+#app > main.game--story[data-revision] > .states > .state-meter {
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  gap: .17rem;
+  padding: .3rem .5rem;
+  --status-tint: #deb983;
+}
+#app > main.game--story[data-revision] > .states > .state-meter:nth-child(1) { --status-tint: #accede; }
+#app > main.game--story[data-revision] > .states > .state-meter:nth-child(2) { --status-tint: #ead095; }
+#app > main.game--story[data-revision] > .states > .state-meter:nth-child(3) { --status-tint: #e2b5c1; }
+#app > main.game--story[data-revision] > .states > .state-meter:nth-child(4) { --status-tint: #b8d6ba; }
+#app > main.game--story[data-revision] > .states .state-meter__value { color: var(--status-tint); }
+#app > main.game--story[data-revision] > .states progress::-webkit-progress-value { background: var(--status-tint); }
+#app > main.game--story[data-revision] > .states progress::-moz-progress-bar { background: var(--status-tint); }
+#app > main.game--story[data-revision] > .states .state-detail-button {
+  width: fit-content;
+  min-height: 38px;
+  height: auto;
+  justify-self: end;
+  padding: .4rem .75rem;
+}
+#app > main.game--story[data-revision]:not(.game--active-dialogue) > .story--idle {
+  min-height: 0;
+  height: min(clamp(11.5rem, 23dvh, 15rem), 100%);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #app > main.game--story[data-revision]:not(.game--active-dialogue) > .states {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* An explicit story marker can be supplied by the controller. The structural
+   fallback only recognizes actual story presentations, never completion cards.
+   Do not touch images, canvas geometry, stage ratio or the authored option grid. */
+#app > main.game--story[data-revision]:is([data-phase20-story], .game--active-dialogue:has(> .story-view, > .p-career-view, > [data-tg-career])) {
+  grid-template-rows: minmax(0, 1fr);
+}
+#app > main.game--story[data-revision]:is([data-phase20-story], .game--active-dialogue:has(> .story-view, > .p-career-view, > [data-tg-career]))
+  > :is(.top, .game-nav, .states) {
+  display: none;
+}
+#app > main.game--story[data-revision] > :is(.p-career-view, [data-tg-career]) { min-height: 0; min-width: 0; }
+/* The special AVG keeps its established header+stage, including the first
+   appearance of incoming students and all existing results/transactions. */
+#app > main.game--story[data-phase20-avg] {
+  height: 100vh;
+  height: 100dvh;
+  padding-top: max(.5rem, env(safe-area-inset-top, 0px));
+  padding-right: max(.55rem, env(safe-area-inset-right, 0px));
+  padding-bottom: max(.55rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(.55rem, env(safe-area-inset-left, 0px));
+  overflow: hidden;
+}
+#app > main.game--story[data-phase20-avg] > header {
+  min-width: 0;
+  padding-inline-end: 6.4rem;
+  overflow-wrap: anywhere;
+}
+
+/* Exceptional long or large-text pages scroll inside their own dialogue
+   regions. No story grid columns, expressions or art anchors are replaced. */
+#app > main.game--story:is([data-revision], [data-phase20-avg]) .story-view--avg .story-bottom-frame {
+  min-height: min(clamp(11.5rem, 23dvh, 15rem), 55%);
+  max-height: min(77dvh, 100%);
+}
+#app > main.game--story:is([data-revision], [data-phase20-avg]) .story-view--avg:is([data-story-state="choosing"], [data-story-state="confirming"]) .story-bottom-frame {
+  max-height: min(82dvh, 100%);
+}
+#app > main.game--story:is([data-revision], [data-phase20-avg]) .story-view--avg :is(.story-reader, .story-inline-choice) {
+  min-height: 0;
+  flex: 0 1 auto;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-height: 700px) and (min-width: 651px) and (orientation: landscape) {
+  #app > main.game--story:is([data-revision], [data-phase20-avg]) .story-view--avg .story-bottom-frame {
+    min-height: min(clamp(7.75rem, 19dvh, 9.25rem), 50%);
+    max-height: min(55dvh, 100%);
+  }
+  #app > main.game--story:is([data-revision], [data-phase20-avg]) .story-view--avg:is([data-story-state="choosing"], [data-story-state="confirming"]) .story-bottom-frame {
+    max-height: min(64dvh, 100%);
+  }
+}
+
+@media (max-width: 760px) {
+  #app > main.game--story[data-revision] > .game-nav button,
+  #app > main.game--story[data-revision] > .states .state-detail-button,
+  #app > main.game--story[data-revision] > .story button,
+  #app > main.game--story:is([data-revision], [data-phase20-avg]) .story-view button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .music-dock button { min-width: 44px; min-height: 44px; }
+  .music-dock__panel { top: 3rem; }
+}
+
+/* Common full-screen reading surfaces. Headers are not part of the scroller.
+   In single/short columns only the current reading content owns scrolling. */
+#app > .overlay:has(> :is(.phase20-notebook-desk, .phase20-calendar-desk, .phase20-guide-desk)) {
+  padding: 0;
+  z-index: 10011;
+}
+#app > .overlay > .dialog:is(.phase20-notebook-desk, .phase20-calendar-desk, .phase20-guide-desk) {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+}
+#app > .overlay > .dialog:is(.phase20-notebook-desk, .phase20-calendar-desk, .phase20-guide-desk) > header {
+  min-width: 0;
+  width: min(100%, 98rem);
+  margin: 0 auto;
+  justify-content: space-between;
+  padding: .4rem var(--desk-gap, 1rem);
+}
+#app > .overlay > .dialog:is(.phase20-notebook-desk, .phase20-calendar-desk, .phase20-guide-desk) > header button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+#app > .overlay > .dialog:is(.phase20-notebook-desk, .phase20-calendar-desk, .phase20-guide-desk) > :not(header) {
+  width: min(100%, 98rem);
+  min-width: 0;
+  min-height: 0;
+  margin-inline: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: var(--desk-gap, 1rem);
+}
+#app > .overlay > .phase20-notebook-desk > .notebook,
+#app > .overlay > .phase20-notebook-desk .phase20-desk__body > .notebook {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(12.5rem, 17vw, 15rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(.6rem, 1.3vw, 1rem);
+  overflow: hidden;
+}
+.phase20-notebook-desk .notebook-tabs {
+  align-content: start;
+  overflow: auto;
+  min-height: 0;
+}
+.phase20-notebook-desk .notebook-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+}
+.phase20-notebook-desk :is(.notebook-person-details, .notebook-academic-details) { max-height: none; }
+.phase20-notebook-desk :is(.phase20-split, .roster-layout) > *,
+.phase20-notebook-desk :is(.phase20-chart, .roster-heat__cell, .notebook-academic-layout) { min-width: 0; }
+.phase20-notebook-desk :is(.phase20-scroll-x, .notebook-academic-table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.phase20-notebook-desk .notebook-academic-table th { white-space: normal; overflow-wrap: anywhere; }
+.phase20-notebook-desk .phase20-career__terms {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .4rem;
+}
+.phase20-notebook-desk .phase20-career__terms button { min-width: 0; padding-inline: .35rem; }
+@media (max-width: 1100px) {
+  .phase20-notebook-desk .phase20-career__terms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #app > .overlay > .phase20-notebook-desk > .notebook,
+  #app > .overlay > .phase20-notebook-desk .phase20-desk__body > .notebook {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: .45rem;
+  }
+  #app > .overlay > .phase20-notebook-desk .notebook-tabs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+  #app > .overlay > .phase20-notebook-desk .notebook-tabs .notebook-tab {
+    min-width: 44px;
+    min-height: 44px;
+    white-space: nowrap;
+    padding-inline: .11rem;
+    font-size: clamp(.68rem, 2.65vw, .91rem);
+    line-height: 1.25;
+    text-align: center;
+  }
+  .phase20-notebook-desk .phase20-career__terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phase20-notebook-desk .roster-list--cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Existing start controls and settings retain their normal document scroll,
+   and already defined slots/choices grids choose available columns on desktop. */
+@media (max-width: 760px) {
+  #app > .screen .stack button, #app > .screen .slots button,
+  #app > .home nav button, #app > .phase20-readonly button,
+  .phase20-sheet :is(button, select) { min-width: 44px; min-height: 44px; }
+  .phase20-sheet :is(input[type="search"], input[type="date"]) { max-width: 100%; }
+}

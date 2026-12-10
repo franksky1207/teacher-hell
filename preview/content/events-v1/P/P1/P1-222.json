@@ -1,0 +1,60 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P1-222",
+  "category": "P1",
+  "classification": {
+    "groupId": "g7",
+    "topicId": "21"
+  },
+  "title": "唯一一張桌子今天要留給別人",
+  "trigger": {
+    "slots": [
+      "afternoon"
+    ]
+  },
+  "pages": [
+    {
+      "text": "你進咖啡店前還把幾件事的先後想好了，打算在共享長桌一路做到傍晚。店內的男工作人員正在長桌旁擺一塊立牌，上頭寫著「活動保留」。",
+      "background": "outside-cafe",
+      "enter": [
+        "staff"
+      ]
+    },
+    {
+      "text": "不好意思，今天是只有那一邊不能坐，還是整張長桌都不開放？",
+      "speaker": "teacher",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "今天整張都要留喔。窗邊可以坐，只是桌面比較小。",
+      "speaker": "staff",
+      "presentation": "dialogue"
+    },
+    {
+      "text": "他把立牌擺正，沿長桌走進內側的門，門一闔就看不到人了。",
+      "pose": {
+        "staff": "side"
+      }
+    },
+    {
+      "text": "你背著包走到窗邊坐下，沒攤開原本帶來的紙，先拿出手機。",
+      "exit": [
+        "staff"
+      ]
+    },
+    {
+      "text": "你用那一小塊桌面查完今天非確認不可的兩個項目，紙本一張也沒攤。原本要在這裡連著做的部分，等晚上回到家再接著做。"
+    }
+  ],
+  "participants": {
+    "staff": {
+      "ref": "temporary:p1-222-staff",
+      "label": "店內的工作人員",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-03"
+      }
+    }
+  }
+}

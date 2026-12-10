@@ -69,20 +69,22 @@ async function paintStudent(canvas,manifest){
   const image=await cachedImage('student/'+id+'/'+wear+'/'+entry.sha256,
    fullSheetAssetUrl(id,wear,document.baseURI,entry.sha256));
   if(!canvas.isConnected)return;
-  const layout=calibratedPortraitLayout(image,entry);
-  const crop=fullSheetCrop(wear==='casual'?cell:expression,image.naturalWidth,image.naturalHeight);
+  const tile=canvas.hasAttribute('data-phase20-lazy-portrait');
   const notebook=canvas.closest('.notebook-student-portrait');
-  const dest=notebook?notebookPortraitCrop(entry,index,image.naturalWidth,image.naturalHeight):
+  const layout=notebook||tile?null:calibratedPortraitLayout(image,entry);
+  const crop=fullSheetCrop(wear==='casual'?cell:expression,image.naturalWidth,image.naturalHeight);
+  const dest=notebook||tile?notebookPortraitCrop(entry,index,image.naturalWidth,image.naturalHeight):
    layout&&portraitDestination(layout,index);
   const ctx=canvas.getContext('2d');
   if(!ctx||!dest)return;
-  canvas.width=notebook?dest.width:PORTRAIT_PREVIEW_STAGE.width;
-  canvas.height=notebook?dest.height:PORTRAIT_PREVIEW_STAGE.height;
+  const scale=tile ? .5 : 1;
+  canvas.width=notebook||tile?Math.round(dest.width*scale):PORTRAIT_PREVIEW_STAGE.width;
+  canvas.height=notebook||tile?Math.round(dest.height*scale):PORTRAIT_PREVIEW_STAGE.height;
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-  if(notebook){
+  if(notebook||tile){
    ctx.drawImage(image,crop.sx+dest.sx,crop.sy+dest.sy,dest.sw,dest.sh,
-    dest.dx,dest.dy,dest.dw,dest.dh);
+    dest.dx*scale,dest.dy*scale,dest.dw*scale,dest.dh*scale);
   }else{
    ctx.drawImage(image,crop.sx,crop.sy,crop.sw,crop.sh,dest.dx,dest.dy,dest.dw,dest.dh);
   }

@@ -1,0 +1,78 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-025",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "regular-exam"
+  },
+  "title": "同事的考務行程表",
+  "trigger": {
+    "poolRef": "regular-exam",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "peer": {
+      "label": "同事",
+      "ref": "person:p4-h3-schedule",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-02"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 0,
+    "情緒": -1,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "準備段考的空檔，同事在辦公室把排程攤開。考務和要處理的升學資料都寫在同一張，瞄一眼很容易看錯行。他把表推過來，請你一起確認今天原本就排好的交接時間。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "enter": [
+        "peer"
+      ],
+      "pose": {
+        "peer": "gesture"
+      }
+    },
+    {
+      "text": "我剛差點把旁邊那行當成考務。高三的事一多，看自己的字也會看岔。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "peer": "neutral"
+      },
+      "speaker": "peer"
+    },
+    {
+      "text": "交接看這一行，原本排的時間沒變。旁邊那行才是升學資料。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "teacher",
+      "pose": {
+        "peer": "gesture"
+      }
+    },
+    {
+      "text": "你把考務那行指給他看。他把手上的資料放回桌角，換成等一下交接要用的那疊。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "peer": "neutral"
+      }
+    },
+    {
+      "text": "好，不然我差點把待辦那疊當成等等要交的。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "peer"
+    }
+  ]
+}

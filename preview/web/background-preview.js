@@ -1,6 +1,11 @@
-import {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,BACKGROUND_VARIANT_LABELS,backgroundUrl} from './background-scenes.js';
+import * as catalogue from './background-scenes.js';
+const {BACKGROUND_GROUPS,BACKGROUND_ENTRIES,BACKGROUND_VARIANT_LABELS,backgroundUrl}=catalogue;
+// Historic candidate bundles supply provenance; formal V1 uses the regular catalogue.
+const BACKGROUND_PREVIEW_STATES=catalogue.BACKGROUND_PREVIEW_STATES??{};
+// Reuse the main catalogue label function. Historic candidate bundles lack it.
+export const shownVariant=entry=>catalogue.backgroundVariantLabel?.(entry)??(entry.seasonal&&entry.variant==='day'?'夏季':BACKGROUND_VARIANT_LABELS[entry.variant]??entry.variant);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function renderBackgroundPreview(){
+export function renderBackgroundPreview({allowOcclusionDemo=true}={}){
  return `<section class="background-preview" aria-label="背景圖預覽">
   <div class="background-layout">
    <aside class="background-sidebar" data-bg-sidebar>
@@ -10,7 +15,7 @@ export function renderBackgroundPreview(){
    <div class="background-main">
     <div class="background-controls"><div class="background-directions" role="group" aria-label="圖片方向">
      <button type="button" data-bg-direction="desktop" aria-pressed="true">橫式</button><button type="button" data-bg-direction="mobile" aria-pressed="false">直式</button>
-    </div><div class="background-variants" data-bg-variants role="group" aria-label="時段"></div></div>
+    </div><div class="background-variants" data-bg-variants role="group" aria-label="背景版本"></div></div>
     <div class="background-image-wrap" data-bg-wrap>
      <div class="background-frame background-frame--desktop" data-bg-frame>
       <img data-bg-image alt="" hidden>
@@ -18,8 +23,8 @@ export function renderBackgroundPreview(){
       <div class="background-cast" data-bg-cast hidden aria-hidden="true"></div>
      </div>
     </div>
-    <div class="background-nav-step"><button type="button" data-bg-prev>‹ 上一張</button><span data-bg-index>1／41</span><button type="button" data-bg-next>下一張 ›</button></div>
-    <div class="background-tools"><label>畫面遮擋測試 <select data-bg-cast-choice><option value="none">純背景</option><option value="one">單人＋對話框</option><option value="two">雙人＋對話框</option></select></label><button type="button" data-bg-expand>放大檢視</button></div>
+    <div class="background-nav-step"><button type="button" data-bg-prev>‹ 上一張</button><span data-bg-index>1／${BACKGROUND_ENTRIES.length}</span><button type="button" data-bg-next>下一張 ›</button></div>
+    <div class="background-tools">${allowOcclusionDemo?`<label>畫面遮擋測試 <select data-bg-cast-choice><option value="none">純背景</option><option value="one">單人＋對話框</option><option value="two">雙人＋對話框</option></select></label>`:''}<button type="button" data-bg-expand>放大檢視</button></div>
     <p class="background-status" data-bg-status role="status"></p>
     <p class="background-help">手機與桌機都能切換兩種圖片方向。缺少正式圖片時會顯示提示，不會用另一方向代替。</p>
    </div>
@@ -36,17 +41,17 @@ export function mountBackgroundPreview(root){
  const selected=()=>BACKGROUND_ENTRIES[index];
  const renderNav=()=>{
   nav.innerHTML=BACKGROUND_GROUPS.map(g=>{
-   const entries=BACKGROUND_ENTRIES.filter(x=>x.group===g.id),open=expanded===g.id;
-   return '<div class="background-group"><button type="button" class="background-group-title" data-bg-group="'+esc(g.id)+'" aria-expanded="'+open+'">'+esc(g.label)+'（'+entries.length+'）</button>'+
+   const open=expanded===g.id;
+   return '<div class="background-group"><button type="button" class="background-group-title" data-bg-group="'+esc(g.id)+'" aria-expanded="'+open+'">'+esc(g.label)+'（'+g.scenes.length+'）</button>'+
     (open?'<div class="background-scene-list">'+g.scenes.map(s=>'<button type="button" data-bg-scene="'+esc(s.id)+'" aria-current="'+(s.id===selected().scene)+'">'+esc(s.label)+'</button>').join('')+'</div>':'')+'</div>';
   }).join('');
  };
  const renderVariants=()=>{
   const e=selected(),scene=BACKGROUND_GROUPS.find(g=>g.id===e.group).scenes.find(s=>s.id===e.scene);
-  variants.innerHTML=scene.variants.map(v=>'<button type="button" data-bg-variant="'+esc(v)+'" aria-pressed="'+(e.variant===v)+'">'+BACKGROUND_VARIANT_LABELS[v]+'</button>').join('');
+  variants.innerHTML=scene.variants.map(v=>'<button type="button" data-bg-variant="'+esc(v)+'" aria-pressed="'+(e.variant===v)+'">'+esc(shownVariant({...e,variant:v}))+'</button>').join('');
  };
  const drawCast=()=>{
-  const type=choice.value;
+  const type=choice?.value??'none';
   cast.hidden=type==='none';
   cast.innerHTML=type==='none'?'':'<div class="background-people">'+Array.from({length:type==='two'?2:1},()=>'<span class="background-test-person"></span>').join('')+'</div><div class="background-test-dialog">對話框遮擋測試（示意）</div>';
  };
@@ -59,13 +64,15 @@ export function mountBackgroundPreview(root){
   prev.disabled=index===0;next.disabled=index===BACKGROUND_ENTRIES.length-1;
   indexLabel.textContent=(index+1)+'／'+BACKGROUND_ENTRIES.length;
   image.hidden=true;image.removeAttribute('src');missing.hidden=false;missing.textContent='正在檢查背景…';
-  status.textContent=e.groupLabel+'／'+e.sceneLabel+'／'+BACKGROUND_VARIANT_LABELS[e.variant]+'｜'+(direction==='desktop'?'橫式':'直式');
+  const state=BACKGROUND_PREVIEW_STATES[e.filename]??'正式素材';
+  status.textContent=e.groupLabel+'／'+e.sceneLabel+'／'+shownVariant(e)+'｜'+(direction==='desktop'?'橫式':'直式')+'｜' +state;
+  if(state==='尚未製作'){missing.textContent='尚未製作背景：'+e.sceneLabel;return;}
   const url=backgroundUrl(e,direction,document.baseURI),candidate=new Image();
   candidate.onload=()=>{
    if(token!==request||!root.isConnected)return;
    const ratio=direction==='desktop'?16/9:9/16;
    if(Math.abs(candidate.naturalWidth/candidate.naturalHeight-ratio)>.015){missing.textContent='圖片比例不符（預期 '+(direction==='desktop'?'16:9':'9:16')+'）';return;}
-   image.alt=e.sceneLabel+'／'+BACKGROUND_VARIANT_LABELS[e.variant]+'／'+(direction==='desktop'?'橫式':'直式');
+   image.alt=e.sceneLabel+'／'+shownVariant(e)+'／'+(direction==='desktop'?'橫式':'直式');
    image.src=url;image.hidden=false;missing.hidden=true;
   };
   candidate.onerror=()=>{if(token===request&&root.isConnected){missing.textContent=(direction==='desktop'?'橫式':'直式')+'背景尚未製作或載入失敗：'+e.filename;}};
@@ -84,7 +91,7 @@ export function mountBackgroundPreview(root){
  });
  root.querySelectorAll('[data-bg-direction]').forEach(b=>b.addEventListener('click',()=>{direction=b.dataset.bgDirection;update();}));
  prev.addEventListener('click',()=>pick(index-1));next.addEventListener('click',()=>pick(index+1));
- choice.addEventListener('change',drawCast);
+ choice?.addEventListener('change',drawCast);
  toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('background-sidebar--open');toggle.setAttribute('aria-expanded',String(open));});
  root.querySelector('[data-bg-expand]').addEventListener('click',()=>{
   if(document.fullscreenElement===wrap){document.exitFullscreen?.();return;}

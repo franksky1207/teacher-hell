@@ -1,0 +1,158 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-091",
+  "classification": {
+    "groupId": "anniversary",
+    "topicId": "2028:autumn:anniversary:12"
+  },
+  "title": "今年終於可以好好逛了！",
+  "trigger": {
+    "poolRef": "2028:autumn:anniversary:12",
+    "grades": [
+      3
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-010",
+      "label": "上午先說不用輪流顧攤的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-010",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-028",
+      "label": "上午一時不知道該往哪邊走的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-028",
+        "wear": "uniform-winter"
+      }
+    },
+    "c": {
+      "ref": "student-013",
+      "label": "中午推薦轉角攤位的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-013",
+        "wear": "uniform-winter"
+      }
+    },
+    "d": {
+      "ref": "student-037",
+      "label": "下午主動走向學弟妹攤位的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-037",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 3,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "上午，操場上的低年級攤位陸續熱鬧起來。班上兩個同學站在走道口，一位把兩手往口袋一插，說今年高三不用擺攤，終於沒有輪到幾點要回去顧的問題了。\n\n",
+      "light": "day",
+      "background": "school-anniversary-stalls",
+      "enter": [
+        "a",
+        "b"
+      ],
+      "expression": {
+        "a": "happy",
+        "b": "calm"
+      }
+    },
+    {
+      "text": "另一位往左看，又往右看。"
+    },
+    {
+      "text": "「可是以前一輪到休息，我就知道我要衝哪一攤。現在整個上午都能逛，突然不知道要先走哪一邊。」\n\n",
+      "speaker": "b"
+    },
+    {
+      "text": "兩人最後挑了人還不多的一排走。經過一攤賣手畫小卡的，一位蹲低一點，看見連桌邊那排小旗子也是手折的。"
+    },
+    {
+      "text": "另一位摸摸自己外套袖口，笑說以前站在桌後，只要有訪客彎下腰看久一點，他就會想是不是對方沒看懂，該不該開口介紹；現在換自己蹲在外面，才知道有時候只是想看看字怎麼畫得那麼小。\n\n",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "中午我到校園中庭，碰見另一位沒跟早上那兩個同行的同學。對方也剛逛完一圈，推薦我去看靠走道轉角的攤位。",
+      "light": "day",
+      "background": "school-courtyard",
+      "enter": [
+        "c"
+      ],
+      "exit": [
+        "a",
+        "b"
+      ],
+      "expression": {
+        "c": "calm"
+      }
+    },
+    {
+      "text": "聽他的說法，那家把手作小東西分成幾個淺格，站著看一眼就知道每格不一樣，也不必靠過去把別人擋住。\n\n"
+    },
+    {
+      "text": "「老師，你去的時候可以慢慢看。我早上就只是看，沒有人催我。」\n\n",
+      "speaker": "c"
+    },
+    {
+      "text": "我笑說，今年倒也沒有人等他逛完回去接班。那位同學這才把原本拿出來確認時間的手機收了回去："
+    },
+    {
+      "text": "「對耶。我都升高三了，怎麼看到時間還會先緊張一下？」\n\n",
+      "speaker": "c",
+      "expression": {
+        "c": "surprised"
+      }
+    },
+    {
+      "text": "下午回到操場，又有同學在走道上認出我。這位早上沒和那兩人一起逛，中午也沒來聊過攤位。",
+      "light": "day",
+      "background": "school-anniversary-stalls",
+      "enter": [
+        "d"
+      ],
+      "exit": [
+        "c"
+      ],
+      "expression": {
+        "d": "calm"
+      }
+    },
+    {
+      "text": "旁邊的學弟妹正在招呼路人，還把牌子斜斜舉起來，讓對面那排的人也看得見。"
+    },
+    {
+      "text": "那位高三同學停在桌外看了一會兒，對我說："
+    },
+    {
+      "text": "「以前我們在攤位裡，也會想大家能不能不要光從前面經過。現在換我，才發現光走近一步，對面的人就馬上看見了。」\n\n",
+      "speaker": "d"
+    },
+    {
+      "text": "話才說完，那攤正好有人往我們這邊比了個歡迎的手勢。同學笑著往前一步，還回頭對我說："
+    },
+    {
+      "text": "「走啊老師。今年換我們來捧場。看久一點也不用趕回去顧攤。」",
+      "speaker": "d",
+      "expression": {
+        "d": "happy"
+      }
+    }
+  ]
+}

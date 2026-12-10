@@ -1,3 +1,4 @@
+import {playerValueComparison} from './phase20-panel-format.js';
 /** 14-F1: saved annual/failure results only; never infer a grade on failure.
  * No gameplay writes, no hidden outcome projection or second assessment engine.
  */
@@ -35,7 +36,7 @@ export function renderYearResult(result,page=0){
  if(!result||!['failure','success'].includes(result.kind)||!Number.isInteger(page)||page<0||page>3)throw new TypeError('Invalid annual result or page');
  const failed=result.kind==='failure',title=failed?'本學年導師職務中斷':'本學年正式結算',head='<p class="notebook-hint">遊玩第 '+esc(result.year)+' 學年・'+esc(result.date)+'・第 '+(page+1)+'／4 頁</p>';
  const summary=result.summary?'<p class="year-result-summary">'+esc(result.summary)+'</p>':'<p>本學年的正式結果已記錄。</p>';
- const pairs=names.map(name=>{const v=result.comparison[name];return '<tr><th scope="row">'+esc(name)+'</th><td>'+fmt(v?.start)+'</td><td>'+fmt(v?.end)+'</td><td>'+(typeof v?.delta==='number'&&v.delta>0?'+':'')+fmt(v?.delta)+'</td></tr>';}).join('');
+ const pairs=names.map(name=>{const v=result.comparison[name],{start,end,delta}=playerValueComparison(name,v?.start,v?.end);return '<tr><th scope="row">'+esc(name)+'</th><td>'+start+'</td><td>'+end+'</td><td>'+delta+'</td></tr>';}).join('');
  const causes=result.causes??[],events=result.events??[];
  const contents=[
   '<h3>'+esc(title)+'</h3>'+summary+(failed?'<p>此結果不是年度評級，也不代表相關處分一定合法。</p>':'<p>正式評等：'+esc(result.grade??'未評定')+'・分數 '+fmt(result.score)+'</p>'),

@@ -1,0 +1,108 @@
+/* Player guide only: a single navigation tree and independently scrolling text. */
+.overlay:has(.phase20-guide-dialog) { padding: 0; }
+.phase20-guide-dialog.dialog {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+.phase20-guide-dialog.dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: max(.5rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) .5rem max(1rem, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid var(--desk-edge, #c7bba9);
+}
+.phase20-guide-dialog.dialog > header h2 { margin: 0; }
+.phase20-guide-dialog.dialog > :not(header) { min-height: 0; }
+.career-guide {
+  --guide-ink: #271f18;
+  --guide-paper: #fbf4e6;
+  --guide-accent: #644b33;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  color: var(--guide-ink);
+  background: var(--guide-paper);
+}
+.career-guide__navigation {
+  display: grid;
+  min-height: 0;
+  padding: 1rem .6rem max(1rem, env(safe-area-inset-bottom, 0px));
+  border-right: 1px solid #d6c3a3;
+  background: #eee2ca;
+}
+.career-guide__toc {
+  display: grid;
+  gap: .2rem;
+  align-content: start;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+.career-guide button[data-action^="career-guide-chapter:"], .career-guide .career-guide__toggle {
+  min-height: 2.75rem;
+  text-align: start;
+}
+.career-guide__toc [aria-current="page"] {
+  background: var(--guide-accent);
+  color: #fff8e9;
+  border-color: var(--guide-accent);
+}
+.career-guide button:focus-visible { outline: 2px solid #214d78; outline-offset: -2px; }
+.career-guide .career-guide__toggle { display: none; }
+.career-guide__article {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  line-height: 1.75;
+}
+.career-guide__article > header {
+  display: block;
+  min-height: 8rem;
+  padding: 1rem max(1rem, calc((100% - 50rem)/2));
+  color: #fff8ef;
+  text-shadow: 0 1px 2px #251b13;
+  background: linear-gradient(100deg,#251e19ed,#533b28ba), var(--guide-art-desktop, none) center 48%/cover;
+  border-bottom: 2px solid #a58453;
+}
+.career-guide__article > header p { margin: 0 0 .3rem; letter-spacing: .08em; }
+.career-guide__article > header h3 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.85rem); }
+.career-guide__body { margin: 0 auto; max-width: 52rem; padding: 1rem; }
+.career-guide__body p { margin: 0 0 1rem; }
+.career-guide__definitions { display: grid; grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr); margin: 0 0 1.1rem; gap: .4rem .85rem; }
+.career-guide__definitions dt { font-weight: 700; }
+.career-guide__definitions dd { margin: 0; }
+.career-guide__flow { margin: 1rem 0; padding: .7rem; background: #efe3cb; border-inline-start: .2rem solid #9d7c48; }
+.career-guide__flow figcaption { font-weight: 700; }
+.career-guide__flow ol { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin: .5rem 0; padding-inline-start: 1.25rem; }
+.career-guide__body footer { padding-top: .4rem; border-top: 1px solid #d6c3a3; }
+.career-guide__body footer button { margin: .15rem .3rem .15rem 0; }
+@media (max-width: 760px) {
+  .career-guide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0,1fr); }
+  .career-guide__navigation { grid-template-rows: auto minmax(0, 1fr); padding: .3rem .65rem; border-right: 0; border-bottom: 1px solid #d6c3a3; }
+  .career-guide__navigation:not([data-expanded]) .career-guide__toc { display: none; }
+  .career-guide__toc { max-height: 17rem; max-height: min(37dvh, 17rem); }
+  .career-guide__toc button { min-height: 44px; }
+  .career-guide .career-guide__toggle { display: block; width: 100%; min-height: 44px; }
+  .career-guide__toggle::after { content: "▾"; float: inline-end; margin-inline-start: .4rem; }
+  .career-guide__toggle[aria-expanded="true"]::after { content: "▴"; }
+  .career-guide__article > header { padding: .7rem .85rem; min-height: 0; background-image: linear-gradient(100deg,#251e19eb,#533b28bb), var(--guide-art-mobile,none); }
+  .career-guide__body { padding: .65rem .85rem; }
+  .career-guide__definitions { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .career-guide__definitions dd { margin-bottom: .55rem; }
+}

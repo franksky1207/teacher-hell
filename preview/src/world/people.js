@@ -15,17 +15,19 @@ export function samplePersonal(code, rng) {
   if (['2-1','2-2','2-3'].includes(code)) return 100 * rng.next() ** 2;
   return rng.chance(0.25) ? 100*rng.next() : 50*(rng.next()+rng.next());
 }
-export function sampleRecord(applicable, rng, personal = false) {
+// Midpoints of the uint32 grid are symmetric about 1/2, including discrete endpoints.
+export const sampleCenteredUnit=rng=>(rng.nextUint32()+0.5)/0x100000000;
+export function sampleRecord(applicable, rng, personal = false, centered = false) {
   const result = createRecord(applicable);
-  for (const code of Object.keys(result)) result[code] = personal ? samplePersonal(code,rng) : 100*rng.next();
+  for (const code of Object.keys(result)) result[code] = personal?(centered?50*(sampleCenteredUnit(rng)+sampleCenteredUnit(rng)):samplePersonal(code,rng)):100*(centered?sampleCenteredUnit(rng):rng.next());
   validateRecord(result);
   return result;
 }
-export function createPerson(id, kind, roleIds, rng) {
+export function createPerson(id, kind, roleIds, rng, {centered=false}={}) {
   identifier(id); validateRoles(roleIds);
   if (!['student','caregiver','other'].includes(kind)) throw new RangeError('Unknown person kind');
   return { id, kind, roleIds:[...roleIds].sort((a,b)=>a-b), familyId:null,
-    values:sampleRecord(kind === 'student' ? STUDENT_CODES : CAREGIVER_CODES,rng,true) };
+    values:sampleRecord(kind === 'student' ? STUDENT_CODES : CAREGIVER_CODES,rng,true,centered) };
 }
 
 /** Apply once during initialization, after individual factors and household facts exist. */

@@ -1,5 +1,5 @@
+import {isDirectCareer} from './phase20-rules.js';
 import {isCampOpeningPosition} from './schedule.js';
-import { runtimeSlot } from './aftercare-calendar.js';
 import { compileCohortCompletion,beforeCohortCompletion } from './cohort.js';
 import { failureResult } from './homeroom.js';
 /** Annual observations are projections of the world journal, never writable scores.
@@ -9,7 +9,7 @@ import { rateAnnual } from '../assessment/annual.js';
 import { development,mean } from '../assessment/grading.js';
 import { canonicalData } from '../changes/settlement.js';
 import { assertShape,ABILITY_NAMES,STATE_NAMES } from '../player/panel.js';
-import { planMode,careerRange,positionFor,nextPosition,calendarDay,gradeAt,slotOccupancy,cursorFor,yearData } from '../calendar/calendar.js';
+import { planMode,careerRange,positionFor,nextPosition,calendarDay,gradeAt,cursorFor,yearData } from '../calendar/calendar.js';
 import { academicTermClosed,academicState,readAcademicQualification } from './academics.js';
 import { pendingSemesterReview,REVIEW_KEY } from './reviews.js';
 
@@ -80,22 +80,6 @@ export function annualEvidence(w,{end=snapshot(w,'end'),endRelations=relations(w
   records.push({id,kind,...header,factId,cohortId,subjectId,importance:1,responsibility:1,quality,completion,accountability,significant});
   evidenceRefs.push(id);sources.push({id,factId,nature:kind==='relationship'?'recorded-directed-perception':'objective-domain-observation',...source});
  }
- const campus=history.filter(h=>h.type==='campus'),lessons=campus.filter(h=>h.data.slot.teachingAutomatic);
- if(lessons.length){
-  // Same membership checks and receipts, indexed only for this evidence query.
-  const resultsByEvent=new Map(),ordinaryEventIds=new Set();
-  for(const e of w.events){if(!resultsByEvent.has(e.id))resultsByEvent.set(e.id,new Set());for(const result of e.results)resultsByEvent.get(e.id).add(result.id);if(!/^(procedure:|activity:)/.test(e.definitionId))ordinaryEventIds.add(e.id);}
-  const complete=lessons.filter(h=>h.data.operations.some(o=>o.type==='result'&&resultsByEvent.get(o.eventId)?.has(o.id)));
-  // This measures delivery of actual assigned lessons, not educational excellence.
-  let position=baseline.at,required=0;
-  const occupied=new Set(history.filter(h=>h.eventId&&ordinaryEventIds.has(h.eventId)).map(h=>`${h.at.date}/${h.at.slotId}`));
-  for(;;){const day=calendarDay(position.date,gradeAt(position.date,r(w).plan.startYear),r(w).plan.calendarVersion),table=r(w).plan.tables.find(t=>t.semesterId===day.courseSemesterId);
-   if(table&&runtimeSlot(w,position.date,position.slotId,slotOccupancy(position.date,day.grade,position.slotId,table,r(w).plan.calendarVersion)).teachingAutomatic&&!occupied.has(`${position.date}/${position.slotId}`))required++;
-   if(position.date===w.position.date&&position.slotId===w.position.slotId)break;position=nextPosition(position,r(w).plan.startYear,planMode(r(w).plan),r(w).plan.calendarVersion);
-  }
-  const delivery=100*complete.length/Math.max(required,complete.length);
-  observe('handling','lesson-delivery',header.playerId,delivery,delivery,delivery,{criterion:'assigned-lessons-with-confirmed-domain-results',historyIds:lessons.map(h=>h.id),eventIds:[],factIds:lessons.flatMap(h=>h.data.operations.filter(o=>o.type==='fact').map(o=>o.id))});
- }
  // A lawful committee's finding is distinct from allegations and NPC displeasure.
  const decisions=[...new Map(history.filter(h=>h.type==='institution'&&h.data.operation.change.action==='step'&&h.data.operation.change.step==='decide').map(h=>[h.data.result.id,h])).values()];
  const counted=new Set(),latestCases=new Map(history.filter(h=>h.type==='institution'&&h.data.result?.rule).map(h=>[h.data.result.id,h.data.result]));
@@ -141,14 +125,18 @@ function eligibility(w){
  need(day.annualBoundary&&day.slots.at(-1).id===w.position.slotId,'June final examination boundary required');
  need(r(w).history.some(h=>h.type==='slot-complete'&&h.cursor===r(w).plan.cursor),'complete final slot first');
  const reviews=r(w).history.filter(h=>h.type==='semester-review'&&positionFor(h.at.date,h.at.slotId,r(w).plan.startYear,planMode(r(w).plan),r(w).plan.calendarVersion).serviceYear===w.position.serviceYear);need(reviews.length===2&&reviews.every(h=>r(w).history.some(a=>a.type==='semester-review-read'&&a.data.reviewId===h.id)),'both semester reports must be read');
- const coverage=annualCoverage(w);need(!coverage.missing.length&&!coverage.undrawnDates.length,'incomplete legal slots or daily event draws');
+ const coverage=annualCoverage(w);need(!coverage.missing.length&&(isDirectCareer(w)||!coverage.undrawnDates.length),'incomplete legal slots or daily event draws');
  const academics=academicState(w),y=r(w).plan.startYear+w.position.serviceYear-1;need([`${y}:autumn`,`${y+1}:spring`].every(id=>academicTermClosed(w,academics.terms[id])),'both academic semesters must be formally closed');
  return {coverage,reviews};
 }
+// Completing the year and having enough evidence to grade it are separate facts.
+export const acceptsMissingHandling=rating=>rating.status==='rated'||(rating.status==='insufficient'&&rating.missing?.length===1&&rating.missing[0].reason==='missing-handling-outcomes');
 export function compileAnnualSuccess(w){
  need(!annualResult(w),'year is already settled');
  const {coverage,reviews}=eligibility(w);
- const end=snapshot(w,'end'),endRelations=relations(w),evidence=annualEvidence(w,{end,endRelations});need(evidence.rating.status==='rated','formal evidence is insufficient');
+ const end=snapshot(w,'end'),endRelations=relations(w),direct=isDirectCareer(w);
+ const evidence=direct?null:annualEvidence(w,{end,endRelations});
+ need(direct||acceptsMissingHandling(evidence.rating),'formal evidence is insufficient');
  return {version:1,year:w.position.serviceYear,attemptId:w.identity.attemptId,status:'success',at:structuredClone(w.position),untilOrder:r(w).history.length,coverage,reviewIds:reviews.map(h=>h.id),end,endRelations,evidence,
   comparison:Object.fromEntries(names.map(name=>[name,{start:w.extensions[ANNUAL_KEY].start.abilities[name]??w.extensions[ANNUAL_KEY].start.states[name],end:end.abilities[name]??end.states[name],delta:(end.abilities[name]??end.states[name])-(w.extensions[ANNUAL_KEY].start.abilities[name]??w.extensions[ANNUAL_KEY].start.states[name])}])),summary:'本學年依正式校曆及已保存的世界證據完成結算；未結事項及人物歷史保留。'};
 }
@@ -194,7 +182,7 @@ export function validateAnnualObservations(w){
   const qualified=eligibility(before);need(same(qualified.reviews.map(h=>h.id),h.data.reviewIds),'annual semester links differ');
   const owner=r(w).commits.find(c=>c.id===h.operationId&&c.attemptId===h.attemptId);need(JSON.parse(owner.request).operations.length===1&&JSON.parse(owner.request).operations[0].type==='settle-school-year','annual result requires an isolated settlement request');
   // Rebuild every source and every N7 component on restore; saved scores are not authority.
-  const evidence=annualEvidence(before,{end:h.data.end,endRelations:h.data.endRelations,untilOrder:h.data.untilOrder});need(same(evidence,h.data.evidence),'annual evidence or N7 rating changed');
+  const direct=isDirectCareer(w),evidence=direct?null:annualEvidence(before,{end:h.data.end,endRelations:h.data.endRelations,untilOrder:h.data.untilOrder});need(same(evidence,h.data.evidence),'annual evidence or N7 rating changed');
   const openingCursor=cursorFor(baseline.at.date,baseline.at.slotId,r(w).plan.startYear,r(w).plan.calendarVersion),edges=new Map(baseline.relations.map(e=>[e.id,structuredClone(e.values)]));
   for(const change of before.extensions['teacher-hell/world'].history.filter(h=>h.type==='effect'&&h.cursor>=openingCursor).flatMap(h=>h.data.observed??[]))if(change.target.kind==='relationship'&&edges.has(change.target.id)){
    const values=edges.get(change.target.id);need(values[change.code]===change.before,'annual relationship observation chain differs');values[change.code]=change.after;
@@ -208,8 +196,8 @@ export function validateAnnualObservations(w){
    const endpoint=completion?beforeCohortCompletion(w,completion):w;
    need(same(snapshot(endpoint,'end'),h.data.end)&&same(relations(endpoint),h.data.endRelations),'annual endpoint differs from the current world');
   }
-  need(same(annualCoverage(before),h.data.coverage)&&!h.data.coverage.missing.length&&!h.data.coverage.undrawnDates.length,'annual coverage changed');
-  need(h.data.status==='success'&&h.data.year===before.position.serviceYear&&evidence.rating.status==='rated','invalid annual success');
+  need(same(annualCoverage(before),h.data.coverage)&&!h.data.coverage.missing.length&&(direct||!h.data.coverage.undrawnDates.length),'annual coverage changed');
+  need(h.data.status==='success'&&h.data.year===before.position.serviceYear&&(direct||acceptsMissingHandling(evidence.rating)),'invalid annual success');
   need(names.every(name=>{const c=h.data.comparison[name];return c&&c.start===(baseline.start.abilities[name]??baseline.start.states[name])&&c.end===(h.data.end.abilities[name]??h.data.end.states[name])&&c.delta===c.end-c.start;}),'annual twelve-value comparison differs');
  }
 }

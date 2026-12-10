@@ -1,0 +1,72 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-064",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-3",
+    "topicId": "parents"
+  },
+  "title": "孩子回家都說還好",
+  "trigger": {
+    "poolRef": "parents",
+    "grades": [
+      3
+    ],
+    "slots": [
+      "morning"
+    ]
+  },
+  "participants": {
+    "parent": {
+      "label": "家長",
+      "ref": "person:p4-grade3-parent-64",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-male-01"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 2,
+    "情緒": 0,
+    "掌控": -1
+  },
+  "pages": [
+    {
+      "text": "家長日上午，一位家長在教室問你，孩子最近準備考試是什麼情況。家長說，回去問讀得怎樣是還好，問考得怎樣也是還好，講的是哪一種還好，實在聽不出來。",
+      "background": "school-classroom",
+      "light": "day",
+      "enter": [
+        "parent"
+      ],
+      "pose": {
+        "parent": "neutral"
+      }
+    },
+    {
+      "text": "我也不是要他現在報分數。是想知道他有沒有遇到什麼地方，卡著沒人問。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "neutral"
+      },
+      "speaker": "parent"
+    },
+    {
+      "text": "這幾天我有看他拿以前的練習出來，圈了兩個還沒弄懂的地方。那兩處他都有來問，問完也試著自己再做一次。",
+      "background": "school-classroom",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "家長聽到他會拿著練習來問，才點了點頭。分數還不知道，但下次聽到那兩個字，至少不用拿它來猜孩子有沒有找人問。",
+      "background": "school-classroom",
+      "light": "day",
+      "pose": {
+        "parent": "neutral"
+      }
+    }
+  ]
+}

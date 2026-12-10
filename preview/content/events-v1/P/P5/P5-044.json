@@ -1,0 +1,115 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-044",
+  "classification": {
+    "groupId": "halloween",
+    "topicId": "2027:autumn:halloween:123"
+  },
+  "title": "這個裝扮到底算什麼？",
+  "trigger": {
+    "poolRef": "2027:autumn:halloween:123",
+    "slots": [
+      "p6",
+      "p7"
+    ],
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-013",
+      "label": "把制服領子立起來的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-013",
+        "wear": "uniform-summer"
+      }
+    },
+    "b": {
+      "ref": "student-036",
+      "label": "扮沒睡醒的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-036",
+        "wear": "uniform-summer"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 1,
+    "情緒": 4,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "萬聖節活動開始沒多久，教室前排有個同學把制服領子立起來，兩手握著書包背帶，站到我面前。\n\n",
+      "light": "day",
+      "background": "school-classroom",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「老師，我今天是被段考追趕的高中生。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "我問：",
+      "light": "day"
+    },
+    {
+      "text": "「我還以為你只是在等我讓開。」\n\n",
+      "light": "day",
+      "speaker": "teacher"
+    },
+    {
+      "text": "「老師你先不要讓開。你一讓開，段考就看得到我了。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "旁邊那位連領子都不動，只把眼睛睜到一半：",
+      "light": "day",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「我是星期一第一節還沒睡醒的人。老師，你看，我這個不用換衣服。」\n\n",
+      "light": "day",
+      "speaker": "b"
+    },
+    {
+      "text": "我正想問這跟平常究竟差在哪裡，立領那位已經替我想好：",
+      "light": "day"
+    },
+    {
+      "text": "「你可以扮難得不用改作業的老師。筆放下就行。」\n\n",
+      "light": "day",
+      "speaker": "a"
+    },
+    {
+      "text": "我把筆一擱。演沒睡醒的同學抬眼看了我一下，立刻坐直了：",
+      "light": "day",
+      "expression": {
+        "b": "surprised"
+      }
+    },
+    {
+      "text": "「老師，你看起來也太開心了吧。我這個星期一突然有點醒了。」",
+      "light": "day",
+      "speaker": "b"
+    }
+  ]
+}

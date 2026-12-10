@@ -1,8 +1,10 @@
+import {hasDirectTeacher} from "../player/direct-abilities.js";
+import {extendFormalStoryValues} from '../world/formal-story-values.js';
 import { readAcademicQualification } from './academics.js';
 /** School domain adapter for the existing atomic world transaction. */
 import { assertShape } from '../player/panel.js';
 import { applySchoolOperation, enrollmentEligibility, homeroomMovementBudget } from '../world/registry.js';
-import { ensureRelationships } from '../world/world.js';
+import { applyDirectTransferIn,ensureRelationships } from '../world/world.js';
 import { yearData } from '../calendar/calendar.js';
 import { ensure, runtimeOf, findFact } from './model.js';
 
@@ -14,12 +16,14 @@ export function executeSchool(world,op,numericSession){
  if(change.type==='school-initialize'){
   ensure(op.basisFactId===null&&!original&&world.enrollments.length===0&&runtimeOf(world).revision===0,'MIGRATION','School initialization requires an untouched runtime');
   ensure(change.academicYear===(plan.startYear??Number(at.slice(0,4))),'TIME','Initial school year differs from calendar');
- }else if(['school-year','school-cohort'].includes(change.type)){
+ }else if(change.type==='school-cohort'){
+  ensure(false,'ANNUAL','Replacing the original homeroom cohort is not supported');
+ }else if(change.type==='school-year'){
   ensure(op.basisFactId===null,'SCHEMA','Annual school structure uses the calendar boundary');
-  const target=change.academicYear??original?.academicYear;
+  const target=change.academicYear;
   const y=yearData(target),dayBefore=new Date(Date.parse(`${y.summerCamp}T00:00:00Z`)-86400000).toISOString().slice(0,10);
   ensure(at>=dayBefore&&at<=y.autumnStart,'TIME','Annual affiliations change only at the summer opening boundary');
-  if(change.type==='school-year')ensure(target===Number(at.slice(0,4)),'TIME','School year cannot run ahead of time');
+  ensure(target===Number(at.slice(0,4)),'TIME','School year cannot run ahead of time');
  }else{
   ensure(op.basisFactId!==null,'REFERENCE','School changes require an objective causal fact');
   const fact=findFact(world,op.basisFactId);
@@ -40,14 +44,29 @@ export function executeSchool(world,op,numericSession){
   if(change.type==='school-leave'&&change.status==='incomplete'){const q=readAcademicQualification(world,change.personId);ensure(q.version===2&&!q.eligible&&!q.certificateEligible,'ACADEMIC_QUALIFICATION','Incomplete qualification differs');}
   if(change.type==='school-enroll'&&change.action==='repeat')ensure(readAcademicQualification(world,change.personId).repeatEligible,'ACADEMIC_QUALIFICATION','Repeat requires an actual academic qualification');
  }
+ if(hasDirectTeacher(numeric)&&change.type==='school-enroll'&&change.action==='transfer-in'&&change.personId===null){
+  const next=numericSession.snapshot();
+  next.evolution.world=applyDirectTransferIn(numeric,change,at,world.identity.careerId);
+  return {snapshot:next,data:{change:structuredClone(change),basisFactId:op.basisFactId}};
+ }
+ const priorFormal=numeric.formalStoryValues;
+ if(priorFormal&&!hasDirectTeacher(numeric))delete numeric.formalStoryValues;
  numeric=applySchoolOperation(numeric,change,at);
  // New families receive the existing N3 priors, never a second numeric formula.
- const pairs=[];
+ const pairs=[], activeStudents=new Set(numeric.classroom.studentIds);
+ const formalStoryEnabled=priorFormal||change.type==='school-initialize'&&plan.validation==='fixed-calendar-v2'&&Number.isFinite(numeric.player.initial?.person['9-4']);
  for(const link of numeric.careLinks){
   if(!originalPeople.has(link.studentId))pairs.push([link.studentId,link.caregiverId],[link.caregiverId,link.studentId]);
+  // The directed edge already has a lawful care-assignment basis. Formal
+  // T/G effects need a real 5-* holder before the first family story.
+  if(formalStoryEnabled&&activeStudents.has(link.studentId))pairs.push([link.caregiverId,world.identity.playerId]);
  }
  for(const id of numeric.classroom.studentIds)pairs.push([id,world.identity.playerId],[world.identity.playerId,id]);
  numeric=ensureRelationships(numeric,pairs);
+ if(formalStoryEnabled){
+  if(priorFormal)numeric.formalStoryValues=priorFormal;
+  numeric.formalStoryValues=extendFormalStoryValues(numeric,world.identity.careerId);
+ }
  const next=numericSession.snapshot();next.evolution.world=numeric;
  return {snapshot:next,data:{change:structuredClone(change),basisFactId:op.basisFactId}};
 }

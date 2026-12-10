@@ -1,3 +1,12 @@
+import {validatePhase20Avg} from './phase20-avg-state.js';
+import {validateAcademicMovements} from './academic-movement.js';
+import {isDirectCareer} from './phase20-rules.js';
+import {PHASE20_RATING_KEY,validatePhase20RatingData,capturePhase20RatingOpening} from './phase20-rating-data.js';
+import {hasDirectTeacher,validateOpeningAbilities} from '../player/direct-abilities.js';
+import {validateTeacherStateHistory} from "./teacher-state-policy.js";
+import {validatePanelSettlementReads} from './panel-settlement.js';
+import {validateTgCareerHistory} from './tg-career-state.js';
+import {validatePCareerHistory} from './p-career-state.js';
 import { projectIssues } from './issues.js';
 import { validateAftercareHistory } from './aftercare.js';
 import { validateCohortCompletions } from './cohort.js';
@@ -137,11 +146,10 @@ export function validateWorldState(world) {
   if(school){
     for(const record of [...school.enrollments,...school.assignments])ensure(record.from<=world.position.date&&(record.until===null||record.until<=world.position.date),'TIME','School history extends into the future');
     for(const t of school.transfers)ensure(t.createdAt<=world.position.date&&(t.completedAt===null||t.completedAt<=world.position.date),'TIME','Transfer result extends into the future');
-    if(isFormal(r.plan))for(const table of r.plan.tables)ensure(table.classes.every(c=>school.classes[c.id]?.cohortStart===c.cohortStart)&&Object.hasOwn(school.classes,table.homeClassId),'TIMETABLE','Saved timetable references an unknown school class');
   }
   assertShape(r,['version','revision','plan','facts','claims','knowledge','disclosures','history','commits','stages','effects','numericArchives']);
   ensure(r.version===1&&Number.isSafeInteger(r.revision)&&r.revision>=0,'VERSION','Unknown world runtime version/revision');
-  validatePlan(r.plan);if(r.plan.validation==='fixed-calendar-v2')ensure(world.numeric.evolution.world.player.year===world.position.serviceYear,'TIME','Three-year numeric play year differs from calendar');if(isFormal(r.plan))ensure(Object.hasOwn(world.random,'schedule'),'RANDOM','Formal timetable random stream is missing');ensure(same(world.position,planPosition(r.plan)),'TIME','Position is not the plan cursor');
+  validatePlan(r.plan);if(r.plan.validation==='fixed-calendar-v2')ensure(world.numeric.evolution.world.player.year===world.position.serviceYear,'TIME','Three-year numeric play year differs from calendar');if(isFormal(r.plan))ensure(!Object.hasOwn(world.random,'schedule'),'RANDOM','Obsolete random stream');ensure(same(world.position,planPosition(r.plan)),'TIME','Position is not the plan cursor');
   for(const name of ['facts','claims','knowledge','disclosures','history','commits','stages','effects','numericArchives'])ensure(Array.isArray(r[name]),'SCHEMA',`${name} must be an array`);
   // Bind opt-in identity to its existing initialization ledger, so changing all plan
   // tags together cannot silently reinterpret an initialized three-year world as v1.
@@ -152,7 +160,22 @@ export function validateWorldState(world) {
     else ensure(!marked,'MODE','Three-year initialization cannot become a legacy world');
   }
   const numericWorld=world.numeric.evolution.world,experienced=numericWorld.player.version===2;
-  if(r.plan.career?.version===2&&r.revision>0){
+  const direct=isDirectCareer(world);
+  ensure(direct===hasDirectTeacher(numericWorld),'VERSION','Teacher profile and save rule generation differ');
+  if(direct&&r.revision>0){
+    ensure(r.plan.validation==='fixed-calendar-v2'&&r.plan.career,'MODE','Direct profiles require the formal three-year calendar');
+    const c=r.plan.career;
+    ensure(!!numericWorld.background===(c.difficulty!=='hard'),'MODE','Direct veteran provenance differs from difficulty');
+    if(numericWorld.background)ensure(numericWorld.background.subject===r.plan.subject&&numericWorld.player.origin.seed===c.backgroundSeed&&numericWorld.player.origin.count===(c.difficulty==='normal'?4:6),'MODE','Direct background differs from career');
+    const rating=world.extensions[PHASE20_RATING_KEY];
+    ensure(rating,'SCHEMA','Direct profile requires a verified rating opening');
+    validatePhase20RatingData(rating,world.identity.careerId,numericWorld.registry?.cohorts.find(c=>c.startYear===r.plan.startYear)?.classId,world);
+    if(r.revision===1&&world.position.date==='2026-07-20'&&world.position.slotId==='early'){
+      validateOpeningAbilities(numericWorld.player.abilities,r.plan.career.difficulty);
+      ensure(same(rating.opening,capturePhase20RatingOpening(world).opening),'SCHEMA','Rating opening differs from actual inputs');
+    }
+  }else ensure(!Object.hasOwn(world.extensions,PHASE20_RATING_KEY),'VERSION','Legacy save cannot claim a new opening rating baseline');
+  if(!direct&&r.plan.career?.version===2&&r.revision>0){
     const c=r.plan.career;
     ensure(numericWorld.school.mode==='private','MODE','Formal T2 careers require the same private school');
     ensure(experienced===(c.difficulty!=='hard'),'MODE','Experienced initialization differs from difficulty');
@@ -247,11 +270,15 @@ export function validateWorldState(world) {
   }
   for(const stage of r.stages){assertShape(stage,['id','eventId','order']);validateId(stage.id,'stage');findEvent(world,stage.eventId);ensure(r.history[stage.order-1]?.stageId===stage.id,'LEDGER','Stage lacks history');}
   const receipts=new Map(world.numeric.receipts.map(receipt=>[key(world.numeric.attemptId,receipt.id),receipt]));
+  let openingAbilities=direct?world.extensions['teacher-hell/semester-reviews']?.abilities??null:null;
   for(const archive of r.numericArchives){
     assertShape(archive,['attemptId','random','receipts']);ensure(archive.attemptId!==world.numeric.attemptId,'LEDGER','Current attempt also archived');
-    validateSettlement({version:1,...archive,evolution:world.numeric.evolution});
+    validateSettlement({version:1,...archive,evolution:world.numeric.evolution},{historical:direct,openingAbilities});
+    const lastAbility=archive.receipts.findLast(x=>x.tgTeacherAbilities)?.tgTeacherAbilities;
+    if(direct&&lastAbility)openingAbilities=lastAbility.after;
     for(const receipt of archive.receipts)receipts.set(key(archive.attemptId,receipt.id),receipt);
   }
+  if(direct&&r.numericArchives.length&&openingAbilities)ensure(same(openingAbilities,world.numeric.receipts.find(x=>x.tgTeacherAbilities)?.tgTeacherAbilities.before??numericWorld.player.abilities),'LEDGER','Retry changed the retained six-ability head');
   for(const effect of r.effects){
     assertShape(effect,['id','resultId','attemptId','numericReceiptId','order']);validateId(effect.id,'effect');
     const result=results.get(effect.resultId);
@@ -269,7 +296,10 @@ export function validateWorldState(world) {
     for(const id of result.effectIds)ensure(effects.get(id)?.resultId===result.id,'LEDGER','Missing numerical effect receipt');
   }
   unique(resultKeys,k=>k,'semantic result keys');
-  for(const commit of r.commits)for(const id of commit.numericReceiptIds)ensure(effectReceipts.has(key(commit.attemptId,id)),'LEDGER','Commit references missing effect');
+  validateTgCareerHistory(world,commits);
+  const pReceipts=validatePCareerHistory(world,commits,receipts),stateReceipts=validateTeacherStateHistory(world,commits,receipts);
+  validatePanelSettlementReads(world,commits,receipts);
+  for(const commit of r.commits)for(const id of commit.numericReceiptIds)ensure(effectReceipts.has(key(commit.attemptId,id))||pReceipts.has(key(commit.attemptId,id))||stateReceipts.has(key(commit.attemptId,id)),'LEDGER','Commit references missing effect');
   validateSemesterReviews(world);
   validateAnnualObservations(world);validateCohortCompletions(world);
   validateCareerCompletion(world);
@@ -278,6 +308,7 @@ export function validateWorldState(world) {
   validateStoryHistory(world);
   validateNpcHistory(world);
   validateHomeroom(world);
+  validateAcademicMovements(world);validatePhase20Avg(world,commits);
   return world;
   }finally{if(priorReferences)validationReferences.set(world,priorReferences);else validationReferences.delete(world);}
 }

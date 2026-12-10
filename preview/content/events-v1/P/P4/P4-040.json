@@ -1,0 +1,66 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "id": "P4-040",
+  "category": "P4",
+  "classification": {
+    "groupId": "grade-2",
+    "topicId": "final-exam"
+  },
+  "title": "一張差點被忘記的考程表",
+  "trigger": {
+    "poolRef": "final-exam",
+    "grades": [
+      2
+    ]
+  },
+  "participants": {
+    "colleague": {
+      "label": "同事",
+      "ref": "person:p4-h2-schedule-reminder",
+      "art": {
+        "kind": "silhouette",
+        "id": "adult-female-02"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": -1,
+    "熱忱": 0,
+    "情緒": -1,
+    "掌控": 2
+  },
+  "pages": [
+    {
+      "text": "期末考前，你在辦公室順手把平常上課會用的資料抽出來。隔壁桌的同事看你在收東西，問你等一下要去哪。你還真的照平常這個鐘點，把打算去哪間教室都想好了。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "enter": [
+        "colleague"
+      ],
+      "pose": {
+        "colleague": "side"
+      }
+    },
+    {
+      "text": "今天不是照平常那張課表喔。你要不要看一下考程？",
+      "background": "school-teachers-office",
+      "light": "day",
+      "pose": {
+        "colleague": "neutral"
+      },
+      "speaker": "colleague"
+    },
+    {
+      "text": "你把桌上的考程表展開。沒有人改時間，是你看時間的時候，自動在心裡接上了平日的作息。兩張表就疊在一起，偏偏你抓的是熟到不用看的那一張。",
+      "background": "school-teachers-office",
+      "light": "day"
+    },
+    {
+      "text": "還好你問了。我剛剛連要拿哪一本都想好了，只有今天不能照那套。",
+      "background": "school-teachers-office",
+      "light": "day",
+      "speaker": "teacher"
+    }
+  ]
+}

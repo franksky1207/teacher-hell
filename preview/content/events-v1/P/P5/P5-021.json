@@ -1,0 +1,132 @@
+{
+  "kind": "teacher-hell-p-story",
+  "version": 1,
+  "category": "P5",
+  "id": "P5-021",
+  "classification": {
+    "groupId": "christmas",
+    "topicId": "2026:autumn:christmas:123"
+  },
+  "title": "聖誕願望交換所",
+  "trigger": {
+    "poolRef": "2026:autumn:christmas:123",
+    "slots": [
+      "private"
+    ],
+    "grades": [
+      1
+    ]
+  },
+  "participants": {
+    "a": {
+      "ref": "student-006",
+      "label": "坐老師前面的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-006",
+        "wear": "uniform-winter"
+      }
+    },
+    "b": {
+      "ref": "student-036",
+      "label": "坐在他旁邊的同學",
+      "art": {
+        "kind": "student",
+        "id": "student-036",
+        "wear": "uniform-winter"
+      }
+    }
+  },
+  "teacherDelta": {
+    "精神": 1,
+    "熱忱": 2,
+    "情緒": 4,
+    "掌控": 1
+  },
+  "pages": [
+    {
+      "text": "聖誕晚會演到中場，禮堂的音響傳來主持人的聲音，說趁下一段還沒開始，大家可以先想個聖誕願望。\n\n",
+      "light": "night",
+      "background": "school-auditorium",
+      "variant": "christmas"
+    },
+    {
+      "text": "坐我前面的同學眼睛一閉：",
+      "light": "night",
+      "enter": [
+        "a"
+      ],
+      "expression": {
+        "a": "calm"
+      }
+    },
+    {
+      "text": "「希望明天沒有作業。」\n\n",
+      "light": "night",
+      "speaker": "a"
+    },
+    {
+      "text": "隔壁那位也閉著眼跟了一句：",
+      "light": "night",
+      "enter": [
+        "b"
+      ],
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「我也要。」",
+      "light": "night",
+      "speaker": "b"
+    },
+    {
+      "text": "才過一秒又睜開，",
+      "light": "night",
+      "expression": {
+        "b": "surprised"
+      }
+    },
+    {
+      "text": "「欸，明天本來就放假。我們這樣是不是白許了？」\n\n",
+      "light": "night",
+      "speaker": "b"
+    },
+    {
+      "text": "先開口的同學回頭看我：",
+      "light": "night",
+      "expression": {
+        "b": "calm"
+      }
+    },
+    {
+      "text": "「老師，那你要許什麼？」\n\n",
+      "light": "night",
+      "speaker": "a"
+    },
+    {
+      "text": "「希望明年大家都準時交作業。」\n\n",
+      "light": "night",
+      "speaker": "teacher"
+    },
+    {
+      "text": "隔壁那位扭過身，看了我一眼，答得很快：",
+      "light": "night"
+    },
+    {
+      "text": "「老師，你的願望比我的還不可能耶！」\n\n",
+      "light": "night",
+      "speaker": "b",
+      "expression": {
+        "b": "happy"
+      }
+    },
+    {
+      "text": "我先忍不住笑了。前面兩個也跟著肩膀直抖，剛才還一本正經在許願，這下誰也沒再閉眼。",
+      "light": "night",
+      "expression": {
+        "a": "happy"
+      }
+    }
+  ]
+}

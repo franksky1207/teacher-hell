@@ -16,3 +16,13 @@ to holidays. The report independently checks the journal, aligned seeds, three-w
 time overlap, cap handling, arithmetic and ranking. Rankings are descriptive for these
 100 seeds, not a generalization to all players. Close targets use M/E and H/M each
 within 2.7–3.3, with at most two results from each mechanism; only verified results rank.
+
+### 2,000-retry safety rule
+The 2,000-retry limit stops the current candidate only. The controller retains
+completed rows and the capped row, cancels the running peer workers, and moves
+to another candidate. Cap pressure (or a partial observed total already higher
+than the desired full total) informs the next proposal as a warning, never as
+a 100-seed mean. The ranking accepts only completed, near-target trials.
+There is no fixed global round limit; if the defined non-repeating directed
+neighborhood is exhausted, the checkpoint explicitly records that further
+search requires a new direction rather than claiming five winners.

@@ -29,14 +29,14 @@ export function summarize(pairs){
  return {out,E,M,H,N:E/100,r1,r2,eligible,near:eligible&&near(r1,r2),error:eligible?Math.abs(r1/3-1)+Math.abs(r2/3-1):null};
 }
 export function rank(history){
- const items=history.filter(x=>x.summary.eligible).sort((a,b)=>a.summary.error-b.summary.error||a.round-b.round), kept=[];
+ const items=history.filter(x=>x.summary.near).sort((a,b)=>a.summary.error-b.summary.error||a.round-b.round), kept=[];
  for(const x of items)if(kept.filter(y=>y.route===x.route).length<2)kept.push(x);
  return kept;
 }
 export const enough=h=>new Set(h.map(x=>x.route)).size===routes.length&&rank(h).filter(x=>x.summary.near).length>=5;
-const totalLimit=85,minimumPerRoute=3;
+const minimumPerRoute=3;
 export function choose(h,ids){
- if(enough(h)||h.length>=totalLimit)return null;
+ if(enough(h))return null;
  const ordered=routes.map((_,i)=>i).sort((a,b)=>{
   const n=i=>h.filter(x=>x.route===i).length;
   const c=i=>rank(h).filter(x=>x.route===i&&x.summary.near).length;
@@ -67,8 +67,14 @@ export function choose(h,ids){
   }
   const targetE=[225,150,325,425][Math.floor(prior.length/6)%4],targets=[targetE,3*targetE,9*targetE];
   const center=levels.map((d,j)=>{
-   const pp=points[j],target=targets[j],cap=Math.min(Infinity,...prior.filter(x=>x.summary.out[d].limit).map(x=>x.pressure[j]));
-   const valid=pp.filter(x=>x.p<cap);
+   const pp=points[j],target=targets[j];
+   // A capped lane is diagnostic evidence, never a sample average. Even a lane
+   // stopped by another worker can supply a lower bound from its observed total.
+   const capped=prior.filter(x=>x.summary.out[d].limit).map(x=>x.pressure[j]);
+   const cap=Math.min(Infinity,...capped);
+   const partialTooHigh=prior.filter(x=>x.summary.out[d].completed<100&&!x.summary.out[d].limit&&x.summary.out[d].retries>=target).map(x=>x.pressure[j]);
+   const danger=Math.min(cap,...partialTooHigh);
+   const valid=pp.filter(x=>x.p<danger);
    const lo=valid.filter(x=>x.v<target).sort((a,b)=>b.p-a.p)[0];
    const hi=valid.filter(x=>x.v>=target&&(!lo||x.p>lo.p)).sort((a,b)=>a.p-b.p)[0];
    const nearest=[...valid].sort((a,b)=>Math.abs(a.v-target)-Math.abs(b.v-target))[0];
@@ -78,14 +84,18 @@ export function choose(h,ids){
     return bound(lo.p+(hi.p-lo.p)*Math.max(.12,Math.min(.88,t)));
    }
    if(hi)return bound(hi.p-r.pace);
-   if(cap<Infinity)return bound(((lo?.p??Math.max(r.min,cap-2*r.pace))+cap)/2);
+   if(danger<Infinity)return bound(((lo?.p??Math.max(r.min,danger-2*r.pace))+danger)/2);
    return lo?bound(lo.p+r.pace):r.start[j];
   });
   const nearPoints=[center];
-  const best=rank(h).find(x=>x.route===i);
+  const best=rank(h).find(x=>x.route===i)??prior.filter(x=>x.summary.eligible).sort((a,b)=>a.summary.error-b.summary.error)[0];
   if(best)nearPoints.push(best.pressure);
   for(const c of [...nearPoints])for(const step of [r.step,2*r.step,4*r.step,r.pace/2,r.pace,2*r.pace])
    for(const sign of [1,-1])for(const j of [1,2,0,-1])nearPoints.push(c.map((x,k)=>j===-1||j===k?bound(x+sign*step):x));
+  // Expand a directed neighborhood when previous proposals repeat. No fixed
+  // global round limit: an individual safety cap cannot terminate the search.
+  for(const d of [3,4,6,8])for(const sign of [-1,1])for(const j of [0,1,2,-1])
+   nearPoints.push(center.map((x,k)=>j===-1||j===k?bound(x+sign*d*r.pace):x));
   for(const p of nearPoints){
    if(levels.some((d,j)=>prior.some(x=>x.pressure[j]===p[j]&&x.summary.out[d].limit)))continue;
    const candidate=make(p);if(candidate)return candidate;

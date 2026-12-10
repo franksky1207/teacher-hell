@@ -1,0 +1,335 @@
+{
+  "id": "e76acfa0e4c6526ce893",
+  "route": 3,
+  "routeName": "daily-event-load",
+  "pressure": [
+    7,
+    6,
+    5
+  ],
+  "parameters": {
+    "easy": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 60,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        3,
+        15,
+        25,
+        33,
+        17,
+        7
+      ]
+    },
+    "normal": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 60,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        4,
+        15,
+        25,
+        32,
+        17,
+        7
+      ]
+    },
+    "hard": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 60,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        5,
+        15,
+        25,
+        32,
+        17,
+        6
+      ]
+    }
+  },
+  "reason": "把低件數日的部分機率轉到 3～5 件，不改原日期、故事、結局抽選或任何恢復。",
+  "previousId": "e72874592c7582cbecbd",
+  "resetToBaseline": true,
+  "round": 4,
+  "changes": {
+    "easy": {
+      "negativeCenter": {
+        "before": 107,
+        "after": 60
+      },
+      "cardHeal": {
+        "before": 8,
+        "after": 5
+      },
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          3,
+          15,
+          25,
+          33,
+          17,
+          7
+        ]
+      }
+    },
+    "normal": {
+      "negativeCenter": {
+        "before": 107,
+        "after": 60
+      },
+      "cardHeal": {
+        "before": 7.25,
+        "after": 5
+      },
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          4,
+          15,
+          25,
+          32,
+          17,
+          7
+        ]
+      }
+    },
+    "hard": {
+      "negativeCenter": {
+        "before": 107,
+        "after": 60
+      },
+      "cardHeal": {
+        "before": 6.5,
+        "after": 5
+      },
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          5,
+          15,
+          25,
+          32,
+          17,
+          6
+        ]
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          3,
+          15,
+          25,
+          33,
+          17,
+          7
+        ]
+      }
+    },
+    "normal": {
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          4,
+          15,
+          25,
+          32,
+          17,
+          7
+        ]
+      }
+    },
+    "hard": {
+      "eventWeights": {
+        "before": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ],
+        "after": [
+          5,
+          15,
+          25,
+          32,
+          17,
+          6
+        ]
+      }
+    }
+  },
+  "testedPairs": 100,
+  "roundStatus": "COMPLETE_300",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 0,
+        "zeros": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zeroRetries": 100
+      },
+      "normal": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 1,
+        "zeros": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "zeroRetries": 99
+      },
+      "hard": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 205,
+        "zeros": [
+          110,
+          3,
+          9,
+          88
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          5,
+          199,
+          1
+        ],
+        "zeroRetries": 64
+      }
+    },
+    "E": 0,
+    "M": 1,
+    "H": 205,
+    "N": 0,
+    "r1": null,
+    "r2": 205,
+    "eligible": false,
+    "near": false,
+    "error": null
+  },
+  "nextDirection": {
+    "route": "combined-floor-rescue",
+    "pressure": [
+      14,
+      17,
+      20
+    ],
+    "reason": "固定負效參考中心 102，調整精神保底與單卡補量，探索兩種保護的交互作用。"
+  }
+}

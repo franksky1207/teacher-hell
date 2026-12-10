@@ -1,0 +1,335 @@
+{
+  "id": "e72874592c7582cbecbd",
+  "route": 2,
+  "routeName": "rescue-policy",
+  "pressure": [
+    8,
+    8.75,
+    9.5
+  ],
+  "parameters": {
+    "easy": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 107,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 8,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 107,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 7.25,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 107,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6.5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    }
+  },
+  "reason": "固定負效參考中心 107 作為背景，改變單卡恢復量，檢驗日末救援強弱。",
+  "previousId": "e3aa151b76fab9e038eb",
+  "resetToBaseline": true,
+  "round": 3,
+  "changes": {
+    "easy": {
+      "opening": {
+        "before": [
+          88,
+          100,
+          100,
+          100
+        ],
+        "after": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "floor": {
+        "before": [
+          41,
+          41,
+          41,
+          41
+        ],
+        "after": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 92,
+        "after": 107
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 8
+      }
+    },
+    "normal": {
+      "opening": {
+        "before": [
+          86.5,
+          100,
+          100,
+          100
+        ],
+        "after": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "floor": {
+        "before": [
+          38,
+          38,
+          38,
+          38
+        ],
+        "after": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 92,
+        "after": 107
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7.25
+      }
+    },
+    "hard": {
+      "opening": {
+        "before": [
+          85,
+          100,
+          100,
+          100
+        ],
+        "after": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "floor": {
+        "before": [
+          35,
+          35,
+          35,
+          35
+        ],
+        "after": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 92,
+        "after": 107
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 6.5
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 107
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 8
+      }
+    },
+    "normal": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 107
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7.25
+      }
+    },
+    "hard": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 107
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 6.5
+      }
+    }
+  },
+  "testedPairs": 1,
+  "roundStatus": "REJECTED_RETRY_LIMIT",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 1,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 0,
+        "zeros": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "zeroRetries": 1
+      },
+      "normal": {
+        "completed": 1,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 23,
+        "zeros": [
+          9,
+          3,
+          3,
+          10
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        "zeroRetries": 0
+      },
+      "hard": {
+        "completed": 0,
+        "limit": 1,
+        "cancelled": 0,
+        "retries": 2000,
+        "zeros": [
+          763,
+          228,
+          247,
+          822
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          16,
+          1984,
+          0
+        ],
+        "zeroRetries": 0
+      }
+    },
+    "E": 0,
+    "M": 23,
+    "H": 2000,
+    "N": 0,
+    "r1": null,
+    "r2": 86.95652173913044,
+    "eligible": false,
+    "near": false,
+    "error": null
+  },
+  "nextDirection": {
+    "route": "daily-event-load",
+    "pressure": [
+      7,
+      6,
+      5
+    ],
+    "reason": "把低件數日的部分機率轉到 3～5 件，不改原日期、故事、結局抽選或任何恢復。"
+  }
+}

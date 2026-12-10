@@ -1,5 +1,8 @@
 name: Isolated 21-D full-source numeric runner proof
 on:
+  push:
+    branches:
+      - experiment/phase21d-fast-runner-20261210
   workflow_dispatch:
 permissions:
   contents: read
@@ -69,6 +72,9 @@ jobs:
 
       - name: Prove integer T/G single-role selection and RNG parity
         run: node simulation/phase21d-numeric-single-role-parity.mjs
+
+      - name: Verify numeric teacher holiday, semester, and rescue effect parity
+        run: node simulation/phase21d-numeric-teacher-policy-parity.mjs
 
       - name: Run complete three-year numeric calendar trajectory (exploratory, non-equivalent)
         run: NUMERIC_CAREER_SAMPLES=2 node simulation/phase21d-three-year-numeric-exploratory.mjs

@@ -11,7 +11,8 @@ import {TG_CAREER_CATALOG} from '../src/runtime/tg-career-catalog.js';
 import {TG_ACTIVE_QUALIFICATIONS} from '../src/runtime/tg-eligibility.js';
 import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
 import {pDay,planPDraw} from '../src/runtime/p-career.js';
-import {calendarDay,gradeAt,careerRange,THREE_YEAR,SENIOR_CALENDAR_VERSION} from '../src/calendar/calendar.js';
+import {calendarDay,gradeAt,careerRange,THREE_YEAR,SENIOR_CALENDAR_VERSION,yearData} from '../src/calendar/calendar.js';
+import {numericTeacherPolicy} from './phase21d-numeric-teacher-policy.mjs';
 import {planNumericSingleStudentTg} from './phase21d-numeric-single-role-draw.mjs';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,allowsTgStoryPeriod} from '../src/runtime/tg-qualification-context.js';
 import {tgZeroExposureChance} from '../src/runtime/tg-exposure-selection.js';
@@ -52,6 +53,7 @@ for(const s of catalog){
 const sourceMs=performance.now()-sourceStart;
 const {start,end}=careerRange(2026,THREE_YEAR);
 const dates=[];
+const floorDates=new Set([2026,2027,2028].flatMap(y=>[yearData(y,SENIOR_CALENDAR_VERSION).summerCamp,yearData(y,SENIOR_CALENDAR_VERSION).winterFinal]));
 const excluded={dynamicChecks:0,complexRoles:0,unresolvedSlot:0};
 
 for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=86400000){
@@ -78,7 +80,9 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
  }
  candidates.sort((a,b)=>catalog[a.si].id.localeCompare(catalog[b.si].id));
  dates.push({date,day:pd,calendar:cd,eligible,hasTWindow,candidates,
-  numericSlots:cd.slots.map(x=>({nightStudy:/^study[123]$/.test(x.id)}))});
+  numericSlots:cd.slots.map(x=>({nightStudy:/^study[123]$/.test(x.id)})),
+  holidayRecovery:['weekend','holiday'].includes(cd.kind)&&!cd.exam&&!cd.finalReview&&!cd.slots.some(x=>x.protected),
+  semesterRecovery:floorDates.has(date)});
 }
 assert.equal(dates.length,1076);
 const prepMs=performance.now()-sourceStart-sourceMs;
@@ -90,10 +94,11 @@ function trajectory(seed,difficulty){
  const abilities=Float64Array.from(ABILITY_NAMES.map(k=>opening[k]));
  const states=new Float64Array(4).fill(100);
  const exposure=new Uint16Array(40),usedTg=new Uint8Array(catalog.length);
- const usedP=[],counts={T:0,G:0,P1:0,P2:0,P3:0,P4:0,P5:0,H4:0},flags={shortDays:0,zeroStateDays:0,unsupportedPoolDates:0};
+ const usedP=[],counts={T:0,G:0,P1:0,P2:0,P3:0,P4:0,P5:0,H4:0},flags={shortDays:0,zeroStateDays:0,unsupportedPoolDates:0,holidayRecoveryDays:0,semesterRecoveryDays:0};
  const pIds=new Set();
  for(let dayIndex=0;dayIndex<dates.length;dayIndex++){
   const d=dates[dayIndex];
+  if(d.semesterRecovery){if(numericTeacherPolicy(states,'semester'))flags.semesterRecoveryDays++;}
   if(d.eligible){
    const activeCandidates=d.candidates.filter(e=>!usedTg[e.si]).map(e=>({
     storyId:catalog[e.si].id,type:catalog[e.si].type,slotIndices:e.slotIndices,fullRoster:true
@@ -135,6 +140,7 @@ function trajectory(seed,difficulty){
    }else if(result.status==='zero'){rp=createRandom(result.random.state);}
    else if(result.status==='blocked'){flags.unsupportedPoolDates++;}
   }else if(d.day.category==='H4')counts.H4++;
+  if(d.holidayRecovery){if(numericTeacherPolicy(states,'holiday'))flags.holidayRecoveryDays++;}
   if(states.some(x=>x===0))flags.zeroStateDays++;
  }
  return {seed,difficulty,lastDate:dates.at(-1).date,days:dates.length,counts,flags,usedTg:usedTg.reduce((a,b)=>a+b,0),
@@ -148,7 +154,7 @@ console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'CALENDAR_C
  sampleCount:all.length,days:dates.length,sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
  runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),excluded,examples:all.slice(0,3),
  limitations:['T/G complex qualifications and multi-role casts are excluded; integer planner preserves formal probability and RNG within the one-student all-roster subset only',
- 'Teacher/card rescue, recovery, retries, examinations, academic values, loss and ending NOT implemented',
+ 'Four-state holiday/semester recovery now modeled; rescue inventory, retry, examinations, academic values, loss and ending NOT implemented',
  'No P6 graduation aftercare event effects, no official career outcome. Never infer win/loss rates',
  'P roster is fixed to 40; teacher initial abilities now use the official seeded numeric draft',
  'T/G story selection deliberately only uses a safe simple-role subset; not a gameplay probability estimate',

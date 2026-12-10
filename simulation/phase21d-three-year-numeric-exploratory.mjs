@@ -13,6 +13,7 @@ import {P_CAREER_STORIES} from '../src/runtime/p-career-catalog.generated.js';
 import {pDay,planPDraw} from '../src/runtime/p-career.js';
 import {calendarDay,gradeAt,careerRange,THREE_YEAR,SENIOR_CALENDAR_VERSION,yearData} from '../src/calendar/calendar.js';
 import {numericTeacherPolicy} from './phase21d-numeric-teacher-policy.mjs';
+import {newNumericRescueInventory,numericSupplyRescue,numericChooseRescue} from './phase21d-numeric-rescue.mjs';
 import {planNumericSingleStudentTg} from './phase21d-numeric-single-role-draw.mjs';
 import {allowsTgReviewDay,allowsTgReviewSlot,tgSlotReservedForSchool,allowsTgStoryPeriod} from '../src/runtime/tg-qualification-context.js';
 import {tgZeroExposureChance} from '../src/runtime/tg-exposure-selection.js';
@@ -87,6 +88,8 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
 assert.equal(dates.length,1076);
 const prepMs=performance.now()-sourceStart-sourceMs;
 const S=Number(process.env.NUMERIC_CAREER_SAMPLES??4);
+const rescueStrategy=process.env.NUMERIC_RESCUE_STRATEGY??'never';
+assert.ok(['never','lowest'].includes(rescueStrategy));
 assert.ok(Number.isSafeInteger(S)&&S>=1&&S<=1000);
 function trajectory(seed,difficulty){
  const r=createRandom(seed);let rp=createRandom((seed^0x9e3779b9)>>>0);
@@ -95,7 +98,7 @@ function trajectory(seed,difficulty){
  const states=new Float64Array(4).fill(100);
  const exposure=new Uint16Array(40),usedTg=new Uint8Array(catalog.length);
  const usedP=[],counts={T:0,G:0,P1:0,P2:0,P3:0,P4:0,P5:0,H4:0},flags={shortDays:0,zeroStateDays:0,unsupportedPoolDates:0,holidayRecoveryDays:0,semesterRecoveryDays:0};
- const pIds=new Set();
+ const pIds=new Set(),cards=newNumericRescueInventory('numeric-career:'+seed+':'+difficulty);
  let processedDays=0,lastDate=start,outcome='calendar-end-provisional';
  career: for(let dayIndex=0;dayIndex<dates.length;dayIndex++){
   processedDays=dayIndex+1;lastDate=dates[dayIndex].date;
@@ -132,6 +135,8 @@ function trajectory(seed,difficulty){
      flags.zeroStateDays++;outcome='teacher-state-zero-provisional';break career;
     }
    }
+   // Official supply is a day-end opportunity, not an automatic daily grant.
+   numericSupplyRescue(cards,{target:planned.target,finished:planned.selected.length,states});
   }else if(/^P[1-5]$/.test(d.day.category)){
    const result=planPDraw({date:d.date,storyRows:P,usedStoryIds:usedP,rosterIds:roster,random:rp.snapshot()});
    if(result.status==='selected'){
@@ -148,9 +153,12 @@ function trajectory(seed,difficulty){
   if(states.some(x=>x===0)){
    flags.zeroStateDays++;outcome='teacher-state-zero-provisional';break career;
   }
+  const cardDayLegal=!['long-vacation','aftercare'].includes(d.calendar.kind)&&d.day.category!=='H4';
+  numericChooseRescue(cards,states,{dayLegal:cardDayLegal,strategy:rescueStrategy});
   if(d.holidayRecovery){if(numericTeacherPolicy(states,'holiday'))flags.holidayRecoveryDays++;}
  }
- return {seed,difficulty,lastDate,days:processedDays,outcome,strategy:'never',cards:{initial:20,used:0,final:20},
+ return {seed,difficulty,lastDate,days:processedDays,outcome,strategy:rescueStrategy,
+  cards:{initial:20,used:cards.used,final:cards.count,supplyAttempts:cards.supplyAttempts,supplySuccesses:cards.supplySuccesses},
   counts,flags,usedTg:usedTg.reduce((a,b)=>a+b,0),
  usedP:pIds.size,states:[...states],abilities:[...abilities]};
 }
@@ -162,7 +170,7 @@ console.log('NUMERIC_THREE_YEAR_EXPLORATORY '+JSON.stringify({status:'NUMERIC_TE
  sampleCount:all.length,days:dates.length,sourceMs:+sourceMs.toFixed(2),preprocessMs:+prepMs.toFixed(2),
  runtimeMs:+runtimeMs.toFixed(2),msPerCareer:+(runtimeMs/all.length).toFixed(2),excluded,examples:all.slice(0,3),
  limitations:['T/G complex qualifications and multi-role casts are excluded; integer planner preserves formal probability and RNG within the one-student all-roster subset only',
- 'Four-state holiday/semester recovery and immediate zero-state interruption modeled; other homeroom failures, retry, examinations, academics and official terminal NOT implemented',
+ 'Holiday/semester recovery, immediate zero-state interruption, 20% supply and explicitly selected rescue strategy modeled; other homeroom failures, retry, academics and official terminal NOT implemented',
  'P6 graduation aftercare completion and official terminal not modeled. Never infer win/loss rates',
  'P roster is fixed to 40; teacher initial abilities now use the official seeded numeric draft',
  'T/G story selection deliberately only uses a safe simple-role subset; not a gameplay probability estimate',

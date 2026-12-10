@@ -80,3 +80,11 @@ export function teacherPolicyTransition(kind,before){
  return {version:2,before:structuredClone(before),after:Object.fromEntries(STATE_NAMES.map(k=>[k,
   kind==='adopt'||STATE_NAMES.some(n=>before[n]===0)?before[k]:kind==='holiday'?applyDelta(before[k],1):Math.max(40,before[k])]))};
 }
+
+/** Independent direct effect, never passed through the story multiplier. */
+export function rescueCardTransition(state,before){
+ validateTeacherStates(before);
+ if(!STATE_NAMES.includes(state)||STATE_NAMES.some(k=>before[k]===0)||before[state]>=10)
+  throw new RangeError('Rescue cards require all states above zero and the target below 10');
+ return {...directTeacherTransition(Object.fromEntries(STATE_NAMES.map(k=>[k,k===state?5:0])),before),state};
+}

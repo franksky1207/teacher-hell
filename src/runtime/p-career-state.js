@@ -118,6 +118,17 @@ export function pCareerConsumesSlot(world){
 function shouldDraw(day){
  return day.category.startsWith('P')&&(day.category!=='P2'||day.date===day.window.first);
 }
+/** For the rescue-card end-of-day window, reuse the same occurrence policy
+ * as the progression and history guards, including adopted legacy careers. */
+export function pCareerDaySettled(world){
+ if(!pMode(world))return true;
+ const state=pCareerState(world);
+ if(!state.adoption)return false;
+ if(!adoptedAt(world,state))return true;
+ const day=pDay(world.position.date),draw=state.draws.get(day.occurrenceKey);
+ return (!shouldDraw(day)||!!draw)&&
+  (!draw||draw.date!==day.date||draw.status!=='selected'||draw.completed);
+}
 export function pCareerAction(world){
  const state=pCareerState(world);
  const slotDone=r(world).history.some(h=>h.type==='slot-complete'&&h.cursor===r(world).plan.cursor);

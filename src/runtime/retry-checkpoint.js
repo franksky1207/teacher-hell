@@ -1,3 +1,4 @@
+import {RESCUE_CARD_KEY} from './rescue-card-state.js';
 import {pendingPhase20Avg} from './phase20-avg-state.js';
 /** Semester retry authority is independent of autumn annual-observation identity.
  * The save retains one full checkpoint in its existing `opening` field. */
@@ -46,6 +47,8 @@ export function validateRetryPair(checkpoint,world){
   need(checkpoint.position.openingId===world.position.openingId&&checkpoint.position.schoolYearId===world.position.schoolYearId,'Opening belongs to another year');return;
  }
  need(semesterRetry(checkpoint)&&retrySemester(checkpoint)===retrySemester(world),'Checkpoint belongs to another semester');
+ need(Object.hasOwn(checkpoint.extensions,RESCUE_CARD_KEY)===Object.hasOwn(world.extensions,RESCUE_CARD_KEY),
+  'Opening and current world disagree on the rescue card contract');
  const opening=runtime(world).history.slice(runtime(checkpoint).history.length).find(h=>h.type==='academic-opening');
  for(const [key,previous] of [['teacher-hell/annual-observations','previousAnnual'],['teacher-hell/homeroom-continuity','previousHomeroom']]){
   const expected=opening?opening.data[previous]:world.extensions[key];

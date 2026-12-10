@@ -1,0 +1,144 @@
+{
+  "id": "a5320dc77ecb414b4e76",
+  "route": 0,
+  "routeName": "mental-holiday",
+  "pressure": [
+    79.25,
+    67.25,
+    48.75
+  ],
+  "parameters": {
+    "easy": {
+      "mentalFloor": 40,
+      "mentalHoliday": 0.20750000000000002,
+      "openingMental": 100
+    },
+    "normal": {
+      "mentalFloor": 40,
+      "mentalHoliday": 0.3275,
+      "openingMental": 100
+    },
+    "hard": {
+      "mentalFloor": 40,
+      "mentalHoliday": 0.5125,
+      "openingMental": 100
+    }
+  },
+  "reason": "Reduce only mental holiday recovery to raise accumulated mental pressure.",
+  "targets": [
+    1.6,
+    4.800000000000001,
+    14.4
+  ],
+  "previousId": "6cbbe5f91f889eaa52d3",
+  "resetToBaseline": false,
+  "round": 20,
+  "changes": {
+    "easy": {},
+    "normal": {
+      "mentalHoliday": {
+        "before": 0.32499999999999996,
+        "after": 0.3275
+      }
+    },
+    "hard": {}
+  },
+  "baselineChanges": {
+    "easy": {
+      "mentalHoliday": {
+        "before": 1,
+        "after": 0.20750000000000002
+      }
+    },
+    "normal": {
+      "mentalHoliday": {
+        "before": 1,
+        "after": 0.3275
+      }
+    },
+    "hard": {
+      "mentalHoliday": {
+        "before": 1,
+        "after": 0.5125
+      }
+    }
+  },
+  "testedPairs": 100,
+  "roundStatus": "COMPLETE_300",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 150,
+        "zeros": [
+          142,
+          0,
+          0,
+          9
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          139,
+          11
+        ],
+        "zeroRetries": 79
+      },
+      "normal": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 423,
+        "zeros": [
+          387,
+          2,
+          0,
+          36
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          7,
+          404,
+          12
+        ],
+        "zeroRetries": 55
+      },
+      "hard": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 1438,
+        "zeros": [
+          1218,
+          14,
+          7,
+          212
+        ],
+        "semesters": [
+          0,
+          0,
+          3,
+          17,
+          1408,
+          10
+        ],
+        "zeroRetries": 26
+      }
+    },
+    "E": 150,
+    "M": 423,
+    "H": 1438,
+    "N": 1.5,
+    "r1": 2.82,
+    "r2": 3.399527186761229,
+    "eligible": true,
+    "near": false,
+    "error": 0.19317572892040968
+  }
+}

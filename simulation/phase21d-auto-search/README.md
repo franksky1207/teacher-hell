@@ -13,3 +13,5 @@
 3. `node simulation/phase21d-auto-search/run.mjs simulation/phase21d-auto-search-data`：啟動或依日誌續跑（Linux/node 24，單一控制器鎖）。
 4. `node simulation/phase21d-auto-search/export.mjs simulation/phase21d-auto-search-data simulation/phase21d-auto-search-published`：在不干擾程序的情況下匯出 GitHub 檢查點與每輪四項數據。
 5. 必要時，從已驗證備份還原到空目錄：`node simulation/phase21d-auto-search/export.mjs simulation/phase21d-auto-search-published simulation/phase21d-auto-search-data --restore`，再以步驟 3 續跑。丟失任何尚未備份組別時，以日誌為準，不得假造結果。
+
+當已有完整實測的單難度設定，優先用同路線資料搭配有望達標的參數；預估不列排名，新的組合仍完整重跑 300 筆後才評選。

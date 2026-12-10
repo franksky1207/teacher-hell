@@ -30,6 +30,29 @@ export function choose(history,ids){
  const top=rank(history);
  // Demand five near candidates to stop; rankings include all eligible results.
  if(top.filter(x=>x.summary.near).length>=5)return null;
+ // Recombine independent lane settings already measured on all original seeds.
+ // The combination is only a proposal: every new candidate reruns all 300 lives.
+ const measured=[];
+ for(let route=0;route<routes.length;route++){
+  const entries=history.filter(x=>x.route===route&&x.roundStatus==='COMPLETE_300');
+  const choices=levels.map(d=>[...new Map(entries.map(x=>[x.pressure[levels.indexOf(d)],{
+   p:x.pressure[levels.indexOf(d)], param:x.parameters[d], retries:x.summary.out[d].retries, source:x.id,
+  }])).values()]);
+  for(const e of choices[0])if(e.retries>100&&e.retries<500)
+  for(const m of choices[1])for(const h of choices[2]){
+   const r1=m.retries/e.retries,r2=h.retries/m.retries;
+   if(!near(r1,r2))continue;
+   const parameters={easy:e.param,normal:m.param,hard:h.param};
+   const id=sha(JSON.stringify(parameters)).slice(0,20);if(ids.has(id))continue;
+   measured.push({id,route,routeName:routes[route].name,pressure:[e.p,m.p,h.p],parameters,
+    reason:'Recombine separately measured difficulty settings from fully run paired trials; rerun all 300 lives before eligibility.',
+    targets:[e.retries,m.retries,h.retries].map(v=>v/100),proposalFrom:[e.source,m.source,h.source],
+    previousId:history.at(-1)?.id??null,resetToBaseline:history.at(-1)?.route!==route,
+    estimate:Math.abs(r1/3-1)+Math.abs(r2/3-1)});
+  }
+ }
+ measured.sort((a,b)=>a.estimate-b.estimate||a.id.localeCompare(b.id));
+ if(measured.length){const {estimate,...candidate}=measured[0];return candidate;}
  const last=history.at(-1),routeIndex=last?.route??0;
  let routeNo=routeIndex;
  const on=history.filter(x=>x.route===routeNo);

@@ -1,0 +1,322 @@
+{
+  "id": "4eee7f0ec6dd5eb2d425",
+  "parameters": {
+    "easy": {
+      "opening": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "floor": [
+        43,
+        43,
+        43,
+        43
+      ],
+      "negativeCenter": 98,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        97,
+        97,
+        97,
+        97
+      ],
+      "floor": [
+        43,
+        43,
+        43,
+        43
+      ],
+      "negativeCenter": 89,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        97,
+        97,
+        97,
+        97
+      ],
+      "floor": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "negativeCenter": 77,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6.5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    }
+  },
+  "retryCap": 100,
+  "route": "opening+negativeCenter+floor+cardHeal",
+  "routeName": "四項初值＋負效中心＋四項保底＋卡恢復",
+  "factorNames": [
+    "opening",
+    "negativeCenter",
+    "floor",
+    "cardHeal"
+  ],
+  "phase": "lane",
+  "reason": "固定簡單與最接近 327 的普通設定，只對困難分小步改倍率；觸頂時試四項保底或卡量保護。",
+  "proposalFrom": [
+    "79-32",
+    "79-28"
+  ],
+  "previousId": "7892c6bdc4dafd8822e3",
+  "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+  "label": "79-34",
+  "round": 34,
+  "changes": {
+    "easy": {},
+    "normal": {
+      "opening": {
+        "before": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "after": [
+          97,
+          97,
+          97,
+          97
+        ]
+      },
+      "negativeCenter": {
+        "before": 90,
+        "after": 89
+      },
+      "positiveDenominator": {
+        "before": 430,
+        "after": 400
+      }
+    },
+    "hard": {
+      "opening": {
+        "before": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "after": [
+          97,
+          97,
+          97,
+          97
+        ]
+      },
+      "floor": {
+        "before": [
+          43,
+          43,
+          43,
+          43
+        ],
+        "after": [
+          45,
+          45,
+          45,
+          45
+        ]
+      },
+      "negativeCenter": {
+        "before": 78.5,
+        "after": 77
+      },
+      "positiveDenominator": {
+        "before": 430,
+        "after": 400
+      },
+      "cardHeal": {
+        "before": 6,
+        "after": 6.5
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {},
+    "normal": {
+      "opening": {
+        "before": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "after": [
+          97,
+          97,
+          97,
+          97
+        ]
+      }
+    },
+    "hard": {
+      "opening": {
+        "before": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "after": [
+          97,
+          97,
+          97,
+          97
+        ]
+      },
+      "floor": {
+        "before": [
+          43,
+          43,
+          43,
+          43
+        ],
+        "after": [
+          45,
+          45,
+          45,
+          45
+        ]
+      },
+      "negativeCenter": {
+        "before": 75.5,
+        "after": 77
+      },
+      "cardHeal": {
+        "before": 6,
+        "after": 6.5
+      }
+    }
+  },
+  "testedPairs": 100,
+  "roundStatus": "COMPLETE_300",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 109,
+        "zeros": [
+          58,
+          10,
+          9,
+          33
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          100,
+          9
+        ],
+        "zeroRetries": 76,
+        "maxRetries": 48
+      },
+      "normal": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 331,
+        "zeros": [
+          169,
+          35,
+          17,
+          117
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          2,
+          321,
+          8
+        ],
+        "zeroRetries": 60,
+        "maxRetries": 90
+      },
+      "hard": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 75,
+        "zeros": [
+          42,
+          4,
+          6,
+          24
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          73,
+          2
+        ],
+        "zeroRetries": 81,
+        "maxRetries": 17
+      }
+    },
+    "E": 109,
+    "M": 331,
+    "H": 75,
+    "full": true,
+    "N": 1.09,
+    "r1": 3.036697247706422,
+    "r2": 0.22658610271903323,
+    "eligible": true,
+    "near": false,
+    "error": 0.9357798165137615,
+    "improvement": 0.13353720693170212
+  },
+  "capEvidence": [],
+  "nextDirection": {
+    "route": "四項初值＋負效中心＋四項保底＋卡恢復",
+    "reason": "固定簡單與最接近 327 的普通設定，只對困難分小步改倍率；觸頂時試四項保底或卡量保護。"
+  }
+}

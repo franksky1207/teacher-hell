@@ -79,6 +79,8 @@ def bounds(page):
     assert box and box['x'] >= -1 and box['y'] >= -1
     assert box['x']+box['width'] <= page.viewport_size['width']+1
     assert box['y']+box['height'] <= page.viewport_size['height']+1
+    assert page.locator('.rescue-dialog').evaluate('(el)=>el.scrollWidth <= el.clientWidth+1')
+    assert page.locator('html').evaluate('(el)=>el.scrollWidth <= el.clientWidth+1')
 
 def use_case(browser, url, width):
     ctx, page, errors = start(browser, url, width, 'card')
@@ -88,14 +90,16 @@ def use_case(browser, url, width):
     expect(action(page,'rescue-open')).to_have_text('救命卡 20／20')
     action(page, 'rescue-open').click()
     expect(action(page, 'rescue-use:掌控')).to_be_disabled()
-    action(page, 'rescue-use:精神').click()
+    action(page, 'rescue-use:精神').evaluate('(el)=>{el.click();el.click();}')
     expect(page.locator('[data-rescue-use-copy]')).to_contain_text('紛亂的思緒')
     expect(page.locator('progress[aria-label="精神"]')).to_have_attribute('value','9')
+    expect(page.locator('.rescue-state-low')).to_have_text('偏低')
     expect(action(page, 'rescue-open')).to_have_text('救命卡 19／20')
     assert not action(page,'rescue-dismiss').count()
     page.keyboard.press('Escape')
     expect(action(page, 'rescue-card-ack')).to_be_visible()
     saved = inspect(page)
+    assert saved['uses'] == 1 and saved['inventory']['count'] == 19
     page.reload()
     action(page, 'continue').click()
     expect(page.locator('[data-rescue-use-copy]')).to_contain_text('紛亂的思緒')
@@ -104,6 +108,7 @@ def use_case(browser, url, width):
     action(page, 'rescue-use:精神').click()
     expect(page.locator('[data-rescue-use-copy]')).to_contain_text('紛亂的思緒')
     expect(page.locator('progress[aria-label="精神"]')).to_have_attribute('value','14')
+    expect(page.locator('.rescue-state-low')).to_have_count(0)
     expect(action(page,'rescue-open')).to_have_text('救命卡 18／20')
     action(page, 'rescue-card-ack').click()
     expect(page.locator('.rescue-dialog')).to_have_count(0)

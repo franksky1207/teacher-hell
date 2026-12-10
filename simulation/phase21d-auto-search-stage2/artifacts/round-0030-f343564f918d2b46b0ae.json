@@ -1,0 +1,363 @@
+{
+  "id": "f343564f918d2b46b0ae",
+  "route": 4,
+  "routeName": "combined-floor-rescue",
+  "pressure": [
+    14,
+    12,
+    10
+  ],
+  "parameters": {
+    "easy": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "negativeCenter": 102,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 7.2,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "negativeCenter": 102,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 7.6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        42,
+        42,
+        42,
+        42
+      ],
+      "negativeCenter": 102,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 8,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    }
+  },
+  "reason": "固定負效參考中心 102，同步調整四狀態保底與單卡補量，探索兩種保護的交互作用。",
+  "previousId": "95c2e11aa164a48d21a1",
+  "resetToBaseline": true,
+  "round": 30,
+  "changes": {
+    "easy": {
+      "opening": {
+        "before": [
+          84,
+          84,
+          84,
+          84
+        ],
+        "after": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "floor": {
+        "before": [
+          33,
+          33,
+          33,
+          33
+        ],
+        "after": [
+          38,
+          38,
+          38,
+          38
+        ]
+      },
+      "negativeCenter": {
+        "before": 92,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7.2
+      }
+    },
+    "normal": {
+      "opening": {
+        "before": [
+          88.5,
+          88.5,
+          88.5,
+          88.5
+        ],
+        "after": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "floor": {
+        "before": [
+          42,
+          42,
+          42,
+          42
+        ],
+        "after": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      "negativeCenter": {
+        "before": 92,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7.6
+      }
+    },
+    "hard": {
+      "opening": {
+        "before": [
+          91,
+          91,
+          91,
+          91
+        ],
+        "after": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      "floor": {
+        "before": [
+          47,
+          47,
+          47,
+          47
+        ],
+        "after": [
+          42,
+          42,
+          42,
+          42
+        ]
+      },
+      "negativeCenter": {
+        "before": 92,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 8
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          38,
+          38,
+          38,
+          38
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7.2
+      }
+    },
+    "normal": {
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7.6
+      }
+    },
+    "hard": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          42,
+          42,
+          42,
+          42
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 8
+      }
+    }
+  },
+  "testedPairs": 2,
+  "roundStatus": "REJECTED_RETRY_LIMIT",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 2,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 6,
+        "zeros": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        "zeroRetries": 1
+      },
+      "normal": {
+        "completed": 2,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 795,
+        "zeros": [
+          328,
+          55,
+          62,
+          374
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          1,
+          793,
+          1
+        ],
+        "zeroRetries": 0
+      },
+      "hard": {
+        "completed": 1,
+        "limit": 1,
+        "cancelled": 0,
+        "retries": 2922,
+        "zeros": [
+          1144,
+          234,
+          369,
+          1240
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          10,
+          2912,
+          0
+        ],
+        "zeroRetries": 0
+      }
+    },
+    "E": 6,
+    "M": 795,
+    "H": 2922,
+    "N": 0.06,
+    "r1": 132.5,
+    "r2": 3.6754716981132076,
+    "eligible": false,
+    "near": false,
+    "error": null
+  },
+  "nextDirection": {
+    "route": "semester-headroom",
+    "pressure": [
+      26.25,
+      20.5,
+      15.5
+    ],
+    "reason": "固定負效參考中心 92 作為背景，改變學期保底與四狀態起始緩衝，檢驗跨學期風險（初值與保底都同步調四項）。"
+  }
+}

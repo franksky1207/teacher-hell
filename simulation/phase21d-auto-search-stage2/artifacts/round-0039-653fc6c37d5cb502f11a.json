@@ -1,0 +1,389 @@
+{
+  "id": "653fc6c37d5cb502f11a",
+  "route": 4,
+  "routeName": "combined-floor-rescue",
+  "pressure": [
+    14,
+    7,
+    2.5
+  ],
+  "parameters": {
+    "easy": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "negativeCenter": 102,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 7.2,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        45,
+        45,
+        45,
+        45
+      ],
+      "negativeCenter": 102,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 8.6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "floor": [
+        49.5,
+        49.5,
+        49.5,
+        49.5
+      ],
+      "negativeCenter": 102,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 9.5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    }
+  },
+  "reason": "固定負效參考中心 102，同步調整四狀態保底與單卡補量，探索兩種保護的交互作用。",
+  "previousId": "dabcb9019ce4774ac6fa",
+  "resetToBaseline": true,
+  "round": 39,
+  "changes": {
+    "easy": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          38,
+          38,
+          38,
+          38
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7.2
+      },
+      "eventWeights": {
+        "before": [
+          0,
+          3,
+          25,
+          38,
+          22,
+          12
+        ],
+        "after": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ]
+      }
+    },
+    "normal": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          45,
+          45,
+          45,
+          45
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 8.6
+      },
+      "eventWeights": {
+        "before": [
+          0,
+          10,
+          25,
+          35,
+          20,
+          10
+        ],
+        "after": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ]
+      }
+    },
+    "hard": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          49.5,
+          49.5,
+          49.5,
+          49.5
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 9.5
+      },
+      "eventWeights": {
+        "before": [
+          1,
+          15,
+          25,
+          33,
+          18,
+          8
+        ],
+        "after": [
+          10,
+          15,
+          25,
+          30,
+          15,
+          5
+        ]
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          38,
+          38,
+          38,
+          38
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 7.2
+      }
+    },
+    "normal": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          45,
+          45,
+          45,
+          45
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 8.6
+      }
+    },
+    "hard": {
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          49.5,
+          49.5,
+          49.5,
+          49.5
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 102
+      },
+      "cardHeal": {
+        "before": 5,
+        "after": 9.5
+      }
+    }
+  },
+  "testedPairs": 11,
+  "roundStatus": "SUPERSEDED_RETRY_CAP",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 11,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 57,
+        "zeros": [
+          23,
+          2,
+          12,
+          20
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          52,
+          5
+        ],
+        "zeroRetries": 2
+      },
+      "normal": {
+        "completed": 11,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 65,
+        "zeros": [
+          24,
+          5,
+          11,
+          26
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          63,
+          2
+        ],
+        "zeroRetries": 4
+      },
+      "hard": {
+        "completed": 11,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 1002,
+        "zeros": [
+          405,
+          51,
+          103,
+          460
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          1,
+          999,
+          2
+        ],
+        "zeroRetries": 1
+      }
+    },
+    "E": 57,
+    "M": 65,
+    "H": 1002,
+    "N": 0.57,
+    "r1": 1.1403508771929824,
+    "r2": 15.415384615384616,
+    "eligible": false,
+    "near": false,
+    "error": null
+  },
+  "nextDirection": {
+    "route": "three-factor-tail-guard",
+    "pressure": [
+      35,
+      26,
+      16
+    ],
+    "reason": "沿用倍率主路線實測壓力，四項保底 43、救命卡 +6；檢驗能否壓低第 5 學期及個別高重跑值。"
+  }
+}

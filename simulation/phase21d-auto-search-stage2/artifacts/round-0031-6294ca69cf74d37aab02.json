@@ -1,0 +1,407 @@
+{
+  "id": "6294ca69cf74d37aab02",
+  "route": 1,
+  "routeName": "semester-headroom",
+  "pressure": [
+    26.25,
+    20.5,
+    15.5
+  ],
+  "parameters": {
+    "easy": {
+      "opening": [
+        86.875,
+        86.875,
+        86.875,
+        86.875
+      ],
+      "floor": [
+        38.75,
+        38.75,
+        38.75,
+        38.75
+      ],
+      "negativeCenter": 92,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        89.75,
+        89.75,
+        89.75,
+        89.75
+      ],
+      "floor": [
+        44.5,
+        44.5,
+        44.5,
+        44.5
+      ],
+      "negativeCenter": 92,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        92.25,
+        92.25,
+        92.25,
+        92.25
+      ],
+      "floor": [
+        49.5,
+        49.5,
+        49.5,
+        49.5
+      ],
+      "negativeCenter": 92,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 5,
+      "cardThreshold": 10,
+      "eventWeights": [
+        10,
+        15,
+        25,
+        30,
+        15,
+        5
+      ]
+    }
+  },
+  "reason": "固定負效參考中心 92 作為背景，改變學期保底與四狀態起始緩衝，檢驗跨學期風險（初值與保底都同步調四項）。",
+  "previousId": "f343564f918d2b46b0ae",
+  "resetToBaseline": true,
+  "round": 31,
+  "changes": {
+    "easy": {
+      "opening": {
+        "before": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "after": [
+          86.875,
+          86.875,
+          86.875,
+          86.875
+        ]
+      },
+      "floor": {
+        "before": [
+          38,
+          38,
+          38,
+          38
+        ],
+        "after": [
+          38.75,
+          38.75,
+          38.75,
+          38.75
+        ]
+      },
+      "negativeCenter": {
+        "before": 102,
+        "after": 92
+      },
+      "cardHeal": {
+        "before": 7.2,
+        "after": 5
+      }
+    },
+    "normal": {
+      "opening": {
+        "before": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "after": [
+          89.75,
+          89.75,
+          89.75,
+          89.75
+        ]
+      },
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          44.5,
+          44.5,
+          44.5,
+          44.5
+        ]
+      },
+      "negativeCenter": {
+        "before": 102,
+        "after": 92
+      },
+      "cardHeal": {
+        "before": 7.6,
+        "after": 5
+      }
+    },
+    "hard": {
+      "opening": {
+        "before": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "after": [
+          92.25,
+          92.25,
+          92.25,
+          92.25
+        ]
+      },
+      "floor": {
+        "before": [
+          42,
+          42,
+          42,
+          42
+        ],
+        "after": [
+          49.5,
+          49.5,
+          49.5,
+          49.5
+        ]
+      },
+      "negativeCenter": {
+        "before": 102,
+        "after": 92
+      },
+      "cardHeal": {
+        "before": 8,
+        "after": 5
+      }
+    }
+  },
+  "baselineChanges": {
+    "easy": {
+      "opening": {
+        "before": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "after": [
+          86.875,
+          86.875,
+          86.875,
+          86.875
+        ]
+      },
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          38.75,
+          38.75,
+          38.75,
+          38.75
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 92
+      }
+    },
+    "normal": {
+      "opening": {
+        "before": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "after": [
+          89.75,
+          89.75,
+          89.75,
+          89.75
+        ]
+      },
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          44.5,
+          44.5,
+          44.5,
+          44.5
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 92
+      }
+    },
+    "hard": {
+      "opening": {
+        "before": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "after": [
+          92.25,
+          92.25,
+          92.25,
+          92.25
+        ]
+      },
+      "floor": {
+        "before": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "after": [
+          49.5,
+          49.5,
+          49.5,
+          49.5
+        ]
+      },
+      "negativeCenter": {
+        "before": 60,
+        "after": 92
+      }
+    }
+  },
+  "testedPairs": 100,
+  "roundStatus": "COMPLETE_300",
+  "summary": {
+    "out": {
+      "easy": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 326,
+        "zeros": [
+          173,
+          26,
+          23,
+          114
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          308,
+          18
+        ],
+        "zeroRetries": 61
+      },
+      "normal": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 519,
+        "zeros": [
+          249,
+          38,
+          36,
+          205
+        ],
+        "semesters": [
+          0,
+          0,
+          1,
+          6,
+          504,
+          8
+        ],
+        "zeroRetries": 50
+      },
+      "hard": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 2490,
+        "zeros": [
+          1208,
+          134,
+          192,
+          1012
+        ],
+        "semesters": [
+          0,
+          1,
+          21,
+          15,
+          2444,
+          9
+        ],
+        "zeroRetries": 14
+      }
+    },
+    "E": 326,
+    "M": 519,
+    "H": 2490,
+    "N": 3.26,
+    "r1": 1.5920245398773005,
+    "r2": 4.797687861271676,
+    "eligible": true,
+    "near": false,
+    "error": 1.068554440464792
+  },
+  "nextDirection": {
+    "route": "rescue-policy",
+    "pressure": [
+      8,
+      6.75,
+      1.75
+    ],
+    "reason": "固定負效參考中心 107 作為背景，改變單卡恢復量，檢驗日末救援強弱。"
+  }
+}

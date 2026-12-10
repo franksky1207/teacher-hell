@@ -5,6 +5,7 @@ import {mkdtempSync,mkdirSync,symlinkSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 export const baseline='d726f1f6c6ea4c1307fba2251c7fbd001992e3ea';
 export const sha=x=>createHash('sha256').update(x).digest('hex');
+export const retryCap=100;
 export const levels=['easy','normal','hard'];
 export const seedFor=i=>createHash('sha256').update(JSON.stringify(['21d-paired-100-v1','pair',i])).digest().readUInt32BE(0);
 const a=x=>Object.freeze(x);
@@ -64,6 +65,8 @@ export function build(root,work){
  mkdirSync(join(temp,'simulation'));symlinkSync(join(root,'src'),join(temp,'src'),'dir');
  for(const dep of ['phase21d-numeric-teacher-policy.mjs','phase21d-numeric-rescue.mjs','phase21d-numeric-actor-direction.mjs'])
   writeFileSync(join(temp,'simulation',dep),read(dep));
+ const modelSha=sha(model);
+ model=one(model,"if(retryCount===2000){status='FAILED_RETRY_LIMIT_2000';return false;}","if(retryCount==="+retryCap+"){status='FAILED_RETRY_LIMIT_"+retryCap+"';return false;}");
  const path=join(temp,'simulation',name);writeFileSync(path,model);
- return {path,temp,originalSha:sha(source),modelSha:sha(model),holidayPolicySha:sha(read('phase21d-numeric-teacher-policy.mjs'))};
+ return {path,temp,originalSha:sha(source),modelSha,activeModelSha:sha(model),holidayPolicySha:sha(read('phase21d-numeric-teacher-policy.mjs'))};
 }

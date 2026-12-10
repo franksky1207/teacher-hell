@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,mkdirSync,writeFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {seedFor,levels,validate,baseParams,sha} from './engine.mjs';
+import {seedFor,levels,validate,baseParams,sha,retryCap} from './engine.mjs';
 import {journal} from './journal.mjs';
 import {summarize,rank,enough,routes,fourStatesTogether} from './search-policy.mjs';
 const [dir,out]=process.argv.slice(2);const j=journal(join(dir,'events'));
@@ -11,11 +11,12 @@ for(const e of j.events){
  if(e.type==='baseline'){assert.equal(study,null);study=e.study;continue;}
  if(e.type==='candidate'){
   assert.equal(current,null);current=e.candidate;assert.ok(!seen.has(current.id));
-  assert.equal(sha(JSON.stringify(current.parameters)).slice(0,20),current.id);
+  assert.equal(sha(JSON.stringify(current.retryCap?{parameters:current.parameters,retryCap:current.retryCap}:current.parameters)).slice(0,20),current.id);
   for(const p of Object.values(current.parameters))validate(p);
   seen.add(current.id);pairs=[];continue;
  }
  if(e.type==='pair'){
+  const cap=current.retryCap??2000;
   assert.equal(e.id,current.id);const p=e.pair;
   assert.equal(p.index,pairs.length+1);assert.equal(p.seed,seedFor(p.index));
   assert.deepEqual(p.rows.map(r=>r.difficulty),levels);
@@ -24,23 +25,23 @@ for(const e of j.events){
    if(r.status==='CANCELLED_AFTER_PEER_CAP'){assert.ok(p.capped);continue;}
    assert.equal(r.semesters.length,6);assert.equal(r.zeros.length,4);
    assert.equal(r.retries,r.semesters.reduce((x,y)=>x+y,0));assert.ok(r.zeros.reduce((x,y)=>x+y,0)>=r.retries);
-   assert.ok(r.retries<2000&&r.status==='COMPLETED'||r.retries===2000&&r.status==='FAILED_RETRY_LIMIT_2000');
+   assert.ok(r.retries<cap&&r.status==='COMPLETED'||r.retries===cap&&r.status==='FAILED_RETRY_LIMIT_'+cap);
   }
   if(!p.capped)assert.ok(Math.min(...p.rows.map(r=>r.end))>Math.max(...p.rows.map(r=>r.start)));
-  else assert.ok(p.rows.some(r=>r.status==='FAILED_RETRY_LIMIT_2000'));
+  else assert.ok(p.rows.some(r=>r.status==='FAILED_RETRY_LIMIT_'+cap));
   assert.ok(!pairs.at(-1)?.capped);pairs.push(p);continue;
  }
  if(e.type==='round'){
   assert.equal(e.report.id,current.id);assert.equal(e.report.round,history.length+1);
   assert.deepEqual(e.report.summary,summarize(pairs));
-  assert.ok(pairs.length===100||pairs.at(-1)?.capped||e.report.roundStatus==="SUPERSEDED_FOUR_STATES"&&!fourStatesTogether(current));
+  assert.ok(pairs.length===100||pairs.at(-1)?.capped||e.report.roundStatus==="SUPERSEDED_FOUR_STATES"&&!fourStatesTogether(current)||e.report.roundStatus==="SUPERSEDED_RETRY_CAP"&&!current.retryCap);
   history.push(e.report);current=null;pairs=[];continue;
  }
  if(e.type==='technical'){assert.equal(e.id,current.id);assert.equal(e.index,pairs.length+1);continue;}
  if(e.type==='finished'){assert.equal(current,null);assert.equal(e.goalMet,enough(history));final=e;continue;}
  throw Error('Unknown event: '+e.type);
 }
-const verified={status:final?(final.goalMet?'COMPLETE':'SEARCH_EXHAUSTED'):'IN_PROGRESS',study,verifiedEvents:j.events.length,rounds:history.length,current,pairs:pairs.length,baseParams,leaders:rank(history).slice(0,5),finished:final?.reason??null,routeCounts:Object.fromEntries(routes.map((r,i)=>[r.name,history.filter(x=>x.route===i).length]))};
+const verified={status:final?(final.goalMet?'COMPLETE':'SEARCH_EXHAUSTED'):'IN_PROGRESS',study,verifiedEvents:j.events.length,rounds:history.length,factorCoverage:Object.fromEntries([1,2,3,4,5].map(n=>[n,history.filter(x=>x.retryCap===retryCap&&x.factorCount===n).length])),current,pairs:pairs.length,baseParams,leaders:rank(history).slice(0,5),finished:final?.reason??null,routeCounts:Object.fromEntries(routes.map((r,i)=>[r.name,history.filter(x=>x.route===i).length]))};
 const put=(name,data)=>writeFileSync(join(out,name),JSON.stringify(data,null,2)+'\n');
 put('verified-progress.json',verified);
 const unread=new Set((()=>{try{return readFileSync(join(dir,'notified.txt'),'utf8').trim().split(/\s+/).map(Number);}catch(e){if(e.code==='ENOENT')return [];throw e;}})());
@@ -49,12 +50,12 @@ const zh={opening:'初值',floor:'學期保底',negativeCenter:'負效參考中�
 const fmtChanges=(r,i)=>Object.entries(r.baselineChanges[levels[i]]).map(([k,v])=>zh[k]+' '+fmt(v.before)+'→'+fmt(v.after)).join('、')||'基準';
 const names=['簡單','普通','困難'];
 if(process.argv.includes('--unnotified'))console.log(JSON.stringify(history.filter(r=>!unread.has(r.round)).map(r=>({
- round:r.round,message:`第 ${r.round} 輪｜${r.roundStatus==='COMPLETE_300'?'300 筆完成':r.roundStatus==='SUPERSEDED_FOUR_STATES'?'依四狀態同步新規則提前結算':'觸及 2,000 次上限，提前停止'}\n`+names.map((n,i)=>{const a=r.summary.out[levels[i]];
+ round:r.round,message:`第 ${r.round} 輪｜${r.roundStatus==='COMPLETE_300'?'300 筆完成':r.roundStatus==='SUPERSEDED_FOUR_STATES'?'依四狀態同步新規則提前結算':r.roundStatus==='SUPERSEDED_RETRY_CAP'?'切換 100 次上限，舊輪提前結算':'觸及 '+(r.retryCap??2000)+' 次上限，提前停止'}\n`+names.map((n,i)=>{const a=r.summary.out[levels[i]];
  return `${n}：${fmtChanges(r,i)}。重跑 ${a.retries.toLocaleString('en-US')} 次${r.roundStatus==='COMPLETE_300'?'':`（完成 ${a.completed}/100，觸頂 ${a.limit}）`}。`;}).join('\n')+(!fourStatesTogether(r)?'\n此為舊規則紀錄，不列排名。':'')
 }))));
 const lines=['# 21-D 第二階段：假日恢復固定 +1，多變因搜尋前五名','',
  `狀態：**${verified.status}**。已結算 ${history.length} 輪。基準：\`${study.baseline}\`。第一階段未納入。`,
- '所有難度的四狀態假日恢復均採用原始實作 +1；保留日期與觸發條件。只列 300 筆全部完成、無觸頂且 1 < N < 5 的實測候選；同機制最多 2 名。','',
+ '所有難度的四狀態假日恢復均採用原始實作 +1；保留日期與觸發條件。現行榜只列採 100 次上限、300 筆全部完成、無觸頂且 1 < N < 5 的實測候選；舊上限實測原樣保存；同機制最多 2 名。','',
  '| 排名 | 機制（輪次） | 簡單平均 | 普通平均 | 困難平均 | 以簡單為 1 |','|---|---|---:|---:|---:|---|'];
 for(const [i,r] of verified.leaders.entries()){
  const {E,M,H}=r.summary;

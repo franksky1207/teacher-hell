@@ -33,3 +33,16 @@ and rescue policies still apply to all four states. An active asymmetric old
 trial may be superseded while preserving its journal; asymmetric historical
 trials do not inform the revised proposal or ranking. Holiday recovery is
 untouched.
+
+### Later cutoff: 100 retries per career
+After the user lowered the safety limit, new trials use exactly 100.
+Stage-2 historical 2,000-limit data remain in the same journal and are not
+edited. A still-running old-cap trial is sealed as superseded; no 100-seed
+average is imputed. New ranking requires full 300 careers under the new cap,
+valid N and near-target ratios. Historical near results remain available
+in earlier snapshots. Three-, four-, and five-factor bundles are prioritized
+and must have actually run to finish; five factors combine story scaling,
+shared initial states, shared floors, rescue and T/G daily load. Every
+candidate records its applied limit, model digest, factor names, and changes.
+The baseline model fingerprint stays on the baseline record; each new
+candidate separately records the active 100-cap model fingerprint.

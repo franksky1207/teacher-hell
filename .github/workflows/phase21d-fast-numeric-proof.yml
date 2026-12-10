@@ -68,3 +68,6 @@ jobs:
 
       - name: Verify numeric T/G exposure weights against official formal selection
         run: node simulation/phase21d-tg-exposure-proof.mjs
+
+      - name: Run complete three-year numeric calendar trajectory (exploratory, non-equivalent)
+        run: NUMERIC_CAREER_SAMPLES=2 node simulation/phase21d-three-year-numeric-exploratory.mjs

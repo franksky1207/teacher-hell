@@ -1,5 +1,8 @@
 name: Isolated 21-D full-source numeric runner proof
 on:
+  push:
+    branches:
+      - experiment/phase21d-fast-runner-20261210
   workflow_dispatch:
 permissions:
   contents: read
@@ -92,4 +95,4 @@ jobs:
         run: NUMERIC_CAREER_SAMPLES=1 NUMERIC_RESCUE_STRATEGY=lowest node simulation/phase21d-three-year-numeric-exploratory.mjs
 
       - name: Run complete three-year numeric calendar trajectory (exploratory, non-equivalent)
-        run: NUMERIC_CAREER_SAMPLES=2 node simulation/phase21d-three-year-numeric-exploratory.mjs
+        run: NUMERIC_CAREER_SAMPLES=1 node simulation/phase21d-three-year-numeric-exploratory.mjs

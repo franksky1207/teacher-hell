@@ -62,3 +62,6 @@ jobs:
 
       - name: Verify numeric date probability and official random stream parity
         run: node simulation/phase21d-probability-proof.mjs
+
+      - name: Verify compiled P candidate pools against official date and used-story filters
+        run: node simulation/phase21d-p-candidate-proof.mjs

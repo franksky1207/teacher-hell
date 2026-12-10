@@ -1,0 +1,302 @@
+{
+  "source": "79-15",
+  "result": {
+    "id": "63952442232ed1dd14e8",
+    "label": "79-15-2",
+    "parameters": {
+      "easy": {
+        "opening": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "floor": [
+          45,
+          45,
+          45,
+          45
+        ],
+        "negativeCenter": 98,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      },
+      "normal": {
+        "opening": [
+          97,
+          97,
+          97,
+          97
+        ],
+        "floor": [
+          45,
+          45,
+          45,
+          45
+        ],
+        "negativeCenter": 89,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      },
+      "hard": {
+        "opening": [
+          97,
+          97,
+          97,
+          97
+        ],
+        "floor": [
+          45,
+          45,
+          45,
+          45
+        ],
+        "negativeCenter": 75.75,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      }
+    },
+    "retryCap": 100,
+    "route": "floor",
+    "routeName": "四項保底 43→45",
+    "factorNames": [
+      "floor"
+    ],
+    "phase": "manual",
+    "reason": "只把 79-15 的三難度四項學期保底調到 45；其餘逐欄不變。",
+    "proposalFrom": [
+      "79-15"
+    ],
+    "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+    "round": 1,
+    "changes": {
+      "easy": {
+        "floor": {
+          "before": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "after": [
+            45,
+            45,
+            45,
+            45
+          ]
+        }
+      },
+      "normal": {
+        "floor": {
+          "before": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "after": [
+            45,
+            45,
+            45,
+            45
+          ]
+        }
+      },
+      "hard": {
+        "floor": {
+          "before": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "after": [
+            45,
+            45,
+            45,
+            45
+          ]
+        }
+      }
+    },
+    "baselineChanges": {
+      "easy": {
+        "floor": {
+          "before": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "after": [
+            45,
+            45,
+            45,
+            45
+          ]
+        }
+      },
+      "normal": {
+        "floor": {
+          "before": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "after": [
+            45,
+            45,
+            45,
+            45
+          ]
+        }
+      },
+      "hard": {
+        "floor": {
+          "before": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "after": [
+            45,
+            45,
+            45,
+            45
+          ]
+        }
+      }
+    },
+    "testedPairs": 100,
+    "roundStatus": "COMPLETE_300",
+    "summary": {
+      "out": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 63,
+          "zeros": [
+            39,
+            5,
+            4,
+            16
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            59,
+            4
+          ],
+          "zeroRetries": 91,
+          "maxRetries": 48
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 102,
+          "zeros": [
+            54,
+            7,
+            8,
+            34
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            96,
+            6
+          ],
+          "zeroRetries": 78,
+          "maxRetries": 48
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 74,
+          "zeros": [
+            39,
+            5,
+            5,
+            27
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            71,
+            3
+          ],
+          "zeroRetries": 80,
+          "maxRetries": 17
+        }
+      },
+      "E": 63,
+      "M": 102,
+      "H": 74,
+      "full": true,
+      "N": 0.63,
+      "r1": 1.619047619047619,
+      "r2": 0.7254901960784313,
+      "eligible": false,
+      "near": false,
+      "error": null,
+      "improvement": null
+    },
+    "capEvidence": [],
+    "nextDirection": null
+  },
+  "delta": {
+    "easy": -46,
+    "normal": -229,
+    "hard": -172
+  },
+  "verification": {
+    "same100PairedSeeds": true,
+    "all100PairsThreeWorkerOverlap": true,
+    "fullCareers": 300,
+    "globalSearchResumed": false
+  }
+}

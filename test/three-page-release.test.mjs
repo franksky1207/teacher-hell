@@ -38,3 +38,18 @@ test('isolated bootstrap requires the common release and both actual reader inde
  assert.ok(entry.indexOf('await hex')<entry.indexOf('await import'));
  assert.throws(()=>candidatePageEntry('preview','anything','./web/game.js'),/invalid entry/);
 });
+test('rollout inventory rejects protected files, partial inventories, deletion and size overflow',async()=>{
+ const {inspectThreePageOverlay}=await import('../scripts/three-page-release.mjs');
+ const row=(path,sha='a'.repeat(40),size=10)=>({path,sha,size,type:'blob',mode:'100644'});
+ const releaseId=canonical().releaseId;
+ const fixture=[row('preview-p/index.html'),row('preview/web/assets/backgrounds/a.webp'),row('stories/index.html')];
+ const good=[...fixture.slice(0,2),row('stories/index.html','b'.repeat(40)),row('stories/releases/'+releaseId+'/index.json')];
+ const inv=tree=>({truncated:false,tree});
+ const x={pagesCommit:commit,releaseId,before:inv(fixture),after:inv(good),replace:['stories/index.html']};
+ assert.equal(inspectThreePageOverlay(x).bytes,40);
+ assert.throws(()=>inspectThreePageOverlay({...x,limit:39}),/capacity/);
+ assert.throws(()=>inspectThreePageOverlay({...x,after:inv(good.slice(1))}),/remove/);
+ assert.throws(()=>inspectThreePageOverlay({...x,after:{...inv(good),truncated:true}}),/incomplete/);
+ assert.throws(()=>inspectThreePageOverlay({...x,replace:[...x.replace,'preview-p/index.html'],after:inv([row('preview-p/index.html','c'.repeat(40)),...good.slice(1)])}),/protected/);
+ assert.throws(()=>inspectThreePageOverlay({...x,after:inv([...good,row('stories/old/path.json')])}),/outside immutable/);
+});

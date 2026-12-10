@@ -152,3 +152,39 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  no(sourceCommit&&output&&!extra.length,'usage: node scripts/three-page-release.mjs SOURCE_SHA work/NEW_DIRECTORY');
  console.log(JSON.stringify(await prepareThreePageInputs({sourceCommit,output}),null,2));
 }
+
+/** Dry-run gate for a measured Pages overlay (candidate is a complete tree).
+ * Caller must provide the complete pinned Git inventories, not an inferred
+ * file list. No deletion and no implicit overwrite are approved by this API. */
+export function inspectThreePageOverlay({pagesCommit,before,after,replace=[],releaseId,limit=1024**3}={}){
+ no(checkHex(pagesCommit)&&checkHash(releaseId),'missing Pages or release identity');
+ no(before?.truncated===false&&after?.truncated===false,'Pages inventory incomplete');
+ const read=rows=>{
+  no(Array.isArray(rows),'invalid inventory');
+  const m=new Map();
+  for(const r of rows.filter(r=>r.type==='blob')){
+   no(r.mode==='100644'&&checkHex(r.sha)&&Number.isSafeInteger(r.size)&&r.size>=0&&
+    typeof r.path==='string'&&!r.path.includes('\\')&&!r.path.split('/').some(t=>!t||t==='.'||t==='..')&&!m.has(r.path),'invalid Pages inventory entry');
+   m.set(r.path,r);
+  }
+  return m;
+ };
+ const old=read(before.tree),next=read(after.tree),replacements=new Set(replace);
+ const immutable=p=>p.startsWith('preview-p/')||p.startsWith('preview/web/assets/')||p.startsWith('stories/p-data/story/')||p.startsWith('studio/v-');
+ const roots=['preview','stories','studio'].map(s=>s+'/releases/'+releaseId+'/');
+ const changed=[];
+ for(const [p,a] of old){
+  const b=next.get(p);
+  no(b,'would remove published file '+p);
+  if(a.sha===b.sha){no(a.size===b.size,'inconsistent bytes for same Git object');continue;}
+  no(!immutable(p)&&replacements.has(p),'unexpected or protected replacement '+p);
+  changed.push({path:p,status:'replace',before:a.sha,after:b.sha});
+ }
+ for(const [p,b] of next)if(!old.has(p)){
+  no(roots.some(rel=>p.startsWith(rel)),'new path outside immutable release prefixes: '+p);
+  changed.push({path:p,status:'add',after:b.sha});
+ }
+ const bytes=[...next.values()].reduce((sum,v)=>sum+v.size,0);
+ no(Number.isSafeInteger(limit)&&limit>0&&bytes<=limit,'Pages capacity exceeded: '+bytes+' > '+limit);
+ return {pagesCommit,releaseId,bytes,limit,changed:changed.sort((a,b)=>sorted(a.path,b.path)),status:'overlay-audit-only'};
+}

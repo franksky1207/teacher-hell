@@ -1,0 +1,657 @@
+{
+  "status": "IN_PROGRESS",
+  "count": 104,
+  "parts": [
+    {
+      "file": "events-00000001.jsonl.gz",
+      "sha256": "ce6afcce78c6bc92f1fb98929551ca831b7a50493bdcc04c502ef3b6cd6109fa"
+    },
+    {
+      "file": "events-00000081.jsonl.gz",
+      "sha256": "9550eaaad218d9ca7e561e7de7cc01935405dfcb2315337e58b5359ef2f9621a"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "6052893e0949c0636180",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 89.75,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 77,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "negativeCenter",
+      "routeName": "負效中心",
+      "factorNames": [
+        "negativeCenter"
+      ],
+      "phase": "sensitivity",
+      "reason": "略提高普通／困難負效，估算重跑對倍率的反應，簡單保持不變。",
+      "proposalFrom": [],
+      "previousId": null,
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-1",
+      "round": 1,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 89.75
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 77
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "negativeCenter": {
+            "before": 89,
+            "after": 89.75
+          }
+        },
+        "hard": {
+          "negativeCenter": {
+            "before": 75.5,
+            "after": 77
+          }
+        }
+      },
+      "testedPairs": 44,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 44,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 18,
+            "zeros": [
+              11,
+              2,
+              2,
+              3
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              15,
+              3
+            ],
+            "zeroRetries": 36,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 43,
+            "limit": 0,
+            "cancelled": 1,
+            "retries": 79,
+            "zeros": [
+              44,
+              4,
+              4,
+              28
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              75,
+              4
+            ],
+            "zeroRetries": 24,
+            "maxRetries": 15
+          },
+          "hard": {
+            "completed": 43,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 220,
+            "zeros": [
+              108,
+              12,
+              16,
+              89
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              217,
+              3
+            ],
+            "zeroRetries": 22,
+            "maxRetries": 100
+          }
+        },
+        "E": 18,
+        "M": 79,
+        "H": 220,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 44,
+          "seed": 613314340,
+          "difficulty": "hard",
+          "start": 1796943375169.4888,
+          "end": 1796943376711.3704,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            45,
+            6,
+            7,
+            42
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "四項保底",
+        "reason": "同步降低普通／困難的四項學期保底，觀察第五學期是否更容易失敗。"
+      }
+    },
+    {
+      "id": "014ea8cc22d0f9eff344",
+      "parameters": {
+        "easy": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            43,
+            43,
+            43,
+            43
+          ],
+          "negativeCenter": 98,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "normal": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            42,
+            42,
+            42,
+            42
+          ],
+          "negativeCenter": 89,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        },
+        "hard": {
+          "opening": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "floor": [
+            42,
+            42,
+            42,
+            42
+          ],
+          "negativeCenter": 75.5,
+          "negativeDenominator": 200,
+          "positiveCenter": 60,
+          "positiveDenominator": 400,
+          "cardHeal": 6,
+          "cardThreshold": 10,
+          "eventWeights": [
+            9,
+            15,
+            25,
+            31,
+            15,
+            5
+          ]
+        }
+      },
+      "retryCap": 100,
+      "route": "floor",
+      "routeName": "四項保底",
+      "factorNames": [
+        "floor"
+      ],
+      "phase": "sensitivity",
+      "reason": "同步降低普通／困難的四項學期保底，觀察第五學期是否更容易失敗。",
+      "proposalFrom": [],
+      "previousId": "6052893e0949c0636180",
+      "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+      "label": "79-2",
+      "round": 2,
+      "changes": {
+        "easy": {},
+        "normal": {
+          "floor": {
+            "before": [
+              43,
+              43,
+              43,
+              43
+            ],
+            "after": [
+              42,
+              42,
+              42,
+              42
+            ]
+          },
+          "negativeCenter": {
+            "before": 89.75,
+            "after": 89
+          }
+        },
+        "hard": {
+          "floor": {
+            "before": [
+              43,
+              43,
+              43,
+              43
+            ],
+            "after": [
+              42,
+              42,
+              42,
+              42
+            ]
+          },
+          "negativeCenter": {
+            "before": 77,
+            "after": 75.5
+          }
+        }
+      },
+      "baselineChanges": {
+        "easy": {},
+        "normal": {
+          "floor": {
+            "before": [
+              43,
+              43,
+              43,
+              43
+            ],
+            "after": [
+              42,
+              42,
+              42,
+              42
+            ]
+          }
+        },
+        "hard": {
+          "floor": {
+            "before": [
+              43,
+              43,
+              43,
+              43
+            ],
+            "after": [
+              42,
+              42,
+              42,
+              42
+            ]
+          }
+        }
+      },
+      "testedPairs": 44,
+      "roundStatus": "REJECTED_RETRY_LIMIT",
+      "summary": {
+        "out": {
+          "easy": {
+            "completed": 44,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 18,
+            "zeros": [
+              11,
+              2,
+              2,
+              3
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              15,
+              3
+            ],
+            "zeroRetries": 36,
+            "maxRetries": 7
+          },
+          "normal": {
+            "completed": 43,
+            "limit": 0,
+            "cancelled": 1,
+            "retries": 92,
+            "zeros": [
+              45,
+              7,
+              5,
+              35
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              87,
+              5
+            ],
+            "zeroRetries": 20,
+            "maxRetries": 16
+          },
+          "hard": {
+            "completed": 43,
+            "limit": 1,
+            "cancelled": 0,
+            "retries": 218,
+            "zeros": [
+              109,
+              10,
+              16,
+              89
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              215,
+              3
+            ],
+            "zeroRetries": 21,
+            "maxRetries": 100
+          }
+        },
+        "E": 18,
+        "M": 92,
+        "H": 218,
+        "full": false,
+        "N": null,
+        "r1": null,
+        "r2": null,
+        "eligible": false,
+        "near": false,
+        "error": null,
+        "improvement": null
+      },
+      "capEvidence": [
+        {
+          "index": 44,
+          "seed": 613314340,
+          "difficulty": "hard",
+          "start": 1796943388912.7898,
+          "end": 1796943390424.7888,
+          "status": "FAILED_RETRY_LIMIT_100",
+          "retries": 100,
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            0
+          ],
+          "zeros": [
+            46,
+            6,
+            6,
+            42
+          ],
+          "lastFailedSemester": "2028:autumn"
+        }
+      ],
+      "nextDirection": {
+        "route": "四項初值",
+        "reason": "同步降低普通／困難的四項開局值，檢驗效果能否延續到高三。"
+      }
+    }
+  ],
+  "active": {
+    "id": "e7d3a587dee90b2d0fd3",
+    "parameters": {
+      "easy": {
+        "opening": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "floor": [
+          43,
+          43,
+          43,
+          43
+        ],
+        "negativeCenter": 98,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      },
+      "normal": {
+        "opening": [
+          97,
+          97,
+          97,
+          97
+        ],
+        "floor": [
+          43,
+          43,
+          43,
+          43
+        ],
+        "negativeCenter": 89,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      },
+      "hard": {
+        "opening": [
+          97,
+          97,
+          97,
+          97
+        ],
+        "floor": [
+          43,
+          43,
+          43,
+          43
+        ],
+        "negativeCenter": 75.5,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      }
+    },
+    "retryCap": 100,
+    "route": "opening",
+    "routeName": "四項初值",
+    "factorNames": [
+      "opening"
+    ],
+    "phase": "sensitivity",
+    "reason": "同步降低普通／困難的四項開局值，檢驗效果能否延續到高三。",
+    "proposalFrom": [],
+    "previousId": "014ea8cc22d0f9eff344",
+    "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+    "label": "79-3"
+  },
+  "pairs": 10,
+  "leaderBoard": []
+}

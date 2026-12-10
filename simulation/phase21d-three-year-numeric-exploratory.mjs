@@ -63,12 +63,29 @@ for(let ts=Date.parse(start+'T00:00:00Z');ts<=Date.parse(end+'T00:00:00Z');ts+=8
  const eligible=pd.category==='TG'&&['school','summer-camp','winter-camp'].includes(cd.kind)&&
   !cd.exam&&!cd.holiday.length&&!cd.activities.length;
  const candidates=[];
- const hasTWindow=eligible&&catalog.some(s=>s.type==='T'&&s.window?.dates.includes(date)&&s.window.grade===grade);
+ // Match the formal hasTWindow definition, which requires a phase-approved
+ // T window, rather than considering every T manuscript date sufficient.
+ const hasTWindow=eligible&&catalog.some(s=>{
+  if(s.type!=='T'||!s.window?.dates.includes(date)||s.window.grade!==grade)return false;
+  if(s.window.phaseConfirmed)return true;
+  const q=TG_ACTIVE_QUALIFICATIONS[s.id];
+  return !!q?.phaseReviewed&&q.sha256===s.sha256&&q.dayKinds.includes(cd.kind)&&
+   (!q.dates||q.dates.includes(date));
+ });
  if(eligible)for(let si=0;si<catalog.length;si++){
   const s=catalog[si],q=TG_ACTIVE_QUALIFICATIONS[s.id];
   if(!q||q.sha256!==s.sha256||!q.dayKinds.includes(cd.kind)||
     q.grades&&!q.grades.includes(grade)||q.dates&&!q.dates.includes(date))continue;
-  if(s.type==='T'&&(!s.window?.dates.includes(date)||s.window.grade!==grade))continue;
+  if(s.type==='T'){
+   const w=s.window;
+   if(!w?.dates.includes(date)||w.grade!==grade)continue;
+   if(!w.phaseConfirmed&&!q.phaseReviewed)continue;
+   if(w.prerequisites.some(p=>!['results-published','participant-informed'].includes(p)))continue;
+   if(w.prerequisites.includes('results-published')&&
+     !q.checks?.some(c=>['entrance','publication'].includes(c.kind)))continue;
+   if(w.prerequisites.includes('participant-informed')&&!q.participantInformedByOpening&&
+     !q.checks?.some(c=>c.kind==='known-fact'))continue;
+  }
   // Unsupported rules must never silently become eligible.
   if(q.checks?.length){excluded.dynamicChecks++;continue;}
   if(!allowsTgReviewDay({...cd,date,grade},q.dayRequirements??[]))continue;

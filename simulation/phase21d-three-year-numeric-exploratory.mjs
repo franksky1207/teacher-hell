@@ -54,7 +54,7 @@ for(const s of catalog){
 const sourceMs=performance.now()-sourceStart;
 const {start,end}=careerRange(2026,THREE_YEAR);
 const dates=[];
-const floorDates=new Set([2026,2027,2028].flatMap(y=>[yearData(y,SENIOR_CALENDAR_VERSION).summerCamp,yearData(y,SENIOR_CALENDAR_VERSION).winterFinal]));
+const floorDates=new Set([2026,2027,2028].flatMap(y=>[yearData(y,SENIOR_CALENDAR_VERSION).summerCamp,yearData(y+1,SENIOR_CALENDAR_VERSION).winterFinal]));
 const coverage=new Uint8Array(catalog.length);
 const dateEligibleDays=new Uint16Array(catalog.length);
 
@@ -161,7 +161,11 @@ function trajectory(seed,difficulty){
   if(d.semesterRecovery&&d.date===yearData(Number(d.date.slice(0,4)),SENIOR_CALENDAR_VERSION).summerCamp){
    checkpoint=snapshot(dayIndex,d.date.slice(0,4)+':autumn');
   }
-  if(d.semesterRecovery){if(numericTeacherPolicy(states,'semester'))flags.semesterRecoveryDays++;}
+  // Summer semester starts at summerCamp. Winter semester transition is
+  // post-review at winterFinal, not before the day's events.
+  if(d.semesterRecovery&&d.date===yearData(Number(d.date.slice(0,4)),SENIOR_CALENDAR_VERSION).summerCamp){
+   if(numericTeacherPolicy(states,'semester'))flags.semesterRecoveryDays++;
+  }
   if(d.eligible){
    const target=drawTgTarget(r),categories=drawTgCategories(r,target,d.hasTWindow);
    let next=0,nightUsed=false,picked=0;
@@ -228,6 +232,7 @@ function trajectory(seed,difficulty){
   // Winter checkpoint belongs to the NEXT spring period: the semester
   // review and its numeric floor have already settled on the winterFinal.
   if(d.semesterRecovery&&d.date===yearData(Number(d.date.slice(0,4)),SENIOR_CALENDAR_VERSION).winterFinal){
+   if(numericTeacherPolicy(states,'semester'))flags.semesterRecoveryDays++;
    checkpoint=snapshot(dayIndex+1,d.date.slice(0,4)+':spring');
   }
   dayIndex++;

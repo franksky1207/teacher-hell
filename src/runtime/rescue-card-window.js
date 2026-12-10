@@ -28,18 +28,23 @@ export function legalRescueDayEnd(world){
 
 // Use the original day lock, not the number of stories played or its truncated
 // candidate count. A full inventory is deliberately not a supply decision.
-export function rescueCardSupplyOpportunity(world){
- const inv=rescueCardInventory(world);
- if(!inv||inv.count>=RESCUE_CARD_LIMIT||inv.supply.pending||inv.pendingUse||!legalRescueDayEnd(world))return null;
+export function completedRescueSupplyDay(world){
  const history=world.extensions['teacher-hell/world'].history,date=world.position.date;
- if(history.some(h=>h.at.date===date&&['rescue-supply-draw','rescue-card-use'].includes(h.type)))return null;
  const draw=history.findLast(h=>h.type==='tg-career-draw'&&h.at.date===date);
- if(draw?.data.target!==5||draw.data.selected.length!==5)return null;
+ if(draw?.data.target!==5||draw.data.selected.length!==5||!legalRescueDayEnd(world))return null;
  const finishes=draw.data.selected.map(row=>{
   const status=tgCareerStatus(world,{...row,date});
   return status.confirmed&&status.finished?history.find(h=>h.type==='tg-career-finish'&&h.eventId===status.eventId)?.id:null;
  });
  return finishes.every(Boolean)?{drawId:draw.id,finishIds:finishes}:null;
+}
+
+export function rescueCardSupplyOpportunity(world){
+ const inv=rescueCardInventory(world);
+ if(!inv||inv.count>=RESCUE_CARD_LIMIT||inv.supply.pending||inv.pendingUse)return null;
+ const history=world.extensions['teacher-hell/world'].history,date=world.position.date;
+ if(history.some(h=>h.at.date===date&&['rescue-supply-draw','rescue-card-use'].includes(h.type)))return null;
+ return completedRescueSupplyDay(world);
 }
 
 export function rescueCardOptions(world){

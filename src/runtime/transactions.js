@@ -1,5 +1,5 @@
 import {RESCUE_CARD_KEY,openingRescueCards,rescueCardInventory,rescueCardReceiptId,rescueSupplyRoll} from './rescue-card-state.js';
-import {rescueCardOptions,rescueCardSupplyOpportunity} from './rescue-card-window.js';
+import {completedRescueSupplyDay,rescueCardOptions,rescueCardSupplyOpportunity} from './rescue-card-window.js';
 import {pendingPhase20Avg,planPhase20Avg,isPhase20AvgOperation} from './phase20-avg-state.js';
 import {movementAt,planAcademicMovement,academicMovementOperations} from './academic-movement.js';
 import {storyAbilityAverage} from '../player/p-state.js';
@@ -7,14 +7,14 @@ import {PHASE20_RATING_KEY,capturePhase20RatingOpening,capturePhase20RatingTermi
 import {isDirectCareer,isIntegratedDirectCareer} from './phase20-rules.js';
 import {directStateCareer,finalHolidaySlot,stateOpening,teacherStatePolicyId} from './teacher-state-policy.js';
 import {INITIAL_STATES} from '../player/creation.js';
-import {capturesSchoolPanel,formalPanelSnapshot,panelSettlementReadRecord,schoolPanelRecord} from './panel-settlement.js';
+import {capturesSchoolPanel,pendingPanelSettlement,formalPanelSnapshot,panelSettlementReadRecord,schoolPanelRecord} from './panel-settlement.js';
 import {TG_INTERACTION_FACT} from './student-exposure.js';
 import {planTgCareerResult,verifyTgCareerPresentedPages,tgCareerVerifiedEventOptions,tgOutcomeWeights} from './tg-career-result.js';
 import {guardTgCareerTime,tgDrawRecord,tgCurrentCareerReservation,tgCareerStatus} from './tg-career-state.js';
 import {guardPCareerTime,pendingPCareerH4,pH4DrawRecord,pAdoptRecord,pDrawRecord,pPageRecord,pCompletion,pAllowsTG,pCareerConsumesSlot} from './p-career-state.js';
 import { captureStoryNumeric } from './story-history-view.js';
 import { storyDigest } from './story-content.js';
-import { validateRetryPair } from './retry-checkpoint.js';
+import { captureRetryCheckpoint,validateRetryPair } from './retry-checkpoint.js';
 import {academicTermStatus} from './academics.js';
 import { progressionContext } from './progression.js';
 import { adoptionData,activeAftercareWeek,weekStartData,weekSummary } from './aftercare.js';
@@ -758,17 +758,36 @@ export function prepareWorldSequence(saved,nextRequest,{limit=10000,progressionO
 // Async form for loaders that must verify story bytes between ordered commands.
  // Only the detached progression view, current reservation and RNG state leave
  // the closed draft; every command owns normal journal/CAS-ready evidence.
-export async function prepareWorldSequenceWithStories(saved,next,{limit=1000,progressionOptions={enableTGCareer:true}}={}){
+export async function prepareWorldSequenceWithStories(saved,next,{limit=1000,progressionOptions={enableTGCareer:true},headless=false,retryOpening=null,returnAt=null}={}){
  ensure(typeof next==='function'&&Number.isInteger(limit)&&limit>0&&limit<=10000,'SEQUENCE','A bounded command producer is required');
+ ensure(returnAt===null||Number.isInteger(returnAt)&&returnAt>=1&&returnAt<=limit,'SEQUENCE','Invalid controlled return boundary');
  let world=restoreWorldState(saved),numerical=createSettlementSession(world.numeric);const receipts=[];
  return withAcademicProjection(world,async()=>{
   for(let i=0;i<=limit;i++){
+   if(returnAt!==null&&i===returnAt){world.numeric=numerical.snapshot();return {world:restoreWorldState(world),receipts};}
    const context=progressionContext(world,progressionOptions);
-   const step=await next(clone({...context,reservation:context.tg?.blocked?tgCurrentCareerReservation(world):null,randomEvents:world.random.events}));
+   const reservation=context.tg?.blocked?tgCurrentCareerReservation(world):null;
+   const rescue=headless?rescueCardInventory(world):null;
+   const projected=headless?{
+    tgStatus:reservation?tgCareerStatus(world,reservation):null, pendingSchool:pendingSchoolEvent(world),
+    panelReceiptId:pendingPanelSettlement(world)?.receiptId??null, rescue,
+    states:world.numeric.evolution.world.teacherStates, abilities:world.numeric.evolution.world.player.abilities,
+    qualifiedFive:context.slotComplete&&!!completedRescueSupplyDay(world),
+    supplyDue:!!rescueCardSupplyOpportunity(world), useOptions:rescueCardOptions(world),
+   }:{};
+   const step=await next(clone({...context,reservation,randomEvents:world.random.events,...projected}));
    if(step===null){world.numeric=numerical.snapshot();return {world:restoreWorldState(world),receipts};}
    ensure(i<limit,'SEQUENCE_LIMIT','Command sequence did not terminate');
    const prepared=prepareDraft(world,step.request,numerical,step.source??null);
    world=prepared.world;numerical=prepared.numerical??numerical;receipts.push(prepared.receipt);
+   // A headless caller still must stop at the same legal boundary as the v3
+   // worker, before any later command can invalidate the opening snapshot.
+   const last=step.request.operations[0].type;
+   const newDate=world.position.date;
+   if(headless&&retryOpening&&(stateOpening('summer',newDate,runtimeOf(world).plan.calendarVersion)||stateOpening('winter',newDate,runtimeOf(world).plan.calendarVersion))&&['read-semester-review','phase20-avg-finish','advance-time','transition-school-year','school-action'].includes(last)&&
+    captureRetryCheckpoint(retryOpening,world,retryOpening)){
+    world.numeric=numerical.snapshot();return {world:restoreWorldState(world),receipts,checkpoint:true};
+   }
   }
  });
 }

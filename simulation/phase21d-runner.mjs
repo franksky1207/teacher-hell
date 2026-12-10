@@ -11,6 +11,7 @@ import {planProgression} from '../src/runtime/progression.js';
 import {rescueCardInventory} from '../src/runtime/rescue-card-state.js';
 import {retrySemester} from '../src/runtime/retry-checkpoint.js';
 import {failureResult} from '../src/runtime/homeroom.js';
+import {pendingPhase20Avg} from '../src/runtime/phase20-avg-state.js';
 import {careerResult} from '../src/runtime/career.js';
 import {PHASE20_RATING_KEY} from '../src/runtime/phase20-rating-data.js';
 import {createId} from '../src/contracts/foundation.js';
@@ -137,6 +138,14 @@ export async function simulate(seedRow,difficulty,{maxMs=110000,stopDate=null,tr
    if(done){
     assert.equal(w.position.date,'2029-06-29');terminal=w.extensions[PHASE20_RATING_KEY]?.terminal;
     assert.ok(terminal);semesters.push(summarizeTerm(term,w,'complete'));outcome='complete';break;
+   }
+   // The ordered chunk can end exactly on a failure receipt or between the
+   // mandatory system pages. Wait for the formal finish receipt before retrying
+   // (or counting a terminal game loss); let the normal commands resume it.
+   if(failed&&pendingPhase20Avg(w)){
+    if(performance.now()-begin>maxMs)throw Object.assign(Error('Preflight time budget exceeded'),{code:'TIME_BUDGET'});
+    if(!sub.receipts.length)throw Error('Mandatory failure presentation made no progress');
+    continue;
    }
    if(failed){
     checkpoints.push({kind:'failure',id:term.id,attempt,date:w.position.date,audit:auditWorld(w,opening)});

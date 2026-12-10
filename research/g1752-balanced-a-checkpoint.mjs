@@ -45,7 +45,7 @@ if(process.argv[2]==='--unpack'){
  await processFile('sources.jsonl',jsonl(sources).map(({status,tags,...r})=>JSON.stringify(r)+'\n').join(''));
  for(const name of (await readdir(from)).filter(n=>/^B[0-9]{2}\.jsonl$/.test(n))){
   const rows=jsonl(await readFile(resolve(from,name),'utf8')),suffix=name.slice(1,3)+'z.jsonl';
-  for(const [outKind,member] of Object.entries({targets:'stage1',first:'first',blind:'blind',review:'review',math:'math'})){
+  for(const [outKind,member] of Object.entries({targets:'stage1',first:'first',blind:'blind',review:'review',math:'math',independent:'independentMath'})){
    const kept=rows.filter(r=>r[member]).map(r=>outKind==='math'?{id:r.id,sourceSha256:r.sourceSha256,original:r.original,math:r.math}:r[member]);
    if(kept.length)await processFile(outKind+'-'+suffix,kept.map(x=>JSON.stringify(x)+'\n').join(''));
   }
@@ -60,10 +60,18 @@ const cache=await loadG1752BalanceA();assert.ok(checkG1752BalanceA(cache).pass);
 const sources=jsonl(await readFile(resolve(stage,'sources.jsonl'),'utf8'));
 assert.equal(sources.length,1752);
 const maps={};
-for(const kind of ['targets','math','first','blind','review']){
+for(const kind of ['targets','math','first','blind','review','independent']){
  const map=maps[kind]=new Map();
  const names=(await readdir(stage)).filter(n=>new RegExp('^'+kind+'-[0-9]{2}[a-z]\\.jsonl$').test(n));
- for(const name of names)for(const r of jsonl(await readFile(resolve(stage,name),'utf8')))dupe(map,r);
+ for(const name of names)for(const r of jsonl(await readFile(resolve(stage,name),'utf8'))){
+  if(kind==='independent'&&r.blind?.sourceSha256){
+   assert.equal(r.blind.id,r.id);
+   if(r.sourceSha256)assert.equal(r.sourceSha256,r.blind.sourceSha256);
+   if(r.union)assert.equal(r.union.sourceSha256,r.blind.sourceSha256);
+   r.sourceSha256=r.blind.sourceSha256;
+  }
+  dupe(map,r);
+ }
 }
 const batches={},pending=[],matrixUse={},changedFields={},changedResults={},themes={},flagged=[];
 const categories=['unreviewed','math_found','first_pass','second_pass','disputed','no_fit','source_failure','first_assessed'];
@@ -74,8 +82,8 @@ for(const [i,s] of sources.entries()){
  const expectedId='G'+String(i+1).padStart(4,'0'),expectedBatch=1+Math.floor(i/24);
  assert.equal(s.id,expectedId);assert.equal(s.batch,expectedBatch);
  const raw=await readFile(resolve(repo,s.sourcePath)),evidence=await readFile(resolve(repo,s.evidencePath));
- const stage1=maps.targets.get(s.id),math=maps.math.get(s.id),first=maps.first.get(s.id),blind=maps.blind.get(s.id),review=maps.review.get(s.id);
- assert.ok([stage1,math,first,blind,review].every(r=>matches(s,r)),'Stale review artifact '+s.id);
+ const stage1=maps.targets.get(s.id),math=maps.math.get(s.id),first=maps.first.get(s.id),blind=maps.blind.get(s.id),review=maps.review.get(s.id),independent=maps.independent.get(s.id);
+ assert.ok([stage1,math,first,blind,review,independent].every(r=>matches(s,r)),'Stale review artifact '+s.id);
  if(blind?.evidenceSha256)assert.equal(blind.evidenceSha256,s.evidenceSha256,'Evidence mismatch '+s.id);
  stages.analystTargets+=Number(!!stage1);stages.mathRun+=Number(!!math);stages.mathFound+=Number(math?.math.passingMatrices>0);
  stages.firstSemantic+=Number(first?.status==='first_pass');stages.blindIndependent+=Number(!!blind);stages.secondFinished+=Number(!!review);
@@ -126,7 +134,7 @@ for(const [i,s] of sources.entries()){
    return {min,max,excludesRequiredTotal:min> -2||max< -2};
   }):null;
   const half=(i%24<12?'a':'b'),batch=String(s.batch).padStart(2,'0');
-  b.push({...manifest,reviewTracks:{analyst:'A-'+batch+half,independent:'B-'+batch+half},original,columnBounds,math:math?.math??null,stage1:stage1??null,first:first??null,blind:blind??null,review:review??null,candidates});
+  b.push({...manifest,reviewTracks:{analyst:'A-'+batch+half,independent:'B-'+batch+half},original,columnBounds,math:math?.math??null,stage1:stage1??null,first:first??null,blind:blind??null,review:review??null,independentMath:independent??null,candidates});
  }
  if(status==='disputed'||status==='no_fit'||status==='source_failure')flagged.push({id:s.id,batch:s.batch,status,first:first?.reason,second:review?.reason});
  if(status==='second_pass'){

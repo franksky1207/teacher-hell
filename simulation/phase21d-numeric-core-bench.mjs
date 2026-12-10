@@ -16,6 +16,7 @@ import {C_STORY_ABILITY_WEIGHTS,cStoryAbilityTransition} from '../src/player/c-s
 import {createRandom} from '../src/numeric/random.js';
 import {TG_DAILY_WEIGHTS} from '../src/runtime/tg-draw.js';
 import {pDay} from '../src/runtime/p-career.js';
+import {careerRange,THREE_YEAR} from '../src/calendar/calendar.js';
 const OPT='ABCD',N=Number(process.env.NUMERIC_BENCH_DRAWS??200000);
 assert.ok(Number.isSafeInteger(N)&&N>=10000&&N<=2000000);
 const memory=()=>process.memoryUsage().rss/1048576;
@@ -77,7 +78,7 @@ for(let i=0;i<ps.length;i++){
 assert.equal(tCount,648);assert.equal(gCount,1752);assert.equal(ps.length,618);
 // Compile only numerical date ownership once; no slot progression or gameplay world.
 const calendarStart=performance.now(),dayCat=[];
-const dateStart=Date.UTC(2026,6,20),dateEnd=Date.UTC(2029,5,30),DAY=86400000;
+const dateStart=Date.UTC(2026,6,20),dateEnd=Date.parse(careerRange(2026,THREE_YEAR).end+'T00:00:00Z'),DAY=86400000;
 const categoryCodes={TG:0,P1:1,P2:2,P3:3,P4:4,P5:5,P6:6,H4:7};
 const dayCounts={};
 for(let t=dateStart;t<=dateEnd;t+=DAY){

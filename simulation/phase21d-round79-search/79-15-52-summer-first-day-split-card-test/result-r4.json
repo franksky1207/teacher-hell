@@ -1,0 +1,420 @@
+{
+  "label": "79-15-52-SUMMER-START-SPLIT-R4",
+  "parameters": {
+    "easy": {
+      "opening": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "floor": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "negativeCenter": 98,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        93,
+        93,
+        93,
+        93
+      ],
+      "floor": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "negativeCenter": 98,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "floor": [
+        57,
+        57,
+        57,
+        57
+      ],
+      "negativeCenter": 98,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    }
+  },
+  "controlRef": "260d3c668c29ec82441de93849f1bb9a2fca7ab2",
+  "controlRefPath": "simulation/phase21d-round79-search/79-15-52-r4-result.json",
+  "schedule": {
+    "term": "2028:autumn",
+    "first": "2028-07-24",
+    "last": "2029-01-19",
+    "anchor": "2028-07-24",
+    "mode": "summer-camp-first-day-split",
+    "cardsPerVisit": 1,
+    "planned": [
+      {
+        "date": "2027-07-19",
+        "term": "2027:autumn",
+        "grade": 2,
+        "kind": "summer-camp",
+        "firstSlot": "early",
+        "active": true
+      },
+      {
+        "date": "2028-07-24",
+        "term": "2028:autumn",
+        "grade": 3,
+        "kind": "summer-camp",
+        "firstSlot": "early",
+        "active": true
+      }
+    ]
+  },
+  "controls": {
+    "baselineModel": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+    "variantModel": "3744c28bce30362e237323f0e818cff14bb4eb00eb2f896d2b0c59363169dfa9",
+    "policySha256": "59d61918165cc12d73450c9b154ba4caf9529c1228f362c62e05d5d13d978ad1",
+    "biweeklyPolicySha256": "179c4d28460a03ce08c282e6b41239d9a59de60e01e378655dbd4669a6b6fb04",
+    "seedIndexRange": [
+      401,
+      500
+    ],
+    "seedDigest": "0eb7032708eb618c835b88693cd0094f9edc3b2513c2d357697d50e3bbf867ad",
+    "retryCap": 100
+  },
+  "roundStatus": "COMPLETE_300",
+  "comparison": {
+    "easy": {
+      "control": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 93,
+        "zeros": [
+          41,
+          5,
+          9,
+          38
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          81,
+          12
+        ],
+        "zeroRetries": 77,
+        "maxRetries": 51
+      },
+      "experiment": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 24,
+        "zeros": [
+          7,
+          3,
+          1,
+          13
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          16,
+          8
+        ],
+        "zeroRetries": 88,
+        "maxRetries": 8
+      },
+      "deltaSeniorAutumn": -65,
+      "percentChangeSeniorAutumn": -80.24691358024691
+    },
+    "normal": {
+      "control": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 221,
+        "zeros": [
+          116,
+          9,
+          21,
+          78
+        ],
+        "semesters": [
+          0,
+          0,
+          2,
+          2,
+          212,
+          5
+        ],
+        "zeroRetries": 70,
+        "maxRetries": 50
+      },
+      "experiment": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 138,
+        "zeros": [
+          70,
+          7,
+          14,
+          49
+        ],
+        "semesters": [
+          0,
+          0,
+          1,
+          0,
+          133,
+          4
+        ],
+        "zeroRetries": 77,
+        "maxRetries": 34
+      },
+      "deltaSeniorAutumn": -79,
+      "percentChangeSeniorAutumn": -37.264150943396224
+    },
+    "hard": {
+      "control": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 363,
+        "zeros": [
+          169,
+          20,
+          29,
+          151
+        ],
+        "semesters": [
+          0,
+          0,
+          14,
+          8,
+          340,
+          1
+        ],
+        "zeroRetries": 48,
+        "maxRetries": 36
+      },
+      "experiment": {
+        "completed": 100,
+        "limit": 0,
+        "cancelled": 0,
+        "retries": 215,
+        "zeros": [
+          103,
+          12,
+          14,
+          90
+        ],
+        "semesters": [
+          0,
+          0,
+          4,
+          10,
+          200,
+          1
+        ],
+        "zeroRetries": 60,
+        "maxRetries": 22
+      },
+      "deltaSeniorAutumn": -140,
+      "percentChangeSeniorAutumn": -41.1764705882353
+    }
+  },
+  "diagnosis": {
+    "easy": {
+      "retainedScheduledVisits": 200,
+      "scheduledPerFullCalendar": 2,
+      "scheduledVisitsAcrossAttempts": 216,
+      "grantedAcrossAttempts": 188,
+      "blockedCardsAt20AcrossAttempts": 28,
+      "seniorAutumnFailureInventoryHistogram0To20": [
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "totalRescueUsesAcrossAttempts": 2127,
+      "seniorAutumnRescueUsesAcrossAttempts": 1126,
+      "totalRescueUsesRetained": 2049,
+      "byTerm": {
+        "2027:autumn": {
+          "reached": 100,
+          "granted": 74,
+          "blockedAtCap": 26
+        },
+        "2028:autumn": {
+          "reached": 116,
+          "granted": 114,
+          "blockedAtCap": 2
+        }
+      }
+    },
+    "normal": {
+      "retainedScheduledVisits": 200,
+      "scheduledPerFullCalendar": 2,
+      "scheduledVisitsAcrossAttempts": 334,
+      "grantedAcrossAttempts": 323,
+      "blockedCardsAt20AcrossAttempts": 11,
+      "seniorAutumnFailureInventoryHistogram0To20": [
+        133,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "totalRescueUsesAcrossAttempts": 2574,
+      "seniorAutumnRescueUsesAcrossAttempts": 1278,
+      "totalRescueUsesRetained": 2163,
+      "byTerm": {
+        "2027:autumn": {
+          "reached": 101,
+          "granted": 93,
+          "blockedAtCap": 8
+        },
+        "2028:autumn": {
+          "reached": 233,
+          "granted": 230,
+          "blockedAtCap": 3
+        }
+      }
+    },
+    "hard": {
+      "retainedScheduledVisits": 200,
+      "scheduledPerFullCalendar": 2,
+      "scheduledVisitsAcrossAttempts": 404,
+      "grantedAcrossAttempts": 400,
+      "blockedCardsAt20AcrossAttempts": 4,
+      "seniorAutumnFailureInventoryHistogram0To20": [
+        200,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "totalRescueUsesAcrossAttempts": 2886,
+      "seniorAutumnRescueUsesAcrossAttempts": 1160,
+      "totalRescueUsesRetained": 2339,
+      "byTerm": {
+        "2027:autumn": {
+          "reached": 104,
+          "granted": 100,
+          "blockedAtCap": 4
+        },
+        "2028:autumn": {
+          "reached": 300,
+          "granted": 300,
+          "blockedAtCap": 0
+        }
+      }
+    }
+  },
+  "capEvidence": [],
+  "verification": {
+    "pairsStarted": 100,
+    "threeWorkerOverlapVerified": 100,
+    "technicalInterruptedAttempts": 0,
+    "journalFinalDigest": "c2c1cb8ee8073488c2590f2e5989c125be8876e7d6a2ab72c1f31b24482fa3a5"
+  }
+}

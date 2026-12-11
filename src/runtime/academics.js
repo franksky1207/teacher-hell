@@ -13,7 +13,7 @@ import { restoreRandom } from '../numeric/random.js';
 import { canonicalData } from '../changes/settlement.js';
 import { assessmentCalendar,semester,teachingTerm,latestPreparedSemester,calendarDay,gradeAt,SENIOR_CALENDAR_VERSION } from '../calendar/calendar.js';
 import { need,score,rulesFor,standard,graduation,creditIdentity,curriculum } from '../academics/rules.js';
-import { emptyAcademics,openTerm,assess,closeTerm,ranking,academicMark,createLearner,FIXED_ANONYMOUS_TERM } from '../academics/learning.js';
+import { emptyAcademics,openTerm,assess,closeTerm,ranking,academicMark,createLearner,GENERAL_HIGH_SCHOOL_PATHS,FIXED_ANONYMOUS_TERM } from '../academics/learning.js';
 const runtime=w=>w.extensions['teacher-hell/world'];
 const equal=(a,b)=>canonicalData(a)===canonicalData(b);
 export const academicVersion=w=>runtime(w).history.find(h=>h.type==='academic')?.data.version??runtime(w).history.findLast(h=>h.type==='retry')?.data.academicPolicy??2;
@@ -65,7 +65,7 @@ export function academicInput(w,op){
   if(action==='sync')input.lightWithdrawals=roster.filter(e=>!tracked.has(e.personId)).flatMap(e=>{const previous=registry.enrollments.filter(old=>old.personId===e.personId&&old.id!==e.id&&old.until!==null).at(-1);return previous&&previous.classId!==registry.homeClassId&&registry.classes[previous.classId].cohortStart===home.cohortStart?[{personId:e.personId,classId:previous.classId}]:[];});
   const grade=registry.academicYear-registry.classes[registry.homeClassId].cohortStart+1;
   input.year=meta.academicYear;input.grade=grade;
-  if(action==='open'){if(academicVersion(w)===2&&isIntegratedDirectCareer(w))input.anonymousPolicy=FIXED_ANONYMOUS_TERM;const policy=assessmentCalendar(termId,grade,r.plan.calendarVersion);if(policy.assessmentPolicy){input.assessmentPolicy=policy.assessmentPolicy;input.assessmentWindow=policy;}}input.roster=roster.map(e=>({id:e.id,personId:e.personId,classId:e.classId}));
+  if(action==='open'){if(isIntegratedDirectCareer(w)&&academicVersion(w)===2&&(state.paths||!Object.keys(state.terms).length))input.paths=GENERAL_HIGH_SCHOOL_PATHS;if(academicVersion(w)===2&&isIntegratedDirectCareer(w))input.anonymousPolicy=FIXED_ANONYMOUS_TERM;const policy=assessmentCalendar(termId,grade,r.plan.calendarVersion);if(policy.assessmentPolicy){input.assessmentPolicy=policy.assessmentPolicy;input.assessmentWindow=policy;}}input.roster=roster.map(e=>({id:e.id,personId:e.personId,classId:e.classId}));
   input.classes=Object.values(registry.classes).filter(c=>c.cohortStart===registry.classes[registry.homeClassId].cohortStart).map(c=>({id:c.id,size:state.sizes?.[c.id]??40}));
   input.offered=op.offered??null;input.teaching=curriculumTeachingInput(r.plan.subject);
   if(op.offered){const source=r.facts.find(f=>f.id===op.basisFactId);need(source?.data.type==='school-offerings'&&source.subjectIds.includes(w.identity.playerId)&&equal(source.data.offered,op.offered),'nondefault offerings require school authority');input.sourceOrder=source.order;}
@@ -110,6 +110,7 @@ export function academicInput(w,op){
  if(op.personId&&!['admission','direction','influence','participation'].includes(action))need(!frozen.has(op.personId),'reviewed student academic record is frozen');
  if(['release','complete-study','review'].includes(action))validateSeniorLifecycle(w,state,input);
  if(action==='admission'){
+  need(!state.paths,'use the scheduled senior admissions transactions');
   need(!state.entrance,'versioned admissions must use formal entrance nodes');
   need(t?.grade===3,'admission requires senior record');const month=w.position.date.slice(5,7),windows={gsat:['01','02'],stars:['03'],application:['03','04','05','06'],subject:['07'],other:['07','08','09']};need(windows[op.node]?.includes(month),'admission node calendar window');
  }
@@ -145,7 +146,7 @@ export function applyAcademic(s,input,rng,version=versionOf(s)){
  if(action==='sync'){
   need(t&&!t.closed,'open term required for roster sync');
   const added=[];for(const e of input.roster){let row=t.rows.find(r=>r.id===e.personId);if(row){row.enrollmentId=e.id;row.classId=e.classId;continue;}
-   if(!s.students[e.personId])s.students[e.personId]=createLearner(rng,version);
+   if(!s.students[e.personId])s.students[e.personId]=createLearner(rng,version,s.paths);
    row={id:e.personId,enrollmentId:e.id,classId:e.classId,courses:t.rows[0].courses.map(c=>({...c}))};t.rows.push(row);added.push(row);
   }for(const entry of input.lightWithdrawals??[]){const index=t.light.findLastIndex(row=>row.classId===entry.classId);if(index>=0)t.light.splice(index,1);}
   return added;
@@ -202,7 +203,7 @@ export function applyAcademic(s,input,rng,version=versionOf(s)){
   need(!course.annual||version===2&&average>course.annual.average,'annual result unchanged/already awarded');if(course.annual){course.annualHistory??=[];course.annualHistory.push({...course.annual});}course.annual={average,date:input.date};if(average>=pass)for(const c of [autumn,course])if(c.earned===0){c.earned=c.credits;c.method='annual-average';}return {average,earned:course.earned,autumnEarned:autumn.earned};
  }
  if(action==='admission'){
-  need(!s.entrance,'versioned admissions must use formal entrance nodes');
+  need(!s.paths&&!s.entrance,'versioned admissions must use formal entrance nodes');
   need(!s.admissions.some(a=>a.personId===personId&&a.year===t.year&&a.node===input.node),'node already resolved');
   const marks=(t.results?.find(r=>r.id===personId)??Object.values(s.terms).findLast(term=>term.results?.some(r=>r.id===personId))?.results?.find(r=>r.id===personId))?.courses??Object.values(learner.subjects).map(x=>({mark:x.baseline})),average=marks.reduce((n,c)=>n+c.mark,0)/marks.length;
   if(['stars','application','subject'].includes(input.node))need(s.admissions.some(a=>a.personId===personId&&a.year===t.year&&a.node==='gsat'),'entrance exam node required');
@@ -218,6 +219,7 @@ export function validateAcademicHistory(w){
  for(const h of r.history)if(h.type==='academic'){
   const d=h.data;assertShape(d,['version','operation','input','result','randomBefore','randomAfter']);need(Object.entries(d.operation).filter(([k])=>k!=='type').every(([k,v])=>equal(d.input[k],v)),'academic operation/input differs');need([1,2].includes(d.version)&&d.version===academicVersion(w)&&d.input.action===d.operation.action&&d.input.date===h.at.date,'academic version/action/date');
   if(d.input.action==='entrance'){const past={...w,position:{...w.position,...h.at},extensions:{...w.extensions,'teacher-hell/world':{...r,history:r.history.slice(0,h.order-1)}}};need(equal(entranceInput(past,d.operation,s),d.input),'entrance source/calendar changed');}
+  if(Object.hasOwn(d.input,'paths'))need(d.input.action==='open'&&d.input.paths===GENERAL_HIGH_SCHOOL_PATHS&&d.version===2&&isIntegratedDirectCareer(w),'invalid formal upper-secondary paths marker');
   if(Object.hasOwn(d.input,'anonymousPolicy'))need(d.input.action==='open'&&d.input.anonymousPolicy===FIXED_ANONYMOUS_TERM&&d.version===2&&isIntegratedDirectCareer(w),'invalid fixed anonymous term policy marker');
   if(d.input.action==='assess'){const t=s.terms[d.input.termId],policy=assessmentCalendar(d.input.termId,t?.grade,r.plan.calendarVersion),dates=d.input.round===0?policy.ordinaryAssessmentDates:policy.exams.find(e=>e.round===d.input.round)?.dates;need(dates&&h.at.date===dates.at(-1),'academic exam calendar mismatch');}
   if(['open','adopt-senior-policy'].includes(d.input.action)){const policy=assessmentCalendar(d.input.termId,d.input.grade??s.terms[d.input.termId]?.grade,r.plan.calendarVersion);if(d.input.assessmentPolicy)need(policy.assessmentPolicy===d.input.assessmentPolicy&&equal(policy,d.input.assessmentWindow),'academic term policy/calendar mismatch');}

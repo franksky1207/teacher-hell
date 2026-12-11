@@ -1,3 +1,5 @@
+import {GENERAL_ENTRANCE_POLICY} from '../academics/admissions.js';
+import {GENERAL_HIGH_SCHOOL_PATHS} from '../academics/learning.js';
 import {entranceRecordEligible} from './record-qualifications.js';
 import { canonicalData } from '../changes/settlement.js';
 import { seniorRosterAt } from './academic-roster.js';
@@ -23,7 +25,8 @@ export function entranceInput(w,op,s){
  assertShape(op,['type','action','node',...['nodeId','personId','delta','decision','groups','basisFactId'].filter(k=>Object.hasOwn(op,k))]);
  need(op.action==='entrance'&&entranceCompatible(w,s),'incompatible admissions/calendar/academic policy');
  const r=runtime(w),registry=w.numeric.evolution.world.registry,date=w.position.date,cohort=registry.cohortStart;
- const input={action:'entrance',node:op.node,date,policy:ADMISSIONS_POLICY};
+ const policy=s.entrance?.policy??(s.paths===GENERAL_HIGH_SCHOOL_PATHS?GENERAL_ENTRANCE_POLICY:ADMISSIONS_POLICY);
+ const input={action:'entrance',node:op.node,date,policy};
  const roster=seniorRosterAt(w,date),knownEnrollments=new Set(roster.knownEnrollmentIds);
  const graduates=graduatedEntrantsForAftercarePhase(registry,s.entrance,op.node,aftercareActive(w));
  const people=[...new Set([...roster.people.map(p=>p.id).filter(id=>s.students[id]),...graduates])].sort();

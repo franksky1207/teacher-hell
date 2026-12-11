@@ -1,0 +1,2476 @@
+{
+  "title": "四次暑寒輔及高三下開學首日各額外發1張：五批對照",
+  "matchedSplitCardSource": {
+    "commit": "0d0d3b715d19e51b4bf7b38dab84d61768502b00",
+    "directory": "simulation/phase21d-round79-search/79-15-52-summer-first-day-split-card-test/"
+  },
+  "matchedTwoCardSource": {
+    "commit": "eb2c25d6d9554c06b340c714b1c9a056b27ca539",
+    "directory": "simulation/phase21d-round79-search/79-15-52-summer-first-day-two-card-test/"
+  },
+  "matchedOneCardSource": {
+    "commit": "8e9a76d45c16070cb8ee9102c67c42a65b9d0977",
+    "directory": "simulation/phase21d-round79-search/79-15-52-summer-first-day-card-test/"
+  },
+  "parameters": {
+    "easy": {
+      "opening": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "floor": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "negativeCenter": 98,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    },
+    "normal": {
+      "opening": [
+        93,
+        93,
+        93,
+        93
+      ],
+      "floor": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "negativeCenter": 98,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    },
+    "hard": {
+      "opening": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "floor": [
+        57,
+        57,
+        57,
+        57
+      ],
+      "negativeCenter": 98,
+      "negativeDenominator": 200,
+      "positiveCenter": 60,
+      "positiveDenominator": 400,
+      "cardHeal": 6,
+      "cardThreshold": 10,
+      "eventWeights": [
+        9,
+        15,
+        25,
+        31,
+        15,
+        5
+      ]
+    }
+  },
+  "schedule": {
+    "term": "2028:autumn",
+    "first": "2028-07-24",
+    "last": "2029-01-19",
+    "anchor": "2028-07-24",
+    "mode": "five-opening-days",
+    "cardsPerVisit": 1,
+    "planned": [
+      {
+        "date": "2027-01-25",
+        "term": "2027:spring",
+        "grade": 1,
+        "kind": "winter-camp",
+        "firstSlot": "early",
+        "active": true
+      },
+      {
+        "date": "2027-07-19",
+        "term": "2027:autumn",
+        "grade": 2,
+        "kind": "summer-camp",
+        "firstSlot": "early",
+        "active": true
+      },
+      {
+        "date": "2028-02-07",
+        "term": "2028:spring",
+        "grade": 2,
+        "kind": "winter-camp",
+        "firstSlot": "early",
+        "active": true
+      },
+      {
+        "date": "2028-07-24",
+        "term": "2028:autumn",
+        "grade": 3,
+        "kind": "summer-camp",
+        "firstSlot": "early",
+        "active": true
+      },
+      {
+        "date": "2029-02-19",
+        "term": "2029:spring",
+        "grade": 3,
+        "kind": "school",
+        "firstSlot": "early",
+        "active": true
+      }
+    ]
+  },
+  "summaryPolicy": "Only complete 300-career paired batches enter the comparison pool; stopped batches retain separate diagnostic counts.",
+  "coverage": {
+    "batchesAttempted": 5,
+    "batchesComplete": 5,
+    "plannedCareers": 1500,
+    "careersCompleted": 1500,
+    "caps": 0,
+    "cancelled": 0,
+    "notStarted": 0,
+    "confirmedThreeWorkerOverlapPairs": 500,
+    "technicalInterruptedAttempts": 0
+  },
+  "batches": [
+    {
+      "file": "result-r1.json",
+      "label": "79-15-52-FIVE-OPENING-R1",
+      "seeds": [
+        101,
+        200
+      ],
+      "status": "COMPLETE_300",
+      "comparison": {
+        "easy": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 86,
+            "zeros": [
+              38,
+              8,
+              14,
+              28
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              75,
+              11
+            ],
+            "zeroRetries": 80,
+            "maxRetries": 35
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 14,
+            "zeros": [
+              9,
+              0,
+              1,
+              4
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              10,
+              4
+            ],
+            "zeroRetries": 91,
+            "maxRetries": 3
+          },
+          "deltaSeniorAutumn": -65,
+          "percentChangeSeniorAutumn": -86.66666666666667
+        },
+        "normal": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 160,
+            "zeros": [
+              76,
+              16,
+              12,
+              60
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              2,
+              149,
+              9
+            ],
+            "zeroRetries": 75,
+            "maxRetries": 45
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 50,
+            "zeros": [
+              26,
+              5,
+              3,
+              16
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              46,
+              4
+            ],
+            "zeroRetries": 85,
+            "maxRetries": 12
+          },
+          "deltaSeniorAutumn": -103,
+          "percentChangeSeniorAutumn": -69.12751677852349
+        },
+        "hard": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 567,
+            "zeros": [
+              249,
+              28,
+              43,
+              254
+            ],
+            "semesters": [
+              0,
+              0,
+              15,
+              4,
+              540,
+              8
+            ],
+            "zeroRetries": 49,
+            "maxRetries": 73
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 167,
+            "zeros": [
+              88,
+              10,
+              12,
+              60
+            ],
+            "semesters": [
+              0,
+              0,
+              1,
+              2,
+              161,
+              3
+            ],
+            "zeroRetries": 67,
+            "maxRetries": 35
+          },
+          "deltaSeniorAutumn": -379,
+          "percentChangeSeniorAutumn": -70.18518518518519
+        }
+      },
+      "matchedOneCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 75,
+          "zeros": [
+            40,
+            3,
+            9,
+            26
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            67,
+            8
+          ],
+          "zeroRetries": 84,
+          "maxRetries": 35
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 58,
+          "zeros": [
+            33,
+            3,
+            4,
+            18
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            2,
+            48,
+            8
+          ],
+          "zeroRetries": 78,
+          "maxRetries": 12
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 335,
+          "zeros": [
+            173,
+            25,
+            24,
+            119
+          ],
+          "semesters": [
+            0,
+            0,
+            15,
+            4,
+            307,
+            9
+          ],
+          "zeroRetries": 51,
+          "maxRetries": 73
+        }
+      },
+      "matchedTwoCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 31,
+          "zeros": [
+            18,
+            1,
+            1,
+            11
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            23,
+            8
+          ],
+          "zeroRetries": 88,
+          "maxRetries": 16
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 43,
+          "zeros": [
+            25,
+            4,
+            2,
+            12
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            2,
+            33,
+            8
+          ],
+          "zeroRetries": 82,
+          "maxRetries": 12
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 175,
+          "zeros": [
+            84,
+            16,
+            19,
+            59
+          ],
+          "semesters": [
+            0,
+            0,
+            15,
+            4,
+            151,
+            5
+          ],
+          "zeroRetries": 61,
+          "maxRetries": 35
+        }
+      },
+      "matchedSplitCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 42,
+          "zeros": [
+            22,
+            2,
+            3,
+            16
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            33,
+            9
+          ],
+          "zeroRetries": 85,
+          "maxRetries": 16
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 43,
+          "zeros": [
+            23,
+            4,
+            3,
+            13
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            2,
+            33,
+            8
+          ],
+          "zeroRetries": 82,
+          "maxRetries": 12
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 293,
+          "zeros": [
+            151,
+            23,
+            22,
+            102
+          ],
+          "semesters": [
+            0,
+            0,
+            8,
+            4,
+            275,
+            6
+          ],
+          "zeroRetries": 60,
+          "maxRetries": 73
+        }
+      },
+      "capEvidence": []
+    },
+    {
+      "file": "result-r2.json",
+      "label": "79-15-52-FIVE-OPENING-R2",
+      "seeds": [
+        201,
+        300
+      ],
+      "status": "COMPLETE_300",
+      "comparison": {
+        "easy": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 56,
+            "zeros": [
+              30,
+              2,
+              5,
+              20
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              51,
+              5
+            ],
+            "zeroRetries": 87,
+            "maxRetries": 31
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 15,
+            "zeros": [
+              5,
+              3,
+              2,
+              5
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              14,
+              1
+            ],
+            "zeroRetries": 92,
+            "maxRetries": 7
+          },
+          "deltaSeniorAutumn": -37,
+          "percentChangeSeniorAutumn": -72.54901960784314
+        },
+        "normal": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 160,
+            "zeros": [
+              78,
+              8,
+              10,
+              64
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              1,
+              156,
+              3
+            ],
+            "zeroRetries": 70,
+            "maxRetries": 31
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 71,
+            "zeros": [
+              43,
+              1,
+              6,
+              22
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              70,
+              1
+            ],
+            "zeroRetries": 89,
+            "maxRetries": 31
+          },
+          "deltaSeniorAutumn": -86,
+          "percentChangeSeniorAutumn": -55.12820512820513
+        },
+        "hard": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 655,
+            "zeros": [
+              304,
+              28,
+              45,
+              288
+            ],
+            "semesters": [
+              0,
+              0,
+              5,
+              7,
+              640,
+              3
+            ],
+            "zeroRetries": 42,
+            "maxRetries": 76
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 183,
+            "zeros": [
+              89,
+              9,
+              20,
+              70
+            ],
+            "semesters": [
+              0,
+              0,
+              2,
+              4,
+              177,
+              0
+            ],
+            "zeroRetries": 67,
+            "maxRetries": 35
+          },
+          "deltaSeniorAutumn": -463,
+          "percentChangeSeniorAutumn": -72.34375
+        }
+      },
+      "matchedOneCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 53,
+          "zeros": [
+            27,
+            3,
+            5,
+            19
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            49,
+            4
+          ],
+          "zeroRetries": 88,
+          "maxRetries": 31
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 101,
+          "zeros": [
+            55,
+            3,
+            9,
+            34
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            1,
+            97,
+            3
+          ],
+          "zeroRetries": 76,
+          "maxRetries": 31
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 299,
+          "zeros": [
+            149,
+            9,
+            23,
+            124
+          ],
+          "semesters": [
+            0,
+            0,
+            5,
+            7,
+            284,
+            3
+          ],
+          "zeroRetries": 52,
+          "maxRetries": 35
+        }
+      },
+      "matchedTwoCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 47,
+          "zeros": [
+            25,
+            1,
+            5,
+            16
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            43,
+            4
+          ],
+          "zeroRetries": 92,
+          "maxRetries": 31
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 52,
+          "zeros": [
+            27,
+            0,
+            5,
+            22
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            1,
+            49,
+            2
+          ],
+          "zeroRetries": 83,
+          "maxRetries": 12
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 191,
+          "zeros": [
+            88,
+            5,
+            23,
+            80
+          ],
+          "semesters": [
+            0,
+            0,
+            5,
+            7,
+            175,
+            4
+          ],
+          "zeroRetries": 59,
+          "maxRetries": 21
+        }
+      },
+      "matchedSplitCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 48,
+          "zeros": [
+            25,
+            1,
+            5,
+            17
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            44,
+            4
+          ],
+          "zeroRetries": 91,
+          "maxRetries": 31
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 81,
+          "zeros": [
+            45,
+            1,
+            7,
+            30
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            79,
+            2
+          ],
+          "zeroRetries": 83,
+          "maxRetries": 31
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 277,
+          "zeros": [
+            129,
+            13,
+            25,
+            117
+          ],
+          "semesters": [
+            0,
+            0,
+            3,
+            7,
+            265,
+            2
+          ],
+          "zeroRetries": 58,
+          "maxRetries": 35
+        }
+      },
+      "capEvidence": []
+    },
+    {
+      "file": "result-r3.json",
+      "label": "79-15-52-FIVE-OPENING-R3",
+      "seeds": [
+        301,
+        400
+      ],
+      "status": "COMPLETE_300",
+      "comparison": {
+        "easy": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 37,
+            "zeros": [
+              23,
+              0,
+              4,
+              11
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              32,
+              5
+            ],
+            "zeroRetries": 86,
+            "maxRetries": 11
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 12,
+            "zeros": [
+              6,
+              1,
+              1,
+              4
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              10,
+              2
+            ],
+            "zeroRetries": 93,
+            "maxRetries": 5
+          },
+          "deltaSeniorAutumn": -22,
+          "percentChangeSeniorAutumn": -68.75
+        },
+        "normal": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 193,
+            "zeros": [
+              107,
+              7,
+              11,
+              72
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              2,
+              188,
+              3
+            ],
+            "zeroRetries": 66,
+            "maxRetries": 54
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 70,
+            "zeros": [
+              38,
+              3,
+              2,
+              29
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              1,
+              67,
+              2
+            ],
+            "zeroRetries": 87,
+            "maxRetries": 37
+          },
+          "deltaSeniorAutumn": -121,
+          "percentChangeSeniorAutumn": -64.36170212765957
+        },
+        "hard": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 552,
+            "zeros": [
+              266,
+              24,
+              37,
+              233
+            ],
+            "semesters": [
+              0,
+              1,
+              3,
+              3,
+              535,
+              10
+            ],
+            "zeroRetries": 41,
+            "maxRetries": 63
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 161,
+            "zeros": [
+              82,
+              6,
+              9,
+              64
+            ],
+            "semesters": [
+              0,
+              0,
+              4,
+              2,
+              154,
+              1
+            ],
+            "zeroRetries": 64,
+            "maxRetries": 37
+          },
+          "deltaSeniorAutumn": -381,
+          "percentChangeSeniorAutumn": -71.21495327102804
+        }
+      },
+      "matchedOneCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 25,
+          "zeros": [
+            13,
+            1,
+            4,
+            9
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            22,
+            3
+          ],
+          "zeroRetries": 87,
+          "maxRetries": 5
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 87,
+          "zeros": [
+            55,
+            2,
+            3,
+            28
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            2,
+            81,
+            4
+          ],
+          "zeroRetries": 75,
+          "maxRetries": 37
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 284,
+          "zeros": [
+            143,
+            15,
+            16,
+            116
+          ],
+          "semesters": [
+            0,
+            1,
+            3,
+            3,
+            270,
+            7
+          ],
+          "zeroRetries": 50,
+          "maxRetries": 37
+        }
+      },
+      "matchedTwoCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 15,
+          "zeros": [
+            6,
+            1,
+            2,
+            6
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            11,
+            4
+          ],
+          "zeroRetries": 90,
+          "maxRetries": 3
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 72,
+          "zeros": [
+            37,
+            2,
+            4,
+            29
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            2,
+            67,
+            3
+          ],
+          "zeroRetries": 80,
+          "maxRetries": 37
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 204,
+          "zeros": [
+            102,
+            11,
+            17,
+            78
+          ],
+          "semesters": [
+            0,
+            1,
+            3,
+            3,
+            190,
+            7
+          ],
+          "zeroRetries": 53,
+          "maxRetries": 37
+        }
+      },
+      "matchedSplitCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 21,
+          "zeros": [
+            8,
+            1,
+            3,
+            9
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            17,
+            4
+          ],
+          "zeroRetries": 88,
+          "maxRetries": 5
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 77,
+          "zeros": [
+            48,
+            1,
+            4,
+            25
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            2,
+            72,
+            3
+          ],
+          "zeroRetries": 79,
+          "maxRetries": 37
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 250,
+          "zeros": [
+            130,
+            11,
+            15,
+            98
+          ],
+          "semesters": [
+            0,
+            1,
+            2,
+            2,
+            238,
+            7
+          ],
+          "zeroRetries": 53,
+          "maxRetries": 37
+        }
+      },
+      "capEvidence": []
+    },
+    {
+      "file": "result-r4.json",
+      "label": "79-15-52-FIVE-OPENING-R4",
+      "seeds": [
+        401,
+        500
+      ],
+      "status": "COMPLETE_300",
+      "comparison": {
+        "easy": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 93,
+            "zeros": [
+              41,
+              5,
+              9,
+              38
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              81,
+              12
+            ],
+            "zeroRetries": 77,
+            "maxRetries": 51
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 17,
+            "zeros": [
+              10,
+              1,
+              1,
+              5
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              13,
+              4
+            ],
+            "zeroRetries": 91,
+            "maxRetries": 8
+          },
+          "deltaSeniorAutumn": -68,
+          "percentChangeSeniorAutumn": -83.95061728395062
+        },
+        "normal": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 221,
+            "zeros": [
+              116,
+              9,
+              21,
+              78
+            ],
+            "semesters": [
+              0,
+              0,
+              2,
+              2,
+              212,
+              5
+            ],
+            "zeroRetries": 70,
+            "maxRetries": 50
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 65,
+            "zeros": [
+              34,
+              3,
+              10,
+              20
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              65,
+              0
+            ],
+            "zeroRetries": 83,
+            "maxRetries": 17
+          },
+          "deltaSeniorAutumn": -147,
+          "percentChangeSeniorAutumn": -69.33962264150944
+        },
+        "hard": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 363,
+            "zeros": [
+              169,
+              20,
+              29,
+              151
+            ],
+            "semesters": [
+              0,
+              0,
+              14,
+              8,
+              340,
+              1
+            ],
+            "zeroRetries": 48,
+            "maxRetries": 36
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 149,
+            "zeros": [
+              63,
+              10,
+              11,
+              69
+            ],
+            "semesters": [
+              0,
+              0,
+              4,
+              2,
+              142,
+              1
+            ],
+            "zeroRetries": 66,
+            "maxRetries": 17
+          },
+          "deltaSeniorAutumn": -198,
+          "percentChangeSeniorAutumn": -58.23529411764706
+        }
+      },
+      "matchedOneCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 35,
+          "zeros": [
+            12,
+            4,
+            3,
+            16
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            26,
+            9
+          ],
+          "zeroRetries": 83,
+          "maxRetries": 8
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 173,
+          "zeros": [
+            83,
+            7,
+            12,
+            73
+          ],
+          "semesters": [
+            0,
+            0,
+            2,
+            2,
+            166,
+            3
+          ],
+          "zeroRetries": 74,
+          "maxRetries": 36
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 261,
+          "zeros": [
+            125,
+            15,
+            16,
+            108
+          ],
+          "semesters": [
+            0,
+            0,
+            14,
+            8,
+            238,
+            1
+          ],
+          "zeroRetries": 51,
+          "maxRetries": 22
+        }
+      },
+      "matchedTwoCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 24,
+          "zeros": [
+            9,
+            3,
+            1,
+            11
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            16,
+            8
+          ],
+          "zeroRetries": 88,
+          "maxRetries": 8
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 119,
+          "zeros": [
+            60,
+            7,
+            13,
+            41
+          ],
+          "semesters": [
+            0,
+            0,
+            2,
+            2,
+            112,
+            3
+          ],
+          "zeroRetries": 77,
+          "maxRetries": 36
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 160,
+          "zeros": [
+            74,
+            11,
+            15,
+            64
+          ],
+          "semesters": [
+            0,
+            0,
+            14,
+            8,
+            137,
+            1
+          ],
+          "zeroRetries": 60,
+          "maxRetries": 19
+        }
+      },
+      "matchedSplitCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 24,
+          "zeros": [
+            7,
+            3,
+            1,
+            13
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            16,
+            8
+          ],
+          "zeroRetries": 88,
+          "maxRetries": 8
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 138,
+          "zeros": [
+            70,
+            7,
+            14,
+            49
+          ],
+          "semesters": [
+            0,
+            0,
+            1,
+            0,
+            133,
+            4
+          ],
+          "zeroRetries": 77,
+          "maxRetries": 34
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 215,
+          "zeros": [
+            103,
+            12,
+            14,
+            90
+          ],
+          "semesters": [
+            0,
+            0,
+            4,
+            10,
+            200,
+            1
+          ],
+          "zeroRetries": 60,
+          "maxRetries": 22
+        }
+      },
+      "capEvidence": []
+    },
+    {
+      "file": "result-r5.json",
+      "label": "79-15-52-FIVE-OPENING-R5",
+      "seeds": [
+        501,
+        600
+      ],
+      "status": "COMPLETE_300",
+      "comparison": {
+        "easy": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 26,
+            "zeros": [
+              13,
+              3,
+              2,
+              9
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              21,
+              5
+            ],
+            "zeroRetries": 87,
+            "maxRetries": 10
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 8,
+            "zeros": [
+              4,
+              0,
+              1,
+              4
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              7,
+              1
+            ],
+            "zeroRetries": 93,
+            "maxRetries": 2
+          },
+          "deltaSeniorAutumn": -14,
+          "percentChangeSeniorAutumn": -66.66666666666667
+        },
+        "normal": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 103,
+            "zeros": [
+              58,
+              4,
+              8,
+              39
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              100,
+              3
+            ],
+            "zeroRetries": 77,
+            "maxRetries": 34
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 16,
+            "zeros": [
+              9,
+              0,
+              1,
+              7
+            ],
+            "semesters": [
+              0,
+              0,
+              0,
+              0,
+              15,
+              1
+            ],
+            "zeroRetries": 89,
+            "maxRetries": 3
+          },
+          "deltaSeniorAutumn": -85,
+          "percentChangeSeniorAutumn": -85
+        },
+        "hard": {
+          "control": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 426,
+            "zeros": [
+              199,
+              23,
+              30,
+              183
+            ],
+            "semesters": [
+              0,
+              0,
+              2,
+              0,
+              421,
+              3
+            ],
+            "zeroRetries": 51,
+            "maxRetries": 54
+          },
+          "experiment": {
+            "completed": 100,
+            "limit": 0,
+            "cancelled": 0,
+            "retries": 90,
+            "zeros": [
+              43,
+              1,
+              6,
+              41
+            ],
+            "semesters": [
+              0,
+              0,
+              1,
+              0,
+              89,
+              0
+            ],
+            "zeroRetries": 74,
+            "maxRetries": 16
+          },
+          "deltaSeniorAutumn": -332,
+          "percentChangeSeniorAutumn": -78.85985748218528
+        }
+      },
+      "matchedOneCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 16,
+          "zeros": [
+            8,
+            1,
+            2,
+            5
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            12,
+            4
+          ],
+          "zeroRetries": 89,
+          "maxRetries": 4
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 61,
+          "zeros": [
+            31,
+            4,
+            6,
+            21
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            57,
+            4
+          ],
+          "zeroRetries": 79,
+          "maxRetries": 16
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 272,
+          "zeros": [
+            131,
+            16,
+            16,
+            116
+          ],
+          "semesters": [
+            0,
+            0,
+            2,
+            0,
+            267,
+            3
+          ],
+          "zeroRetries": 58,
+          "maxRetries": 36
+        }
+      },
+      "matchedTwoCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 13,
+          "zeros": [
+            6,
+            1,
+            2,
+            5
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            9,
+            4
+          ],
+          "zeroRetries": 91,
+          "maxRetries": 4
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 41,
+          "zeros": [
+            21,
+            3,
+            3,
+            15
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            38,
+            3
+          ],
+          "zeroRetries": 84,
+          "maxRetries": 16
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 150,
+          "zeros": [
+            80,
+            8,
+            8,
+            58
+          ],
+          "semesters": [
+            0,
+            0,
+            2,
+            0,
+            146,
+            2
+          ],
+          "zeroRetries": 65,
+          "maxRetries": 21
+        }
+      },
+      "matchedSplitCard": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 13,
+          "zeros": [
+            6,
+            1,
+            2,
+            4
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            9,
+            4
+          ],
+          "zeroRetries": 91,
+          "maxRetries": 4
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 48,
+          "zeros": [
+            24,
+            3,
+            3,
+            19
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            45,
+            3
+          ],
+          "zeroRetries": 84,
+          "maxRetries": 16
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 191,
+          "zeros": [
+            92,
+            12,
+            10,
+            79
+          ],
+          "semesters": [
+            0,
+            0,
+            2,
+            0,
+            186,
+            3
+          ],
+          "zeroRetries": 63,
+          "maxRetries": 23
+        }
+      },
+      "capEvidence": []
+    }
+  ],
+  "aggregate": {
+    "easy": {
+      "control": {
+        "n": 500,
+        "retries": 298,
+        "average": 0.596,
+        "zeroRetries": 417,
+        "zeroRate": 0.834,
+        "zeros": [
+          145,
+          18,
+          34,
+          106
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          260,
+          38
+        ],
+        "maxRetries": 51
+      },
+      "oneCard": {
+        "n": 500,
+        "retries": 204,
+        "average": 0.408,
+        "zeroRetries": 431,
+        "zeroRate": 0.862,
+        "zeros": [
+          100,
+          12,
+          23,
+          75
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          176,
+          28
+        ],
+        "maxRetries": 35
+      },
+      "twoCard": {
+        "n": 500,
+        "retries": 130,
+        "average": 0.26,
+        "zeroRetries": 449,
+        "zeroRate": 0.898,
+        "zeros": [
+          64,
+          7,
+          11,
+          49
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          102,
+          28
+        ],
+        "maxRetries": 31
+      },
+      "splitCard": {
+        "n": 500,
+        "retries": 148,
+        "average": 0.296,
+        "zeroRetries": 443,
+        "zeroRate": 0.886,
+        "zeros": [
+          68,
+          8,
+          14,
+          59
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          119,
+          29
+        ],
+        "maxRetries": 31
+      },
+      "experiment": {
+        "n": 500,
+        "retries": 66,
+        "average": 0.132,
+        "zeroRetries": 460,
+        "zeroRate": 0.92,
+        "zeros": [
+          34,
+          5,
+          6,
+          22
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          0,
+          54,
+          12
+        ],
+        "maxRetries": 8
+      },
+      "deltaSeniorAutumn": -206,
+      "relativeSeniorAutumn": -0.7923076923076923
+    },
+    "normal": {
+      "control": {
+        "n": 500,
+        "retries": 837,
+        "average": 1.674,
+        "zeroRetries": 358,
+        "zeroRate": 0.716,
+        "zeros": [
+          435,
+          44,
+          62,
+          313
+        ],
+        "semesters": [
+          0,
+          0,
+          2,
+          7,
+          805,
+          23
+        ],
+        "maxRetries": 54
+      },
+      "oneCard": {
+        "n": 500,
+        "retries": 480,
+        "average": 0.96,
+        "zeroRetries": 382,
+        "zeroRate": 0.764,
+        "zeros": [
+          257,
+          19,
+          34,
+          174
+        ],
+        "semesters": [
+          0,
+          0,
+          2,
+          7,
+          449,
+          22
+        ],
+        "maxRetries": 37
+      },
+      "twoCard": {
+        "n": 500,
+        "retries": 327,
+        "average": 0.654,
+        "zeroRetries": 406,
+        "zeroRate": 0.812,
+        "zeros": [
+          170,
+          16,
+          27,
+          119
+        ],
+        "semesters": [
+          0,
+          0,
+          2,
+          7,
+          299,
+          19
+        ],
+        "maxRetries": 37
+      },
+      "splitCard": {
+        "n": 500,
+        "retries": 387,
+        "average": 0.774,
+        "zeroRetries": 405,
+        "zeroRate": 0.81,
+        "zeros": [
+          210,
+          16,
+          31,
+          136
+        ],
+        "semesters": [
+          0,
+          0,
+          1,
+          4,
+          362,
+          20
+        ],
+        "maxRetries": 37
+      },
+      "experiment": {
+        "n": 500,
+        "retries": 272,
+        "average": 0.544,
+        "zeroRetries": 433,
+        "zeroRate": 0.866,
+        "zeros": [
+          150,
+          12,
+          22,
+          94
+        ],
+        "semesters": [
+          0,
+          0,
+          0,
+          1,
+          263,
+          8
+        ],
+        "maxRetries": 37
+      },
+      "deltaSeniorAutumn": -542,
+      "relativeSeniorAutumn": -0.6732919254658385
+    },
+    "hard": {
+      "control": {
+        "n": 500,
+        "retries": 2563,
+        "average": 5.126,
+        "zeroRetries": 231,
+        "zeroRate": 0.462,
+        "zeros": [
+          1187,
+          123,
+          184,
+          1109
+        ],
+        "semesters": [
+          0,
+          1,
+          39,
+          22,
+          2476,
+          25
+        ],
+        "maxRetries": 76
+      },
+      "oneCard": {
+        "n": 500,
+        "retries": 1451,
+        "average": 2.902,
+        "zeroRetries": 262,
+        "zeroRate": 0.524,
+        "zeros": [
+          721,
+          80,
+          95,
+          583
+        ],
+        "semesters": [
+          0,
+          1,
+          39,
+          22,
+          1366,
+          23
+        ],
+        "maxRetries": 73
+      },
+      "twoCard": {
+        "n": 500,
+        "retries": 880,
+        "average": 1.76,
+        "zeroRetries": 298,
+        "zeroRate": 0.596,
+        "zeros": [
+          428,
+          51,
+          82,
+          339
+        ],
+        "semesters": [
+          0,
+          1,
+          39,
+          22,
+          799,
+          19
+        ],
+        "maxRetries": 37
+      },
+      "splitCard": {
+        "n": 500,
+        "retries": 1226,
+        "average": 2.452,
+        "zeroRetries": 294,
+        "zeroRate": 0.588,
+        "zeros": [
+          605,
+          71,
+          86,
+          486
+        ],
+        "semesters": [
+          0,
+          1,
+          19,
+          23,
+          1164,
+          19
+        ],
+        "maxRetries": 73
+      },
+      "experiment": {
+        "n": 500,
+        "retries": 750,
+        "average": 1.5,
+        "zeroRetries": 338,
+        "zeroRate": 0.676,
+        "zeros": [
+          365,
+          36,
+          58,
+          304
+        ],
+        "semesters": [
+          0,
+          0,
+          12,
+          10,
+          723,
+          5
+        ],
+        "maxRetries": 37
+      },
+      "deltaSeniorAutumn": -1753,
+      "relativeSeniorAutumn": -0.7079967689822294
+    }
+  },
+  "diagnosis": {
+    "easy": {
+      "byTerm": {
+        "2027:spring": {
+          "reached": 500,
+          "granted": 26,
+          "blockedAtCap": 474
+        },
+        "2027:autumn": {
+          "reached": 500,
+          "granted": 357,
+          "blockedAtCap": 143
+        },
+        "2028:spring": {
+          "reached": 500,
+          "granted": 471,
+          "blockedAtCap": 29
+        },
+        "2028:autumn": {
+          "reached": 554,
+          "granted": 530,
+          "blockedAtCap": 24
+        },
+        "2029:spring": {
+          "reached": 512,
+          "granted": 512,
+          "blockedAtCap": 0
+        }
+      },
+      "grantedAcrossAttempts": 1896,
+      "blockedCardsAt20AcrossAttempts": 670,
+      "rescueUsesAcrossAttempts": 10685,
+      "seniorAutumnFailureInventoryHistogram0To20": [
+        54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "normal": {
+      "byTerm": {
+        "2027:spring": {
+          "reached": 500,
+          "granted": 193,
+          "blockedAtCap": 307
+        },
+        "2027:autumn": {
+          "reached": 500,
+          "granted": 447,
+          "blockedAtCap": 53
+        },
+        "2028:spring": {
+          "reached": 501,
+          "granted": 496,
+          "blockedAtCap": 5
+        },
+        "2028:autumn": {
+          "reached": 763,
+          "granted": 752,
+          "blockedAtCap": 11
+        },
+        "2029:spring": {
+          "reached": 508,
+          "granted": 508,
+          "blockedAtCap": 0
+        }
+      },
+      "grantedAcrossAttempts": 2396,
+      "blockedCardsAt20AcrossAttempts": 376,
+      "rescueUsesAcrossAttempts": 12019,
+      "seniorAutumnFailureInventoryHistogram0To20": [
+        263,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "hard": {
+      "byTerm": {
+        "2027:spring": {
+          "reached": 500,
+          "granted": 392,
+          "blockedAtCap": 108
+        },
+        "2027:autumn": {
+          "reached": 512,
+          "granted": 496,
+          "blockedAtCap": 16
+        },
+        "2028:spring": {
+          "reached": 510,
+          "granted": 510,
+          "blockedAtCap": 0
+        },
+        "2028:autumn": {
+          "reached": 1223,
+          "granted": 1221,
+          "blockedAtCap": 2
+        },
+        "2029:spring": {
+          "reached": 505,
+          "granted": 505,
+          "blockedAtCap": 0
+        }
+      },
+      "grantedAcrossAttempts": 3124,
+      "blockedCardsAt20AcrossAttempts": 126,
+      "rescueUsesAcrossAttempts": 14497,
+      "seniorAutumnFailureInventoryHistogram0To20": [
+        723,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

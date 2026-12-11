@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "pairedBaseline": {
+    "label": "79-15-44-R1",
+    "totals": [
+      26,
+      160,
+      757
+    ],
+    "seedIndexRange": [
+      101,
+      200
+    ]
+  },
+  "controls": {
+    "baseline": "d726f1f6c6ea4c1307fba2251c7fbd001992e3ea",
+    "sourceLabel": "79-15-2/38/44",
+    "sourceId": "f790e2b3c8bfb97b471c9e8cf931e12af1470841edf904ce3d06a003e9f72f9c",
+    "modelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+    "originSha": "6eae7f2b2323cd61752562b0ac1bd3b8f751c8123bf88c1bab8b8f11ad2fd20b",
+    "originRef": "af57017f88751563049594427f2c082220d47974",
+    "originId": "0a01a155cf06d8646e24",
+    "baselineMetrics": {
+      "E": 26,
+      "M": 160,
+      "H": 757
+    },
+    "holidayPolicySha": "2aff8fbee571a3d69072521d1e789942b064f22d3f37dccefac58169e435f77e",
+    "seedDigest": "8b04bc32e8652a436f1892a671e399b9ba87ff81626e2f9a4c6a94def367b672",
+    "seedIndexRange": [
+      101,
+      200
+    ],
+    "recoveryVersion": 1
+  },
+  "result": {
+    "id": "1659f0108432af7e2cd9",
+    "label": "79-15-50",
+    "parameters": {
+      "easy": {
+        "opening": [
+          95,
+          95,
+          95,
+          95
+        ],
+        "floor": [
+          45,
+          45,
+          45,
+          45
+        ],
+        "negativeCenter": 98,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      },
+      "normal": {
+        "opening": [
+          93,
+          93,
+          93,
+          93
+        ],
+        "floor": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "negativeCenter": 98,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      },
+      "hard": {
+        "opening": [
+          91,
+          91,
+          91,
+          91
+        ],
+        "floor": [
+          57,
+          57,
+          57,
+          57
+        ],
+        "negativeCenter": 98,
+        "negativeDenominator": 200,
+        "positiveCenter": 60,
+        "positiveDenominator": 400,
+        "cardHeal": 6,
+        "cardThreshold": 10,
+        "eventWeights": [
+          9,
+          15,
+          25,
+          31,
+          15,
+          5
+        ]
+      }
+    },
+    "retryCap": 100,
+    "route": "opening-floor",
+    "routeName": "簡單初值95／困難保底57",
+    "factorNames": [
+      "opening",
+      "floor"
+    ],
+    "phase": "manual",
+    "reason": "對照79-15-44-R1原種子批：簡單開局98→95，困難保底56→57，普通完全不變。",
+    "proposalFrom": [
+      "79-15-2",
+      "79-15-38",
+      "79-15-44"
+    ],
+    "activeModelSha": "81bbe9b6a73d53245206bad91bec3e8d324a0bfb0691b9adf2893a4927c532ac",
+    "round": 1,
+    "changes": {
+      "easy": {
+        "opening": {
+          "before": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "after": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
+      },
+      "normal": {},
+      "hard": {
+        "floor": {
+          "before": [
+            56,
+            56,
+            56,
+            56
+          ],
+          "after": [
+            57,
+            57,
+            57,
+            57
+          ]
+        }
+      }
+    },
+    "baselineChanges": {
+      "easy": {
+        "opening": {
+          "before": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "after": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
+      },
+      "normal": {},
+      "hard": {
+        "floor": {
+          "before": [
+            56,
+            56,
+            56,
+            56
+          ],
+          "after": [
+            57,
+            57,
+            57,
+            57
+          ]
+        }
+      }
+    },
+    "testedPairs": 100,
+    "roundStatus": "COMPLETE_300",
+    "summary": {
+      "out": {
+        "easy": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 29,
+          "zeros": [
+            15,
+            4,
+            4,
+            7
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            0,
+            21,
+            8
+          ],
+          "zeroRetries": 84,
+          "maxRetries": 9
+        },
+        "normal": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 160,
+          "zeros": [
+            76,
+            16,
+            12,
+            60
+          ],
+          "semesters": [
+            0,
+            0,
+            0,
+            2,
+            149,
+            9
+          ],
+          "zeroRetries": 75,
+          "maxRetries": 45
+        },
+        "hard": {
+          "completed": 100,
+          "limit": 0,
+          "cancelled": 0,
+          "retries": 567,
+          "zeros": [
+            249,
+            28,
+            43,
+            254
+          ],
+          "semesters": [
+            0,
+            0,
+            15,
+            4,
+            540,
+            8
+          ],
+          "zeroRetries": 49,
+          "maxRetries": 73
+        }
+      },
+      "E": 29,
+      "M": 160,
+      "H": 567,
+      "full": true,
+      "N": 0.29,
+      "r1": 5.517241379310345,
+      "r2": 3.54375
+    },
+    "capEvidence": [],
+    "nextDirection": null
+  },
+  "verification": {
+    "pairCount": 100,
+    "threeWorkerOverlapVerified": 100,
+    "technicalInterruptedAttempts": 0,
+    "journalFinalDigest": "d97230bcd4a6ac120a5ab1984135cca4710d5aed28c1889b50b7ac304da04632"
+  },
+  "currentAssessment": {
+    "targetRatio": [
+      1,
+      3,
+      9
+    ],
+    "simpleLowerBound": 0.5,
+    "simpleUpperBoundExclusive": 5,
+    "eligible": false,
+    "targetOrdinary": 87,
+    "targetHard": 261,
+    "ratiosToEasy": [
+      1,
+      5.517241379310345,
+      19.551724137931036
+    ]
+  }
+}

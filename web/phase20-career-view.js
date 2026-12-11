@@ -77,6 +77,14 @@ const changeRows=table=>Object.entries(table??{}).map(([name,{start,end}])=>{
  const p=playerValueComparison(name,start,end);
  return '<li>'+esc(name)+'：'+esc(p.start)+' → '+esc(p.end)+'（'+esc(p.delta)+'）</li>';
 }).join('');
+export function renderPhase20RatingCard(t){
+ return !t?'<p>三年任期尚未結束。正式總評於終局後提供。</p>':
+   '<article class="phase20-rating"><p>三年導師任期・'+esc(t.date)+'</p><h4>三年總評</h4>'+
+   '<p>總分：'+score(t.score)+'　等第：'+esc(t.grade)+'</p>'+
+   (t.status==='pending'?'<p>部分分項及等第尚未校準，不顯示虛構評分。</p>':'')+
+   (t.breakdown?'<dl>'+t.breakdown.map(p=>'<dt>'+esc(p.label)+(Number.isFinite(p.weight)?'（'+score(p.weight)+'%）':'')+'</dt><dd>'+score(p.score)+'</dd>').join('')+'</dl>':'')+
+   '<p class="phase20-ending">'+esc(t.ending)+'</p></article>';
+}
 export function renderPhase20Career(data,{stageIndex=null,mode='timeline',albumId=null}={}){
  if(!data)return '<p>正在查閱正式生涯歷程。</p>';
  const index=stageIndex??data.stages.findLastIndex(s=>s.status==='已完成');
@@ -95,12 +103,7 @@ export function renderPhase20Career(data,{stageIndex=null,mode='timeline',albumI
     '<button type="button" class="roster-card-person" data-action="notebook-album-person:'+esc(p.id)+'">'+seatNameMarkup(p.seat,p.name,{stacked:true})+'</button>'+'<span>'+esc(p.graduate)+'</span><small>'+esc(p.admissions??'未載有確認升學結果')+'</small></li>').join('')+'</ul>';
  }else if(mode==='rating'){
   const t=data.terminal;
-  body=!t?'<p>三年任期尚未結束。正式總評於終局後提供。</p>':
-   '<article class="phase20-rating"><p>三年導師任期・'+esc(t.date)+'</p><h4>三年總評</h4>'+
-   '<p>總分：'+score(t.score)+'　等第：'+esc(t.grade)+'</p>'+
-   (t.status==='pending'?'<p>部分分項及等第尚未校準，不顯示虛構評分。</p>':'')+
-   (t.breakdown?'<dl>'+t.breakdown.map(p=>'<dt>'+esc(p.label)+(Number.isFinite(p.weight)?'（'+score(p.weight)+'%）':'')+'</dt><dd>'+score(p.score)+'</dd>').join('')+'</dl>':'')+
-   '<p class="phase20-ending">'+esc(t.ending)+'</p></article>';
+  body=renderPhase20RatingCard(t);
  }else{
   body='<nav class="phase20-career__terms" aria-label="六學期時間軸">'+data.stages.map((s,i)=>'<button type="button" data-action="notebook-career-stage:'+i+'" aria-pressed="'+(index===i)+'">'+labelParts(s.title,s.status)+'</button>').join('')+'</nav>'+
    (stage?.status==='已完成'?'<article><h4>'+esc(stage.title)+'</h4><p>'+esc(stage.date)+'・'+esc(stage.summary)+'</p>'+

@@ -57,7 +57,7 @@ test('AVG result previous/next cycles seamlessly through R1–R8',()=>{
 // until the explicit confirmation action is clicked.
 test('AVG settings selector exposes explicit confirmation and does not autostart upon story choice',async()=>{
  const {readFile}=await import('node:fs/promises');
- const src=await readFile(new URL('../web/game.js',import.meta.url),'utf8');
+ const src=await readFile(new URL('../web/studio.js',import.meta.url),'utf8');
  assert.match(src,/async function chooseAvgDraftStory\(id\)/);
  assert.match(src,/if\(action\.startsWith\('avg-select-story:'\)\)\{await chooseAvgDraftStory/);
  assert.match(src,/if\(action==='avg-start'\)\{confirmAvgDraft\(\)/);
@@ -68,7 +68,7 @@ test('AVG settings selector exposes explicit confirmation and does not autostart
 
 test('AVG formal settings only lists actual published stories; synthetic demo is a separate explicit action',async t=>{
  const {readFile}=await import('node:fs/promises');
- const src=await readFile(new URL('../web/game.js',import.meta.url),'utf8');
+ const src=await readFile(new URL('../web/studio.js',import.meta.url),'utf8');
  assert.match(src,/renderAvgStoryPicker\(avgPreview\.index,avgPicker/);
  assert.match(src,/button\('完整演出示範（合成）','avg-demo'\)/);
  assert.doesNotMatch(src,/avg-select-story:avg-demo|avg-picker-demo|avgPreview\.index\.(?:push|unshift)\([^;]*(?:AVG_DEMO_ID|loadAvgDemo)/);

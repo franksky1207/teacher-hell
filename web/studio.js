@@ -1,7 +1,8 @@
+import {SYSTEM_GROUPS,FIXED_SYSTEM_ROWS,ZERO_ASSETS,zeroSystemRows,renderSystemPreview,systemPreviewState,updateSystemPreview} from './system-performance-preview.js';
 import {readAvgTextSize,setAvgTextSize} from './player-preferences.js';
 import {AVG_DEMO_ID,loadAvgDemo,loadStoryIndex,loadStoryPreview,renderStoryPerformancePreview,adjacentAvgResultId,DEFAULT_G_COSTUME_CONTEXT,resolveGCostumeTrigger,withGPreviewCostumeContext,currentPreviewAppVersion,isIsolatedBatchPreview,loadPreviewReleaseInfo,loadStoryReleaseInfo,detectPreviewUpdate,classifyPreviewLoadError} from './story-performance-preview.js';
 import {choosePreviewCast,renderPreviewCastControls} from './story-preview-cast.js';
-import {renderAvgStoryPicker,pickAvgStories,pickPAvgStories} from './story-preview-picker.js';
+import {renderAvgStoryPicker,pickAvgStories,pickPAvgStories,pickSystemPreviews} from './story-preview-picker.js';
 import {allowSyntheticP,loadPRelease,loadPStory} from './p-story-library.js';
 import {assertPPreviewAssetVersion,projectPPage,renderPStoryAvg,pAvgAction} from './p-story-avg.js';
 import {MusicPlayer,MUSIC_TRACKS} from './music-player.js';
@@ -65,6 +66,46 @@ let freeKind='scene',freeMusic='',freeNarration='',freeGroup='',freePlace='',fre
 const avgPreview={index:[],base:null,storyId:null,indexSourceCommit:null,isolated:isIsolatedBatchPreview(document.baseURI),updateAvailable:null,indexLoading:false,indexError:'',preview:null,castSelection:{},costumeContext:{...DEFAULT_G_COSTUME_CONTEXT},page:0,resultPage:0,selected:null,showingResult:false,resultId:'R1',loading:false,error:'',pStory:null,pEnded:false};
 let lastUpdateCheckAt=0;
 const avgPicker={kind:'T',term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'P1',event:'all',pGroup:'all',pTopic:'all',query:'',page:0};
+const systemCatalog={rows:FIXED_SYSTEM_ROWS,groups:SYSTEM_GROUPS,loading:false,error:'',loaded:false};
+let systemActive=null,systemState=null,systemTurning=false;
+async function openSystemCatalog(){
+ if(systemCatalog.loading||systemCatalog.loaded)return;
+ systemCatalog.loading=true;systemCatalog.error='';refreshAvgSettings();
+ try{
+  const sources=await Promise.all(ZERO_ASSETS.map(async url=>{
+   const response=await fetch(url);if(!response.ok)throw Error('無法載入正式來源（'+response.status+'）');return response.json();
+  }));
+  systemCatalog.rows=[...FIXED_SYSTEM_ROWS,...zeroSystemRows(sources)];systemCatalog.loaded=true;
+ }catch(error){systemCatalog.error=error.message;}
+ finally{systemCatalog.loading=false;refreshAvgSettings();}
+}
+function systemRender({enter=false}={}){
+ const preview=renderSystemPreview(systemActive,systemState,ui4FixtureBody);
+ set(preview.html,'school');
+ const surface=stage.querySelector('[data-system-preview]');
+ if(enter)surface.classList.add('system-preview--arriving');
+ if(preview.entry)mountSceneBackground(surface,preview.entry,{preview:true});
+ void mountStoryPortraits(surface);
+}
+async function systemAction(action){
+ if(systemTurning)return;
+ const next=updateSystemPreview(systemActive,systemState,action);
+ if(next===systemState)return;
+ const transition=systemActive.kind==='ending'&&next.page!==systemState.page&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(transition){
+  systemTurning=true;
+  const surface=stage.querySelector('[data-system-preview]');
+  surface?.classList.add('system-preview--leaving');
+  await new Promise(resolve=>setTimeout(resolve,180));
+  systemTurning=false;
+  if(tab!=='avg'||lastMode!=='formal'||systemActive?.id!==next.id)return;
+ }
+ systemState=next;systemRender({enter:transition});
+ if(action==='next'||action==='previous'){
+  const button=stage.querySelector('[data-story-action="'+action+'"]')??stage.querySelector('[data-story-action="finish"]');
+  button?.focus({preventScroll:true});
+ }else stage.querySelector('.system-preview__body button:not([disabled])')?.focus({preventScroll:true});
+}
 const pCatalog={release:null,loading:false,error:''};
 // The modal is a transaction: its selected story/cast never alters the stage until confirmed.
 let avgDraft=null;
@@ -90,6 +131,7 @@ function avgModeControl(mode){
 function showFormalPreview(){
  if(tab!=='avg'||lastMode!=='formal')return;
  screen='avg-formal';
+ if(systemActive){systemRender();return;}
  const preview=avgPreview.pStory?renderPStoryAvg(avgPreview.pStory,{page:avgPreview.page,ended:avgPreview.pEnded}):renderStoryPerformancePreview(avgPreview);
  set(preview.html,preview.music);
  if(preview.entry)mountSceneBackground(stage.querySelector('.avg-story-preview'),preview.entry,{
@@ -114,18 +156,19 @@ function renderGCostumeControls(context={}){
 }
 function avgSettingsContent(){
  const draft=avgDraft;
- const ready=!!(draft?.preview||draft?.pStory)&&!draft.loading;
- const active=ready&&(avgPreview.pStory?.id??avgPreview.preview?.detail.storyId)===draft.storyId;
- const title=draft?.pStory?.title??draft?.preview?.detail.title??avgPreview.index.find(s=>s.storyId===draft?.storyId)?.title??'尚未選擇故事';
+ const ready=!!(draft?.preview||draft?.pStory||draft?.system)&&!draft.loading;
+ const active=ready&&(systemActive?.id??avgPreview.pStory?.id??avgPreview.preview?.detail.storyId)===draft.storyId;
+ const title=draft?.system?.title??draft?.pStory?.title??draft?.preview?.detail.title??avgPreview.index.find(s=>s.storyId===draft?.storyId)?.title??'尚未選擇故事';
  const showGCostume=isGStoryId(draft?.storyId);
  return '<div class="avg-settings-body">'+
   avgModeControl('formal')+
   button('完整演出示範（合成）','avg-demo')+
-  renderAvgStoryPicker(avgPreview.index,avgPicker,draft?.storyId??'',pCatalog)+
-  '<p class="avg-settings-selection" role="status">已選故事：'+esc(draft?.storyId??'尚未選擇')+'｜'+esc(title)+'</p>'+
+  renderAvgStoryPicker(avgPreview.index,avgPicker,draft?.storyId??'',pCatalog,systemCatalog)+
+  '<p class="avg-settings-selection" role="status">已選故事：'+(draft?.system?'':esc(draft?.storyId??'尚未選擇')+'｜')+esc(title)+'</p>'+
   (showGCostume?renderGCostumeControls(draft?.costumeContext):'')+
   '<section class="avg-settings-cast"><h3>人物選擇</h3>'+
   (draft?.loading?'<p>正在讀取故事及人物槽位…</p>':
+   draft?.system?'<p>採系統來源與隔離試演資料。</p>':
    draft?.pStory?'<p>P 人物及素材固定採用該篇驗收資料，不替換人物。</p>':
    draft?.preview?renderPreviewCastControls(draft.preview,draft.castSelection):
    '<p>請先選擇故事，再選擇人物。</p>')+
@@ -140,7 +183,7 @@ function avgSettingsContent(){
   '</nav></div>';
 }
 function initializeAvgDraft(){
- avgDraft={storyId:avgPreview.pStory?.id??avgPreview.preview?.detail.storyId??null,preview:avgPreview.preview,pStory:avgPreview.pStory,
+ avgDraft=systemActive?{storyId:systemActive.id,system:systemActive,loading:false,error:''}:{storyId:avgPreview.pStory?.id??avgPreview.preview?.detail.storyId??null,preview:avgPreview.preview,pStory:avgPreview.pStory,
   castSelection:{...avgPreview.castSelection},costumeContext:{...avgPreview.costumeContext},loading:false,error:''};
 }
 function refreshAvgSettings(focusSelector=null){
@@ -156,6 +199,12 @@ function refreshAvgSettings(focusSelector=null){
 }
 async function chooseAvgDraftStory(id){
  if(!avgDraft||avgDraft.loading||screen!=='avg-formal')return;
+ if(avgPicker.kind==='system'){
+  const system=systemCatalog.rows.find(item=>item.id===id);
+  if(!system)return;
+  avgDraft={storyId:system.id,system,loading:false,error:''};refreshAvgSettings();return;
+ }
+ if(avgDraft.system)avgDraft={storyId:null,preview:null,pStory:null,castSelection:{},costumeContext:{...avgPreview.costumeContext},loading:false,error:''};
  if(avgPicker.kind==='P'){
   if(avgDraft.storyId===id&&avgDraft.pStory)return;
  const release=pCatalog.release,row=release?.stories.find(item=>item.id===id);
@@ -206,7 +255,13 @@ async function chooseAvgDraftStory(id){
 }
 function confirmAvgDraft(){
  const draft=avgDraft;
- if(!(draft?.preview||draft?.pStory)||draft.loading||screen!=='avg-formal')return;
+ if(!(draft?.preview||draft?.pStory||draft?.system)||draft.loading||screen!=='avg-formal')return;
+ if(draft.system){
+  if(systemActive?.id!==draft.system.id)systemState=systemPreviewState(draft.system.id);
+  systemActive=draft.system;
+  initializeAvgDraft();refreshAvgSettings();toggleDrawer(false);showFormalPreview();return;
+ }
+ systemActive=null;
  if(draft.pStory){
   if(avgPreview.pStory?.id!==draft.pStory.id||avgPreview.pStory!==draft.pStory)Object.assign(avgPreview,{page:0,pEnded:false});
   Object.assign(avgPreview,{pStory:draft.pStory,storyId:draft.storyId,preview:null,castSelection:{},showingResult:false,error:''});
@@ -237,7 +292,7 @@ function refreshAvgSearchResults(){
  const picker=drawerContent.querySelector('.avg-picker');
  if(!picker)return;
  const container=document.createElement('div');
- container.innerHTML=renderAvgStoryPicker(avgPreview.index,avgPicker,avgDraft?.storyId??avgPreview.storyId,pCatalog);
+ container.innerHTML=renderAvgStoryPicker(avgPreview.index,avgPicker,avgDraft?.storyId??avgPreview.storyId,pCatalog,systemCatalog);
  for(const selector of ['.avg-picker__count','.avg-picker__results','.avg-picker__paging']){
   const original=picker.querySelector(selector),replacement=container.querySelector(selector);
   if(original&&replacement)original.replaceWith(replacement);
@@ -247,6 +302,7 @@ function updateAvgPicker(key,value){
  if(key==='kind'){
   Object.assign(avgPicker,{kind:value,term:'all',topic:'all',group:'all',majorBatch:'all',batch:'all',pClass:'P1',event:'all',pGroup:'all',pTopic:'all',query:'',page:0});
   if(value==='P')void openPAvgCatalog();
+  if(value==='system'){avgPicker.systemGroup='all';void openSystemCatalog();}
  }else{
   avgPicker[key]=value;avgPicker.page=0;
   if(key==='term')avgPicker.topic='all';
@@ -312,7 +368,7 @@ async function loadAvgIndex({force=false}={}){
 }
 function showMusicPreview(){screen='music-preview';set(`<main class="screen music-preview"><section class="panel"><h1>背景音樂試聽</h1><p>七種情境皆使用正式 OGG 音檔。選曲僅切換音樂，不會推進時間或更動存檔。</p><div class="music-preview__choices">${MUSIC_TRACKS.map(t=>button(`${esc(t.label)}｜${esc(t.title)}`,`music-preview-track:${t.key}`,`class="${musicPreviewMood===t.key?'music-preview__active':''}"`)).join('')}</div><p>使用畫面右上角的小喇叭開關音樂；展開箭頭即可調整音量。</p></section></main>`,musicPreviewMood);}
 const UI4_CASES=[['phone','電話'],['chat','即時訊息'],['notice','公告'],['email','電子郵件'],['news','新聞'],['semester','學期回顧'],['annual','學年結算'],['failure','職務中斷'],['career','三年結局'],['warning','不可逆操作']];
-function ui4FixtureBody(type){
+function ui4FixtureBody(type,page=ui4PreviewPage){
  const msg='關於明天的班級活動，校方已收到你的需求。確認後會再公告相關安排。';
  if(['phone','chat','notice','email','news'].includes(type)){
   const history=[{speaker:'學生家長',text:'老師您好，想確認明天活動是否照常進行。',own:false},{speaker:'導師',text:'您好，目前已向學務處確認，確定後會再通知。',own:true},{speaker:'學生家長',text:'了解，謝謝老師。',own:false}];
@@ -324,7 +380,7 @@ function ui4FixtureBody(type){
  }
  if(type==='annual'||type==='failure'){
   const failed=type==='failure',comparison=Object.fromEntries([...ABILITY_NAMES,...STATE_NAMES].map((name,i)=>[name,{start:55+i,end:56+i,delta:1}]));
-  return renderYearResult({kind:failed?'failure':'success',year:1,date:'2027-06-30',summary:failed?'導師職務因已知事件而中斷。':'第一學年正式結算已完成。',grade:failed?null:'B',score:failed?null:78,comparison,events:['完成班級活動協調與家長溝通'],causes:failed?['示意：持續累積的校務爭議']:[],pending:failed?2:null,retryEligible:false},ui4PreviewPage);
+  return renderYearResult({kind:failed?'failure':'success',year:1,date:'2027-06-30',summary:failed?'導師職務因已知事件而中斷。':'第一學年正式結算已完成。',grade:failed?null:'B',score:failed?null:78,comparison,events:['完成班級活動協調與家長溝通'],causes:failed?['示意：持續累積的校務爭議']:[],pending:failed?2:null,retryEligible:false},page);
  }
  if(type==='career')return '<section class="notebook-career ui4-career-demo"><h3>三年生涯完成紀錄</h3><p>正式評等：B・總分：78</p><div class="notebook-ending">三年時光走到終點。這是一段僅供視覺驗收的示意文字。</div><h4>結屆班級</h4><p>高三導師班：符合畢業 35 人／修業證明 3 人／尚未完成修業 2 人</p><p>完成槽保留原位置，只能唯讀查閱。</p></section>';
  return '<section class="ui4-warning-demo" role="note"><h3>⚠ 不可逆操作</h3><p>刪除或覆蓋存檔前，請確認已匯出備份。正式操作仍使用原本雙重確認與安全版本檢查。</p><p><strong>這裡僅展示警示樣式，沒有刪除、覆蓋或確認功能。</strong></p></section>';
@@ -411,6 +467,14 @@ drawer.addEventListener('keydown',event=>{
 
 app.addEventListener('change',event=>{
  const field=event.target;
+ if(systemActive&&field.matches('[data-system-field]')&&!systemTurning){
+  const key=field.dataset.systemField;
+  if(key==='count')systemState={...systemState,count:Number(field.value),page:0,ended:false};
+  if(key==='page')systemState={...systemState,page:Number(field.value)};
+  if(key==='success')systemState={...systemState,success:field.value==='true',revealed:false,lines:1};
+  if(key==='optionMode'||key==='settlement')systemState={...systemState,[key]:field.value};
+  systemRender();stage.querySelector('[data-system-field="'+key+'"]')?.focus();return;
+ }
  if(field.matches('[data-avg-mode]')){openAvgMode(field.value);return;}
  else if(screen==='avg-formal'&&field.matches('[data-avg-filter]'))updateAvgPicker(field.dataset.avgFilter,field.value);
  else if(screen==='avg-formal'&&field.matches('[data-avg-cast-role]')&&avgDraft?.preview){
@@ -475,8 +539,8 @@ if(action==='avg-result-prev'||action==='avg-result-next'){
  if(next!==avgPreview.resultId){avgPreview.resultId=next;avgPreview.resultPage=0;showFormalPreview();}
  return;
 }if(action==='avg-demo'&&avgDraft&&!avgDraft.loading){
- Object.assign(avgDraft,{storyId:AVG_DEMO_ID,preview:loadAvgDemo(),pStory:null,castSelection:{},error:''});refreshAvgSettings();return;
-}if(action==='p-avg-reload'){await openPAvgCatalog({force:true});return;}if(action==='p-avg-replay'&&screen==='avg-formal'&&avgPreview.pStory){avgPreview.page=0;avgPreview.pEnded=false;showFormalPreview();return;}if(action.startsWith('avg-kind:')){updateAvgPicker('kind',action.slice(9));return;}if(action.startsWith('avg-select-story:')){await chooseAvgDraftStory(action.slice(17));return;}if(action.startsWith('avg-page:')){const total=(avgPicker.kind==='P'?pickPAvgStories(pCatalog.release,avgPicker):pickAvgStories(avgPreview.index,avgPicker)).length;avgPicker.page=Math.max(0,Math.min(Math.max(0,Math.ceil(total/50)-1),avgPicker.page+(action.endsWith('next')?1:-1)));refreshAvgSettings();return;}if(action==='avg-start'){confirmAvgDraft();return;}if(action==='avg-reload-index'){await loadAvgIndex({force:true});void checkAvgPreviewUpdate({force:true});return;}if(action==='avg-load-latest'){await fetch(document.baseURI,{cache:'reload'}).catch(()=>null);location.reload();return;}if(action==='avg-back-opening'){toggleDrawer(false);avgPreview.showingResult=false;avgPreview.resultPage=0;avgPreview.selected=null;showFormalPreview();return;}
+ Object.assign(avgDraft,{storyId:AVG_DEMO_ID,preview:loadAvgDemo(),pStory:null,system:null,castSelection:{},costumeContext:{...avgPreview.costumeContext},error:''});refreshAvgSettings();return;
+}if(action==='system-reload'){await openSystemCatalog();return;}if(action==='p-avg-reload'){await openPAvgCatalog({force:true});return;}if(action==='p-avg-replay'&&screen==='avg-formal'&&avgPreview.pStory){avgPreview.page=0;avgPreview.pEnded=false;showFormalPreview();return;}if(action.startsWith('avg-kind:')){updateAvgPicker('kind',action.slice(9));return;}if(action.startsWith('avg-select-story:')){await chooseAvgDraftStory(action.slice(17));return;}if(action.startsWith('avg-page:')){const total=(avgPicker.kind==='system'?pickSystemPreviews(systemCatalog.rows,avgPicker):avgPicker.kind==='P'?pickPAvgStories(pCatalog.release,avgPicker):pickAvgStories(avgPreview.index,avgPicker)).length;avgPicker.page=Math.max(0,Math.min(Math.max(0,Math.ceil(total/50)-1),avgPicker.page+(action.endsWith('next')?1:-1)));refreshAvgSettings();return;}if(action==='avg-start'){confirmAvgDraft();return;}if(action==='avg-reload-index'){await loadAvgIndex({force:true});void checkAvgPreviewUpdate({force:true});return;}if(action==='avg-load-latest'){await fetch(document.baseURI,{cache:'reload'}).catch(()=>null);location.reload();return;}if(action==='avg-back-opening'){toggleDrawer(false);avgPreview.showingResult=false;avgPreview.resultPage=0;avgPreview.selected=null;showFormalPreview();return;}
  if(action.startsWith('music-preview-track:')){
   const key=action.slice('music-preview-track:'.length);
   if(MUSIC_TRACKS.some(t=>t.key===key)){musicPreviewMood=key;showMusicPreview();}return;
@@ -491,6 +555,16 @@ app.addEventListener('click',async event=>{
  const pick=event.target.closest('button[data-studio-tab]');
  if(pick){setTab(pick.dataset.studioTab);return;}
  if(drawerOpen&&tab==='avg'&&stage.contains(event.target))return;
+ if(screen==='avg-formal'&&systemActive&&stage.contains(event.target)){
+  const story=event.target.closest('[data-story-action]');
+  const surface=event.target.closest('[data-story-advance]');
+  const button=event.target.closest('[data-action]');
+  const action=story?.dataset.storyAction??button?.dataset.action??(surface&&!event.target.closest('button,a,input,select,textarea')?surface.dataset.storyAdvance:null);
+  const guide=event.target.closest('[data-career-guide-toggle]');
+  if(guide){guide.setAttribute('aria-expanded',String(guide.getAttribute('aria-expanded')!=='true'));return;}
+  if(action)await systemAction(action);
+  return;
+ }
  if(screen==='avg-formal'&&!avgPreview.loading){
   const control=event.target.closest('[data-story-action]');
   const surface=event.target.closest('[data-story-advance]');

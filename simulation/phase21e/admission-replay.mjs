@@ -4,13 +4,15 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {performance} from 'node:perf_hooks';
 import {applyEntrance,postCareerContinuation,PROGRAMMES} from '../../src/academics/admissions.js';
 import {policy,tierOf} from './admission-policy.mjs';
+import {gsatGrade} from './final-approved-model.mjs';
 const [capture,previousLive,previousC,out]=process.argv.slice(2);
 const read=path=>JSON.parse(readFileSync(path));
 const cohorts=read(capture);
+const finalSpec=process.env.FINAL_SPEC==='1';
 const rescore=process.env.SIX_SCORES?read(process.env.SIX_SCORES):null;
 const gradeWidths=rescore?read(new URL('./ceec-111-115.json',import.meta.url)):null;
 const makeExam=(gsat,s)=>{
- const g=Object.fromEntries(gradeWidths.subjects.map((k,i)=>[k,Math.min(15,Math.ceil(s[k]/gradeWidths.normalizedMean[i]))]));
+ const g=Object.fromEntries(gradeWidths.subjects.map((k,i)=>[k,finalSpec?gsatGrade(s[k],k):Math.min(15,Math.ceil(s[k]/gradeWidths.normalizedMean[i]))]));
  assert(Object.values(s).every(v=>Number.isFinite(v)&&v>=0&&v<=100));
  return {...gsat,subjectPerformance:s,subjects:g,score:Math.round(Object.values(s).reduce((a,b)=>a+b,0)/6)};
 };
@@ -19,7 +21,8 @@ const control=Object.fromEntries([['live',previousLive],['C',previousC]].map(([m
 const seeds=Object.keys(cohorts).map(Number).sort((a,b)=>a-b);
 assert.equal(seeds.length,4);
 const by=new Map(PROGRAMMES.map(c=>[c.id,c]));
-const modes=rescore?[['old-C-subjects','subjects','C'],['new-C-subjects','subjects','C'],['new-C-micro','subjects','C']]:[['live-original',null,'live'],['C-original',null,'C'],['C-original-keyed','control','C'],['C-strata','strata','C'],['C-subjects','subjects','C']];
+assert(!finalSpec||rescore,'final replay requires frozen audited score input');
+const modes=finalSpec?[['new-C-final-approved','subjects','C']]:rescore?[['old-C-subjects','subjects','C'],['new-C-subjects','subjects','C'],['new-C-micro','subjects','C']]:[['live-original',null,'live'],['C-original',null,'C'],['C-original-keyed','control','C'],['C-strata','strata','C'],['C-subjects','subjects','C']];
 const elapsed=performance.now(),summaries={};
 const ensure=(o,k,v={})=>o[k]??=v;
 const count=(o,k)=>o[k]=(o[k]??0)+1;
@@ -131,7 +134,7 @@ for(const [name,rule,exam] of modes){
   })});
  }
  if(rule==='control'||name==='old-C-subjects')globalThis.__keyedEvidence=capturedKeyed;
- else if(rule)sums.keyedComparisonsAgainstControl=Object.keys(capturedKeyed).filter(k=>Object.hasOwn(globalThis.__keyedEvidence,k)).length;
+ else if(rule)sums.keyedComparisonsAgainstControl=Object.keys(capturedKeyed).filter(k=>Object.hasOwn(globalThis.__keyedEvidence??{},k)).length;
  assert.equal(sums.unchangedQualifications,160);
  sums.elapsedMs=Math.round(performance.now()-start);
  summaries[name]=sums;

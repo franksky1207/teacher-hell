@@ -44,14 +44,14 @@ export function exam(seed,p,names,options={}){
   if(B===null)continue;
   const epsilon=keyedRandom(seed,'july-subject-v1',p.personId,s).uniform(-5,5);
   const raw=Math.max(0,Math.min(100,Math.round(100*(center+slope*(B-75)+epsilon))/100));
-  const grade=to60(raw,width(s));
+  const grade=options.subjectGrade?options.subjectGrade(raw,s):to60(raw,width(s));
   records[s]={raw,grade,status:'present'};
  }
  return records;
 }
-function assess(p,c,marks,gsatWidth){
+function assess(p,c,marks,gsatGrade){
  const vector=c.assess.map(([s,w])=>{const m=marks[s],raw=m?.raw??p.gsat.subjectPerformance?.[s];
-  return {s,w,raw,grade:m?.grade??(Object.hasOwn(SUBJECT_MAP,s)?null:to60(raw,gsatWidth(s)))};});
+  return {s,w,raw,grade:m?.grade??(Object.hasOwn(SUBJECT_MAP,s)?null:gsatGrade(raw,s))};});
  if(vector.some(x=>x.grade===null)||(c.registrationFloor!=null&&vector.reduce((n,x)=>n+x.grade,0)<=c.registrationFloor))return null;
  return {id:c.id,score:vector.reduce((n,x)=>n+x.w*x.grade,0),vector};
 }
@@ -60,7 +60,7 @@ const ordered=(a,b)=>b.offer.score-a.offer.score||
  cmp(a.offer.vector.map(x=>String(10000-Math.round(x.raw*100)).padStart(5,'0')).join(''),b.offer.vector.map(x=>String(10000-Math.round(x.raw*100)).padStart(5,'0')).join(''))||
  a.tie-b.tie||cmp(a.id,b.id);
 export function simulateDistribution(cohorts,options={}){
- const policy=options.programmes??programmePolicy, gsatWidth=options.gsatWidth??(s=>gsatWidths[s]);
+ const policy=options.programmes??programmePolicy, gsatGrade=options.gsatGrade??((raw,s)=>to60(raw,(options.gsatWidth??(s=>gsatWidths[s]))(s)));
  const programmes=new Map(policy.map(c=>[c.id,c]));
  const totals={},all=[];
  for(const {seed,students} of cohorts){
@@ -82,7 +82,7 @@ export function simulateDistribution(cohorts,options={}){
    const names=p.subject.registeredSubjects??choices.flatMap(c=>c.assess.map(([s])=>s).filter(s=>Object.hasOwn(SUBJECT_MAP,s)));
    if(options.diagnostics)e.examEvidence=Array.isArray(p.subject.registeredSubjects)?'snapshot-registered-subjects':'research-proxy-subjects';
    e.julyExam=exam(seed,p,names,options);
-   const offers=choices.map(c=>assess(p,c,e.julyExam,gsatWidth)).filter(Boolean);e.optionIds=offers.map(x=>x.id);
+   const offers=choices.map(c=>assess(p,c,e.julyExam,gsatGrade)).filter(Boolean);e.optionIds=offers.map(x=>x.id);
    if(!offers.length){e.distributionReason='incomplete-scores-or-registration-floor';continue;}
    q.push({id:p.personId,e,offers,i:0});
   }

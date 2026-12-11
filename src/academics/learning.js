@@ -5,23 +5,30 @@ export const GENERAL_HIGH_SCHOOL_PATHS='general-high-school-paths-v1';
 export const FIXED_ANONYMOUS_TERM='fixed-anonymous-term-v1';
 export const STABLE_ANONYMOUS_COHORT='stable-anonymous-cohort-v1';
 export const emptyAcademics=(version=2)=>{need([1,2].includes(version),'academic state version');return {...version===2?{version:2}:{},students:{},terms:{},influences:[],admissions:[]};};
+export const INITIAL_ACADEMIC_LEVEL='school-opening-level-45-95-v1';
+export const INITIAL_ACADEMIC_KEY='teacher-hell/academic-initial-level';
 export const MASTERY_PAPER='mastery-paper-v1';
 const jitter=(rng,width)=>(rng.next()+rng.next()-1)*width;
-export function createLearner(rng,version=2,paths=null){const level=version===2?(rng.uniform(35,85)+rng.uniform(35,85)+rng.uniform(35,85))/3:rng.uniform(35,85);const learner={subjects:Object.fromEntries((version===2?academicSubjects():['國文','英文','數學','數學A','數學B','地理','歷史','物理','化學','公民','生物','地球科學','專題選修','體育','藝術','生活科技','校訂選修','選修探索']).map(s=>{const baseline=score(level+jitter(rng,22));return [s,{baseline,...version===2?{mastery:baseline}:{},state:score(65+jitter(rng,15)),participation:score(65+jitter(rng,15)),attendance:100}];})),status:'general',track:'undecided',aspiration:(paths===GENERAL_HIGH_SCHOOL_PATHS?['university','university','technical']:['university','work','technical'])[rng.integer(0,2)]};if(version===2)for(const [name,subject] of Object.entries(learner.subjects)){const parent=learner.subjects[subjectFamily(name)];if(parent&&parent!==subject){subject.baseline=score(parent.baseline+jitter(rng,6));subject.mastery=subject.baseline;}}return learner;}
+export function createLearner(rng,version=2,paths=null,initialLevel=null){
+ need(initialLevel===null||version===2&&initialLevel===INITIAL_ACADEMIC_LEVEL,'initial academic level policy');
+ const low=initialLevel===INITIAL_ACADEMIC_LEVEL?45:35,high=low+50;
+ const level=version===2?(rng.uniform(low,high)+rng.uniform(low,high)+rng.uniform(low,high))/3:rng.uniform(low,high);const learner={subjects:Object.fromEntries((version===2?academicSubjects():['國文','英文','數學','數學A','數學B','地理','歷史','物理','化學','公民','生物','地球科學','專題選修','體育','藝術','生活科技','校訂選修','選修探索']).map(s=>{const baseline=score(level+jitter(rng,22));return [s,{baseline,...version===2?{mastery:baseline}:{},state:score(65+jitter(rng,15)),participation:score(65+jitter(rng,15)),attendance:100}];})),status:'general',track:'undecided',aspiration:(paths===GENERAL_HIGH_SCHOOL_PATHS?['university','university','technical']:['university','work','technical'])[rng.integer(0,2)]};if(version===2)for(const [name,subject] of Object.entries(learner.subjects)){const parent=learner.subjects[subjectFamily(name)];if(parent&&parent!==subject){subject.baseline=score(parent.baseline+jitter(rng,6));subject.mastery=subject.baseline;}}return learner;}
 export function academicMark(learner,subject,difficulty,rng,ordinary=false,paperPolicy=null){const s=learner.subjects[subject];need(s,'unknown academic subject');if(s.mastery!==undefined)return score((ordinary?s.mastery*.45+s.participation*.35+s.attendance*.2:s.mastery-(paperPolicy===MASTERY_PAPER?difficulty*(1.5-s.mastery/100):difficulty))+(s.state-65)*.18+jitter(rng,ordinary?2:6));return score(s.baseline+(s.state-65)*.18+(ordinary?(s.participation-65)*.08-(100-s.attendance)*.25: -difficulty)+jitter(rng,ordinary?2:6));}
 export function openTerm(state,input,rng){
- const {termId,year,grade,roster,classes,offered,anonymousPolicy,paths}=input;
+ const {termId,year,grade,roster,classes,offered,anonymousPolicy,paths,initialLevel}=input;
+ need((initialLevel??null)===(state.initialLevel??null)||!Object.keys(state.terms).length&&state.version===2&&initialLevel===INITIAL_ACADEMIC_LEVEL,'academic initial level cannot change across terms');
+ if(initialLevel)state.initialLevel=initialLevel;
  need(paths===undefined&&!state.paths||state.version===2&&paths===GENERAL_HIGH_SCHOOL_PATHS&&(state.paths===paths||!Object.keys(state.terms).length),'academic paths policy');
  if(paths)state.paths=paths;
  need(anonymousPolicy===undefined||[FIXED_ANONYMOUS_TERM,STABLE_ANONYMOUS_COHORT].includes(anonymousPolicy)&&state.version===2,'unknown anonymous class policy');if(input.assessmentPolicy)need(grade===3&&termId.endsWith(':spring')&&input.assessmentWindow?.assessmentPolicy===input.assessmentPolicy,'term policy grade/semester');need(!state.terms[termId]&&roster.length>0,'term exists or empty roster');
- for(const e of roster){if(!state.students[e.personId])state.students[e.personId]=createLearner(rng,state.version??1,state.paths);for(const subject of Object.values(state.students[e.personId].subjects)){subject.attendance=100;delete subject.absence;}}
+ for(const e of roster){if(!state.students[e.personId])state.students[e.personId]=createLearner(rng,state.version??1,state.paths,state.initialLevel??null);for(const subject of Object.values(state.students[e.personId].subjects)){subject.attendance=100;delete subject.absence;}}
  const rows=roster.map(e=>({id:e.personId,enrollmentId:e.id,classId:e.classId,courses:curriculum(grade,state.students[e.personId].track,offered,input.teaching??null,state.version??1,termId.endsWith('spring')?'spring':'autumn')}));
  const stable=anonymousPolicy===STABLE_ANONYMOUS_COHORT;
  if(stable)state.anonymousStudents??={};
  const light=[];for(const c of classes)if(!roster.some(e=>e.classId===c.id))for(let i=0;i<c.size;i++){
   // Preserve the existing academic RNG footprint at term opening. Reuse the
   // prior learner instead of using this year's generated replacement.
-  const generated=createLearner(rng,state.version??1,state.paths);
+  const generated=createLearner(rng,state.version??1,state.paths,state.initialLevel??null);
   const id=stable?`rank:cohort:${year-grade+1}:${c.id}:${i}`:`rank:${termId}:${c.id}:${i}`;
   const peer=stable?(state.anonymousStudents[id]??={subjects:generated.subjects}):generated;
   if(stable&&state.anonymousWithdrawn?.[id])continue;

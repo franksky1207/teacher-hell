@@ -1,3 +1,4 @@
+import {INITIAL_ACADEMIC_KEY} from '../academics/learning.js';
 import {RESCUE_CARD_KEY} from './rescue-card-state.js';
 import {pendingPhase20Avg} from './phase20-avg-state.js';
 /** Semester retry authority is independent of autumn annual-observation identity.
@@ -43,6 +44,7 @@ export function validateRetryCheckpoint(w){
 }
 export function validateRetryPair(checkpoint,world){
  validateRetryCheckpoint(checkpoint);
+ need(checkpoint.extensions[INITIAL_ACADEMIC_KEY]===world.extensions[INITIAL_ACADEMIC_KEY],'Opening and current world disagree on initial academic level');
  if(!semesterRetry(world)){
   need(checkpoint.position.openingId===world.position.openingId&&checkpoint.position.schoolYearId===world.position.schoolYearId,'Opening belongs to another year');return;
  }

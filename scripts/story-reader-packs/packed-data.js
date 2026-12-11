@@ -1,4 +1,4 @@
-import {readVerified,loadFastStory} from /*FAST_DATA*/;
+import {readVerified,loadFastStory} from /*FAST_DATA*/'./reader-fast-data.js';
 const config=/*PACKS*/null;
 const cached=new Map();
 const packFor=id=>config.packs.find(p=>p.first<=id&&id<=p.last);

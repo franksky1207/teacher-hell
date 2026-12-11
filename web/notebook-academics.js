@@ -1,10 +1,9 @@
-import {PROGRAMMES} from '../src/academics/admissions.js';
 import {careerResult} from '../src/runtime/career.js';
 import {labelParts} from './ui-label.js';
 import {seatNameMarkup} from './seat-label.js';
 import {projectPublishedAssessments} from '../src/runtime/notebook-assessment.js';
 import {renderAcademicClass,renderAcademicIndividual} from './phase20-academics.js';
-import {readAssessmentWeights} from '../src/runtime/academics.js';
+import {readAssessmentWeights,admissionProgrammeLabel} from '../src/runtime/academics.js';
 /** Phase 14-D: display-only projection of official homeroom transcripts and qualification. */
 import {notebookRoster} from './notebook-roster.js';
 import {academicState,readGrades,readAcademicQualification,readAdmissions} from '../src/runtime/academics.js';
@@ -110,7 +109,7 @@ export function renderNotebookAcademics(data,{mode='class',examKey=null,subject=
   const entrance=p?`<section aria-label="升學已知狀態"><h4>升學進度</h4><p>${esc(routeLabels[p.route]??p.route)}${p.confirmed?'・已有確認錄取；高中畢業資格另行判定':''}</p><p>學測表現指標（0–100）：${p.gsat?.published?finite(p.gsat.score):'尚無已公布成績'}・英聽：${esc(p.listening?.published?p.listening.level:'尚無已公布成績')}</p><p>模考紀錄：${p.mocks.map(m=>`${esc(m.date)} ${m.family==='gsat'?'學測':'分科'} ${finite(m.score)}`).join('、')||'無'}（不計入學期成績）</p>${p.applications.length?'<p>申請：'+p.applications.map(a=>esc(a.programmeLabel)+'・'+esc(entranceStatus[a.status]??a.status)).join('；')+'</p>':''}${p.offers.length?'<p>已公布結果：'+p.offers.map(o=>esc(o.programmeLabel)+'・'+esc(entranceStatus[o.publishedStatus])+'（'+esc(entranceStatus[o.status])+'）').join('；')+'</p>':''}${p.pending.length?'<p>待辦：'+p.pending.map(x=>esc(({'july-subject-exam':'七月分科測驗，尚未應試','august-distribution':'八月分發，結果未知','employment-counselling':'就業輔導','next-year-exam-planning':'明年度考試規劃，尚無結果','alternative-route-counselling':'其他出路輔導','subject-registration':'分科報名'})[x]??x)).join('、')+'</p>':''}</section>`:'';
   const finalPath=data.finalPath;
   const panel=finalPath?'<section aria-label="結屆後續去向"><h4>結屆後續去向</h4><p>'+
-    (finalPath.flow==='employment'?'畢業後直接就業':'升學錄取：'+esc(PROGRAMMES.find(c=>c.id===finalPath.placement.programmeId).label)+
+    (finalPath.flow==='employment'?'畢業後直接就業':'升學錄取：'+esc(admissionProgrammeLabel(finalPath.placement.programmeId))+
       (finalPath.placement.route==='post-career-placement'?'（結局後續分發，非六月招生公告）':''))+'</p></section>':'';
   const t=data.transcript;
   const examColumns=t?.examColumns??[1,2,3].map(round=>({round,label:({1:'一段',2:'二段',3:'三段'})[round]}));

@@ -310,7 +310,7 @@ async function loadAvgIndex({force=false}={}){
   else showFormalPreview();
  }}
 }
-function showMusicPreview(){screen='music-preview';set(`<main class="screen music-preview"><section class="panel"><h1>背景音樂｜15-E 試聽</h1><p>七種情境皆使用正式 OGG 音檔。選曲僅切換音樂，不會推進時間或更動存檔。</p><div class="music-preview__choices">${MUSIC_TRACKS.map(t=>button(`${esc(t.label)}｜${esc(t.title)}`,`music-preview-track:${t.key}`,`class="${musicPreviewMood===t.key?'music-preview__active':''}"`)).join('')}</div><p>使用畫面右上角的小喇叭開關音樂；展開箭頭即可調整音量。</p></section></main>`,musicPreviewMood);}
+function showMusicPreview(){screen='music-preview';set(`<main class="screen music-preview"><section class="panel"><h1>背景音樂試聽</h1><p>七種情境皆使用正式 OGG 音檔。選曲僅切換音樂，不會推進時間或更動存檔。</p><div class="music-preview__choices">${MUSIC_TRACKS.map(t=>button(`${esc(t.label)}｜${esc(t.title)}`,`music-preview-track:${t.key}`,`class="${musicPreviewMood===t.key?'music-preview__active':''}"`)).join('')}</div><p>使用畫面右上角的小喇叭開關音樂；展開箭頭即可調整音量。</p></section></main>`,musicPreviewMood);}
 const UI4_CASES=[['phone','電話'],['chat','即時訊息'],['notice','公告'],['email','電子郵件'],['news','新聞'],['semester','學期回顧'],['annual','學年結算'],['failure','職務中斷'],['career','三年結局'],['warning','不可逆操作']];
 function ui4FixtureBody(type){
  const msg='關於明天的班級活動，校方已收到你的需求。確認後會再公告相關安排。';
@@ -331,7 +331,7 @@ function ui4FixtureBody(type){
 }
 function showUi4Preview(){
  screen='ui4-preview';const title=UI4_CASES.find(([key])=>key===ui4PreviewCase)?.[1]??'電話';
- set(`<main class="screen ui4-preview"><section class="ui4-preview__shell"><header><h1>UI-4 特殊畫面驗收</h1><p>僅使用安全展示資料；不寫入任何遊戲存檔。</p></header><nav class="ui4-preview__tabs" aria-label="切換特殊畫面">${UI4_CASES.map(([key,label])=>button(label,`ui4-case:${key}`,ui4PreviewCase===key?'class="selected" aria-pressed="true"':'aria-pressed="false"')).join('')}</nav><section class="ui4-preview__stage" data-ui4-case="${ui4PreviewCase}" aria-label="${esc(title)}畫面"><h2>${esc(title)}</h2>${ui4FixtureBody(ui4PreviewCase)}</section></section></main>`);
+ set(`<main class="screen ui4-preview"><section class="ui4-preview__shell"><header><h1>特殊畫面展示</h1><p>僅使用安全展示資料；不寫入任何遊戲存檔。</p></header><nav class="ui4-preview__tabs" aria-label="切換特殊畫面">${UI4_CASES.map(([key,label])=>button(label,`ui4-case:${key}`,ui4PreviewCase===key?'class="selected" aria-pressed="true"':'aria-pressed="false"')).join('')}</nav><section class="ui4-preview__stage" data-ui4-case="${ui4PreviewCase}" aria-label="${esc(title)}畫面"><h2>${esc(title)}</h2>${ui4FixtureBody(ui4PreviewCase)}</section></section></main>`);
 }
 
 const tabLabels={art:'美術素材庫',avg:'AVG 演出',special:'特殊畫面展示',music:'背景音樂試聽'};

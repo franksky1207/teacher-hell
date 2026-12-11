@@ -69,7 +69,7 @@ export function renderScenePreview(id='opening',castMode='two',wearMode='auto',m
  }
  const note=costume.wear==='casual'?'便服格位：'+costume.cell:costume.wear;
  return {entry,context:item.context,simulateMissing,html:`<main class="game game--story scene-preview" data-has-scene="${!!entry}">
-  ${studio?'':`<div class="top">${modeControl??'15-D｜場景與人物演出驗收・示範資料，不寫入存檔'}</div>`}
+  ${studio?'':`<div class="top">${modeControl??'場景與人物預覽・示範資料，不寫入存檔'}</div>`}
   ${studio?'':`<div class="scene-preview__tools">
    ${scenePreviewControls(item.id,chosen,wearMode)}
   </div>`}

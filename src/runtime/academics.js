@@ -1,7 +1,7 @@
 import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {academicRecordEligible} from './record-qualifications.js';
 import { aftercareOwnsSlot } from './aftercare-calendar.js';
-import { applyEntrance,publicEntrance } from '../academics/admissions.js';
+import { applyEntrance,publicEntrance,PROGRAMMES } from '../academics/admissions.js';
 import { entranceInput } from './entrance.js';
 import { seniorRosterAt } from './academic-roster.js';
 import { SENIOR_ASSESSMENT_POLICY,isSeniorTerm,assessmentPolicy } from '../academics/policy.js';
@@ -14,6 +14,8 @@ import { canonicalData } from '../changes/settlement.js';
 import { assessmentCalendar,semester,teachingTerm,latestPreparedSemester,calendarDay,gradeAt,SENIOR_CALENDAR_VERSION } from '../calendar/calendar.js';
 import { need,score,rulesFor,standard,graduation,creditIdentity,curriculum } from '../academics/rules.js';
 import { MASTERY_PAPER,emptyAcademics,openTerm,assess,closeTerm,ranking,academicMark,createLearner,GENERAL_HIGH_SCHOOL_PATHS,FIXED_ANONYMOUS_TERM,STABLE_ANONYMOUS_COHORT } from '../academics/learning.js';
+
+export const admissionProgrammeLabel=id=>PROGRAMMES.find(row=>row.id===id)?.label??id;
 const runtime=w=>w.extensions['teacher-hell/world'];
 const equal=(a,b)=>canonicalData(a)===canonicalData(b);
 export const academicVersion=w=>runtime(w).history.find(h=>h.type==='academic')?.data.version??runtime(w).history.findLast(h=>h.type==='retry')?.data.academicPolicy??2;

@@ -55,7 +55,7 @@ export function renderUi2Preview(state,modeControl=null,studio=null){
  const desktop=urls?.desktop??new URL('./web/assets/backgrounds/desktop/school-classroom-day.webp',document.baseURI).href;
  const mobile=urls?.mobile??new URL('./web/assets/backgrounds/mobile/school-classroom-day.webp',document.baseURI).href;
  return `<main class="game game--story ui2-preview" style="--ui2-bg-desktop:url('${desktop}');--ui2-bg-mobile:url('${mobile}')">
-  ${studio?'':`<div class="top">${modeControl??'UI-2｜正式劇情畫面視覺驗收・示範資料，不會寫入遊戲'}</div>`}
+  ${studio?'':`<div class="top">${modeControl??'劇情畫面預覽・示範資料，不會寫入遊戲'}</div>`}
   ${studio?'':`<nav class="ui2-preview-tools" aria-label="劇情預覽控制">
    ${ui2PreviewControls(state)}
   </nav>`}

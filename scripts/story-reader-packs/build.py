@@ -39,7 +39,9 @@ pack_index=b(dict(releaseId=config['releaseId'],sourceCommit=config['sourceCommi
 # The short pack map is embedded in a versioned script; no index fetch between click and details.
 token=sha(pack_index)[:16]
 prefix='reader-details-'+token
-loader=Path(__file__).with_name('packed-data.js').read_text().replace('/*PACKS*/null',pack_index.decode()).replace('/*FAST_DATA*/',repr('./reader-fast-data.js'))
+template=Path(__file__).with_name('packed-data.js').read_text()
+assert template.count('/*PACKS*/null')==1 and template.count('/*FAST_DATA*/')==1
+loader=template.replace('/*PACKS*/null',pack_index.decode()).replace('/*FAST_DATA*/','')
 (out/(prefix+'.js')).write_text(loader,encoding='utf8')
 entry=(fast/'reader-fast-entry.js').read_text().replace('./reader-fast.js','./'+prefix+'-ui.js')
 (out/(prefix+'-entry.js')).write_text(entry,encoding='utf8')

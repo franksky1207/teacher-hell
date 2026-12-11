@@ -1,6 +1,5 @@
-import {hasBalance21D} from '../player/phase21d-balance.js';
 /** Read-only player eligibility; the world transaction checks it again. */
-import {RESCUE_CARD_LIMIT,rescueCardInventory,rescueCardEligibleStates,rescueCardFinalSlot,lowestRescueState} from './rescue-card-state.js';
+import {RESCUE_CARD_LIMIT,rescueCardInventory,rescueCardEligibleStates,rescueCardFinalSlot} from './rescue-card-state.js';
 import {pendingPanelSettlement} from './panel-settlement.js';
 import {pendingSchoolEvent} from './campus.js';
 import {pCareerDaySettled} from './p-career-state.js';
@@ -52,10 +51,8 @@ export function rescueCardOptions(world){
  const inv=rescueCardInventory(world);
  if(!retainRescueDayEnd(world)||inv.supply.pending||inv.pendingUse||!legalRescueDayEnd(world)||rescueCardSupplyOpportunity(world))return [];
  const states=world.numeric.evolution.world.teacherStates;
- if(!hasBalance21D(world))return rescueCardEligibleStates(states);
- if(world.extensions['teacher-hell/world'].history.some(h=>h.at.date===world.position.date&&h.type==='rescue-card-use'))return [];
- return [lowestRescueState(states)];
+ return rescueCardEligibleStates(states);
 }
-export function automaticRescueTarget(world){
- return hasBalance21D(world)?rescueCardOptions(world)[0]??null:null;
-}
+
+export const rescueReminderDeferred=world=>world.extensions['teacher-hell/world'].history.some(
+ h=>h.type==='rescue-reminder-defer'&&h.at.date===world.position.date);

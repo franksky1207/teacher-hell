@@ -5,7 +5,7 @@ import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
 import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
 import {BALANCE_21D,hasBalance21D} from '../src/player/phase21d-balance.js';
 import {scaledStoryStateTransition,teacherPolicyTransition} from '../src/player/p-state.js';
-import {annualRescueAward,annualRescueDay,rescueCardInventory,lowestRescueState} from '../src/runtime/rescue-card-state.js';
+import {annualRescueAward,annualRescueDay,rescueCardInventory} from '../src/runtime/rescue-card-state.js';
 import {drawTgTarget} from '../src/runtime/tg-draw.js';
 import {nextProgression} from '../src/runtime/progression.js';
 import {prepareWorldOperation} from '../src/runtime/transactions.js';
@@ -57,24 +57,31 @@ test('only the exact two first slots qualify; 19 grants 1 and 20 never records a
  assert.deepEqual(annualRescueAward(19),{beforeCount:19,afterCount:20,granted:1});
  assert.deepEqual(annualRescueAward(20),{beforeCount:20,afterCount:20,granted:0});
 });
-test('integrated progression auto-uses exactly one card for the lowest state, with durable replay',()=>{
- assert.equal(lowestRescueState({精神:9,熱忱:8,情緒:8,掌控:10}),'熱忱');
- assert.equal(lowestRescueState({精神:9,熱忱:8,情緒:0,掌控:10}),null);
- const {opening,closed}=daily(1,3,false);
+test('manual +6, defer with no spend, non-lowest target, blocking and same-day repeat survive reload',async()=>{
+ const {rescueCardOptions,rescueReminderDeferred}=await import('../src/runtime/rescue-card-window.js');
+ const {opening,closed}=daily(4,1,false);
  const next=nextProgression(closed,options);
- assert.equal(next.automaticRescue,true);
- assert.deepEqual(next.request.operations,[{type:'rescue-card-use',state:'精神'}]);
- assert.throws(()=>prepareWorldOperation(closed,use(closed,'熱忱')),{code:'RESCUE_CARD'});
- const bypass=op(closed,[{type:'advance-time',planId:runtimeOf(closed).plan.id,steps:1}]);
- assert.throws(()=>prepareWorldOperation(closed,bypass),{code:'RESCUE_CARD_PENDING'});
- const spent=prepareWorldOperation(closed,next.request).world;
- assert.equal(n(spent).teacherStates.精神,7);
- assert.equal(rescueCardInventory(spent).count,19);
- const reloaded=roundtrip(spent,opening);
- assert.equal(prepareWorldOperation(reloaded,next.request).duplicate,true);
- const done=readUse(reloaded);
- assert.equal(nextProgression(done,options).request.operations[0].type,'advance-time');
- assert.throws(()=>prepareWorldOperation(done,use(done,'熱忱')),{code:'RESCUE_CARD'});
+ assert.equal(next.request.operations[0].type,'advance-time');
+ assert.equal(rescueCardInventory(closed).count,20);
+ const defer=op(closed,[{type:'rescue-reminder-defer'}]);
+ let w=roundtrip(prepareWorldOperation(closed,defer).world,opening);
+ assert.equal(rescueReminderDeferred(w),true);
+ assert.equal(prepareWorldOperation(w,defer).duplicate,true);
+ assert.equal(rescueCardInventory(w).count,20);
+ const eligible=rescueCardOptions(w);
+ assert.ok(eligible.length>1);
+ const state=eligible.at(-1),b=n(w).teacherStates[state],request=use(w,state);
+ w=roundtrip(prepareWorldOperation(w,request).world,opening);
+ assert.equal(n(w).teacherStates[state],b+6);
+ assert.equal(rescueCardInventory(w).count,19);
+ assert.equal(prepareWorldOperation(w,request).duplicate,true);
+ assert.throws(()=>prepareWorldOperation(w,use(w,eligible[0])),{code:'RESCUE_CARD_PENDING'});
+ w=readUse(w);
+ const again=rescueCardOptions(w)[0];
+ assert.ok(again);
+ w=roundtrip(readUse(prepareWorldOperation(w,use(w,again)).world),opening);
+ assert.equal(rescueCardInventory(w).count,18);
+ assert.equal(nextProgression(w,options).request.operations[0].type,'advance-time');
 });
 test('formal day classification distinguishes ordinary holidays from protected days',()=>{
  const check=(date,grade,expected)=>assert.equal(generalRecoveryDay(calendarDay(date,grade,SENIOR_CALENDAR_VERSION)),expected,date);
@@ -171,9 +178,8 @@ test('holiday day-end checks the lowest raw value before the separate +1 holiday
  w=ack(prepareWorldOperation(w,nextProgression(w,options).request).world);
  assert.equal(w.position.date,date);
  assert.equal(n(w).teacherStates.精神,9);
- const auto=nextProgression(w,options);
- assert.equal(auto.automaticRescue,true);
- w=readUse(prepareWorldOperation(w,auto.request).world);
+ assert.equal(nextProgression(w,options).request.operations[0].type,'advance-time');
+ w=readUse(prepareWorldOperation(w,use(w,'精神')).world);
  assert.equal(n(w).teacherStates.精神,15);
  w=prepareWorldOperation(w,nextProgression(w,options).request).world;
  assert.equal(w.position.date,'2026-07-26');
@@ -192,9 +198,8 @@ test('21-D actual state-zero T/G failure restores the same checkpoint inventory 
  const {loadTgCareerResultSource,drawTgCareerResult}=await import('../src/runtime/tg-career-result.js');
  const {readFile}=await import('node:fs/promises');
  const {createId}=await import('../src/contracts/foundation.js');
- const {opening,closed}=daily(4,.1,false),auto=nextProgression(closed,options);
- const healed=auto.request.operations[0].state;
- let w=readUse(prepareWorldOperation(closed,auto.request).world);
+ const {opening,closed}=daily(4,.1,false),healed='精神';
+ let w=readUse(prepareWorldOperation(closed,use(closed,healed)).world);
  w=prepareWorldOperation(w,nextProgression(w,options).request).world;
  const lock=tgDrawRecord(w);
  const row=lock.selected[0];assert.ok(row);
@@ -223,4 +228,56 @@ test('21-D actual state-zero T/G failure restores the same checkpoint inventory 
  assert.deepEqual(n(reset).teacherStates,n(opening).teacherStates);
  assert.ok(hasBalance21D(reset));
  assert.ok(!runtimeOf(reset).history.some(h=>h.type==='rescue-card-use'));
+});
+
+test('narration reads the six approved branches verbatim and uses raw receipts, not display rounding',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {PHASE21D_NARRATION_COPY:copy}=await import('../src/runtime/phase21d-narration-copy.js');
+ const {pendingPhase21dNarration:pending}=await import('../src/runtime/phase21d-narration.js');
+ const doc=await readFile(new URL('../docs/21-D-救命卡手動使用與系統旁白正式紀錄-20261211.md',import.meta.url),'utf8');
+ for(const [section,prefix] of [['五','semester'],['六','year2'],['七','year3']]){
+  const text=doc.split('## '+section+'、')[1].split('\n## ')[0];
+  const variants=text.split(/^### 版本 [AB].*\n\n/m).slice(1);
+  assert.equal(variants.length,2);
+  for(const [i,letter] of ['A','B'].entries())assert.equal(copy[prefix+letter].flat().join('\n\n'),variants[i].trim());
+ }
+ for(const [date,year] of [['2027-07-19','year2'],['2028-07-24','year3']]){
+  for(const delta of [.00001,0])for(const granted of [1,0]){
+   // Isolated projection inputs; the actual annual reward ledger is exercised separately.
+   const w=structuredClone(opening('normal'));w.position={...w.position,date};
+   const before={精神:50,熱忱:50,情緒:50,掌控:50};
+   w.numeric.receipts.push({id:'test-only-policy',teacherStatePolicy:{before,after:{...before,精神:50+delta}}});
+   runtimeOf(w).history.push({id:'award',at:{date},type:'rescue-annual-award',data:{granted}},
+    {id:'semester',at:{date},type:'teacher-state-policy',data:{kind:'semester',receiptId:'test-only-policy'}});
+   const p=pending(w);assert.equal(p.kind,delta?'semesterA':'semesterB');
+   runtimeOf(w).history.push({at:{date},type:'phase21d-narration-page',data:{sourceId:p.sourceId,page:p.pages.length}});
+   assert.equal(pending(w).kind,year+(granted?'A':'B'));
+  }
+ }
+});
+
+test('opening reader saves its place and cannot leap past unread pages',async()=>{
+ const {pendingPhase21dNarration:pending}=await import('../src/runtime/phase21d-narration.js');
+ const base=opening('normal'),s=pending(base);
+ assert.equal(s.kind,'opening');
+ assert.equal(s.pages.length,5);
+ const {readFile}=await import('node:fs/promises');
+ const doc=await readFile(new URL('../docs/21-D-救命卡手動使用與系統旁白正式紀錄-20261211.md',import.meta.url),'utf8');
+ const draft=doc.split('## 四、')[1].split('### 17:38 ')[0].split(/^### 第 [1-4] 頁.*?\n\n/m).slice(1);
+ const added='接下來的三年，你將擔任這 40 名學生的導師。';
+ assert.ok(doc.includes('> '+added));
+ assert.deepEqual(s.pages.slice(2),[[added,...draft[1].trim().split('\n\n')],
+  draft[2].trim().split('\n\n'),draft[3].trim().split('\n\n')]);
+ assert.equal(s.pages[0][0],'【開場 1／2】暑輔的第一天，你站在校門前。新的三年，從這裡開始。');
+ assert.equal(s.pages[1][0],'【開場 2／2】走進校園，準備迎接你的導師班。接下來依校曆與班級近況展開。');
+ assert.throws(()=>prepareWorldOperation(base,op(base,[{type:'phase21d-narration-page',sourceId:s.sourceId,page:2}])));
+ const click=(w,page)=>op(w,[{type:'phase21d-narration-page',sourceId:s.sourceId,page}]);
+ const first=click(base,1);
+ let w=roundtrip(prepareWorldOperation(base,first).world,base);
+ assert.equal(pending(w).page,1);
+ assert.equal(prepareWorldOperation(w,first).duplicate,true);
+ for(const page of [0,1,2,3,4,5])w=prepareWorldOperation(w,click(w,page)).world;
+ assert.equal(pending(roundtrip(w,base)),null);
+ assert.deepEqual(n(w).teacherStates,n(base).teacherStates);
+ assert.deepEqual(rescueCardInventory(w),rescueCardInventory(base));
 });

@@ -1,5 +1,5 @@
 import {BALANCE_21D,hasBalance21D,openingStates21D} from '../player/phase21d-balance.js';
-import {RESCUE_CARD_LIMIT,annualRescueAward,annualRescueDay,lowestRescueState,rescueCardReceiptId,rescueCardFinalSlot,rescueCardInventory,rescueSupplyRoll} from './rescue-card-state.js';
+import {RESCUE_CARD_LIMIT,annualRescueAward,annualRescueDay,rescueCardEligibleStates,rescueCardReceiptId,rescueCardFinalSlot,rescueCardInventory,rescueSupplyRoll} from './rescue-card-state.js';
 import {isIntegratedDirectCareer} from './phase20-rules.js';
 import {STATE_NAMES,assertShape} from '../player/panel.js';
 import {INITIAL_STATES} from '../player/creation.js';
@@ -37,7 +37,7 @@ export function validateTeacherStateHistory(world,commits,receipts){
  const eq=(a,b)=>!!a&&!!b&&STATE_NAMES.every(k=>a[k]===b[k]);
  const balanced=hasBalance21D(world),opening=balanced?openingStates21D(state.plan.career.difficulty):INITIAL_STATES;
  let head=null,legacy=false,balance=RESCUE_CARD_LIMIT,version=1,pendingUse=null,pendingSupply=null,random=null,attempts=0,sawRescue=false;
- const finished=new Map(),dayLocks=new Map(),completedTG=new Map(),supplyDays=new Set(),useDays=new Set();
+ const finished=new Map(),dayLocks=new Map(),completedTG=new Map(),supplyDays=new Set(),useDays=new Set(),deferredDays=new Set();
  const same=(a,b)=>canonicalData(a)===canonicalData(b);
  const legalSlot=h=>finished.get(h.cursor)?.date===h.at.date&&finished.get(h.cursor)?.slotId===h.at.slotId&&rescueCardFinalSlot(world,h.at,h.cursor,h.order);
  const ownerOp=(h,owner)=>{
@@ -118,6 +118,13 @@ export function validateTeacherStateHistory(world,commits,receipts){
    need(pending&&legalSlot(h)&&!owner.numericReceiptIds.length&&Object.keys(op).length===2&&
     op.resultId===pending.resultId&&same(h.data,{resultId:pending.resultId}),'invalid rescue card presentation acknowledgment');
    if(h.type==='rescue-card-ack')pendingUse=null;else pendingSupply=null;
+  }else if(h.type==='rescue-reminder-defer'){
+   const owner=commits.get(operationKey),op=ownerOp(h,owner);
+   need(balanced&&legalSlot(h)&&balance>0&&!deferredDays.has(h.at.date)&&Object.keys(op).length===1&&
+    !owner.numericReceiptIds.length&&same(h.data,{})&&rescueCardEligibleStates(head??opening).length>0&&
+    (balance===RESCUE_CARD_LIMIT||supplyDays.has(h.at.date)||useDays.has(h.at.date)||!five(h)),
+    'invalid rescue reminder dismissal');
+   deferredDays.add(h.at.date);
   }else if(h.type==='rescue-card-use'){
    const {state,beforeCount,afterCount,receiptId,presentation}=h.data,owner=commits.get(operationKey),op=ownerOp(h,owner),
     receiptKey=key(h.attemptId,receiptId),receipt=receipts.get(receiptKey);
@@ -128,8 +135,7 @@ export function validateTeacherStateHistory(world,commits,receipts){
     beforeCount===balance&&beforeCount>0&&afterCount===beforeCount-1&&
     (presentation!==2||balance===RESCUE_CARD_LIMIT||supplyDays.has(h.at.date)||useDays.has(h.at.date)||!five(h)),
     'unowned or invalid rescue card use');
-   need(JSON.parse(receipt.request).operation.balance===(balanced?BALANCE_21D:undefined)&&
-    (!balanced||state===lowestRescueState(head??opening)&&!useDays.has(h.at.date)),'Wrong automatic rescue card target or policy');
+   need(JSON.parse(receipt.request).operation.balance===(balanced?BALANCE_21D:undefined),'Wrong rescue card recovery policy');
    if(presentation===2){
     version=2;pendingUse={resultId:receiptId,state,before:receipt.rescueCardState.before[state],after:receipt.rescueCardState.after[state]};
    }

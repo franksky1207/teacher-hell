@@ -31,7 +31,7 @@ export function renderStoryView(v){
  const finish=!!v.canFinish&&!choosing&&!confirming&&!waiting&&!ended,resume=!!v.canResume&&waiting;
  const speaker=typeof v.sceneView?.speaker==='string'?v.sceneView.speaker:p.speaker===null?'旁白':format==='phone'?'通話':format==='chat'?'訊息':'對話';
  // A surface click is only a next-page intent; finish/confirm/resume are button-only.
- const advance=next?' data-story-advance="next"':'';
+ const advance=next&&v.nextOnSurface!==false?' data-story-advance="next"':'';
  let actions='';
  if(confirming&&!waiting&&!ended)actions=`<div class="story-inline-choice" aria-label="待確認選項"><p class="story-inline-selected">已選擇：<strong>${esc(v.confirmation.text)}</strong></p><div class="story-decision-actions">${button('返回選項','cancel')}${button('確認選擇','confirm')}</div></div>`;
  else if(choosing)actions=`<div class="story-inline-choice" aria-label="選擇回應"><div class="story-choice-grid">${choices.map(o=>button(o.text,'select',`data-option-id="${esc(o.id)}"`)).join('')}</div></div>`;
@@ -42,7 +42,10 @@ export function renderStoryView(v){
  const showScene=isStandard||v.showSceneInSpecial===true;
  const sceneMarkup=showScene&&v.sceneView?renderStoryScene(v.sceneView):'';
  const speakerMarkup=isStandard&&speaker!=='旁白'?`<div class="story-speaker story-speaker--floating">${esc(speaker)}</div>`:'';
- const reader=`<div class="story-reader" aria-label="劇情閱讀"${advance}>${!isStandard?`<div class="story-speaker">${esc(speaker)}</div>`:''}${renderSpecialStoryBody(format,p.text,speaker,v.chatMessages)}</div>`;
+ const body=format==='narration'&&Array.isArray(p.paragraphs)?p.paragraphs.map(line=>
+  line.startsWith('**')&&line.endsWith('**')?`<p class="story-text"><strong>${esc(line.slice(2,-2))}</strong></p>`:
+   `<p class="story-text">${esc(line)}</p>`).join(''):renderSpecialStoryBody(format,p.text,speaker,v.chatMessages);
+ const reader=`<div class="story-reader" aria-label="劇情閱讀"${advance}>${!isStandard?`<div class="story-speaker">${esc(speaker)}</div>`:''}${body}</div>`;
  const pageIndicator=choosing||confirming?'':`<span class="story-page-number" aria-label="頁碼">${v.pageIndex+1}／${v.pageCount}</span>`;
  const navigation=`<nav class="story-navigation" aria-label="劇情翻頁">${pageIndicator}${previous?button('上一頁','previous'):''}${next?button('下一頁','next'):''}</nav>`;
  const result=finish&&v.resultConfirmed===true?renderConfirmedResult(v):'';

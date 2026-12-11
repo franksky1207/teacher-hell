@@ -19,39 +19,49 @@ function verified(p){const e=p.eligibility,school=e?.secondarySchool;
  return e?.educationEligibility==='high-school-diploma'&&school?.graduated===true||
   e?.educationEligibility==='equivalent-full-study-transcript'&&school?.graduated===false&&new Set(school?.transcriptTermIds??[]).size===6;}
 const medical=(p,c)=>c.group!==8||p.listening?.published===true&&['A','B'].includes(p.listening.level);
-function preferences(p){
+function preferences(p,policy){
+ const programmes=new Map(policy.map(c=>[c.id,c]));
  const ids=p.subject.distributionProgrammeIds??p.distributionProgrammeIds;
  if(Array.isArray(ids))return [...new Set(ids)].map(id=>programmes.get(id)).filter(Boolean);
  const priority=[p.group,p.secondaryGroup];
- return programmePolicy.filter(c=>c.kind==='university'&&priority.includes(c.group)).sort((a,b)=>
+ return policy.filter(c=>c.kind==='university'&&priority.includes(c.group)).sort((a,b)=>
   priority.indexOf(a.group)-priority.indexOf(b.group)||Math.abs(a.threshold-p.gsat.score)-Math.abs(b.threshold-p.gsat.score)||cmp(a.id,b.id));
 }
-export function exam(seed,p,names){
- const records={},school=p.academicSubjects??{};
+export function capability(p,s){
+ const school=p.academicSubjects??{};
  const rows=Object.values(school).filter(r=>[r.state,r.participation,r.attendance].every(band));
- const H=rows.length?mean(rows.map(r=>mean([r.state,r.participation,r.attendance]))):null;
+ const H=p.subjectStudyH??(rows.length?mean(rows.map(r=>mean([r.state,r.participation,r.attendance]))):null);
+ const M=school[SUBJECT_MAP[s]]?.mastery;
+ return [M,H,p.preparation].every(band) ? .65*M+.20*p.preparation+.15*H:null;
+}
+export function exam(seed,p,names,options={}){
+ const records={};
  for(const s of new Set(names)){
   if(!Object.hasOwn(SUBJECT_MAP,s))continue;
-  if(p.subject.absentSubjects?.includes(s)){records[s]={raw:0,grade:0,status:'absent-registered'};continue;}
-  const M=school[SUBJECT_MAP[s]]?.mastery;
-  if(!band(M)||!band(H)||!band(p.preparation))continue;
-  const B=.65*M+.20*p.preparation+.15*H;
-  const raw=Math.max(0,Math.min(100,Math.round(100*(55+1.2*(B-75)+keyedRandom(seed,'july-subject-v1',p.personId,s).uniform(-5,5)))/100));
-  records[s]={raw,grade:to60(raw,1.5),status:'present'};
+  if(p.subject?.absentSubjects?.includes(s)){records[s]={raw:0,grade:0,status:'absent-registered'};continue;}
+  const {center=55,slope=1.2,width=()=>1.5}=options;
+  const B=capability(p,s);
+  if(B===null)continue;
+  const epsilon=keyedRandom(seed,'july-subject-v1',p.personId,s).uniform(-5,5);
+  const raw=Math.max(0,Math.min(100,Math.round(100*(center+slope*(B-75)+epsilon))/100));
+  const grade=to60(raw,width(s));
+  records[s]={raw,grade,status:'present'};
  }
  return records;
 }
-function assess(p,c,marks){
+function assess(p,c,marks,gsatWidth){
  const vector=c.assess.map(([s,w])=>{const m=marks[s],raw=m?.raw??p.gsat.subjectPerformance?.[s];
-  return {s,w,raw,grade:m?.grade??(Object.hasOwn(SUBJECT_MAP,s)?null:to60(raw,gsatWidths[s]))};});
- if(vector.some(x=>x.grade===null)||vector.reduce((n,x)=>n+x.grade,0)<=c.registrationFloor)return null;
+  return {s,w,raw,grade:m?.grade??(Object.hasOwn(SUBJECT_MAP,s)?null:to60(raw,gsatWidth(s)))};});
+ if(vector.some(x=>x.grade===null)||(c.registrationFloor!=null&&vector.reduce((n,x)=>n+x.grade,0)<=c.registrationFloor))return null;
  return {id:c.id,score:vector.reduce((n,x)=>n+x.w*x.grade,0),vector};
 }
 const ordered=(a,b)=>b.offer.score-a.offer.score||
  cmp(a.offer.vector.map(x=>String(60-x.grade).padStart(2,'0')).join(''),b.offer.vector.map(x=>String(60-x.grade).padStart(2,'0')).join(''))||
  cmp(a.offer.vector.map(x=>String(10000-Math.round(x.raw*100)).padStart(5,'0')).join(''),b.offer.vector.map(x=>String(10000-Math.round(x.raw*100)).padStart(5,'0')).join(''))||
  a.tie-b.tie||cmp(a.id,b.id);
-export function simulateDistribution(cohorts){
+export function simulateDistribution(cohorts,options={}){
+ const policy=options.programmes??programmePolicy, gsatWidth=options.gsatWidth??(s=>gsatWidths[s]);
+ const programmes=new Map(policy.map(c=>[c.id,c]));
  const totals={},all=[];
  for(const {seed,students} of cohorts){
   const entries=[],q=[],held=new Map(),counts={};
@@ -62,11 +72,17 @@ export function simulateDistribution(cohorts){
    e.outcome=p.graduationFlow==='employment'?'employment':prior&&p.confirmed&&e.basis&&p.eligibility.admission?.routeEligibility==='confirmed'?'earlier-confirmed':!e.basis||p.confirmed?'eligibility-undetermined':null;
    if(e.outcome||!e.juneRegistered)continue;
    if(p.intent!=='university'||!p.gsat?.published||!p.gsat?.registered){e.distributionReason='route-ineligible';continue;}
-   const choices=preferences(p).filter(c=>c.assess&&medical(p,c));
-   if(!choices.length){e.distributionReason='unsupported-programme-or-missing-medical-qualification';continue;}
+   const candidates=preferences(p,policy);
+   const choices=candidates.filter(c=>c.assess&&medical(p,c)&&(!options.prequalify||options.prequalify(p,c)));
+   if(options.diagnostics){
+    e.choiceEvidence=Array.isArray(p.subject.distributionProgrammeIds??p.distributionProgrammeIds)?'snapshot-choice':'research-proxy-intent';
+    e.preferenceDiagnostics=candidates.map(c=>({id:c.id,route:c.researchRoute??null,blocked:c.excluded??(!medical(p,c)?'existing-medical-listening':options.prequalify&&!options.prequalify(p,c)?'gsat15-or-listening-gate':null),valid:choices.includes(c)}));
+   }
+   if(!choices.length){e.distributionReason=options.prequalify?'no-choice-passed-verified-criteria':'unsupported-programme-or-missing-medical-qualification';continue;}
    const names=p.subject.registeredSubjects??choices.flatMap(c=>c.assess.map(([s])=>s).filter(s=>Object.hasOwn(SUBJECT_MAP,s)));
-   e.julyExam=exam(seed,p,names);
-   const offers=choices.map(c=>assess(p,c,e.julyExam)).filter(Boolean);e.optionIds=offers.map(x=>x.id);
+   if(options.diagnostics)e.examEvidence=Array.isArray(p.subject.registeredSubjects)?'snapshot-registered-subjects':'research-proxy-subjects';
+   e.julyExam=exam(seed,p,names,options);
+   const offers=choices.map(c=>assess(p,c,e.julyExam,gsatWidth)).filter(Boolean);e.optionIds=offers.map(x=>x.id);
    if(!offers.length){e.distributionReason='incomplete-scores-or-registration-floor';continue;}
    q.push({id:p.personId,e,offers,i:0});
   }

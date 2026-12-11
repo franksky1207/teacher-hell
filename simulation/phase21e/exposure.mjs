@@ -9,7 +9,7 @@ import {createDirectAbilityDraft} from '../../src/player/direct-ability-draft.js
 import {latestPreparedSemester} from '../../src/calendar/calendar.js';
 import {tgFormalExposureCounts} from '../../src/runtime/tg-career-casting.js';
 import {tgZeroExposureChance} from '../../src/runtime/tg-exposure-selection.js';
-const [difficulty='normal', index='1', output='/tmp/21e-exposure.json', cap='115000',strategy='never']=process.argv.slice(2);
+const [difficulty='normal', index='1', output='/tmp/21e-exposure.json', cap='115000',strategy='never',stopDate=null]=process.argv.slice(2);
 const seedRow=manifest.seeds[Number(index)-1];
 const initial=createIntegratedDirectOpening({abilityDraft:createDirectAbilityDraft(seedRow.seed,difficulty),seed:seedRow.seed,difficulty,subject:'數學',taipeiDate:'2026-12-10',careerKey:'phase21d-v1-'+seedRow.seedIndex});
 function project(w){
@@ -33,6 +33,6 @@ function project(w){
  stages:[0,.5,1].map(chance=>{const ds=days.filter(d=>tgZeroExposureChance(d.date)===chance);return {chance,days:ds.length,designTargets:ds.reduce((a,d)=>a+d.target,0),reservations:ds.reduce((a,d)=>a+d.selected.length,0),priorityEligiblePositions:ds.flatMap(d=>d.selected).filter(x=>x.priorityChecked).length,priorityActivated:ds.flatMap(d=>d.selected).filter(x=>x.priorityStudent!==null).length,priorityExposed:ds.flatMap(d=>d.selected).filter(x=>[...seen.values()].some(f=>f.storyId===x.storyId&&f.id===x.priorityStudent)).length};}),byStudent};
 }
 let snapshot=null, batches=0;
-const run=await simulate(seedRow,difficulty,{maxMs:Number(cap),strategy,trace:x=>console.error(JSON.stringify(x)),diagnostic:{optionPolicy:'baseline',onBatch:({after})=>{snapshot=project(after);const temp=output+'.checkpoint.tmp';writeFileSync(temp,JSON.stringify({status:'PREFIX_ONLY',seedRow,difficulty,strategy,batches:++batches,exposure:snapshot})+'\n');renameSync(temp,output+'.checkpoint');global.gc?.();}}});
+const run=await simulate(seedRow,difficulty,{maxMs:Number(cap),strategy,stopDate,trace:x=>console.error(JSON.stringify(x)),diagnostic:{optionPolicy:'baseline',onBatch:({after})=>{snapshot=project(after);const temp=output+'.checkpoint.tmp';writeFileSync(temp,JSON.stringify({status:'PREFIX_ONLY',seedRow,difficulty,strategy,batches:++batches,exposure:snapshot})+'\n');renameSync(temp,output+'.checkpoint');global.gc?.();}}});
 await writeFile(output,JSON.stringify({run,exposure:snapshot},null,2)+'\n');
 console.log(run.outcome,run.error,snapshot?.through,snapshot?.exposureFacts,run.elapsedMs);

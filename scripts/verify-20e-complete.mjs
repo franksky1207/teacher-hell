@@ -33,7 +33,9 @@ for(const [date,term] of dateAndTerm){
 const {world:w,opening}=open(process.env.FINISHED), r=runtime(w), h=r.history, result=readCareerCompletion(w);
 assert.ok(result);assert.equal(w.position.date,'2029-06-29');assert.equal(w.identity.careerId,career);
 assert.equal(retrySemester(opening),'2029:spring');
-assert.deepEqual(result.rating,{status:'pending',grade:null,score:null});
+assert.deepEqual(h.find(row=>row.type==='career-completion').data.rating,{status:'pending',grade:null,score:null});
+assert.equal(result.rating.status,'rated');
+assert.equal(result.ratingBreakdown.policyVersion,'21-f-standardized-six-v1');
 assert.equal(h.filter(x=>x.type==='annual-success').length,3);
 assert.equal(h.filter(x=>x.type==='semester-review-read').length,6);
 const p6=h.filter(x=>x.type==='p-career-complete'&&x.data.storyId?.startsWith('P6-'));

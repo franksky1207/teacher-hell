@@ -133,7 +133,7 @@ test('ordinary holiday, term opening, +6/near-zero cutoffs and below-floor behav
  assert.throws(()=>rescueCardTransition(STATE_NAMES[0],{...before,[STATE_NAMES[1]]:0},BALANCE_21D));
 });
 
-test('nine inclusive RPG thresholds reuse raw terminal measures; official policy stays unset',async()=>{
+test('nine inclusive RPG thresholds reuse raw terminal measures; historical RPG thresholds stay separate from the official policy',async()=>{
  const {nine,grade,score}=await import('./fast-batch.mjs');
  const {PHASE20_RATING_POLICY}=await import('../../src/runtime/phase20-rating.js');
  for(const [i,[g,t]] of nine.entries()){
@@ -143,5 +143,5 @@ test('nine inclusive RPG thresholds reuse raw terminal measures; official policy
  assert.equal(score({s1:100,s2:100,delta3:50,delta4:50},4,4),100);
  assert.equal(score({s1:100,s2:100,delta3:0,delta4:0},4,4),72.5);
  assert.equal(grade(score({s1:0,s2:0,delta3:-50,delta4:-50},4,4)),'F');
- assert.deepEqual(PHASE20_RATING_POLICY,{k3:null,k4:null,gradeThresholds:null});
+ assert.equal(PHASE20_RATING_POLICY.version,'21-f-standardized-six-v1');
 });

@@ -5,9 +5,19 @@ import {
 } from './phase20-rating-data.js';
 
 export const PHASE20_RATING_WEIGHTS=Object.freeze({s1:0.35,s2:0.10,s3:0.30,s4:0.25});
-// Values intentionally unapproved. Only an explicitly approved policy change
-// may change these; neither a save nor an operation can provide calibration.
-export const PHASE20_RATING_POLICY=Object.freeze({k3:null,k4:null,gradeThresholds:null});
+// 21-F decision, 2026-12-12 (Taiwan). This read-only policy is not supplied by saves.
+export const PHASE20_RATING_POLICY=Object.freeze({
+ version:'21-f-standardized-six-v1',
+ gradeThresholds:Object.freeze([
+  {grade:'SSS',min:95},{grade:'SS',min:90},{grade:'S',min:85},
+  {grade:'A',min:80},{grade:'B',min:70},{grade:'C',min:0},
+ ].map(Object.freeze)),
+});
+export function gradePhase20Score(score){
+ numericValue(score);
+ return PHASE20_RATING_POLICY.gradeThresholds.find(row=>score>=row.min).grade;
+}
+const total=components=>Object.entries(PHASE20_RATING_WEIGHTS).reduce((sum,[key,weight])=>sum+weight*components[key],0);
 
 const average=(object,names)=>names.reduce((sum,name)=>sum+object[name],0)/names.length;
 const reverse=new Set(REVERSED_RELATION_RATING_CODES);
@@ -65,7 +75,7 @@ function calculate(data,calibration,mode){
  const raw=measures(data);
  const scaled=(k,delta)=>k===null?null:Math.min(100,Math.max(0,50+k*delta));
  const components={s1:raw.s1,s2:raw.s2,s3:scaled(k3,raw.classManagement.delta),s4:scaled(k4,raw.relationships.delta)};
- const score=components.s3===null||components.s4===null?null:Object.entries(PHASE20_RATING_WEIGHTS).reduce((sum,[key,weight])=>sum+weight*components[key],0);
+ const score=components.s3===null||components.s4===null?null:total(components);
  const grade=score===null||gradeThresholds===null?null:gradeThresholds.find(row=>score>=row.min).grade;
  return {
   version:1,mode,status:grade===null?'pending':'rated',components,score,grade,
@@ -75,6 +85,19 @@ function calculate(data,calibration,mode){
 }
 
 /** Read model for the game; callers cannot inject trial parameters. */
-export const projectPhase20Rating=data=>calculate(data,PHASE20_RATING_POLICY,'formal');
+export function projectPhase20Rating(data){
+ const raw=measures(data),A=raw.s1,H=raw.s2;
+ const delta3=raw.classManagement.delta,delta4=raw.relationships.delta;
+ const components={
+  s1:Math.min(100,Math.max(0,100-3*(100-A))),
+  s2:100*Math.min(1,(H/60)**.65),
+  s3:50+50*Math.tanh(.9*delta3),
+  s4:50+50*Math.tanh(1.75*delta4),
+ };
+ const score=total(components);
+ return {version:2,policyVersion:PHASE20_RATING_POLICY.version,mode:'formal',status:'rated',
+  components,score,grade:gradePhase20Score(score),missing:[],
+  original:{A,H,delta3,delta4},classManagement:raw.classManagement,relationships:raw.relationships};
+}
 /** Pure 21-F analysis entry point; never connected to a live save operation. */
 export const scorePhase20RatingCandidate=(data,calibration)=>calculate(data,calibration,'calibration');

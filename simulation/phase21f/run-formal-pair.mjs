@@ -24,7 +24,9 @@ const run=await simulate(manifest.seeds[0],difficulty,{strategy:'lowest',maxMs:2
   assert.equal(r.history.filter(h=>h.type==='semester-review-read').length,6);
   validatePhase20RatingData(data,after.identity.careerId,data.opening.classId,after);
   const projection=readCareerCompletion(after);
-  assert.equal(projection.rating.status,'pending');
+  // The archived receipt remains pending; the current read model supplies its own version.
+  assert.equal(done.data.rating.status,'pending');
+  assert.equal(projection.ratingBreakdown.mode,'formal');
   proof={source:'formal-transaction-terminal',completionId:done.id,archiveId:projection.cohorts[0].qualificationRef,
    versions:after.versions,careerId:after.identity.careerId,completionDate:after.position.date,
    opening:data.opening,terminal:data.terminal,breakdown:projection.ratingBreakdown};

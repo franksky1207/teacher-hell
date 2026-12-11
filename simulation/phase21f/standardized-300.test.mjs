@@ -15,7 +15,7 @@ test('user formula is exact on a nontrivial case and retains 35/10/30/25',()=>{
  for(const k of Object.keys(ex))close(x.scores[k],ex[k]);
  close(x.R,.35*70+.1*ex.S2+.30*ex.S3+.25*ex.S4);
  assert.deepEqual(PHASE20_RATING_WEIGHTS,{s1:.35,s2:.10,s3:.30,s4:.25});
- assert.deepEqual(PHASE20_RATING_POLICY,{k3:null,k4:null,gradeThresholds:null});
+ assert.equal(PHASE20_RATING_POLICY.version,'21-f-standardized-six-v1');
 });
 test('all components have intended zero, neutral and upper behavior',()=>{
  assert.deepEqual(evaluate({A:0,H:0,delta3:0,delta4:0}).scores,{S1:0,S2:0,S3:50,S4:50});

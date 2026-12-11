@@ -6,7 +6,7 @@ import {createIntegratedDirectOpening,createCareerOpening} from '../src/runtime/
 import {createCandidate} from '../src/player/creation.js';
 import {readCareerCompletion} from '../src/runtime/career.js';
 import {CLASS_RATING_CODES,RELATION_RATING_CODES,PHASE20_RATING_KEY,capturePhase20RatingTerminal} from '../src/runtime/phase20-rating-data.js';
-import {projectPhase20Rating,scorePhase20RatingCandidate,PHASE20_RATING_POLICY,PHASE20_RATING_WEIGHTS} from '../src/runtime/phase20-rating.js';
+import {gradePhase20Score,projectPhase20Rating,scorePhase20RatingCandidate,PHASE20_RATING_POLICY,PHASE20_RATING_WEIGHTS} from '../src/runtime/phase20-rating.js';
 import {applySchoolOperation} from '../src/world/registry.js';
 import {directedKey} from '../src/world/relationships.js';
 import {applyDirectTransferIn} from '../src/world/world.js';
@@ -136,16 +136,18 @@ test('F3/F4 missing legitimate values, wrong code/direction, and contextual peop
  ]){const data=fixture();corrupt(data);assert.throws(()=>projectPhase20Rating(data));}
 });
 
-test('F6: pending and partial calibration never substitute values or feed back into a formal projection',()=>{
+test('F6: the formal six-grade formula ignores historical calibration and keeps original samples immutable',()=>{
  const d=fixture(),before=structuredClone(d),formal=projectPhase20Rating(d);
- assert.deepEqual(formal.components,{s1:60,s2:80,s3:null,s4:null});
- assert.deepEqual(formal.missing,['k3','k4','gradeThresholds']);
- assert.equal(formal.status,'pending');assert.equal(formal.score,null);assert.equal(formal.grade,null);
+ assert.deepEqual(formal.components,{s1:0,s2:100,s3:50,s4:50});
+ assert.deepEqual(formal.original,{A:60,H:80,delta3:0,delta4:0});
+ assert.equal(formal.policyVersion,'21-f-standardized-six-v1');
+ assert.deepEqual(formal.missing,[]);
+ assert.equal(formal.status,'rated');assert.equal(formal.score,37.5);assert.equal(formal.grade,'C');
  const one=scorePhase20RatingCandidate(d,{...trial,k3:null});
  assert.equal(one.components.s3,null);assert.equal(one.components.s4,50);assert.equal(one.score,null);assert.equal(one.grade,null);
  const two=scorePhase20RatingCandidate(d,{...trial,gradeThresholds:null});
  assert.equal(two.score,56.5);assert.equal(two.grade,null);assert.equal(two.status,'pending');
- assert.deepEqual(PHASE20_RATING_POLICY,{k3:null,k4:null,gradeThresholds:null});
+ assert.equal(PHASE20_RATING_POLICY.version,'21-f-standardized-six-v1');
  assert.deepEqual(d,before);assert.deepEqual(projectPhase20Rating(d),formal);
  for(const params of [
   {},{...trial,k3:0},{...trial,k4:-1},{...trial,k3:Infinity},{...trial,k3:'5'},
@@ -165,5 +167,48 @@ test('F7: read-only game projection does not score a new or unfinished career, f
   const save=encodeSave(createSave(w,w));
   const imported=restoreSave(save);assert.equal(readCareerCompletion(imported.world),null);
   assert.equal(encodeSave(imported),save);
+ }
+});
+
+test('21-G: all six boundaries are inclusive before display rounding, with no luck or difficulty branch',()=>{
+ const expected=[['SSS',95],['SS',90],['S',85],['A',80],['B',70],['C',0]];
+ assert.deepEqual(PHASE20_RATING_POLICY.gradeThresholds.map(x=>[x.grade,x.min]),expected);
+ for(const [i,[grade,threshold]] of expected.entries()){
+  assert.equal(gradePhase20Score(threshold),grade);
+  if(i<5)assert.equal(gradePhase20Score(threshold-.00001),expected[i+1][0]);
+ }
+ assert.equal(gradePhase20Score(100),'SSS');
+ for(const n of [-.01,100.01,NaN,Infinity,null])assert.throws(()=>gradePhase20Score(n));
+});
+
+test('21-G: nonuniform signed archive deltas, separate denominators and all four transforms',()=>{
+ const d=fixture(),t=d.terminal;
+ t.abilities=Object.fromEntries(ABILITY_NAMES.map((k,i)=>[k,[70,80,80,90,90,100][i]]));
+ t.states=Object.fromEntries(STATE_NAMES.map((k,i)=>[k,[15,25,35,45][i]]));
+ for(const c of CLASS_RATING_CODES)setGroup(t.classStudents,c,49);
+ for(const c of RELATION_RATING_CODES){
+  const reverse=['5-4','8-2'].includes(c);
+  setGroup(t.relationshipStudents,c,reverse?48:52);
+  setGroup(t.relationshipCaregivers,c,reverse?54:46);
+ }
+ const outcome=projectPhase20Rating(d),f=x=>(Math.exp(2*x)-1)/(Math.exp(2*x)+1);
+ assert.equal(outcome.original.A,85);assert.equal(outcome.original.H,30);
+ assert.equal(outcome.original.delta3,-1);near(outcome.original.delta4,.8);
+ near(outcome.components.s1,55);near(outcome.components.s2,100*.5**.65);
+ near(outcome.components.s3,50+50*f(-.9));near(outcome.components.s4,50+50*f(1.4));
+ near(outcome.score,.35*55+.10*100*.5**.65+.30*(50+50*f(-.9))+.25*(50+50*f(1.4)));
+});
+
+test('21-G: two genuine previously verified terminal numeric captures match the approved research formula',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {evaluate}=await import('../simulation/phase21f/standardized-300.mjs');
+ const raw=JSON.parse(await readFile(new URL('../simulation/phase21f/formal-pair-results.json',import.meta.url)));
+ const rows=raw.lanes.filter(x=>x.proof);
+ assert.deepEqual(rows.map(x=>x.difficulty),['easy','normal']);
+ for(const {proof} of rows){
+  const official=projectPhase20Rating({version:1,opening:proof.opening,terminal:proof.terminal});
+  const research=evaluate(official.original);
+  near(official.score,research.R);assert.equal(official.grade,research.grade);
+  assert.deepEqual(Object.values(official.components),Object.values(research.scores));
  }
 });

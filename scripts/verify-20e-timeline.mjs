@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import {createIntegratedDirectOpening} from '../src/runtime/opening.js';
 import {createDirectAbilityDraft} from '../src/player/direct-ability-draft.js';
-import {prepareWorldSequence} from '../src/runtime/transactions.js';
+import {prepareWorldSequence,prepareWorldSequenceWithStories} from '../src/runtime/transactions.js';
 import {planProgression} from '../src/runtime/progression.js';
 import {createId} from '../src/contracts/foundation.js';
 import {readFile,writeFile,rename,mkdir} from 'node:fs/promises';
@@ -24,6 +24,12 @@ const winter=new Set(['2027-01-22','2028-01-21','2029-01-19']);
 const stopAt=process.env.STOP_AT??'2029-06-29';
 const options={enablePCareer:process.env.NO_P!=='1',enableP6:process.env.NO_P!=='1'||process.env.P6==='1'};
 const savedAvg=new Set();
+const headless=process.env.HEADLESS==='1';
+const limit=headless?4096:768;
+const prepare=(w,produce)=>headless
+ ?prepareWorldSequenceWithStories(w,async c=>{const request=produce(c);return request?{request}:null;},
+  {limit,progressionOptions:options,headless:true,retryOpening:opening,returnAt:limit})
+ :prepareWorldSequence(w,produce,{progressionOptions:options});
 const save=async name=>{
  const file=root+'/'+name+'.json.gz';
  // encodeSave validates both formal worlds without allocating an extra detached
@@ -35,8 +41,8 @@ if(!process.env.RESUME)await save('opening-'+opening.position.date);
 let lastLog=w.position.date;
 while(true){
  let count=0,stopForCheckpoint=false,avgMarker=null;
- const result=prepareWorldSequence(w,c=>{
-  if(stopForCheckpoint||c.completed||c.failed||count>=768||c.position.date>stopAt)return null;
+ const result=await prepare(w,c=>{
+  if(stopForCheckpoint||c.completed||c.failed||count>=limit||c.position.date>stopAt)return null;
   if(c.position.date!==lastLog){lastLog=c.position.date;if(lastLog.endsWith('-01'))console.log('MONTH',lastLog,c.revision);}
   const q=(operations,kind='routine')=>({id:createId('operation',[c.identity.attemptId,'phase20-e-timeline',String(c.revision)]),actorId:c.identity.playerId,attemptId:c.identity.attemptId,expectedRevision:c.revision,calendarContext:{kind},preconditions:[],operations});
   let next;
@@ -68,7 +74,7 @@ while(true){
   }
   count++;
   return next;
- },{progressionOptions:options});
+ });
  const prior=w;w=result.world;
  if(captureRetryCheckpoint(prior,w,opening)){
   opening=w;assert.equal(retrySemester(opening),retrySemester(w));
@@ -82,7 +88,7 @@ while(true){
    assert.equal(pendingPhase20Avg(loaded.world)?.page,avgMarker.page);w=loaded.world;opening=loaded.opening;
   }
  }
- await save('latest');
+ if(!headless||stopForCheckpoint||avgMarker||w.position.date>=stopAt)await save('latest');
  console.log('BATCH',w.position.date,w.position.slotId,rt(w).revision,result.receipts.length);
  const ended=rt(w).history.find(h=>h.type==='career-completion');
  if(ended){

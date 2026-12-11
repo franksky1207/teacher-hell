@@ -7,7 +7,7 @@ import {hasBalance21D} from '../../src/player/phase21d-balance.js';
 import {careerResult} from '../../src/runtime/career.js';
 import {runtimeOf} from '../../src/runtime/model.js';
 import {PHASE20_RATING_KEY,CLASS_RATING_CODES,RELATION_RATING_CODES,REVERSED_RELATION_RATING_CODES,validatePhase20RatingData} from '../../src/runtime/phase20-rating-data.js';
-import {PHASE20_RATING_POLICY,PHASE20_RATING_WEIGHTS,scorePhase20RatingCandidate} from '../../src/runtime/phase20-rating.js';
+import {PHASE20_RATING_WEIGHTS,scorePhase20RatingCandidate} from '../../src/runtime/phase20-rating.js';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 export const recommended=Object.freeze({k3:4,k4:4,gradeThresholds:Object.freeze([
@@ -40,6 +40,7 @@ export function qualifySavedTerminal(encoded){
   date:done.at.date,completionId:done.id,versions:w.versions,policy:'79-15-52',difficulty:r.plan.career?.difficulty??null,
   saveSha256:createHash('sha256').update(encoded).digest('hex'),data};
 }
+const HISTORICAL_RESEARCH_POLICY=Object.freeze({k3:null,k4:null,gradeThresholds:null});
 const clampBounds=[-50,-20,-12.5,-10,-5,-1,0,1,5,10,12.5,20,50];
 const results=(x,calibration=recommended)=>scorePhase20RatingCandidate(synthetic(x),calibration);
 const rounded=x=>Math.round(x*1e8)/1e8;
@@ -49,9 +50,8 @@ function one(k,delta,axis){
  return {delta,component:p.components[axis],score:rounded(p.score),grade:p.grade};
 }
 export function sensitivity(){
- assert.deepEqual(PHASE20_RATING_POLICY,{k3:null,k4:null,gradeThresholds:null});
  const K=[2,3,4,5,6,8];
- return {type:'mathematical-sensitivity-not-empirical',policyUnchanged:PHASE20_RATING_POLICY,
+ return {type:'mathematical-sensitivity-not-empirical',policyUnchanged:HISTORICAL_RESEARCH_POLICY,
   weights:PHASE20_RATING_WEIGHTS,recommended,
   selectionRule:{designAnchorDelta:10,designAnchorS3S4:90,headroomBeforeCap:2.5,
    rationale:'Positive/negative symmetry; leave headroom beyond ±10 without erasing a one-point change. Both deltas use the same 0–100 scale.'},

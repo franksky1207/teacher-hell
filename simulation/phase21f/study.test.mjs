@@ -66,5 +66,5 @@ test('a genuine 79-15-52 opening save does not become a completion for research'
 });
 test('committed sensitivity output stays reproducible, with no empirical distribution',()=>{
  assert.deepEqual(sensitivity(),JSON.parse(readFileSync(new URL('./sensitivity-results.json',import.meta.url))));
- assert.deepEqual(PHASE20_RATING_POLICY,{k3:null,k4:null,gradeThresholds:null});
+ assert.equal(PHASE20_RATING_POLICY.version,'21-f-standardized-six-v1');
 });

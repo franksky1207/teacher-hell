@@ -42,11 +42,14 @@ test('H03: current validator and rating read the authentic six-term career witho
  assert.ok(p6.every(x=>x.data.receiptId===null));
  assert.equal(all('cohort-completion').length,1);assert.equal(all('career-completion').length,1);
  assert.equal(w.position.date,'2029-06-29');
- const result=readCareerCompletion(w);assert.equal(result.rating.status,'pending');
- assert.equal(result.rating.score,null);assert.equal(result.rating.grade,null);
+ const result=readCareerCompletion(w);assert.equal(result.rating.status,'rated');
+ assert.ok(Number.isFinite(result.rating.score));assert.equal(result.ratingBreakdown.policyVersion,'21-f-standardized-six-v1');
+ assert.deepEqual(all('career-completion')[0].data.rating,{status:'pending',grade:null,score:null});
  assert.deepEqual(PHASE20_RATING_WEIGHTS,{s1:.35,s2:.10,s3:.30,s4:.25});
- assert.deepEqual(PHASE20_RATING_POLICY,{k3:null,k4:null,gradeThresholds:null});
- assert.deepEqual(result.ratingBreakdown.components,{s1:60,s2:100,s3:null,s4:null});
+ assert.equal(PHASE20_RATING_POLICY.version,'21-f-standardized-six-v1');
+ assert.deepEqual(result.ratingBreakdown.original,{A:60,H:100,delta3:0,delta4:0});
+ assert.deepEqual(result.ratingBreakdown.components,{s1:0,s2:100,s3:50,s4:50});
+ assert.deepEqual(result.rating,{status:'rated',grade:'C',score:37.5});
  assert.equal(w.numeric.evolution.world.classroom.studentIds.length,0);
  console.log(JSON.stringify({sha256:digest(stored),payloadSha256:digest(bytes),milestones,revision:r.revision,date:w.position.date,
   p6:p6.map(x=>x.data.storyId),exams:academic.filter(x=>x.action==='assess').length,entrance:academic.filter(x=>x.action==='entrance').length,

@@ -136,6 +136,8 @@ export function composeCareerEnding({rating,start,end,events=[],opinions=[],rela
 }
 
 export const compileThreeYearCareerCompletion=w=>isDirectCareer(w)?completeDirect(w):compileCompletion(w);
+const ARCHIVED_DIRECT_ENDING='已完成三年導師任期，六學期與結屆紀錄已封存；尚未計算三年總評。';
+const PROJECTED_DIRECT_ENDING='已完成三年導師任期，六學期與結屆紀錄已封存。';
 function completeDirect(w){
  const h=runtime(w).history,registry=w.numeric.evolution.world.registry;
  const reports=h.filter(x=>x.type==='annual-success'),reviews=h.filter(x=>x.type==='semester-review');
@@ -154,7 +156,7 @@ function completeDirect(w){
  const continuation=seniorSpring?.anonymousPolicy===STABLE_ANONYMOUS_COHORT?
   postCareerContinuation(academic,archive.data.outcomes):null;
  const placement=continuation?.placements??postCareerPlacements(academic.entrance,archive.data.outcomes.filter(o=>o.qualification.eligible).map(o=>o.personId));
- const summary='已完成三年導師任期，六學期與結屆紀錄已封存；尚未計算三年總評。';
+ const summary=ARCHIVED_DIRECT_ENDING;
  return {version:2,careerId:w.identity.careerId,years:3,mode:THREE_YEAR,at:structuredClone(w.position),
    ...(placement?{postCareerPlacements:placement}:{}),...(continuation?{postCareerEligibility:continuation.eligibility}:{}),annualIds:reports.map(row=>row.id),rating:{status:'pending',grade:null,score:null},cohorts:[{classId:archive.data.classId,
     qualificationRef:archive.id,qualification:cohortQualification(w,archive.data.outcomes.map(row=>row.personId),archive,null,reports.at(-1).id)}],
@@ -243,7 +245,11 @@ export function readCareerCompletion(w){
  const archive=h.data.cohorts[0];
  const data=validatePhase20RatingData(w.extensions[PHASE20_RATING_KEY],w.identity.careerId,archive.classId,w);
  const ratingBreakdown=projectPhase20Rating(data);
- return {...result,rating:{status:ratingBreakdown.status,grade:ratingBreakdown.grade,score:ratingBreakdown.score},ratingBreakdown};
+ // Project the current ending copy without rewriting the historical receipt.
+ const fragments=result.ending.fragments.map(fragment=>fragment.text===ARCHIVED_DIRECT_ENDING
+  ?{...fragment,text:PROJECTED_DIRECT_ENDING}:fragment);
+ const ending={...result.ending,grade:ratingBreakdown.grade,fragments,text:fragments.map(f=>f.text).join('\n')};
+ return {...result,ending,rating:{status:ratingBreakdown.status,grade:ratingBreakdown.grade,score:ratingBreakdown.score},ratingBreakdown};
 }
 
 function cohortQualification(w,studentIds,archive,academic,lastAnnualId){

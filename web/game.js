@@ -52,7 +52,7 @@ import {ABILITY_NAMES,STATE_NAMES} from '../src/player/panel.js';
 import {deriveWorldPanel} from '../src/social/reputation.js';
 import {createIntegratedDirectOpening} from '../src/runtime/opening.js';
 import {teacherTenure,nextVacationOperation} from '../src/runtime/schedule.js';
-import {careerResult} from '../src/runtime/career.js';
+import {careerResult,readCareerCompletion} from '../src/runtime/career.js';
 import {createIndexedDBStorage} from '../src/storage/indexeddb.js';
 import {readNameMemory} from '../src/storage/name-memory.js';
 import {preferUnusedOpeningNames} from '../src/runtime/opening-name-memory.js';
@@ -393,7 +393,7 @@ function h4Controls(w){
  return `<p>${esc(state.adoption?.notice??'從目前日期接續六月教師善後，保留先前歷史。')}</p>${last?`<p>${last.startDate}～${last.endDate}：${esc(last.summary)}</p>`:''}${state.next.status==='boundary'?'<p>已到六月教師結算邊界。</p>':''}`;
 }
 function failureCard(w){const result=failureResult(w);return `<h3>本學年導師職務中斷</h3><p>${esc(result?.data?.summary??'本學年已依正式事件紀錄結束。')}</p><p>${button('閱讀失敗結果與重試安排','year-result')}</p>`;}
-function completionCard(w){const d=careerResult(w).data,years=d.years===3?'三年':`${d.years}年`;return `<h3>${years}任期完成</h3><p>${esc(d.rating.status==='pending'?'三年總評尚未開放':d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p><p>完成於 ${esc(w.position.date)}。此槽為唯讀。</p><p>${button('結局與任期成果','completion-details')}</p>`;}
+function completionCard(w){const d=readCareerCompletion(w),years=d.years===3?'三年':`${d.years}年`;return `<h3>${years}任期完成</h3><p>${esc(d.rating.status==='pending'?'三年總評尚未開放':d.rating.grade??'證據不足，未評等')}${d.rating.score===null?'':'・'+value(d.rating.score)}</p><p>完成於 ${esc(w.position.date)}。此槽為唯讀。</p><p>${button('結局與任期成果','completion-details')}</p>`;}
 function vacationControls(w){
  if(pVacationRunning)return '<p data-p-career-vacation role="status">正在依校曆推進假期…</p>';
  if(w.position.slotId!=='vacation-day')return '';

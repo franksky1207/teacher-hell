@@ -195,6 +195,7 @@ test('21-D actual state-zero T/G failure restores the inventory and 21-E academi
  const {apply}=await import('./support/rescue-cards.js');
  const {pendingPhase20Avg}=await import('../src/runtime/phase20-avg-state.js');
  const {failureResult}=await import('../src/runtime/homeroom.js');
+ const {readCareerCompletion}=await import('../src/runtime/career.js');
  const {tgDrawRecord,tgCurrentCareerReservation}=await import('../src/runtime/tg-career-state.js');
  const {loadTgCareerResultSource,drawTgCareerResult}=await import('../src/runtime/tg-career-result.js');
  const {readFile}=await import('node:fs/promises');
@@ -217,6 +218,7 @@ test('21-D actual state-zero T/G failure restores the inventory and 21-E academi
  w=tx({type:'tg-career-confirm',storyId:row.storyId,optionId:choice,pages:[]});
  w=tx({type:'tg-career-finish',storyId:row.storyId,pages:[]});
  assert.ok(failureResult(w)?.data.kinds.includes('state-zero'));
+ assert.equal(readCareerCompletion(w),null,'A real state-zero failure must never receive C');
  assert.equal(rescueCardInventory(w).count,19);
  while(pendingPhase20Avg(w)){
   const a=pendingPhase20Avg(w);
